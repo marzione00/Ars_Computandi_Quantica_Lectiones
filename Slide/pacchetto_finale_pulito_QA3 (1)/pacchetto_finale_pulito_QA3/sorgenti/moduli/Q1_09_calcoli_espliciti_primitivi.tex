@@ -1,0 +1,1084 @@
+% =====================================================================
+%  Capitolo 1 -- Fondamenti
+%  Dal problema del calcolo quantistico al formalismo della meccanica
+%  quantistica: spazi di Hilbert, onde e corpuscoli, quanti, spin.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+
+\title[Capitolo 1 \textbullet\ Fondamenti]{Fondamenti}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\renewcommand{\frontespiziocapitolo}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+      {\small\structure{\textbf{Unità Q1.09}}}\\[1mm]
+      {\LARGE\structure{\textbf{#2}}}\\[2mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+      {\small\corsoautori}\\[0.8mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vspace{2mm}
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Capitolo 1 \textbullet\ Fondamenti di meccanica quantistica per il calcolo}
+
+
+\title[Q1-09-calcoli-espliciti-primitivi]{Calcoli espliciti e primitive introduttive}
+\renewcommand{\capitolocorrente}{Calcoli espliciti e primitive introduttive}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q1.09}}}\\[1mm]
+    {\LARGE\structure{\textbf{Calcoli espliciti e primitive introduttive}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+
+
+% =====================================================================
+% =====================================================================
+\subsection{Calcoli espliciti a un qubit}
+
+\begin{frame}[allowframebreaks=0.98]{Calcoli espliciti: porta generica a un qubit}
+\small
+L'appendice che segue svolge per esteso, su uno stato generico e non su casi numerici, l'azione di ciascuna porta elementare. Il calcolo è ripetitivo per costruzione, e la ripetizione è voluta: chi lo percorra per intero constaterà che ogni porta compie una sola cosa e sempre la stessa, indipendentemente dallo stato su cui agisce, e che i risultati particolari incontrati negli esercizi ne sono casi specifici. È inoltre il materiale a cui tornare quando un conto non torna, poiché consente di isolare il passaggio errato confrontandolo con la forma generale.
+
+Ogni porta a un qubit è una matrice $2\times2$. Per uno stato generico
+\[
+\ket\psi=\alpha\ket0+\beta\ket1=\begin{pmatrix}\alpha\\\beta\end{pmatrix},
+\qquad |\alpha|^2+|\beta|^2=1,
+\]
+e per
+\[
+U=\begin{pmatrix}u_{00}&u_{01}\\u_{10}&u_{11}\end{pmatrix},
+\]
+il calcolo e sempre
+\[
+U\ket\psi=
+\begin{pmatrix}u_{00}&u_{01}\\u_{10}&u_{11}\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=
+\begin{pmatrix}
+u_{00}\alpha+u_{01}\beta\\
+u_{10}\alpha+u_{11}\beta
+\end{pmatrix}.
+\]
+\begin{nucleo}[Uso didattico]
+Le slide seguenti applicano questa sola regola a tutte le porte elementari. Il disegno del circuito indica l'operazione; la moltiplicazione esplicita produce le ampiezze.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Calcolo esplicito: porta $X$ su stato generico}
+\small
+Il calcolo su uno stato generico attribuisce alla porta il suo significato operativo: la trasformazione compiuta è la stessa per qualunque stato di ingresso.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\ket\psi=\alpha\ket0+\beta\ket1$} & \gate{X} & \rstick{$X\ket\psi$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Moltiplicazione per porta $X$ su stato generico]
+\[
+X\ket\psi=
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=
+\begin{pmatrix}\beta\\\alpha\end{pmatrix}
+=\beta\ket0+\alpha\ket1.
+\]
+\end{esempio}
+
+\begin{metodobox}[Probabilita per porta $X$ su stato generico]
+\[
+\Prob(0)=|\beta|^2,
+\qquad
+\Prob(1)=|\alpha|^2.
+\]
+La porta $X$ scambia le ampiezze dei due vettori di base.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Calcolo esplicito: porta $Y$ su stato generico}
+\small
+La seconda porta di Pauli agisce su entrambe le componenti, e introduce un fattore immaginario.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\ket\psi=\alpha\ket0+\beta\ket1$} & \gate{Y} & \rstick{$Y\ket\psi$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Moltiplicazione per porta $Y$ su stato generico]
+\[
+Y\ket\psi=
+\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=
+\begin{pmatrix}-\ii\beta\\ \ii\alpha\end{pmatrix}
+=-\ii\beta\ket0+\ii\alpha\ket1.
+\]
+\end{esempio}
+
+\begin{nucleo}[Confronto con $X$]
+$Y$ scambia le ampiezze come $X$, ma aggiunge fattori di fase $\pm\ii$.
+Le probabilità in base computazionale sono ancora $|\beta|^2$ e $|\alpha|^2$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Calcolo esplicito: porta $Z$ su stato generico}
+\small
+La terza cambia il segno di una sola componente.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\alpha\ket0+\beta\ket1$} & \gate{Z} & \rstick{$\alpha\ket0-\beta\ket1$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Moltiplicazione per porta $Z$ su stato generico]
+\[
+Z\ket\psi=
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=
+\begin{pmatrix}\alpha\\-\beta\end{pmatrix}
+=\alpha\ket0-\beta\ket1.
+\]
+\end{esempio}
+
+\begin{metodobox}[Effetto]
+$Z$ non cambia i moduli delle ampiezze, quindi non cambia le probabilità in base $Z$:
+\[
+\Prob(0)=|\alpha|^2,
+\qquad
+\Prob(1)=|\beta|^2.
+\]
+Cambia pero la fase relativa fra le due componenti.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Calcolo esplicito: porta $H$ su stato generico}
+\small
+La Hadamard produce somma e differenza dei coefficienti.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\alpha\ket0+\beta\ket1$} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Moltiplicazione per porta $H$ su stato generico]
+\[
+H\ket\psi=\frac1{\sqrt2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=\frac1{\sqrt2}
+\begin{pmatrix}\alpha+\beta\\\alpha-\beta\end{pmatrix}.
+\]
+La Hadamard produce come componenti la somma e la differenza dei coefficienti, divise per la radice di due:
+\[
+H\ket\psi=\frac{\alpha+\beta}{\sqrt2}\ket0+\frac{\alpha-\beta}{\sqrt2}\ket1.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Calcolo esplicito: porta $H$ e interferenza delle ampiezze}
+\small
+Nel modulo quadrato compare un termine incrociato, ed è il termine di interferenza.
+
+\begin{metodobox}[Born dopo Hadamard]
+\[
+\Prob(0)=\frac{|\alpha+\beta|^2}{2},
+\qquad
+\Prob(1)=\frac{|\alpha-\beta|^2}{2}.
+\]
+\end{metodobox}
+
+\begin{esempio}[Due casi limite per porta $H$ e interferenza delle ampiezze]
+Se $\alpha=\beta=1/\sqrt2$, allora
+\[
+\Prob(0)=\frac{|\sqrt2|^2}{2}=1,
+\qquad
+\Prob(1)=0.
+\]
+Se $\alpha=1/\sqrt2$ e $\beta=-1/\sqrt2$, allora
+\[
+\Prob(0)=0,
+\qquad
+\Prob(1)=1.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Calcolo esplicito: porta di fase $S$}
+\small
+La porta di fase moltiplica una sola componente per un fattore di modulo unitario.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\alpha\ket0+\beta\ket1$} & \gate{S} & \rstick{$\alpha\ket0+\ii\beta\ket1$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Moltiplicazione per porta di fase $S$]
+\[
+S=\begin{pmatrix}1&0\\0&\ii\end{pmatrix},
+\qquad
+S\ket\psi=
+\begin{pmatrix}1&0\\0&\ii\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=\begin{pmatrix}\alpha\\\ii\beta\end{pmatrix}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Relazione con $Z$]
+\[
+S^2=\begin{pmatrix}1&0\\0&\ii\end{pmatrix}^2
+=\begin{pmatrix}1&0\\0&-1\end{pmatrix}=Z.
+\]
+La porta $S$ e una radice quadrata di $Z$.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Calcolo esplicito: porta $T$}
+\small
+La porta $T$ rende universale l'insieme di porte considerato, e la sua fase è metà della fase della porta $S$.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\alpha\ket0+\beta\ket1$} & \gate{T} & \rstick{$\alpha\ket0+e^{\ii\pi/4}\beta\ket1$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Moltiplicazione per porta $T$]
+\[
+T=\begin{pmatrix}1&0\\0&e^{\ii\pi/4}\end{pmatrix},
+\qquad
+T\ket\psi=\begin{pmatrix}\alpha\\e^{\ii\pi/4}\beta\end{pmatrix}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Relazione con $S$ e $Z$]
+\[
+T^2=\begin{pmatrix}1&0\\0&e^{\ii\pi/2}\end{pmatrix}=S,
+\qquad
+T^4=Z.
+\]
+Anche $T$ conserva le probabilità in base $Z$ e modifica soltanto la fase relativa.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Rotazione $R_z(\phi)$: calcolo generale}
+\small
+La rotazione attorno all'asse verticale distribuisce la fase simmetricamente fra le due componenti.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\alpha\ket0+\beta\ket1$} & \gate{R_z(\phi)} & \rstick{$R_z(\phi)\ket\psi$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Matrice per vettore per calcolo generale]
+\[
+R_z(\phi)=\begin{pmatrix}e^{-\ii\phi/2}&0\\0&e^{\ii\phi/2}\end{pmatrix},
+\]
+La rotazione attorno all'asse $z$ moltiplica le due componenti per fasi opposte, senza toccarne i moduli:
+\[
+R_z(\phi)\ket\psi=
+\begin{pmatrix}e^{-\ii\phi/2}\alpha\\e^{\ii\phi/2}\beta\end{pmatrix}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Fase globale]
+\[
+R_z(\phi)\ket\psi\simeq \alpha\ket0+e^{\ii\phi}\beta\ket1.
+\]
+Il simbolo $\simeq$ indica uguaglianza a meno di una fase globale.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Rotazione $R_x(\theta)$: calcolo generale}
+\small
+La rotazione attorno al primo asse mescola le componenti con un fattore immaginario.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\alpha\ket0+\beta\ket1$} & \gate{R_x(\theta)} & \rstick{$R_x(\theta)\ket\psi$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Matrice per vettore per calcolo generale, caso 2]
+\[
+R_x(\theta)=
+\begin{pmatrix}
+\cos\frac\theta2&-\ii\sin\frac\theta2\\
+-\ii\sin\frac\theta2&\cos\frac\theta2
+\end{pmatrix}.
+\]
+La rotazione attorno all'asse $x$ mescola le due componenti con coseno e seno di metà angolo, e introduce un fattore immaginario:
+\[
+R_x(\theta)\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=
+\begin{pmatrix}
+\alpha\cos\frac\theta2-\ii\beta\sin\frac\theta2\\
+-\ii\alpha\sin\frac\theta2+\beta\cos\frac\theta2
+\end{pmatrix}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Rotazione $R_x(\pi)$: porta $X$ a meno di fase globale}
+\small
+Per $\theta=\pi$ si ha $\cos(\pi/2)=0$ e $\sin(\pi/2)=1$.
+\begin{esempio}[Sostituzione]
+\[
+R_x(\pi)=
+\begin{pmatrix}0&-\ii\\-\ii&0\end{pmatrix}
+=-\ii
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+=-\ii X.
+\]
+Per mezzo giro il coseno si annulla e resta il solo termine di scambio, moltiplicato per una fase globale:
+\[
+R_x(\pi)\ket0=-\ii\ket1,
+\qquad
+R_x(\pi)\ket1=-\ii\ket0.
+\]
+\end{esempio}
+
+\begin{nucleo}[Interpretazione per porta $X$ a meno di fase globale]
+La fase globale $-\ii$ non cambia le probabilità. Operativamente $R_x(\pi)$ produce la stessa lettura della porta $X$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Rotazione $R_y(\theta)$: calcolo generale}
+\small
+La rotazione attorno al secondo asse le mescola con coefficienti reali.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\alpha\ket0+\beta\ket1$} & \gate{R_y(\theta)} & \rstick{$R_y(\theta)\ket\psi$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Matrice per vettore per calcolo generale, caso 3]
+\[
+R_y(\theta)=
+\begin{pmatrix}
+\cos\frac\theta2&-\sin\frac\theta2\\
+\sin\frac\theta2&\cos\frac\theta2
+\end{pmatrix}.
+\]
+La rotazione attorno all'asse $y$ mescola le componenti con coefficienti reali, ed è quella che si usa per preparare stati con pesi assegnati:
+\[
+R_y(\theta)\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=
+\begin{pmatrix}
+\alpha\cos\frac\theta2-\beta\sin\frac\theta2\\
+\alpha\sin\frac\theta2+\beta\cos\frac\theta2
+\end{pmatrix}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Rotazione $R_y(\theta)$ applicata a $\ket0$}
+\small
+Applicata allo stato di base fornisce lo strumento per preparare probabilità assegnate.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{R_y(\theta)} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Calcolo per rotazione $R_y(\theta)$ applicata a $\ket0$]
+\[
+R_y(\theta)\ket0=
+\begin{pmatrix}
+\cos\frac\theta2&-\sin\frac\theta2\\
+\sin\frac\theta2&\cos\frac\theta2
+\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=
+\begin{pmatrix}\cos\frac\theta2\\\sin\frac\theta2\end{pmatrix}.
+\]
+I due moduli quadrati danno probabilità che dipendono dal solo angolo di rotazione:
+\[
+\Prob(0)=\cos^2\frac\theta2,
+\qquad
+\Prob(1)=\sin^2\frac\theta2.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio numerico: preparare $3/4$ e $1/4$}
+\small
+Il caso numerico mostra come si scelga l'angolo per ottenere i pesi voluti.
+
+Si vuole ottenere
+\[
+\Prob(0)=\frac34,
+\qquad
+\Prob(1)=\frac14.
+\]
+Con $R_y(\theta)\ket0$ è sufficiente imporre
+\[
+\cos^2\frac\theta2=\frac34,
+\qquad
+\sin^2\frac\theta2=\frac14.
+\]
+\begin{esempio}[Scelta dell'angolo]
+\[
+\cos\frac\theta2=\frac{\sqrt3}{2},
+\qquad
+\sin\frac\theta2=\frac12,
+\qquad
+\theta=\frac\pi3.
+\]
+e la rotazione corrispondente produce lo stato con i pesi voluti:
+\[
+R_y(\pi/3)\ket0=\frac{\sqrt3}{2}\ket0+\frac12\ket1.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Controllo di normalizzazione delle probabilità}
+\small
+\begin{esempio}[Caso $R_y(\theta)\ket0$]
+\[
+\ket\psi=\cos\frac\theta2\ket0+\sin\frac\theta2\ket1.
+\]
+La somma delle due probabilità vale uno per l'identità fondamentale della trigonometria, come deve essere:
+\[
+\Prob(0)+\Prob(1)
+=\cos^2\frac\theta2+\sin^2\frac\theta2=1.
+\]
+\end{esempio}
+
+\begin{esempio}[Caso $H\ket\psi$]
+\[
+\frac{|\alpha+\beta|^2}{2}+\frac{|\alpha-\beta|^2}{2}
+=|\alpha|^2+|\beta|^2=1.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{Tabella finale: una porta, una moltiplicazione}
+\scriptsize
+La tabella riassume in una riga per porta l'intero repertorio a un qubit.
+
+\begin{center}
+\begin{tabular}{@{}p{1.15cm}p{5.0cm}p{6.4cm}@{}}
+\toprule
+Porta & Matrice & Azione su $\binom{\alpha}{\beta}$\\
+\midrule
+$X$ & $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ & $\binom{\beta}{\alpha}$\\[2.5mm]
+$Y$ & $\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$ & $\binom{-\ii\beta}{\ii\alpha}$\\[2.5mm]
+$Z$ & $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ & $\binom{\alpha}{-\beta}$\\[2.5mm]
+$H$ & $\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ & $\frac1{\sqrt2}\binom{\alpha+\beta}{\alpha-\beta}$\\[2.5mm]
+$S$ & $\begin{pmatrix}1&0\\0&\ii\end{pmatrix}$ & $\binom{\alpha}{\ii\beta}$\\[2.5mm]
+$T$ & $\begin{pmatrix}1&0\\0&e^{\ii\pi/4}\end{pmatrix}$ & $\binom{\alpha}{e^{\ii\pi/4}\beta}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Tabella finale: metodo di lettura}
+\small
+Il metodo di lettura della tabella si applica a qualunque circuito.
+
+\begin{nucleo}[Metodo]
+Prima della misura non si ragiona per valori già scelti, ma per ampiezze trasformate linearmente.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Appendice: esempio completo, stessa porta in tre letture}
+\small
+Consideriamo la porta $H$ applicata a uno stato generico
+\[
+\ket\psi=\alpha\ket0+\beta\ket1,
+\qquad |\alpha|^2+|\beta|^2=1.
+\]
+
+\begin{columns}[T,onlytextwidth]
+\column{0.34\textwidth}
+\textbf{Circuito}
+\begin{center}
+\begin{quantikz}[column sep=9mm]
+\lstick{$\ket\psi$} & \gate{H} & \meter{}
+\end{quantikz}
+\end{center}
+
+\column{0.62\textwidth}
+\textbf{Matrice}
+\[
+H\ket\psi={1\over\sqrt2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+={1\over\sqrt2}\begin{pmatrix}\alpha+\beta\\\alpha-\beta\end{pmatrix}.
+\]
+\end{columns}
+
+\textbf{Probabilità.} I moduli quadrati delle due componenti mostrano che gli esiti dipendono dall'interferenza fra i coefficienti di partenza:
+\[
+\Prob(0)=\frac{|\alpha+\beta|^2}{2},
+\qquad
+\Prob(1)=\frac{|\alpha-\beta|^2}{2}.
+\]
+
+\textbf{\structure{Interpretazione.}} La porta $H$ non produce unicamente casualità. Essa somma e sottrae ampiezze. La casualità appare solo alla misura; prima della misura avviene una trasformazione lineare completamente deterministica dello stato.
+
+\end{frame}
+
+
+
+
+% =====================================================================
+\section{Primitive e algoritmi introduttivi con calcoli espliciti}
+\subsection{Dalla formula al circuito}
+
+\begin{frame}[allowframebreaks=0.98]{Schema di calcolo per una primitiva quantistica}
+\small
+Una primitiva quantistica elementare viene trattata sempre nello stesso modo. La rappresentazione circuitale specifica l'ordine fisico delle operazioni; la rappresentazione matriciale fornisce il calcolo effettivo dello stato.
+
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=5mm]
+\lstick{$\ket{\psi_0}$} & \gate{U_1} & \gate{U_2} & \qw & \gate{U_m} & \meter{} \\
+\end{quantikz}
+\end{center}
+
+\[
+\ket{\psi_1}=U_1\ket{\psi_0},\qquad
+\ket{\psi_2}=U_2\ket{\psi_1}=U_2U_1\ket{\psi_0}.
+\]
+Lo stato finale di un circuito è il prodotto ordinato delle porte applicato allo stato iniziale:
+\[
+\ket{\psi_f}=U_m\cdots U_2U_1\ket{\psi_0}.
+\]
+
+Se
+scritto nella base computazionale come
+\[
+\ket{\psi_f}=\sum_x \alpha_x\ket{x},
+\]
+allora la misura nella base computazionale produce
+\[
+\Prob(x)=|\alpha_x|^2,
+\qquad
+\sum_x |\alpha_x|^2=1.
+\]
+
+\begin{metodobox}[Regola di lettura]
+Il circuito si legge da sinistra a destra; il prodotto matriciale si scrive da destra a sinistra. La prima porta che agisce sullo stato compare quindi più vicina al vettore.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio: generatore quantistico elementare di bit}
+\footnotesize
+La primitiva più semplice prepara una sovrapposizione equiprobabile e misura nella base computazionale.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm]
+\lstick{$\ket0$} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\textbf{Passaggio 1: stato iniziale.}
+\[
+\ket0=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+
+\textbf{Passaggio 2: porta.} Si scrive la matrice dell'operazione da applicare, con il fattore di normalizzazione davanti:
+\[
+H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+
+\textbf{Passaggio 3: moltiplicazione esplicita.} Si moltiplica la matrice per il vettore colonna, riga per riga:
+e moltiplicando la matrice per il vettore di partenza si ottengono le due componenti:
+\[
+H\ket0=\frac1{\sqrt2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\frac1{\sqrt2}
+\begin{pmatrix}1\cdot1+1\cdot0\\1\cdot1+(-1)\cdot0\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+
+\textbf{Passaggio 4: forma di Dirac.} Si riconosce nel vettore ottenuto una sovrapposizione uniforme, cioè il primo stato della base ruotata:
+\[
+H\ket0=\frac{\ket0+\ket1}{\sqrt2}=\ket+.
+\]
+
+\textbf{Passaggio 5: probabilità.} I moduli quadrati delle due componenti danno gli esiti equiprobabili:
+\[
+\Prob(0)=\left|\frac1{\sqrt2}\right|^2=\frac12,
+\qquad
+\Prob(1)=\left|\frac1{\sqrt2}\right|^2=\frac12.
+\]
+
+La casualita non viene introdotta dalla porta $H$: la porta e una trasformazione unitaria deterministica. La distribuzione probabilistica compare nella misura.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{No-cloning: inesistenza del circuito universale}
+\small
+Si supponga che esista una trasformazione unitaria $U$ capace di copiare qualunque stato ignoto usando un registro di appoggio fissato $\ket0$:
+\[
+U\ket\psi\ket0=\ket\psi\ket\psi.
+\]
+
+Per funzionare almeno sugli stati della base dovrebbe valere
+\[
+U\ket0\ket0=\ket0\ket0,
+\qquad
+U\ket1\ket0=\ket1\ket1.
+\]
+
+Consideriamo ora lo stato
+\[
+\ket+=\frac{\ket0+\ket1}{\sqrt2}.
+\]
+
+Per linearita dell'operatore unitario,
+\[
+U\ket+\ket0
+=U\left(\frac{\ket0+\ket1}{\sqrt2}\ket0\right)
+=\frac{U\ket0\ket0+U\ket1\ket0}{\sqrt2}.
+\]
+
+Usando le due condizioni sulla base:
+\[
+U\ket+\ket0=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\]
+
+Se invece $U$ fosse effettivamente un copiatrice universale dovrebbe produrre
+\[
+\ket+\ket+=
+\left(\frac{\ket0+\ket1}{\sqrt2}\right)
+\left(\frac{\ket0+\ket1}{\sqrt2}\right)
+=\frac{\ket{00}+\ket{01}+\ket{10}+\ket{11}}{2}.
+\]
+
+I due stati sono diversi:
+\[
+\frac{\ket{00}+\ket{11}}{\sqrt2}
+\neq
+\frac{\ket{00}+\ket{01}+\ket{10}+\ket{11}}{2}.
+\]
+
+\begin{nucleo}[Conclusione sull'inesistenza del circuito universale]
+La non clonabilita non deriva da una limitazione tecnologica, ma dalla linearita dell'evoluzione quantistica. Copiare stati ortogonali noti e possibile; copiare uno stato arbitrario ignoto non lo e.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Phase kickback: il bersaglio trasferisce una fase al controllo}
+\small
+Il ritorno di fase si enuncia qui nella forma che sarà usata nei capitoli successivi.
+
+Sia
+\[
+U_f\ket{x}\ket{y}=\ket{x}\ket{y\oplus f(x)},
+\qquad f(x)\in\{0,1\}.
+\]
+Prepariamo il secondo registro nello stato
+\[
+\ket-=\frac{\ket0-\ket1}{\sqrt2}.
+\]
+
+Per un valore fissato di $x$:
+\[
+U_f\ket{x}\ket-
+=\frac{U_f\ket{x}\ket0-U_f\ket{x}\ket1}{\sqrt2}
+=\frac{\ket{x}\ket{f(x)}-\ket{x}\ket{1\oplus f(x)}}{\sqrt2}.
+\]
+
+Se $f(x)=0$:
+Nel caso in cui la funzione valga zero il bersaglio resta immutato, e lo stato non cambia affatto:
+\[
+U_f\ket{x}\ket-
+=\frac{\ket{x}\ket0-\ket{x}\ket1}{\sqrt2}
+=\ket{x}\ket-.
+\]
+
+Se $f(x)=1$:
+Nel caso opposto il bersaglio viene scambiato, e poiché $\ket-$ è autostato dello scambio con autovalore meno uno, compare un segno:
+\[
+U_f\ket{x}\ket-
+=\frac{\ket{x}\ket1-\ket{x}\ket0}{\sqrt2}
+=-\ket{x}\ket-.
+\]
+
+Pertanto, in entrambi i casi:
+\[
+U_f\ket{x}\ket-
+=(-1)^{f(x)}\ket{x}\ket-.
+\]
+
+\textbf{\structure{Interpretazione.}} Il secondo registro torna nello stesso stato $\ket-$, ma il primo registro acquista una fase dipendente da $f(x)$. Questa e la forma elementare del phase kickback.
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Deutsch: preparazione e azione dell'oracolo}
+\small
+La preparazione e l'azione dell'oracolo sono i due passaggi che precedono l'interferenza.
+
+Il problema di Deutsch considera una funzione
+\[
+f:\{0,1\}\to\{0,1\}
+\]
+e chiede di distinguere con una sola interrogazione se $f$ e costante oppure bilanciata.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate[wires=2]{U_f} & \gate{H} & \meter{} \\
+\lstick{$\ket1$} & \gate{H} &              & \qw      & \qw
+\end{quantikz}
+\end{center}
+
+\textbf{Stato iniziale.}
+\[
+\ket{\psi_0}=\ket0\ket1.
+\]
+
+\textbf{Dopo le due Hadamard.} Le porte agiscono su qubit distinti, quindi il risultato è il prodotto delle due azioni separate:
+\[
+(H\otimes H)\ket0\ket1=(H\ket0)(H\ket1).
+\]
+Poiche
+le due Hadamard producono rispettivamente i due stati della base ruotata,
+\[
+H\ket0=\frac{\ket0+\ket1}{\sqrt2}=\ket+,
+\qquad
+H\ket1=\frac{\ket0-\ket1}{\sqrt2}=\ket-,
+\]
+si ottiene
+\[
+\ket{\psi_1}=\ket+\ket-
+=\frac{\ket0+\ket1}{\sqrt2}\ket-.
+\]
+
+\textbf{Azione dell'oracolo tramite phase kickback.}
+\[
+U_f\ket{\psi_1}
+=\frac{(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1}{\sqrt2}\ket-.
+\]
+
+Il secondo registro non contiene più informazione utile per la misura finale; l'informazione sulla parita di $f(0)$ e $f(1)$ e nella fase relativa del primo registro.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Deutsch: ultima Hadamard e probabilità finali}
+\small
+L'ultima Hadamard converte la fase in una differenza di probabilità.
+
+Indichiamo
+\[
+a=(-1)^{f(0)},\qquad b=(-1)^{f(1)}.
+\]
+Prima dell'ultima porta il primo qubit e
+\[
+\ket\phi=\frac{a\ket0+b\ket1}{\sqrt2}.
+\]
+
+Applichiamo $H$ esplicitamente:
+\[
+H\ket\phi
+=\frac1{\sqrt2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\frac1{\sqrt2}
+\begin{pmatrix}a\\b\end{pmatrix}
+=\frac12
+\begin{pmatrix}a+b\\a-b\end{pmatrix}.
+\]
+
+I moduli quadrati delle due combinazioni forniscono le probabilità:
+\[
+\Prob(0)=\left|\frac{a+b}{2}\right|^2,
+\qquad
+\Prob(1)=\left|\frac{a-b}{2}\right|^2.
+\]
+
+\textbf{Caso costante.} Se $f(0)=f(1)$, allora $a=b$:
+\[
+\Prob(0)=\left|\frac{2a}{2}\right|^2=1,
+\qquad
+\Prob(1)=0.
+\]
+
+\textbf{Caso bilanciato.} Se $f(0)\neq f(1)$, allora $a=-b$:
+\[
+\Prob(0)=0,
+\qquad
+\Prob(1)=\left|\frac{2a}{2}\right|^2=1.
+\]
+
+\begin{nucleo}[Risultato per ultima Hadamard e probabilità finali]
+Una sola interrogazione dell'oracolo basta: il risultato $0$ indica funzione costante, il risultato $1$ indica funzione bilanciata. La distinzione non nasce dalla lettura di due valori separati, ma dall'interferenza fra ampiezze.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Deutsch-Jozsa: stessa idea su $n$ bit}
+\small
+La stessa idea si estende a $n$ bit senza modifiche sostanziali.
+
+La generalizzazione considera una funzione
+\[
+f:\{0,1\}^n\to\{0,1\}
+\]
+con la promessa che sia costante oppure bilanciata. L'oracolo agisce come
+\[
+U_f\ket{x}\ket{y}=\ket{x}\ket{y\oplus f(x)}.
+\]
+
+Preparando il registro di appoggio in $\ket-$ si ottiene
+\[
+U_f\ket{x}\ket-=(-1)^{f(x)}\ket{x}\ket-.
+\]
+
+Dopo le Hadamard iniziali sul registro di input:
+\[
+H^{\otimes n}\ket{0\cdots0}
+=\frac1{\sqrt{2^n}}\sum_{x\in\{0,1\}^n}\ket{x}.
+\]
+
+Dopo l'oracolo:
+\[
+\ket\phi
+=\frac1{\sqrt{2^n}}
+\sum_x (-1)^{f(x)}\ket{x}.
+\]
+
+L'ampiezza del risultato $0\cdots0$ dopo l'ultima trasformazione $H^{\otimes n}$ e
+\[
+\braket{0\cdots0}{H^{\otimes n}\phi}
+=\frac1{2^n}\sum_x (-1)^{f(x)}.
+\]
+
+Se $f$ e costante, la somma vale $\pm2^n$ e la probabilità e $1$. Se $f$ e bilanciata, meta dei termini e $+1$ e meta e $-1$, quindi la somma vale $0$ e la probabilità di $0\cdots0$ e nulla.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Teletrasporto: decomposizione algebrica dello stato}
+\small
+La decomposizione algebrica dello stato è il passaggio che rende leggibile il protocollo.
+
+Il teletrasporto usa uno stato ignoto
+\[
+\ket\psi=\alpha\ket0+\beta\ket1
+\]
+e una coppia entangled condivisa
+\[
+\ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\]
+Lo stato complessivo e
+\[
+\ket\psi\ket{\Phi^+}
+=\frac1{\sqrt2}(\alpha\ket0+\beta\ket1)(\ket{00}+\ket{11}).
+\]
+
+Sviluppando i prodotti:
+\[
+\ket\psi\ket{\Phi^+}
+=\frac1{\sqrt2}
+(\alpha\ket{000}+\alpha\ket{011}+\beta\ket{100}+\beta\ket{111}).
+\]
+
+Dopo CNOT fra il primo e il secondo qubit:
+\[
+\frac1{\sqrt2}
+(\alpha\ket{000}+\alpha\ket{011}+\beta\ket{110}+\beta\ket{101}).
+\]
+
+Dopo $H$ sul primo qubit:
+\[
+\frac12\bigl[
+\ket{00}(\alpha\ket0+\beta\ket1)
++\ket{01}(\alpha\ket1+\beta\ket0)
+\]
+e i due termini con il primo qubit a uno portano il segno cambiato:
+\[
++\ket{10}(\alpha\ket0-\beta\ket1)
++\ket{11}(\alpha\ket1-\beta\ket0)
+\bigr].
+\]
+
+Riscrivendo i quattro stati del terzo qubit:
+\[
+\frac12\bigl[
+\ket{00}\ket\psi+
+\ket{01}X\ket\psi+
+\ket{10}Z\ket\psi+
+\ket{11}XZ\ket\psi
+\bigr].
+\]
+
+La misura dei primi due qubit seleziona una delle quattro correzioni. Il terzo qubit viene riportato a $\ket\psi$ applicando $I$, $X$, $Z$ oppure $ZX$, secondo l'esito classico.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Codifica superdensa: quattro messaggi, due qubit entangled}
+I quattro messaggi corrispondono a quattro operazioni distinte sul solo qubit del mittente.
+
+\setlength{\parskip}{0.34em}%
+\small
+Si parte dallo stato di Bell
+\[
+\ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\]
+Agendo sul primo qubit si ottengono quattro stati ortogonali.
+
+\textbf{Messaggio 00.}
+\[
+(I\otimes I)\ket{\Phi^+}=\ket{\Phi^+}.
+\]
+
+\framebreak
+
+\textbf{Messaggio 01.} Si applica lo scambio al solo qubit del mittente:
+\[
+\begin{aligned}
+(X\otimes I)\ket{\Phi^+} &=\frac{X\ket0\ket0+X\ket1\ket1}{\sqrt2} \\
+&=\frac{\ket{10}+\ket{01}}{\sqrt2} \\
+&=\ket{\Psi^+}.
+\end{aligned}
+\]
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Codifica superdensa: messaggi 10 e 11}
+\footnotesize
+I due messaggi restanti si ottengono applicando al primo qubit rispettivamente $Z$ e il prodotto $XZ$. Il segno globale che comparirà nell'ultimo caso non altera le probabilità, e la misura nella base di Bell distingue comunque i quattro casi.
+
+\textbf{Messaggio 10.}
+\[
+\begin{aligned}
+(Z\otimes I)\ket{\Phi^+} &=\frac{Z\ket0\ket0+Z\ket1\ket1}{\sqrt2} \\
+&=\frac{\ket{00}-\ket{11}}{\sqrt2} \\
+&=\ket{\Phi^-}.
+\end{aligned}
+\]
+
+\textbf{Messaggio 11.} Si applicano in successione fase e scambio, e il risultato è il quarto elemento della famiglia:
+\[
+\begin{aligned}
+(XZ\otimes I)\ket{\Phi^+} &=\frac{XZ\ket0\ket0+XZ\ket1\ket1}{\sqrt2} \\
+&=\frac{\ket{10}-\ket{01}}{\sqrt2} \\
+&=-\ket{\Psi^-}.
+\end{aligned}
+\]
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Discriminazione di due stati: calcolo della probabilità}
+\small
+Il calcolo della probabilità di errore chiude la discussione sulla discriminazione.
+
+Consideriamo gli stati
+\[
+\ket0,
+\qquad
+\ket+=\frac{\ket0+\ket1}{\sqrt2}.
+\]
+La sovrapposizione e
+\[
+\braket{0}{+}=\frac1{\sqrt2}.
+\]
+
+Una misura computazionale produce:
+\[
+\Prob(1\mid\ket0)=0,
+\qquad
+\Prob(1\mid\ket+)=\frac12.
+\]
+
+Con prior uguali, dichiarando $\ket+$ soltanto quando si osserva $1$, la probabilità complessiva di successo non ambiguo di questa strategia e
+\[
+\begin{aligned}
+\Prob(\text{successo}) &=\Prob(\ket+)\Prob(1\mid\ket+) \\
+&=\frac12\cdot\frac12 \\
+&=\frac14.
+\end{aligned}
+\]
+
+La strategia e corretta ma non ottimale. Per due stati puri equiprobabili il massimo successo non ambiguo e
+\[
+1-|\braket{0}{+}|=1-\frac1{\sqrt2}.
+\]
+
+\begin{metodobox}[Distinzione concettuale]
+La misura computazionale fornisce un esempio semplice e verificabile. L'ottimo richiede una misura a tre esiti: identificazione del primo stato, identificazione del secondo, esito inconcludente.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Correlazioni di Bell: calcolo dello stato e delle probabilità}
+\small
+Le probabilità congiunte sono la grandezza che gli esperimenti misurano.
+
+La preparazione standard e
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{H} & \ctrl{1} & \meter{} \\
+\lstick{$\ket0$} & \qw      & \targ{}  & \meter{}
+\end{quantikz}
+\end{center}
+
+\textbf{Stato iniziale.}
+\[
+\ket{\psi_0}=\ket{00}=\begin{pmatrix}1\\0\\0\\0\end{pmatrix}.
+\]
+
+\textbf{Dopo $H\otimes I$.} La Hadamard sul solo primo qubit apre due rami senza ancora correlarli:
+\[
+\ket{\psi_1}=(H\otimes I)\ket{00}
+=\frac{\ket{00}+\ket{10}}{\sqrt2}
+=\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix}.
+\]
+
+\textbf{Dopo CNOT con primo qubit di controllo.}
+e la porta controllata lascia intatto il primo termine mentre scambia il bersaglio nel secondo:
+\[
+\operatorname{CNOT}\ket{00}=\ket{00},
+\qquad
+\operatorname{CNOT}\ket{10}=\ket{11}.
+\]
+cosicché lo stato finale è la sovrapposizione dei soli esiti concordi:
+\[
+\ket{\psi_2}=\frac{\ket{00}+\ket{11}}{\sqrt2}
+=\frac1{\sqrt2}\begin{pmatrix}1\\0\\0\\1\end{pmatrix}.
+\]
+
+\textbf{Probabilità in base computazionale.} I due esiti concordi si equivalgono, e i discordi sono impossibili:
+\[
+\Prob(00)=\frac12,
+\qquad
+\Prob(11)=\frac12,
+\qquad
+\Prob(01)=\Prob(10)=0.
+\]
+
+Questa misura mostra correlazione perfetta nella base computazionale. L'esclusione di modelli locali richiede misure in più basi e una disuguaglianza di Bell.
+\end{frame}
+\end{document}

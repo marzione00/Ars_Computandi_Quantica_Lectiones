@@ -1,0 +1,477 @@
+% =====================================================================
+%  Capitolo 2 -- Registri, entanglement e algoritmi
+%  Struttura e criteri redazionali identici al capitolo 1.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{2}
+\renewcommand{\titolocapitolo}{Registri ed entanglement}
+\renewcommand{\capitolocorrente}{Capitolo 2 \textbullet\ Registri, entanglement e algoritmi}
+
+\title[Capitolo 2 \textbullet\ Registri ed entanglement]{Registri, entanglement e algoritmi}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q2-03-bell-chsh]{Correlazioni, Bell e CHSH}
+\renewcommand{\capitolocorrente}{Correlazioni, Bell e CHSH}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q2.03}}}\\[1mm]
+    {\LARGE\structure{\textbf{Correlazioni, Bell e CHSH}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\section[Correlazioni]{Misure su sottosistemi e correlazioni}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Misura di un solo qubit del registro}
+\small
+Misurare un solo qubit richiede proiettori che lo riguardino e lascino intatto l'altro.
+
+\begin{fisicabox}[Correlazione e assenza di segnalazione]
+L'interpretazione scorretta va chiarita subito e in modo esplicito, poiché è la lettura più vicina all'intuizione classica e anche la più diffusa. Che la misura su un qubit modifichi la descrizione dell'altro non significa che il primo sperimentatore possa far accadere qualcosa al secondo. Chi possieda il secondo qubit e non sappia nulla di ciò che è avvenuto al primo osserva sempre le stesse frequenze, sia che l'altro apparato venga usato sia che resti inattivo, e qualunque scelta venga compiuta a distanza.
+
+La correlazione si manifesta soltanto quando le due liste di esiti vengono confrontate, e il confronto richiede un canale ordinario. È lo stesso motivo per cui due lettere spedite in buste diverse possono contenere esiti sempre concordi senza che l'apertura dell'una influisca sull'altra; la differenza, che il seguito rende quantitativa, sta nel fatto che qui la concordanza persiste anche cambiando il modo di guardare.
+\end{fisicabox}
+
+Le sezioni precedenti hanno descritto stati e li hanno classificati. La sezione che si apre osserva che cosa accada quando su uno di essi si interviene misurando un solo qubit, e vi si incontra il fenomeno che ha alimentato ottant'anni di discussione: la misura su un qubit modifica la descrizione dell'altro, per quanto lontano esso sia. Occorre procedere con ordine, perché la conclusione corretta non è quella immediata, e la sezione si chiude mostrando che nessuna informazione viene trasmessa.
+
+\framebreak
+
+\begin{fisicabox}[Limiti della lettura dello stato]
+Nella doppia fenditura la grandezza misurata non è l'ampiezza sullo schermo ma la posizione di un singolo arrivo, e ogni arrivo è puntiforme: l'ampiezza si manifesta soltanto nella distribuzione di molti arrivi. Il registro si comporta allo stesso modo, e una misura restituisce una stringa di bit anziché i coefficienti che la rendevano probabile.
+\end{fisicabox}
+
+\framebreak
+
+\begin{fisicabox}[Conseguenza operativa]
+La misura non si limita a non rivelare i coefficienti: li rende non più accessibili nello stato residuo, poiché lo stato residuo è quello corrispondente all'esito osservato. Molte ripetizioni ricostruiscono le probabilità, cioè i moduli quadri, mentre le fasi relative restano invisibili. Un algoritmo quantistico non può pertanto calcolare tutte le risposte e leggerle: deve disporre le fasi perché l'unica lettura consentita cada con alta probabilità sulla risposta cercata.
+
+{\color{pianoCodice}\textbf{Sul piano del codice.}} Il caso diagnostico 2 del laboratorio scrive in C++ un registro che si rilegge senza alterarsi; il confronto con la simulazione della stessa lettura ripetuta su uno stato in sovrapposizione rende osservabile la differenza.
+\end{fisicabox}
+
+\framebreak
+
+Misurare il primo qubit nella base computazionale corrisponde ai due proiettori
+\[
+P_{0}=\proj0\otimes I,
+\qquad
+P_{1}=\proj1\otimes I,
+\]
+che soddisfano $P_0+P_1=I$ e $P_jP_k=\delta_{jk}P_k$, come si verifica usando le proprietà dei proiettori a un qubit e la regola $(A\otimes B)(C\otimes D)=AC\otimes BD$.
+
+\begin{metodobox}[Procedura in tre passi]
+\begin{enumerate}
+\item si calcola $\Prob(j)=\bra{\Psi} P_j\ket{\Psi}=\lVert P_j\ket{\Psi}\rVert^{2}$;
+\item si applica $P_j$ allo stato;
+\item si normalizza dividendo per $\lVert P_j\ket{\Psi}\rVert$.
+\end{enumerate}
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Stato residuo dopo una misura}
+\small
+\textbf{\structure{Interpretazione.}} La misura non rivela lo stato: ne estrae un bit e rende il resto non più disponibile nel sistema residuo. È opportuno elencare esplicitamente che cosa venga perduto.
+\diagrammacommentato[0.88]{\DiagMisuraDistrugge}{%
+Prima della misura lo stato è individuato da due numeri complessi; dopo, da un solo bit. Vanno perduti la fase relativa, il rapporto fra i moduli e ogni correlazione con altri qubit. Per ricostruire $\alpha$ e $\beta$ occorrono molte copie preparate allo stesso modo, e che non esiste alcuna procedura per determinare lo stato di un singolo sistema ignoto.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La normalizzazione come teorema di Pitagora}
+\small
+\textbf{\structure{Conseguenza.}} Che le probabilità dei due esiti sommino a uno non è un'ipotesi aggiuntiva: discende dalla relazione di completezza dei proiettori.
+\duepianilargo[0.52]{\DiagProiettoriSomma}{%
+I due proiettori sono complementari e ortogonali,
+\[
+P_0+P_1=I,
+\qquad
+P_0P_1=0 ,
+\]
+quindi per qualunque stato normalizzato
+\[
+p_0+p_1=\lVert P_0\ket{\psi}\rVert^{2}+\lVert P_1\ket{\psi}\rVert^{2}
+=\bra{ket}{\psi}{\psi}=1 .
+\]
+}{%
+I due segmenti tracciati in figura sono le proiezioni dello stato sui due
+autospazi, e il vettore di partenza è la loro somma. Poiché i due autospazi
+sono ortogonali, il triangolo che ne risulta è rettangolo, e la relazione
+scritta accanto è il teorema di Pitagora: la somma delle probabilità è una proprietà geometrica, e nessuna ipotesi va aggiunta.}\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misura del primo qubit: esempio svolto}
+\small
+\textbf{\structure{Esempio.}} L'esempio svolge il calcolo per intero, fino allo stato in cui il registro resta.
+
+\begin{esempio}[Misura del primo qubit di $\ket{\Phi^+}$]
+Si applica $P_0=\proj0\otimes I$ a $\ket{\Phi^+}=\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$:
+\[
+\begin{aligned}
+P_0\ket{\Phi^+}
+&=\frac{1}{\sqrt2}\bigl(P_0\ket{00}+P_0\ket{11}\bigr) \\
+&=\frac{1}{\sqrt2}\bigl(\ket{00}+0\bigr) \\
+&=\frac{\ket{00}}{\sqrt2},
+\end{aligned}
+\]
+poiché $\proj0$ conserva $\ket{0}$ e annulla $\ket{1}$ nella prima posizione.
+\end{esempio}
+
+\begin{esempio}[Probabilità e stato dopo la misura]
+L'esempio applica la regola di Born al vettore proiettato. La probabilità dell'esito è la norma quadra del proiettato:
+\[
+\Prob(0)=\left\lVert\frac{\ket{00}}{\sqrt2}\right\rVert^{2}=\frac12,
+\]
+e la conseguenza sul registro, dopo la normalizzazione, è che lo stato dopo la misura vale $\ket{00}$.
+\end{esempio}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Correlazione fra i due esiti}
+\small
+\textbf{\structure{Grandezza sperimentale.}} La correlazione fra i due esiti è la grandezza che gli esperimenti misurano, e va definita con precisione.
+
+\begin{nucleo}[Conseguenza della misura su uno stato di Bell]
+Misurando il primo qubit e ottenendo $0$, la descrizione condizionata del secondo è $\ket{0}$ con certezza, benché tale sottosistema non sia stato toccato. Ottenendo $1$, lo stato condizionato del secondo è $\ket{1}$ con certezza. I due esiti sono perfettamente correlati.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Correlazione classica e correlazione quantistica}
+\small
+\textbf{\structure{Limite del criterio.}} La correlazione perfetta appena osservata non è, di per sé, indicativa di un fenomeno specificamente quantistico: si riproduce con due biglie dello stesso colore preparate alla sorgente e spedite in direzioni opposte. Occorre un criterio che distingua i due casi.
+
+\begin{esempio}[Un modello classico che riproduce il risultato]
+Si preparino coppie di bit, entrambi $0$ oppure entrambi $1$, con probabilità un mezzo ciascuna, e li si spedisca ai due osservatori. Misurando nella base computazionale si ottiene:
+\[
+\Prob(00)=\Prob(11)=\tfrac12,
+\qquad
+\Prob(01)=\Prob(10)=0,
+\]
+esattamente come per $\ket{\Phi^+}$. Nella sola base computazionale i due modelli sono indistinguibili.
+\end{esempio}
+
+\textbf{La differenza emerge cambiando base.} Si riscrive $\ket{\Phi^+}$ nella base $\{\ket+,\ket-\}$. Sostituendo $\ket{0}=\tfrac{1}{\sqrt2}(\ket++\ket-)$ e $\ket{1}=\tfrac{1}{\sqrt2}(\ket+-\ket-)$:
+\[
+\begin{aligned}
+\ket{00}&=\tfrac12\bigl(\ket{++}+\ket{+-}+\ket{-+}+\ket{--}\bigr),\\
+\ket{11}&=\tfrac12\bigl(\ket{++}-\ket{+-}-\ket{-+}+\ket{--}\bigr).
+\end{aligned}
+\]
+Sommando e dividendo per $\sqrt2$, i termini misti si elidono:
+\[
+\ket{\Phi^+}=\frac{\ket{++}+\ket{--}}{\sqrt2} .
+\]
+
+\begin{nucleo}[Il fatto da trattenere]
+Lo stato ha la stessa forma nelle due basi: la correlazione è perfetta \emph{sia} lungo $z$ \emph{sia} lungo $x$. Questo fatto mostra che la stessa coppia di qubit è correlata in basi diverse, ma da solo non esclude ancora un modello a valori prestabiliti: un modello locale potrebbe assegnare valori a più impostazioni. La separazione vera fra classico locale e quantistico arriva con la combinazione CHSH di quattro correlatori, dove ogni modello locale soddisfa $|S|\le2$ mentre la meccanica quantistica può raggiungere $2\sqrt2$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La disuguaglianza CHSH: impostazione}
+\small
+\textbf{\structure{Inquadramento.}} Si giunge al punto in cui la questione cessa di essere interpretativa e diventa sperimentale, e la portata sperimentale di quanto segue va resa esplicita fin dall'inizio. Fino al 1964 la disputa fra chi riteneva la descrizione quantistica incompleta e chi la riteneva completa nel senso operativo era spesso considerata filosofica, poiché nessun esperimento sembrava poterla dirimere. La disuguaglianza che si sta per costruire modifica lo statuto della questione: fissa un numero che qualunque teoria a variabili nascoste locali deve rispettare, e che la meccanica quantistica prevede violato. A partire da quel risultato, il confronto fra le due posizioni può essere posto in termini sperimentali.
+
+\begin{fisicabox}[Interpretazione operativa della misura]
+L'esperimento che la disuguaglianza rende discriminante si descrive in poche righe. Due particelle vengono preparate insieme e poi separate. Ciascuno dei due sperimentatori sceglie a caso, all'ultimo istante, uno fra due modi di orientare il proprio strumento, e registra il proprio esito. Alla fine i due confrontano le liste e contano quanto spesso gli esiti siano concordi, per ciascuna delle quattro combinazioni di orientamenti.
+
+Se ogni particella portasse con sé, fin dalla partenza, una risposta già pronta per ciascun orientamento possibile, quel conteggio non potrebbe superare un certo valore, e il valore si calcola con l'aritmetica elementare. La meccanica quantistica ne prevede uno maggiore, e gli esperimenti lo osservano. La violazione del limite CHSH esclude pertanto non una teoria particolare, ma l'intera famiglia dei modelli locali a valori prestabiliti che soddisfano le ipotesi impiegate nella derivazione della disuguaglianza.
+\end{fisicabox}
+
+L'osservazione che il modello a bit prestabiliti fallisce cambiando base è convincente ma non conclusiva: un modello classico più elaborato potrebbe assegnare a ogni coppia quattro bit, uno per ciascuna misura possibile. La disuguaglianza che segue chiude questa via entro le ipotesi di località e valori prestabiliti, mostrando che nessun modello di quel tipo può riprodurre le correlazioni quantistiche che violano il limite CHSH.
+
+L'impostazione riprende quella del capitolo 1 sugli apparati di Stern e Gerlach in cascata, dove si mostra che una misura lungo un asse rende non più accessibile, nello stato successivo, l'informazione relativa a un asse ortogonale. Qui i due assi sono affidati a osservatori distinti e distanti, e la scelta di ciascuno è indipendente da quella dell'altro. Due osservatori misurano ciascuno una fra due osservabili, con esiti $\pm1$: il primo sceglie fra gli angoli $a$ e $a'$, il secondo fra $b$ e $b'$.
+
+\figuraslide[0.55]{\DiagCHSH}
+
+\begin{definizionebox}[Correlatore e grandezza $S$]
+Si definisce $E(a,b)$ come media del prodotto dei due esiti quando si impiegano gli angoli $a$ e $b$, e
+\[
+S=E(a,b)-E(a,b')+E(a',b)+E(a',b') .
+\]
+\end{definizionebox}
+
+\textbf{Osservabile misurata.} All'angolo $\vartheta$ corrisponde l'osservabile nel piano $xz$
+\[
+\sigma(\vartheta)=\cos\vartheta\,\sigma_z+\sin\vartheta\,\sigma_x
+=\begin{pmatrix}\cos\vartheta & \sin\vartheta\\ \sin\vartheta & -\cos\vartheta\end{pmatrix},
+\]
+i cui autovalori sono $\pm1$, come si verifica dal determinante $-\cos^{2}\vartheta-\sin^{2}\vartheta=-1$ e dalla traccia nulla.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il limite dei modelli locali, dimostrato}
+\small
+\textbf{\structure{Ipotesi del modello locale.}} Si assuma che ogni coppia porti con sé, fin dalla sorgente, quattro valori prestabiliti $A,A',B,B'$, ciascuno pari a $\pm1$, e che la misura si limiti a leggerne uno. La dimostrazione che segue non usa alcuna ipotesi sulla distribuzione dei quattro valori: vale qualunque sia il meccanismo con cui la sorgente li produce.
+
+\textbf{Passo 1: raccoglimento.} Per una singola coppia si consideri
+\[
+\begin{aligned}
+AB-AB'+A'B+A'B'
+&=A(B-B')+A'(B+B') .
+\end{aligned}
+\]
+
+\textbf{Passo 2: i due casi.} Poiché $B$ e $B'$ valgono $\pm1$, si presentano due sole possibilità.
+\begin{itemize}
+\item Se $B=B'$, allora $B-B'=0$ e $B+B'=\pm2$, quindi l'espressione vale $\pm2A'$.
+\item Se $B\neq B'$, allora $B+B'=0$ e $B-B'=\pm2$, quindi l'espressione vale $\pm2A$.
+\end{itemize}
+In entrambi i casi, poiché $A$ e $A'$ valgono $\pm1$, il risultato è esattamente $+2$ oppure $-2$.
+
+\textbf{Passo 3: media.} La media di una quantità che vale sempre $\pm2$ è compresa fra $-2$ e $+2$. Poiché la media è lineare,
+\[
+S=\langle AB\rangle-\langle AB'\rangle+\langle A'B\rangle+\langle A'B'\rangle
+=\bigl\langle AB-AB'+A'B+A'B'\bigr\rangle,
+\]
+e dunque
+
+\begin{formulabox}[Disuguaglianza CHSH]
+\[
+\boxed{\ |S|\le 2\ }
+\]
+valida per ogni modello in cui le grandezze possiedano valori definiti prima della misura e la scelta di un osservatore non influenzi l'esito dell'altro.
+\end{formulabox}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il valore quantistico del correlatore}
+\small
+Si calcola $E(a,b)$ per lo stato $\ket{\Phi^+}$, cioè il valore atteso di $\sigma(a)\otimes\sigma(b)$.
+
+\textbf{Passo 1: azione sugli stati della base computazionale.} Si impiega l'identità, valida per ogni matrice reale $M$ nel piano $xz$,
+\[
+\bra{\Phi^+}\bigl(M\otimes N\bigr)\ket{\Phi^+}
+=\frac12\sum_{j,k\in\{0,1\}} M_{jk}\,N_{jk},
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Correlatore: dimostrazione dell'identità}
+\small
+L'identità enunciata si ottiene sviluppando $\ket{\Phi^+}=\tfrac{1}{\sqrt2}\sum_j\ket{jj}$:
+\[
+\begin{aligned}
+\bra{\Phi^+}(M\otimes N)\ket{\Phi^+}
+&=\frac12\sum_{j,k}\bra{jj}(M\otimes N)\ket{kk} \\
+&=\frac12\sum_{j,k}\bra{j}M\ket{k}\,\bra{j}N\ket{k} \\
+&=\frac12\sum_{j,k}M_{jk}N_{jk} .
+\end{aligned}
+\]
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Correlatore: sostituzione delle osservabili}
+\small
+Con $M=\sigma(a)$ e $N=\sigma(b)$, gli elementi di matrice sono
+\[
+M_{00}=\cos a,\quad M_{01}=M_{10}=\sin a,\quad M_{11}=-\cos a,
+\]
+e analogamente per $N$. Quindi
+\[
+\begin{aligned}
+E(a,b)
+&=\frac12\bigl(\cos a\cos b+\sin a\sin b+\sin a\sin b+\cos a\cos b\bigr) \\
+&=\cos a\cos b+\sin a\sin b \\
+&=\cos(a-b),
+\end{aligned}
+\]
+per la formula di sottrazione del coseno.
+
+\begin{formulabox}[Correlatore per lo stato di Bell]
+\[
+E(a,b)=\cos(a-b).
+\]
+La correlazione dipende soltanto dalla differenza fra i due angoli, ed è perfetta quando essi coincidono.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La violazione: calcolo con angoli assegnati}
+\small
+Si scelgono $a=0$, $a'=\pi/2$, $b=\pi/4$, $b'=3\pi/4$ e si calcolano i quattro correlatori con $E(a,b)=\cos(a-b)$.
+
+\[
+\begin{aligned}
+E(a,b)  &=\cos\bigl(0-\tfrac{\pi}{4}\bigr)=\cos\tfrac{\pi}{4}=+\tfrac{\sqrt2}{2}=+0{,}7071,\\
+E(a,b') &=\cos\bigl(0-\tfrac{3\pi}{4}\bigr)=\cos\tfrac{3\pi}{4}=-\tfrac{\sqrt2}{2}=-0{,}7071,\\
+E(a',b) &=\cos\bigl(\tfrac{\pi}{2}-\tfrac{\pi}{4}\bigr)=\cos\tfrac{\pi}{4}=+0{,}7071,\\
+E(a',b')&=\cos\bigl(\tfrac{\pi}{2}-\tfrac{3\pi}{4}\bigr)=\cos\bigl(-\tfrac{\pi}{4}\bigr)=+0{,}7071 .
+\end{aligned}
+\]
+
+Sostituendo nella definizione, e osservando che il secondo termine entra con il segno meno:
+\[
+\begin{aligned}
+S&=E(a,b)-E(a,b')+E(a',b)+E(a',b') \\
+&=0{,}7071-(-0{,}7071)+0{,}7071+0{,}7071 \\
+&=4\cdot 0{,}7071 \\
+&=2\sqrt2 \\
+&=2{,}8284 .
+\end{aligned}
+\]
+
+\begin{nucleo}[Conclusione sulla violazione]
+\textbf{\structure{Conclusione.}} Il valore $2{,}8284$ eccede il limite $2$ dimostrato per i modelli locali. Nessun modello in cui le quattro grandezze abbiano valori prestabiliti può riprodurre le previsioni quantistiche, e l'esperimento conferma queste ultime. La violazione è stata misurata a partire dagli anni Ottanta con crescente accuratezza; gli esperimenti più recenti la verificano in condizioni progettate per escludere le principali obiezioni sperimentali.
+\end{nucleo}
+
+\begin{esempio}[Il limite di Tsirelson]
+Il valore $2\sqrt2$ non è un caso: è il massimo consentito dalla meccanica quantistica per qualunque stato e qualunque scelta di osservabili. Con angoli diversi si ottengono valori inferiori: per $a=0$, $a'=\pi/4$, $b=\pi/8$, $b'=3\pi/8$ si trova $S=2{,}389$, che viola comunque il limite classico ma non lo satura.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{La distanza fra i due limiti}
+\small
+La violazione si apprezza meglio come distanza fra due livelli.
+\diagrammacommentato[0.50]{\DiagSaltoCorrelazione}{%
+Il livello inferiore, pari a due, è il massimo consentito a qualunque modello in cui le grandezze abbiano valori definiti prima della misura; il superiore, pari a $2\sqrt2$, è il massimo consentito dalla meccanica quantistica. La distanza vale $0{,}83$, ed è misurabile: con un centinaio di coppie si superano già cinque deviazioni standard. Nessun affinamento del modello classico colma quella distanza, poiché la dimostrazione esclude ogni assegnazione possibile.}
+\end{frame}
+
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: valori attesi e firma dell'entanglement, I}
+\small
+I valori attesi che distinguono uno stato entangled da uno prodotto si calcolano qui di seguito.
+
+\begin{esempio}[I tre correlatori di Pauli sullo stato di Bell]
+Si calcolano i valori attesi delle osservabili prodotto sullo stato $\ket{\Phi^+}$, usando l'identità $\bra{\Phi^+}(M\otimes N)\ket{\Phi^+}=\tfrac12\sum_{jk}M_{jk}N_{jk}$ dimostrata in precedenza.
+
+Per $M=N=\sigma_z$, con elementi $M_{00}=1$, $M_{11}=-1$ e i fuori diagonale nulli:
+\[
+\begin{aligned}
+\langle\sigma_z\otimes\sigma_z\rangle
+&=\tfrac12\bigl(1\cdot 1+0+0+(-1)(-1)\bigr) \\
+&=\tfrac12(1+1) \\
+&=+1 .
+\end{aligned}
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: valori attesi e firma dell'entanglement, II}
+\small
+Ripetendo il conto su altre osservabili si constata che la firma non dipende dalla scelta.
+
+\begin{esempio}[Gli altri due correlatori, e un segno inatteso]
+Per $M=N=\sigma_x$, i cui soli elementi non nulli sono $M_{01}=M_{10}=1$:
+\[
+\langle\sigma_x\otimes\sigma_x\rangle=\tfrac12(1\cdot1+1\cdot1)=+1 .
+\]
+\end{esempio}
+
+\begin{esempio}[Il correlatore lungo $y$ e il suo segno]
+Per $M=N=\sigma_y$, con $M_{01}=-\ii$ e $M_{10}=+\ii$:
+\[
+\begin{aligned}
+\langle\sigma_y\otimes\sigma_y\rangle
+&=\tfrac12\bigl((-\ii)(-\ii)+(\ii)(\ii)\bigr) \\
+&=\tfrac12\bigl(-1-1\bigr) \\
+&=-1 .
+\end{aligned}
+\]
+Il segno negativo non è un errore: lo stato $\ket{\Phi^+}$ ha correlazione perfetta lungo $z$ e lungo $x$, ma \emph{anti}correlazione lungo $y$. La ragione risiede nell'identità $\sigma_y=\ii\sigma_x\sigma_z$, che introduce un fattore immaginario elevato al quadrato.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: valori attesi e firma dell'entanglement, III}
+\small
+Gli ultimi casi mostrano dove la firma sia massima e dove si annulli.
+
+\begin{esempio}[Correlatori misti e assenza di correlazione]
+Per $M=\sigma_z$ e $N=\sigma_x$ gli elementi non nulli di $M$ e di $N$ occupano posizioni disgiunte, quindi ogni prodotto $M_{jk}N_{jk}$ si annulla:
+\[
+\langle\sigma_z\otimes\sigma_x\rangle=\tfrac12(1\cdot 0+0\cdot 1+0\cdot 1+(-1)\cdot 0)=0 .
+\]
+Misurando lungo assi ortogonali i due esiti risultano scorrelati. La terna $(+1,+1,-1)$ dei correlatori omonimi, con zeri fuori, è la firma caratteristica di $\ket{\Phi^+}$ e la distingue dagli altri tre stati di Bell.
+\end{esempio}
+
+\begin{esempio}[La stessa firma per uno stato prodotto]
+Per $\ket+\otimes\ket+$ i valori attesi si fattorizzano, poiché lo stato è un prodotto:
+\[
+\langle\sigma_z\otimes\sigma_z\rangle
+=\langle\sigma_z\rangle_+\cdot\langle\sigma_z\rangle_+
+=0\cdot 0=0,
+\qquad
+\langle\sigma_x\otimes\sigma_x\rangle=1\cdot 1=+1 .
+\]
+Un solo correlatore vale uno, contro i tre dello stato di Bell. Per uno stato puro, la fattorizzazione dei valori attesi per tutti gli osservabili prodotto, o per un insieme informazionalmente completo di essi, caratterizza uno stato prodotto. Pochi correlatori isolati non sono invece un criterio equivalente al determinante, e per stati misti la questione richiede criteri separati.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: misure parziali e stato condizionato, I}
+\small
+Si segue la misura parziale fino allo stato condizionato del qubit rimasto.
+
+\begin{esempio}[Misura del secondo qubit su uno stato non massimamente correlato]
+Sia $\ket{\Psi}=\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}-\ket{11}\bigr)$. Si misura il \emph{secondo} qubit, con proiettore $P_0^{(2)}=I\otimes\proj0$. Applicandolo si conservano i termini con secondo bit nullo:
+\[
+\begin{aligned}
+P_0^{(2)}\ket{\Psi}
+&=\tfrac12\bigl(\ket{00}+\ket{10}\bigr) \\
+&=\tfrac12\bigl(\ket{0}+\ket{1}\bigr)\otimes\ket{0} .
+\end{aligned}
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: misure parziali e stato condizionato, II}
+\small
+Cambiando la base di misura il quadro si arricchisce, ed è il caso trattato qui di seguito.
+
+\begin{esempio}[Probabilità e stato risultante]
+La norma quadra del proiettato fornisce la probabilità:
+\[
+\Prob(0)=\left\lVert\tfrac12(\ket{00}+\ket{10})\right\rVert^{2}
+=\tfrac14+\tfrac14=\tfrac12 .
+\]
+\end{esempio}
+
+\begin{esempio}[Stato del primo qubit dopo la misura]
+Normalizzando il proiettato si ottiene
+\[
+\frac{P_0^{(2)}\ket{\Psi}}{\lVert P_0^{(2)}\ket{\Psi}\rVert}
+=\frac{\ket{00}+\ket{10}}{\sqrt2}
+=\ket+\otimes\ket{0} .
+\]
+Dopo la misura lo stato condizionato è divenuto un prodotto. Lo stato di partenza era invece entangled: con $c_{00}=c_{01}=c_{10}=\tfrac12$ e $c_{11}=-\tfrac12$ il determinante vale
+\[
+c_{00}c_{11}-c_{01}c_{10}=\tfrac12\cdot\left(-\tfrac12\right)-\tfrac12\cdot\tfrac12=-\tfrac12 .
+\]
+La misura su un solo qubit ha dunque distrutto l'entanglement dell'intero registro.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: misure parziali e stato condizionato, III}
+\small
+In coda si vede che lo stato condizionato dipende dalla base scelta dall'altro sperimentatore.
+
+\begin{esempio}[Il caso complementare]
+Con esito $1$ sul secondo qubit si conservano i termini con secondo bit unitario:
+\[
+P_1^{(2)}\ket{\Psi}=\tfrac12\bigl(\ket{01}-\ket{11}\bigr)
+=\tfrac12\bigl(\ket{0}-\ket{1}\bigr)\otimes\ket{1} ,
+\]
+la cui norma quadra vale $\tfrac14+\tfrac14=\tfrac12$; normalizzando si ottiene $\ket-\otimes\ket{1}$. I due esiti conducono dunque a stati diversi del primo qubit, $\ket+$ e $\ket-$, entrambi equiprobabili. È il meccanismo alla base del teletrasporto, incontrato nel capitolo 1: la misura su una parte del registro determina lo stato condizionato dell'altra.
+\end{esempio}
+
+\begin{esempio}[Uno stato a tre qubit: il caso GHZ]
+Per $\ket{\text{GHZ}}=\tfrac{1}{\sqrt2}(\ket{000}+\ket{111})$ la traccia parziale su due qubit dà
+\[
+\rho_A=\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}=\frac{I}{2},
+\qquad
+P=\tfrac12 .
+\]
+Ciascun qubit è massimamente misto, come nello stato di Bell. Misurando però un solo qubit e ottenendo $0$, i due restanti vengono proiettati in $\ket{00}$, che è uno stato \emph{prodotto}: l'entanglement dell'intero registro svanisce del tutto. È una proprietà specifica del GHZ, e distingue questo stato da altri a tre qubit.
+\end{esempio}
+\end{frame}
+\end{document}

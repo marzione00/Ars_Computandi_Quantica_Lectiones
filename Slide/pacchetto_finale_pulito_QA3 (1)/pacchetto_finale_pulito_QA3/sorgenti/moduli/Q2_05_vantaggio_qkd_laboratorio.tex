@@ -1,0 +1,512 @@
+% =====================================================================
+%  Capitolo 2 -- Registri, entanglement e algoritmi
+%  Struttura e criteri redazionali identici al capitolo 1.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{2}
+\renewcommand{\titolocapitolo}{Registri ed entanglement}
+\renewcommand{\capitolocorrente}{Capitolo 2 \textbullet\ Registri, entanglement e algoritmi}
+
+\title[Capitolo 2 \textbullet\ Registri ed entanglement]{Registri, entanglement e algoritmi}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q2-05-vantaggio-qkd-laboratorio]{Vantaggio, QKD e collegamento al laboratorio}
+\renewcommand{\capitolocorrente}{Vantaggio, QKD e collegamento al laboratorio}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q2.05}}}\\[1mm]
+    {\LARGE\structure{\textbf{Vantaggio, QKD e collegamento al laboratorio}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+
+% =====================================================================
+\section[Complessità]{Inquadramento informatico dei risultati}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{In quale modello si misura il vantaggio}
+\small
+Gli algoritmi appena esposti mostrano un divario marcato fra costo classico e costo quantistico, e prima di trarne conseguenze occorre stabilire con precisione che cosa sia stato confrontato. La misura adottata conta una sola risorsa e ne trascura tutte le altre; la scelta è legittima e diffusa, ma va dichiarata, perché un lettore che la ignori attribuirebbe ai risultati una portata che non hanno. La sezione stabilisce pertanto il modello di costo, colloca gli algoritmi nelle classi di complessità, e distingue ciò che è dimostrato da ciò che è congetturato.
+
+I tre algoritmi della sezione precedente sono presentati contando le invocazioni dell'oracolo. È necessario dichiarare esplicitamente che quello è il modello di costo adottato, perché senza tale precisazione i risultati sembrano affermare più di quanto affermino.
+
+\begin{definizionebox}[Complessità di interrogazione]
+Si conta il numero di invocazioni di $U_f$ necessarie a risolvere il problema, e si trascura ogni altra risorsa: le porte interne all'algoritmo, la memoria, il tempo di preparazione. In questa formulazione l'input operativo non è il circuito che realizza la funzione, ma l'accesso a una scatola nera interrogabile; l'oracolo è trattato come una scatola nera, di cui non si conosce la realizzazione.
+\end{definizionebox}
+
+\framebreak
+\figuraslide[0.58]{\DiagInterrogazioni}
+
+\begin{nucleo}[Legittimità del modello e suoi limiti]
+Il modello è legittimo perché consente dimostrazioni di \emph{limite inferiore}: entro il modello a interrogazioni si può provare che nessun algoritmo classico riesce con meno di un dato numero di interrogazioni, e il confronto con il costo quantistico diventa allora un teorema relativo a quel modello, non una congettura. Il limite è che un problema reale non arriva sotto forma di scatola nera: l'oracolo va costruito, e il costo di quella costruzione non compare nel conteggio.
+\end{nucleo}
+
+\begin{esempio}[Costo dell'oracolo escluso dal conteggio]
+Per il problema di Bernstein e Vazirani l'oracolo calcola $f(x)=s\cdot x$, e realizzarlo richiede una porta \texttt{CNOT} per ogni bit di $s$ pari a uno, cioè fino a $n$ porte. Il conteggio delle interrogazioni ne registra una sola, ma il circuito complessivo contiene comunque un numero di porte proporzionale a $n$. Il vantaggio dichiarato riguarda le interrogazioni, non le porte.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Interrogazione classica e interrogazione in sovrapposizione}
+\footnotesize
+Il vantaggio degli algoritmi a promessa si descrive di frequente dicendo che si valutano tutti gli ingressi insieme. La formulazione è corretta a metà, e il diagramma indica dove sia il limite.
+\diagrammacommentato[0.64]{\DiagDueOracoli}{%
+A sinistra ciascuna interrogazione riguarda un solo ingresso. A destra una sola interrogazione riguarda la sovrapposizione di tutti, ma la misura successiva restituisce un solo esito, non le $2^{n}$ risposte. Il vantaggio esiste unicamente se la domanda riguarda una proprietà globale della funzione, che l'interferenza può concentrare su un esito: chiedere il valore di $f$ su un ingresso assegnato costa quanto nel caso classico.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Le classi di complessità rilevanti}
+\small
+Le classi che seguono sono quelle in cui gli algoritmi del capitolo si collocano, e vanno definite prima di usarle.
+
+\begin{definizionebox}[Quattro classi]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{1.5cm}p{10.4cm}@{}}
+\toprule
+$\mathrm{P}$ & problemi risolti da un algoritmo deterministico in tempo polinomiale\\
+$\mathrm{BPP}$ & come sopra, con algoritmo probabilistico e probabilità di errore limitata, per esempio non superiore a $1/3$\\
+$\mathrm{BQP}$ & come sopra, con algoritmo quantistico\\
+$\mathrm{NP}$ & problemi la cui soluzione, una volta esibita, si verifica in tempo polinomiale\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definizionebox}
+
+\framebreak
+
+\figuraslide[0.52]{\DiagClassi}
+
+\framebreak
+
+\begin{definizionebox}[Due nozioni impiegate nelle sezioni successive]
+Un problema di NP si dice \parolachiave{NP-completo} se ogni altro problema della classe vi si riduce in tempo polinomiale: risolverne uno in modo efficiente risolverebbe l'intera classe. La classe \parolachiave{PSPACE} raccoglie invece i problemi risolubili con memoria polinomiale, senza vincoli sul tempo, e contiene sia NP sia BQP.
+\end{definizionebox}
+
+\framebreak
+\figuraslide[0.52]{\DiagNPcompleti}
+
+\framebreak
+
+\begin{errorebox}[Affermazione da non fare]
+Non è dimostrato che il calcolo quantistico risolva una classe di problemi strettamente più ampia di quella accessibile al calcolo classico probabilistico efficiente. Le inclusioni $\mathrm{P}\subseteq\mathrm{BPP}\subseteq\mathrm{BQP}$ sono note, ma nessuna è nota essere stretta: dimostrare $\mathrm{BPP}\neq\mathrm{BQP}$ implicherebbe $\mathrm{P}\neq\mathrm{PSPACE}$, che è un problema aperto da decenni. Neppure è noto se i problemi NP-completi appartengano a BQP; allo stato delle conoscenze, non si dispone di evidenza teorica che collochi gli NP-completi in BQP.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}{Limiti strutturali e limiti tecnologici}
+\small
+Le differenze fra i due modelli di calcolo appartengono a due categorie che è opportuno non confondere, poiché hanno prospettive opposte.
+\diagrammacommentato[0.70]{\DiagDueLimiti}{%
+La colonna di sinistra raccoglie conseguenze dei postulati: nessun progresso tecnico le rimuoverà, e vanno assunte come vincoli di progetto. La colonna di destra raccoglie caratteristiche dei dispositivi attuali, che sono migliorate di alcuni ordini di grandezza nell'ultimo decennio e continueranno a migliorare. Attribuire alla prima colonna ciò che appartiene alla seconda produce scetticismo mal riposto; l'errore opposto produce attese ingiustificate.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Separazioni dimostrate e congetture}
+\small
+La distinzione fra ciò che è dimostrato e ciò che è congetturato è essenziale, e i tre algoritmi si collocano su piani diversi.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{3.0cm}p{4.3cm}p{4.6cm}@{}}
+\toprule
+\textbf{Risultato} & \textbf{Che cosa afferma} & \textbf{Statuto}\\
+\midrule
+Deutsch--Jozsa & separazione esponenziale rispetto agli algoritmi classici \emph{deterministici} & dimostrata, ma svanisce ammettendo l'errore\\
+Bernstein--Vazirani & da $n$ interrogazioni a una & dimostrata, vantaggio lineare\\
+Simon & separazione esponenziale rispetto agli algoritmi classici \emph{probabilistici} & dimostrata, relativamente all'oracolo\\
+Shor & fattorizzazione in tempo polinomiale & nessuna separazione dimostrata: non si sa se la fattorizzazione sia in BPP\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\figuraslide[0.52]{\DiagCostiAlgoritmi}
+
+\begin{nucleo}[Il valore del problema di Simon]
+Simon è il solo dei tre a fornire una separazione esponenziale che sopravvive all'ammissione di algoritmi classici probabilistici. Il suo ruolo algoritmico non dipende dall'applicazione pratica del problema, ma dalla struttura della procedura: promessa di periodicità nascosta, campionamento di vincoli mediante trasformata, elaborazione classica finale. È per questo il precursore diretto di Shor, e la ragione per cui viene insegnato malgrado sia un problema artificiale privo di applicazioni.
+\end{nucleo}
+
+\begin{esempio}[Deutsch--Jozsa contro un algoritmo classico probabilistico]
+Interrogando $k$ ingressi scelti a caso, se la funzione è bilanciata la probabilità di ottenere sempre lo stesso valore è $2^{-(k-1)}$. Con $k=21$ tale probabilità scende sotto $10^{-6}$, indipendentemente da $n$. Il vantaggio esponenziale dell'algoritmo quantistico si riduce dunque, nel modello probabilistico, al passaggio da una ventina di interrogazioni a una sola.
+\end{esempio}
+
+\begin{esempio}[Simon contro lo stesso avversario]
+Qui l'argomento non funziona. Trovare una collisione richiede di interrogare ingressi finché due non producano la stessa immagine, e per il paradosso del compleanno il numero atteso è dell'ordine di $2^{n/2}$. Per $n=50$ sono circa $3{,}4\cdot 10^{7}$ interrogazioni, contro le cinquanta circa dell'algoritmo quantistico. Nessuna scelta casuale riduce il conto.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Costi a confronto, con l'avvertenza necessaria}
+\small
+La tabella raccoglie i costi dei problemi trattati, ma le righe non hanno tutte lo stesso statuto e la differenza va dichiarata.
+\diagrammacommentato[0.64]{\DiagConfrontoCosti}{%
+Le prime tre righe sono separazioni dimostrate, e soltanto nel modello a interrogazioni, cioè relativamente a un oracolo trattato come scatola nera. Le ultime due confrontano la migliore procedura classica nota con il miglior algoritmo quantistico noto: non sono teoremi di separazione, e un algoritmo classico migliore le renderebbe obsolete. In particolare non è dimostrato che la fattorizzazione sia difficile per un calcolatore classico.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Reversibilità e costo termodinamico}
+\small
+La porta di Toffoli è stata introdotta come artificio per rendere invertibile la congiunzione. Vi è però una ragione fisica che precede il calcolo quantistico di trent'anni.
+
+\begin{formulabox}[Principio di Landauer, 1961]
+La cancellazione di un bit di informazione comporta la cessione all'ambiente di una quantità di calore non inferiore a
+\[
+Q\ge k_BT\ln 2 .
+\]
+\end{formulabox}
+
+\framebreak
+\figuraslide[0.52]{\DiagLandauer}
+\framebreak
+
+\textbf{Calcolo del valore.} A temperatura ambiente, con $k_B=\SI{1.381e-23}{\joule\per\kelvin}$ e $T=\SI{300}{\kelvin}$:
+\[
+\begin{aligned}
+Q&=\SI{1.381e-23}{}\cdot 300\cdot 0{,}693 \\
+&=\SI{2.87e-21}{\joule} \\
+&=\SI{17.9}{\milli\electronvolt}.
+\end{aligned}
+\]
+
+\begin{nucleo}[Il ragionamento di Landauer]
+Un bit di cui si ignori il valore corrisponde a due stati accessibili, dunque a un'entropia $k_B\ln 2$. Portarlo in uno stato noto riduce quell'entropia a zero. Poiché l'entropia totale non può diminuire, la differenza va ceduta all'ambiente sotto forma di calore. Il costo non è dell'operazione logica in sé, ma della cancellazione.
+\end{nucleo}
+
+\begin{esempio}[Confronto con l'elettronica attuale]
+Un transistore attuale dissipa dell'ordine di \SI{1}{\femto\joule} per commutazione, cioè circa $3{,}5\cdot 10^{5}$ volte il limite di Landauer. Il margine è ampio, e la dissipazione reale è dominata da perdite resistive, non dal limite termodinamico. Cancellare un intero gigabyte comporterebbe, al limite, appena $\SI{2.3e-11}{\joule}$.
+\end{esempio}
+
+\begin{esempio}[La via d'uscita di Bennett]
+Bennett osservò nel 1973 che ogni calcolo può essere reso reversibile conservando i risultati intermedi, e che il costo termodinamico può quindi essere reso arbitrariamente piccolo. Il prezzo è la memoria occupata dai risultati intermedi, che lo schema calcola--copia--decalcola recupera eseguendo il calcolo all'indietro. È esattamente la struttura che l'oracolo quantistico impone per necessità matematica anziché termodinamica.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il decadimento della coerenza}
+\small
+Tutto quanto esposto finora presuppone un registro isolato, che evolva unitariamente e conservi le fasi relative fino alla misura. Nessun dispositivo reale soddisfa questa condizione, e la grandezza che ne misura lo scarto decide che cosa sia effettivamente eseguibile. Il fenomeno è una conseguenza dell'accoppiamento con l'ambiente e non un difetto tecnico da eliminare, e la sua trattazione appartiene di diritto al capitolo, poiché stabilisce il confine fra i circuiti che si possono scrivere e quelli che si possono eseguire.
+
+\begin{fisicabox}[Il fatto fisico che lo impone: la visibilità delle frange]
+Il fenomeno ha un corrispettivo esatto nell'esperimento della doppia fenditura. Se l'apparato lascia trapelare verso l'ambiente una traccia parziale del cammino seguito, le frange non scompaiono di colpo: si attenuano, e il loro contrasto diminuisce al crescere della traccia. La grandezza che misura l'attenuazione è la visibilità, definita nel capitolo 1 come contrasto fra massimi e minimi.
+
+Il tempo di coerenza è la stessa grandezza vista dal lato temporale, poiché misura per quanto tempo un registro conservi le fasi relative prima che l'ambiente ne abbia acquisito una traccia sufficiente a cancellare l'interferenza. Un circuito troppo lungo si esegue su un registro che nel frattempo ha perduto le fasi, e restituisce probabilità classiche.
+
+{\color{pianoCodice}\textbf{Sul piano del codice.}} Nei simulatori la perdita di coerenza si introduce come rumore sul modello: eseguendo lo stesso circuito con rumore crescente si osserva il contrasto della distribuzione ridursi fino ad appiattirsi, che è la versione numerica della perdita di visibilità.
+\end{fisicabox}
+
+Il tempo di coerenza $T_2$ è la grandezza che determina, più di ogni altra, quali circuiti siano eseguibili su un dispositivo assegnato.
+\diagrammacommentato[0.36]{\DiagDecoerenza}{%
+La visibilità delle frange di interferenza decade esponenzialmente con costante di tempo $T_2$: oltre quel tempo lo stato si comporta come una miscela classica e ogni vantaggio quantistico svanisce. Il numero di porte eseguibili è il rapporto fra $T_2$ e la durata di una singola porta, ed è questa cifra, non il numero di qubit, a stabilire che cosa un dispositivo sappia calcolare oggi.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Dal problema di Simon all'algoritmo di Shor}
+\small
+I due algoritmi condividono l'impianto e differiscono per il gruppo su cui operano.
+
+\figuraslide[0.50]{\DiagSottogruppo}
+
+\framebreak
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{2.7cm}p{4.2cm}p{4.6cm}@{}}
+\toprule
+& \textbf{Simon} & \textbf{Shor}\\
+\midrule
+gruppo & $(\mathbb{Z}_2)^{n}$ & $\mathbb{Z}_N$\\
+promessa & $f(x)=f(x\oplus s)$ & $f(x)=a^{x}\bmod N$, periodica di periodo $r$\\
+trasformata & Hadamard & Fourier discreta\\
+esito della misura & $z$ con $s\cdot z=0$ & multiplo approssimato di $2^{m}/r$\\
+elaborazione classica & sistema lineare su $\mathbb{F}_2$ & sviluppo in frazioni continue\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[La nozione unificante]
+Entrambi sono casi del \parolachiave{problema del sottogruppo nascosto}: una funzione è costante sulle classi laterali di un sottogruppo incognito, e si chiede di determinare quel sottogruppo. La trasformata da impiegare è quella del gruppo considerato. Per gruppi abeliani il problema è risolto in tempo polinomiale; per gruppi non abeliani, fra cui quello che risolverebbe l'isomorfismo fra grafi, la questione resta aperta.
+\end{nucleo}
+
+\begin{definizionebox}[Sviluppo in frazioni continue]
+Ogni numero razionale si scrive come $a_0+1/(a_1+1/(a_2+\cdots))$ con $a_k$ interi. Troncando lo sviluppo si ottiene una successione di frazioni $p_k/q_k$ che approssimano il numero di partenza, e fra tutte le frazioni con denominatore non superiore a $q_k$ nessuna vi si avvicina di più. È la proprietà che consente di estrarre il periodo da una misura affetta da errore.
+\end{definizionebox}
+
+\framebreak
+\figuraslide[0.52]{\DiagFrazioniContinue}
+
+\begin{esempio}[Riduzione della fattorizzazione alla ricerca di un periodo]
+Se si conosce il periodo $r$ di $a^{x}\bmod N$ e $r$ è pari, allora $a^{r}\equiv 1$, quindi $N$ divide $(a^{r/2}-1)(a^{r/2}+1)$. Calcolando $\gcd(a^{r/2}\pm1,\,N)$ con l'algoritmo di Euclide si ottiene con buona probabilità un fattore proprio. La parte quantistica serve unicamente a produrre l'informazione mancante, cioè $r$; l'input e la verifica dei fattori restano classici, e il resto della procedura è aritmetica classica nota dall'antichità.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione crittografica: distribuzione di chiavi}
+\small
+Le due proprietà dimostrate in questo capitolo e nel precedente, l'impossibilità di clonare e il carattere distruttivo della misura, si traducono in un protocollo di sicurezza.
+
+\figuraslide[0.54]{\DiagBBottantaquattro}
+
+\begin{fisicabox}[Traccia prodotta da un intercettatore]
+Il protocollo seguente poggia su due fatti fisici già stabiliti, e su nessun problema matematico difficile. Il primo è che uno stato ignoto non si può copiare, quindi chi intercetti un qubit non può conservarne una copia e inoltrare l'originale. Il secondo è che misurare un qubit in una base sbagliata ne altera lo stato, e l'alterazione non si può annullare né mascherare.
+\end{fisicabox}
+
+\begin{fisicabox}[Traccia prodotta da un intercettatore (continua)]
+La probabilità di errore ottenuta dal calcolo ha una conseguenza operativa: l'intercettazione non è un'operazione silenziosa, perché introduce discordanze fra i bit dei due corrispondenti in una frazione dei casi che si può calcolare. Le due parti sacrificano pertanto una porzione dei bit ottenuti per confrontarli apertamente, e dal tasso di discordanza stabiliscono se qualcuno abbia ascoltato. Nel modello ideale del protocollo, la rilevazione dell'intercettazione non dipende dalla potenza computazionale di chi ascolta, ma dal fatto che l'atto di misurare nella base non corretta introduce una perturbazione statisticamente osservabile. Questa formulazione riguarda il principio fisico del protocollo; l'uso operativo richiede inoltre autenticazione del canale classico, stima degli errori e procedure di amplificazione della privacy.
+\end{fisicabox}
+
+\begin{metodobox}[Protocollo BB84, del 1984]
+\begin{enumerate}
+\item Il mittente sceglie a caso un bit e una fra due basi non ortogonali, e invia il qubit corrispondente.
+\item Il destinatario sceglie a caso una base e misura.
+\item Le due parti annunciano pubblicamente le basi impiegate e conservano i soli casi in cui coincidono, circa la metà.
+\item Sacrificano una frazione dei bit conservati per stimare il tasso di errore.
+\end{enumerate}
+\end{metodobox}
+
+\textbf{Effetto di un'intercettazione, calcolato.} L'intercettatore che misuri in una base scelta a caso indovina la scelta corretta nella metà dei casi, e in quei casi non introduce errore. Nella metà restante il suo esito è casuale e il qubit reinviato si trova nella base sbagliata, sicché il destinatario sbaglia con probabilità $\tfrac12$:
+\[
+\Prob(\text{errore})=\frac12\cdot 0+\frac12\cdot\frac12=\frac14 .
+\]
+Un tasso di errore del \SI{25}{\percent} sui bit di controllo rivela quindi la presenza dell'intercettatore.
+
+\begin{nucleo}[Fondamento della sicurezza]
+Non su un'ipotesi di difficoltà computazionale, come nei sistemi a chiave pubblica, ma su due teoremi: l'impossibilità di clonare uno stato ignoto, dimostrata nel capitolo 1 sotto il nome di \emph{no-cloning}, e l'impossibilità di distinguere con certezza stati non ortogonali, anch'essa già stabilita con il limite di Helstrom. Un avversario dotato di potenza di calcolo illimitata non riesce comunque a intercettare senza essere rilevato.
+\end{nucleo}
+\end{frame}
+
+
+% =====================================================================
+\section[Storia della non località]{La non località, dall'obiezione alla misura}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Dalla non-località alla sicurezza quantistica}
+\small
+Il capitolo 1 ha seguito la costruzione della teoria dal 1900 al 1932. La vicenda che qui si racconta è successiva e ha la medesima struttura: un'obiezione teorica, una previsione quantitativa che la rende decidibile, e un esperimento che discrimina fra le ipotesi considerate.
+
+\figuraslide[0.50]{\DiagCronologiaBell}
+
+\begin{nucleo}[Rilevanza didattica della vicenda]
+Per quasi trent'anni la questione fu ritenuta filosofica e priva di conseguenze sperimentali. Il contributo di Bell non consiste nell'aver preso posizione, ma nell'aver mostrato che una posizione era falsificabile. È il passaggio che trasforma un dibattito interpretativo in un programma di misura.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{L'argomento di Einstein, Podolsky e Rosen}
+\small
+Dopo avere stabilito il fatto sperimentale, resta da discuterne il significato. La discussione merita una ricostruzione storica, per la stessa ragione per cui il capitolo 1 apriva con la controversia sulla luce: l'obiezione che qui si presenta era ragionevole, fu formulata dal più autorevole fisico del secolo, e restò senza risposta sperimentale per quasi cinquant'anni. Seguirne la vicenda mostra come una questione ritenuta metafisica si sia trasformata in una misura, e quale sia stato il passaggio che ha reso possibile la trasformazione.
+
+Nel 1935 i tre autori pubblicano un articolo il cui titolo è già una domanda: se la descrizione quantistica della realtà fisica possa considerarsi completa.
+
+\begin{definizionebox}[Criterio di realtà proposto]
+Se, senza perturbare in alcun modo un sistema, è possibile prevedere con certezza il valore di una grandezza fisica, allora esiste un elemento di realtà corrispondente a quella grandezza.
+\end{definizionebox}
+
+\textbf{Applicazione allo stato di Bell.} Si è dimostrato in questo capitolo che misurando il primo qubit di $\ket{\Phi^+}$ lungo $z$ si prevede con certezza l'esito sul secondo. Poiché i due possono essere arbitrariamente distanti, secondo la premessa di località la misura sul primo non perturba il secondo. Per il criterio, la componente $z$ del secondo qubit possiede un elemento di realtà.
+
+\textbf{Il passo successivo.} Lo stesso argomento si ripete lungo $x$, poiché $\ket{\Phi^+}$ ha correlazione perfetta anche in quella base, come è stato calcolato. Dunque anche la componente $x$ possiede un elemento di realtà. Ma le due componenti non commutano, e la teoria non attribuisce loro valori simultanei: la descrizione quantistica sarebbe pertanto incompleta.
+
+\figuraslide[0.50]{\DiagEPR}
+
+\begin{nucleo}[Struttura logica dell'argomento]
+La conclusione non è che la teoria sia sbagliata, bensì che debba esistere una descrizione più fine, con variabili aggiuntive che fissino entrambi i valori. È la posizione che il capitolo ha chiamato modello a valori prestabiliti, e che la disuguaglianza CHSH esclude. L'argomento EPR è internamente coerente: a essere abbandonata è una delle sue premesse, la località nella forma richiesta dall'argomento.
+\end{nucleo}
+
+\begin{esempio}[La replica di Bohr e il termine di Schrödinger]
+Bohr rispose nello stesso anno contestando che la misura sul primo sistema non modifichi il contesto fisico del secondo, e sostenendo che i due costituiscono un unico fenomeno inseparabile. Nello stesso 1935 Schrödinger introduce il termine \emph{Verschränkung}, intreccio, e afferma che non è \emph{una} fra le caratteristiche della meccanica quantistica, ma della caratteristica che ne impone l'intero distacco dal pensiero classico.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il contributo di Bell, 1964}
+\small
+Per quasi trent'anni la controversia rimane senza esito, perché le due posizioni sembrano indistinguibili sul piano sperimentale: entrambe prevedono le stesse correlazioni perfette.
+
+\begin{nucleo}[Il mutamento introdotto da Bell]
+Bell considera non una singola correlazione perfetta, ma combinazioni di correlazioni ottenute con più scelte di misura. In questo modo mostra che qualunque modello locale a valori preassegnati soddisfa un limite che la meccanica quantistica può violare. La disuguaglianza dimostrata in questo capitolo è la forma che il risultato assume nella riformulazione di Clauser, Horne, Shimony e Holt del 1969, più adatta agli esperimenti reali.
+\end{nucleo}
+
+\textbf{Il punto tecnico.} La dimostrazione svolta in precedenza non usa alcuna ipotesi sulla distribuzione dei quattro valori $A,A',B,B'$: vale per qualunque meccanismo che li produca. È questa generalità a rendere il risultato una separazione fra classi di teorie, e non il rigetto di un modello particolare.
+
+\begin{esempio}[Il ruolo degli angoli intermedi, in numeri]
+Con angoli coincidenti entrambi i modelli possono prevedere correlazione perfetta, e un singolo correlatore a un angolo intermedio non è sufficiente da solo a violare un limite locale. Il punto è la combinazione CHSH di quattro correlatori: per ogni modello locale $|S|\le2$, mentre per scelte opportune la meccanica quantistica dà $S=2\sqrt2$. La distanza è
+\[
+2\sqrt2-2=0{,}828,
+\]
+cioè un eccesso del \SI{41}{\percent} sopra il limite classico.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Dagli esperimenti alle lacune}
+\small
+La verifica sperimentale richiede quarant'anni per la necessità di escludere spiegazioni alternative, e non per difficoltà concettuali, dette lacune.
+
+\figuraslide[0.54]{\DiagLacune}
+
+\begin{esempio}[Freedman e Clauser, 1972]
+Prima verifica su coppie di fotoni da cascata atomica in calcio. Il risultato osservato viola la disuguaglianza, ma i rivelatori raccolgono una frazione minima delle coppie emesse, e l'interpretazione richiede l'assunzione che il campione osservato sia rappresentativo. È la lacuna di rivelazione.
+\end{esempio}
+
+\begin{esempio}[Aspect, 1982]
+L'orientamento degli analizzatori viene commutato mentre i fotoni sono in volo, con tempi inferiori a quelli necessari a un segnale luminoso per percorrere la distanza fra i due apparati. Ciò esclude, entro la separazione spazio-temporale realizzata dall'esperimento, che un segnale subluminale comunichi a un apparato la scelta dell'altro, chiudendo la lacuna di località nel senso pertinente al test.
+\end{esempio}
+
+\begin{esempio}[Gli esperimenti privi di lacune, 2015]
+Tre gruppi indipendenti, a Delft, Vienna e Boulder, realizzano test che chiudono simultaneamente, entro le condizioni sperimentali dichiarate, rivelazione e località. L'esperimento di Delft impiega centri di vacanza in diamante separati da \SI{1.3}{\kilo\meter}, con rivelazione pressoché completa. Successivi esperimenti impiegano la luce di quasar distanti per determinare gli angoli, riducendo l'ultima lacuna, quella della libertà di scelta, a una correlazione che dovrebbe risalire a miliardi di anni fa.
+\end{esempio}
+
+\begin{nucleo}[Statuto attuale]
+I dati disponibili non risultano compatibili con modelli locali a valori prestabiliti nel senso testato dalle disuguaglianze di Bell. Il premio Nobel per la fisica del 2022 è stato assegnato ad Aspect, Clauser e Zeilinger per questi lavori. Va osservato che l'esito non contraddice la relatività: le correlazioni non consentono di trasmettere segnali, poiché ciascun osservatore, preso singolarmente, registra esiti perfettamente casuali, come mostra lo stato ridotto $I/2$ calcolato in precedenza.
+\end{nucleo}
+\end{frame}
+
+
+% =====================================================================
+\section[Verifica in codice]{Verifica dei risultati in codice}
+% =====================================================================
+
+\begin{frame}[fragile,allowframebreaks]{NumPy: costruzione di registri e operatori}
+\small
+Ogni affermazione quantitativa del capitolo è verificabile per via numerica, e la sezione che segue lo fa. La verifica non ha soltanto valore di controllo: rende operative nozioni che altrimenti resterebbero enunciati, poiché scrivere in codice una traccia parziale obbliga a decidere quale indice sommare, e simulare una violazione obbliga a stabilire quante coppie servano perché il risultato sia distinguibile dal caso. Chi esegua i listati troverà nei loro esiti gli stessi numeri calcolati a mano nelle pagine precedenti.
+
+Ogni derivazione di questo capitolo si controlla in poche righe. I listati che seguono, e gli output riportati, provengono dall'esecuzione effettiva.
+
+Il prodotto tensoriale corrisponde alla funzione \texttt{kron}, che implementa la regola di impilamento dei blocchi ricavata in precedenza:
+
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+psi = np.array([1, 0], dtype=complex)             # |0>
+phi = np.array([1, 1], dtype=complex)/np.sqrt(2)  # |+>
+print(np.kron(psi, phi))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+[0.7071+0.j 0.7071+0.j 0.    +0.j 0.    +0.j]
+\end{lstlisting}
+
+Le prime due componenti sono non nulle e le ultime due sono nulle: lo stato è $\tfrac{1}{\sqrt2}(\ket{00}+\ket{01})$, coerente con il calcolo a mano, poiché il primo qubit vale $\ket{0}$ e il secondo si trova in sovrapposizione.
+
+\begin{lstlisting}[style=pythoncourse]
+CNOT = np.array([[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]])
+H = np.array([[1,1],[1,-1]])/np.sqrt(2)
+I = np.eye(2)
+bell = CNOT @ np.kron(H, I) @ np.array([1,0,0,0])
+print(bell)
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+[0.7071 0.     0.     0.7071]
+\end{lstlisting}
+
+Il risultato riproduce $\ket{\Phi^+}$, confermando la tabella dei quattro ingressi ricavata a mano.
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Separabilità e traccia parziale in codice}
+\small
+Il criterio del determinante si traduce in una riga:
+
+\begin{lstlisting}[style=pythoncourse]
+def separabile(v, tol=1e-12):
+    # Vero se lo stato di due qubit e un prodotto.
+    return abs(v[0]*v[3] - v[1]*v[2]) < tol
+
+print("Bell separabile? ", separabile(bell))
+print("|0>|+> separabile?", separabile(np.kron(psi, phi)))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+Bell separabile?  False
+|0>|+> separabile? True
+\end{lstlisting}
+
+L'implementazione della traccia parziale traduce direttamente in codice la regola per blocchi, senza ricorrere a librerie:
+
+\begin{lstlisting}[style=pythoncourse]
+def traccia_parziale_B(v):
+    # Somma i blocchi diagonali 2x2: elimina il secondo qubit.
+    r = np.outer(v, v.conj())
+    return np.array([[r[0,0]+r[1,1], r[0,2]+r[1,3]],
+                     [r[2,0]+r[3,1], r[2,2]+r[3,3]]])
+
+rho_A = traccia_parziale_B(bell)
+print(rho_A.real)
+print("purezza:", round(np.trace(rho_A @ rho_A).real, 4))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+[[0.5 0. ]
+ [0.  0.5]]
+purezza: 0.5
+\end{lstlisting}
+
+Lo stato ridotto vale $I/2$ e la purezza un mezzo, come calcolato a mano elemento per elemento.
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Simulazione statistica della violazione}
+\small
+La violazione di CHSH non è un'uguaglianza esatta ma un'affermazione statistica: il valore $2\sqrt2$ è una media, e ogni esperimento ne fornisce una stima con la propria incertezza. Il codice seguente campiona gli esiti e riporta $S$ con il relativo errore.
+
+\begin{lstlisting}[style=pythoncourse]
+def campiona(a, b, N):
+    M = np.kron(sigma(a), sigma(b))       # osservabile prodotto
+    w, V = np.linalg.eigh(M)              # autovalori +-1 e autovettori
+    p = np.abs(V.conj().T @ bell)**2      # regola di Born
+    esiti = rng.choice(w, size=N, p=p/p.sum())
+    return esiti.mean(), esiti.std(ddof=1)/np.sqrt(N)
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+N=   100  S=2.7200 +- 0.1472   sigma sopra 2:   4.9
+N=  1000  S=2.8280 +- 0.0447   sigma sopra 2:  18.5
+N= 10000  S=2.8346 +- 0.0141   sigma sopra 2:  59.1
+N=100000  S=2.8279 +- 0.0045   sigma sopra 2: 185.1
+\end{lstlisting}
+
+\begin{nucleo}[Lettura dei numeri]
+L'errore decresce come $N^{-1/2}$, secondo la legge stabilita nel capitolo 1: passando da $10^{2}$ a $10^{5}$ ripetizioni esso si riduce di un fattore circa trentadue, e infatti da $0{,}147$ a $0{,}0045$. La distanza dal limite classico, misurata in deviazioni standard, cresce invece come $\sqrt N$. Con $N=100$ coppie per ciascuna impostazione la simulazione qui riportata dà circa $4{,}9$ deviazioni standard, già molto vicina alla soglia convenzionale di cinque deviazioni standard; aumentando di poco $N$ la supera.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{Stima del numero di coppie per una violazione significativa}
+\small
+Il numero di coppie necessarie si ricava dall'errore statistico, ed è opportuno calcolarlo prima di progettare l'esperimento.
+
+\begin{esempio}[Stima analitica del numero di ripetizioni]
+L'eccesso rispetto al limite classico vale $S-2=0{,}828$. L'errore su una singola stima di correlatore non supera $1/\sqrt N$, poiché gli esiti valgono $\pm1$ e la varianza è al più unitaria; sommando in quadratura i quattro contributi, l'errore su $S$ è dell'ordine di $2/\sqrt N$. \end{esempio}
+
+\begin{esempio}[Imposizione della soglia a cinque deviazioni standard]
+Imponendo che l'eccesso valga almeno cinque volte l'errore:
+\[
+\begin{aligned}
+\frac{0{,}828}{2/\sqrt N}&\ge 5 \\
+\sqrt N&\ge \frac{10}{0{,}828} \\
+\sqrt N&\ge 12{,}1 \\
+N&\ge 146 .
+\end{aligned}
+\]
+Il valore è una stima prudente per $N$ coppie per ciascuna delle quattro impostazioni; un esperimento separato sui quattro correlatori usa quindi circa $4N$ coppie totali. La simulazione, con l'errore osservato di $0{,}147$ a $N=100$, colloca la violazione a circa $4{,}9$ deviazioni standard: poco sotto cinque, ma già nello stesso ordine della soglia stimata.
+\end{esempio}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Violazioni deboli e tempi di raccolta}
+\small
+Con stati imperfetti la violazione si riduce, e il tempo di raccolta cresce di conseguenza.
+
+\begin{esempio}[Effetto di una violazione più debole]
+Con uno stato non massimamente entangled l'eccesso si riduce. Per $S=2{,}2$, cioè un eccesso di $0{,}2$, la stessa disuguaglianza fornisce
+\[
+\sqrt N\ge\frac{10}{0{,}2}=50,
+\qquad
+N\ge 2500 .
+\]
+Il numero di coppie cresce come l'inverso del quadrato dell'eccesso, ed è questa la ragione per cui gli esperimenti privi di lacune, che operano con efficienze ridotte e violazioni deboli, richiedono tempi di raccolta lunghi.
+\end{esempio}
+\end{frame}
+\end{document}

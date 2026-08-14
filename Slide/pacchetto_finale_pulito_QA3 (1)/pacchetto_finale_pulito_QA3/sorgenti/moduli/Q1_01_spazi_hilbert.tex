@@ -1,0 +1,647 @@
+% =====================================================================
+%  Capitolo 1 -- Fondamenti
+%  Dal problema del calcolo quantistico al formalismo della meccanica
+%  quantistica: spazi di Hilbert, onde e corpuscoli, quanti, spin.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+
+\title[Capitolo 1 \textbullet\ Fondamenti]{Fondamenti}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\renewcommand{\frontespiziocapitolo}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+      {\small\structure{\textbf{Unità Q1.01}}}\\[1mm]
+      {\LARGE\structure{\textbf{#2}}}\\[2mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+      {\small\corsoautori}\\[0.8mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vspace{2mm}
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Capitolo 1 \textbullet\ Fondamenti di meccanica quantistica per il calcolo}
+
+
+\title[Q1-01-spazi-hilbert]{Spazi di Hilbert e notazione}
+\renewcommand{\capitolocorrente}{Spazi di Hilbert e notazione}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q1.01}}}\\[1mm]
+    {\LARGE\structure{\textbf{Spazi di Hilbert e notazione}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+
+
+
+% =====================================================================
+\section{Spazi di Hilbert}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Spazio vettoriale complesso}
+\small
+Questa sezione anticipa il formalismo prima dei fenomeni che lo rendono necessario, e la scelta va dichiarata perché non è quella consueta. La ragione è che le sezioni sperimentali che seguono impiegano di continuo somme di ampiezze e prodotti interni, e presentarle senza gli strumenti costringerebbe a rinvii continui. Chi preferisca l'ordine storico può leggere prima le sezioni sui fenomeni, dalla doppia fenditura al modello di Bohr, e tornare qui subito dopo.
+
+Il requisito da cui tutto discende è uno solo, e verrà stabilito sperimentalmente fra poche sezioni: due alternative devono poter dare, sommandosi, un esito impossibile. Su questa sola esigenza la struttura matematica è quasi interamente determinata. Occorre poter sommare descrizioni di alternative, e dunque uno spazio vettoriale; occorre che la somma possa annullarsi anche fra contributi di pari intensità, e servono perciò coefficienti che portino una fase, cioè numeri complessi; occorre infine una regola che dalle componenti restituisca probabilità, e con essa un prodotto interno e una norma. Le definizioni seguenti costituiscono la struttura standard compatibile con i requisiti qui raccolti; non sono introdotte come semplici convenzioni, ma come scelte motivate dai fenomeni e dai postulati che verranno precisati nel seguito.
+
+Lo spazio degli stati di un sistema quantistico è uno spazio vettoriale sui numeri complessi. In dimensione finita $N$ gli elementi sono colonne di $N$ numeri complessi, con due sole operazioni.
+\[
+\ket\psi=\begin{pmatrix}\psi_1\\ \vdots\\ \psi_N\end{pmatrix},
+\qquad
+\ket\psi+\ket\varphi=\begin{pmatrix}\psi_1+\varphi_1\\ \vdots\\ \psi_N+\varphi_N\end{pmatrix},
+\qquad
+c\ket\psi=\begin{pmatrix}c\psi_1\\ \vdots\\ c\psi_N\end{pmatrix},\ \ c\in\Complex .
+\]
+
+La sola cancellazione non impone il campo complesso, poiché è sufficiente anche un segno reale opposto. I numeri complessi sono necessari per descrivere in modo continuo le fasi relative e l'evoluzione unitaria generale; con coefficienti reali non negativi, invece, non si otterrebbe mai $A_1+A_2=0$ con $A_1,A_2\neq 0$.
+
+\begin{definizionebox}[Notazione di Dirac]
+Il \emph{ket} $\ket\psi$ denota un vettore colonna; il \emph{bra} $\bra\psi$ il vettore riga ottenuto per trasposizione e coniugazione:
+\[
+\bra\psi=\ket\psi^{\dagger}=(\psi_1^{*},\ \dots,\ \psi_N^{*}).
+\]
+L'etichetta è arbitraria e identifica soltanto il vettore.
+\end{definizionebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Prodotto interno e norma}
+\small
+Le due nozioni che seguono sono gli strumenti di base del calcolo, e ogni conto del capitolo le impiega.
+
+\begin{definizionebox}[Prodotto interno e norma]
+Il prodotto interno di $\ket\varphi$ e $\ket\psi$ è il numero complesso
+\[
+\braket{\varphi}{\psi}=\sum_{k=1}^{N}\varphi_k^{*}\,\psi_k .
+\]
+Esso soddisfa: simmetria hermitiana $\braket{\varphi}{\psi}=\braket{\psi}{\varphi}^{*}$; linearità nel secondo argomento e antilinearità nel primo; positività $\braket{\psi}{\psi}\ge 0$, con uguaglianza solo per il vettore nullo.
+\end{definizionebox}
+
+La norma è $\lVert\psi\rVert=\sqrt{\braket{\psi}{\psi}}$, e uno stato fisico è sempre \parolachiave{normalizzato}, cioè $\braket{\psi}{\psi}=1$. Due vettori si dicono \parolachiave{ortogonali} quando $\braket{\varphi}{\psi}=0$.
+
+\begin{esempio}[Calcolo diretto per prodotto interno e norma]
+L'esempio verifica, su due vettori espliciti, la normalizzazione e l'ortogonalità. Con $\ket\psi=\tfrac{1}{\sqrt2}(1,\ \ii)^{\!\top}$ e $\ket\varphi=\tfrac{1}{\sqrt2}(1,\ -\ii)^{\!\top}$:
+\[
+\begin{gathered}
+\braket{\psi}{\psi}=\tfrac12\bigl(1\cdot 1+(-\ii)(\ii)\bigr)=\tfrac12(1+1)=1 \\[1mm]
+\braket{\varphi}{\psi}=\tfrac12\bigl(1\cdot 1+(\ii)(\ii)\bigr)=\tfrac12(1-1)=0 .
+\end{gathered}
+\]
+Il risultato del calcolo è che i due vettori sono normalizzati e ortogonali. L'elemento didattico dell'esempio è l'uso del coniugato nel primo fattore: senza di esso il primo calcolo darebbe $\tfrac12(1+\ii^2)=0$, cioè una norma nulla per un vettore non nullo.
+\end{esempio}
+
+Il prodotto interno è l'\parolachiave{ampiezza di transizione}: $|\braket{\varphi}{\psi}|^{2}$ è la probabilità dell'esito associato a $\ket\varphi$ misurando lo stato $\ket\psi$; stati ortogonali sono perfettamente distinguibili.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Basi ortonormali e relazione di completezza}
+\small
+Un insieme $\{\ket{e_1},\dots,\ket{e_N}\}$ è una \parolachiave{base ortonormale} se $\braket{e_j}{e_k}=\delta_{jk}$ e ogni vettore si scrive come combinazione lineare dei suoi elementi. I coefficienti si ottengono per proiezione:
+\[
+\ket\psi=\sum_{k=1}^{N}c_k\ket{e_k},
+\qquad
+c_k=\braket{e_k}{\psi},
+\qquad
+\sum_{k=1}^{N}|c_k|^{2}=1\ \text{ se }\ \lVert\psi\rVert=1 .
+\]
+
+Sostituendo la seconda espressione nella prima si ottiene una identità di uso costante:
+\[
+\ket\psi=\sum_k\ket{e_k}\braket{e_k}{\psi}
+\qquad\Longrightarrow\qquad
+\sum_{k=1}^{N}\proj{e_k}=I ,
+\]
+chiamata \parolachiave{relazione di completezza}. Consente di inserire in qualunque punto di un calcolo una somma sugli stati di una base, che è la manipolazione più frequente in tutto il formalismo.
+
+\begin{esempio}[Base computazionale e base di Hadamard]
+In dimensione due, $\ket0=(1,0)^{\!\top}$ e $\ket1=(0,1)^{\!\top}$ formano la base computazionale; $\ket\pm=(\ket0\pm\ket1)/\sqrt2$ formano una seconda base ortonormale. Si verifica che $\braket{+}{-}=\tfrac12(1-1)=0$ e che
+\[
+\proj{+}+\proj{-}
+=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
++\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I .
+\]
+Uno stato ha coefficienti diversi nelle due basi: $\ket0=\tfrac{1}{\sqrt2}(\ket++\ket-)$. La descrizione dipende dalla base scelta, lo stato no.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Basi ortonormali e relazione di completezza: rappresentazione grafica}
+\small
+La figura illustra il caso $N=2$: le componenti di $\ket\psi$ si ottengono proiettando sui due vettori di base.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La componente come proiezione ortogonale}
+\small
+Il coefficiente $c_k=\braket{e_k}{\psi}$ ha un significato geometrico diretto.
+\framebreak
+\duepianilargo[0.44]{\DiagProiezione}{%
+Il coefficiente lungo un vettore di base si scrive come prodotto interno,
+\[
+c_k=\braket{e_k}{\psi},
+\qquad
+\ket\psi=\sum_k c_k\ket{e_k},
+\]
+e dall'ortonormalità della base discende
+\[
+\sum_k |c_k|^{2}=\braket{\psi}{\psi}=1 .
+\]
+}{%
+Il segmento tracciato in figura fra la punta di $\ket\psi$ e l'asse è
+perpendicolare all'asse stesso, e la sua lunghezza è $|c_k|$. L'angolo retto
+non è decorativo: è la condizione che rende i coefficienti indipendenti l'uno
+dall'altro, e da essa segue la somma dei quadrati scritta accanto, che è il
+teorema di Pitagora in dimensione qualunque.}\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Operatori lineari e aggiunto}
+\small
+Un operatore lineare $\hat A$ trasforma vettori in vettori rispettando le combinazioni lineari. Fissata una base, è rappresentato da una matrice $N\times N$ di elementi
+\[
+A_{jk}=\bra{e_j}\hat A\ket{e_k},
+\qquad
+\hat A=\sum_{j,k}A_{jk}\,\ket{e_j}\bra{e_k}.
+\]
+La seconda scrittura non è soltanto una diversa notazione per la matrice: identifica gli operatori $\ket{e_j}\bra{e_k}$ come una base per lo spazio degli operatori.
+
+\begin{definizionebox}[Aggiunto]
+L'aggiunto $\hat A^{\dagger}$ è l'operatore che soddisfa $\bigl(\bra{\varphi}\hat A\ket{\psi}\bigr)^{*}=\bra{\psi}\hat A^{\dagger}\ket{\varphi}$ per ogni coppia di vettori. In termini di matrici corrisponde alla trasposta coniugata: $(A^{\dagger})_{jk}=A_{kj}^{*}$.
+\end{definizionebox}
+
+Tre famiglie di operatori hanno significato fisico diretto e vanno riconosciute a vista.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Famiglia} & \textbf{Definizione} & \textbf{Ruolo fisico}\\
+\midrule
+Hermitiani (autoaggiunti) & $\hat A^{\dagger}=\hat A$ & rappresentano le osservabili\\
+Unitari & $\hat U^{\dagger}\hat U=\hat U\hat U^{\dagger}=I$ & rappresentano l'evoluzione e le porte\\
+Proiettori & $\hat P^{2}=\hat P=\hat P^{\dagger}$ & rappresentano gli esiti di una misura\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: prodotto interno, basi e cambi di base}
+Le proprietà appena enunciate si verificano su casi numerici.
+
+\setlength{\parskip}{0.34em}%
+\small
+\begin{esempio}[Normalizzare un vettore]
+Sia $\ket{v}=(1+\ii,\ 1-\ii)^{\!\top}$. La norma quadrata è
+\[
+\begin{aligned}
+\braket{v}{v} &=|1+\ii|^{2}+|1-\ii|^{2} \\
+&=2+2 \\
+&=4,
+\end{aligned}
+\]
+quindi lo stato normalizzato è $\ket{\hat v}=\tfrac12(1+\ii,\ 1-\ii)^{\!\top}$. \end{esempio}
+
+\begin{esempio}[Verificare l'ortogonalità]
+Con $\ket{w}=\tfrac12(1+\ii,\ -1+\ii)^{\!\top}$:
+\[
+\begin{aligned}
+\braket{\hat v}{w} &=\tfrac14\bigl[(1-\ii)(1+\ii)+(1+\ii)(-1+\ii)\bigr] \\
+&=\tfrac14\bigl[2-2\bigr] \\
+&=0 .
+\end{aligned}
+\]
+I due vettori formano una base ortonormale. Si noti che entrambi hanno tutte le componenti complesse: l'ortogonalità non si ricava direttamente, va calcolata.
+\end{esempio}
+
+\begin{esempio}[Cambio di base per prodotto interno, basi e cambi di base]
+Lo stato $\ket\psi=\tfrac{3}{5}\ket0+\tfrac{4}{5}\ket1$ si riscrive nella base $\{\ket+,\ket-\}$ proiettando:
+\[
+\braket{+}{\psi}=\tfrac{1}{\sqrt2}\Bigl(\tfrac35+\tfrac45\Bigr)
+=\tfrac{1}{\sqrt2}\cdot\tfrac{7}{5}
+=\tfrac{7}{5\sqrt2},
+\qquad
+\braket{-}{\psi}=\tfrac{1}{\sqrt2}\Bigl(\tfrac35-\tfrac45\Bigr)=-\tfrac{1}{5\sqrt2}.
+\]
+Verifica: $\tfrac{49}{50}+\tfrac{1}{50}=1$. Le probabilità nella base computazionale sono $(0{,}36;\,0{,}64)$, in quella di Hadamard $(0{,}98;\,0{,}02)$. Lo stato è uno solo; le due misure sono diverse.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: prodotto interno, basi e cambi di base (continuazione)}
+\small
+Seguono i cambi di base, che sono l'operazione più frequente in tutto il corso.
+
+\begin{esempio}[La matrice dipende dalla base, l'operatore no]
+La porta $H$ nella base computazionale ha matrice $\tfrac{1}{\sqrt2}\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$. Nella base $\{\ket+,\ket-\}$ si calcola con $H_{jk}=\bra{e_j}H\ket{e_k}$, usando $H\ket+=\ket0$ e $H\ket-=\ket1$:
+\[
+\bra{+}H\ket{+}=\braket{+}{0}=\tfrac{1}{\sqrt2},
+\qquad
+\bra{-}H\ket{+}=\braket{-}{0}=\tfrac{1}{\sqrt2},
+\]
+e analogamente per la seconda colonna, ottenendo di nuovo $\tfrac{1}{\sqrt2}\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$. La coincidenza è una particolarità di $H$, non una regola generale.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Necessità dell'evoluzione unitaria}
+\small
+Nel formalismo standard l'evoluzione di un sistema chiuso è un postulato: fra tutte le trasformazioni lineari si selezionano quelle unitarie. Le due condizioni che seguono spiegano perché questa scelta è fisicamente naturale e quali proprietà impone; ne discende anche, come conseguenza che tornerà utile nel capitolo sugli algoritmi, la reversibilità di ogni operazione che non sia una misura.
+
+La richiesta di unitarietà va quindi letta come consistenza fisica del postulato di evoluzione: conservazione della probabilità e della distinguibilità portano alla condizione $U^\dagger U=I$.
+
+\textbf{Conservazione della probabilità.} Se $\ket{\psi'}=\hat U\ket\psi$ deve restare normalizzato per ogni stato iniziale normalizzato, allora
+\[
+\braket{\psi'}{\psi'}=\bra{\psi}\hat U^{\dagger}\hat U\ket{\psi}=1
+\qquad\text{per ogni }\ket\psi
+\qquad\Longrightarrow\qquad
+\hat U^{\dagger}\hat U=I .
+\]
+
+\textbf{Conservazione della distinguibilità.} Il prodotto interno fra due stati misura quanto essi siano distinguibili. Un'evoluzione unitaria lo conserva:
+\[
+\braket{\varphi'}{\psi'}=\bra{\varphi}\hat U^{\dagger}\hat U\ket{\psi}=\braket{\varphi}{\psi}.
+\]
+Due stati inizialmente ortogonali restano ortogonali; due stati inizialmente non distinguibili non lo diventano.
+
+\begin{nucleo}[Conseguenze immediate]
+Ogni operatore unitario è invertibile, con inverso $\hat U^{\dagger}$: \emph{l'evoluzione di un sistema isolato è sempre reversibile}. Inoltre non è possibile una trasformazione che porti due stati distinti nello stesso stato finale, il che esclude la cancellazione di informazione. Entrambe le proprietà distinguono l'evoluzione unitaria dalla logica classica ordinaria, dove porte come AND e OR sono irreversibili; anche il calcolo classico può però essere reso reversibile usando registri ausiliari.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Autovalori, autovettori e teorema spettrale}
+\small
+Resta da stabilire quale legame corra fra un operatore e i numeri che una misura può restituire, e la risposta è il contenuto matematico più denso di questa sezione. Il teorema spettrale afferma che un operatore hermitiano si lascia scomporre in pezzi ciascuno dei quali agisce su una direzione soltanto, moltiplicandola per un numero reale. Quei numeri saranno gli esiti possibili e quelle direzioni gli stati in cui la misura lascia il sistema: l'intero terzo postulato è, in sostanza, la lettura fisica di un teorema di algebra lineare.
+
+Un vettore $\ket{a}$ non nullo è \parolachiave{autovettore} di $\hat A$ con \parolachiave{autovalore} $a$ se
+\[
+\hat A\ket{a}=a\ket{a}.
+\]
+Gli autovalori si trovano risolvendo l'equazione caratteristica $\det(\hat A-aI)=0$.
+
+\begin{formulabox}[Teorema spettrale, caso hermitiano]
+Se $\hat A^{\dagger}=\hat A$, allora tutti gli autovalori sono reali, gli autovettori relativi ad autovalori distinti sono ortogonali, ed esiste una base ortonormale di autovettori. In tale base l'operatore è diagonale e si scrive
+\[
+\hat A=\sum_{k} a_k\,\proj{a_k},
+\qquad
+\sum_k \proj{a_k}=I .
+\]
+\end{formulabox}
+
+Le tre proprietà hanno un significato fisico preciso e sono la ragione per cui le osservabili si rappresentano con operatori hermitiani: i risultati di una misura sono numeri reali; esiti diversi sono perfettamente distinguibili; l'insieme degli esiti possibili è esaustivo.
+
+\begin{esempio}[Diagonalizzazione di una matrice $2\times2$]
+Sia $\hat A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. L'equazione caratteristica è $a^{2}-1=0$, con autovalori $a=\pm1$. Per $a=+1$: $(A-I)\ket{a}=0$ dà $-v_1+v_2=0$, cioè $\ket{a_+}=\tfrac{1}{\sqrt2}(1,1)^{\!\top}=\ket+$. Per $a=-1$ si ottiene $\ket{a_-}=\ket-$. La decomposizione spettrale è $\hat A=\proj{+}-\proj{-}$, come si verifica eseguendo la differenza delle due matrici.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Decomposizione spettrale di un'osservabile}
+\small
+Il teorema spettrale afferma che ogni operatore hermitiano si scompone in proiettori ortogonali, uno per autovalore. Il diagramma ne riporta la struttura.
+\diagrammacommentato[0.64]{\DiagSpettrale}{%
+Gli autovalori sono i soli esiti possibili di una misura, e i proiettori individuano i sottospazi corrispondenti. Le due proprietà annotate a destra sono quelle che rendono la costruzione utile: i proiettori sono mutuamente ortogonali, e gli esiti si escludono; la loro somma è l'identità, quindi esauriscono i casi possibili. È da qui che discende la normalizzazione delle probabilità.}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: unitarietà, spettro e proiettori}
+\small
+Le tre classi di operatori si riconoscono da proprietà verificabili in poche righe, e gli esempi le mettono alla prova.
+
+\begin{esempio}[Riconoscere unitarietà e hermiticità]
+Sia $U=\tfrac{1}{\sqrt5}\bigl(\begin{smallmatrix}1&2\\-2&1\end{smallmatrix}\bigr)$. Allora
+\[
+U^{\dagger}U=\tfrac15\begin{pmatrix}1&-2\\2&1\end{pmatrix}\begin{pmatrix}1&2\\-2&1\end{pmatrix}
+=\tfrac15\begin{pmatrix}5&0\\0&5\end{pmatrix}=I,
+\]
+quindi $U$ è unitaria; non è però hermitiana, poiché $U^{\dagger}\neq U$. Al contrario $\sigma_x$ è entrambe le cose. Le proprietà sono indipendenti: un operatore simultaneamente unitario ed hermitiano soddisfa $A^2=I$ e ha autovalori $\pm1$; il solo dato dello spettro, senza normalità, non è sufficiente.
+\end{esempio}
+
+\begin{esempio}[Decomposizione spettrale completa]
+Sia $A=\bigl(\begin{smallmatrix}2&1-\ii\\ 1+\ii&3\end{smallmatrix}\bigr)$, hermitiana. Traccia $5$ e determinante $6-|1-\ii|^{2}=4$, quindi
+\[
+\lambda^{2}-5\lambda+4=0
+\quad\Longrightarrow\quad
+\lambda_1=1,\ \ \lambda_2=4 .
+\]
+Per $\lambda_1=1$: $(A-I)\ket{v}=0$ dà $v_1+(1-\ii)v_2=0$, cioè $\ket{v_1}\propto(1-\ii,\ -1)^{\!\top}$, che normalizzato è $\tfrac{1}{\sqrt3}(1-\ii,\ -1)^{\!\top}$. Analogamente $\ket{v_2}=\tfrac{1}{\sqrt6}(1-\ii,\ 2)^{\!\top}$. Si verifica $\braket{v_1}{v_2}=0$ e $A=1\cdot\proj{v_1}+4\cdot\proj{v_2}$. Gli autovalori sono reali e gli autovettori ortogonali, come garantisce il teorema spettrale.
+\end{esempio}
+
+\begin{esempio}[Proiettori e completezza]
+Con $P_0=\proj{0}$ e $P_1=\proj{1}$:
+\[
+P_0^{2}=P_0,\qquad P_0P_1=0,\qquad P_0+P_1=I .
+\]
+Applicati a $\ket\psi=\tfrac35\ket0+\tfrac45\ket1$ danno $P_0\ket\psi=\tfrac35\ket0$, di norma quadrata $0{,}36$, che è la probabilità dell'esito $0$. Dopo la misura lo stato è $P_0\ket\psi/\lVert P_0\ket\psi\rVert=\ket0$: la normalizzazione ripristina la lunghezza unitaria e cancella il ricordo di $\beta$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{I postulati, in forma operativa}
+\small
+Gli strumenti matematici sono ora sufficienti per enunciare la teoria in forma compatta. I quattro postulati che seguono non aggiungono nulla a quanto già stabilito: raccolgono e rendono esplicito ciò che le sezioni precedenti hanno ricavato dai fatti sperimentali, e lo formulano in modo che i problemi successivi possano essere impostati applicando sistematicamente i postulati pertinenti ai diversi passaggi. Chi li affronti per la prima volta è invitato a rileggere, dopo ciascuno, quale fatto sperimentale lo abbia reso necessario: il primo discende dalla sovrapposizione osservata da Young, il secondo dalla reversibilità dell'evoluzione, il terzo dalla granularità delle rivelazioni, il quarto dalle misure in cascata di Stern e Gerlach.
+
+\begin{formulabox}[I quattro postulati in dimensione finita]
+\begin{enumerate}
+\item \parolachiave{Stato.} Lo stato di un sistema isolato è un vettore $\ket\psi$ di norma unitaria in uno spazio di Hilbert $\mathcal{H}$. Due vettori che differiscono per un fattore $e^{\ii\gamma}$ descrivono lo stesso stato.
+\item \parolachiave{Osservabili.} A ogni grandezza misurabile corrisponde un operatore hermitiano $\hat A$ su $\mathcal{H}$. I soli valori ottenibili da una misura sono gli autovalori di $\hat A$.
+\end{enumerate}
+\end{formulabox}
+
+\begin{formulabox}[I quattro postulati, seguito]
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item \parolachiave{Misura (regola di Born).} La probabilità di ottenere l'autovalore $a_k$ è
+\[
+\Prob(a_k)=\lVert \hat P_k\ket\psi\rVert^{2}=\bra{\psi}\hat P_k\ket{\psi},
+\]
+dove $\hat P_k$ è il proiettore sull'autospazio di $a_k$. Immediatamente dopo la misura lo stato è $\hat P_k\ket\psi/\lVert\hat P_k\ket\psi\rVert$.
+\item \parolachiave{Evoluzione.} Fra due misure lo stato evolve secondo $\ket{\psi(t)}=\hat U(t)\ket{\psi(0)}$ con $\hat U$ unitario.
+\end{enumerate}
+\end{formulabox}
+
+Il postulato 3 contiene due affermazioni distinte: l'assegnazione delle probabilità e la proiezione dello stato. È la seconda a rendere la misura non reversibile.
+\end{frame}
+
+\begin{frame}{I quattro postulati e i loro ruoli}
+\small
+I postulati rispondono a quattro domande distinte, ed è utile tenerle separate quando si affronta un problema nuovo.
+\diagrammacommentato[0.88]{\DiagPostulati}{%
+La lettura operativa dei quattro postulati è la seguente: il primo stabilisce che cosa sia lo stato, il secondo che cosa si possa chiedere al sistema, il terzo che cosa si ottenga formulando tale domanda, il quarto come lo stato evolva quando non lo si interroga. Il terzo è l'unico non lineare e l'unico irreversibile: tutta la specificità del formalismo, e tutte le difficoltà interpretative, si concentrano lì. Gli altri tre sono algebra lineare.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{I postulati, in forma operativa: rappresentazione grafica}
+\small
+La figura rappresenta il postulato di proiezione: la misura elimina la componente ortogonale all'esito osservato e riporiguraslide[0.56]{\DiagMisuraProiezione}
+
+\begin{nucleo}[Lettura del diagramma]
+La componente ortogonale all'esito viene eliminata, non ridotta: l'informazione che portava è perduta e nessuna operazione successiva la recupera. La divisione per la norma del proiettato riporta lo stato a lunghezza unitaria, come richiede l'interpretazione probabilistica. Ripetendo subito la stessa misura si ottiene con certezza il medesimo esito, poiché lo stato si trova già nell'autospazio.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Valore atteso e varianza}
+\small
+Ripetendo molte volte la misura di $\hat A$ su copie identiche dello stato $\ket\psi$, la media dei risultati è
+\[
+\langle \hat A\rangle_\psi=\sum_k a_k\,\Prob(a_k)=\bra{\psi}\hat A\ket{\psi},
+\]
+espressione che si ottiene sostituendo la decomposizione spettrale nella regola di Born. La dispersione dei risultati è misurata dalla varianza
+\[
+(\Delta A)^{2}=\langle \hat A^{2}\rangle-\langle \hat A\rangle^{2}.
+\]
+
+\begin{esempio}[Calcolo completo su un qubit]
+Sia $\ket\psi=\ket0$ e $\hat A=\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Allora
+\[
+\langle\sigma_x\rangle=\bra{0}\sigma_x\ket{0}=(1,0)\begin{pmatrix}0\\1\end{pmatrix}=0,
+\qquad
+\sigma_x^{2}=I\ \Longrightarrow\ \langle\sigma_x^{2}\rangle=1,
+\]
+da cui $(\Delta \sigma_x)^{2}=1-0=1$, cioè $\Delta\sigma_x=1$. Il valore medio è nullo ma la dispersione è massima: le misure danno $+1$ e $-1$ con probabilità $1/2$ ciascuna. Sulla stessa $\ket0$ si ha invece $\langle\sigma_z\rangle=1$ e $\Delta\sigma_z=0$, esito certo.
+\end{esempio}
+
+\begin{errorebox}[Valore atteso e valore osservabile]
+Il valore atteso non è in generale un risultato ottenibile: $\langle\sigma_x\rangle=0$ mentre gli unici esiti possibili sono $\pm1$. È una media su molte ripetizioni e richiede la ripreparazione dello stato prima di ogni misura, poiché una misura modifica in generale lo stato; un autostato dell'osservabile può invece restare invariato.
+\end{errorebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: valori attesi, varianze e commutatori}
+\small
+Valori attesi e varianze si calcolano sempre allo stesso modo, e i commutatori dicono quali osservabili si possano misurare insieme.
+
+\begin{esempio}[Tutti e tre i valori attesi per uno stato assegnato]
+Sia $\ket\psi=\tfrac{\sqrt3}{2}\ket0+\tfrac12\ket1$, con $\alpha=\sqrt3/2$ e $\beta=1/2$ reali. Le formule generali sono
+\[
+\langle\sigma_z\rangle=|\alpha|^{2}-|\beta|^{2},
+\qquad
+\langle\sigma_x\rangle=2\,\mathrm{Re}(\alpha^{*}\beta),
+\qquad
+\langle\sigma_y\rangle=2\,\mathrm{Im}(\alpha^{*}\beta).
+\]
+Si ottiene $\langle\sigma_z\rangle=\tfrac34-\tfrac14=\tfrac12$, $\langle\sigma_x\rangle=\tfrac{\sqrt3}{2}=0{,}866$ e $\langle\sigma_y\rangle=0$. Il vettore di Bloch è $\vect r=(0{,}866,\ 0,\ 0{,}5)$, di modulo $1$: lo stato è puro, e giace nel piano $xz$ a \SI{60}{\degree} dall'asse $z$.
+\end{esempio}
+
+\begin{esempio}[Varianza e verifica di Robertson]
+Sullo stesso stato, poiché $\sigma_k^{2}=I$ si ha $\langle\sigma_k^{2}\rangle=1$ per ogni $k$, quindi
+\[
+\Delta\sigma_x=\sqrt{1-0{,}75}=0{,}5,
+\qquad
+\Delta\sigma_y=\sqrt{1-0}=1 .
+\]
+Il prodotto vale $0{,}5$, e il limite di Robertson richiede $\Delta\sigma_x\Delta\sigma_y\ge|\langle\sigma_z\rangle|=0{,}5$. La disuguaglianza è satura: lo stato è di minima indeterminazione per questa coppia di osservabili.
+\end{esempio}
+
+\begin{esempio}[Calcolo esplicito di un commutatore]
+\[
+\sigma_x\sigma_y=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix}
+=\begin{pmatrix}\ii&0\\0&-\ii\end{pmatrix}=\ii\sigma_z,
+\qquad
+\sigma_y\sigma_x=-\ii\sigma_z,
+\]
+da cui $[\sigma_x,\sigma_y]=2\ii\sigma_z$. Al contrario $[\sigma_z,\sigma_z^{2}]=[\sigma_z,I]=0$: un'osservabile commuta sempre con qualunque sua funzione, e infatti misurare $\sigma_z$ determina anche $\sigma_z^{2}$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Commutatori e osservabili incompatibili}
+\small
+Due osservabili che non commutano non ammettono, in generale, una base completa comune di autostati; la conseguenza si tocca con mano sugli esempi.
+
+\begin{definizionebox}[Commutatore]
+\[
+[\hat A,\hat B]=\hat A\hat B-\hat B\hat A .
+\]
+Due osservabili si dicono \parolachiave{compatibili} se $[\hat A,\hat B]=0$, \parolachiave{incompatibili} altrimenti.
+\end{definizionebox}
+
+Il significato fisico è diretto. Due operatori hermitiani commutano se e solo se ammettono una base comune di autovettori. In tal caso le grandezze possono essere definite congiuntamente e le misure proiettive sono compatibili. Se non commutano manca una base completa comune, benché possano esistere singoli autovettori condivisi; per stati opportuni l'ordine delle misure può allora cambiare le statistiche.
+
+\begin{formulabox}[Relazione di indeterminazione di Robertson]
+Per ogni stato e per ogni coppia di osservabili
+\[
+\Delta A\,\Delta B\ \ge\ \frac{1}{2}\bigl|\langle[\hat A,\hat B]\rangle\bigr| .
+\]
+\end{formulabox}
+
+Applicata a posizione e quantità di moto, per le quali $[\hat x,\hat p]=\ii\hbar$, fornisce il caso storicamente noto:
+\[
+\Delta x\,\Delta p\ \ge\ \frac{\hbar}{2}.
+\]
+
+\begin{errorebox}[Non è un disturbo strumentale]
+La disuguaglianza non afferma che gli strumenti perturbino il sistema: fornisce un limite inferiore dipendente dallo stato. Per $x$ e $p$ il commutatore è proporzionale all'identità e il limite è sempre $\hbar/2$; per osservabili generiche il valore atteso del commutatore può invece annullarsi anche quando gli operatori non commutano.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Commutatori e osservabili incompatibili: rappresentazione grafica}
+\small
+I due cammini corrispondono ai due ordini di applicazione; la loro differenza è il commutatore applicato allo stato.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il commutatore come difetto di chiusura}
+\small
+Il commutatore misura di quanto due operazioni differiscano quando se ne scambia l'ordine. Il diagramma lo rende un cammino nel grafo delle composizioni.
+\duepiani[0.34]{\DiagCommutatore}{%
+Il difetto di chiusura fra i due cammini è per definizione
+\[
+[\hat A,\hat B]=\hat A\hat B-\hat B\hat A ,
+\]
+e il diagramma si chiude se e soltanto se esso è nullo. Per le matrici di
+Pauli si ha invece
+\[
+[\sigma_x,\sigma_y]=2\ii\,\sigma_z\neq0 .
+\]
+}{%
+Il cammino superiore del disegno applica prima $\hat A$ e poi $\hat B$, quello
+inferiore nell'ordine opposto; il segmento che separa i due punti di arrivo è
+il commutatore. Quando esso si annulla i due punti coincidono, le due
+osservabili ammettono autostati comuni e possono essere misurate insieme;
+altrimenti no, ed è l'origine della relazione di indeterminazione.}\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Relazione di Robertson: dimostrazione, prima parte}
+\small
+La relazione che segue viene spesso presentata come un limite alla precisione degli strumenti, e non lo è. Essa riguarda le indeterminazioni statistiche di due osservabili su copie identiche dello stesso stato, e discende per via puramente algebrica dalla disuguaglianza di Cauchy e Schwarz applicata a due vettori costruiti a partire dagli operatori. Nessuna proprietà degli apparati vi compare, e la dimostrazione che segue non contiene alcun elemento fisico: è opportuno percorrerla per intero proprio per constatarlo.
+
+La disuguaglianza $\Delta A\,\Delta B\ge\frac12|\langle[\hat A,\hat B]\rangle|$ è stata enunciata; se ne riporta la dimostrazione, che richiede soltanto la disuguaglianza di Cauchy e Schwarz.
+
+\textbf{Passo 1: operatori centrati.} Si definiscono
+\[
+\delta\hat A=\hat A-\langle\hat A\rangle,
+\qquad
+\delta\hat B=\hat B-\langle\hat B\rangle,
+\]
+dove i valori attesi sono presi sullo stato $\ket\psi$ considerato. Con questa notazione le varianze si scrivono
+\[
+(\Delta A)^{2}=\bra\psi(\delta\hat A)^{2}\ket\psi=\lVert \delta\hat A\ket\psi\rVert^{2},
+\qquad
+(\Delta B)^{2}=\lVert \delta\hat B\ket\psi\rVert^{2},
+\]
+avendo usato l'hermiticità di $\delta\hat A$ per spostare un fattore da destra a sinistra nel prodotto interno.
+
+\textbf{Passo 2: applicazione di Cauchy e Schwarz.} Posti $\ket{f}=\delta\hat A\ket\psi$ e $\ket{g}=\delta\hat B\ket\psi$, la disuguaglianza fornisce
+\[
+\lVert f\rVert^{2}\,\lVert g\rVert^{2}\ \ge\ |\braket{f}{g}|^{2},
+\qquad\text{cioè}\qquad
+(\Delta A)^{2}(\Delta B)^{2}\ \ge\ \bigl|\bra\psi\delta\hat A\,\delta\hat B\ket\psi\bigr|^{2}.
+\]
+
+\textbf{Passo 3: decomposizione del prodotto.} Ogni prodotto di due operatori si scrive come somma di una parte antisimmetrica e una simmetrica:
+\[
+\delta\hat A\,\delta\hat B
+=\underbrace{\frac{1}{2}\bigl[\delta\hat A,\delta\hat B\bigr]}_{\text{commutatore}}
++\underbrace{\frac{1}{2}\bigl\{\delta\hat A,\delta\hat B\bigr\}}_{\text{anticommutatore}} ,
+\]
+come si verifica sommando le due definizioni: $\frac12(AB-BA)+\frac12(AB+BA)=AB$.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Relazione di Robertson: dimostrazione, seconda parte}
+\small
+\textbf{Passo 4: natura dei due valori attesi.} Il commutatore di due operatori hermitiani è \emph{anti}hermitiano, poiché
+\[
+\begin{aligned}
+[\hat A,\hat B]^{\dagger} &=(\hat A\hat B-\hat B\hat A)^{\dagger} \\
+&=\hat B\hat A-\hat A\hat B \\
+&=-[\hat A,\hat B],
+\end{aligned}
+\]
+e il valore atteso di un operatore antihermitiano è immaginario puro. L'anticommutatore è invece hermitiano e ha valore atteso reale. Dunque, ponendo
+\[
+\bra\psi[\delta\hat A,\delta\hat B]\ket\psi=\ii\,c
+\quad (c\in\Real),
+\qquad
+\bra\psi\{\delta\hat A,\delta\hat B\}\ket\psi=d
+\quad (d\in\Real),
+\]
+Il prodotto dei due scarti si scompone nella parte antisimmetrica, che porta il commutatore, e in quella simmetrica, che porta l'anticommutatore:
+\[
+\bra\psi\delta\hat A\,\delta\hat B\ket\psi=\frac{\ii c}{2}+\frac{d}{2} .
+\]
+
+\textbf{Passo 5: modulo quadrato.} Poiché i due addendi sono uno immaginario puro e l'altro reale, il modulo quadrato è la somma dei quadrati:
+\[
+\bigl|\bra\psi\delta\hat A\,\delta\hat B\ket\psi\bigr|^{2}
+=\frac{c^{2}}{4}+\frac{d^{2}}{4}\ \ge\ \frac{c^{2}}{4}.
+\]
+
+\textbf{Passo 6: conclusione.} Combinando con il passo 2:
+\[
+(\Delta A)^{2}(\Delta B)^{2}\ \ge\ \frac{c^{2}}{4}
+=\frac{1}{4}\bigl|\bra\psi[\delta\hat A,\delta\hat B]\ket\psi\bigr|^{2}.
+\]
+Resta da osservare che $[\delta\hat A,\delta\hat B]=[\hat A,\hat B]$, poiché le costanti sottratte commutano con qualunque operatore. Estraendo la radice:
+\[
+\boxed{\ \Delta A\,\Delta B\ \ge\ \frac{1}{2}\bigl|\langle[\hat A,\hat B]\rangle\bigr|\ }
+\]
+
+\begin{nucleo}[Portata della dimostrazione]
+Il limite inferiore proviene dal solo termine di commutatore; il contributo dell'anticommutatore, scartato al passo 5, rende la disuguaglianza in generale non stretta. La disuguaglianza è satura soltanto per stati in cui l'anticommutatore centrato ha valore atteso nullo e vale l'uguaglianza in Cauchy e Schwarz, cioè quando $\delta\hat B\ket\psi$ è proporzionale a $\delta\hat A\ket\psi$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Relazione di Robertson: applicazioni}
+\setlength{\parskip}{0.30em}%
+\small
+\textbf{Caso di posizione e impulso.} Con $[\hat x,\hat p]=\ii\hbar$ il valore atteso del commutatore è $\ii\hbar$ per ogni stato, quindi
+\[
+\Delta x\,\Delta p\ \ge\ \frac{1}{2}\bigl|\ii\hbar\bigr|=\frac{\hbar}{2}.
+\]
+Il limite non dipende dallo stato: è la forma in cui la relazione è comunemente citata.
+
+\textbf{Caso dello spin.} Con $[\sigma_x,\sigma_y]=2\ii\sigma_z$:
+\[
+\Delta\sigma_x\,\Delta\sigma_y\ \ge\ \frac{1}{2}\bigl|\langle 2\ii\sigma_z\rangle\bigr|
+=\bigl|\langle\sigma_z\rangle\bigr| .
+\]
+Qui il limite \emph{dipende} dallo stato, e si annulla per gli stati equatoriali della sfera di Bloch.
+
+\begin{esempio}[Verifica della saturazione su $\ket0$]
+Sullo stato $\ket0$ si ha $\langle\sigma_z\rangle=1$, quindi il limite vale $1$. Le dispersioni si calcolano da $\sigma_k^{2}=I$:
+\[
+(\Delta\sigma_x)^{2}=\langle\sigma_x^{2}\rangle-\langle\sigma_x\rangle^{2}
+=1-0^{2}
+=1,
+\qquad
+(\Delta\sigma_y)^{2}=1-0=1,
+\]
+da cui $\Delta\sigma_x\Delta\sigma_y=1$, esattamente pari al limite: la disuguaglianza è satura.
+\end{esempio}
+
+\begin{esempio}[Uno stato intermedio]
+Per $\ket\psi=\tfrac{\sqrt3}{2}\ket0+\tfrac12\ket1$ si è calcolato $\langle\sigma_x\rangle=0{,}866$, $\langle\sigma_y\rangle=0$, $\langle\sigma_z\rangle=0{,}5$. Allora
+\[
+\Delta\sigma_x=\sqrt{1-0{,}75}=0{,}5,
+\qquad
+\Delta\sigma_y=\sqrt{1-0}=1,
+\qquad
+\Delta\sigma_x\Delta\sigma_y=0{,}5,
+\]
+mentre il limite vale $|\langle\sigma_z\rangle|=0{,}5$: di nuovo saturata. Gli esempi scelti saturano Robertson; un generico stato puro di qubit non la satura necessariamente. Per $\sigma_x$ e $\sigma_y$ l'uguaglianza richiede condizioni ulteriori, ad esempio $r_x r_y=0$ nella rappresentazione di Bloch.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Il vincolo di indeterminazione in forma grafica}
+\small
+La relazione di Robertson vieta una regione del piano che ha per coordinate le due indeterminazioni.
+\diagrammacommentato[0.36]{\DiagIndeterminazione}{%
+Il confine è un'iperbole: il prodotto delle indeterminazioni non scende sotto la metà del modulo del valore atteso del commutatore. Ridurre l'una costringe ad accrescere l'altra, e nessun perfezionamento dell'apparato sposta il confine. Se le osservabili commutano l'iperbole degenera negli assi e il vincolo scompare.}
+\end{frame}
+\end{document}

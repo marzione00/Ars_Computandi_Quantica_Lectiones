@@ -1,0 +1,401 @@
+% =====================================================================
+%  Capitolo 3 -- Amplificazione, trasformata e fattorizzazione
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\capitolocorrente}{Capitolo 3 \textbullet\ Amplificazione, trasformata e fattorizzazione}
+
+\title[Capitolo 3 \textbullet\ Algoritmi]{Amplificazione, trasformata e fattorizzazione}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q3-05-storia-sintesi-algoritmi]{Sintesi storica e limiti del modello}
+\renewcommand{\capitolocorrente}{Sintesi storica e limiti del modello}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q3.05}}}\\[1mm]
+    {\LARGE\structure{\textbf{Sintesi storica e limiti del modello}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+
+\begin{frame}{Confronto sistematico fra i due modelli}
+\small
+Il quadro d'insieme raccoglie le grandezze calcolate nelle sezioni precedenti.
+\diagrammacommentato[0.52]{\DiagConfrontoModelli}{%
+Le prime due righe registrano capacità che il modello classico possiede e
+quello quantistico no, e che nessun progresso tecnico introdurrà, poiché
+discendono dai postulati. Le righe centrali registrano i vantaggi
+computazionali, di cui soltanto quello sulla trasformata richiede la
+precisazione che il risultato non è leggibile componente per componente.
+L'ultima riga è tecnologica e destinata a cambiare. Un confronto che riporti
+soltanto le righe centrali è incompleto.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Confronto dettagliato: la trasformata nei due modelli}
+\small
+La voce più delicata delle stime di risorse richiede di essere svolta, poiché
+il confronto fra $O(N\log N)$ e $O(n^{2})$ è quello che più frequentemente
+viene riportato in modo scorretto.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{3.0cm}p{4.0cm}p{4.4cm}@{}}
+\toprule
+& \textbf{trasformata rapida} & \textbf{trasformata quantistica}\\
+\midrule
+ingresso & $N$ numeri in memoria & stato di $n$ qubit\\
+uscita & $N$ numeri in memoria & stato di $n$ qubit\\
+costo & $O(N\log N)$ operazioni & $O(n^{2})$ porte\\
+lettura dell'uscita & completa & un solo indice per esecuzione\\
+uso tipico & analisi di segnali & individuazione di periodicità\\
+sostituibilità & non sostituisce l'altra & non sostituisce l'altra\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{esempio}[Quanto costerebbe leggere l'uscita quantistica]
+Per ricostruire tutte le $N$ ampiezze occorrerebbe stimare $N$ moduli quadri
+con precisione $\varepsilon$, e ciascuna stima richiede $O(1/\varepsilon^{2})$
+esecuzioni. Il costo complessivo è
+\[
+O\!\left(\frac{N}{\varepsilon^{2}}\right),
+\]
+superiore a quello della trasformata rapida. Impiegare la versione quantistica
+per calcolare una trasformata è dunque controproducente.
+\end{esempio}
+
+\begin{nucleo}[La conclusione da trattenere]
+La trasformata quantistica non è una trasformata più veloce: è una
+trasformazione che prepara uno stato le cui probabilità di misura
+concentrano l'informazione su una proprietà globale dello spettro. Il suo uso
+legittimo è quello che compare nella ricerca del periodo, dove si misura una
+volta sola e si ricava un numero, non $N$ numeri.
+\end{nucleo}
+\end{frame}
+
+% =====================================================================
+\section[Storia]{Inquadramento storico}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Cronologia essenziale dello sviluppo del campo}
+\footnotesize
+Dopo averne studiato struttura, limiti ed estensioni, resta da collocare gli algoritmi nel loro ordine storico. Gli algoritmi trattati in questo capitolo e nel precedente nascono in un
+intervallo breve, e la successione richiede una verifica.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rll@{}}
+\toprule
+anno & autore & contributo\\
+\midrule
+$1985$ & Deutsch & macchina di Turing quantistica; primo algoritmo\\
+$1992$ & Deutsch e Jozsa & estensione a $n$ bit\\
+$1993$ & Bernstein e Vazirani & complessità quantistica; il problema omonimo\\
+$1994$ & Simon & prima separazione esponenziale relativa a un oracolo\\
+$1994$ & Shor & fattorizzazione e logaritmo discreto in tempo polinomiale\\
+$1996$ & Grover & ricerca non strutturata in $O(\sqrt N)$\\
+$1997$ & Bennett e altri & limite inferiore $\Omega(\sqrt N)$: Grover è ottimale\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Il ruolo di Simon]
+Shor ha dichiarato di essere partito dal lavoro di Simon, apparso pochi mesi
+prima: la struttura è la medesima, con la trasformata di Fourier su
+$\mathbb{Z}_N$ al posto di quella su $(\mathbb{Z}_2)^{n}$. Un problema
+artificiale e privo di applicazioni ha dunque condotto, nel giro di un anno,
+al risultato di maggiore rilievo pratico del campo.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Effetto sulla crittografia e reazione normativa}
+\small
+L'effetto dei due algoritmi sui sistemi in uso non è uniforme, e la tavola
+seguente lo distingue sistema per sistema. Va letta tenendo presente la
+differenza di statuto stabilita poco sopra: dove compare Shor l'effetto sarebbe
+totale ma dipende da un dispositivo che non esiste; dove compare Grover
+l'effetto è parziale e si neutralizza allungando le chiavi.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{3.5cm}p{3.2cm}p{4.6cm}@{}}
+\toprule
+\textbf{Sistema} & \textbf{Fondamento} & \textbf{Effetto di un dispositivo su larga scala}\\
+\midrule
+RSA & fattorizzazione & compromesso da Shor\\
+Diffie--Hellman & logaritmo discreto & compromesso da Shor\\
+curve ellittiche & logaritmo discreto & compromesso da Shor, con meno qubit\\
+AES a 128 bit & ricerca di chiave & indebolito da Grover: si passa a 256\\
+funzioni di hash & resistenza alle collisioni & indebolite in misura modesta\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Ragioni della migrazione in corso]
+Il traffico cifrato oggi può essere registrato e potrebbe essere decifrato in futuro se saranno disponibili dispositivi sufficienti: è la
+strategia detta \emph{raccogli ora, decifra poi}. I dati con
+riservatezza pluridecennale vanno protetti prima che un dispositivo di quel tipo esista.
+Nel 2024 il NIST ha pubblicato i primi standard post-quantistici, fondati su
+reticoli e su funzioni di hash, e le amministrazioni hanno avviato piani di
+migrazione con orizzonti fra il 2030 e il 2035.
+\end{nucleo}
+
+\begin{errorebox}[Una precisazione sulle tempistiche]
+Nessuna delle previsioni sulla disponibilità di un dispositivo capace di
+fattorizzare chiavi reali costituisce una stima verificabile con valore predittivo consolidato. La migrazione è
+motivata dalla durata della riservatezza dei dati e dai tempi lunghi di
+sostituzione delle infrastrutture, non da una data attesa.
+\end{errorebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{La vicenda di Shor, 1994}
+\footnotesize
+Il risultato non nasce direttamente da un programma di ricerca sulla crittografia. Shor
+lavorava ai Bell Laboratories su problemi di ottimizzazione, e giunse alla
+fattorizzazione partendo dal lavoro di Simon, apparso pochi mesi prima su un
+problema artificiale e privo di applicazioni.
+
+\begin{esempio}[La successione dei passi]
+Simon mostra nel 1994 che una funzione con periodo nascosto in
+$(\mathbb{Z}_2)^{n}$ si tratta con la trasformata di Hadamard. Shor osserva
+che la periodicità dell'esponenziale modulare vive invece in $\mathbb{Z}_N$, e
+che vi corrisponde la trasformata di Fourier discreta. Il resto della
+costruzione, cioè la riduzione della fattorizzazione al periodo, era già
+noto dagli anni Settanta e non richiedeva alcuna nozione quantistica.
+\end{esempio}
+
+\begin{nucleo}[Rilevanza della vicenda]
+Il risultato di maggiore rilievo pratico del campo emerge quindi da una linea di ricerca
+originata da un problema costruito senza alcuna applicazione in vista. È un argomento che ricorre nella
+storia della matematica, e va tenuto presente quando si giudica
+l'utilità di una linea di ricerca: la teoria dei numeri fu a lungo citata come
+esempio di disciplina priva di ricadute, prima di divenire il fondamento della
+crittografia a chiave pubblica.
+\end{nucleo}
+
+\begin{esempio}[La prima reazione della comunità crittografica]
+La comunicazione del 1994 contribuì a un aumento repentino dell'interesse per il
+calcolo quantistico, che fino ad allora era rimasto soprattutto un ambito di ricerca teorica. Il
+numero di articoli pubblicati sul tema passò da poche decine annue a diverse
+centinaia nel giro di tre anni, e i primi finanziamenti pubblici consistenti
+seguirono in tempi molto rapidi.
+\end{esempio}
+
+\begin{errorebox}[Una precisazione sulla paternità]
+La riduzione della fattorizzazione al calcolo dell'ordine era nota da tempo, e
+compare in lavori di Miller del 1976. Il contributo di Shor consiste nella
+determinazione efficiente dell'ordine, non nella riduzione. Attribuirgli
+l'intero schema è impreciso, e trascura il fatto che tre passi su quattro
+sono aritmetica classica.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La vicenda di Grover, 1996}
+\footnotesize
+Due anni dopo Shor, Grover pubblica un risultato di natura diversa: non un
+guadagno esponenziale su un problema strutturato, ma un guadagno quadratico in un
+modello di ricerca non strutturata.
+
+\begin{esempio}[La formulazione originale]
+L'articolo si intitolava, nella traduzione, «un algoritmo meccanico
+quantistico rapido per la ricerca in una base di dati». La formulazione
+suggeriva un'applicazione alle basi di dati che studi successivi hanno mostrato inappropriata:
+una base di dati reale è indicizzata, e la ricerca vi costa già poco. Il
+risultato si applica alla ricerca fra le soluzioni possibili di un problema,
+non fra le righe di una tabella.
+\end{esempio}
+
+\begin{nucleo}[La generalità come pregio e come limite]
+L'algoritmo non richiede alcuna struttura, e in questo consiste il suo valore:
+si applica a qualunque problema di ricerca. Proprio per questo il guadagno è
+soltanto quadratico: il limite inferiore dimostrato l'anno successivo stabilisce
+che nulla di meglio è possibile senza sfruttare struttura. Un guadagno
+esponenziale richiede necessariamente una struttura da sfruttare, come la
+periodicità nel caso di Shor.
+\end{nucleo}
+
+\begin{esempio}[Amplificazione di ampiezza come schema generale]
+Brassard, Høyer, Mosca e Tapp mostrarono nel 2000 che la costruzione si applica
+a qualunque algoritmo che produca la soluzione con probabilità $p$: ripetendolo
+si passa da $O(1/p)$ ripetizioni a $O(1/\sqrt p)$. L'algoritmo di Grover è il
+caso particolare $p=1/N$. È la forma in cui il risultato compare con maggiore frequenza
+nelle applicazioni, per esempio nel conteggio approssimato delle soluzioni.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Discussione: condizioni per un vantaggio quantistico}
+\small
+I due algoritmi trattati suggeriscono un criterio che è opportuno rendere
+esplicito perché orienta la scelta dei problemi.
+
+\begin{metodobox}[Tre condizioni ricorrenti]
+\begin{enumerate}
+\item la risposta deve essere una proprietà \emph{globale} della funzione,
+      non il suo valore in un punto: la misura restituisce un solo esito;
+\item deve esistere una struttura algebrica che una trasformata sappia
+      riconoscere, come la periodicità;
+\item l'oracolo e le sue potenze devono ammettere una realizzazione
+      efficiente, altrimenti il costo si sposta là.
+\end{enumerate}
+\end{metodobox}
+
+\begin{esempio}[Un problema che soddisfa le tre condizioni]
+La fattorizzazione: la risposta è il periodo, proprietà globale; la struttura
+è la periodicità in $\mathbb{Z}_N$; l'esponenziale modulare ammette potenze
+calcolabili per quadrature successive, cioè $a^{2^{k}}$ si ottiene elevando al
+quadrato $k$ volte. È la terza condizione a rendere il problema trattabile,
+e la sua assenza a escludere molti altri.
+\end{esempio}
+
+\begin{esempio}[Un problema che ne soddisfa soltanto una]
+Trovare il minimo di una funzione arbitraria su $N$ punti: la risposta è
+globale, ma non vi è struttura algebrica e l'oracolo non ha potenze
+significative. Il meglio ottenibile è l'amplificazione di ampiezza, con
+guadagno quadratico. Nessuna scelta di trasformata migliora la situazione, e
+il limite inferiore lo esclude.
+\end{esempio}
+
+\begin{esempio}[Il caso dei sistemi lineari]
+L'algoritmo di Harrow, Hassidim e Lloyd risolve $Ax=b$ in tempo logaritmico
+nella dimensione, ma restituisce lo stato $\ket{x}$ e non il vettore: se ne
+possono estrarre valori attesi, non le componenti. Le condizioni sono
+soddisfatte soltanto se la domanda riguarda una proprietà globale della
+soluzione, e le ipotesi sulla matrice sono restrittive. È l'esempio più
+citato di risultato la cui portata viene comunemente sopravvalutata.
+\end{esempio}
+
+\begin{errorebox}[Il fraintendimento più diffuso]
+Che un dispositivo quantistico «provi tutte le possibilità insieme». La
+sovrapposizione consente di applicare l'oracolo a tutti gli ingressi in una
+volta, ma la misura restituisce un solo esito, scelto secondo il modulo quadro
+delle ampiezze. Senza interferenza costruita apposta, l'esito è indistinguibile
+da un'estrazione a sorte, e nessun vantaggio si materializza.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: stime di risorse, con le loro incertezze}
+\small
+Le cifre che seguono sono stime tecniche aggiornabili e vanno lette con la consapevolezza che
+sono cambiate di due ordini di grandezza in poco più di un decennio. La
+variazione non riflette progressi diretti dell'hardware sperimentale, poiché nessun dispositivo di
+quella scala esiste, ma miglioramenti nei metodi di correzione d'errore e nei
+compilatori di circuiti aritmetici. Chi voglia servirsi di questi numeri per
+una decisione dovrebbe quindi guardare alla tendenza più che al valore
+puntuale, e considerarli un limite superiore che continuerà a scendere.
+
+\begin{esempio}[Evoluzione delle stime per RSA-2048]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}llr@{}}
+\toprule
+anno & autori & qubit fisici stimati\\
+\midrule
+$2012$ & Fowler e altri & $\approx 10^{9}$\\
+$2019$ & Gidney e Ekerå & $2\cdot 10^{7}$\\
+$2021$ & varie ottimizzazioni & $\approx 10^{7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La riduzione di due ordini di grandezza in un decennio non deriva da
+progressi nei dispositivi, ma da miglioramenti nei codici di correzione e
+nella compilazione aritmetica. Le stime future possono ridursi ancora.
+\end{esempio}
+
+\begin{esempio}[Il conto della correzione d'errore]
+Con un tasso di errore per porta di $10^{-3}$ e un codice di superficie, il
+numero di qubit fisici per qubit logico cresce come $d^{2}$, dove la distanza
+$d$ del codice deve soddisfare approssimativamente
+\[
+\left(\frac{p}{p_{\text{soglia}}}\right)^{(d+1)/2}<p_{\text{voluto}} .
+\]
+Con $p=10^{-3}$, soglia $10^{-2}$ e errore logico voluto $10^{-15}$ si ottiene
+$d\simeq 27$, cioè circa settecento qubit fisici per ciascun logico.
+\end{esempio}
+
+\begin{esempio}[Confronto con lo stato attuale dei dispositivi]
+I processori disponibili contano qualche centinaio di qubit fisici con tassi
+di errore fra $10^{-3}$ e $10^{-2}$. Il divario rispetto ai dieci milioni
+stimati è di quattro o cinque ordini di grandezza nel numero, e di uno o due
+nel tasso di errore. Entrambi i divari vanno colmati; nel modello di stima adottato, il secondo pesa più
+del primo, poiché riduce in modo più che proporzionale il numero necessario.
+\end{esempio}
+
+\begin{errorebox}[Sulle previsioni temporali]
+Le stime pubblicate sulla data di disponibilità variano di decenni e non costituiscono
+previsioni verificabili con valore predittivo consolidato. Le decisioni di migrazione crittografica si
+fondano sulla durata della riservatezza dei dati e sui tempi di sostituzione
+delle infrastrutture, entrambi misurabili, non su una data attesa.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Le cinque idee del capitolo, I}
+\small
+Il capitolo ha percorso una strada lunga, dalla ricerca in un elenco senza
+indice fino alle stime di risorse per la fattorizzazione di una chiave RSA, e
+occorre raccogliere in forma esplicita ciò che di essa va trattenuto anche quando i
+dettagli non sono più immediatamente presenti. Le idee sono cinque, e ciascuna è indipendente dalle
+altre: ricordarne anche solo tre consente di conservare l'ossatura del capitolo.
+
+\begin{nucleo}[Sintesi]
+\begin{enumerate}
+\item L'amplificazione converte una differenza di segno in una differenza di
+      ampiezza, mediante una riflessione attorno alla media che sulle
+      probabilità sarebbe priva di senso.
+\item La ricerca si riduce a una rotazione in un piano di dimensione due,
+      qualunque sia il numero di qubit, e il numero di iterazioni va calcolato
+      in anticipo perché la probabilità è periodica.
+\end{enumerate}
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Le cinque idee del capitolo, seguito}
+\small
+La sintesi prosegue con le idee che riguardano i limiti anziché i risultati.
+
+\begin{nucleo}[Sintesi, seconda parte]
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item La trasformata di Fourier quantistica è efficiente perché il suo
+      risultato è uno stato \emph{prodotto}, non entangled.
+\item La stima di fase trasferisce su un registro ausiliario una fase
+      altrimenti inosservabile, e vi riesce soltanto se le potenze
+      dell'operatore sono calcolabili efficientemente.
+\item La fattorizzazione è per tre quarti aritmetica classica: la parte
+      quantistica determina un periodo, nient'altro.
+\end{enumerate}
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Le cinque idee del capitolo, II}
+\small
+Alla sintesi è opportuno affiancare il suo complemento negativo, cioè le due
+affermazioni che il capitolo autorizza a smentire. Entrambe circolano
+largamente nella divulgazione e in parte della letteratura applicativa, ed
+entrambe attribuiscono ai risultati esposti una portata che essi non hanno.
+
+\begin{errorebox}[Due affermazioni da non fare]
+Che l'algoritmo di Shor dimostri un vantaggio generale del calcolo quantistico: non
+esiste alcun limite inferiore classico per la fattorizzazione. Che Grover
+renda insicura la crittografia simmetrica: raddoppiare la lunghezza della
+chiave ne annulla il vantaggio.
+\end{errorebox}
+\end{frame}
+\end{document}

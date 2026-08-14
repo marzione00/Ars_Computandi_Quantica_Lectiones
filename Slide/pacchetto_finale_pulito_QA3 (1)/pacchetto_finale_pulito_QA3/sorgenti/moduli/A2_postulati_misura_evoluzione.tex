@@ -1,0 +1,431 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Approfondimento: postulati, misura ed evoluzione}
+\title[Capitolo 1 \textbullet\ Postulati operativi]{Approfondimento operativo}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+\renewcommand{\capitolocorrente}{Postulati, misura ed evoluzione \textbullet\ Approfondimento}
+
+
+\title[A2-postulati-misura-evoluzione]{Addendum: postulati, misura ed evoluzione}
+\renewcommand{\capitolocorrente}{Addendum: postulati, misura ed evoluzione}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Appendice A2}}}\\[1mm]
+    {\LARGE\structure{\textbf{Addendum: postulati, misura ed evoluzione}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+\section{Postulati, misura ed evoluzione}
+
+\begin{frame}{Postulati in forma operativa}
+\small
+Il presente blocco utilizza il formalismo appena introdotto per trattare tre passaggi ricorrenti nei circuiti quantistici: misura proiettiva, evoluzione unitaria e distinzione fra stato puro e miscela statistica.
+
+\begin{metodobox}[Schema]
+\[
+\text{preparazione}\rightarrow\text{evoluzione unitaria}\rightarrow\text{misura}\rightarrow\text{stato condizionato dall'esito}
+\]
+\end{metodobox}
+\end{frame}
+
+% =====================================================================
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Misura proiettiva: algoritmo operativo}
+L'algoritmo che segue si applica sempre negli stessi passaggi, qualunque sia lo stato e qualunque la base.
+
+\begin{fisicabox}[La procedura di proiezione]
+Poiché lo schema che segue si applica in modo meccanico, occorre richiamare a che cosa esso corrisponda nell'esperimento. Ciascun proiettore rappresenta una delle uscite fisicamente distinte dell'apparato: nella doppia fenditura sono le regioni dello schermo, in Stern e Gerlach i due fasci deviati, in un polarizzatore i due canali di uscita. Il numero che si calcola applicando il proiettore è la frazione di arrivi in quella uscita su molte ripetizioni.
+
+Lo stato che compare dopo la misura non descrive ciò che il sistema era prima della misura, ma lo stato che il sistema assume in conseguenza della sua associazione a quella uscita. Questa lettura rende meno problematico, sul piano dell'interpretazione della misura, il terzo passaggio dello schema, che è la parte che di solito lascia perplessi.
+\end{fisicabox}
+
+\small
+Il formalismo dei postulati diventa uno schema di calcolo. Data un'osservabile
+\[
+\hat A=\sum_k a_k P_k,
+\qquad
+P_jP_k=\delta_{jk}P_k,
+\qquad
+\sum_k P_k=I,
+\]
+e uno stato normalizzato $\ket{\psi}$, una misura ideale si tratta in quattro passi.
+
+\begin{metodobox}[Procedura]
+\begin{enumerate}
+\item Si applica ogni proiettore allo stato: $P_k\ket{\psi}$.
+\item Si calcola la norma quadrata: $p_k=\lVert P_k\ket{\psi}\rVert^2$.
+\item Si estrae un solo esito $a_k$ con probabilità $p_k$.
+\item Condizionatamente a quell'esito, lo stato diventa
+\[
+\ket{\psi_k'}=\frac{P_k\ket{\psi}}{\sqrt{p_k}},
+\qquad p_k>0 .
+\]
+\end{enumerate}
+\end{metodobox}
+
+\begin{nucleo}[Due livelli logici distinti]
+Prima dell'atto di misura il formalismo produce una distribuzione. Dopo l'osservazione di un esito concreto, produce un nuovo stato. Confondere distribuzione degli esiti e stato post-misura è una delle fonti più comuni di errori nei circuiti.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio: misura $Z$ passo per passo}
+\small
+Il primo esempio svolge i passaggi per intero su un caso in cui l'esito è incerto.
+
+Si consideri
+\[
+\ket{\psi}=\frac35\ket{0}+\frac45\ket{1},
+\qquad
+P_0=\proj{0},\quad P_1=\proj{1}.
+\]
+
+Il proiettore dell'esito zero prende la sola componente lungo $\ket{0}$, e
+la norma del risultato dà la probabilità.
+
+\begin{esempio}[Esito $0$]
+\[
+P_0\ket{\psi}
+=\ket{0}\bra{0}\left(\frac35\ket{0}+\frac45\ket{1}\right)
+=\frac35\ket{0}.
+\]
+\[
+\begin{aligned}
+p_0 &=\lVert P_0\ket{\psi}\rVert^2 \\
+&=\left|\frac35\right|^2 \\
+&=\frac{9}{25} \\
+&=0{,}36.
+\end{aligned}
+\]
+Se l'esito osservato è $0$, lo stato successivo è
+\[
+\ket{\psi_0'}=\frac{(3/5)\ket{0}}{\sqrt{9/25}}=\ket{0}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio: misura $Z$, il secondo esito}
+\small
+Il secondo esito si tratta allo stesso modo; la somma delle due probabilità fornisce il controllo.
+
+\begin{esempio}[Esito $1$]
+\[
+P_1\ket{\psi}=\frac45\ket{1},
+\qquad
+p_1=\left|\frac45\right|^2=\frac{16}{25}=0{,}64,
+\qquad
+\ket{\psi_1'}=\ket{1}.
+\]
+La somma $p_0+p_1=1$ verifica la completezza $P_0+P_1=I$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La stessa misura come circuito}
+\small
+La stessa operazione si rappresenta come circuito, con il simbolo di misura al posto dei proiettori.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=5mm]
+\lstick{$\ket{\psi}$} & \meter{} & \cw \rstick{$0$ con $p_0$, $1$ con $p_1$}
+\end{quantikz}
+\end{center}
+
+Il simbolo di misura non indica una matrice unitaria. È un'operazione probabilistica e condizionata dall'esito. La previsione prima della misura è
+\[
+\ket{\psi}=\frac35\ket{0}+\frac45\ket{1}
+\quad\Longrightarrow\quad
+(p_0,p_1)=\left(\frac{9}{25},\frac{16}{25}\right).
+\]
+Il ramo fisico realizzato in una singola esecuzione è uno solo:
+\[
+0:\quad \ket{\psi}\mapsto\ket{0},
+\qquad
+1:\quad \ket{\psi}\mapsto\ket{1}.
+\]
+
+\begin{errorebox}[Non è una porta]
+Una porta quantistica deve essere lineare, unitaria e reversibile. La misura non lo è: porta molti stati diversi nello stesso autostato condizionato dall'esito, e l'informazione sulle ampiezze non selezionate non è recuperabile dal singolo risultato.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misurare in base $X$: proiettori oppure cambio di base}
+Per una base diversa esistono due procedure equivalenti, entrambe da padroneggiare.
+
+\begin{fisicabox}[Ruotare lo stato invece di cambiare strumento]
+Nel laboratorio ottico misurare la polarizzazione lungo una direzione diversa non richiede uno strumento diverso: si ruota il polarizzatore, oppure, in modo del tutto equivalente, si lascia il polarizzatore fermo e si ruota la luce con una lamina prima di farla entrare. Nel circuito si adotta sempre la seconda via, poiché l'apparato di misura è uno solo e legge sempre lungo lo stesso asse.
+
+Le due formulazioni della misura in base ruotata, quella con i proiettori e quella con il cambio di base, corrispondono esattamente alle due manovre del banco ottico, e danno lo stesso risultato per la stessa ragione per cui girare il polarizzatore o girare la luce sono operazioni equivalenti.
+\end{fisicabox}
+
+\small
+La misura di $\sigma_x$ ha autostati
+\[
+\ket+=\frac{\ket{0}+\ket{1}}{\sqrt2},
+\qquad
+\ket-=\frac{\ket{0}-\ket{1}}{\sqrt2},
+\]
+e proiettori $P_+=\proj{+}$, $P_-=\proj{-}$.
+
+Per lo stato $\ket{0}$:
+\[
+P_+\ket{0}=\ket+\bra{ket}{+}{0}=\frac{1}{\sqrt2}\ket+,
+\qquad
+p_+=\frac12,
+\]
+Il conto per l'altro esito procede allo stesso modo, e la sovrapposizione
+fra $\ket{0}$ e $\ket-$ ha lo stesso modulo della sovrapposizione con $\ket+$, il che
+anticipa il risultato:
+\[
+P_-\ket{0}=\ket-\bra{ket}{-}{0}=\frac{1}{\sqrt2}\ket-,
+\qquad
+p_-=\frac12 .
+\]
+Dopo la misura lo stato è $\ket+$ oppure $\ket-$, non più $\ket{0}$.
+
+\begin{metodobox}[Circuito equivalente]
+Misurare in base $X$ equivale ad applicare $H$ e poi misurare in base $Z$:
+\[
+\begin{quantikz}[column sep=8mm,row sep=4mm]
+\lstick{$\ket{\psi}$} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\qquad
+\Prob(+)=\Prob(0\text{ dopo }H).
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misure sequenziali: $Z\to X\to Z$}
+Tre misure in successione mostrano che la seconda cancella l'informazione ottenuta dalla prima.
+
+\begin{fisicabox}[È l'esperimento di Stern e Gerlach in cascata]
+La sequenza seguente riproduce, nel linguaggio dei proiettori, il più istruttivo degli esperimenti del capitolo 1. Un primo apparato seleziona un fascio; un secondo, orientato lungo un asse diverso, lo divide di nuovo; un terzo, orientato come il primo, dovrebbe confermarne l'esito e invece divide ancora.
+
+La conclusione è che la seconda misura non ha in modo diretto aggiunto un'informazione alla prima: ne ha cancellata una. Non esiste pertanto un elenco di valori che il sistema porti con sé e che i vari apparati si limitino a leggere, e il calcolo seguente lo verifica passo per passo.
+\end{fisicabox}
+
+\small
+Prepariamo $\ket{0}$ e misuriamo nell'ordine $Z$, poi $X$, poi ancora $Z$.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=4mm]
+\lstick{$\ket{0}$} & \meter{$Z$} & \gate{H} & \meter{} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Passaggi formali]
+La prima misura $Z$ restituisce $0$ con probabilità $1$ e lascia lo stato $\ket{0}$.
+Misurare poi in base $X$ dà
+\[
+\Prob(+)=|\bra{ket}{+}{0}|^2=\frac12,
+\qquad
+\Prob(-)=|\bra{ket}{-}{0}|^2=\frac12.
+\]
+Se il risultato intermedio è $+$, lo stato diventa $\ket+$; se è $-$, diventa $\ket-$.
+La misura finale in base $Z$ dà in entrambi i rami
+\[
+\Prob(0|+)=\Prob(1|+)=\frac12,
+\qquad
+\Prob(0|-)=\Prob(1|-)=\frac12.
+\]
+\end{esempio}
+
+\begin{nucleo}[Messaggio]
+La misura intermedia in una base incompatibile cancella la certezza iniziale su $Z$. Non è rumore tecnico: è la proiezione prevista dal postulato di misura.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misurare solo una parte di un registro}
+\small
+Per un registro di due qubit, misurare il primo qubit in base computazionale non proietta necessariamente su un vettore: proietta su un sottospazio.
+
+\begin{esempio}[Stato non fattorizzato]
+\[
+\ket{\psi}=\frac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}.
+\]
+L'esito ``primo qubit uguale a $0$'' è associato al proiettore
+\[
+P_{q_0=0}=\proj{00}+\proj{01}.
+\]
+Il proiettore relativo alla misura del solo primo qubit raccoglie tutti i
+termini in cui il primo qubit vale zero e annulla gli altri, senza toccare il
+secondo. Allora
+\[
+P_{q_0=0}\ket{\psi}=\frac{\ket{00}+\ket{01}}{\sqrt3},
+\qquad
+p_0=\frac23.
+\]
+\end{esempio}
+
+\begin{esempio}[Stato condizionato all'esito]
+Condizionatamente all'esito $0$, lo stato normalizzato diventa
+\[
+\ket{\psi_0'}=\frac{\ket{00}+\ket{01}}{\sqrt2}
+=\ket{0}\otimes\ket+.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misura parziale: sviluppo del calcolo}
+\small
+Misurare un solo qubit di un registro richiede proiettori che agiscano sul qubit osservato e lascino intatto il resto.
+
+\begin{metodobox}[Motivazione dell'operazione]
+Nei circuiti reali si misurano spesso solo alcuni fili. Il formalismo corretto usa proiettori su sottospazi, non soltanto proiettori su singoli vettori di base.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Evoluzione unitaria: propagatore e composizione}
+\small
+Fra due misure l'evoluzione è deterministica e unitaria. Scriviamo
+\[
+\ket{\psi(t_2)}=U(t_2,t_1)\ket{\psi(t_1)}.
+\]
+Gli operatori di evoluzione obbediscono alla regola di composizione temporale
+\[
+U(t_3,t_1)=U(t_3,t_2)U(t_2,t_1),
+\qquad
+U(t,t)=I,
+\qquad
+U(t_2,t_1)^{-1}=U(t_1,t_2).
+\]
+
+\begin{nucleo}[Analogia con i circuiti]
+Un circuito senza misure intermedie è precisamente una composizione di evoluzioni unitarie:
+\[
+\ket{\psi_{\rm out}}=U_m\cdots U_2U_1\ket{\psi_{\rm in}}.
+\]
+L'ordine temporale nel disegno è da sinistra a destra; l'ordine algebrico nella moltiplicazione è da destra a sinistra.
+\end{nucleo}
+
+\begin{errorebox}[Punto di rottura della reversibilità]
+La composizione di porte unitarie è reversibile, mentre la misura non lo è; per questa ragione nei circuiti quantistici si separano nettamente evoluzione coerente e lettura classica finale.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Hamiltoniana come generatore di una porta}
+\small
+L'evoluzione nel tempo si ottiene esponenziando l'hamiltoniana; per un qubit il calcolo è esplicito.
+
+Se l'Hamiltoniana non dipende dal tempo,
+\[
+U(t)=\exp\left(-\frac{\ii}{\hbar}Ht\right).
+\]
+Per un qubit con
+\[
+H=\frac{\hbar\omega}{2}\sigma_z
+\]
+Poiché l'hamiltoniana è proporzionale a $\sigma_z$, l'esponenziale si
+calcola separatamente sui due autostati, e il risultato è una rotazione
+attorno all'asse $z$ di angolo proporzionale al tempo:
+\[
+U(t)=\exp\left(-\ii\frac{\omega t}{2}\sigma_z\right)
+=R_z(\omega t)
+=\begin{pmatrix}e^{-\ii\omega t/2}&0\\0&e^{\ii\omega t/2}\end{pmatrix}.
+\]
+
+\begin{esempio}[Applicazione a $\ket+$]
+\[
+\ket+=\frac{\ket{0}+\ket{1}}{\sqrt2}
+\quad\Longrightarrow\quad
+U(t)\ket+=\frac{e^{-\ii\omega t/2}\ket{0}+e^{\ii\omega t/2}\ket{1}}{\sqrt2}.
+\]
+A meno della fase globale $e^{-\ii\omega t/2}$,
+\[
+U(t)\ket+\sim\frac{\ket{0}+e^{\ii\omega t}\ket{1}}{\sqrt2}.
+\]
+L'energia non cambia le probabilità in base $Z$, ma accumula una fase relativa che diventa osservabile dopo una Hadamard.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Evoluzione, poi misura: interferometro come postulati}
+\small
+Il circuito già incontrato si rilegge ora applicando i quattro postulati uno per uno, dalla preparazione alla lettura.
+Il circuito $H-R_z(\phi)-H$ si legge interamente con i postulati.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Calcolo]
+\[
+\ket{0} \xrightarrow{H} \frac{\ket{0}+\ket{1}}{\sqrt2}
+\xrightarrow{R_z(\phi)}
+\frac{e^{-\ii\phi/2}\ket{0}+e^{\ii\phi/2}\ket{1}}{\sqrt2}.
+\]
+Dopo la seconda Hadamard:
+\[
+\ket{\psi_{\rm out}}
+=\cos\frac{\phi}{2}\ket{0}-\,\ii\sin\frac{\phi}{2}\ket{1},
+\]
+Applicando la regola di Born alle due componenti e servendosi della
+formula di bisezione per esprimere il risultato in funzione della sola
+fase accumulata, si ha
+\[
+\Prob(0)=\cos^2\frac{\phi}{2},
+\qquad
+\Prob(1)=\sin^2\frac{\phi}{2}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Interferometro: applicazione dei postulati}
+\small
+L'interferometro fornisce l'occasione per applicare i quattro postulati nell'ordine.
+
+\begin{nucleo}[Lettura]
+La fase è accumulata da un'evoluzione unitaria; la probabilità è prodotta dalla misura finale. Non c'è una probabilità ``nascosta'' prima della seconda Hadamard: c'è un'ampiezza che deve ancora interferire.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Stati puri e miscele statistiche}
+La distinzione che chiude il capitolo è la più delicata, e richiede uno strumento che i vettori non forniscono.
+
+\begin{fisicabox}[Due forme di incertezza]
+La distinzione che chiude il blocco è la più delicata dell'intero corso, e si coglie meglio sull'esperimento. Un fascio in sovrapposizione e un fascio composto per metà di un tipo e per metà dell'altro danno gli stessi conteggi allo schermo se lo si guarda in un modo solo. Ruotando l'apparato la differenza compare: il primo continua a mostrare frange, il secondo no.
+
+L'ignoranza classica, cioè il non sapere quale metà si stia osservando, non produce interferenza; la sovrapposizione invece la produce. Le due situazioni si descrivono con oggetti matematici diversi, ed è la ragione per cui il formalismo dei vettori non è sufficiente e occorre introdurre quello che segue.
+\end{fisicabox}
+
+\small
+Non sempre la preparazione produce un vettore noto. Se con probabilità $p_j$ si prepara $\ket{\psi_j}$, la descrizione operativa dello stato è l'operatore densità
+\[
+\rho=\sum_j p_j\proj{\psi_j},
+\qquad
+p_j\ge0,\quad \sum_jp_j=1.
+\]
+Le previsioni si calcolano con tracce:
+\[
+\Prob(a_k)=\tr(\rho P_k),
+\qquad
+\langle A\rangle=\tr(\rho A).
+\]
+
+\begin{esempio}[Miscela non polarizzata]
+\[
+\rho=\frac12\proj0+\frac12\proj1=\frac12 I.
+\]
+Misurando in qualunque base si ottengono due esiti equiprobabili. Non è lo stesso stato di $\ket+$: anche $\ket+$ dà esiti con uguale probabilità in base $Z$, ma dà esito $+$ certo in base $X$.
+\end{esempio}
+
+\begin{metodobox}[Criterio rapido]
+Per uno stato puro $\rho^2=\rho$ e $\tr(\rho^2)=1$. Per una miscela statistica propria, in generale $\tr(\rho^2)<1$. Nel caso non polarizzato di un qubit, $\tr(\rho^2)=1/2$.
+\end{metodobox}
+\end{frame}
+\end{document}

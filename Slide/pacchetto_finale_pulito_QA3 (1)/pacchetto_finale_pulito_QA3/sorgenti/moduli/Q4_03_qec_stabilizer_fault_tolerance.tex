@@ -1,0 +1,1196 @@
+% =====================================================================
+%  Capitolo 4 -- Hardware, rumore, compilazione e vincoli di esecuzione
+%
+%  Segue il capitolo 6 del manuale. Prende il posto del vecchio
+%  L04_algoritmi_avanzati, che ripeteva gli argomenti del capitolo 3.
+%  notazione essenziale, raccordi fra frame, riquadri di ancoraggio
+%  fisico, rimando al codice.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\input{../comune/preambolo_l04}
+
+\renewcommand{\capitolocorrente}{Capitolo 4 \textbullet\ Hardware, rumore e correzione}
+
+\title[Capitolo 4 \textbullet\ Hardware e rumore]{Hardware, rumore, compilazione e vincoli di esecuzione}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q4-03-qec-stabilizer-fault-tolerance]{QEC, stabilizer e fault tolerance}
+\renewcommand{\capitolocorrente}{QEC, stabilizer e fault tolerance}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q4.03}}}\\[1mm]
+    {\LARGE\structure{\textbf{QEC, stabilizer e fault tolerance}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\section[Correzione d'errore]{Possibilità della correzione e primi codici}
+
+\begin{frame}[allowframebreaks=0.92]{Tre ostacoli apparenti alla correzione quantistica}
+\small
+La correzione classica poggia su tre operazioni che qui sembrano tutte
+vietate, e prima di costruire un codice è opportuno esaminare le obiezioni
+una per una, perché la risposta a ciascuna è un ingrediente della
+soluzione.
+
+\begin{enumerate}\itemsep0.35em
+\item \parolachiave{Non si può copiare.} Il teorema del capitolo 1
+vieta di duplicare uno stato ignoto, quindi il codice a ripetizione
+classico, che scrive tre copie, non è realizzabile.
+\item \parolachiave{Non si può guardare.} Rilevare l'errore
+richiederebbe di misurare i qubit, e la misura rivelerebbe proprio
+l'informazione che rende non più disponibile la sovrapposizione da proteggere.
+\item \parolachiave{Gli errori sono continui.} Un bit classico può
+soltanto essere scambiato; un qubit può subire una rotazione di angolo
+arbitrariamente piccolo, e le rotazioni possibili sono un continuo.
+Correggere un continuo con un numero finito di operazioni sembra
+impossibile.
+\end{enumerate}
+
+\framebreak
+
+\begin{nucleo}[Le tre risposte, in anticipo]
+\begin{enumerate}\itemsep0.3em
+\item Non si copia lo stato: lo si \emph{distribuisce}. Il circuito che
+manda $\alpha\ket{0}+\beta\ket{1}$ in $\alpha\ket{000}+\beta\ket{111}$ non
+produce tre copie, poiché le tre copie sarebbero
+$(\alpha\ket{0}+\beta\ket{1})^{\otimes3}$, che è uno stato diverso. Nessun singolo qubit contiene il completo stato logico: il suo stato ridotto può contenere le popolazioni $|\alpha|^2$ e $|\beta|^2$, ma non la coerenza relativa: l'informazione sta nelle
+correlazioni.
+\item Non si misurano i qubit: si misura una \emph{relazione} fra qubit,
+per esempio se il primo e il secondo siano concordi. Una tale misura ha
+due esiti, concorde o discorde, e non distingue $\ket{000}$ da
+$\ket{111}$: non apprende nulla su $\alpha$ e $\beta$, e quindi non
+rende non più disponibile la sovrapposizione.
+\item Gli errori continui si discretizzano da soli. È il risultato meno
+diretto dei tre, e sarà dimostrato mediante la misura di sindrome.
+\end{enumerate}
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[Misura di relazioni e conservazione della coerenza]
+Il secondo punto è quello che collega la correzione a tutto il capitolo,
+e va letto con la doppia fenditura in mente. Ciò che cancella
+l'interferenza è l'informazione di cammino, cioè una registrazione che
+dica quale alternativa si sia realizzata. La misura di parità non è una
+registrazione di questo tipo: risponde a una domanda che ha la stessa
+risposta per entrambe le alternative, e quindi lascia l'ambiente
+indifferente fra loro.
+
+Nel linguaggio dei canali e delle misure parziali, la misura di sindrome porta lo
+stato in $\alpha\ket{000}\ket{E}+\beta\ket{111}\ket{E}$ con lo stesso
+$\ket{E}$ nei due rami: il prodotto $\bra{ket}{E_1}{E_0}$ vale uno, e la
+coerenza sopravvive intatta. È lo stesso motivo per cui, nel capitolo 1,
+un rivelatore posto dove entrambi i cammini producono la medesima
+risposta non fa scomparire le frange.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Come un continuo di errori diventa un elenco finito}
+\small
+La terza obiezione è la più seria, e la sua caduta è il risultato che
+rende possibile l'intera disciplina.
+
+\textbf{Passo 1: ogni operatore si sviluppa nella base di Pauli.} Ogni
+matrice $2\times2$ si scrive come combinazione di $I$, $X$, $Y$, $Z$.
+Un errore arbitrario su un qubit è pertanto
+\[
+E=c_0 I+c_1 X+c_2 Y+c_3 Z ,
+\]
+con coefficienti complessi qualunque, anche infinitesimi.
+
+\textbf{Passo 2: lo stato codificato si sviluppa di conseguenza.}
+Applicando $E$ allo stato protetto si ottiene una sovrapposizione di
+quattro stati: quello intatto e i tre affetti dai tre errori
+elementari.
+
+\textbf{Passo 3: la misura di sindrome proietta.} La misura degli
+operatori di controllo ha per esiti proprio i quattro casi, e la sua
+azione è quella di selezionarne uno. Per un codice che corregge quei Pauli e per rami di sindrome ortogonali, dopo la misura l'errore è uno dei quattro, scelto con probabilità determinata dalle ampiezze normalizzate del ramo, e non più una loro combinazione.
+
+\framebreak
+
+\begin{nucleo}[La discretizzazione degli errori]
+Correggere un continuo di errori richiede pertanto soltanto la capacità di
+correggere $X$, $Z$ e il loro prodotto su ciascun qubit. La misura di
+sindrome non si limita a diagnosticare: è essa stessa parte della
+correzione, perché trasforma un errore piccolo e indeterminato in un
+errore grande e noto, che poi si annulla applicando l'operatore inverso.
+\end{nucleo}
+
+\begin{fisicabox}[Un errore piccolo viene reso grande, ed è un vantaggio]
+Il meccanismo appare paradossale finché non lo si legge come una misura.
+Una rotazione di un grado non viene ridotta a zero: viene trasformata,
+con probabilità piccolissima, in una rotazione di centottanta gradi che
+il codice sa correggere, e con probabilità quasi unitaria in nessun
+errore affatto. La media dei due esiti riproduce l'errore di partenza,
+ma ciascun esito singolo è correggibile, mentre l'errore di partenza non
+lo era.
+
+È la stessa logica per cui, nella misura di un qubit, non si ottiene mai
+un valore intermedio: lo strumento restituisce uno dei suoi esiti
+possibili, e la sovrapposizione si manifesta nelle frequenze.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il codice a tre qubit contro lo scambio}
+\small
+Il primo codice protegge da un solo tipo di errore ed è troppo debole
+per servire, ma contiene tutta la meccanica dei codici veri.
+
+\begin{metodobox}[Codifica]
+\[
+\ket{0}\mapsto\ket{0_L}=\ket{000},
+\qquad
+\ket{1}\mapsto\ket{1_L}=\ket{111},
+\]
+realizzata con due porte controllate a partire da
+$(\alpha\ket{0}+\beta\ket{1})\ket{0}\ket{0}$. Lo stato codificato è
+$\alpha\ket{000}+\beta\ket{111}$, che non è il prodotto di tre copie.
+\end{metodobox}
+
+\begin{metodobox}[Rivelazione]
+Si misurano i due operatori di parità
+\[
+S_1=Z_1Z_2,
+\qquad
+S_2=Z_2Z_3 ,
+\]
+i cui esiti valgono $+1$ per qubit concordi e $-1$ per discordi.
+Entrambi lasciano invariati $\ket{000}$ e $\ket{111}$, e quindi non
+disturbano lo stato logico.
+\end{metodobox}
+
+\framebreak
+
+\figuraslide[0.52]{\DiagSindrome}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}cccl@{}}
+\toprule
+\textbf{Errore} & $S_1$ & $S_2$ & \textbf{Correzione}\\
+\midrule
+nessuno & $+1$ & $+1$ & nulla\\
+$X_1$   & $-1$ & $+1$ & applicare $X_1$\\
+$X_2$   & $-1$ & $-1$ & applicare $X_2$\\
+$X_3$   & $+1$ & $-1$ & applicare $X_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{esempio}[Quando è conveniente, in numeri]
+Senza codice la probabilità di errore vale $p$. Con il codice si sbaglia
+soltanto se almeno due qubit su tre sono colpiti:
+\[
+p_L=3p^{2}(1-p)+p^{3}\simeq 3p^{2} .
+\]
+Usando la formula esatta, la codifica è conveniente se $p_L<p$, cioè per $p<1/2$; la condizione $3p^2<p$, cioè $p<1/3$, è solo una condizione sufficiente ottenuta dall'approssimazione small-$p$. Con $p=10^{-3}$ si
+passa a $p_L=3\cdot10^{-6}$: un guadagno di trecento volte al prezzo di tre
+qubit.
+\end{esempio}
+
+\framebreak
+
+\begin{errorebox}[Il difetto che rende il codice inservibile]
+Il codice a tre qubit non protegge affatto dagli errori di fase. Un
+$Z$ applicato a uno qualsiasi dei tre qubit manda $\alpha\ket{000}+\beta\ket{111}$
+in $\alpha\ket{000}-\beta\ket{111}$, che è un errore logico, e le due
+parità restano entrambe $+1$: la sindrome non se ne accorge.
+
+Poiché l'errore di fase è quello caratteristico del calcolo quantistico,
+un codice cieco su di esso è privo di utilità. La costruzione seguente
+rimedia, e lo fa nel modo che si è già incontrato più volte: cambiando
+base.
+\end{errorebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Quattro modi in cui il problema quantistico differisce da quello classico}
+\small
+La trattazione che segue riprende l'impostazione di Mermin, che
+va adottata in questa forma perché isola con precisione i punti in cui il caso
+quantistico si discosta da quello classico. Sono quattro, e vanno
+enunciati prima di ogni costruzione.
+
+\begin{enumerate}\itemsep0.3em
+\item \parolachiave{La correzione non è facoltativa.} Un calcolatore
+ordinario funziona anche senza, perché i suoi bit sono grandezze
+macroscopiche stabili. I qubit sono singoli sistemi atomici, e
+qualunque accoppiamento con ciò che non è sotto il controllo del
+programma li entangla con caratteristiche irrilevanti del mondo,
+distruggendo il calcolo. Senza correzione occorrerebbe un isolamento
+impossibile.
+\item \parolachiave{Il controllo è esso stesso il problema.} Il modo
+diretto di sorvegliare un qubit consiste nel misurarlo, e la misura ne
+altera lo stato e distrugge le correlazioni con gli altri. La
+sorveglianza va quindi ottenuta per vie meno dirette.
+\item \parolachiave{Gli scambi non esauriscono gli errori.} Esiste un
+tipo di guasto privo di corrispettivo classico, cioè l'alterazione del
+segno relativo che manda $\ket{0}+\ket{1}$ in $\ket{0}-\ket{1}$, e può essere
+altrettanto dannoso.
+\item \parolachiave{Gli errori crescono con continuità.} Un bit
+classico è integro oppure scambiato; lo stato di un qubit si allontana
+da quello corretto con continuità, e non esiste una soglia definita dal solo schema geometrico
+oltre la quale dichiararlo guasto.
+\end{enumerate}
+
+\framebreak
+
+\begin{nucleo}[Il piano di lavoro che ne discende]
+Si considera anzitutto un modello semplificato, in cui gli unici
+guasti ammessi siano scambi di un singolo qubit. Il modello è
+artificiale, poiché il punto tre dell'elenco lo esclude; ha però il
+pregio che ogni passaggio si segue a mano, e introduce in un caso elementare
+quasi tutti gli espedienti che continuano a funzionare nel caso
+generale.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Codifica senza clonazione}
+\small
+Il primo passaggio è la codifica di uno stato ignoto. Classicamente si
+scrive tre volte lo stesso bit; qui occorre un circuito che mandi
+$\alpha\ket{0}+\beta\ket{1}$ in $\alpha\ket{000}+\beta\ket{111}$ senza che
+nessuno conosca $\alpha$ e $\beta$.
+
+\begin{metodobox}[Il circuito, e l'argomento che lo giustifica]
+Si prendono due qubit ausiliari in $\ket{0}$ e si applicano due porte
+controllate dal qubit da proteggere:
+\[
+C_{21}C_{20}\big(\alpha\ket{0}+\beta\ket{1}\big)\ket{0}\ket{0}
+=\alpha\ket{000}+\beta\ket{111}.
+\]
+La verifica si compie sui due stati di base, dove il circuito
+manifestamente funziona; per linearità funziona allora su qualunque
+loro sovrapposizione. È lo stesso argomento usato in tutto il corso, e
+qui è sufficiente da solo.
+\end{metodobox}
+
+\framebreak
+
+\begin{errorebox}[L'equivoco da rimuovere subito]
+Lo stato ottenuto non è $\big(\alpha\ket{0}+\beta\ket{1}\big)^{\otimes3}$,
+che sarebbe la copia tripla vietata dal teorema di non clonazione.
+Svolgendo quel prodotto compaiono otto termini, fra cui $\ket{001}$ e
+$\ket{110}$, che nello stato codificato hanno coefficiente nullo. Le
+due scritture coincidono soltanto se $\alpha$ o $\beta$ è nullo, cioè
+esattamente nei casi in cui non c'è alcuna sovrapposizione da
+proteggere.
+
+I tre qubit codificati non contengono dunque tre copie
+dell'informazione: nessuno di essi, preso da solo, contiene alcunché.
+L'informazione sta nella correlazione fra i tre.
+\end{errorebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Stati corrotti e limite della misura diretta}
+\small
+Prodotto lo stato codificato $\ket{\Psi}=\alpha\ket{000}+\beta\ket{111}$,
+un guasto singolo lo manda in uno di tre stati:
+\[
+\begin{aligned}
+X_0\ket{\Psi}&=\alpha\ket{001}+\beta\ket{110},\\
+X_1\ket{\Psi}&=\alpha\ket{010}+\beta\ket{101},\\
+X_2\ket{\Psi}&=\alpha\ket{100}+\beta\ket{011}.
+\end{aligned}
+\]
+
+Classicamente basterebbe leggere i tre bit: se sono concordi non c'è
+nulla da fare, se uno differisce è quello guasto. Qui la lettura è
+esclusa. Misurando uno qualsiasi dei tre qubit lo stato viene proiettato su
+$\ket{000}$ con probabilità $|\alpha|^{2}$ oppure su $\ket{111}$ con
+probabilità $|\beta|^{2}$, e l'informazione di fase relativa fra $\alpha$ e $\beta$ non è più
+recuperabile dal registro dopo quella misura. Lo stesso accade su ciascuno dei tre stati
+corrotti.
+
+\framebreak
+
+\begin{nucleo}[Per qualche tempo si ritenne che qui finisse la storia]
+L'argomento appena esposto sembra chiudere la questione: diagnosticare
+richiede di misurare, la misura rivelerebbe informazione incompatibile con la
+protezione dello stato, quindi la correzione quantistica è impossibile. La conclusione è sbagliata, e il modo in cui
+è sbagliata indica la via d'uscita.
+
+Esistono modi meno diretti di estrarre l'informazione necessaria. Il
+danno non viene evitato, viene \emph{spostato}: si accoppiano i qubit
+del codice a qubit ausiliari, e si misurano soltanto gli ausiliari. Da
+essi si ottiene informazione su certe relazioni fra i qubit del codice,
+e quell'informazione ridotta basta a diagnosticare e correggere senza
+rivelare nulla dello stato protetto.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[Non rivelare nulla non è una precauzione, è un obbligo]
+Il punto merita di essere isolato perché è il più profondo del
+capitolo. Non è che convenga non apprendere nulla sullo stato: è che
+una procedura di correzione che debba preservare arbitrariamente lo stato logico non può
+acquisire informazione che distingua gli stati logici senza introdurre perturbazione; il vincolo è collegato ai teoremi di non clonazione e di non informazione senza disturbo.
+
+Se infatti si potesse ottenere anche soltanto un'informazione parziale
+su uno stato senza perturbarlo, si potrebbe ripetere l'operazione,
+raccogliendo altra informazione, e proseguire fino a determinare lo
+stato per intero. Determinato lo stato, se ne potrebbero produrre
+quante copie si vuole, il che è vietato. L'assenza di informazione
+acquisita è dunque un requisito necessario, non una scelta di
+progetto.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il conteggio dei sottospazi, e in che senso tre è il numero giusto}
+\small
+Prima della costruzione del circuito è opportuno stabilire quanti qubit possano
+bastare, con un conto che riguarda soltanto le dimensioni.
+
+\textbf{Osservazione.} Al variare di $\alpha$ e $\beta$, gli stati
+codificati integri riempiono un sottospazio di dimensione due dello
+spazio a otto dimensioni dei tre qubit. Ciascuna delle tre corruzioni
+riempie a sua volta un sottospazio di dimensione due, e i quattro
+sottospazi sono a due a due ortogonali.
+
+\textbf{Requisito generale.} Con $n$ qubit e i soli scambi singoli
+occorre alloggiare $n+1$ sottospazi bidimensionali mutuamente
+ortogonali, cioè $2(1+n)$ dimensioni, dentro le $2^{n}$ disponibili:
+\[
+2^{n-1}\ \ge\ 1+n .
+\]
+
+\framebreak
+
+\begin{nucleo}[Il più piccolo, e per giunta esatto]
+Il minimo $n$ che soddisfa la disuguaglianza è tre, e per $n=3$ essa
+vale come uguaglianza: $2^{2}=4=1+3$. Le otto dimensioni disponibili
+sono esattamente le otto necessarie, senza alcuno spreco. In questo
+senso preciso il codice a tre qubit è perfetto per il compito di
+correggere scambi singoli.
+
+Il conteggio ha un significato esclusivamente dimensionale: non dimostra che una procedura esista, ma stabilisce che
+nessuna può esistere con meno di tre qubit, e che con tre non vi è
+margine. Che la procedura esista lo mostra il circuito della prossima
+diapositiva.
+\end{nucleo}
+
+\begin{esempio}[La stessa disuguaglianza per errori qualunque]
+Ammettendo su ciascun qubit non il solo scambio ma i tre errori
+elementari $X$, $Y$, $Z$, i sottospazi da alloggiare diventano
+$3n+1$ e la condizione si legge $2^{n-1}\ge 3n+1$, soddisfatta a
+partire da $n=5$. È il conto che nella sezione sul formalismo
+stabilizer identifica il codice $[[5,1,3]]$ come il più piccolo
+possibile.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il circuito di diagnosi con due ausiliari}
+\small
+Si aggiungono due qubit ausiliari, entrambi inizialmente in $\ket{0}$, e
+li si accoppia ai qubit del codice con quattro porte controllate: il
+primo ausiliario riceve il controllo dai qubit $2$ e $1$, il secondo dai
+qubit $1$ e $0$. Nessuna porta agisce sui qubit del codice, che restano
+intatti.
+
+\textbf{Che cosa registrano gli ausiliari.} Un ausiliario controllato da
+due qubit del codice viene scambiato una volta per ciascun qubit che
+valga uno, quindi finisce in $\ket{1}$ se i due sono discordi e in
+$\ket{0}$ se sono concordi. Registra dunque una parità, non un valore.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+\textbf{Stato} & \textbf{parità $2,1$} & \textbf{parità $1,0$} & \textbf{lettura} & \textbf{correzione}\\
+\midrule
+$\ket{\Psi}$ integro & concordi & concordi & $00$ & nessuna\\
+$X_2\ket{\Psi}$ & discordi & concordi & $10$ & applicare $X_2$\\
+$X_1\ket{\Psi}$ & discordi & discordi & $11$ & applicare $X_1$\\
+$X_0\ket{\Psi}$ & concordi & discordi & $01$ & applicare $X_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\framebreak
+
+\begin{nucleo}[Conservazione della sovrapposizione]
+La ragione sta in una riga della tabella letta in modo esplicito. Nello
+stato $\alpha\ket{001}+\beta\ket{110}$ i due termini hanno valori
+opposti su ogni qubit, e nondimeno producono la medesima coppia di
+parità: nel primo termine il qubit superiore riceve zero scambi, nel
+secondo ne riceve due, e in entrambi i casi l'ausiliario resta in
+$\ket{0}$.
+
+Gli ausiliari finiscono quindi nello stesso stato per entrambi i rami,
+e la misura non li separa. Nel linguaggio della sezione sulla
+decoerenza, i due stati dell'ambiente coincidono, il loro prodotto vale
+uno, e la coerenza è intatta. Un unico controllo lineare diagnostica
+allo stesso modo gli errori su $\ket{000}$ e su $\ket{111}$, e perciò
+funziona su qualunque loro sovrapposizione.
+\end{nucleo}
+
+\framebreak
+
+\begin{metodobox}[Automazione e riazzeramento]
+Le porte di misura si possono eliminare sostituendo la correzione
+condizionata con porte controllate dagli ausiliari, fra cui una Toffoli
+a due controlli con più bersagli. La misura non sparisce del tutto: al
+termine gli ausiliari si trovano in uno stato che dipende dall'errore,
+e per riutilizzarli occorre riportarli in $\ket{0}\ket{0}$, il che si fa
+misurandoli e applicando uno scambio quando serve.
+
+Il riazzeramento non è un dettaglio contabile. Gli ausiliari portano la
+traccia dell'errore, e lasciarli accanto al registro equivale a
+conservare una registrazione: è la stessa ragione per cui, negli
+algoritmi del capitolo 3, il registro ausiliario dell'oracolo va
+decalcolato.
+\end{metodobox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{La stessa diagnosi, letta con gli operatori}
+\small
+Esiste una seconda descrizione dello stesso circuito, meno diretta ma
+molto più estensibile, ed è quella che conduce al formalismo stabilizer
+della prossima sezione.
+
+\textbf{Osservazione di partenza.} Lo stato integro è lasciato invariato
+da entrambi gli operatori $Z_2Z_1$ e $Z_1Z_0$; i tre stati corrotti ne
+sono autostati con coppie di autovalori distinte, rispettivamente
+$(-1,+1)$, $(-1,-1)$ e $(+1,-1)$.
+
+\textbf{Perché è così, senza calcolare.} Le tre corruzioni hanno la
+forma $X_j\ket{\Psi}$. Ora $X_j$ commuta con $Z_i$ quando $i\neq j$ e
+anticommuta con $Z_j$, poiché $Z_jX_j=-X_jZ_j$. L'autovalore cambia
+segno esattamente quando l'errore anticommuta con l'operatore di
+controllo, e la tabella dei segni si compila senza scrivere alcun
+vettore.
+
+\framebreak
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $X_2$ & $X_1$ & $X_0$ & $I$\\
+\midrule
+$Z_2Z_1$ & $-$ & $-$ & $+$ & $+$\\
+$Z_1Z_0$ & $+$ & $-$ & $-$ & $+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Il criterio generale, in una riga]
+Un errore è diagnosticabile se e soltanto se anticommuta con almeno uno
+degli operatori di controllo, e la sindrome è la lista dei segni. Le
+quattro colonne della tabella sono distinte, quindi i quattro casi si
+distinguono; se due colonne coincidessero, i due errori
+corrispondenti sarebbero confusi e il codice fallirebbe.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[Le due descrizioni sono lo stesso circuito]
+Il circuito che misura $Z_2Z_1$ e $Z_1Z_0$ si costruisce racchiudendo
+porte di fase controllate fra due Hadamard sul qubit di controllo, ed è
+matematicamente identico a quello con le porte controllate della
+costruzione del codice bit-flip. L'equivalenza segue da tre fatti già noti:
+$X=HZH$, $H^{2}=I$, e l'azione di una porta di fase controllata non
+cambia scambiando controllo e bersaglio.
+
+Il primo circuito si capisce contando scambi, il secondo si estende ai
+codici grandi. Averli riconosciuti identici significa poter usare
+l'intuizione del primo mentre si calcola con il secondo, ed è
+precisamente ciò che si fa nel resto del capitolo.
+\end{fisicabox}
+
+\begin{codicebox}
+La verifica completa sta in venti righe: si
+costruisce lo stato codificato con due porte controllate, si applica
+$X_j$ per $j$ scelto a caso, si simulano i due ausiliari, si legge la
+sindrome e si applica la correzione. Il controllo finale confronta lo
+stato ottenuto con quello di partenza e deve restituire fedeltà unitaria
+per tutti e quattro i casi.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{La forma generale di un guasto su un qubit}
+\small
+Il modello a errori indipendenti di Pauli è artificiale: gli errori non sono
+porte che compaiono per sbaglio in un circuito, ma interazioni con il
+mondo esterno o con gradi di libertà del calcolatore estranei al
+calcolo. Occorre quindi ricavare la forma più generale che una simile
+interazione possa assumere, e il risultato è meno vario di quanto ci si
+attenda.
+
+\textbf{Impostazione.} Si assegna uno stato $\ket{e}$ all'ambiente, cioè
+a qualunque cosa entri in contatto con il qubit. Non si fa alcuna
+ipotesi su di esso, salvo che viva in uno spazio di dimensione
+molto grande. Chi non gradisca attribuire uno stato quantistico a gradi
+di libertà non computazionali può leggere $\ket e$ come lo stato di una
+collezione molto ampia di qubit ulteriori, dai quali si vorrebbe essere
+disaccoppiati e dai quali non lo si è.
+
+\framebreak
+
+\textbf{L'interazione più generale.} L'evoluzione congiunta di qubit e
+ambiente, essendo unitaria, agisce sui due stati di base nel modo
+\[
+\ket{e}\ket{0}\ \longrightarrow\ \ket{e_0}\ket{0}+\ket{e_1}\ket{1},
+\qquad
+\ket{e}\ket{1}\ \longrightarrow\ \ket{e_2}\ket{0}+\ket{e_3}\ket{1} .
+\]
+
+\begin{nucleo}[Ipotesi non utilizzate]
+Gli stati $\ket{e_0},\dots,\ket{e_3}$ non sono né ortogonali né
+normalizzati, e non si suppone nulla sulla loro forma. L'unico vincolo
+è che i due membri di destra siano ortogonali fra loro, il che discende
+dall'unitarietà dell'evoluzione complessiva.
+
+Il caso degli errori indipendenti di Pauli è compreso qui dentro: corrisponde a
+$\ket{e_i}=a_i\ket{e}$, cioè a un qubit che resta isolato e subisce
+tuttavia un'evoluzione unitaria indesiderata. Il caso di interesse
+pratico è invece quello in cui l'interazione è debole ma generica, cioè
+$\ket{e_0}\simeq\ket{e_3}\simeq\ket{e}$ con
+$\bra{ket}{e_1}{e_1}$ e $\bra{ket}{e_2}{e_2}$ molto minori di uno.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Ogni guasto è una sovrapposizione di quattro casi soltanto}
+\small
+Le due righe precedenti si compattano in una sola, e il conto merita di
+essere seguito perché il risultato è il perno di tutta la disciplina.
+
+\textbf{Passo 1: si introducono i proiettori.} Le due righe precedenti
+descrivono la stessa interazione, e differiscono soltanto per lo stato
+di partenza. Per unirle serve un oggetto che dica quale delle due si
+stia applicando, cioè un operatore che valga uno su $\ket{0}$ e zero su
+$\ket{1}$ e un altro che faccia il contrario. Poiché $Z$ vale $+1$ su
+$\ket{0}$ e $-1$ su $\ket{1}$, la combinazione
+\[
+P_x=\frac{1+(-1)^{x}Z}{2},
+\qquad x=0,1,
+\]
+fa esattamente questo: per $x=0$ dà $(1+Z)/2$, che su $\ket{0}$ vale uno e
+su $\ket{1}$ vale zero. Si tratta dunque di un interruttore scritto in
+forma di matrice, e con esso le due righe si scrivono in una sola, dove
+ciascun addendo si accende sullo stato che gli compete:
+\[
+\ket{e}\ket{x}\ \longrightarrow\
+\Big(\big[\ket{e_0}\,\mathbb{1}+\ket{e_1}X\big]P_0\Big)\ket{x}
++\Big(\big[\ket{e_2}X+\ket{e_3}\mathbb{1}\big]P_1\Big)\ket{x},
+\]
+dove la scrittura $\ket{e}U$ va letta come una sola abbreviazione: indica
+l'operatore che prende uno stato del qubit, gli applica $U$, e lo affianca
+allo stato d'ambiente $\ket{e}$, cioè $\ket{\psi}\mapsto\ket{e}\otimes
+U\ket{\psi}$. Serve soltanto a evitare che ogni riga si riempia di prodotti
+tensoriali, e si comporta come ci si aspetta rispetto alle parentesi.
+
+\framebreak
+
+\textbf{Passo 2: si sostituiscono i proiettori e si raccoglie.} A questo
+punto si scrivono i due interruttori per esteso e si svolge il prodotto.
+Compaiono termini con $\mathbb{1}$, con $Z$, con $X$ e con $ZX$, ciascuno
+moltiplicato per una combinazione degli stati d'ambiente; il motivo è
+elementare, e cioè che moltiplicando $X$ per un interruttore fatto di
+$\mathbb{1}$ e $Z$ si ottengono soltanto $X$ e $ZX$. Ponendo
+$Y=ZX$, per non dover portare due lettere dove ne basta una, il
+risultato si ordina così:
+\[
+\ket{e}\ket{x}\ \longrightarrow\
+\left(\frac{\ket{e_0}+\ket{e_3}}{2}\,\mathbb{1}
++\frac{\ket{e_0}-\ket{e_3}}{2}\,Z
++\frac{\ket{e_2}+\ket{e_1}}{2}\,X
++\frac{\ket{e_2}-\ket{e_1}}{2}\,Y\right)\ket{x}.
+\]
+
+\textbf{Passo 3: si rinominano.} Le quattro combinazioni di stati
+d'ambiente che moltiplicano i quattro operatori non hanno alcuna
+proprietà particolare: non sono ortogonali, non sono normalizzate, e
+nulla di quanto segue ne fa uso. Tanto vale allora dare a ciascuna un
+nome breve, $\ket{d},\ket{a},\ket{b},\ket{c}$, e leggere il risultato per
+quello che è, cioè una decomposizione dell'errore su quattro operatori
+fissi con coefficienti che vivono nell'ambiente:
+
+\begin{formulabox}[Forma generale del guasto su un qubit]
+\[
+\ket{e}\ket{\psi}\ \longrightarrow\
+\Big(\ket{d}\,\mathbb{1}+\ket{a}X+\ket{b}Y+\ket{c}Z\Big)\ket{\psi}.
+\]
+La scrittura vale per $\ket{\psi}$ qualunque, poiché l'evoluzione è
+lineare e la si è verificata sui due stati di base.
+\end{formulabox}
+
+\framebreak
+
+\begin{nucleo}[Il risultato, enunciato a parole]
+Per quanto complicato sia l'ambiente e per quanto generica
+l'interazione, il danno subito da un qubit è sempre una sovrapposizione
+di quattro casi: nessun errore, uno scambio, un errore di fase, e la
+loro combinazione. Non esistono altri tipi di guasto.
+
+Il modello stocastico a errori discreti non è quindi sbagliato ma
+incompleto: trascurava i termini in $Z$ e in $Y$. Chi sappia
+diagnosticare e correggere i tre errori elementari su ciascun qubit sa
+correggere qualunque guasto, e questa è la ragione per cui una
+disciplina finita può fronteggiare un insieme continuo di
+malfunzionamenti.
+\end{nucleo}
+
+\begin{fisicabox}[Confronto con la correzione classica]
+Un bit classico cambia stato soltanto se il disturbo supera una soglia
+grande, poiché è realizzato da un gran numero di gradi di libertà che
+si comportano collettivamente. Il danno subito da un qubit cresce invece
+con continuità a partire da zero, perché il qubit è un singolo sistema
+atomico e ogni interazione, per quanto debole, lo entangla con
+l'ambiente.
+
+È il fenomeno che la sezione sulla decoerenza ha descritto in termini di
+matrice densità, e qui riappare in termini di operatori: i coefficienti
+$\ket a$, $\ket b$, $\ket c$ misurano quanta parte dello stato sia
+finita nei rami che l'ambiente distingue.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il guasto su una parola di codice, e l'ipotesi fisica}
+\small
+Il passaggio a una parola di $n$ qubit estende lo stesso meccanismo senza introdurre idee nuove sul piano concettuale: si
+ripete il ragionamento su ciascun qubit e si mette insieme. Poiché ogni
+qubit può aver subito uno dei quattro casi, e i casi si combinano
+liberamente, gli addendi diventano $4^{n}$, uno per ciascuna
+assegnazione di un indice fra zero e tre a ciascun qubit. La scrittura
+seguente è soltanto il modo compatto di dire questo:
+\[
+\ket{e}\ket{\Psi}\ \longrightarrow\
+\sum_{\mu_1=0}^{3}\cdots\sum_{\mu_n=0}^{3}
+\ket{e_{\mu_1\cdots\mu_n}}\,X^{(\mu_1)}\otimes\cdots\otimes X^{(\mu_n)}\ket{\Psi},
+\]
+con
+$X^{(0)}=\mathbb{1}$, $X^{(1)}=X$, $X^{(2)}=Y$, $X^{(3)}=Z$.
+La somma ha $4^{n}$ termini e non è di alcuna utilità presa alla
+lettera.
+
+La somma esatta è inservibile, e va sfoltita con un argomento fisico
+anziché matematico. I termini con molti indici diversi da zero
+descrivono guasti simultanei su molti qubit, e ciascuno porta un
+coefficiente piccolo elevato a una potenza pari al numero di qubit
+colpiti: se un guasto singolo ha ampiezza $\epsilon$, due guasti
+simultanei ne hanno circa $\epsilon^{2}$. Sorvegliando abbastanza spesso
+si rende quel termine trascurabile, e restano soltanto il caso senza
+errori e quelli con un solo indice non nullo.
+
+\begin{metodobox}[La forma ridotta, e l'ipotesi che la giustifica]
+Sotto l'ipotesi che al più un qubit per volta sia corrotto, la somma su
+$4^{n}$ termini si riduce a $3n+1$ addendi:
+\[
+\ket{e}\ket{\Psi}\ \longrightarrow\
+\left(\ket{d}\,\mathbb{1}+\sum_{i=0}^{n-1}
+\big[\ket{a_i}X_i+\ket{b_i}Y_i+\ket{c_i}Z_i\big]\right)\ket{\Psi}.
+\]
+\end{metodobox}
+
+\framebreak
+
+\begin{nucleo}[Requisiti di una procedura di correzione]
+Deve riportare lo stato corrotto
+\[
+\ket{d}\ket{\Psi}+\sum_{i=0}^{n-1}
+\Big(\ket{a_i}X_i\ket{\Psi}+\ket{b_i}Y_i\ket{\Psi}+\ket{c_i}Z_i\ket{\Psi}\Big)
+\]
+alla forma $\ket{è}\ket{\Psi}$, dove $\ket{è}$ è lo stato d'ambiente
+che accompagna il termine su cui la procedura ha proiettato.
+
+I termini sono $3n+1$, ed è esattamente il numero che compariva nel
+conteggio dei sottospazi: la procedura consiste nel proiettare la
+sovrapposizione su uno di essi e poi annullare l'operatore
+corrispondente. Se fosse presente il solo termine in $X_i$ basterebbe il
+codice a tre qubit; i termini in $Y_i$ e $Z_i$ impongono parole più
+lunghe.
+\end{nucleo}
+
+\begin{fisicabox}[La proiezione disentangla]
+Va precisato in modo esplicito che cosa la misura di sindrome faccia
+all'ambiente. Prima della misura lo stato del registro è entangled con
+$3n+1$ stati d'ambiente diversi; dopo la misura ne sopravvive uno solo,
+e il registro torna a essere in uno stato proprio, moltiplicato per un
+operatore noto.
+
+La correzione non recupera dunque informazione uscita dal sistema:
+recide il legame con l'ambiente, riportando la situazione a quella di un
+registro isolato affetto da un errore discreto e identificato. È il senso
+preciso in cui, nella sezione sulla dilatazione di Stinespring, si è
+detto che il rumore sposta l'informazione anziché distruggerla.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Come si misura una relazione senza misurare i qubit}
+\small
+Resta da costruire, in generale, il circuito che estrae la sindrome. Il
+risultato che segue vale per qualunque codice e sostituisce ogni
+ragionamento caso per caso.
+
+Le due proprietà che si richiedono all'operatore da misurare non sono
+scelte per comodità algebrica: sono esattamente quelle che rendono la
+misura utilizzabile come diagnosi. Hermitiano significa che gli esiti
+sono numeri reali, cioè che l'operatore è una grandezza osservabile;
+avere quadrato unitario significa che applicarlo due volte non fa nulla,
+e quindi che gli esiti possibili sono due soltanto. Un simile operatore
+si comporta come una domanda a risposta binaria posta al registro.
+
+\begin{definizionebox}[L'oggetto che si misura]
+Sia $A$ un operatore hermitiano su $n$ qubit tale che
+\[
+A^{2}=\mathbb{1}.
+\]
+Da $A^{\dagger}=A$ e $A^{2}=\mathbb{1}$ segue che $A$ è anche unitario, e
+che i suoi autovalori valgono soltanto $+1$ oppure $-1$: se
+$A\ket{v}=\lambda\ket{v}$, applicando due volte si ottiene
+$\lambda^{2}=1$. I proiettori sui due autospazi sono
+\[
+P^{A}_{0}=\frac{\mathbb{1}+A}{2},
+\qquad
+P^{A}_{1}=\frac{\mathbb{1}-A}{2},
+\qquad
+P^{A}_{0}+P^{A}_{1}=\mathbb{1}.
+\]
+\end{definizionebox}
+
+Gli operatori $Z_2Z_1$ e $Z_1Z_0$ del codice a tre qubit sono esempi di
+$A$; nei codici più lunghi $A$ sarà un prodotto misto, per esempio
+$Z_4X_3Z_2X_1X_0$.
+
+\framebreak
+
+\textbf{Il circuito, e che cosa fa ciascun pezzo.} Si aggiunge un qubit
+ausiliario in $\ket{0}$ e lo si sottopone a tre operazioni. La prima
+Hadamard lo porta nella sovrapposizione dei due valori, cioè apre due
+rami; l'operatore $A$ controllato applica $A$ al registro soltanto nel
+ramo in cui l'ausiliario vale uno, cioè agisce su un ramo solo; la
+seconda Hadamard richiude i due rami e li fa interferire. È lo schema in
+tre tempi del capitolo 1, e il conto seguente non fa che eseguirlo:
+\[
+\begin{aligned}
+(H\otimes\mathbb{1})\,cA\,(H\otimes\mathbb{1})\ket{0}\ket{\Psi}
+&=(H\otimes\mathbb{1})\,cA\,\tfrac{1}{\sqrt2}\big(\ket{0}+\ket{1}\big)\ket{\Psi}\\
+&=(H\otimes\mathbb{1})\,\tfrac{1}{\sqrt2}\big(\ket{0}\ket{\Psi}+\ket{1} A\ket{\Psi}\big)\\
+&=\tfrac12\big(\ket{0}+\ket{1}\big)\ket{\Psi}+\tfrac12\big(\ket{0}-\ket{1}\big)A\ket{\Psi}\\
+&=\ket{0}\,\tfrac{\mathbb{1}+A}{2}\ket{\Psi}+\ket{1}\,\tfrac{\mathbb{1}-A}{2}\ket{\Psi}\\
+&=\ket{0}\,P^{A}_{0}\ket{\Psi}+\ket{1}\,P^{A}_{1}\ket{\Psi}.
+\end{aligned}
+\]
+
+Le righe si leggono così. La prima applica la Hadamard iniziale e apre i
+due rami. La seconda applica $A$ nel solo ramo $\ket{1}$, lasciando intatto
+l'altro: da qui in avanti i due rami portano $\ket{\Psi}$ e $A\ket{\Psi}$. La
+terza applica la seconda Hadamard a ciascuno dei due stati
+dell'ausiliario. La quarta raccoglie i termini secondo lo stato
+dell'ausiliario anziché secondo l'operatore, e nel raccogliere compaiono
+le combinazioni $(\mathbb{1}\pm A)/2$. La quinta si limita a riconoscere in
+esse i due proiettori definiti sopra.
+
+\framebreak
+
+\begin{nucleo}[Risultato acquisito]
+Misurando il solo ausiliario si ottiene $0$ con probabilità
+$\lVert P^{A}_{0}\ket{\Psi}\rVert^{2}$, e in tal caso il registro resta
+proiettato sull'autospazio di autovalore $+1$; si ottiene $1$ con la
+probabilità complementare, e il registro resta nell'autospazio di
+autovalore $-1$.
+
+Il registro non è mai stato misurato. L'unico qubit letto è l'ausiliario,
+e ciò che si apprende è l'autovalore di $A$, cioè una proprietà
+collettiva. Se lo stato codificato appartiene per costruzione
+all'autospazio $+1$ di ogni $A$ scelto, la misura sul registro integro
+dà sempre $0$ e non lo altera in alcun modo; se un errore lo ha portato
+nell'autospazio opposto, la misura lo segnala.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[Il conto contiene per intero il meccanismo del capitolo]
+La riga decisiva è la terza. Prima della seconda Hadamard i due rami
+dell'ausiliario portano $\ket{\Psi}$ e $A\ket{\Psi}$; la Hadamard li fa
+interferire, e l'interferenza è costruttiva su $\ket{0}$ per la parte di
+$\ket{\Psi}$ che $A$ lascia invariata, distruttiva per quella che $A$
+capovolge.
+
+È l'interferometro del capitolo 1, con la lastra sostituita
+dall'operatore $A$: due Hadamard che aprono e richiudono, e in mezzo
+qualcosa che agisce su un ramo solo. La misura di sindrome non è dunque
+uno strumento nuovo, ma l'ennesima applicazione dello schema in tre
+tempi, impiegato qui per leggere un autovalore anziché una fase.
+\end{fisicabox}
+
+\begin{codicebox}
+Il circuito si scrive in quattro righe per un
+$A$ qualunque: Hadamard sull'ausiliario, un ciclo che applica le porte
+controllate corrispondenti ai fattori di $A$, Hadamard, misura. La
+verifica consiste nel controllare che su uno stato codificato integro
+l'ausiliario dia sempre zero, e che la fedeltà del registro con lo stato
+di partenza resti unitaria.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Dallo scambio alla fase, e il codice a nove qubit}
+\small
+Il rimedio poggia su una identità del capitolo 1, ed è opportuno enunciarla
+prima di usarla: la porta di Hadamard scambia i ruoli di $X$ e $Z$,
+poiché $HXH=Z$ e $HZH=X$.
+
+\begin{metodobox}[Codice a tre qubit contro l'errore di fase]
+Si codifica nella base ruotata,
+\[
+\ket{0_L}=\ket{+++},
+\qquad
+\ket{1_L}=\ket{---},
+\]
+e si misurano le parità $X_1X_2$ e $X_2X_3$. Nella base ruotata un
+errore di fase appare come uno scambio, e il codice bit-flip lo
+corregge senza modifiche.
+\end{metodobox}
+
+\begin{nucleo}[La concatenazione]
+Si dispone ora di due codici, ciascuno cieco su ciò che l'altro
+corregge. Il codice di Shor li compone: si prende il codice di fase e si
+sostituisce ciascuno dei suoi tre qubit con un blocco di tre qubit
+protetto contro lo scambio. Il risultato impiega nove qubit fisici per
+un qubit logico e corregge un errore arbitrario su un qubit qualunque,
+poiché ogni errore si sviluppa in $X$, $Z$ e il loro prodotto.
+\end{nucleo}
+
+\framebreak
+
+\begin{formulabox}[Stato codificato di Shor]
+\[
+\ket{0_L}=\frac{1}{2\sqrt2}\big(\ket{000}+\ket{111}\big)^{\otimes3},
+\qquad
+\ket{1_L}=\frac{1}{2\sqrt2}\big(\ket{000}-\ket{111}\big)^{\otimes3}.
+\]
+La sindrome richiede otto misure di parità: due per blocco contro lo
+scambio, e due fra blocchi contro la fase.
+\end{formulabox}
+
+\begin{fisicabox}[Localizzazione dell'informazione logica]
+Nessuno dei nove qubit, preso da solo, contiene alcuna traccia di
+$\alpha$ e $\beta$: la sua matrice ridotta è la stessa per lo zero e per
+l'uno logici. L'informazione è scritta nelle correlazioni fra qubit
+distanti, ed è la separazione geometrica la ragione per cui un ambiente che agisca
+localmente non riesce ad apprenderla.
+
+È la stessa proprietà dell'entanglement incontrata nel capitolo 2, qui
+usata come schermo: si è resa l'informazione non locale proprio perché
+il rumore lo è. Il codice funziona finché il rumore agisce su un qubit
+alla volta, e cessa di funzionare se un disturbo colpisce
+simultaneamente molti qubit in modo correlato, che è il motivo per cui
+la diafonia e le fluttuazioni comuni ricevono in laboratorio
+un'attenzione sproporzionata al loro peso apparente.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il formalismo stabilizer: descrivere un codice senza scriverne gli stati}
+\small
+Scrivere gli stati codificati diventa impraticabile appena i qubit
+crescono, poiché il vettore ha $2^{n}$ componenti. Il formalismo
+seguente descrive lo stesso oggetto elencando le simmetrie che lo lasciano invariato.
+
+\begin{definizionebox}[Stabilizzatore]
+Dato un insieme di operatori di Pauli $S_i$ che commutano fra loro, lo
+spazio degli stati che soddisfano $S_i\ket{\psi}=\ket{\psi}$ per ogni $i$ si
+dice \parolachiave{codice stabilizer}. Con $n$ qubit e $n-k$
+generatori indipendenti lo spazio ha dimensione $2^{k}$, cioè codifica
+$k$ qubit logici.
+\end{definizionebox}
+
+\begin{nucleo}[Efficienza della descrizione stabilizer]
+Uno stato di nove qubit richiederebbe $512$ coefficienti; il codice di
+Shor si descrive con otto generatori, ciascuno una stringa di nove
+simboli. La rivelazione dell'errore diventa allora una domanda di
+algebra elementare: un errore $E$ è visibile se anticommuta con almeno
+un generatore, e la sindrome è la lista dei generatori con cui
+anticommuta.
+\end{nucleo}
+
+\framebreak
+
+\begin{formulabox}[Distanza e capacità di correzione]
+Si dice \parolachiave{distanza} $d$ del codice il peso minimo di un
+operatore di Pauli che commuti con tutti i generatori senza agire come
+identità sullo spazio codificato. Un codice di distanza $d$ corregge
+\[
+t=\left\lfloor\frac{d-1}{2}\right\rfloor
+\]
+errori su qubit distinti. La notazione $[[n,k,d]]$ riassume le tre
+grandezze: il codice di Shor è $[[9,1,3]]$, quello di Steane
+$[[7,1,3]]$, il più piccolo che corregga un errore qualunque è
+$[[5,1,3]]$.
+\end{formulabox}
+
+\begin{esempio}[Perché cinque è il minimo]
+Un codice che corregga un errore arbitrario su un qubit deve distinguere
+fra loro $3n$ errori a peso uno più l'assenza di errore, cioè $3n+1$
+casi, e per farlo occorrono almeno $3n+1\le 2^{n-k}$ sindromi. Con
+$k=1$ la disuguaglianza dà $3n+1\le2^{n-1}$, soddisfatta a partire da
+$n=5$. Il conteggio, dovuto a Hamming e adattato al caso quantistico,
+identifica il ruolo del codice a cinque qubit: il codice a cinque qubit satura il limite.
+\end{esempio}
+
+\begin{codicebox}
+L'intero formalismo si implementa con vettori
+binari: ogni operatore di Pauli si rappresenta con due stringhe di bit,
+una per la parte $X$ e una per la parte $Z$, e l'anticommutazione si
+calcola con un prodotto scalare modulo due. La sindrome di un errore si
+ottiene quindi con operazioni su interi, senza mai costruire alcuna
+matrice.
+\end{codicebox}
+\end{frame}
+
+% =====================================================================
+\section[Tolleranza ai guasti]{Tolleranza ai guasti, surface code e qubit logici}
+
+\begin{frame}[allowframebreaks=0.98]{Il difetto del codice di Shor}
+\small
+I codici costruiti finora proteggono uno stato conservato in memoria, e
+lo fanno assumendo che le operazioni di correzione siano perfette.
+Nessuna delle due condizioni si verifica: il registro deve essere
+manipolato, e i circuiti che misurano la sindrome sono fatti delle
+stesse porte imperfette di tutto il resto.
+
+\begin{errorebox}[Il modo in cui un codice può peggiorare le cose]
+Un circuito di correzione con $m$ porte introduce, di suo, una
+probabilità di errore dell'ordine di $mp$. Se $m$ è grande, quel termine
+può superare il guadagno quadratico del codice e la codifica peggiora la
+situazione anziché migliorarla. Il primo criterio da soddisfare è quindi
+che i circuiti di sindrome siano corti.
+\end{errorebox}
+
+\framebreak
+
+\begin{errorebox}[Il difetto più insidioso: la propagazione]
+Peggio della quantità è la struttura. Una porta controllata propaga gli
+errori: un $X$ sul controllo lascia sul bersaglio una traccia, e un $Z$
+sul bersaglio si riflette sul controllo. Un'ancilla non verificata o un circuito di sindrome mal disegnato possono far propagare un singolo guasto
+e produrre errori su più qubit del blocco, e un codice che corregge
+un errore alla volta non li corregge.
+
+Ne segue la definizione operativa di tolleranza ai guasti: un circuito
+si dice \parolachiave{tollerante ai guasti} (\emph{fault-tolerant}) se un guasto singolo, in qualunque
+punto avvenga, produce al più un errore per blocco, cioè un numero di
+errori che il codice sa ancora correggere.
+\end{errorebox}
+
+\begin{nucleo}[Le due regole che seguono da qui]
+Prima regola: mai usare un solo qubit ausiliario per interrogare più
+qubit del blocco, perché quel qubit diventa un canale di propagazione.
+Si impiegano invece stati ausiliari preparati appositamente, verificati
+prima dell'uso e scartati se il controllo fallisce.
+
+Seconda regola: le porte logiche vanno eseguite direttamente sugli stati
+codificati, senza mai decodificare. Un blocco decodificato, anche solo
+per un istante, è un qubit non codificato esposto al rumore.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{La soglia: quando la codifica diventa una scala}
+\small
+\textbf{\structure{Teorema operativo.}} Il risultato che rende il campo praticabile stabilisce una relazione precisa tra
+parametro fisico di errore, modello di rumore e costo computazionale: la
+concatenazione dei codici funziona, purché il rumore di partenza sia
+sotto un valore critico.
+
+\begin{formulabox}[Teorema della soglia]
+Sia $p$ la probabilità di errore per porta fisica e $p_{\rm th}$ la
+soglia del codice. Con $L$ livelli di concatenazione la probabilità di
+errore logico vale
+\[
+p_L\simeq p_{\rm th}\left(\frac{p}{p_{\rm th}}\right)^{2^{L}} .
+\]
+Se $p<p_{\rm th}$ l'esponente doppio riduce $p_L$ a ogni livello, e
+si ottiene qualunque affidabilità con un numero di qubit che cresce
+soltanto polilogaritmicamente nella precisione richiesta. Se
+$p>p_{\rm th}$ ogni livello peggiora le cose.
+\end{formulabox}
+
+\begin{nucleo}[Contenuto del teorema]
+Non dice che la correzione renda il calcolo poco oneroso. Dice che il problema
+cambia natura: al di sotto della soglia, sotto le ipotesi del teorema di soglia,
+l'errore logico può essere ridotto aumentando le risorse fisiche; al di sopra della
+soglia del modello, il solo aumento del numero di qubit non è sufficiente a ottenere la soppressione dell'errore prevista. È la ragione per cui
+le tabelle di marcia dei costruttori devono riportare la fedeltà di porta
+come indicatore indispensabile accanto al numero di qubit, non come dettaglio secondario.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[La soglia è un fenomeno di transizione, non una convenzione]
+Il comportamento a soglia è analogo a una transizione di fase, e nel modello del surface code può essere
+formulato in modo matematicamente preciso. Gli errori formano catene sul reticolo, e la correzione
+riesce quando le catene restano corte e fallisce quando una catena
+attraversa l'intero reticolo. La probabilità che una catena percolante
+si formi passa da quasi zero a quasi uno in un intervallo stretto attorno
+a un valore critico, esattamente come in un problema di percolazione.
+
+La soglia dipende perciò dal codice e dal modello di rumore, e non
+è un numero universale: vale circa $10^{-4}$ per i codici concatenati e
+circa $10^{-2}$ per il surface code. Il confronto fra questo parametro di
+modello e il valore sperimentale dell'errore fisico, separati da circa due
+ordini di grandezza, spiega perché quest'ultimo sia diventato la scelta
+prevalente nelle architetture considerate.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il surface code e la sua adozione}
+\small
+L'ampia adozione del surface code nelle architetture considerate in letteratura deriva da una scelta
+di progetto che si accorda con i vincoli della sezione sulla
+connettività: il modello matematico del codice richiede controlli locali,
+e questa località coincide con il vincolo fisico di interazione fra qubit
+adiacenti su una griglia.
+
+\begin{definizionebox}[Struttura]
+I qubit fisici occupano i vertici di un reticolo quadrato. I generatori
+dello stabilizzatore sono di due tipi, entrambi a peso quattro e
+localizzati su una faccia:
+\[
+S_{\text{plaquette}}=Z_1Z_2Z_3Z_4,
+\qquad
+S_{\text{vertice}}=X_1X_2X_3X_4 .
+\]
+Un reticolo $d\times d$ codifica un qubit logico con distanza $d$, e
+impiega circa $2d^{2}$ qubit fisici contando gli ausiliari.
+\end{definizionebox}
+
+\begin{nucleo}[Le tre proprietà che lo rendono realizzabile]
+Ogni controllo coinvolge quattro qubit vicini, quindi nessun circuito di
+sindrome richiede scambi. La misura di sindrome è identica in ogni punto
+del reticolo e si ripete ciclicamente, quindi il controllo classico è
+uniforme e programmabile una volta sola. La soglia è alta, attorno
+all'uno per cento, cioè a portata delle fedeltà odierne.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[Osservabili misurati e assenza di perturbazione logica]
+Ogni generatore chiede una parità su quattro qubit adiacenti, ed è una
+domanda che ha la stessa risposta per lo zero e per l'uno logici: come
+nel codice a tre qubit, l'ambiente non apprende nulla sullo stato
+protetto. Un errore singolo fa cambiare segno ai due generatori che lo
+racchiudono, e sulla griglia compare una coppia di segnali agli estremi
+di un tratto.
+
+Il decodificatore, che è un programma classico, riceve la mappa dei
+segnali e cerca l'insieme di errori più probabile compatibile con essa,
+cioè accoppia i segnali con cammini corti. Il calcolo va eseguito più in
+fretta di quanto nuovi errori si accumulino, ed è il motivo per cui la
+decodifica in tempo reale è oggi un problema di ingegneria elettronica
+quanto di teoria dei codici.
+\end{fisicabox}
+
+\framebreak
+
+\begin{nucleo}[Ripetizione temporale delle misure di sindrome]
+Anche la misura di sindrome sbaglia, e una sindrome sbagliata induce una
+correzione sbagliata. Il rimedio consiste nel ripetere il ciclo $d$
+volte e nel decodificare la successione temporale anziché la singola
+istantanea: un errore di misura appare come un segnale che compare e
+scompare, mentre un errore reale persiste.
+
+Il problema di decodifica diventa pertanto tridimensionale, con due
+dimensioni spaziali e una temporale, e il costo del calcolo classico
+associato entra a pieno titolo nel bilancio delle risorse.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Dai qubit fisici ai qubit logici: il conto delle risorse}
+\small
+Resta da tradurre tutto in numeri, e i numeri spiegano le stime del
+capitolo 3 che a prima vista sembravano sproporzionate.
+
+\begin{formulabox}[Errore logico in funzione della distanza]
+Per il surface code, con $p$ sotto la soglia $p_{\rm th}$,
+\[
+p_L\ \simeq\ A\left(\frac{p}{p_{\rm th}}\right)^{\lfloor (d+1)/2\rfloor},
+\]
+cioè l'errore logico decresce esponenzialmente nella distanza, mentre il
+numero di qubit cresce come $d^{2}$.
+\end{formulabox}
+
+\begin{esempio}[Il conto per un algoritmo lungo]
+L'esempio collega la lunghezza del circuito alla distanza del codice. Si voglia eseguire un circuito con $10^{10}$ porte logiche con
+probabilità di successo ragionevole. Occorre allora $p_L\lesssim10^{-11}$.
+Con $p=10^{-3}$ e $p_{\rm th}=10^{-2}$ il rapporto vale $10^{-1}$, e
+serve $\lfloor (d+1)/2\rfloor\simeq11$, cioè $d\simeq21$. Il numero di
+qubit fisici per qubit logico è allora dell'ordine di $2d^{2}\simeq900$,
+e con un migliaio di qubit logici si arriva a circa un milione di qubit
+fisici.
+\end{esempio}
+
+\framebreak
+
+\begin{nucleo}[Da dove vengono le cifre del capitolo 3]
+La stima appena fatta è precisamente quella che compariva nelle tabelle
+sulla fattorizzazione di una chiave RSA, e ora se ne vede l'origine. Il
+milione di qubit non misura la difficoltà dell'algoritmo, che richiede
+poche migliaia di qubit logici, ma il costo della protezione.
+
+Ne discende anche la ragione per cui quelle stime sono scese di due
+ordini di grandezza in un decennio senza richiedere un corrispondente progresso sperimentale dell'hardware:
+sono migliorati i decodificatori, le procedure di distillazione e i
+compilatori aritmetici, e ciascun miglioramento riduce $d$ oppure il
+numero di porte logiche.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[Costo delle porte non trasversali]
+Un codice non protegge tutte le operazioni allo stesso modo. Sul surface
+code le porte del gruppo di Clifford si eseguono in modo relativamente
+economico, mentre la porta $T$, che serve per l'universalità come si è
+visto nel capitolo 1, non ammette una realizzazione diretta tollerante
+ai guasti.
+
+La si ottiene consumando stati speciali preparati a parte e raffinati
+con una procedura di distillazione, che a sua volta impiega molti qubit
+e molti cicli. Nei circuiti realistici la distillazione domina il
+bilancio, e il conteggio delle porte $T$ è diventato la misura standard
+del costo di un algoritmo corretto, al posto del conteggio complessivo
+delle porte.
+\end{fisicabox}
+
+\begin{codicebox}
+Il conto si automatizza in poche righe: si
+scrive $p_L(d)$, si impone la soglia richiesta e si risolve per $d$,
+riportando in grafico il numero di qubit fisici in funzione della
+fedeltà. La curva mostra con evidenza che un fattore dieci sulla
+fedeltà vale molto più di un fattore dieci sul numero di qubit.
+\end{codicebox}
+\end{frame}
+\end{document}

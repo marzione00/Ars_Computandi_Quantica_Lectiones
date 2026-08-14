@@ -1,0 +1,1349 @@
+% =====================================================================
+%  Capitolo 1 -- Fondamenti
+%  Dal problema del calcolo quantistico al formalismo della meccanica
+%  quantistica: spazi di Hilbert, onde e corpuscoli, quanti, spin.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+
+\title[Capitolo 1 \textbullet\ Fondamenti]{Fondamenti}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\renewcommand{\frontespiziocapitolo}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+      {\small\structure{\textbf{Unità Q1.06}}}\\[1mm]
+      {\LARGE\structure{\textbf{#2}}}\\[2mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+      {\small\corsoautori}\\[0.8mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vspace{2mm}
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Capitolo 1 \textbullet\ Fondamenti di meccanica quantistica per il calcolo}
+
+
+\title[Q1-06-esercizi-circuiti-un-qubit]{Esercizi guidati: circuiti a un qubit}
+\renewcommand{\capitolocorrente}{Esercizi guidati: circuiti a un qubit}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q1.06}}}\\[1mm]
+    {\LARGE\structure{\textbf{Esercizi guidati: circuiti a un qubit}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+
+% =====================================================================
+% =====================================================================
+
+\subsection{Esercizi guidati a un qubit}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato A: $X\ket0$ - disegno del circuito}
+\small
+Il primo circuito della serie contiene una porta sola, e serve a fissare la corrispondenza fra disegno e simboli.
+
+\begin{center}
+\begin{quantikz}[column sep=12mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{X} & \meter{} & \cw \rstick{$b$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Lettura operativa]
+Passo 1: si prepara il vettore iniziale $\ket0$.\par
+Passo 2: si applica la porta $X$.\par
+Passo 3: si misura nella base computazionale $\{\ket0,\ket1\}$.
+\end{metodobox}
+
+\begin{nucleo}[Obiettivo per $X\ket0$ - disegno del circuito]
+Verificare con le matrici che il circuito realizza il bit flip quantistico più elementare.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato A: $X\ket0$ - calcolo matriciale}
+\small
+Lo stesso circuito si ripercorre ora in forma matriciale, per verificare che le due strade diano lo stesso esito.
+
+\begin{esempio}[Passi algebrici]
+\[
+\ket0=\binom10,
+\qquad
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Applicandole nell'ordine, il primo passaggio scambia le due componenti:
+\[
+X\ket0=
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\binom10
+=\binom01
+=\ket1.
+\]
+\end{esempio}
+
+\begin{metodobox}[Regola di Born]
+\[
+\Prob(0)=|0|^2=0,
+\qquad
+\Prob(1)=|1|^2=1.
+\]
+Il circuito produce sempre l'esito $1$.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato B: $X\ket1$ - stesso circuito, ingresso diverso}
+\small
+Cambia il solo ingresso, ed è opportuno osservare che la porta agisce allo stesso modo su entrambi gli stati di base.
+
+\begin{center}
+\begin{quantikz}[column sep=12mm,row sep=4mm]
+\lstick{$\ket1$} & \gate{X} & \meter{} & \cw \rstick{$b$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Calcolo per $X\ket1$ - stesso circuito, ingresso diverso]
+\[
+\ket1=\binom01,
+\qquad
+X\ket1=
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\binom01
+=\binom10=\ket0.
+\]
+\end{esempio}
+
+\begin{nucleo}[Conclusione per $X\ket1$ - stesso circuito, ingresso diverso]
+La stessa matrice scambia i due vettori di base: $X\ket0=\ket1$ e $X\ket1=\ket0$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio guidato C: $H\ket0$ - circuito con sovrapposizione}
+\small
+Si introduce qui la prima porta che produce una sovrapposizione anziché uno scambio.
+
+\begin{center}
+\begin{quantikz}[column sep=12mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \meter{} & \cw \rstick{$b$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Passi da seguire]
+Passo 1: scrivere $\ket0$ come vettore colonna.\par
+Passo 2: moltiplicare per la matrice $H$.\par
+Passo 3: leggere le ampiezze davanti a $\ket0$ e $\ket1$.\par
+Passo 4: elevare i moduli al quadrato.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato C: $H\ket0$ - tutti i passaggi}
+\small
+I passaggi sono svolti per intero, poiché è il modello di calcolo che tutti gli esempi successivi ripetono.
+
+\begin{esempio}[Moltiplicazione per $H\ket0$ - tutti i passaggi]
+\[
+H\ket0=
+\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\binom10
+=\frac1{\sqrt2}\binom11.
+\]
+La sovrapposizione uniforme che ne risulta è proprio il primo stato della base ruotata:
+\[
+H\ket0=\frac{\ket0+\ket1}{\sqrt2}=\ket+.
+\]
+\end{esempio}
+
+\begin{metodobox}[Misura per $H\ket0$ - tutti i passaggi]
+\[
+\Prob(0)=\left|\frac1{\sqrt2}\right|^2=\frac12,
+\qquad
+\Prob(1)=\left|\frac1{\sqrt2}\right|^2=\frac12.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato D: $H\ket1$ - gestione del segno}
+\small
+Sull'altro stato di base la Hadamard produce un segno negativo, ed è la differenza che distingue $\ket+$ da $\ket-$.
+
+\begin{center}
+\begin{quantikz}[column sep=12mm,row sep=4mm]
+\lstick{$\ket1$} & \gate{H} & \meter{} & \cw \rstick{$b$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Moltiplicazione per $H\ket1$ - gestione del segno]
+\[
+H\ket1=
+\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\binom01
+=\frac1{\sqrt2}\binom1{-1}
+=\frac{\ket0-\ket1}{\sqrt2}=\ket-.
+\]
+\end{esempio}
+
+\begin{nucleo}[Punto didattico]
+$H\ket0$ e $H\ket1$ danno le stesse probabilità in base computazionale, ma stati diversi: cambia la fase relativa.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato E: $Z\ket+$ - circuito senza misura intermedia}
+\small
+La porta di fase non altera i moduli, quindi il suo effetto non si vede finché non si cambia base di lettura.
+
+\begin{center}
+\begin{quantikz}[column sep=12mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{Z} & \meter{} & \cw \rstick{$b$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Lettura per $Z\ket+$ - circuito senza misura intermedia]
+La prima porta prepara $\ket+$, la seconda cambia segno solo alla componente $\ket1$.
+\end{metodobox}
+
+\begin{esempio}[Passaggi per $Z\ket+$ - circuito senza misura intermedia]
+\[
+\ket0\xrightarrow{H}\ket+=\frac{\ket0+\ket1}{\sqrt2},
+\qquad
+Z\ket+=\frac{Z\ket0+Z\ket1}{\sqrt2}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato E: $Z\ket+$ - calcolo completo}
+\small
+Il calcolo completo mostra dove il segno vada a finire e quale stato ne risulti.
+
+\begin{esempio}[Uso della linearità]
+\[
+Z\ket0=\ket0,
+\qquad
+Z\ket1=-\ket1.
+\]
+Il cambio di segno della seconda componente porta allora al secondo stato della base ruotata:
+\[
+Z\ket+=\frac{\ket0-\ket1}{\sqrt2}=\ket-.
+\]
+\end{esempio}
+
+\begin{metodobox}[Probabilità per $Z\ket+$ - calcolo completo]
+\[
+\Prob(0)=\Prob(1)=\frac12.
+\]
+La misura in base computazionale non vede la differenza fra $\ket+$ e $\ket-$: per vederla bisogna cambiare base.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato F: distinguere $\ket+$ e $\ket-$ con una Hadamard}
+\small
+I due stati danno le stesse probabilità nella base computazionale. Una sola porta di Hadamard li rende distinguibili con certezza, come mostra il circuito seguente.
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=5mm]
+\lstick{$\ket+$} & \gate{H} & \meter{} & \cw \rstick{$0$ certo} \\
+\lstick{$\ket-$} & \gate{H} & \meter{} & \cw \rstick{$1$ certo}
+\end{quantikz}
+\end{center}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato F: sviluppo dei due casi}
+\small
+Il primo dei due casi si svolge per esteso, e il secondo si otterrà per confronto.
+
+\begin{esempio}[Calcolo del primo caso]
+\[
+\begin{aligned}
+H\ket+ &=H\frac{\ket0+\ket1}{\sqrt2} \\
+&=\frac{H\ket0+H\ket1}{\sqrt2} \\
+&=\frac{\ket++\ket-}{\sqrt2} \\
+&=\ket0.
+\end{aligned}
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato F: il secondo caso}
+\small
+Il secondo caso differisce per il solo segno, e il confronto identifica quale grandezza sia cambiata.
+
+\begin{esempio}[Calcolo per il secondo caso]
+\[
+\begin{aligned}
+H\ket- &=H\frac{\ket0-\ket1}{\sqrt2} \\
+&=\frac{H\ket0-H\ket1}{\sqrt2} \\
+&=\frac{\ket+-\ket-}{\sqrt2} \\
+&=\ket1.
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{nucleo}[Interpretazione per il secondo caso]
+La Hadamard prima della misura trasforma una misura nella base $X$, cioè $\{\ket+,\ket-\}$, in una misura standard nella base $Z$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio guidato G: due Hadamard - circuito dettagliato}
+\small
+Due porte identiche in successione: il risultato anticipa una proprietà generale della Hadamard.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{H} & \meter{} & \cw \rstick{$0$ certo}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Passi]
+\[
+\ket0\xrightarrow{H}\ket+,
+\qquad
+\ket+\xrightarrow{H}\ket0.
+\]
+Non ci sono due estrazioni casuali: fra le due porte non è avvenuta alcuna misura.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato G: due Hadamard - prodotto di matrici}
+\small
+Il prodotto delle due matrici conferma per via algebrica quanto il disegno suggerisce.
+
+\begin{esempio}[Matrice totale per due Hadamard - prodotto di matrici]
+\[
+HH=\frac12
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I.
+\]
+Poiché la Hadamard è la propria inversa, applicarla due volte riporta allo stato di partenza:
+\[
+HH\ket0=I\ket0=\ket0.
+\]
+\end{esempio}
+
+\begin{nucleo}[Messaggio per due Hadamard - prodotto di matrici]
+Il circuito è reversibile: la seconda $H$ annulla coerentemente l'effetto della prima.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato H: $XH$ - prima $H$, poi $X$}
+\small
+Con due porte diverse l'ordine comincia a contare, ed è opportuno fissare quale sia applicata per prima.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{X} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Ordine corretto per $XH$ - prima $H$, poi $X$]
+Il circuito si legge $H$ poi $X$, ma il prodotto totale è $XH$:
+\[
+\ket{\psi_{\rm fin}}=XH\ket0.
+\]
+\end{metodobox}
+
+\begin{esempio}[Passi per $XH$ - prima $H$, poi $X$]
+\[
+H\ket0=\ket+,
+\qquad
+X\ket+=\ket+.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio guidato H: $XH$ - verifica matriciale}
+\small
+La verifica matriciale conferma il risultato ottenuto seguendo lo stato passo per passo.
+
+\begin{esempio}[Calcolo diretto per $XH$ - verifica matriciale]
+\[
+XH\ket0=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\frac1{\sqrt2}\binom11
+=\frac1{\sqrt2}\binom11=\ket+.
+\]
+\end{esempio}
+
+\begin{metodobox}[Misura per $XH$ - verifica matriciale]
+\[
+\Prob(0)=\Prob(1)=\frac12.
+\]
+L'azione di $X$ non si vede su $\ket+$ perché $\ket+$ è autostato di $X$ con autovalore $+1$.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato I: $HX$ - prima $X$, poi $H$}
+\small
+Si scambia l'ordine delle stesse due porte, e si ottiene uno stato diverso.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{X} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Ordine corretto per $HX$ - prima $X$, poi $H$]
+Il circuito si legge $X$ poi $H$, ma il prodotto totale è $HX$:
+\[
+\ket{\psi_{\rm fin}}=HX\ket0.
+\]
+\end{metodobox}
+
+\begin{esempio}[Passi per $HX$ - prima $X$, poi $H$]
+\[
+X\ket0=\ket1,
+\qquad
+H\ket1=\ket-.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio guidato I: $HX$ - confronto con $XH$}
+\small
+Il confronto fra i due esiti attribuisce un significato operativo alla non commutatività del prodotto di matrici: invertire l'ordine delle porte modifica lo stato finale.
+
+\begin{esempio}[Calcolo per $HX$ - confronto con $XH$]
+\[
+HX\ket0=H\ket1=\ket-,
+\qquad
+XH\ket0=X\ket+=\ket+.
+\]
+\end{esempio}
+
+\begin{nucleo}[Non commutatività]
+Gli stessi blocchi circuitali possono dare stati diversi se l'ordine cambia. In questo esempio
+\[
+HX\ket0\neq XH\ket0.
+\]
+Le probabilità in base computazionale sono uguali, ma la fase relativa è diversa.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio guidato L: rendere visibile la fase con un'altra $H$}
+\small
+Una fase invisibile si rende osservabile aggiungendo una porta che cambia la base di lettura.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{H} & \gate{X} & \gate{H} & \meter{} & \cw \rstick{$0$ certo} \\
+\lstick{$\ket0$} & \gate{X} & \gate{H} & \gate{H} & \meter{} & \cw \rstick{$1$ certo}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Idea per rendere visibile la fase con un'altra $H$]
+Una fase relativa non vista dalla misura $Z$ può diventare una differenza di popolazione dopo un cambio di base.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato L: calcolo dei due rami}
+\small
+Il calcolo dei due rami mostra dove l'interferenza si manifesti in una differenza di modulo.
+
+\begin{esempio}[Primo circuito]
+\[
+HXH\ket0=H\ket+=\ket0.
+\]
+\end{esempio}
+
+\begin{esempio}[Secondo circuito]
+Nel secondo circuito lo scambio precede le due Hadamard, che si annullano fra loro e lasciano intatto il risultato dello scambio:
+\[
+HHX\ket0=HH\ket1=\ket1.
+\]
+\end{esempio}
+
+\begin{nucleo}[Le matrici spiegano il disegno]
+Il circuito tiene traccia dell'ordine; il prodotto matriciale mostra perché l'esito cambia.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio guidato M: $R_z(\phi)$ su $\ket+$ - circuito}
+\small
+La rotazione di fase su uno stato in sovrapposizione è il caso che si incontrerà in ogni algoritmo.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{R_z(\phi)} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[La porta di fase]
+\[
+R_z(\phi)=
+\begin{pmatrix}e^{-\ii\phi/2}&0\\0&e^{\ii\phi/2}\end{pmatrix}.
+\]
+La porta non cambia i moduli delle ampiezze: cambia la fase relativa.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato M: $R_z(\phi)$ su $\ket+$ - passaggi}
+\small
+I passaggi mostrano che le due componenti acquistano fasi opposte e i moduli restano invariati.
+
+\begin{esempio}[Calcolo per $R_z(\phi)$ su $\ket+$ - passaggi]
+\[
+R_z(\phi)\ket+=\frac1{\sqrt2}
+\begin{pmatrix}e^{-\ii\phi/2}&0\\0&e^{\ii\phi/2}\end{pmatrix}
+\binom11
+=\frac1{\sqrt2}\binom{e^{-\ii\phi/2}}{e^{\ii\phi/2}}.
+\]
+A meno della fase globale $e^{-\ii\phi/2}$:
+\[
+R_z(\phi)\ket+\simeq\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato N: $H R_z(\phi) H$ - circuito completo}
+Il circuito completo dell'interferometro riunisce i tre tempi già incontrati separatamente.
+
+\begin{fisicabox}[La lastra di spessore variabile]
+Questo circuito è l'interferometro con una lastra di vetro il cui spessore si può regolare. Al variare del parametro, la differenza di cammino fra i due rami cambia con continuità, e con essa la proporzione fra i due esiti: si passa dal massimo, dove i contributi si accordano, al minimo, dove si annullano, e poi di nuovo al massimo.
+
+La curva che ne risulta è la figura di frange percorsa da un capo all'altro. Chi la calcoli per qualche valore del parametro avrà riprodotto, con carta e penna, la misura che sul banco ottico si compie spostando uno specchio.
+\end{fisicabox}
+
+\small
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{} & \cw \rstick{$b$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Obiettivo per $H R_z(\phi) H$ - circuito completo]
+Il primo $H$ crea due ampiezze, $R_z$ introduce una fase relativa, il secondo $H$ trasforma la fase in probabilità misurabili.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato N: $H R_z(\phi) H$ - calcolo passo per passo}
+\small
+Il calcolo si svolge in tre passaggi, uno per ciascuna porta.
+
+\begin{esempio}[Tre righe, tre operazioni]
+\[
+\ket0\xrightarrow{H}\frac{\ket0+\ket1}{\sqrt2}.
+\]
+Il secondo passaggio deposita le fasi opposte sui due rami:
+\[
+\xrightarrow{R_z(\phi)}
+\frac{e^{-\ii\phi/2}\ket0+e^{\ii\phi/2}\ket1}{\sqrt2}.
+\]
+e il terzo li richiude, raccogliendo somme e differenze come coefficienti dei due esiti:
+\[
+\xrightarrow{H}
+\frac{e^{-\ii\phi/2}+e^{\ii\phi/2}}2\ket0
++\frac{e^{-\ii\phi/2}-e^{\ii\phi/2}}2\ket1.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato N: $H R_z(\phi) H$ - probabilità finali}
+\small
+Le probabilità finali dipendono dalla sola fase interposta fra le due Hadamard.
+
+\begin{esempio}[Ampiezze]
+\[
+\alpha_0=\frac{e^{-\ii\phi/2}+e^{\ii\phi/2}}2=\cos\frac\phi2,
+\]
+Il coefficiente dell'esito uno si riconosce come un seno, a meno del fattore immaginario:
+\[
+\alpha_1=\frac{e^{-\ii\phi/2}-e^{\ii\phi/2}}2=-\ii\sin\frac\phi2.
+\]
+\end{esempio}
+
+\begin{metodobox}[Born]
+e la regola di Born fornisce infine le due probabilità:
+\[
+\Prob(0)=\cos^2\frac\phi2,
+\qquad
+\Prob(1)=\sin^2\frac\phi2.
+\]
+Questo è il modello minimo di un interferometro a due cammini.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato O: rotazione $R_y(\theta)$ per preparare probabilità}
+\small
+Questa rotazione è lo strumento con cui si prepara uno stato con probabilità assegnate.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{R_y(\theta)} & \meter{} & \cw \rstick{$b$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Matrice per rotazione $R_y(\theta)$ per preparare probabilità]
+\[
+R_y(\theta)=
+\begin{pmatrix}
+\cos(\theta/2)&-\sin(\theta/2)\\
+\sin(\theta/2)&\cos(\theta/2)
+\end{pmatrix}.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato O: $R_y(\theta)$ - calcolo e scelta dell'angolo}
+\small
+Il calcolo si conclude scegliendo l'angolo che produce i pesi voluti.
+
+\begin{esempio}[Applicazione]
+\[
+R_y(\theta)\ket0=
+\binom{\cos(\theta/2)}{\sin(\theta/2)}
+=\cos\frac\theta2\ket0+\sin\frac\theta2\ket1.
+\]
+Per preparare $\Prob(1)=1/4$ serve
+\[
+\sin^2\frac\theta2=\frac14,
+\qquad
+\theta=\frac\pi3.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio guidato P: controlli rapidi su ogni circuito}
+\small
+Prima della prosecuzione è opportuno raccogliere i controlli da eseguire su ogni circuito.
+
+\begin{metodobox}[Lista operativa]
+Per ogni circuito a un qubit si può fare sempre lo stesso controllo:
+\begin{enumerate}
+\item scrivere il vettore iniziale;
+\item costruire la matrice totale nell'ordine corretto;
+\item moltiplicare per ottenere $\alpha\ket0+\beta\ket1$;
+\item verificare $|\alpha|^2+|\beta|^2=1$;
+\item applicare la regola di Born.
+\end{enumerate}
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato P: circuito e formalismo}
+\small
+Gli stessi controlli si applicano ora a un circuito concreto.
+
+\begin{nucleo}[Abitudine da acquisire]
+Il disegno del circuito non sostituisce il formalismo: lo organizza. Il formalismo non sostituisce il circuito: ne verifica il significato.
+\end{nucleo}
+
+\begin{metodobox}[Schema mentale]
+\[
+\text{circuito} \longleftrightarrow \text{prodotto di matrici} \longleftrightarrow \text{ampiezze} \longleftrightarrow \text{probabilità}.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio 1: una Hadamard su $\ket0$ - circuito}
+\small
+Il primo esercizio della serie è il più semplice possibile, e serve a fissare il procedimento.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Moltiplicazione matrice-vettore]
+\[
+H\ket0=
+\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\binom10
+=\frac1{\sqrt2}\binom11
+=\frac{\ket0+\ket1}{\sqrt2}=\ket+.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 1: una Hadamard su $\ket0$ - misura}
+\small
+Aggiunta la misura, il circuito produce un numero e non più uno stato.
+
+\begin{esempio}[Regola di Born per una Hadamard su $\ket0$ - misura]
+\[
+\Prob(0)=|\braket{0}{+}|^2=\left|\frac1{\sqrt2}\right|^2=\frac12,
+\qquad
+\Prob(1)=|\braket{1}{+}|^2=\left|\frac1{\sqrt2}\right|^2=\frac12.
+\]
+\end{esempio}
+
+\begin{nucleo}[Interpretazione per una Hadamard su $\ket0$ - misura]
+La porta $H$ non produce un bit casuale già scelto: prepara uno stato coerente. Il bit compare quando si misura.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio 2: due Hadamard - circuito}
+\small
+Due porte identiche in successione: il risultato anticipa una proprietà generale.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Passaggio stato per stato]
+\[
+\begin{aligned}
+\ket0 \xrightarrow{H} \ket+ &=\frac{\ket0+\ket1}{\sqrt2}
+\xrightarrow{H}
+\frac{H\ket0+H\ket1}{\sqrt2} \\
+&=\frac{\ket+ + \ket-}{\sqrt2} \\
+&=\ket0.
+\end{aligned}
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 2: due Hadamard - controllo matriciale}
+\small
+Il controllo matriciale conferma quanto il calcolo sugli stati ha già mostrato.
+
+\begin{esempio}[La matrice complessiva]
+\[
+H^2=\frac12
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I.
+\]
+Quindi $H^2\ket0=\ket0$: senza misura intermedia il secondo $H$ annulla il primo.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 3: l'ordine delle porte conta}
+\small
+Con porte diverse l'ordine conta, ed è l'errore più frequente di chi comincia.
+
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.48\textwidth}
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{X} & \rstick{$XH\ket0$}
+\end{quantikz}
+\end{center}
+\[
+XH\ket0=X\ket+=\ket+.
+\]
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{X} & \gate{H} & \rstick{$HX\ket0$}
+\end{quantikz}
+\end{center}
+\[
+HX\ket0=H\ket1=\ket-.
+\]
+\end{column}
+\end{columns}
+
+\begin{metodobox}[Conclusione per l'ordine delle porte conta]
+Stesse porte, ordine diverso, stato diverso: $XH\ket0\neq HX\ket0$.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio 4: la porta $Z$ scrive una fase}
+\small
+La porta di fase scrive un'informazione che nessuna misura diretta legge.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{Z} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Stato prima della misura]
+\[
+\ket0 \xrightarrow{H} \ket+=\frac{\ket0+\ket1}{\sqrt2}
+\xrightarrow{Z}
+\frac{\ket0-\ket1}{\sqrt2}=\ket-.
+\]
+\end{esempio}
+
+\begin{esempio}[Misura in base computazionale]
+\[
+\Prob(0)=\frac12,
+\qquad
+\Prob(1)=\frac12.
+\]
+La fase relativa è reale nel formalismo, ma questa misura non la rende visibile.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio 5: convertire fase in bit con $H-Z-H$}
+\small
+Il circuito che converte quella fase in un bit leggibile è l'interferometro minimo.
+
+\begin{fisicabox}[La frangia scura in tre porte]
+Questo circuito produce l'esito uno con certezza, ed è opportuno osservare che si tratta della frangia scura vista nel capitolo precedente. La porta centrale sfasa di mezzo giro uno dei due cammini; nel punto in cui essi si ricongiungono i due contributi verso l'esito zero hanno segno opposto e si annullano, mentre quelli verso l'esito uno si sommano. Nessuna probabilità è stata spostata da un cammino all'altro: un esito è stato spento dalla cancellazione, e l'altro ne ha raccolto tutto il peso.
+
+Chi cerchi il fatto più caratteristico dell'intero corso in una sola diapositiva, lo trovi qui: un esito che sarebbe raggiungibile per due strade diventa impossibile proprio perché le strade sono due.
+\end{fisicabox}
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{Z} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Passaggi espliciti]
+\[
+\ket0 \xrightarrow{H} \ket+
+\xrightarrow{Z} \ket-
+\xrightarrow{H} \ket1.
+\]
+\end{esempio}
+
+\begin{metodobox}[Prodotto matriciale]
+\[
+HZH=X.
+\]
+La seconda Hadamard cambia la base di lettura: la fase introdotta da $Z$ diventa un esito deterministico.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio 6: interferometro con fase generica - circuito}
+\small
+Con una fase generica il circuito produce una distribuzione che dipende con continuità dal parametro.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Passaggi fino alla fase]
+\[
+\ket0 \xrightarrow{H} \frac{\ket0+\ket1}{\sqrt2}
+\xrightarrow{R_z(\phi)}
+\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2}
+\]
+a meno della fase globale.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 6: interferometro con fase generica - calcolo}
+\small
+Il calcolo si svolge per intero e mostra da dove venga la dipendenza dal coseno.
+
+\begin{esempio}[Ricombinazione finale]
+\[
+H\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2}
+=\frac{1+e^{\ii\phi}}2\ket0+\frac{1-e^{\ii\phi}}2\ket1.
+\]
+\end{esempio}
+
+\begin{metodobox}[Probabilità per interferometro con fase generica - calcolo]
+\[
+\Prob(0)=\left|\frac{1+e^{\ii\phi}}2\right|^2=\cos^2\frac{\phi}{2},
+\qquad
+\Prob(1)=\sin^2\frac{\phi}{2}.
+\]
+\end{metodobox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Sequenze di porte: dalla figura alla matrice totale}
+\small
+Il blocco sui circuiti elementari ha trattato circuiti con una porta sola. Il blocco sulle sequenze di porte affronta ora composizioni di più trasformazioni, e vi si presenta una scelta di metodo che è opportuno rendere esplicita perché entrambe le vie sono legittime e si usano in circostanze diverse. Si può applicare una porta per volta allo stato, ottenendo tutti gli stati intermedi, oppure moltiplicare fra loro le matrici e applicare il prodotto una volta sola. La prima via mostra che cosa accade ed è adatta quando l'obiettivo è comprendere; la seconda è più rapida ed è adatta quando l'obiettivo è verificare. Gli esercizi che seguono percorrono spesso entrambe sullo stesso circuito, e il confronto dei due esiti è di per sé un controllo di correttezza.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=4mm]
+\lstick{$\ket{\psi_{\rm in}}$} & \gate{U_1} & \gate{U_2} & \gate{U_3} & \rstick{$\ket{\psi_{\rm out}}$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Regola operativa per dalla figura alla matrice totale]
+Il circuito si legge da sinistra a destra, ma il prodotto agisce sul vettore da destra a sinistra:
+\[
+\ket{\psi_{\rm out}}=U_3U_2U_1\ket{\psi_{\rm in}}.
+\]
+\end{metodobox}
+
+\begin{nucleo}[Abitudine]
+Prima si annotano gli stati intermedi, poi si costruisce la matrice totale e si verifica che i due calcoli coincidano.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Sequenze di porte: stati intermedi e prodotto totale}
+\small
+Per una sequenza di porte esistono due strade equivalenti, ed è opportuno saperle percorrere entrambe.
+
+\begin{esempio}[Due descrizioni equivalenti]
+\[
+\ket{\psi_1}=U_1\ket{\psi_{\rm in}},\qquad
+\ket{\psi_2}=U_2\ket{\psi_1},\qquad
+\ket{\psi_{\rm out}}=U_3\ket{\psi_2}.
+\]
+Sostituendo una riga dentro l'altra:
+\[
+\ket{\psi_{\rm out}}=U_3\bigl(U_2(U_1\ket{\psi_{\rm in}})\bigr)
+=(U_3U_2U_1)\ket{\psi_{\rm in}}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Matrice totale per stati intermedi e prodotto totale]
+\[
+U_{\rm tot}=U_3U_2U_1.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato Q: prima $X$, poi $H$}
+\small
+Si riprende il confronto fra i due ordini, questa volta seguendo lo stato.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{X} & \gate{H} & \meter{} & \cw \rstick{$b$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Prodotto totale per prima $X$, poi $H$]
+Il circuito applica prima $X$ e poi $H$, quindi
+\[
+U_{\rm tot}=HX.
+\]
+\end{metodobox}
+
+\begin{esempio}[Calcolo per stati per prima $X$, poi $H$]
+\[
+\ket0\xrightarrow{X}\ket1\xrightarrow{H}\ket-.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio guidato Q: matrice totale $HX$}
+\small
+La matrice totale conferma il risultato e consente di applicarlo a qualunque ingresso.
+
+\begin{esempio}[Prodotto di matrici per matrice totale $HX$]
+\[
+HX=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}.
+\]
+Applicando a $\ket0$:
+\[
+HX\ket0=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}\binom10
+=\frac1{\sqrt2}\binom1{-1}=\ket-.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato R: prima $H$, poi $X$}
+\small
+Nell'ordine opposto lo stato finale è diverso, e il conto lo mostra passo per passo.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{X} & \meter{} & \cw \rstick{$b$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Prodotto totale per prima $H$, poi $X$]
+Il circuito applica prima $H$ e poi $X$, quindi
+\[
+U_{\rm tot}=XH.
+\]
+\end{metodobox}
+
+\begin{esempio}[Calcolo per stati per prima $H$, poi $X$]
+\[
+\ket0\xrightarrow{H}\ket+\xrightarrow{X}\ket+.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio guidato R: matrice totale $XH$}
+\small
+Anche qui la matrice totale riassume l'intera sequenza in un solo oggetto.
+
+\begin{esempio}[Prodotto di matrici per matrice totale $XH$]
+\[
+XH=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}.
+\]
+Applicando a $\ket0$:
+\[
+XH\ket0=\frac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}\binom10
+=\frac1{\sqrt2}\binom11=\ket+.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio guidato S: confronto tra $HX$ e $XH$}
+\small
+Il confronto diretto fra le due matrici quantifica la differenza fra i due ordini.
+
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.49\textwidth}
+\[
+HX=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix},
+\qquad
+HX\ket0=\ket-.
+\]
+\end{column}
+\begin{column}{0.49\textwidth}
+Nell'ordine opposto il prodotto è diverso, e già la matrice lo mostra:
+\[
+XH=\frac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix},
+\qquad
+XH\ket0=\ket+.
+\]
+\end{column}
+\end{columns}
+
+\begin{nucleo}[Conclusione per confronto tra $HX$ e $XH$]
+La non commutativita non e una parola astratta: si vede nella matrice totale e poi nel vettore finale.
+\[
+HX\neq XH.
+\]
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato T: rendere visibile la differenza}
+\small
+Un circuito costruito apposta rende osservabile quella differenza in una misura.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{X} & \gate{H} & \gate{H} & \meter{} & \cw \rstick{$1$ certo} \\
+\lstick{$\ket0$} & \gate{H} & \gate{X} & \gate{H} & \meter{} & \cw \rstick{$0$ certo}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Calcolo per rendere visibile la differenza]
+\[
+HHX\ket0=X\ket0=\ket1,
+\qquad
+HXH\ket0=H\ket+=\ket0.
+\]
+\end{esempio}
+
+\begin{metodobox}[Punto]
+La misura $Z$ non distingue sempre le fasi relative. Un cambio di base puo trasformarle in popolazioni misurabili.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato U: $H-Z-H$ come matrice totale}
+\small
+La sequenza di tre porte si riduce a una matrice sola, che si riconosce come porta nota.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=4mm]
+\lstick{$\ket{\psi}$} & \gate{H} & \gate{Z} & \gate{H} & \rstick{$HZH\ket{\psi}$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Prodotto per $H-Z-H$ come matrice totale]
+\[
+HZH=\frac1{2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}=X.
+\]
+\end{esempio}
+
+\begin{nucleo}[Interpretazione per $H-Z-H$ come matrice totale]
+Una porta di fase in una base diventa una porta di scambio dopo un cambio di base.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio guidato V: cancellare una porta con l'inversa}
+\small
+Una porta seguita dalla propria inversa lascia lo stato immutato, e il conto lo verifica.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=4mm]
+\lstick{$\ket{\psi}$} & \gate{R_z(\phi)} & \gate{R_z(-\phi)} & \rstick{$\ket{\psi}$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Controllo matriciale]
+\[
+R_z(-\phi)R_z(\phi)=
+\begin{pmatrix}e^{\ii\phi/2}&0\\0&e^{-\ii\phi/2}\end{pmatrix}
+\begin{pmatrix}e^{-\ii\phi/2}&0\\0&e^{\ii\phi/2}\end{pmatrix}=I.
+\]
+\end{esempio}
+
+\begin{metodobox}[Lettura circuitale per cancellare una porta con l'inversa]
+La seconda porta annulla la prima per ogni stato di ingresso, non solo per $\ket0$.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato W: inversa di una sequenza}
+\small
+Per invertire una sequenza occorre invertire ciascuna porta e rovesciarne l'ordine.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=4mm]
+\lstick{$\ket{\psi}$} & \gate{A} & \gate{B} & \gate{B^\dagger} & \gate{A^\dagger} & \rstick{$\ket{\psi}$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Ordine dell'inversa]
+Se
+\[
+U=BA,
+\]
+L'aggiunto di un prodotto inverte l'ordine dei fattori, e ciascuno va coniugato:
+\[
+U^\dagger=(BA)^\dagger=A^\dagger B^\dagger.
+\]
+Per annullare la sequenza bisogna quindi applicare prima $B^\dagger$ e poi $A^\dagger$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio guidato X: prodotto di porte unitarie}
+\small
+Il prodotto di matrici unitarie è unitario, e la verifica si fa sul caso concreto.
+
+\begin{formulabox}[Fatto generale]
+Se $U_1,U_2,\ldots,U_n$ sono unitarie, allora anche
+\[
+U_{\rm tot}=U_n\cdots U_2U_1
+\]
+lo e.
+\end{formulabox}
+
+\begin{esempio}[Verifica]
+\[
+U_{\rm tot}^\dagger U_{\rm tot}
+=(U_1^\dagger\cdots U_n^\dagger)(U_n\cdots U_1)=I.
+\]
+Le identità interne si cancellano una alla volta.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato Y: normalizzazione dopo una sequenza}
+\small
+Dopo ogni sequenza è opportuno controllare che la norma sia conservata.
+
+\begin{esempio}[Conseguenza operativa]
+Se $\ket{\psi_{\rm out}}=U_{\rm tot}\ket{\psi_{\rm in}}$ e $U_{\rm tot}$ e unitario, allora
+\[
+\begin{aligned}
+\|\psi_{\rm out}\|^2 &=\bra{\psi_{\rm in}}U_{\rm tot}^\dagger U_{\rm tot}\ket{\psi_{\rm in}} \\
+&=\braket{\psi_{\rm in}}{\psi_{\rm in}} \\
+&=1.
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{nucleo}[Controllo pratico]
+Dopo ogni moltiplicazione esplicita le probabilità devono sommare a uno. Se non succede, c'e un errore di algebra o di normalizzazione.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato Z: matrice totale di $H-R_z(\phi)-H$}
+\small
+La matrice totale dell'interferometro si calcola una volta e si applica poi a ingressi diversi.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=4mm]
+\lstick{$\ket{\psi}$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \rstick{$HR_z(\phi)H\ket{\psi}$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Prodotto per matrice totale di $H-R_z(\phi)-H$]
+\[
+HR_z(\phi)H=
+\begin{pmatrix}
+\cos(\phi/2)&-\ii\sin(\phi/2)\\
+-\ii\sin(\phi/2)&\cos(\phi/2)
+\end{pmatrix}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Lettura per matrice totale di $H-R_z(\phi)-H$]
+La fase attorno a $z$ diventa una rotazione attorno a $x$, a meno delle convenzioni di fase globali già discusse.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato Z: applicazione a $\ket0$}
+\small
+Applicata al primo stato di base restituisce le probabilità già note.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=4mm]
+\lstick{$\ket0$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Stato finale per applicazione a $\ket0$]
+\[
+HR_z(\phi)H\ket0=
+\cos\frac\phi2\ket0-\ii\sin\frac\phi2\ket1.
+\]
+\end{esempio}
+
+\begin{metodobox}[Probabilita per applicazione a $\ket0$]
+\[
+\Prob(0)=\cos^2\frac\phi2,
+\qquad
+\Prob(1)=\sin^2\frac\phi2.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato Z: applicazione a $\ket1$}
+\small
+Applicata all'altro stato di base scambia i due esiti, come il segno fa prevedere.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=4mm]
+\lstick{$\ket1$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Stato finale per applicazione a $\ket1$]
+\[
+HR_z(\phi)H\ket1=
+-\ii\sin\frac\phi2\ket0+
+\cos\frac\phi2\ket1.
+\]
+\end{esempio}
+
+\begin{metodobox}[Probabilita per applicazione a $\ket1$]
+\[
+\Prob(0)=\sin^2\frac\phi2,
+\qquad
+\Prob(1)=\cos^2\frac\phi2.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AA: tre valori della fase}
+\small
+Tre valori dell'angolo mostrano il passaggio da accordo completo a opposizione.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Fase & Stato finale da $\ket0$ & Misura in base $Z$\\
+\midrule
+$\phi=0$ & $\ket0$ & $0$ certo\\
+$\phi=\pi/2$ & $(\ket0-\ii\ket1)/\sqrt2$ & $0,1$ equiprobabili\\
+$\phi=\pi$ & $-\ii\ket1$ & $1$ certo\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Messaggio per tre valori della fase]
+La matrice totale consente di passare dal circuito alla previsione sperimentale senza salti concettuali.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Sequenze: procedura standard da applicare sempre}
+\small
+La procedura che segue si applica a qualunque circuito, ed è opportuno eseguirla sempre nello stesso ordine.
+
+\begin{metodobox}[Checklist per procedura standard da applicare sempre]
+\begin{enumerate}
+\item Leggere il circuito da sinistra a destra.
+\item Scrivere il prodotto totale da destra a sinistra.
+\item Calcolare gli stati intermedi per controllare l'intuizione.
+\item Moltiplicare le matrici per ottenere $U_{\rm tot}$.
+\item Applicare $U_{\rm tot}$ allo stato iniziale.
+\item Calcolare le probabilità con la regola di Born.
+\end{enumerate}
+\end{metodobox}
+\end{frame}
+
+
+
+\begin{frame}[allowframebreaks=0.98]{Misura: dal vettore alle probabilità}
+\small
+Fino a questo punto i circuiti erano interamente reversibili e ogni passaggio si poteva percorrere all'indietro. Il blocco che si apre introduce l'unica operazione che non lo consente, ed è anche l'unica che produca un numero leggibile. Due avvertenze la riguardano, ed entrambe saranno messe alla prova dagli esercizi. La prima è che la misura non si limita a leggere: modifica lo stato, e uno stato misurato non è più quello di prima. La seconda è che misurare non significa necessariamente leggere lungo l'asse $z$: si può misurare lungo qualunque direzione, e il modo di farlo consiste nel ruotare lo stato prima di leggerlo, non nel cambiare strumento.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket\psi=\alpha\ket0+\beta\ket1$} & \meter{} & \cw & \rstick{$0$ oppure $1$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Regola operativa per dal vettore alle probabilità]
+Misurare nella base computazionale significa proiettare su $\ket0$ e $\ket1$:
+\[
+\Prob(0)=|\braket{0}{\psi}|^2=|\alpha|^2,
+\qquad
+\Prob(1)=|\braket{1}{\psi}|^2=|\beta|^2.
+\]
+\end{metodobox}
+
+\begin{nucleo}[Procedura da usare sempre]
+Scrivere lo stato come vettore, scegliere la base di misura, calcolare i prodotti scalari, poi elevare al quadrato il modulo.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misura in $Z$: esempio numerico completo}
+\small
+Un caso numerico completo mostra come si passi dallo stato alle probabilità.
+
+\begin{esempio}[Stato da misurare]
+\[
+\ket\psi=\frac{\sqrt3}{2}\ket0+\frac{e^{\ii\pi/3}}{2}\ket1
+=\begin{pmatrix}\sqrt3/2\\ e^{\ii\pi/3}/2\end{pmatrix}.
+\]
+\[
+\braket{0}{\psi}=\begin{pmatrix}1&0\end{pmatrix}
+\begin{pmatrix}\sqrt3/2\\ e^{\ii\pi/3}/2\end{pmatrix}=\frac{\sqrt3}{2},
+\]
+\[
+\braket{1}{\psi}=\begin{pmatrix}0&1\end{pmatrix}
+\begin{pmatrix}\sqrt3/2\\ e^{\ii\pi/3}/2\end{pmatrix}=\frac{e^{\ii\pi/3}}{2}.
+\]
+\[
+\Prob(0)=\frac34,
+\qquad
+\Prob(1)=\frac14.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misura in $Z$: proiettori e stato dopo la misura}
+\footnotesize
+I proiettori forniscono anche lo stato residuo, che è ciò che resta disponibile per le operazioni successive.
+
+\begin{esempio}[Gli operatori di misura]
+\[
+P_0=\ket0\bra0=\begin{pmatrix}1&0\\0&0\end{pmatrix},
+\qquad
+P_1=\ket1\bra1=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+Per lo stato appena ottenuto:
+\[
+P_0\ket\psi=\begin{pmatrix}\sqrt3/2\\0\end{pmatrix},
+\qquad
+P_1\ket\psi=\begin{pmatrix}0\\e^{\ii\pi/3}/2\end{pmatrix}.
+\]
+\end{esempio}
+
+\begin{nucleo}[Se l'esito è noto]
+Dopo l'esito $0$ lo stato normalizzato è $\ket0$; dopo l'esito $1$ è $\ket1$. La fase del ramo selezionato non è più osservabile come fase relativa.
+\end{nucleo}
+\end{frame}
+\end{document}

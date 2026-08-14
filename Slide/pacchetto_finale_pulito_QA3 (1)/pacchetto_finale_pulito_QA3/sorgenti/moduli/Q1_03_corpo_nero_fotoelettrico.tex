@@ -1,0 +1,551 @@
+% =====================================================================
+%  Capitolo 1 -- Fondamenti
+%  Dal problema del calcolo quantistico al formalismo della meccanica
+%  quantistica: spazi di Hilbert, onde e corpuscoli, quanti, spin.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+
+\title[Capitolo 1 \textbullet\ Fondamenti]{Fondamenti}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\renewcommand{\frontespiziocapitolo}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+      {\small\structure{\textbf{Unità Q1.03}}}\\[1mm]
+      {\LARGE\structure{\textbf{#2}}}\\[2mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+      {\small\corsoautori}\\[0.8mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vspace{2mm}
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Capitolo 1 \textbullet\ Fondamenti di meccanica quantistica per il calcolo}
+
+
+\title[Q1-03-corpo-nero-fotoelettrico]{Corpo nero ed effetto fotoelettrico}
+\renewcommand{\capitolocorrente}{Corpo nero ed effetto fotoelettrico}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q1.03}}}\\[1mm]
+    {\LARGE\structure{\textbf{Corpo nero ed effetto fotoelettrico}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\section[Il corpo nero]{Il corpo nero: dall'integrale alla sommatoria}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Il corpo nero: enunciato e dati sperimentali}
+\footnotesize
+La sezione sull'interferenza ottica ha stabilito che la luce si descrive con ampiezze che si sommano, e questa descrizione basta a rendere conto dell'interferenza. Non è sufficiente invece a rendere conto di come la luce venga emessa e assorbita, ed è su questo secondo fronte che, alla fine dell'Ottocento, la fisica classica incontra una difficoltà che non si lascia aggirare. La difficoltà riguarda il più ordinario dei fatti termici, cioè il colore di un corpo caldo, e la sua soluzione introduce l'ipotesi da cui discende tutto il resto.
+
+Un corpo riscaldato emette radiazione. Per rendere il problema indipendente dal materiale si considera un \parolachiave{corpo nero}, cioè un assorbitore perfetto, realizzato operativamente come cavità con una piccola apertura: la radiazione che ne esce è in equilibrio termico con le pareti e dipende solo dalla temperatura.
+
+I dati, disponibili con precisione dal 1899, mostrano una curva con tre proprietà stabili: emissione che tende a zero alle piccole lunghezze d'onda, un massimo la cui posizione obbedisce alla legge di Wien
+\[
+\lambda_{\max}T=\SI{2.898e-3}{\meter\kelvin},
+\]
+e infine una decrescita lenta verso le grandi lunghezze d'onda. Per la fotosfera solare, $T\approx\SI{5772}{\kelvin}$, si ottiene $\lambda_{\max}\approx\SI{502}{\nano\meter}$; per un corpo a \SI{300}{\kelvin} si ottiene $\SI{9.7}{\micro\meter}$, nell'infrarosso, ed è la ragione per cui gli oggetti a temperatura ambiente sono invisibili all'occhio e visibili a una termocamera.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Conteggio dei modi nella cavità}
+\small
+Il calcolo della densità di modi è un problema di geometria nello spazio dei vettori d'onda, e il diagramma ne riporta la costruzione.
+\framebreak
+\diagrammacommentato[0.62]{\DiagCorpoNero}{%
+Le condizioni al contorno ammettono soltanto i punti di un reticolo cubico nello spazio $k$. Contare i modi con frequenza inferiore a $\nu$ significa contare i punti entro una sfera di raggio proporzionale a $\nu$, ristretta all'ottante con componenti positive. Derivando rispetto a $\nu$ si ottiene la densità $8\pi V\nu^{2}/c^{3}$.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Passo 1: il conteggio dei modi}
+\small
+Il calcolo che segue è lungo ed è opportuno averne in mente l'architettura prima di intraprenderlo, perché la difficoltà sta nel punto in cui i passaggi si combinano, e non in alcuno di essi preso da solo. Il calcolo classico si compone di due fattori: quanti modi di oscillazione del campo esistono a una data frequenza, e quanta energia compete in media a ciascuno. Il primo fattore cresce con il quadrato della frequenza e non è in discussione; il secondo, in fisica classica, non dipende affatto dalla frequenza. Il loro prodotto cresce dunque senza limite, e l'energia totale diverge. Sarà il secondo fattore a dover essere corretto.
+
+Il primo fattore si ottiene contando le onde stazionarie che stanno in una cavità cubica di lato $L$. Le condizioni al contorno impongono componenti del vettore d'onda del tipo $k_i=n_i\pi/L$ con $n_i$ interi positivi, cioè un reticolo di punti nello spazio dei $k$. Contando i punti contenuti entro un guscio sferico di raggio $k$ e di frequentere $\dd k$, tenendo conto dei due stati di polarizzazione, si ottiene la densità di modi per unità di volume e di frequenza:
+\[
+g(\nu)\dd\nu=\frac{8\pi\nu^{2}}{c^{3}}\dd\nu .
+\]
+
+Il fattore $\nu^{2}$ è l'origine di tutta la difficoltà: il numero di modi cresce come il quadrato della frequenza, senza limite superiore. Questo risultato è puramente geometrico: non è il passaggio messo in discussione dalla quantizzazione introdotta successivamente e resta valido nella teoria definitiva.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{Passo 2: l'energia media classica come integrale}
+\small
+Il secondo fattore è l'energia media di un modo in equilibrio a temperatura $T$. Nella meccanica statistica classica l'energia di un oscillatore è una variabile continua distribuita secondo il fattore di Boltzmann $e^{-E/k_BT}$, e la media si calcola con un rapporto di integrali:
+\[
+\langle E\rangle_{\text{cl}}
+=\frac{\displaystyle\int_0^{\infty} E\,e^{-\beta E}\dd E}
+       {\displaystyle\int_0^{\infty} e^{-\beta E}\dd E},
+\qquad \beta=\frac{1}{k_BT}.
+\]
+I due integrali sono elementari:
+\[
+\begin{gathered}
+\int_0^{\infty} e^{-\beta E}\dd E=\frac{1}{\beta} \\[1mm]
+\int_0^{\infty} E\,e^{-\beta E}\dd E=\frac{1}{\beta^{2}} \\[1mm]
+\text{da cui} \\[1mm]
+\langle E\rangle_{\text{cl}}=\frac{1/\beta^{2}}{1/\beta}=\frac{1}{\beta}=k_BT .
+\end{gathered}
+\]
+
+Il risultato è il teorema di equipartizione: ogni modo riceve in media $k_BT$, \emph{indipendentemente dalla propria frequenza}. La difficoltà risiede in questo passaggio e non nel conteggio dei modi.
+
+\begin{formulabox}[Formula di Rayleigh e Jeans]
+\[
+u_{\text{RJ}}(\nu,T)=g(\nu)\,\langle E\rangle_{\text{cl}}=\frac{8\pi\nu^{2}}{c^{3}}\,k_BT .
+\]
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Energia media classica: calcolo dei due integrali}
+\small
+Si calcolano per esteso i due integrali del rapporto
+\[
+\langle E\rangle_{\text{cl}}
+=\frac{\displaystyle\int_0^{\infty} E\,e^{-\beta E}\dd E}
+       {\displaystyle\int_0^{\infty} e^{-\beta E}\dd E},
+\qquad \beta=\frac{1}{k_BT}.
+\]
+
+\textbf{Denominatore.} È l'integrale di un esponenziale:
+\[
+\begin{aligned}
+\int_0^{\infty} e^{-\beta E}\dd E &=\left[-\frac{1}{\beta}e^{-\beta E}\right]_0^{\infty} \\
+&=-\frac{1}{\beta}(0-1) \\
+&=\frac{1}{\beta}.
+\end{aligned}
+\]
+
+\textbf{Numeratore.} Si integra per parti, ponendo $u=E$ e $\dd v=e^{-\beta E}\dd E$, da cui $\dd u=\dd E$ e $v=-e^{-\beta E}/\beta$:
+\[
+\begin{aligned}
+\int_0^{\infty} E\,e^{-\beta E}\dd E &=\underbrace{\left[-\frac{E}{\beta}e^{-\beta E}\right]_0^{\infty}}_{=\,0}
++\frac{1}{\beta}\int_0^{\infty}e^{-\beta E}\dd E \\
+&=\frac{1}{\beta}\cdot\frac{1}{\beta} \\
+&=\frac{1}{\beta^{2}} .
+\end{aligned}
+\]
+Il termine al contorno si annulla perché l'esponenziale decresce più rapidamente di quanto $E$ cresca.
+
+\textbf{Rapporto.}
+\[
+\begin{aligned}
+\langle E\rangle_{\text{cl}} &=\frac{1/\beta^{2}}{1/\beta} \\
+&=\frac{1}{\beta} \\
+&=k_BT .
+\end{aligned}
+\]
+
+\begin{metodobox}[Una via alternativa, utile anche nel caso discreto]
+Si ponga $Z(\beta)=\int_0^\infty e^{-\beta E}\dd E$. Derivando sotto il segno di integrale rispetto a $\beta$ si abbassa l'esponente e compare un fattore $-E$, quindi
+\[
+\langle E\rangle=-\frac{1}{Z}\frac{\dd Z}{\dd\beta}=-\frac{\dd}{\dd\beta}\ln Z .
+\]
+Con $Z=1/\beta$ si ha $\ln Z=-\ln\beta$ e $\langle E\rangle=1/\beta=k_BT$. Lo stesso procedimento verrà usato fra poco per la somma discreta, dove risparmia il calcolo della seconda serie.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Passo 3: divergenza dell'integrale}
+\small
+L'energia totale contenuta nella cavità per unità di volume si ottiene integrando su tutte le frequenze:
+\[
+\begin{aligned}
+u_{\text{tot}} &=\int_0^{\infty} u_{\text{RJ}}(\nu,T)\dd\nu \\
+&=\frac{8\pi k_BT}{c^{3}}\int_0^{\infty}\nu^{2}\dd\nu \\
+&=\frac{8\pi k_BT}{c^{3}}\left[\frac{\nu^{3}}{3}\right]_0^{\infty} \\
+&=\infty .
+\end{aligned}
+\]
+
+L'integrale diverge perché l'integrando $\nu^{2}$ non decresce mai. Non esiste alcun meccanismo, nella teoria classica, che sopprima i modi ad alta frequenza: essi sono infinitamente numerosi e ciascuno riceve la stessa energia media $k_BT$.
+
+La conseguenza fisica è che una cavità a qualunque temperatura positiva irraggerebbe energia infinita, concentrata nell'ultravioletto e oltre. È il risultato che Ehrenfest chiamò catastrofe ultravioletta.
+
+\begin{nucleo}[Direzione in cui cercare la soluzione]
+Il conteggio dei modi è corretto, l'integrale è eseguito correttamente. L'unico ingrediente sostituibile è il calcolo dell'energia media, cioè l'ipotesi che l'energia di un modo sia una variabile continua. Sostituire l'integrale con una somma su valori discreti è precisamente ciò che fa Planck.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Passo 4: l'ipotesi di Planck e la somma}
+\small
+L'ipotesi che Planck introduce nel 1900 riguarda esattamente il punto individuato: l'energia scambiata da un modo varia per multipli interi di una quantità proporzionale alla frequenza, e non con continuità. La conseguenza matematica consiste nel sostituire un integrale con una somma; la conseguenza fisica è che i modi ad alta frequenza, per i quali il quanto minimo supera l'energia termica disponibile, restano di fatto inattivi. È il congelamento dei gradi di libertà ad alta frequenza a rimuovere la divergenza, e non un artificio di calcolo.
+
+Nel calcolo termico si misura l'energia rispetto allo stato fondamentale e si assumono incrementi discreti per un modo di frequenza $\nu$:
+\[
+E_n=n\,h\nu,\qquad n=0,1,2,\dots
+\]
+Nel formalismo moderno l'oscillatore completo ha $E_n=(n+\tfrac12)h\nu$, ma il termine costante non modifica le probabilità relative usate nella media.
+La media va allora calcolata come rapporto di due \emph{serie} anziché di due integrali:
+\[
+\langle E\rangle
+=\frac{\displaystyle\sum_{n=0}^{\infty} n h\nu\,e^{-\beta n h\nu}}
+       {\displaystyle\sum_{n=0}^{\infty} e^{-\beta n h\nu}} .
+\]
+
+Si pone $x=e^{-\beta h\nu}$, con $0<x<1$ per ogni temperatura finita. Le due serie sono note:
+\[
+\begin{gathered}
+\sum_{n=0}^{\infty}x^{n}=\frac{1}{1-x} \\[1mm]
+\text{(serie geometrica)} \\[1mm]
+\sum_{n=0}^{\infty}n\,x^{n}=x\,\frac{\dd}{\dd x}\!\left(\frac{1}{1-x}\right)=\frac{x}{(1-x)^{2}} .
+\end{gathered}
+\]
+Sostituendo:
+Sostituendo le due somme geometriche appena calcolate e semplificando il rapporto, l'energia media assume una forma chiusa:
+\[
+\begin{aligned}
+\langle E\rangle &=h\nu\,\frac{x/(1-x)^{2}}{1/(1-x)} \\
+&=h\nu\,\frac{x}{1-x} \\
+&=\frac{h\nu}{\dfrac{1}{x}-1} \\
+&=\frac{h\nu}{e^{\beta h\nu}-1} \\
+&=\frac{h\nu}{e^{h\nu/k_BT}-1}.
+\end{aligned}
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Continuo classico e livelli discreti}
+\small
+L'ipotesi di Planck si riassume in una differenza fra due diagrammi dei livelli energetici accessibili nello scambio fra radiazione e materia.
+\framebreak
+\diagrammacommentato[0.36]{\DiagQuantoEnergia}{%
+A sinistra la regione ombreggiata indica che ogni valore dell'energia è ammesso: è l'ipotesi che conduce all'integrale divergente. A destra sono ammessi soltanto i multipli interi di $h\nu$, e la somma su quei valori converge. L'ipotesi non riguarda la luce in sé, ma la quantità minima che può essere scambiata: è una condizione sull'interazione, non sul campo.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Passo 5: confronto fra integrale e sommatoria}
+\small
+Il confronto diretto fra le due espressioni chiarisce il meccanismo.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{3.13cm}p{5.09cm}p{5.09cm}@{}}
+\toprule
+& \textbf{Energia continua} & \textbf{Energia discreta}\\
+\midrule
+Media & $\displaystyle\int_0^\infty E e^{-\beta E}\dd E\big/\!\int_0^\infty e^{-\beta E}\dd E$
+      & $\displaystyle\sum_n nh\nu\,x^{n}\big/\!\sum_n x^{n}$\\[2.5mm]
+Risultato & $k_BT$, indipendente da $\nu$ & $h\nu/(e^{h\nu/k_BT}-1)$, dipende da $\nu$\\[1mm]
+Alte frequenze & nessuna soppressione & soppressione esponenziale\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La ragione della differenza è che nel caso continuo esistono sempre valori di energia arbitrariamente piccoli, e il modo può essere eccitato comunque, per quanto grande sia $\nu$. Nel caso discreto il primo stato eccitato costa $h\nu$: se $h\nu\gg k_BT$ il fattore di Boltzmann $e^{-h\nu/k_BT}$ lo rende praticamente inaccessibile, e il modo resta nello stato fondamentale con energia nulla. I modi ad alta frequenza sono \emph{congelati}.
+
+I due limiti si verificano direttamente sull'espressione ottenuta.
+\[
+\begin{aligned}
+h\nu\ll k_BT:\quad & e^{h\nu/k_BT}-1\simeq\frac{h\nu}{k_BT}
+\ \Longrightarrow\ \langle E\rangle\simeq k_BT\\[1mm]
+& \text{(si ritrova il risultato classico)}
+\end{aligned}
+\]
+Nel regime di alta frequenza l'esponenziale domina l'unità che gli si sottrae, e l'energia media crolla esponenzialmente anziché restare costante:
+\[
+h\nu\gg k_BT:\quad e^{h\nu/k_BT}-1\simeq e^{h\nu/k_BT}
+\ \Longrightarrow\ \langle E\rangle\simeq h\nu\,e^{-h\nu/k_BT}\to 0 .
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La legge di Planck e le sue conseguenze}
+\small
+Moltiplicando la densità di modi per l'energia media si ottiene la legge di Planck, nelle due forme in frequenza e in lunghezza d'onda:
+\[
+\begin{gathered}
+u(\nu,T)=\frac{8\pi h\nu^{3}}{c^{3}}\,\frac{1}{e^{h\nu/k_BT}-1} \\[1mm]
+u(\lambda,T)=\frac{8\pi hc}{\lambda^{5}}\,\frac{1}{e^{hc/\lambda k_BT}-1}.
+\end{gathered}
+\]
+
+Da questa espressione discendono per integrazione e derivazione le due leggi empiriche note in precedenza. L'energia totale si ottiene ponendo $x=h\nu/k_BT$:
+\[
+\begin{aligned}
+u_{\text{tot}}=\int_0^{\infty}u(\nu,T)\dd\nu
+&=\frac{8\pi (k_BT)^{4}}{h^{3}c^{3}}\int_0^{\infty}\frac{x^{3}}{e^{x}-1}\dd x\\[1mm]
+&=\frac{8\pi (k_BT)^{4}}{h^{3}c^{3}}\cdot\frac{\pi^{4}}{15}
+\;\propto\; T^{4},
+\end{aligned}
+\]
+che è la legge di Stefan e Boltzmann, con la costante $\sigma$ espressa in funzione di $h$, $c$ e $k_B$. L'integrale converge proprio perché il denominatore $e^{x}-1$ cresce esponenzialmente, cioè per lo stesso motivo per cui converge la somma.
+
+Annullando la derivata di $u(\lambda,T)$ rispetto a $\lambda$ si ottiene invece la legge di Wien, $\lambda_{\max}T=$ costante, con la costante nuovamente espressa in funzione di $h$, $c$ e $k_B$.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Le tre formule del corpo nero a confronto}
+\small
+Le tre formule si distinguono meglio dagli andamenti che dalle espressioni.
+\framebreak
+\diagrammacommentato[0.36]{\DiagCorpoNeroCurve}{%
+La curva di Rayleigh e Jeans diverge come $\lambda^{-4}$ verso le piccole lunghezze d'onda: è la catastrofe ultravioletta. La formula di Wien approssima bene quella regione ma sbaglia alle grandi lunghezze d'onda. La formula di Planck riproduce entrambi i regimi, e li si ritrova come limiti asintotici. La differenza tecnica sta nel sostituire un integrale su un continuo con una somma su valori discreti.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Legge di Wien: posizione del massimo}
+\setlength{\parskip}{0.30em}%
+\small
+Si parte dalla legge di Planck in lunghezza d'onda e se ne annulla la derivata.
+\[
+u(\lambda,T)=\frac{8\pi hc}{\lambda^{5}}\,\frac{1}{e^{hc/\lambda k_BT}-1}.
+\]
+
+Si pone $y=\dfrac{hc}{\lambda k_BT}$, da cui $\lambda=\dfrac{hc}{y\,k_BT}$ e, a meno di costanti moltiplicative,
+\[
+u\ \propto\ y^{5}\,\frac{1}{e^{y}-1}.
+\]
+
+Derivando rispetto a $y$ e annullando:
+\[
+\frac{\dd}{\dd y}\left[\frac{y^{5}}{e^{y}-1}\right]
+=\frac{5y^{4}(e^{y}-1)-y^{5}e^{y}}{(e^{y}-1)^{2}}=0 .
+\]
+
+Il numeratore si annulla quando, raccogliendo $y^{4}$ e dividendo per esso (con $y\neq 0$):
+\[
+5(e^{y}-1)-y\,e^{y}=0
+\qquad\Longrightarrow\qquad
+5-5e^{-y}-y=0
+\qquad\Longrightarrow\qquad
+y=5\left(1-e^{-y}\right).
+\]
+
+\textbf{Risoluzione numerica.} L'equazione è trascendente e si risolve per iterazione, partendo da $y_0=5$:
+\[
+y_1=5(1-e^{-5})=4{,}966,
+\qquad
+y_2=5(1-e^{-4{,}966})=4{,}965,
+\qquad
+y_\infty=4{,}9651 .
+\]
+
+Tornando alla variabile originaria:
+\[
+\lambda_{\max}=\frac{hc}{y_\infty k_BT}
+\qquad\Longrightarrow\qquad
+\lambda_{\max}T=\frac{hc}{4{,}9651\,k_B}=\SI{2.898e-3}{\meter\kelvin},
+\]
+che è la legge di Wien, con la costante espressa in funzione di $h$, $c$ e $k_B$.
+
+\begin{errorebox}[Il massimo dipende dalla variabile scelta]
+Ripetendo il calcolo sulla densità espressa in frequenza si ottiene un'equazione diversa, $y=3(1-e^{-y})$, con soluzione $2{,}8214$, e quindi un massimo che non corrisponde a $\lambda_{\max}$ tramite $\lambda=c/\nu$. Non è una contraddizione: $u(\lambda)\dd\lambda$ e $u(\nu)\dd\nu$ sono densità rispetto a variabili diverse, legate dallo jacobiano $\dd\nu/\dd\lambda=-c/\lambda^{2}$, e il massimo di una densità non si conserva sotto cambiamento non lineare di variabile.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Genesi e statuto dell'ipotesi di Planck}
+\small
+La ricostruzione storica è istruttiva perché il percorso non fu deduttivo.
+
+Erano note due espressioni parziali: la legge di Wien, che descriveva bene i dati alle alte frequenze e falliva alle basse, e la formula di Rayleigh e Jeans, corretta alle basse frequenze e divergente alle alte. Nell'ottobre del 1900 Planck costruì per via di interpolazione una formula che si riduceva all'una e all'altra nei rispettivi limiti, e che riproduceva i dati su tutto l'intervallo. Si trattava, propriamente, di una formula congetturale.
+
+Nelle settimane successive cercò una giustificazione, e la trovò applicando il metodo combinatorio di Boltzmann: per contare i modi in cui una data energia totale si distribuisce fra gli oscillatori occorre suddividerla in elementi finiti $\varepsilon$, eseguire il conteggio e infine far tendere $\varepsilon$ a zero. Planck osservò che il risultato corretto si ottiene soltanto se $\varepsilon$ \emph{non} viene fatto tendere a zero e si pone $\varepsilon=h\nu$.
+
+\begin{storiabox}[Un'ipotesi adottata per necessità]
+Planck considerò a lungo la discretizzazione un artificio di calcolo relativo agli oscillatori delle pareti, da eliminare in una trattazione successiva, e $h$ un parametro destinato a scomparire. Il carattere fondamentale dell'ipotesi fu riconosciuto solo quando ipotesi analoghe si resero necessarie in contesti sperimentali indipendenti, a partire dall'effetto fotoelettrico. Nella storia della disciplina l'adozione di un'ipotesi per necessità di calcolo precede frequentemente di anni la sua interpretazione.
+\end{storiabox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: il quanto di energia}
+\small
+I casi numerici mostrano quanto valga il quanto di energia alle frequenze ordinarie.
+
+\begin{esempio}[Condizioni di osservabilità della discretizzazione]
+Il criterio è sempre il confronto fra $h\nu$ e $k_BT$. A temperatura ambiente, $T=\SI{300}{\kelvin}$, si ha $k_BT=\SI{4.14e-21}{\joule}=\SI{25.9}{\milli\electronvolt}$.
+\begin{itemize}
+\item \parolachiave{Radiazione a microonde}, $\nu=\SI{10}{\giga\hertz}$: $h\nu=\SI{6.6e-24}{\joule}=\SI{41}{\micro\electronvolt}$. Il rapporto $h\nu/k_BT\approx\num{1.6e-3}$ è minuscolo, il modo è pienamente eccitato e vale il risultato classico.
+\item \parolachiave{Luce visibile}, $\lambda=\SI{550}{\nano\meter}$, $\nu=\SI{5.45e14}{\hertz}$: $h\nu=\SI{2.25}{\electronvolt}$, quindi $h\nu/k_BT\approx 87$. Il fattore $e^{-87}\approx 10^{-38}$ rende il modo praticamente ineccitato: l'emissione visibile di un corpo a temperatura ambiente è trascurabile.
+\end{itemize}
+\end{esempio}
+
+\begin{esempio}[Il caso macroscopico]
+Un pendolo di frequenza \SI{1}{\hertz} ha $h\nu=\SI{6.6e-34}{\joule}$, cioè $10^{13}$ volte inferiore a $k_BT$ a temperatura ambiente. I livelli sono così fitti da risultare indistinguibili da un continuo, ed è la ragione per cui la meccanica classica resta adeguata su scala macroscopica: la discretizzazione esiste, ma con una spaziatura irrisolvibile.
+\end{esempio}
+
+Il confronto mostra che la scala quantistica fissata da $h$ è universale, ma diventa osservabile soltanto quando $h\nu$ non è trascurabile rispetto alle energie caratteristiche dell’esperimento.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: legge di Planck e sue conseguenze}
+\small
+Le conseguenze della legge di Planck si controllano su casi in cui il confronto con l'esperienza è diretto.
+
+\begin{esempio}[Un modo quasi classico: microonde a temperatura ambiente]
+A $\nu=\SI{1}{\tera\hertz}$ e $T=\SI{300}{\kelvin}$:
+\[
+\begin{gathered}
+\frac{h\nu}{k_BT}=\frac{\SI{6.63e-22}{\joule}}{\SI{4.14e-21}{\joule}}=0{,}160 \\[1mm]
+\langle E\rangle=\frac{h\nu}{e^{0,160}-1}=\SI{3.82e-21}{\joule}=0{,}92\,k_BT .
+\end{gathered}
+\]
+Il modo riceve il \SI{92}{\percent} dell'energia classica: la discretizzazione è presente ma quasi irrilevante.
+\end{esempio}
+
+\begin{esempio}[Un modo congelato: luce visibile a temperatura ambiente]
+A $\nu=\SI{5e14}{\hertz}$ e $T=\SI{300}{\kelvin}$ si ha $h\nu/k_BT=80$, quindi
+\[
+\langle E\rangle\simeq h\nu\,e^{-80}=\SI{3.3e-19}{\joule}\cdot\num{1.8e-35}=\SI{6e-54}{\joule},
+\]
+cioè $10^{-33}$ volte l'energia classica $k_BT$. Il modo è praticamente ineccitato, e l'emissione visibile di un oggetto a temperatura ambiente è trascurabile. Portandolo a \SI{1000}{\kelvin} il rapporto scende a $24$ e il fattore diventa $e^{-24}\approx\num{4e-11}$: ancora piccolo, ma il metallo comincia a essere debolmente visibile in rosso.
+\end{esempio}
+
+\begin{esempio}[La costante di Stefan-Boltzmann si ricava dalla legge di Planck]
+Integrando su tutte le frequenze si ottiene $u_{\text{tot}}=aT^{4}$ e, per l'emittanza, $M=\sigma T^{4}$ con
+\[
+\sigma=\frac{2\pi^{5}k_B^{4}}{15\,c^{2}h^{3}}=\SI{5.6704e-8}{\watt\per\meter\squared\per\kelvin\tothe{4}} .
+\]
+Applicata al Sole, con $R=\SI{6.96e8}{\meter}$ e $T=\SI{5772}{\kelvin}$:
+\[
+L=4\pi R^{2}\sigma T^{4}=\SI{3.83e26}{\watt},
+\]
+in accordo con il valore misurato. Una costante ricavata da $h$, $c$ e $k_B$ riproduce la luminosità di una stella.
+\end{esempio}
+
+\begin{esempio}[Legge di Wien applicata al corpo umano]
+Con $T=\SI{310}{\kelvin}$:
+\[
+\lambda_{\max}=\frac{\SI{2.898e-3}{\meter\kelvin}}{\SI{310}{\kelvin}}=\SI{9.35}{\micro\meter},
+\]
+nell'infrarosso medio. È la banda in cui operano le termocamere, e spiega perché un corpo a temperatura fisiologica sia indirettamente osservabile ma ben distinguibile con un sensore infrarosso.
+\end{esempio}
+\end{frame}
+
+% =====================================================================
+\section{Effetto fotoelettrico}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Fenomenologia e relazione di Einstein}
+\small
+L'ipotesi di Planck era stata introdotta per un solo scopo e riguardava lo scambio di energia fra radiazione e pareti della cavità; Planck stesso la considerò a lungo un espediente di calcolo privo di significato fisico. Il fenomeno seguente ne estende la portata, poiché mostra che la discretizzazione riguarda la radiazione in quanto tale e non il solo meccanismo di emissione. È il passaggio, compiuto da Einstein nel 1905, dal quanto come artificio al quanto come oggetto.
+
+Illuminando una superficie metallica si osserva emissione di elettroni, con quattro caratteristiche incompatibili con un trasferimento continuo di energia: esiste una frequenza di soglia $\nu_0$ dipendente dal metallo, l'energia cinetica massima cresce linearmente con la frequenza e non dipende dall'intensità, l'intensità controlla il numero di elettroni e non la loro energia, e l'emissione è immediata anche a intensità molto basse.
+
+Einstein, nel 1905, attribuisce il carattere discreto alla radiazione stessa: la luce di frequenza $\nu$ è costituita da quanti di energia $h\nu$, ciascuno dei quali interagisce con un solo elettrone e gli cede l'energia in blocco. Detto $W$ il lavoro di estrazione,
+\[
+E_{\text{cin}}^{\max}=h\nu-W,
+\qquad
+\nu_0=\frac{W}{h}.
+\]
+
+\framebreak
+\figuraslide[0.68]{\DiagFotoelettrico}
+
+La retta ha pendenza $h$, la medesima per ogni metallo; cambia soltanto l'intercetta. La verifica sistematica fu compiuta da Millikan fra il 1914 e il 1916 e fornì una misura indipendente di $h$.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: soglia fotoelettrica e flusso di fotoni}
+\small
+I casi seguenti collegano la frequenza di soglia al materiale e il flusso di fotoni alla corrente misurata.
+
+\begin{esempio}[Sodio, $W=\SI{2.28}{\electronvolt}$]
+Frequenza e lunghezza d'onda di soglia:
+\[
+\begin{gathered}
+\nu_0=\frac{W}{h}=\frac{2{,}28\cdot\SI{1.602e-19}{\joule}}{\SI{6.626e-34}{\joule\second}}=\SI{5.51e14}{\hertz} \\[1mm]
+\lambda_0=\frac{c}{\nu_0}=\SI{544}{\nano\meter}.
+\end{gathered}
+\]
+\end{esempio}
+
+\begin{esempio}[Sodio, energia cinetica degli elettroni emessi]
+Con luce blu, $\lambda=\SI{450}{\nano\meter}$:
+\[
+\begin{aligned}
+E_{\text{cin}}^{\max} &=\frac{hc}{\lambda}-W \\
+&=\SI{2.76}{\electronvolt}-\SI{2.28}{\electronvolt} \\
+&=\SI{0.48}{\electronvolt}.
+\end{aligned}
+\]
+Con luce rossa, $\lambda=\SI{650}{\nano\meter}$, si ha $hc/\lambda=\SI{1.91}{\electronvolt}<W$: nel regime fotoelettrico lineare non si ha emissione, qualunque sia la durata o un'intensità moderata; a campi molto intensi può comparire fotoemissione multifotonica.
+\end{esempio}
+
+\begin{esempio}[Flusso di fotoni di una sorgente ordinaria]
+Un diodo luminoso da \SI{1}{\milli\watt} a \SI{550}{\nano\meter} emette quanti di energia $h\nu=\SI{3.61e-19}{\joule}$, quindi
+\[
+\frac{\SI{1e-3}{\watt}}{\SI{3.61e-19}{\joule}}\approx\num{2.8e15}\ \text{fotoni al secondo}.
+\]
+Il numero è tanto elevato che la granularità è del tutto invisibile: è la ragione per cui la natura corpuscolare della luce non emerge nell'esperienza ordinaria e richiede sorgenti fortemente attenuate o rivelatori a singolo fotone.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: potenziale d'arresto e fotocorrente}
+Il potenziale d'arresto è la grandezza che si misura in laboratorio, e da essa si ricava la costante di Planck.
+
+\setlength{\parskip}{0.34em}%
+\small
+\begin{esempio}[Potenziale d'arresto]
+Il potenziale d'arresto $V_0$ arresta gli elettroni più veloci: $eV_0=E_{\text{cin}}^{\max}$. Per il sodio a \SI{400}{\nano\meter}:
+\[
+\begin{aligned}
+V_0 &=\frac{1}{e}\left(\frac{hc}{\lambda}-W\right) \\
+&=\SI{3.10}{\electronvolt}-\SI{2.28}{\electronvolt} \\
+&=\SI{0.82}{\volt}.
+\end{aligned}
+\]
+La misura di $V_0$ a diverse lunghezze d'onda fornisce una retta di pendenza $h/e$: è il metodo di Millikan.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Convergenza dell'errore statistico}
+\small
+Ogni grandezza stimata da misure ripetute porta con sé un errore che decresce secondo una legge precisa. Il diagramma la riporta in scala logaritmica su entrambi gli assi.
+\diagrammacommentato[0.36]{\DiagErroreStatistico}{%
+La retta ha pendenza $-1/2$: l'errore va come $N^{-1/2}$. Guadagnare una cifra decimale costa perciò costa cento volte più esecuzioni. La legge è la stessa del campionamento classico e non dipende dalla natura quantistica del sistema: vale per il potenziale d'arresto come per la stima di $S$ nella disuguaglianza CHSH.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Effetto fotoelettrico: corrente e intensità}
+\small
+Il comportamento della corrente al variare dell'intensità è la prova più diretta che l'energia arriva in pacchetti.
+
+\begin{esempio}[Corrente e intensità]
+Un fotocatodo di efficienza quantica $\eta=0{,}10$ illuminato con \SI{1}{\micro\watt} a \SI{400}{\nano\meter} riceve
+\[
+\frac{P\lambda}{hc}=\frac{\SI{1e-6}{\watt}}{\SI{4.97e-19}{\joule}}=\SI{2.0e12}{\per\second}
+\]
+fotoni al secondo.
+\end{esempio}
+
+\begin{esempio}[Dalla fotocorrente al conteggio degli elettroni]
+Ogni fotone assorbito con probabilità $\eta$ libera un elettrone, quindi la corrente è
+\[
+\begin{aligned}
+I &=\eta\,e\,\frac{P\lambda}{hc} \\
+&=0{,}10\cdot\SI{1.6e-19}{\coulomb}\cdot\SI{2.0e12}{\per\second} \\
+&=\SI{32}{\nano\ampere}.
+\end{aligned}
+\]
+Raddoppiando l'intensità la corrente raddoppia, mentre $V_0$ resta invariato: è la distinzione sperimentale fra i due effetti dell'intensità e della frequenza.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La retta di Millikan}
+\small
+Il carattere corpuscolare della luce si legge in una sola retta sperimentale.
+\framebreak
+\diagrammacommentato[0.36]{\DiagSoglia}{%
+Sotto la frequenza di soglia $\nu_0=W/h$ non esce alcun elettrone, qualunque sia l'intensità: è il tratto orizzontale a sinistra. Sopra la soglia l'energia cresce linearmente con pendenza $h$, la medesima per ogni metallo; cambia soltanto l'intercetta, pari a $-W$. È questa universalità della pendenza a stabilire che il quanto appartiene alla radiazione e non al materiale.}
+\end{frame}
+\end{document}

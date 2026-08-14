@@ -1,0 +1,1126 @@
+% =====================================================================
+%  Laboratorio del capitolo 1 -- NumPy, Qiskit, Q# e riferimento classico
+%  Accompagna il capitolo 1. I notebook eseguibili sono in notebook/.
+%  Tutti gli output riportati sono quelli realmente prodotti
+%  dall'esecuzione dei notebook allegati.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Laboratorio 1}
+
+\title[Laboratorio del capitolo 1 \textbullet\ NumPy, Qiskit, Q\#]{Laboratorio 1}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\newcommand{\frontespiziolaboratorio}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1.5mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[3mm]
+      {\small\structure{\textbf{Laboratorio del capitolo #1}}}\\[1.5mm]
+      {\LARGE\structure{\textbf{#2}}}\\[3mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[2.5mm]
+      {\small\corsoautori}\\[1mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vfill
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Laboratorio 1 \textbullet\ NumPy, Qiskit, Q\# e il confronto classico}
+
+
+\title[LAB-03-cpp-diagnostica-misure]{C++ e diagnostica delle misure}
+\renewcommand{\capitolocorrente}{C++ e diagnostica delle misure}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Laboratorio 3}}}\\[1mm]
+    {\LARGE\structure{\textbf{C++ e diagnostica delle misure}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\section[Paragone classico]{Il termine di paragone classico}
+% =====================================================================
+
+\begin{frame}[fragile,allowframebreaks]{Il bit probabilistico in C++}
+\small
+Il terzo ambiente non simula un dispositivo quantistico e non ne è una versione ridotta: serve a rendere concreto il termine di paragone. Quasi tutte le affermazioni sul vantaggio quantistico sono confronti, e un confronto richiede che entrambi i termini siano scritti per esteso. Il programma seguente è il primo termine, cioè il calcolatore ordinario che compie ciò che di quel compito gli è possibile compiere, e i casi diagnostici sui limiti del modello classico mostreranno per differenza dove esso si arresti.
+
+Il programma seguente simula un bit probabilistico con la stessa distribuzione dello stato $\tfrac{\sqrt3}{2}\ket{0}+\tfrac{\ii}{2}\ket{1}$.
+
+L'istogramma coincide con quello del qubit entro le fluttuazioni statistiche attese, $\sigma=\sqrt{0{,}75\cdot 0{,}25\cdot 10^{4}}\approx 43$ conteggi. Quello che il programma non può rappresentare è la fase: nel suo stato interno non esiste alcuna grandezza che possa cancellarsi con un'altra.
+
+\begin{lstlisting}[style=cppcourse,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+#include <random>
+#include <iostream>
+
+int main() {
+    std::mt19937 gen(1234);
+    std::bernoulli_distribution bit(0.25);   // P(1) = 1/4
+    int uni = 0;
+    for (int i = 0; i < 10000; ++i) uni += bit(gen);
+    std::cout << "uni: " << uni << "  zeri: " << 10000 - uni << "\n";
+    return 0;
+}
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Il bit probabilistico in C++: uscita}
+\small
+Il conteggio conferma la distribuzione attesa entro le fluttuazioni statistiche: con $N=10^{4}$ estrazioni e $p=1/4$ la deviazione standard vale $\sqrt{Np(1-p)}=43$ conteggi, e lo scarto osservato rispetto al valore atteso di $2500$ rientra in tale margine.
+\begin{lstlisting}[style=basecourse,numbers=none,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+uni: 2484  zeri: 7516
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Costo della simulazione del vettore di stato}
+\small
+Per ottenere l'interferenza occorre simulare esplicitamente il vettore delle ampiezze. Il nucleo del simulatore è una sola funzione, che applica $H$ al qubit $q$ scorrendo le coppie di indici che differiscono per il bit $q$.
+
+La memoria raddoppia a ogni qubit; per applicare $H$ a tutti i registri il tempo cresce come $n2^n$, quindi poco più di un raddoppio per incremento di $n$. Estrapolando la colonna della memoria si ottengono i valori del capitolo 1: \SI{16}{\gibi\byte} a 30 qubit, \SI{16}{\tebi\byte} a 40, \SI{16}{\pebi\byte} a 50.
+
+\begin{lstlisting}[style=cppcourse]
+using cd = std::complex<double>;
+
+void applica_H(std::vector<cd>& psi, int q) {
+    const std::size_t passo = std::size_t(1) << q;
+    const double s = 1.0/std::sqrt(2.0);
+    for (std::size_t i = 0; i < psi.size(); ++i)
+        if (!(i & passo)) {
+            cd a = psi[i], b = psi[i | passo];
+            psi[i] = s*(a+b); psi[i|passo] = s*(a-b);
+        }
+}
+\end{lstlisting}
+
+Applicando $H$ a tutti gli $n$ qubit di un registro inizialmente in $\ket{0\dots0}$, e misurando tempo e memoria:
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+ n        dim        MiB          ms
+10       1024       0.02        0.02
+12       4096       0.06        0.07
+14      16384       0.25        0.30
+16      65536       1.00        1.47
+18     262144       4.00        7.07
+20    1048576      16.00       29.47
+22    4194304      64.00      139.17
+24   16777216     256.00     1676.90
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Bilancio dei due programmi classici}
+\small
+Il bilancio raccoglie ciò che i due programmi classici riescono a fare e dove si fermano.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{4.07cm}p{4.07cm}p{4.66cm}@{}}
+\toprule
+& \textbf{Bit probabilistico} & \textbf{Simulatore di ampiezze}\\
+\midrule
+Memoria per una realizzazione di $n$ unità & $n$ bit & $2^{n}$ numeri complessi\\
+Tempo per porta & costante & proporzionale a $2^{n}$\\
+Riproduce l'istogramma & sì & sì\\
+Riproduce l'interferenza & no & sì\\
+Utilizzabile per $n=50$ & sì & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lstlisting}[style=pythoncourse]
+print("quantistico  H Z H |0> :", np.round(H@Z@H@ket0, 10),
+      " -> esito 1 certo")
+_prima_scelta = rng.integers(0, 2, 10000)
+esiti = rng.integers(0, 2, 10000)
+print("classico     dopo due scelte casuali:", {0: int((esiti==0).sum()),
+                                                 1: int((esiti==1).sum())})
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+quantistico  H Z H |0> : [-0.+0.j  1.+0.j]  -> esito 1 certo
+classico     dopo due scelte casuali: {0: 5013, 1: 4987}  -> nessun esito certo
+\end{lstlisting}
+
+\begin{nucleo}[Enunciato preciso]
+Il primo programma, una miscela di cammini esclusivi, è efficiente ma non conserva fasi; il secondo simula tutte le ampiezze e costa esponenzialmente. Onde classiche e famiglie strutturate di circuiti quantistici possono interferire o essere simulate efficientemente: il vantaggio riguarda problemi e distribuzioni specifici, non l'interferenza presa da sola.
+\end{nucleo}
+\end{frame}
+
+
+% =====================================================================
+\section{Sei casi diagnostici in C++}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Impostazione dei casi diagnostici}
+\small
+La parte sulla simulazione classica ha misurato un costo. La parte sui casi diagnostici non misura nulla e procede per tentativi falliti: sei compiti vengono proposti al programma classico, e per ciascuno si constata che cosa esso riesca a fare e dove si fermi. Il procedimento è deliberatamente negativo, e ha un vantaggio rispetto all'enunciazione diretta dei postulati: chi abbia tentato di copiare uno stato in C++ e abbia visto in quale punto il tentativo cessi di corrispondere al modello quantistico ricorderà il teorema di non clonazione meglio di chi ne abbia letto la dimostrazione.
+
+Negli esempi che seguono il C++ non serve come termine di paragone di prestazioni, ma per esibire una proprietà che il modello classico possiede e quello quantistico no, o viceversa. Ogni caso diagnostico confronta due programmi che affrontano lo stesso compito, con gli output effettivamente prodotti.
+
+Il sesto è il più istruttivo: quel programma C++ è corretto come programma e falso come modello del mondo.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{0.48cm}p{3.77cm}p{3.89cm}p{4.07cm}@{}}
+\toprule
+& \textbf{Proprietà} & \textbf{C++} & \textbf{Q\# e formalismo}\\
+\midrule
+1 & copiare uno stato & operazione ordinaria, costo lineare & impossibile per stati non ortogonali\\
+2 & rileggere senza alterare & operazione ordinaria & la prima lettura proietta\\
+3 & reversibilità & AND perde informazione & ogni porta unitaria è invertibile\\
+4 & interferenza & miscela senza fase & cancellazione di ampiezze\\
+5 & casualità & pseudo-casuale, riproducibile & intrinseca nel modello ideale\\
+6 & valori preesistenti & modello non disturbante & previsione falsificata\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Caso diagnostico 1: copiare uno stato}
+\small
+Il primo caso mette alla prova l'operazione più elementare del calcolo classico.
+
+\begin{fisicabox}[L'esperimento che il codice non riesce a imitare]
+Il programma seguente duplica un registro classico in una riga, e la duplicazione riesce perché ogni bit possiede un valore che si può leggere quante volte si vuole. La corrispondente operazione quantistica non esiste; il richiamo alla doppia fenditura serve solo a ricordare che, prima della rivelazione, il formalismo non assegna un valore classico già disponibile, ma ampiezze che si manifestano statisticamente nella distribuzione di molti arrivi. Non si copia uno stato generico trattandolo come un dato già leggibile.
+\end{fisicabox}
+
+\begin{lstlisting}[style=cppcourse]
+std::vector<int> registro = {1, 0, 1, 1, 0};
+std::vector<int> copia = registro;   // copia esatta, costo lineare
+copia[0] = 0;                        // le due copie sono indipendenti
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+originale: 10110
+copia:     00110
+sono indipendenti: 1
+\end{lstlisting}
+
+Per un qubit non esiste alcuna trasformazione unitaria che copi uno stato ignoto. L'argomento è di due righe: un clonatore $U$ dovrebbe soddisfare $U\ket{\psi}\ket{0}=\ket{\psi}\ket{\psi}$ per ogni $\psi$; poiché $U$ conserva il prodotto interno, ne seguirebbe $\bra{ket}{\psi}{\varphi}=\bra{ket}{\psi}{\varphi}^{2}$, equazione che ammette solo le soluzioni $0$ e $1$.
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+|0> e |1>  (ortogonali)     |<a|b>| = 0.0000   dopo la clonazione dovrebbe valere 0.0000
+|0> e |+>  (non ortogonali) |<a|b>| = 0.7071   dopo la clonazione dovrebbe valere 0.5000
+|+> e |->  (ortogonali)     |<a|b>| = 0.0000   dopo la clonazione dovrebbe valere 0.0000
+\end{lstlisting}
+
+La seconda riga è la contraddizione: $0{,}7071\neq 0{,}5$. Stati ortogonali si copiano, stati generici no.
+
+\begin{nucleo}[Conseguenza operativa]
+Esistono qubit ancilla, registri temporanei e procedure \emph{compute--copy--uncompute}; ciò che non esiste è la copia perfetta di uno stato arbitrario ignoto. Uno stato può essere trasferito o memorizzato, ma non duplicato per riesaminarlo indipendentemente. Nel modello ideale, il no-cloning contribuisce alla sicurezza della QKD, insieme ad autenticazione, stima degli errori e privacy amplification.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Caso diagnostico 2: rileggere senza alterare}
+\small
+Il secondo riguarda la lettura ripetuta della stessa variabile.
+
+\begin{fisicabox}[L'esperimento che il codice non riesce a imitare]
+Rileggere una variabile classica non la modifica, e il programma lo conferma stampando dieci volte lo stesso valore. Nel caso quantistico la prima lettura non rivela un valore preesistente: lo produce, e lascia il sistema nello stato corrispondente. È il comportamento degli apparati di Stern e Gerlach in cascata del capitolo 1, dove il secondo apparato conferma il primo mentre un terzo, orientato diversamente, mostra che l'informazione sulla prima misura lungo $z$ è andata perduta.
+\end{fisicabox}
+
+\begin{lstlisting}[style=cppcourse]
+int b = 1;
+for (int i = 0; i < 10; ++i) std::cout << b;   // dieci letture
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+dieci letture successive: 1111111111
+il valore non e cambiato: 1
+\end{lstlisting}
+
+Lo stesso programma in Q\#, su un qubit preparato in $\ket+$:
+
+\begin{lstlisting}[style=qsharpcourse]
+operation DieciLetture() : String {
+    use q = Qubit();
+    H(q);                          // stato |+>
+    mutable esiti = "";
+    for _ in 1..10 {
+        set esiti = esiti + (M(q) == One ? "1" | "0");
+    }
+    Reset(q);
+    return esiti;
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+esecuzione 1 : 1111111111        esecuzione 4 : 0000000000
+esecuzione 2 : 1111111111        esecuzione 5 : 1111111111
+esecuzione 3 : 1111111111        esecuzione 6 : 0000000000
+\end{lstlisting}
+
+Ogni riga è composta da dieci cifre uguali fra loro, ma diverse da esecuzione a esecuzione. La prima misura determina l'esito e prepara l'autostato corrispondente; le nove successive lo confermano e non aggiungono informazione. Nel C++ le letture non modificano il bit; nel caso quantistico la prima misura modifica in generale lo stato.
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Caso diagnostico 3: reversibilità}
+\small
+Il terzo riguarda la cancellazione dell'informazione, che un programma ordinario compie a ogni assegnazione.
+
+\begin{fisicabox}[L'esperimento che il codice non riesce a imitare]
+Un programma ordinario cancella informazione a ogni assegnazione, e nessuno se ne preoccupa. Il calcolo quantistico non può farlo, poiché l'evoluzione di un sistema isolato è invertibile per costruzione; e l'informazione che si volesse cancellare finirebbe nell'ambiente, dove costituirebbe una registrazione di cammino e sopprimerebbe l'interferenza osservabile. La reversibilità è pertanto la condizione perché le frange sopravvivano, e nessun vincolo di stile.
+\end{fisicabox}
+
+Il costo della reversibilità dipende dall'immersione scelta: possono servire bit ausiliari e risultati intermedi, spesso riutilizzabili dopo il decalcolo. È il tema del capitolo dedicato ai registri e ai circuiti reversibili, e la ragione per cui i circuiti quantistici che calcolano funzioni booleane richiedono registri ausiliari.
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+a b | AND
+0 0 |  0
+0 1 |  0
+1 0 |  0
+1 1 |  1
+ingressi che danno 0: 3 su 4
+dall'uscita 0 non si risale all'ingresso
+\end{lstlisting}
+
+La porta AND è una funzione non iniettiva: tre ingressi su quattro vengono mappati sullo stesso valore. Quando l'informazione viene cancellata fisicamente, il principio di Landauer impone una dissipazione minima. Ogni porta quantistica è invece unitaria e quindi invertibile con $U^\dagger$.
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+X: U^dag U = I ? True   determinante |det| = 1.0000
+Z: U^dag U = I ? True   determinante |det| = 1.0000
+H: U^dag U = I ? True   determinante |det| = 1.0000
+S: U^dag U = I ? True   determinante |det| = 1.0000
+T: U^dag U = I ? True   determinante |det| = 1.0000
+\end{lstlisting}
+
+Per calcolare un AND in modo reversibile occorre un terzo bit, con la porta di Toffoli, che mappa $(a,b,c)$ in $(a,b,c\oplus ab)$:
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+a b c | a b c^(a&b)
+0 0 0 |  0 0 0      1 0 0 |  1 0 0
+0 0 1 |  0 0 1      1 0 1 |  1 0 1
+0 1 0 |  0 1 0      1 1 0 |  1 1 1
+0 1 1 |  0 1 1      1 1 1 |  1 1 0
+la mappa e una permutazione degli 8 stati
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Caso diagnostico 4: interferenza}
+\small
+Il quarto è il caso diagnostico, e riguarda la cancellazione fra contributi.
+
+\begin{fisicabox}[L'esperimento che il codice non riesce a imitare]
+È il caso più discriminante dei sei. Il programma somma le probabilità di due cammini, e una somma di numeri non negativi non si annulla mai: nessuna combinazione di parametri produce un esito impossibile là dove ciascun cammino da solo lo renderebbe possibile. Le frange scure dello schermo di Young sono l'esempio fisico dell'annullamento fra ampiezze, mentre il Monte Carlo che segue mostra che una miscela classica di cammini esclusivi non lo riproduce con alcuna quantità di ripetizioni.
+\end{fisicabox}
+
+Un processo classico a due cammini somma probabilità non negative, e il risultato non può annullarsi. Il Monte Carlo lo conferma su $2\cdot 10^{5}$ ripetizioni.
+
+\begin{lstlisting}[style=cppcourse]
+std::bernoulli_distribution scelta(0.5);   // sceglie il cammino
+std::bernoulli_distribution esito(0.5);    // esito lungo il cammino
+for (int i = 0; i < N; ++i) { scelta(gen); uni += esito(gen); }
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+P(1) stimata = 0.499725
+con contributi entrambi positivi non vi e annullamento per cancellazione
+\end{lstlisting}
+
+Lo stesso schema con ampiezze rende l'esito $1$ impossibile:
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+HH|0>  = [ 1.+0.j -0.+0.j]    P(1) = 0.0
+
+contabilita' dei due cammini che portano a |1>:
+  0 -> 0 -> 1 :  (1/sqrt2)*( 1/sqrt2) = +0.5
+  0 -> 1 -> 1 :  (1/sqrt2)*(-1/sqrt2) = -0.5
+  somma delle ampiezze                =  0.0   -> esito impossibile
+\end{lstlisting}
+
+\begin{nucleo}[Sintesi della differenza]
+In questo modello classico di cammini esclusivi le probabilità sono non negative e non possono annullarsi per cancellazione: se un cammino contribuisce, la probabilità totale aumenta. Le onde classiche possiedono invece ampiezze e fasi e interferiscono; la differenza mostrata riguarda il bit probabilistico, non ogni sistema classico.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Caso diagnostico 5: casualità}
+\small
+Il quinto confronta due nozioni di casualità che i numeri non distinguono.
+
+\begin{fisicabox}[L'esperimento che il codice non riesce a imitare]
+La sequenza prodotta da un generatore pseudo-casuale è determinata dal seme, e chi conosca il seme la riproduce interamente. L'esito di una misura su uno stato in sovrapposizione non è determinato da alcunché di preesistente, come stabiliscono le disuguaglianze discusse nel capitolo sui registri. La differenza è di natura e non statistica, e diventa operativa nel momento in cui si chiede a qualcuno di fidarsi della casualità di una chiave.
+\end{fisicabox}
+
+Un generatore pseudo-casuale è una funzione deterministica del seme.
+
+La differenza non è di qualità statistica: un buon generatore pseudo-casuale supera gli stessi test. La sequenza classica è riproducibile da chi conosca il seme; nel dispositivo quantistico ideale non esiste un parametro fisico analogo, mentre il simulatore usa comunque casualità software. Una sorgente reale, però, richiede ipotesi sul dispositivo, stima dell'entropia e spesso un estrattore prima di potersi dire certificata.
+
+\begin{lstlisting}[style=cppcourse]
+for (int prova = 0; prova < 2; ++prova) {
+    std::mt19937 gen(2024);                 // stesso seme
+    for (int i = 0; i < 12; ++i) std::cout << (gen() & 1);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+esecuzione 1: 000010011110
+esecuzione 2: 000010011110
+le due sequenze coincidono: il seme determina tutto
+\end{lstlisting}
+
+Nel modello fisico ideale, una porta $H$ seguita da misura non possiede un seme nascosto che determini gli esiti:
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+esecuzione 1: 010001011101
+esecuzione 2: 101010001010
+esecuzione 3: 000011010110
+nessun seme applicativo e fissato: le sequenze tipicamente differiscono
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Caso diagnostico 6: valori preesistenti e misura non disturbante}
+\small
+Il sesto chiude la serie, e riguarda l'assunzione su cui poggia tutta l'intuizione classica.
+
+\begin{fisicabox}[L'esperimento che il codice non riesce a imitare]
+Il caso dei valori preassegnati mette alla prova l'ipotesi più vicina all'intuizione classica, cioè che i valori esistano già e che misurare significhi soltanto leggerli. Il programma la implementa alla lettera, estraendo alla sorgente tutte le componenti e limitandosi a riportarle. Le frequenze che ne risultano non coincidono con quelle osservate in laboratorio, e la discrepanza non dipende da un difetto del programma: è la stessa che le disuguaglianze di Bell rendono quantitativa. Chi abbia eseguito questo caso possiede la ragione per cui l'ipotesi va abbandonata.
+\end{fisicabox}
+
+Si assuma che ogni atomo possieda, già prima della misura, valori definiti delle componenti di spin, estratti a caso alla sorgente, e che ogni apparato si limiti a leggerli senza modificare le altre componenti. Il modello è coerente e si programma in venti righe; non contiene alcuna ipotesi di località fra sistemi separati.
+
+\begin{lstlisting}[style=cppcourse]
+int sz = meta(gen) ? +1 : -1;      // valori posseduti, decisi alla sorgente
+int sx = meta(gen) ? +1 : -1;
+if (sz != +1) continue;            // primo apparato: seleziona +z
+++selezionati;
+if (sx == +1) {                    // secondo apparato: legge sx
+    ++dopo_x;
+    if (sz == +1) ++finale_piu;    // terzo apparato: rilegge sz
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+selezionati +z          : 50049
+di questi, +x           : 0.49969
+di questi, di nuovo +z  : 1
+\end{lstlisting}
+
+Il modello riproduce correttamente le prime due sequenze. Sulla terza sbaglia in modo netto: prevede che il \SI{100}{\percent} degli atomi torni $+z$, perché $s_z$ è una proprietà posseduta e la misura di $s_x$ non la altera.
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+quantistico : di nuovo +z nel 49.9 % dei casi
+C++ non disturbante: di nuovo +z nel 100.0 % dei casi
+esperimento : circa 50 %
+\end{lstlisting}
+
+\begin{nucleo}[Conclusione della sezione]
+Il programma C++ non contiene errori di programmazione: è corretto come programma e falso come questo specifico modello del mondo. La previsione fallisce perché combina valori simultaneamente preesistenti con misure non disturbanti. Ciò non dimostra da solo la non-località; mostra che il formalismo quantistico non si ottiene trattando ogni misura come mera lettura di proprietà già assegnate.
+\end{nucleo}
+
+Il capitolo dedicato a entanglement e Bell introdurrà separatamente uno scenario bipartito e la disuguaglianza CHSH, che sottopone l'ipotesi di località a un limite numerico sperimentalmente violabile.
+\end{frame}
+
+% =====================================================================
+\section[Esempi di codice]{Esempi di codice sui contenuti del capitolo 1}
+% =====================================================================
+
+\begin{frame}[fragile,allowframebreaks]{Verifica numerica dell'algebra di Pauli}
+\small
+La sezione seguente percorre il capitolo 1 dall'inizio alla fine, sostituendo a ogni derivazione una verifica numerica. Non è un esercizio di programmazione: è il controllo che consente di procedere senza dover accettare alcun passaggio sulla fiducia. Chi trovi una discrepanza fra il proprio conto e l'esito del codice ha davanti due possibilità egualmente istruttive, cioè un errore nel conto oppure un fraintendimento della convenzione, e l'appendice del capitolo 1 elenca le convenzioni proprio per rendere rapida la seconda diagnosi.
+
+Tutte le identità enunciate nel capitolo 1 sono verificabili in poche righe. Il notebook \texttt{lab01\_04} le controlla una per una.
+
+Le ultime righe confermano numericamente i risultati meno intuitivi del capitolo 1: la rotazione completa vale $-I$, e la porta di Hadamard è una rotazione di $\pi$ attorno alla bisettrice fra $x$ e $z$.
+
+\begin{lstlisting}[style=pythoncourse]
+print("quadrati:",   [np.allclose(s @ s, I) for s in sigma])
+print("tracce  :",   [np.trace(s).real      for s in sigma])
+print("hermitiane:", [np.allclose(s, s.conj().T) for s in sigma])
+print("unitarie:",   [np.allclose(s.conj().T @ s, I) for s in sigma])
+
+for (j,k), l in {(0,1):2, (1,2):0, (2,0):1}.items():
+    comm = sigma[j] @ sigma[k] - sigma[k] @ sigma[j]
+    print(f"[s{nomi[j]}, s{nomi[k]}] = 2i s{nomi[l]} ?",
+          np.allclose(comm, 2j*sigma[l]))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+quadrati: [True, True, True]
+tracce  : [0.0, 0.0, 0.0]
+hermitiane: [True, True, True]
+unitarie  : [True, True, True]
+[sx, sy] = 2i sz ? True
+[sy, sz] = 2i sx ? True
+[sz, sx] = 2i sy ? True
+\end{lstlisting}
+
+La forma chiusa della rotazione si confronta con l'esponenziale di matrice calcolato numericamente, e le due coincidono su ogni asse e ogni angolo provati.
+
+\begin{lstlisting}[style=pythoncourse]
+def R_chiusa(n, alpha):
+    return np.cos(alpha/2)*I - 1j*np.sin(alpha/2)*n_sigma(n)
+def R_expm(n, alpha):    return expm(-1j*alpha/2 * n_sigma(n))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+forma chiusa ed esponenziale coincidono su tutti i casi provati
+
+n=[0, 0, 1]:  R(2pi) = -I ? True   R(4pi) = +I ? True
+n=[1, 0, 0]:  R(2pi) = -I ? True   R(4pi) = +I ? True
+n=[1, 1, 1]:  R(2pi) = -I ? True   R(4pi) = +I ? True
+
+H = i * R_n(pi) ? True
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Apparati di Stern e Gerlach in cascata}
+\small
+La misura proiettiva si implementa direttamente dai proiettori $P_\pm=(I\pm\hat n\cdot\vect\sigma)/2$: si estrae l'esito con la probabilità data dalla regola di Born e si restituisce lo stato proiettato e normalizzato.
+
+\begin{lstlisting}[style=pythoncourse]
+def misura(psi, n):
+    Pp, Pm = proiettori(n)
+    p_piu = np.real(np.vdot(psi, Pp @ psi))
+    if rng.random() < p_piu:
+        nuovo = Pp @ psi
+        return +1, nuovo/np.linalg.norm(nuovo)
+    nuovo = Pm @ psi
+    return -1, nuovo/np.linalg.norm(nuovo)
+\end{lstlisting}
+
+Le tre sequenze del capitolo 1, su \num{10000} atomi ciascuna:
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+SGz poi SGz : +z in 1.000 dei casi
+SGz poi SGx : +x: 0.499   -x: 0.501
+SGz SGx SGz : +z: 0.502   -z: 0.498
+\end{lstlisting}
+
+La terza riga documenta il postulato di proiezione: fra gli atomi selezionati come $+z$ e poi come $+x$, una misura finale lungo $z$ restituisce circa metà $+z$ e metà $-z$.
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+theta [gradi]   P(+n) simulata   cos^2(theta/2)
+       0          1.0000          1.0000
+      30          0.9330          0.9330
+      60          0.7500          0.7500
+      90          0.5000          0.5000
+     120          0.2500          0.2500
+     180          0.0000          0.0000
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{L'algoritmo di Deutsch nei tre ambienti}
+\small
+L'oracolo di fase è una matrice diagonale; si ottiene con una sola chiamata all'oracolo reversibile standard usando un'ancilla $\ket-$, e il circuito è l'interferometro con $U_f$ al posto di $R_z$.
+
+\begin{lstlisting}[style=pythoncourse]
+def oracolo(f0, f1):
+    return np.diag([(-1.0)**f0, (-1.0)**f1]).astype(complex)
+
+for f0 in (0,1):
+    for f1 in (0,1):
+        psi = H @ oracolo(f0,f1) @ H @ ket0
+        print(f0, f1, np.round(psi,3), int(round(abs(psi[1])**2)))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+f(0) f(1)   tipo         stato finale        esito   interrogazione
+  0    0    costante     [ 1.+0.j -0.+0.j]     0       1
+  0    1    bilanciata   [-0.+0.j  1.+0.j]     1       1
+  1    0    bilanciata   [ 0.+0.j -1.+0.j]     1       1
+  1    1    costante     [-1.+0.j  0.+0.j]     0       1
+\end{lstlisting}
+
+Le stesse quattro righe, ottenute con i conteggi di Qiskit e con l'esecuzione di Q\#:
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+Qiskit                              Q#
+f=(0,0) costante   {'0': 2048}      f=(0,0) costante     One in   0/200
+f=(0,1) bilanciata {'1': 2048}      f=(0,1) bilanciata   One in 200/200
+f=(1,0) bilanciata {'1': 2048}      f=(1,0) bilanciata   One in 200/200
+f=(1,1) costante   {'0': 2048}      f=(1,1) costante     One in   0/200
+\end{lstlisting}
+
+Il risultato dei conteggi si interpreta come deterministico perché lo stato finale è un autostato della base di misura. L'algoritmo classico, riportato nel notebook per confronto, richiede due interrogazioni in tutti e quattro i casi.
+
+\begin{metodobox}[Nota di implementazione]
+Poiché $\operatorname{diag}((-1)^{f(0)},(-1)^{f(1)})$ è una fase globale quando $f$ è costante, e coincide con $Z$ a meno dello stesso fattore quando $f$ è bilanciata, nei due ambienti l'oracolo si riduce a una porta $Z$ condizionata al caso. È l'illustrazione più concreta del fatto che la fase globale non ha effetti osservabili.
+\end{metodobox}
+\end{frame}
+
+
+
+% =====================================================================
+% =====================================================================
+
+\begin{frame}[fragile,allowframebreaks]{Applicazioni complete: stessa catena, tre notazioni}
+\small
+\textbf{\structure{Metodo di verifica.}} Nel laboratorio gli esempi finali vengono usati come piccoli protocolli completi: previsione formale, calcolo NumPy, circuito e controllo statistico.
+
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+ket0 = np.array([1,0], dtype=complex)
+ket1 = np.array([0,1], dtype=complex)
+H = np.array([[1,1],[1,-1]], dtype=complex)/np.sqrt(2)
+X = np.array([[0,1],[1,0]], dtype=complex)
+Z = np.array([[1,0],[0,-1]], dtype=complex)
+
+def probabilita(psi):
+    return np.abs(psi)**2
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+controlli: norma, unitarieta, somma delle probabilita
+\end{lstlisting}
+
+\begin{nucleo}[Regola di lavoro]
+Ogni blocco deve produrre lo stesso risultato in forma algebrica, in forma matriciale e in forma di conteggi simulati.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Applicazione: QRNG e controllo statistico}
+L'applicazione produce bit casuali e ne verifica la qualità con controlli statistici.
+
+\begin{fisicabox}[Ruolo delle due verifiche]
+La coppia di controlli che segue ripete, in laboratorio, la distinzione fra ciò che la teoria prevede e ciò che l'esperimento osserva. Il primo controllo calcola le ampiezze e le confronta con il valore atteso: è il conto sul foglio, e nessun dispositivo reale lo consentirebbe. Il secondo esegue molte ripetizioni e confronta le frequenze: è la misura, con la sua fluttuazione.
+
+Nel simulatore ideale e con soglie statistiche coerenti, un circuito corretto supera entrambi i controlli; se supera il primo ma non il secondo, una delle prime cause da verificare è un numero di ripetizioni insufficiente, e la soglia si stabilisce con l'errore statistico che decresce come l'inverso della radice del numero di prove.
+\end{fisicabox}
+
+\footnotesize
+Il circuito $H$ seguito da misura si verifica prima in modo esatto, poi come frequenza osservata.
+
+Il controllo non certifica da solo un generatore reale, ma mostra come si passa dalla probabilità teorica alla verifica statistica.
+
+\begin{lstlisting}[style=pythoncourse,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+psi = H @ ket0
+p = probabilita(psi)
+print(np.round(psi, 3), p, p.sum())
+
+rng = np.random.default_rng(7)
+N = 10000
+campioni = rng.choice([0,1], size=N, p=p)
+phat = campioni.mean()
+sigma = np.sqrt(0.25/N)
+print(phat, sigma, abs(phat-0.5) < 3*sigma)
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+[0.707+0.j 0.707+0.j] [0.5 0.5] 0.9999999999999998
+0.5015 0.005 True
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Applicazione: basi $Z$ e $X$ in codice}
+\small
+Preparazione e misura si scrivono come prodotti matriciali. La misura in base $X$ è una Hadamard prima della lettura in base computazionale.
+
+\begin{lstlisting}[style=pythoncourse]
+stati = {
+    "Z0": ket0,
+    "Z1": ket1,
+    "X0": H @ ket0,
+    "X1": H @ ket1,
+}
+
+for nome, psi in stati.items():
+    pZ = probabilita(psi)
+    pX = probabilita(H @ psi)
+    print(nome, "misura Z", np.round(pZ,3), "misura X", np.round(pX,3))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+Z0 misura Z [1. 0.] misura X [0.5 0.5]
+Z1 misura Z [0. 1.] misura X [0.5 0.5]
+X0 misura Z [0.5 0.5] misura X [1. 0.]
+X1 misura Z [0.5 0.5] misura X [0. 1.]
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Applicazione: Bell e distribuzione congiunta}
+L'applicazione costruisce lo stato di Bell e ne misura la distribuzione congiunta.
+
+\begin{fisicabox}[Insufficienza della misura di un solo qubit]
+La verifica che segue è istruttiva anche per chi non abbia interesse al codice. Se si osserva un solo qubit della coppia, si ottengono zero e uno con uguale frequenza, come nel modello elementare di una moneta equa; questa analogia riguarda soltanto le statistiche marginali. Le statistiche locali da sole non distinguono lo stato di Bell da una coppia di monete indipendenti.
+
+La differenza compare soltanto nella distribuzione congiunta, dove le combinazioni discordi non compaiono mai. È la ragione per cui, nel corso, l'entanglement non si definisce come una proprietà di un qubit ma come una proprietà della coppia, e per cui nessuna misura locale può rivelarlo.
+\end{fisicabox}
+
+\small
+Il circuito di Bell non si controlla guardando un singolo qubit, ma la distribuzione congiunta dei due bit.
+
+\begin{lstlisting}[style=pythoncourse]
+I = np.eye(2, dtype=complex)
+CNOT = np.array([[1,0,0,0], [0,1,0,0],
+                 [0,0,0,1], [0,0,1,0]], dtype=complex)
+ket00 = np.array([1,0,0,0], dtype=complex)
+psi = CNOT @ np.kron(H, I) @ ket00
+p = np.abs(psi)**2
+print(np.round(psi,3), p)
+print("marginali:", p[0]+p[1], p[2]+p[3], p[0]+p[2], p[1]+p[3])
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+[0.707+0.j 0.   +0.j 0.   +0.j 0.707+0.j] [0.5 0.  0.  0.5]
+marginali: 0.5 0.5 0.5 0.5
+\end{lstlisting}
+\end{frame}
+
+
+
+\begin{frame}[fragile,allowframebreaks]{Applicazione: no-cloning e prodotto interno}
+\small
+Il laboratorio rende numerico il vincolo formale del no-cloning: una unitaria deve conservare i prodotti interni.
+
+La seconda riga mostra la contraddizione: se il prodotto interno è $1/\sqrt2$, dopo una copia perfetta dovrebbe diventare $1/2$, ma una unitaria non può cambiarlo.
+
+\begin{lstlisting}[style=pythoncourse]
+ket_plus  = H @ ket0
+ket_minus = H @ ket1
+
+def inner(a, b):
+    return np.vdot(a, b)
+
+coppie = [(ket0, ket1), (ket0, ket_plus), (ket_plus, ket_minus)]
+for a, b in coppie:
+    prima = inner(a, b)
+    dopo = prima**2
+    print(np.round(prima, 6), np.round(dopo, 6))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+0j 0j
+(0.707107+0j) (0.5+0j)
+0j 0j
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Applicazione: codifica superdensa in NumPy}
+\small
+La tabella teorica si verifica applicando quattro operazioni sul primo qubit e poi l'inversa del circuito di Bell.
+
+\begin{lstlisting}[style=pythoncourse]
+I = np.eye(2, dtype=complex)
+Z = np.array([[1,0],[0,-1]], dtype=complex)
+CNOT = np.array([[1,0,0,0], [0,1,0,0],
+                 [0,0,0,1], [0,0,1,0]], dtype=complex)
+ket00 = np.array([1,0,0,0], dtype=complex)
+Bell = CNOT @ np.kron(H, I) @ ket00
+
+def decodifica(phi):
+    return np.kron(H, I) @ CNOT @ phi
+
+for bits, U in {"00":I, "01":X, "10":Z, "11":Z@X}.items():
+    out = decodifica(np.kron(U, I) @ Bell)
+    print(bits, np.round(np.abs(out)**2, 3))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+00 [1. 0. 0. 0.]
+01 [0. 1. 0. 0.]
+10 [0. 0. 1. 0.]
+11 [0. 0. 0. 1.]
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Applicazione: teletrasporto come vettore di stato}
+\small
+Il teletrasporto si controlla senza simulatori esterni costruendo lo stato a tre qubit e condizionando sulle quattro misure possibili.
+
+\begin{lstlisting}[style=pythoncourse]
+alpha = 0.6
+beta = 0.8*np.exp(0.3j)
+psi = np.array([alpha, beta], dtype=complex)
+psi = psi / np.linalg.norm(psi)
+blocchi = {
+    "00": np.array([alpha, beta]),
+    "01": np.array([beta, alpha]),
+    "10": np.array([alpha, -beta]),
+    "11": np.array([-beta, alpha]),
+}
+for m, v in blocchi.items():
+    v = v / np.linalg.norm(v)
+    corr = {"00":I, "01":X, "10":Z, "11":X@Z}[m] @ v
+    print(m, np.allclose(corr, psi) or np.allclose(corr, -psi))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+00 True
+01 True
+10 True
+11 True
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Applicazione: Deutsch in forma di matrice di fase}
+\small
+L'oracolo di fase è una matrice diagonale. Il laboratorio verifica che la misura finale restituisce $f(0)\oplus f(1)$.
+
+\begin{lstlisting}[style=pythoncourse]
+def Ufase(f0, f1):
+    return np.diag([(-1)**f0, (-1)**f1]).astype(complex)
+
+for f0, f1 in [(0,0),(0,1),(1,0),(1,1)]:
+    psi = H @ Ufase(f0,f1) @ H @ ket0
+    p = probabilita(psi)
+    print((f0,f1), np.round(psi,3), np.round(p,3), "esito", np.argmax(p))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+(0, 0) [1.+0.j 0.+0.j] [1. 0.] esito 0
+(0, 1) [0.+0.j 1.+0.j] [0. 1.] esito 1
+(1, 0) [ 0.+0.j -1.+0.j] [0. 1.] esito 1
+(1, 1) [-1.+0.j  0.+0.j] [1. 0.] esito 0
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Verifiche numeriche della parte fisica}
+\small
+Il notebook \texttt{lab01\_07} riproduce i calcoli del capitolo 1. Il picco della curva di Planck confrontato con la legge di Wien, e il rapporto fra la formula di Rayleigh e Jeans e quella di Planck alle grandi lunghezze d'onda:
+
+La costante di Stefan-Boltzmann ricavata da $h$, $c$ e $k_B$ vale $\num{5.670374e-8}$ e riproduce la luminosità solare misurata, $\num{3.828e26}$ watt.
+
+\begin{lstlisting}[style=basecourse,numbers=none,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+ T [K]   picco calcolato   legge di Wien        lambda   RJ/Planck (T=5000 K)
+  3000        965.9 nm         965.9 nm          1 um        5.828127
+  4000        724.4 nm         724.4 nm         10 um        1.158731
+  5000        579.6 nm         579.6 nm        100 um        1.014527
+  5772        502.1 nm         502.0 nm       1000 um        1.001440
+\end{lstlisting}
+
+Il rapporto tende a uno: la formula classica è il limite di quella di Planck per $h\nu\ll k_BT$. La stessa condizione, letta sull'energia media di un modo:
+
+\begin{lstlisting}[style=basecourse,numbers=none,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+  nu [Hz]     T [K]   hv/kT      <E>/kT
+   1.0e+12     300     0.160   0.922144
+   6.0e+13     300     9.598   0.000651
+   5.0e+14     300    79.987   0.000000
+   5.0e+14    6000     3.999   0.074666
+\end{lstlisting}
+
+Regressione sui dati fotoelettrici, serie spettrali dai livelli di Bohr, lunghezze d'onda di de Broglie:
+
+\begin{lstlisting}[style=basecourse,numbers=none,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+h stimata = 6.64217e-34 J s   (riferimento 6.62607e-34, errore 0.24 %)
+lavoro di estrazione = 2.289 eV      frequenza di soglia = 5.5210e+14 Hz
+
+Lyman    (m=1):   121.5 nm    102.5 nm     97.2 nm     94.9 nm
+Balmer   (m=2):   656.1 nm    486.0 nm    433.9 nm    410.1 nm
+Paschen  (m=3):  1874.6 nm   1281.5 nm   1093.5 nm   1004.7 nm
+
+elettrone  54 eV :  166.9 pm     neutrone termico :  145.2 pm  (38.8 meV)
+elettrone  50 keV:    5.48 pm    pallina da tennis:  3.81e-34 m
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: Deutsch come funzione di verifica}
+\small
+L'implementazione numerica segue la catena formale delle slide teoriche: stato iniziale, preparazione, oracolo, interferenza finale, misura.
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+
+I = np.eye(2, dtype=complex)
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+
+def kron(*ops):
+    out = np.array([1], dtype=complex)
+    for op in ops:
+        out = np.kron(out, op)
+    return out
+\end{lstlisting}
+
+\begin{metodobox}[Controlli minimi]
+Ogni matrice usata come porta deve soddisfare $U^\dagger U=I$; ogni stato risultante deve avere norma unitaria; la somma delle probabilità deve essere uno.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: costruire l'oracolo di Deutsch}
+\small
+Per una funzione $f:\{0,1\}\to\{0,1\}$ l'oracolo è la permutazione
+\[
+\ket{x}\ket{y}\mapsto \ket{x}\ket{y\oplus f(x)}.
+\]
+
+La riga e la colonna sono ordinate come $\ket{00},\ket{01},\ket{10},\ket{11}$.
+
+\begin{lstlisting}[language=Python]
+def deutsch_oracle(f):
+    U = np.zeros((4, 4), dtype=complex)
+    for x in (0, 1):
+        for y in (0, 1):
+            col = 2*x + y
+            yy = y ^ f(x)
+            row = 2*x + yy
+            U[row, col] = 1
+    return U
+
+funzioni = {
+    "costante_0": lambda x: 0,
+    "costante_1": lambda x: 1,
+    "identita":   lambda x: x,
+    "negazione": lambda x: 1 ^ x,
+}
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: eseguire Deutsch senza simulatore esterno}
+\small
+L'algoritmo si esegue con le sole operazioni di NumPy, senza alcuna libreria dedicata.
+
+\begin{lstlisting}[language=Python]
+def deutsch(f):
+    psi = np.kron(ket0, ket1)
+    Uprep = kron(H, H)          # prepara |+>|-> a partire da |0>|1>
+    Uoracle = deutsch_oracle(f)
+    Ufinal = kron(H, I)
+    out = Ufinal @ Uoracle @ Uprep @ psi
+    probs = np.abs(out.reshape(2, 2))**2
+    return probs.sum(axis=1)    # probabilita del primo qubit
+
+for nome, f in funzioni.items():
+    p = deutsch(f)
+    print(nome, p)
+\end{lstlisting}
+
+Output atteso:
+\begin{lstlisting}
+costante_0 [1. 0.]
+costante_1 [1. 0.]
+identita   [0. 1.]
+negazione  [0. 1.]
+\end{lstlisting}
+
+\begin{verificabox}[Interpretazione per eseguire Deutsch senza simulatore esterno]
+Il vettore di probabilità riguarda solo il primo qubit: $[1,0]$ significa funzione costante, $[0,1]$ significa funzione bilanciata.
+\end{verificabox}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: Deutsch--Jozsa come somma di fasi}
+\small
+Per $n$ bit la parte essenziale è l'ampiezza dello stato $\ket{0^n}$:
+\[
+\alpha_{0^n}=\frac{1}{2^n}\sum_x (-1)^{f(x)}.
+\]
+Questa formula si verifica direttamente, senza costruire tutta la matrice dell'oracolo.
+
+Il test controlla direttamente la cancellazione delle ampiezze.
+
+\begin{lstlisting}[language=Python]
+def ampiezza_zero_deutsch_jozsa(f, n):
+    somma = 0
+    for x in range(2**n):
+        bits = tuple((x >> k) & 1 for k in reversed(range(n)))
+        somma += (-1)**f(bits)
+    return somma / 2**n
+
+def f_costante(bits):
+    return 0
+
+def f_bilanciata(bits):
+    return bits[0]
+
+assert np.isclose(abs(ampiezza_zero_deutsch_jozsa(f_costante, 3)), 1)
+assert np.isclose(ampiezza_zero_deutsch_jozsa(f_bilanciata, 3), 0)
+\end{lstlisting}
+
+\end{frame}
+
+
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: porte a un qubit con calcolo esplicito}
+\small
+Lo stesso schema usato nella teoria viene tradotto in NumPy: stato colonna, matrice, prodotto, probabilità.
+\begin{lstlisting}[language=Python]
+import numpy as np
+
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+Y = np.array([[0, -1j], [1j, 0]], dtype=complex)
+Z = np.array([[1, 0], [0, -1]], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+S = np.array([[1, 0], [0, 1j]], dtype=complex)
+T = np.array([[1, 0], [0, np.exp(1j*np.pi/4)]], dtype=complex)
+
+def prob(psi):
+    return np.abs(psi)**2
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: verifiche per $X,Y,Z,H,S,T$}
+\small
+Le verifiche coprono tutte le porte a un qubit introdotte nel capitolo 1.
+
+Le uguaglianze delle slide diventano test automatici.
+\begin{lstlisting}[language=Python,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+alpha = np.sqrt(3)/2
+beta = np.exp(1j*np.pi/3)/2
+psi = np.array([alpha, beta], dtype=complex)
+
+assert np.allclose(X @ psi, np.array([beta, alpha]))
+assert np.allclose(Y @ psi, np.array([-1j*beta, 1j*alpha]))
+assert np.allclose(Z @ psi, np.array([alpha, -beta]))
+assert np.allclose(H @ psi, np.array([alpha+beta, alpha-beta]) / np.sqrt(2))
+assert np.allclose(S @ psi, np.array([alpha, 1j*beta]))
+assert np.allclose(T @ psi, np.array([alpha, np.exp(1j*np.pi/4)*beta]))
+
+for U in [X, Y, Z, H, S, T]:
+    out = U @ psi
+    assert np.isclose(np.vdot(out, out), 1.0)
+    assert np.isclose(np.sum(prob(out)), 1.0)
+\end{lstlisting}
+\begin{verificabox}[Risultato dei controlli]
+Ogni porta conserva la norma, quindi la somma delle probabilit\`a resta pari a uno. \`E la verifica numerica dell'unitariet\`a: se una sola delle asserzioni fallisse, la matrice corrispondente non sarebbe una trasformazione ammissibile.
+\end{verificabox}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: rotazioni $R_x$, $R_y$, $R_z$}
+\small
+Le rotazioni si verificano confrontando l'azione numerica delle matrici $R_x$, $R_y$ e $R_z$ con le corrispondenti espressioni analitiche sulle componenti dello stato.
+
+\begin{lstlisting}[language=Python,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+def Rx(theta):
+    c = np.cos(theta/2)
+    s = np.sin(theta/2)
+    return np.array([[c, -1j*s], [-1j*s, c]], dtype=complex)
+
+def Ry(theta):
+    c = np.cos(theta/2)
+    s = np.sin(theta/2)
+    return np.array([[c, -s], [s, c]], dtype=complex)
+
+def Rz(phi):
+    return np.array([[np.exp(-1j*phi/2), 0],
+                     [0, np.exp(1j*phi/2)]], dtype=complex)
+
+out_y = Ry(np.pi/3) @ ket0
+assert np.allclose(out_y, np.array([np.sqrt(3)/2, 1/2]))
+assert np.allclose(prob(out_y), np.array([3/4, 1/4]))
+
+out_x = Rx(np.pi) @ ket0
+assert np.allclose(out_x, -1j * ket1)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: interferenza della Hadamard}
+\small
+La porta $H$ somma e sottrae ampiezze. Il controllo numerico verifica componente per componente la trasformazione analitica
+\[
+H\binom{\alpha}{\beta}=\frac{1}{\sqrt2}\binom{\alpha+\beta}{\alpha-\beta}.
+\]
+\begin{lstlisting}[language=Python]
+psi_plus = (ket0 + ket1) / np.sqrt(2)
+psi_minus = (ket0 - ket1) / np.sqrt(2)
+
+out_plus = H @ psi_plus
+out_minus = H @ psi_minus
+
+assert np.allclose(out_plus, ket0)
+assert np.allclose(out_minus, ket1)
+
+print(prob(out_plus))   # [1. 0.]
+print(prob(out_minus))  # [0. 1.]
+\end{lstlisting}
+\begin{verificabox}[Interpretazione per interferenza della Hadamard]
+Le probabilità finali derivano dalla cancellazione o dal rinforzo delle ampiezze, non da una scelta casuale precedente alla misura.
+\end{verificabox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Formulario del capitolo}
+\small
+Il formulario raccoglie le espressioni che ricorrono nei notebook.
+
+\begin{formulabox}[Relazioni fondamentali]
+\[
+\ket{\psi}=\alpha\ket{0}+\beta\ket{1},\qquad |\alpha|^2+|\beta|^2=1
+\]
+\[
+\begin{gathered}
+\Prob(0)=|\alpha|^2 \\[1mm]
+\Prob(1)=|\beta|^2 \\[1mm]
+\text{(regola di Born nella base computazionale)}
+\end{gathered}
+\]
+\[
+\begin{gathered}
+\ket{\pm}=\frac{\ket{0}\pm\ket{1}}{\sqrt2} \\[1mm]
+H\ket{0}=\ket+,\quad H\ket{1}=\ket-,\quad H\ket+=\ket{0},\quad H\ket-=\ket{1}
+\end{gathered}
+\]
+\end{formulabox}
+
+\begin{formulabox}[Porte e relazioni operative]
+\[
+\begin{gathered}
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+H=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix} \\[1mm]
+X^2=Z^2=H^2=I
+\end{gathered}
+\]
+\[
+\begin{gathered}
+U^\dagger U=I \quad\text{(condizione di unitarietà)} \\[1mm]
+\sigma_{\widehat p}=\sqrt{\frac{p(1-p)}{N}}\quad\text{(errore statistico)}
+\end{gathered}
+\]
+\[
+HH\ket{0}=\ket{0},\qquad HZH\ket{0}=\ket{1}
+\]
+\end{formulabox}
+\end{frame}
+\begin{frame}[allowframebreaks=0.98]{Esercizi assegnati sui notebook}
+\small
+Gli esercizi assegnati riprendono i casi svolti e ne cambiano i parametri.
+
+\textbf{\structure{Da completare individualmente, circa due ore.}}
+\begin{enumerate}
+\item In \texttt{lab01\_01}, portare il numero di esecuzioni da $10^{2}$ a $10^{6}$ e verificare che l'errore fra frequenza osservata e probabilità teorica decresca come $1/\sqrt N$, tracciando il grafico in scala doppiamente logaritmica.
+\item In \texttt{lab01\_02}, sostituire \texttt{rz} con \texttt{rx} nell'interferometro e determinare quale legge sostituisca $\cos^{2}(\phi/2)$.
+\item In \texttt{lab01\_03}, scrivere un'operazione Q\# che prepari lo stato $\tfrac{\sqrt3}{2}\ket{0}+\tfrac{\ii}{2}\ket{1}$ usando due sole rotazioni, e verificarne le probabilità su \num{4000} esecuzioni.
+\item In \texttt{lab01\_04}, verificare che $R_z(\beta)R_y(\theta)R_z(\delta)$ riproduca, a meno di fase globale, una matrice unitaria assegnata, determinando i tre angoli per adattamento numerico.
+\item In \texttt{lab01\_05}, calcolare la trasmissione di una catena di polarizzatori in funzione di $N$ e determinare il valore minimo di $N$ per superare il \SI{90}{\percent}.
+\item In \texttt{lab01\_08}, estendere la tabella dei tempi fino al limite di memoria della macchina disponibile e stimare per estrapolazione il numero massimo di qubit simulabili.
+\end{enumerate}
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{4.07cm}p{8.85cm}@{}}
+\toprule
+\textbf{Esecuzione} & \textbf{Comando}\\
+\midrule
+notebook interattivo & \texttt{jupyter lab notebook/} \\
+esecuzione completa & \texttt{jupyter nbconvert --execute --to notebook --inplace notebook/lab01\_*.ipynb}\\
+solo verifica ambiente & eseguire \texttt{lab01\_00\_ambiente.ipynb}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+\end{document}

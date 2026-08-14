@@ -1,0 +1,638 @@
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\title{Calcoli espliciti: sequenze, misura e interferenza}
+\author{Quantum e Post-Quantum Computing}
+\date{}
+\renewcommand{\capitolocorrente}{Capitolo 1 \textbullet\ Addendum: calcoli espliciti}
+
+
+\title[A1-calcoli-espliciti-sequenze]{Addendum: calcoli espliciti di sequenze}
+\renewcommand{\capitolocorrente}{Addendum: calcoli espliciti di sequenze}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Appendice A1}}}\\[1mm]
+    {\LARGE\structure{\textbf{Addendum: calcoli espliciti di sequenze}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+% =====================================================================
+\section{Calcoli espliciti: sequenze di porte, misura e interferenza}
+
+\begin{frame}[allowframebreaks=0.98]{Sequenze di porte: regola di lettura}
+\small
+La regola che segue fissa in quale ordine le matrici vadano moltiplicate, ed è la sola difficoltà tecnica della serie.
+
+\begin{metodobox}[Ordine operativo]
+Un circuito si legge da sinistra a destra, mentre la matrice complessiva si scrive con l'ultima porta a sinistra:
+\[
+\ket{\psi_1}=U_1\ket{\psi_0},\qquad
+\ket{\psi_2}=U_2\ket{\psi_1}=U_2U_1\ket{\psi_0}.
+\]
+\end{metodobox}
+
+\begin{center}
+\begin{quantikz}[column sep=9mm]
+\lstick{$\ket{\psi_0}$} & \gate{U_1} & \gate{U_2} & \rstick{$\ket{\psi_2}=U_2U_1\ket{\psi_0}$}
+\end{quantikz}
+\end{center}
+
+\begin{nucleo}[Abitudine di calcolo]
+Per ogni esempio si calcolano gli stati intermedi; tale controllo evita errori sull'ordine delle matrici.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio: $HX\ket{0}$, stato dopo ogni porta}
+\small
+Il primo caso si svolge seguendo lo stato dopo ciascuna porta, cioè per la strada che mostra che cosa accade.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm]
+\lstick{$\ket{0}$} & \gate{X} & \gate{H} & \meter{}
+\end{quantikz}
+\end{center}
+
+\textbf{Passo 1: stato iniziale.}
+\[
+\ket{\psi_0}=\ket{0}=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+
+\textbf{Passo 2: applicazione di $X$.}
+Si applica la prima porta. La matrice di $X$ ha gli uni fuori diagonale, quindi scambia le due componenti del vettore, e su $\ket{0}$ produce $\ket{1}$:
+\[
+\ket{\psi_1}=X\ket{0}
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\begin{pmatrix}0\\1\end{pmatrix}=\ket{1}.
+\]
+
+\textbf{Passo 3: applicazione di $H$.}
+Si applica ora la seconda porta. La matrice di $H$ ha la seconda colonna con un segno negativo, e proprio quel segno distingue l'esito da quello che si otterrebbe partendo da $\ket{0}$:
+\[
+\ket{\psi_2}=H\ket{1}
+={1\over\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}0\\1\end{pmatrix}
+={1\over\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}=\ket-.
+\]
+
+\textbf{Misura nella base computazionale.}
+Le due componenti hanno lo stesso modulo, e il segno negativo della seconda non entra nel modulo quadrato: la lettura risulta dunque equiprobabile.
+\[
+\Prob(0)=\left|{1\over\sqrt2}\right|^2={1\over2},\qquad
+\Prob(1)=\left|-{1\over\sqrt2}\right|^2={1\over2}.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio: $XH\ket{0}$, stesso stato iniziale, ordine diverso}
+\small
+Lo stesso stato iniziale, con le porte in ordine inverso, produce un risultato diverso.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{X} & \meter{}
+\end{quantikz}
+\end{center}
+
+\textbf{Passo 1: applicazione di $H$.}
+\[
+\ket{\psi_1}=H\ket{0}
+={1\over\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+={1\over\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=\ket+.
+\]
+
+\textbf{Passo 2: applicazione di $X$.}
+Si applica $X$ allo stato appena ottenuto. Poiché $\ket+$ ha le due componenti uguali, scambiarle non lo cambia: lo stato è un autostato della porta.
+\[
+\ket{\psi_2}=X\ket+
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}{1\over\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}
+={1\over\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=\ket+.
+\]
+
+\textbf{Confronto.}
+Il confronto dei due risultati mostra che l'ordine delle porte non è indifferente, e che scambiandolo si ottengono due stati diversi e per giunta ortogonali:
+\[
+HX\ket{0}=\ket-,
+\qquad
+XH\ket{0}=\ket+.
+\]
+\begin{nucleo}[Conclusione]
+Le probabilità nella base computazionale sono uguali, ma gli stati finali sono diversi. La differenza emerge misurando nella base $X$ oppure proseguendo il circuito.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Confronto matriciale: $HX$ e $XH$}
+\small
+Il confronto fra le due matrici totali quantifica la differenza in una forma valida per qualunque ingresso.
+
+\textbf{Prodotto $HX$.}
+\[
+HX={1\over\sqrt2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+={1\over\sqrt2}
+\begin{pmatrix}1&1\\-1&1\end{pmatrix}.
+\]
+Applicando a $\ket{0}$:
+\[
+HX\ket{0}={1\over\sqrt2}
+\begin{pmatrix}1&1\\-1&1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+={1\over\sqrt2}
+\begin{pmatrix}1\\-1\end{pmatrix}=\ket-.
+\]
+
+\textbf{Prodotto $XH$.}
+Lo stesso fatto si legge anche a livello di matrici, moltiplicandole nell'ordine in cui agiscono e osservando che il prodotto non è simmetrico:
+\[
+XH={1\over\sqrt2}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+={1\over\sqrt2}
+\begin{pmatrix}1&-1\\1&1\end{pmatrix}.
+\]
+Applicando a $\ket{0}$:
+\[
+XH\ket{0}={1\over\sqrt2}
+\begin{pmatrix}1&-1\\1&1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+={1\over\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}=\ket+.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio: $HZH\ket{0}$}
+\small
+La sequenza di tre porte costituisce l'interferometro minimo; svolgerla per intero almeno una volta rende esplicito il meccanismo di interferenza.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{Z} & \gate{H} & \meter{}
+\end{quantikz}
+\end{center}
+
+\textbf{Passo 1: Hadamard.}
+\[
+\ket{\psi_1}=H\ket{0}=\frac{\ket{0}+\ket{1}}{\sqrt2}
+={1\over\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+
+\textbf{Passo 2: fase relativa con $Z$.}
+La porta $Z$ lascia intatta la prima componente e cambia segno alla seconda: non altera alcun modulo, e agisce sulla sola fase relativa fra i due rami.
+\[
+\ket{\psi_2}=Z\ket{\psi_1}
+=\begin{pmatrix}1&0\\0&-1\end{pmatrix}{1\over\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}
+={1\over\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}=\ket-.
+\]
+
+\textbf{Passo 3: ricombinazione con $H$.}
+Si richiudono i due rami con la seconda Hadamard. È il passaggio in cui la fase relativa depositata dalla porta $Z$ si converte in una differenza di modulo:
+\[
+\ket{\psi_3}=H\ket-
+={1\over\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+{1\over\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}
+={1\over2}\begin{pmatrix}0\\2\end{pmatrix}=\ket{1}.
+\]
+Il modulo quadrato delle due componenti dà allora un esito certo, ed è la frangia scura dell'interferometro:
+\[
+\Prob(0)=0,
+\qquad
+\Prob(1)=1.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Interferenza: $HZH$ come calcolo delle ampiezze}
+Lo stesso circuito, letto come somma di ampiezze, mostra dove avvenga la cancellazione.
+
+\begin{fisicabox}[La frangia scura, calcolata a mano]
+Il conto seguente è la versione algebrica di ciò che accade sullo schermo di Young in un punto buio. Due contributi giungono allo stesso esito con moduli uguali e segni opposti, e la loro somma è zero; il peso che vi sarebbe finito si ritrova interamente sull'altro esito. Nessuna probabilità è stata trasferita da un cammino all'altro: la cancellazione avviene fra ampiezze, e soltanto dopo la somma si passa ai moduli quadri.
+\end{fisicabox}
+
+\small
+Il risultato del circuito $HZH\ket{0}$ si interpreta come somma di cammini di ampiezza.
+\[
+\ket{0} \xrightarrow{H} {\ket{0}+\ket{1}\over\sqrt2}
+\xrightarrow{Z} {\ket{0}-\ket{1}\over\sqrt2}
+\xrightarrow{H} \ket{1}.
+\]
+
+\textbf{Ampiezza finale di $\ket{0}$.}
+Si isola l'ampiezza dell'esito nullo, poiché è quella che si annulla e mostra la cancellazione in forma esplicita:
+\[
+\bra{ket}{0}{\psi_3}
+={1\over2}(1-1)=0.
+\]
+I due contributi si cancellano.
+
+\textbf{Ampiezza finale di $\ket{1}$.}
+\[
+\bra{ket}{1}{\psi_3}
+={1\over2}(1+1)=1.
+\]
+I due contributi si sommano.
+
+\begin{metodobox}[Lettura fisica]
+La porta centrale $Z$ non cambia le probabilità se viene misurata subito dopo; modifica invece la fase relativa, che diventa osservabile quando i cammini vengono ricombinati da una seconda Hadamard.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Interferometro di fase: circuito $H R_z(\phi) H$}
+\small
+Con una fase generica al centro il circuito diventa uno strumento di misura per quella fase.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{}
+\end{quantikz}
+\end{center}
+
+Usiamo
+\[
+R_z(\phi)=
+\begin{pmatrix}e^{-\ii\phi/2}&0\\0&e^{\ii\phi/2}\end{pmatrix}.
+\]
+
+\textbf{Passo 1.}
+Il primo passo apre i due rami, portando lo stato di partenza nella sovrapposizione uniforme:
+\[
+\ket{\psi_1}=H\ket{0}={1\over\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+
+\textbf{Passo 2.}
+Il secondo passo agisce su un ramo solo rispetto all'altro, depositando una fase opposta sulle due componenti:
+\[
+\ket{\psi_2}=R_z(\phi)\ket{\psi_1}
+={1\over\sqrt2}\begin{pmatrix}e^{-\ii\phi/2}\\e^{\ii\phi/2}\end{pmatrix}.
+\]
+
+\textbf{Passo 3.}
+Il terzo passo richiude i due rami e li fa interferire, e le somme e differenze di esponenziali che compaiono sono già la risposta:
+\[
+\ket{\psi_3}=H\ket{\psi_2}
+={1\over2}\begin{pmatrix}
+e^{-\ii\phi/2}+e^{\ii\phi/2}\\
+e^{-\ii\phi/2}-e^{\ii\phi/2}
+\end{pmatrix}.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Interferometro di fase: probabilità finali}
+\small
+Le probabilità finali dipendono dal solo parametro interposto fra le due Hadamard.
+
+Dalle identita
+\[
+e^{-\ii\phi/2}+e^{\ii\phi/2}=2\cos {\phi\over2},
+\qquad
+e^{-\ii\phi/2}-e^{\ii\phi/2}=-2\ii\sin {\phi\over2},
+\]
+Riconoscendo nelle due combinazioni le formule di Eulero per il coseno e per il seno, la scrittura si semplifica:
+\[
+\ket{\psi_3}=\begin{pmatrix}
+\cos(\phi/2)\\-\ii\sin(\phi/2)
+\end{pmatrix}.
+\]
+
+\textbf{Regola di Born.}
+Applicando la regola di Born alle due componenti si ottengono quindi le probabilità in funzione della sola fase accumulata:
+\[
+\Prob(0)=\left|\cos{\phi\over2}\right|^2=\cos^2{\phi\over2},
+\qquad
+\Prob(1)=\left|-\ii\sin{\phi\over2}\right|^2=\sin^2{\phi\over2}.
+\]
+
+\textbf{Controllo di normalizzazione.}
+Anche in questo caso si verifica che le due probabilità sommino a uno; il controllo si riduce all'identità fondamentale della trigonometria:
+\[
+\Prob(0)+\Prob(1)=\cos^2{\phi\over2}+\sin^2{\phi\over2}=1.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Caso particolare: fase nulla}
+\small
+A fase nulla i due rami arrivano in accordo e l'esito è certo.
+
+Per $\phi=0$:
+\[
+R_z(0)=I,
+\qquad
+\ket{\psi_3}=\begin{pmatrix}\cos 0\\-\ii\sin0\end{pmatrix}
+=\begin{pmatrix}1\\0\end{pmatrix}=\ket{0}.
+\]
+
+\begin{center}
+\begin{quantikz}[column sep=8mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{I} & \gate{H} & \meter{}
+\end{quantikz}
+\end{center}
+
+\[
+\Prob(0)=1,
+\qquad
+\Prob(1)=0.
+\]
+
+\begin{nucleo}[Interpretazione per fase nulla]
+I due cammini ricombinano esattamente nello stato iniziale: $H^2=I$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Caso particolare: fase $\pi$}
+\small
+A fase pari a mezzo giro arrivano in opposizione, e la certezza si sposta sull'altro esito.
+
+Per $\phi=\pi$:
+\[
+\ket{\psi_3}=\begin{pmatrix}
+\cos(\pi/2)\\-\ii\sin(\pi/2)
+\end{pmatrix}
+=\begin{pmatrix}0\\-\ii\end{pmatrix}=-\ii\ket{1}.
+\]
+La fase globale $-\ii$ non cambia le probabilità:
+\[
+\Prob(0)=0,
+\qquad
+\Prob(1)=|-\ii|^2=1.
+\]
+
+\begin{center}
+\begin{quantikz}[column sep=8mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{R_z(\pi)} & \gate{H} & \meter{}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Punto formale]
+La differenza fra fase globale e fase relativa si vede nel calcolo: $-\ii\ket{1}$ e $\ket{1}$ producono le stesse statistiche, mentre la fase relativa introdotta prima della seconda Hadamard cambia il risultato.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misura in base $X$: cambio di base esplicito}
+Misurare in una base diversa si ottiene ruotando lo stato prima della lettura.
+
+\begin{fisicabox}[Il polarizzatore ruotato]
+Misurare in una base diversa corrisponde, sul banco ottico, a ruotare il polarizzatore. Poiché nel circuito l'apparato di misura è uno solo e legge sempre lungo lo stesso asse, si ruota lo stato anziché lo strumento, applicando una porta prima della misura. Le due manovre danno gli stessi conteggi, ed è la ragione per cui il cambio di base si realizza con una porta e non con un dispositivo nuovo.
+\end{fisicabox}
+
+\small
+Misurare nella base $X$ significa distinguere
+\[
+\ket+=\frac{\ket{0}+\ket{1}}{\sqrt2},
+\qquad
+\ket-=\frac{\ket{0}-\ket{1}}{\sqrt2}.
+\]
+In circuito si applica $H$ e poi si misura nella base computazionale.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm]
+\lstick{$\ket{\psi}$} & \gate{H} & \meter{} & \rstick{misura in base $X$}
+\end{quantikz}
+\end{center}
+
+Per
+\[
+\ket{\psi}=\alpha\ket{0}+\beta\ket{1}=\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\]
+Applicando la Hadamard a uno stato generico si ottengono, come componenti, la somma e la differenza dei coefficienti di partenza:
+\[
+H\ket{\psi}={1\over\sqrt2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+={1\over\sqrt2}\begin{pmatrix}\alpha+\beta\\\alpha-\beta\end{pmatrix}.
+\]
+Il modulo quadrato di quelle due componenti fornisce le probabilità nella base ruotata, e in esse compare l'interferenza fra $\alpha$ e $\beta$:
+\[
+\Prob(+)=\frac{|\alpha+\beta|^2}{2},
+\qquad
+\Prob(-)=\frac{|\alpha-\beta|^2}{2}.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misura in base $X$: stesso risultato con prodotti scalari}
+\small
+Il calcolo mediante la porta $H$ prima della misura coincide con la regola di Born nella base $\{\ket+,\ket-\}$.
+
+\textbf{Probabilita dell'esito $+$.}
+\[
+\bra{ket}{+}{\psi}
+=\frac{1}{\sqrt2}\begin{pmatrix}1&1\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+={\alpha+\beta\over\sqrt2},
+\]
+Il calcolo diretto della sovrapposizione con $\ket+$ conferma il risultato ottenuto per via matriciale:
+\[
+\Prob(+)=|\bra{ket}{+}{\psi}|^2
+={|\alpha+\beta|^2\over2}.
+\]
+
+\textbf{Probabilita dell'esito $-$.}
+Si ripete il conto per l'altro esito, proiettando lo stato su $\ket-$ anziché su $\ket+$:
+\[
+\bra{ket}{-}{\psi}
+=\frac{1}{\sqrt2}\begin{pmatrix}1&-1\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+={\alpha-\beta\over\sqrt2},
+\]
+Il modulo quadrato dà la seconda probabilità, che differisce dalla prima per il solo segno interno:
+\[
+\Prob(-)=|\bra{ket}{-}{\psi}|^2
+={|\alpha-\beta|^2\over2}.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misura proiettiva: esempio con stato post-misura}
+\small
+L'esempio segue la misura fino allo stato residuo, che è ciò che resta disponibile dopo.
+
+Si consideri
+\[
+\ket{\psi}={\sqrt3\over2}\ket{0}+{\ii\over2}\ket{1}
+=\begin{pmatrix}\sqrt3/2\\\ii/2\end{pmatrix}.
+\]
+I proiettori della base computazionale sono
+\[
+P_0=\ket{0}\bra{0}=\begin{pmatrix}1&0\\0&0\end{pmatrix},
+\qquad
+P_1=\ket{1}\bra{1}=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+
+\textbf{Probabilita dell'esito $0$.}
+Il proiettore dell'esito nullo azzera la seconda componente e conserva la prima:
+\[
+P_0\ket{\psi}=\begin{pmatrix}1&0\\0&0\end{pmatrix}
+\begin{pmatrix}\sqrt3/2\\\ii/2\end{pmatrix}
+=\begin{pmatrix}\sqrt3/2\\0\end{pmatrix},
+\]
+La norma al quadrato del vettore appena ottenuto è la probabilità cercata:
+\[
+p_0=\lVert P_0\ket{\psi}\rVert^2={3\over4}.
+\]
+
+\textbf{Stato post-misura condizionato all'esito $0$.}
+Lo stato dopo la misura si ottiene dividendo per la radice della probabilità, cioè rinormalizzando ciò che resta:
+\[
+\ket{\psi'_0}={P_0\ket{\psi}\over\sqrt{p_0}}
+={\begin{pmatrix}\sqrt3/2\\0\end{pmatrix}\over\sqrt3/2}
+=\begin{pmatrix}1\\0\end{pmatrix}=\ket{0}.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Valore atteso di $Z$: calcolo completo}
+\small
+Il valore atteso si calcola una volta sola e vale per qualunque numero di ripetizioni.
+
+Per
+\[
+\ket{\psi}={\sqrt3\over2}\ket{0}+{\ii\over2}\ket{1}
+=\begin{pmatrix}\sqrt3/2\\\ii/2\end{pmatrix},
+\quad
+\bra{\psi}=\begin{pmatrix}\sqrt3/2&-\ii/2\end{pmatrix},
+\]
+calcoliamo
+Per determinare il valore atteso occorre anzitutto calcolare l'azione dell'operatore sullo stato, che cambia segno soltanto alla seconda componente:
+\[
+Z\ket{\psi}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\begin{pmatrix}\sqrt3/2\\\ii/2\end{pmatrix}
+=\begin{pmatrix}\sqrt3/2\\-\ii/2\end{pmatrix}.
+\]
+Moltiplicando a sinistra per il bra corrispondente si ottiene il valore atteso, che è un numero reale come deve essere per un operatore hermitiano:
+\[
+\langle Z\rangle_\psi
+=\bra{\psi} Z\ket{\psi}
+=\begin{pmatrix}\sqrt3/2&-\ii/2\end{pmatrix}
+\begin{pmatrix}\sqrt3/2\\-\ii/2\end{pmatrix}.
+\]
+Sviluppando i prodotti:
+\[
+\begin{aligned}
+\langle Z\rangle_\psi &={3\over4}+{(-\ii)(-\ii)\over4} \\
+&={3\over4}-{1\over4} \\
+&={1\over2}.
+\end{aligned}
+\]
+\begin{metodobox}[Controllo con probabilita]
+Poiché $Z$ ha autovalori $+1$ su $\ket{0}$ e $-1$ su $\ket{1}$,
+\[
+\langle Z\rangle= (+1){3\over4}+(-1){1\over4}={1\over2}.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Varianza di $Z$: calcolo completo}
+\small
+La varianza si ottiene dallo stesso conto, e la sua radice misura la dispersione degli esiti.
+
+La varianza di un'osservabile $A$ è
+\[
+(\Delta A)^2=\langle A^2\rangle-\langle A\rangle^2.
+\]
+Per $Z$:
+Serve inoltre il valore atteso del quadrato, e per le matrici di Pauli il conto si riduce all'identità perché il quadrato è l'identità:
+\[
+Z^2=I,
+\qquad
+\langle Z^2\rangle=\langle I\rangle=1.
+\]
+Dal calcolo del valore atteso di $Z$ appena svolto:
+\[
+\langle Z\rangle={1\over2}.
+\]
+La varianza è la differenza fra i due valori attesi appena calcolati, e la sua radice fornisce l'indeterminazione:
+\[
+(\Delta Z)^2=1-\left({1\over2}\right)^2={3\over4},
+\qquad
+\Delta Z={\sqrt3\over2}.
+\]
+
+\begin{nucleo}[Interpretazione per calcolo completo]
+La varianza è nulla soltanto se lo stato è un autostato dell'osservabile. Qui sono possibili entrambi gli esiti; la dispersione statistica è diversa da zero.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Sequenza e misura: perchè gli stati intermedi contano}
+\small
+Confrontiamo due circuiti che terminano con la stessa misura computazionale.
+
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\begin{center}
+\begin{quantikz}[column sep=7mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{Z} & \gate{H} & \meter{}
+\end{quantikz}
+\end{center}
+\[
+\ket{0} \to \ket+ \to \ket- \to \ket{1}.
+\]
+L'esito risulta dunque certo, e la misura restituisce sempre lo stesso valore:
+\[
+\Prob(1)=1.
+\]
+
+\column{0.49\textwidth}
+\begin{center}
+\begin{quantikz}[column sep=7mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{I} & \gate{H} & \meter{}
+\end{quantikz}
+\end{center}
+\[
+\ket{0} \to \ket+ \to \ket+ \to \ket{0}.
+\]
+Nel caso opposto la certezza si sposta sull'altro esito:
+\[
+\Prob(0)=1.
+\]
+\end{columns}
+
+\begin{metodobox}[Lettura operativa]
+La porta centrale non viene osservata direttamente; il suo effetto è reso visibile dalla ricombinazione finale.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Schema riassuntivo per sequenze e misura}
+\small
+Per un circuito a un qubit con porte $U_1,U_2,\ldots,U_n$:
+\[
+\ket{\psi_k}=U_k\ket{\psi_{k-1}},
+\qquad k=1,\ldots,n.
+\]
+Lo stato finale è
+\[
+\ket{\psi_f}=U_nU_{n-1}\cdots U_1\ket{\psi_0}.
+\]
+
+Se
+In generale, comunque sia fatto lo stato al termine del circuito,
+\[
+\ket{\psi_f}=\alpha_f\ket{0}+\beta_f\ket{1},
+\]
+allora le probabilità dei due esiti sono i moduli quadrati delle sue componenti:
+\[
+\Prob(0)=|\alpha_f|^2,
+\qquad
+\Prob(1)=|\beta_f|^2.
+\]
+
+Per una misura proiettiva con proiettori $P_m$:
+\[
+p_m=\langle\psi|P_m|\psi\rangle,
+\qquad
+\ket{\psi'_m}={P_m\ket{\psi}\over\sqrt{p_m}}.
+\]
+
+\begin{nucleo}[Regola pratica]
+Nessun esempio va letto soltanto dal disegno del circuito: il disegno indica la sequenza; il calcolo matriciale produce ampiezze e probabilità.
+\end{nucleo}
+\end{frame}
+\end{document}

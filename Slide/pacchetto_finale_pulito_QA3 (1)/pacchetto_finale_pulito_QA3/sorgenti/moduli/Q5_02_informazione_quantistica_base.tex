@@ -1,0 +1,982 @@
+% =====================================================================
+%  Capitolo 5 -- Dalla teoria classica dell'informazione a quella
+%                quantistica
+%
+%  Fonte principale: Wilde, Quantum Information Theory, 2a ed.
+%  notazione essenziale, raccordi fra frame, riquadri dei tre piani.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\input{../comune/preambolo_l04}
+
+\renewcommand{\capitolocorrente}{Capitolo 5 \textbullet\ Teoria dell'informazione}
+
+\title[Capitolo 5 \textbullet\ Informazione]{Dalla teoria classica dell'informazione a quella quantistica}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q5-02-informazione-quantistica-base]{Stati misti, purificazione e informazione quantistica}
+\renewcommand{\capitolocorrente}{Stati misti, purificazione e informazione quantistica}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q5.02}}}\\[1mm]
+    {\LARGE\structure{\textbf{Stati misti, purificazione e informazione quantistica}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+
+% =====================================================================
+\section[Informazione e apprendimento]{Teoria dell'informazione e apprendimento automatico}
+
+\begin{frame}[allowframebreaks=0.98]{Lessico comune delle due discipline}
+\small
+Le grandezze introdotte finora nascono da un problema di trasmissione, e
+ricompaiono immutate in un problema che con la trasmissione non ha nulla
+a che vedere: costruire un modello a partire da dati. La coincidenza non
+è accidentale, e questa sezione ne espone la ragione, poiché nel corso
+successivo l'apprendimento automatico è materia propria. Questa sezione è materiale di raccordo: per un uso tecnico richiede fonti dedicate di apprendimento automatico e una trattazione specifica dei modelli statistici.
+
+\begin{nucleo}[Il dizionario fra i due campi]
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{4.4cm}p{4.2cm}p{4.2cm}@{}}
+\toprule
+\textbf{Grandezza} & \textbf{Trasmissione} & \textbf{Apprendimento}\\
+\midrule
+$H(X)$ & costo minimo di codifica & incertezza sui dati\\
+$D(p\Vert q)$ & spreco per modello errato & errore del modello $q$\\
+$I(X;Y)$ & bit trasmessi per uso & rilevanza di una variabile\\
+codifica del modello & intestazione del messaggio & complessità del modello\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Massima verosimiglianza è minimizzare un'entropia relativa}
+\small
+Il primo legame è un'identità, e si ottiene in tre passaggi.
+
+\textbf{Passo 1.} Dati $n$ campioni indipendenti $x_1,\dots,x_n$ da una
+distribuzione ignota $p$, la verosimiglianza di un modello $q_\theta$ è
+$\prod_i q_\theta(x_i)$, e il suo logaritmo cambiato di segno vale
+\[
+-\frac1n\sum_{i=1}^{n}\log_2 q_\theta(x_i).
+\]
+
+\textbf{Passo 2.} Per la legge dei grandi numeri quella media converge
+al valore atteso rispetto alla distribuzione vera:
+\[
+-\sum_x p(x)\log_2 q_\theta(x)\ \equiv\ H(p,q_\theta),
+\]
+quantità detta \parolachiave{entropia incrociata} fra $p$ e $q_\theta$.
+
+\framebreak
+
+\textbf{Passo 3.} Si aggiunge e si toglie l'entropia della sorgente:
+\[
+H(p,q_\theta)=H(p)+D(p\Vert q_\theta).
+\]
+
+\begin{nucleo}[Conclusione]
+Il primo termine non dipende dal modello. Massimizzare la verosimiglianza
+equivale pertanto a minimizzare $D(p\Vert q_\theta)$, cioè a scegliere il
+modello meno distante dalla sorgente nel senso dell'entropia relativa.
+
+Ne discendono due letture che ricorrono in tutto l'apprendimento
+supervisionato. La prima è che la funzione di costo detta
+\emph{cross-entropy loss}, impiegata in ogni classificatore, non è una
+scelta empirica ma la verosimiglianza negativa. La seconda è che il
+valore minimo raggiungibile non è zero ma $H(p)$: nessun modello scende
+sotto l'incertezza intrinseca dei dati, e chi osservi una perdita
+inferiore ha commesso un errore di misura o sta memorizzando il campione.
+\end{nucleo}
+
+\framebreak
+
+\begin{esempio}[Il conto per un classificatore binario]
+Un classificatore assegna a ciascun esempio una probabilità $q$ per la
+classe positiva. Con etichette vere $y\in\{0,1\}$ la perdita per esempio
+vale
+\[
+-\big[y\log_2 q+(1-y)\log_2(1-q)\big],
+\]
+che è la sorpresa dell'etichetta osservata secondo il modello. Un
+classificatore che predica sempre $q=0{,}5$ paga un bit per esempio; uno
+che predica correttamente con $q=0{,}9$ paga $0{,}152$ bit sugli esempi
+azzeccati e $3{,}32$ bit su quelli sbagliati.
+
+L'asimmetria è la ragione per cui questa perdita punisce la sicurezza mal
+riposta molto più della prudenza: predire $q=0{,}99$ e sbagliare costa
+$6{,}64$ bit.
+\end{esempio}
+
+\begin{codicebox}
+La verifica è l'esperimento 1, svolto qui di seguito: il minimo cade su
+$q=p$ e vale esattamente $H(p)=0{,}881$.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Descrizione minima: il rasoio di Occam come conto di bit}
+\small
+Il secondo legame riguarda la scelta fra modelli di complessità diversa,
+ed è quello che dà una forma quantitativa a un principio altrimenti
+vago.
+
+\begin{definizionebox}[Principio della descrizione minima]
+Fra i modelli disponibili si sceglie quello che minimizza
+\[
+L(\text{modello})+L(\text{dati}\mid\text{modello}),
+\]
+cioè la somma dei bit necessari a descrivere il modello e dei bit
+necessari a descrivere i dati una volta noto il modello.
+\end{definizionebox}
+
+\begin{teoriabox}[Perché è lo stesso principio della codifica]
+Il secondo termine è, per il teorema di codifica di sorgente, l'entropia
+incrociata fra i dati e il modello, cioè la perdita di verosimiglianza.
+Il primo è il costo di trasmettere il modello stesso, e cresce con il
+numero di parametri.
+
+Un modello eccessivamente elementare descrive male i dati e paga sul secondo
+termine; un modello troppo complesso li descrive bene ma paga sul primo.
+L'equilibrio fra i due è il compromesso fra distorsione e varianza
+dell'apprendimento statistico, scritto in bit anziché in errore
+quadratico.
+\end{teoriabox}
+
+\framebreak
+
+\begin{esempio}[Adattare un polinomio, contato in bit]
+Si abbiano venti punti con rumore, da adattare con un polinomio di grado
+$k$. I coefficienti sono $k+1$, e trasmetterli con precisione di dodici
+bit costa $12(k+1)$ bit. I residui, se gaussiani di deviazione
+$\sigma_k$, costano circa $20\log_2\sigma_k$ bit più una costante.
+
+\[
+\begin{aligned}
+k=1:&\quad 24+20\log_2\sigma_1 &&\text{residui grandi};\\
+k=3:&\quad 48+20\log_2\sigma_3 &&\text{spesso il minimo};\\
+k=19:&\quad 240+0 &&\text{residui nulli, costo massimo}.
+\end{aligned}
+\]
+Il polinomio di grado diciannove passa per tutti i punti e non paga nulla
+sul secondo termine, ma i suoi duecentoquaranta bit di coefficienti sono
+più di quanto costerebbe trasmettere i dati grezzi. Nel modello di descrizione adottato, questo è il
+sovradattamento, riconosciuto dal costo complessivo senza introdurre un insieme di prova separato.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Informazione mutua come misura di rilevanza}
+\small
+Il terzo legame riguarda la scelta delle variabili, ed è quello di uso
+più diretto.
+
+\begin{nucleo}[Selezione di attributi]
+Per decidere quali variabili di ingresso conservare si calcola
+$I(X_j;Y)$ fra ciascuna variabile e l'etichetta. Una variabile con
+informazione mutua nulla è, presa isolatamente, indipendente
+dall'etichetta e non ne riduce l'incertezza; ciò non esclude eventuali
+effetti sinergici con altre variabili. Una variabile con informazione
+mutua pari a $H(Y)$ determina invece completamente l'etichetta.
+
+Il criterio ha due vantaggi sul coefficiente di correlazione: rileva
+dipendenze non lineari, e non richiede che le variabili siano numeriche.
+Ha però un difetto che va conosciuto: valutato su una variabile per
+volta, ignora la ridondanza. Due variabili identiche hanno la stessa
+informazione mutua elevata e insieme non aggiungono nulla.
+\end{nucleo}
+
+\framebreak
+
+\begin{esempio}[Un caso in cui la correlazione fallisce e l'informazione mutua no]
+Sia $X$ uniforme in $[-1,1]$ e $Y=X^{2}$. La correlazione lineare è
+nulla, poiché la relazione è simmetrica; l'informazione mutua rileva
+invece la dipendenza non lineare. Nel modello continuo idealmente
+deterministico la distribuzione congiunta è singolare e l'informazione
+mutua non è una quantità finita ordinaria; con discretizzazione finita o
+rumore arbitrariamente piccolo essa resta positiva e segnala la
+dipendenza che la correlazione lineare non rileva. Un metodo di selezione
+basato sulla sola correlazione scarterebbe dunque una variabile che
+determina esattamente l'etichetta attraverso una relazione non lineare.
+\end{esempio}
+
+\begin{definizionebox}[Guadagno di informazione negli alberi di decisione]
+La scelta della variabile su cui suddividere un nodo si compie
+massimizzando
+\[
+\mathrm{IG}(Y,X_j)=H(Y)-H(Y\mid X_j)=I(X_j;Y),
+\]
+cioè la riduzione di incertezza sull'etichetta prodotta dal
+suddividere. È esattamente l'informazione mutua, e l'algoritmo
+originario di Quinlan porta per questo il nome di criterio entropico.
+\end{definizionebox}
+
+\framebreak
+
+\begin{errorebox}[Il difetto del guadagno di informazione, e il suo rimedio]
+Il criterio favorisce le variabili con molti valori distinti, poiché una
+variabile che identifichi ciascun esempio riduce l'incertezza a zero pur
+essendo inutile. Il rimedio consiste nel normalizzare rispetto
+all'entropia della variabile stessa,
+\[
+\text{guadagno normalizzato}=\frac{I(X_j;Y)}{H(X_j)},
+\]
+penalizzando così le suddivisioni troppo fini. È lo stesso fenomeno che
+in codifica corrisponde a un codice con troppi simboli.
+\end{errorebox}
+
+\begin{codicebox}
+Il calcolo su dati reali richiede una discretizzazione delle variabili
+continue, e il risultato dipende dal numero di intervalli scelto. È necessario
+riportare $I(X;Y)$ in funzione del numero di intervalli e verificare che
+esista un tratto stabile: se il valore cresce senza fermarsi, si sta
+misurando la finezza della discretizzazione e non la dipendenza.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Due nozioni ulteriori, e il collegamento con il quantistico}
+\small
+Restano due formulazioni che ricorrono nell'apprendimento moderno, e che serviranno da collegamento con la seconda metà del capitolo.
+
+\begin{definizionebox}[Collo di bottiglia informativo]
+Si cerca una rappresentazione $T$ dei dati $X$ che minimizzi
+\[
+I(X;T)-\beta\,I(T;Y),
+\]
+cioè che comprima l'ingresso conservando quanto serve a prevedere
+l'etichetta. Il parametro $\beta$ regola il compromesso, e la curva
+descritta al variare di $\beta$ è il limite di ciò che una
+rappresentazione può fare.
+\end{definizionebox}
+
+\begin{nucleo}[Rilevanza nel contesto attuale]
+La formulazione assegna al criterio un significato informazionale: una buona rappresentazione è quella che butta
+via il più possibile senza perdere rilevanza, ed è la stessa idea della
+compressione con perdita. Le rappresentazioni interne di una rete
+profonda si studiano misurando queste due informazioni mutue strato per
+strato.
+\end{nucleo}
+
+\framebreak
+
+\begin{definizionebox}[Energia libera variazionale]
+Nell'inferenza approssimata si massimizza
+\[
+\mathcal{L}(q)=\mathbb{E}_q[\log p(x,z)]-\mathbb{E}_q[\log q(z)]
+=\log p(x)-D\big(q(z)\,\Vert\,p(z\mid x)\big),
+\]
+e poiché l'entropia relativa è non negativa, $\mathcal{L}$ è una
+minorazione della verosimiglianza. Massimizzarla equivale a rendere
+l'approssimazione $q$ vicina alla distribuzione a posteriori.
+\end{definizionebox}
+
+\framebreak
+
+\begin{fisicabox}[Le stesse grandezze nei due mondi]
+Va osservato che le quantità appena introdotte sono le
+medesime che governano il caso quantistico, con le distribuzioni
+sostituite da matrici densità. L'entropia relativa classica diventa
+l'entropia relativa quantistica; la sua monotonia sotto canale è la
+proprietà da cui discenderà il limite di
+Holevo. Le diverse capacità quantistiche richiederanno invece grandezze
+operative differenti: informazione di Holevo per la comunicazione
+classica, informazione coerente per la comunicazione quantistica e
+informazione mutua quantistica per la capacità classica assistita da
+entanglement.
+
+Ne discende un modo di leggere il resto del capitolo: non si tratta di
+una teoria nuova ma della stessa teoria su un insieme di stati più
+ampio, in cui compaiono fenomeni senza corrispettivo, come l'entropia
+condizionata negativa, proprio perché quell'insieme è più ampio.
+\end{fisicabox}
+\end{frame}
+
+
+% =====================================================================
+\section[Esempi di apprendimento]{Esempi numerici del legame con l'apprendimento}
+
+\begin{frame}[fragile,allowframebreaks]{Esperimento 1: la perdita minima è $H(p)$ e non zero}
+\small
+\textbf{Previsione.} Per una sorgente binaria con $p=0{,}3$, l'entropia
+incrociata di un modello $q$ vale $H(p)+D(p\Vert q)$, e il minimo è
+$H_2(0{,}3)=0{,}881$ bit, raggiunto per $q=p$.
+
+\begin{lstlisting}[style=pythoncourse]
+p = 0.3
+for q in [0.1, 0.3, 0.5, 0.7]:
+    ce = -(p*np.log2(q) + (1-p)*np.log2(1-q))
+    print(q, round(ce, 4), round(ce - H2(p), 4))
+\end{lstlisting}
+
+\textbf{Esito.}
+\begin{lstlisting}[style=basecourse,numbers=none]
+q      H(p,q)   D(p||q)
+0.1    1.1030   0.2217
+0.3    0.8813   0.0000
+0.5    1.0000   0.1187
+0.7    1.3702   0.4890
+\end{lstlisting}
+
+\framebreak
+
+\begin{nucleo}[Le tre letture]
+Il minimo cade su $q=p$ e vale esattamente $H(p)$: nessun modello scende
+sotto l'incertezza intrinseca dei dati. Chi osservi una perdita di
+addestramento minore di $H(p)$ sta memorizzando il campione anziché
+apprendere la distribuzione.
+
+La colonna $D$ misura il costo del modello sbagliato, e cresce in modo
+asimmetrico: sbagliare per eccesso di fiducia nella classe rara, cioè
+$q=0{,}1$ contro $p=0{,}3$, costa $0{,}22$; sbagliare nell'altro verso
+con $q=0{,}7$ costa $0{,}49$, più del doppio.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[fragile,allowframebreaks]{Esperimento 2: la perdita per esempio e la sicurezza mal riposta}
+\small
+\textbf{Previsione.} La perdita su un singolo esempio è la sorpresa
+dell'etichetta osservata. Predire con sicurezza e sbagliare costa molto
+più di quanto renda predire con sicurezza e azzeccare.
+
+\begin{lstlisting}[style=pythoncourse]
+for q in [0.5, 0.9, 0.99, 0.999]:
+    print(q, round(-np.log2(q), 4), round(-np.log2(1-q), 4))
+\end{lstlisting}
+
+\textbf{Esito.}
+\begin{lstlisting}[style=basecourse,numbers=none]
+q        se giusto   se sbagliato
+0.500    1.0000       1.0000
+0.900    0.1520       3.3219
+0.990    0.0145       6.6439
+0.999    0.0014       9.9658
+\end{lstlisting}
+
+\framebreak
+
+\begin{nucleo}[Il conto che spiega la calibrazione]
+Passando da $q=0{,}9$ a $q=0{,}99$ si guadagnano $0{,}14$ bit sugli
+esempi corretti e se ne perdono $3{,}3$ su quelli sbagliati. È conveniente
+dunque soltanto se la frazione di errori è inferiore a
+$0{,}14/3{,}3=0{,}042$, cioè al quattro per cento.
+
+È la ragione per cui i modelli ben addestrati risultano calibrati: la
+perdita che li addestra li punisce esattamente quando dichiarano una
+sicurezza superiore alla loro accuratezza.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[fragile,allowframebreaks]{Esperimento 3: guadagno di informazione su una tabella reale}
+\small
+\textbf{Il caso.} Quattordici osservazioni, etichetta binaria con nove
+positivi e cinque negativi, e tre attributi. Si vuole stabilire su quale
+suddividere per primo.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{5.4cm}p{2.4cm}p{2.4cm}@{}}
+\toprule
+\textbf{Attributo} & \textbf{Suddivisione (positivi/negativi)} & \textbf{$H(Y\mid X)$} & \textbf{$\mathrm{IG}$}\\
+\midrule
+tempo & $2/3$, $4/0$, $3/2$ & $0{,}694$ & $0{,}247$\\
+umidità & $3/4$, $6/1$ & $0{,}789$ & $0{,}152$\\
+vento & $6/2$, $3/3$ & $0{,}892$ & $0{,}048$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\framebreak
+
+\begin{lstlisting}[style=pythoncourse]
+def Hgruppi(gruppi, n):
+    return sum(sum(g)/n * H([x/sum(g) for x in g]) for g in gruppi)
+
+n = 14
+HY = H([9/14, 5/14])
+for nome, g in [("tempo",   [[2,3],[4,0],[3,2]]),
+                ("umidita", [[3,4],[6,1]]),
+                ("vento",   [[6,2],[3,3]])]:
+    Hc = Hgruppi(g, n)
+    print(nome, round(Hc, 4), round(HY - Hc, 4))
+\end{lstlisting}
+
+\begin{nucleo}[La decisione, e il ramo che si chiude subito]
+Si suddivide su \emph{tempo}, che ha il guadagno maggiore. Il ramo
+$4/0$ ha entropia nulla: tutti gli esempi sono positivi, quindi diventa
+una foglia e non richiede ulteriori suddivisioni. È il meccanismo con cui
+l'algoritmo si arresta.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[fragile,allowframebreaks]{Esperimento 4: normalizzazione del guadagno}
+\small
+\textbf{Previsione.} Un attributo che identifichi ciascun esempio ha
+guadagno massimo pur essendo inutile, e la normalizzazione lo penalizza.
+
+\begin{lstlisting}[style=pythoncourse]
+HY = H([9/14, 5/14])
+Hid = np.log2(14)                 # 14 gruppi da un elemento
+print("IG identificatore  =", round(HY, 4))
+print("H(identificatore)  =", round(Hid, 4))
+print("guadagno normaliz. =", round(HY/Hid, 4))
+print("guadagno normaliz. tempo =", round(0.2467/H([5/14,4/14,5/14]), 4))
+\end{lstlisting}
+
+\textbf{Esito.}
+\begin{lstlisting}[style=basecourse,numbers=none]
+IG identificatore  = 0.9403
+H(identificatore)  = 3.8074
+guadagno normaliz. = 0.2470
+guadagno normaliz. tempo = 0.1564
+\end{lstlisting}
+
+\framebreak
+
+\begin{errorebox}[Il risultato va letto in modo esplicito]
+La normalizzazione riduce l'identificatore da $0{,}940$ a $0{,}247$, ma
+non è sufficiente a farlo scendere sotto \emph{tempo}, che normalizzato vale
+$0{,}156$. L'identificatore resta primo.
+
+Il rimedio effettivo è quindi un altro; nelle applicazioni se ne usano due: si
+escludono gli attributi con troppi valori distinti prima di calcolare
+alcunché, e si valuta la suddivisione su dati non usati per sceglierla.
+L'esperimento mostra che una correzione ragionevole può non essere
+sufficiente, ed è una lezione più utile della formula.
+\end{errorebox}
+\end{frame}
+
+
+\begin{frame}[fragile,allowframebreaks]{Esperimento 5: descrizione minima e sovradattamento}
+\small
+\textbf{Previsione.} Il costo totale in bit, somma di modello e residui,
+ha un minimo a grado intermedio.
+
+\begin{lstlisting}[style=pythoncourse]
+rng = np.random.default_rng(1)
+x = np.linspace(-1, 1, 20)
+y = 2*x**3 - x + rng.normal(0, 0.1, 20)
+
+for k in range(1, 12):
+    c = np.polyfit(x, y, k)
+    res = y - np.polyval(c, x)
+    sigma = max(np.std(res), 1e-6)
+    bit_modello = 12*(k+1)
+    bit_residui = 20*np.log2(sigma) + 20*2.05   # costante gaussiana
+    print(k, bit_modello, round(bit_residui, 1),
+          round(bit_modello + bit_residui, 1))
+\end{lstlisting}
+
+\framebreak
+
+\textbf{Esito tipico.}
+\begin{lstlisting}[style=basecourse,numbers=none]
+k   modello  residui   totale
+1     24       10.3      34.3
+2     36       10.3      46.3
+3     48      -43.4       4.6
+5     72      -43.9      28.1
+8    108      -46.5      61.5
+11   144      -50.1      93.9
+\end{lstlisting}
+
+\begin{nucleo}[Lettura]
+Il minimo cade su $k=3$, che è il grado vero del polinomio usato per
+generare i dati. Sotto quel grado i residui sono grandi e dominano; sopra
+i coefficienti costano più di quanto i residui rendano. In questo esempio sintetico, il criterio ha
+individuato il modello generatore senza impiegare un insieme di prova separato.
+\end{nucleo}
+\end{frame}
+
+
+% =====================================================================
+\section[Il passaggio]{Cambiamenti introdotti dal portatore qubit}
+
+\begin{frame}[allowframebreaks=0.98]{Tre differenze da fissare prima delle formule}
+\small
+Il passaggio al caso quantistico non è una mera riscrittura formale delle stesse
+formule con simboli diversi. Tre fatti già stabiliti nei capitoli
+precedenti rendono la situazione strutturalmente diversa, ed è opportuno
+elencarli prima di introdurre qualunque nuova grandezza.
+
+\begin{enumerate}\itemsep0.3em
+\item \parolachiave{Gli stati non ortogonali non si distinguono.} Una
+sorgente classica emette simboli distinguibili con certezza; una
+sorgente quantistica può emettere stati che nessuna misura separa. Ne
+segue che il numero di etichette impiegate dalla sorgente e la quantità
+di informazione classica accessibile mediante misura cessano di
+coincidere.
+\item \parolachiave{La misura perturba in generale lo stato.} Nel caso
+classico il simbolo può essere letto e poi inoltrato senza che la lettura
+ne modifichi il valore. Nel caso quantistico una misura può alterare lo
+stato ricevuto; l'esito classico ottenuto e lo stato successivo alla
+misura sono quindi oggetti distinti dallo stato preparato dal mittente.
+\item \parolachiave{Esiste una risorsa senza corrispettivo classico.}
+Due sistemi possono essere correlati in modo che nessuna descrizione
+locale riproduca, e questa correlazione si spende per comunicare.
+\end{enumerate}
+
+\framebreak
+
+\begin{fisicabox}[L'esperimento che motiva la prima differenza]
+Si preparino fotoni polarizzati in una fra due direzioni a
+quarantacinque gradi l'una dall'altra, e si chieda a un ricevente di
+stabilire quale sia stata scelta. Nessun apparato riesce con certezza:
+qualunque polarizzatore si scelga, entrambe le preparazioni producono
+esiti in entrambi i canali. È il fatto del capitolo 1, e qui diventa il
+vincolo che governa la comunicazione.
+
+Il ricevente può però scegliere l'orientamento più favorevole, e la
+probabilità di errore minima si calcola. Il capitolo introdurrà l'informazione accessibile, definita come il
+massimo dell'informazione mutua tra l'etichetta preparata e l'esito di
+misura. Per un sistema di dimensione $2^n$, in assenza di assistenza da
+entanglement precondiviso, il limite di Holevo implica che tale quantità
+non superi $n$ bit classici, indipendentemente dal numero di stati usati
+dalla sorgente.
+\end{fisicabox}
+
+\framebreak
+
+\begin{esempio}[Il conto della distinguibilità]
+Due stati puri con sovrapposizione $\lvert\bra{ket}{\psi_0}{\psi_1}\rvert=\cos\theta$
+si distinguono, con la misura ottimale, con probabilità di errore
+minima
+\[
+P_e=\frac12\Big(1-\sqrt{1-\lvert\bra{ket}{\psi_0}{\psi_1}\rvert^{2}}\Big)
+=\frac{1-\sin\theta}{2}.
+\]
+Per $\theta=\pi/4$, cioè per gli stati a quarantacinque gradi, si ha
+$P_e=(1-0{,}707)/2=0{,}146$: quasi un caso su sette è sbagliato, e
+nessuna raffinatezza sperimentale lo riduce. Per stati ortogonali,
+$\theta=\pi/2$ e $P_e=0$.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{L'entropia di von Neumann}
+\small
+\textbf{\structure{Generalizzazione.}} La generalizzazione quantistica dell'entropia di Shannon si costruisce applicando la stessa dipendenza funzionale agli autovalori della matrice densità; il passaggio dalla distribuzione classica allo spettro di $\rho$ richiede tuttavia una giustificazione, anziché una mera sostituzione formale.
+
+\begin{definizionebox}[Entropia di von Neumann]
+Per una matrice densità $\rho$,
+\[
+S(\rho)=-\tr\big(\rho\log_2\rho\big)=-\sum_i \lambda_i\log_2\lambda_i,
+\]
+dove i $\lambda_i$ sono gli autovalori di $\rho$. È non negativa, vale
+zero se e soltanto se $\rho$ è puro, e raggiunge il massimo $\log_2 d$
+per la miscela completamente disordinata in dimensione $d$.
+\end{definizionebox}
+
+\begin{teoriabox}[Perché proprio gli autovalori, e non un'altra distribuzione]
+Uno stato misto ammette infinite decomposizioni in miscele di stati
+puri, ciascuna con la propria distribuzione di probabilità, e le
+entropie di Shannon di quelle distribuzioni sono tutte diverse. Se
+l'entropia dovesse dipendere dalla decomposizione, non sarebbe una
+proprietà dello stato ma della sua preparazione, e due preparazioni
+indistinguibili in linea di principio avrebbero entropie diverse.
+
+La decomposizione spettrale è l'unica canonica, poiché è l'unica in stati
+mutuamente ortogonali, cioè perfettamente distinguibili. L'entropia di
+von Neumann è dunque l'entropia di Shannon della sola decomposizione che
+si comporta come una sorgente classica.
+\end{teoriabox}
+
+\framebreak
+
+\begin{esempio}[Quattro casi che fissano la scala]
+\[
+\begin{aligned}
+\rho=\proj{\psi}:&\quad S=0 &&\text{stato puro, nessuna incertezza};\\
+\rho=\tfrac12 I:&\quad S=1 &&\text{miscela massima di un qubit};\\
+\rho=\operatorname{diag}(0{,}9;\,0{,}1):&\quad S=0{,}469 &&\text{come la moneta truccata};\\
+\rho_A\ \text{da}\ \ket{\Phi^+}:&\quad S=1 &&\text{massimo, benché la coppia sia pura}.
+\end{aligned}
+\]
+L'interpretazione dell'ultimo caso è quella che non ha corrispettivo classico: il sistema
+complessivo è in uno stato puro, con entropia nulla, mentre ciascuna
+delle sue parti ha entropia massima. Classicamente il tutto non può
+essere più determinato delle sue parti.
+\end{esempio}
+
+\framebreak
+
+\begin{formulabox}[Proprietà, e quali sopravvivono al passaggio]
+\[
+\begin{aligned}
+&S(\rho\otimes\sigma)=S(\rho)+S(\sigma) &&\text{additività};\\
+&S(\rho)\ \text{invariante per } \rho\mapsto U\rho U^{\dagger} &&\text{le unitarie non creano incertezza};\\
+&S\Big(\sum_i p_i\rho_i\Big)\ge\sum_i p_i S(\rho_i) &&\text{concavità};\\
+&S(A,B)\le S(A)+S(B) &&\text{subadditività};\\
+&S(A,B)\ge\lvert S(A)-S(B)\rvert &&\text{disuguaglianza di Araki e Lieb}.
+\end{aligned}
+\]
+\end{formulabox}
+
+\begin{errorebox}[La proprietà che non sopravvive]
+Nel caso classico vale sempre $H(X,Y)\ge H(X)$: il tutto è almeno tanto
+incerto quanto una sua parte. Nel caso quantistico questa disuguaglianza
+è falsa, e lo stato di Bell ne è il controesempio, con
+$S(A,B)=0$ e $S(A)=1$. Ne discende che l'entropia condizionata,
+definita come $S(A\mid B)=S(A,B)-S(B)$, può essere negativa. Non è un
+difetto della definizione: la negatività non rappresenta un'incertezza
+classica negativa, ma segnala correlazioni quantistiche sufficientemente
+forti; il suo opposto coincide con l'informazione coerente in una
+partizione appropriata e acquisterà più avanti un significato operativo.
+\end{errorebox}
+
+\begin{codicebox}
+Il calcolo è svolto nell'esperimento 10 del laboratorio, che verifica i
+tre casi noti e ottiene per la coppia di Bell l'entropia condizionata
+negativa, $S(A\mid B)=-1$.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il sottospazio tipico e la compressione di Schumacher}
+\small
+La prima delle tre domande di Shannon ammette una risposta quantistica
+esatta, e la si ottiene ripetendo la costruzione classica con i
+sottospazi al posto degli insiemi di sequenze.
+
+\begin{definizionebox}[Sottospazio tipico]
+Sia $\rho=\sum_i\lambda_i\proj{i}$ e si considerino $n$ copie
+indipendenti, $\rho^{\otimes n}$. Gli autovettori di $\rho^{\otimes n}$
+sono i prodotti $\ket{i_1}\cdots\ket{i_n}$ con autovalore
+$\lambda_{i_1}\cdots\lambda_{i_n}$. Il \parolachiave{sottospazio tipico}
+è generato dai soli autovettori il cui autovalore soddisfa
+\[
+2^{-n(S(\rho)+\delta)}\le \lambda_{i_1}\cdots\lambda_{i_n}\le 2^{-n(S(\rho)-\delta)} .
+\]
+\end{definizionebox}
+
+\framebreak
+
+\begin{formulabox}[Le due proprietà che servono]
+\[
+\tr\big(\Pi_{\rm tip}\,\rho^{\otimes n}\big)\ \ge\ 1-\epsilon,
+\qquad
+\dim\big(\Pi_{\rm tip}\big)\ \le\ 2^{n(S(\rho)+\delta)} .
+\]
+Quasi tutta la probabilità sta in un sottospazio di dimensione
+esponenzialmente piccola rispetto alle $d^{n}$ dimensioni disponibili.
+\end{formulabox}
+
+\begin{teoriabox}[Perché le due proprietà sono la legge dei grandi numeri]
+La condizione che definisce il sottospazio tipico si riscrive prendendo
+il logaritmo:
+\[
+\Big\lvert -\frac1n\sum_{k=1}^{n}\log_2\lambda_{i_k}-S(\rho)\Big\rvert\le\delta .
+\]
+A sinistra c'è la media di $n$ variabili aleatorie indipendenti, ciascuna
+pari alla sorpresa di un autovalore; a destra il loro valore atteso, che
+è per definizione $S(\rho)$. La legge dei grandi numeri assicura che la
+media converga al valore atteso, e questo è tutto ciò che serve.
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[Teorema di compressione di Schumacher]
+Una sorgente che emette lo stato $\rho$ può essere compressa in
+$S(\rho)$ qubit per copia con fedeltà tendente a uno, e non meno: per
+ogni ritmo inferiore a $S(\rho)$ la fedeltà tende a zero.
+\end{formulabox}
+
+\begin{nucleo}[Risultato acquisito, e a quale domanda risponde]
+L'entropia di von Neumann è dunque il numero minimo di qubit per copia
+necessari a memorizzare la sorgente. È l'analogo esatto del primo
+teorema di Shannon, ed è l'unica delle tre domande classiche la cui
+risposta si trasferisce senza modifiche.
+
+La procedura di compressione è unitaria e non contiene misure: si
+proietta sul sottospazio tipico, si applica una unitaria che lo mappa nei
+primi $nS(\rho)$ qubit, e si scartano i rimanenti. La decompressione
+inverte i passaggi. Non viene eseguita alcuna misura destinata a estrarre
+un esito classico dagli stati codificati; la procedura preserva quindi le
+coerenze necessarie alla ricostruzione dello stato quantistico.
+\end{nucleo}
+
+\framebreak
+
+\begin{esempio}[Un caso numerico]
+Sia la sorgente che emette $\ket{0}$ con probabilità $3/4$ e $\ket{+}$ con
+probabilità $1/4$. La matrice densità vale
+\[
+\rho=\tfrac34\proj0+\tfrac14\proj{+}
+=\begin{pmatrix}0{,}875 & 0{,}125\\ 0{,}125 & 0{,}125\end{pmatrix},
+\]
+con autovalori $0{,}8953$ e $0{,}1047$, quindi $S(\rho)=0{,}4838$ qubit
+per copia. Un blocco di mille copie si comprime in circa $484$ qubit
+anziché mille.
+
+Il confronto con l'entropia di Shannon della sorgente vista
+come classica, cioè $H(3/4,1/4)=0{,}811$ bit. La compressione
+quantistica è migliore perché i due stati non sono ortogonali: la loro
+non distinguibilità, che altrove è un ostacolo, qui è un guadagno.
+\end{esempio}
+
+\begin{fisicabox}[Compressione tramite non distinguibilità]
+Il fatto sorprende e ha una lettura diretta. Comprimere significa
+sfruttare la ridondanza; due stati che si somigliano sono ridondanti
+l'uno rispetto all'altro, e la sovrapposizione $\bra{ket}{0}{+}$ misura
+esattamente quanto. Nel limite di stati identici, le etichette classiche della preparazione
+possono ancora avere entropia, ma lo stato quantistico emesso non porta
+informazione distinguibile su quale etichetta sia stata scelta e
+$S(\rho)=0$; nel limite di stati ortogonali si ricade invece sul caso
+classico e $S(\rho)=H(X)$.
+\end{fisicabox}
+
+\begin{codicebox}
+La verifica si compone di tre passaggi: si costruisce $\rho$, se ne
+calcolano gli autovalori e $S(\rho)$, e si confronta con $H$ della
+distribuzione di preparazione. Il rapporto $S/H$ va riportato in grafico
+in funzione dell'angolo fra i due stati, e deve valere uno per stati
+ortogonali e tendere a zero quando i due coincidono.
+\end{codicebox}
+\end{frame}
+
+% =====================================================================
+\section[Strumenti quantistici]{Gli strumenti del caso quantistico}
+
+\begin{frame}[allowframebreaks=0.98]{Purificazione: ogni stato misto è la parte di uno puro}
+\small
+Il primo strumento è un teorema di rappresentazione, e semplifica quasi
+tutte le dimostrazioni che seguono.
+
+\begin{formulabox}[Teorema di purificazione]
+Per ogni stato $\rho_A$ esiste un sistema ausiliario $R$ e uno stato puro
+$\ket{\psi}_{RA}$ tale che $\rho_A=\trp{R}\proj{\psi}$. La dimensione di
+$R$ può essere presa pari al rango di $\rho_A$, e due purificazioni dello
+stesso stato differiscono per una isometria sul solo $R$.
+\end{formulabox}
+
+\begin{teoriabox}[Costruzione esplicita]
+Si scriva la decomposizione spettrale $\rho_A=\sum_i\lambda_i\proj{i}_A$
+e si ponga
+\[
+\ket{\psi}_{RA}=\sum_i\sqrt{\lambda_i}\,\ket{i}_R\otimes\ket{i}_A .
+\]
+La traccia parziale su $R$ restituisce $\rho_A$ per l'ortonormalità dei
+$\ket i_R$. È la decomposizione di Schmidt del capitolo 2, letta al
+contrario: là si scomponeva uno stato puro di due sistemi, qui si
+costruisce quello stato a partire da una sua parte.
+\end{teoriabox}
+
+\framebreak
+
+\begin{nucleo}[Funzione operativa]
+Tre usi ricorrono nel capitolo. Primo: uno stato misto si tratta come
+puro su un sistema più grande, e le dimostrazioni si scrivono per stati
+puri. Secondo: il canale complementare, che serve alla capacità
+quantistica, si definisce come traccia parziale sull'ambiente di una
+purificazione dell'evoluzione. Terzo: la libertà nella scelta della
+purificazione traduce esattamente la libertà nella decomposizione di uno
+stato misto, e chiarisce perché due preparazioni diverse dello stesso
+$\rho$ siano indistinguibili.
+\end{nucleo}
+
+\begin{esempio}[La purificazione della miscela massima]
+Per $\rho_A=I/2$ gli autovalori sono $1/2$ e $1/2$, quindi
+\[
+\ket{\psi}=\tfrac{1}{\sqrt2}\big(\ket{00}+\ket{11}\big),
+\]
+cioè la coppia di Bell. La miscela massima di un qubit è la parte di uno
+stato massimamente entangled di due, ed è il fatto che nel capitolo 2
+compariva come sorpresa.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Distanza in traccia e fedeltà}
+\small
+Per enunciare i teoremi occorre una misura di quanto due stati siano
+diversi, e le due in uso rispondono a domande distinte.
+
+\begin{definizionebox}[Distanza in traccia]
+\[
+\lVert\rho-\sigma\rVert_1=\tr\lvert\rho-\sigma\rvert
+=\sum_i\lvert\mu_i\rvert,
+\]
+somma dei moduli degli autovalori della differenza. Si pone
+$T(\rho,\sigma)=\tfrac12\lVert\rho-\sigma\rVert_1$, compresa fra zero e
+uno.
+\end{definizionebox}
+
+\begin{teoriabox}[Il significato operativo]
+Vale
+\[
+T(\rho,\sigma)=\max_{0\le E\le I}\ \tr\big[E(\rho-\sigma)\big],
+\]
+cioè la distanza in traccia è la massima differenza di probabilità che
+una misura può produrre fra i due stati. Ne discende che la probabilità
+di errore ottimale nel distinguerli, con preparazioni equiprobabili, vale
+\[
+P_e=\frac{1-T(\rho,\sigma)}{2}.
+\]
+La distanza in traccia rappresenta pertanto la distinguibilità, non una comodità
+matematica.
+\end{teoriabox}
+
+\framebreak
+
+\begin{definizionebox}[Fedeltà]
+\[
+F(\rho,\sigma)=\Big(\tr\sqrt{\sqrt{\rho}\,\sigma\sqrt{\rho}}\Big)^{2},
+\]
+che per stati puri si riduce a
+$F=\lvert\bra{ket}{\psi}{\varphi}\rvert^{2}$ e per uno stato puro contro
+uno misto a $\bra{\psi}\sigma\ket{\psi}$. Vale fra zero e uno, ed è uno se e
+soltanto se i due stati coincidono.
+\end{definizionebox}
+
+\begin{formulabox}[Relazioni fra le due]
+\[
+1-\sqrt{F}\ \le\ T\ \le\ \sqrt{1-F}.
+\]
+Le due misure sono quindi equivalenti nel senso che l'una è piccola se e
+soltanto se lo è l'altra, ma non sono proporzionali.
+\end{formulabox}
+
+\framebreak
+
+\begin{formulabox}[Monotonia sotto canale]
+Per ogni canale $\mathcal{N}$,
+\[
+T\big(\mathcal{N}(\rho),\mathcal{N}(\sigma)\big)\le T(\rho,\sigma),
+\qquad
+F\big(\mathcal{N}(\rho),\mathcal{N}(\sigma)\big)\ge F(\rho,\sigma).
+\]
+\end{formulabox}
+
+\begin{nucleo}[Enunciato e condizione classica]
+Nessuna elaborazione rende due stati più distinguibili di quanto già
+fossero. Se fosse falsa, si potrebbe distinguere meglio applicando prima
+un'operazione, e la distanza in traccia non misurerebbe la
+distinguibilità ottimale. È la stessa struttura della disuguaglianza di
+elaborazione dei dati, e in effetti si dimostra dallo stesso principio.
+\end{nucleo}
+
+\framebreak
+
+\begin{formulabox}[Misura delicata]
+Se un esito ha probabilità prossima a uno,
+$\tr(E\rho)\ge1-\epsilon$, allora lo stato dopo la misura è vicino a
+quello iniziale:
+\[
+\Big\lVert\rho-\frac{\sqrt{E}\rho\sqrt{E}}{\tr(E\rho)}\Big\rVert_1
+\ \le\ 2\sqrt{\epsilon}.
+\]
+\end{formulabox}
+
+\begin{nucleo}[Funzione e ricorrenza del risultato]
+È il risultato che consente di misurare senza distruggere, purché si
+misuri qualcosa di cui si è quasi certi. Su di esso poggiano la
+decodifica sequenziale dei messaggi classici trasmessi su canale
+quantistico, e la misura di sindrome della correzione d'errore del
+capitolo 4, dove la sindrome è quasi sempre quella dell'assenza di
+errore.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Le entropie quantistiche congiunte}
+\small
+Le grandezze del caso classico si trasportano tutte, e una di esse cambia
+comportamento.
+
+\begin{definizionebox}[Le quattro grandezze]
+Per uno stato $\rho_{AB}$ e i suoi ridotti,
+\[
+\begin{aligned}
+S(A,B)&=-\tr\rho_{AB}\log_2\rho_{AB},\\
+S(A\mid B)&=S(A,B)-S(B),\\
+I(A;B)&=S(A)+S(B)-S(A,B),\\
+D(\rho\Vert\sigma)&=\tr\rho\big(\log_2\rho-\log_2\sigma\big).
+\end{aligned}
+\]
+\end{definizionebox}
+
+\begin{formulabox}[Subadditività forte]
+\[
+S(A,B,C)+S(B)\ \le\ S(A,B)+S(B,C),
+\]
+equivalentemente $I(A;C\mid B)\ge0$: l'informazione mutua condizionata è
+non negativa.
+\end{formulabox}
+
+\framebreak
+
+\begin{teoriabox}[Il suo statuto, e perché è difficile]
+Nel caso classico la subadditività forte segue direttamente
+dalla non negatività dell'entropia relativa e si dimostra in due righe.
+Nel caso quantistico è un teorema profondo, dimostrato da Lieb e Ruskai
+nel 1973 dopo una congettura di Lanford e Robinson, e la sua
+dimostrazione richiede la concavità di una funzione di due matrici.
+
+Dalla monotonia relativa discende quasi tutto il resto: la monotonia dell'entropia
+relativa sotto canale, la disuguaglianza di elaborazione dei dati
+quantistica, e con essa il limite di Holevo. È
+il punto in cui la teoria quantistica dell'informazione poggia su un
+risultato di analisi matriciale e non su un argomento probabilistico.
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[Monotonia dell'entropia relativa]
+Per ogni canale $\mathcal{N}$,
+\[
+D\big(\mathcal{N}(\rho)\,\Vert\,\mathcal{N}(\sigma)\big)\ \le\ D(\rho\Vert\sigma).
+\]
+\end{formulabox}
+
+\begin{nucleo}[Le tre conseguenze che si usano nel capitolo]
+\begin{enumerate}\itemsep0.2em
+\item $I(A;B)$ non cresce sotto canale applicato a una delle due parti:
+è la disuguaglianza di elaborazione dei dati quantistica.
+\item Il limite di Holevo è un caso particolare della disuguaglianza
+di elaborazione dei dati applicata a uno stato classico-quantistico.
+\item La distanza in traccia è monotona, poiché si maggiora con la
+radice dell'entropia relativa mediante la disuguaglianza di Pinsker,
+\[
+T(\rho,\sigma)\le\sqrt{\tfrac{\ln2}{2}\,D(\rho\Vert\sigma)}.
+\]
+\end{enumerate}
+\end{nucleo}
+
+\framebreak
+
+\begin{errorebox}[Che cosa cambia rispetto al caso classico]
+\begin{itemize}\itemsep0.25em
+\item $S(A\mid B)$ può essere negativa; nel caso classico
+$H(X\mid Y)\ge0$ sempre.
+\item Di conseguenza $I(A;B)$ può superare $S(A)$, e arriva a $2S(A)$
+per stati massimamente entangled; nel caso classico
+$I(X;Y)\le\min\{H(X),H(Y)\}$.
+\item Non esiste una distribuzione congiunta sottostante: le entropie
+congiunte quantistiche non provengono da una tabella di probabilità, e
+per la possibilità di entropia condizionata negativa alcune disuguaglianze classiche cadono.
+\end{itemize}
+\end{errorebox}
+\end{frame}
+\end{document}

@@ -1,0 +1,892 @@
+% =====================================================================
+%  Capitolo 5 -- Dalla teoria classica dell'informazione a quella
+%                quantistica
+%
+%  Fonte principale: Wilde, Quantum Information Theory, 2a ed.
+%  notazione essenziale, raccordi fra frame, riquadri dei tre piani.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\input{../comune/preambolo_l04}
+
+\renewcommand{\capitolocorrente}{Capitolo 5 \textbullet\ Teoria dell'informazione}
+
+\title[Capitolo 5 \textbullet\ Informazione]{Dalla teoria classica dell'informazione a quella quantistica}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q5-03-holevo-capacita]{Holevo, canali e capacità}
+\renewcommand{\capitolocorrente}{Holevo, canali e capacità}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q5.03}}}\\[1mm]
+    {\LARGE\structure{\textbf{Holevo, canali e capacità}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+
+% =====================================================================
+\section[Holevo]{Informazione accessibile e limite di Holevo}
+
+\begin{frame}[allowframebreaks=0.98]{La seconda domanda: quanta informazione classica è accessibile mediante misura}
+\small
+La compressione ha risposto alla prima domanda di Shannon. La seconda è
+di natura diversa e nel caso classico non si distingueva dalla prima:
+quanti bit classici può ricavare chi riceve un sistema quantistico e lo
+misura.
+
+\begin{definizionebox}[Ensemble e informazione accessibile]
+Una sorgente classica-quantistica prepara lo stato $\rho_x$ con probabilità $p(x)$; la coppia
+$\mathcal{E}=\{p(x),\rho_x\}$ si dice \parolachiave{ensemble}. Il
+ricevente applica una misura descritta da un insieme di operatori
+$\{E_y\}$ con $E_y\ge0$ e $\sum_y E_y=I$, e ottiene l'esito $y$ con
+probabilità $\tr(\rho_x E_y)$. Si dice \parolachiave{informazione
+accessibile}
+\[
+I_{\rm acc}(\mathcal{E})=\max_{\{E_y\}} I(X;Y),
+\]
+il massimo dell'informazione mutua fra il simbolo preparato e l'esito
+letto, sopra tutte le misure ammissibili.
+\end{definizionebox}
+
+\framebreak
+
+\begin{teoriabox}[Perché occorre una nozione di misura più generale dei proiettori]
+Nei capitoli precedenti la misura è descritta da proiettori ortogonali.
+Quella descrizione è adeguata quando si legge un'osservabile del sistema,
+ed è insufficiente qui, dove si vuole distinguere stati non ortogonali
+nel modo più favorevole possibile.
+
+La forma generale ammette operatori $E_y$ non ortogonali fra loro e in
+numero maggiore della dimensione, purché non negativi e con somma pari
+all'identità: sono queste due condizioni, e non l'ortogonalità, a
+garantire che le probabilità siano non negative e sommino a uno. Un
+simile insieme si ottiene sempre come misura proiettiva su un sistema
+allargato, secondo il teorema di Naimark, e quindi non richiede alcuna
+fisica nuova: è la stessa misura del capitolo 1, eseguita dopo aver
+accoppiato un ausiliario.
+\end{teoriabox}
+
+\framebreak
+
+\begin{esempio}[Perché serve una misura non proiettiva: tre stati a 120 gradi]
+Si preparino con uguale probabilità tre stati di un qubit i cui vettori
+di Bloch giacciono nel piano equatoriale a centoventi gradi l'uno
+dall'altro. Una misura proiettiva ha due soli esiti, e ne può quindi
+identificare al più due dei tre.
+
+La misura con tre operatori $E_k=\tfrac23\proj{\psi_k}$, che soddisfano
+$\sum_k E_k=I$, ha invece tre esiti. Ciascuno esclude con certezza uno
+dei tre stati, poiché $\tr(\rho_k E_k)=0$ per la coppia opposta, e
+l'informazione mutua che ne risulta supera quella di qualunque misura a
+due esiti. È il caso elementare in cui una misura non proiettiva batte
+tutte le proiettive.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Limite di Holevo: enunciato e conseguenze}
+\small
+La grandezza $I_{\rm acc}$ è definita come un massimo su un insieme
+infinito di misure, e il calcolo diretto non ammette in generale una procedura elementare o una formula chiusa utilizzabile.
+Il risultato seguente, formulato nel 1973, ne fornisce una maggiorazione
+calcolabile, e la maggiorazione è ciò che governa tutta la comunicazione
+quantistica.
+
+\begin{formulabox}[Limite di Holevo]
+Per l'ensemble $\mathcal{E}=\{p(x),\rho_x\}$ si definisce
+\[
+\chi(\mathcal{E})=S\Big(\sum_x p(x)\rho_x\Big)-\sum_x p(x)\,S(\rho_x),
+\]
+e vale
+\[
+I_{\rm acc}(\mathcal{E})\ \le\ \chi(\mathcal{E})\ \le\ S(\bar\rho)\ \le\ \log_2 d .
+\]
+\end{formulabox}
+
+\framebreak
+
+\begin{nucleo}[Le tre conseguenze, in ordine di importanza]
+\begin{enumerate}\itemsep0.3em
+\item \parolachiave{Da un qubit non assistito si rende accessibile al più un bit classico.} Poiché
+$d=2$ dà $\log_2 d=1$, un ensemble codificato in un singolo qubit, senza
+entanglement precondiviso con il ricevente, non consente di recuperare
+mediante misura più di un bit classico per uso, per quanti stati distinti
+si impieghino. Il limite è informazionale e non tecnologico.
+\item \parolachiave{Gli stati puri ortogonali sono ottimali.} Se gli
+$\rho_x$ sono puri, il secondo termine di $\chi$ si annulla e
+$\chi=S(\bar\rho)$; se inoltre sono ortogonali, $S(\bar\rho)=H(X)$ e il
+limite è saturato. Si ricade allora esattamente sul caso classico.
+\end{enumerate}
+\end{nucleo}
+
+\framebreak
+
+\begin{nucleo}[Le tre conseguenze, in ordine di importanza (segue)]
+\begin{enumerate}\setcounter{enumi}{2}\itemsep0.3em
+\item \parolachiave{La non ortogonalità limita l'informazione accessibile.} Per ensemble di stati puri non ortogonali si può avere
+$S(\bar\rho)<H(X)$, e il limite di Holevo impedisce allora di rendere
+accessibile tutta l'entropia dell'etichetta classica mediante una singola
+misura sul sistema ricevuto. La stessa non ortogonalità che nella
+compressione riduce il costo quantistico appare qui come un limite alla
+distinguibilità delle preparazioni.
+\end{enumerate}
+\end{nucleo}
+
+\end{frame}
+
+\begin{frame}{Limite di Holevo: dimostrazione via entropia relativa}
+\small
+\begin{teoriabox}[Da dove viene il limite: la monotonia dell'entropia relativa]
+La dimostrazione si riduce a un solo ingrediente. Si consideri il sistema
+classico-quantistico
+\[
+\rho_{XB}=\sum_x p(x)\proj{x}_X\otimes\rho_x^{B},
+\]
+in cui il registro $X$ conserva il simbolo preparato. La quantità $\chi$
+è esattamente l'informazione mutua quantistica $I(X;B)$ di questo stato.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}{Limite di Holevo: data processing dopo la misura}
+\small
+\begin{teoriabox}[Da dove viene il limite: la monotonia dell'entropia relativa (segue)]
+La misura eseguita dal ricevente è un canale applicato al solo sistema
+$B$, e l'informazione mutua non cresce sotto l'azione di un canale: è la
+versione quantistica della disuguaglianza di elaborazione dei dati,
+conseguenza della monotonia dell'entropia relativa. Dopo la misura
+l'informazione mutua è quella classica $I(X;Y)$, quindi
+$I(X;Y)\le I(X;B)=\chi$. Il limite è pertanto lo stesso principio
+incontrato nella prima parte del capitolo, applicato a un sistema
+quantistico.
+\end{teoriabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il conto per due stati non ortogonali}
+\small
+Il primo caso quantitativo riguarda due preparazioni equiprobabili con stati non ortogonali, ed è quello che fissa l'ordine di grandezza della perdita.
+
+\begin{esempio}[Due preparazioni equiprobabili]
+Si preparino $\ket{0}$ e $\ket{+}$ con uguale probabilità. Allora
+\[
+\bar\rho=\tfrac12\proj0+\tfrac12\proj{+}
+=\begin{pmatrix}0{,}75 & 0{,}25\\ 0{,}25 & 0{,}25\end{pmatrix},
+\]
+con autovalori $0{,}8536$ e $0{,}1464$, quindi
+$S(\bar\rho)=0{,}6009$. Poiché gli stati sono puri,
+$\chi=0{,}6009$ bit.
+
+Il mittente ha inviato un simbolo binario equiprobabile, cioè un bit
+intero; il ricevente non può recuperarne più di $0{,}601$. La perdita del
+quaranta per cento è il prezzo della non ortogonalità, e nessun apparato
+la recupera.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il caso ortogonale, e due letture da evitare}
+\small
+Il caso opposto, con stati ortogonali, satura il limite; subito dopo si mettono in guardia due letture scorrette.
+
+\begin{esempio}[Il caso ortogonale, per confronto]
+Con $\ket{0}$ e $\ket{1}$ equiprobabili si ha $\bar\rho=I/2$, quindi
+$S=1$ e $\chi=1$ bit. La misura nella base computazionale satura il
+limite e restituisce il bit intero: la trasmissione è classica sotto ogni
+aspetto, e il qubit non offre alcun vantaggio né alcuno svantaggio.
+\end{esempio}
+
+\framebreak
+
+\begin{errorebox}[Due letture scorrette del limite di Holevo]
+\begin{itemize}\itemsep0.25em
+\item Che il limite assegni a un qubit un ``contenuto'' di un bit. La
+descrizione di uno stato puro di qubit coinvolge parametri continui, ma
+questi parametri non sono tutti accessibili come dati classici da una
+singola copia. Il limite di Holevo riguarda la quantità di informazione
+classica recuperabile da un ensemble mediante misura, non un contenuto
+intrinseco del qubit espresso in bit.
+\item Che il limite sia sempre raggiunto. $\chi$ è una maggiorazione, e
+in generale $I_{\rm acc}<\chi$ strettamente; per gli stati a centoventi
+gradi dell'esempio con stati non ortogonali il divario è netto. Coincidono quando gli
+stati commutano fra loro.
+\end{itemize}
+\end{errorebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Verifica numerica del limite}
+\small
+L'affermazione che il limite non sia raggiunto va verificata, e non soltanto enunciata.
+
+\begin{codicebox}
+Il limite è verificato nell'esperimento 11 del laboratorio, dove per i
+tre stati a centoventi gradi si ottiene $\chi=1$ e
+$I_{\rm acc}=0{,}333$.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il bilancio delle due grandezze}
+\small
+In questa fase le due risposte sono entrambe disponibili; è opportuno
+metterle a confronto perché è il punto in cui la teoria quantistica si
+separa da quella classica.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{4.1cm}p{4.3cm}p{4.5cm}@{}}
+\toprule
+\textbf{Domanda} & \textbf{Caso classico} & \textbf{Caso quantistico}\\
+\midrule
+quanto si comprime & $H(X)$ bit per simbolo & $S(\rho)$ qubit per copia\\
+quanto si estrae & $H(X)$ bit, la stessa & $I_{\rm acc}\le\chi\le S(\bar\rho)$\\
+relazione fra le due & coincidono & in generale distinte\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[La separazione, con i numeri dell'esempio]
+Per la sorgente che emette $\ket{0}$ e $\ket{+}$ con uguale probabilità:
+memorizzarla costa $S(\bar\rho)=0{,}601$ qubit per copia, mentre
+l'informazione classica accessibile è maggiorata da $\chi=0{,}601$ bit.
+In questo ensemble il valore di $\chi$ coincide con $S(\bar\rho)$ perché
+gli stati preparati sono puri; ciò non implica in generale che
+$I_{\rm acc}$ saturi tale maggiorazione.
+
+Per la sorgente binaria considerata nel paragrafo sugli ensemble, con probabilità $3/4$ e $1/4$,
+memorizzare costa $0{,}484$ qubit mentre la sorgente classica
+corrispondente ne richiederebbe $0{,}811$. La compressione guadagna
+proprio là dove l'estrazione perde, e la ragione è la medesima.
+\end{nucleo}
+
+\end{frame}
+
+% =====================================================================
+\section[Esempi quantistici]{Sedici esempi numerici sul caso quantistico}
+
+\begin{frame}[allowframebreaks=0.98]{Entropia di von Neumann: sei casi}
+\small
+I sei casi che seguono coprono l'intera scala dell'entropia di von Neumann, dallo stato puro alla miscela massima.
+
+\begin{esempio}[1. Miscela massima]
+$\rho=I/2$ ha autovalori $1/2$ e $1/2$, quindi $S=1$ bit. È il massimo
+in dimensione due e quantifica la massima mescolanza della matrice
+densità; non richiede di interpretare $S$ come ignoranza soggettiva di un
+osservatore.
+\end{esempio}
+
+\begin{esempio}[2. Miscela sbilanciata]
+$\rho=\operatorname{diag}(0{,}7;\,0{,}3)$ dà $S=H_2(0{,}7)=0{,}881$. Poiché la
+matrice è già diagonale, l'entropia di von Neumann coincide con quella di
+Shannon dei pesi: è il caso in cui il quantistico non aggiunge nulla.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[3. Stati non ortogonali, con pesi diversi]
+Sia $\rho=\tfrac13\proj0+\tfrac23\proj{+}$. In forma matriciale
+\[
+\rho=\begin{pmatrix}0{,}667 & 0{,}333\\ 0{,}333 & 0{,}333\end{pmatrix},
+\]
+con autovalori $0{,}8727$ e $0{,}1273$, quindi $S=0{,}550$.
+
+Il confronto con l'entropia di Shannon dei pesi, $H(1/3;2/3)=0{,}918$,
+mostra che l'entropia della distribuzione di preparazione e l'entropia
+di von Neumann dello stato medio sono grandezze distinte: la non
+ortogonalità fa sì che $S(\rho)$ sia inferiore di $0{,}368$ bit a
+$H(1/3;2/3)$.
+\end{esempio}
+
+\begin{esempio}[4. Stato puro qualunque]
+Per ogni $\ket{\psi}$ si ha $S=0$, per quanto complicati siano i
+coefficienti. L'entropia di von Neumann quantifica la mescolanza descritta
+dalla matrice densità, non la complessità della rappresentazione dello
+stato né una generica mancanza soggettiva di conoscenza sulla
+preparazione.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[5. Stato di Werner]
+Sia $\rho_W=p\proj{\Phi^{+}}+(1-p)\tfrac{I}{4}$. Gli autovalori sono
+$\tfrac{1+3p}{4}$ una volta e $\tfrac{1-p}{4}$ tre volte, quindi
+\[
+p=0:\ S=2;\qquad p=0{,}5:\ S=1{,}549;\qquad p=1:\ S=0 .
+\]
+Il caso $p=1$ è la coppia di Bell, pura e con entropia nulla; il caso
+$p=0$ è la miscela massima di due qubit, con entropia massima pari a due.
+\end{esempio}
+
+\begin{esempio}[6. Entropia condizionata negativa]
+Per la coppia di Bell, $S(A,B)=0$ e $S(B)=1$, quindi
+\[
+S(A\mid B)=0-1=-1 .
+\]
+L'informazione mutua vale $I(A;B)=1+1-0=2$, cioè il doppio
+dell'entropia di ciascuna parte: nel caso classico non supererebbe uno.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Distinguibilità: cinque conti}
+\small
+I cinque conti che seguono riguardano la distinguibilità degli stati,
+che costituisce un ingrediente operativo dell'estrazione di informazione
+classica. Per due ipotesi equiprobabili la distanza in traccia determina
+la probabilità minima di errore; per ensemble più generali l'informazione
+accessibile richiede invece l'ottimizzazione sull'intera misura.
+
+\begin{esempio}[7. Due stati ortogonali]
+$T(\proj0,\proj1)=1$ e $F=0$: distinguibili con certezza, $P_e=0$. È il
+caso classico.
+\end{esempio}
+
+\begin{esempio}[8. Due stati a quarantacinque gradi]
+Per $\proj0$ e $\proj{+}$ la differenza ha autovalori
+$\pm\tfrac{1}{\sqrt2}\cdot\tfrac12\cdot2$, e si ottiene
+\[
+T=\frac{1}{\sqrt2}=0{,}707,\qquad
+P_e=\frac{1-0{,}707}{2}=0{,}146,\qquad
+F=\lvert\bra{ket}{0}{+}\rvert^{2}=0{,}5 .
+\]
+Un caso su sette è sbagliato, e nessun apparato lo riduce.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[9. Verifica delle disuguaglianze fra $T$ e $F$]
+Con i valori precedenti, $1-\sqrt F=1-0{,}707=0{,}293$ e
+$\sqrt{1-F}=0{,}707$. La distanza in traccia vale $0{,}707$, quindi
+$0{,}293\le0{,}707\le0{,}707$: la disuguaglianza superiore è satura,
+come accade sempre per stati puri.
+\end{esempio}
+
+\begin{esempio}[10. Effetto di un canale]
+Si applichi il canale depolarizzante con $p=0{,}5$ ai due stati
+precedenti. Ciascuno si avvicina a $I/2$, e poiché il canale agisce linearmente sulla
+differenza fra i due stati, la distanza in traccia si riduce esattamente
+per il fattore $1-p$, da $0{,}707$ a $0{,}354$. La probabilità di errore
+sale da $0{,}146$ a $0{,}323$: il rumore ha reso i due stati che
+codificano le due etichette sensibilmente meno distinguibili.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[11. Misura delicata, in numeri]
+Un esito con probabilità $0{,}99$ ha $\epsilon=0{,}01$, quindi la
+distanza fra lo stato prima e dopo la misura non supera
+$2\sqrt{0{,}01}=0{,}2$. Con probabilità $0{,}9999$ il limite scende a
+$0{,}02$. La delicatezza cresce come la radice della certezza, e per
+questo le misure di sindrome vanno progettate perché l'esito atteso sia
+quasi certo.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Informazione estraibile: cinque casi}
+\small
+I cinque casi che seguono calcolano l'informazione estraibile, e comprendono quello in cui il divario con il limite è più netto.
+
+\begin{esempio}[12. Due stati ortogonali equiprobabili]
+$\bar\rho=I/2$, gli stati sono puri, quindi $\chi=S(\bar\rho)=1$ bit. La
+misura nella base computazionale raggiunge il limite, quindi
+$I_{\rm acc}=\chi=1$.
+\end{esempio}
+
+\begin{esempio}[13. Due stati a quarantacinque gradi]
+Già calcolato: $\chi=0{,}601$ bit. Il mittente invia un bit intero, il
+ricevente ne ricava al più $0{,}601$. La perdita del quaranta per cento
+è il prezzo della non ortogonalità.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[14. Tre stati a centoventi gradi]
+Tre stati puri equiprobabili sull'equatore della sfera di Bloch a
+centoventi gradi. La media vale $\bar\rho=I/2$, quindi
+\[
+\chi=S(I/2)=1\ \text{bit}.
+\]
+La misura con i tre operatori $E_k=\tfrac23\proj{\psi_k}$ produce invece
+una tabella congiunta in cui ciascun esito esclude uno stato e lascia
+equiprobabili gli altri due, e il calcolo diretto dà
+\[
+I_{\rm acc}=\log_2 3-\tfrac23\log_2 2-\tfrac13\log_2 1\ \longrightarrow\
+I_{\rm acc}=0{,}333\ \text{bit}.
+\]
+Il divario fra $0{,}333$ e $1$ è il più netto fra gli esempi del
+capitolo, e consente di interpretare il limite di Holevo come una maggiorazione e non
+un'uguaglianza.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[15. Ensemble misto]
+Se gli stati preparati non sono puri, il secondo termine di $\chi$ non si
+annulla. Per $\rho_0=\operatorname{diag}(0{,}9;\,0{,}1)$ e
+$\rho_1=\operatorname{diag}(0{,}1;\,0{,}9)$ equiprobabili:
+$\bar\rho=I/2$, $S(\bar\rho)=1$, e ciascuno ha $S=0{,}469$, quindi
+\[
+\chi=1-0{,}469=0{,}531\ \text{bit}.
+\]
+Coincide con la capacità del canale binario simmetrico a $p=0{,}1$, come
+deve, poiché i due stati commutano e il problema è interamente classico.
+\end{esempio}
+
+\begin{esempio}[16. Il caso limite]
+Se i due stati preparati coincidono, $\bar\rho$ coincide con ciascuno di essi e
+$\chi=0$: nulla si trasmette. Il valore dell'informazione di Holevo verifica quindi correttamente questo caso limite, che costituisce il primo controllo da eseguire su qualunque implementazione della relativa espressione.
+\end{esempio}
+
+\begin{codicebox}
+I sedici esempi si verificano tutti con \texttt{numpy}: costruzione
+della matrice densità, \texttt{eigvalsh} per gli autovalori, formula di
+Shannon per l'entropia, e per la distanza in traccia la somma dei moduli
+degli autovalori della differenza. È opportuno scrivere una funzione sola
+per $S$ e una per $T$, e verificarle sui casi $1$, $5$ e $7$, di cui il
+risultato è noto a priori.
+\end{codicebox}
+\end{frame}
+
+
+% =====================================================================
+\section[Capacità quantistiche]{Le capacità di un canale quantistico}
+
+\begin{frame}[allowframebreaks=0.98]{Capacità classica, quantistica e assistita}
+\small
+Nel caso classico un canale ha una capacità sola. Nel caso quantistico se
+ne definiscono almeno quattro, e la ragione non è una complicazione
+formale ma il fatto che si possono trasmettere cose diverse e disporre di
+aiuti diversi.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{3.5cm}p{2.4cm}p{3.0cm}p{4.0cm}@{}}
+\toprule
+\textbf{Capacità} & \textbf{Simbolo} & \textbf{Che cosa trasmette} & \textbf{Con quale aiuto}\\
+\midrule
+classica & $C$ & bit & nessuno\\
+quantistica & $Q$ & qubit & nessuno\\
+classica assistita & $C_E$ & bit & entanglement condiviso\\
+privata & $P$ & bit segreti & nessuno\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Le relazioni fra loro]
+\[
+Q\ \le\ P\ \le\ C\ \le\ C_E .
+\]
+Ciascuna disuguaglianza ha una lettura diretta: trasmettere un qubit è
+almeno tanto difficile quanto trasmettere un bit segreto, poiché da un
+qubit trasmesso si ricava un bit segreto; un bit segreto è un bit; e
+l'entanglement condiviso non può peggiorare la trasmissione classica. Il fattore due della codifica superdensa vale per il canale qubit perfetto, non come limite universale del rapporto $C_E/C$ su canali rumorosi.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{La capacità classica: teorema di Holevo, Schumacher e Westmoreland}
+\small
+La prima capacità si ottiene massimizzando la grandezza del paragrafo
+sugli ensemble di ingresso.
+
+\begin{formulabox}[Capacità classica a un uso]
+\[
+\chi(\mathcal{N})=\max_{\{p(x),\rho_x\}}
+\Big[\,S\Big(\sum_x p(x)\,\mathcal{N}(\rho_x)\Big)-\sum_x p(x)\,S\big(\mathcal{N}(\rho_x)\big)\Big].
+\]
+\textbf{\structure{Risultato.}} Il teorema di Holevo, Schumacher e Westmoreland afferma che la quantità $\chi(\mathcal{N})$ è raggiungibile con codifiche su blocchi, e che la capacità vera
+si ottiene regolarizzando:
+\[
+C(\mathcal{N})=\lim_{n\to\infty}\frac1n\,\chi(\mathcal{N}^{\otimes n}).
+\]
+\end{formulabox}
+
+\framebreak
+
+\begin{errorebox}[Perché il limite non si può togliere: la superadditività]
+L'ipotesi additiva $\chi(\mathcal{N}^{\otimes n})=n\,\chi(\mathcal{N})$
+porterebbe a $C=\chi$. Per lungo tempo questa uguaglianza è stata
+considerata una congettura naturale, ma non dimostrata. Hastings dimostrò nel 2009 che esistono canali per cui la disuguaglianza
+è stretta: codificare su blocchi con stati entangled fra usi diversi del
+canale trasmette più bit di quanti se ne trasmettano usando il canale una
+volta per volta.
+
+Ne discende che la capacità classica di un canale quantistico non è
+descritta, in generale, da una formula a singola lettera valida per tutti i
+canali, e risulta calcolabile in forma semplice soltanto per famiglie
+particolari. È una differenza netta dal caso classico, dove il massimo
+dell'informazione mutua risolve il problema una volta per tutte.
+\end{errorebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il depolarizzante: capacità classica}
+\small
+Il conto per esteso sul canale depolarizzante fornisce il primo valore numerico di capacità del capitolo.
+
+\begin{esempio}[Il conto per esteso]
+Per il canale che con probabilità $p$ sostituisce lo stato con la
+miscela massima,
+\[
+\mathcal{N}(\rho)=(1-p)\rho+p\,\frac{I}{2},
+\]
+l'ensemble ottimale è formato da due stati ortogonali equiprobabili, e
+\[
+C=1-H_2\!\Big(\frac{p}{2}\Big).
+\]
+Con $p=0{,}2$ si ha $H_2(0{,}1)=0{,}469$ e $C=0{,}531$ bit per uso, lo
+stesso valore del canale binario simmetrico con $p=0{,}1$: il
+depolarizzante, ristretto a ingressi ortogonali, si comporta come un
+canale classico che inverte con probabilità $p/2$.
+\end{esempio}
+
+\begin{codicebox}
+L'espressione $C=1-H_2(p/2)$ si controlla numericamente per campionamento: si generano ensemble casuali
+di due o tre stati, si applica il canale, si calcola $\chi$ dalle
+entropie e si prende il massimo. Il valore trovato si avvicina a
+$1-H_2(p/2)$ dal basso, e gli ensemble che lo raggiungono risultano
+sempre formati da stati ortogonali.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{La capacità quantistica e l'informazione coerente}
+\small
+Trasmettere qubit anziché bit richiede una grandezza diversa, e quella
+grandezza è la stessa entropia condizionata negativa incontrata nel
+paragrafo sull'entropia di von Neumann.
+
+\begin{definizionebox}[Informazione coerente]
+Per un canale $\mathcal{N}$ e uno stato di ingresso $\rho$,
+\[
+I_c(\rho,\mathcal{N})=S\big(\mathcal{N}(\rho)\big)-S\big(\mathcal{N}^{c}(\rho)\big),
+\]
+dove $\mathcal{N}^{c}$ è il canale complementare, cioè quello che porta
+allo stato dell'ambiente anziché a quello del destinatario.
+\end{definizionebox}
+
+\begin{teoriabox}[Che cosa misura la differenza]
+I due termini sono entropie, non quantità di informazione classica
+separatamente attribuibili al destinatario e all'ambiente. La loro
+differenza definisce l'informazione coerente e, tramite una
+purificazione dell'ingresso, può essere interpretata come l'opposto di
+un'entropia condizionata del riferimento dato il sistema ricevuto. Tale
+grandezza fornisce il tasso raggiungibile che entra nella formula
+regolarizzata della capacità quantistica.
+
+Per un dato ingresso e un singolo uso, un valore nullo o negativo di
+$I_c$ significa soltanto che quell'ingresso, in quella valutazione a un uso, non fornisce un lower bound positivo
+alla capacità. Non segue però, in generale, che la capacità del canale
+sia nulla: occorre massimizzare sugli ingressi e considerare blocchi di
+più usi, proprio perché l'informazione coerente può essere
+superadditiva. Il vincolo di non clonazione resta alla base
+dell'impossibilità di rendere simultaneamente disponibili copie perfette
+dello stesso stato quantistico al destinatario e all'ambiente.
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[Teorema della capacità quantistica]
+\[
+Q(\mathcal{N})=\lim_{n\to\infty}\frac1n\,\max_{\rho}
+I_c\big(\rho,\mathcal{N}^{\otimes n}\big).
+\]
+Anche qui la regolarizzazione è necessaria, e per la stessa ragione:
+l'informazione coerente è superadditiva.
+\end{formulabox}
+
+\begin{errorebox}[Il fenomeno che non ha alcun corrispettivo classico: l'attivazione]
+Esistono coppie di canali ciascuno con capacità quantistica nulla la cui
+combinazione ha capacità positiva. Nel caso classico un canale inutile
+resta inutile in qualunque combinazione; qui due canali attraverso i
+quali non passa alcun qubit, usati insieme, ne trasmettono. Il fenomeno,
+scoperto da Smith e Yard nel 2008, mostra che la capacità quantistica non
+è additiva nemmeno in senso debole, e che l'intuizione classica sulle
+risorse non si trasferisce.
+\end{errorebox}
+
+\framebreak
+
+\begin{esempio}[Canale depolarizzante, capacità quantistica]
+\textbf{\structure{Esempio di canale.}} Per il depolarizzante l'informazione coerente su ingresso massimamente
+misto vale
+\[
+I_c=1-H_2\!\Big(\frac{3p}{4}\Big)-\frac{3p}{4}\log_2 3 ,
+\]
+quantità che si annulla a $p\simeq0{,}2524$ e diventa negativa oltre.
+Quella soglia riguarda l'informazione coerente del singolo ingresso
+massimamente misto, ossia il cosiddetto limite di hashing, e non
+costituisce una dimostrazione che la capacità quantistica del canale si
+annulli allo stesso valore. Oltre tale soglia questa specifica
+espressione a un uso non certifica più un tasso quantistico positivo;
+la capacità richiede l'ottimizzazione regolarizzata su codifiche di più
+usi.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[Canale depolarizzante, capacità quantistica (segue)]
+Il confronto con la capacità classica resta netto. A $p=0{,}2$ il canale
+trasmette $0{,}531$ bit classici per uso, mentre l'espressione di
+informazione coerente sopra riportata fornisce circa $0{,}152$ qubit per
+uso come tasso a un uso per l'ingresso considerato. A $p=0{,}26$ il
+canale mantiene capacità classica positiva, mentre il limite di hashing
+non fornisce più un tasso quantistico positivo.
+Trasmettere informazione classica attraverso un canale quantistico è
+dunque molto meno oneroso che trasmettere informazione quantistica.
+\end{esempio}
+
+\framebreak
+
+\begin{fisicabox}[La ragione fisica della differenza]
+L'asimmetria si spiega con la decoerenza del capitolo 4. Trasmettere un
+bit richiede che sopravvivano le popolazioni, cioè i termini diagonali,
+che il rumore lascia in gran parte intatti. Trasmettere un qubit richiede
+che sopravvivano anche le fasi relative, cioè i termini fuori diagonale,
+che il rumore attacca per primi.
+
+È la stessa distinzione osservata negli esperimenti di cavità, dove le
+frange svaniscono molto prima che i picchi decadano: il canale continua a
+trasportare energia quando ha già smesso di trasportare coerenza.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{La capacità assistita da entanglement}
+\small
+L'ultima delle quattro è anche l'unica che ammetta una formula chiusa, e
+questo la rende il caso di riferimento.
+
+\begin{formulabox}[Teorema di Bennett, Shor, Smolin e Thapliyal]
+Se mittente e destinatario condividono entanglement in quantità
+illimitata,
+\[
+C_E(\mathcal{N})=\max_{\rho} I(A;B)_{\sigma},
+\qquad
+\sigma=(\mathcal{I}\otimes\mathcal{N})\big(\proj{\phi_\rho}\big),
+\]
+dove $\ket{\phi_\rho}$ è una purificazione di $\rho$. Non occorre alcuna
+regolarizzazione: l'informazione mutua quantistica è additiva.
+\end{formulabox}
+
+\begin{nucleo}[Analogia con la capacità classica]
+Delle quattro grandezze, $C_E$ è l'unica a comportarsi come la capacità
+di Shannon: si scrive come massimo di un'informazione mutua, è additiva,
+e si calcola. Le altre tre richiedono un limite che in generale non si sa
+valutare. Se ne trae una conclusione di metodo: l'entanglement condiviso
+non è una complicazione ulteriore, è ciò che ripristina la semplicità del
+caso classico.
+\end{nucleo}
+
+\framebreak
+
+\begin{esempio}[Il guadagno sul depolarizzante]
+Per il depolarizzante con $p=0{,}2$ si ha $C=0{,}531$ bit per uso senza
+aiuto e $C_E=1{,}152$ con entanglement, cioè un fattore $2{,}17$. Il
+guadagno relativo cresce al crescere del rumore: alla soglia
+$p=0{,}2524$, dove si annulla l'informazione coerente a un uso per l'ingresso massimamente misto, si ha ancora
+$C_E=1$. Questo non è una soglia nota della vera capacità quantistica del depolarizzante.
+
+Il caso senza rumore fissa l'altro estremo: $C=1$ e $C_E=2$, cioè
+esattamente la codifica superdensa del capitolo 1. Il fattore due è quindi il guadagno del canale qubit perfetto; su canali rumorosi il rapporto relativo può superarlo.
+\end{esempio}
+
+\begin{codicebox}
+Le tre capacità sono tabulate nell'esperimento 12 del laboratorio, che
+chiude il capitolo: il lower bound di hashing, cioè l'informazione coerente a un uso troncata a zero, si annulla a $p=0{,}2524$
+mentre $C$ vale ancora $0{,}453$ e $C_E$ vale uno.
+\end{codicebox}
+\end{frame}
+
+% =====================================================================
+\section[Tipicità quantistica]{Tipicità quantistica e schema delle dimostrazioni}
+
+\begin{frame}[allowframebreaks=0.98]{Struttura della dimostrazione di un teorema di capacità quantistica}
+\small
+Le formule di capacità dei canali quantistici elementari hanno tutte la stessa
+architettura di dimostrazione, e conoscerla evita di doverle ricordare
+una per una.
+
+\begin{nucleo}[I quattro ingredienti, sempre gli stessi]
+\begin{enumerate}\itemsep0.25em
+\item \parolachiave{Tipicità.} Si isola un sottospazio che raccoglie
+quasi tutta la probabilità e ha dimensione esponenziale con esponente
+entropico.
+\item \parolachiave{Codifica casuale.} Si estraggono le parole di codice
+a caso secondo la distribuzione che massimizza la grandezza in gioco.
+\item \parolachiave{Un lemma di impacchettamento o di ricoprimento.} Il
+primo garantisce, sotto le ipotesi asintotiche del teorema, che si possano
+distinguere molti stati quasi ortogonali; il secondo che pochi stati bastino ad approssimare una miscela.
+\item \parolachiave{La parte inversa.} Si maggiora con la monotonia
+dell'entropia relativa e con Fano.
+\end{enumerate}
+\end{nucleo}
+
+\framebreak
+
+\begin{definizionebox}[Sottospazio tipico condizionato]
+Per un ensemble $\{p(x),\rho_x\}$ e una sequenza $x^{n}$, il sottospazio
+tipico condizionato è quello generato dagli autovettori di
+$\rho_{x_1}\otimes\cdots\otimes\rho_{x_n}$ con autovalore vicino a
+$2^{-n\bar S}$, dove $\bar S=\sum_x p(x)S(\rho_x)$ è l'entropia media
+condizionata.
+\end{definizionebox}
+
+\begin{teoriabox}[Perché servono due sottospazi e non uno]
+Il sottospazio tipico dello stato medio ha dimensione
+$2^{nS(\bar\rho)}$; quello condizionato a una parola di codice ha
+dimensione $2^{n\bar S}$, più piccola. Il rapporto vale
+\[
+2^{n\big(S(\bar\rho)-\bar S\big)}=2^{n\chi},
+\]
+ed è il numero di sottospazi condizionati che entrano, quasi senza
+sovrapporsi, in quello medio.
+
+Il conteggio degli esiti distinguibili produce il limite di Holevo: si possono
+impacchettare $2^{n\chi}$ messaggi distinguibili, e non di più.
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[Lemma di impacchettamento, in forma qualitativa]
+Se gli stati $\rho_x$ sono quasi tutti contenuti in un sottospazio di
+dimensione $D$ e ciascuno occupa un sottospazio di dimensione $d$, allora
+si possono scegliere circa $D/d$ stati fra loro distinguibili con
+probabilità di errore tendente a zero.
+\end{formulabox}
+
+\begin{nucleo}[La lettura geometrica]
+Il lemma fornisce una lettura geometrica della codifica: gli stati si dispongono come palle di volume $d$ dentro
+un contenitore di volume $D$, e che se ne possono sistemare $D/d$ senza
+sovrapposizioni apprezzabili. È lo stesso conteggio delle sequenze
+congiuntamente tipiche del caso classico, con i volumi al posto dei
+cardinali, e la codifica casuale serve a garantire che le palle scelte
+non si accavallino.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Tre canali di riferimento, con le capacità calcolate}
+\small
+Le formule generali non si sanno valutare in generale; per tre famiglie
+sì, e sono quelle su cui si costruisce l'intuizione.
+
+\begin{esempio}[Canale di dephasing]
+\[
+\mathcal{N}(\rho)=(1-p)\rho+p\,Z\rho Z .
+\]
+Le popolazioni restano intatte e le coerenze si riducono per $1-2p$.
+Quindi
+\[
+C=1\ \text{bit per uso},\qquad Q=1-H_2(p).
+\]
+Con $p=0{,}1$: $C=1$ e $Q=0{,}531$. Con $p=0{,}25$: $C=1$ e
+$Q=0{,}189$. Con $p=0{,}5$: $C=1$ e $Q=0$.
+\end{esempio}
+
+\framebreak
+
+\begin{fisicabox}[Canali che trasmettono bit ma non qubit]
+Il dephasing è il caso estremo dell'asimmetria annunciata nel capitolo 4.
+La capacità classica resta massima per qualunque $p$, poiché i due stati
+di base non sono mai confusi; la capacità quantistica si annulla a
+$p=0{,}5$, dove le coerenze sono completamente cancellate.
+
+È esattamente la decoerenza in forma di canale: un mezzo che conserva le
+popolazioni e distrugge le fasi trasporta informazione classica in modo
+perfetto e informazione quantistica per nulla. Nessuna misura sui bit
+trasmessi rivelerebbe che il canale è inservibile per i qubit.
+\end{fisicabox}
+
+\framebreak
+
+\begin{esempio}[Canale a cancellazione quantistico]
+Con probabilità $\varepsilon$ il qubit viene sostituito da uno stato di
+segnalazione ortogonale al sottospazio, e il destinatario se ne accorge:
+\[
+C=1-\varepsilon,\qquad
+C_E=2(1-\varepsilon),\qquad
+Q=\max\{0;\,1-2\varepsilon\}.
+\]
+Con $\varepsilon=0{,}1$: $C=0{,}9$, $C_E=1{,}8$, $Q=0{,}8$. Con
+$\varepsilon=0{,}25$: $0{,}75$, $1{,}5$, $0{,}5$. Con
+$\varepsilon=0{,}5$: $0{,}5$, $1$, $0$.
+\end{esempio}
+
+\begin{teoriabox}[Perché la capacità quantistica si annulla a metà]
+Se $\varepsilon>1/2$ l'ambiente riceve il qubit più spesso del
+destinatario, e per il teorema di non clonazione le due cose non possono
+accadere insieme. Il canale è allora \parolachiave{antidegradabile}, e la
+sua capacità quantistica è nulla per un argomento che non richiede alcun
+calcolo. Il valore $\varepsilon=1/2$ è il punto in cui i due si
+equivalgono.
+\end{teoriabox}
+
+\framebreak
+
+\begin{esempio}[Canale di smorzamento d'ampiezza]
+Con parametro $\gamma$, la capacità quantistica si ottiene massimizzando
+l'informazione coerente su ingressi diagonali:
+\[
+Q=\max_{0\le q\le1}\Big[H_2\big((1-\gamma)q\big)-H_2\big(\gamma q\big)\Big].
+\]
+Valori: $\gamma=0{,}1$ dà $Q=0{,}709$; $\gamma=0{,}3$ dà $Q=0{,}328$;
+$\gamma=0{,}5$ dà $Q=0$ e oltre resta nulla.
+\end{esempio}
+
+\begin{nucleo}[La soglia a un mezzo, di nuovo]
+Anche qui la capacità quantistica si annulla a metà, e per la stessa
+ragione: per $\gamma>1/2$ l'ambiente riceve più energia del
+destinatario, e il canale diventa antidegradabile. La coincidenza fra le
+due soglie non è casuale ed è un caso particolare di un criterio
+generale.
+\end{nucleo}
+
+\framebreak
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{3.2cm}p{2.1cm}p{2.1cm}p{2.3cm}p{2.0cm}@{}}
+\toprule
+\textbf{Canale} & \textbf{$C$} & \textbf{$Q$ o bound} & \textbf{zero del bound/soglia nota} & \textbf{$C$ al punto}\\
+\midrule
+dephasing $p$ & $1$ & $1-H_2(p)$ & $p=0{,}5$ & $1$\\
+cancellazione $\varepsilon$ & $1-\varepsilon$ & $1-2\varepsilon$ & $\varepsilon=0{,}5$ & $0{,}5$\\
+smorzamento $\gamma$ & numerica & numerica & $\gamma=0{,}5$ & $\simeq0{,}5$\\
+depolarizzante $p$ & $1-H_2(p/2)$ & $I_c^{(1)}$ / hashing & $p=0{,}2524$ solo per $I_c^{(1)}$ & $0{,}45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[La lettura della tabella]
+Nei primi tre casi indicati la capacità quantistica ha una soglia nota mentre quella classica resta positiva. Per il depolarizzante la riga mostra invece lo zero del lower bound a un uso, non lo zero dimostrato della capacità, perché la capacità richiede una formula regolarizzata. Il messaggio operativo è che un canale
+utilizzabile per comunicare bit può essere del tutto inutilizzabile per
+comunicare qubit, e che la verifica va condotta separatamente.
+\end{nucleo}
+
+\begin{codicebox}
+Le quattro righe della tabella si riproducono in venti righe di codice:
+per il dephasing e la cancellazione le formule sono chiuse, per gli altri
+due si massimizza numericamente l'informazione coerente su una griglia di
+ingressi diagonali. Il grafico congiunto di $C$, $Q$ e $C_E$ in funzione
+del parametro è la figura riassuntiva dell'intero capitolo.
+\end{codicebox}
+\end{frame}
+\end{document}

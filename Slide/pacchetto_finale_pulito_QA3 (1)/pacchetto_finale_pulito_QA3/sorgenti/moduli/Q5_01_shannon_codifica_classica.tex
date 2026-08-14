@@ -1,0 +1,1372 @@
+% =====================================================================
+%  Capitolo 5 -- Dalla teoria classica dell'informazione a quella
+%                quantistica
+%
+%  Fonte principale: Wilde, Quantum Information Theory, 2a ed.
+%  notazione essenziale, raccordi fra frame, riquadri dei tre piani.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\input{../comune/preambolo_l04}
+
+\renewcommand{\capitolocorrente}{Capitolo 5 \textbullet\ Teoria dell'informazione}
+
+\title[Capitolo 5 \textbullet\ Informazione]{Dalla teoria classica dell'informazione a quella quantistica}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q5-01-shannon-codifica-classica]{Shannon, entropia e codifica classica}
+\renewcommand{\capitolocorrente}{Shannon, entropia e codifica classica}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q5.01}}}\\[1mm]
+    {\LARGE\structure{\textbf{Shannon, entropia e codifica classica}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Capitolo 5}}}\\[1mm]
+    {\LARGE\structure{\textbf{Dalla teoria classica dell'informazione\\ a quella quantistica}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Che cosa resta e che cosa cambia quando il portatore
+      dell'informazione è un qubit: entropia, compressione, capacità di
+      canale, e le grandezze nuove che nel caso classico non hanno
+      corrispettivo.
+    \end{minipage}\\
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+\indicedelcorso
+
+\begin{frame}[allowframebreaks=0.98]{Indicazioni di lettura}
+\small
+Il corso procede su tre binari paralleli, e ciascuno ha un colore che
+resta lo stesso in tutti i capitoli. Il primo riporta l'esperimento che
+rende obbligatoria una regola di calcolo; il secondo il formalismo e la
+sua dimostrazione; il terzo la verifica numerica, cioè che cosa il
+codice mostri e che cosa il conto a mano non mostri.
+
+\legendapiani
+
+\begin{codicebox}[Esempio di riquadro del piano del codice]
+I riquadri di questo colore contengono il rimando all'esperimento
+numerico corrispondente, con l'indicazione di che cosa debba risultare.
+\end{codicebox}
+\end{frame}
+
+
+% =====================================================================
+\begin{frame}[allowframebreaks=0.98]{Dalla quantità di informazione alle capacità quantistiche}
+\small
+Le quattro sezioni classiche e le sei quantistiche che seguono rispondono tutte alla stessa domanda, posta prima per i bit e poi per i qubit.
+
+\begin{alertblock}{La domanda che apre il capitolo}
+I quattro capitoli precedenti hanno trattato il calcolo: quali
+operazioni un dispositivo quantistico esegua, a quale costo e con quale
+affidabilità. Nessuno di essi ha posto la domanda che precede il
+calcolo: quali risorse siano necessarie per rappresentare e comprimere
+una sorgente quantistica, quanta informazione classica sia accessibile
+mediante misura, e a quale ritmo l'informazione possa essere trasmessa
+attraverso un canale rumoroso. Sono le tre domande a cui Shannon ha
+risposto nel 1948 per i bit, e questo capitolo esamina che cosa accada
+alle sue risposte quando i bit diventano qubit.
+\end{alertblock}
+
+\framebreak
+
+\begin{block}{Guida alla lettura, prima idea: due grandezze anziché una}
+\textbf{\structure{Punto di partenza.}} Nel caso classico l'entropia di Shannon è la grandezza di base che
+quantifica l'incertezza della sorgente e determina il limite della
+compressione; insieme all'informazione mutua, essa entra inoltre nella
+definizione della capacità del canale. Nel caso quantistico questi ruoli
+operativi non restano riconducibili a una sola grandezza. Una
+misura quanti qubit servano a memorizzare uno stato; un'altra, del tutto
+diversa, misura quanti bit classici se ne possano estrarre. Le due non
+coincidono, e la loro differenza è il contenuto del capitolo.
+\end{block}
+
+\begin{block}{Seconda idea: il limite non sta nell'apparato}
+Da un sistema quantistico di dimensione due, usato senza assistenza da
+entanglement precondiviso, non si rende accessibile mediante misura più
+di un bit classico per uso, per quanto raffinata sia la misura. La ragione non è tecnologica ed è già
+nota dal capitolo 1: stati non ortogonali non sono distinguibili con
+certezza, e nessuna procedura di lettura aggira il fatto. Il capitolo
+rende quantitativo quel divieto e ne trae la conseguenza per la
+comunicazione.
+\end{block}
+
+\begin{block}{Terza idea: l'entanglement è una risorsa che si conta}
+Nei capitoli precedenti l'entanglement compariva come proprietà
+non classico di certi stati. Qui diventa una grandezza contabile, che si
+spende e si acquista: il teletrasporto consuma una coppia entangled e due
+bit classici per trasmettere un qubit, la codifica superdensa consuma una
+coppia e un qubit per trasmettere due bit. Le due operazioni scambiano risorse in direzioni complementari, ma non sono inverse perfette nel senso tecnico della resource reversal: consumano e producono risorse diverse. Il bilancio si scrive quindi come una disuguaglianza, e la dualità pulita apparirà solo nelle versioni coerenti.
+\end{block}
+
+\framebreak
+
+\begin{block}{Notazione essenziale del capitolo}
+\footnotesize
+\begin{tabular}{@{}>{$}l<{$}@{\hspace{1.4em}}p{0.76\textwidth}@{}}
+\toprule
+H(X) & entropia di Shannon della variabile aleatoria $X$, in bit\\
+H(X\mid Y) & entropia condizionata\\
+I(X;Y) & informazione mutua fra due variabili\\
+S(\rho) & entropia di von Neumann dello stato $\rho$\\
+\chi & informazione di Holevo di un insieme di stati\\
+C & capacità di un canale, in bit per uso\\
+Q & capacità quantistica, in qubit per uso\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Cambio di significato rispetto ai capitoli precedenti: il termine
+\parolachiave{canale} non designa più soltanto il modello del rumore che
+degrada un registro, ma qualunque trasformazione fisica impiegata per la
+trasmissione. In questo capitolo la sua prestazione comunicativa viene
+quantificata mediante capacità espresse in bit o qubit per uso, mentre
+la fedeltà continua a descrivere una diversa proprietà del canale.
+\end{block}
+
+\begin{block}{Prerequisiti}
+Del capitolo 1: regola di Born, misura, indistinguibilità degli stati non
+ortogonali. Del capitolo 2: registri, traccia parziale, stati ridotti,
+entropia di entanglement, teletrasporto e codifica superdensa. Del
+capitolo 4: matrice densità e canali. Della matematica: logaritmi e
+convessità. Tutto il resto viene costruito.
+\end{block}
+\end{frame}
+
+
+% =====================================================================
+\section[Shannon: sorgente]{L'informazione classica: sorgente, entropia, compressione}
+
+\begin{frame}[allowframebreaks=0.98]{Grandezza quantificata dall'informazione di Shannon}
+\small
+Prima della formulazione di qualsiasi espressione matematica è necessario stabilire quale
+grandezza si intenda quantificare, poiché la parola informazione ha
+nell'uso comune significati semantici che non coincidono con quello
+tecnico. La teoria di Shannon non misura il significato o l'utilità di
+un messaggio: il costo di codifica dipende dalla probabilità assegnata
+agli esiti dal modello della sorgente, non dal loro contenuto semantico.
+
+Per il singolo esito, la grandezza elementare è la sorpresa, o
+autoinformazione, associata alla sua probabilità. Un esito altamente
+prevedibile ha autoinformazione piccola e richiede in media poche risorse
+di codifica; un esito raro ha autoinformazione maggiore. La teoria si
+costruisce quindi su una sorgente aleatoria, e la grandezza cercata deve dipendere
+soltanto dalle probabilità degli esiti.
+
+\framebreak
+
+\begin{block}{I tre requisiti che determinano la formula}
+Si cerca una funzione $H(p_1,\dots,p_n)$ che misuri l'incertezza di una
+sorgente. Tre richieste ragionevoli la determinano quasi per intero.
+\begin{enumerate}\itemsep0.25em
+\item \parolachiave{Continuità.} Una variazione piccola delle
+probabilità produce una variazione piccola dell'incertezza.
+\item \parolachiave{Monotonia.} Fra sorgenti a esiti equiprobabili,
+l'incertezza cresce con il numero degli esiti.
+\item \parolachiave{Additività per scomposizione.} Se la scelta si
+compie in due tempi, l'incertezza totale è la somma di quella del primo
+passo e della media di quelle del secondo.
+\end{enumerate}
+Shannon dimostrò nel 1948 che queste tre condizioni lasciano una sola
+famiglia di soluzioni, a meno della base del logaritmo, cioè
+dell'unità di misura.
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Entropia di Shannon: espressione e scelta della scala}
+\small
+\textbf{\structure{Definizione.}} Stabilite le condizioni richieste alla misura dell'incertezza, l'espressione dell'entropia di Shannon è determinata a meno della scelta della base del logaritmo; è quindi opportuno fissarne subito la scala su casi noti.
+
+\begin{definizionebox}[Entropia di Shannon]
+Per una variabile aleatoria discreta $X$ che assume il valore $x$ con probabilità
+$p(x)$,
+\[
+H(X)=-\sum_x p(x)\log_2 p(x),
+\]
+misurata in bit. Il termine $-\log_2 p(x)$ si dice
+\parolachiave{sorpresa} dell'esito $x$, ed è tanto maggiore quanto meno
+l'esito è atteso; l'entropia è la sorpresa media.
+\end{definizionebox}
+
+\framebreak
+
+\begin{esempio}[Tre casi che fissano la scala]
+\textbf{\structure{Esempio.}} L'esempio applica l'entropia di Shannon a tre distribuzioni binarie. Moneta equa: $H=1$ bit. Moneta truccata con $p=0{,}9$:
+$H=-0{,}9\log_2 0{,}9-0{,}1\log_2 0{,}1=0{,}469$ bit. Moneta con due
+teste: $H=0$, poiché l'esito è certo e nulla resta da comunicare. Il
+confronto mostra che il massimo si ha per la distribuzione uniforme, e vale $\log_2 n$ per $n$
+esiti.
+\end{esempio}
+
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Motivazione dell'uso del logaritmo}
+\small
+Fra i tre requisiti è il terzo a determinare la forma della funzione, e la verifica si compie su un caso di quattro esiti.
+
+\begin{teoriabox}[La condizione che seleziona la funzione]
+La terza richiesta seleziona il logaritmo. Si scelga un esito fra quattro
+equiprobabili: lo si può fare in un colpo solo, oppure in due tempi,
+decidendo prima a quale metà appartenga. Se l'incertezza è additiva,
+\[
+H(\tfrac14,\tfrac14,\tfrac14,\tfrac14)=H(\tfrac12,\tfrac12)+H(\tfrac12,\tfrac12),
+\]
+cioè l'incertezza di quattro esiti è il doppio di quella di due. Una
+funzione che raddoppi quando l'argomento si eleva al quadrato è un
+logaritmo.
+\end{teoriabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Primo teorema di Shannon: limite di compressione}
+\small
+L'entropia è stata introdotta come misura di incertezza, e in questa fase
+costituisce una definizione motivata dalle proprietà richieste. Il teorema
+seguente le attribuisce un significato operativo preciso: essa determina
+il ritmo asintotico minimo, espresso in bit per simbolo, necessario a
+rappresentare l'uscita della sorgente con probabilità di errore
+arbitrariamente piccola.
+
+\begin{formulabox}[Teorema di codifica di sorgente]
+Sia una sorgente che emette simboli indipendenti secondo la
+distribuzione $p$. Per $n$ grande esiste una codifica che impiega
+$n\big(H(X)+\varepsilon\big)$ bit e ricostruisce la sequenza con
+probabilità di errore arbitrariamente piccola; e nessuna codifica che
+impieghi $n\big(H(X)-\varepsilon\big)$ bit riesce, qualunque sia lo
+schema adottato.
+\end{formulabox}
+
+\framebreak
+
+\begin{teoriabox}[L'idea della dimostrazione: le sequenze tipiche]
+La dimostrazione si regge su un'osservazione di natura statistica. Fra le
+$2^{n}$ sequenze binarie di lunghezza $n$ emesse da una sorgente con
+$p(1)=0{,}1$, quasi tutta la probabilità si concentra su quelle che
+contengono circa un decimo di uni: sono le \parolachiave{sequenze
+tipiche}. Il loro numero è circa $2^{nH(X)}$, cioè una frazione
+esponenzialmente piccola del totale.
+
+La codifica consiste allora nell'assegnare un indice alle sole sequenze
+tipiche e nel rinunciare alle altre. L'indice richiede $nH(X)$ bit, e la
+probabilità di incontrare una sequenza non tipica tende a zero al
+crescere di $n$. È il meccanismo che ricomparirà immutato nel caso
+quantistico, con i sottospazi al posto delle sequenze.
+\end{teoriabox}
+
+\framebreak
+
+\begin{esempio}[Il conto per una sorgente sbilanciata]
+L'esempio traduce l'entropia di una sorgente sbilanciata in un costo di codifica. Con $p(1)=0{,}1$ si ha $H=0{,}469$ bit. Un file di $10^{6}$ simboli
+occupa un megabit se memorizzato ingenuamente, e $469$ kilobit se
+compresso in modo ottimale. Il rapporto di compressione è dunque
+$2{,}13$, e nessun algoritmo può migliorarlo senza perdite.
+
+Per confronto, una sorgente uniforme su otto simboli ha $H=3$ bit, e i
+tre bit per simbolo della codifica ingenua sono già ottimali: una
+sorgente senza struttura non si comprime.
+\end{esempio}
+
+\begin{codicebox}
+L'affermazione è messa alla prova negli esperimenti 6 e 8 del
+laboratorio: il primo comprime con \texttt{zlib} e si ferma a $0{,}489$
+bit per simbolo, il secondo con la codifica aritmetica raggiunge
+$0{,}470$. La differenza fra i due quantifica, per il campione e le implementazioni
+considerate, lo scarto operativo di un algoritmo a dizionario rispetto
+al limite entropico della sorgente senza memoria.
+\end{codicebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Due variabili: entropia congiunta e condizionata}
+\small
+Una sorgente sola non è sufficiente a descrivere una trasmissione, dove ciò che
+si invia e ciò che si riceve sono due variabili distinte e correlate.
+Occorrono pertanto le grandezze che misurano l'incertezza congiunta e
+quella residua.
+
+\begin{definizionebox}[Entropia congiunta e condizionata]
+Per due variabili aleatorie discrete $X$ e $Y$ con distribuzione congiunta $p(x,y)$,
+\[
+H(X,Y)=-\sum_{x,y}p(x,y)\log_2 p(x,y),
+\]
+\[
+H(Y\mid X)=\sum_x p(x)\,H(Y\mid X=x)
+=-\sum_{x,y}p(x,y)\log_2 p(y\mid x).
+\]
+La seconda è l'incertezza media che resta su $Y$ una volta noto $X$.
+\end{definizionebox}
+
+\framebreak
+
+\begin{formulabox}[Regola della catena]
+\[
+H(X,Y)=H(X)+H(Y\mid X)=H(Y)+H(X\mid Y).
+\]
+\end{formulabox}
+
+\begin{teoriabox}[Dimostrazione in tre righe]
+Si parte da $p(x,y)=p(x)p(y\mid x)$ e si spezza il logaritmo:
+\[
+\begin{aligned}
+H(X,Y)&=-\sum_{x,y}p(x,y)\big[\log_2 p(x)+\log_2 p(y\mid x)\big]\\
+&=-\sum_x p(x)\log_2 p(x)-\sum_{x,y}p(x,y)\log_2 p(y\mid x)\\
+&=H(X)+H(Y\mid X),
+\end{aligned}
+\]
+dove nel secondo passaggio si è usata $\sum_y p(x,y)=p(x)$. La forma
+simmetrica segue scambiando i ruoli.
+\end{teoriabox}
+
+\framebreak
+
+\begin{esempio}[Un caso numerico completo]
+Sia $p(0,0)=1/2$, $p(0,1)=1/4$, $p(1,1)=1/4$ e $p(1,0)=0$. Allora
+$p_X=(3/4,1/4)$ e $p_Y=(1/2,1/2)$, quindi
+\[
+H(X)=0{,}811,\qquad H(Y)=1,\qquad H(X,Y)=1{,}5 .
+\]
+Dalla regola della catena, $H(Y\mid X)=1{,}5-0{,}811=0{,}689$ e
+$H(X\mid Y)=1{,}5-1=0{,}5$. Le due condizionate differiscono, mentre la
+congiunta è unica: l'asimmetria non è un errore ma la regola.
+\end{esempio}
+
+\begin{errorebox}[Tre affermazioni scorrette sull'entropia condizionata]
+\begin{itemize}\itemsep0.2em
+\item Che $H(Y\mid X)$ sia l'entropia di una distribuzione: è una media
+di entropie, una per ciascun valore di $X$.
+\item Che $H(Y\mid X)=H(X\mid Y)$: vale soltanto quando $H(X)=H(Y)$.
+\item Che condizionare possa aumentare l'incertezza: vale sempre
+$H(Y\mid X)\le H(Y)$, con uguaglianza se e soltanto se le due variabili
+sono indipendenti. Il singolo termine $H(Y\mid X=x)$ può invece superare
+$H(Y)$; è la media a non poterlo.
+\end{itemize}
+\end{errorebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Informazione mutua: riduzione media dell'incertezza tra due variabili}
+\small
+La grandezza che serve per la comunicazione non è l'incertezza di
+un'estremità, ma quanto l'estremità ricevente apprenda su quella
+trasmittente. È la differenza fra l'incertezza iniziale e quella
+residua.
+
+\begin{definizionebox}[Informazione mutua]
+Per due variabili aleatorie congiuntamente distribuite,
+\[
+I(X;Y)=H(X)-H(X\mid Y)=H(Y)-H(Y\mid X)=H(X)+H(Y)-H(X,Y).
+\]
+Si misura in bit, è simmetrica nei due argomenti, ed è nulla se e
+soltanto se $X$ e $Y$ sono indipendenti.
+\end{definizionebox}
+
+\begin{esempio}[Ripresa del caso numerico]
+Con i valori precedenti, $I(X;Y)=H(X)-H(X\mid Y)=0{,}811-0{,}5=0{,}311$
+bit, e la forma simmetrica dà $1-0{,}689=0{,}311$: le due strade
+coincidono, come devono.
+\end{esempio}
+
+\framebreak
+
+\begin{definizionebox}[Entropia relativa]
+Per due distribuzioni $p$ e $q$ sullo stesso alfabeto, con la convenzione usuale sui termini nulli,
+\[
+D(p\Vert q)=\sum_x p(x)\log_2\frac{p(x)}{q(x)}\ \ge 0,
+\]
+con uguaglianza se e soltanto se $p=q$. Non è una distanza, poiché non
+è simmetrica e non soddisfa la disuguaglianza triangolare; misura il
+costo in bit del descrivere una sorgente $p$ credendola $q$.
+\end{definizionebox}
+
+\begin{teoriabox}[Perché l'entropia relativa è non negativa]
+Si applica la disuguaglianza di Jensen alla funzione concava $\log$:
+\[
+-D(p\Vert q)=\sum_x p(x)\log_2\frac{q(x)}{p(x)}
+\le\log_2\sum_x p(x)\frac{q(x)}{p(x)}=\log_2 1=0 .
+\]
+L'uguaglianza nella disuguaglianza di Jensen per una funzione
+strettamente concava richiede che l'argomento sia costante, cioè
+$q(x)=p(x)$ per ogni $x$.
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[L'informazione mutua è un'entropia relativa]
+\[
+I(X;Y)=D\big(p(x,y)\,\Vert\,p(x)p(y)\big).
+\]
+\end{formulabox}
+
+\begin{teoriabox}[Le conseguenze che se ne traggono senza altro lavoro]
+Dalla non negatività di $D$ discendono direttamente tre fatti, ciascuno dei
+quali richiederebbe altrimenti una dimostrazione propria.
+\begin{enumerate}\itemsep0.2em
+\item $I(X;Y)\ge0$: nessuna osservazione può informare in negativo.
+\item $H(X\mid Y)\le H(X)$: condizionare non aumenta l'incertezza media.
+\item $H(X,Y)\le H(X)+H(Y)$: la subadditività, con uguaglianza per
+variabili indipendenti.
+\end{enumerate}
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[Disuguaglianza di elaborazione dei dati]
+Se $X\to Y\to Z$ è una catena di Markov, cioè se $Z$ dipende da $X$
+soltanto attraverso $Y$, allora
+\[
+I(X;Z)\le I(X;Y).
+\]
+\end{formulabox}
+
+\begin{nucleo}[Enunciato in forma operativa]
+Nessuna elaborazione applicata al dato ricevuto può aumentare
+l'informazione mutua tra il dato elaborato e la sorgente rispetto a
+quella già presente nel dato originario. Un filtro, una compressione o
+una ricostruzione possono modificare la rappresentazione e l'utilità
+operativa del dato, ma non aumentarne l'informazione mutua con la
+sorgente. È il principio che vieta i
+miglioramenti gratuiti, e nelle sezioni successive del capitolo ne ricomparirà la
+versione quantistica.
+\end{nucleo}
+
+\begin{codicebox}
+Le quattro grandezze si calcolano in dieci righe a partire da una
+tabella di probabilità congiunte: si ricavano le marginali per somma, si
+applicano le definizioni e si verificano numericamente la regola della
+catena, la simmetria di $I$ e la non negatività di $D$. Un errore di
+segno o di normalizzazione si manifesta come un'informazione mutua
+negativa, che è il controllo più rapido.
+\end{codicebox}
+\end{frame}
+
+
+% =====================================================================
+\section[Strumenti]{Gli strumenti matematici, dimostrati}
+
+\begin{frame}[allowframebreaks=0.98]{Convessità, Jensen e la disuguaglianza log-somma}
+\small
+Quasi tutte le disuguaglianze del capitolo discendono da due strumenti,
+ed è opportuno stabilirli una volta per tutte anziché richiamarli caso per
+caso.
+
+\begin{definizionebox}[Funzione convessa e concava]
+Una funzione $f$ è \parolachiave{convessa} su un intervallo se per ogni
+$x_1,x_2$ e ogni $\lambda\in[0,1]$
+\[
+f\big(\lambda x_1+(1-\lambda)x_2\big)\ \le\ \lambda f(x_1)+(1-\lambda)f(x_2),
+\]
+cioè se la corda sta sopra il grafico; è \parolachiave{concava} se vale
+la disuguaglianza opposta. Se $f$ è derivabile due volte, la convessità
+equivale a $f''\ge0$.
+\end{definizionebox}
+
+\begin{esempio}[Le funzioni che ricorrono]
+$x\log x$ è convessa su $(0,\infty)$, poiché la derivata seconda vale
+$1/x>0$; $\log x$ è concava, poiché vale $-1/x^{2}<0$; $-x\log x$ è
+concava, ed è per questo che l'entropia è concava nella distribuzione.
+\end{esempio}
+
+\framebreak
+
+\begin{formulabox}[Disuguaglianza di Jensen]
+Per $f$ convessa e $X$ variabile aleatoria,
+\[
+f\big(\mathbb{E}[X]\big)\ \le\ \mathbb{E}\big[f(X)\big],
+\]
+con verso opposto per $f$ concava. L'uguaglianza vale, per $f$
+strettamente convessa, se e soltanto se $X$ è costante quasi ovunque.
+\end{formulabox}
+
+\begin{teoriabox}[Dimostrazione per induzione sul numero di punti]
+Per due punti è la definizione stessa. Supposta vera per $n-1$ punti,
+si scrive
+\[
+\sum_{i=1}^{n}p_i x_i=p_n x_n+(1-p_n)\sum_{i=1}^{n-1}\frac{p_i}{1-p_n}x_i,
+\]
+si applica la definizione ai due termini e poi l'ipotesi induttiva alla
+somma interna, i cui pesi $p_i/(1-p_n)$ sommano a uno. Il caso continuo
+segue per approssimazione.
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[Disuguaglianza log-somma]
+Per numeri non negativi $a_i$ e $b_i$,
+\[
+\sum_i a_i\log_2\frac{a_i}{b_i}\ \ge\
+\Big(\sum_i a_i\Big)\log_2\frac{\sum_i a_i}{\sum_i b_i},
+\]
+con uguaglianza se e soltanto se $a_i/b_i$ è costante.
+\end{formulabox}
+
+\begin{teoriabox}[Dimostrazione, e perché è lo strumento più usato]
+Si ponga $t_i=a_i/b_i$ e $\beta=\sum_i b_i$. La funzione $f(t)=t\log_2 t$
+è convessa, e applicando Jensen con pesi $b_i/\beta$
+\[
+\sum_i \frac{b_i}{\beta}f(t_i)\ \ge\ f\Big(\sum_i\frac{b_i}{\beta}t_i\Big),
+\]
+che moltiplicata per $\beta$ è la tesi. Dalla disuguaglianza di Gibbs
+discendono, in una riga ciascuna, la non negatività dell'entropia
+relativa, la sua convessità congiunta, e la subadditività forte.
+\end{teoriabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Le tre disuguaglianze fondamentali, dimostrate}
+\small
+Le tre disuguaglianze che seguono sono quelle usate in ogni dimostrazione del capitolo, e discendono tutte dalla log-somma.
+
+\begin{formulabox}[Non negatività dell'entropia relativa]
+\[
+D(p\Vert q)=\sum_x p(x)\log_2\frac{p(x)}{q(x)}\ \ge\ 0 .
+\]
+\end{formulabox}
+
+\begin{teoriabox}[Dimostrazione per log-somma]
+Si applica la log-somma con $a_i=p(x)$ e $b_i=q(x)$:
+\[
+\sum_x p(x)\log_2\frac{p(x)}{q(x)}\ \ge\ 1\cdot\log_2\frac{1}{1}=0,
+\]
+poiché entrambe le distribuzioni sommano a uno. L'uguaglianza richiede
+$p(x)/q(x)$ costante, cioè $p=q$.
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[Massimo dell'entropia]
+Per una variabile a $n$ valori, $H(X)\le\log_2 n$, con uguaglianza per
+la distribuzione uniforme.
+\end{formulabox}
+
+\begin{teoriabox}[Dimostrazione in due righe]
+Sia $u$ la distribuzione uniforme. Allora
+\[
+D(p\Vert u)=\sum_x p(x)\log_2\frac{p(x)}{1/n}=\log_2 n-H(X)\ \ge\ 0 .
+\]
+La disuguaglianza è dunque la sola non negatività dell'entropia
+relativa, e l'uguaglianza vale per $p=u$.
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[Regola della catena per $n$ variabili]
+\[
+H(X_1,\dots,X_n)=\sum_{i=1}^{n}H(X_i\mid X_1,\dots,X_{i-1})
+\ \le\ \sum_{i=1}^{n}H(X_i).
+\]
+\end{formulabox}
+
+\begin{teoriabox}[Dimostrazione, e la conseguenza sul limite di compressione]
+La prima uguaglianza si ottiene applicando ripetutamente la regola a due
+variabili. La disuguaglianza segue perché condizionare non aumenta
+l'entropia media.
+
+La conseguenza è rilevante per il problema della compressione: una sorgente con memoria
+ha entropia congiunta inferiore alla somma delle entropie marginali,
+quindi si comprime meglio di quanto la distribuzione di un simbolo
+suggerisca. Il ritmo raggiungibile è il limite
+$\lim_n H(X_1,\dots,X_n)/n$, detto entropia della sorgente.
+\end{teoriabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Insiemi tipici: dalla legge dei grandi numeri al conteggio}
+\small
+La nozione che rende operativi i teoremi va enunciata con precisione,
+poiché ricomparirà tre volte nel capitolo.
+
+\begin{definizionebox}[Insieme tipico]
+Per una sorgente discreta senza memoria e $\delta>0$, l'insieme
+$A_\delta^{(n)}$ delle sequenze \parolachiave{tipiche} di lunghezza $n$ è
+\[
+A_\delta^{(n)}=\Big\{x^{n}:\ \Big\lvert-\tfrac1n\log_2 p(x^{n})-H(X)\Big\rvert\le\delta\Big\}.
+\]
+\end{definizionebox}
+
+\begin{formulabox}[Proprietà di equipartizione asintotica]
+\[
+\begin{aligned}
+&\text{(i)}\quad \Prob\big(x^{n}\in A_\delta^{(n)}\big)\to1;\\
+&\text{(ii)}\quad 2^{-n(H+\delta)}\le p(x^{n})\le 2^{-n(H-\delta)}\ \text{per } x^{n}\in A_\delta^{(n)};\\
+&\text{(iii)}\quad (1-\epsilon)\,2^{n(H-\delta)}\le \big\lvert A_\delta^{(n)}\big\rvert\le 2^{n(H+\delta)}.
+\end{aligned}
+\]
+\end{formulabox}
+
+\framebreak
+
+\begin{teoriabox}[Dimostrazione delle tre proprietà]
+La prima è la legge debole dei grandi numeri applicata alle variabili
+$-\log_2 p(X_i)$, indipendenti e di media $H(X)$.
+
+La seconda è la definizione stessa, riscritta esponenziando.
+
+La terza si ottiene contando: poiché ogni sequenza tipica ha probabilità
+almeno $2^{-n(H+\delta)}$ e la loro probabilità totale non supera uno, il
+loro numero non supera $2^{n(H+\delta)}$; e poiché la probabilità totale
+è almeno $1-\epsilon$ e ciascuna non supera $2^{-n(H-\delta)}$, il loro
+numero è almeno $(1-\epsilon)2^{n(H-\delta)}$.
+\end{teoriabox}
+
+\framebreak
+
+\begin{esempio}[Il conto con Stirling, per una sorgente binaria]
+Le sequenze di lunghezza $n$ con esattamente $k$ uni sono
+$\binom{n}{k}$, e per $n$ grande l'approssimazione di Stirling dà
+\[
+\log_2\binom{n}{k}\ \simeq\ n\,H_2\!\Big(\frac{k}{n}\Big).
+\]
+Con $p=0{,}1$ le sequenze tipiche hanno $k\simeq0{,}1n$, e il loro numero
+è circa $2^{nH_2(0{,}1)}=2^{0{,}469n}$, contro le $2^{n}$ totali.
+
+Per $n=100$: le sequenze totali sono $1{,}27\cdot10^{30}$, quelle
+tipiche circa $2^{46{,}9}=1{,}3\cdot10^{14}$. La frazione tipica è
+$10^{-16}$, e nondimeno contiene quasi tutta la probabilità.
+\end{esempio}
+
+\begin{codicebox}
+La verifica è diretta: si generano $10^{5}$ sequenze di lunghezza $100$
+con $p=0{,}1$, si calcola per ciascuna $-\frac1n\log_2 p(x^n)$ e si
+riporta l'istogramma. La distribuzione si concentra attorno a $0{,}469$
+con larghezza che decresce come $1/\sqrt n$, e la frazione entro
+$\delta=0{,}05$ supera il novanta per cento.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{La disuguaglianza di Fano, dimostrata}
+\small
+È lo strumento che chiude tutte le dimostrazioni inverse, e merita di
+essere svolto perché il suo meccanismo è elementare.
+
+\begin{formulabox}[Enunciato]
+Sia $\hat X$ una stima di $X$ ottenuta da $Y$, e
+$P_e=\Prob(\hat X\neq X)$. Allora
+\[
+H(X\mid Y)\ \le\ H_2(P_e)+P_e\log_2\big(\lvert\mathcal{X}\rvert-1\big).
+\]
+\end{formulabox}
+
+\begin{teoriabox}[Dimostrazione]
+Si introduce la variabile indicatrice $E=1$ se $\hat X\neq X$ e $E=0$
+altrimenti. Per la regola della catena, sviluppata nei due ordini,
+\[
+H(E,X\mid Y)=H(X\mid Y)+\underbrace{H(E\mid X,Y)}_{=0}
+=H(E\mid Y)+H(X\mid E,Y).
+\]
+Il termine nullo esiste perché, noti $X$ e $Y$, l'errore è determinato.
+Si maggiora poi $H(E\mid Y)\le H(E)=H_2(P_e)$ e si spezza l'ultimo
+termine sui due valori di $E$: per $E=0$ la stima è esatta e l'entropia
+è nulla; per $E=1$ restano $\lvert\mathcal{X}\rvert-1$ possibilità,
+quindi al più $\log_2(\lvert\mathcal{X}\rvert-1)$ bit, pesati per $P_e$.
+\end{teoriabox}
+
+\framebreak
+
+\begin{nucleo}[Come si usa nella dimostrazione inversa]
+Se si trasmette a ritmo $R$ su $n$ usi, i messaggi sono $2^{nR}$ e
+\[
+nR=H(W)=I(W;\hat W)+H(W\mid\hat W)\le nC+1+P_e\,nR,
+\]
+dove la maggiorazione dell'informazione mutua usa l'assenza di memoria e
+quella dell'incertezza residua usa Fano. Dividendo per $n$,
+\[
+R\ \le\ \frac{C}{1-P_e}+\frac{1}{n(1-P_e)},
+\]
+e se $P_e\to0$ resta $R\le C$. È il verso inverso del teorema.
+\end{nucleo}
+
+\begin{esempio}[Un uso numerico diretto]
+Su un alfabeto di $256$ simboli si osserva $P_e=0{,}05$. Allora
+\[
+H(X\mid Y)\le H_2(0{,}05)+0{,}05\log_2 255=0{,}286+0{,}399=0{,}685\ \text{bit}.
+\]
+L'incertezza residua è dunque inferiore a $0{,}7$ bit su otto: una
+probabilità di errore del cinque per cento è compatibile con una bassa
+entropia condizionata della sorgente dato l'esito ricevuto, e la
+disuguaglianza quantifica precisamente tale incertezza residua.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Entropia differenziale e il canale gaussiano}
+\small
+Le sorgenti reali sono spesso continue, e il passaggio richiede una
+definizione nuova più una avvertenza.
+
+\begin{definizionebox}[Entropia differenziale]
+Per una densità $f$,
+\[
+h(X)=-\int f(x)\log_2 f(x)\,dx .
+\]
+\end{definizionebox}
+
+\begin{errorebox}[Le due proprietà che non valgono più]
+L'entropia differenziale può essere negativa: per una uniforme su
+$[0,a]$ vale $\log_2 a$, che è negativo per $a<1$. E non è invariante per
+cambio di scala: se $Y=aX$, si ha $h(Y)=h(X)+\log_2\lvert a\rvert$.
+
+Ne discende che $h$ non può essere interpretata come un numero assoluto
+di bit informativi associati alla variabile continua, poiché il suo
+valore dipende dalla scala scelta. L'informazione mutua
+$I(X;Y)=h(X)-h(X\mid Y)$ resta invece ben definita, non negativa e
+invariante per cambi di variabile invertibili.
+\end{errorebox}
+
+\framebreak
+
+\begin{formulabox}[Massimo a varianza fissata]
+Fra tutte le densità con varianza $\sigma^{2}$, la gaussiana massimizza
+l'entropia differenziale, e
+\[
+h(X)=\tfrac12\log_2\big(2\pi e\,\sigma^{2}\big).
+\]
+\end{formulabox}
+
+\begin{teoriabox}[Dimostrazione con l'entropia relativa]
+Sia $g$ la gaussiana di pari varianza e $f$ una densità qualunque con
+quella varianza. Allora
+\[
+0\le D(f\Vert g)=-h(f)-\int f\log_2 g
+=-h(f)+h(g),
+\]
+dove l'ultimo passaggio usa il fatto che $\log_2 g$ è un polinomio di
+secondo grado, il cui integrale contro $f$ dipende soltanto da media e
+varianza, che le due densità condividono. Quindi $h(f)\le h(g)$.
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[Capacità del canale gaussiano]
+Per $Y=X+Z$ con rumore gaussiano di potenza $N$ e vincolo di potenza
+$\mathbb{E}[X^{2}]\le P$,
+\[
+C=\tfrac12\log_2\Big(1+\frac{P}{N}\Big)\ \ \text{bit per uso},
+\]
+raggiunta con ingresso gaussiano. Su una banda $B$ diventa la formula di
+Shannon e Hartley, $C=B\log_2(1+P/N)$ bit al secondo.
+\end{formulabox}
+
+\begin{esempio}[Tre valori, e la linea telefonica]
+Con rapporto segnale-rumore di $30$ dB, cioè $P/N=1000$, e banda
+$B=\SI{3}{\kilo\hertz}$:
+\[
+C=3000\log_2 1001=3000\cdot9{,}97=\SI{29,9}{\kilo\bit\per\second}.
+\]
+È la ragione per cui i modem telefonici si fermarono attorno ai
+$\SI{30}{\kilo\bit\per\second}$ e i $56$k richiesero un canale
+parzialmente digitale. Raddoppiare la potenza produce soltanto un incremento logaritmico della
+capacità per grado di libertà, mentre raddoppiare la banda raddoppia il
+numero di gradi di libertà disponibili: a parità degli altri vincoli,
+l'aumento di banda può quindi risultare più efficace dell'aumento di
+potenza.
+\end{esempio}
+\end{frame}
+
+
+% =====================================================================
+\section[Codici di simbolo]{Codifica operativa: codici di simbolo e codici a flusso}
+
+\begin{frame}[allowframebreaks=0.98]{Dal limite entropico alla costruzione di codici}
+\small
+Il teorema di codifica di sorgente afferma che $H(X)$ bit per simbolo
+bastano e non si può fare meglio, ma non esibisce alcun codice. Questa
+sezione colma la distanza, e lo fa perché il modo in cui i codici reali
+raggiungono il limite chiarisce che cosa il limite significhi.
+
+\begin{definizionebox}[Codice di simbolo]
+Un \parolachiave{codice di simbolo} assegna a ciascun simbolo $x$ una
+parola binaria $c(x)$ di lunghezza $\ell(x)$. Si dice
+\parolachiave{istantaneo}, o a prefisso, se nessuna parola è prefisso di
+un'altra: in tal caso la decodifica procede da sinistra a destra senza
+guardare avanti.
+\end{definizionebox}
+
+\framebreak
+
+\begin{formulabox}[Disuguaglianza di Kraft]
+Esiste un codice istantaneo con lunghezze $\ell(x)$ se e soltanto se
+\[
+\sum_x 2^{-\ell(x)}\ \le\ 1 .
+\]
+\end{formulabox}
+
+\begin{teoriabox}[Perché, vista sull'albero binario]
+Si disponga l'insieme delle parole binarie su un albero, in cui ogni nodo
+di profondità $\ell$ è una parola di $\ell$ bit e i suoi discendenti sono
+le parole che l'hanno come prefisso. Scegliere una parola di lunghezza
+$\ell$ significa occupare un nodo e vietare tutti i suoi discendenti, che
+sono una frazione $2^{-\ell}$ delle foglie a profondità massima.
+
+La condizione di prefisso richiede pertanto che le porzioni occupate non si
+sovrappongano, e la loro somma non può superare l'intero: è esattamente
+la disuguaglianza. Se la somma è minore di uno, restano nodi liberi e il
+codice si può accorciare.
+\end{teoriabox}
+
+\framebreak
+
+\begin{formulabox}[Lunghezza media ottimale]
+Per ogni codice istantaneo,
+\[
+L=\sum_x p(x)\ell(x)\ \ge\ H(X),
+\]
+ed esiste sempre un codice con $L<H(X)+1$.
+\end{formulabox}
+
+\begin{teoriabox}[La dimostrazione, in due righe di entropia relativa]
+Si ponga $q(x)=2^{-\ell(x)}/Z$ con $Z=\sum_x 2^{-\ell(x)}\le1$. Allora
+\[
+L-H(X)=\sum_x p(x)\log_2\frac{p(x)}{q(x)}-\log_2 Z
+=D(p\Vert q)-\log_2 Z\ \ge\ 0,
+\]
+poiché entrambi i termini sono non negativi. L'uguaglianza richiede
+$q=p$ e $Z=1$, cioè $\ell(x)=-\log_2 p(x)$: le lunghezze ottimali sono le
+sorprese. Il codice ideale assegna ai simboli parole lunghe quanto la
+loro improbabilità.
+\end{teoriabox}
+
+\framebreak
+
+\begin{nucleo}[Limite di raggiungibilità della lunghezza ideale]
+Le lunghezze $-\log_2 p(x)$ sono in generale non intere, e un codice deve
+usare un numero intero di bit. L'arrotondamento costa al più un bit per
+simbolo, ed è tutto lo scarto fra $H$ e $H+1$ del teorema.
+
+Il costo diventa trascurabile se si codificano blocchi di $n$ simboli
+anziché simboli singoli, poiché il bit sprecato si divide fra $n$: è la
+ragione per cui i codificatori reali lavorano su blocchi o su flussi.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Il codice di Huffman, costruito su un esempio}
+\small
+La costruzione ottimale fra i codici di simbolo è dovuta a Huffman, ed è
+un algoritmo greedy che si esegue a mano in pochi passi.
+
+\begin{metodobox}[Algoritmo]
+Si scrivono i simboli con le rispettive probabilità. Si fondono
+ripetutamente i due simboli meno probabili in un simbolo fittizio la cui
+probabilità è la somma dei due, e si assegna un bit a ciascun ramo della
+fusione. Le parole si leggono percorrendo l'albero dalla radice.
+\end{metodobox}
+
+\framebreak
+
+\begin{esempio}[Cinque simboli, svolti per intero]
+Siano $p=(0{,}4;\,0{,}2;\,0{,}2;\,0{,}1;\,0{,}1)$ per i simboli
+$a,b,c,d,e$.
+
+\emph{Le tre fusioni.} Le due probabilità minori sono $d$ ed $e$, che si
+fondono in un nodo di peso $0{,}2$. Restano $a=0{,}4$, $b=0{,}2$,
+$c=0{,}2$ e $de=0{,}2$: le due minori sono ora $b$ e $c$, che si fondono
+in un nodo di peso $0{,}4$. Restano $a=0{,}4$, $bc=0{,}4$ e $de=0{,}2$:
+si fondono $de$ e $bc$, ottenendo $0{,}6$, e l'ultima fusione con $a$
+chiude l'albero.
+
+\emph{Lunghezze risultanti.} Il simbolo $a$ pende direttamente dalla
+radice, quindi $\ell(a)=1$; gli altri quattro stanno due livelli sotto il
+nodo di peso $0{,}6$, quindi $\ell=3$ ciascuno. La disuguaglianza di
+Kraft è soddisfatta con uguaglianza:
+$2^{-1}+4\cdot2^{-3}=0{,}5+0{,}5=1$.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[Il confronto con il limite]
+Con quelle lunghezze,
+\[
+L=0{,}4\cdot1+4\cdot0{,}2\cdot3\big|_{\text{pesi }0{,}2;0{,}2;0{,}1;0{,}1}
+=0{,}4+0{,}6+0{,}6+0{,}3+0{,}3=2{,}2\ \text{bit},
+\]
+mentre
+\[
+H=-\big(0{,}4\log_2 0{,}4+2\cdot0{,}2\log_2 0{,}2+2\cdot0{,}1\log_2 0{,}1\big)
+=2{,}122\ \text{bit}.
+\]
+Lo scarto vale $0{,}078$ bit per simbolo, cioè il tre e mezzo per cento:
+il codice di Huffman è ottimale fra quelli di simbolo, e nondimeno paga
+l'arrotondamento alle lunghezze intere.
+\end{esempio}
+
+\begin{errorebox}[Due proprietà di Huffman che sorprendono]
+\begin{itemize}\itemsep0.25em
+\item Il codice ottimale non è unico: scambiando le assegnazioni dei bit
+sui rami si ottengono codici diversi con la stessa lunghezza media.
+\item Aggiungere un simbolo di probabilità nulla può cambiare tutte le
+parole. Il codice dipende dall'intera distribuzione, non dai singoli
+simboli, e per la dipendenza dalla distribuzione della sorgente va ricalcolato quando la sorgente cambia.
+\end{itemize}
+\end{errorebox}
+
+\begin{codicebox}
+L'algoritmo è implementato nell'esperimento 7 del laboratorio, dove lo
+scarto $L-H$ è calcolato su tre distribuzioni: nullo nel caso diadico,
+$0{,}078$ e $0{,}082$ negli altri due.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Codici a flusso: avvicinamento a $H$}
+\small
+Il limite di un bit per simbolo dei codici di simbolo si supera
+rinunciando all'idea che ciascun simbolo abbia una propria parola.
+
+\begin{metodobox}[Codifica aritmetica, l'idea in tre righe]
+Si rappresenta l'intero messaggio come un sottointervallo di $[0,1)$. Si
+parte dall'intervallo intero e, per ciascun simbolo, lo si restringe a una
+porzione di ampiezza proporzionale alla probabilità di quel simbolo. Al
+termine si trasmette un numero qualunque interno all'intervallo finale,
+scritto in binario.
+\end{metodobox}
+
+\begin{teoriabox}[Perché costa $H$ e non $H+1$]
+Dopo $n$ simboli l'ampiezza dell'intervallo vale $p(x_1)\cdots p(x_n)$, e
+specificare un punto dentro un intervallo di ampiezza $w$ richiede circa
+$-\log_2 w$ bit. Il costo totale è quindi
+\[
+-\sum_{i=1}^{n}\log_2 p(x_i)\ \simeq\ nH(X),
+\]
+più al più due bit di terminazione. Lo spreco è costante e non
+proporzionale a $n$, quindi il costo per simbolo tende esattamente a $H$.
+\end{teoriabox}
+
+\framebreak
+
+\begin{esempio}[Un messaggio di tre simboli]
+Sorgente con $p(a)=0{,}7$, $p(b)=0{,}2$, $p(c)=0{,}1$; messaggio
+\texttt{aab}. Si parte da $[0;1)$.
+\[
+\begin{aligned}
+\text{dopo }a:&\quad [0;\,0{,}7)\\
+\text{dopo }a:&\quad [0;\,0{,}49)\\
+\text{dopo }b:&\quad [0{,}343;\,0{,}441)
+\end{aligned}
+\]
+L'ampiezza finale vale $0{,}098=0{,}7\cdot0{,}7\cdot0{,}2$, e
+$-\log_2 0{,}098=3{,}35$: bastano quattro bit, contro i quattro del
+codice di Huffman sulla sorgente considerata. Il vantaggio compare quando la
+sorgente è più sbilanciata: con $p(a)=0{,}9$ l'entropia vale $0{,}469$
+bit per simbolo, mentre nessun codice di simbolo può scendere sotto un
+bit per simbolo. Su mille simboli la codifica aritmetica impiega circa
+$470$ bit e Huffman mille.
+\end{esempio}
+
+\begin{nucleo}[La conseguenza pratica]
+La codifica aritmetica è lo standard nei compressori moderni, ed è la
+ragione per cui il limite di Shannon si raggiunge nella pratica e non
+soltanto nei teoremi. Il prezzo è che il flusso non si può decodificare a
+partire da un punto qualunque: un solo bit errato distrugge tutto ciò che
+segue, mentre un codice di simbolo si risincronizza.
+\end{nucleo}
+\end{frame}
+
+
+% =====================================================================
+\section[Shannon: canale]{Il canale rumoroso e la sua capacità}
+
+\begin{frame}[allowframebreaks=0.98]{Canale classico: modello e trasmissione}
+\small
+La trattazione della compressione considerava una sorgente isolata. Il canale introduce il secondo elemento
+del problema: ciò che si riceve non coincide con ciò che si invia, e la
+domanda diventa quanti bit al secondo si possano far passare con
+probabilità di errore trascurabile.
+
+\begin{definizionebox}[Canale discreto senza memoria]
+Un canale è assegnato da un alfabeto di ingresso $\mathcal{X}$, uno di
+uscita $\mathcal{Y}$ e da una matrice di transizione $p(y\mid x)$. Si
+dice senza memoria se ciascun uso è indipendente dai precedenti, cioè se
+per una sequenza di $n$ usi
+\[
+p(y_1\dots y_n\mid x_1\dots x_n)=\prod_{i=1}^{n}p(y_i\mid x_i).
+\]
+\end{definizionebox}
+
+\framebreak
+
+\begin{esempio}[Canale binario simmetrico]
+Con probabilità $1-p$ il bit passa immutato, con probabilità $p$ viene
+scambiato. È il modello elementare del rumore additivo, e descrive
+bene una linea di trasmissione o una memoria affetta da inversioni.
+\[
+p(0\mid0)=p(1\mid1)=1-p,\qquad p(1\mid0)=p(0\mid1)=p .
+\]
+\end{esempio}
+
+\begin{esempio}[Canale a cancellazione]
+Con probabilità $1-\varepsilon$ il bit passa immutato, con probabilità
+$\varepsilon$ viene sostituito da un simbolo di cancellazione, distinto
+da zero e da uno. Il ricevente dispone dunque dell'informazione circa la posizione della
+cancellazione, oltre al valore dei simboli sopravvissuti. Tale
+informazione laterale riduce l'incertezza rispetto a un errore non
+segnalato: il modello descrive, per esempio, un pacchetto smarrito in
+rete o un fotone assorbito in una fibra.
+\end{esempio}
+
+\framebreak
+
+\begin{definizionebox}[Capacità]
+Per un canale discreto senza memoria,
+\[
+C=\max_{p(x)} I(X;Y),
+\]
+massimo dell'informazione mutua rispetto alla distribuzione di ingresso.
+Si misura in bit per uso del canale.
+\end{definizionebox}
+
+\begin{formulabox}[Secondo teorema di Shannon]
+Per ogni ritmo $R<C$ esistono codici di lunghezza $n$ crescente con
+probabilità di errore che tende a zero; per ogni $R>C$ la probabilità di
+errore tende a uno, qualunque sia il codice. La capacità risulta dunque una
+soglia netta e non un compromesso graduale.
+\end{formulabox}
+
+\framebreak
+
+\begin{teoriabox}[Come si dimostra la parte diretta: codifica casuale]
+L'argomento è controintuitivo e va esposto in modo esplicito, poiché la medesima
+strategia sarà impiegata nel caso quantistico. Non si costruisce un
+codice buono: se ne estrae uno a caso.
+
+Si generano $2^{nR}$ parole di codice estraendo ciascun simbolo secondo
+la distribuzione $p(x)$ che massimizza $I(X;Y)$. Alla ricezione si cerca
+l'unica parola di codice congiuntamente tipica con la sequenza
+ricevuta. La probabilità che una parola sbagliata risulti
+congiuntamente tipica vale circa $2^{-nI(X;Y)}$, e le parole sbagliate
+sono $2^{nR}-1$: l'errore atteso è quindi dell'ordine di
+$2^{n(R-I)}$, che tende a zero se $R<I$.
+
+Poiché la media su tutti i codici è piccola, esiste almeno un codice
+almeno altrettanto buono. La dimostrazione stabilisce l'esistenza senza
+esibire alcun codice, ed è la ragione per cui la teoria dei codici e la
+teoria dell'informazione sono discipline distinte.
+\end{teoriabox}
+
+\framebreak
+
+\begin{teoriabox}[La parte inversa, e il ruolo della disuguaglianza di Fano]
+Il verso opposto si dimostra maggiorando l'informazione che $n$ usi del
+canale possono trasportare. La disuguaglianza di Fano lega la
+probabilità di errore all'incertezza residua,
+\[
+H(X\mid Y)\le H_2(P_e)+P_e\log_2(|\mathcal{X}|-1),
+\]
+dove $H_2$ è l'entropia binaria. Se il ritmo supera la capacità,
+l'incertezza residua non può essere piccola, e quindi $P_e$ non può
+tendere a zero.
+\end{teoriabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Le capacità dei due canali di riferimento}
+\small
+I due esempi introdotti sopra ammettono una capacità in forma chiusa, e i
+conti meritano di essere svolti per intero perché ricompariranno nel caso
+quantistico.
+
+\textbf{Canale binario simmetrico.} L'uscita, per ingresso uniforme, è
+uniforme, quindi $H(Y)=1$. L'incertezza residua non dipende
+dall'ingresso e vale l'entropia binaria del rumore:
+\[
+H(Y\mid X)=H_2(p)=-p\log_2 p-(1-p)\log_2(1-p),
+\]
+da cui
+\[
+C_{\rm BSC}=1-H_2(p).
+\]
+
+\framebreak
+
+\begin{esempio}[Tre valori, e la loro lettura]
+Con $p=0$ si ha $C=1$: canale perfetto. Con $p=0{,}1$,
+$H_2=0{,}469$ e $C=0{,}531$ bit per uso: il ritmo affidabile massimo è
+poco superiore a mezzo bit di informazione classica per uso del canale. Con $p=1/2$ si ha $C=0$: l'uscita è indipendente
+dall'ingresso e nessuna codifica trasmette alcunché.
+
+Il caso $p=0{,}9$ richiede una verifica esplicita: $H_2(0{,}9)=0{,}469$ e quindi
+$C=0{,}531$, esattamente come per $p=0{,}1$. Un canale che inverte quasi sempre è equivalente, dopo una correzione
+deterministica dell'uscita, a uno che inverte quasi mai. La perdita di
+capacità non è quindi determinata dalla sola frequenza delle inversioni,
+ma dall'incertezza sull'errore che rimane dopo aver sfruttato la
+statistica nota del canale.
+\end{esempio}
+
+\framebreak
+
+\textbf{Canale a cancellazione.} Il ricevente distingue i simboli
+sopravvissuti da quelli cancellati, quindi una frazione
+$1-\varepsilon$ degli usi trasporta un bit intero e la restante nulla:
+\[
+C_{\rm BEC}=1-\varepsilon .
+\]
+
+\begin{teoriabox}[Perché cancellare è meno dannoso che sbagliare]
+Il confronto fra le due formule chiarisce quale grandezza venga ottimizzata e quale vincolo resti imposto dal canale. Con
+$\varepsilon=p=0{,}1$ la cancellazione lascia $0{,}9$ bit per uso e
+l'inversione soltanto $0{,}531$. La differenza non dipende soltanto dalla frequenza degli eventi di
+rumore, ma dall'informazione disponibile al ricevente sulla loro
+occorrenza: una cancellazione segnala esplicitamente la posizione del
+dato mancante, mentre un'inversione non segnala quale bit sia stato
+alterato.
+
+È la stessa distinzione che nel capitolo 4 separava gli errori
+diagnosticabili da quelli invisibili, e che nella correzione d'errore
+quantistica separa gli errori localizzati dalla sindrome da quelli che
+le sfuggono.
+\end{teoriabox}
+
+\framebreak
+
+\begin{esempio}[Quante ripetizioni servono, e perché il codice a ripetizione è pessimo]
+Sul canale binario simmetrico con $p=0{,}1$ il codice a ripetizione
+tripla con decisione a maggioranza sbaglia con probabilità
+\[
+3p^{2}(1-p)+p^{3}=0{,}028,
+\]
+al prezzo di un ritmo $R=1/3=0{,}333$ bit per uso. La capacità vale
+però $0{,}531$: esistono codici che trasmettono a $0{,}5$ bit per uso
+con errore arbitrariamente piccolo. Il codice a ripetizione paga pertanto
+una perdita di ritmo del quaranta per cento rispetto all'ottimo, e per
+ridurre ulteriormente l'errore deve peggiorare ancora.
+\end{esempio}
+
+\begin{codicebox}
+Il confronto è svolto nell'esperimento 9 del laboratorio, che riporta
+errore e ritmo per cinque lunghezze del codice e mostra che nessuna riga
+si avvicina al punto ideale di ritmo $0{,}531$ ed errore nullo.
+\end{codicebox}
+\end{frame}
+
+% =====================================================================
+\section[Esempi classici]{Venti esempi numerici sull'informazione classica}
+
+\begin{frame}[allowframebreaks=0.98]{Entropie: sei casi svolti}
+\small
+La serie che comincia qui percorre le entropie dai casi elementari a quelli in cui il conto non è diretto.
+
+\begin{esempio}[1. Distribuzione diadica]
+$p=(1/2;\,1/4;\,1/8;\,1/8)$. Le sorprese valgono $1,2,3,3$ bit, quindi
+\[
+H=\tfrac12\cdot1+\tfrac14\cdot2+\tfrac18\cdot3+\tfrac18\cdot3=1{,}75\ \text{bit}.
+\]
+Le lunghezze ideali sono intere, quindi il codice di Huffman raggiunge
+esattamente $L=H$: è l'unico caso in cui non si paga arrotondamento.
+\end{esempio}
+
+\begin{esempio}[2. Tre esiti equiprobabili]
+$H=\log_2 3=1{,}585$ bit. Un codice di simbolo deve usare lunghezze
+$1,2,2$, quindi $L=1{,}667$: lo scarto vale $0{,}082$ bit. Codificando a
+coppie, $H$ per coppia vale $3{,}17$ e il migliore codice dà $3{,}22$: lo
+scarto per simbolo scende a $0{,}026$.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[3. Dado equo]
+$H=\log_2 6=2{,}585$ bit. Trasmettere il risultato di $1000$ lanci
+richiede almeno $2585$ bit, mentre la codifica ingenua a tre bit per
+lancio ne userebbe $3000$: il risparmio è del quattordici per cento.
+\end{esempio}
+
+\begin{esempio}[4. Entropia binaria a $0{,}3$]
+$H_2(0{,}3)=-0{,}3\log_2 0{,}3-0{,}7\log_2 0{,}7=0{,}521+0{,}360=0{,}881$
+bit. La funzione è simmetrica: $H_2(0{,}7)$ vale lo stesso.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[5. Testo italiano, stima grossolana]
+Con ventuno lettere equiprobabili si avrebbe $\log_2 21=4{,}39$ bit per
+carattere. Tenendo conto delle frequenze reali si scende a circa
+$4{,}0$; tenendo conto delle dipendenze fra caratteri contigui si arriva
+a circa $1{,}5$ bit per carattere. La differenza fra $4{,}39$ e $1{,}5$ è
+la ridondanza della lingua, ed è ciò che consente di leggere un testo con
+molte lettere cancellate.
+\end{esempio}
+
+\begin{esempio}[6. Entropia relativa fra due monete]
+Con $p=(0{,}5;\,0{,}5)$ e $q=(0{,}25;\,0{,}75)$:
+\[
+D(p\Vert q)=0{,}5\log_2\frac{0{,}5}{0{,}25}+0{,}5\log_2\frac{0{,}5}{0{,}75}
+=0{,}5-0{,}292=0{,}208\ \text{bit}.
+\]
+Descrivere una moneta equa credendola sbilanciata costa $0{,}208$ bit per
+lancio in più del necessario. Nel verso opposto, $D(q\Vert p)=0{,}189$:
+l'entropia relativa non è simmetrica.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Variabili congiunte: quattro casi}
+\small
+Con due variabili le grandezze diventano quattro, e i casi seguenti le calcolano tutte su tabelle assegnate.
+
+\begin{esempio}[7. Correlazione forte]
+$p(0,0)=p(1,1)=0{,}4$ e $p(0,1)=p(1,0)=0{,}1$. Le marginali sono
+uniformi, quindi $H(X)=H(Y)=1$. La congiunta vale
+$H(X,Y)=1{,}722$, e dunque
+\[
+I(X;Y)=1+1-1{,}722=0{,}278\ \text{bit}.
+\]
+Osservare $Y$ riduce l'incertezza su $X$ da un bit a $0{,}722$.
+\end{esempio}
+
+\begin{esempio}[8. Indipendenza]
+Se $p(x,y)=p(x)p(y)$ allora $H(X,Y)=H(X)+H(Y)$ e $I=0$. Il controllo
+numerico su una tabella qualunque è il modo più rapido per verificare un
+programma: un'informazione mutua diversa da zero su dati indipendenti
+segnala un errore di normalizzazione.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[9. Dipendenza deterministica]
+Se $Y=f(X)$ allora $H(Y\mid X)=0$ e $I(X;Y)=H(Y)$. Se inoltre $f$ è
+invertibile, $I=H(X)=H(Y)$: la variabile trasformata porta la stessa
+informazione. È la ragione per cui l'informazione mutua non cambia se si
+rinominano i simboli, mentre la correlazione lineare sì.
+\end{esempio}
+
+\begin{esempio}[10. Catena di Markov e perdita]
+Sia $X\to Y\to Z$ con due canali binari simmetrici in cascata, ciascuno
+con $p=0{,}1$. Il canale complessivo ha probabilità di errore
+$2p(1-p)=0{,}18$, quindi
+\[
+I(X;Y)=1-H_2(0{,}1)=0{,}531,\qquad
+I(X;Z)=1-H_2(0{,}18)=0{,}320 .
+\]
+La disuguaglianza di elaborazione dei dati è rispettata, e la perdita
+misura quanto il secondo passaggio distrugga.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Codici: cinque costruzioni}
+\small
+Le cinque costruzioni che seguono mostrano dove Kraft sia satura, dove Huffman raggiunga il limite e dove non lo raggiunga.
+
+\begin{esempio}[11. Kraft violata]
+Le lunghezze $1,2,2,2$ danno
+$2^{-1}+3\cdot2^{-2}=0{,}5+0{,}75=1{,}25>1$: nessun codice istantaneo le
+realizza. Le lunghezze $1,2,3,3$ danno esattamente uno e sono
+realizzabili.
+\end{esempio}
+
+\begin{esempio}[12. Huffman su distribuzione diadica]
+Per $p=(1/2;\,1/4;\,1/8;\,1/8)$ le fusioni danno lunghezze $1,2,3,3$ e
+$L=1{,}75=H$. La ragione è che tutte le probabilità sono potenze di due,
+quindi le sorprese sono intere.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[13. Huffman su distribuzione quasi uniforme]
+Per cinque simboli con $p=(0{,}25;\,0{,}2;\,0{,}2;\,0{,}2;\,0{,}15)$ si
+ha $H=2{,}30$ e Huffman dà lunghezze $2,2,2,3,3$, cioè $L=2{,}35$. Lo
+scarto è di $0{,}05$ bit: quanto più la distribuzione è piatta, tanto
+meno si paga.
+\end{esempio}
+
+\begin{esempio}[14. Il costo del blocco]
+Sorgente binaria con $p=0{,}9$: $H=0{,}469$. Un codice di simbolo paga
+un bit per simbolo. Codificando blocchi di due simboli, i quattro
+blocchi hanno probabilità $0{,}81;\,0{,}09;\,0{,}09;\,0{,}01$, e Huffman
+dà $L=1{,}29$ bit per blocco, cioè $0{,}645$ per simbolo. Con blocchi di
+tre si scende a circa $0{,}54$.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[15. Codifica aritmetica sullo stesso caso]
+La stessa sorgente con $p=0{,}9$, codificata aritmeticamente su mille
+simboli, occupa circa $469+2=471$ bit, contro i $540$ del codice a
+blocchi di tre e i mille del codice di simbolo. Il vantaggio non
+richiede blocchi grandi ed è ottenuto in un solo passaggio.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Canali: cinque conti completi}
+\small
+I cinque conti che seguono forniscono le capacità dei canali di riferimento e il numero di usi necessari a trasmettere mille bit.
+
+\begin{esempio}[16. Canale binario simmetrico a $p=0{,}25$]
+$H_2(0{,}25)=0{,}811$, quindi $C=0{,}189$ bit per uso. Trasmettere mille
+bit richiede almeno $5300$ usi del canale. Con $p=0{,}11$ si ha
+$C=0{,}500$ e ne bastano $2000$.
+\end{esempio}
+
+\begin{esempio}[17. Canale a cancellazione a $\varepsilon=0{,}25$]
+$C=0{,}75$ bit per uso, quindi $1334$ usi per mille bit. A parità di
+frazione di simboli corrotti, il canale a cancellazione è quattro volte
+più efficiente di quello simmetrico.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[18. Codice a ripetizione, tre lunghezze]
+Su canale simmetrico con $p=0{,}1$:
+\[
+\begin{aligned}
+n=3:&\quad P_e=0{,}0280, &&R=0{,}333;\\
+n=5:&\quad P_e=0{,}0086, &&R=0{,}200;\\
+n=7:&\quad P_e=0{,}0027, &&R=0{,}143 .
+\end{aligned}
+\]
+L'errore scende di un fattore tre per ogni due ripetizioni aggiunte,
+mentre il ritmo scende verso zero. La capacità vale $0{,}531$: il codice
+a ripetizione non vi si avvicina mai, e la distanza è il motivo per cui
+si studiano codici migliori.
+\end{esempio}
+
+\framebreak
+
+\begin{esempio}[19. Canale quasi perfetto]
+Con $p=0{,}01$ si ha $H_2=0{,}0808$ e $C=0{,}919$ bit per uso. Un errore
+dell'uno per cento costa dunque l'otto per cento della banda: la perdita
+è molto maggiore della frazione di bit corrotti, e questo sorprende chi
+si attenda una proporzionalità.
+\end{esempio}
+
+\begin{esempio}[20. Canale gaussiano, due configurazioni]
+Con rapporto segnale-rumore di $20$ dB e banda di un megahertz:
+\[
+C=10^{6}\log_2(1+100)=6{,}66\ \text{Mbit/s}.
+\]
+Raddoppiando la potenza si passa a $\log_2 201=7{,}65$, cioè
+$7{,}65$ Mbit/s, con un guadagno del quindici per cento; raddoppiando la
+banda si arriva a $13{,}3$ Mbit/s. Allargare è più conveniente che alzare la
+voce, e il confronto vale in tutte le telecomunicazioni.
+\end{esempio}
+\end{frame}
+\end{document}

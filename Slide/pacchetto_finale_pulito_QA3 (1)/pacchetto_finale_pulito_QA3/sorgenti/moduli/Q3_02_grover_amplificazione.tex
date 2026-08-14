@@ -1,0 +1,614 @@
+% =====================================================================
+%  Capitolo 3 -- Amplificazione, trasformata e fattorizzazione
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\capitolocorrente}{Capitolo 3 \textbullet\ Amplificazione, trasformata e fattorizzazione}
+
+\title[Capitolo 3 \textbullet\ Algoritmi]{Amplificazione, trasformata e fattorizzazione}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q3-02-grover-amplificazione]{Grover e amplificazione di ampiezza}
+\renewcommand{\capitolocorrente}{Grover e amplificazione di ampiezza}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q3.02}}}\\[1mm]
+    {\LARGE\structure{\textbf{Grover e amplificazione di ampiezza}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la diffusione applicata a casi diversi, III}
+\small
+I casi seguenti mostrano il comportamento su ampiezze già amplificate.
+
+\begin{esempio}[Effetto dell'oracolo sulla media]
+Detta $\bar a$ la media prima dell'applicazione, dopo l'oracolo la sola
+ampiezza $a_w$ è divenuta $-a_w$, mentre le altre restano invariate. La nuova
+media vale
+\[
+\begin{aligned}
+\bar a'&=\frac{1}{N}\Bigl(\sum_{x\neq w}a_x-a_w\Bigr) \\
+&=\frac{1}{N}\Bigl(\sum_{x}a_x-2a_w\Bigr) \\
+&=\bar a-\frac{2a_w}{N} .
+\end{aligned}
+\]
+La media si abbassa di $2a_w/N$, quantità piccola per $N$ grande.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la diffusione applicata a casi diversi, IV}
+\small
+Con più valori negativi il comportamento cambia, e i casi seguenti lo mettono in luce.
+
+\begin{esempio}[Invarianza della media sotto la diffusione]
+Si applica la regola a ciascuna componente e si somma su tutte:
+\[
+\begin{aligned}
+\bar a''&=\frac{1}{N}\sum_x\bigl(2\bar a'-a_x\bigr) \\
+&=\frac{1}{N}\Bigl(N\cdot 2\bar a'-\sum_x a_x\Bigr) \\
+&=2\bar a'-\bar a' \\
+&=\bar a' .
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{esempio}[Conseguenza dell'invarianza]
+La media resta dunque invariata. Ne segue che, in un'iterazione completa, la
+sola variazione della media proviene dall'oracolo, mentre la diffusione
+ridistribuisce le ampiezze attorno a essa: è la combinazione a spostare il peso
+verso la soluzione.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la diffusione applicata a casi diversi, V}
+\footnotesize
+In coda si vede quando la diffusione riduca anziché aumentare l'ampiezza marcata.
+
+\begin{esempio}[Due iterazioni con $N=8$, seguite numericamente]
+Le ampiezze iniziali valgono $1/\sqrt8=0{,}3536$.
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+passo & ampiezza della soluzione & ampiezza delle altre\\
+\midrule
+iniziale & $0{,}3536$ & $0{,}3536$\\
+dopo il primo oracolo & $-0{,}3536$ & $0{,}3536$\\
+dopo la prima diffusione & $0{,}8839$ & $0{,}1768$\\
+dopo il secondo oracolo & $-0{,}8839$ & $0{,}1768$\\
+dopo la seconda diffusione & $0{,}9723$ & $-0{,}0442$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La probabilità della soluzione passa da $0{,}125$ a $0{,}781$ e poi a
+$0{,}945$, in accordo con la formula trigonometrica.
+\end{esempio}
+
+\begin{esempio}[Verifica della normalizzazione dopo due iterazioni]
+Le ampiezze finali valgono $0{,}9723$ per la soluzione e $-0{,}0442$ per
+ciascuna delle sette rimanenti. La verifica consiste nel controllare che la
+somma dei moduli quadri valga uno, come richiede la conservazione della norma
+sotto trasformazioni unitarie. Si osservi in via preliminare che il segno
+negativo delle sette ampiezze non incide sul calcolo, poiché entrano al
+quadrato, ma indica che la riflessione le ha portate al di sotto dello zero
+dopo averle già ridotte nella prima iterazione.
+\end{esempio}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Grover: verifica della normalizzazione delle ampiezze}
+\small
+Il controllo di normalizzazione va eseguito dopo ogni passaggio, e qui si svolge per intero.
+
+\begin{esempio}[Somma dei moduli quadri]
+La somma vale
+\[
+\begin{aligned}
+\sum_x|a_x|^{2}&=(0{,}9723)^{2}+7\cdot(-0{,}0442)^{2} \\
+&=0{,}94537+7\cdot 0{,}00195 \\
+&=0{,}94537+0{,}01367 \\
+&=0{,}95904 .
+\end{aligned}
+\]
+Lo scarto da uno proviene dall'arrotondamento a quattro cifre adottato nella
+tabella; ripetendo il conto con i valori esatti
+$\sin(5\vartheta)$ e $\cos(5\vartheta)/\sqrt7$ la somma vale esattamente uno.
+Il segno negativo delle ampiezze non soluzione non ha alcun effetto sulle
+probabilità, che dipendono dal solo modulo.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il piano generato da soluzione e non soluzioni}
+\footnotesize
+Gli esempi svolti mostrano che l'iterazione avvicina lo stato alla soluzione,
+e che l'avvicinamento non prosegue indefinitamente. Per stabilire quante
+iterazioni servano occorre una descrizione valida per ogni $N$, e tale
+descrizione esiste perché lo spazio in gioco, benché abbia $2^{n}$ dimensioni,
+viene percorso dallo stato lungo una superficie di dimensione due. Il resto
+della sezione consiste nel riconoscere quel piano, nel verificare che i due
+operatori non ne facciano uscire lo stato, e nel leggervi l'algoritmo come una
+rotazione.
+
+\framebreak
+
+\begin{definizionebox}[I due vettori che generano il piano]
+\[
+\ket{\beta}=\ket{w},
+\qquad
+\ket{\alpha}=\frac{1}{\sqrt{N-1}}\sum_{x\neq w}\ket{x} .
+\]
+Sono ortonormali: $\bra{ket}{\alpha}{\beta}=0$ perché la somma non contiene
+$\ket{w}$, e ciascuno ha norma unitaria per costruzione.
+\end{definizionebox}
+
+\framebreak
+
+\textbf{Lo stato iniziale nel piano.} Separando il termine $x=w$ dalla somma
+uniforme:
+\[
+\begin{aligned}
+\ket{s}&=\frac{1}{\sqrt N}\sum_{x}\ket{x} \\
+&=\frac{1}{\sqrt N}\ket{w}+\frac{1}{\sqrt N}\sum_{x\neq w}\ket{x} \\
+&=\frac{1}{\sqrt N}\ket{\beta}+\frac{\sqrt{N-1}}{\sqrt N}\ket{\alpha} .
+\end{aligned}
+\]
+
+\framebreak
+
+\textbf{Angolo iniziale.} Ponendo
+$\ket{s}=\cos\vartheta\,\ket{\alpha}+\sin\vartheta\,\ket{\beta}$ si legge
+\[
+\sin\vartheta=\frac{1}{\sqrt N},
+\qquad
+\cos\vartheta=\sqrt{\frac{N-1}{N}} .
+\]
+\framebreak
+
+Per $N$ grande $\vartheta\simeq 1/\sqrt N$ è piccolo, e lo stato iniziale è
+quasi ortogonale alla soluzione: la probabilità di trovarla misurando subito
+vale $\sin^{2}\vartheta=1/N$, cioè esattamente il valore da cui
+l'amplificazione deve partire.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Grover nel piano soluzione--non soluzioni}
+\small
+Il calcolo nel piano generato da $\ket{w}$ e $\ket{r}$ ha stabilito che lo stato iniziale si scrive con due soli
+coefficienti e che l'angolo $\vartheta$ ne misura l'inclinazione verso la
+soluzione. La figura riporta la stessa informazione in forma geometrica, ed è
+la rappresentazione a cui converrà tornare ogni volta che una formula
+dell'algoritmo appaia oscura: quasi tutte le identità che seguono sono
+enunciati di trigonometria piana su questo disegno.
+\framebreak
+
+\duepiani[0.40]{\DiagGroverPiano}{%
+I due generatori del piano sono
+\[
+\ket{\beta}=\ket w,
+\qquad
+\ket{\alpha}=\frac{1}{\sqrt{N-1}}\sum_{x\neq w}\ket x ,
+\]
+e lo stato iniziale vi si scrive come
+\[
+\ket s=\sin\vartheta\,\ket{\beta}+\cos\vartheta\,\ket{\alpha},
+\qquad
+\sin\vartheta=\frac{1}{\sqrt N}.
+\]
+Entrambi gli operatori mandano il piano in sé.
+}{%
+L'asse orizzontale del disegno è $\ket{\alpha}$ e quello verticale $\ket{\beta}$;
+l'angolo segnato fra $\ket s$ e l'orizzontale è lo stesso $\vartheta$ che
+compare nella seconda formula, e la sua piccolezza traduce il fatto che
+$1/\sqrt N$ sia piccolo. Il problema in $2^{n}$ dimensioni si riduce così a
+una questione di trigonometria piana.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Grover come rotazione, dimostrato}
+\small
+Resta da stabilire che cosa faccia esattamente una iterazione allo stato,
+ossia di quanto lo sposti dentro il piano appena descritto. La risposta si
+ottiene senza alcun calcolo matriciale, componendo le due riflessioni e
+osservando che cosa accada all'angolo. Il conto occupa tre passaggi e non
+richiede altro che la definizione di riflessione.
+
+\begin{definizionebox}[Iterazione di Grover]
+Si dice \parolachiave{iterazione di Grover} l'operatore composto
+$G=D\,U_w$, cioè l'oracolo seguito dalla diffusione. La procedura prende in
+ingresso l'oracolo che riconosce $w$, prepara lo stato uniforme $\ket{s}$,
+applica $G$ un numero prestabilito di volte e misura nella base computazionale
+per ottenere l'elemento marcato.
+\end{definizionebox}
+
+Si dimostra ora che $G$ è una rotazione del piano, e se ne determina l'angolo.
+
+\textbf{Passo 1: azione dell'oracolo.} Nel piano, $U_w$ cambia segno alla
+componente lungo $\ket{\beta}$ e lascia invariata quella lungo $\ket{\alpha}$:
+\[
+U_w\bigl(\cos\gamma\,\ket{\alpha}+\sin\gamma\,\ket{\beta}\bigr)
+=\cos\gamma\,\ket{\alpha}-\sin\gamma\,\ket{\beta} .
+\]
+È la riflessione rispetto all'asse $\ket{\alpha}$, che manda l'angolo $\gamma$
+in $-\gamma$.
+
+\textbf{Passo 2: azione della diffusione.} L'operatore $D=2\proj{s}-I$ è la
+riflessione rispetto a $\ket{s}$, che forma l'angolo $\vartheta$ con
+$\ket{\alpha}$. Una riflessione rispetto a una retta inclinata di $\vartheta$
+manda l'angolo $\gamma$ in $2\vartheta-\gamma$.
+
+\textbf{Passo 3: composizione.} Applicando prima l'oracolo e poi la
+diffusione, l'angolo passa da $\gamma$ a
+\[
+2\vartheta-(-\gamma)=\gamma+2\vartheta .
+\]
+
+\begin{formulabox}[Forma chiusa dell''iterazione di Grover]
+\[
+\boxed{\ G^{k}\ket{s}=\cos\bigl((2k+1)\vartheta\bigr)\ket{\alpha}
++\sin\bigl((2k+1)\vartheta\bigr)\ket{\beta}\ }
+\]
+La composizione di due riflessioni è una rotazione di angolo pari al doppio di
+quello fra i due assi.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Due riflessioni compongono una rotazione}
+\small
+Il risultato appena dimostrato non dipende da ipotesi specificamente quantistiche: è
+un fatto di geometria piana, valido per qualunque coppia di riflessioni, e
+merita di essere visto una volta in forma di disegno perché è il solo
+ingrediente geometrico dell'intero algoritmo. Una volta acquisito, il numero
+di iterazioni diventa una divisione fra angoli.
+\framebreak
+
+\duepiani[0.40]{\DiagGroverRotazione}{%
+Se $R_a$ e $R_b$ sono le riflessioni rispetto a due rette che formano fra loro
+l'angolo $\vartheta$, e se $v$ forma con la prima l'angolo $\varphi$, allora
+\[
+R_a v\ \text{forma}\ -\varphi,
+\qquad
+R_b R_a v\ \text{forma}\ 2\vartheta+\varphi .
+\]
+Lo spostamento vale $2\vartheta$ per ogni $\varphi$, quindi la composizione è
+una rotazione e non dipende dal punto di partenza.
+}{%
+Nel disegno il primo asse è quello delle non soluzioni, il secondo è
+$\ket s$, e l'angolo fra i due è proprio $\vartheta$. Il vettore verde è
+$R_a v$, l'immagine dell'oracolo, e quello rosso è $R_bR_av$, lo
+stato dopo la diffusione. Nessuna delle due riflessioni, presa da sola,
+avvicina lo stato alla soluzione: è la loro composizione a farlo.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Numero ottimale di iterazioni}
+\footnotesize
+Stabilito che ogni iterazione ruota lo stato di una quantità fissa, il
+problema algoritmico si riduce a una domanda di aritmetica: quante volte
+occorra sommare $2\vartheta$ per portarsi il più vicino possibile all'angolo
+retto, oltre il quale la rotazione comincia ad allontanare lo stato dalla
+soluzione. La risposta va arrotondata a un intero, e la parte più delicata
+della discussione riguarda proprio il costo di quell'arrotondamento.
+
+La probabilità di misurare la soluzione dopo $k$ iterazioni vale
+\[
+\Prob(k)=\sin^{2}\bigl((2k+1)\vartheta\bigr),
+\]
+ed è massima quando l'argomento vale $\pi/2$.
+
+\textbf{Determinazione di $k$.} Imponendo $(2k+1)\vartheta=\pi/2$:
+\[
+\begin{aligned}
+k&=\frac{\pi}{4\vartheta}-\frac12 .
+\end{aligned}
+\]
+Per $N$ grande, $\vartheta\simeq 1/\sqrt N$, quindi
+
+\begin{fisicabox}[Sovrarotazione e riduzione del successo]
+\textbf{\structure{Interpretazione del limite.}} Il fatto che un numero eccessivo di iterazioni riduca la probabilità di successo contrasta con molti procedimenti classici basati su tentativi indipendenti, nei quali ulteriori ripetizioni non riducono la probabilità cumulativa di successo. Anche qui l'immagine ondulatoria ha funzione esplicativa, mentre il risultato quantitativo resta quello stabilito dalla formula. L'iterazione non aggiunge peso alla soluzione: ruota di un angolo fisso il vettore che descrive lo stato, e una rotazione che prosegue oltre il bersaglio se ne allontana esattamente come vi si avvicina.
+
+L'analogia con lo schermo di Young chiarisce il segno del fenomeno: spostandosi sullo schermo si incontra un massimo e poi un minimo perché la differenza di fase continua a crescere, e ciò che corrisponde ad accordo diventa opposizione. Nel caso della ricerca la variabile non è la posizione sullo schermo ma il numero di iterazioni; il conto va fermato quando l'accordo fra i contributi sull'esito marcato è massimo.
+\end{fisicabox}
+
+\begin{formulabox}[Numero ottimale di iterazioni]
+\[
+\boxed{\ k_{\text{ott}}=\left\lfloor\frac{\pi}{4}\sqrt N\right\rfloor\ }
+\]
+\end{formulabox}
+
+Poiché $k$ deve essere intero, la probabilità non raggiunge esattamente uno
+salvo casi particolari, ma vi si avvicina rapidamente al crescere di $N$.
+
+La ragione è che l'errore di arrotondamento su $k$ vale al più mezza unità,
+e si traduce in un errore angolare al più $\vartheta$. Poiché la probabilità
+è $\sin^{2}$ di un angolo prossimo a $\pi/2$, dove il seno ha derivata nulla,
+un errore angolare di ordine $\vartheta$ produce un errore di probabilità di
+ordine $\vartheta^{2}$, cioè $1/N$. La probabilità di insuccesso
+decade come l'inverso della dimensione dello spazio, e già per $N=1024$ è
+inferiore a un millesimo.
+
+\begin{definizionebox}[Angolo di Grover]
+Si dice \parolachiave{angolo di Grover} la quantità $\vartheta$ definita da
+$\sin\vartheta=\sqrt{M/N}$, con $M$ il numero di soluzioni. L'angolo $\vartheta$ determina
+insieme la probabilità iniziale di successo, pari a $\sin^{2}\vartheta$, e la
+velocità di convergenza, poiché ogni iterazione fa avanzare di $2\vartheta$.
+\end{definizionebox}
+
+\begin{esempio}[Valori per alcuni $n$, calcolati]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $N$ & $k_{\text{ott}}$ & $\Prob$ di successo\\
+\midrule
+$2$ & $4$ & $1$ & $1{,}0000$\\
+$3$ & $8$ & $2$ & $0{,}9453$\\
+$4$ & $16$ & $3$ & $0{,}9613$\\
+$10$ & $1024$ & $25$ & $0{,}9995$\\
+$20$ & $1\,048\,576$ & $804$ & $1{,}0000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Il caso $n=2$ è esatto perché $\vartheta=\pi/6$ e $3\vartheta=\pi/2$
+esattamente. Per $n=3$ la probabilità è la più bassa della tabella, poiché
+l'arrotondamento di $k$ è il meno favorevole.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Andamento della probabilità di successo}
+\small
+Iterare oltre l'ottimo peggiora il risultato, ed è opportuno vedere insieme la
+curva e l'espressione analitica $P_k=\sin^2((2k+1)\vartheta)$ che ne determina l'andamento.
+
+\framebreak
+
+\duepianilargo[0.62]{\DiagGroverProbabilita}{%
+Poiché ogni iterazione aggiunge $2\vartheta$ all'angolo,
+\[
+\Prob(w)=\sin^{2}\big((2k+1)\vartheta\big),
+\]
+funzione periodica di periodo $\pi/\vartheta$ nella variabile $k$. Con $M$
+soluzioni anziché una si ha $\sin\vartheta=\sqrt{M/N}$ e l'ottimo diventa
+$(\pi/4)\sqrt{N/M}$.
+}{%
+Il massimo della curva corrisponde all'argomento del seno pari a un angolo
+retto, e la ricaduta successiva al suo superamento: sono lo stesso fatto visto
+sul disegno del piano, dove la rotazione oltrepassa la soluzione e se ne
+allontana. Ne segue che il numero di iterazioni va calcolato in anticipo, e
+che per calcolarlo occorre conoscere $N$ e il numero di soluzioni.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: amplificazione in casi concreti}
+\footnotesize
+L'amplificazione si applica ora a casi in cui i conti si eseguono a mano.
+
+\begin{esempio}[Esattezza del caso $N=4$]
+Con $N=4$ si ha $\sin\vartheta=1/2$, quindi $\vartheta=\pi/6$. Dopo una
+iterazione l'angolo vale
+\[
+3\vartheta=3\cdot\frac{\pi}{6}=\frac{\pi}{2},
+\]
+e $\sin^{2}(\pi/2)=1$. È il solo caso in cui l'arrotondamento non introduce
+perdita, e coincide con il risultato ottenuto in precedenza per via algebrica.
+\end{esempio}
+
+\begin{esempio}[Il caso meno favorevole della tabella]
+Con $N=8$ si ha $\vartheta=\arcsin(1/\sqrt8)=0{,}3614$. Il valore ideale di
+$k$ sarebbe
+\[
+\frac{\pi}{4\cdot 0{,}3614}-\frac12=1{,}674,
+\]
+che arrotondato dà $2$. L'angolo raggiunto è $5\vartheta=1{,}807$ contro
+$\pi/2=1{,}571$: si è superato l'ottimo, e la probabilità scende a
+$\sin^{2}(1{,}807)=0{,}9453$.
+\end{esempio}
+
+\begin{esempio}[Ricerca con più soluzioni]
+Se le soluzioni sono $M=4$ su $N=1024$, l'angolo iniziale soddisfa
+$\sin\vartheta=\sqrt{4/1024}=1/16$, e l'ottimo diventa
+\[
+k=\left\lfloor\frac{\pi}{4}\sqrt{\frac{1024}{4}}\right\rfloor
+=\left\lfloor\frac{\pi}{4}\cdot 16\right\rfloor=12 .
+\]
+Più soluzioni riducono il numero di iterazioni, in ragione della radice del
+loro numero.
+\end{esempio}
+
+\begin{errorebox}[Se il numero di soluzioni è ignoto]
+Il conto precedente richiede $M$. Quando $M$ non è noto, l'input disponibile
+resta il solo oracolo di marcatura e si impiega una variante che prova numeri
+di iterazioni crescenti secondo una progressione geometrica, con un costo che
+resta dell'ordine di $\sqrt{N/M}$ ma con una costante maggiore. Il caso
+$M=0$ non si distingue in alcun modo da $M$ piccolo se non esaurendo la
+ricerca.
+\end{errorebox}
+\end{frame}
+
+% =====================================================================
+\section[Trasformata di Fourier]{La trasformata di Fourier quantistica}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Limite dell'amplificazione}
+\small
+La sezione sull'amplificazione di ampiezza ha stabilito insieme un risultato compiuto e un limite, e proprio quel limite motiva il cambio di struttura algoritmica che segue.
+L'amplificazione risolve un problema del tutto generale, e proprio in ragione
+di questa generalità il guadagno che offre è soltanto quadratico: il limite
+inferiore dimostrato da Bennett e collaboratori esclude qualunque
+miglioramento nel modello a interrogazioni.
+
+Per ottenere di più occorre rinunciare alla generalità e rivolgersi a problemi
+dotati di struttura. La domanda diventa allora quale struttura sia sfruttabile,
+e la risposta già suggerita dal capitolo 2 è la periodicità: il
+problema di Simon vi si riduceva, e la trasformata di Hadamard vi funzionava
+perché il gruppo sottostante era $(\mathbb{Z}_2)^{n}$.
+
+\begin{nucleo}[Il passaggio che questa sezione compie]
+La periodicità dell'esponenziale modulare, che è la struttura su cui poggia la
+fattorizzazione, vive in $\mathbb{Z}_N$ e non in $(\mathbb{Z}_2)^{n}$. Le
+fasi che vi compaiono diventano radici $N$-esime dell'unità e cessano di essere semplici segni, e la
+trasformata di Hadamard non è più sufficiente. Occorre lo strumento che in analisi
+riconosce le periodicità, cioè la trasformata di Fourier, tradotto in forma
+di circuito.
+\end{nucleo}
+
+Il percorso della sezione procede in tre passi. Si richiama anzitutto la
+trasformata discreta nella forma classica, poiché la versione quantistica ne è
+la traduzione sulle ampiezze e non un oggetto autonomo. Si definisce pertanto
+l'operatore quantistico e se ne dimostra l'unitarietà. Si ricava infine la
+fattorizzazione che rende il circuito polinomiale, e da essa la sua struttura
+esplicita.
+
+\begin{metodobox}[Nozioni presupposte]
+Del capitolo 1: numeri complessi in forma esponenziale, radici dell'unità,
+prodotto interno hermitiano. Del capitolo 2: prodotto tensoriale, stati
+separabili ed entangled, porte controllate. Nulla di quanto segue richiede
+altro.
+\end{metodobox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{La trasformata discreta di Fourier}
+\small
+È opportuno procedere per gradi, e il primo grado non è quantistico. La
+trasformata di Fourier è uno strumento dell'analisi numerica, in uso da due
+secoli e privo di qualunque riferimento alla meccanica quantistica; la
+versione che comparirà nel circuito è la stessa applicazione lineare, scritta
+sulle ampiezze di un registro anziché sulle componenti di un vettore di dati.
+Chi abbia già incontrato la trasformata in un corso di segnali ritroverà qui
+ciò che conosce, e potrà leggere questa diapositiva come un promemoria di
+notazione; chi non l'abbia incontrata troverà nelle prossime pagine tutto
+quanto occorre, senza rinvii esterni.
+
+Vale una precisazione opposta a quella che ci si attenderebbe: la difficoltà
+del seguito non sta nella trasformata, che è una somma di esponenziali, ma nel
+fatto che sul registro essa produce uno stato di cui non si possono leggere i
+coefficienti. Tenere separati i due piani, l'applicazione lineare da un lato e
+ciò che la misura consente di estrarne dall'altro, evita la confusione più
+frequente in questa parte del corso.
+
+Prima dell'introduzione della versione quantistica occorre dunque disporre della
+trasformata discreta nella forma in cui si impiega in analisi numerica,
+poiché la seconda ne è la traduzione sulle ampiezze e non un oggetto nuovo.
+
+\begin{fisicabox}[Il fatto fisico che lo impone: il reticolo di diffrazione]
+\textbf{\structure{Analogia fisica.}} La trasformata ha un corrispettivo ottico che è opportuno tenere presente in tutta la sezione. Un reticolo di diffrazione è una schiera di molte fenditure equidistanti: ciascuna contribuisce con un'ampiezza, le fasi crescono linearmente con la posizione della fenditura, e sullo schermo si osservano massimi stretti soltanto nelle direzioni in cui tutte le fasi si accordano. Aumentando il numero di fenditure i massimi si stringono, e la loro posizione dipende dal passo del reticolo.
+
+La trasformata di Fourier compie l'analogo discreto di questo calcolo: somma contributi le cui fasi crescono linearmente con l'indice e restituisce un valore grande soltanto dove l'accordo è totale. La corrispondenza non riguarda un mezzo materiale, ma la struttura matematica delle fasi che si sommano o si cancellano. La ricerca del periodo, alla fine del capitolo, misurerà un passo incognito osservando dove cadano i massimi, in corrispondenza con il procedimento fisico usato in laboratorio con un reticolo di passo ignoto.
+\end{fisicabox}
+
+\begin{definizionebox}[Trasformata discreta di Fourier]
+Dato un vettore $x=(x_0,\dots,x_{N-1})$ di numeri complessi, la sua
+\parolachiave{trasformata discreta di Fourier}, nella convenzione unitaria qui adottata, è il vettore $y$ di componenti
+\[
+y_k=\frac{1}{\sqrt N}\sum_{j=0}^{N-1}x_j\,\omega^{jk},
+\qquad
+\omega=e^{2\pi\ii/N} .
+\]
+La normalizzazione con $1/\sqrt N$ rende la trasformazione unitaria; altre
+convenzioni impiegano $1/N$ su un verso soltanto.
+\end{definizionebox}
+
+
+\diagrammacommentato[0.60]{\DiagRadiciUnita}{%
+Le fasi che compaiono nella trasformata sono le radici $N$-esime dell'unità. La loro somma si annulla per ogni esponente non nullo, ed è precisamente questa identità a garantire l'ortogonalità delle righe e quindi l'unitarietà dell'operatore.}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Interpretazione della trasformata discreta}
+\small
+\textbf{\structure{Interpretazione.}} La definizione appena data è una regola di calcolo e non dice ancora perché lo
+si debba eseguire. Il significato si coglie osservando che cosa sia la somma
+che vi compare: un prodotto scalare fra il vettore dei dati e una successione
+che oscilla, sui medesimi $N$ punti, con una frequenza fissata. La trasformata
+confronta dunque il segnale con un catalogo di oscillazioni pure e riporta,
+per ciascuna, quanto le somigli.
+
+La componente $y_k$ misura quanto il vettore di
+partenza somigli all'onda di frequenza $k$, campionata negli $N$ punti. Una
+successione periodica di periodo $r$, con $r$ divisore di $N$, ha trasformata
+concentrata sui multipli di $N/r$ e nulla altrove: è la proprietà su cui si
+fondano gli algoritmi di questo capitolo.
+
+\framebreak
+\diagrammacommentato[0.62]{\DiagDFTperiodica}{%
+La periodicità, che nel dominio di partenza è distribuita su tutti i campioni, diventa un picco singolo nel dominio trasformato. La posizione del picco individua il periodo secondo $k=N/r$, ed è la conversione della periodicità in posizione del picco la proprietà che gli algoritmi del capitolo impiegano.}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la trasformata discreta su casi elementari}
+\small
+Due casi bastano a rendere concreta l'affermazione precedente, e sono i due
+estremi: una successione che non oscilla affatto e una concentrata in un solo
+punto. Entrambi si calcolano a mano con quattro campioni, e il loro confronto
+anticipa la reciprocità fra i due domini che governerà tutta la parte
+successiva del capitolo.
+
+\begin{esempio}[Trasformata di una successione costante]
+Sia $x_j=1$ per ogni $j$, con $N=4$. Allora
+\[
+\begin{aligned}
+y_0&=\tfrac12\bigl(1+1+1+1\bigr)=2,\\
+y_1&=\tfrac12\bigl(1+\ii-1-\ii\bigr)=0,\\
+y_2&=\tfrac12\bigl(1-1+1-1\bigr)=0,\\
+y_3&=\tfrac12\bigl(1-\ii-1+\ii\bigr)=0 .
+\end{aligned}
+\]
+Tutta l'energia si concentra sulla componente di frequenza nulla, come deve
+essere per una successione priva di oscillazioni.
+\end{esempio}
+
+\begin{esempio}[Trasformata di una successione di periodo due]
+Sia $x=(1,-1,1,-1)$, che oscilla con periodo due. Si calcola
+\[
+\begin{aligned}
+y_0&=\tfrac12\bigl(1-1+1-1\bigr)=0,\\
+y_1&=\tfrac12\bigl(1-\ii-1+\ii\bigr)=0,\\
+y_2&=\tfrac12\bigl(1+1+1+1\bigr)=2,\\
+y_3&=\tfrac12\bigl(1+\ii-1-\ii\bigr)=0 .
+\end{aligned}
+\]
+L'unica componente non nulla è $y_2$, cioè $k=N/r=4/2$. La posizione del picco
+individua il periodo: è esattamente il meccanismo che la ricerca del periodo
+impiega su scala maggiore.
+\end{esempio}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Reciprocità fra i due domini}
+\small
+La reciprocità fra dominio di partenza e dominio delle frequenze si vede meglio su un caso estremo.
+
+\begin{esempio}[Successione impulsiva]
+Sia $x=(1,0,0,0)$. Allora $y_k=\tfrac12$ per ogni $k$: la trasformata è
+uniforme. Confrontando con il primo esempio si osserva la reciprocità fra i
+due domini, per cui una concentrazione in uno corrisponde a una dispersione
+nell'altro. È l'analogo discreto della relazione fra posizione e impulso
+incontrata nel capitolo 1.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Costo della trasformata: dalla definizione all'algoritmo veloce}
+\small
+\textbf{Costo della valutazione diretta.} Ciascuna delle $N$ componenti $y_k$
+richiede una somma di $N$ termini, quindi
+\[
+N\times N=N^{2}
+\]
+moltiplicazioni complesse. Per $N=10^{6}$ sono $10^{12}$ operazioni,
+proibitive su un elaboratore ordinario.
+
+\end{frame}
+\end{document}

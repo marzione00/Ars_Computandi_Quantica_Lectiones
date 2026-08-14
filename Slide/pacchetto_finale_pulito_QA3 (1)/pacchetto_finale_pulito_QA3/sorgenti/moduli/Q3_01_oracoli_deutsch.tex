@@ -1,0 +1,765 @@
+% =====================================================================
+%  Capitolo 3 -- Amplificazione, trasformata e fattorizzazione
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\capitolocorrente}{Capitolo 3 \textbullet\ Amplificazione, trasformata e fattorizzazione}
+
+\title[Capitolo 3 \textbullet\ Algoritmi]{Amplificazione, trasformata e fattorizzazione}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q3-01-oracoli-deutsch]{Oracoli, kickback e Deutsch--Jozsa}
+\renewcommand{\capitolocorrente}{Oracoli, kickback e Deutsch--Jozsa}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q3.01}}}\\[1mm]
+    {\LARGE\structure{\textbf{Oracoli, kickback e Deutsch--Jozsa}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Capitolo 3}}}\\[1mm]
+    {\LARGE\structure{\textbf{Amplificazione, trasformata e fattorizzazione}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Ricerca non strutturata e amplificazione di ampiezza; trasformata di
+      Fourier quantistica; stima di fase; ricerca del periodo e
+      fattorizzazione, con tutti i passaggi svolti.
+    \end{minipage}\\
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+\indicedelcorso
+
+
+\begin{frame}[allowframebreaks=0.98]{Indicazioni di lettura}
+\small
+Il corso procede su tre binari paralleli, e ciascuno ha un colore che
+resta lo stesso in tutti i capitoli. Il primo riporta l'esperimento che
+rende obbligatoria una regola di calcolo; il secondo il formalismo e la
+sua dimostrazione; il terzo la verifica numerica, cioè che cosa il
+codice mostri e che cosa il conto a mano non mostri.
+
+\legendapiani
+
+\begin{codicebox}[Esempio di riquadro del piano del codice]
+I riquadri di questo colore contengono il rimando all'esperimento
+numerico corrispondente, con l'indicazione di che cosa debba risultare.
+\end{codicebox}
+\end{frame}
+
+% =====================================================================
+\section[Amplificazione]{Amplificazione di ampiezza}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Dai registri entangled agli algoritmi quantistici}
+\footnotesize
+Il capitolo 2 ha stabilito lo schema comune degli algoritmi a promessa:
+sovrapposizione uniforme, oracolo che scrive nelle fasi, trasformazione che
+converte le fasi in probabilità, misura. Gli algoritmi trattati là
+risolvevano problemi costruiti su misura, con una promessa che escludeva la
+maggior parte delle funzioni: Deutsch e Jozsa richiedono che la funzione sia
+costante oppure esattamente bilanciata, Bernstein e Vazirani che sia un
+prodotto scalare, Simon che possieda un periodo nascosto. In ciascun caso la
+promessa restringe lo spazio delle funzioni a una frazione infinitesima, e
+proprio per questo consente un vantaggio così ampio.
+
+Il passaggio successivo mette in relazione due problemi di natura diversa. Il primo, la ricerca
+in un insieme privo di struttura, non ha promessa alcuna: la soluzione può
+essere qualunque ingresso, e il vantaggio ottenibile scende di conseguenza da
+esponenziale a quadratico. Il secondo, la fattorizzazione, ha una struttura
+genuina e non artificiale, la periodicità dell'esponenziale modulare, e
+conserva il vantaggio esponenziale.
+
+Lo schema in quattro passi resta il medesimo in entrambi i casi: preparazione dell'input, scrittura dell'informazione nelle fasi, trasformazione di ricombinazione e misura dell'output. Cambia però la trasformazione che converte le fasi in probabilità. Nel caso precedente è la trasformata di
+Hadamard, adeguata al gruppo $(\mathbb{Z}_2)^{n}$ dove le fasi si riducono a
+segni; nel caso presente diventa la trasformata di Fourier su $\mathbb{Z}_N$, dove le fasi
+sono radici dell'unità di ordine qualunque. Il cambiamento di gruppo è
+l'unica differenza sostanziale, e da esso discende tutto il resto.
+
+\begin{errorebox}[Anticipazioni già presenti nel materiale precedente]
+Il laboratorio 2 implementa l'algoritmo di Grover su due qubit nel notebook
+66 e l'operatore di diffusione nel 67, in forma di esempio eseguibile. Qui
+entrambi vengono ricavati dal principio, con la geometria che ne giustifica
+il numero di iterazioni. Va inoltre segnalato che il termine \emph{diffusione}
+compare nel capitolo 1 in tutt'altro senso, riferito alla diffusione di
+Compton: le due nozioni non hanno alcun rapporto.
+\end{errorebox}
+
+\begin{metodobox}[Prerequisiti assunti]
+Del capitolo 1: postulati, sfera di Bloch, porte a un qubit, regola di Born.
+Del capitolo 2: registri e prodotto tensoriale, oracoli e ritorno di fase,
+complessità di interrogazione, il problema del sottogruppo nascosto nel caso
+di $(\mathbb{Z}_2)^{n}$. Tutto il resto viene costruito.
+\end{metodobox}
+
+L'ordine espositivo tratta la ricerca prima della fattorizzazione, e la ragione non
+è cronologica. La ricerca richiede un solo strumento nuovo, la riflessione,
+e la sua geometria è rappresentabile direttamente in due dimensioni; la fattorizzazione
+ne richiede tre sovrapposti, la trasformata di Fourier, la stima di fase e la
+riduzione aritmetica dal periodo ai fattori, e la stessa idea vi agisce dietro
+una catena di passaggi. Chi legga nell'ordine incontrerà perciò prima il caso
+trasparente e poi quello in cui il medesimo meccanismo resta nascosto.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il problema della ricerca non strutturata}
+\footnotesize
+Prima dell'introduzione del formalismo è utile fissare in lingua ordinaria il problema, l'input disponibile, le condizioni del modello e il tipo di output richiesto. Si consideri un archivio in cui ogni
+fascicolo appare identico agli altri dall'esterno, e in cui l'unico modo di
+stabilire se un fascicolo sia quello giusto consiste nell'aprirlo e leggerlo.
+Non esiste un indice, non esiste un ordinamento, e nessuna proprietà del
+numero di protocollo suggerisce dove guardare. La domanda è quanti fascicoli
+occorra aprire prima di trovare quello cercato, e se un dispositivo
+quantistico ne debba aprire meno. La definizione che segue traduce questa
+situazione nei termini in cui la risposta si può dimostrare.
+
+\begin{fisicabox}[Significato dell'interrogazione coerente]
+In apertura occorre correggere in modo esplicito l'immagine più diffusa e più fuorviante, quella secondo cui un dispositivo quantistico proverebbe tutte le chiavi contemporaneamente e riferirebbe quale sia quella giusta. Se così fosse la ricerca costerebbe una sola interrogazione, e invece ne costa la radice quadrata del numero di chiavi.
+
+L'immagine dello schermo di Young è corretta solo come analogia dell'interferenza. Il fascio attraversa entrambe le fenditure, e in questo senso esplora entrambi i cammini; ma sullo schermo arriva un punto solo, e ciò che l'esplorazione simultanea produce non è un elenco di risposte, bensì una figura in cui certe zone si sono spente e altre rinforzate. Un algoritmo quantistico usa lo stesso principio formale di somma delle ampiezze: non raccoglie risposte, ma dispone le fasi perché la misura favorisca gli esiti utili. Il limite dell'immagine è altrettanto importante: nel circuito non esistono traiettorie osservabili fra una porta e la successiva, ma componenti di stato che contribuiscono coerentemente alla distribuzione finale.
+
+\end{fisicabox}
+
+\framebreak
+
+\figuraslide[0.50]{\DiagSovrapposizioneNonBasta}
+
+\begin{definizionebox}[Problema della ricerca non strutturata]
+Nel modello a oracolo, si dispone di una funzione $f:\{0,1\}^{n}\to\{0,1\}$ che vale uno su un solo
+ingresso $w$, detto \parolachiave{soluzione} o elemento marcato, e zero su
+tutti gli altri. Il problema consiste nel determinare $w$. La funzione si dice
+\parolachiave{non strutturata} quando nessuna proprietà algebrica o d'ordine
+del suo dominio è nota o utilizzabile: l'unico modo di ottenere informazione
+consiste nell'interrogarla su un ingresso alla volta.
+\end{definizionebox}
+
+\textbf{\structure{Ipotesi del problema.}} La qualificazione «non strutturata» richiede una verifica, poiché è la qualificazione non strutturata a
+determinare la difficoltà. Una funzione può essere perfettamente nota e
+tuttavia non strutturata rispetto al problema posto: la funzione che verifica
+se una chiave decifra correttamente un messaggio è calcolabile in pochi
+microsecondi, e ciò nondimeno non fornisce alcuna indicazione su quale chiave
+provare. La struttura mancante non è quella della funzione ma quella della
+relazione fra ingressi vicini e uscite vicine, che qui è assente per
+costruzione: gli algoritmi crittografici sono progettati proprio perché tale
+relazione non esista.
+
+Stabilito che l'unica via di accesso all'informazione sia l'interrogazione
+della funzione, diventa naturale contare le interrogazioni e trascurare ogni
+altra risorsa. La scelta non è una comodità di calcolo: è la sola che consenta
+di dimostrare limiti inferiori validi per qualunque algoritmo, poiché
+prescinde da come l'algoritmo sia scritto e da quale macchina lo esegua.
+
+\begin{definizionebox}[Interrogazione]
+Si dice \parolachiave{interrogazione}, o invocazione dell'oracolo, una singola
+applicazione di $U_f$. Il costo di un algoritmo in questo modello è, per definizione, il numero
+di interrogazioni, mentre ogni altra risorsa viene lasciata fuori dalla misura di costo. È il modello
+introdotto nel capitolo 2, e resta quello in cui si dimostrano i limiti
+inferiori.
+\end{definizionebox}
+
+\textbf{Costo classico.} Interrogando gli ingressi in un ordine qualunque, la
+soluzione si trova dopo un numero di interrogazioni che in media vale
+\[
+\frac{1}{N}\sum_{k=1}^{N}k=\frac{N+1}{2}\simeq\frac{N}{2},
+\]
+con $N=2^{n}$. Nel caso peggiore servono $N$ interrogazioni. Nessun algoritmo
+classico fa meglio, poiché ogni interrogazione esclude al più un ingresso.
+
+\begin{nucleo}[Differenza rispetto ai problemi del capitolo 2]
+Là la promessa garantiva che la funzione appartenesse a una classe ristretta,
+e l'algoritmo sfruttava quella struttura. Qui non vi è alcuna promessa: la
+soluzione può essere qualunque ingresso, e la difficoltà è la condizione generica.
+\end{nucleo}
+
+\framebreak
+\diagrammacommentato[0.38]{\DiagRicercaClassica}{%
+Ogni interrogazione esclude un solo ingresso, e la posizione della soluzione resta uniforme sui rimanenti. Ne segue che nessun ordine di scansione migliora la media, e che il costo classico è irriducibilmente lineare in $N$.}
+
+Il costo classico è così fissato a $N/2$ interrogazioni in media, e ogni
+guadagno dovrà venire da una via che il calcolatore classico non possiede:
+preparare una sovrapposizione che rappresenti tutti gli ingressi, interrogare
+la funzione su tale sovrapposizione e trattare poi il risultato come un unico
+oggetto di ampiezze anziché come una collezione di risposte separate. I due strumenti che rendono operativa la possibilità di interrogare la funzione su tutti gli ingressi come unico oggetto sono
+l'oracolo di fase e la riflessione attorno alla media, e occupano le prossime
+due diapositive; la loro composizione ripetuta è l'intero algoritmo.
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{L'oracolo che marca la soluzione}
+\small
+\textbf{\structure{Motivazione.}} Il primo strumento risponde a una difficoltà elementare. La funzione $f$
+distingue la soluzione dalle altre voci nella forma reversibile $\ket{x}\ket{y}\mapsto\ket{x}\ket{y\oplus f(x)}$. Il registro di uscita non deve essere misurato: può rimanere coerente, essere disaccoppiato con uncomputing, oppure essere preparato in modo da trasferire la risposta in una fase. Per Grover conviene usare quest'ultima forma, così da evitare entanglement residuo con il target. Quel luogo è la fase, e il
+meccanismo che ve la deposita è il ritorno di fase già incontrato nel
+capitolo 2.
+
+\begin{fisicabox}[Motivazione fisica della codifica in fase]
+\textbf{\structure{Interpretazione.}} La scelta di depositare la risposta in una fase anziché lasciarla entangled con un registro bersaglio ripete, in forma computazionale, la lezione dell'interferenza: contributi associati a rami diversi interferiscono solo se nessun sistema conserva una traccia distinguibile che li separi. Un registro bersaglio coerente non è un problema in sé; lo diventa se resta correlato con $x$ al momento della ricombinazione.
+
+Il phase kickback evita proprio questo residuo: il bersaglio preparato in $\ket-$ torna nello stesso stato, mentre il segno $(-1)^{f(x)}$ resta sull'ampiezza del ramo $x$. L'operatore di diffusione converte poi questa differenza di fase in una differenza di modulo, cioè in qualcosa che la regola di Born trasforma in probabilità di successo.
+\end{fisicabox}
+
+\begin{definizionebox}[Oracolo di fase]
+Si dice \parolachiave{oracolo di fase} l'operatore che, preparato l'ausiliario
+in $\ket-$, agisce sul registro di ingresso secondo
+\[
+U_f\ket{x}=(-1)^{f(x)}\ket{x} .
+\]
+È la forma introdotta nel capitolo 2 come conseguenza del ritorno di fase.
+\end{definizionebox}
+
+Il termine \emph{oracolo} designa una scatola nera di cui si conosce il
+comportamento ingresso-uscita ma non la realizzazione interna, e il cui uso si
+conta come un'unità di costo. La convenzione risale alla teoria della
+calcolabilità, dove serve a definire riducibilità relative; nel calcolo
+quantistico assume un significato aggiuntivo, poiché l'oracolo deve essere un
+circuito reversibile e non una consultazione di tabella. Nell'uso concreto
+l'oracolo contiene il criterio per riconoscere la risposta, e non la risposta stessa, e la sua
+costruzione ha un costo che il conteggio delle interrogazioni non registra.
+
+\textbf{Forma esplicita.} Poiché $f$ vale uno soltanto su $w$,
+\[
+U_w=I-2\proj{w},
+\]
+come si verifica applicandola agli stati di base: su $\ket{w}$ dà
+$\ket{w}-2\ket{w}=-\ket{w}$, su ogni altro $\ket{x}$ dà $\ket{x}$, poiché
+$\bra{ket}{w}{x}=0$.
+
+\begin{nucleo}[Interpretazione geometrica]
+L'operatore $I-2\proj{w}$ è una riflessione rispetto all'iperpiano ortogonale
+a $\ket{w}$. Cambia segno alla sola componente lungo la soluzione e lascia
+invariato tutto il resto. Non modifica alcun modulo, quindi le probabilità di
+misura restano immutate: applicando l'oracolo e misurando subito non si
+otterrebbe alcuna informazione.
+\end{nucleo}
+
+Quest'ultima osservazione merita di essere trattenuta, perché è il motivo per
+cui l'algoritmo ha due operatori e non uno. L'oracolo sa dove sia la soluzione
+e lo dichiara, ma lo dichiara in una grandezza che nessuno strumento di misura
+legge. La diapositiva seguente costruisce l'operatore che traduce quella
+dichiarazione in una differenza di modulo, cioè in qualcosa che la regola di
+Born sappia trasformare in probabilità.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{L'operatore di diffusione, ricavato}
+\small
+L'oracolo, da solo, non produce alcun effetto osservabile: cambia un segno e
+lascia invariati tutti i moduli. Occorre una seconda operazione che converta
+quella differenza di segno in una differenza di ampiezza, cioè in qualcosa che
+la misura sappia distinguere. La si costruisce come riflessione rispetto allo
+stato di partenza.
+
+\begin{definizionebox}[Riflessione rispetto a un vettore]
+Dato uno stato normalizzato $\ket v$, l'operatore $2\proj{v}-I$ conserva la
+componente lungo $\ket v$ e cambia segno a tutto ciò che vi è ortogonale: è
+una \parolachiave{riflessione} rispetto alla retta generata da $\ket v$.
+L'operatore $I-2\proj{v}$ è la riflessione complementare, che cambia segno
+alla sola componente lungo $\ket v$.
+\end{definizionebox}
+
+Entrambe le forme compaiono nell'algoritmo, ed è utile tenerle distinte:
+l'oracolo è del secondo tipo, con $\ket v=\ket w$; la diffusione è del primo,
+con $\ket v=\ket{s}$.
+
+\begin{definizionebox}[Operatore di diffusione]
+Si dice \parolachiave{operatore di diffusione}, o \parolachiave{riflessione
+attorno alla media}, l'operatore $D=2\proj{s}-I$, dove $\ket{s}$ è la
+sovrapposizione uniforme. Il termine \emph{diffusione} è quello introdotto da
+Grover e non ha alcun rapporto con la diffusione dei fotoni discussa
+nel capitolo 1.
+\end{definizionebox}
+
+\textbf{Costruzione.} Sia $\ket{s}=\frac{1}{\sqrt N}\sum_x\ket{x}$ la
+sovrapposizione uniforme. Si definisce
+\[
+D=2\proj{s}-I .
+\]
+
+\textbf{Verifica dell'unitarietà.} Poiché $\proj{s}$ è un proiettore, vale
+$\proj{s}^{2}=\proj{s}$, e quindi
+\[
+\begin{aligned}
+D^{\dagger}D&=(2\proj{s}-I)(2\proj{s}-I)\\
+&=4\proj{s}-4\proj{s}+I\\
+&=I .
+\end{aligned}
+\]
+
+\textbf{Azione sulle ampiezze.} Scrivendo uno stato come
+$\ket{\psi}=\sum_x a_x\ket{x}$ e detta $\bar a$ la media delle ampiezze,
+\[
+D\ket{\psi}=\sum_x\bigl(2\bar a-a_x\bigr)\ket{x},
+\]
+poiché $\bra{ket}{s}{\psi}=\frac{1}{\sqrt N}\sum_x a_x=\sqrt N\,\bar a$.
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Forma finale dell'operatore di diffusione}
+\small
+\textbf{\structure{Risultato del calcolo.}} Il calcolo dello stato dopo oracolo e diffusione ha prodotto una scrittura di una riga,
+ed è quella scrittura a contenere tutto il contenuto operativo della
+diffusione. Occorre isolarla e analizzarla con particolare attenzione, perché da essa
+discendono per via elementare sia l'effetto amplificante sia il limite oltre
+il quale l'amplificazione si inverte.
+
+\begin{fisicabox}[Il fatto fisico che lo impone: somma di ampiezze e non di probabilità]
+L'operazione seguente è impossibile su una distribuzione di probabilità, come la diapositiva sui limiti dell'analogia mostrerà per via algebrica; la ragione fisica è quella incontrata nel capitolo 1. Le probabilità sono numeri non negativi e la loro somma non si annulla mai, mentre le ampiezze portano un segno, e due contributi di pari modulo e segno opposto danno zero. La frangia scura della doppia fenditura fornisce l'esempio fisico di tale annullamento, senza identificare il circuito con l'apparato ottico. L'analogia è quindi valida sul piano della somma coerente dei contributi, non sul piano della geometria sperimentale concreta.
+
+L'amplificazione lo sfrutta al contrario di come lo si incontra di solito: anziché servirsi della cancellazione per spegnere un esito, la impiega per spegnere tutti gli esiti sbagliati insieme, cosicché il peso distribuito su tali esiti si accumuli sull'unico rimasto.
+\end{fisicabox}
+
+\begin{formulabox}[Diffusione come riflessione attorno alla media]
+\[
+\boxed{\ a_x\ \longmapsto\ 2\bar a-a_x\ }
+\]
+\end{formulabox}
+
+La trasformazione $a_x\mapsto 2\bar a-a_x$ non descrive soltanto un aggiornamento algebrico delle ampiezze: si interpreta come una riflessione nel senso elementare del termine, poiché la
+distanza di $a_x$ dalla media cambia segno e resta invariata in modulo. Una
+componente che stia $\delta$ sopra la media si porta a $\delta$ sotto, e
+viceversa. Ne segue direttamente che la media stessa resta invariata, e che
+la trasformazione è involutoria: applicandola due volte si torna al punto di
+partenza, come deve essere per una riflessione.
+
+L'effetto amplificante nasce dalla combinazione con l'oracolo. Dopo
+l'applicazione di quest'ultimo l'ampiezza della soluzione è l'unica negativa,
+e giace dunque molto sotto la media, che resta prossima al valore comune delle
+altre. La riflessione la porta molto sopra, mentre le altre, che stavano
+appena sopra la media, si portano appena sotto. Il divario cresce a ogni
+ripetizione, ed è l'aumento progressivo dell'ampiezza marcata a motivare il nome \emph{amplificazione}.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Effetto amplificante della riflessione attorno alla media}
+\footnotesize
+L'argomento appena esposto è qualitativo, ed è opportuno sottoporlo a un caso in
+cui i conti si facciano per intero e a mente. Il caso più piccolo che non sia
+non degenere ha quattro ingressi: abbastanza da distinguere la soluzione dalle
+altre, abbastanza pochi da scrivere tutte le ampiezze una accanto all'altra e
+seguirle passo per passo.
+
+\begin{esempio}[Una iterazione con $N=4$, svolta per intero]
+L'esempio fissa il caso $N=4$ e soluzione $w=11$. Le ampiezze iniziali valgono tutte $\tfrac12$. Supposto $w=11$, l'oracolo
+cambia segno alla quarta:
+\[
+\left(\tfrac12,\ \tfrac12,\ \tfrac12,\ -\tfrac12\right).
+\]
+\end{esempio}
+
+\begin{esempio}[Applicazione della riflessione, componente per componente]
+La media delle quattro ampiezze vale
+\[
+\bar a=\frac{\tfrac12+\tfrac12+\tfrac12-\tfrac12}{4}=\frac14 .
+\]
+Applicando $a_x\mapsto 2\bar a-a_x$ componente per componente:
+\[
+\begin{aligned}
+a_{00}&=2\cdot\tfrac14-\tfrac12=0,\\
+a_{01}&=2\cdot\tfrac14-\tfrac12=0,\\
+a_{10}&=2\cdot\tfrac14-\tfrac12=0,\\
+a_{11}&=2\cdot\tfrac14-\left(-\tfrac12\right)=1 .
+\end{aligned}
+\]
+Una sola iterazione porta a uno la probabilità della soluzione: con $N=4$ la ricerca è esatta.
+\end{esempio}
+
+
+\diagrammacommentato[0.62]{\DiagAmpiezzeIterazioni}{%
+Le tre configurazioni mostrano l'ampiezza della soluzione in rosso e le altre in blu. L'oracolo agisce sul solo segno, la diffusione converte quel segno in modulo. Nessuna delle due operazioni, presa singolarmente, sposta la probabilità verso la soluzione.}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Limiti dell'analogia con le probabilità}
+\small
+La riflessione attorno alla media è un'operazione tanto elementare da far
+sospettare che qualcosa di simile possa aversi anche in un calcolatore
+ordinario, applicandola alle probabilità anziché alle ampiezze. Il sospetto va
+esaminato, perché la risposta indica con precisione dove passi il confine fra
+i due modelli.
+
+\begin{errorebox}[Inapplicabilità dell'operazione alle probabilità]
+Applicando $p_x\mapsto 2\bar p-p_x$ a una distribuzione di probabilità si
+otterrebbero valori negativi non appena una componente superi il doppio della
+media. L'operazione è legittima soltanto sulle ampiezze, che possono essere
+negative senza contraddizione.
+\end{errorebox}
+
+\textbf{\structure{Cautela.}} La circostanza richiede una discussione, perché costituisce il punto in cui
+l'algoritmo si separa da ogni analogo classico. Un processo stocastico
+classico si descrive con un vettore di probabilità che evolve per matrici
+stocastiche, cioè a elementi non negativi con colonne di somma unitaria. Tali
+matrici non ammettono cancellazione: applicandole, il contributo di due
+cammini verso il medesimo esito si somma sempre, e la probabilità di un esito
+raggiungibile non può annullarsi.
+
+Le matrici unitarie sostituiscono la non negatività con la conservazione della
+norma, che è una condizione diversa e più debole in un aspetto e più forte in
+un altro. Più debole perché consente elementi negativi, e con essi la
+cancellazione; più forte perché impone l'invertibilità, che le matrici
+stocastiche non hanno.
+
+\begin{nucleo}[La risorsa su cui l'algoritmo lavora]
+Ne segue che il segno delle ampiezze, e più in generale la loro fase, è la
+risorsa che distingue il modello. L'oracolo non produce informazione: produce
+un segno. La diffusione non produce informazione: converte quel segno in
+ampiezza. Nessuna delle due, presa da sola, avvicina alla soluzione, e
+nessuna delle due ha un corrispettivo in un processo stocastico classico.
+\end{nucleo}
+\end{frame}
+
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la ricerca classica e i suoi ordini di grandezza, I}
+\small
+Le pagine che seguono riprendono il costo classico su casi numerici concreti.
+Lo scopo non è verificare una formula già dimostrata, ma costruire un
+riferimento quantitativo: senza sapere che cosa significhi in ore di macchina
+una ricerca su $10^{6}$ o su $10^{12}$ voci, il guadagno quadratico che si
+otterrà più avanti resta un'affermazione priva di peso.
+\begin{esempio}[Elenco non ordinato: conteggio dei confronti]
+Sia $N=10^{6}$ il numero di voci. La ricerca sequenziale esamina la voce
+$k$-esima con probabilità $1/N$ di trovarvi il nome cercato, e in tal caso ha
+eseguito $k$ confronti. \end{esempio}
+
+\begin{esempio}[Elenco non ordinato: calcolo del valore atteso]
+Il numero atteso si ottiene sommando la serie aritmetica $\sum_{k=1}^{N}k=N(N+1)/2$:
+\[
+\begin{aligned}
+\langle k\rangle&=\sum_{k=1}^{N}k\cdot\frac{1}{N} \\
+&=\frac{1}{N}\cdot\frac{N(N+1)}{2} \\
+&=\frac{N+1}{2} \\
+&=\frac{10^{6}+1}{2}=500\,000{,}5 .
+\end{aligned}
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la ricerca classica e i suoi ordini di grandezza, II}
+\small
+Si passa ora a dimensioni via via maggiori dello spazio di ricerca.
+
+\begin{esempio}[Confronto con un elenco ordinato]
+La ricerca per bisezione dimezza a ogni confronto l'intervallo dei candidati,
+partendo da $N$ e arrestandosi quando l'intervallo contiene un solo elemento.
+\end{esempio}
+
+\begin{esempio}[Elenco ordinato: determinazione di $k$]
+Detto $k$ il numero di confronti richiesti,
+\[
+\begin{aligned}
+\frac{N}{2^{k}}&\le 1 \\
+2^{k}&\ge N \\
+k&\ge\log_2 N=\log_2 10^{6}=19{,}93,
+\end{aligned}
+\]
+cioè venti confronti. Il divario rispetto ai cinquecentomila precedenti dipende dalla struttura d'ordine del dato, che
+nel problema qui trattato è assente per ipotesi.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la ricerca classica e i suoi ordini di grandezza, III}
+\small
+I casi seguenti riguardano volumi di dati di interesse pratico.
+
+\begin{esempio}[Chiave a 40 bit: tempo di ricerca esaustiva]
+L'esempio traduce la lunghezza della chiave nella cardinalità dello spazio di ricerca. Lo spazio delle chiavi ha cardinalità
+\[
+N=2^{40}=1\,099\,511\,627\,776\simeq 1{,}10\cdot 10^{12}.
+\]
+\end{esempio}
+
+\begin{esempio}[Chiave a 40 bit: tempo atteso]
+Il numero atteso di tentativi è $N/2$; supponendo una velocità di
+$v=10^{9}$ tentativi al secondo, il tempo atteso vale
+\[
+\begin{aligned}
+T&=\frac{N}{2v} \\
+&=\frac{1{,}10\cdot 10^{12}}{2\cdot 10^{9}} \\
+&=\SI{550}{\second} \\
+&\simeq \SI{9.2}{\minute}.
+\end{aligned}
+\]
+La lunghezza di quaranta bit, consentita dalle norme statunitensi
+sull'esportazione fino al 1996, non offre dunque alcuna protezione.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la ricerca classica e i suoi ordini di grandezza, IV}
+\small
+La serie arriva alle dimensioni per cui la ricerca esaustiva è impraticabile.
+
+\begin{esempio}[Chiave a 128 bit: lo stesso conto]
+Ora $N=2^{128}\simeq 3{,}40\cdot 10^{38}$, e con la medesima velocità
+\[
+\begin{aligned}
+T&=\frac{3{,}40\cdot 10^{38}}{2\cdot 10^{9}} \\
+&=1{,}70\cdot 10^{29}\ \text{s} \\
+&=\frac{1{,}70\cdot 10^{29}}{3{,}156\cdot 10^{7}}\ \text{anni} \\
+&=5{,}4\cdot 10^{21}\ \text{anni}.
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{esempio}[Confronto con l'età dell'universo]
+L'età dell'universo è $1{,}38\cdot 10^{10}$ anni: il rapporto vale
+$3{,}9\cdot 10^{11}$, cioè quasi dodici ordini di grandezza. Il limite è di natura fisica e non tecnologica, poiché anche assumendo di dissipare per ogni tentativo
+la sola energia di Landauer il bilancio energetico resterebbe proibitivo.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la ricerca classica e i suoi ordini di grandezza, V}
+\small
+In coda il costo viene tradotto in tempo di macchina.
+
+\begin{esempio}[Informazione fornita da una singola interrogazione]
+L'esempio valuta l'informazione acquisita in termini entropici. Prima
+dell'interrogazione la posizione di $w$ è uniforme su $N$ valori, con entropia
+\[
+H_0=\log_2 N .
+\]
+Interrogando $x$ si ottiene $f(x)=1$ con probabilità $1/N$ e $f(x)=0$ con
+probabilità $(N-1)/N$. L'entropia residua è
+\[
+\begin{aligned}
+H_1&=\frac{1}{N}\cdot 0+\frac{N-1}{N}\log_2(N-1) \\
+&=\frac{N-1}{N}\log_2(N-1).
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{esempio}[Informazione acquisita, in bit]
+La differenza fra le due entropie fornisce l'informazione acquisita:
+\[
+H_0-H_1=\log_2 N-\frac{N-1}{N}\log_2(N-1),
+\]
+che per $N$ grande tende a $\log_2 N/N$, cioè a zero. Occorre pertanto un
+numero di interrogazioni dell'ordine di $N$ per acquisire i $\log_2 N$ bit
+necessari a individuare $w$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la ricerca classica e i suoi ordini di grandezza, VI}
+\small
+Il confronto finale mette a fianco i due modelli sugli stessi numeri.
+
+\begin{esempio}[Un caso in cui la ricerca generica è inappropriata]
+Trovare un numero in un vettore ordinato costa $O(\log N)$ per bisezione, e
+applicarvi Grover darebbe $O(\sqrt N)$, cioè un risultato peggiore. Gli
+algoritmi di ricerca quantistica vanno impiegati soltanto dove la struttura
+manca effettivamente: applicarli a problemi strutturati produce un rallentamento.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: l'oracolo e le sue proprietà, I}
+\small
+I casi più piccoli permettono di verificare direttamente le proprietà dell'oracolo
+enunciate in generale: che sia unitario, che sia involutorio, e che la sua
+applicazione isolata non alteri alcuna probabilità. La verifica diretta su
+matrici di ordine due e quattro rende superflua ogni fiducia nell'algebra
+generale.
+\begin{esempio}[Verifica che $U_w$ è unitaria]
+Poiché $\proj{w}$ è un proiettore, vale $\proj{w}^{2}=\proj{w}$, quindi
+\[
+\begin{aligned}
+U_w^{\dagger}U_w&=(I-2\proj{w})(I-2\proj{w}) \\
+&=I-4\proj{w}+4\proj{w}^{2} \\
+&=I-4\proj{w}+4\proj{w} \\
+&=I .
+\end{aligned}
+\]
+L'operatore coincide inoltre con la propria inversa: applicarlo due volte
+riporta allo stato di partenza.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: l'oracolo e le sue proprietà, II}
+\small
+Il controllo si ripete su matrici di ordine maggiore, dove il conto non è più elementare.
+
+\begin{esempio}[Azione su uno stato di base]
+Applicando $U_w$ a $\ket{x}$ con $x\neq w$:
+\[
+U_w\ket{x}=\ket{x}-2\ket{w}\bra{ket}{w}{x}=\ket{x}-0=\ket{x} .
+\]
+Applicandolo a $\ket{w}$:
+\[
+U_w\ket{w}=\ket{w}-2\ket{w}\bra{ket}{w}{w}=\ket{w}-2\ket{w}=-\ket{w} .
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: l'oracolo e le sue proprietà, III}
+\small
+Il controllo successivo riguarda l'involutività, cioè che due applicazioni si annullino.
+
+\begin{esempio}[Invarianza delle probabilità sotto l'oracolo]
+Con $N=4$ e $w=10$, lo stato iniziale ha ampiezze $a_x=\tfrac12$ per ogni $x$.
+L'oracolo agisce secondo $a_x\mapsto(-1)^{f(x)}a_x$, e poiché $f$ vale uno
+soltanto su $x=10$:
+\[
+\begin{aligned}
+a_{00}&\mapsto(-1)^{0}\cdot\tfrac12=+\tfrac12,\\
+a_{01}&\mapsto(-1)^{0}\cdot\tfrac12=+\tfrac12,\\
+a_{10}&\mapsto(-1)^{1}\cdot\tfrac12=-\tfrac12,\\
+a_{11}&\mapsto(-1)^{0}\cdot\tfrac12=+\tfrac12 .
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{esempio}[Probabilità dopo l'applicazione dell'oracolo]
+Le probabilità si ottengono dai moduli quadri delle ampiezze appena calcolate:
+\[
+\begin{aligned}
+\Prob(00)&=\left|+\tfrac12\right|^{2}=\tfrac14,&
+\Prob(01)&=\left|+\tfrac12\right|^{2}=\tfrac14,\\
+\Prob(10)&=\left|-\tfrac12\right|^{2}=\tfrac14,&
+\Prob(11)&=\left|+\tfrac12\right|^{2}=\tfrac14 .
+\end{aligned}
+\]
+\textbf{\structure{Controllo.}} La distribuzione è identica a quella precedente l'applicazione dell'oracolo:
+una misura eseguita in questa fase non fornirebbe alcuna informazione su $w$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: l'oracolo e le sue proprietà, IV}
+\small
+I casi seguenti mostrano che l'applicazione isolata non altera alcuna probabilità.
+
+\begin{esempio}[Costruzione dell'oracolo per una funzione assegnata]
+Sia $f(x)=1$ se e solo se $x=11$. La porta $\texttt{CZ}$ agisce secondo
+\[
+\texttt{CZ}\ket{b_1b_0}=(-1)^{b_1b_0}\ket{b_1b_0},
+\]
+cioè cambia segno al solo stato con entrambi i bit unitari.
+\end{esempio}
+
+\begin{esempio}[Verifica della porta $\texttt{CZ}$ sui quattro stati]
+Applicando la definizione a ciascuno stato della base:
+\[
+\begin{aligned}
+\texttt{CZ}\ket{00}&=(-1)^{0}\ket{00}=+\ket{00},\\
+\texttt{CZ}\ket{01}&=(-1)^{0}\ket{01}=+\ket{01},\\
+\texttt{CZ}\ket{10}&=(-1)^{0}\ket{10}=+\ket{10},\\
+\texttt{CZ}\ket{11}&=(-1)^{1}\ket{11}=-\ket{11}.
+\end{aligned}
+\]
+La porta coincide dunque con $U_w$ per $w=11$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: l'oracolo e le sue proprietà, V}
+\small
+Chiudono la serie gli oracoli con più di una soluzione.
+
+\begin{esempio}[Marcare uno stato diverso mediante coniugazione]
+Per marcare $w=01$ si usa esplicitamente il fatto che $X\otimes I$ scambia $\ket{01}$ con
+$\ket{11}$. Ponendo $U=(X\otimes I)\,\texttt{CZ}\,(X\otimes I)$ e applicando a
+$\ket{01}$:
+\[
+\begin{aligned}
+(X\otimes I)\ket{01}&=\ket{11},\\
+\texttt{CZ}\ket{11}&=-\ket{11},\\
+(X\otimes I)(-\ket{11})&=-\ket{01}.
+\end{aligned}
+\]
+Su $\ket{00}$ la medesima sequenza dà $\ket{10}$, poi $+\ket{10}$, poi
+$+\ket{00}$: invariato. La coniugazione riporta dunque il caso generale a
+quello già noto, con due porte aggiuntive.
+\end{esempio}
+
+\begin{errorebox}[Il punto che rende l'algoritmo non paradossale]
+Se occorre conoscere $w$ per costruire l'oracolo, l'algoritmo sembrerebbe
+inutile. Per contro l'oracolo si costruisce a partire dalla \emph{condizione}
+che $w$ soddisfa, non da $w$: verificare che una chiave decifri correttamente
+un messaggio richiede un calcolo elementare, trovarla è difficile. È la stessa asimmetria che
+definisce la classe NP.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la diffusione applicata a casi diversi, I}
+\footnotesize
+La diffusione è stata ricavata come riflessione attorno alla media, e gli
+esempi seguenti la applicano a configurazioni di ampiezze scelte per mettere in
+luce comportamenti diversi: una distribuzione uniforme, una con un solo valore
+negativo, una già amplificata. Il confronto fra gli esiti chiarisce il ruolo della fase nella successiva interferenza e mostra che
+l'operatore non favorisce la soluzione in quanto tale, ma qualunque componente
+si discosti dalla media, il che spiega perché l'amplificazione debba essere
+interrotta al momento giusto.
+\begin{esempio}[La sovrapposizione uniforme è autostato della diffusione]
+Se tutte le ampiezze valgono $c$, la media vale $\bar a=c$ e la regola dà
+\[
+a_x\mapsto 2c-c=c
+\]
+per ogni $x$: lo stato resta invariato. La verifica per via operatoriale
+conferma il risultato, poiché $\bra{ket}{s}{s}=1$:
+\[
+\begin{aligned}
+D\ket{s}&=\bigl(2\proj{s}-I\bigr)\ket{s} \\
+&=2\ket{s}\bra{ket}{s}{s}-\ket{s} \\
+&=2\ket{s}-\ket{s} \\
+&=\ket{s} .
+\end{aligned}
+\]
+Lo stato $\ket{s}$ è dunque autostato di $D$ con autovalore $+1$, ed è l'asse
+della riflessione.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: la diffusione applicata a casi diversi, II}
+\small
+Si passa a distribuzioni non uniformi, dove l'effetto dell'operatore non è più simmetrico.
+
+\begin{esempio}[Diffusione applicata a uno stato della base]
+Sia $N=4$ e si applichi $D$ a $\ket{00}$, le cui ampiezze sono $(1,0,0,0)$.
+La media vale
+\[
+\bar a=\frac{1+0+0+0}{4}=\frac14 .
+\]
+\end{esempio}
+
+\begin{esempio}[Applicazione della riflessione componente per componente]
+Applicando $a_x\mapsto 2\bar a-a_x$:
+\[
+\begin{aligned}
+a_{00}&\mapsto 2\cdot\tfrac14-1=\tfrac12-1=-\tfrac12,\\
+a_{01}&\mapsto 2\cdot\tfrac14-0=+\tfrac12,\\
+a_{10}&\mapsto 2\cdot\tfrac14-0=+\tfrac12,\\
+a_{11}&\mapsto 2\cdot\tfrac14-0=+\tfrac12 .
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{esempio}[Verifica della conservazione della norma]
+Sommando i moduli quadri delle quattro ampiezze ottenute:
+\[
+\left(-\tfrac12\right)^{2}+3\left(\tfrac12\right)^{2}
+=\tfrac14+\tfrac34=1 .
+\]
+La componente che eccedeva la media viene portata al di sotto di essa, le tre
+che le stavano al di sotto vengono portate al di sopra: è il comportamento
+caratteristico di una riflessione.
+\end{esempio}
+\end{frame}
+\end{document}

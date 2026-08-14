@@ -1,0 +1,339 @@
+% =====================================================================
+%  Capitolo 4 -- Hardware, rumore, compilazione e vincoli di esecuzione
+%
+%  Segue il capitolo 6 del manuale. Prende il posto del vecchio
+%  L04_algoritmi_avanzati, che ripeteva gli argomenti del capitolo 3.
+%  notazione essenziale, raccordi fra frame, riquadri di ancoraggio
+%  fisico, rimando al codice.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\input{../comune/preambolo_l04}
+
+\renewcommand{\capitolocorrente}{Capitolo 4 \textbullet\ Hardware, rumore e correzione}
+
+\title[Capitolo 4 \textbullet\ Hardware e rumore]{Hardware, rumore, compilazione e vincoli di esecuzione}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q4-02-decoerenza-ambiente]{Decoerenza e sistema--ambiente}
+\renewcommand{\capitolocorrente}{Decoerenza e sistema--ambiente}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q4.02}}}\\[1mm]
+    {\LARGE\structure{\textbf{Decoerenza e sistema--ambiente}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\section[Decoerenza]{Decoerenza e passaggio dal quantistico al classico}
+
+\begin{frame}[allowframebreaks=0.98]{La domanda che il capitolo 1 aveva lasciato aperta}
+\small
+Il capitolo 1 ha stabilito che un quanto attraversa entrambe le
+fenditure e che la figura di frange si costruisce un arrivo alla volta.
+Ha lasciato però senza risposta una domanda che ogni lettore si pone e
+che nessuna delle sezioni successive ha ripreso: perché lo stesso
+esperimento, ripetuto con un granello di polvere anziché con un fotone,
+non produce alcuna frangia. Se le regole valgono per un fotone,
+dovrebbero valere per il granello, che è fatto di particelle ciascuna
+delle quali obbedisce a quelle regole.
+
+La risposta non è che la meccanica quantistica smetta di valere a una
+certa scala. È che a quella scala la sovrapposizione dura così poco da
+non poter essere osservata, e la durata si calcola. Questa sezione fa il
+calcolo, e nel farlo spiega la totalità degli errori discussi finora:
+decoerenza e rumore sono lo stesso fenomeno, visto una volta come limite
+fondamentale e una volta come specifica tecnica.
+
+\framebreak
+
+\begin{fisicabox}[Il passaggio, in una frase]
+Non è l'oggetto a essere troppo grande: è l'ambiente a essere troppo
+attento. Un granello di polvere di dieci micrometri, in aria a
+pressione ambiente, viene urtato da un numero enorme di molecole al secondo, qui indicato come ordine di grandezza illustrativo, e
+ciascun urto lascia sulla molecola una traccia di dove il granello si
+trovasse. Dopo il primo urto capace di distinguere i
+due cammini, l'informazione di cammino esiste nell'universo, e per il
+meccanismo del capitolo 1 le frange sono già scomparse. Nessuno deve
+guardare, e nessuno guarda: è sufficiente che la traccia sia in linea di
+principio leggibile.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Decoerenza: meccanismo scritto per esteso}
+\small
+Si consideri un sistema in sovrapposizione di due alternative, che nella
+doppia fenditura sono i due cammini e nel registro sono due stati di
+base. Prima di ogni interazione lo stato è
+\[
+\ket{\psi}=\alpha\ket{0}+\beta\ket{1},
+\qquad
+\rho=\begin{pmatrix}|\alpha|^{2} & \alpha\beta^{*}\\[2pt]
+\alpha^{*}\beta & |\beta|^{2}\end{pmatrix}.
+\]
+I termini fuori diagonale sono quelli che producono l'interferenza: sono
+loro a comparire quando si misura in una base ruotata, e sono loro a
+determinare il contrasto delle frange.
+
+\textbf{Si accende l'interazione.} L'ambiente parte da uno stato
+$\ket{E}$ e, essendo l'interazione lineare, evolve in modo diverso a
+seconda dell'alternativa:
+\[
+\big(\alpha\ket{0}+\beta\ket{1}\big)\otimes\ket{E}
+\ \longrightarrow\
+\alpha\ket{0}\otimes\ket{E_0}+\beta\ket{1}\otimes\ket{E_1}.
+\]
+
+\framebreak
+
+\textbf{Si dimentica l'ambiente.} La traccia parziale del capitolo 2 dà
+\[
+\rho=\begin{pmatrix}|\alpha|^{2} & \alpha\beta^{*}\bra{ket}{E_1}{E_0}\\[2pt]
+\alpha^{*}\beta\bra{ket}{E_0}{E_1} & |\beta|^{2}\end{pmatrix}.
+\]
+
+\begin{nucleo}[Il risultato, e la sua lettura]
+La diagonale non è cambiata: le probabilità di leggere zero o uno sono
+esattamente quelle di prima, e nessuna misura nella base computazionale
+si accorge di alcunché. I termini fuori diagonale sono invece
+moltiplicati per $\bra{ket}{E_1}{E_0}$, cioè per quanto i due stati
+dell'ambiente si somiglino.
+
+Se l'ambiente è rimasto identico nei due casi il prodotto vale uno e
+nulla è accaduto. Se l'interazione ha correlato il sistema con due stati
+ortogonali dell'ambiente, il prodotto vale zero e la coerenza è sparita del tutto. Fra i due estremi
+c'è una scala continua. Nel modello ideale a due cammini bilanciato, la grandezza $|\bra{ket}{E_1}{E_0}|$ coincide con la visibilità delle frange; in modelli più generali entrano anche pesi dei cammini e contrasto strumentale.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[Decoerenza senza osservatore esplicito]
+Il punto che più frequentemente si fraintende è che nella derivazione
+non compare alcun osservatore. Il prodotto $\bra{ket}{E_1}{E_0}$ è
+determinato dallo stato dell'ambiente, non dalla decisione di
+esaminarlo. Una molecola d'aria che rimbalza su un granello e prosegue
+verso lo spazio profondo non verrà mai letta da nessuno, e tuttavia
+distingue i due cammini con la stessa efficacia di un rivelatore
+progettato apposta.
+
+È la ragione per cui la decoerenza è un fenomeno fisico e non un
+problema di interpretazione: la si misura, si calcolano i suoi tempi, e
+la si combatte con l'ingegneria del vuoto e della schermatura.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Decoerenza: legge di scala per sistemi macroscopici}
+\small
+Resta da spiegare perché il tempo dipenda dalla dimensione. La ragione è
+che $\bra{ket}{E_1}{E_0}$ dipende da quanto le due alternative siano
+distinguibili, e la distinguibilità cresce con la loro separazione.
+
+\begin{formulabox}[Dipendenza dalla separazione]
+Per una sovrapposizione di due posizioni separate da $\Delta x$, urtata
+da particelle di lunghezza d'onda $\lambda$, il tasso di decoerenza
+cresce con il quadrato della separazione finché $\Delta x\ll\lambda$, e
+satura al tasso di collisione quando $\Delta x\gtrsim\lambda$:
+\[
+\Gamma_{\text{dec}}\ \simeq\ \Gamma_{\text{urti}}\cdot
+\min\!\left(1,\ \frac{\Delta x^{2}}{\lambda^{2}}\right).
+\]
+\end{formulabox}
+
+\begin{nucleo}[Le due conclusioni che ne discendono]
+La prima è che al di sopra di una separazione confrontabile con la
+lunghezza d'onda dell'ambiente ogni singolo urto è sufficiente, e il
+tempo di decoerenza diventa in modo diretto il tempo fra due urti. La
+seconda è che la dipendenza quadratica rende la transizione bruscissima:
+raddoppiare la separazione quadruplica il tasso, e fra la scala atomica
+e quella di un granello ci sono molti ordini di grandezza.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[La misura in cavità, dove il parametro si gira a mano]
+La legge di scala resterebbe una previsione se non esistesse un sistema
+in cui la dimensione della sovrapposizione si possa variare con
+continuità. Gli esperimenti di elettrodinamica in cavità descritti da
+Haroche e Raimond sono precisamente questo: la sovrapposizione è quella
+di due stati del campo con fasi opposte, il parametro di taglia è il
+numero medio di fotoni $\bar n$, e l'ambiente è costituito dai fotoni
+che sfuggono dagli specchi.
+\end{fisicabox}
+
+\framebreak
+
+\begin{fisicabox}[Il tempo che se ne ricava]
+Per un campo che decade con tempo caratteristico $T_c$ il termine fuori
+diagonale si smorza come $e^{-2\bar n\,t/T_c}$, e il tempo di decoerenza
+vale $T_{\text{dec}}=T_c/(2\bar n)$: è inversamente proporzionale alla
+taglia. Con una decina di fotoni la coerenza sparisce venti volte più in
+fretta di quanto il campo impieghi a svuotarsi.
+\end{fisicabox}
+
+\framebreak
+
+\begin{esempio}[I due tempi, osservati separatamente]
+L'esempio applica la stessa formula a due processi con tempi molto diversi, che negli
+esperimenti si vedono distinti. Le strutture di interferenza, che nella
+rappresentazione nello spazio delle fasi appaiono come frange fra i due
+picchi, svaniscono in $T_c/2\bar n$; i due picchi rimasti decadono verso
+il vuoto nel tempo assai più lungo $T_c$.
+
+La successione è quella che il capitolo attribuisce al rumore: prima si
+perde la capacità di interferire, poi si perde l'energia. Un registro
+che abbia superato il primo tempo e non il secondo è ancora popolato,
+risponde alle misure, e ha già smesso di eseguire alcunché di
+quantistico.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Proprietà emergenti del regime classico}
+\small
+La decoerenza spiega perché le sovrapposizioni scompaiano, e lascia
+aperta una seconda domanda: perché ciò che sopravvive sia proprio quello
+che sopravvive. Un granello si trova in una posizione definita e non in
+una sovrapposizione di posizioni; non si trova invece in un impulso
+definito, benché nulla nel formalismo privilegi le posizioni.
+
+\begin{definizionebox}[Stati puntatore]
+Si dicono \parolachiave{stati puntatore} quelli che l'interazione con
+l'ambiente lascia inalterati, e che quindi non si trasformano in
+miscele. Sono selezionati dalla forma dell'accoppiamento: l'ambiente
+distingue le grandezze a cui è sensibile, e rende classiche proprio
+quelle.
+\end{definizionebox}
+
+\begin{nucleo}[La conseguenza: la base classica non è una scelta]
+Se l'accoppiamento con l'ambiente dipende dalla posizione, come accade
+per gli urti, allora gli stati di posizione definita sono immuni e le
+loro sovrapposizioni no. È l'ambiente, e non l'osservatore, a decidere
+quale sia la base in cui il mondo appare classico. Nel campo in cavità
+gli stati puntatore sono gli stati coerenti, poiché sono autostati
+dell'operatore che descrive la fuga di un fotone: perdere un fotone non
+li cambia, e per questo essi sopravvivono mentre le loro sovrapposizioni
+scompaiono.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[Conseguenze per un dispositivo di calcolo]
+La stessa nozione ha un uso diretto in ingegneria. Se l'ambiente
+seleziona la base a cui è accoppiato, allora è opportuno codificare
+l'informazione in gradi di libertà a cui esso sia poco sensibile.
+
+Da qui discendono tre strategie che il resto del capitolo incontra: i
+sottospazi liberi da decoerenza, in cui due qubit fisici codificano un
+qubit logico in modo che il rumore comune agisca come una fase globale e
+quindi non agisca affatto; le sequenze di disaccoppiamento dinamico, che
+generalizzano l'eco di spin e mediano a zero l'accoppiamento lento; e la
+correzione d'errore vera e propria, che rende l'interazione reversibile anziché evitarla.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Gli ordini di grandezza, dal qubit al granello}
+\small
+Il valore didattico della decoerenza sta nei numeri, perché soltanto i
+numeri mostrano che fra un fotone e un granello c'è una scala continua percorsa in fretta.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{4.6cm}p{3.5cm}p{4.6cm}@{}}
+\toprule
+\textbf{Sistema} & \textbf{Tempo di coerenza} & \textbf{Ambiente dominante}\\
+\midrule
+Spin nucleare isolato & secondi & campi magnetici residui\\
+Ione intrappolato & da $10^{-1}$ a $10$ s & fotoni diffusi, campi di trappola\\
+Qubit superconduttivo & da $10$ a $10^{2}$ $\mu$s & fononi, difetti a due livelli\\
+Campo in cavità, $\bar n=10$ & $T_c/20$ & fotoni che sfuggono\\
+Molecola in fascio, vuoto spinto & millisecondi & radiazione termica\\
+Granello di polvere in aria & sotto $10^{-30}$ s & urti con le molecole\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Come si legge la tabella]
+Le prime righe e l'ultima differiscono di più di trenta ordini di
+grandezza, e nessuna delle due obbedisce a regole diverse. Ciò che
+cambia è soltanto quanto l'ambiente riesca a distinguere le alternative,
+e per un granello riesce a distinguerle così bene che il tempo di
+sopravvivenza scende sotto qualunque scala misurabile. Il mondo classico
+non è pertanto un regime separato: è il limite in cui la decoerenza è così
+rapida da rendere la sovrapposizione inosservabile in linea di
+principio, non soltanto a livello operativo.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[L'esperimento che percorre la scala]
+La tabella non è una compilazione teorica. Interferenze sono state
+osservate con oggetti via via più grandi, dagli elettroni ai neutroni,
+dagli atomi alle molecole con centinaia di atomi; negli esperimenti di decoerenza controllata la
+figura di frange si riduce quando si degrada il vuoto o si riscalda il
+fascio, cioè quando si concede all'ambiente di distinguere i cammini.
+
+Il controllo è diretto: aumentando la pressione del gas residuo si
+osserva la visibilità ridursi con l'andamento previsto dal tasso di
+collisione, e non con un andamento arbitrario. È una verifica sperimentale della
+legge di scala della decoerenza in funzione della separazione, ottenuta controllando
+un parametro fisico in laboratorio.
+\end{fisicabox}
+
+\begin{codicebox}
+La curva si riproduce in una decina di righe:
+si applica un canale di phase flip con probabilità $p$ crescente allo
+stato $\ket+$, si misura lungo $X$ e si riporta il contrasto. Il
+risultato è $1-2p$, cioè una retta, e componendo $n$ applicazioni si
+ottiene $(1-2p)^{n}$, l'esponenziale che compare in tutte le misure di
+$T_2$ e di visibilità.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Rilevanza computazionale della decoerenza}
+\small
+La sezione si conclude ricongiungendo le due letture, che sono la stessa.
+
+\begin{nucleo}[Rumore, decoerenza ed errori coerenti]
+Molti errori fisici di un dispositivo si descrivono come interazioni con un ambiente che acquisisce informazione sul registro: in questi casi la decoerenza è il meccanismo che riduce la visibilità e trasforma uno stato puro in uno stato misto locale.
+
+Non ogni porta imperfetta, però, lascia una traccia nell'ambiente. Una miscalibrazione coerente può essere descritta, a buona approssimazione, da un'unitaria leggermente sbagliata: l'informazione non è uscita dal sistema, ma il circuito ha ruotato nella direzione errata. Per questo il capitolo distingue errori coerenti unitari, errori stocastici e decoerenza ambientale.
+\end{nucleo}
+
+\framebreak
+
+\begin{errorebox}[Tre affermazioni da non fare]
+\begin{itemize}\itemsep0.25em
+\item Che la decoerenza sia dovuta all'osservazione da parte di un
+soggetto cosciente. Nella derivazione non compare alcun osservatore, e
+il fenomeno si calcola con la traccia parziale.
+\item Che la meccanica quantistica cessi di valere su scala
+macroscopica. Vale, e proprio applicandola si ottengono i tempi che
+rendono le sovrapposizioni macroscopiche inosservabili.
+\item Che la decoerenza risolva il problema della misura. Spiega perché
+le sovrapposizioni non si osservino e perché una base sia privilegiata;
+non spiega perché di tutti gli esiti se ne realizzi uno solo, e questa
+resta una questione aperta.
+\end{itemize}
+\end{errorebox}
+\end{frame}
+\end{document}

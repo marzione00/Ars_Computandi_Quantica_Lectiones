@@ -1,0 +1,1247 @@
+% =====================================================================
+%  Laboratorio del capitolo 1 -- NumPy, Qiskit, Q# e riferimento classico
+%  Accompagna il capitolo 1. I notebook eseguibili sono in notebook/.
+%  Tutti gli output riportati sono quelli realmente prodotti
+%  dall'esecuzione dei notebook allegati.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Laboratorio 1}
+
+\title[Laboratorio del capitolo 1 \textbullet\ NumPy, Qiskit, Q\#]{Laboratorio 1}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\newcommand{\frontespiziolaboratorio}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1.5mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[3mm]
+      {\small\structure{\textbf{Laboratorio del capitolo #1}}}\\[1.5mm]
+      {\LARGE\structure{\textbf{#2}}}\\[3mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[2.5mm]
+      {\small\corsoautori}\\[1mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vfill
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Laboratorio 1 \textbullet\ NumPy, Qiskit, Q\# e il confronto classico}
+
+
+\title[LAB-01-setup-numpy]{Setup, NumPy e convenzioni operative}
+\renewcommand{\capitolocorrente}{Setup, NumPy e convenzioni operative}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Laboratorio 1}}}\\[1mm]
+    {\LARGE\structure{\textbf{Setup, NumPy e convenzioni operative}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\frontespiziolaboratorio{1}{Laboratorio 1: NumPy, Qiskit, Q\# e riferimento classico}
+{Uso di base dei quattro ambienti, esempi di codice con gli output ottenuti, e notebook eseguibili allineati alle sezioni teoriche.}
+
+
+
+\begin{frame}[allowframebreaks=0.98]{Convenzioni operative del laboratorio}
+\small
+Il laboratorio usa le stesse convenzioni del capitolo teorico. Ogni esempio deve poter essere letto in quattro modi: formula, matrice, circuito e codice.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{3.0cm}p{4.8cm}p{5.0cm}@{}}
+\toprule
+\textbf{Oggetto} & \textbf{Convenzione teorica} & \textbf{Convenzione nel codice}\\
+\midrule
+Qubit singolo & $\ket{0}=(1,0)^\top$, $\ket{1}=(0,1)^\top$ & \texttt{ket0 = [1,0]}, \texttt{ket1 = [0,1]}\\
+Due qubit & ordine $\ket{00},\ket{01},\ket{10},\ket{11}$ & \texttt{np.kron(primo, secondo)}\\
+Composizione & prima $U_1$, poi $U_2$: $U_2U_1\ket{\psi}$ & \texttt{psi = U2 @ U1 @ psi}\\
+Probabilità & $\Prob(x)=|\alpha_x|^2$ & \texttt{np.abs(psi)**2}\\
+Misura in $X$ & cambio base con $H$, poi misura $Z$ & \texttt{H @ psi} prima del campionamento\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{metodobox}[Controllo minimo di coerenza]
+\textbf{\structure{Regola di controllo.}} Ogni oggetto usato nei notebook deve superare tre verifiche: norma unitaria dello stato, unitarietà della porta quando applicabile, somma delle probabilità uguale a uno. Questi controlli precedono il confronto con Qiskit, Q\# e C++.
+\end{metodobox}
+\end{frame}
+
+
+
+\begin{frame}[fragile,allowframebreaks]{Notazione Nielsen--Chuang: controllo NumPy}
+\small
+\textbf{\structure{Obiettivo.}} Il laboratorio fissa le convenzioni operative con una cella di controllo indipendente. Lo scopo è rendere identici il linguaggio delle slide, il vettore NumPy e il circuito disegnato.
+
+Il controllo verifica che le matrici siano unitarie e che la convenzione per $Z$ sia $Z\ket{0}=\ket{0}$, $Z\ket{1}=-\ket{1}$.
+
+\begin{lstlisting}[style=pythoncourse,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+import numpy as np
+
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+I = np.eye(2, dtype=complex)
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+Y = np.array([[0, -1j], [1j, 0]], dtype=complex)
+Z = np.array([[1, 0], [0, -1]], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+S = np.array([[1, 0], [0, 1j]], dtype=complex)
+T = np.array([[1, 0], [0, np.exp(1j*np.pi/4)]], dtype=complex)
+
+\end{lstlisting}
+
+I controlli di consistenza si eseguono separatamente:
+
+\begin{lstlisting}[style=pythoncourse,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+for U in [I, X, Y, Z, H, S, T]:
+    assert np.allclose(U.conj().T @ U, I)      # unitarieta'
+assert np.allclose(Z @ ket0,  ket0)            # convenzione su Z
+assert np.allclose(Z @ ket1, -ket1)
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Misura in base $X$: prodotto interno e circuito}
+\small
+La misura in una base diversa viene implementata trasformando lo stato nella base computazionale e poi applicando il modulo quadro.
+
+L'identità numerica coincide con l'identità usata nelle slide: il prodotto interno con $\ket{\pm}$ e il circuito con $H$ prima della misura danno gli stessi coefficienti.
+
+\begin{lstlisting}[style=pythoncourse,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+ket_plus = (ket0 + ket1) / np.sqrt(2)
+ket_minus = (ket0 - ket1) / np.sqrt(2)
+psi = np.array([3/5, 4/5], dtype=complex)
+
+ampiezze_X = np.array([np.vdot(ket_plus, psi), np.vdot(ket_minus, psi)])
+ampiezze_H = H @ psi
+prob_X = np.abs(ampiezze_X)**2
+
+assert np.allclose(ampiezze_X, ampiezze_H)
+assert np.isclose(prob_X.sum(), 1)
+print(np.round(ampiezze_X, 6))
+print(np.round(prob_X, 6))
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Misura in base $X$: uscita del controllo}
+\small
+L'uscita riporta lo stato dopo il cambio di base e le probabilità dei due esiti. Il primo vettore contiene le ampiezze nella base computazionale dopo l'applicazione di $H$; il secondo le probabilità, che si ottengono elevando al quadrato i moduli. La forte asimmetria fra $0{,}98$ e $0{,}02$ indica che lo stato di partenza è quasi allineato con $\ket+$.
+\begin{lstlisting}[style=basecourse,numbers=none,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+[ 0.989949+0.j -0.141421+0.j]
+[0.98 0.02]
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Ordine dei qubit e base computazionale a due qubit}
+\footnotesize
+Il corso usa l'ordine $\ket{00},\ket{01},\ket{10},\ket{11}$. Nel codice corrisponde al prodotto tensoriale con il primo fattore associato al primo filo.
+
+Il risultato contiene soltanto le componenti $\ket{00}$ e $\ket{10}$; è il segno che la porta ha agito sul primo filo.
+
+\begin{lstlisting}[style=pythoncourse,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+ket00 = np.kron(ket0, ket0)
+ket01 = np.kron(ket0, ket1)
+ket10 = np.kron(ket1, ket0)
+ket11 = np.kron(ket1, ket1)
+
+base2 = np.column_stack([ket00, ket01, ket10, ket11])
+assert np.allclose(base2.conj().T @ base2, np.eye(4))
+
+U = np.kron(H, I)          # H sul primo filo
+psi = U @ ket00
+print(np.round(psi, 6))
+print(np.round(np.abs(psi)**2, 6))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+[0.707107+0.j 0.      +0.j 0.707107+0.j 0.      +0.j]
+[0.5 0.  0.5 0. ]
+\end{lstlisting}
+
+\end{frame}
+
+
+
+
+\indicedelcorso
+
+
+\begin{frame}[allowframebreaks=0.98]{Indicazioni di lettura}
+\small
+Il corso procede su tre binari paralleli, e ciascuno ha un colore che
+resta lo stesso in tutti i capitoli. Il primo riporta l'esperimento che
+rende obbligatoria una regola di calcolo; il secondo il formalismo e la
+sua dimostrazione; il terzo la verifica numerica, cioè che cosa il
+codice mostri e che cosa il conto a mano non mostri.
+
+\legendapiani
+
+\begin{codicebox}[Esempio di riquadro del piano del codice]
+I riquadri di questo colore contengono il rimando all'esperimento
+numerico corrispondente, con l'indicazione di che cosa debba risultare.
+\end{codicebox}
+\end{frame}
+
+% =====================================================================
+\section{Impostazione del laboratorio}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Obiettivi operativi e materiale fornito}
+\footnotesize
+Il laboratorio occupa un terzo di ciascun capitolo. Il primo laboratorio ha due scopi: rendere operativi i quattro ambienti che il corso utilizza e verificare numericamente, uno per uno, i risultati stabiliti nel capitolo 1.
+
+\begin{obiettivi}[Al termine del laboratorio]
+\begin{enumerate}
+\item Installare e verificare NumPy, Qiskit e Q\#.
+\item Scrivere lo stesso circuito nei tre ambienti e riconoscere che cosa ciascuno rende esplicito.
+\item Leggere e modificare codice Q\#, comprendendo il ruolo di \texttt{use}, \texttt{MResetZ} e delle varianti \texttt{Adjoint} e \texttt{Controlled}.
+\item Misurare il costo della simulazione classica e distinguere una miscela probabilistica dalla simulazione esplicita delle ampiezze.
+\end{enumerate}
+\end{obiettivi}
+
+\framebreak
+
+\textbf{\structure{I notebook principali allegati.}}
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{5.51cm}p{7.66cm}@{}}
+\toprule
+\textbf{File} & \textbf{Contenuto}\\
+\midrule
+\texttt{lab01\_00\_ambiente} & installazione, verifica, lo stesso circuito nei tre ambienti\\
+\texttt{lab01\_01\_numpy\_ampiezze} & stati, misura, interferenza, campionamento\\
+\texttt{lab01\_10\_ampiezze\_cammini} & dal fenomeno di interferenza al vettore di stato: ampiezze indistinguibili, cammini distinguibili, visibilità\\
+\texttt{lab01\_11\_strumenti\_matematici} & formalismo operativo: prodotto interno, proiettori, valori attesi, cambio di base, unitarietà e prodotto tensoriale\\
+\texttt{lab01\_12\_postulati\_misura\-\_evoluzione} & postulati in forma operativa: misura proiettiva, stato post-misura, evoluzione unitaria, Hamiltoniana e matrice densità\\
+\texttt{lab01\_13\_notazione\_nielsen} & convenzioni Nielsen--Chuang: porte elementari, base computazionale, misura in base $X$ e ordine dei qubit\\
+\texttt{app06\_deutsch\_jozsa} & Deutsch e Deutsch--Jozsa: oracolo reversibile, ritorno di fase (\emph{phase kickback}) e cancellazione delle ampiezze\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\framebreak
+
+\textbf{\structure{Altri notebook operativi.}}
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{5.51cm}p{7.66cm}@{}}
+\toprule
+\textbf{File} & \textbf{Contenuto}\\
+\midrule
+\texttt{lab01\_02\_qiskit} & circuiti, \texttt{Statevector}, simulatore, vettore di Bloch\\
+\texttt{lab01\_03\_qsharp} & sintassi, \texttt{use}, \texttt{DumpMachine}, \texttt{Adjoint}\\
+\texttt{lab01\_04\_pauli\_rotazioni} & algebra di Pauli, rotazioni, periodicità $4\pi$\\
+\texttt{lab01\_05\_stern\_gerlach} & apparati in cascata, analizzatore inclinato, polarizzatori\\
+\texttt{lab01\_06\_deutsch} & algoritmo di Deutsch nei tre ambienti\\
+\texttt{lab01\_07\_fisica\_numerica} & Planck, fotoelettrico, Balmer, de Broglie\\
+\texttt{lab01\_08\_confronto\_cpp} & simulatore in C++, costo in tempo e memoria\\
+\texttt{lab01\_09\_casi\_diagnostici\_cpp} & sei casi diagnostici: clonazione, rilettura, reversibilità, interferenza, casualità, valori preesistenti non disturbati\\
+\bottomrule
+\end{tabular}
+\end{center}
+I notebook condividono soltanto \texttt{strumenti.py}. Gli output riportati provengono dall'esecuzione nell'ambiente indicato, talvolta compattati su due colonne. I campioni Q\# variano perché non è imposto un seme applicativo; la riproducibilità dipende dal motore di esecuzione (\emph{backend}), come discusso in \texttt{nb03}.
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Installazione e verifica dell'ambiente}
+\small
+All'inizio di ogni esercizio è utile accertarsi che l'ambiente sia quello previsto; il controllo richiede due righe.
+
+\begin{lstlisting}[style=basecourse,language=bash]
+pip install -r requirements.txt  # versioni fissate per output riproducibili
+python -m ipykernel install --user --name quantum-postquantum
+g++ --version          # per il confronto classico serve un compilatore C++
+\end{lstlisting}
+
+La cella di verifica e il suo output:
+
+\begin{lstlisting}[style=pythoncourse]
+import sys, platform, numpy as np, qiskit, qiskit_aer
+from qdk import qsharp
+print("Python  ", sys.version.split()[0], "su", platform.system())
+print("NumPy   ", np.__version__)
+print("Qiskit  ", qiskit.__version__)
+print("Aer     ", qiskit_aer.__version__)
+qsharp.init()
+print("Q#       inizializzato")
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+Python   3.12.3 su Linux
+NumPy    2.4.4
+Qiskit   2.5.1
+Aer      0.17.2
+Q#       inizializzato
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{Ripartizione dei compiti fra i quattro ambienti}
+\small
+Ciascuno dei quattro ambienti ha una funzione distinta, e l'uso alternato è deliberato: lo stesso risultato ottenuto in due ambienti diversi costituisce una verifica reciproca.
+
+\begin{nucleo}
+Le indicazioni operative su Qiskit, Q\#, compilatori, simulatori e versioni sono materiale tecnico di laboratorio. Per la riproducibilità didattica fanno fede \texttt{requirements.txt}, i notebook e la documentazione delle versioni installate.
+\end{nucleo}
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{2.39cm}p{10.53cm}@{}}
+\toprule
+\textbf{NumPy} & riferimento esplicito: lo stato è un array, la porta una matrice, nessuna astrazione nascosta. È l'ambiente in cui si verifica di aver capito.\\
+\textbf{Qiskit} & libreria industriale: circuiti, simulatori, esecuzione su dispositivi fisici reali. È l'ambiente in cui si lavora.\\
+\textbf{Q\#} & linguaggio dedicato con tipi e gestione esplicita delle risorse. È l'ambiente che rende visibili i vincoli del modello.\\
+\textbf{C++} & termine di paragone classico: misura il costo della simulazione e i limiti del solo bit probabilistico.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+
+% =====================================================================
+% =====================================================================
+
+\begin{frame}[fragile,allowframebreaks]{Strumenti matematici: funzioni NumPy minime}
+\small
+Per collegare il capitolo teorico ai notebook, fissiamo una piccola libreria di operazioni esplicite: prodotto interno, norma, proiettore, valore atteso e controlli algebrici.
+
+Queste funzioni sono volutamente semplici: ogni riga corrisponde a una formula introdotta nel capitolo teorico.
+
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+I = np.eye(2, dtype=complex)
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+Z = np.array([[1, 0], [0, -1]], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+
+def bra(psi):
+    return psi.conj().T
+
+def inner(phi, psi):
+    return np.vdot(phi, psi)
+
+def projector(psi):
+    return np.outer(psi, psi.conj())
+
+def expectation(A, psi):
+    return np.vdot(psi, A @ psi)
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Verifiche automatiche: norma, base, completezza}
+\small
+Il laboratorio deve abituare a controllare ogni oggetto prima di usarlo.
+
+La prima coppia di assert controlla la base. La seconda controlla la relazione di completezza e il fatto che $P_+$ sia effettivamente un proiettore.
+
+\begin{lstlisting}[style=pythoncourse]
+ket_plus  = (ket0 + ket1) / np.sqrt(2)
+ket_minus = (ket0 - ket1) / np.sqrt(2)
+
+assert np.isclose(inner(ket_plus, ket_plus), 1)
+assert np.isclose(inner(ket_minus, ket_minus), 1)
+assert np.isclose(inner(ket_plus, ket_minus), 0)
+
+Pp = projector(ket_plus)
+Pm = projector(ket_minus)
+assert np.allclose(Pp + Pm, I)
+assert np.allclose(Pp @ Pp, Pp)
+assert np.allclose(Pp.conj().T, Pp)
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Cambio di base in laboratorio}
+\small
+Per misurare in base $X$ si applica $H$ e poi si misura in base $Z$. Lo stesso conto si legge come proiezione sui vettori $\ket+$ e $\ket-$.
+
+Il circuito di cambio base e il prodotto interno danno gli stessi coefficienti.
+
+\begin{lstlisting}[style=pythoncourse]
+psi = np.array([3/5, 4/5], dtype=complex)
+componenti_X = np.array([inner(ket_plus, psi), inner(ket_minus, psi)])
+componenti_con_H = H @ psi
+
+print(np.round(componenti_X, 6))
+print(np.round(componenti_con_H, 6))
+assert np.allclose(componenti_X, componenti_con_H)
+print(np.round(np.abs(componenti_X)**2, 6))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+[ 0.989949+0.j -0.141421+0.j]
+[ 0.989949+0.j -0.141421+0.j]
+[0.98 0.02]
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Operatori: hermiticità, unitarietà, valori attesi}
+\footnotesize
+Le Pauli e la Hadamard possono essere viste sia come porte sia come osservabili. Il contesto decide quale interpretazione stiamo usando.
+
+\begin{lstlisting}[style=pythoncourse]
+def is_hermitian(A):
+    return np.allclose(A.conj().T, A)
+
+def is_unitary(U):
+    n = U.shape[0]
+    return np.allclose(U.conj().T @ U, np.eye(n))
+
+for nome, A in [("X", X), ("Z", Z), ("H", H)]:
+    print(nome, "hermitiana", is_hermitian(A), "unitaria", is_unitary(A))
+
+psi = ket_plus
+print("<Z>", expectation(Z, psi))
+print("<X>", expectation(X, psi))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+X hermitiana True unitaria True
+Z hermitiana True unitaria True
+H hermitiana True unitaria True
+<Z> 0j
+<X> (0.9999999999999998+0j)
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Prodotto tensoriale: dalla formula al codice}
+\footnotesize
+NumPy usa \texttt{np.kron} per il prodotto tensoriale. È lo strumento da usare ogni volta che una porta agisce su uno dei fili di un circuito a due qubit.
+
+L'ordine delle componenti è $\ket{00},\ket{01},\ket{10},\ket{11}$. Scriverlo esplicitamente evita molti errori nei circuiti controllati.
+
+\begin{lstlisting}[style=pythoncourse,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+ket00 = np.kron(ket0, ket0)
+U = np.kron(H, I)          # H sul primo qubit, identita sul secondo
+psi = U @ ket00
+prob = np.abs(psi)**2
+
+print(np.round(psi, 6))
+print(np.round(prob, 6))
+assert np.allclose(psi, (np.kron(ket0, ket0) + np.kron(ket1, ket0))/np.sqrt(2))
+assert np.isclose(prob.sum(), 1)
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+[0.707107+0.j 0.      +0.j 0.707107+0.j 0.      +0.j]
+[0.5 0.  0.5 0. ]
+\end{lstlisting}
+
+\end{frame}
+
+
+
+% =====================================================================
+% =====================================================================
+
+\begin{frame}[fragile,allowframebreaks]{Misura proiettiva in NumPy: distribuzione e ramo}
+\small
+La funzione seguente implementa direttamente il postulato di misura: prima calcola le probabilità, poi seleziona un ramo e normalizza lo stato proiettato.
+
+Il laboratorio separa ciò che è previsto prima dell'esperimento, cioè l'array \texttt{prob}, da ciò che accade in una singola esecuzione, cioè \texttt{esito} e \texttt{post}.
+
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+
+rng = np.random.default_rng(7)
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+P0 = np.outer(ket0, ket0.conj())
+P1 = np.outer(ket1, ket1.conj())
+
+def misura_proiettiva(psi, proiettori, rng):
+    pesi = np.array([np.vdot(P @ psi, P @ psi).real for P in proiettori])
+    k = rng.choice(len(proiettori), p=pesi)
+    ramo = proiettori[k] @ psi
+    return k, pesi, ramo / np.sqrt(pesi[k])
+
+psi = np.array([3/5, 4/5], dtype=complex)
+esito, prob, post = misura_proiettiva(psi, [P0, P1], rng)
+print(prob, esito, post)
+assert np.isclose(prob.sum(), 1)
+assert np.isclose(np.vdot(post, post), 1)
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Misura in base $X$: due implementazioni equivalenti}
+\small
+Misurare $X$ può essere scritto con proiettori $P_\pm$ oppure come Hadamard seguita da misura $Z$.
+
+Il controllo è volutamente elementare: la stessa previsione deve emergere da due descrizioni del medesimo esperimento.
+
+\begin{lstlisting}[style=pythoncourse]
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+ket_plus  = H @ ket0
+ket_minus = H @ ket1
+Pp = np.outer(ket_plus,  ket_plus.conj())
+Pm = np.outer(ket_minus, ket_minus.conj())
+
+psi = ket0
+prob_X_proiettori = np.array([
+    np.vdot(Pp @ psi, Pp @ psi).real,
+    np.vdot(Pm @ psi, Pm @ psi).real,
+])
+prob_X_cambio_base = np.abs(H @ psi)**2
+
+print(prob_X_proiettori)
+print(prob_X_cambio_base)
+assert np.allclose(prob_X_proiettori, prob_X_cambio_base)
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Evoluzione da Hamiltoniana: $H=(\hbar\omega/2)Z$}
+\small
+Ponendo $\hbar=1$ e $\omega t=\phi$, l'evoluzione è la porta $R_z(\phi)$.
+
+La fase generata dall'Hamiltoniana non è osservata direttamente in base $Z$; la Hadamard finale la converte in probabilità misurabili.
+
+\begin{lstlisting}[style=pythoncourse]
+def Rz(phi):
+    return np.array([[np.exp(-1j*phi/2), 0],
+                     [0, np.exp(1j*phi/2)]], dtype=complex)
+
+phis = [0, np.pi/2, np.pi]
+ket_plus = (ket0 + ket1) / np.sqrt(2)
+for phi in phis:
+    psi = H @ (Rz(phi) @ ket_plus)
+    p = np.abs(psi)**2
+    print(phi, np.round(p, 6))
+    assert np.allclose(p, [np.cos(phi/2)**2, np.sin(phi/2)**2])
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Matrice densità: stato puro e miscela}
+\small
+Due preparazioni possono produrre la stessa distribuzione in una base e previsioni diverse in un'altra. La matrice densità è il modo più pulito per vederlo.
+
+\begin{lstlisting}[style=pythoncourse]
+def rho_puro(psi):
+    return np.outer(psi, psi.conj())
+
+def prob_da_rho(rho, proiettori):
+    return np.array([np.trace(rho @ P).real for P in proiettori])
+
+rho_plus = rho_puro(ket_plus)
+rho_misto = 0.5*rho_puro(ket0) + 0.5*rho_puro(ket1)
+
+print("Z puro ", prob_da_rho(rho_plus, [P0, P1]))
+print("Z misto", prob_da_rho(rho_misto, [P0, P1]))
+print("X puro ", prob_da_rho(rho_plus, [Pp, Pm]))
+print("X misto", prob_da_rho(rho_misto, [Pp, Pm]))
+print("Tr rho^2", np.trace(rho_plus @ rho_plus).real,
+      np.trace(rho_misto @ rho_misto).real)
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+Z puro  [0.5 0.5]
+Z misto [0.5 0.5]
+X puro  [1. 0.]
+X misto [0.5 0.5]
+Tr rho^2 1.0 0.5
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Circuito equivalente nei tre ambienti software}
+\small
+Il circuito è una sola porta di Hadamard seguita da misura.
+
+\textbf{\structure{Confronto operativo.}} I tre ambienti restituiscono oggetti diversi: NumPy e Qiskit mostrano le \emph{ampiezze}, che su una macchina reale non sono accessibili direttamente; in questa esecuzione Q\# restituisce \emph{conteggi}, cioè campioni degli esiti di misura.
+
+\begin{lstlisting}[style=pythoncourse]
+# NumPy: tutto esplicito
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+psi = H @ np.array([1, 0], dtype=complex)
+print("NumPy   stato:", np.round(psi, 4),
+      " probabilita:", np.round(np.abs(psi)**2, 4))
+
+# Qiskit: circuito e vettore di stato simulato
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+qc = QuantumCircuit(1); qc.h(0)
+print("Qiskit  stato:", Statevector(qc).data.round(4))
+print(qc.draw(output="text"))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+NumPy   stato: [0.7071+0.j 0.7071+0.j]  probabilita: [0.5 0.5]
+Qiskit  stato: [0.7071+0.j 0.7071+0.j]
+   +---+
+q: | H |
+   +---+
+\end{lstlisting}
+
+\begin{lstlisting}[style=qsharpcourse]
+operation Moneta() : Result {
+    use q = Qubit();
+    H(q);
+    return MResetZ(q);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+Q#      Zero=513  One=487  su 1000 esecuzioni
+\end{lstlisting}
+
+\end{frame}
+
+% =====================================================================
+\section[Richiami]{Richiami e nozioni operative}
+% =====================================================================
+
+
+
+\begin{frame}[allowframebreaks=0.92]{Traduzione tra NumPy, Qiskit e Q\#}
+\small
+Dalla fase di confronto sistematico in poi ogni esempio centrale viene analizzato mediante la stessa scheda, così da mantenere stabile il confronto fra ambienti. L'obiettivo non è acquisire quattro sintassi diverse, ma riconoscere che tutte descrivono il medesimo oggetto matematico.
+
+\begin{center}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{2.55cm}p{3.45cm}p{3.25cm}p{3.3cm}@{}}
+\toprule
+\textbf{Formalismo} & \textbf{NumPy} & \textbf{Qiskit} & \textbf{Q\#}\\
+\midrule
+$\ket{\psi}$ vettore colonna & \texttt{psi = np.array([...])} & \texttt{Statevector(qc)} sul simulatore & non si legge su un dispositivo fisico; nel simulatore si usa \texttt{DumpMachine}\\
+$U\ket{\psi}$ & \texttt{psi = U @ psi} & \texttt{qc.h(0)}, \texttt{qc.rz(phi,0)} & \texttt{H(q)}, \texttt{Rz(phi,q)}\\
+Circuito & prodotto ordinato di matrici & \texttt{QuantumCircuit} e disegno & sequenza di istruzioni in una \texttt{operation}\\
+Misura & $\Prob(x)=|\langle x|\psi\rangle|^2$ & \texttt{measure} e conteggi & \texttt{MResetZ(q)} e conteggi\\
+Controllo & norma, unitarietà, probabilità & \texttt{Operator}, \texttt{Statevector} & risultato su molte ripetizioni (\texttt{shots})\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\begin{nucleo}[Metodo di lavoro]
+Per ogni circuito si utilizzerà sempre la stessa catena:
+\[
+\boxed{\text{stato iniziale}}
+\longrightarrow
+\boxed{\text{matrice o porte}}
+\longrightarrow
+\boxed{\text{stato finale}}
+\]
+\[
+\longrightarrow
+\boxed{\text{probabilità}}
+\longrightarrow
+\boxed{\text{conteggi simulati}}.
+\]
+Se due ambienti non concordano, prima di attribuire la discrepanza al modello quantistico conviene verificare le cause implementative più comuni: una convenzione diversa, un ordine di moltiplicazione invertito, una fase globale non riconosciuta o una misura inserita nel punto sbagliato.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Esempio guidato: una Hadamard su $\ket{0}$}
+\small
+\textbf{\structure{Esempio guida.}} Il circuito elementare contiene già l'intera catena formalismo--codice--conteggi.
+
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=5mm]
+\lstick{$\ket{0}$} & \gate{H} & \meter{} & \cw \rstick{$x\in\{0,1\}$}
+\end{quantikz}
+\end{center}
+
+\textbf{Calcolo formale.}
+\[
+\ket{0}=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\]
+La verifica più diretta consiste nel moltiplicare la matrice per il vettore e leggere il risultato:
+\[
+H\ket{0}=\frac1{\sqrt2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}
+=\frac{\ket{0}+\ket{1}}{\sqrt2}.
+\]
+Quindi $\Prob(0)=\Prob(1)=1/2$.
+
+In NumPy si vedono le ampiezze; in Qiskit e Q\# con misura si vedono campioni. La previsione teorica non è ``circa metà'': è esattamente $1/2$; l'approssimazione nasce solo dai conteggi finiti.
+
+\begin{lstlisting}[style=pythoncourse]
+# NumPy: stessa moltiplicazione, nessuna astrazione
+ket0 = np.array([1, 0], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+psi = H @ ket0
+print(psi, np.abs(psi)**2)
+assert np.isclose(np.linalg.norm(psi), 1.0)
+assert np.allclose(np.abs(psi)**2, [0.5, 0.5])
+\end{lstlisting}
+
+\begin{lstlisting}[style=pythoncourse]
+# Qiskit: il circuito descrive la stessa matrice H
+qc = QuantumCircuit(1, 1)
+qc.h(0); qc.measure(0, 0)
+\end{lstlisting}
+
+\begin{lstlisting}[style=qsharpcourse]
+operation MonetaH() : Result {
+    use q = Qubit();
+    H(q);
+    return MResetZ(q);
+}
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Esempio guidato: $HZH$ come porta $X$}
+\small
+Il punto didattico riguarda l'interpretazione dell'espressione matriciale: il circuito si legge da sinistra a destra, mentre la matrice totale moltiplica lo stato da destra a sinistra.
+
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=5mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{Z} & \gate{H} & \meter{} & \cw \rstick{$1$ con probabilità $1$}
+\end{quantikz}
+\end{center}
+
+\[
+U_{\rm tot}=H Z H,
+\qquad
+\ket{\psi_{\rm out}}=H Z H\ket{0}.
+\]
+La stessa catena si scrive anche in notazione di Dirac, dove i due passaggi si leggono senza matrici:
+\[
+H\ket{0}=\frac{\ket{0}+\ket{1}}{\sqrt2},
+\qquad
+Z\frac{\ket{0}+\ket{1}}{\sqrt2}=\frac{\ket{0}-\ket{1}}{\sqrt2}=\ket-,
+\]
+La seconda Hadamard richiude i rami e converte la fase in una differenza di modulo, con esito certo:
+\[
+H\ket-=\ket{1}.
+\]
+Il circuito non produce un bit casuale: produce l'esito $1$ con certezza.
+
+Qiskit restituirà solo conteggi dell'esito $1$; Q\# si scrive con la stessa sequenza di porte e con \texttt{MResetZ}. Il controllo concettuale resta però matriciale: $HZH=X$.
+
+\begin{lstlisting}[style=pythoncourse]
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+Z = np.array([[1, 0], [0, -1]], dtype=complex)
+U = H @ Z @ H
+print(np.round(U, 10))
+print("HZH = X ?", np.allclose(U, X))
+print("stato finale", U @ ket0)
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+[[0.+0.j 1.+0.j]
+ [1.+0.j 0.+0.j]]
+HZH = X ? True
+stato finale [0.+0.j 1.+0.j]
+\end{lstlisting}
+
+\begin{lstlisting}[style=pythoncourse]
+qc = QuantumCircuit(1, 1)
+qc.h(0); qc.z(0); qc.h(0); qc.measure(0, 0)
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Esempio guidato: interferometro parametrico}
+\small
+Il circuito interferometrico $H$--$Z$--$H$ diventa una famiglia continua se al posto di $Z$ si usa una rotazione di fase.
+
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=5mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{} & \cw \rstick{$P(0)=\cos^2(\phi/2)$}
+\end{quantikz}
+\end{center}
+
+\[
+R_z(\phi)=
+\begin{pmatrix}
+e^{-\ii\phi/2}&0\\0&e^{\ii\phi/2}
+\end{pmatrix}.
+\]
+Applicando le porte una alla volta:
+\[
+\ket{0} \xrightarrow{H} \frac{\ket{0}+\ket{1}}{\sqrt2}
+\xrightarrow{R_z(\phi)}
+\frac{e^{-\ii\phi/2}\ket{0}+e^{\ii\phi/2}\ket{1}}{\sqrt2}
+\xrightarrow{H}
+\cos\frac\phi2\ket{0}-\ii\sin\frac\phi2\ket{1},
+\]
+Applicando la regola di Born alle due componenti si ottengono le probabilità in funzione della fase:
+\[
+\Prob(0)=\cos^2\frac\phi2,
+\qquad
+\Prob(1)=\sin^2\frac\phi2.
+\]
+
+Il laboratorio utilizza l'esempio con rotazione di fase come banco di prova: NumPy verifica le probabilità analitiche appena ricavate, Qiskit ne confronta la previsione con i conteggi simulati, Q\# esprime la stessa sequenza come operazione con parametro \texttt{phi : Double}.
+
+\begin{lstlisting}[style=pythoncourse]
+def previsione(phi):
+    return np.cos(phi/2)**2, np.sin(phi/2)**2
+
+for phi in [0, np.pi/2, np.pi]:
+    qc = QuantumCircuit(1, 1)
+    qc.h(0); qc.rz(phi, 0); qc.h(0); qc.measure(0, 0)
+    print(phi, previsione(phi))
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Richiamo compatto del capitolo 1}
+\small
+Le nozioni seguenti sono state stabilite nel blocco dei fondamenti e sono assunte senza ulteriore discussione. La presente diapositiva sostituisce, in forma condensata, la trattazione già svolta.
+
+\begin{formulabox}[Relazioni assunte note]
+\[
+\ket{\psi}=\alpha\ket{0}+\beta\ket{1},
+\qquad \alpha,\beta\in\Complex,
+\qquad |\alpha|^{2}+|\beta|^{2}=1 .
+\]
+Il criterio di correttezza resta quello di sempre, cioè il modulo quadrato delle componenti:
+\[
+\Prob(0)=|\alpha|^{2},\qquad \Prob(1)=|\beta|^{2}
+\quad\text{(regola di Born)}.
+\]
+Dopo la misura lo stato è $\ket{0}$ oppure $\ket{1}$: la lettura restituisce un bit e proietta lo stato.
+\[
+U^{\dagger}U=I
+\qquad\text{(condizione di ammissibilità di una porta)} .
+\]
+\end{formulabox}
+
+Restano inoltre assunti: la notazione di Dirac, il prodotto interno $\bra{ket}{\varphi}{\psi}$ come ampiezza di transizione, il vettore di stato come colonna di numeri complessi, e il fatto che ogni porta su un qubit sia, a meno di una fase globale, una rotazione del vettore di Bloch.
+
+\begin{metodobox}[Oggetto del laboratorio]
+Il capitolo 1 ha costruito il formalismo a partire dagli esperimenti. Il laboratorio rilegge il medesimo formalismo dal punto di vista del calcolo: che cosa distingue un registro quantistico da uno classico, quanto costa leggerne il contenuto, come si contano i cammini che concorrono a un esito e quale sia il costo di simulare il tutto su un calcolatore ordinario.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Griglia di confronto fra modelli di calcolo}
+\small
+Il confronto fra modelli diversi si conduce applicando a ciascuno la medesima griglia. Ogni modello di calcolo, dal più familiare al più esotico, si descrive rispondendo a tre domande.
+
+\begin{enumerate}
+\item \parolachiave{Che cos'è uno stato?} Quale oggetto matematico contiene tutto ciò che si può dire del sistema in un dato istante.
+\item \parolachiave{Quali trasformazioni sono ammesse?} Quale famiglia di operazioni può portare uno stato in un altro stato legittimo.
+\item \parolachiave{Che cosa restituisce una lettura?} In che modo si estrae, dallo stato, un risultato che si possa scrivere su un foglio o su un file.
+\end{enumerate}
+
+Applichiamo la griglia al caso più familiare, il bit deterministico. Lo stato è un simbolo in $\{0,1\}$. Le trasformazioni ammesse sono le funzioni da $\{0,1\}$ in $\{0,1\}$: identità, negazione, costante a zero, costante a uno. La lettura restituisce esattamente il simbolo memorizzato, non lo modifica e può essere ripetuta infinite volte con lo stesso risultato.
+
+La terza proprietà è talmente radicata nell'esperienza quotidiana che di solito non viene nemmeno enunciata; è precisamente quella che verrà a mancare.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Primo significato: lo stato come valore certo}
+\small
+Nel modello deterministico lo stato di un bit è un elemento di $\{0,1\}$. Un registro di $n$ bit ha come stato una stringa $x\in\{0,1\}^n$, e quindi esistono $2^n$ stati possibili. Un registro di 8 bit ha 256 stati; uno di 32 bit ne ha $4\,294\,967\,296$.
+
+Fin dalla sezione sui bit occorre stabilire una distinzione, poiché essa ricorrerà in forma diversa per i qubit: il numero di stati possibili cresce esponenzialmente con il numero di bit, ma il costo di \emph{descrivere} lo stato in cui il registro effettivamente si trova cresce solo linearmente. Per indicare in quale delle $2^{32}$ configurazioni si trova un registro di 32 bit bastano 32 simboli, non quattro miliardi di numeri.
+
+\begin{metodobox}[Distinguere sempre due contabilità]
+Si tratta di due grandezze distinte, la cui confusione ricorre in molte formulazioni imprecise relative al calcolo quantistico:
+\begin{itemize}
+\item il numero di configurazioni possibili, che è $2^n$;
+\item la quantità di informazione necessaria a specificare la configurazione attuale, che è $n$ bit.
+\end{itemize}
+Nel caso classico deterministico la prima è esponenziale e la seconda è lineare. Per gli stati quantistici la seconda contabilità cambia in modo sostanziale, come mostrato più avanti.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Secondo significato: lo stato come ignoranza}
+\small
+Si supponga di non conoscere quale valore contenga il bit, ma di conoscere le probabilità dei due casi. Lo stato diventa una coppia di numeri
+\[
+(p_0,p_1),\qquad p_0\ge 0,\quad p_1\ge 0,\quad p_0+p_1=1 .
+\]
+Un bit che vale $0$ con probabilità $3/4$ e $1$ con probabilità $1/4$ ha stato $(0{,}75;\,0{,}25)$. Le trasformazioni ammesse non sono più soltanto le quattro funzioni di prima: sono le matrici stocastiche, cioè le matrici con colonne non negative che sommano a uno, perché devono portare distribuzioni in distribuzioni.
+
+Occorre precisare che cosa descriva questa coppia di numeri: non il sistema, bensì lo stato di informazione dell'osservatore. Il bit possiede già un valore determinato, che resta ignoto. Se tale valore venisse comunicato, la distribuzione passerebbe istantaneamente a $(1,0)$ oppure a $(0,1)$, senza che alcuna grandezza fisica del dispositivo sia mutata.
+
+\begin{analogia}[La monetina sotto il bicchiere]
+Una moneta lanciata e coperta da un bicchiere è già testa oppure croce. La coppia $(1/2,1/2)$ descrive il grado di informazione disponibile sulla moneta e non la moneta. Sollevare il bicchiere non altera la moneta, altera l'informazione. L'immagine è corretta per il bit probabilistico e \emph{scorretta} per il qubit; il punto in cui viene meno è individuato nelle sezioni successive.
+\end{analogia}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Terzo significato: lo stato come lista di ampiezze}
+\small
+Il terzo modello è quello che studieremo per il resto del corso, e la sua definizione richiede un solo cambiamento rispetto al secondo. Al posto di due probabilità si scrivono due numeri, chiamati \parolachiave{ampiezze}, che possono essere negativi e più in generale complessi. Le probabilità non spariscono: compaiono soltanto alla fine, quando si esegue una misura, come moduli quadrati delle ampiezze.
+
+La modifica è formalmente contenuta, ma le conseguenze sono sostanziali: due numeri di segno opposto possono sommarsi a zero, mentre due probabilità non negative non si cancellano in alcun caso. La possibilità di cancellazione costituisce il presupposto tecnico di molti algoritmi quantistici basati sull'interferenza, ma non è da sola sufficiente a produrre un vantaggio.
+
+\begin{center}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{Bit deterministico} & \textbf{Bit probabilistico} & \textbf{Qubit}\\
+\midrule
+Stato & $b\in\{0,1\}$ & $(p_0,p_1)$, $p_i\ge 0$ & $(\alpha,\beta)$, $\alpha,\beta\in\Complex$\\
+Vincolo & nessuno & $p_0+p_1=1$ & $|\alpha|^2+|\beta|^2=1$\\
+Trasformazioni & funzioni booleane & matrici stocastiche & matrici unitarie\\
+Lettura & restituisce $b$ & campiona da $(p_0,p_1)$ & esito $x$ con $\Prob(x)=|\text{ampiezza}|^2$\\
+Cancellazione & non applicabile & impossibile & possibile\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: somma di ampiezze, non di probabilità}
+\footnotesize
+Il seguente frammento riproduce il conto della doppia fenditura nel caso elementare: due contributi portano allo stesso esito finale.
+
+Il punto didattico consiste nel fatto che i due contributi separati hanno sempre probabilità $1/4$ e $1/4$ prima della ricombinazione. Il risultato coerente non coincide quindi con la loro somma: dipende dalla fase relativa.
+
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+
+def probabilita_coerente(phi):
+    A0 = 1/2
+    A1 = np.exp(1j*phi)/2
+    return abs(A0 + A1)**2
+
+for phi in [0, np.pi/2, np.pi]:
+    print(phi, probabilita_coerente(phi))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+0.0                 1.0
+1.5707963267948966  0.5
+3.141592653589793   0.0
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: cammini distinguibili}
+\small
+Se i cammini lasciano una traccia distinguibile, l'interferenza scompare. Numericamente si sostituisce il quadrato della somma con la somma dei quadrati.
+
+La fase è ancora presente nei numeri complessi, ma non può più produrre frange perché le alternative non terminano nello stesso stato fisico complessivo.
+
+\begin{lstlisting}[style=pythoncourse,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+def probabilita_distinguibile(phi):
+    A0 = 1/2
+    A1 = np.exp(1j*phi)/2
+    return abs(A0)**2 + abs(A1)**2
+
+for phi in [0, np.pi/2, np.pi]:
+    print(phi, probabilita_distinguibile(phi))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none,basicstyle=\fontsize{6.2}{7.3}\selectfont\ttfamily]
+0.0                 0.5
+1.5707963267948966  0.5
+3.141592653589793   0.5
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: visibilità controllata da una memoria}
+\small
+Un modello minimo di informazione parziale di cammino usa un solo parametro reale $\gamma=\bra{ket}{D_0}{D_1}$:
+\[
+\Prob(0)=\frac12(1+\gamma\cos\phi).
+\]
+
+Questo controllo operativo collega fisica e calcolo: se $\gamma$ scende a zero, nessuna porta successiva può recuperare interferenza fra quei due cammini senza agire anche sulla memoria.
+
+\begin{lstlisting}[style=pythoncourse]
+def p0_memoria(phi, gamma):
+    return 0.5 * (1 + gamma*np.cos(phi))
+
+for gamma in [1.0, 0.5, 0.0]:
+    valori = [p0_memoria(phi, gamma) for phi in [0, np.pi/2, np.pi]]
+    print(gamma, np.round(valori, 3))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+1.0 [1.  0.5 0. ]
+0.5 [0.75 0.5  0.25]
+0.0 [0.5 0.5 0.5]
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Laboratorio: lo stesso conto come circuito}
+\footnotesize
+Il circuito $H$--fase--$H$ traduce in un qubit la logica della doppia fenditura.
+
+La differenza tra formalismo scritto e implementazione numerica riguarda il supporto: nel formalismo scritto si moltiplicano matrici, nel notebook si moltiplicano array.
+
+\begin{lstlisting}[style=pythoncourse]
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+ket0 = np.array([1, 0], dtype=complex)
+
+def interferometro(phi):
+    R = np.diag([1, np.exp(1j*phi)])
+    psi = H @ R @ H @ ket0
+    return psi, np.abs(psi)**2
+
+for phi in [0, np.pi/2, np.pi]:
+    psi, prob = interferometro(phi)
+    print("phi=", phi, "stato=", np.round(psi, 3), "prob=", np.round(prob, 3))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+phi= 0.0 stato= [1.+0.j 0.+0.j] prob= [1. 0.]
+phi= 1.5707963267948966 stato= [0.5+0.5j 0.5-0.5j] prob= [0.5 0.5]
+phi= 3.141592653589793 stato= [0.+0.j 1.-0.j] prob= [0. 1.]
+\end{lstlisting}
+
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Due stati a confronto: ampiezze, fasi e probabilità}
+\small
+Il confronto fra due stati è l'esercizio con cui si prende confidenza con la rappresentazione numerica.
+
+Si consideri lo stato
+\[
+\ket{\psi}=\tfrac35\ket{0}+\tfrac45\ket{1}
+=\begin{pmatrix}0{,}6\\ 0{,}8\end{pmatrix}.
+\]
+
+\textbf{Verifica di normalizzazione.} $\;|0{,}6|^2+|0{,}8|^2=0{,}36+0{,}64=1$. Lo stato è legittimo.
+
+\textbf{Probabilità degli esiti.} Misurando nella base computazionale si ottiene $0$ con probabilità $0{,}36$ e $1$ con probabilità $0{,}64$.
+
+\medskip
+Si considera un secondo stato, questa volta con un'ampiezza complessa:
+\[
+\ket{\varphi}=\tfrac{\sqrt3}{2}\ket{0}+\tfrac{\ii}{2}\ket{1} .
+\]
+La verifica dà $\bigl(\tfrac{\sqrt3}{2}\bigr)^2+\bigl|\tfrac{\ii}{2}\bigr|^2=\tfrac34+\tfrac14=1$, e le probabilità di misura sono $(3/4,\,1/4)$.
+
+\medskip
+La distribuzione dei conteggi ha una lettura incompleta se considerata da sola: un bit classico probabilistico con legge $(3/4,\,1/4)$ produce esattamente gli stessi conteggi. Sembrerebbe pertanto che il qubit non aggiunga nulla. La conclusione è sbagliata, e il motivo è che il numero $\ii$ presente in $\ket{\varphi}$ non compare da nessuna parte nella coppia $(3/4,1/4)$: è informazione presente nello stato che la distribuzione classica non possiede. Diventerà visibile appena applicheremo una trasformazione prima di misurare.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Due stati con le stesse probabilità e destini opposti}
+\small
+Definiamo i due stati che compariranno in ogni capitolo del corso:
+\[
+\ket+=\frac{\ket{0}+\ket{1}}{\sqrt2}
+=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+\ket-=\frac{\ket{0}-\ket{1}}{\sqrt2}
+=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+Entrambi hanno ampiezze di modulo $1/\sqrt2$, quindi entrambi danno probabilità $(1/2,\,1/2)$ nella base computazionale: misurandoli si osservano due sequenze di zeri e uni statisticamente indistinguibili. Eppure i due stati sono \emph{perfettamente} distinguibili. Applicando la porta di Hadamard, che introdurremo fra poco, si ottiene $H\ket+=\ket{0}$ e $H\ket-=\ket{1}$, cioè due esiti certi e opposti: nessun errore, nessuna statistica, un solo tentativo sufficiente. La differenza sta unicamente nel segno relativo fra i coefficienti, e una distribuzione di probabilità non contiene una quantità analoga.
+
+\begin{errorebox}[La sovrapposizione non è ``0 e 1 allo stesso tempo'']
+Una formulazione molto diffusa descrive il qubit come se possedesse simultaneamente entrambi i valori classici; l'immagine è fuorviante. Lo stato $\alpha\ket{0}+\beta\ket{1}$ non è un bit che possieda già entrambi i valori, né un bit il cui valore sia soltanto ignoto. Si tratta di un ente di natura diversa: una combinazione di ampiezze che stabilisce, per ogni misura possibile, quanto è probabile ciascun esito e in che modo i contributi possono rinforzarsi o cancellarsi. La monetina sotto il bicchiere ha già un valore che attende di essere scoperto; il qubit no.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Fase globale e fase relativa}
+\small
+Occorre distinguere con precisione due tipi di fase, perché uno è fisicamente irrilevante e l'altro è la risorsa centrale del calcolo quantistico.
+
+\textbf{Fase globale.} Moltiplicare l'intero stato per un fattore $e^{\ii\gamma}$ non cambia nulla di osservabile. Gli stati $\ket{\psi}$ ed $e^{\ii\gamma}\ket{\psi}$ producono le stesse probabilità in qualunque misura, perché ogni probabilità è un modulo quadrato e $|e^{\ii\gamma}|=1$. Due descrizioni che differiscono per fase globale descrivono lo stesso stato fisico.
+
+\textbf{Fase relativa.} Moltiplicare per $e^{\ii\gamma}$ una sola delle due ampiezze cambia lo stato in modo osservabile. È esattamente ciò che distingue $\ket+$ da $\ket-$: nel secondo, il coefficiente di $\ket{1}$ è stato moltiplicato per $-1=e^{\ii\pi}$.
+
+\begin{center}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Operazione} & \textbf{Effetto sullo stato} & \textbf{Osservabile?}\\
+\midrule
+$\ket{\psi}\mapsto e^{\ii\gamma}\ket{\psi}$ & nessuno, è lo stesso stato & no, mai\\
+$\alpha\ket{0}+\beta\ket{1}\mapsto \alpha\ket{0}+e^{\ii\gamma}\beta\ket{1}$ & cambia lo stato & non subito, ma dopo un'altra porta sì\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+La seconda riga richiede una verifica esplicita: una fase relativa non si vede misurando immediatamente nella base computazionale, perché il modulo quadrato la cancella. Si vede dopo aver applicato una trasformazione che riporti le due ampiezze a sommarsi fra loro. Molti algoritmi quantistici basati sull'interferenza sfruttano questo schema in due tempi: prima scrivere informazione in una fase, poi convertirla in probabilità.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: stati e ampiezze}
+\small
+Il passaggio dalle ampiezze alle probabilità si esegue nel codice con la stessa regola usata sul foglio.
+
+\begin{esempio}[Completare uno stato]
+L'esempio applica la normalizzazione alla ricostruzione dell'ampiezza mancante. Di uno stato si conosce $\alpha=\tfrac{1}{2}$ e si sa che $\beta$ è reale positivo. La normalizzazione lo determina:
+\[
+|\beta|^{2}=1-\tfrac14=\tfrac34
+\quad\Longrightarrow\quad
+\beta=\frac{\sqrt3}{2},
+\qquad
+\Prob(0)=0{,}25,\quad \Prob(1)=0{,}75 .
+\]
+Senza l'ipotesi su $\beta$ la normalizzazione lascia indeterminata la fase: $\beta=\tfrac{\sqrt3}{2}e^{\ii\varphi}$ per qualunque $\varphi$. Tutti questi stati danno le stesse probabilità nella base computazionale e sono in generale distinti, con $\varphi$ definita modulo $2\pi$.
+\end{esempio}
+
+\begin{esempio}[Condizioni di visibilità della fase relativa]
+Si consideri $\ket{\psi_\varphi}=\tfrac{1}{\sqrt2}\bigl(\ket{0}+e^{\ii\varphi}\ket{1}\bigr)$. Nella base computazionale la misura dà sempre $(0{,}5;\,0{,}5)$, per ogni $\varphi$. Applicando $H$ prima di misurare:
+\[
+H\ket{\psi_\varphi}=\frac{1+e^{\ii\varphi}}{2}\ket{0}+\frac{1-e^{\ii\varphi}}{2}\ket{1},
+\qquad
+\Prob(0)=\cos^{2}\frac{\varphi}{2}.
+\]
+Per $\varphi=0$ l'esito è certo $0$; per $\varphi=\pi$ è certo $1$; per $\varphi=\pi/2$ torna equiprobabile. Una sola porta trasforma un parametro invisibile in una probabilità misurabile.
+\end{esempio}
+
+\begin{esempio}[Distinguere due stati non ortogonali]
+Gli stati $\ket{0}$ e $\ket+$ hanno $|\bra{ket}{0}{+}|^{2}=\tfrac12$: non sono ortogonali, quindi nessuna misura li distingue sempre con certezza. Nella base computazionale l'esito $1$ identifica $\ket+$, ma avviene con probabilità totale $\tfrac12\cdot\tfrac12=\tfrac14$; l'esito $0$ resta ambiguo. La discriminazione non ambigua ottimale richiede una POVM a tre esiti e raggiunge $1-|\bra{ket}{0}{+}|=1-1/\sqrt2\simeq0{,}293$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il costo statistico della stima}
+\small
+Poiché le probabilità si stimano contando frequenze, ogni risultato quantistico ha un'incertezza statistica. Se la probabilità vera di un esito è $p$ e si eseguono $N$ ripetizioni indipendenti, dette \emph{shot} nella terminologia corrente, la frequenza osservata $\widehat p$ ha deviazione standard
+\[
+\sigma_{\widehat p}=\sqrt{\frac{p(1-p)}{N}} .
+\]
+Il caso peggiore è $p=1/2$, in cui $p(1-p)=1/4$. Se ne ricavano i valori seguenti, utili come riferimento.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rll@{}}
+\toprule
+$N$ & $\sigma_{\widehat p}$ nel caso peggiore & Interpretazione\\
+\midrule
+$100$ & $0{,}050$ & si distinguono solo differenze grossolane\\
+$2\,500$ & $0{,}010$ & incertezza tipica dell'ordine dell'uno per cento\\
+$10\,000$ & $0{,}005$ & mezzo punto percentuale\\
+$1\,000\,000$ & $0{,}0005$ & errore assoluto di cinque decimillesimi, a costo elevato\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La dipendenza da $1/\sqrt{N}$ è sfavorevole: il guadagno di una cifra decimale di precisione richiede un numero di esecuzioni cento volte superiore. Il costo di campionamento va pertanto computato fra le risorse dell'algoritmo, alla pari del numero di porte; la questione sarà ripresa nei capitoli 12 e 13, durante l'analisi dei dispositivi reali, dei criteri di verifica e delle applicazioni.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Porte elementari a un qubit: X, Z e H}
+\small
+Le tre porte che seguono sono quelle che compaiono in ogni circuito del corso.
+
+\[
+\begin{gathered}
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix} \\[1mm]
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix} \\[1mm]
+H=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\end{gathered}
+\]
+
+\textbf{La porta $X$} scambia le due ampiezze: $X\ket{0}=\ket{1}$ e $X\ket{1}=\ket{0}$. È l'analogo quantistico della negazione classica, e per questo si chiama anche \emph{bit flip}.
+
+\textbf{La porta $Z$} lascia inalterata l'ampiezza di $\ket{0}$ e cambia segno a quella di $\ket{1}$: $Z\ket{0}=\ket{0}$ e $Z\ket{1}=-\ket{1}$. Non ha alcun analogo classico, perché agisce su una quantità, il segno, che nel mondo delle probabilità non esiste. Si chiama \emph{phase flip}.
+
+\textbf{La porta $H$}, detta di Hadamard, può creare sovrapposizioni e può ricombinarne le componenti fino a rimuoverle nella base considerata:
+\[
+\begin{gathered}
+H\ket{0}=\frac{\ket{0}+\ket{1}}{\sqrt2}=\ket+ \\[1mm]
+H\ket{1}=\frac{\ket{0}-\ket{1}}{\sqrt2}=\ket- \\[1mm]
+H\ket+=\ket{0} \\[1mm]
+H\ket-=\ket{1} .
+\end{gathered}
+\]
+L'ultima coppia è la più rilevante: $H$ converte una differenza di \emph{fase} in una di \emph{esito misurabile}.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: porte e misure}
+\small
+Applicando le porte si verifica il loro effetto sulla distribuzione delle misure.
+
+\begin{esempio}[Applicare una porta e leggere le probabilità]
+L'esempio applica una porta a uno stato assegnato e legge poi le probabilità. Sia $\ket{\psi}=\tfrac35\ket{0}+\tfrac45\ket{1}$. Allora
+\[
+H\ket{\psi}=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\frac{1}{5}\begin{pmatrix}3\\4\end{pmatrix}
+=\frac{1}{5\sqrt2}\begin{pmatrix}7\\-1\end{pmatrix},
+\]
+da cui $\Prob(0)=49/50=0{,}98$ e $\Prob(1)=1/50=0{,}02$. L'interpretazione è che, prima della porta, le probabilità sono $0{,}36$ e $0{,}64$: la porta non è una permutazione degli esiti, ridistribuisce le ampiezze.
+\end{esempio}
+
+\begin{esempio}[Esecuzioni necessarie per distinguere due ipotesi]
+Si vuole distinguere $\Prob(0)=0{,}50$ da $\Prob(0)=0{,}52$ con una separazione di tre deviazioni standard. Servono
+\[
+3\sigma\le 0{,}02
+\quad\text{con}\quad
+\sigma=\sqrt{\frac{0{,}25}{N}}
+\quad\Longrightarrow\quad
+N\ge\frac{9\cdot 0{,}25}{0{,}02^{2}}=5625 .
+\]
+Per una differenza dieci volte minore, $0{,}002$, servirebbero cento volte più esecuzioni, cioè oltre mezzo milione. Il costo di campionamento cresce come l'inverso del quadrato della risoluzione richiesta.
+\end{esempio}
+
+\begin{esempio}[Verifica di unitarietà di una porta]
+Sia $U=\tfrac{1}{\sqrt2}\bigl(\begin{smallmatrix}1&\ii\\ \ii&1\end{smallmatrix}\bigr)$. Allora
+\[
+U^{\dagger}U=\tfrac12\begin{pmatrix}1&-\ii\\ -\ii&1\end{pmatrix}\begin{pmatrix}1&\ii\\ \ii&1\end{pmatrix}
+=\tfrac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=I .
+\]
+La porta è ammissibile. Applicata a $\ket{0}$ dà $\tfrac{1}{\sqrt2}(\ket{0}+\ii\ket{1})$, con probabilità $(0{,}5;\,0{,}5)$ e fase relativa $\pi/2$: è la radice quadrata della porta $X$, poiché $U^{2}=\ii X$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Circuiti equivalenti o distinti: confronto operativo}
+\small
+Confrontiamo due circuiti che differiscono per una sola porta.
+
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{14mm}}c@{}}
+\begin{quantikz}[column sep=5mm,row sep=4mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{H} & \meter{}
+\end{quantikz}
+&
+\begin{quantikz}[column sep=5mm,row sep=4mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{Z} & \gate{H} & \meter{}
+\end{quantikz}\\[2mm]
+esito: sempre $0$ & esito: sempre $1$
+\end{tabular}
+\end{center}
+
+\textbf{Primo circuito.} $H\ket{0}=\ket+$, e poi $H\ket+=\ket{0}$. Lo stato finale è $\ket{0}$ e la misura restituisce $0$ con probabilità $1$.
+
+\textbf{Secondo circuito.} $H\ket{0}=\ket+$; la porta $Z$ cambia il segno dell'ampiezza di $\ket{1}$ e produce $\ket-$; infine $H\ket-=\ket{1}$. La misura restituisce $1$ con probabilità $1$.
+
+Dopo la prima porta $H$, in entrambi i casi, la misura darebbe $(1/2,1/2)$: i due esperimenti sono statisticamente identici a metà strada. La porta $Z$ agisce sulla fase relativa, che non è visibile in quel momento, e la seconda porta $H$ rende tale differenza perfettamente osservabile. Il risultato passa da certo-zero a certo-uno.
+
+\begin{errorebox}[Non è ``il caso che si ripetè'] 
+Si potrebbe pensare che il primo $H$ scelga a caso fra $0$ e $1$ e che il secondo $H$ scelga di nuovo a caso, dando esiti misti. La simulazione del circuito ideale smentisce tale lettura: l'esito è deterministico. Se ci fosse una scelta casuale intermedia, la certezza finale sarebbe impossibile. Fra le due porte non è stato scelto nulla.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il computo dei cammini}
+\small
+Esiste un modo di leggere lo stesso conto che si rivelerà utile per molti algoritmi del corso basati sull'interferenza. Si usa il linguaggio dei \parolachiave{cammini} per descrivere il calcolo: a ogni sequenza di valori di base attraversati si associa un cammino, e a ciascun cammino un'ampiezza pari al prodotto dei coefficienti incontrati. L'ampiezza finale di un esito è la somma delle ampiezze di tutti i cammini che vi conducono.
+
+Nel circuito $HH$ partendo da $\ket{0}$, i cammini che arrivano all'esito $1$ sono due:
+\[
+0\to 0\to 1:\ \ \tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2}=+\tfrac12,
+\qquad
+0\to 1\to 1:\ \ \tfrac{1}{\sqrt2}\cdot\Bigl(-\tfrac{1}{\sqrt2}\Bigr)=-\tfrac12 .
+\]
+La somma è $+\tfrac12-\tfrac12=0$: l'esito $1$ è impossibile. I contributi associati ai due cammini si sono cancellati.
+
+Se prima della seconda porta si inserisce $Z$, il secondo cammino cambia segno e la somma diventa $+\tfrac12+\tfrac12=1$: adesso è l'esito $1$ a essere certo, e per simmetria è l'esito $0$ a cancellarsi.
+
+\begin{nucleo}[Regola generale]
+Nel calcolo classico probabilistico si sommano le \emph{probabilità} dei cammini, che sono numeri non negativi e quindi non si cancellano mai. Nel calcolo quantistico si sommano le \emph{ampiezze}, che possono avere segni e fasi diversi, e solo alla fine si eleva al quadrato. In questa famiglia, progettare un algoritmo significa disporre uno schema di cancellazioni: far interferire distruttivamente i cammini che portano alle risposte sbagliate e rafforzare quelli utili.
+\end{nucleo}
+\end{frame}
+\end{document}

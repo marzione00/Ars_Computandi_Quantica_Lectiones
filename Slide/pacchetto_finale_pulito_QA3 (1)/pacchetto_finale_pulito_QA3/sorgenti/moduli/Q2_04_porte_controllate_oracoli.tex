@@ -1,0 +1,774 @@
+% =====================================================================
+%  Capitolo 2 -- Registri, entanglement e algoritmi
+%  Struttura e criteri redazionali identici al capitolo 1.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{2}
+\renewcommand{\titolocapitolo}{Registri ed entanglement}
+\renewcommand{\capitolocorrente}{Capitolo 2 \textbullet\ Registri, entanglement e algoritmi}
+
+\title[Capitolo 2 \textbullet\ Registri ed entanglement]{Registri, entanglement e algoritmi}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q2-04-porte-controllate-oracoli]{Porte controllate, oracoli e uncompute}
+\renewcommand{\capitolocorrente}{Porte controllate, oracoli e uncompute}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q2.04}}}\\[1mm]
+    {\LARGE\structure{\textbf{Porte controllate, oracoli e uncompute}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[3mm]
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\section[Porte a più qubit]{Porte a più qubit}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Struttura generale di una porta controllata}
+\small
+Nel capitolo 1 le porte a un qubit sono state descritte come rotazioni della sfera di Bloch, e si è visto che ogni matrice unitaria $2\times2$ ne definisce una. Con due qubit lo spazio ha dimensione quattro e le trasformazioni ammissibili sono le matrici unitarie $4\times4$: una famiglia assai più ampia, di cui le porte a un qubit estese con l'identità costituiscono un sottoinsieme molto ristretto. Le porte genuinamente a due qubit sono quelle capaci di creare entanglement, e la costruzione seguente ne fornisce una famiglia completa.
+
+\begin{definizionebox}[Porta controllata]
+Data una porta unitaria $U$ a un qubit, la porta controllata $C_U$ agisce su due qubit secondo
+\[
+\ket{0}\otimes\ket{\varphi}\ \mapsto\ \ket{0}\otimes\ket{\varphi},
+\qquad
+\ket{1}\otimes\ket{\varphi}\ \mapsto\ \ket{1}\otimes U\ket{\varphi} .
+\]
+\end{definizionebox}
+
+\figuraslide[0.58]{\DiagPorteControllate}
+
+\textbf{Forma matriciale.} Ordinando la base come $\ket{00},\ket{01},\ket{10},\ket{11}$, i primi due elementi hanno controllo nullo e i secondi due controllo unitario, quindi
+\[
+C_U=\begin{pmatrix} I & 0\\ 0 & U\end{pmatrix}
+=\proj0\otimes I+\proj1\otimes U .
+\]
+La seconda scrittura è la più utile nei calcoli, perché rende manifesta la linearità: applicata a un controllo in sovrapposizione, ciascun termine agisce sul proprio addendo.
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Porta controllata: verifica dell'unitarietà}
+\small
+Poiché $\proj0$ e $\proj1$ sono proiettori ortogonali,
+\[
+\begin{aligned}
+C_U^{\dagger}C_U
+&=\bigl(\proj0\otimes I+\proj1\otimes U^{\dagger}\bigr)\bigl(\proj0\otimes I+\proj1\otimes U\bigr) \\
+&=\proj0\otimes I+\proj1\otimes U^{\dagger}U \\
+&=\proj0\otimes I+\proj1\otimes I \\
+&=I\otimes I,
+\end{aligned}
+\]
+dove i termini incrociati si annullano perché $\proj0\,\proj1=0$.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Le tre porte a due qubit di uso corrente}
+\small
+Le porte a due qubit di uso corrente sono tre, e la loro varietà è minore di quanto l'elenco suggerisca: due di esse si ottengono dalla prima coniugando con porte a un qubit, e la terza si costruisce componendone tre. È opportuno constatarlo, perché nei dispositivi reali una sola porta a due qubit viene realizzata direttamente nel dispositivo fisico, e tutte le altre sono compilate a partire da quella. Il costo di un circuito si misura perciò contando le occorrenze della porta nativa, non quelle delle porte scritte sul disegno.
+
+\begin{formulabox}[Matrici]
+\[
+\texttt{CNOT}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},
+\quad
+\texttt{CZ}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&-1\end{pmatrix},
+\quad
+\texttt{SWAP}=\begin{pmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{pmatrix}.
+\]
+\end{formulabox}
+
+La \texttt{CNOT} è $C_U$ con $U=X$, la \texttt{CZ} è $C_U$ con $U=Z$. La \texttt{SWAP} non è controllata: scambia i due qubit.
+
+\textbf{Involutività della \texttt{CNOT}.} Applicando due volte la definizione, il bersaglio viene invertito due volte:
+\[
+\texttt{CNOT}^{2}
+=\bigl(\proj0\otimes I+\proj1\otimes X\bigr)^{2}
+=\proj0\otimes I+\proj1\otimes X^{2}
+=I\otimes I,
+\]
+avendo usato $X^{2}=I$ e l'ortogonalità dei proiettori.
+
+\begin{esempio}[La \texttt{CZ} come \texttt{CNOT} coniugata]
+Vale l'identità $\texttt{CZ}=(I\otimes H)\,\texttt{CNOT}\,(I\otimes H)$, che si verifica ricordando $HXH=Z$:
+\[
+\begin{aligned}
+(I\otimes H)\,\texttt{CNOT}\,(I\otimes H)
+&=(I\otimes H)\bigl(\proj0\otimes I+\proj1\otimes X\bigr)(I\otimes H) \\
+&=\proj0\otimes H I H+\proj1\otimes HXH \\
+&=\proj0\otimes I+\proj1\otimes Z \\
+&=\texttt{CZ} .
+\end{aligned}
+\]
+La verifica numerica sulle matrici $4\times4$ conferma l'uguaglianza elemento per elemento.
+\end{esempio}
+
+\begin{esempio}[Simmetria della \texttt{CZ}]
+La matrice della \texttt{CZ} è diagonale e cambia segno soltanto a $\ket{11}$, cioè quando \emph{entrambi} i qubit valgono uno. La distinzione fra controllo e bersaglio è dunque convenzionale: scambiando i due ruoli si ottiene la stessa matrice. La \texttt{CNOT}, al contrario, non è simmetrica.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La porta \texttt{SWAP} come composizione di tre \texttt{CNOT}}
+\small
+Lo scambio di due qubit non è una porta elementare, e si realizza componendone tre già note.
+
+Si dimostra che
+\[
+\texttt{SWAP}=\texttt{CNOT}_{1\to2}\ \texttt{CNOT}_{2\to1}\ \texttt{CNOT}_{1\to2},
+\]
+dove il pedice indica quale qubit sia il controllo.
+
+\textbf{Verifica sugli stati della base computazionale.} È sufficiente seguire i quattro stati, poiché una trasformazione lineare è determinata dalla sua azione su una base.
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+ingresso & dopo $1\to2$ & dopo $2\to1$ & dopo $1\to2$ & atteso\\
+\midrule
+$\ket{00}$ & $\ket{00}$ & $\ket{00}$ & $\ket{00}$ & $\ket{00}$\\
+$\ket{01}$ & $\ket{01}$ & $\ket{11}$ & $\ket{10}$ & $\ket{10}$\\
+$\ket{10}$ & $\ket{11}$ & $\ket{01}$ & $\ket{01}$ & $\ket{01}$\\
+$\ket{11}$ & $\ket{10}$ & $\ket{10}$ & $\ket{11}$ & $\ket{11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le righe centrali mostrano lo scambio: $\ket{01}$ diventa $\ket{10}$ e viceversa, mentre gli stati simmetrici restano fissi. L'ultima colonna coincide con la penultima, quindi l'identità è verificata.
+
+\begin{nucleo}[Rilevanza pratica]
+Nei dispositivi reali le porte a due qubit si applicano soltanto a coppie fisicamente adiacenti. Lo scambio consente di trasportare l'informazione fino a un qubit distante, al prezzo di tre porte per ogni scambio: è una delle voci principali nel costo di compilazione di un circuito.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La porta di Toffoli e la reversibilità}
+\small
+Le porte a due qubit incontrate finora bastano a costruire stati entangled ma non a eseguire un calcolo qualunque, e la ragione è che l'operazione logica di congiunzione non è invertibile: da un'uscita nulla non si risale ai due ingressi. La porta seguente risolve la difficoltà nel modo che il calcolo reversibile adotta sempre, cioè conservando gli ingressi e scrivendo il risultato altrove. Con la porta di Toffoli, registri ausiliari e una realizzazione reversibile, ogni circuito booleano classico può essere incorporato in un circuito quantistico; ciò stabilisce che il modello quantistico può simulare il calcolo classico prima ancora di chiedersi in quali problemi offra un vantaggio.
+
+\begin{fisicabox}[Il fatto fisico che lo impone: l'evoluzione di un sistema isolato]
+La reversibilità richiesta a ogni porta non è una scelta di eleganza formale. Nel capitolo 1 si è stabilito che l'evoluzione di un sistema isolato conserva la norma e i prodotti interni, e da ciò discende l'unitarietà; una matrice unitaria è invertibile, quindi ogni operazione ammette il proprio cammino inverso. Una porta che cancellasse informazione non sarebbe unitaria, e per realizzarla occorrerebbe accoppiare il registro a un ambiente in cui l'informazione cancellata si disperda, che è esattamente ciò che distrugge l'interferenza. Anche l'irreversibilità classica ha del resto un costo fisico, stabilito da Landauer e discusso più avanti in questo capitolo.
+\end{fisicabox}
+
+\begin{definizionebox}[Porta di Toffoli]
+Agisce su tre qubit e inverte il terzo se e solo se i primi due valgono entrambi uno:
+\[
+\ket{a}\ket{b}\ket{c}\ \mapsto\ \ket{a}\ket{b}\ket{c\oplus ab}.
+\]
+\end{definizionebox}
+
+\textbf{Tavola completa.}
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$a\,b\,c$ & uscita & & $a\,b\,c$ & uscita\\
+\midrule
+$0\,0\,0$ & $0\,0\,0$ & & $1\,0\,0$ & $1\,0\,0$\\
+$0\,0\,1$ & $0\,0\,1$ & & $1\,0\,1$ & $1\,0\,1$\\
+$0\,1\,0$ & $0\,1\,0$ & & $1\,1\,0$ & $1\,1\,1$\\
+$0\,1\,1$ & $0\,1\,1$ & & $1\,1\,1$ & $1\,1\,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La mappa è una permutazione degli otto stati: ogni uscita compare una sola volta, quindi la porta è invertibile, e coincide con la propria inversa.
+
+\begin{nucleo}[Universalità classica]
+Ponendo $c=0$ si ottiene in uscita $ab$, cioè la congiunzione; ponendo $b=c=1$ si ottiene $\lnot a$ sul terzo qubit. Poiché congiunzione e negazione generano tutte le funzioni booleane, la porta di Toffoli è universale per il calcolo classico reversibile. Ogni circuito classico può pertanto essere trasformato in un circuito quantistico, al prezzo di qubit ausiliari.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Ridondanza classica e ridondanza quantistica}
+\small
+Il codice a ripetizione classico non si trasporta al caso quantistico, perché richiederebbe di copiare lo stato. La soluzione adottata è diversa nella sostanza.
+\diagrammacommentato[0.64]{\DiagCorrezione}{%
+A sinistra il bit viene triplicato e i tre esemplari si leggono per decidere a maggioranza, operazione che non altera nulla. A destra lo stato non viene copiato, cosa che il teorema di non clonazione vieta, ma esteso su tre qubit in uno stato entangled. Non lo si legge: si misurano qubit ausiliari, le cui sindromi rivelano quale errore sia avvenuto senza rivelare lo stato codificato, che una lettura distruggerebbe.}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: correlatori e violazione, I}
+\small
+I correlatori che compaiono nella disuguaglianza si calcolano uno per uno.
+
+\begin{esempio}[Tabella dei correlatori per differenze notevoli]
+Con $E(a,b)=\cos(a-b)$:
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$a-b$ & in gradi & $E$ & interpretazione\\
+\midrule
+$0$ & \SI{0}{\degree} & $+1$ & esiti sempre concordi\\
+$\pi/4$ & \SI{45}{\degree} & $+0{,}7071$ & concordi nel \SI{85}{\percent} dei casi\\
+$\pi/2$ & \SI{90}{\degree} & $0$ & esiti scorrelati\\
+$3\pi/4$ & \SI{135}{\degree} & $-0{,}7071$ & discordi nel \SI{85}{\percent} dei casi\\
+$\pi$ & \SI{180}{\degree} & $-1$ & esiti sempre discordi\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{esempio}
+
+\begin{esempio}[Dal correlatore alle probabilità]
+Poiché gli esiti valgono $\pm1$, il correlatore è legato alla probabilità di concordanza da
+\[
+E=(+1)\Prob(\text{concordi})+(-1)\Prob(\text{discordi})=2\Prob(\text{concordi})-1,
+\]
+La correlazione è per definizione la differenza fra la probabilità di
+esiti concordi e quella di esiti discordi, e le due sommano a uno: il
+sistema di due equazioni si risolve per sostituzione diretta e dà
+\[
+\Prob(\text{concordi})=\frac{1+E}{2}.
+\]
+Per $E=0{,}7071$ si ottiene $\Prob=\tfrac{1{,}7071}{2}=0{,}8536$, che giustifica il valore riportato in tabella. Si riconosce $\cos^{2}(\pi/8)$, la stessa espressione incontrata nel capitolo 1 per la discriminazione ottimale di due stati.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: correlatori e violazione, II}
+\small
+Occorrono tutte e quattro le combinazioni di orientamenti, e si calcolano una per una.
+
+\begin{esempio}[Una scelta di angoli che non viola]
+Con $a=0$, $a'=\pi/2$, $b=0$, $b'=\pi/2$ si ottiene
+\[
+\begin{aligned}
+S&=\cos 0-\cos\left(-\tfrac{\pi}{2}\right)+\cos\left(\tfrac{\pi}{2}\right)+\cos 0 \\
+&=1-0+0+1 \\
+&=2 .
+\end{aligned}
+\]
+Il valore satura il limite classico senza superarlo: la violazione richiede angoli scelti opportunamente, e misurare lungo assi ortogonali o coincidenti non è sufficiente.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: correlatori e violazione, III}
+\small
+Il conto mostra di quanto la somma superi il limite classico.
+
+\begin{esempio}[Ricerca dell'ottimo per via analitica]
+Ponendo $a=0$, $a'=2\vartheta$, $b=\vartheta$, $b'=-\vartheta$ si ha
+\[
+\begin{aligned}
+S&=\cos\vartheta-\cos\vartheta+\cos\vartheta+\cos 3\vartheta \\
+&=\cos\vartheta+\cos 3\vartheta .
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{esempio}[Ricerca dell'ottimo: annullamento della derivata]
+Derivando e annullando si ottiene $-\sin\vartheta-3\sin 3\vartheta=0$, soddisfatta per $\vartheta=\pi/4$, dove
+\[
+\begin{aligned}
+S&=\cos\tfrac{\pi}{4}+\cos\tfrac{3\pi}{4} \\
+&=0{,}7071+(-0{,}7071) \\
+&=0,
+\end{aligned}
+\]
+che è un minimo. La parametrizzazione scelta non conduce all'ottimo: il massimo si ottiene con la configurazione data in precedenza, in cui i quattro angoli distano \SI{45}{\degree} l'uno dall'altro lungo la successione $a,b,a',b'$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: correlatori e violazione, IV}
+\small
+Chiudono la serie stati parzialmente entangled, dove la violazione si attenua.
+
+\begin{esempio}[Effetto di uno stato non massimamente entangled]
+Per lo stato $\cos\chi\ket{00}+\sin\chi\ket{11}$ il correlatore diventa
+\[
+E(a,b)=\cos a\cos b+\sin 2\chi\,\sin a\sin b .
+\]
+Per $\chi=\pi/4$ si ha $\sin 2\chi=1$ e si ritrova $\cos(a-b)$. Per $\chi=\pi/8$ si ha $\sin 2\chi=0{,}7071$, e il massimo di $S$ scende a circa $2{,}61$: la violazione diminuisce al diminuire dell'entanglement, e si annulla per $\chi=0$, dove lo stato diventa prodotto.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: circuiti a più qubit}
+\small
+I conti si estendono senza difficoltà a registri di tre e più qubit.
+
+\begin{esempio}[Sintesi di una porta controllata a partire da rotazioni]
+Ogni $C_U$ si costruisce con due \texttt{CNOT} e tre porte a un qubit. Se $U=e^{\ii\gamma}AXBXC$ con $ABC=I$, allora
+\[
+C_U=\bigl(\text{fase }\gamma\text{ sul controllo}\bigr)\cdot(I\otimes A)\,\texttt{CNOT}\,(I\otimes B)\,\texttt{CNOT}\,(I\otimes C).
+\]
+Con controllo nullo le due \texttt{CNOT} non agiscono e resta $ABC=I$; con controllo unitario si ottiene $AXBXC$, cioè $U$ a meno della fase. La decomposizione riduce ogni porta controllata a operazioni disponibili sul dispositivo fisico.
+\end{esempio}
+
+\begin{esempio}[Costo di uno scambio fra qubit non adiacenti]
+Su una macchina in cui le porte a due qubit agiscono solo su coppie adiacenti, portare l'informazione dal registro $0$ al registro $4$ richiede quattro scambi, ciascuno di tre \texttt{CNOT}:
+\[
+4\times 3=12\ \text{porte},
+\]
+cui vanno aggiunte altrettante per riportare i qubit nella posizione iniziale, se necessario. Il costo cresce linearmente con la distanza, e su architetture a griglia diventa il termine dominante nella compilazione.
+\end{esempio}
+
+\begin{esempio}[Verifica che la \texttt{CNOT} non è simmetrica]
+Applicando la porta con i ruoli scambiati a $\ket{01}$ si ottiene $\ket{11}$, mentre nella forma consueta si ottiene $\ket{01}$. Le due matrici differiscono:
+\[
+\texttt{CNOT}_{1\to2}\ket{01}=\ket{01},
+\qquad
+\texttt{CNOT}_{2\to1}\ket{01}=\ket{11}.
+\]
+La \texttt{CZ}, al contrario, dà lo stesso risultato in entrambi i versi, poiché la sua matrice è diagonale e simmetrica nei due indici.
+\end{esempio}
+
+\begin{esempio}[Toffoli come congiunzione reversibile]
+Ponendo $c=0$ la porta calcola $ab$ sul terzo qubit:
+\[
+\ket{a}\ket{b}\ket{0}\ \mapsto\ \ket{a}\ket{b}\ket{ab}.
+\]
+Con $a=b=1$ si ottiene $\ket{111}$; in tutti gli altri tre casi il terzo qubit resta $\ket{0}$. Il registro ausiliario conserva gli ingressi, ed è il mantenimento esplicito degli ingressi a rendere l'operazione invertibile, al prezzo di un qubit che va poi ripulito con lo schema calcola--copia--decalcola.
+\end{esempio}
+
+\begin{esempio}[Contare le porte di un circuito assegnato]
+Il circuito che prepara $\ket{\Phi^+}$ e poi lo misura nella base di Bell richiede: una $H$, una \texttt{CNOT} per la preparazione; una \texttt{CNOT} e una $H$ per la lettura nella base di Bell, poiché il circuito di misura è l'inverso di quello di preparazione. In totale quattro porte e due misure. La struttura simmetrica riflette il fatto che il circuito di Bell è unitario e la sua inversa si ottiene rovesciando l'ordine.
+\end{esempio}
+\end{frame}
+
+% =====================================================================
+\section[Oracoli e algoritmi]{Oracoli e algoritmi a promessa}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Dalla funzione booleana all'oracolo}
+\small
+Nel capitolo 1 si è stabilito che ogni trasformazione ammissibile deve essere unitaria, e quindi invertibile: è la condizione $U^{\dagger}U=I$, ricavata dalla necessità di conservare la norma. Una funzione booleana $f:\{0,1\}^{n}\to\{0,1\}$ non gode di questa proprietà, poiché in generale manda ingressi diversi nello stesso valore e non consente di risalire all'argomento.
+
+Il conflitto si risolve senza rinunciare né alla funzione né all'unitarietà, al prezzo di un registro ausiliario. La costruzione riprende il criterio di reversibilità discusso nel capitolo 1 e ripreso nel laboratorio 1, dove la congiunzione booleana viene resa invertibile aggiungendo un terzo bit: si conservano gli ingressi e si scrive il risultato altrove.
+
+\begin{definizionebox}[Oracolo]
+\[
+U_f\,\ket{x}\ket{y}=\ket{x}\ket{y\oplus f(x)} .
+\]
+\end{definizionebox}
+
+\figuraslide[0.56]{\DiagOracolo}
+
+\textbf{Verifica dell'invertibilità.} Applicando due volte l'oracolo e usando $t\oplus t=0$:
+\[
+\begin{aligned}
+U_f^{2}\ket{x}\ket{y}
+&=U_f\ket{x}\ket{y\oplus f(x)} \\
+&=\ket{x}\ket{y\oplus f(x)\oplus f(x)} \\
+&=\ket{x}\ket{y},
+\end{aligned}
+\]
+quindi $U_f^{2}=I$: l'oracolo è unitario e coincide con la propria inversa.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Calcola, copia e decalcola}
+\small
+La costruzione dell'oracolo richiede una cautela che nel calcolo classico non ha corrispettivo; tale cautela va isolata perché ricorre in ogni algoritmo del corso. Un circuito reversibile che calcoli una funzione produce, oltre al risultato, una quantità di informazione intermedia che resta scritta nei registri ausiliari. Nel calcolo classico quell'informazione si scarta senza conseguenze; qui non si può, poiché resta correlata al registro principale e ne distrugge la capacità di interferire. Il rimedio consiste nel ripercorrere all'indietro il calcolo dopo aver copiato il risultato, e va previsto fin dalla progettazione.
+
+\begin{fisicabox}[Il fatto fisico che lo impone: l'informazione di cammino]
+Nel capitolo 1 la figura di interferenza scompare non appena l'apparato conserva, in qualunque forma, la registrazione di quale fenditura sia stata attraversata. Non occorre che qualcuno la legga: è sufficiente che esista, poiché i due cammini cessano di condurre allo stesso stato finale e i loro contributi non si sommano più come ampiezze ma come probabilità.
+
+Un registro ausiliario lasciato in uno stato che dipende dall'ingresso è esattamente una registrazione di cammino. Il decalcolo che segue non è dunque un accorgimento di pulizia: è l'operazione che cancella quella registrazione e restituisce ai cammini la possibilità di interferire. Un algoritmo che ometta il decalcolo produce una distribuzione di probabilità classica, e perde ogni vantaggio.
+
+{\color{pianoCodice}\textbf{Sul piano del codice.}} L'effetto si verifica in poche righe: si costruisce il circuito con e senza il passo di decalcolo e si confrontano le due distribuzioni finali. Nel primo caso compaiono le cancellazioni, nel secondo una distribuzione piatta.
+\end{fisicabox}
+
+Il registro ausiliario impiegato da un oracolo non può essere unicamente scartato: va riportato allo stato iniziale, e il diagramma mostra come.
+\diagrammacommentato[0.34]{\DiagRegistroAusiliario}{%
+Dopo il calcolo l'ausiliario contiene il risultato ed è entangled con i dati. Se lo si abbandonasse in quello stato, la sovrapposizione sui dati risulterebbe distrutta, perché l'ambiente conserverebbe l'informazione su quale ramo sia stato percorso. Copiando il risultato altrove ed eseguendo il calcolo all'indietro, l'ausiliario torna in $\ket{0}$ ed è riutilizzabile, al prezzo di raddoppiare le porte.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Oracolo di fase e ritorno di fase}
+\small
+Se l'ausiliario viene preparato in $\ket-$, l'oracolo produce un segno anziché scrivere un bit.
+
+\textbf{Calcolo per $x$ fissato.} Applicando $U_f$ a $\ket{x}\ket-$ e sviluppando $\ket-=\tfrac{1}{\sqrt2}(\ket{0}-\ket{1})$:
+\[
+\begin{aligned}
+U_f\ket{x}\frac{\ket{0}-\ket{1}}{\sqrt2}
+&=\frac{\ket{x}\ket{0\oplus f(x)}-\ket{x}\ket{1\oplus f(x)}}{\sqrt2} \\
+&=\ket{x}\,\frac{\ket{f(x)}-\ket{\overline{f(x)}}}{\sqrt2} .
+\end{aligned}
+\]
+
+\textbf{I due casi.} Se $f(x)=0$ il numeratore è $\ket{0}-\ket{1}$, cioè $\sqrt2\,\ket-$; se $f(x)=1$ è $\ket{1}-\ket{0}$, cioè $-\sqrt2\,\ket-$. In entrambi i casi si può scrivere
+
+\begin{formulabox}[Ritorno di fase]
+\[
+\boxed{\ U_f\,\ket{x}\ket- =(-1)^{f(x)}\,\ket{x}\ket-\ }
+\]
+\end{formulabox}
+
+\begin{nucleo}[Il meccanismo]
+L'ausiliario resta invariato; il risultato del calcolo compare quindi come segno sul registro di ingresso. Applicando l'oracolo a una sovrapposizione di tutti gli $x$, si ottengono in una sola invocazione tutti i segni $(-1)^{f(x)}$, che le porte successive possono far interferire. Il deposito dei valori di $f$ nei segni delle ampiezze è la struttura comune a tutti gli algoritmi di questa sezione.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Azione dell'oracolo di fase}
+\small
+L'oracolo non scrive un valore leggibile: cambia il segno di alcune ampiezze e lascia invariati i moduli.
+\diagrammacommentato[0.76]{\DiagOracoloFase}{%
+Le barre hanno tutte la stessa altezza prima e dopo l'applicazione, quindi le probabilità di misura non cambiano: misurando subito dopo l'oracolo non si otterrebbe alcuna informazione. I segni marcati sopra le barre distinguono gli ingressi con $f(x)=1$, ed è in essi che l'informazione risiede. Diventa leggibile soltanto dopo la trasformazione successiva, che converte le differenze di segno in differenze di ampiezza.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Deutsch--Jozsa: enunciato e circuito}
+\small
+Gli strumenti costruiti nelle sezioni precedenti vengono ora applicati in modo sistematico a tre problemi, disposti in ordine di ambizione crescente. La loro natura va dichiarata sin dall'inizio, perché non sono introdotti da un'esigenza applicativa diretta e indipendente: sono costruiti apposta per rendere dimostrabile un divario fra i due modelli di calcolo. Ciascuno porta con sé una promessa, cioè la garanzia che la funzione appartenga a una classe ristretta, ed è la promessa a rendere possibile il vantaggio. La loro utilità sta nel meccanismo che esibiscono, non nel problema che risolvono, e quel meccanismo è lo stesso che nel capitolo successivo produrrà la fattorizzazione.
+
+\begin{nucleo}[Il filo che collega questa sezione alla precedente]
+Le sezioni precedenti hanno costruito i registri, ne hanno classificato gli stati e hanno stabilito che cosa accada misurandone una parte. Nessuna di esse ha ancora eseguito un calcolo. La sezione che si apre applica in modo esplicito tutto il materiale raccolto, e lo fa su problemi scelti per rendere dimostrabile un divario fra i due modelli; la discussione sul modello a oracolo stabilirà in quale senso preciso quel divario vada inteso.
+\end{nucleo}
+
+\begin{fisicabox}[Come si fa a rispondere senza guardare tutti i casi]
+I tre problemi che seguono condividono un meccanismo che si descrive senza alcuna formula. Non si calcola la funzione su tutti gli ingressi né si confrontano i risultati, poiché quei risultati non sarebbero leggibili. Si tratta invece di far sì che ciascun ingresso contribuisca con una piccola onda, e che il segno di ciascuna onda dipenda dal valore che la funzione assume su quell'ingresso.
+
+Se la funzione è costante tutte le onde hanno lo stesso segno e si rinforzano, producendo un massimo principale; se è bilanciata metà delle onde ha segno opposto all'altra metà e il massimo si annulla. Una sola lettura basta a distinguere le due situazioni, non perché si sia visto tutto, ma perché la domanda posta riguarda una proprietà globale che l'interferenza rende accessibile in un'unica esecuzione.
+\end{fisicabox}
+
+\begin{definizionebox}[Problema di Deutsch e Jozsa]
+Data $f:\{0,1\}^{n}\to\{0,1\}$ con la promessa di essere costante oppure bilanciata, cioè pari a zero su esattamente metà degli ingressi, stabilire quale delle due.
+\end{definizionebox}
+
+\textbf{Costo classico.} Nel caso peggiore occorre interrogare $2^{n-1}+1$ ingressi: se i primi $2^{n-1}$ danno tutti lo stesso valore la funzione può ancora essere dell'uno o dell'altro tipo, e serve un'ulteriore valutazione.
+
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=4mm]
+\lstick{$\ket{0}^{\otimes n}$} & \qwbundle{n} & \gate{H^{\otimes n}} & \gate[2]{U_f} & \gate{H^{\otimes n}} & \meter{} \\
+\lstick{$\ket{1}$} & \qw & \gate{H} & & \qw & \qw
+\end{quantikz}
+\end{center}
+
+\textbf{Passo 1: preparazione.} Le porte di Hadamard sul primo registro producono la sovrapposizione uniforme:
+\[
+H^{\otimes n}\ket{0}^{\otimes n}
+=\frac{1}{\sqrt{2^{n}}}\sum_{x\in\{0,1\}^{n}}\ket{x},
+\]
+mentre la porta sull'ausiliario produce $\ket-$, poiché $H\ket{1}=\ket-$.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Deutsch--Jozsa: svolgimento del calcolo}
+\small
+\textbf{Passo 2: applicazione dell'oracolo.} Per il ritorno di fase, e per linearità:
+\[
+U_f\ \frac{1}{\sqrt{2^{n}}}\sum_{x}\ket{x}\ket-
+=\frac{1}{\sqrt{2^{n}}}\sum_{x}(-1)^{f(x)}\ket{x}\ket- .
+\]
+L'ausiliario si fattorizza e non interviene più.
+
+\textbf{Passo 3: seconda serie di Hadamard.} Occorre l'azione di $H^{\otimes n}$ su uno stato della base computazionale, che si ottiene per induzione dal caso a un qubit $H\ket{b}=\tfrac{1}{\sqrt2}\sum_{z}(-1)^{bz}\ket{z}$:
+\[
+H^{\otimes n}\ket{x}=\frac{1}{\sqrt{2^{n}}}\sum_{z}(-1)^{x\cdot z}\ket{z},
+\qquad
+x\cdot z=\bigoplus_k x_kz_k .
+\]
+
+Applicandola a ciascun termine della somma:
+\[
+\begin{aligned}
+\ket{\psi_{\text{fin}}}
+&=\frac{1}{\sqrt{2^{n}}}\sum_{x}(-1)^{f(x)}\cdot\frac{1}{\sqrt{2^{n}}}\sum_{z}(-1)^{x\cdot z}\ket{z} \\
+&=\frac{1}{2^{n}}\sum_{z}\Bigl[\sum_{x}(-1)^{f(x)+x\cdot z}\Bigr]\ket{z} .
+\end{aligned}
+\]
+
+\textbf{Passo 4: ampiezza dell'esito nullo.} Ponendo $z=0$, per cui $x\cdot z=0$ per ogni $x$:
+\[
+c_0=\frac{1}{2^{n}}\sum_{x}(-1)^{f(x)} .
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Deutsch--Jozsa: i due casi e la conclusione}
+\small
+\textbf{Caso costante.} Tutti i $2^{n}$ termini della somma valgono $+1$ oppure tutti $-1$, quindi
+\[
+c_0=\frac{\pm 2^{n}}{2^{n}}=\pm1,
+\qquad
+|c_0|^{2}=1 .
+\]
+L'esito della misura è la stringa nulla con certezza.
+
+\textbf{Caso bilanciato.} Esattamente metà dei termini vale $+1$ e metà $-1$, quindi la somma è nulla:
+\[
+c_0=\frac{2^{n-1}-2^{n-1}}{2^{n}}=0,
+\qquad
+|c_0|^{2}=0 .
+\]
+L'esito della misura non è mai la stringa nulla.
+
+\begin{formulabox}[Regola di decisione]
+Si misura il primo registro dopo una sola invocazione dell'oracolo:
+\[
+\text{esito }00\cdots0\ \Longrightarrow\ f \text{ costante},
+\qquad
+\text{qualunque altro esito}\ \Longrightarrow\ f \text{ bilanciata}.
+\]
+\end{formulabox}
+
+\begin{esempio}[Verifica per $n=2$, distribuzioni calcolate]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+funzione & $\Prob(00)$ & $\Prob(01)$ & $\Prob(10)$ & $\Prob(11)$\\
+\midrule
+$f(x)=0$, costante & $1$ & $0$ & $0$ & $0$\\
+$f(x)=x_0$, bilanciata & $0$ & $1$ & $0$ & $0$\\
+$f(x)=x_0\oplus x_1$, bilanciata & $0$ & $0$ & $0$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le distribuzioni sono deterministiche in tutti e tre i casi. Si noti che nel caso bilanciato l'esito non è arbitrario: identifica la funzione, e la determinazione non ambigua della funzione è sfruttata dall'algoritmo seguente.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Bernstein--Vazirani}
+\small
+Il problema precedente ammette una risposta binaria, e si può obiettare che un solo bit di uscita renda il confronto poco significativo. Il problema seguente rimuove l'obiezione: la risposta è una stringa di $n$ bit, e la si ottiene ugualmente con una sola interrogazione, mentre un procedimento classico deve interrogare la funzione una volta per ciascun bit incognito. Il divario passa quindi da un fattore due a un fattore $n$, e il meccanismo resta identico.
+
+\begin{definizionebox}[Problema di Bernstein e Vazirani]
+Data $f(x)=s\cdot x$ per una stringa incognita $s\in\{0,1\}^{n}$, determinare $s$.
+\end{definizionebox}
+
+\textbf{Costo classico.} Interrogando $f$ sulla stringa con un solo bit a uno in posizione $k$ si ottiene $s_k$. Servono dunque $n$ interrogazioni, una per bit.
+
+\textbf{Calcolo quantistico.} Il circuito è identico a quello di Deutsch--Jozsa. Sostituendo $f(x)=s\cdot x$ nell'ampiezza generica ricavata sopra:
+\[
+c_z=\frac{1}{2^{n}}\sum_{x}(-1)^{s\cdot x+x\cdot z}
+=\frac{1}{2^{n}}\sum_{x}(-1)^{x\cdot(s\oplus z)} .
+\]
+
+\textbf{Valutazione della somma.} Se $s\oplus z=0$, cioè $z=s$, ogni termine vale $+1$ e la somma è $2^{n}$. Altrimenti esiste almeno una posizione in cui $s\oplus z$ vale uno: al variare di $x$ su tutte le stringhe, quel bit assume i due valori un ugual numero di volte, e i termini si cancellano a coppie. Dunque
+\[
+c_z=\begin{cases}1 & z=s,\\[1mm] 0 & z\neq s.\end{cases}
+\]
+
+\begin{nucleo}[Conclusione]
+La misura restituisce $s$ con certezza dopo una sola invocazione dell'oracolo, contro le $n$ del caso classico. La verifica numerica per $n=2$ e $s=11$ dà probabilità uno sull'esito $11$ e zero sugli altri tre, in accordo con il calcolo.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Problema di Simon: promessa e obiettivo}
+\small
+I due problemi precedenti offrono un vantaggio rispettivamente costante e lineare, entrambi dimostrati rispetto ad algoritmi classici deterministici. Il terzo è di natura diversa e chiude la sezione perché è il primo in cui il divario è esponenziale e resiste anche agli algoritmi classici probabilistici. È inoltre il problema da cui Shor prese le mosse: la struttura che vi si sfrutta è la periodicità, e il capitolo successivo la ritroverà su un gruppo diverso.
+
+\begin{definizionebox}[Enunciato del problema di Simon]
+Data $f:\{0,1\}^{n}\to\{0,1\}^{n}$ con la promessa che esista $s\neq 0$ tale che
+\[
+f(x)=f(y)\quad\Longleftrightarrow\quad y=x\ \text{oppure}\ y=x\oplus s,
+\]
+determinare $s$.
+\end{definizionebox}
+
+\textbf{Costo classico.} Occorre trovare una collisione, cioè due ingressi con la stessa immagine.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Problema di Simon: costo classico e schema quantistico}
+\small
+Il problema di Simon si enuncia specificando promessa, input accessibile tramite oracolo, obiettivo e costo classico di riferimento, che è la grandezza da battere.
+
+\begin{definizionebox}[Paradosso del compleanno]
+Estraendo a caso valori da un insieme di cardinalità $N$, la probabilità che due estrazioni coincidano supera un mezzo già dopo circa $\sqrt N$ estrazioni, e non dopo $N/2$ come suggerirebbe l'intuizione. La ragione è che le coppie fra $k$ estrazioni sono $\binom{k}{2}\simeq k^{2}/2$, e la probabilità di collisione diventa apprezzabile quando tale numero è confrontabile con $N$.
+\end{definizionebox}
+
+\framebreak
+\figuraslide[0.52]{\DiagCompleanno}
+
+Con $N=2^{n}$ ingressi servono dunque in media dell'ordine di $2^{n/2}$ interrogazioni: il costo è esponenziale in $n$, benché con esponente dimezzato rispetto a una ricerca esaustiva.
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Problema di Simon: estrazione dell'informazione}
+\small
+\textbf{Schema quantistico.} Si prepara la sovrapposizione uniforme, si applica l'oracolo e si misura il secondo registro. Ottenuto un valore $f(x_0)$, il primo registro collassa sulla sovrapposizione dei due soli ingressi compatibili:
+\[
+\frac{\ket{x_0}+\ket{x_0\oplus s}}{\sqrt2} .
+\]
+
+\textbf{Estrazione dell'informazione.} Applicando $H^{\otimes n}$ e sostituendo nella sovrapposizione la sua azione sulla base computazionale, ricavata in precedenza:
+\[
+\begin{aligned}
+H^{\otimes n}\,\frac{\ket{x_0}+\ket{x_0\oplus s}}{\sqrt2}
+&=\frac{1}{\sqrt{2^{n+1}}}\sum_{z}\Bigl[(-1)^{x_0\cdot z}+(-1)^{(x_0\oplus s)\cdot z}\Bigr]\ket{z} \\
+&=\frac{1}{\sqrt{2^{n+1}}}\sum_{z}(-1)^{x_0\cdot z}\Bigl[1+(-1)^{s\cdot z}\Bigr]\ket{z} .
+\end{aligned}
+\]
+Il fattore in parentesi vale $2$ quando $s\cdot z=0$ e si annulla altrimenti. La misura restituisce dunque, con probabilità uniforme fra le stringhe ammesse, una $z$ ortogonale a $s$ nel senso della somma modulo due, e ogni esecuzione fornisce un'equazione lineare su $\mathbb{F}_2$.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Problema di Simon: dalle equazioni alla soluzione}
+\small
+Dalle equazioni raccolte si risale al periodo con algebra lineare su due elementi.
+
+\begin{nucleo}[Conclusione sul problema di Simon]
+Ripetendo la procedura si raccolgono equazioni $s\cdot z=0$; dopo circa $n$ ripetizioni il sistema lineare su $\mathbb{F}_2$ ha soluzione unica e fornisce $s$. Il costo passa da esponenziale a lineare in $n$, ed è il primo caso in cui il vantaggio è esponenziale e dimostrato. Dal punto di vista algoritmico, la sequenza è: promessa sul periodo nascosto, interrogazione dell'oracolo, trasformata di Hadamard, misura di vincoli lineari, risoluzione classica del sistema. La stessa articolazione, con la trasformata di Fourier e con l'elaborazione tramite frazioni continue, conduce nell'algoritmo di Shor alla fattorizzazione.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: Deutsch--Jozsa su casi concreti, I}
+\small
+L'algoritmo si applica ora a funzioni assegnate, costanti e bilanciate, mantenendo distinti input, promessa, oracolo impiegato ed esito misurato.
+
+\begin{esempio}[Le quattro funzioni di un bit, enumerate]
+Per $n=1$ le funzioni sono quattro: due costanti e due bilanciate.
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}llrl@{}}
+\toprule
+$f(0)\,f(1)$ & tipo & $c_0=\tfrac12\sum_x(-1)^{f(x)}$ & esito\\
+\midrule
+$0\ 0$ & costante & $\tfrac12(1+1)=1$ & $\ket{0}$ certo\\
+$1\ 1$ & costante & $\tfrac12(-1-1)=-1$ & $\ket{0}$ certo\\
+$0\ 1$ & bilanciata & $\tfrac12(1-1)=0$ & $\ket{1}$ certo\\
+$1\ 0$ & bilanciata & $\tfrac12(-1+1)=0$ & $\ket{1}$ certo\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{esempio}
+
+\begin{esempio}[Portata della distinzione operata dall'algoritmo]
+Le due funzioni costanti danno ampiezze di segno opposto, che differiscono per una fase globale e sono quindi indistinguibili: l'algoritmo riconosce il \emph{tipo}, non la funzione.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: Deutsch--Jozsa su casi concreti, II}
+\small
+Con funzioni su più bit il vantaggio cresce, e i casi seguenti lo mostrano.
+
+\begin{esempio}[Un caso con $n=2$, svolto termine per termine]
+Sia $f(x)=x_0$, cioè il valore del bit meno significativo: $f(00)=0$, $f(01)=1$, $f(10)=0$, $f(11)=1$. La funzione è bilanciata. L'ampiezza dell'esito $z$ vale
+\[
+c_z=\frac{1}{4}\sum_{x}(-1)^{f(x)+x\cdot z}.
+\]
+Per $z=01$ si ha $x\cdot z=x_0$, quindi l'esponente vale $f(x)+x_0=2x_0$, sempre pari:
+\[
+c_{01}=\frac{1}{4}(1+1+1+1)=1 .
+\]
+\end{esempio}
+
+\begin{esempio}[Ampiezza degli altri esiti nello stesso caso]
+Per $z=00$ l'esponente è $f(x)=x_0$, che vale $0,1,0,1$ sui quattro ingressi:
+\[
+c_{00}=\frac{1}{4}(1-1+1-1)=0 .
+\]
+Analogamente $c_{10}=c_{11}=0$. L'esito è $01$ con certezza.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: Deutsch--Jozsa su casi concreti, III}
+\small
+In coda si esamina che cosa accada se la promessa non è soddisfatta.
+
+\begin{esempio}[Distribuzioni per $n=3$]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+funzione & tipo & esito con probabilità uno\\
+\midrule
+$f(x)=1$ & costante & $000$\\
+$f(x)=x_2$ & bilanciata & $100$\\
+$f(x)=x_0\oplus x_1\oplus x_2$ & bilanciata & $111$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Nei casi bilanciati l'esito coincide con la stringa che descrive la funzione: è la circostanza che l'algoritmo di Bernstein e Vazirani sfrutta sistematicamente.
+\end{esempio}
+
+\begin{esempio}[Confronto dei costi al crescere di $n$]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & interrogazioni classiche & interrogazioni quantistiche\\
+\midrule
+$3$ & $5$ & $1$\\
+$10$ & $513$ & $1$\\
+$20$ & $524\,289$ & $1$\\
+$50$ & $\approx 5{,}6\cdot 10^{14}$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Il costo classico è $2^{n-1}+1$ nel caso peggiore. Va però osservato che, accettando una probabilità di errore piccola a piacere, poche decine di interrogazioni casuali bastano anche classicamente: il vantaggio esponenziale di Deutsch e Jozsa vale nel modello \emph{deterministico}.
+\end{esempio}
+
+\begin{errorebox}[Limite del risultato]
+L'algoritmo risolve un problema costruito su misura, con una promessa che esclude tutte le funzioni intermedie. Non fornisce alcun vantaggio su funzioni arbitrarie, e il confronto rigoroso con il caso classico probabilistico ne ridimensiona la portata. Il suo valore è dimostrativo: esibisce, per un input oracolare soggetto a promessa, una procedura quantistica a una interrogazione e una separazione netta fra i due modelli in un caso trattabile per intero.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi: Bernstein--Vazirani e Simon}
+\small
+I due algoritmi rimanenti si confrontano sugli stessi ingressi.
+
+\begin{esempio}[Bernstein--Vazirani con $n=3$, cinque stringhe]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+$s$ & esito misurato & probabilità\\
+\midrule
+$001$ & $001$ & $1$\\
+$010$ & $010$ & $1$\\
+$011$ & $011$ & $1$\\
+$101$ & $101$ & $1$\\
+$111$ & $111$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In ogni caso l'esito coincide con la stringa incognita, dopo una sola invocazione dell'oracolo contro le tre necessarie classicamente.
+\end{esempio}
+
+\begin{esempio}[Meccanismo della cancellazione: caso $n=2$, $s=11$, $z=01$]
+Si calcola $c_z$ per $z\neq s$:
+\[
+s\oplus z=11\oplus 01=10 .
+\]
+L'esponente è $x\cdot 10=x_1$, che sulle quattro stringhe $00,01,10,11$ vale $0,0,1,1$. Quindi
+\[
+c_{01}=\frac{1}{4}\bigl(1+1-1-1\bigr)=0 .
+\]
+I termini si annullano a coppie perché il bit selezionato assume ciascun valore esattamente due volte su quattro. Con $z=s$ si avrebbe $s\oplus z=00$ e tutti i termini pari a $+1$.
+\end{esempio}
+
+\begin{esempio}[Simon con $n=2$ e $s=11$, distribuzione calcolata]
+Dopo la misura del secondo registro il primo si trova in $\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$, avendo ottenuto $x_0=00$. Applicando $H^{\otimes 2}$ e misurando si trovano
+\[
+\Prob(00)=\tfrac12,
+\qquad
+\Prob(01)=0,
+\qquad
+\Prob(10)=0,
+\qquad
+\Prob(11)=\tfrac12 .
+\]
+Gli esiti possibili sono $00$ e $11$, che sono esattamente le stringhe con $s\cdot z=0$: infatti $11\cdot 00=0$ e $11\cdot 11=1\oplus 1=0$. Le altre due hanno $s\cdot z=1$ e non compaiono.
+\end{esempio}
+
+\begin{esempio}[Dalle equazioni alla soluzione]
+L'esito $z=00$ fornisce l'identità $0=0$, priva di informazione; l'esito $z=11$ fornisce $s_1\oplus s_0=0$, cioè $s_1=s_0$. Con $n=2$ e la condizione $s\neq 00$ resta la sola soluzione $s=11$. In generale occorrono $n-1$ equazioni indipendenti, e poiché ciascuna esecuzione ne fornisce una a caso, il numero atteso di ripetizioni è dell'ordine di $n$.
+\end{esempio}
+
+\begin{esempio}[Confronto dei costi]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+problema & costo classico & costo quantistico\\
+\midrule
+Deutsch--Jozsa & $2^{n-1}+1$ deterministico & $1$\\
+Bernstein--Vazirani & $n$ & $1$\\
+Simon & $\Theta(2^{n/2})$ & $\Theta(n)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Il terzo è il solo dei tre in cui il vantaggio resti esponenziale anche ammettendo algoritmi classici probabilistici, ed è per questa ragione il precursore diretto dell'algoritmo di Shor.
+\end{esempio}
+\end{frame}
+\end{document}
