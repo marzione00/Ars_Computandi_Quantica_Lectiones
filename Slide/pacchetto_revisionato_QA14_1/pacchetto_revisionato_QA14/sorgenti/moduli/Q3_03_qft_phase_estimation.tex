@@ -1,0 +1,973 @@
+% =====================================================================
+%  Capitolo 3 -- Amplificazione, trasformata e fattorizzazione
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\capitolocorrente}{Capitolo 3 \textbullet\ Amplificazione, trasformata e fattorizzazione}
+
+\title[Capitolo 3 \textbullet\ Algoritmi]{Amplificazione, trasformata e fattorizzazione}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q3-03-qft-phase-estimation]{QFT e stima di fase}
+\renewcommand{\capitolocorrente}{QFT e stima di fase}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q3.03}}}\\[1mm]
+    {\LARGE\structure{\textbf{QFT e stima di fase}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbFase}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{L'algoritmo veloce di Cooley e Tukey}
+\small
+Il conteggio diretto della trasformata discreta attribuisce alla definizione un
+costo quadratico nel numero di campioni, e già questo renderebbe la
+trasformata impraticabile sui volumi di dati per cui la si impiega. Che il
+costo scenda a $N\log N$ dipende da una osservazione di natura combinatoria e
+non analitica: fra le potenze delle radici dell'unità di ordine $N$ compaiono
+quelle di ordine $N/2$, e la somma può quindi essere spezzata in due somme
+dello stesso tipo su metà dei punti. Il procedimento si ripete finché i
+sottoproblemi conservano contenuto computazionale, ed è la ragione per cui la trasformata
+rapida appartiene alla stessa famiglia di idee della ricerca binaria.
+
+\framebreak
+
+La trasformata rapida, pubblicata nel 1965 ma già impiegata da Gauss,
+separa gli indici pari da quelli dispari:
+\[
+\begin{aligned}
+y_k&=\frac{1}{\sqrt N}\sum_{j\ \text{pari}}x_j\omega^{jk}
+   +\frac{1}{\sqrt N}\sum_{j\ \text{dispari}}x_j\omega^{jk} \\
+&=\frac{1}{\sqrt2}\Bigl(P_k+\omega^{k}D_k\Bigr),
+\end{aligned}
+\]
+dove $P$ e $D$ sono le trasformate su $N/2$ punti delle due sottosuccessioni.
+
+\textbf{Costo risultante.} Detto $T(N)$ il costo, la relazione di ricorrenza è
+\[
+T(N)=2\,T\!\left(\frac{N}{2}\right)+O(N),
+\]
+la cui soluzione, per il teorema principale delle ricorrenze, è
+\[
+T(N)=O(N\log N).
+\]
+Per $N=10^{6}$ si passa da $10^{12}$ a circa $2\cdot 10^{7}$ operazioni: un
+guadagno di cinque ordini di grandezza, ottenuto senza alcuna nozione
+quantistica.
+
+
+
+\begin{nucleo}[Il punto da fissare prima di proseguire]
+La trasformata rapida è già un algoritmo classico assai efficiente, e la
+versione quantistica non la sostituisce. Confrontare $O(n^{2})$ con
+$O(N\log N)$ significa confrontare grandezze che non misurano la stessa cosa:
+la prima conta porte su uno stato di $n$ qubit, la seconda operazioni su $N$
+numeri leggibili. La costruzione della QFT rende precisa la differenza.
+\end{nucleo}
+
+\framebreak
+\diagrammacommentato[0.39]{\DiagFFTricorsione}{%
+La separazione fra indici pari e dispari genera un albero binario di profondità $\log_2 N$, in cui ciascun livello costa $O(N)$. La struttura ricorsiva è la stessa che il circuito quantistico realizza mediante rotazioni controllate di angolo dimezzato.}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Dalla trasformata discreta a quella quantistica}
+\footnotesize
+La trasformata di Fourier è lo strumento con cui, in analisi e in teoria dei
+segnali, si passa da una descrizione nel tempo a una in frequenza. La sua
+utilità sta nel fatto che una funzione periodica, complicata da descrivere
+punto per punto, diventa in frequenza una somma di pochi termini concentrati.
+La concentrazione dei contributi periodici è esattamente la proprietà che serve qui: gli algoritmi di questo capitolo
+cercano periodi, e la trasformata li rende visibili.
+
+La versione discreta agisce su un vettore di $N$ numeri complessi secondo
+\[
+y_k=\frac{1}{\sqrt N}\sum_{j=0}^{N-1}x_j\,e^{2\pi\ii jk/N} .
+\]
+La versione quantistica è la medesima trasformazione, letta come operatore
+sulle ampiezze di un registro di $n$ qubit, con $N=2^{n}$.
+
+\begin{definizionebox}[Trasformata di Fourier quantistica]
+Si dice \parolachiave{trasformata di Fourier quantistica} su $N=2^{n}$ punti
+l'operatore unitario definito sugli stati della base computazionale da
+\[
+\text{QFT}\ket{j}=\frac{1}{\sqrt N}\sum_{k=0}^{N-1}e^{2\pi\ii jk/N}\ket{k} ,
+\]
+ed esteso per linearità a tutto lo spazio. La quantità
+$\omega=e^{2\pi\ii/N}$ si dice \parolachiave{radice $N$-esima primitiva
+dell'unità}, e la matrice ha elementi $\omega^{jk}/\sqrt N$.
+\end{definizionebox}
+
+Si osservi che l'operatore agisce sulle \emph{ampiezze} e non sui valori di
+una funzione campionata: dove la trasformata classica riceve $N$ numeri e ne
+restituisce $N$, quella quantistica riceve uno stato di $n$ qubit e ne
+restituisce un altro. La distinzione governa tutto ciò che segue, e in
+particolare impedisce di leggere il risultato componente per componente.
+
+\textbf{Verifica dell'unitarietà.} Si calcola il prodotto interno di due
+colonne, cioè delle immagini di $\ket{j}$ e $\ket{j'}$:
+\[
+\begin{aligned}
+\bra{j'}\text{QFT}^{\dagger}\,\text{QFT}\ket{j}
+&=\frac{1}{N}\sum_{k}e^{-2\pi\ii j'k/N}e^{2\pi\ii jk/N} \\
+&=\frac{1}{N}\sum_{k=0}^{N-1}e^{2\pi\ii(j-j')k/N} .
+\end{aligned}
+\]
+La somma è una progressione geometrica di ragione $e^{2\pi\ii(j-j')/N}$. Se
+$j=j'$ ogni termine vale uno e la somma è $N$; altrimenti la ragione è una
+radice $N$-esima dell'unità diversa da uno, e la somma dei suoi $N$ termini è
+nulla. Dunque il prodotto vale $\delta_{jj'}$ e l'operatore è unitario.
+
+\begin{nucleo}[Rapporto con la trasformata di Hadamard]
+Per $n=1$ si ha $N=2$ e $e^{2\pi\ii jk/2}=(-1)^{jk}$: la QFT coincide con la
+porta di Hadamard. Gli algoritmi del capitolo 2 impiegavano quindi già una
+trasformata di Fourier, quella del gruppo $(\mathbb{Z}_2)^{n}$; qui si passa
+al gruppo $\mathbb{Z}_N$, dove le fasi non sono più soltanto segni.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Forma a prodotto: la fattorizzazione che rende efficiente il circuito}
+\small
+Scritta come somma su $N$ termini, la trasformata sembrerebbe richiedere un
+numero esponenziale di operazioni. Come procedura quantistica, però, la QFT
+non deve restituire in uscita tutti i coefficienti classici: applica una
+trasformazione unitaria allo stato presente nel registro. La fattorizzazione
+seguente mostra che il circuito che realizza tale trasformazione non ha costo
+esponenziale.
+
+\textbf{Passo 1: notazione binaria della frazione.} Si scrive
+$k=\sum_{\ell=1}^{n}k_\ell 2^{n-\ell}$, cioè $k_1$ è il bit più significativo.
+Allora
+\[
+\frac{jk}{N}=\sum_{\ell=1}^{n}\frac{j\,k_\ell}{2^{\ell}} ,
+\]
+e l'esponenziale si fattorizza in un prodotto:
+\[
+e^{2\pi\ii jk/N}=\prod_{\ell=1}^{n}e^{2\pi\ii j k_\ell/2^{\ell}} .
+\]
+
+\textbf{Passo 2: la somma diventa un prodotto.} Sommando su tutti i $k$, cioè
+su tutte le combinazioni dei bit $k_\ell$ indipendentemente:
+\[
+\begin{aligned}
+\text{QFT}\ket{j}
+&=\frac{1}{\sqrt N}\sum_{k_1\cdots k_n}\prod_{\ell}e^{2\pi\ii jk_\ell/2^{\ell}}\ket{k_1\cdots k_n} \\
+&=\frac{1}{\sqrt N}\bigotimes_{\ell=1}^{n}
+\Bigl(\ket{0}+e^{2\pi\ii j/2^{\ell}}\ket{1}\Bigr) .
+\end{aligned}
+\]
+
+\begin{formulabox}[Forma a prodotto della trasformata]
+\[
+\boxed{\ \text{QFT}\ket{j}=\bigotimes_{\ell=1}^{n}
+\frac{\ket{0}+e^{2\pi\ii j/2^{\ell}}\ket{1}}{\sqrt2}\ }
+\]
+\end{formulabox}
+
+\begin{nucleo}[Rilevanza del risultato]
+Lo stato trasformato è un \emph{prodotto}, non è entangled. Ciascun fattore
+riguarda un solo qubit e dipende da $j$ soltanto attraverso una fase. Ne segue
+che il circuito si costruisce qubit per qubit, e il costo diventa polinomiale
+anziché esponenziale.
+\end{nucleo}
+
+La circostanza richiede una valutazione quantitativa. Uno stato di $n$ qubit richiede in
+generale $2^{n}$ ampiezze, e produrlo da uno stato di base richiederebbe un
+numero di porte dello stesso ordine. Qui la trasformata di uno stato di base
+risulta invece separabile, e ogni fattore dipende da un solo bit dell'uscita:
+l'informazione su $j$ si distribuisce sulle fasi dei singoli qubit anziché
+concentrarsi in correlazioni fra essi.
+
+Va aggiunto che la separabilità riguarda la trasformata di uno stato di
+\emph{base}. Applicata a una sovrapposizione, la trasformata produce in
+generale uno stato entangled, per linearità: è appunto ciò che accade nella
+ricerca del periodo, dove lo stato di ingresso è una sovrapposizione e
+l'uscita porta l'informazione sul periodo in una struttura di interferenza.
+La forma a prodotto serve a costruire il circuito, non a descrivere gli stati
+che vi transitano.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{Il circuito della trasformata}
+\small
+La forma a prodotto ottenuta dalla trasformata quantistica di Fourier ha una lettura
+diretta in termini di porte, e va compiuta passo per passo, perché è
+il primo caso del corso in cui un circuito viene dedotto da una identità
+algebrica anziché costruito per tentativi. Ogni fattore riguarda un solo qubit
+e dipende dai bit di indice più basso: al fattore principale corrisponde una
+Hadamard, alla dipendenza dagli altri bit corrispondono rotazioni controllate
+di angolo via via dimezzato.
+
+Dalla forma a prodotto si leggono dunque direttamente le porte necessarie.
+\diagrammacommentato[0.68]{\DiagQFTcircuito}{%
+La porta $R_m$ applica la fase $e^{2\pi\ii/2^{m}}$ allo stato $\ket{1}$, ed è
+controllata dal qubit che fornisce il bit corrispondente di $j$. Ciascun qubit
+riceve una Hadamard seguita da rotazioni di angolo via via dimezzato. Lo
+scambio finale serve perché la costruzione produce i qubit in ordine
+rovesciato rispetto alla convenzione adottata.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Costo del circuito e confronto con il caso classico}
+\footnotesize
+\textbf{Conteggio delle porte.} Il primo qubit richiede una Hadamard e $n-1$
+rotazioni controllate, il secondo una Hadamard e $n-2$ rotazioni, e così via.
+In totale
+\[
+\begin{aligned}
+n+\sum_{\ell=1}^{n-1}\ell
+&=n+\frac{n(n-1)}{2} \\
+&=\frac{n(n+1)}{2}
+\end{aligned}
+\]
+porte, cui si aggiungono $\lfloor n/2\rfloor$ scambi. Il costo è dunque
+$O(n^{2})$.
+
+\begin{esempio}[Confronto dei costi]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $N=2^{n}$ & QFT: $O(n^{2})$ & FFT classica: $O(N\log N)$\\
+\midrule
+$10$ & $1024$ & $55$ & $\approx 10^{4}$\\
+$20$ & $1{,}0\cdot 10^{6}$ & $210$ & $\approx 2\cdot 10^{7}$\\
+$30$ & $1{,}1\cdot 10^{9}$ & $465$ & $\approx 3\cdot 10^{10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Il divario appare molto ampio, e proprio per questo va letto con cautela.
+\end{esempio}
+
+\begin{errorebox}[Limiti della trasformata quantistica]
+\textbf{\structure{Confronto.}} La FFT classica restituisce tutti gli $N$ coefficienti, leggibili uno per uno.
+La QFT li lascia come ampiezze di uno stato, e una misura ne restituisce un
+solo indice, con probabilità pari al modulo quadro. Non si tratta quindi di un
+algoritmo più veloce per calcolare una trasformata: è una trasformazione utile
+soltanto quando la domanda riguarda una proprietà globale dello spettro, come
+la periodicità. Impiegarla per ottenere i coefficienti richiederebbe un numero
+esponenziale di ripetizioni.
+\end{errorebox}
+\end{frame}
+
+
+% =====================================================================
+\parteemblema{\EmbFase}
+\section[Stima di fase]{Stima di fase}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Dalla QFT alla necessità della stima di fase}
+\small
+La trasformata di Fourier quantistica appena costruita, per se stessa, non risolve alcun problema: è una
+trasformazione di base, e come tale sposta l'informazione senza crearne. La
+sezione precedente si è chiusa con l'avvertenza che leggerne l'uscita
+componente per componente costa più della trasformata rapida classica.
+
+L'uso legittimo richiede dunque che l'informazione cercata sia già concentrata
+su pochi esiti prima della misura. La stima di fase è la procedura che realizza
+questa condizione, ed è il vero motore degli algoritmi che seguono: la ricerca
+del periodo e la fattorizzazione ne sono applicazioni, non costruzioni
+indipendenti.
+
+\begin{nucleo}[La difficoltà da superare]
+Si consideri un operatore unitario di cui si conosca un autostato. L'autovalore
+ha modulo unitario, giacché l'unitarietà conserva la norma, e porta quindi la
+sua informazione interamente nella fase. Ma applicare l'operatore
+all'autostato produce una fase globale, che il capitolo 1 ha stabilito essere
+inosservabile: nessuna misura sull'autostato, per quante ripetizioni si
+eseguano, rivela quella fase.
+\end{nucleo}
+
+Il problema non è dunque di precisione ma di accessibilità, e la sua soluzione
+consiste nel trasferire la fase là dove diventi relativa. Lo strumento è la
+porta controllata, già impiegata nel capitolo 2 sotto il nome di ritorno di
+fase; qui viene applicata sistematicamente a potenze crescenti, e la
+trasformata di Fourier inversa converte il risultato in un numero binario
+leggibile.
+
+\begin{metodobox}[Struttura della sezione]
+Si enuncia il problema, si descrive il circuito, si calcola lo stato del
+registro prima della trasformata inversa e lo si riconosce come immagine di
+uno stato di base, si tratta infine il caso generale in cui la fase non sia
+rappresentabile esattamente e se ne stima la precisione.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Stima di fase: enunciato del problema}
+\footnotesize
+\textbf{\structure{Problema.}} Il problema che la procedura risolve va enunciato con qualche cura, perché la
+sua formulazione appare a prima vista lontana da qualunque applicazione. Si
+suppone di disporre di un operatore unitario, non nella forma di una matrice
+scritta per esteso ma nella forma di un circuito che lo esegue, e di uno stato
+che quell'operatore lascia invariato a meno di un fattore di modulo unitario.
+Si chiede di determinare quel fattore, ossia un numero reale compreso fra zero
+e uno. Detta così, la domanda sembra un esercizio di algebra lineare; il
+seguito del capitolo mostrerà che il periodo di una funzione, e per suo
+tramite i fattori di un intero, si presentano proprio in questa veste.
+
+\begin{fisicabox}[Il fatto fisico che lo impone: la fase non si legge, si fa interferire]
+Una fase globale non ha alcun effetto osservabile, e nel capitolo 1 lo si è stabilito misurando che la distribuzione degli esiti non ne dipende. La procedura seguente sembra contraddirlo, poiché si propone di determinare proprio una fase, ed è opportuno sciogliere subito l'apparente contraddizione.
+
+Ciò che si misura non è la fase in quanto tale ma uno sfasamento relativo fra due rami; l'analogia con la doppia fenditura indica che non si osserva direttamente il cammino di un fotone, bensì l'effetto della differenza di fase sulla distribuzione. Il circuito costruisce i rami con le porte di Hadamard, lascia che l'operatore ne sfasi uno rispetto all'altro, e li ricombina: la fase incognita viene convertita in un numero scritto nel registro, cioè nell'analogo computazionale della posizione sullo schermo.
+\end{fisicabox}
+
+\begin{definizionebox}[Autostato e autovalore di un operatore unitario]
+Uno stato non nullo $\ket u$ si dice \parolachiave{autostato} di $U$ se $U\ket u$ è
+proporzionale a $\ket u$. Poiché $U$ è unitaria conserva la norma, quindi la
+costante di proporzionalità ha modulo unitario e si scrive
+$e^{2\pi\ii\varphi}$ con $\varphi\in[0,1)$. La quantità $\varphi$ si dice
+\parolachiave{fase dell'autovalore}.
+\end{definizionebox}
+
+\begin{definizionebox}[Problema della stima di fase]
+Si dispone di un operatore unitario $U$ e di un suo autostato $\ket u$, con
+\[
+U\ket u=e^{2\pi\ii\varphi}\ket u,
+\qquad
+\varphi\in[0,1) .
+\]
+Si chiede di determinare $\varphi$ e di restituirne un'approssimazione classica mediante la misura del registro di fase. L'accesso a $U$ avviene mediante applicazioni controllate delle sue potenze, mentre l'autostato $\ket u$ è l'input quantistico su cui tali potenze agiscono.
+\end{definizionebox}
+
+Misurare $\ket u$ prima e dopo l'applicazione di $U$ darebbe le stesse
+statistiche, qualunque sia $\varphi$: la difficoltà annunciata in apertura di
+sezione si presenta qui nella sua forma precisa.
+
+\begin{nucleo}[Centralità del problema]
+La fase $\varphi$ non è direttamente misurabile: applicare $U$ a $\ket u$ e
+misurare restituisce sempre lo stesso esito, poiché una fase globale è
+inosservabile. Occorre trasferirla su un registro ausiliario, e il modo per
+farlo è la porta controllata, che converte una fase globale del bersaglio in
+una fase relativa del controllo. È il ritorno di fase del capitolo 2, qui
+impiegato in modo sistematico.
+\end{nucleo}
+
+\textbf{Il meccanismo, su un solo qubit di controllo.} Preparando il controllo
+in $\ket+$ e applicando $U$ controllata:
+\[
+\begin{aligned}
+\frac{\ket{0}+\ket{1}}{\sqrt2}\otimes\ket u
+&\ \longmapsto\ \frac{\ket{0}\otimes\ket u+\ket{1}\otimes U\ket u}{\sqrt2} \\
+&=\frac{\ket{0}+e^{2\pi\ii\varphi}\ket{1}}{\sqrt2}\otimes\ket u .
+\end{aligned}
+\]
+L'autostato si fattorizza e resta invariato; la fase è passata al controllo.
+
+\framebreak
+\diagrammacommentato[0.62]{\DiagFaseKickback}{%
+La porta controllata trasferisce sul qubit di controllo una fase che sul bersaglio sarebbe globale e risulterebbe quindi inosservabile. L''autostato resta invariato e si fattorizza, cosa che consente di riutilizzarlo per tutte le potenze successive.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il circuito della stima di fase}
+\small
+Il circuito che realizza la procedura si comprende meglio se lo si legge
+all'indietro, partendo da ciò che si vuole ottenere. Alla fine si desidera un
+registro che contenga, scritte in binario, le prime cifre di $\varphi$; poiché
+la trasformata di Fourier converte una fase progressiva in una posizione, il
+penultimo passo dovrà essere una trasformata inversa, e il passo che la
+precede dovrà aver depositato sulle ampiezze una fase che cresca linearmente
+con l'indice del registro. Le potenze controllate servono esattamente a produrre fasi proporzionali all'indice del registro.
+
+Con $m$ qubit di controllo e potenze crescenti si ottengono $m$ bit di
+$\varphi$.
+\diagrammacommentato[0.60]{\DiagQPEcircuito}{%
+Il qubit $\ell$-esimo controlla $U^{2^{\ell}}$, e acquista quindi la fase
+$e^{2\pi\ii 2^{\ell}\varphi}$. Confrontando con la forma a prodotto della
+trasformata di Fourier si riconosce che il registro si trova esattamente nello
+stato $\text{QFT}\ket{x}$ con $x=2^{m}\varphi$. Applicando la trasformata
+inversa si ottiene $\ket{x}$, che la misura restituisce come numero binario.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Calcolo dello stato prima della trasformata inversa}
+\small
+La lettura del circuito data poco sopra è una descrizione a parole, e il conto
+che segue la trasforma in una identità. Tre passaggi bastano: preparare la
+sovrapposizione uniforme sui qubit di controllo, applicare le potenze
+controllate e osservare quale fase ciascuno stato di base acquisti,
+riconoscere infine che la scrittura ottenuta coincide con la forma a prodotto
+della trasformata di Fourier ricavata nella sezione precedente. È quest'ultimo
+riconoscimento a rendere superfluo qualunque calcolo ulteriore.
+
+\textbf{Passo 1: preparazione.} Le $m$ porte di Hadamard producono
+\[
+\frac{1}{\sqrt{2^{m}}}\sum_{x=0}^{2^{m}-1}\ket{x}\otimes\ket u .
+\]
+
+\textbf{Passo 2: potenze controllate.} Applicando $U^{2^{\ell}}$ controllata
+dal qubit $\ell$, ogni stato di base $\ket{x}$ acquista la fase corrispondente
+al proprio valore:
+\[
+\frac{1}{\sqrt{2^{m}}}\sum_{x}e^{2\pi\ii x\varphi}\ket{x}\otimes\ket u .
+\]
+La verifica si conduce osservando che $x=\sum_\ell x_\ell 2^{\ell}$, e che il
+qubit $\ell$ contribuisce con $e^{2\pi\ii 2^{\ell}\varphi}$ soltanto quando
+$x_\ell=1$.
+
+\textbf{Passo 3: riconoscimento.} Ponendo $\varphi=x_0/2^{m}$ con $x_0$
+intero, lo stato diventa
+\[
+\frac{1}{\sqrt{2^{m}}}\sum_{x}e^{2\pi\ii x x_0/2^{m}}\ket{x}
+=\text{QFT}\ket{x_0},
+\]
+che è esattamente la definizione data in precedenza.
+
+\begin{formulabox}[Conclusione]
+\[
+\boxed{\ \text{QFT}^{\dagger}\Bigl(\tfrac{1}{\sqrt{2^{m}}}\sum_x e^{2\pi\ii x\varphi}\ket{x}\Bigr)=\ket{x_0}
+\quad\text{se}\quad \varphi=\frac{x_0}{2^{m}}\ }
+\]
+La misura restituisce $x_0$ con certezza, e $\varphi=x_0/2^{m}$.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il caso di fase non rappresentabile esattamente}
+\footnotesize
+Il conto della stima esatta assume tacitamente che $\varphi$ si scriva con $m$ cifre
+binarie esatte, ipotesi che nelle applicazioni generiche non è normalmente soddisfatta:
+nella ricerca del periodo la fase vale $k/r$, e $r$ non è in generale una
+potenza di due. Occorre dunque stabilire che cosa accada nel caso generico, e
+la risposta decide se la procedura sia utilizzabile oppure no. Si vedrà che
+l'esito non è più certo ma resta concentrato, e che la concentrazione è
+sufficiente a garantire una probabilità di successo indipendente da $m$.
+
+Se $2^{m}\varphi$ non è intero la trasformata inversa non produce uno stato di
+base, ma una distribuzione concentrata attorno all'intero più vicino.
+
+\framebreak
+
+\textbf{Ampiezza dell'esito $y$.} Si calcola
+\[
+\begin{aligned}
+c_y&=\frac{1}{2^{m}}\sum_{x=0}^{2^{m}-1}e^{2\pi\ii x\varphi}e^{-2\pi\ii xy/2^{m}} \\
+&=\frac{1}{2^{m}}\sum_{x}\Bigl(e^{2\pi\ii(\varphi-y/2^{m})}\Bigr)^{x} \\
+&=\frac{1}{2^{m}}\cdot\frac{1-e^{2\pi\ii 2^{m}\delta}}{1-e^{2\pi\ii\delta}},
+\end{aligned}
+\]
+avendo posto $\delta=\varphi-y/2^{m}$ e sommato la progressione geometrica.
+
+\begin{nucleo}[Lettura del risultato]
+Il modulo di $c_y$ è massimo quando $\delta$ è piccolo, cioè per l'intero $y$
+più vicino a $2^{m}\varphi$. Si dimostra che la probabilità di ottenere tale
+intero supera $4/\pi^{2}\simeq 0{,}405$, e che la probabilità di sbagliare di
+più di un'unità decade rapidamente. Aggiungendo qubit di precisione si può
+rendere la probabilità di errore piccola a piacere.
+\end{nucleo}
+
+
+
+\begin{esempio}[Tre casi con $m=3$, verificati]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$\varphi$ & $2^{3}\varphi$ & esito\\
+\midrule
+$1/8=0{,}125$ & $1$ & $001$ con certezza\\
+$1/4=0{,}250$ & $2$ & $010$ con certezza\\
+$3/8=0{,}375$ & $3$ & $011$ con certezza\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con tre qubit si rappresentano esattamente le fasi multiple di $1/8$. Una fase
+come $1/3$ non lo è, e produrrebbe una distribuzione concentrata su
+$\lfloor 8/3\rfloor=2$ e sul suo successore.
+\end{esempio}
+
+\framebreak
+
+\framebreak
+
+\framebreak
+\diagrammacommentato[0.34]{\DiagPrecisioneFase}{%
+Quando $2^{m}\varphi$ non è intero, la trasformata non seleziona un singolo valore e la distribuzione si allarga attorno all'intero più vicino. Aggiungendo qubit di precisione il picco si stringe e le code decadono come l'inverso del quadrato della distanza, mentre la probabilità dell'esito corretto resta comunque superiore a $4/\pi^{2}$.}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Precisione e numero di qubit ausiliari}
+\footnotesize
+La stima probabilistica appena ottenuta produce una conseguenza pratica che conviene isolare,
+poiché è quella che si usa quando si dimensiona un circuito. Le cifre corrette
+che si desiderano e la probabilità di errore che si è disposti a tollerare
+sono due requisiti indipendenti, e il numero di qubit ausiliari si ottiene
+sommando due termini distinti: uno pari alle cifre richieste, l'altro
+funzione della sola probabilità di errore. Il secondo termine cresce con il
+logaritmo dell'inverso dell'errore, quindi ridurre l'errore di un ordine di
+grandezza costa tre o quattro qubit soltanto.
+
+\begin{formulabox}[Qubit necessari]
+Per ottenere $t$ cifre binarie corrette con probabilità di errore non
+superiore a $\varepsilon$ occorrono
+\[
+m=t+\left\lceil\log_2\Bigl(2+\frac{1}{2\varepsilon}\Bigr)\right\rceil
+\]
+qubit di fase.
+\end{formulabox}
+
+\begin{esempio}[Costo dei qubit aggiuntivi]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrr@{}}
+\toprule
+cifre volute $t$ & errore ammesso $\varepsilon$ & qubit $m$\\
+\midrule
+$8$ & $0{,}10$ & $11$\\
+$8$ & $0{,}01$ & $14$\\
+$16$ & $0{,}01$ & $22$\\
+$32$ & $0{,}01$ & $38$\\
+\bottomrule
+\end{tabular}
+\end{center}
+I qubit aggiuntivi crescono soltanto logaritmicamente nell'inverso
+dell'errore: ridurre l'errore di un fattore dieci costa poco più di tre
+qubit.
+\end{esempio}
+
+\begin{errorebox}[Il costo vero è nelle potenze controllate]
+Il registro di fase richiede $m$ qubit, ma il circuito deve applicare
+$U^{2^{m-1}}$, cioè una potenza esponenzialmente grande. Se $U$ non ammette
+una realizzazione efficiente delle proprie potenze, l'algoritmo perde ogni
+vantaggio. È il punto in cui la fattorizzazione riesce e molti altri problemi
+falliscono: l'esponenziale modulare ammette potenze calcolabili per
+quadrature successive.
+\end{errorebox}
+\end{frame}
+
+
+
+\begin{frame}[allowframebreaks=0.98]{La trasformata su casi piccoli}
+\footnotesize
+Gli esempi che seguono verificano la trasformata sui due casi più piccoli, uno
+e due qubit, e il primo riserva una sorpresa istruttiva: su un solo qubit la
+trasformata di Fourier coincide con la porta di Hadamard. Ne segue che gli
+algoritmi del capitolo precedente, che impiegavano Hadamard su ogni qubit,
+stavano già eseguendo una trasformata, quella del gruppo $(\mathbb{Z}_2)^{n}$.
+Il presente capitolo non introduce dunque uno strumento nuovo, ma sostituisce
+il gruppo su cui il vecchio strumento agisce.
+
+\begin{esempio}[La QFT su un qubit coincide con Hadamard]
+Con $N=2$ si ha $e^{2\pi\ii jk/2}=e^{\ii\pi jk}=(-1)^{jk}$, quindi
+\[
+\text{QFT}=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=H .
+\]
+Gli algoritmi del capitolo 2, che impiegavano soltanto porte di
+Hadamard, usavano già una trasformata di Fourier: quella del gruppo
+$(\mathbb{Z}_2)^{n}$, dove le fasi si riducono a segni.
+\end{esempio}
+
+\begin{esempio}[La matrice su due qubit, scritta per esteso]
+Con $N=4$ si ha $e^{2\pi\ii/4}=\ii$, e la matrice vale
+\[
+\text{QFT}_4=\frac12\begin{pmatrix}
+1&1&1&1\\
+1&\ii&-1&-\ii\\
+1&-1&1&-1\\
+1&-\ii&-1&\ii
+\end{pmatrix}.
+\]
+Le righe sono le potenze successive di $\ii$: la terza riga contiene soltanto
+$\pm1$, poiché $\ii^{2}=-1$, e coincide con una trasformata di Hadamard sul
+secondo qubit.
+\end{esempio}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Verifica dell'unitarietà su un caso}
+\small
+L'unitarietà della trasformata si verifica su un caso piccolo, prima di enunciarla in generale.
+
+\begin{esempio}[Verifica dell'ortogonalità di due righe]
+Il prodotto interno della seconda e della quarta riga vale
+\[
+\begin{aligned}
+\frac14\bigl(1\cdot 1+(-\ii)(-\ii)+(-1)(-1)+\ii\cdot\ii\bigr)
+&=\frac14\bigl(1-1+1-1\bigr)\\
+&=0 .
+\end{aligned}
+\]
+Il calcolo va condotto coniugando la prima riga, come richiede la definizione
+di prodotto interno complesso.
+\end{esempio}
+
+\begin{esempio}[Azione della trasformata su uno stato di base]
+Applicando $\text{QFT}_4$ a $\ket{1}$, cioè al vettore $(0,1,0,0)^{\!\top}$, si
+ottiene la seconda colonna:
+\[
+\frac12\bigl(1,\ \ii,\ -1,\ -\ii\bigr)^{\!\top}
+=\frac12\bigl(\ket{0}+\ii\ket{1}-\ket{2}-\ii\ket{3}\bigr).
+\]
+Tutti i moduli valgono $\tfrac12$: la trasformata di uno stato di base è
+sempre uniforme in modulo, e l'informazione risiede interamente nelle fasi.
+\end{esempio}
+
+\end{frame}
+
+\begin{frame}{Azione della trasformata sugli stati estremi}
+\small
+L'azione sugli stati estremi anticipa il comportamento generale.
+
+\begin{esempio}[Azione sulla sovrapposizione uniforme]
+Applicando la trasformata a $\ket{s}=\tfrac12(1,1,1,1)^{\!\top}$ si ottiene
+$\ket{0}$: sommando le colonne, tutte le componenti si elidono salvo la prima.
+La trasformata scambia dunque lo stato più delocalizzato con quello più
+concentrato, e viceversa. È l'analogo della relazione fra impulso e posizione
+incontrata nel capitolo 1.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La forma a prodotto e il circuito}
+\footnotesize
+Dalla forma a prodotto si ricostruisce il circuito, fattore per fattore.
+
+\begin{esempio}[Verifica della forma a prodotto per $n=2$ e $j=1$]
+La forma a prodotto della QFT, applicata al caso $n=2$ e $j=1$, fornisce
+\[
+\text{QFT}\ket{1}=\frac{\ket{0}+e^{2\pi\ii/2}\ket{1}}{\sqrt2}\otimes
+\frac{\ket{0}+e^{2\pi\ii/4}\ket{1}}{\sqrt2}
+=\frac{\ket{0}-\ket{1}}{\sqrt2}\otimes\frac{\ket{0}+\ii\ket{1}}{\sqrt2} .
+\]
+Sviluppando il prodotto si ottiene
+$\tfrac12(\ket{00}+\ii\ket{01}-\ket{10}-\ii\ket{11})$, che coincide con la
+seconda colonna calcolata in precedenza. Si osservi che la corrispondenza
+richiede l'ordine dei qubit rovesciato: è la ragione dello scambio finale nel
+circuito.
+\end{esempio}
+
+\begin{esempio}[Le rotazioni impiegate, in forma matriciale]
+\[
+R_m=\begin{pmatrix}1&0\\0&e^{2\pi\ii/2^{m}}\end{pmatrix},
+\qquad
+R_1=Z,\quad R_2=S,\quad R_3=T .
+\]
+Le prime tre coincidono con porte già note dal capitolo 1. Dalla quarta in
+poi sono rotazioni sempre più piccole, e questa circostanza ha una
+conseguenza pratica rilevante.
+\end{esempio}
+
+\begin{esempio}[Troncamento delle rotazioni piccole]
+Per $n=30$ la rotazione $R_{30}$ vale $e^{2\pi\ii/2^{30}}$, cioè un angolo di
+circa $6\cdot 10^{-9}$ radianti: inferiore alla precisione di qualunque
+dispositivo reale. Si dimostra che troncando le rotazioni oltre
+$m\simeq\log_2 n+2$ l'errore complessivo resta contenuto, e il costo scende da
+$O(n^{2})$ a $O(n\log n)$. La versione approssimata è quella effettivamente
+impiegata.
+\end{esempio}
+
+\begin{esempio}[Conteggio esplicito delle porte per $n=4$]
+Il primo qubit riceve una Hadamard e tre rotazioni controllate, il secondo una
+Hadamard e due, il terzo una Hadamard e una, il quarto la sola Hadamard:
+\[
+4+3+2+1=10\ \text{porte},
+\]
+cui si aggiungono due scambi. La formula $n(n+1)/2$ dà $4\cdot 5/2=10$, in
+accordo.
+\end{esempio}
+
+\begin{errorebox}[Un errore ricorrente sull'ordine dei qubit]
+La costruzione produce il qubit più significativo dell'uscita a partire dal
+meno significativo dell'ingresso. Omettendo lo scambio finale si ottiene una
+trasformata corretta ma con i bit rovesciati, e il risultato appare privo di
+senso. In molte implementazioni lo scambio si evita rileggendo i qubit in
+ordine inverso, che costa zero porte.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Stima di fase su casi verificabili}
+\footnotesize
+La stima di fase si verifica su casi in cui l'esito è calcolabile a mano.
+
+\begin{esempio}[Fase esatta con un solo qubit]
+Sia $U=Z$, che ha autostato $\ket{1}$ con autovalore $-1=e^{2\pi\ii\cdot 1/2}$,
+cioè $\varphi=1/2$. Con $m=1$ il circuito prepara $\ket+$, applica $Z$
+controllata e ottiene
+\[
+\frac{\ket{0}+e^{\ii\pi}\ket{1}}{\sqrt2}=\ket- .
+\]
+La trasformata inversa su un qubit è la Hadamard, che manda $\ket-$ in
+$\ket{1}$: la misura restituisce $1$, e $\varphi=1/2^{1}=1/2$.
+\end{esempio}
+
+\begin{esempio}[Fase $1/4$ con due qubit]
+Sia $U=S=\operatorname{diag}(1,\ii)$, con autostato $\ket{1}$ e
+$\varphi=1/4$. Con $m=2$ il registro raggiunge lo stato
+$\text{QFT}\ket{01}$, e la trasformata inversa restituisce $\ket{01}$: la
+misura dà $1$, e $\varphi=1/2^{2}=1/4$.
+\end{esempio}
+
+\begin{esempio}[Una fase non rappresentabile]
+Sia $\varphi=1/3$. Con $m=3$ si ha $2^{3}/3=2{,}667$, che non è intero. La
+distribuzione si concentra sugli esiti $2$ e $3$, con probabilità rispettive
+di circa $0{,}52$ e $0{,}31$; il resto si ripartisce sugli altri sei esiti. La
+stima migliore, $3/8=0{,}375$, dista da $1/3$ di $0{,}042$, cioè meno di
+$1/2^{m}$.
+\end{esempio}
+
+\begin{esempio}[Effetto dell'aggiunta di qubit]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & esito più probabile & stima $y/2^{m}$ & scarto da $1/3$\\
+\midrule
+$3$ & $3$ & $0{,}3750$ & $0{,}0417$\\
+$5$ & $11$ & $0{,}3438$ & $0{,}0104$\\
+$8$ & $85$ & $0{,}3320$ & $0{,}0013$\\
+$12$ & $1365$ & $0{,}3333$ & $0{,}0001$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lo scarto si dimezza a ogni qubit aggiunto, come deve essere: la precisione è
+$2^{-m}$.
+\end{esempio}
+
+\begin{esempio}[Portata effettiva del limite $4/\pi^{2}$]
+La garanzia che l'esito più vicino compaia con probabilità almeno $0{,}405$
+riguarda il caso peggiore. Ripetendo l'esecuzione tre volte e prendendo
+l'esito più frequente, la probabilità di sbagliare scende sotto il dieci per
+cento; con cinque ripetizioni sotto il tre. Il costo delle ripetizioni è
+trascurabile rispetto a quello del circuito.
+\end{esempio}
+\end{frame}
+
+% =====================================================================
+\parteemblema{\EmbShor}
+\section[Ricerca del periodo]{Ricerca del periodo}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Dal problema astratto a un problema concreto}
+\small
+La stima di fase appena costruita è una procedura generale e, in quanto tale, non risolve alcun
+problema finché non le si fornisca un operatore unitario con un autostato
+accessibile. La sezione stabilisce quale operatore convenga scegliere perché
+la procedura restituisca una quantità di interesse aritmetico.
+
+La quantità in questione è il periodo dell'esponenziale modulare, cioè
+un problema che l'aritmetica affronta da secoli e che nessun metodo classico
+noto risolve in tempo polinomiale: il migliore, il crivello dei campi di
+numeri, resta subesponenziale.
+
+\begin{nucleo}[La costruzione da compiere]
+Occorre esibire tre elementi. Anzitutto un operatore unitario i cui autovalori
+contengano il periodo, e la scelta cade sulla moltiplicazione modulare.
+Occorre poi un autostato preparabile senza conoscere il periodo, condizione
+apparentemente contraddittoria che una identità di somma risolve. Occorre
+infine una procedura classica per ricavare il periodo dalla fase misurata, e
+si impiegheranno le frazioni continue, la cui definizione compare nel capitolo 2 e il cui uso è svolto per intero più avanti in questa sezione.
+\end{nucleo}
+
+Il terzo elemento merita una precisazione preliminare. La misura restituisce una frazione che approssima il periodo, e la ricostruzione
+è un problema di approssimazione diofantea, cioè di aritmetica classica. La
+parte quantistica dell'algoritmo si esaurisce nel produrre quella frazione;
+prima di essa vi sono la scelta classica di $N$ e $a$, dopo di essa vi sono
+frazioni continue, verifica del periodo e calcolo dei massimi comun divisori.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Dalla funzione periodica alla stima di fase, I}
+\small
+La riduzione dalla ricerca del periodo alla stima di fase è la parte più
+astratta del capitolo, ed è opportuno averne in mente lo schema algoritmico
+prima di percorrerla. Si parte da una domanda di aritmetica elementare, quale sia il
+periodo delle potenze di un intero modulo un altro intero, e la si riscrive
+come domanda sugli autovalori di un operatore che moltiplica per quell'intero.
+Il periodo cercato compare allora al denominatore di una fase, e la procedura
+della stima quantistica della fase sa estrarre le fasi. La catena ha tre anelli, e
+ciascuno sarà percorso separatamente.
+
+\begin{fisicabox}[Il periodo si sente, non si conta]
+La domanda che segue è aritmetica, e il modo in cui il dispositivo vi risponde è invece acustico. Per determinare il periodo di una successione un calcolatore ordinario ne esamina i termini uno dopo l'altro finché non riconosce una ripetizione; un orecchio che ascolti una nota non conta le oscillazioni, ma percepisce direttamente l'altezza, cioè la frequenza. La trasformata di Fourier è l'operazione che compie questo secondo tipo di riconoscimento.
+
+Il registro viene portato in uno stato le cui ampiezze si ripetono con il periodo cercato, e la trasformata converte quella ripetizione in un picco la cui posizione dipende dal periodo. L'output quantistico immediato è la posizione del picco misurato, non la lista dei termini della successione; la successiva elaborazione classica interpreta tale posizione come informazione sul periodo, e per questo il costo non cresce con la lunghezza del periodo.
+\end{fisicabox}
+
+\begin{definizionebox}[Ordine di un elemento e ricerca del periodo]
+Dati un intero $N>1$ e un intero $a$ primo con $N$, si dice \parolachiave{ordine} di $a$ modulo $N$
+il minimo intero positivo $r$ tale che $a^{r}\equiv 1\pmod N$. Poiché la
+successione delle potenze si ripete con passo $r$, lo stesso numero si dice
+anche \parolachiave{periodo} della funzione $x\mapsto a^{x}\bmod N$, e il
+problema di determinarlo prende il nome di \parolachiave{ricerca del periodo}.
+\end{definizionebox}
+
+L'esistenza di $r$ è garantita dal teorema di Eulero, secondo il quale
+$a^{\varphi(N)}\equiv 1$ quando $a$ e $N$ sono primi fra loro, con
+$\varphi$ la funzione totiente. Il periodo $r$ divide pertanto $\varphi(N)$, ma può
+esserne un divisore proprio: conoscere $\varphi(N)$ non fornisce dunque $r$, e
+inoltre calcolare $\varphi(N)$ è tanto difficile quanto fattorizzare.
+
+\begin{definizionebox}[Formulazione operativa]
+Dati $N$ e $a$ primi fra loro, si consideri
+\[
+f(x)=a^{x}\bmod N .
+\]
+La funzione è periodica: esiste $r$, detto ordine di $a$ modulo $N$, tale che
+$a^{r}\equiv 1$. Si chiede di determinare $r$.
+\end{definizionebox}
+
+\textbf{L'operatore da impiegare.} Si definisce l'unitario
+\[
+U\ket{y}=\ket{ay\bmod N} .
+\]
+È invertibile perché $a$ è invertibile modulo $N$, e quindi unitario sulla
+base degli interi minori di $N$ coprimi con esso.
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Autostati dell'operatore di moltiplicazione}
+\small
+Definito l'operatore, il secondo anello della catena consiste nel trovarne gli
+autostati. La costruzione seguente ha un aspetto artificioso, poiché gli
+autostati si esibiscono già scritti e se ne verifica poi la proprietà; la
+ragione della loro forma è però strutturale, ed è opportuno
+enunciarla prima del conto. L'operatore fa avanzare di un passo lungo un ciclo
+di lunghezza $r$, e le combinazioni che restano invarianti a meno di una fase
+sotto uno spostamento ciclico sono precisamente le onde discrete di periodo
+$r$: sono cioè le colonne della trasformata di Fourier su $r$ punti.
+
+Si verifica che gli stati
+\[
+\ket{u_k}=\frac{1}{\sqrt r}\sum_{j=0}^{r-1}e^{-2\pi\ii kj/r}\ket{a^{j}\bmod N}
+\]
+sono autostati con autovalore $e^{2\pi\ii k/r}$. Applicando $U$:
+\[
+\begin{aligned}
+U\ket{u_k}&=\frac{1}{\sqrt r}\sum_{j}e^{-2\pi\ii kj/r}\ket{a^{j+1}} \\
+&=\frac{1}{\sqrt r}\sum_{j'}e^{-2\pi\ii k(j'-1)/r}\ket{a^{j'}} \\
+&=e^{2\pi\ii k/r}\ket{u_k},
+\end{aligned}
+\]
+avendo posto $j'=j+1$ e usato la periodicità.
+\end{frame}
+
+\begin{frame}{Dalla funzione periodica alla stima di fase, II}
+\small
+Con gli autostati a disposizione la catena si chiude, e il terzo anello si
+enuncia in una riga. Resta però un debito concettuale che il passaggio sugli autostati ignoti dovrà
+saldare: gli autostati appena costruiti contengono $r$ nella loro definizione,
+e $r$ è precisamente la quantità incognita. Preparare uno di quegli autostati
+richiederebbe di conoscere già la risposta.
+
+\begin{formulabox}[Riduzione]
+La stima di fase applicata a $U$ e a $\ket{u_k}$ restituisce $k/r$. Da questa
+frazione si ricava $r$ con lo sviluppo in frazioni continue definito
+nel capitolo 2.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Stima di fase: gestione dell'autostato ignoto}
+\small
+La costruzione degli autostati $\ket{u_k}$ richiede $\ket{u_k}$ stesso, che dipende da $r$: si
+tratterebbe di conoscere la risposta per ottenerla. La difficoltà si aggira
+osservando l'identità di somma seguente.
+
+\textbf{La somma degli autostati.} Vale
+\[
+\frac{1}{\sqrt r}\sum_{k=0}^{r-1}\ket{u_k}=\ket{1},
+\]
+poiché sommando su $k$ le fasi $e^{-2\pi\ii kj/r}$ si ottiene $r$ per $j=0$ e
+zero altrimenti, per lo stesso argomento di progressione geometrica già
+impiegato per l'unitarietà della trasformata.
+
+\begin{nucleo}[Conseguenza operativa]
+Si prepara il registro bersaglio in $\ket{1}$, che è una sovrapposizione
+uniforme di tutti gli autostati. La stima di fase restituisce allora $k/r$ con
+$k$ scelto a caso fra $0$ e $r-1$, ciascuno con probabilità $1/r$. Non occorre
+conoscere $r$ per preparare lo stato: è la circostanza che rende l'algoritmo
+praticabile.
+\end{nucleo}
+
+\begin{errorebox}[Il caso $k=0$]
+Con probabilità $1/r$ si ottiene $k=0$, cioè la frazione $0/r$, che non
+fornisce alcuna informazione. In tal caso si ripete l'esecuzione. Il numero
+atteso di ripetizioni resta piccolo, poiché la probabilità di insuccesso è
+$1/r$ e non cresce con la dimensione del problema.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La distribuzione degli esiti}
+\small
+Lo stato preparato è una sovrapposizione uniforme di tutti gli autostati, e la
+misura sui qubit di fase ne seleziona uno a caso: l'esito risulta quindi
+un'approssimazione di $k/r$ con $k$ ignoto e uniforme. È opportuno osservare
+che l'ignoranza dell'autostato specifico è una condizione con
+cui l'elaborazione classica successiva dovrà convivere, e che le frazioni
+continue sapranno trattare.
+
+La misura restituisce l'intero più vicino a $2^{m}k/r$.
+\framebreak
+\diagrammacommentato[0.54]{\DiagPeriodoMisura}{%
+Gli esiti si addensano attorno agli $r$ valori $2^{m}k/r$, con picchi tanto
+più stretti quanto maggiore è $m$. Fra un picco e l'altro la probabilità non è
+esattamente nulla, ma decade come l'inverso del quadrato della distanza. Il
+compito dell'elaborazione classica successiva è ricostruire $r$ dalla
+posizione di un solo picco osservato.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Estrazione del periodo con le frazioni continue}
+\footnotesize
+L'ultimo tratto del procedimento non contiene nulla di quantistico: si dispone
+di un numero razionale con denominatore una potenza di due, che approssima una
+frazione incognita con denominatore minore di $N$, e si vuole recuperare quella
+frazione. Il problema è classico e risolto dall'antichità dallo sviluppo in
+frazioni continue, il quale gode di una proprietà di ottimalità che qui è
+esattamente il requisito necessario: fra tutte le frazioni con denominatore non
+superiore a un dato valore, nessuna approssima il numero meglio del
+convergente corrispondente.
+
+La misura fornisce un intero $y$ tale che $y/2^{m}$ approssima $k/r$ entro
+$1/2^{m+1}$. Poiché $r<N$, se si sceglie $2^{m}>N^{2}$ l'approssimazione $y/2^{m}$
+individua $k/r$ in modo univoco.
+
+\begin{definizionebox}[Convergente di uno sviluppo]
+Si dice \parolachiave{convergente} di ordine $i$ la frazione $p_i/q_i$
+ottenuta troncando lo sviluppo in frazioni continue dopo il coefficiente
+$a_i$. I convergenti approssimano il numero di partenza alternativamente per
+difetto e per eccesso, e godono della proprietà di ottimalità: fra tutte le
+frazioni con denominatore non superiore a $q_i$, nessuna si avvicina di più.
+\end{definizionebox}
+
+\begin{metodobox}[Procedura]
+\begin{enumerate}
+\item si calcola lo sviluppo in frazioni continue di $y/2^{m}$;
+\item si prendono i convergenti successivi $p_i/q_i$;
+\item si sceglie il primo con $q_i<N$ e si verifica se $a^{q_i}\equiv 1$;
+\item se la verifica riesce, $r=q_i$; altrimenti si ripete l'esecuzione.
+\end{enumerate}
+\end{metodobox}
+
+\begin{esempio}[Un caso concreto con $N=15$ e $a=7$]
+Il periodo è $r=4$, che si verifica direttamente:
+\[
+7^{1}=7,\quad 7^{2}=49\equiv 4,\quad 7^{3}\equiv 13,\quad 7^{4}\equiv 1
+\pmod{15}.
+\]
+Con $m=8$ e supposto di misurare $y=192$, si ha
+\[
+\frac{y}{2^{m}}=\frac{192}{256}=\frac{3}{4},
+\]
+il cui sviluppo in frazioni continue si calcola direttamente e dà denominatore $q=4$.
+Poiché $7^{4}\equiv 1$, il periodo è confermato.
+\end{esempio}
+
+\begin{esempio}[Un esito che richiede la ripetizione]
+Misurando $y=0$ si ottiene la frazione $0$, priva di informazione. Misurando
+$y=128$ si ottiene $1/2$, con denominatore $2$; poiché $7^{2}\equiv 4\neq 1$,
+la verifica fallisce e si ripete. Il valore $2$ è un divisore di $r$, non $r$
+stesso: è la situazione che si presenta quando $k$ e $r$ non sono primi fra
+loro.
+\end{esempio}
+\end{frame}
+\end{document}

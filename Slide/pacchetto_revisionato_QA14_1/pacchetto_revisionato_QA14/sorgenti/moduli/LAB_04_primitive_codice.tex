@@ -1,0 +1,214 @@
+% =====================================================================
+%  Laboratorio del capitolo 1 -- NumPy, Qiskit, Q# e riferimento classico
+%  Accompagna il capitolo 1. I notebook eseguibili sono in notebook/.
+%  Tutti gli output riportati sono quelli realmente prodotti
+%  dall'esecuzione dei notebook allegati.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Laboratorio 1}
+
+\title[Laboratorio del capitolo 1 \textbullet\ NumPy, Qiskit, Q\#]{Laboratorio 1}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\newcommand{\frontespiziolaboratorio}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1.5mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[3mm]
+      {\small\structure{\textbf{Laboratorio del capitolo #1}}}\\[1.5mm]
+      {\LARGE\structure{\textbf{#2}}}\\[3mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[2.5mm]
+      {\small\corsoautori}\\[1mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vfill
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Laboratorio 1 \textbullet\ NumPy, Qiskit, Q\# e il confronto classico}
+
+
+\title[LAB-04-primitive-codice]{Primitive algoritmiche in codice}
+\renewcommand{\capitolocorrente}{Primitive algoritmiche in codice}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Laboratorio 4}}}\\[1mm]
+    {\LARGE\structure{\textbf{Primitive algoritmiche in codice}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbPrimitive}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+
+
+
+% =====================================================================
+\parteemblema{\EmbPrimitive}
+\section{Primitive e algoritmi: calcolo, codice e verifica}
+
+\begin{frame}[allowframebreaks,fragile]{Implementazione NumPy di una primitiva completa}
+\small
+Il laboratorio riproduce la sequenza usata nel capitolo teorico: stato iniziale, matrice, stato finale, probabilità e controllo numerico.
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\scriptsize]
+import numpy as np
+
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+
+psi = H @ ket0
+prob = np.abs(psi)**2
+
+assert np.allclose(psi, (ket0 + ket1)/np.sqrt(2))
+assert np.isclose(prob.sum(), 1.0)
+print(psi)
+print(prob)
+\end{lstlisting}
+
+\textbf{Calcolo corrispondente.}
+\[
+H\ket{0}=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+
+Il codice non sostituisce il calcolo: lo verifica.
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Lo stato dopo ogni passaggio di Deutsch in NumPy}
+\small
+Il notebook dedicato agli algoritmi introduttivi costruisce esplicitamente l'oracolo e stampa gli stati intermedi.
+
+Per la funzione bilanciata $f(0)=0$, $f(1)=1$ il primo qubit viene misurato in $1$ con probabilità $1$.
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\scriptsize]
+def oracle_deutsch(f0, f1):
+    U = np.zeros((4, 4), dtype=complex)
+    for x in [0, 1]:
+        fx = f0 if x == 0 else f1
+        for y in [0, 1]:
+            inp = 2*x + y
+            out = 2*x + (y ^ fx)
+            U[out, inp] = 1
+    return U
+
+psi0 = np.kron(ket0, ket1)
+psi1 = np.kron(H, H) @ psi0
+psi2 = oracle_deutsch(0, 1) @ psi1
+psi3 = np.kron(H, np.eye(2)) @ psi2
+prob_first = np.array([
+    abs(psi3[0])**2 + abs(psi3[1])**2,
+    abs(psi3[2])**2 + abs(psi3[3])**2,
+])
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{La verifica automatica del phase kickback}
+La verifica automatica confronta lo stato prodotto dal circuito con lo stato previsto dall'identità di ritorno di fase che si intende verificare.
+
+\begin{fisicabox}[Il segno che il codice rende visibile e la misura no]
+L'identità verificata qui è quella su cui poggiano tutti gli algoritmi, e il codice consente di osservarne un aspetto che nessun esperimento mostrerebbe: il segno depositato sull'ampiezza. Stampando il vettore di stato lo si legge direttamente, mentre in laboratorio esso resta invisibile finché non lo si converte in differenza di modulo con una porta di ricombinazione.
+
+Per l'analisi del procedimento è utile servirsi della possibilità di stampare il vettore di stato, ricordando che essa non esiste sul dispositivo: il criterio di correttezza resta la distribuzione delle misure.
+\end{fisicabox}
+
+\small
+La verifica numerica controlla direttamente l'identità
+\[
+U_f\ket{x}\ket-=(-1)^{f(x)}\ket{x}\ket-.
+\]
+
+La cella dell'oracolo matriciale stabilisce il collegamento fra l'identità simbolica e la matrice concreta dell'oracolo.
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\scriptsize]
+ket_minus = (ket0 - ket1) / np.sqrt(2)
+
+for f0, f1 in [(0,0), (0,1), (1,0), (1,1)]:
+    U = oracle_deutsch(f0, f1)
+    for x, fx in [(0, f0), (1, f1)]:
+        ketx = ket0 if x == 0 else ket1
+        left = U @ np.kron(ketx, ket_minus)
+        right = ((-1)**fx) * np.kron(ketx, ket_minus)
+        assert np.allclose(left, right)
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{La tabella delle correzioni del teletrasporto}
+\small
+La tabella raccoglie le correzioni da applicare in ciascuno dei quattro rami.
+
+Il notebook verifica la decomposizione
+\[
+\frac12\bigl[
+\ket{00}\ket{\psi}+
+\ket{01}X\ket{\psi}+
+\ket{10}Z\ket{\psi}+
+\ket{11}XZ\ket{\psi}
+\bigr].
+\]
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}ccc@{} }
+\toprule
+Esito classico & Stato ricevuto & Correzione da applicare\\
+\midrule
+$00$ & $\ket{\psi}$ & $I$\\
+$01$ & $X\ket{\psi}$ & $X$\\
+$10$ & $Z\ket{\psi}$ & $Z$\\
+$11$ & $XZ\ket{\psi}$ & $ZX$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\scriptsize]
+# Controllo tipico: dopo la correzione si torna allo stato iniziale.
+assert np.allclose(X @ (X @ psi), psi)
+assert np.allclose(Z @ (Z @ psi), psi)
+assert np.allclose(Z @ X @ (X @ Z @ psi), psi)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Uso didattico dei notebook nel ciclo esplicito}
+\small
+L'uso didattico dei notebook segue lo stesso ciclo di ogni laboratorio del corso.
+
+Il nuovo notebook \texttt{lab01\_21\_primitive\_algoritmi\_espliciti.ipynb} contiene cinque blocchi indipendenti:
+
+\begin{enumerate}
+\item generazione di un bit da $H\ket{0}$, con calcolo delle probabilita;
+\item no-cloning, con confronto fra linearita e copiatura universale;
+\item ritorno di fase, con verifica per tutte le funzioni booleane di un bit;
+\item algoritmo di Deutsch, con stati intermedi e probabilità finali;
+\item Bell, teletrasporto e codifica superdensa, con controlli di norma e ortogonalita.
+\end{enumerate}
+
+Ogni blocco termina con asserzioni numeriche. La regola adottata e che nessun risultato venga mostrato soltanto come output: prima viene scritto il calcolo formale, poi viene verificato dal codice.
+\end{frame}
+\end{document}

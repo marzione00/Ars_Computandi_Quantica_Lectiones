@@ -1,0 +1,457 @@
+% =====================================================================
+%  Capitolo 1 -- Fondamenti
+%  Dal problema del calcolo quantistico al formalismo della meccanica
+%  quantistica: spazi di Hilbert, onde e corpuscoli, quanti, spin.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+
+\title[Capitolo 1 \textbullet\ Fondamenti]{Fondamenti}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\renewcommand{\frontespiziocapitolo}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+      {\small\structure{\textbf{Unità Q1.00}}}\\[1mm]
+      {\LARGE\structure{\textbf{#2}}}\\[2mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+      {\small\corsoautori}\\[0.8mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vspace{2mm}
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Capitolo 1 \textbullet\ Fondamenti di meccanica quantistica per il calcolo}
+
+
+\title[Q1-00-guida-motivazione]{Guida e motivazione del corso}
+\renewcommand{\capitolocorrente}{Guida e motivazione del corso}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q1.00}}}\\[1mm]
+    {\LARGE\structure{\textbf{Guida e motivazione del corso}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbGuida}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\frontespiziocapitolo{1}{Fondamenti di meccanica quantistica per il calcolo}
+{Motivazione computazionale del calcolo quantistico; il formalismo degli spazi di Hilbert;
+le due nature della luce; i quanti; spin, matrici di Pauli e rotazioni.}
+
+\indicedelcorso
+
+
+
+
+\begin{frame}[allowframebreaks=0.98]{L'argomento di Feynman sul costo della simulazione}
+\small
+Nel 1981, a un convegno sulla fisica del calcolo tenuto al MIT, Richard
+Feynman fece osservare una cosa che allora sembrava soltanto scomoda: i
+calcolatori di cui disponiamo sono costruiti su una fisica classica,
+mentre il mondo che devono descrivere non lo è. Simulare un sistema
+quantistico su una macchina classica costa una quantità di memoria che
+raddoppia a ogni componente aggiunta. Feynman ne trasse la conseguenza
+che a molti parve provocatoria: se si vuole simulare la natura, tanto
+vale costruire una macchina che obbedisca alle stesse regole.
+
+Quarant'anni dopo quella conseguenza è diventata un programma di
+ricerca con dei finanziamenti, dei prototipi e una letteratura. Ciò che
+non è cambiato è l'argomento di partenza, e conviene vederlo in cifre
+prima di qualunque altra cosa. Per descrivere lo stato di sessanta
+componenti a due livelli servono più di $10^{18}$ numeri complessi:
+sedici exabyte di sola memoria, senza contare le operazioni per farli
+evolvere. Non è una difficoltà di ingegneria da superare con macchine
+più grandi. È una barriera che cresce più in fretta di qualunque
+impianto si possa costruire.
+
+\begin{nucleo}[La domanda a cui questo corso risponde]
+Un sistema fisico che si comporta in modo quantistico attraversa quello
+stato in tempo reale, senza dover elencare le sue ampiezze. La domanda
+non è se ciò accada, perché accade in ogni atomo. La domanda è se si
+possa governare quel comportamento abbastanza bene da farne un calcolo
+di cui fidarsi.
+\end{nucleo}
+
+\framebreak
+
+La risposta di oggi è parziale, e conviene dirlo subito. Esistono
+algoritmi dimostrati che risolvono in tempo polinomiale problemi per cui
+non si conosce alcun metodo classico efficiente. Esistono dispositivi che
+eseguono circuiti di qualche centinaio di porte prima che il rumore
+cancelli il risultato. Fra le due cose c'è una distanza di parecchi
+ordini di grandezza, e chi lavora in questo campo la conosce bene.
+
+Il corso si tiene in mezzo a quella distanza. Da un lato si costruiscono
+gli algoritmi e si dimostra perché funzionino; dall'altro si misura che
+cosa oggi li separi da una macchina reale. Nessuno dei due lati si
+capisce senza l'altro: gli algoritmi senza il rumore sembrano promesse
+mantenute, il rumore senza gli algoritmi sembra una lista di guasti.
+
+\begin{fisicabox}[Da dove si comincia]
+Non dai qubit. Si comincia da un esperimento con due fenditure e una
+lampada debole, perché è lì che si vede la sola cosa che un calcolatore
+quantistico sa fare e uno classico no: sommare ampiezze invece di
+sommare probabilità. Tutto il resto, dai registri agli algoritmi ai
+codici correttori, è conseguenza tecnica di quel fatto.
+\end{fisicabox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il modello di calcolo quantistico}
+\small
+Conviene fissare subito l'oggetto, perché intorno a esso circolano
+descrizioni approssimative che poi è faticoso disfare. Un calcolatore
+quantistico è una macchina che manipola un registro di $n$ sistemi a due
+livelli. Lo stato del registro non è una stringa di $n$ bit: è un vettore
+di $2^{n}$ numeri complessi, le ampiezze, uno per ciascuna delle stringhe
+possibili. La macchina esegue trasformazioni lineari che conservano la
+norma, cioè matrici unitarie, e alla fine misura. La misura restituisce
+una stringa di $n$ bit, una sola, con probabilità pari al modulo quadro
+dell'ampiezza corrispondente.
+
+Da questa descrizione discendono tre osservazioni che il corso userà in
+ogni capitolo, e che l'esposizione corrente tende a confondere fra loro.
+
+La prima riguarda la sovrapposizione, che non ha nulla a che vedere con
+il parallelismo. Il registro porta $2^{n}$ ampiezze e la lettura ne
+restituisce una stringa sola: una macchina che calcolasse tutte le
+risposte e le leggesse tutte violerebbe la regola di Born. Il vantaggio,
+quando esiste, viene da un'altra parte.
+
+Viene da lì la seconda osservazione. Le ampiezze sono numeri complessi e
+si sommano portandosi dietro segno e fase, cosicché possono elidersi.
+Progettare un algoritmo quantistico significa disporre quelle fasi perché
+i contributi delle risposte sbagliate si cancellino fra loro e quelli
+della risposta cercata si rinforzino. È un'operazione difficile, e spiega
+perché gli algoritmi noti siano pochi e non si trovino per tentativi.
+
+La terza riguarda l'entanglement, che è ciò che rende impraticabile il
+conto classico. Uno stato di $n$ qubit in generale non si fattorizza nel
+prodotto di $n$ descrizioni separate: finché resta un prodotto, un
+elaboratore ordinario lo segue con $2n$ parametri; quando smette di
+esserlo i parametri diventano $2\cdot 2^{n}-2$.
+
+\framebreak
+
+\begin{teoriabox}[Che cosa significa vantaggio, in termini precisi]
+Il confronto fra le due macchine si fa in due modi, che portano a
+conclusioni di forza diversa. Nel modello a interrogazioni si conta
+quante volte l'algoritmo interroghi una funzione data come scatola nera,
+e in questo modello esistono separazioni dimostrate: il problema di Simon
+richiede un numero esponenziale di interrogazioni classiche e un numero
+lineare di interrogazioni quantistiche. Nel modello a tempo di calcolo,
+quello che conta per un'applicazione reale, le separazioni non sono
+dimostrate. Che la fattorizzazione sia difficile per una macchina
+classica è una congettura, non un teorema; e la relazione fra le classi
+BQP e BPP resta aperta come lo è quella fra P e NP.
+\end{teoriabox}
+
+Il quadro che ne risulta è più stretto di quanto lasci intendere il
+discorso corrente. Per la ricerca non strutturata l'algoritmo di Grover
+guadagna un fattore quadratico, e si dimostra che nessun algoritmo
+quantistico può fare meglio: un problema che richiede $2^{128}$ tentativi
+classici ne richiede $2^{64}$ quantistici, il che sposta il parametro di
+sicurezza senza demolirlo. Il guadagno esponenziale compare dove il
+problema ha una struttura algebrica che la trasformata di Fourier sa
+riconoscere, ed è per questo che la fattorizzazione cade e la ricerca no.
+
+\framebreak
+
+\begin{nucleo}[La formulazione che regge]
+Un calcolatore quantistico è un dispositivo che prepara uno stato,
+lo fa evolvere in modo unitario e lo misura. Il suo interesse
+computazionale sta nel fatto che le ampiezze interferiscono, e che questa
+interferenza si può orchestrare per certi problemi dotati di struttura.
+Non è una macchina più veloce in generale, e non lo diventerà.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Gli sviluppi dell'ultimo decennio}
+\small
+L'idea ha quarant'anni e gli algoritmi principali ne hanno trenta:
+Deutsch formula la macchina universale nel 1985, Shor pubblica la
+fattorizzazione nel 1994, Grover la ricerca nel 1996. Per due decenni il
+campo è rimasto una branca della fisica sperimentale con qualche decina
+di ricercatori. L'accelerazione recente ha tre cause
+identificabili, che vale distinguere dall'entusiasmo che le accompagna.
+
+La prima è di scala industriale. Si è passati da apparati con pochi
+qubit, ciascuno oggetto di una pubblicazione, a sistemi ingegnerizzati
+con centinaia o migliaia di qubit fisici, prodotti in serie e accessibili
+da remoto. Il salto non ha contenuto concettuale, e ha cambiato chi può
+fare esperimenti: fino a dieci anni fa occorreva un laboratorio, oggi
+basta un account.
+
+La seconda riguarda le fedeltà. Il teorema della soglia, dimostrato
+attorno al 1996, garantisce che sotto un certo tasso di errore per porta
+la correzione riduca l'errore invece di aggiungerne; sopra quella soglia
+correggere peggiora le cose. Per vent'anni gli apparati sono stati dalla
+parte sbagliata. Le dimostrazioni più recenti attraversano la soglia, e
+una memoria logica che migliora quando si allarga il codice è stata
+osservata su hardware superconduttore.
+
+La terza è una scadenza. Nel 2024 il NIST ha pubblicato i primi standard
+post-quantistici, e la sostituzione degli algoritmi a chiave pubblica è
+diventata un programma con date e responsabili. Il motivo non è che una
+macchina capace di eseguire Shor esista: è che il traffico cifrato si
+registra oggi e si decifra quando esisterà, cosicché per i dati con una
+vita utile lunga la scadenza è già passata.
+
+\framebreak
+
+\begin{errorebox}[Il contrappeso, che va tenuto presente]
+Nello stesso periodo la simulazione classica è migliorata parecchio.
+Diverse rivendicazioni di vantaggio quantistico sono state ridimensionate
+o annullate da algoritmi classici scritti dopo l'annuncio, spesso in
+poche settimane. Il costo della correzione d'errore resta ingente: le
+stime correnti per fattorizzare una chiave RSA di uso comune indicano
+milioni di qubit fisici, contro le migliaia oggi disponibili. Il campo
+avanza, e la distanza da un calcolo utile in regime tollerante ai guasti
+si misura in ordini di grandezza, non in versioni successive.
+\end{errorebox}
+
+Chi studia questa materia si trova quindi in una posizione insolita: la
+teoria è matura e verificata, i dispositivi sono acerbi, e la letteratura
+divulgativa descrive uno stato di cose che non corrisponde a nessuno dei
+due. Il corso adotta per questo una regola di esposizione semplice: di
+ogni affermazione si dice se sia dimostrata, misurata o congetturata, e
+le tre cose non vengono mescolate.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Indicazioni di lettura}
+\small
+Ogni argomento del corso viene affrontato tre volte, da tre angolazioni
+diverse, e ciascuna ha un colore che resta lo stesso dalla prima
+all'ultima pagina. Il primo colore porta l'esperimento che rende
+obbligatoria una certa regola di calcolo: senza di esso la regola
+sarebbe una convenzione arbitraria. Il secondo porta il formalismo e la
+sua dimostrazione. Il terzo porta il conto eseguito dalla macchina, che
+serve a vedere quello che il calcolo a mano nasconde.
+
+Chi legge di corsa può seguire un colore solo. Chi vuole andare a fondo
+deve incrociarli: è nel confronto fra i tre che si vede quali affermazioni
+siano dimostrate, quali misurate e quali soltanto plausibili.
+
+\framebreak
+
+\legendapiani
+
+\begin{codicebox}[Esempio di riquadro del piano del codice]
+I riquadri di questo colore contengono il rimando all'esperimento
+numerico corrispondente, con l'indicazione di che cosa debba risultare.
+\end{codicebox}
+\end{frame}
+
+\parteemblema{\EmbGuida}
+\section[Applicazioni e limiti]{Applicazioni, limiti e ordini di grandezza}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Simulazione, crittografia e ottimizzazione a confronto}
+\small
+Attorno al calcolo quantistico circolano investimenti ingenti e
+affermazioni di ogni tenore. I terreni su cui la discussione ha un
+fondamento sono tre, e poggiano su evidenze di solidità molto diversa:
+tenerli separati è la prima difesa contro un'idea sbagliata del campo.
+
+Il terreno più solido è la simulazione dei sistemi quantistici. Descrivere
+una molecola o un materiale richiede risorse classiche che crescono
+esponenzialmente con il numero di componenti, mentre una macchina
+quantistica rappresenta ed evolve quello stato direttamente, senza
+elencarne le ampiezze. Qui il vantaggio ha il fondamento teorico
+migliore, e la ragione è la stessa da cui è partito Feynman.
+
+Viene poi la crittografia. L'algoritmo di Shor risolve in tempo
+polinomiale la fattorizzazione e il logaritmo discreto, i due problemi su
+cui poggia gran parte della crittografia a chiave pubblica in uso. Il
+risultato è dimostrato nel modello di calcolo considerato; quel che resta
+incerto è quando esisterà una macchina capace di eseguirlo su istanze di
+scala reale.
+
+Il terzo terreno, ottimizzazione e apprendimento automatico, ha il maggior
+volume di annunci e le evidenze più deboli. Nella maggior parte dei casi
+documentati un algoritmo classico ben implementato regge il confronto, e
+qualche volta lo vince dopo che l'annuncio è stato pubblicato.
+
+I primi due reggono da soli il peso di un corso universitario. Il terzo va
+maneggiato come si maneggia un'ipotesi di lavoro: interessante finché
+qualcuno non dimostra il contrario, non ancora un risultato.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il costo della simulazione classica, in cifre}
+\small
+La descrizione completa di un sistema di $n$ componenti a due stati richiede $2^n$ numeri complessi. Con la doppia precisione ciascuno occupa \SI{16}{\byte}, e si ottiene la tabella seguente.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrl@{}}
+\toprule
+\textbf{Componenti} & \textbf{Numeri complessi} & \textbf{Memoria per la sola descrizione dello stato}\\
+\midrule
+$20$ & $1\,048\,576$ & \SI{16}{\mebi\byte}, gestibile direttamente\\
+$30$ & $\approx 1{,}07\cdot 10^{9}$ & \SI{16}{\gibi\byte}, una workstation\\
+$40$ & $\approx 1{,}10\cdot 10^{12}$ & \SI{16}{\tebi\byte}, un centro di calcolo\\
+$50$ & $\approx 1{,}13\cdot 10^{15}$ & \SI{16}{\pebi\byte}, oltre i maggiori impianti esistenti\\
+$60$ & $\approx 1{,}15\cdot 10^{18}$ & \SI{16}{\exbi\byte}, irrealizzabile\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ogni componente aggiunto raddoppia la memoria necessaria. Per la rappresentazione esplicita di uno stato generico, il limite non dipende dall'efficienza del codice né dalla tecnologia di memoria: è la dimensione dell'oggetto matematico da memorizzare.
+
+Un sistema molecolare di interesse chimico coinvolge alcune decine di orbitali attivi, e ricade pertanto nella regione in cui la simulazione esatta cessa di essere praticabile. I metodi classici utilizzati nelle applicazioni, dalla teoria del funzionale della densità ai metodi di cluster accoppiato, ricorrono ad approssimazioni le cui forme più comuni possono perdere accuratezza nei sistemi fortemente correlati, di frequente di particolare interesse applicativo.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La crittografia a chiave pubblica e l'algoritmo di Shor}
+\small
+La sicurezza di gran parte della crittografia a chiave pubblica attualmente diffusa poggia sulla fattorizzazione, nel caso RSA, o sul logaritmo discreto, nel caso dei sistemi a curva ellittica. Per RSA il migliore algoritmo classico generale noto ha costo subesponenziale e rende un modulo di \num{2048} bit fuori portata; per curve ellittiche generiche i migliori attacchi generali crescono esponenzialmente con la lunghezza della chiave. L'algoritmo di Shor, del 1994, risolve entrambi i problemi in tempo polinomiale su un calcolatore quantistico.
+
+Il passaggio dal risultato teorico alla minaccia concreta dipende dalle risorse richieste, che sono oggetto di stime progressivamente riviste al ribasso.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Stima} & \textbf{Qubit fisici rumorosi} & \textbf{Tempo di esecuzione}\\
+\midrule
+Gidney ed Ekerå, 2021 & $\approx 20$ milioni & circa 8 ore\\
+Gidney, 2025 & sotto il milione & meno di una settimana\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Entrambe le stime si riferiscono a un modulo RSA di \num{2048} bit e assumono qubit con tassi di errore realistici e correzione mediante codice di superficie. La riduzione di oltre un ordine di grandezza in quattro anni non deriva da progressi dell'hardware, ma da un miglioramento degli algoritmi di aritmetica reversibile e delle tecniche di correzione: è una revisione teorica, e come tale può ripetersi.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Struttura temporale del rischio crittografico}
+\small
+Una macchina in grado di eseguire l'algoritmo di Shor su moduli reali non esiste attualmente, e i tempi necessari per costruirla restano incerti. Ciò nonostante la migrazione dei sistemi in produzione è già in corso, per una ragione che riguarda la struttura temporale del rischio e non le prestazioni.
+
+\begin{nucleo}[Raccolta attuale, decifratura futura]
+Un avversario può registrare traffico cifrato nel presente e conservarlo, in attesa di disporre in futuro della capacità di decifrarlo. Per qualunque informazione che debba restare riservata per un numero di anni superiore al tempo mancante alla disponibilità della macchina, il rischio è già attuale. Dati sanitari, atti giudiziari, segreti industriali e materiale classificato rientrano in questa categoria.
+\end{nucleo}
+
+Il tempo necessario alla migrazione va sommato a quello di riservatezza richiesto. Sostituire le primitive crittografiche in un'infrastruttura di dimensione industriale richiede tipicamente diversi anni: occorre inventariare gli usi, verificare le dipendenze, gestire l'aumento delle dimensioni di chiavi e firme, e mantenere la compatibilità con i sistemi non ancora aggiornati.
+
+Nell'agosto del 2024 il NIST ha pubblicato i primi standard post-quantum: FIPS 203 per l'incapsulamento di chiave, basato su reticoli, e FIPS 204 e 205 per le firme digitali. Da quel momento la migrazione è un problema concreto di ingegneria e pianificazione; ricerca crittografica, standard di riserva, sicurezza implementativa e crypto-agility restano aperti. Il capitolo conclusivo del corso è dedicato a questo tema.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Stato attuale dell'hardware}
+\small
+I dispositivi attuali sono dominati dal rumore. Le grandezze rilevanti sono poche, e se ne riportano gli ordini di grandezza; i valori di dettaglio sono soggetti a revisione rapida.
+
+\begin{itemize}
+\item \parolachiave{Fedeltà delle porte a due qubit}: le migliori dimostrazioni riportano valori dell'ordine del \SI{99.9}{\percent} o superiori, cioè tassi di errore attorno a $10^{-3}$ e, in casi selezionati, inferiori. Un circuito con mille porte accumula quindi un errore non trascurabile anche nel caso migliore.
+\item \parolachiave{Tempi di coerenza}: da decine di microsecondi a secondi, secondo tecnologia e metrica; la profondità utile dipende anche dalla durata delle porte.
+\item \parolachiave{Correzione d'errore}: nel dicembre 2024 una memoria logica a codice di superficie su hardware superconduttivo ha mostrato soppressione dell'errore logico al crescere della distanza del codice, condizione necessaria per la tolleranza ai guasti. Non equivale ancora a un calcolo utile interamente fault-tolerant.
+\item \parolachiave{Prospettive dichiarate}: alcune tabelle di marcia industriali, per esempio quella IBM, indicano verso la fine del decennio obiettivi dell'ordine di duecento qubit logici ottenuti da migliaia di qubit fisici. Sono traguardi annunciati, non risultati acquisiti.
+\end{itemize}
+
+Nessun sistema esistente ha eseguito un algoritmo commercialmente utile interamente in regime tollerante ai guasti; le dimostrazioni di vantaggio riguardano compiti specializzati e la loro rilevanza pratica resta oggetto di discussione.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Tre affermazioni scorrette di uso corrente}
+\small
+Tre affermazioni ricorrenti nella divulgazione meritano di essere smontate prima di proseguire, perché ostacolano la comprensione del seguito.
+
+\begin{errorebox}[«Il calcolatore quantistico prova tutte le soluzioni in parallelo»]
+Un registro di $n$ qubit è descritto da $2^n$ ampiezze, ma una misura restituisce una sola stringa di $n$ bit, proietta lo stato e non rende leggibili le altre ampiezze. Le ampiezze non sono risultati leggibili. Il vantaggio, quando esiste, deriva dall'organizzare le trasformazioni in modo che le ampiezze associate alle risposte sbagliate si cancellino fra loro, lasciando quasi tutta la probabilità sulla risposta corretta. È una costruzione delicata, che riesce solo per problemi con una struttura particolare.
+\end{errorebox}
+
+\begin{errorebox}[«Il calcolatore quantistico accelera qualunque calcolo»]
+Per la ricerca non strutturata l'algoritmo di Grover riduce il costo da $N$ a $\sqrt N$, un guadagno quadratico e non esponenziale, che il sovraccarico della correzione d'errore può annullare del tutto nella pratica. Per gran parte dei problemi non è noto alcun vantaggio, e per alcuni è dimostrato che non può esistere.
+\end{errorebox}
+
+\begin{errorebox}[«I calcolatori quantistici sostituiranno quelli classici»]
+Un processore quantistico è un acceleratore specializzato, privo di memoria ad accesso casuale utilizzabile in senso ordinario e con un costo di lettura elevato. Le architetture in sviluppo sono ibride: il carico principale resta classico, e la parte quantistica riguarda sottoproblemi specifici.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Ragioni dell'impostazione fisica del corso}
+\small
+Sarebbe possibile introdurre il qubit come oggetto matematico, definendolo come un vettore complesso normalizzato di due componenti, e procedere direttamente agli algoritmi. Questa via è comune e ha un difetto preciso: rende meno esplicita la distinzione fra vincolo fisico e convenzione.
+
+Tre esempi di domande che ricorrono in ogni corso e alle quali il solo formalismo non risponde.
+
+\begin{itemize}
+\item Perché le trasformazioni ammesse sono unitarie e non arbitrarie? La risposta è che l'evoluzione di un sistema isolato conserva la probabilità totale e la distinguibilità degli stati, il che è un fatto fisico prima che una scelta matematica.
+\item Perché una misura restituisce un solo bit e in generale modifica lo stato? La risposta discende dal postulato di proiezione, che a sua volta è la formalizzazione di ciò che si osserva negli esperimenti su sistemi singoli.
+\item Perché non è possibile copiare uno stato sconosciuto? La risposta è un teorema, ma la sua rilevanza si comprende solo sapendo che cosa uno stato rappresenti fisicamente.
+\end{itemize}
+
+Le prime tre ore del corso sono quindi dedicate alla costruzione del formalismo a partire dagli esperimenti che lo hanno reso necessario. Alla fine del capitolo il qubit comparirà come caso particolare di un sistema a due stati, e non come definizione arbitraria.
+\end{frame}
+
+\begin{frame}{Rapporti di dipendenza fra i capitoli}
+\small
+Il corso è costruito in modo che ciascun capitolo richieda il precedente e nulla di più. La mappa serve a orientarsi e a sapere che cosa dare per acquisito.
+\diagrammacommentato[0.88]{\DiagMappaCorso}{%
+Il primo capitolo stabilisce postulati, sfera di Bloch e porte a un qubit; il secondo costruisce i registri e l'entanglement, e su di essi gli algoritmi a promessa; i successivi trattano gli algoritmi maggiori e la crittografia post-quantistica. I richiami incrociati sono espliciti nel testo, e ogni nozione impiegata è definita nel capitolo in cui compare oppure in uno precedente.}
+\end{frame}
+
+
+\begin{frame}{Ordini di grandezza}
+\small
+I numeri che seguono servono a dare una scala alle grandezze introdotte, senza la quale le formule restano prive di peso.
+
+\begin{esempio}[Memoria per simulare 45 qubit]
+L'esempio applica il conteggio delle ampiezze di un registro di $45$ qubit. Il vettore di stato ha $2^{45}=\num{35184372088832}$ ampiezze complesse. In doppia precisione
+\[
+2^{45}\cdot\SI{16}{\byte}=2^{49}\,\text{byte}=\SI{512}{\tebi\byte}.
+\]
+Il calcolo mostra che una workstation ordinaria non è sufficiente; occorre un centro di calcolo. Aggiungendo un solo qubit si arriva a \SI{1}{\pebi\byte}. L'interpretazione dell'esempio è il raddoppio a ogni qubit: questa è la ragione per cui la frontiera della simulazione esatta si sposta di circa un qubit ogni volta che la memoria disponibile raddoppia.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Ordini di grandezza, II}
+\small
+Si passa a casi via via più lontani dall'esperienza ordinaria.
+
+\begin{esempio}[Il guadagno di Grover non è sufficiente su una chiave a 128 bit]
+L'esempio considera uno spazio di ricerca non strutturato con $N=2^{128}$ chiavi. Una ricerca esaustiva richiede classicamente $2^{128}$ tentativi. Nel modello a oracolo, l'algoritmo di Grover ne richiede
+\[
+\frac{\pi}{4}\sqrt{N}=\frac{\pi}{4}\cdot 2^{64}\approx 1{,}4\cdot 10^{19}.
+\]
+Il risultato numerico resta fuori portata, e va inoltre moltiplicato per il costo di ciascuna iterazione in regime tollerante ai guasti. L'interpretazione dell'esempio è che il guadagno quadratico non annulla una sicurezza a 128 bit: la riduce, in prima approssimazione, a una sicurezza a 64 bit.
+\end{esempio}
+
+\end{frame}
+
+\begin{frame}{Ordini di grandezza, III}
+\small
+Chiudono la serie i casi in cui le grandezze quantistiche diventano trascurabili e il mondo appare classico.
+
+\begin{esempio}[Necessità della correzione d'errore]
+L'esempio applica un modello semplificato di errori indipendenti, nel quale ogni errore rende non valida l'esecuzione. In tale modello, un circuito di $G$ porte, ciascuna con probabilità di errore $\varepsilon$, ha probabilità di successo
+\[
+P_{\text{succ}}\simeq(1-\varepsilon)^{G}.
+\]
+Nel caso numerico $\varepsilon=10^{-3}$ e $G=5000$ si ottiene $P_{\text{succ}}=0{,}999^{5000}=\num{6.7e-3}$: meno di un'esecuzione su cento va a buon fine. L'interpretazione è che, per ottenere $P_{\text{succ}}=0{,}9$ con lo stesso circuito, servirebbe $\varepsilon\approx 2\cdot 10^{-5}$, cioè due ordini di grandezza meglio delle porte fisiche migliori attualmente disponibili.
+\end{esempio}
+\end{frame}
+\end{document}

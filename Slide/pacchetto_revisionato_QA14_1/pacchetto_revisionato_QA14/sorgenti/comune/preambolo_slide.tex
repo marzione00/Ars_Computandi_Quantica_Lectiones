@@ -1,0 +1,512 @@
+% =====================================================================
+%  Preambolo comune delle presentazioni Beamer
+%  Corso: Quantum e Post-Quantum Computing (42 ore)
+%
+%  Impostazione tipografica ripresa dal template dell'autore:
+%  tema Boadilla, colori beaver con struttura rosso Boston,
+%  matematica composta con Euler, riquadri realizzati con i blocchi
+%  nativi di Beamer.
+% =====================================================================
+
+% --- Tema -------------------------------------------------------------
+\definecolor{bostonuniversityred}{rgb}{0.8, 0.0, 0.0}
+\mode<presentation>
+{
+  \usetheme[secheader]{Boadilla}
+  \usecolortheme{beaver}
+  \usefonttheme{default}
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+}
+\usecolortheme[named=bostonuniversityred]{structure}
+\setbeamercolor{title}{parent=author in head/foot}
+
+% --- Codifica e lingua ------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% --- Font vettoriali --------------------------------------------------
+% Con la codifica T1 i font Computer Modern vengono generati in forma di
+% mappa di bit (Type 3) se non sono installati lmodern o cm-super: il PDF
+% risulta allora sgranato a forte ingrandimento. Si carica lmodern quando
+% disponibile, altrimenti si adottano le famiglie URW, che sono Type 1 e
+% presenti in ogni distribuzione.
+\IfFileExists{lmodern.sty}
+  {\usepackage{lmodern}}
+  {\usepackage[scaled=0.94]{helvet}\usepackage{courier}
+   % Il tondo compare solo in alcuni frammenti (unità di misura, nodi TikZ):
+   % lo si porta a Nimbus Roman, anch'esso Type 1, per evitare le mappe di bit.
+   \renewcommand{\rmdefault}{ptm}}
+\IfFileExists{italian.ldf}{\usepackage[italian]{babel}}{\usepackage[italian,provide=*]{babel}}
+
+% --- Matematica: Euler ------------------------------------------------
+% Nota: bm non va caricato insieme a euler, perché satura gli alfabeti
+% matematici. Al suo posto si usa \boldsymbol di amsmath.
+\usepackage{euler}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{braket}
+\newtheorem*{remark}{Osservazione}
+
+% --- Grafica e tabelle ------------------------------------------------
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage{multicol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,positioning,decorations.pathmorphing,
+                patterns,shapes.geometric,shapes.misc,fit,matrix,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{quantikz}
+\usepackage{siunitx}
+\sisetup{locale=IT,per-mode=symbol,group-separator={\,},output-decimal-marker={,}}
+\usepackage{listings}
+\PassOptionsToPackage{bookmarks}{hyperref}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=bostonuniversityred,
+            urlcolor=bostonuniversityred,citecolor=bostonuniversityred}
+
+% --- Spaziatura -------------------------------------------------------
+% Tre interventi rendono uniforme la spaziatura verticale: margini
+% leggermente più stretti, spazio fra paragrafi al posto del rientro,
+% blocchi con distanza costante dal testo circostante.
+\setbeamersize{text margin left=6mm,text margin right=6mm}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\addtobeamertemplate{block begin}{\vspace{0.15em}}{\vspace{0.10em}}
+\addtobeamertemplate{block end}{\vspace{0.10em}}{\vspace{0.25em}}
+\addtobeamertemplate{block alerted begin}{\vspace{0.15em}}{\vspace{0.10em}}
+\addtobeamertemplate{block alerted end}{\vspace{0.10em}}{\vspace{0.25em}}
+\addtobeamertemplate{block example begin}{\vspace{0.15em}}{\vspace{0.10em}}
+\addtobeamertemplate{block example end}{\vspace{0.10em}}{\vspace{0.25em}}
+\setbeamertemplate{itemize items}[circle]
+% Le diapositive spezzate non ripetono il titolo per esteso.
+\setbeamertemplate{frametitle continuation}[from second][{\normalfont\scriptsize\ (segue)}]
+
+% --- Pass editoriale: ottimizzazione dell impaginazione ---
+% Template, colori e font restano invariati. I parametri seguenti riducono
+% gli scarti verticali automatici che generavano frame di continuazione con
+% poco contenuto, mantenendo leggibile il testo e senza cambiare il registro
+% grafico del mazzo.
+\makeatletter
+\g@addto@macro\beamer@frameslide{%
+  \setlength{\abovedisplayskip}{0.45em}%
+  \setlength{\belowdisplayskip}{0.45em}%
+  \setlength{\abovedisplayshortskip}{0.25em}%
+  \setlength{\belowdisplayshortskip}{0.35em}%
+  \setlength{\jot}{0.22em}%
+}
+\makeatother
+\setlength{\multicolsep}{0.35em}
+\renewcommand{\arraystretch}{1.08}
+
+
+% --- Palette usata dai diagrammi --------------------------------------
+% Ricondotta ai colori del tema, così che le figure siano coerenti con
+% i riquadri e con la struttura.
+\colorlet{arsaccent}{bostonuniversityred}
+\colorlet{arsaccentdark}{bostonuniversityred!80!black}
+\definecolor{arsgray}{RGB}{74,74,78}
+\definecolor{rulecol}{RGB}{150,150,155}
+\definecolor{softbg}{RGB}{249,247,247}
+\definecolor{methodbg}{RGB}{245,245,247}
+\definecolor{exbg}{RGB}{250,246,244}
+\definecolor{answerbg}{RGB}{245,248,245}
+\definecolor{codebg}{rgb}{0.95,0.95,0.92}
+\definecolor{diagblu}{RGB}{38,78,112}
+\definecolor{diagverde}{RGB}{54,104,72}
+\definecolor{diagocra}{RGB}{164,120,44}
+
+% --- Palette dei tre piani --------------------------------------------
+% Il corso procede su tre binari, e ciascuno ha un colore proprio che
+% resta lo stesso in tutti i mazzi. I tre toni sono scelti per stare
+% insieme al rosso del tema senza competere con esso: sono desaturati,
+% di pari luminosita' percepita, e distinguibili anche in stampa in
+% scala di grigi, dove diventano tre grigi diversi.
+%
+%   piano fisico          indaco    RGB  40  72 112   fondo  E9EEF5
+%   piano teorico         verde     RGB  46  94  74   fondo  E9F1EC
+%   piano computazionale  ocra      RGB 150 104  36   fondo  F6F0E2
+%
+\definecolor{pianoFisico}{RGB}{40,72,112}
+\definecolor{pianoFisicoBg}{RGB}{233,238,245}
+\definecolor{pianoTeorico}{RGB}{46,94,74}
+\definecolor{pianoTeoricoBg}{RGB}{233,241,236}
+\definecolor{pianoCodice}{RGB}{150,104,36}
+\definecolor{pianoCodiceBg}{RGB}{246,240,226}
+
+% I diagrammi adottano gli stessi tre toni, cosi' che una figura del
+% piano fisico e il riquadro che la commenta abbiano lo stesso colore.
+\colorlet{diagblu}{pianoFisico}
+\colorlet{diagverde}{pianoTeorico}
+\colorlet{diagocra}{pianoCodice}
+
+% Riquadro generico dei tre piani: intestazione piena, corpo tenue,
+% filetto sottile a sinistra per rendere il piano riconoscibile anche
+% quando il titolo è fuori pagina dopo un salto.
+\newenvironment{pianobox}[3]
+  {\setbeamercolor{block title}{bg=#1,fg=white}%
+   \setbeamercolor{block body}{bg=#2,fg=black}%
+   \begin{block}{\textsf{\textbf{#3}}}}
+  {\end{block}}
+
+% --- Riquadri didattici, realizzati con i blocchi nativi --------------
+% alertblock   -> affermazioni centrali e avvertenze
+% block        -> definizioni, formule, metodo
+% exampleblock -> esempi svolti e applicazioni
+\newenvironment{nucleo}[1][Nucleo concettuale]
+  {\begin{alertblock}{#1}}{\end{alertblock}}
+\newenvironment{errorebox}[1][Errore frequente]
+  {\begin{alertblock}{#1}}{\end{alertblock}}
+\newenvironment{definizionebox}[1][Definizione]
+  {\begin{block}{#1}}{\end{block}}
+\newenvironment{formulabox}[1][Relazioni principali]
+  {\begin{block}{#1}}{\end{block}}
+\newenvironment{metodobox}[1][Metodo operativo]
+  {\begin{block}{#1}}{\end{block}}
+\newenvironment{obiettivi}[1][Obiettivi del capitolo]
+  {\begin{block}{#1}}{\end{block}}
+\newenvironment{labbox}[1][Attività di laboratorio]
+  {\begin{block}{#1}}{\end{block}}
+\newenvironment{verificabox}[1][Verifica di comprensione]
+  {\begin{block}{#1}}{\end{block}}
+\newenvironment{esempio}[1][Esempio]
+  {\begin{exampleblock}{#1}}{\end{exampleblock}}
+% --- Il filo fisico ---------------------------------------------------
+% La fisica costruita nel capitolo 1 esce di scena quando comincia la
+% notazione circuitale: nei mazzi L02 e L03 le diapositive che
+% richiamano interferenza, cammini o coerenza sono rispettivamente 3 su
+% 106 e 2 su 94. Il riquadro seguente riporta, in ciascun punto in cui
+% una regola di calcolo viene imposta, l'esperimento che la impone.
+\newenvironment{fisicabox}[1][Il fatto fisico che lo impone]
+  {\begin{pianobox}{pianoFisico}{pianoFisicoBg}{#1}}
+  {\end{pianobox}}
+
+% Piano teorico: che cosa il formalismo stabilisce, e con quale
+% dimostrazione. Sostituisce l'uso di \nucleo dove il contenuto è
+% propriamente teorico e non un'avvertenza.
+\newenvironment{teoriabox}[1][Il fatto teorico che lo stabilisce]
+  {\begin{pianobox}{pianoTeorico}{pianoTeoricoBg}{#1}}
+  {\end{pianobox}}
+
+% Piano computazionale: che cosa si scrive in codice, e che cosa il
+% codice mostra che il conto a mano non mostra.
+\newenvironment{codicebox}[1][Sul piano del codice]
+  {\begin{pianobox}{pianoCodice}{pianoCodiceBg}{#1}}
+  {\end{pianobox}}
+
+% Legenda dei tre piani, da collocare in apertura di ciascun mazzo.
+\newcommand{\legendapiani}{%
+  \par\vspace{0.3em}
+  {\footnotesize
+   \begin{center}
+   \begin{tabular}{@{}p{0.30\textwidth}p{0.30\textwidth}p{0.30\textwidth}@{}}
+   {\color{pianoFisico}\rule{\linewidth}{2.2pt}} &
+   {\color{pianoTeorico}\rule{\linewidth}{2.2pt}} &
+   {\color{pianoCodice}\rule{\linewidth}{2.2pt}} \\[-0.2em]
+   {\color{pianoFisico}\textbf{piano fisico}}\newline l'esperimento che impone la regola &
+   {\color{pianoTeorico}\textbf{piano teorico}}\newline il formalismo e la sua dimostrazione &
+   {\color{pianoCodice}\textbf{piano del codice}}\newline la verifica numerica
+   \end{tabular}
+   \end{center}}
+  \par\vspace{0.2em}}
+
+\newenvironment{analogia}[1][Analogia]
+  {\begin{exampleblock}{#1}}{\end{exampleblock}}
+\newenvironment{quotidianobox}[1][Applicazione concreta]
+  {\begin{exampleblock}{#1}}{\end{exampleblock}}
+\newenvironment{storiabox}[1][Storia e contesto]
+  {\begin{exampleblock}{#1}}{\end{exampleblock}}
+
+% --- Elementi ricorrenti ---------------------------------------------
+\newcommand{\parolachiave}[1]{\structure{\textbf{#1}}}
+\newcommand{\rimando}[1]{{\footnotesize\color{arsgray}\textsf{Manuale:} #1}}
+
+% Le didascalie erano disegnate dentro il TikZ, e \scalebox le riduceva
+% insieme al tratto: con il fattore più frequente, 0,52, un testo in
+% \scriptsize scendeva a 4,2 pt. Ora ogni diagramma registra la propria
+% didascalia in \ultimadidascalia e la composizione avviene fuori dal
+% disegno, a corpo fisso.
+\newcommand{\ultimadidascalia}{}
+
+% Corpo minimo delle etichette interne ai diagrammi. Le figure vengono
+% compresse agendo sulle sole coordinate, quindi il testo conserva la
+% dimensione dichiarata: con \tiny le etichette restavano a 6 pt, valore
+% al limite della leggibilita' in proiezione. Il corpo viene portato a
+% 7 pt, con interlinea proporzionata, senza toccare la geometria.
+\newcommand{\diagminimo}{\fontsize{7}{8.2}\selectfont}
+
+% Il fattore agisce sulla chiave TikZ scale, che riduce le coordinate e
+% lascia il corpo delle etichette. Con \scalebox una etichetta \tiny,
+% 6 pt, scendeva a 3,1 pt al fattore 0,52. I tre diagrammi costruiti con
+% pgfplots non rispondono a scale e restano alla dimensione dichiarata
+% nell'ambiente axis.
+\newcommand{\figscalaslide}{1}
+
+% I fattori dei mazzi erano tarati per \scalebox, che rimpiccioliva
+% anche il testo. Applicati tali e quali alle sole coordinate,
+% comprimono il disegno attorno a etichette rimaste a dimensione piena e
+% producono sovrapposizioni. Il fattore viene percio' rimappato in
+% [0,35+0,65f], che riduce lo scarto fra geometria e testo senza
+% impedire di rimpicciolire effettivamente una figura: 0,52 diventa 0,69 e 0,86
+% diventa 0,91, e il minimo raggiungibile scende a 0,35.
+\newcommand{\impostascala}[1]{%
+  \pgfmathsetmacro{\tmpscalafig}{0.35+0.65*(#1)}%
+  \edef\figscalaslide{\tmpscalafig}}
+\newcommand{\stampadidascalia}{%
+  \ifx\ultimadidascalia\empty\else
+    \vspace{0.30em}
+    \begin{center}\begin{minipage}{0.94\textwidth}
+      {\footnotesize\color{arsgray}\ultimadidascalia}
+    \end{minipage}\end{center}
+    \gdef\ultimadidascalia{}%
+  \fi}
+
+% Figura centrata e scalata, con la didascalia registrata dal diagramma.
+% Figura e didascalia formano un blocco indivisibile, altrimenti
+% allowframebreaks separa il disegno dal commento.
+\newcommand{\figuraslide}[2][0.80]{%
+  \gdef\ultimadidascalia{}%
+  \par\vspace{0.2em}\noindent
+  \begin{minipage}{\textwidth}
+    \begin{center}\begingroup\impostascala{#1}#2\endgroup\end{center}
+    \stampadidascalia
+  \end{minipage}
+  \par\vspace{0.1em}}
+
+% Diapositiva dedicata a un diagramma: figura grande e didascalia sotto.
+% #1 fattore di scala, #2 comando del diagramma, #3 didascalia.
+% --- Impaginazione a due piani ---------------------------------------
+% Figura e algebra sulla stessa diapositiva, con una sola nota che
+% dichiara quale elemento del disegno corrisponda a quale simbolo.
+% #1 scala della figura, #2 figura, #3 blocco algebrico, #4 nota comune.
+\providecommand{\tr}{\operatorname{Tr}}
+
+\newcommand{\intestazionepiano}[2]{%
+  {\footnotesize\structure{\textbf{#1}}}\\[-0.55em]
+  {\color{#2}\rule{\linewidth}{0.7pt}}\par\vspace{0.15em}}
+
+\newcommand{\duepiani}[4][0.62]{%
+  \par\setlength{\parskip}{0.30em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \intestazionepiano{Piano intuitivo}{diagblu}
+      \begin{center}\begingroup\impostascala{#1}#2\endgroup\end{center}
+      \gdef\ultimadidascalia{}%
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \intestazionepiano{Piano algebrico}{arsaccent}
+      {\footnotesize #3}
+    \end{column}
+  \end{columns}
+  \vspace{0.25em}
+  {\footnotesize\color{arsgray}%
+   \textbf{Corrispondenza fra i due piani.} #4\par}}
+
+% Variante con la figura a tutta larghezza e l'algebra sotto, per i
+% diagrammi che non stanno in mezza colonna.
+\newcommand{\duepianilargo}[4][0.62]{%
+  \par\setlength{\parskip}{0.30em}
+  \intestazionepiano{Piano intuitivo}{diagblu}
+  \begin{center}\begingroup\impostascala{#1}#2\endgroup\end{center}
+  \gdef\ultimadidascalia{}%
+  \vspace{0.20em}
+  \intestazionepiano{Piano algebrico}{arsaccent}
+  {\footnotesize #3\par}
+  \vspace{0.20em}
+  {\footnotesize\color{arsgray}%
+   \textbf{Corrispondenza fra i due piani.} #4\par}}
+
+% Qui la didascalia esplicita del terzo argomento prevale su quella
+% registrata dal diagramma, che viene scartata per non duplicarla.
+\newcommand{\diagrammacommentato}[3][0.86]{%
+  \gdef\ultimadidascalia{}%
+  \par\vspace{0.3em}\noindent
+  \begin{minipage}{\textwidth}
+    \begin{center}\begingroup\impostascala{#1}#2\endgroup\end{center}
+    \gdef\ultimadidascalia{}%
+    \vspace{0.4em}
+    {\footnotesize\color{arsgray}%
+     \begin{center}\begin{minipage}{0.94\textwidth}#3\end{minipage}\end{center}}
+  \end{minipage}\par}
+
+% --- Notazione --------------------------------------------------------
+% braket definisce \ket, \bra e \braket a un solo argomento; qui si
+% ripristina la forma a due argomenti usata nel manuale.
+\renewcommand{\braket}[2]{\langle #1 \,\vert\, #2 \rangle}
+\providecommand{\proj}[1]{}
+\renewcommand{\proj}[1]{\lvert #1 \rangle\!\langle #1 \rvert}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Complex}{\mathbb{C}}
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+
+% --- Codice -----------------------------------------------------------
+\definecolor{codecomment}{rgb}{0,0.6,0}
+\definecolor{codenum}{rgb}{0.5,0.5,0.5}
+\definecolor{codestring}{rgb}{0.58,0,0.82}
+\lstdefinestyle{basecourse}{
+  backgroundcolor=\color{codebg},
+  commentstyle=\color{codecomment},
+  keywordstyle=\color{blue},
+  numberstyle=\tiny\color{codenum},
+  stringstyle=\color{codestring},
+  basicstyle=\fontsize{7.2}{8.6}\selectfont\ttfamily,
+  breaklines=true,
+  frame=tb,
+  numbers=left,
+  numbersep=5pt,
+  showstringspaces=false,
+  captionpos=b,
+  tabsize=2,
+  upquote=true,
+  aboveskip=6pt,belowskip=6pt
+}
+\lstdefinestyle{pythoncourse}{style=basecourse,language=Python}
+\lstdefinestyle{cppcourse}{style=basecourse,language=C++}
+\lstdefinelanguage{Qsharp}{
+  morekeywords={namespace,open,operation,function,let,mutable,set,use,using,borrow,
+    return,if,elif,else,for,in,repeat,until,fixup,within,apply,new,Unit,Qubit,Int,
+    Double,Bool,Result,One,Zero,Adj,Ctl,is,body,adjoint,controlled,EntryPoint,internal},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+\lstdefinestyle{qsharpcourse}{style=basecourse,language=Qsharp}
+\lstset{style=basecourse}
+
+% --- Mappa del corso --------------------------------------------------
+\newcommand{\mappacorso}[1]{%
+  \begin{center}
+  \begin{tikzpicture}[x=6.6mm,y=5mm]
+    \foreach \n in {1,...,14}{%
+      \pgfmathtruncatemacro{\cur}{#1}
+      \ifnum\n=\cur
+        \node[draw=bostonuniversityred,fill=bostonuniversityred,text=white,
+              rounded corners=0.6pt,inner sep=1.2pt,font=\tiny,minimum width=5mm]
+              at (\n,0) {\n};
+      \else
+        \ifnum\n<\cur
+          \node[draw=rulecol,fill=black!6,text=arsgray,rounded corners=0.6pt,
+                inner sep=1.2pt,font=\tiny,minimum width=5mm] at (\n,0) {\n};
+        \else
+          \node[draw=black!20,fill=white,text=black!45,rounded corners=0.6pt,
+                inner sep=1.2pt,font=\tiny,minimum width=5mm] at (\n,0) {\n};
+        \fi
+      \fi}
+  \end{tikzpicture}
+  \end{center}}
+
+% --- Dati del corso e frontespizio ------------------------------------
+\newcommand{\corsotitolo}{Quantum e Post-Quantum Computing}
+\newcommand{\corsoautori}{Marzio De Corato \quad Danilo Bruschi}
+\newcommand{\corsoaffiliazione}{Dipartimento di Informatica ``Giovanni Degli Antoni''\\
+Università degli Studi di Milano}
+\newcommand{\numerocapitolo}{0}
+\newcommand{\titolocapitolo}{Capitolo}
+
+\newcommand{\frontespiziocapitolo}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1.5mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[3mm]
+      {\small\structure{\textbf{Capitolo #1}}}\\[1.5mm]
+      {\LARGE\structure{\textbf{#2}}}\\[3mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[2.5mm]
+      {\small\corsoautori}\\[1mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vfill
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+% --- Diapositiva di apertura di sezione -------------------------------
+% Nome del capitolo, da ridefinire in testa a ciascun mazzo.
+\newcommand{\capitolocorrente}{Capitolo}
+
+\setbeamercolor{section in toc}{fg=arsgray}
+\setbeamercolor{section in toc shaded}{fg=black!45}
+\setbeamerfont{section in toc}{size=\tiny}
+
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\capitolocorrente}\\[1.5mm]
+      {\color{bostonuniversityred}\rule{0.55\textwidth}{0.6pt}}\\[4mm]
+      {\footnotesize\color{arsgray} Parte \thesection}\\[2.5mm]
+      % minipage: consente ai titoli lunghi di andare a capo correttamente
+      \begin{minipage}{0.82\textwidth}
+        \centering
+        {\Large\structure{\textbf{\insertsection}}}
+      \end{minipage}\\[3mm]
+      % emblema della parte: dichiarato dal modulo prima di \section,
+      % ricade sull'emblema di copertina quando non e' specificato
+      \emblemaparte\\[2.5mm]
+      % indice locale su tre colonne: con una sola colonna le voci
+      % eccedono l'altezza della diapositiva nel formato 16:9
+      \begin{minipage}{0.94\textwidth}
+        {\tiny
+         \setlength{\columnsep}{4mm}
+         \begin{multicols}{3}
+           \tableofcontents[currentsection,hideallsubsections]
+         \end{multicols}}
+      \end{minipage}
+    \end{center}
+    \vfill
+  \end{frame}}
+
+% Indice generale, da richiamare subito dopo il frontespizio.
+\newcommand{\indicedelcorso}{%
+  \begin{frame}[plain,noframenumbering]{Indice}
+    \vspace{1mm}
+    {\footnotesize Le voci sono collegamenti interni: nel PDF conducono
+     alla copertina della sezione corrispondente.\par}
+    \vspace{2mm}
+    % tre colonne: con due, tredici voci eccedono l'altezza della pagina
+    {\tiny
+     \setlength{\columnsep}{5mm}
+     \begin{multicols}{3}
+       \tableofcontents[hideallsubsections]
+     \end{multicols}}
+  \end{frame}}
+
+% --- Libreria di diagrammi -------------------------------------------
+\input{../comune/diagrammi_slide}
+\input{../comune/emblemi_slide}
+
+% Emblema del frontespizio di unita': la vignetta viene composta a
+% dimensione fissa nella fascia centrale della copertina, fra il titolo
+% e la nota di corso, senza toccare il tema.
+% Emblema della parte. Il modulo lo dichiara con \parteemblema{\EmbX}
+% prima di ciascuna \section; se non lo fa, la parte resta senza figura.
+\newcommand{\emblemapartecorrente}{}
+\newcommand{\parteemblema}[1]{\renewcommand{\emblemapartecorrente}{#1}}
+\newcommand{\emblemaparte}{%
+  \ifx\emblemapartecorrente\empty\else
+    \resizebox{!}{1.55cm}{\emblemapartecorrente}%
+  \fi}
+
+\newsavebox{\emblemabox}
+\newlength{\emblemaalt}
+\newcommand{\emblemacopertina}[1]{%
+  \sbox{\emblemabox}{#1}%
+  \setlength{\emblemaalt}{\dimexpr\ht\emblemabox+\dp\emblemabox\relax}%
+  \vspace{1mm}\begin{center}%
+  \ifdim\wd\emblemabox>0.52\paperwidth
+     \resizebox{0.52\paperwidth}{!}{\usebox{\emblemabox}}%
+  \else
+     \ifdim\emblemaalt>1.95cm
+        \resizebox{!}{1.95cm}{\usebox{\emblemabox}}%
+     \else
+        \usebox{\emblemabox}%
+     \fi
+  \fi
+  \end{center}\vspace{0.5mm}}

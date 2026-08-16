@@ -1,0 +1,287 @@
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+\title[Capitolo 1 \textbullet\ Algoritmi introduttivi]{Algoritmi introduttivi}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+\renewcommand{\capitolocorrente}{Primitive algoritmiche \textbullet\ Approfondimento}
+
+
+\title[A3-nielsen-algoritmi-introduttivi]{Addendum: algoritmi introduttivi alla Nielsen}
+\renewcommand{\capitolocorrente}{Addendum: algoritmi introduttivi alla Nielsen}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Appendice A3}}}\\[1mm]
+    {\LARGE\structure{\textbf{Addendum: algoritmi introduttivi alla Nielsen}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbRiferimenti}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\begin{frame}{Oracoli, kickback e interferenza come primitive algoritmiche}
+\footnotesize
+Un algoritmo quantistico elementare va letto come una catena formale completa:
+\[
+\text{promessa}\rightarrow\text{oracolo reversibile}\rightarrow
+\text{sovrapposizione}\rightarrow\text{interferenza}\rightarrow\text{misura}.
+\]
+\textbf{\structure{Procedura.}} Si identifica la promessa, si specifica l'input oracolare disponibile, si scrive lo stato iniziale; si applica una porta quantistica alla volta; si traduce l'oracolo in una trasformazione unitaria; si raccolgono le ampiezze che interferiscono; si calcola la probabilità dell'esito misurato.
+
+\textbf{\structure{Punto didattico.}} Il risultato si ottiene progettando le fasi: alcune ampiezze si cancellano, altre si sommano.
+\end{frame}
+
+\begin{frame}{Oracolo reversibile per una funzione booleana}
+\footnotesize
+Una funzione classica $f:\{0,1\}\to\{0,1\}$ viene usata nel circuito nella forma unitaria
+\[
+U_f\ket{x}\ket{y}=\ket{x}\ket{y\oplus f(x)}.
+\]
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=6mm]
+\lstick{$\ket{x}$} & \gate[wires=2]{U_f} & \rstick{$\ket{x}$}\\
+\lstick{$\ket{y}$} &                    & \rstick{$\ket{y\oplus f(x)}$}
+\end{quantikz}
+\end{center}
+\begin{formulabox}[Reversibilità]
+\[
+U_f^2\ket{x}\ket{y}=\ket{x}\ket{y\oplus f(x)\oplus f(x)}=\ket{x}\ket{y}.
+\]
+\end{formulabox}
+\end{frame}
+
+\begin{frame}{Le quattro funzioni su un bit}
+\footnotesize
+La promessa di Deutsch distingue funzioni costanti e bilanciate.
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c c c c@{}}
+\toprule
+Funzione & $f(0)$ & $f(1)$ & Classe\\
+\midrule
+$f_0(x)=0$ & 0 & 0 & costante\\
+$f_1(x)=1$ & 1 & 1 & costante\\
+$f_2(x)=x$ & 0 & 1 & bilanciata\\
+$f_3(x)=1\oplus x$ & 1 & 0 & bilanciata\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{metodobox}[Obiettivo]
+Determinare se $f(0)=f(1)$, cioè il bit $f(0)\oplus f(1)$, usando come input operativo l'accesso all'oracolo e senza ricostruire tutta la tabella della funzione.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il phase kickback e la preparazione del bersaglio in $\ket-$}
+La preparazione del bersaglio è il passaggio da cui dipende il seguito della procedura; è quindi utile isolarlo.
+
+\begin{fisicabox}[Il segno che non lascia traccia]
+La manovra seguente costituisce un passaggio ricorrente negli algoritmi del corso, ed è utile associarle una rappresentazione fisica controllata. Se l'oracolo scrivesse la propria risposta in un registro, quel registro costituirebbe una traccia di quale ingresso sia stato trattato, e per la stessa ragione per cui il rivelatore di cammino sopprime le frange, l'interferenza finale non avrebbe luogo.
+
+Preparando il bersaglio nello stato che segue, l'oracolo lascia il registro bersaglio esattamente nello stato iniziale e deposita la risposta in un segno sull'altro qubit. Il termine \emph{cammini} va inteso come linguaggio delle ampiezze, non come traiettoria fisica: un segno non è una registrazione leggibile e quindi non distingue tali contributi; sopravvive però alla ricombinazione, e nella ricombinazione decide dove i contributi si sommino e dove si annullino.
+\end{fisicabox}
+
+\footnotesize
+Si prepara il secondo qubit nello stato
+\[
+\ket- = \frac{\ket{0}-\ket{1}}{\sqrt2}.
+\]
+Applicando l'oracolo reversibile:
+\[
+U_f\ket{x}\ket-=\frac{U_f\ket{x}\ket{0}-U_f\ket{x}\ket{1}}{\sqrt2}.
+\]
+Se $f(x)=0$ lo stato resta $\ket{x}\ket-$; se $f(x)=1$ si ottiene $-\ket{x}\ket-$.
+\begin{formulabox}[Oracolo di fase indotto]
+\[
+U_f\ket{x}\ket-=(-1)^{f(x)}\ket{x}\ket-.
+\]
+\end{formulabox}
+\end{frame}
+
+\begin{frame}{Il circuito completo di Deutsch}
+\footnotesize
+Il circuito completo riunisce preparazione, oracolo e ricombinazione nei tre tempi consueti; l'output è il bit misurato sul primo qubit, interpretato come classe della funzione.
+
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=6mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate[wires=2]{U_f} & \gate{H} & \meter{} \\
+\lstick{$\ket{1}$} & \gate{H} &                         &          & \qw
+\end{quantikz}
+\end{center}
+\begin{enumerate}
+\item il secondo qubit iniziale $\ket{1}$ diventa $\ket-$;
+\item il primo qubit diventa $\ket+$;
+\item l'oracolo scrive $f(0)$ e $f(1)$ come fasi;
+\item l'ultimo $H$ trasforma la fase relativa in un bit misurabile.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Deutsch, il calcolo passo per passo}
+\footnotesize
+Il calcolo si svolge passo per passo, seguendo lo stato attraverso ciascuna porta.
+
+\[
+\ket{\psi_0}=\ket{0}\ket{1}.
+\]
+Dopo la preparazione:
+\[
+\ket{\psi_1}=\ket+\ket-
+=\frac{\ket{0}+\ket{1}}{\sqrt2}\ket-.
+\]
+Dopo l'oracolo il registro bersaglio coincide con quello iniziale, e ogni
+stato della base computazionale del controllo ha acquistato un segno che dipende dal valore
+della funzione su quell'ingresso. È il ritorno di fase, scritto per
+esteso:
+\[
+\ket{\psi_2}=\frac{(-1)^{f(0)}\ket{0}+(-1)^{f(1)}\ket{1}}{\sqrt2}\ket-.
+\]
+Fattorizzando la fase globale $(-1)^{f(0)}$:
+\[
+\ket{\psi_2}=(-1)^{f(0)}
+\frac{\ket{0}+(-1)^{f(0)\oplus f(1)}\ket{1}}{\sqrt2}\ket-.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{L'interferenza finale nell'algoritmo di Deutsch}
+L'ultima Hadamard fa interferire i due rami; la loro somma o differenza determina l'esito.
+
+\begin{fisicabox}[Costante o bilanciata, letto sullo schermo]
+La tabella seguente si riassume in una frase: se la funzione è costante tutti i contributi arrivano con lo stesso segno e si rinforzano, e l'esito è certo; se è bilanciata metà dei contributi arriva con segno opposto all'altra metà, si annullano, e quell'esito diventa impossibile. È la differenza fra il centro luminoso e la prima frangia scura della doppia fenditura, ottenuta però variando la funzione anziché la posizione sullo schermo.
+\end{fisicabox}
+
+\footnotesize
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}c c c@{}}
+\toprule
+Caso & Stato prima dell'ultimo $H$ & Dopo $H$\\
+\midrule
+$f(0)=f(1)$ & $\ket+$, a fase globale & $\ket{0}$\\
+$f(0)\ne f(1)$ & $\ket-$, a fase globale & $\ket{1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{formulabox}[Risultato]
+\[
+H\frac{\ket{0}+(-1)^{f(0)\oplus f(1)}\ket{1}}{\sqrt2}
+=\ket{f(0)\oplus f(1)}.
+\]
+La misura del primo qubit restituisce $0$ per funzioni costanti e $1$ per funzioni bilanciate.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}{Due casi espliciti dell'algoritmo di Deutsch}
+\footnotesize
+I due casi si svolgono esplicitamente, per constatare che l'esito li distingue con certezza.
+
+\begin{esempio}[Funzione costante $f(x)=1$]
+\[
+\ket{\psi_2}=\frac{-\ket{0}-\ket{1}}{\sqrt2}\ket-=-\ket+\ket-\quad\Rightarrow\quad -\ket{0}\ket-.
+\]
+\end{esempio}
+\begin{esempio}[Funzione bilanciata $f(x)=x$]
+\[
+\ket{\psi_2}=\frac{\ket{0}-\ket{1}}{\sqrt2}\ket-=\ket-\ket-\quad\Rightarrow\quad \ket{1}\ket-.
+\]
+\end{esempio}
+\begin{nucleo}[Lettura]
+La differenza fra i due casi non è una lettura diretta di $f(0)$ e $f(1)$: è interferenza fra due ampiezze.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{La generalizzazione di Deutsch--Jozsa}
+\footnotesize
+Si considera una funzione $f:\{0,1\}^n\to\{0,1\}$ con promessa: costante oppure bilanciata.
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=4.5mm]
+\lstick{$\ket{0}^{\otimes n}$} & \gate{H^{\otimes n}} & \gate[wires=2]{U_f} & \gate{H^{\otimes n}} & \meter{} \\
+\lstick{$\ket{1}$}               & \gate{H}             &                    &                       & \qw
+\end{quantikz}
+\end{center}
+Dopo l'oracolo:
+\[
+\ket{\psi_2}=\frac{1}{\sqrt{2^n}}
+\sum_x (-1)^{f(x)}\ket{x}\ket-.
+\]
+\end{frame}
+
+\begin{frame}{L'ampiezza dell'esito zero in Deutsch--Jozsa}
+\footnotesize
+Dopo l'ultimo $H^{\otimes n}$, l'ampiezza dello stato $\ket{0^n}$ è
+\[
+\alpha_{0^n}=\frac{1}{2^n}\sum_{x\in\{0,1\}^n}(-1)^{f(x)}.
+\]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{4.0cm}p{4.0cm}p{3.6cm}@{}}
+\toprule
+Caso & Somma delle fasi & Esito $0^n$\\
+\midrule
+$f$ costante & tutti i termini hanno lo stesso segno & $|\alpha_{0^n}|=1$\\
+$f$ bilanciata & metà $+1$ e metà $-1$ & $\alpha_{0^n}=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Deutsch--Jozsa su due bit}
+\footnotesize
+Per $n=2$ sia $f(x_1x_2)=x_1$. La sequenza di fasi è
+\[
+\begin{array}{c|cccc}
+x & 00 & 01 & 10 & 11\\
+\hline
+(-1)^{f(x)} & +1 & +1 & -1 & -1
+\end{array}
+\]
+Dopo l'oracolo lo stato del registro è
+\[
+\frac{\ket{00}+\ket{01}-\ket{10}-\ket{11}}{2}
+=\ket-\ket+.
+\]
+Applicando una Hadamard a ciascun qubit, e ricordando che la trasformazione di Hadamard manda
+$\ket-$ in $\ket{1}$ e $\ket+$ in $\ket{0}$, il risultato è uno stato della base computazionale,
+cioè un esito certo:
+\[
+(H\otimes H)\ket-\ket+=\ket{10}.
+\]
+Poiché l'esito non è $00$, la funzione è bilanciata.
+\end{frame}
+
+\begin{frame}{Quadro riassuntivo di Deutsch e Deutsch--Jozsa}
+\footnotesize
+La sintesi raccoglie gli elementi di questi algoritmi che resta valido nei capitoli successivi, distinguendo per ciascuno proprietà cercata, meccanismo e lettura finale dell'output.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.8cm}p{3.6cm}p{3.3cm}p{3.0cm}@{}}
+\toprule
+Algoritmo & Proprietà cercata & Meccanismo & Lettura finale\\
+\midrule
+Deutsch & $f(0)=f(1)$ oppure no & fase relativa su due cammini & un bit\\
+Deutsch--Jozsa & costante o bilanciata & somma coerente di $2^n$ fasi & registro $0^n$ o no\\
+Phase kickback & valore scritto come fase & autostato del bersaglio & interferenza successiva\\
+Bell/teletrasporto & correlazione e correzione & entanglement e misura & bit classici più correzioni\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{nucleo}[Sintesi]
+Il formalismo di matrici e vettori è il metodo per prevedere quale ampiezza si annulla, quale sopravvive e quale esito diventa certo.
+\end{nucleo}
+\end{frame}
+\end{document}

@@ -1,0 +1,942 @@
+% =====================================================================
+%  Capitolo 4 -- Hardware, rumore, compilazione e vincoli di esecuzione
+%
+%  Segue il capitolo 6 del manuale. Prende il posto del vecchio
+%  L04_algoritmi_avanzati, che ripeteva gli argomenti del capitolo 3.
+%  notazione essenziale, raccordi fra frame, riquadri di ancoraggio
+%  fisico, rimando al codice.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\input{../comune/preambolo_l04}
+
+\renewcommand{\capitolocorrente}{Capitolo 4 \textbullet\ Hardware, rumore e correzione}
+
+\title[Capitolo 4 \textbullet\ Hardware e rumore]{Hardware, rumore, compilazione e vincoli di esecuzione}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q4-01-hardware-canali]{Hardware, dispositivi e canali di rumore}
+\renewcommand{\capitolocorrente}{Hardware, dispositivi e canali di rumore}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q4.01}}}\\[1mm]
+    {\LARGE\structure{\textbf{Hardware, dispositivi e canali di rumore}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbCanali}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Capitolo 4}}}\\[1mm]
+    {\LARGE\structure{\textbf{Hardware, rumore, compilazione\\ e vincoli di esecuzione}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Che cosa accade quando i circuiti dei capitoli precedenti vengono
+      eseguiti su un dispositivo reale: sistemi aperti e canali, tempi di
+      coerenza, lettura e calibrazione, connettività e compilazione,
+      mitigazione, e la correzione d'errore fino ai qubit logici.
+    \end{minipage}\\
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+\indicedelcorso
+
+
+
+\begin{frame}{Indicazioni di lettura}
+\small
+Il corso procede su tre binari paralleli, e ciascuno ha un colore che
+resta lo stesso in tutti i capitoli. Il primo riporta l'esperimento che
+rende obbligatoria una regola di calcolo; il secondo il formalismo e la
+sua dimostrazione; il terzo la verifica numerica, cioè che cosa il
+codice mostri e che cosa il conto a mano non mostri.
+
+\legendapiani
+
+\begin{codicebox}[Esempio di riquadro del piano del codice]
+I riquadri di questo colore contengono il rimando all'esperimento
+numerico corrispondente, con l'indicazione di che cosa debba risultare.
+\end{codicebox}
+\end{frame}
+
+% =====================================================================
+\begin{frame}[allowframebreaks=0.98]{Circuiti reali, rumore e correzione degli errori}
+\small
+Il capitolo prende avvio dalla distanza che separa un circuito corretto da un'esecuzione utile.
+
+\begin{alertblock}{La domanda che apre il capitolo}
+I tre capitoli precedenti hanno costruito algoritmi corretti. Nessuno di
+essi è stato eseguito. Un circuito che sulla carta produce la risposta
+con probabilità $0{,}96$ può, su un dispositivo esistente, produrre una
+distribuzione indistinguibile dal caso, e la differenza non dipende da
+un errore di programmazione. La domanda del capitolo è quali siano le
+cause di quello scarto, come si misurino, quali si possano ridurre con
+la compilazione, quali soltanto con la correzione d'errore, e a quale
+prezzo.
+\end{alertblock}
+
+\framebreak
+
+\begin{block}{Guida alla lettura, prima idea: il registro non è mai solo}
+Tutti i capitoli precedenti hanno assunto un registro isolato, la cui
+evoluzione è unitaria e reversibile. Nessun dispositivo soddisfa questa
+condizione, perché il registro deve essere accessibile dall'esterno per
+essere preparato, manipolato e letto, e ciò che lo rende accessibile lo
+rende anche esposto. La descrizione corretta è pertanto quella di un
+sistema aperto, e la sua evoluzione è una trasformazione più generale della matrice unitaria, che il capitolo costruisce.
+\end{block}
+
+\begin{block}{Seconda idea: l'errore è informazione che se ne va}
+Un errore non è un guasto localizzato come in un calcolatore ordinario.
+È il risultato di un'interazione che lascia nell'ambiente una traccia
+dello stato del registro, e quella traccia, per il meccanismo visto nel
+capitolo 1, cancella l'interferenza. Un errore quantistico, per questa ragione,
+si misura in termini di quanta informazione sia sfuggita, e che
+correggerlo significa recuperarla o impedirle di uscire.
+\end{block}
+
+\begin{block}{Terza idea: la correzione è possibile, e ha un prezzo}
+Copiare uno stato è vietato, e la correzione classica poggia sulla
+copia. Che una correzione quantistica sia comunque possibile è il
+risultato tecnicamente meno diretto del capitolo, e discende da due osservazioni: gli
+errori si possono discretizzare, e si può misurare una relazione fra
+qubit senza misurare i qubit. Il prezzo è un numero di qubit fisici per
+ogni qubit logico che, con le fedeltà attuali, si conta nell'ordine
+delle migliaia.
+\end{block}
+
+\framebreak
+
+\begin{block}{Notazione essenziale del capitolo}
+\footnotesize
+\begin{tabular}{@{}>{$}l<{$}@{\hspace{1.4em}}p{0.76\textwidth}@{}}
+\toprule
+\rho & matrice densità, cioè lo stato quando la preparazione non è nota con certezza\\
+\mathcal{E} & canale quantistico, trasformazione di $\rho$ in un altro stato ammissibile\\
+K_i & operatori di Kraus, che rappresentano il canale\\
+T_1 & tempo di rilassamento verso lo stato fondamentale\\
+T_2 & tempo di perdita della fase relativa\\
+p & probabilità di errore per porta\\
+d & distanza del codice, ossia il numero minimo di errori che sfuggono\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Il significato cambia rispetto ai capitoli precedenti: lo stato non è
+più un vettore ma una matrice, e l'operazione non è più una matrice ma
+una mappa che agisce su matrici. Il salto di livello costituisce la sola
+difficoltà formale del capitolo.
+\end{block}
+
+\begin{block}{Prerequisiti}
+Del capitolo 1: regola di Born, misura, interferenza e informazione di
+cammino. Del capitolo 2: prodotto tensoriale, traccia parziale, stati
+ridotti. Del capitolo 3: struttura di un algoritmo e conteggio delle
+porte. Tutto il resto viene costruito.
+\end{block}
+\end{frame}
+
+
+% =====================================================================
+\parteemblema{\EmbCanali}
+\section[Dal circuito al dispositivo]{Dall'astrazione logica al dispositivo}
+
+\begin{frame}[allowframebreaks=0.98]{Dal circuito ideale all'esecuzione fisica}
+\small
+Un circuito, così come è stato scritto finora, è un oggetto matematico:
+una successione di matrici unitarie applicate a un vettore. Fra questa
+descrizione e un numero stampato da una macchina si interpongono cinque
+passaggi, ciascuno dei quali introduce uno scarto; occorre anzitutto
+elencarli, perché il resto del capitolo li affronta uno per uno.
+
+\begin{enumerate}\itemsep0.3em
+\item \parolachiave{Compilazione.} Le porte scritte non esistono nel
+dispositivo, che ne realizza un piccolo insieme; ciascuna porta va
+riscritta in quell'insieme, e il numero di porte cresce.
+\item \parolachiave{Connettività.} Le porte a due qubit agiscono
+soltanto su coppie fisicamente adiacenti; le altre richiedono scambi,
+che sono a loro volta porte.
+\item \parolachiave{Rumore.} Ogni porta ha una probabilità di agire in
+modo diverso da quanto prescritto, e ogni istante di attesa degrada lo
+stato anche in assenza di porte.
+\item \parolachiave{Lettura.} La misura ha una probabilità di riportare
+un valore per l'altro, indipendente dal resto.
+\item \parolachiave{Statistica.} Il risultato è una distribuzione, e
+stimarla richiede ripetizioni, con un errore che decresce come
+l'inverso della radice del loro numero.
+\end{enumerate}
+
+Nessuno di questi passaggi è eliminabile; tutti sono misurabili, e la
+loro somma decide se un algoritmo sia eseguibile oggi, fra dieci anni,
+oppure mai su quella architettura.
+
+
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Ordini di grandezza dell'errore prima delle formule}
+\small
+Prima della costruzione del formalismo è utile fissare un conto elementare,
+perché stabilisce da solo quale sia la posta in gioco. Se ogni porta ha
+probabilità di errore $p$ e il circuito ne contiene $G$, e se gli errori
+sono indipendenti, la probabilità che l'intero circuito si svolga senza
+alcun errore vale $(1-p)^{G}$, cioè circa $e^{-pG}$.
+
+\begin{esempio}[Tre casi, con i numeri di oggi]
+Con $p=10^{-3}$, valore tipico delle porte a due qubit sui dispositivi
+correnti:
+\[
+\begin{aligned}
+G=10^{2}: &\quad e^{-0{,}1}=0{,}90 &&\text{esecuzione utilizzabile};\\
+G=10^{3}: &\quad e^{-1}=0{,}37 &&\text{al limite, con molte ripetizioni};\\
+G=10^{5}: &\quad e^{-100}\simeq10^{-44} &&\text{nessun esito significativo}.
+\end{aligned}
+\]
+La fattorizzazione di una chiave RSA richiede, secondo le stime
+riportate nel capitolo 3, un numero di porte dell'ordine di $10^{10}$.
+\end{esempio}
+
+Il conto va interpretato come un vincolo di principio, non come un problema di ottimizzazione: nessun miglioramento incrementale della fedeltà porta
+$e^{-pG}$ a un valore utile quando $G$ vale $10^{10}$, poiché
+occorrerebbe $p\simeq10^{-11}$, fuori portata di qualunque tecnologia
+prevista. La correzione d'errore, che occupa la seconda metà del
+capitolo, esiste per rompere questa dipendenza.
+
+
+
+\figuraslide[0.52]{\DiagBudgetErrore}
+
+\begin{fisicabox}[Differenze tra errori classici e quantistici]
+In un calcolatore ordinario un bit sbagliato è un bit sbagliato: si può
+rilevarlo confrontando copie, e correggerlo scegliendo la maggioranza.
+Qui la situazione è diversa per due ragioni già incontrate.
+
+La prima è che lo stato non si può copiare; il confronto fra
+copie non è pertanto disponibile. La seconda è che l'errore non consiste
+necessariamente in un valore scambiato: può consistere in una fase
+alterata, che nessuna lettura diretta rivela e che tuttavia sopprime
+l'interferenza osservabile da cui dipende il risultato. È la stessa fase che nel
+capitolo 3 portava tutta l'informazione dell'oracolo.
+\end{fisicabox}
+\end{frame}
+
+% =====================================================================
+\parteemblema{\EmbCanali}
+\section[Sistemi aperti e canali]{Sistemi aperti, canali quantistici e operatori di Kraus}
+
+\begin{frame}[allowframebreaks=0.98]{Limiti della descrizione tramite vettore di stato}
+\small
+Il formalismo dei capitoli precedenti descrive lo stato con un vettore,
+e l'evoluzione con una matrice unitaria. Entrambe le scelte presuppongono
+che il sistema sia isolato e che la sua preparazione sia nota con
+certezza. Nessuna delle due condizioni regge quando il registro è parte
+di un dispositivo, e la ragione va esaminata separatamente.
+
+\begin{enumerate}\itemsep0.3em
+\item \parolachiave{La preparazione non è certa.} Un apparato che
+prepara $\ket{0}$ lo fa con probabilità elevata ma non unitaria, e ciò che
+esce dal preparatore è una miscela statistica di stati diversi. Un
+vettore descrive una sola alternativa; qui ne occorrono molte, con i
+loro pesi.
+\item \parolachiave{L'evoluzione non è chiusa.} Il registro interagisce
+con quanto lo circonda, e dopo l'interazione lo stato congiunto di
+registro e ambiente è entangled. Il capitolo 2 ha stabilito che in tal
+caso il sottosistema non ammette alcuna descrizione con un vettore.
+\end{enumerate}
+
+Le due difficoltà hanno la stessa soluzione, ed è questo il fatto che
+rende il formalismo economico: entrambe si descrivono sostituendo al
+vettore una matrice, e alla matrice unitaria una mappa che agisce su
+matrici.
+
+
+
+\begin{definizionebox}[Matrice densità]
+Si dice \parolachiave{matrice densità} associata a una preparazione statistica che produce
+lo stato $\ket{\psi_i}$ con probabilità $p_i$ l'operatore
+\[
+\rho=\sum_i p_i\,\proj{\psi_i},
+\qquad
+\rho=\rho^{\dagger},\quad \rho\ge 0,\quad \tr\rho=1 .
+\]
+Il valore atteso di un'osservabile $\hat A$ vale $\tr(\rho\hat A)$, e
+la probabilità dell'esito associato al proiettore $P$ vale $\tr(\rho P)$.
+\end{definizionebox}
+
+\textbf{\structure{Interpretazione.}} La definizione contiene già la risposta alla domanda che si pone ogni
+lettore in una prima lettura, cioè se la matrice densità aggiunga
+informazione o la tolga. Ne toglie, e in modo controllato: due
+preparazioni diverse che diano la stessa $\rho$ producono le stesse
+frequenze su qualunque misura; esse sono quindi indistinguibili in linea di
+principio. La matrice densità è precisamente ciò che resta quando si
+scarta l'informazione non accessibile.
+
+
+
+\begin{fisicabox}[Due forme di incertezza, riprese dal capitolo 1]
+Il capitolo 1 distingueva una sovrapposizione da una miscela: un fascio
+in sovrapposizione mostra frange, un fascio composto per metà di un tipo
+e per metà dell'altro non le mostra, e i conteggi coincidono soltanto
+finché si guarda in un modo solo. La matrice densità è lo strumento che
+rende quantitativa la distinzione fra probabilità e coerenze.
+
+Per la sovrapposizione i termini fuori diagonale sono diversi da zero, e
+sono quelli che producono l'interferenza; per la miscela sono nulli. Il
+dephasing puro, che sarà il primo modello utile, agisce riducendo i termini fuori diagonale senza
+toccare quelli diagonali: le probabilità restano quelle previste, e
+sparisce soltanto la capacità di interferire. Altri canali, come lo smorzamento d'ampiezza, cambiano anche le popolazioni. È il motivo per cui un
+errore quantistico può passare inosservato in una misura diretta e
+distruggere ugualmente il risultato di un algoritmo.
+\end{fisicabox}
+
+\begin{codicebox}
+In NumPy la distinzione si vede in due righe:
+si costruisce $\rho$ come prodotto esterno per lo stato in
+sovrapposizione e come somma pesata di proiettori per la miscela, e si
+stampano le due matrici. I termini diagonali coincidono, quelli fuori
+diagonale no.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Dall'interazione con l'ambiente agli operatori di Kraus}
+\small
+\textbf{\structure{Problema.}} Resta da stabilire come evolva $\rho$ quando il registro non è isolato.
+La costruzione è breve e merita di essere percorsa per intero, poiché
+attribuisce alla forma generale dell'evoluzione rumorosa una provenienza precisa: la forma generale è dedotta da due sole ipotesi, cioè che il sistema complessivo, registro più
+ambiente, sia chiuso, e che all'inizio i due non siano correlati.
+
+\textbf{Passo 1: si allarga il sistema.} Si considera l'ambiente come un
+secondo registro, inizialmente in uno stato $\ket{e_0}$ indipendente dal
+nostro. Lo stato congiunto è $\rho\otimes\proj{e_0}$, e la sua evoluzione
+è unitaria, poiché il sistema allargato è chiuso.
+
+\textbf{Passo 2: si evolve.} L'unitaria $U$ agisce su entrambi:
+$U(\rho\otimes\proj{e_0})U^{\dagger}$.
+
+\textbf{Passo 3: si dimentica l'ambiente.} L'ambiente non è accessibile,
+quindi lo stato del solo registro si ottiene con la traccia parziale
+introdotta nel capitolo 2:
+\[
+\mathcal{E}(\rho)=\trp{E}\!\left[U(\rho\otimes\proj{e_0})U^{\dagger}\right].
+\]
+
+
+
+\textbf{Passo 4: si scrive per esteso.} Inserendo una base $\{\ket{e_k}\}$
+dell'ambiente e ponendo $K_k=\bra{e_k}U\ket{e_0}$, che è un operatore sul
+solo registro, la traccia parziale diventa una somma:
+
+\begin{formulabox}[Rappresentazione di Kraus]
+\[
+\mathcal{E}(\rho)=\sum_k K_k\,\rho\,K_k^{\dagger},
+\qquad
+\sum_k K_k^{\dagger}K_k=I .
+\]
+Gli operatori $K_k$ si dicono \parolachiave{operatori di Kraus}; la
+condizione a destra esprime la conservazione della traccia, cioè che le
+probabilità continuino a sommare a uno.
+\end{formulabox}
+
+\begin{nucleo}[Risultato acquisito]
+Ogni evoluzione fisicamente ammissibile di un registro, comunque
+complicato sia l'ambiente e comunque forte l'interazione, si scrive come
+somma di un numero finito di termini della forma $K\rho K^{\dagger}$.
+L'unitaria del capitolo 1 è il caso particolare con rango di Kraus minimo uno,
+$K_1=U$. Un canale non unitario richiede rango di Kraus minimo maggiore di uno. Il numero di operatori in una rappresentazione specifica non è però unico: cambiare rappresentazione può cambiare la lista senza cambiare il canale fisico.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[Interpretazione degli operatori di Kraus]
+L'indice $k$ ammette una lettura fisica diretta: numera gli stati in cui
+l'ambiente può trovarsi al termine dell'interazione, cioè le
+registrazioni che esso ha compiuto. Se un solo valore di $k$ è possibile,
+l'ambiente non ha appreso nulla e non c'è rumore. Se i valori possibili
+sono molti, l'ambiente porta una traccia di quanto è accaduto al
+registro, e per il meccanismo del capitolo 1 quella traccia distingue i
+cammini e spegne l'interferenza.
+
+Nella descrizione di Haroche degli esperimenti di elettrodinamica in
+cavità, l'ambiente è il campo che sfugge dallo specchio, e ogni fotone
+perduto è una registrazione. La decoerenza risulta tanto più rapida
+quanto più i due rami della sovrapposizione siano distinguibili da quel
+fotone, ed è la ragione per cui gli stati macroscopici perdono coerenza
+in tempi che nessuno strumento riesce a risolvere.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Condizioni fisiche per una mappa quantistica}
+\small
+La costruzione della rappresentazione di Kraus parte da un'interazione e arriva a una forma.
+Nelle applicazioni serve il percorso inverso: dato un candidato, cioè
+una regola che trasforma matrici in matrici, stabilire se esso descriva
+qualcosa che possa accadere. La risposta è un criterio verificabile.
+
+\begin{formulabox}[Criterio di Choi e Kraus]
+Una mappa lineare $\mathcal{E}$ ammette una rappresentazione di Kraus se
+e soltanto se conserva la traccia ed è \parolachiave{completamente
+positiva}, ossia se $\mathcal{E}\otimes\mathcal{I}$ resta positiva su
+qualunque sistema ausiliario di dimensione arbitraria.
+\end{formulabox}
+
+L'aggettivo «completamente» richiede una verifica esplicita, perché è il punto in cui
+la teoria quantistica si distacca da quella classica. Non è sufficiente che la
+mappa trasformi stati in stati; occorre che continui a farlo quando il
+registro è entangled con qualcosa di esterno su cui non si agisce
+affatto.
+
+
+
+\begin{esempio}[Una mappa positiva che non è fisica: la trasposizione]
+La trasposizione manda ogni matrice densità in una matrice densità, ed è
+quindi positiva. Applicata a un solo qubit di una coppia di Bell, però,
+produce una matrice con un autovalore negativo, che non descrive alcuno
+stato. Nessun apparato può dunque realizzare la trasposizione, per
+quanto innocua essa appaia sui singoli qubit.
+\end{esempio}
+
+\begin{nucleo}[La conseguenza operativa]
+La stessa quantità che rende la trasposizione non fisica si usa al
+contrario come criterio di entanglement: applicando la trasposizione a un
+sottosistema e cercando autovalori negativi si riconoscono stati che non
+sono separabili. Il criterio, dovuto a Peres e a Horodecki, è esatto per
+due qubit ed è il metodo numerico impiegato nel laboratorio.
+\end{nucleo}
+
+\begin{codicebox}
+La verifica si scrive in poche righe: si
+costruisce la matrice densità di uno stato di Bell, se ne traspone il
+blocco corrispondente al secondo qubit e si calcolano gli autovalori con
+\texttt{numpy.linalg.eigvalsh}. Il valore $-1/2$ che compare è la firma
+dell'entanglement.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Rumore e informazione dispersa nell'ambiente}
+\small
+La costruzione di Kraus ammette una lettura ulteriore, che è la più utile
+per orientarsi e che va sotto il nome di dilatazione di Stinespring.
+L'enunciato è che ogni canale si ottiene aggiungendo un ambiente, facendo
+evolvere il tutto in modo unitario e poi dimenticando l'ambiente; e che
+questo è sempre possibile, con un ambiente di dimensione non superiore al
+quadrato di quella del registro.
+
+\begin{nucleo}[Il rumore non elimina l'informazione: la rende inaccessibile localmente]
+L'evoluzione complessiva resta reversibile: nulla è andato perduto nel
+sistema allargato. Ciò che si perde è l'accesso, poiché la parte finita
+nell'ambiente non è più raggiungibile. Dalla lettura tramite sistema allargato derivano due conseguenze
+che il resto del capitolo utilizza di continuo.
+
+La prima è che un canale è tanto più dannoso quanto più informazione
+l'ambiente ha acquisito, il che fornisce una misura fisicamente motivata del rumore.
+La seconda è che, se si riesce a impedire all'ambiente di distinguere i
+rami di una sovrapposizione, il rumore non ha effetto anche se
+l'interazione avviene: è il principio su cui poggiano i sottospazi
+liberi da decoerenza e, in forma diversa, la correzione d'errore.
+\end{nucleo}
+
+\framebreak
+
+\begin{fisicabox}[L'esperimento che rende visibile la dispersione]
+Negli esperimenti di cavità descritti da Haroche e Raimond la
+sovrapposizione è quella di due stati coerenti del campo con fasi
+diverse, e l'ambiente è costituito dai fotoni che escono dallo specchio.
+La misura della coerenza in funzione del tempo mostra un decadimento
+tanto più rapido quanto maggiore è la separazione fra i due rami,
+con un andamento compatibile con una dipendenza quadratica da quella separazione.
+
+Il risultato fornisce una traduzione sperimentale del meccanismo descritto dal formalismo: la
+velocità con cui la sovrapposizione si degrada è la velocità con cui
+l'ambiente diventa capace di distinguere i rami. Per un qubit i due rami
+differiscono di poco e il tempo si misura in microsecondi; per un oggetto
+macroscopico differiscono su scale molto diverse e il tempo diventa non misurabile,
+ed è il rapido decadimento della coerenza la ragione per cui non si osservano sovrapposizioni su scala
+ordinaria.
+\end{fisicabox}
+\end{frame}
+
+% =====================================================================
+\parteemblema{\EmbDecoerenza}
+\section[Canali elementari e tempi]{Canali elementari, tempi di coerenza e tipi di errore}
+
+\begin{frame}[allowframebreaks=0.98]{Quattro canali elementari di rumore}
+\small
+La forma di Kraus ammette infiniti canali, e la pratica ne impiega
+pochissimi. La ragione è che i meccanismi fisici dominanti nei
+dispositivi sono due, la perdita di energia verso l'ambiente e la
+perdita della fase relativa, e che quasi ogni comportamento osservato si
+descrive combinandoli. I quattro canali seguenti mettono in relazione il
+fenomeno fisico, il modello matematico e il parametro sperimentale che
+compare nelle schede tecniche e nei simulatori.
+
+\begin{definizionebox}[Canale di bit flip]
+\[
+\mathcal{E}(\rho)=(1-p)\,\rho+p\,X\rho X ,
+\]
+cioè con probabilità $p$ lo stato subisce uno scambio fra $\ket{0}$ e
+$\ket{1}$. Nel modello discreto questo parametro rappresenta la frequenza
+degli eventi di scambio osservati nella base computazionale; è l'errore
+che un calcolatore ordinario conosce.
+\end{definizionebox}
+
+\framebreak
+
+Ciascun canale si riconosce dalla deformazione che imprime alla sfera di Bloch.
+
+\framebreak
+
+\figuraslide[0.40]{\DiagCanaliBloch}
+
+
+\begin{definizionebox}[Canale di phase flip]
+\[
+\mathcal{E}(\rho)=(1-p)\,\rho+p\,Z\rho Z .
+\]
+Le probabilità nella base computazionale restano immutate; cambia il
+segno della fase relativa. Il parametro $p$ misura quindi la frequenza
+degli eventi che lasciano invariata la statistica di lettura ma modificano
+l'interferenza; è l'errore che non ha corrispettivo classico.
+\end{definizionebox}
+
+\framebreak
+
+\begin{definizionebox}[Canale depolarizzante]
+\[
+\mathcal{E}(\rho)=(1-p)\,\rho+\frac{p}{3}\,(X\rho X+Y\rho Y+Z\rho Z),
+\]
+equivalente, per un singolo qubit e nel relativo intervallo di parametri, a sostituire lo stato con la matrice identità normalizzata
+con probabilità $4p/3$. È il modello usato quando non si vuole
+privilegiare alcuna direzione, ed è quello con cui si riportano di norma
+le fedeltà di porta.
+\end{definizionebox}
+
+\begin{definizionebox}[Canale di smorzamento d'ampiezza]
+\[
+K_0=\begin{pmatrix}1&0\\0&\sqrt{1-\gamma}\end{pmatrix},
+\qquad
+K_1=\begin{pmatrix}0&\sqrt{\gamma}\\0&0\end{pmatrix}.
+\]
+Descrive la perdita di un quanto di energia: $\ket{1}$ decade verso
+$\ket{0}$, mai il contrario. Il parametro $\gamma$ è la probabilità di
+rilassamento nell'intervallo temporale considerato. A differenza dei
+precedenti non è unitale, poiché non lascia invariata la matrice identità.
+\end{definizionebox}
+
+\framebreak
+
+\begin{fisicabox}[Distinzione dei canali sulla sfera di Bloch]
+Bit flip e phase flip non contraggono la sfera in modo isotropo: il bit flip lascia invariato l'asse $X$ e contrae il piano $YZ$, mentre il phase flip lascia invariato l'asse $Z$ e contrae il piano $XY$. Il depolarizzante, invece, è il modello isotropo: contrae uniformemente il vettore di Bloch verso il centro.
+
+Lo smorzamento d'ampiezza è diverso anche qualitativamente: non è unitale, trasla lo stato verso un punto preciso, il polo $\ket{0}$. È un processo con una direzione privilegiata, quella dell'energia che scende. Negli esperimenti di cavità la stessa asimmetria si legge nel conteggio dei fotoni, che diminuisce e non aumenta, e il tempo caratteristico è quello con cui il campo esce dallo specchio.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{$T_1$, $T_2$ e $T_2^{*}$: interpretazione operativa}
+\small
+\textbf{\structure{Distinzione sperimentale.}} Le tre grandezze che compaiono su ogni scheda tecnica corrispondono a
+tre esperimenti distinti, e confonderle è l'errore più comune di chi
+legga per la prima volta i dati di una macchina. È quindi utile descrivere gli
+esperimenti prima delle formule, perché ciascun tempo collega un processo
+fisico diverso a una conseguenza diversa sul circuito.
+
+\begin{enumerate}\itemsep0.35em
+\item \parolachiave{$T_1$, rilassamento.} Si prepara $\ket{1}$, si attende
+un tempo $t$, si misura. La probabilità di trovare ancora $\ket{1}$ decade
+come $e^{-t/T_1}$. Misura la perdita di energia e determina la scala
+temporale su cui gli stati eccitati cessano di rappresentare in modo
+affidabile un valore logico.
+\item \parolachiave{$T_2$, coerenza.} Si prepara $\ket+$, si attende, si
+misura lungo $X$. Il contrasto decade come $e^{-t/T_2}$. Misura la
+perdita della fase relativa e quindi la durata su cui le interferenze del
+circuito restano utilizzabili.
+\item \parolachiave{$T_2^{*}$, coerenza apparente.} È il decadimento
+osservato senza alcuna correzione, e include una parte che non è vera
+perdita di informazione: la frequenza del qubit varia lentamente fra una
+ripetizione e l'altra, e la media su molte ripetizioni appare come una
+perdita di contrasto.
+\end{enumerate}
+
+
+
+\begin{formulabox}[Relazione fra le tre grandezze]
+\[
+\frac{1}{T_2}=\frac{1}{2T_1}+\frac{1}{T_\varphi},
+\qquad
+T_2\le 2T_1,
+\qquad
+T_2^{*}\le T_2 .
+\]
+Il termine $T_\varphi$ raccoglie il defasamento puro, cioè quello che
+avviene senza scambio di energia; nel modello separa la perdita di fase
+dal rilassamento energetico già contabilizzato da $T_1$.
+\end{formulabox}
+
+\framebreak
+
+\figuraslide[0.50]{\DiagDecoerenza}
+
+
+\textbf{\structure{Conseguenza.}} Nel modello standard di rilassamento più dephasing esponenziale e markoviano, la disuguaglianza $T_2\le 2T_1$ segue dalla separazione fra rilassamento energetico e defasamento puro. Un valore apparente $T_2>2T_1$ segnala che il modello, la calibrazione o la procedura di misura vanno controllati; non è una legge assoluta valida fuori da quelle ipotesi.
+
+
+
+\begin{fisicabox}[Recupero di $T_2^{*}$ e irreversibilità di $T_2$]
+La distinzione ha una lettura fisica netta ed è la ragione per cui si
+misurano due grandezze anziché una. In $T_2^{*}$ una parte del
+contrasto perduto non è finita nell'ambiente: è dovuta al fatto che il
+qubit ha oscillato a una frequenza leggermente diversa in ciascuna
+ripetizione, e la media di molte oscillazioni sfasate appare piatta.
+Nessuna informazione è uscita dal sistema, e infatti si può recuperarla.
+
+La manovra che lo fa è l'eco di spin: a metà attesa si applica una porta
+$X$, che inverte il segno della fase accumulata; nella seconda metà lo
+sfasamento si accumula al contrario e all'istante finale si annulla,
+qualunque fosse la frequenza. La componente che l'eco non recupera è la parte
+finita nell'ambiente, e quella parte è $T_2$.
+\end{fisicabox}
+
+\begin{codicebox}
+Entrambe le misure si simulano in una decina di
+righe: si costruisce il canale, lo si applica $n$ volte a intervalli
+regolari e si riporta in grafico la probabilità o il contrasto. Le due
+curve escono esponenziali, e il rapporto fra i due tempi si legge dalla
+regressione sui logaritmi.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Errori coerenti ed errori stocastici}
+\small
+\textbf{\structure{Motivazione.}} Due errori con la stessa fedeltà per porta possono avere effetti
+completamente diversi su un circuito lungo, e la distinzione è quella fra
+errore stocastico ed errore coerente. Il punto fisico è se la deviazione
+varia casualmente oppure mantiene la stessa fase da una porta alla
+successiva; è questa informazione, assente nella sola fedeltà, a
+permettere di prevedere l'esito di un algoritmo.
+
+\begin{definizionebox}[Le due specie]
+Un errore si dice \parolachiave{stocastico} se consiste
+nell'applicazione di un operatore scelto a caso, come nei canali della
+discussione sulla fedeltà media. Si dice \parolachiave{coerente} se consiste in
+una rotazione unitaria sistematica, per esempio un angolo di porta
+tarato per difetto sempre della stessa quantità.
+\end{definizionebox}
+
+\begin{formulabox}[Accumulo sui circuiti lunghi]
+Nel regime di piccoli angoli e nel caso peggiore di errori coerenti tutti allineati, con $G$ porte affette da un errore di ampiezza $\epsilon$ ciascuna:
+\[
+\text{stocastico:}\quad \text{errore totale}\sim G\,\epsilon^{2},
+\qquad
+\text{coerente:}\quad \text{errore totale}\sim (G\,\epsilon)^{2}.
+\]
+Gli errori stocastici si sommano in probabilità, quelli coerenti in
+ampiezza, e per $G$ grande la differenza è di un fattore $G$.
+\end{formulabox}
+
+\framebreak
+
+\begin{fisicabox}[È la stessa distinzione fra frange e macchia diffusa]
+L'accumulo diverso riprende esattamente il
+contrasto fra somma di ampiezze e somma di probabilità con cui si apre il
+corso. Rotazioni sistematiche tutte nello stesso verso sono contributi
+che si accordano in fase, e la loro somma cresce con il numero dei
+termini prima di essere elevata al quadrato: è il massimo centrale
+dell'interferenza. Errori casuali hanno fasi indipendenti, i loro
+contributi si sommano in modo incoerente, e la crescita è quella di un
+cammino aleatorio.
+
+Ne segue una conseguenza pratica che può risultare innaturale: un errore sistematico
+piccolo può essere più dannoso di un errore casuale grande, ed è opportuno
+talvolta convertire il primo nel secondo. È quanto fa il randomized
+compiling, che inserisce porte scelte a caso e poi le compensa,
+trasformando una deviazione sistematica in una stocastica.
+\end{fisicabox}
+
+\framebreak
+
+\begin{esempio}[Il conto che esplicita la differenza]
+Sia $\epsilon=10^{-2}$ l'errore di angolo per porta e $G=100$.
+\[
+\text{stocastico:}\ 100\cdot10^{-4}=10^{-2};
+\qquad
+\text{coerente:}\ (100\cdot10^{-2})^{2}=1 .
+\]
+Nel primo caso il circuito è ancora utilizzabile, nel secondo il
+risultato è completamente sbagliato, e la fedeltà per porta misurata
+sulle due macchine sarebbe la medesima.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Distanza fra due canali}
+\small
+Per confrontare un dispositivo con la sua specifica serve una distanza
+fra canali, e la scelta della distanza cambia le conclusioni. Le due in
+uso rispondono a due domande diverse.
+
+\begin{definizionebox}[Fedeltà media e distanza di caso peggiore]
+La \parolachiave{fedeltà media} è una media, sugli stati puri scelti secondo la misura
+uniforme, della fedeltà con cui il canale riproduce l'operazione voluta. La \parolachiave{norma diamante} misura lo scarto massimo,
+consentendo all'avversario di scegliere lo stato peggiore e di usare un
+sistema ausiliario entangled.
+\end{definizionebox}
+
+\begin{nucleo}[Quale usare, e quando]
+La fedeltà media è la grandezza riportata dai costruttori, si stima con
+poche ripetizioni ed è adeguata per confrontare due calibrazioni della
+stessa macchina. La norma diamante è la grandezza che compare nelle
+soglie di tolleranza ai guasti, perché quelle soglie devono valere per
+qualunque stato, compreso il peggiore, e perché i qubit di un codice
+sono entangled fra loro. La prima è quindi un parametro sperimentale di
+qualità media; la seconda è il parametro operativo richiesto da una
+garanzia di calcolo fault-tolerant.
+
+Le due possono differire di un fattore che cresce con la dimensione, e
+una macchina con fedeltà media $0{,}999$ può avere una distanza di caso
+peggiore trenta volte maggiore. Confrontare una fedeltà media con una
+soglia espressa in norma diamante è l'errore più frequente nella lettura
+delle stime di risorse.
+\end{nucleo}
+
+\begin{codicebox}
+La fedeltà media si stima per campionamento:
+si estraggono stati casuali secondo la misura di Haar, si applica il
+canale simulato e si calcola la sovrapposizione con l'esito ideale. La
+norma diamante richiede invece un programma di ottimizzazione semidefinita,
+e nel laboratorio se ne usa la libreria anziché riscriverla.
+\end{codicebox}
+\end{frame}
+
+% =====================================================================
+\parteemblema{\EmbReticolo}
+\section[Lettura e compilazione]{Lettura, calibrazione, connettività e compilazione}
+
+\begin{frame}[allowframebreaks=0.98]{Errore di misura come rumore successivo al calcolo}
+\small
+Tutti gli errori discussi finora agiscono durante l'evoluzione. Ne resta
+uno che agisce dopo, quando lo stato è ormai definito, e che va trattato
+separatamente perché ha una proprietà utile: è classico, e per questo si
+può correggere con mezzi classici. Il fenomeno fisico è l'imperfezione
+dell'apparato di lettura; il modello è una matrice di confusione fra
+stringhe classiche.
+
+\begin{definizionebox}[Errore di lettura]
+Si dice \parolachiave{errore di lettura} la probabilità che l'apparato
+riporti l'esito $j$ quando, nella calibrazione considerata, è stato preparato e misurato lo stato di base $\ket i$. L'insieme di
+queste probabilità forma la \parolachiave{matrice di confusione}
+\[
+M_{ji}=\Prob(\text{riportato }j\mid\text{stato } i),
+\qquad
+\sum_j M_{ji}=1 .
+\]
+\end{definizionebox}
+
+La matrice non è simmetrica, e l'asimmetria ha una causa fisica precisa:
+la lettura richiede un tempo durante il quale il rilassamento continua ad
+agire, quindi uno stato $\ket{1}$ può decadere in $\ket{0}$ prima che la
+misura sia conclusa, mentre il contrario non accade. Sui dispositivi
+correnti la probabilità di leggere zero al posto di uno è tipicamente il
+doppio di quella opposta.
+
+
+
+\begin{metodobox}[Correzione della lettura]
+Poiché il disturbo è classico, si stima $M$ preparando e misurando i
+$2^{n}$ stati di base, e si applica l'inversa al vettore delle frequenze
+osservate:
+\[
+\vec{p}_{\text{corretto}}=M^{-1}\vec{p}_{\text{osservato}} .
+\]
+Due avvertenze rendono la procedura utilizzabile. La prima è che il
+costo di calibrazione cresce come $2^{n}$, e per registri grandi si
+assume che i qubit sbaglino indipendentemente, calibrando $n$ matrici
+$2\times2$. La seconda è che $M^{-1}$ può produrre probabilità negative
+su dati rumorosi, e occorre proiettare il risultato sul simplesso.
+\end{metodobox}
+
+\begin{fisicabox}[Invertibilità degli errori coerenti]
+La differenza rispetto a tutto il resto del capitolo è che qui non c'è
+alcuna sovrapposizione da preservare: la misura è già avvenuta, e ciò che
+resta è una stringa di bit affetta da scambi casuali. Invertire una
+matrice di confusione è la stessa operazione che si compie su un canale
+di comunicazione classico rumoroso, ed è consentita proprio perché non
+esiste più alcuna fase da rispettare.
+
+Ne segue, nello schema di mitigazione qui considerato, la regola pratica che governa l'ordine delle correzioni: la
+lettura si corregge dopo la misura e con mezzi classici, mentre tutto
+ciò che precede la misura richiede gli strumenti quantistici delle
+sezioni seguenti.
+\end{fisicabox}
+
+\begin{codicebox}
+La calibrazione si scrive in una decina di
+righe: si preparano i quattro stati di base di due qubit, si contano gli
+esiti, si compone $M$ per colonne e la si inverte. È opportuno verificare
+che le colonne sommino a uno prima di invertire, poiché una colonna che
+non somma a uno segnala un errore di conteggio e non di macchina.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Ripetizioni, deriva e il momento in cui si calibra}
+\small
+Il numero di ripetizioni non è un parametro di comodo; la scelta si compie
+mediante un conto elementare che è opportuno avere in mente. In questa
+parte il parametro sperimentale non descrive il dispositivo, ma la
+precisione statistica con cui si stimano gli esiti prodotti dal
+dispositivo.
+
+\begin{formulabox}[Errore statistico]
+Stimando una probabilità $p$ con $S$ ripetizioni indipendenti, la
+deviazione standard della stima vale
+\[
+\sigma=\sqrt{\frac{p(1-p)}{S}}\le\frac{1}{2\sqrt S} .
+\]
+Per distinguere due ipotesi che differiscono di $\Delta$ occorre pertanto
+$S\gtrsim 1/\Delta^{2}$.
+\end{formulabox}
+
+\begin{esempio}[Quante ripetizioni servono]
+Distinguere $p=0{,}50$ da $p=0{,}52$ richiede $\Delta=0{,}02$ e quindi
+$625$ ripetizioni perché lo scarto valga una deviazione standard, e nove
+volte tante, cioè $5625$, per una conclusione a tre deviazioni. Un esperimento che
+riporti una differenza del due per cento su mille ripetizioni non ha
+osservato nulla.
+\end{esempio}
+
+
+
+\begin{nucleo}[La deriva rende inutile aumentare le ripetizioni oltre un limite]
+Il conto sugli shots presuppone che le ripetizioni siano estrazioni dalla
+stessa distribuzione. I dispositivi però derivano: frequenze e ampiezze
+cambiano su scale di minuti o di ore, e le ripetizioni raccolte in
+momenti diversi provengono da macchine leggermente diverse.
+
+Oltre un certo numero di ripetizioni l'errore statistico
+smette di decrescere e domina quello sistematico. Il rimedio consiste nell'alternare le condizioni: si
+interlacciano le esecuzioni dei casi da confrontare, cosicché la deriva
+agisca ugualmente su entrambi e si cancelli nella differenza.
+\end{nucleo}
+
+\begin{codicebox}
+È l'errore di progettazione più comune nei
+notebook: eseguire mille ripetizioni del caso A e poi mille del caso B.
+La versione corretta alterna a blocchi piccoli, e conserva l'istante di
+ciascun blocco per poter poi verificare se la differenza dipenda dal
+tempo anziché dal caso.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.92]{Connettività e porte non native}
+\small
+I circuiti dei capitoli precedenti applicano porte a due qubit a
+qualunque coppia. Molte architetture a stato solido non lo consentono direttamente: i qubit sono disposti
+su un grafo fisico, spesso vicino a una griglia, e l'interazione è possibile soltanto fra coppie collegate. Altre piattaforme possono avere grafi più densi o connettività quasi all-to-all. Il vincolo
+fisico diventa un problema di grafo, e una porta fra qubit lontani deve
+quindi essere realizzata spostando lo stato; lo spostamento costa porte
+native e aumenta le occasioni di errore.
+
+\begin{definizionebox}[Grafo di connettività e scambio]
+Il \parolachiave{grafo di connettività} ha per vertici i qubit e per
+archi le coppie su cui la porta nativa è realizzabile. Una porta fra
+qubit non adiacenti si ottiene inserendo porte di scambio lungo un
+cammino del grafo; ogni scambio costa tre porte native.
+\end{definizionebox}
+
+\framebreak
+
+\figuraslide[0.46]{\DiagConnettivita}
+
+
+\begin{esempio}[Il costo su una griglia]
+Su una griglia bidimensionale di $n$ qubit la distanza tipica fra due
+qubit vale circa $\sqrt n$, quindi una porta fra due qubit scelti a caso
+costa circa $3\sqrt n$ porte native. Un circuito che ne contenga $G$
+passa dunque a un costo dell'ordine di $3G\sqrt n$, e con esso cresce
+proporzionalmente la probabilità di errore.
+\end{esempio}
+
+\framebreak
+
+\begin{nucleo}[Ruolo del compilatore]
+Il compilatore compie tre operazioni distinte, con costi diversi.
+
+\begin{enumerate}\itemsep0.25em
+\item \parolachiave{Traduzione.} Ogni porta scritta viene riscritta
+nell'insieme nativo, per esempio rotazioni attorno a due assi più una
+porta a due qubit.
+\item \parolachiave{Collocazione e instradamento.} Si sceglie quale
+qubit fisico rappresenti ciascun qubit logico e si inseriscono gli
+scambi necessari. È spesso il passaggio più costoso; molte formulazioni pratiche del problema di routing sono computazionalmente difficili, quindi si impiegano euristiche.
+\item \parolachiave{Ottimizzazione.} Si cancellano coppie di porte che
+si annullano e si fondono rotazioni consecutive.
+\end{enumerate}
+Fra due compilazioni dello stesso circuito la differenza di profondità
+può superare il fattore due, e con essa cambia il risultato.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Connettività come vincolo fisico}
+\small
+La limitazione che segue non è una scelta di progetto; occorre pertanto considerarne l'origine fisica.
+
+\begin{fisicabox}[Impossibilità di modificare direttamente la topologia fisica]
+La limitazione è di fisica e non di progetto. L'interazione che realizza
+una porta a due qubit decade rapidamente con la distanza, e renderla
+efficace fra qubit lontani richiederebbe accoppiamenti forti, i quali
+però restano attivi anche quando non servono e producono errori di
+diafonia.
+\end{fisicabox}
+
+\framebreak
+
+\begin{fisicabox}[Due architetture, due compromessi]
+Gli ioni intrappolati condividono un modo di vibrazione comune e hanno
+perciò connettività completa ma porte lente; i circuiti superconduttivi
+hanno porte veloci e connettività locale. La scelta non è secondaria per
+gli algoritmi del capitolo 3: la trasformata di Fourier richiede
+rotazioni controllate fra qubit di indice lontano, e su una griglia
+locale il suo costo effettivo cresce di un fattore che nessun conteggio
+astratto di porte prevede.
+\end{fisicabox}
+
+\framebreak
+
+\begin{codicebox}
+Il confronto si fa in tre righe con
+\texttt{transpile}, chiedendo la profondità del circuito prima e dopo, e
+ripetendo con livelli di ottimizzazione diversi. Il numero da riportare
+è quello delle porte native e non quello delle porte scritte, che è
+l'unico che entri nel conto della probabilità di successo.
+\end{codicebox}
+\end{frame}
+\end{document}

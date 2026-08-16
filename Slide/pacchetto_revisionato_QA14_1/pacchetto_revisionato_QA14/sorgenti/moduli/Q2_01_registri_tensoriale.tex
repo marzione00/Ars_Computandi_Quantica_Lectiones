@@ -1,0 +1,521 @@
+% =====================================================================
+%  Capitolo 2 -- Registri, entanglement e algoritmi
+%  Struttura e criteri redazionali identici al capitolo 1.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{2}
+\renewcommand{\titolocapitolo}{Registri ed entanglement}
+\renewcommand{\capitolocorrente}{Capitolo 2 \textbullet\ Registri, entanglement e algoritmi}
+
+\title[Capitolo 2 \textbullet\ Registri ed entanglement]{Registri, entanglement e algoritmi}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q2-01-registri-tensoriale]{Registri e prodotto tensoriale}
+\renewcommand{\capitolocorrente}{Registri e prodotto tensoriale}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q2.01}}}\\[1mm]
+    {\LARGE\structure{\textbf{Registri e prodotto tensoriale}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbRegistri}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\frontespiziocapitolo{2}{Registri, entanglement e algoritmi}
+{Prodotto tensoriale, separabilità, stato ridotto, correlazioni non locali,
+porte a più qubit e algoritmi a promessa, con tutti i passaggi svolti.}
+
+\indicedelcorso
+
+
+\begin{frame}{Indicazioni di lettura}
+\small
+Il corso procede su tre binari paralleli, e ciascuno ha un colore che
+resta lo stesso in tutti i capitoli. Il primo riporta l'esperimento che
+rende obbligatoria una regola di calcolo; il secondo il formalismo e la
+sua dimostrazione; il terzo la verifica numerica, cioè che cosa il
+codice mostri e che cosa il conto a mano non mostri.
+
+\legendapiani
+
+\begin{codicebox}[Esempio di riquadro del piano del codice]
+I riquadri di questo colore contengono il rimando all'esperimento
+numerico corrispondente, con l'indicazione di che cosa debba risultare.
+\end{codicebox}
+\end{frame}
+
+% =====================================================================
+\parteemblema{\EmbRegistri}
+\section[Dal qubit al registro]{Dal singolo qubit al registro}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Dal qubit singolo ai registri composti}
+\small
+Il capitolo 1 tratta il singolo qubit in modo completo e introduce, negli esempi conclusivi, alcune costruzioni a due qubit: gli stati di Bell, il teletrasporto, la codifica superdensa, la porta \texttt{CNOT}. Tali richiami avevano funzione esemplificativa.
+
+Il presente capitolo riprende la materia dal principio e la fonda. In particolare vengono costruiti da zero il prodotto tensoriale, il criterio di separabilità, lo stato ridotto e la traccia parziale, che nel capitolo 1 non compaiono affatto.
+
+\begin{errorebox}[Argomenti già anticipati nel capitolo 1]
+Tre costruzioni di questo capitolo compaiono già, in forma compatta, nella parte conclusiva del capitolo 1: la definizione di oracolo $U_f\ket{x}\ket{y}=\ket{x}\ket{y\oplus f(x)}$, il ritorno di fase, e lo schema dell'algoritmo di Deutsch e Jozsa su $n$ bit, svolto là in una sola diapositiva. Qui vengono riprese e derivate per intero, con l'azione di $H^{\otimes n}$ su un generico stato della base computazionale e l'ampiezza di ogni esito, non del solo esito nullo. Le diapositive del capitolo 1 restano valide come anticipazione; questa sezione ne costituisce la trattazione sistematica, ed è il presupposto per Bernstein--Vazirani e per il problema di Simon, che là non compaiono.
+\end{errorebox}
+
+\begin{metodobox}[Prerequisiti assunti]
+Del capitolo 1 si assumono: la rappresentazione dello stato di un qubit come vettore complesso normalizzato; la regola di Born; l'unitarietà come condizione sulle trasformazioni; le matrici di Pauli e le rotazioni; il fatto che una misura restituisca un bit e proietti lo stato. Tutto il resto viene ricostruito.
+\end{metodobox}
+
+\begin{formulabox}[Notazione impiegata]
+\[
+\ket{\psi}=\alpha\ket{0}+\beta\ket{1},
+\qquad
+|\alpha|^{2}+|\beta|^{2}=1,
+\qquad
+\Prob(x)=|\braket{x}{\psi}|^{2} .
+\]
+Il simbolo $\otimes$ denota il prodotto tensoriale, definito nella sezione seguente; il simbolo $\oplus$ denota la somma modulo due fra bit.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}{Ambienti di laboratorio per registri e oracoli}
+\small
+Il laboratorio affianca tre linguaggi allo stesso compito. La scelta non è ridondante: ciascuno rende visibile un aspetto diverso.
+\diagrammacommentato[0.70]{\DiagTreAmbienti}{%
+Il C++ non figura come termine inferiore ma come modello alternativo, e in alcuni compiti risulta superiore: copia, lettura non distruttiva e accesso uniforme alla memoria sono gratuiti là e preclusi altrove. Il Q\# rende espliciti i vincoli, poiché il compilatore rifiuta le operazioni non invertibili. Qiskit mostra la forma in cui il risultato si presenta su un dispositivo reale, cioè conteggi anziché ampiezze.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Un registro non è una collezione di qubit}
+\small
+Nel capitolo 1 lo stato di un singolo qubit è stato rappresentato mediante un punto della sfera di Bloch, individuato da due angoli. Tale rappresentazione può indurre l'aspettativa, utile come punto di partenza ma errata, che un registro di $n$ qubit si descriva assegnando $n$ punti su altrettante sfere, uno per qubit. Il limite dell'immagine geometrica emerge già dal conteggio dei parametri necessari nei due casi.
+
+\textbf{Registro classico di $n$ bit.} Lo stato è una stringa $x\in\{0,1\}^{n}$. Le configurazioni possibili sono $2^{n}$, ma per indicare quale sia quella attuale bastano $n$ simboli.
+
+\textbf{Registro quantistico di $n$ qubit.} La rappresentazione dello stato è una combinazione di tutte le stringhe:
+\[
+\ket{\Psi}=\sum_{x\in\{0,1\}^{n}} c_x\ket{x},
+\qquad
+\sum_x |c_x|^{2}=1 .
+\]
+Le ampiezze $c_x$ sono $2^{n}$, e in generale nessuna di esse è determinata dalle altre.
+
+\figuraslide[0.58]{\DiagRegistro}
+
+\begin{nucleo}[La distinzione da fissare]
+Descrivere la rappresentazione dello stato di tre qubit richiede otto numeri complessi, non tre coppie. Il registro possiede proprietà che non sono attribuibili ai singoli qubit che lo compongono; il resto del capitolo rende precisa questa circostanza.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Il conteggio dei parametri, in scala logaritmica}
+\small
+Si contano i parametri necessari alle due descrizioni, in scala logaritmica.
+\diagrammacommentato[0.36]{\DiagCrescitaRegistro}{%
+La curva inferiore corrisponde a $n$ qubit singoli, con $2n$ parametri, e si appiattisce perché la crescita è lineare; la retta superiore a un registro, con $2\cdot 2^{n}-2$. Le due coincidono soltanto per $n=1$. La distanza fra le due linee misura i gradi di libertà aggiuntivi disponibili agli stati non prodotto; non va interpretata come una quantità di entanglement. Già a due qubit sono due parametri, a dieci ne sono oltre duemila.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Conteggio esplicito dei parametri di un registro}
+\small
+Si confronta il numero di parametri reali indipendenti nei due casi.
+
+\textbf{Caso di $n$ qubit indipendenti.} Ciascuno è descritto da due ampiezze complesse, cioè quattro numeri reali, ridotti a due dalla normalizzazione e dall'irrilevanza della fase globale. Per $n$ qubit:
+\[
+\text{parametri}=2n .
+\]
+
+\textbf{Caso di un registro di $n$ qubit.} Le ampiezze sono $2^{n}$ complesse, cioè $2\cdot 2^{n}$ reali. La normalizzazione impone un vincolo, la fase globale ne elimina un altro:
+\[
+\text{parametri}=2\cdot 2^{n}-2 .
+\]
+
+\begin{esempio}[Confronto per valori piccoli di $n$]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & qubit indipendenti & registro & differenza\\
+\midrule
+$1$ & $2$  & $2$    & $0$\\
+$2$ & $4$  & $6$    & $2$\\
+$3$ & $6$  & $14$   & $8$\\
+$4$ & $8$  & $30$   & $22$\\
+$10$ & $20$ & $2046$ & $2026$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Per $n=1$ le due descrizioni coincidono. Già per $n=2$ il registro ha due parametri in più: sono quelli che descrivono la correlazione fra i due qubit, e non appartengono a nessuno dei due presi singolarmente.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.92]{Richiamo dal capitolo 1: estensione a due qubit}
+\small
+Prima della prosecuzione è utile stabilire quali nozioni del capitolo 1 si estendano senza modifiche al caso di due qubit, e quali richiedano invece una revisione. La tabella orienta la lettura del resto del capitolo.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{4.3cm}p{4.3cm}p{4.3cm}@{}}
+\toprule
+\textbf{Nozione} & \textbf{Nel capitolo 1} & \textbf{Con due qubit}\\
+\midrule
+stato & vettore normalizzato in $\Complex^{2}$ & vettore normalizzato in $\Complex^{4}$: si estende\\
+regola di Born & $\Prob(x)=|\braket{x}{\psi}|^{2}$ & identica, con $x$ stringa di due bit\\
+evoluzione & unitaria $2\times2$ & unitaria $4\times4$: si estende\\
+fase globale & inosservabile & inosservabile: si estende\\
+fase relativa & osservabile dopo un cambio di base & osservabile, e in più genera correlazioni\\
+stato del sistema & rappresentato da un vettore & per il sottosistema può non esistere una rappresentazione vettoriale pura: \textbf{va rivisto}\\
+misura & proietta l'intero stato & può agire su una parte sola: \textbf{va esteso}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Le due voci che richiedono lavoro]
+Le prime quattro righe non presentano difficoltà: si tratta di sostituire due con quattro. Le ultime due sono la ragione d'essere di questo capitolo. Che un sottosistema possa non avere una rappresentazione vettoriale pura, e che si possa misurare una parte del registro lasciando il resto non misurato, sono circostanze prive di corrispettivo nel caso a un qubit, e conducono rispettivamente alla traccia parziale e alle correlazioni non locali.
+\end{nucleo}
+
+\begin{esempio}[Verifica che la regola di Born si estende senza modifiche]
+Sia $\ket{\Psi}=\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}-\ket{11}\bigr)$. La probabilità dell'esito $01$ si calcola come nel capitolo 1, proiettando sullo stato corrispondente della base computazionale:
+\[
+\begin{aligned}
+\Prob(01)&=\bigl|\braket{01}{\Psi}\bigr|^{2} \\
+&=\left|\tfrac12\right|^{2} \\
+&=\tfrac14 .
+\end{aligned}
+\]
+La somma sui quattro esiti vale $4\cdot\tfrac14=1$, come richiesto. Nulla è cambiato rispetto al caso a un qubit se non il numero di esiti.
+\end{esempio}
+\end{frame}
+
+% =====================================================================
+\parteemblema{\EmbRegistri}
+\section[Prodotto tensoriale]{Il prodotto tensoriale}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Definizione del prodotto tensoriale}
+\small
+Il prodotto tensoriale è l'operazione che, date le rappresentazioni di due stati di sistemi distinti, costruisce la rappresentazione dello stato congiunto. La necessità di una nuova operazione non è garantita dalla sola intuizione: si potrebbe pensare di giustapporre le due descrizioni. Il conteggio dei parametri appena svolto mostra però che lo spazio congiunto ha dimensione quattro e non due; occorre quindi una regola che da due vettori di dimensione due ne produca uno di dimensione quattro. La regola seguente è l'unica compatibile con il requisito che le probabilità congiunte siano prodotti di probabilità marginali quando i due sistemi sono indipendenti.
+
+\begin{definizionebox}[Prodotto tensoriale di due vettori]
+Dati $\ket{\psi}=(\alpha_0,\alpha_1)^{\!\top}$ e $\ket{\varphi}=(\beta_0,\beta_1)^{\!\top}$, il loro prodotto tensoriale, espresso nella base ordinata indicata sotto, è il vettore a quattro componenti
+\[
+\ket{\psi}\otimes\ket{\varphi}=
+\begin{pmatrix}\alpha_0\beta_0\\ \alpha_0\beta_1\\ \alpha_1\beta_0\\ \alpha_1\beta_1\end{pmatrix} .
+\]
+La regola è: si moltiplica ogni componente del primo fattore per l'intero secondo fattore, impilando i blocchi ottenuti.
+\end{definizionebox}
+
+\figuraslide[0.60]{\DiagProdottoTensoriale}
+
+Le quattro componenti si etichettano con le stringhe di due bit, nell'ordine $\ket{00}$, $\ket{01}$, $\ket{10}$, $\ket{11}$: il primo bit indica la componente del primo fattore, il secondo quella del secondo.
+\end{frame}
+
+\begin{frame}{La convenzione sull'ordine dei qubit}
+\small
+La corrispondenza fra posizione nella colonna delle ampiezze e stringa di bit va fissata una volta per tutte, poiché le librerie non concordano.
+\diagrammacommentato[0.82]{\DiagOrdinamento}{%
+Nella convenzione adottata a lezione il primo qubit del registro è la cifra più significativa, quindi $\ket{10}$ occupa la terza posizione. Qiskit adotta l'ordine opposto e collocherebbe lo stesso stato nella seconda. La maggior parte degli errori nei calcoli a due qubit deriva da uno scambio di questo tipo, che produce risultati numericamente corretti ma letti male.}
+\end{frame}
+
+\begin{frame}{La base computazionale di un registro}
+\small
+Prima del calcolo è opportuno fissare la corrispondenza fra posizione nella colonna delle ampiezze e stringa di bit, che è la fonte più comune di errori di lettura.
+\diagrammacommentato[0.88]{\DiagBaseComputazionale}{%
+La posizione $j$, contata da zero, corrisponde alla stringa che rappresenta $j$ in binario, con il primo qubit come cifra più significativa. Il numero di componenti raddoppia a ogni qubit aggiunto; è tale crescita a rendere esponenziale la simulazione classica. La convenzione va dichiarata all'inizio di ogni progetto, poiché le librerie non concordano.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Prodotto tensoriale: verifica della coerenza con la notazione}
+\small
+Si verifica che la definizione riproduca le scritture attese sugli stati della base computazionale.
+
+\textbf{Primo caso.} Con $\ket{\psi}=\ket{0}=(1,0)^{\!\top}$ e $\ket{\varphi}=\ket{0}=(1,0)^{\!\top}$:
+\[
+\begin{aligned}
+\ket{0}\otimes\ket{0}
+&=\begin{pmatrix}1\cdot 1\\ 1\cdot 0\\ 0\cdot 1\\ 0\cdot 0\end{pmatrix} \\
+&=\begin{pmatrix}1\\0\\0\\0\end{pmatrix}
+=\ket{00} .
+\end{aligned}
+\]
+
+\textbf{Secondo caso.} Con $\ket{\psi}=\ket{1}=(0,1)^{\!\top}$ e $\ket{\varphi}=\ket{0}$:
+\[
+\begin{aligned}
+\ket{1}\otimes\ket{0}
+&=\begin{pmatrix}0\cdot 1\\ 0\cdot 0\\ 1\cdot 1\\ 1\cdot 0\end{pmatrix} \\
+&=\begin{pmatrix}0\\0\\1\\0\end{pmatrix}
+=\ket{10} .
+\end{aligned}
+\]
+
+I quattro stati della base computazionale si ottengono nello stesso modo, e la corrispondenza fra posizione nella colonna e stringa di bit è quella dichiarata: la posizione $j$, contata da zero, corrisponde alla stringa che rappresenta $j$ in binario.
+\end{frame}
+
+\begin{frame}{Prodotto tensoriale: proprietà algebriche}
+\small
+Le proprietà che seguono si usano di continuo nei conti, ed è opportuno averle presenti prima di affrontarli.
+
+\begin{formulabox}[Proprietà da usare nei calcoli]
+\begin{align*}
+&\text{bilinearità:} &
+(a\ket{\psi_1}+b\ket{\psi_2})\otimes\ket{\varphi}
+&=a\,\ket{\psi_1}\otimes\ket{\varphi}+b\,\ket{\psi_2}\otimes\ket{\varphi}\\[1mm]
+&&\ket{\psi}\otimes(a\ket{\varphi_1}+b\ket{\varphi_2})
+&=a\,\ket{\psi}\otimes\ket{\varphi_1}+b\,\ket{\psi}\otimes\ket{\varphi_2}\\[2mm]
+&\text{scalari:} &
+(a\ket{\psi})\otimes\ket{\varphi} &=\ket{\psi}\otimes(a\ket{\varphi})=a\,(\ket{\psi}\otimes\ket{\varphi})\\[2mm]
+&\text{prodotto interno:} &
+(\bra{\psi_1}\otimes\bra{\varphi_1})(\ket{\psi_2}\otimes\ket{\varphi_2})
+&=\braket{\psi_1}{\psi_2}\,\braket{\varphi_1}{\varphi_2}
+\end{align*}
+\end{formulabox}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Prodotto tensoriale: ordine dei fattori}
+\small
+Il prodotto $\ket{0}\otimes\ket{1}$ vale $\ket{01}$, mentre $\ket{1}\otimes\ket{0}$ vale $\ket{10}$: sono vettori diversi. L'ordine dei fattori corrisponde all'ordine dei qubit nel registro e non può essere scambiato senza mutare il significato dello stato.
+
+\begin{esempio}[Verifica della bilinearità su un caso]
+Si calcola $\ket+\otimes\ket{0}$ in due modi. Per definizione, con $\ket+=\tfrac{1}{\sqrt2}(1,1)^{\!\top}$:
+\[
+\ket+\otimes\ket{0}=\tfrac{1}{\sqrt2}\begin{pmatrix}1\cdot 1\\ 1\cdot 0\\ 1\cdot 1\\ 1\cdot 0\end{pmatrix}
+=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix} .
+\]
+\end{esempio}
+
+\begin{esempio}[La stessa verifica per bilinearità]
+Scrivendo $\ket+=\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$ e distribuendo il prodotto:
+\[
+\begin{aligned}
+\ket+\otimes\ket{0}
+&=\tfrac{1}{\sqrt2}\bigl(\ket{0}\otimes\ket{0}+\ket{1}\otimes\ket{0}\bigr) \\
+&=\tfrac{1}{\sqrt2}\bigl(\ket{00}+\ket{10}\bigr),
+\end{aligned}
+\]
+che è lo stesso vettore, poiché $\ket{00}$ e $\ket{10}$ sono la prima e la terza componente.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Prodotto tensoriale di operatori}
+\small
+Anche le trasformazioni si compongono per prodotto tensoriale. Se $A$ agisce sul primo qubit e $B$ sul secondo, l'operatore congiunto è $A\otimes B$, definito da
+\[
+(A\otimes B)(\ket{\psi}\otimes\ket{\varphi})=(A\ket{\psi})\otimes(B\ket{\varphi}).
+\]
+
+In forma matriciale la regola è la stessa dei vettori: si moltiplica ogni elemento di $A$ per l'intera matrice $B$.
+\[
+A\otimes B=
+\begin{pmatrix}a_{00}B & a_{01}B\\ a_{10}B & a_{11}B\end{pmatrix},
+\]
+che è una matrice $4\times4$.
+
+\begin{esempio}[Costruzione di $X\otimes I$]
+\[
+X\otimes I=
+\begin{pmatrix}0\cdot I & 1\cdot I\\ 1\cdot I & 0\cdot I\end{pmatrix}
+=\begin{pmatrix}
+0&0&1&0\\
+0&0&0&1\\
+1&0&0&0\\
+0&1&0&0
+\end{pmatrix}.
+\]
+La matrice scambia i blocchi superiore e inferiore, cioè inverte il primo bit lasciando inalterato il secondo: applicata a $\ket{01}$ dà $\ket{11}$, come si verifica leggendo la seconda colonna.
+\end{esempio}
+
+\begin{esempio}[Costruzione di $I\otimes X$]
+\[
+I\otimes X=
+\begin{pmatrix}1\cdot X & 0\cdot X\\ 0\cdot X & 1\cdot X\end{pmatrix}
+=\begin{pmatrix}
+0&1&0&0\\
+1&0&0&0\\
+0&0&0&1\\
+0&0&1&0
+\end{pmatrix},
+\]
+che scambia le componenti a coppie all'interno di ciascun blocco, cioè inverte il secondo bit. Le due matrici sono diverse, come deve essere: agiscono su qubit diversi.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicare una porta a un solo qubit del registro}
+\small
+Una porta che agisce su un qubit di un registro va sempre estesa all'intero registro mediante prodotto tensoriale con l'identità sugli altri.
+
+\begin{metodobox}[Procedura]
+Per applicare $U$ al qubit $k$ di un registro di $n$ qubit si costruisce
+\[
+I^{\otimes k}\otimes U\otimes I^{\otimes (n-k-1)},
+\]
+cioè si inserisce $U$ nella posizione corrispondente e si mette l'identità in tutte le altre. La matrice risultante ha dimensione $2^{n}\times 2^{n}$.
+\end{metodobox}
+
+\begin{esempio}[Hadamard sul primo di due qubit]
+Si applica $H\otimes I$ allo stato $\ket{00}$:
+\[
+\begin{aligned}
+(H\otimes I)\ket{00}
+&=(H\ket{0})\otimes(I\ket{0}) \\
+&=\frac{\ket{0}+\ket{1}}{\sqrt2}\otimes\ket{0} \\
+&=\frac{\ket{00}+\ket{10}}{\sqrt2} .
+\end{aligned}
+\]
+Il secondo qubit resta in $\ket{0}$; il primo entra in sovrapposizione. Lo stato è ancora un prodotto: si può scrivere come $\ket+\otimes\ket{0}$.
+\end{esempio}
+
+\begin{esempio}[Verifica in forma matriciale]
+La stessa applicazione, calcolata con la matrice $4\times4$:
+\[
+H\otimes I=\frac{1}{\sqrt2}\begin{pmatrix}
+1&0&1&0\\ 0&1&0&1\\ 1&0&-1&0\\ 0&1&0&-1\end{pmatrix},
+\qquad
+(H\otimes I)\begin{pmatrix}1\\0\\0\\0\end{pmatrix}
+=\frac{1}{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix},
+\]
+che è la prima colonna della matrice e coincide con il risultato ottenuto applicando direttamente $H\otimes I$ a $\ket{00}$.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Costruzione di stati a due qubit, I}
+\small
+La serie costruisce stati a due qubit a partire da coppie di stati a un qubit, per esercitare direttamente la regola operativa del prodotto tensoriale.
+
+\begin{esempio}[Prodotto di due stati generici, componente per componente]
+Siano $\ket{\psi}=\tfrac35\ket{0}+\tfrac45\ket{1}$ e $\ket{\varphi}=\tfrac{1}{\sqrt2}(\ket{0}-\ket{1})$. Le componenti del prodotto sono i quattro prodotti incrociati:
+\[
+\begin{aligned}
+c_{00}&=\alpha_0\beta_0=\tfrac35\cdot\tfrac{1}{\sqrt2}=\tfrac{3}{5\sqrt2},\\
+c_{01}&=\alpha_0\beta_1=\tfrac35\cdot\left(-\tfrac{1}{\sqrt2}\right)=-\tfrac{3}{5\sqrt2},\\
+c_{10}&=\alpha_1\beta_0=\tfrac45\cdot\tfrac{1}{\sqrt2}=\tfrac{4}{5\sqrt2},\\
+c_{11}&=\alpha_1\beta_1=\tfrac45\cdot\left(-\tfrac{1}{\sqrt2}\right)=-\tfrac{4}{5\sqrt2}.
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{esempio}[Verifica della normalizzazione del risultato]
+Si controlla che la somma dei moduli quadri valga uno:
+\[
+\begin{aligned}
+\sum|c|^{2}
+&=\frac{9}{50}+\frac{9}{50}+\frac{16}{50}+\frac{16}{50} \\
+&=\frac{9+9+16+16}{50} \\
+&=\frac{50}{50}=1 .
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{esempio}[Conservazione della normalizzazione]
+Il risultato segue direttamente dalla normalizzazione: il prodotto di due stati normalizzati è sempre normalizzato, poiché $\sum_{jk}|\alpha_j|^{2}|\beta_k|^{2}=\bigl(\sum_j|\alpha_j|^{2}\bigr)\bigl(\sum_k|\beta_k|^{2}\bigr)=1\cdot1$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Costruzione di stati a due qubit, II}
+\small
+Si passa ora ai casi in cui uno dei due qubit è in sovrapposizione.
+
+\begin{esempio}[Problema inverso: ricostruire i fattori]
+Assegnato $\ket{\Psi}=\tfrac{1}{\sqrt{10}}\bigl(\ket{00}+2\ket{01}+\sqrt2\ket{10}+2\sqrt2\ket{11}\bigr)$, se ne cercano i fattori. Prima si verifica la separabilità:
+\[
+c_{00}c_{11}-c_{01}c_{10}
+=\frac{1}{10}\bigl(1\cdot 2\sqrt2-2\cdot\sqrt2\bigr)
+=\frac{2\sqrt2-2\sqrt2}{10}=0 .
+\]
+Lo stato è dunque prodotto.
+\end{esempio}
+
+\begin{esempio}[Problema inverso: costruzione e controllo finale]
+Applicando la costruzione, con $\alpha_0=1$ e $\alpha_1=c_{10}/c_{00}=\sqrt2$:
+\[
+\ket{\psi}\propto\begin{pmatrix}1\\ \sqrt2\end{pmatrix},
+\qquad
+\ket{\varphi}\propto\begin{pmatrix}1\\ 2\end{pmatrix},
+\]
+che normalizzati danno $\ket{\psi}=\tfrac{1}{\sqrt3}(\ket{0}+\sqrt2\ket{1})$ e $\ket{\varphi}=\tfrac{1}{\sqrt5}(\ket{0}+2\ket{1})$. Il prodotto delle due costanti vale $\tfrac{1}{\sqrt{15}}$, mentre lo stato di partenza ha $\tfrac{1}{\sqrt{10}}$: la discrepanza segnala che occorre riverificare, e in effetti $\sqrt3\cdot\sqrt5=\sqrt{15}\neq\sqrt{10}$. Lo stato assegnato \emph{non} è normalizzato, e la costruzione lo rivela.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Costruzione di stati a due qubit, III}
+\small
+Chiudono la serie stati che non si ottengono in alcun modo come prodotto.
+
+\begin{esempio}[Errore da evitare: sommare i fattori invece di moltiplicarli]
+Un errore ricorrente consiste nello scrivere $\ket{\psi}\otimes\ket{\varphi}$ come se le componenti si sommassero. Con $\ket{\psi}=\ket{0}$ e $\ket{\varphi}=\ket+$ si otterrebbe un vettore a due componenti anziché quattro. La verifica dimensionale è il controllo dirimente: il prodotto di uno spazio di dimensione due per uno di dimensione due ha dimensione $2\times2=4$, non $2+2$. Il conteggio delle dimensioni è il primo controllo da fare su ogni scrittura.
+\end{esempio}
+
+\begin{esempio}[Registro a tre qubit]
+L'esempio applica il prodotto tensoriale iterato a un registro di tre qubit. Si costruisce $\ket+\otimes\ket{0}\otimes\ket{1}$. Procedendo da sinistra:
+\[
+\begin{aligned}
+\ket+\otimes\ket{0}&=\frac{\ket{00}+\ket{10}}{\sqrt2},\\
+\bigl(\ket+\otimes\ket{0}\bigr)\otimes\ket{1}&=\frac{\ket{001}+\ket{101}}{\sqrt2}.
+\end{aligned}
+\]
+L'interpretazione della forma finale è che le componenti non nulle sono la seconda e la sesta di otto, corrispondenti alle stringhe $001$ e $101$, cioè agli indici $1$ e $5$ in binario.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Azione di porte su registri}
+\small
+Applicando al registro porte già note si distingue quali trasformazioni lascino lo stato fattorizzato e quali no.
+
+\begin{esempio}[La \texttt{CNOT} su quattro ingressi diversi]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ingresso & uscita & natura dell'uscita\\
+\midrule
+$\ket+\otimes\ket{0}$ & $\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})=\ket{\Phi^+}$ & entangled\\
+$\ket+\otimes\ket{1}$ & $\tfrac{1}{\sqrt2}(\ket{01}+\ket{10})=\ket{\Psi^+}$ & entangled\\
+$\ket{1}\otimes\ket+$ & $\tfrac{1}{\sqrt2}(\ket{10}+\ket{11})=\ket{1}\otimes\ket+$ & prodotto\\
+$\ket-\otimes\ket-$ & $\tfrac12(\ket{00}-\ket{01}+\ket{10}-\ket{11})$ & prodotto\\
+\bottomrule
+\end{tabular}
+\end{center}
+La \texttt{CNOT} non produce entanglement in ogni caso: dipende dallo stato del controllo. Se il controllo è in uno stato della base computazionale, l'uscita resta un prodotto.
+\end{esempio}
+
+\begin{esempio}[Il terzo caso, svolto]
+Con controllo $\ket{1}$ il bersaglio viene sempre invertito; la porta agisce quindi come $I\otimes X$ su quel sottospazio:
+\[
+\begin{aligned}
+\texttt{CNOT}\,\ket{1}\otimes\frac{\ket{0}+\ket{1}}{\sqrt2}
+&=\frac{\texttt{CNOT}\ket{10}+\texttt{CNOT}\ket{11}}{\sqrt2} \\
+&=\frac{\ket{11}+\ket{10}}{\sqrt2} \\
+&=\ket{1}\otimes\frac{\ket{1}+\ket{0}}{\sqrt2}
+=\ket{1}\otimes\ket+ .
+\end{aligned}
+\]
+Lo stato è invariato, poiché $\ket+$ è autostato di $X$ con autovalore $+1$.
+\end{esempio}
+
+\begin{esempio}[Il quarto caso e il ritorno di fase]
+Con controllo $\ket-$ e bersaglio $\ket-$, si osserva che $X\ket-=-\ket-$:
+\[
+\begin{aligned}
+\texttt{CNOT}\,\ket-\otimes\ket-
+&=\frac{\ket{0}\otimes\ket- -\ket{1}\otimes X\ket-}{\sqrt2} \\
+&=\frac{\ket{0}\otimes\ket- +\ket{1}\otimes\ket-}{\sqrt2} \\
+&=\ket+\otimes\ket- .
+\end{aligned}
+\]
+Il segno è passato dal bersaglio al controllo, che da $\ket-$ è divenuto $\ket+$. È il fenomeno del ritorno di fase, qui su un caso elementare.
+\end{esempio}
+\end{frame}
+\end{document}

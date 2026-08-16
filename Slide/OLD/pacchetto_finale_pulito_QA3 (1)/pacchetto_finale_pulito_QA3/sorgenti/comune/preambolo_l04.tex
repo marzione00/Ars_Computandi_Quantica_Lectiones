@@ -1,0 +1,182 @@
+% =====================================================================
+%  Strato aggiuntivo per il capitolo 4
+%
+%  Il sorgente di L04 impiega quattro comandi e sette circuiti che il
+%  preambolo comune non definisce: senza di essi la compilazione produce
+%  centoquarantasei errori di sequenza di controllo non definita. Questo
+%  file li definisce nello stile della casa, con la didascalia esterna
+%  al disegno e la scala applicata alle coordinate, come stabilito nei
+%
+%  Da caricare dopo \input{../comune/preambolo_slide}.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% 1. Traccia di un problema svolto
+%
+% \tracciaesempio{consegna}{dati e ipotesi}{che cosa si chiede}{traccia}
+%
+% I novantasei problemi svolti del capitolo si aprono tutti con questo
+% comando. La forma a quattro campi separa ciò che il problema chiede da
+% ciò che il lettore deve avere in mano prima di cominciare, e rende la
+% traccia leggibile senza scorrere la soluzione.
+% ---------------------------------------------------------------------
+% I riquadri di beamer non si spezzano fra due pagine, e una traccia a
+% quattro campi supera spesso l'altezza della diapositiva: la traccia è
+% percio' composta come testo con intestazione, non come blocco.
+\newcommand{\campotraccia}[2]{%
+  \par\smallskip\noindent
+  {\itshape\color{arsgray}#1.}\ #2\par}
+
+\newcommand{\tracciaesempio}[4]{%
+  \par\vspace{0.2em}
+  {\footnotesize\structure{\textbf{Traccia del problema}}}\\[-0.45em]
+  {\color{diagblu}\rule{\linewidth}{0.7pt}}
+  \par\vspace{0.1em}
+  {\footnotesize
+   \campotraccia{Consegna}{#1}%
+   \campotraccia{Dati e ipotesi}{#2}%
+   \campotraccia{Si chiede}{#3}%
+   \campotraccia{Via da seguire}{#4}}
+  \par\vspace{0.35em}
+  {\color{diagblu!40}\rule{\linewidth}{0.4pt}}\par\vspace{0.2em}}
+
+% ---------------------------------------------------------------------
+% 2. Scheda spettrale
+%
+% \schedaesempiospettrale{oggetto}{che cosa fa la trasformata}
+%                        {effetto sullo stato}{dato che si misura}
+%
+% È l'elemento che tiene insieme il capitolo: ogni algoritmo viene
+% ricondotto alla stessa lettura, cioè un cambio di base che porta la
+% grandezza cercata dalla fase, dove non è leggibile, alla posizione,
+% dove lo è.
+% ---------------------------------------------------------------------
+\newcommand{\schedaesempiospettrale}[4]{%
+  \begin{exampleblock}{Lettura spettrale}
+  \footnotesize
+  \begin{center}
+  \begin{tabular}{@{}>{\itshape\color{arsgray}}p{3.0cm}p{9.1cm}@{}}
+  \toprule
+  oggetto & #1\\
+  cambio di base & #2\\
+  effetto sullo stato & #3\\
+  dato misurabile & #4\\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \end{exampleblock}}
+
+% ---------------------------------------------------------------------
+% 3. Figure e circuiti con etichetta
+%
+% \figura[lettera]{diagramma}{didascalia}
+% \circuito[lettera]{circuito}{didascalia}
+%
+% La lettera indica la fascia di ingombro, non un numero d'ordine: A per
+% i circuiti brevi, B e C per quelli medi, D ed E per le figure che
+% occupano da sole la diapositiva. La didascalia resta fuori dal disegno
+% a corpo fisso, e la scala agisce sulle coordinate.
+% ---------------------------------------------------------------------
+% La fascia si risolve per espansione, poichè il valore finisce dentro
+% l'argomento di \scalebox e di \pgfmathsetmacro, dove non è possibile
+% eseguire condizionali: \csname è espandibile, \ifx no.
+\expandafter\def\csname fascia@A\endcsname{0.90}
+\expandafter\def\csname fascia@B\endcsname{0.80}
+\expandafter\def\csname fascia@C\endcsname{0.72}
+\expandafter\def\csname fascia@D\endcsname{0.64}
+\expandafter\def\csname fascia@E\endcsname{0.58}
+\newcommand{\scalafascia}[1]{\csname fascia@#1\endcsname}
+
+\newcommand{\figura}[3][C]{%
+  \par\vspace{0.25em}\noindent
+  \begin{minipage}{\textwidth}
+    \begin{center}%
+      \begingroup\impostascala{\scalafascia{#1}}#2\endgroup
+    \end{center}
+    \gdef\ultimadidascalia{}%
+    \vspace{0.30em}
+    \begin{center}\begin{minipage}{0.94\textwidth}
+      {\footnotesize\color{arsgray}#3}
+    \end{minipage}\end{center}
+  \end{minipage}
+  \par\vspace{0.10em}}
+
+\newcommand{\circuito}[3][A]{%
+  \par\vspace{0.25em}\noindent
+  \begin{minipage}{\textwidth}
+    \begin{center}\scalebox{\scalafascia{#1}}{#2}\end{center}
+    \vspace{0.30em}
+    \begin{center}\begin{minipage}{0.94\textwidth}
+      {\footnotesize\color{arsgray}#3}
+    \end{minipage}\end{center}
+  \end{minipage}
+  \par\vspace{0.10em}}
+
+% ---------------------------------------------------------------------
+% 4. I sette circuiti richiamati dal capitolo
+% ---------------------------------------------------------------------
+\newcommand{\CircHX}{%
+\begin{quantikz}[column sep=9mm,row sep=4mm]
+  \lstick{$\ket{x}$} & \gate{H} & \rstick{$\tfrac{1}{\sqrt2}\big(\ket0+(-1)^{x}\ket1\big)$}
+\end{quantikz}}
+
+\newcommand{\CircCZ}{%
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+  \lstick{$\ket{x_1}$} & \ctrl{1} & \rstick{$\ket{x_1}$}\\
+  \lstick{$\ket{x_0}$} & \control{} & \rstick{$(-1)^{x_1x_0}\ket{x_0}$}
+\end{quantikz}}
+
+\newcommand{\CircQFTDue}{%
+\begin{quantikz}[column sep=8mm,row sep=5mm]
+  \lstick{$\ket{x_1}$} & \gate{H} & \gate{S} & \qw      & \swap{1} & \rstick{}\\
+  \lstick{$\ket{x_0}$} & \qw      & \ctrl{-1}& \gate{H} & \targX{} & \rstick{}
+\end{quantikz}}
+
+\newcommand{\CircQFTQuattro}{%
+\begin{quantikz}[column sep=6mm,row sep=4.5mm]
+  \lstick{$\ket{x_3}$} & \gate{H} & \gate{R_2} & \gate{R_3} & \gate{R_4} & \qw      & \qw        & \qw        & \qw      & \qw        & \qw      & \swap{3} & \qw      & \rstick{}\\
+  \lstick{$\ket{x_2}$} & \qw      & \ctrl{-1}  & \qw        & \qw        & \gate{H} & \gate{R_2} & \gate{R_3} & \qw      & \qw        & \qw      & \qw      & \swap{1} & \rstick{}\\
+  \lstick{$\ket{x_1}$} & \qw      & \qw        & \ctrl{-2}  & \qw        & \qw      & \ctrl{-1}  & \qw        & \gate{H} & \gate{R_2} & \qw      & \qw      & \targX{} & \rstick{}\\
+  \lstick{$\ket{x_0}$} & \qw      & \qw        & \qw        & \ctrl{-3}  & \qw      & \qw        & \ctrl{-2}  & \qw      & \ctrl{-1}  & \gate{H} & \targX{} & \qw      & \rstick{}
+\end{quantikz}}
+
+\newcommand{\CircQPECompatto}{%
+\begin{quantikz}[column sep=7mm,row sep=5mm]
+  \lstick{$\ket0^{\otimes m}$} & \gate{H^{\otimes m}} & \ctrl{1} & \gate[wires=1]{\mathrm{QFT}^{\dagger}} & \meter{} & \rstick{$\tilde\varphi$}\\
+  \lstick{$\ket{u}$}           & \qw                  & \gate{U^{2^{j}}} & \qw                            & \qw      & \rstick{$\ket{u}$}
+\end{quantikz}}
+
+\newcommand{\CircShorPeriodo}{%
+\begin{quantikz}[column sep=7mm,row sep=5mm]
+  \lstick{$\ket0^{\otimes m}$} & \gate{H^{\otimes m}} & \ctrl{1}            & \gate{\mathrm{QFT}^{\dagger}} & \meter{} & \rstick{$y$}\\
+  \lstick{$\ket1$}             & \qw                  & \gate{a^{x}\bmod N} & \qw                           & \qw      & \rstick{}
+\end{quantikz}}
+
+\newcommand{\CircGroverIterazione}{%
+\begin{quantikz}[column sep=7mm,row sep=5mm]
+  \lstick{$\ket{\psi}$} & \gate[style={fill=arsaccent!10}]{U_w} & \gate[style={fill=diagblu!10}]{D} & \rstick{$G\ket{\psi}$}
+\end{quantikz}}
+
+% ---------------------------------------------------------------------
+% 5. Notazione del capitolo 4
+% ---------------------------------------------------------------------
+\providecommand{\tr}{\operatorname{Tr}}
+\providecommand{\trp}[1]{\operatorname{Tr}_{#1}}
+
+
+% --- Pass editoriale: ottimizzazione dell impaginazione ---
+% Template, colori e font restano invariati. I parametri seguenti riducono
+% gli scarti verticali automatici che generavano frame di continuazione con
+% poco contenuto, mantenendo leggibile il testo e senza cambiare il registro
+% grafico del mazzo.
+\makeatletter
+\g@addto@macro\beamer@frameslide{%
+  \setlength{\abovedisplayskip}{0.45em}%
+  \setlength{\belowdisplayskip}{0.45em}%
+  \setlength{\abovedisplayshortskip}{0.25em}%
+  \setlength{\belowdisplayshortskip}{0.35em}%
+  \setlength{\jot}{0.22em}%
+}
+\makeatother
+\setlength{\multicolsep}{0.35em}
+\renewcommand{\arraystretch}{1.08}

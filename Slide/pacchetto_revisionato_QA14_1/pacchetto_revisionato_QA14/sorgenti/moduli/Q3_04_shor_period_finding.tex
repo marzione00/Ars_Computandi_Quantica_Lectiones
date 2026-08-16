@@ -1,0 +1,831 @@
+% =====================================================================
+%  Capitolo 3 -- Amplificazione, trasformata e fattorizzazione
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\capitolocorrente}{Capitolo 3 \textbullet\ Amplificazione, trasformata e fattorizzazione}
+
+\title[Capitolo 3 \textbullet\ Algoritmi]{Amplificazione, trasformata e fattorizzazione}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q3-04-shor-period-finding]{Shor, ricerca del periodo e discrete log}
+\renewcommand{\capitolocorrente}{Shor, ricerca del periodo e discrete log}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q3.04}}}\\[1mm]
+    {\LARGE\structure{\textbf{Shor, ricerca del periodo e discrete log}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbShor}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\parteemblema{\EmbShor}
+\section[Fattorizzazione]{Fattorizzazione}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Fattorizzazione: problema e rilevanza crittografica}
+\small
+Il problema che segue è quello su cui poggia la sicurezza di gran parte delle trasmissioni odierne.
+
+\begin{nucleo}[Questione aperta all'inizio della sezione]
+La sezione sulla ricerca del periodo ha appena trasformato la stima di fase in una procedura aritmetica concreta, mostrando come ricavare il periodo dell'esponenziale modulare. La sezione sulla stima di fase ha costruito la procedura e ne ha stabilito la precisione, lasciando aperta una questione: quella procedura richiede un operatore unitario con un autostato accessibile, e finora nessun problema concreto è stato messo in quella forma. Il passaggio alla fattorizzazione fornisce tale problema, e lo fa per una via che al primo sguardo non ha rapporto con la meccanica quantistica. Resta ora da collegare esplicitamente il periodo appena ricavato ai fattori dell'intero.
+\end{nucleo}
+
+\begin{fisicabox}[Dove interviene la fisica, in tutto l'algoritmo]
+Prima dell'analisi della riduzione va esplicitato con precisione quanto poco di essa sia quantistico. Scegliere una base a caso, calcolare un massimo comune divisore, ricavare i fattori dal periodo, sviluppare una frazione continua: sono tutte operazioni di aritmetica, note da secoli ed eseguibili mediante calcolo manuale elementare. Il dispositivo quantistico interviene in un punto solo, per determinare il periodo di una successione.
+
+Il dispositivo quantistico interviene per la ragione emersa nella stima di fase e nella trasformata di Fourier: un registro le cui ampiezze si ripetono con un certo passo produce, dopo la trasformata, massimi la cui posizione dipende dal passo, secondo l'analogo discreto del reticolo di diffrazione. L'algoritmo di Shor è dunque aritmetica classica con, al centro, la misura di una periodicità compiuta per interferenza. L'immagine del reticolo serve a spiegare perché il periodo si manifesta come posizione dei massimi; il contenuto dell'algoritmo resta però la trasformata quantistica applicata a un registro finito.
+\end{fisicabox}
+
+Fattorizzare un intero significa esibirne i divisori primi. Il problema è
+enunciabile a chiunque conosca la moltiplicazione, e proprio questa
+elementarità ne rende sorprendente la difficoltà: moltiplicare due primi di
+mille cifre richiede una frazione di secondo, ricostruirli dal prodotto sfugge
+a ogni metodo noto.
+
+L'asimmetria fra le due operazioni è il fondamento del sistema RSA, introdotto
+nel 1977 e tuttora impiegato per la maggior parte delle comunicazioni cifrate.
+La chiave pubblica contiene il prodotto, quella privata i fattori: chi
+possedesse un metodo efficiente di fattorizzazione ricaverebbe la seconda
+dalla prima.
+
+\begin{nucleo}[La struttura dell'algoritmo]
+L'algoritmo di Shor non fattorizza direttamente. Riduce la fattorizzazione al
+calcolo di un periodo, impiega la stima di fase per determinarlo, e ricava i
+fattori mediante l'algoritmo di Euclide. Tre passi su quattro sono aritmetica
+classica, e due di essi erano noti da secoli: la riduzione al periodo compare
+in lavori di Miller del 1976, e il calcolo del massimo comun divisore risale
+agli Elementi.
+\end{nucleo}
+
+Alla luce di questa ripartizione, la sezione procede in ordine inverso rispetto
+all'esecuzione. Si stabilisce anzitutto come i fattori discendano dal periodo,
+poiché è il passaggio che giustifica tutto il resto; si esaminano pertanto le
+condizioni sotto le quali la deduzione riesce; si svolge infine un caso
+completo e se ne discutono le limitazioni.
+\end{frame}
+
+\begin{frame}{Fattorizzazione: schema della riduzione al periodo}
+\small
+L'algoritmo di Shor è composto in gran parte di aritmetica classica nota da
+secoli: la parte quantistica interviene in un solo passo.
+\diagrammacommentato[0.52]{\DiagRiduzioneShor}{%
+La scelta di $a$ e il calcolo del massimo comun divisore sono operazioni
+classiche di costo polinomiale. Il solo passo che classicamente costerebbe
+tempo subesponenziale è la determinazione del periodo, ed è quello affidato
+alla stima di fase. Un dispositivo quantistico non deve dunque
+fattorizzare: deve soltanto trovare un periodo.}
+
+\end{frame}
+
+\begin{frame}{Ripartizione del costo fra le due parti}
+\small
+La riduzione appena descritta consente di quantificare quanta parte del lavoro
+spetti effettivamente al dispositivo quantistico e quale parte resti invece
+assegnata alla procedura classica di preparazione e verifica.
+\diagrammacommentato[0.60]{\DiagCostoShor}{%
+La ripartizione del costo interpreta le tre componenti dell'algoritmo: il blocco quantistico domina l'andamento asintotico, con $O((\log N)^{3})$ porte contro i due blocchi classici quadratici o lineari. Sul piano pratico, per contro, il primo e il terzo blocco si eseguono su un elaboratore ordinario in millisecondi.}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Dalla conoscenza del periodo ai fattori}
+\small
+L'idea che collega periodo e fattori è antica e non ha nulla di quantistico:
+risale ai metodi di fattorizzazione basati sulle congruenze fra quadrati,
+impiegati fin dal Settecento e alla base del crivello quadratico. Se si trova
+$b$ con $b^{2}\equiv 1\pmod N$ ma $b\not\equiv\pm1$, allora $N$ divide
+$(b-1)(b+1)$ senza dividere alcuno dei due fattori, e il massimo comun divisore
+con ciascuno di essi è un fattore proprio. Il periodo fornisce esattamente un
+tale $b$.
+
+\textbf{Impostazione.} Sia $r$ il periodo di $a$ modulo $N$, con $r$ pari.
+Allora $a^{r}\equiv 1$, cioè
+\[
+a^{r}-1\equiv 0\pmod N .
+\]
+
+\textbf{Fattorizzazione della differenza di quadrati.} Ponendo $b=a^{r/2}$,
+che è intero perché $r$ è pari:
+\[
+a^{r}-1=b^{2}-1=(b-1)(b+1).
+\]
+Dunque $N$ divide il prodotto $(b-1)(b+1)$.
+
+\textbf{Conclusione.} Se $N$ non divide né $b-1$ né $b+1$ presi singolarmente,
+allora ciascuno dei due condivide con $N$ un fattore proprio, e
+\[
+\gcd(b-1,\,N)
+\qquad\text{e}\qquad
+\gcd(b+1,\,N)
+\]
+sono fattori propri, calcolabili con l'algoritmo di Euclide.
+
+\begin{errorebox}[Le due condizioni di riuscita]
+Occorre che $r$ sia pari e che $a^{r/2}\not\equiv -1$. Si dimostra che,
+scegliendo $a$ a caso fra gli interi coprimi con $N$, entrambe le condizioni
+sono soddisfatte con probabilità almeno $1/2$ quando $N$ non è una potenza di
+primo. Il caso sfavorevole si riconosce subito e si rimedia cambiando $a$.
+\end{errorebox}
+
+\diagrammacommentato[0.60]{\DiagCongruenzaQuadrati}{%
+La catena di implicazioni non contiene alcun elemento quantistico: è il metodo delle congruenze fra quadrati, impiegato in aritmetica dal Settecento. Il contributo dell'algoritmo consiste unicamente nel fornire, attraverso la stima del periodo, il valore $b$ che il metodo richiede come input aritmetico e che classicamente non si sa determinare in tempo polinomiale.}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il caso $N=15$, svolto per intero}
+\small
+La riduzione è stata esposta in generale, e resta il dubbio se ciascun
+passaggio sia effettivamente corretto e privo di difficoltà nascoste. Il modo più rapido per
+scioglierlo consiste nell'eseguirla per intero sul più piccolo intero che
+metta alla prova tutte le condizioni: quindici, prodotto di due primi
+distinti, con un ordine pari e un quadrato non congruo a meno uno. Ogni numero
+che compare qui sotto è verificabile a mente, e chi lo desideri può
+ripercorrere il conto senza carta.
+
+\begin{esempio}[Scelta $a=7$]
+Si è già determinato $r=4$, che è pari. Si calcola
+\[
+b=a^{r/2}=7^{2}=49\equiv 4\pmod{15}.
+\]
+Poiché $4\not\equiv -1\equiv 14$, la condizione è soddisfatta. Allora
+\[
+\begin{aligned}
+\gcd(b-1,\,15)&=\gcd(3,15)=3,\\
+\gcd(b+1,\,15)&=\gcd(5,15)=5 .
+\end{aligned}
+\]
+I fattori sono $3$ e $5$, e infatti $15=3\cdot 5$.
+\end{esempio}
+
+\begin{esempio}[Quattro scelte di $a$ a confronto]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$a$ & $r$ & $a^{r/2}\bmod 15$ & fattori & esito\\
+\midrule
+$2$ & $4$ & $4$ & $3,\ 5$ & riuscita\\
+$7$ & $4$ & $4$ & $3,\ 5$ & riuscita\\
+$11$ & $2$ & $11$ & $5,\ 3$ & riuscita\\
+$13$ & $4$ & $4$ & $3,\ 5$ & riuscita\\
+\bottomrule
+\end{tabular}
+\end{center}
+Tutte e quattro le scelte conducono ai fattori. Con $N$ più grandi la
+proporzione di scelte sfavorevoli non è trascurabile, ma resta sotto un mezzo.
+\end{esempio}
+
+\begin{esempio}[Un caso sfavorevole costruito]
+Con $N=21$ e $a=8$ si trova $r=2$ e $a^{r/2}=8$. Si ha
+$\gcd(7,21)=7$ e $\gcd(9,21)=3$: la fattorizzazione riesce. Scegliendo invece
+$a=20$ si ottiene $r=2$ e $a^{r/2}=20\equiv -1$: la seconda condizione
+fallisce, entrambi i massimi comuni divisori danno $1$ oppure $21$, e occorre
+cambiare $a$.
+\end{esempio}
+\end{frame}
+
+
+
+\begin{frame}[allowframebreaks=0.98]{Periodi e loro determinazione a mano}
+\footnotesize
+Il calcolo a mano dell'ordine di alcune basi serve a
+maturare un'intuizione sulla grandezza in gioco. Si osserverà che l'ordine
+varia molto con la base scelta, che non tutte le basi conducono a un ordine
+pari, e che nulla nel valore di una base lascia prevedere quale ordine avrà.
+È precisamente questa imprevedibilità a rendere il problema difficile per un
+calcolatore classico su interi grandi, e a giustificare la scelta casuale
+della base nell'algoritmo.
+
+\begin{esempio}[Il periodo di $2^{x}$ modulo 15]
+Si calcolano le potenze successive:
+\[
+2,\ 4,\ 8,\ 16\equiv 1 \pmod{15}.
+\]
+Il periodo è $r=4$. La successione poi si ripete: $2^{5}\equiv 2$, e così via.
+\end{esempio}
+
+\begin{esempio}[Quattro basi modulo 21, a confronto]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$a$ & $r$ & successione delle potenze modulo 21\\
+\midrule
+$2$ & $6$ & $2,\ 4,\ 8,\ 16,\ 11,\ 1$\\
+$4$ & $3$ & $4,\ 16,\ 1$\\
+$5$ & $6$ & $5,\ 4,\ 20,\ 16,\ 17,\ 1$\\
+$8$ & $2$ & $8,\ 1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+I periodi dividono tutti $\varphi(21)=12$, come prescrive il teorema di
+Eulero. Non tutti conducono alla fattorizzazione: il caso $a=4$ ha periodo
+dispari e va scartato.
+\end{esempio}
+
+\begin{esempio}[Un periodo lungo]
+Con $N=35$ e $a=3$ le potenze sono
+\[
+3,\ 9,\ 27,\ 11,\ 33,\ 29,\ 17,\ 16,\ 13,\ 4,\ 12,\ 1,
+\]
+cioè $r=12$. Poiché $r$ è pari, si calcola $3^{6}=729\equiv 29$, e
+\[
+\gcd(28,35)=7,\qquad \gcd(30,35)=5 .
+\]
+I fattori sono $7$ e $5$, e infatti $35=5\cdot 7$.
+\end{esempio}
+
+\begin{esempio}[Inapplicabilità dell'enumerazione al periodo]
+Determinare $r$ calcolando le potenze richiede $r$ moltiplicazioni, e $r$ può
+essere dell'ordine di $N$. Per un $N$ di $2048$ bit ciò significa fino a
+$2^{2048}$ operazioni: la strada è preclusa. Gli algoritmi classici migliori
+impiegano il crivello dei campi di numeri anziché enumerare, con costo
+subesponenziale.
+\end{esempio}
+
+\begin{esempio}[Verifica del teorema di Eulero su un caso]
+Con $N=15$ si ha $\varphi(15)=\varphi(3)\varphi(5)=2\cdot 4=8$. I periodi
+osservati sono $4$ per $a=2,7,13$ e $2$ per $a=11$: entrambi dividono $8$,
+come il teorema prescrive. Il periodo può essere un divisore proprio, e non è
+in generale uguale a $\varphi(N)$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Frazioni continue applicate}
+\footnotesize
+Lo sviluppo in frazioni continue è stato invocato per la sua proprietà di
+ottimalità, e va esaminato in un caso concreto prima di assumerlo come strumento operativo. Gli sviluppi
+seguenti mostrano il caso favorevole, in cui il denominatore cercato compare
+già fra i convergenti, e il caso in cui occorre proseguire di un passo perché
+la misura ha restituito un'approssimazione e non il valore esatto.
+
+\begin{esempio}[Sviluppo di $3/4$]
+Si ha $3/4=0+\cfrac{1}{1+\cfrac{1}{3}}$, cioè coefficienti $[0;1,3]$. I
+convergenti sono $0/1$, $1/1$, $3/4$. Il denominatore finale è $4$, che è il
+periodo cercato nel caso $N=15$, $a=7$.
+\end{esempio}
+
+\begin{esempio}[Uno sviluppo che richiede più passi]
+Sia $y=85$ con $m=8$, cioè la frazione $85/256=0{,}33203$. Lo sviluppo dà
+coefficienti $[0;3,85]$, e i convergenti sono
+\[
+\frac{0}{1},\qquad \frac{1}{3},\qquad \frac{85}{256}.
+\]
+Il primo convergente con denominatore minore di $N$ è $1/3$, che suggerisce
+$r=3$. La verifica $a^{3}\equiv 1$ va eseguita: se fallisce, si passa al
+convergente successivo o si ripete la misura.
+\end{esempio}
+
+\begin{esempio}[Un caso con denominatore composto]
+Con $y=102$ e $m=8$ si ha $51/128=0{,}3984$. I convergenti sono $0/1$, $1/2$,
+$1/3$, $2/5$, $51/128$. Il candidato $r=5$ va verificato; se la verifica
+riesce si conclude, altrimenti si prosegue. La procedura è deterministica e di
+costo cubico: tutta la parte difficile è già stata svolta dal circuito.
+\end{esempio}
+
+\begin{esempio}[Necessità della condizione $2^{m}>N^{2}$]
+Due frazioni distinte con denominatore minore di $N$ distano almeno
+\[
+\left|\frac{k}{r}-\frac{k'}{r'}\right|=\frac{|kr'-k'r|}{rr'}\ge\frac{1}{N^{2}} .
+\]
+Se la misura approssima $k/r$ entro $1/2^{m+1}$ e si sceglie $2^{m}>N^{2}$,
+tale approssimazione è più fine della distanza minima fra due candidati:
+$k/r$ è dunque individuata senza ambiguità. È la ragione per cui il registro
+di fase richiede circa $2\log_2 N$ qubit.
+\end{esempio}
+
+\begin{esempio}[Dimensione del registro per $N$ crittografico]
+Con $N$ di $2048$ bit occorrono $m\simeq 4096$ qubit di fase, oltre ai
+$2048$ del registro bersaglio: circa seimila qubit logici. La stima
+comunemente citata di quattromila deriva da ottimizzazioni che riutilizzano il
+registro di fase un qubit per volta, tecnica dovuta a Kitaev.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Fattorizzazione su numeri diversi}
+\footnotesize
+Un solo esempio riuscito non dice quanto spesso il procedimento riesca, e la
+questione non è secondaria, poiché da essa dipende il numero di ripetizioni da
+mettere in conto. Gli esempi seguenti affiancano quindi a un caso favorevole
+un caso in cui la scelta della base conduce a un vicolo cieco, e mostrano che
+il rimedio consiste nel riprendere da capo con un'altra base anziché nel
+correggere il conto.
+
+\begin{esempio}[$N=21$ con $a=2$]
+Il periodo è $r=6$, pari. Si calcola $2^{3}=8$, e
+\[
+\gcd(7,21)=7,\qquad \gcd(9,21)=3 .
+\]
+I fattori sono $7$ e $3$.
+\end{esempio}
+
+\begin{esempio}[$N=21$ con $a=5$: un caso che fallisce]
+Il periodo è $r=6$, pari, ma $5^{3}=125\equiv 20\equiv -1\pmod{21}$. Allora
+\[
+\gcd(19,21)=1,\qquad \gcd(21,21)=21 .
+\]
+Entrambi i risultati non forniscono fattori propri. La seconda condizione di riuscita non è
+soddisfatta e occorre cambiare $a$: è il caso previsto nella discussione
+generale.
+\end{esempio}
+
+\begin{esempio}[$N=33$ con $a=5$]
+Le potenze danno $r=10$, pari. Si calcola $5^{5}=3125\equiv 23\pmod{33}$, e
+\[
+\gcd(22,33)=11,\qquad \gcd(24,33)=3 .
+\]
+I fattori sono $11$ e $3$.
+\end{esempio}
+
+\begin{esempio}[Un caso da escludere prima di cominciare]
+Se $N$ è pari, il fattore $2$ si trova per divisione diretta. Se $N=p^{k}$ è potenza
+di un primo, la radice $k$-esima si calcola classicamente in tempo
+polinomiale. Entrambi i casi vanno esclusi con controlli preliminari, poiché
+l'analisi probabilistica della riuscita li suppone assenti.
+\end{esempio}
+
+\begin{esempio}[Quante ripetizioni servono in media]
+La probabilità di riuscita per una scelta di $a$ è almeno $1/2$. Ne segue che
+il numero atteso di scelte è al più due, e la probabilità di fallire dieci
+volte di seguito è inferiore a $10^{-3}$. Il costo complessivo resta dominato
+dalla singola esecuzione del circuito.
+\end{esempio}
+
+\begin{errorebox}[Limiti delle dimostrazioni sperimentali su $N=15$]
+Le realizzazioni sperimentali di fattorizzazione di $15$ pubblicate dal 2001
+in poi impiegano circuiti costruiti conoscendo già la risposta, con
+semplificazioni che non si estendono a $N$ generico. Non costituiscono pertanto
+una verifica dell'algoritmo su scala, e il divario rispetto a un $N$
+crittografico resta di molti ordini di grandezza.
+\end{errorebox}
+\end{frame}
+
+% =====================================================================
+\parteemblema{\EmbComplessita}
+\section[Validità e limiti]{Validità e limiti dei risultati}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Che cosa i risultati precedenti consentono di concludere}
+\small
+Le sezioni precedenti hanno esibito l'amplificazione di Grover e la fattorizzazione di Shor, e ne hanno calcolato il
+costo nei rispettivi modelli. Resta da stabilire che cosa quei costi dimostrino, questione che non è
+retorica: i due risultati sono dimostrati in modo differente, e confonderli
+produce affermazioni imprecise assai diffuse.
+
+Per il problema della ricerca esiste un limite inferiore dimostrato nel modello a oracolo: nessun
+algoritmo quantistico fa meglio di $\Omega(\sqrt N)$ interrogazioni, e quindi
+l'amplificazione è ottimale. L'enunciato riguarda il costo di interrogazione, non il costo di costruzione dell'oracolo. La separazione rispetto al caso classico è
+dimostrata in entrambi i versi, superiore e inferiore, benché soltanto nel
+modello a interrogazioni.
+
+Per la fattorizzazione, per contro, non esiste alcun limite inferiore
+classico. Non è dimostrato che il problema sia difficile per un elaboratore
+ordinario, e la sua difficoltà resta una congettura sostenuta dall'insuccesso
+di decenni di ricerca. L'algoritmo di Shor stabilisce dunque che un problema
+considerato difficile sulla base degli algoritmi classici noti è risolubile in
+tempo polinomiale su un dispositivo quantistico ideale, il che è cosa diversa da una separazione dimostrata.
+
+\begin{errorebox}[La distinzione da mantenere]
+Il problema di Simon fornisce una separazione esponenziale dimostrata, ma
+riguarda un problema artificiale e vale relativamente a un oracolo.
+L'algoritmo di Shor riguarda un problema di grande rilievo applicativo ma non
+fornisce alcuna separazione dimostrata. Nessuno dei due offre entrambe le
+cose, e citarne uno per l'altro è l'imprecisione più frequente in materia.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Ottimalità della radice quadrata per la ricerca}
+\footnotesize
+Il limite inferiore stabilisce che il guadagno quadratico non è
+migliorabile: nessun algoritmo quantistico risolve la ricerca non strutturata
+con meno di $\Omega(\sqrt N)$ interrogazioni. La dimostrazione è breve, e la
+sua ragione intuitiva viene enunciata per prima.
+
+\begin{fisicabox}[Limite quadratico del guadagno]
+Il limite che segue si dimostra per via algebrica, e la sua ragione intuitiva merita di essere enunciata perché spiega tutta la sezione. Nel modello a oracolo considerato, ogni iterazione ruota lo stato di un angolo piccolo, dell'ordine dell'inverso della radice di $N$; il limite inferiore formalizza il fatto che una singola interrogazione non può produrre una separazione asintoticamente maggiore fra le evoluzioni associate a oracoli che differiscono su un solo ingresso.
+
+Per portare lo stato dalla posizione iniziale, quasi ortogonale alla soluzione, fino alla soluzione occorre percorrere un angolo retto, e servono perciò tante rotazioni quante ne stanno in un angolo retto, cioè circa la radice di $N$. Non è un difetto dell'algoritmo di Grover ma una proprietà dell'informazione che una singola interrogazione può depositare sulle ampiezze.
+\end{fisicabox}
+
+\figuraslide[0.50]{\DiagNumeroPorte}
+
+\begin{nucleo}[Struttura dell'argomento]
+La dimostrazione, dovuta a Bennett, Bernstein, Brassard e Vazirani, procede
+per ibridi: si confronta l'evoluzione con l'oracolo che marca $w$ e quella con
+l'oracolo identicamente nullo, e si mostra che dopo $k$ interrogazioni i due
+stati differiscono per una quantità dell'ordine di $k/\sqrt N$. Perché la
+misura possa distinguerli occorre che tale quantità sia dell'ordine
+dell'unità, da cui $k=\Omega(\sqrt N)$.
+\end{nucleo}
+
+\begin{errorebox}[Portata e limiti del risultato]
+Esclude un algoritmo quantistico più veloce nel modello a interrogazioni, cioè
+per una funzione trattata come scatola nera. Non esclude nulla per un problema
+concreto la cui funzione abbia struttura: la ricerca in una lista ordinata,
+per esempio, costa $O(\log N)$ già classicamente, e nessun algoritmo di ricerca
+generico è pertinente.
+\end{errorebox}
+
+\framebreak
+\diagrammacommentato[0.62]{\DiagLimiteInferiore}{%
+La dimostrazione procede confrontando due evoluzioni che differiscono per il solo oracolo. La loro distanza cresce al più come $k/\sqrt N$, e la misura può distinguerle soltanto quando tale distanza raggiunge l'ordine dell'unità.}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Grover contro il raddoppio della chiave}
+\small
+Il limite inferiore appena dimostrato ha una conseguenza diretta sulla
+crittografia simmetrica, ed è opportuno enunciarla perché contraddice una
+convinzione diffusa. La ricerca esaustiva di una chiave è il caso tipico di
+ricerca non strutturata, e Grover ne dimezza l'esponente: l'effetto di un
+dispositivo quantistico su un cifrario simmetrico equivale quindi al
+dimezzamento della lunghezza della chiave. Il rimedio consiste pertanto
+e consiste nel raddoppiarla, operazione che non richiede alcun cambio di
+algoritmo.
+
+\begin{esempio}[Effetto su una chiave simmetrica]
+Cercare una chiave a $n$ bit per forza bruta costa $2^{n}$ tentativi
+classicamente e circa $\frac{\pi}{4}2^{n/2}$ con Grover.
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrr@{}}
+\toprule
+lunghezza & costo classico & costo con Grover\\
+\midrule
+$\SI{128}{bit}$ & $3{,}4\cdot 10^{38}$ & $1{,}4\cdot 10^{19}$\\
+$\SI{192}{bit}$ & $6{,}3\cdot 10^{57}$ & $6{,}2\cdot 10^{28}$\\
+$\SI{256}{bit}$ & $1{,}2\cdot 10^{77}$ & $2{,}7\cdot 10^{38}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{esempio}
+
+\begin{nucleo}[Conseguenza pratica]
+Il valore $1{,}4\cdot 10^{19}$ per una chiave a 128 bit non è alla portata di
+alcun dispositivo prevedibile, e va inoltre moltiplicato per il costo di
+una singola iterazione, che comprende la valutazione dell'algoritmo di
+cifratura. Raddoppiando la lunghezza della chiave il costo con Grover torna al
+livello del costo classico originario: è la ragione per cui le
+raccomandazioni normative prescrivono chiavi simmetriche a 256 bit anziché
+sostituire gli algoritmi.
+\end{nucleo}
+
+\begin{errorebox}[Un limite ulteriore, di frequente trascurato]
+Grover è intrinsecamente sequenziale: le iterazioni non si parallelizzano.
+Impiegando $p$ processori il guadagno è soltanto $\sqrt p$, contro il fattore
+$p$ della ricerca classica. Su scala pratica ciò riduce ulteriormente il
+vantaggio.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Che cosa è dimostrato del risultato di Shor}
+\footnotesize
+Il caso di Shor richiede maggiore cautela di quello di Grover, per una ragione
+logica prima che tecnica. Per la ricerca si dispone di un limite inferiore
+dimostrato, e il confronto fra i due modelli è quindi una disuguaglianza fra
+quantità entrambe note. Per la fattorizzazione si dispone soltanto di un
+algoritmo quantistico efficiente, mentre l'assenza di un algoritmo classico
+altrettanto efficiente resta una congettura, per quanto sostenuta dalla lunga
+storia dei metodi classici noti e dall'assenza di algoritmi polinomiali.
+Enunciare il risultato come un vantaggio dimostrato generale del modello quantistico è quindi scorretto.
+
+\begin{errorebox}[Affermazioni prive di dimostrazione]
+Non è dimostrato che la fattorizzazione sia difficile per un calcolatore
+classico. Non è noto se essa appartenga a $\mathrm{BPP}$, e la sua difficoltà
+è una congettura sostenuta dall'assenza di algoritmi efficienti dopo decenni
+di ricerca, non un teorema. Ne segue che l'algoritmo di Shor \emph{non}
+stabilisce una separazione dimostrata fra i due modelli: mostra che un
+problema considerato difficile sulla base degli algoritmi classici noti è risolubile in tempo polinomiale su un
+dispositivo quantistico ideale.
+\end{errorebox}
+
+\begin{nucleo}[Confronto con il problema di Simon]
+Simon fornisce una separazione esponenziale dimostrata, ma relativamente a un
+oracolo e per un problema privo di applicazioni. Shor riguarda un problema di
+grande rilievo pratico ma non fornisce alcuna separazione dimostrata. I due
+risultati sono complementari, e citarne uno al posto dell'altro produce
+affermazioni imprecise.
+\end{nucleo}
+
+\begin{esempio}[Il miglior algoritmo classico noto]
+Il crivello dei campi di numeri fattorizza in tempo
+\[
+\exp\Bigl(c\,(\log N)^{1/3}(\log\log N)^{2/3}\Bigr),
+\]
+subesponenziale ma superpolinomiale. Il record pubblico riguarda un numero di
+829 bit, ottenuto nel 2020 con circa 2700 anni di calcolo su un solo nucleo.
+L'algoritmo di Shor costa invece $O((\log N)^{3})$ porte, cioè polinomiale.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Risorse necessarie per una chiave RSA}
+\small
+Il divario fra il costo teorico e quello di una realizzazione con correzione
+d'errore è la questione pratica decisiva. Le cifre di questa sezione sono stime tecniche aggiornabili e dipendono dalle ipotesi di architettura, correzione d\'errore e compilazione adottate.
+\diagrammacommentato[0.66]{\DiagRisorseRSA}{%
+Le stime pubblicate negli ultimi anni convergono su alcuni milioni di qubit
+fisici e alcune ore di esecuzione per RSA a 2048 bit, contro i circa
+quattromila qubit logici richiesti dall'algoritmo puro. Il fattore mille fra
+qubit logici e fisici è il costo della correzione d'errore, e dipende dal tasso
+di errore per porta: migliorarlo di un ordine di grandezza riduce il fattore
+in modo più che proporzionale.}
+\end{frame}
+
+
+% =====================================================================
+\parteemblema{\EmbFase}
+\section[Estensioni]{Estensioni dello schema}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Estensioni consentite dallo schema}
+\small
+Chiarito che cosa sia dimostrato dei risultati di Grover e Shor, si può tornare agli strumenti che li rendono possibili. Gli strumenti costruiti finora, amplificazione e stima di fase, non esauriscono
+la propria utilità nei due algoritmi per cui sono stati introdotti. La sezione
+ne raccoglie quattro applicazioni ulteriori, scelte perché ciascuna chiarisce
+un aspetto che le sezioni precedenti hanno lasciato in sospeso.
+
+La prima riguarda una difficoltà interna all'amplificazione: il numero di
+iterazioni dipende dal numero di soluzioni, che in generale è ignoto. In questo contesto si chiarisce il significato algoritmico della costruzione: la stima di fase, applicata all'operatore di Grover anziché a un
+operatore aritmetico, restituisce quel numero.
+
+La seconda riguarda il logaritmo discreto, secondo risultato dell'articolo del
+1994; su di esso poggiano lo scambio di chiavi di Diffie e Hellman, del 1976, e
+la crittografia su curve
+ellittiche. Si tratta della medesima costruzione applicata a un gruppo di
+rango due.
+
+La terza riguarda l'impiego dell'amplificazione su problemi combinatori, dove
+il confronto con gli algoritmi classici richiede cautele che il modello a
+interrogazioni non rende visibili. La quarta riguarda la correzione d'errore,
+giacché ogni stima di risorse dipende da essa più che da qualunque altra
+grandezza.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Conteggio delle soluzioni senza esibirle}
+\footnotesize
+L'algoritmo di Grover richiede di conoscere il numero $M$ di soluzioni per
+fissare le iterazioni. Sorge pertanto il problema di determinarlo, e la
+soluzione impiega gli strumenti già costruiti.
+
+\begin{nucleo}[L'osservazione da cui si parte]
+L'angolo iniziale soddisfa $\sin\vartheta=\sqrt{M/N}$: contiene già
+l'informazione cercata. L'operatore di Grover è una rotazione di $2\vartheta$,
+quindi i suoi autovalori sono $e^{\pm 2\ii\vartheta}$. Stimare quegli
+autovalori significa stimare $\vartheta$, e quindi $M$.
+\end{nucleo}
+
+\textbf{Procedimento.} Si applica la stima di fase all'operatore $G$ anziché a
+un operatore aritmetico. La misura restituisce $\vartheta$ con precisione
+$2^{-m}$, e si pone
+\[
+M=N\sin^{2}\vartheta .
+\]
+
+\begin{esempio}[Verifica su quattro casi con $N=1024$]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$M$ vero & $\vartheta$ & $N\sin^{2}\vartheta$\\
+\midrule
+$1$ & $0{,}03126$ & $1{,}0$\\
+$4$ & $0{,}06254$ & $4{,}0$\\
+$16$ & $0{,}12533$ & $16{,}0$\\
+$64$ & $0{,}25268$ & $64{,}0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La relazione è esatta: l'errore proviene unicamente dalla precisione con cui
+si stima $\vartheta$.
+\end{esempio}
+
+\begin{esempio}[Costo del conteggio]
+Per ottenere $M$ con errore relativo $\varepsilon$ occorrono
+$O(\sqrt{N/M}/\varepsilon)$ interrogazioni. Contare esattamente costa quanto
+cercare: $O(\sqrt{N})$. Classicamente, contare per campionamento richiede
+$O(N/M)$ interrogazioni per un errore relativo costante, e il guadagno è di
+nuovo quadratico.
+\end{esempio}
+
+\begin{esempio}[Un uso pratico: decidere se una soluzione esista]
+Stabilire se $M>0$ senza esibire una soluzione è il caso $\varepsilon$
+grossolano: sono sufficienti $O(\sqrt N)$ interrogazioni. È utile quando la risposta
+serve soltanto come predicato, per esempio per potare un albero di ricerca.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il conteggio letto sull'angolo iniziale}
+\small
+Il procedimento appena descritto si comprende meglio tornando al piano
+bidimensionale della prima sezione. L'angolo iniziale fra lo stato uniforme e
+l'asse delle non soluzioni è determinato dal rapporto fra il numero di
+soluzioni e la dimensione dello spazio; misurare quell'angolo equivale quindi
+a contare le soluzioni, e la stima di fase è precisamente lo strumento che
+misura angoli senza doverne osservare gli estremi.
+
+\framebreak
+\diagrammacommentato[0.52]{\DiagConteggio}{%
+Al crescere di $M$ lo stato iniziale si inclina verso l'asse delle soluzioni: con $M=64$ su $N=1024$ l'angolo è già $0{,}25$ radianti. Stimare l'inclinazione equivale a contare, e la stima di fase applicata all'operatore di Grover fornisce quel numero senza esibire alcuna soluzione.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il logaritmo discreto}
+\footnotesize
+Il secondo risultato dell'articolo di Shor riguarda un problema distinto, sul
+quale poggiano Diffie--Hellman e la crittografia su curve ellittiche.
+
+\begin{definizionebox}[Gruppo ciclico e generatore]
+Un gruppo finito si dice \parolachiave{ciclico} se esiste un elemento $g$, detto
+\parolachiave{generatore}, le cui potenze successive esauriscono il gruppo. Il
+numero di elementi si dice \parolachiave{ordine} del gruppo, e coincide con
+l'ordine del generatore nel senso già definito.
+\end{definizionebox}
+
+\begin{definizionebox}[Problema del logaritmo discreto]
+Dato un gruppo ciclico di ordine $p$ con generatore $g$, e dato
+$y=g^{x}$, determinare $x$.
+\end{definizionebox}
+
+\textbf{Riduzione alla stima di fase.} Si considera la funzione di due
+variabili
+\[
+f(a,b)=g^{a}y^{-b},
+\]
+che è costante sulle coppie con $a-xb$ fissato. Il sottogruppo nascosto è
+generato da $(x,1)$, e la trasformata di Fourier su $\mathbb{Z}_p\times
+\mathbb{Z}_p$ lo individua. La struttura è la medesima della ricerca del
+periodo, con un gruppo di rango due anziché uno.
+
+\begin{esempio}[Un caso minimo, modulo 7]
+Il gruppo moltiplicativo modulo $7$ ha ordine $6$, e $3$ ne è un generatore:
+\[
+3^{1}=3,\quad 3^{2}=2,\quad 3^{3}=6,\quad 3^{4}=4,\quad 3^{5}=5,\quad 3^{6}=1 .
+\]
+Dato $y=5$, il logaritmo discreto è $x=5$, poiché $3^{5}=5$. Classicamente lo
+si trova per enumerazione, che qui costa sei tentativi ma in generale costa
+$O(\sqrt p)$ con i metodi migliori.
+\end{esempio}
+
+\begin{esempio}[Fabbisogno ridotto delle curve ellittiche]
+La sicurezza di RSA a $2048$ bit corrisponde a curve ellittiche a $256$ bit,
+poiché il miglior attacco classico alle curve costa $O(\sqrt p)$ mentre quello
+a RSA è subesponenziale. Per un dispositivo quantistico entrambi costano
+polinomialmente, ma la dimensione del registro dipende dalla lunghezza della
+chiave: le curve richiedono circa $2300$ qubit logici contro i circa $4000$ di
+RSA. Saranno pertanto compromesse per prime.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Struttura ciclica e logaritmo discreto}
+\small
+Il logaritmo discreto sembra a prima vista un problema diverso dalla
+fattorizzazione, e in effetti riguarda un'altra operazione aritmetica. La
+struttura che l'algoritmo sfrutta è però la medesima: in entrambi i casi è una funzione costante sulle classi laterali di un sottogruppo
+incognito, e in entrambi i casi la trasformata del gruppo la rivela. Il
+disegno riporta la struttura ciclica su cui l'argomento poggia.
+
+La periodicità che rende trattabile la fattorizzazione ricorre qui in altra
+forma.
+\framebreak
+\diagrammacommentato[0.38]{\DiagOrdineGruppo}{%
+Le potenze del generatore percorrono ciclicamente tutti gli elementi del
+gruppo. Il logaritmo discreto chiede la posizione di un elemento lungo il
+ciclo, e la difficoltà classica sta nel fatto che la successione non è
+ordinata: conoscere $g^{k}$ non dice nulla su $g^{k+1}$ senza calcolarlo. La
+trasformata di Fourier rende accessibile la struttura ciclica; dopo misura e
+post-processing classico, da quella struttura si ricava la posizione cercata.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Grover applicato a problemi combinatori}
+\small
+L'impiego più realistico riguarda i problemi di soddisfacibilità, dove l'oracolo è il verificatore.
+
+\begin{esempio}[Soddisfacibilità booleana]
+Data una formula in $n$ variabili, l'oracolo la valuta su una assegnazione e
+restituisce un bit. La costruzione è diretta: si traduce la formula in porte
+reversibili con la costruzione del capitolo 2. La ricerca esaustiva costa
+$2^{n}$, Grover circa $\frac{\pi}{4}2^{n/2}$.
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & assegnazioni $2^{n}$ & iterazioni di Grover\\
+\midrule
+$20$ & $1{,}05\cdot 10^{6}$ & $8{,}0\cdot 10^{2}$\\
+$40$ & $1{,}10\cdot 10^{12}$ & $8{,}2\cdot 10^{5}$\\
+$60$ & $1{,}15\cdot 10^{18}$ & $8{,}4\cdot 10^{8}$\\
+$80$ & $1{,}21\cdot 10^{24}$ & $8{,}6\cdot 10^{11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{esempio}
+
+\begin{errorebox}[Termine di paragone appropriato: i risolutori impiegati nella pratica]
+I risolutori SAT impiegati nella pratica non enumerano: sfruttano
+propagazione, apprendimento di clausole e euristiche, e trattano istanze con
+centinaia di migliaia di variabili. Il confronto fra Grover e la ricerca
+esaustiva risulta quindi inappropriato: il termine di paragone corretto è il miglior
+risolutore classico, che su istanze strutturate è di molti ordini di grandezza
+più rapido di $2^{n}$. Il vantaggio quadratico si applica al caso peggiore, non
+alle istanze che si incontrano.
+\end{errorebox}
+
+\begin{esempio}[Casi in cui il vantaggio resta plausibile]
+Su istanze prive di struttura, per le quali nessuna euristica aiuta, il
+confronto torna pertinente. Si tratta però di istanze rare nelle applicazioni,
+e la questione se il vantaggio si materializzi su problemi reali resta aperta.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Correzione d'errore: rilevanza del tasso di errore}
+\small
+Le stime di risorse discusse in precedenza dipendono da una grandezza sola più
+che da ogni altra: il tasso di errore per porta.
+
+\begin{definizionebox}[Qubit logico, distanza e soglia]
+Si dice \parolachiave{qubit logico} l'unità di informazione protetta,
+realizzata da molti qubit fisici mediante un codice. La \parolachiave{distanza}
+$d$ del codice è il numero minimo di errori fisici che ne producono uno
+logico. Si dice \parolachiave{soglia} il tasso di errore fisico sotto il quale
+accrescere $d$ riduce l'errore logico, e sopra il quale lo accresce.
+\end{definizionebox}
+
+\begin{formulabox}[Comportamento del codice di superficie, modello di stima]
+Nel modello semplificato adottato qui, detto $p$ il tasso di errore fisico e $p_{\text{soglia}}\simeq 10^{-2}$, un
+codice di distanza $d$ produce un errore logico dell'ordine di
+\[
+p_{\text{log}}\simeq\left(\frac{p}{p_{\text{soglia}}}\right)^{(d+1)/2},
+\]
+impiegando circa $2d^{2}$ qubit fisici per qubit logico.
+\end{formulabox}
+
+\begin{esempio}[Il conto su tre tassi di errore]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$p$ & $d$ necessario per $p_{\text{log}}=10^{-14}$ & qubit fisici/logico\\
+\midrule
+$10^{-2}$ & nessun $d$ è sufficiente & --\\
+$10^{-3}$ & $27$ & $1458$\\
+$10^{-4}$ & $13$ & $338$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Passando da $10^{-3}$ a $10^{-4}$ il costo si riduce di oltre quattro volte,
+mentre raddoppiare il numero di qubit disponibili non produce alcun
+miglioramento della qualità.
+\end{esempio}
+
+\begin{errorebox}[La soglia non è un dettaglio tecnico]
+Con $p=10^{-2}$, cioè al livello della soglia, aumentare la distanza del
+codice non riduce l'errore logico: la correzione introduce tanti errori quanti
+ne rimuove. È un comportamento a soglia netta, e sta sotto di essa la
+condizione perché il calcolo tollerante ai guasti sia possibile. Nessuna
+quantità di qubit rimedia a un tasso di errore sopra soglia.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{Il comportamento a soglia}
+\small
+La distinzione fra sotto soglia e sopra soglia è netta nel modello di fault tolerance considerato, e ne dipende ogni
+stima di risorse. I valori numerici di soglia e costo fisico/logico sono stime tecniche contemporanee, dipendenti dal modello di architettura e dalle ipotesi di correzione d'errore.
+\framebreak
+\diagrammacommentato[0.40]{\DiagSogliaCodice}{%
+Nel modello di scaling adottato, sotto la soglia l'errore logico decade esponenzialmente nella distanza del
+codice, e accrescere $d$ consente di raggiungere l'affidabilità richiesta entro le ipotesi del modello. Sopra la
+soglia, nello stesso modello, l'aumento della distanza non riduce l'errore logico: il codice non produce il beneficio atteso. È la ragione per cui i
+laboratori misurano il tasso di errore per porta con tanta cura, e per cui un
+miglioramento di un ordine di grandezza in quella cifra vale più di un
+aumento di dieci volte nel numero di qubit.}
+\end{frame}
+
+\begin{frame}{Vantaggio dimostrato e vantaggio congetturale}
+\small
+La distinzione fra i due tipi di guadagno governa ogni decisione pratica.
+\diagrammacommentato[0.62]{\DiagDueVantaggi}{%
+Il vantaggio esponenziale richiede una struttura algebrica che una trasformata
+sappia riconoscere, e quando esiste non si rimedia irrobustendo i parametri:
+RSA va sostituito. Il vantaggio quadratico non richiede struttura e si applica
+ovunque, ma proprio per questo è modesto: raddoppiare la lunghezza della chiave
+lo annulla, e AES resta valido passando da 128 a 256 bit. Confondere le due
+colonne è l'errore più frequente nelle discussioni divulgative.}
+\end{frame}
+\end{document}

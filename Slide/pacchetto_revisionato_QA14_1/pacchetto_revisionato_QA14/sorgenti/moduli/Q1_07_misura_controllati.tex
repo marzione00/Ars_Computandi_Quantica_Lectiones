@@ -1,0 +1,1578 @@
+% =====================================================================
+%  Capitolo 1 -- Fondamenti
+%  Dal problema del calcolo quantistico al formalismo della meccanica
+%  quantistica: spazi di Hilbert, onde e corpuscoli, quanti, spin.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+
+\title[Capitolo 1 \textbullet\ Fondamenti]{Fondamenti}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\renewcommand{\frontespiziocapitolo}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+      {\small\structure{\textbf{Unità Q1.07}}}\\[1mm]
+      {\LARGE\structure{\textbf{#2}}}\\[2mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+      {\small\corsoautori}\\[0.8mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vspace{2mm}
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Capitolo 1 \textbullet\ Fondamenti di meccanica quantistica per il calcolo}
+
+
+\title[Q1-07-misura-controllati]{Misura e porte controllate}
+\renewcommand{\capitolocorrente}{Misura e porte controllate}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q1.07}}}\\[1mm]
+    {\LARGE\structure{\textbf{Misura e porte controllate}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbControllata}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\begin{frame}{Misurare non significa sempre leggere in $Z$}
+\small
+Misurare lungo un asse diverso non richiede uno strumento diverso, e questo è il punto che il seguito chiarisce.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket\psi$} & \gate{V^\dagger} & \meter{} & \cw & \rstick{misura nella base di $V$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Idea per misurare non significa sempre leggere in $Z$]
+Se la base scelta è
+\[
+\ket{b_0}=V\ket0,
+\qquad
+\ket{b_1}=V\ket1,
+\]
+allora prima si applica $V^\dagger$, poi si misura nella base computazionale.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Cambio base: la stessa formula in prodotto scalare}
+\small
+La stessa regola si scrive in forma di prodotto scalare, ed è la forma che si usa nei conti.
+
+\begin{esempio}[Ampiezza nella nuova base]
+\[
+\Prob(b_0)=|\braket{b_0}{\psi}|^2
+=|\bra0 V^\dagger\ket\psi|^2.
+\]
+In generale, la probabilità di un esito nella base ruotata si scrive come proiezione dello stato ruotato all'indietro:
+\[
+\Prob(b_1)=|\braket{b_1}{\psi}|^2
+=|\bra1 V^\dagger\ket\psi|^2.
+\]
+\end{esempio}
+
+\begin{nucleo}[Traduzione circuito-matrice]
+La porta prima del misuratore cambia la base in cui il misuratore standard legge lo stato.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misura in $X$: circuito di cambio base}
+Il circuito di cambio base è una porta sola, applicata prima della misura.
+
+\begin{fisicabox}[Girare la luce invece del polarizzatore]
+Sul banco ottico, per misurare la polarizzazione lungo una direzione diversa si ruota il polarizzatore; in alternativa lo si lascia fermo e si ruota la luce con una lamina prima di farla entrare. Le due manovre danno gli stessi conteggi.
+
+Nel circuito si adotta sempre la seconda, poiché l'apparato di misura è uno solo e legge sempre lungo lo stesso asse. La porta che precede la misura è la lamina, e il circuito seguente è il polarizzatore ruotato di quarantacinque gradi, scritto nell'unico modo che il dispositivo consente.
+\end{fisicabox}
+
+\small
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=5mm]
+\lstick{$\ket\psi$} & \gate{H} & \meter{} & \cw & \rstick{$+$ oppure $-$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Sufficienza della sola porta $H$]
+\[
+\ket+=H\ket0,
+\qquad
+\ket-=H\ket1,
+\qquad
+H^\dagger=H.
+\]
+Per misurare nella base $\{\ket+,\ket-\}$ si applica quindi $H$ e poi si misura in $Z$.
+\[
+\Prob(+)=|\braket{+}{\psi}|^2=|\bra0H\ket\psi|^2,
+\qquad
+\Prob(-)=|\braket{-}{\psi}|^2=|\bra1H\ket\psi|^2.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Misura in $X$: esempio $\ket0$}
+\small
+Il primo esempio mostra il caso in cui l'esito è del tutto incerto.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{H} & \meter{} & \cw & \rstick{$+$ oppure $-$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Passaggi matriciali]
+\[
+H\ket0=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+Il misuratore in $Z$ vede quindi due ampiezze uguali:
+\[
+\Prob(+)=\Prob(0\text{ dopo }H)=\frac12,
+\qquad
+\Prob(-)=\Prob(1\text{ dopo }H)=\frac12.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misura in $X$: esempio $\ket+$}
+\small
+Il secondo mostra il caso opposto, in cui l'esito è certo.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=5mm]
+\lstick{$\ket+$} & \gate{H} & \meter{} & \cw & \rstick{$+$ certo}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Lo stesso formalismo]
+\[
+\ket+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+H\ket+=\frac12
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1\\1\end{pmatrix}
+=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+L'esito è certo, poiché lo stato coincide con uno degli elementi della base di misura:
+\[
+\Prob(+)=1,
+\qquad
+\Prob(-)=0.
+\]
+\end{esempio}
+
+\begin{nucleo}[Messaggio per esempio $\ket+$]
+Lo stato $\ket+$ è casuale se lo leggo in $Z$, ma deterministico se scelgo la base $X$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misura in $Y$: circuito di cambio base}
+\small
+Per la terza base occorre una porta in più, ed è opportuno esplicitarne la ragione.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket\psi$} & \gate{S^\dagger} & \gate{H} & \meter{} & \cw & \rstick{$+i$ oppure $-i$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Base di $Y$]
+\[
+\ket{+i}=\frac{\ket0+\ii\ket1}{\sqrt2},
+\qquad
+\ket{-i}=\frac{\ket0-\ii\ket1}{\sqrt2}.
+\]
+La composizione delle due porte manda gli autostati della base circolare negli stati di base ordinari:
+\[
+H S^\dagger\ket{+i}=\ket0,
+\qquad
+H S^\dagger\ket{-i}=\ket1.
+\]
+\end{esempio}
+
+\begin{nucleo}[Regola pratica]
+Per misurare $Y$, applicare prima $S^\dagger$, poi $H$, poi il misuratore standard.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{Misura in $Y$: esempio su $\ket+$}
+\small
+L'esempio interpreta il risultato del calcolo: uno stato certo in una base può risultare del tutto incerto in un'altra.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket+$} & \gate{S^\dagger} & \gate{H} & \meter{} & \cw & \rstick{$+i$ oppure $-i$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Calcolo passo per passo]
+\[
+S^\dagger\ket+=
+\begin{pmatrix}1&0\\0&-\ii\end{pmatrix}
+\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\-\ii\end{pmatrix}.
+\]
+Applicata invece a uno stato della base $X$, la stessa composizione produce una sovrapposizione con fase:
+\[
+H S^\dagger\ket+=\frac12
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1\\-\ii\end{pmatrix}
+=\frac12\begin{pmatrix}1-\ii\\1+\ii\end{pmatrix}.
+\]
+e i due moduli quadrati risultano uguali, poiché $1-\ii$ e $1+\ii$ hanno lo stesso modulo:
+\[
+\Prob(+i)=\frac{|1-\ii|^2}{4}=\frac12,
+\qquad
+\Prob(-i)=\frac{|1+\ii|^2}{4}=\frac12.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Base ruotata: un asse qualunque nel piano $xz$}
+\small
+Nulla obbliga a scegliere uno dei tre assi canonici, e il caso generale si tratta allo stesso modo.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket\psi$} & \gate{R_y(-\theta)} & \meter{} & \cw & \rstick{$0_\theta$ oppure $1_\theta$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Base ruotata]
+\[
+\ket{0_\theta}=R_y(\theta)\ket0
+=\cos\frac\theta2\ket0+\sin\frac\theta2\ket1,
+\]
+Il secondo elemento della base ruotata si ottiene applicando la stessa rotazione all'altro stato di base:
+\[
+\ket{1_\theta}=R_y(\theta)\ket1
+=-\sin\frac\theta2\ket0+\cos\frac\theta2\ket1.
+\]
+Per leggere in questa base si applica l'inversa $R_y(-\theta)$ prima della misura.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Base ruotata: esempio con $\theta=\pi/3$}
+\small
+Con un angolo assegnato il calcolo si svolge per intero.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{R_y(-\pi/3)} & \meter{} & \cw & \rstick{$0_{\pi/3}$ oppure $1_{\pi/3}$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Probabilità tramite prodotto scalare]
+\[
+\ket{0_{\pi/3}}=\cos\frac\pi6\ket0+\sin\frac\pi6\ket1
+=\frac{\sqrt3}{2}\ket0+\frac12\ket1.
+\]
+\end{esempio}
+
+\begin{esempio}[Probabilità tramite prodotto scalare, seguito]
+
+\[
+\begin{aligned}
+\Prob(0_{\pi/3}) &=|\braket{0_{\pi/3}}{0}|^2 \\
+&=\left|\frac{\sqrt3}{2}\right|^2 \\
+&=\frac34,
+\end{aligned}
+\]
+Sostituendo l'angolo assegnato si ricava il valore numerico della probabilità:
+\[
+\Prob(1_{\pi/3})=\frac14.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Valore atteso: dalla misura a un numero medio}
+\footnotesize
+Il valore atteso riassume in un numero l'esito di molte ripetizioni, e non corrisponde ad alcun esito singolo.
+
+\begin{esempio}[Osservabile $Z$]
+Gli esiti di $Z$ sono $+1$ per $\ket0$ e $-1$ per $\ket1$:
+\[
+\langle Z\rangle_\psi=\bra\psi Z\ket\psi
+=\Prob(0)-\Prob(1).
+\]
+Per
+Per uno stato generico scritto nella base computazionale
+\[
+\ket\psi=\alpha\ket0+\beta\ket1
+\]
+si ottiene il valore atteso di $Z$ è la differenza dei due pesi, poiché i suoi autovalori valgono $+1$ e $-1$:
+\[
+\langle Z\rangle=|\alpha|^2-|\beta|^2.
+\]
+\end{esempio}
+
+\begin{nucleo}[Collegamento agli esperimenti]
+Con molti shot, si stima $\langle Z\rangle$ come frequenza degli esiti $0$ meno frequenza degli esiti $1$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Valore atteso di $X$: non serve un nuovo misuratore}
+\small
+Anche per le altre osservabili non serve un misuratore nuovo: basta ruotare lo stato.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=5mm]
+\lstick{$\ket\psi$} & \gate{H} & \meter{} & \cw & \rstick{stima di $\langle X\rangle$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Formula per non serve un nuovo misuratore]
+Poiché $X=H Z H$, misurare $X$ equivale ad applicare $H$ e poi misurare $Z$:
+\[
+\langle X\rangle_\psi=\bra\psi X\ket\psi
+=\bra\psi H Z H\ket\psi.
+\]
+Per $\ket+=H\ket0$:
+\[
+H\ket+=\ket0,
+\qquad
+\langle X\rangle_{+}=1.
+\]
+Per $\ket-$:
+\[
+H\ket-=\ket1,
+\qquad
+\langle X\rangle_{-}=-1.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Valore atteso di $Y$: stesso schema}
+\footnotesize
+Il terzo caso segue lo stesso schema, con la porta di cambio base opportuna.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket\psi$} & \gate{S^\dagger} & \gate{H} & \meter{} & \cw & \rstick{stima di $\langle Y\rangle$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Formula per stesso schema]
+Dopo il cambio base, l'esito $0$ rappresenta $+1$ e l'esito $1$ rappresenta $-1$:
+\[
+\langle Y\rangle_\psi
+=\Prob(+i)-\Prob(-i).
+\]
+Per $\ket{+i}$ il circuito dà sempre $0$, quindi
+\[
+\langle Y\rangle_{+i}=1.
+\]
+Per $\ket{-i}$ dà sempre $1$, quindi
+\[
+\langle Y\rangle_{-i}=-1.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Lo stesso stato in basi diverse, in tabella}
+\small
+La tabella raccoglie gli esiti dello stesso stato nelle tre basi, e serve come controllo.
+
+\begin{esempio}[Stato $\ket+$]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{2.2cm}p{4.4cm}p{4.3cm}p{2.4cm}@{}}
+\toprule
+\textbf{Misura} & \textbf{Circuito equivalente} & \textbf{Calcolo} & \textbf{Esito}\\
+\midrule
+$Z$ & misura diretta & $\ket+=(\ket0+\ket1)/\sqrt2$ & $0,1$ al $50\%$\\
+$X$ & $H$ poi misura & $H\ket+=\ket0$ & $+$ certo\\
+$Y$ & $S^\dagger,H$ poi misura & $H S^\dagger\ket+=(1-\ii,1+\ii)^T/2$ & $\pm i$ al $50\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{esempio}
+
+\begin{nucleo}[Risultato principale]
+La casualità non è una proprietà assoluta dello stato preso da solo: dipende anche dalla base in cui lo interroghiamo.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{La procedura standard di misura, I}
+\small
+La procedura di misura si applica sempre negli stessi passaggi, ed è opportuno fissarli.
+
+\begin{metodobox}[Checklist per procedura standard - prima parte]
+Per ogni misura negli esempi seguenti si utilizzeranno sempre gli stessi passaggi:
+\begin{enumerate}
+\item Scrivere lo stato finale $\ket\psi$ come vettore.
+\item Decidere la base di lettura: $Z$, $X$, $Y$ o una base ruotata.
+\item Inserire nel circuito la porta di cambio base: $I$, $H$, $S^\dagger H$, oppure $R_y(-\theta)$.
+\end{enumerate}
+\end{metodobox}
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket\psi$} & \gate{\text{cambio base}} & \meter{} & \cw & \rstick{esito classico}
+\end{quantikz}
+\end{center}
+\end{frame}
+
+\begin{frame}{La procedura standard di misura, II}
+\small
+La seconda parte riguarda il caso in cui la base di misura non sia quella computazionale.
+
+\begin{metodobox}[Checklist per procedura standard - seconda parte]
+Dopo aver scelto la base:
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item Calcolare le ampiezze nella base computazionale.
+\item Applicare Born: probabilità uguale al modulo quadro.
+\item Se serve, convertire le frequenze in valore atteso.
+\end{enumerate}
+\end{metodobox}
+
+\begin{nucleo}[Collegamento con due qubit]
+Con più qubit cambia la dimensione dei vettori, ma non cambia la logica: base, ampiezze, proiettori e probabilità.
+\end{nucleo}
+\end{frame}
+
+
+
+
+\begin{frame}[allowframebreaks=0.98]{Esercizi a due qubit: differenze operative}
+\footnotesize
+Il passaggio da uno a due qubit è quello in cui si perde più facilmente il filo. Le regole restano identiche, e a crescere è la dimensione: le componenti da seguire passano da due a quattro, e i prodotti di matrici da eseguire a mano diventano ingombranti. Gli esercizi di questo blocco sono quindi disposti in modo da introdurre una sola novità per volta: prima due porte indipendenti, una per qubit, dove nulla di nuovo accade; poi le porte controllate, dove per la prima volta lo stato dei due qubit cessa di essere scomponibile.
+
+\begin{nucleo}[Idea guida]
+Con due qubit non cambiano le regole: cambia solo la dimensione dello spazio.
+\[
+\ket\psi\in\mathbb C^2
+\quad\longrightarrow\quad
+\ket\Psi\in\mathbb C^2\otimes\mathbb C^2\simeq\mathbb C^4.
+\]
+\end{nucleo}
+
+\begin{metodobox}[Procedura che si utilizzerà in modo ricorrente]
+\begin{enumerate}
+\item Fissare l'ordine della base: $\ket{00},\ket{01},\ket{10},\ket{11}$.
+\item Tradurre lo stato in un vettore a quattro componenti.
+\item Tradurre ogni porta nella matrice corrispondente.
+\item Moltiplicare matrice per vettore e leggere le probabilità.
+\end{enumerate}
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Due qubit: base computazionale e ordine dei coefficienti}
+\footnotesize
+Con due qubit l'ordine dei coefficienti è una convenzione, e sbagliarla produce errori silenziosi.
+
+\begin{formulabox}[Convenzione di tutto il modulo]
+\[
+\ket{00}=\begin{pmatrix}1\\0\\0\\0\end{pmatrix},\quad
+\ket{01}=\begin{pmatrix}0\\1\\0\\0\end{pmatrix},\quad
+\ket{10}=\begin{pmatrix}0\\0\\1\\0\end{pmatrix},\quad
+\ket{11}=\begin{pmatrix}0\\0\\0\\1\end{pmatrix}.
+\]
+\end{formulabox}
+
+\begin{esempio}[Lettura del vettore]
+\[
+\ket\Psi=\begin{pmatrix}a_{00}\\a_{01}\\a_{10}\\a_{11}\end{pmatrix}
+=a_{00}\ket{00}+a_{01}\ket{01}+a_{10}\ket{10}+a_{11}\ket{11}.
+\]
+La probabilità dell'esito $xy$ è $|a_{xy}|^2$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Prodotto tensoriale di due stati: formula operativa}
+\footnotesize
+La regola operativa seguente esplicita come costruire il vettore del registro a partire dalle componenti dei due stati, senza passaggi inferenziali aggiuntivi.
+
+\begin{formulabox}[Regola da usare nei calcoli]
+Se
+\[
+\ket\psi=\begin{pmatrix}a\\b\end{pmatrix},
+\qquad
+\ket\phi=\begin{pmatrix}c\\d\end{pmatrix},
+\]
+allora il prodotto tensoriale si calcola moltiplicando ciascuna componente del primo vettore per l'intero secondo:
+\[
+\ket\psi\otimes\ket\phi
+=\begin{pmatrix}a\\b\end{pmatrix}\otimes\begin{pmatrix}c\\d\end{pmatrix}
+=\begin{pmatrix}ac\\ad\\bc\\bd\end{pmatrix}.
+\]
+\end{formulabox}
+
+\begin{nucleo}[Significato]
+Il primo blocco contiene le ampiezze con primo qubit $0$; il secondo blocco quelle con primo qubit $1$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Prodotto tensoriale: dai simboli al vettore}
+\footnotesize
+Il passaggio dai simboli al vettore si esegue meccanicamente, ed è opportuno impratichirsi.
+
+\begin{esempio}[Calcolo guidato]
+\[
+(a\ket0+b\ket1)\otimes(c\ket0+d\ket1)
+\]
+e la stessa quantità, riscritta nella base a due qubit, mostra i quattro coefficienti in forma esplicita:
+\[
+=ac\ket{00}+ad\ket{01}+bc\ket{10}+bd\ket{11}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Traduzione diretta]
+\[
+\begin{array}{ccl}
+\ket0\otimes\ket0&=&\ket{00},\\[2mm]
+\ket0\otimes\ket1&=&\ket{01},\\[2mm]
+\ket1\otimes\ket0&=&\ket{10},\\[2mm]
+\ket1\otimes\ket1&=&\ket{11}.
+\end{array}
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AB: preparare $\ket+\otimes\ket0$ - circuito}
+\footnotesize
+Inizia qui la serie a due qubit, e il primo caso è quello in cui le due porte non interagiscono.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=7mm]
+\lstick{$\ket0$} & \gate{H} & \qw & \rstick{$\ket+$} \\
+\lstick{$\ket0$} & \qw      & \qw & \rstick{$\ket0$}
+\end{quantikz}
+\end{center}
+
+\begin{nucleo}[Lettura del disegno]
+La porta $H$ agisce solo sul primo filo. Il secondo filo attraversa il circuito senza essere modificato.
+\end{nucleo}
+
+\begin{metodobox}[Matrice totale per preparare $\ket+\otimes\ket0$ - circuito]
+\[
+U=H\otimes I.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AB: stato iniziale a quattro componenti}
+\footnotesize
+Lo stato di partenza ha quattro componenti, ed è opportuno scriverle tutte prima di operare.
+
+\begin{esempio}[Passo 1]
+Lo stato di ingresso è
+\[
+\ket{00}=\ket0\otimes\ket0
+=\begin{pmatrix}1\\0\end{pmatrix}\otimes\begin{pmatrix}1\\0\end{pmatrix}
+=\begin{pmatrix}1\\0\\0\\0\end{pmatrix}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Controllo]
+La prima componente corrisponde a $00$; tutte le altre ampiezze sono nulle.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AB: costruire $H\otimes I$}
+\footnotesize
+La matrice del registro si costruisce come prodotto tensoriale delle due matrici a un qubit.
+
+\begin{formulabox}[Prodotto tensoriale di matrici]
+\[
+H\otimes I
+=\frac1{\sqrt2}
+\begin{pmatrix}
+1I&1I\\
+1I&-1I
+\end{pmatrix}
+=\frac1{\sqrt2}
+\begin{pmatrix}
+1&0&1&0\\
+0&1&0&1\\
+1&0&-1&0\\
+0&1&0&-1
+\end{pmatrix}.
+\]
+\end{formulabox}
+
+\begin{nucleo}[Lettura a blocchi]
+Ogni numero della matrice $H$ diventa un blocco $2\times2$ moltiplicato per $I$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato AB: moltiplicazione completa}
+\footnotesize
+La moltiplicazione si svolge per intero, riga per riga.
+
+\begin{esempio}[Passo 2]
+\[
+(H\otimes I)\ket{00}
+=\frac1{\sqrt2}
+\begin{pmatrix}
+1&0&1&0\\
+0&1&0&1\\
+1&0&-1&0\\
+0&1&0&-1
+\end{pmatrix}
+\begin{pmatrix}1\\0\\0\\0\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Passo 3]
+Il vettore ottenuto si riconosce come sovrapposizione di due soli stati di base, entrambi con il secondo qubit a zero:
+\[
+\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix}
+=\frac{\ket{00}+\ket{10}}{\sqrt2}.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AB: probabilità di misura}
+\footnotesize
+Le probabilità finali mostrano che soltanto due esiti su quattro sono possibili.
+
+\begin{metodobox}[Born sulle quattro componenti]
+\[
+\ket\Psi=\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix}.
+\]
+I quattro moduli quadrati mostrano che soltanto due esiti sono possibili, con pesi uguali:
+\[
+\Prob(00)=\frac12,\quad
+\Prob(01)=0,\quad
+\Prob(10)=\frac12,\quad
+\Prob(11)=0.
+\]
+\end{metodobox}
+
+\begin{nucleo}[Interpretazione per probabilità di misura]
+Il primo qubit è casuale in misura $Z$; il secondo qubit è certamente $0$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio guidato AC: preparare $\ket0\otimes\ket+$ - circuito}
+\footnotesize
+Lo stesso circuito con le porte scambiate di qubit dà un risultato diverso ma altrettanto fattorizzato.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=7mm]
+\lstick{$\ket0$} & \qw      & \qw & \rstick{$\ket0$} \\
+\lstick{$\ket0$} & \gate{H} & \qw & \rstick{$\ket+$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Matrice totale per preparare $\ket0\otimes\ket+$ - circuito]
+Questa volta la porta agisce sul secondo filo:
+\[
+U=I\otimes H.
+\]
+\end{metodobox}
+
+\begin{nucleo}[Nota su preparare $\ket0\otimes\ket+$ - circuito]
+$H\otimes I$ e $I\otimes H$ sono matrici diverse: modificano qubit diversi.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio guidato AC: costruire $I\otimes H$}
+\footnotesize
+La matrice si costruisce nello stesso modo, con i fattori nell'ordine opposto.
+
+\begin{formulabox}[Prodotto tensoriale a blocchi]
+\[
+I\otimes H
+=\begin{pmatrix}
+1H&0H\\
+0H&1H
+\end{pmatrix}
+=\frac1{\sqrt2}
+\begin{pmatrix}
+1&1&0&0\\
+1&-1&0&0\\
+0&0&1&1\\
+0&0&1&-1
+\end{pmatrix}.
+\]
+\end{formulabox}
+
+\begin{esempio}[Applicazione a $\ket{00}$]
+\[
+(I\otimes H)\ket{00}
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\\0\\0\end{pmatrix}
+=\frac{\ket{00}+\ket{01}}{\sqrt2}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{$H\otimes I$ e $I\otimes H$: confronto operativo}
+\footnotesize
+Le due combinazioni differiscono; il confronto fra le espressioni identifica quale qubit sia effettivamente interessato dall'operatore.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Circuito & Stato finale & Esiti possibili\\
+\midrule
+$H$ sul primo qubit & $\dfrac{\ket{00}+\ket{10}}{\sqrt2}$ & $00,10$\\[3mm]
+$H$ sul secondo qubit & $\dfrac{\ket{00}+\ket{01}}{\sqrt2}$ & $00,01$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Messaggio per confronto operativo]
+La notazione matriciale dice esattamente quale filo del circuito viene trasformato.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio guidato AD: $X\otimes I$ - circuito}
+\footnotesize
+Una porta di scambio sul primo qubit lascia il secondo intatto.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=7mm]
+\lstick{$\ket0$} & \gate{X} & \qw & \rstick{$\ket1$} \\
+\lstick{$\ket0$} & \qw      & \qw & \rstick{$\ket0$}
+\end{quantikz}
+\end{center}
+
+\begin{formulabox}[Matrice totale per $X\otimes I$ - circuito]
+\[
+X\otimes I
+=\begin{pmatrix}
+0&0&1&0\\
+0&0&0&1\\
+1&0&0&0\\
+0&1&0&0
+\end{pmatrix}.
+\]
+\end{formulabox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AD: $X\otimes I$ - moltiplicazione}
+\footnotesize
+La moltiplicazione conferma che lo stato resta un prodotto.
+
+\begin{esempio}[Su $\ket{00}$ per $X\otimes I$ - moltiplicazione]
+\[
+(X\otimes I)\ket{00}
+=\begin{pmatrix}
+0&0&1&0\\
+0&0&0&1\\
+1&0&0&0\\
+0&1&0&0
+\end{pmatrix}
+\begin{pmatrix}1\\0\\0\\0\end{pmatrix}
+=\begin{pmatrix}0\\0\\1\\0\end{pmatrix}=\ket{10}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Regola mentale per $X\otimes I$ - moltiplicazione]
+$X\otimes I$ cambia il primo bit del nome dello stato: $\ket{xy}\mapsto\ket{(x\oplus1)y}$.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AE: $I\otimes X$ - circuito e matrice}
+\footnotesize
+Con la porta sul secondo qubit la matrice cambia, ed è opportuno costruirla esplicitamente.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=7mm]
+\lstick{$\ket0$} & \qw      & \qw & \rstick{$\ket0$} \\
+\lstick{$\ket0$} & \gate{X} & \qw & \rstick{$\ket1$}
+\end{quantikz}
+\end{center}
+
+\begin{formulabox}[Matrice totale per $I\otimes X$ - circuito e matrice]
+\[
+I\otimes X
+=\begin{pmatrix}
+0&1&0&0\\
+1&0&0&0\\
+0&0&0&1\\
+0&0&1&0
+\end{pmatrix}.
+\]
+\end{formulabox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AE: $I\otimes X$ - moltiplicazione}
+\footnotesize
+La moltiplicazione mostra quale componente venga spostata.
+
+\begin{esempio}[Su $\ket{00}$ per $I\otimes X$ - moltiplicazione]
+\[
+(I\otimes X)\ket{00}
+=\begin{pmatrix}
+0&1&0&0\\
+1&0&0&0\\
+0&0&0&1\\
+0&0&1&0
+\end{pmatrix}
+\begin{pmatrix}1\\0\\0\\0\end{pmatrix}
+=\begin{pmatrix}0\\1\\0\\0\end{pmatrix}=\ket{01}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Regola mentale per $I\otimes X$ - moltiplicazione]
+$I\otimes X$ cambia il secondo bit del nome dello stato: $\ket{xy}\mapsto\ket{x(y\oplus1)}$.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AF: due Hadamard - circuito}
+\footnotesize
+Con una Hadamard su ciascun qubit si ottiene la sovrapposizione uniforme di tutti gli stati.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=7mm]
+\lstick{$\ket0$} & \gate{H} & \qw & \rstick{$\ket+$} \\
+\lstick{$\ket0$} & \gate{H} & \qw & \rstick{$\ket+$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Matrice totale per due Hadamard - circuito]
+\[
+U=H\otimes H.
+\]
+\end{metodobox}
+
+\begin{nucleo}[Obiettivo per due Hadamard - circuito]
+Calcolare da soli perché il circuito produce quattro esiti equiprobabili.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio guidato AF: sviluppo con i ket}
+\footnotesize
+Lo sviluppo con i ket è più rapido di quello matriciale, e dà lo stesso risultato.
+
+\begin{esempio}[Passo per passo]
+\[
+(H\otimes H)\ket{00}
+=(H\ket0)\otimes(H\ket0).
+\]
+La Hadamard agisce separatamente su ciascun qubit, e sul primo produce la sovrapposizione uniforme:
+\[
+H\ket0=\frac{\ket0+\ket1}{\sqrt2}.
+\]
+Il prodotto delle due azioni indipendenti dà, per il registro,
+\[
+(H\otimes H)\ket{00}
+=\frac{\ket0+\ket1}{\sqrt2}\otimes
+ \frac{\ket0+\ket1}{\sqrt2}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio guidato AF: distribuzione finale}
+\footnotesize
+La distribuzione finale assegna lo stesso peso a tutti e quattro gli esiti.
+
+\begin{metodobox}[Sviluppo]
+\[
+\frac{\ket0+\ket1}{\sqrt2}\otimes
+\frac{\ket0+\ket1}{\sqrt2}
+=\frac{\ket{00}+\ket{01}+\ket{10}+\ket{11}}{2}.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AF: interpretazione}
+\small
+È opportuno osservare che uno stato uniforme non contiene alcuna correlazione.
+
+\begin{esempio}[Probabilità per interpretazione]
+\[
+\begin{aligned}
+\Prob(00) &=\Prob(01) \\
+&=\Prob(10) \\
+&=\Prob(11) \\
+&=\frac14.
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{nucleo}[Interpretazione per interpretazione]
+Ogni qubit è in sovrapposizione bilanciata; nella base $Z$ compaiono tutti i quattro bitstring.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio guidato AG: una porta per qubit - circuito}
+\footnotesize
+Con due porte diverse, una per qubit, il risultato resta comunque fattorizzato.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=7mm]
+\lstick{$\ket0$} & \gate{X} & \qw      & \rstick{$\ket1$} \\
+\lstick{$\ket0$} & \qw      & \gate{H} & \rstick{$\ket+$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Matrice totale per una porta per qubit - circuito]
+Le porte agiscono su fili diversi:
+\[
+U=X\otimes H.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio guidato AG: calcolo con il prodotto tensoriale}
+\footnotesize
+Il calcolo con il prodotto tensoriale lo conferma senza costruire la matrice.
+
+\begin{esempio}[Calcolo separato sui due fili]
+\[
+(X\otimes H)\ket{00}
+=(X\ket0)\otimes(H\ket0).
+\]
+Le due porte agiscono su qubit diversi, e ciascuna si applica al proprio:
+\[
+X\ket0=\ket1,
+\qquad
+H\ket0=\frac{\ket0+\ket1}{\sqrt2}.
+\]
+Il registro finisce dunque in uno stato ancora fattorizzato, con il primo qubit certo e il secondo in sovrapposizione:
+\[
+(X\otimes H)\ket{00}
+=\ket1\otimes\frac{\ket0+\ket1}{\sqrt2}
+=\frac{\ket{10}+\ket{11}}{\sqrt2}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio guidato AH: leggere un vettore a quattro componenti}
+\footnotesize
+Chiude la serie un esercizio di lettura: dal vettore alle probabilità.
+
+\begin{esempio}[Stato assegnato]
+\[
+\ket\Psi=\frac12\begin{pmatrix}1\\-1\\1\\-1\end{pmatrix}
+=\frac{\ket{00}-\ket{01}+\ket{10}-\ket{11}}2.
+\]
+\end{esempio}
+
+\begin{metodobox}[Domande operative]
+\begin{enumerate}
+\item Quali esiti sono possibili? Tutti e quattro.
+\item Con quali probabilità? Tutti con probabilità $1/4$.
+\item Che cosa distingue gli esiti? Le fasi non si vedono in misura $Z$, ma contano nei circuiti successivi.
+\end{enumerate}
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Una lista di controllo per i due qubit}
+\footnotesize
+La lista di controlli che segue evita gli errori più frequenti nel passaggio a due qubit.
+
+\begin{metodobox}[Da applicare a ogni esercizio]
+\begin{enumerate}
+\item Scrivere la base nell'ordine scelto: $00,01,10,11$.
+\item Scrivere lo stato come colonna a quattro componenti.
+\item Costruire $A\otimes B$ se le porte agiscono separatamente sui due fili.
+\item Moltiplicare la matrice totale per il vettore iniziale.
+\item Tradurre il vettore finale in ampiezze e probabilità.
+\end{enumerate}
+\end{metodobox}
+
+\begin{nucleo}[Collegamento con la CNOT]
+Finora le porte agivano separatamente sui due fili. La CNOT introdotta nel seguito farà dipendere il secondo filo dal primo.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio 7: due qubit e prodotto tensoriale - circuito}
+\small
+Il primo esempio a due qubit non contiene alcuna interazione, e serve a fissare il procedimento.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{H} & \rstick{} \\
+\lstick{$\ket0$} & \qw      & \rstick{}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Matrice totale per due qubit e prodotto tensoriale - circuito]
+\[
+(H\otimes I)\ket{00}
+=\left(\frac{\ket0+\ket1}{\sqrt2}\right)\otimes\ket0
+=\frac{\ket{00}+\ket{10}}{\sqrt2}.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio 7: due qubit e vettori a quattro componenti}
+\small
+Lo stesso caso si svolge ora con i vettori a quattro componenti.
+
+\begin{esempio}[Ordine delle componenti]
+Usando l'ordine $\ket{00},\ket{01},\ket{10},\ket{11}$,
+\[
+\ket{00}=\begin{pmatrix}1\\0\\0\\0\end{pmatrix},
+\qquad
+(H\otimes I)\ket{00}=\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix}.
+\]
+\end{esempio}
+
+\begin{nucleo}[Lettura fisica per due qubit e vettori a quattro componenti]
+Le sole ampiezze non nulle sono quelle di $00$ e $10$: il primo qubit è in sovrapposizione, il secondo resta $0$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio 8: CNOT - circuito e tabella}
+\small
+La porta che si introduce ora è la prima del corso ad agire su due qubit in modo non scomponibile, e da essa discende tutto ciò che distingue un registro quantistico da una collezione di qubit indipendenti. La sua definizione sugli stati di base è puramente tabellare, tanto che si scrive in una tabella di verità identica a quella di una porta classica; l'intero contenuto quantistico emerge quando la si applica a una sovrapposizione, poiché la linearità impone di applicarla a ciascun addendo separatamente. Gli esercizi del blocco percorrono questa distinzione nell'ordine: prima i quattro casi di base, poi il caso in cui il controllo è in sovrapposizione, dove per la prima volta lo stato risultante non si scrive come prodotto.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=5mm]
+\lstick{$\ket{x}$} & \ctrl{1} & \rstick{$\ket{x}$} \\
+\lstick{$\ket{y}$} & \targ{}  & \rstick{$\ket{y\oplus x}$}
+\end{quantikz}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{@{}cc@{}}
+\toprule
+Ingresso & Uscita\\
+\midrule
+$\ket{00}$ & $\ket{00}$\\
+$\ket{01}$ & $\ket{01}$\\
+$\ket{10}$ & $\ket{11}$\\
+$\ket{11}$ & $\ket{10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Esempio 8: CNOT - matrice e linearità}
+\small
+La porta che segue è la prima che agisce su due qubit in modo non scomponibile.
+
+\begin{formulabox}[Matrice nella base computazionale]
+\[
+\mathrm{CNOT}=\begin{pmatrix}
+1&0&0&0\\
+0&1&0&0\\
+0&0&0&1\\
+0&0&1&0
+\end{pmatrix}.
+\]
+\end{formulabox}
+
+\begin{metodobox}[Azione su una sovrapposizione]
+\[
+\mathrm{CNOT}(a\ket{00}+b\ket{10})=a\ket{00}+b\ket{11}.
+\]
+La porta non sceglie un ramo: agisce linearmente su tutte le ampiezze.
+\end{metodobox}
+\end{frame}
+
+
+
+\begin{frame}{Esempio 8A: CNOT - leggere il simbolo del circuito}
+\footnotesize
+Il simbolo del circuito si legge distinguendo controllo e bersaglio.
+
+\begin{center}
+\begin{quantikz}[column sep=13mm,row sep=7mm]
+\lstick{controllo $\ket{x}$} & \ctrl{1} & \rstick{$\ket{x}$} \\
+\lstick{target $\ket{y}$}    & \targ{}  & \rstick{$\ket{y\oplus x}$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Regola operativa per cNOT - leggere il simbolo del circuito]
+La CNOT non misura il controllo. Applica una regola lineare:
+\[
+\ket{x}\ket{y}\longmapsto \ket{x}\ket{y\oplus x},
+\qquad x,y\in\{0,1\}.
+\]
+Se $x=0$ il target resta uguale; se $x=1$ il target viene ribaltato.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio 8A: CNOT - quattro casi elementari}
+\footnotesize
+I quattro casi di base si verificano uno per uno, e la tabella che ne risulta è quella di una porta classica.
+
+\begin{esempio}[Calcolo riga per riga]
+\[
+\ket{00}\mapsto\ket{0}\ket{0\oplus0}=\ket{00},
+\qquad
+\ket{01}\mapsto\ket{0}\ket{1\oplus0}=\ket{01}.
+\]
+Sui due stati di base con controllo a uno il bersaglio viene scambiato, e la tabella si completa così:
+\[
+\ket{10}\mapsto\ket{1}\ket{0\oplus1}=\ket{11},
+\qquad
+\ket{11}\mapsto\ket{1}\ket{1\oplus1}=\ket{10}.
+\]
+\end{esempio}
+
+\begin{nucleo}[Risultati principali]
+Il primo qubit controlla, ma non cambia. Il secondo qubit cambia solo nel ramo in cui il primo vale $1$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio 8B: CNOT come blocchi di matrici}
+\footnotesize
+La stessa porta si scrive come matrice a blocchi, forma che si generalizza a ogni porta controllata.
+
+\begin{formulabox}[Forma con proiettori]
+\[
+\mathrm{CNOT}=\ket0\bra0\otimes I+\ket1\bra1\otimes X.
+\]
+\end{formulabox}
+
+\begin{esempio}[Fondamento della formula]
+Su uno stato $\ket{x}\ket{y}$ il primo termine sopravvive solo se $x=0$, il secondo solo se $x=1$:
+\[
+\ket0\bra0\otimes I:\quad \ket0\ket y\mapsto\ket0\ket y,
+\]
+La stessa azione si scrive in forma di operatore, come proiettore sul controllo moltiplicato per lo scambio sul bersaglio:
+\[
+\ket1\bra1\otimes X:\quad \ket1\ket y\mapsto\ket1 X\ket y.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 8B: CNOT - matrice dai blocchi}
+\footnotesize
+Nell'ordine $\ket{00},\ket{01},\ket{10},\ket{11}$ i primi due vettori hanno controllo $0$, gli ultimi due controllo $1$.
+\[
+\mathrm{CNOT}
+=\begin{pmatrix}
+I&0\\
+0&X
+\end{pmatrix}
+=\begin{pmatrix}
+1&0&0&0\\
+0&1&0&0\\
+0&0&0&1\\
+0&0&1&0
+\end{pmatrix}.
+\]
+\begin{nucleo}[Lettura della matrice]
+La metà alta lascia invariato il target. La metà bassa scambia $\ket{10}$ e $\ket{11}$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{Esempio 8C: CNOT su una sovrapposizione del controllo}
+\footnotesize
+Con il controllo in sovrapposizione compare per la prima volta uno stato non fattorizzabile.
+
+\begin{fisicabox}[Il rivelatore di cammino, in forma di circuito]
+Ciò che accade qui è la versione circuitale dell'esperimento in cui si aggiunge alla doppia fenditura un rivelatore capace di registrare da quale fenditura sia passato il fotone. Il secondo qubit svolge il ruolo del rivelatore: dopo la porta esso porta scritto quale valore avesse il primo, e i due cammini cessano di condurre allo stesso stato complessivo.
+
+La conseguenza si constata subito applicando una Hadamard al primo qubit e misurandolo: le probabilità non mostrano più alcuna dipendenza dalla fase, cioè le frange sono scomparse. Non occorre che qualcuno legga il secondo qubit; è sufficiente che la registrazione esista. È il motivo per cui, negli algoritmi, ogni registro ausiliario va riportato allo stato iniziale prima della ricombinazione.
+\end{fisicabox}
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=7mm]
+\lstick{$\ket+$} & \ctrl{1} & \rstick{} \\
+\lstick{$\ket0$} & \targ{}  & \rstick{}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Scrivere prima lo stato iniziale]
+\[
+\ket+\ket0
+=\frac{\ket0+\ket1}{\sqrt2}\ket0
+=\frac{\ket{00}+\ket{10}}{\sqrt2}.
+\]
+\end{esempio}
+
+\begin{metodobox}[Poi applicare la CNOT ramo per ramo]
+\[
+\mathrm{CNOT}\frac{\ket{00}+\ket{10}}{\sqrt2}
+=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio 8C: stesso calcolo come matrice}
+\footnotesize
+Lo stesso calcolo per via matriciale conferma il risultato.
+
+\begin{esempio}[Vettore iniziale]
+\[
+\frac{\ket{00}+\ket{10}}{\sqrt2}
+=\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix}.
+\]
+\end{esempio}
+\begin{esempio}[Moltiplicazione per stesso calcolo come matrice]
+\[
+\begin{pmatrix}
+1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0
+\end{pmatrix}
+\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\\0\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\0\\0\\1\end{pmatrix}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 8D: CNOT con target iniziale $\ket1$}
+\scriptsize
+Cambiando lo stato iniziale del bersaglio si ottiene un altro elemento della stessa famiglia.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=5mm]
+\lstick{$\ket+$} & \ctrl{1} & \rstick{} \\
+\lstick{$\ket1$} & \targ{}  & \rstick{}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Passaggi per cNOT con target iniziale $\ket1$]
+\[
+\ket+\ket1
+=\frac{\ket{01}+\ket{11}}{\sqrt2}.
+\]
+Applicando la porta a uno stato in cui il controllo è in sovrapposizione si ottiene uno stato di Bell:
+\[
+\mathrm{CNOT}\frac{\ket{01}+\ket{11}}{\sqrt2}
+=\frac{\ket{01}+\ket{10}}{\sqrt2}=\ket{\Psi^+}.
+\]
+\end{esempio}
+
+\begin{nucleo}[Confronto]
+Con target $\ket0$ si ottiene $\ket{\Phi^+}$; con target $\ket1$ si ottiene $\ket{\Psi^+}$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio 8E: fase nel controllo, Bell con segno meno}
+\scriptsize
+Con una fase sul controllo si ottiene lo stato di Bell con il segno opposto.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=5mm]
+\lstick{$\ket-$} & \ctrl{1} & \rstick{} \\
+\lstick{$\ket0$} & \targ{}  & \rstick{}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Passaggi per fase nel controllo, Bell con segno meno]
+\[
+\ket-\ket0
+=\frac{\ket{00}-\ket{10}}{\sqrt2}.
+\]
+Con il segno opposto nella sovrapposizione si ottiene l'altro elemento della stessa famiglia:
+\[
+\mathrm{CNOT}\frac{\ket{00}-\ket{10}}{\sqrt2}
+=\frac{\ket{00}-\ket{11}}{\sqrt2}=\ket{\Phi^-}.
+\]
+\end{esempio}
+
+\begin{nucleo}[La fase non scompare]
+La fase relativa del controllo diventa una fase relativa fra i due rami correlati.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio 8F: quando la CNOT non entangla}
+Non sempre la porta produce entanglement, e il caso che segue mostra quando non lo produce.
+
+\begin{fisicabox}[Quando il rivelatore non rivela nulla]
+Il caso seguente completa quello del rivelatore di cammino, e ne costituisce il complemento istruttivo. Se il qubit bersaglio si trova già in uno stato che la porta non modifica, dopo l'operazione esso non porta alcuna traccia di quale valore avesse il controllo: è un rivelatore acceso ma cieco.
+
+Le frange, di conseguenza, sopravvivono intatte, e i due qubit restano separabili. Se ne ricava la regola generale: ciò che distrugge l'interferenza non è l'interazione in quanto tale, ma il fatto che l'interazione lasci da qualche parte una traccia capace di distinguere i cammini.
+\end{fisicabox}
+
+\footnotesize
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=7mm]
+\lstick{$a\ket0+b\ket1$} & \ctrl{1} & \rstick{} \\
+\lstick{$\ket+$}          & \targ{}  & \rstick{}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Usare l'autovettore di $X$]
+Poiché $X\ket+=\ket+$,
+\[
+\mathrm{CNOT}\bigl((a\ket0+b\ket1)\ket+\bigr)
+=a\ket0\ket+ + b\ket1 X\ket+.
+\]
+e il risultato si raccoglie a fattore, quindi il secondo qubit resta separabile dal primo:
+\[
+=a\ket0\ket+ + b\ket1\ket+
+=(a\ket0+b\ket1)\ket+.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 8F: interpretazione del caso $\ket+$}
+\footnotesize
+L'interpretazione del caso chiarisce che cosa distingua una registrazione da una interazione qualunque.
+
+\begin{nucleo}[Assenza di entanglement]
+La CNOT può creare correlazioni solo se l'azione condizionata produce due target distinguibili. In questo caso il target è lo stesso in entrambi i rami:
+\[
+\ket0\ket+ \longmapsto \ket0\ket+,
+\qquad
+\ket1\ket+ \longmapsto \ket1\ket+.
+\]
+\end{nucleo}
+
+\begin{metodobox}[Controllo finale]
+Lo stato finale resta fattorizzato:
+\[
+\ket{\psi}_{\rm out}=\ket{\psi}_{\rm control}\otimes\ket+.
+\]
+La porta controllata non entangla automaticamente: dipende dagli stati in ingresso.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio 8G: CNOT e phase kickback in una riga}
+\footnotesize
+Il ritorno di fase si riassume in una riga, ed è la manovra più usata negli algoritmi.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=7mm]
+\lstick{$a\ket0+b\ket1$} & \ctrl{1} & \rstick{} \\
+\lstick{$\ket-$}          & \targ{}  & \rstick{}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Usare l'autovettore con autovalore $-1$]
+Poiché $X\ket-=-\ket-$,
+\[
+\mathrm{CNOT}\bigl((a\ket0+b\ket1)\ket-\bigr)
+=a\ket0\ket- + b\ket1 X\ket-.
+\]
+mentre con il bersaglio nell'altro stato della base ruotata compare un segno che si trasferisce sul controllo:
+\[
+=a\ket0\ket- - b\ket1\ket-
+=(a\ket0-b\ket1)\ket-.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 8G: effetto del kickback}
+\footnotesize
+È opportuno fermarsi a osservare quale registro sia cambiato e quale no.
+
+\begin{metodobox}[Effetto sul controllo]
+Il target torna uguale a prima, ma il controllo riceve una $Z$:
+\[
+(a\ket0+b\ket1)\ket-
+\longmapsto
+(Z(a\ket0+b\ket1))\ket-.
+\]
+\end{metodobox}
+
+\begin{nucleo}[Idea da riutilizzare: effetto del kickback]
+Una computazione reversibile sul target può trasformarsi in una fase sul controllo. Questo è il meccanismo minimo dietro molti algoritmi a oracolo.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio 8H: CNOT è la propria inversa}
+\footnotesize
+Applicare due volte la stessa porta riporta allo stato di partenza, e il conto lo verifica.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=7mm]
+\lstick{$\ket{x}$} & \ctrl{1} & \ctrl{1} & \rstick{$\ket{x}$} \\
+\lstick{$\ket{y}$} & \targ{}  & \targ{}  & \rstick{$\ket{y}$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Calcolo bit per bit]
+Dopo la prima CNOT il target è $y\oplus x$. Dopo la seconda:
+\[
+(y\oplus x)\oplus x = y\oplus (x\oplus x)=y.
+\]
+Poiché applicare due volte lo scambio equivale a non fare nulla, la porta è la propria inversa:
+\[
+\mathrm{CNOT}^2=I.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 8I: controllo su $\ket0$ con due $X$}
+\footnotesize
+Con il controllo nello stato che non attiva la porta, l'operazione non ha alcun effetto.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=7mm]
+\lstick{$\ket{x}$} & \gate{X} & \ctrl{1} & \gate{X} & \rstick{$\ket{x}$} \\
+\lstick{$\ket{y}$} & \qw      & \targ{}  & \qw      & \rstick{$\ket{y\oplus\bar x}$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Passaggi]
+Il primo $X$ trasforma il controllo $x$ in $\bar x=1\oplus x$. La CNOT si attiva quindi quando il valore originale era $x=0$. L'ultimo $X$ ripristina il controllo.
+\end{metodobox}
+
+\begin{nucleo}[Uso pratico]
+I controlli su $0$ non sono nuove porte: sono controlli su $1$ preceduti e seguiti da una $X$ sul filo di controllo.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio 8J: dalla CNOT alla controlled-Z}
+\footnotesize
+Le porte controllate si trasformano l'una nell'altra cambiando la base del bersaglio.
+
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=7mm]
+\lstick{$\ket{x}$} & \qw      & \ctrl{1} & \qw      & \rstick{} \\
+\lstick{$\ket{y}$} & \gate{H} & \targ{}  & \gate{H} & \rstick{}
+\end{quantikz}
+\end{center}
+
+\begin{formulabox}[Identità circuitale]
+\[
+\mathrm{CZ}=(I\otimes H)\,\mathrm{CNOT}\,(I\otimes H).
+\]
+\end{formulabox}
+
+\begin{metodobox}[Motivazione]
+Sul target vale $HXH=Z$. Quindi la $X$ condizionata della CNOT diventa una $Z$ condizionata.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio 8J: controlled-Z come matrice}
+\footnotesize
+La matrice della porta ottenuta è diagonale, e questo la rende simmetrica fra i due qubit.
+
+\begin{formulabox}[Matrice per controlled-Z come matrice]
+\[
+\mathrm{CZ}=\mathrm{diag}(1,1,1,-1)
+=\begin{pmatrix}
+1&0&0&0\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&-1
+\end{pmatrix}.
+\]
+\end{formulabox}
+
+\begin{esempio}[Azione sulla base]
+\[
+\ket{00},\ket{01},\ket{10}\text{ restano invariati},
+\qquad
+\ket{11}\mapsto-\ket{11}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 8K: CZ su due stati $\ket+$}
+\scriptsize
+Applicata a due qubit in sovrapposizione, la porta produce un segno su un solo termine.
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=5mm]
+\lstick{$\ket+$} & \ctrl{1} & \rstick{} \\
+\lstick{$\ket+$} & \control{} & \rstick{}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Calcolo per cZ su due stati $\ket+$]
+\[
+\ket+\ket+=\frac{\ket{00}+\ket{01}+\ket{10}+\ket{11}}2.
+\]
+Applicata a due qubit entrambi in sovrapposizione, la porta cambia il segno del solo termine con entrambi a uno:
+\[
+\mathrm{CZ}\ket+\ket+
+=\frac{\ket{00}+\ket{01}+\ket{10}-\ket{11}}2.
+\]
+\end{esempio}
+\begin{nucleo}[Messaggio per cZ su due stati $\ket+$]
+Una porta controllata può modificare solo una fase e tuttavia cambiare radicalmente le interferenze successive.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio 8L: Bell state misurato in base $X$}
+\footnotesize
+Lo stato di Bell misurato in una base diversa mostra correlazioni altrettanto perfette.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=7mm]
+\lstick{$\ket0$} & \gate{H} & \ctrl{1} & \gate{H} & \meter{} & \cw \\
+\lstick{$\ket0$} & \qw      & \targ{}  & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Misurare in base $X$]
+Mettere una $H$ prima della misura equivale a misurare nella base $\{\ket+,\ket-\}$.
+\end{metodobox}
+
+\begin{esempio}[Stato prima delle due $H$]
+\[
+\ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 8L: calcolo della misura in base $X$}
+\footnotesize
+Il calcolo esplicito conferma che le correlazioni sopravvivono al cambio di base.
+
+\begin{esempio}[Applicare $H\otimes H$]
+\[
+(H\otimes H)\ket{00}=\frac{\ket{00}+\ket{01}+\ket{10}+\ket{11}}2,
+\]
+La stessa combinazione, ottenuta partendo dallo stato con entrambi i qubit a uno, ha segni alternati:
+\[
+(H\otimes H)\ket{11}=\frac{\ket{00}-\ket{01}-\ket{10}+\ket{11}}2.
+\]
+Sommando i due contributi:
+\[
+(H\otimes H)\ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 8L: lettura fisica della doppia base}
+\footnotesize
+È il punto in cui si vede che nessun modello a valori prestabiliti riproduce entrambi i casi.
+
+\begin{nucleo}[Correlazioni in due basi]
+Per $\ket{\Phi^+}$ gli esiti sono uguali sia misurando in $Z$, sia misurando in $X$:
+\[
+\Prob_Z(00)=\Prob_Z(11)=\frac12,
+\qquad
+\Prob_X(++)=\Prob_X(--)=\frac12.
+\]
+\end{nucleo}
+
+\begin{metodobox}[Cautela per lettura fisica della doppia base]
+Queste due correlazioni mostrano meglio la struttura quantistica rispetto a una sola misura in $Z$, ma non è ancora sufficiente per una dimostrazione di non-località: per quella servirà un test di Bell con scelte di misura appropriate.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio 8M: checklist per circuiti controllati}
+\footnotesize
+La lista di controlli chiude la serie sulle porte controllate.
+
+\begin{metodobox}[Procedura sempre uguale]
+\begin{enumerate}
+\item Fissare l'ordine della base: $00,01,10,11$.
+\item Espandere lo stato iniziale nella base computazionale.
+\item Applicare la porta controllata a ciascun termine della somma.
+\item Ricomporre lo stato finale, conservando coefficienti e fasi.
+\item Calcolare le probabilità come moduli quadri.
+\end{enumerate}
+\end{metodobox}
+
+\begin{nucleo}[Idea centrale]
+La CNOT è una matrice unitaria, e il disegno del circuito ne rappresenta l'azione. Il circuito serve a leggere tale azione senza perdere il controllo algebrico.
+\end{nucleo}
+\end{frame}
+\end{document}

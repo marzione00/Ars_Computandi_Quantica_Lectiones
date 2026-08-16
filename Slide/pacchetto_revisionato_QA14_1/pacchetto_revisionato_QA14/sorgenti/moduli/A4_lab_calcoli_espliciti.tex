@@ -1,0 +1,193 @@
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\title{Laboratorio: sequenze, misura e interferenza}
+\author{Quantum e Post-Quantum Computing}
+\date{}
+\renewcommand{\capitolocorrente}{Laboratorio 1 \textbullet\ Addendum: calcoli espliciti}
+
+
+\title[A4-lab-calcoli-espliciti]{Addendum laboratorio: calcoli espliciti}
+\renewcommand{\capitolocorrente}{Addendum laboratorio: calcoli espliciti}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Appendice A4}}}\\[1mm]
+    {\LARGE\structure{\textbf{Addendum laboratorio: calcoli espliciti}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbCalcoli}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+% =====================================================================
+\parteemblema{\EmbCalcoli}
+\section{Calcoli espliciti di sequenze, misura e interferenza}
+
+\begin{frame}[allowframebreaks,fragile]{Laboratorio: stati intermedi di una sequenza}
+\small
+Il laboratorio ripercorre in codice la sequenza appena svolta a mano, stampando ogni stato intermedio.
+
+\begin{labbox}[Obiettivo]
+Lo stesso circuito viene calcolato con vettori e matrici, registrando ogni stato intermedio.
+\end{labbox}
+
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+Z = np.array([[1, 0], [0, -1]], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+
+def prob(psi):
+    return np.abs(psi)**2
+
+psi0 = ket0
+psi1 = X @ psi0
+psi2 = H @ psi1
+
+print(psi0, psi1, psi2)
+print(prob(psi2))
+\end{lstlisting}
+
+\begin{verificabox}[Controlli]
+\[
+\ket{\psi_0}=\ket{0},
+\qquad
+\ket{\psi_1}=X\ket{0}=\ket{1},
+\qquad
+\ket{\psi_2}=H\ket{1}=\ket-.
+\]
+Le due componenti hanno lo stesso modulo, quindi la regola di Born
+assegna a ciascun esito lo stesso peso:
+\[
+\Prob(0)=\Prob(1)={1\over2}.
+\]
+\end{verificabox}
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Laboratorio: $HX$ e $XH$ non sono la stessa trasformazione}
+\small
+La verifica numerica conferma che le due matrici totali differiscono, e mostra di quanto.
+
+\begin{lstlisting}[style=pythoncourse]
+HX = H @ X
+XH = X @ H
+
+print(HX)
+print(XH)
+
+out_HX = HX @ ket0
+out_XH = XH @ ket0
+
+assert not np.allclose(HX, XH)
+assert np.allclose(out_HX, np.array([1, -1]) / np.sqrt(2))
+assert np.allclose(out_XH, np.array([1,  1]) / np.sqrt(2))
+\end{lstlisting}
+
+\begin{metodobox}[Interpretazione]
+Nella moltiplicazione matriciale l'ordine è parte del contenuto fisico: due matrici possono dare le stesse probabilità in una misura specifica e tuttavia preparare stati diversi.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Laboratorio: interferometro $H R_z(\phi) H$}
+L'interferometro si simula al variare del parametro, e la curva che ne risulta è la figura di frange.
+
+\begin{fisicabox}[Il codice che disegna le frange]
+Le poche righe seguenti producono, al variare del parametro, la curva delle probabilità: è la figura di interferenza del capitolo 1, calcolata anziché osservata. Chi la tracci in grafico ritrova i massimi e i minimi nelle stesse posizioni, e constata che il minimo vale esattamente zero, cosa che nessuna simulazione basata su somme di probabilità riuscirebbe a produrre.
+\end{fisicabox}
+
+\small
+\begin{lstlisting}[style=pythoncourse]
+def Rz(phi):
+    return np.array([[np.exp(-1j*phi/2), 0],
+                     [0, np.exp( 1j*phi/2)]], dtype=complex)
+
+def interferometro(phi):
+    psi0 = ket0
+    psi1 = H @ psi0
+    psi2 = Rz(phi) @ psi1
+    psi3 = H @ psi2
+    return psi1, psi2, psi3
+
+phi = np.pi/3
+psi1, psi2, psi3 = interferometro(phi)
+atteso = np.array([np.cos(phi/2), -1j*np.sin(phi/2)])
+assert np.allclose(psi3, atteso)
+print(prob(psi3))
+\end{lstlisting}
+
+\[
+\ket{\psi_f}=\begin{pmatrix}\cos(\phi/2)\\-\ii\sin(\phi/2)\end{pmatrix},
+\qquad
+\Prob(0)=\cos^2(\phi/2),
+\quad
+\Prob(1)=\sin^2(\phi/2).
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Laboratorio: misura con proiettori}
+\small
+La misura proiettiva si implementa applicando i proiettori e normalizzando il risultato.
+
+\begin{lstlisting}[style=pythoncourse]
+P0 = np.array([[1, 0], [0, 0]], dtype=complex)
+P1 = np.array([[0, 0], [0, 1]], dtype=complex)
+
+psi = np.array([np.sqrt(3)/2, 1j/2], dtype=complex)
+
+p0 = np.vdot(psi, P0 @ psi).real
+p1 = np.vdot(psi, P1 @ psi).real
+
+post0 = (P0 @ psi) / np.sqrt(p0)
+post1 = (P1 @ psi) / np.sqrt(p1)
+
+assert np.isclose(p0, 3/4)
+assert np.isclose(p1, 1/4)
+assert np.allclose(post0, ket0)
+assert np.allclose(post1, ket1)
+\end{lstlisting}
+
+\begin{verificabox}[Lettura]
+La misura produce una probabilità e, condizionatamente all'esito, un nuovo stato normalizzato.
+\end{verificabox}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratorio: valore atteso e varianza}
+\small
+Valore atteso e varianza si ottengono dalle stesse quantità, con due righe di codice.
+
+\begin{lstlisting}[style=pythoncourse]
+psi = np.array([np.sqrt(3)/2, 1j/2], dtype=complex)
+
+mean_Z = np.vdot(psi, Z @ psi).real
+mean_Z2 = np.vdot(psi, (Z @ Z) @ psi).real
+var_Z = mean_Z2 - mean_Z**2
+
+assert np.isclose(mean_Z, 1/2)
+assert np.isclose(mean_Z2, 1.0)
+assert np.isclose(var_Z, 3/4)
+\end{lstlisting}
+
+\[
+\langle Z\rangle={1\over2},
+\qquad
+\langle Z^2\rangle=1,
+\qquad
+(\Delta Z)^2={3\over4}.
+\]
+\end{frame}
+\end{document}

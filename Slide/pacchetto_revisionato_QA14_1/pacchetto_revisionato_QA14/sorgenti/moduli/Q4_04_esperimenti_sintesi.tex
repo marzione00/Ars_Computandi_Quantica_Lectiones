@@ -1,0 +1,749 @@
+% =====================================================================
+%  Capitolo 4 -- Hardware, rumore, compilazione e vincoli di esecuzione
+%
+%  Segue il capitolo 6 del manuale. Prende il posto del vecchio
+%  L04_algoritmi_avanzati, che ripeteva gli argomenti del capitolo 3.
+%  notazione essenziale, raccordi fra frame, riquadri di ancoraggio
+%  fisico, rimando al codice.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+\input{../comune/preambolo_l04}
+
+\renewcommand{\capitolocorrente}{Capitolo 4 \textbullet\ Hardware, rumore e correzione}
+
+\title[Capitolo 4 \textbullet\ Hardware e rumore]{Hardware, rumore, compilazione e vincoli di esecuzione}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q4-04-esperimenti-sintesi]{Esperimenti numerici e sintesi del capitolo}
+\renewcommand{\capitolocorrente}{Esperimenti numerici e sintesi del capitolo}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q4.04}}}\\[1mm]
+    {\LARGE\structure{\textbf{Esperimenti numerici e sintesi del capitolo}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbDispositivi}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\parteemblema{\EmbConteggi}
+\section[Laboratorio]{Laboratorio: misurare il rumore e vederlo agire}
+
+\begin{frame}[allowframebreaks=0.98]{Cinque esperimenti numerici: obiettivi}
+\small
+Il laboratorio del capitolo non insegna una libreria: mette alla prova
+le affermazioni delle sezioni precedenti su casi che si eseguono in
+pochi secondi. Ciascun esercizio segue il ciclo consueto, cioè modello,
+previsione analitica, implementazione, verifica, interpretazione, e
+ciascuno ha una previsione da confrontare con il risultato.
+
+\begin{metodobox}[Esperimento 1: la coerenza che si spegne]
+Si applica $n$ volte un canale di phase flip di probabilità $p$ allo
+stato $\ket+$ e si misura lungo $X$. La previsione è un contrasto
+$(1-2p)^{n}$, cioè un esponenziale nel numero di applicazioni. Si
+riporti in grafico il logaritmo del contrasto e si verifichi che sia una
+retta di pendenza $\ln(1-2p)$.
+\end{metodobox}
+
+\begin{metodobox}[Esperimento 2: sovrapposizione contro miscela]
+Si costruiscono due matrici densità, quella dello stato $\ket+$ e quella
+della miscela con uguali pesi di $\ket{0}$ e $\ket{1}$. Si verifichi che le
+diagonali coincidano e le fuori diagonale no, e che una misura lungo $Z$
+non le distingua mentre una misura lungo $X$ le separi completamente.
+\end{metodobox}
+
+
+
+\begin{metodobox}[Esperimento 3: coerente contro stocastico]
+Si simulino $G$ porte affette in un caso da una rotazione sistematica di
+angolo $\epsilon$ e nell'altro da una rotazione di ampiezza $\epsilon$ e
+segno casuale. Si riporti l'errore finale in funzione di $G$: la
+previsione è una crescita quadratica nel primo caso e lineare nel
+secondo, e le due curve devono divergere.
+\end{metodobox}
+
+\begin{metodobox}[Esperimento 4: correzione della lettura]
+Si costruisca una matrice di confusione asimmetrica, con probabilità di
+leggere zero al posto di uno doppia rispetto a quella opposta, la si
+applichi a una distribuzione nota e si recuperi l'originale invertendo.
+Si verifichi che su dati rumorosi compaiano probabilità negative, e si
+implementi la proiezione sul simplesso.
+\end{metodobox}
+
+\begin{metodobox}[Esperimento 5: il codice a tre qubit]
+Si codifichi uno stato generico, si inietti un errore $X$ su un qubit
+scelto a caso, si misurino le due parità e si applichi la correzione. Si
+ripeta iniettando un $Z$ e si constati che la sindrome resta $+1,+1$:
+è la cecità del codice sugli errori di fase, verificata anziché
+raccontata.
+\end{metodobox}
+
+
+
+\begin{errorebox}[Tre errori di metodo che il laboratorio deve evitare]
+\begin{itemize}\itemsep0.25em
+\item Confrontare due configurazioni eseguendo tutte le ripetizioni
+dell'una e poi tutte quelle dell'altra: la deriva del dispositivo
+diventa indistinguibile dall'effetto cercato, e le esecuzioni vanno
+interlacciate a blocchi piccoli.
+\item Riportare una differenza inferiore all'errore statistico. Con $S$
+ripetizioni la soglia di significatività vale circa $1/\sqrt S$, e una
+differenza del due per cento su mille ripetizioni non è un risultato.
+\item Giudicare un circuito dal vettore di stato stampato dal
+simulatore. Nessun dispositivo lo restituisce, e il criterio di
+correttezza resta la distribuzione delle misure.
+\end{itemize}
+\end{errorebox}
+\end{frame}
+
+
+% =====================================================================
+\parteemblema{\EmbDecoerenza}
+\section[Problemi svolti: canali]{Problemi svolti: canali, tempi e accumulo degli errori}
+
+\begin{frame}{Sequenza dei calcoli numerici}
+\small
+La serie che segue riprende le grandezze introdotte nella prima metà del
+capitolo e le calcola su casi in cui i numeri si scrivono per intero. Lo
+scopo è costruire un senso degli
+ordini di grandezza: senza sapere quanto valga una fedeltà di
+$0{,}999$ su un circuito di mille porte, ogni discussione sulle
+prospettive dei dispositivi fisici resta priva di peso.
+
+I problemi procedono dal singolo canale al circuito completo. I primi
+tre riguardano un solo qubit e si fanno a mente; i successivi
+introducono la dipendenza dal numero di porte, e gli ultimi collegano le
+grandezze di specifica alla probabilità di successo di un algoritmo.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 1: il canale di phase flip su uno stato in sovrapposizione}
+\footnotesize
+Il primo problema riguarda l'errore che nessuna misura diretta rivela.
+
+\begin{esempio}[Consegna]
+Applicare il canale di phase flip di probabilità $p$ allo stato
+$\ket+$ e determinare la matrice densità risultante, la probabilità
+degli esiti nella base $Z$ e il contrasto in una misura lungo $X$.
+\end{esempio}
+
+\textbf{Stato di partenza.}
+\[
+\rho=\proj{+}=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+
+\textbf{Azione del canale.} Con $Z\rho Z$ i termini fuori diagonale
+cambiano segno, quindi
+\[
+\mathcal{E}(\rho)=(1-p)\rho+pZ\rho Z
+=\frac12\begin{pmatrix}1&1-2p\\1-2p&1\end{pmatrix}.
+\]
+
+
+
+\textbf{Esiti lungo $Z$.} Gli elementi diagonali valgono entrambi $1/2$
+per qualunque $p$: la misura nella base computazionale non rileva nulla.
+
+\textbf{Esiti lungo $X$.} La probabilità di ottenere $+$ vale
+$\bra{+}\mathcal{E}(\rho)\ket{+}=1-p$, quella di ottenere $-$ vale $p$,
+e il contrasto vale
+\[
+V=\Prob(+)-\Prob(-)=1-2p .
+\]
+
+\begin{nucleo}[Interpretazione del calcolo]
+Un errore di fase è invisibile alla misura nella base in cui si legge di
+norma, e visibile soltanto ruotando la base. È il motivo per cui la
+caratterizzazione di un dispositivo richiede misure in basi diverse, e
+per cui un circuito può fallire senza che alcuna lettura diretta ne dia
+segnale.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 2: ripetizioni del canale e decadimento esponenziale}
+\footnotesize
+Ripetendo il canale si passa dalla singola applicazione al comportamento su un circuito lungo.
+
+\begin{esempio}[Consegna]
+Applicare $n$ volte lo stesso canale di phase flip e determinare il
+contrasto finale. Stabilire dopo quante applicazioni esso scenda sotto
+$1/e$ per $p=10^{-3}$.
+\end{esempio}
+
+\textbf{Composizione.} Il canale agisce sui termini fuori diagonale
+moltiplicandoli per $1-2p$, e la composizione di $n$ applicazioni
+moltiplica per $(1-2p)^{n}$. Quindi
+\[
+V_n=(1-2p)^{n}\simeq e^{-2pn}\quad\text{per }p\ll1 .
+\]
+
+\textbf{Soglia.} Si impone $2pn=1$, cioè
+\[
+n^{*}=\frac{1}{2p}=\frac{1}{2\cdot10^{-3}}=500 .
+\]
+
+\begin{nucleo}[Il legame con $T_2$]
+Se ciascuna applicazione dura un tempo $\tau$, il modello prevede un decadimento pari a
+$e^{-2p t/\tau}$ e per confronto con $e^{-t/T_2}$ si ottiene
+$T_2=-\tau/\ln(1-2p)\simeq\tau/(2p)$ per $p\ll1$. Le due grandezze, probabilità di errore per porta e
+tempo di coerenza, sono quindi la stessa informazione espressa in unità
+diverse, e passare dall'una all'altra richiede soltanto la durata della
+porta.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 3: smorzamento d'ampiezza e stato stazionario}
+\footnotesize
+Il canale che descrive la perdita di energia ha un solo stato fisso, e il conto lo individua.
+
+\begin{esempio}[Consegna]
+Determinare l'azione del canale di smorzamento d'ampiezza di parametro
+$\gamma$ su uno stato generico, e individuare gli stati che esso lascia
+invariati.
+\end{esempio}
+
+\textbf{Azione sugli elementi.} Con gli operatori di Kraus della
+sezione sui canali si ottiene
+\[
+\mathcal{E}\!\begin{pmatrix}\rho_{00}&\rho_{01}\\ \rho_{10}&\rho_{11}\end{pmatrix}
+=\begin{pmatrix}\rho_{00}+\gamma\rho_{11} & \sqrt{1-\gamma}\,\rho_{01}\\
+\sqrt{1-\gamma}\,\rho_{10} & (1-\gamma)\rho_{11}\end{pmatrix}.
+\]
+
+\textbf{Stato stazionario.} Imponendo $\mathcal{E}(\rho)=\rho$ si trova
+$\rho_{11}=0$ e $\rho_{01}=0$, cioè $\rho=\proj{0}$: l'unico stato fisso
+è lo stato fondamentale.
+
+\framebreak
+
+\begin{nucleo}[Le tre conseguenze]
+La popolazione dello stato eccitato decade con fattore $1-\gamma$, e per
+$n$ applicazioni con $e^{-\gamma n}$: è il decadimento che definisce
+$T_1$. La coerenza decade con $\sqrt{1-\gamma}$, cioè con la radice, ed è
+la ragione algebrica della disuguaglianza $T_2\le 2T_1$. E poiché
+l'unico stato fisso è $\ket{0}$, il canale non è unitale: a differenza dei
+canali di Pauli, non lascia invariata la miscela disordinata.
+\end{nucleo}
+
+\begin{fisicabox}[Corrispondenza con il dispositivo]
+Il parametro $\gamma$ è la probabilità che il qubit ceda il proprio
+quanto di energia all'ambiente durante l'operazione. Nei circuiti
+superconduttivi l'ambiente in questione è costituito dai modi del
+risuonatore e dai difetti a due livelli del materiale; negli ioni
+intrappolati è l'emissione spontanea. In entrambi i casi il processo ha
+una direzione sola perché l'ambiente è freddo rispetto all'energia della
+transizione, e infatti riscaldando il dispositivo compaiono transizioni
+verso l'alto.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 4: dalla fedeltà di porta alla probabilità di successo}
+\footnotesize
+Il problema che segue è quello eseguito operativamente prima di lanciare un circuito.
+
+\begin{esempio}[Consegna]
+Un circuito impiega $200$ porte a un qubit con fedeltà $0{,}9995$ e
+$120$ porte a due qubit con fedeltà $0{,}99$. Stimare la probabilità che
+l'esecuzione avvenga senza errori, e stabilire quale delle due famiglie
+domini il bilancio.
+\end{esempio}
+
+\textbf{Impostazione.} In un modello indipendente stocastico semplificato, interpretando le fedeltà come probabilità di sopravvivenza per porta, la probabilità di
+esecuzione pulita è il prodotto:
+\[
+P=(0{,}9995)^{200}\cdot(0{,}99)^{120}.
+\]
+
+\textbf{Calcolo.} Passando ai logaritmi,
+\[
+200\cdot5\cdot10^{-4}=0{,}10,
+\qquad
+120\cdot10^{-2}=1{,}20,
+\]
+quindi $P\simeq e^{-1{,}30}=0{,}27$.
+
+\framebreak
+
+\begin{nucleo}[Interpretazione]
+Le porte a due qubit contribuiscono per $1{,}20$ contro $0{,}10$, cioè
+per il novantadue per cento dell'errore complessivo, pur essendo meno
+numerose. È la ragione per cui le schede tecniche riportano la fedeltà a
+due qubit come cifra caratteristica, e per cui l'ottimizzazione dei
+circuiti mira a ridurre quelle porte anche al prezzo di aggiungerne molte
+a un qubit.
+\end{nucleo}
+
+\begin{esempio}[Variante: che cosa cambia con l'instradamento]
+Se i qubit coinvolti non sono adiacenti, e se ciascuna porta a due qubit
+richiede in media due scambi, il numero effettivo passa da $120$ a
+$120\cdot(1+2\cdot3)=840$, poiché ogni scambio costa tre porte native.
+Allora $840\cdot10^{-2}=8{,}4$ e $P\simeq e^{-8{,}5}=2\cdot10^{-4}$: lo
+stesso circuito diventa inutilizzabile per la sola topologia.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 5: errore coerente contro errore stocastico}
+\footnotesize
+I due tipi di errore si confrontano sugli stessi numeri, e il divario sorprende.
+
+\begin{esempio}[Consegna]
+Una porta di rotazione è tarata con un errore di angolo
+$\epsilon=2\cdot10^{-3}$ radianti. Confrontare l'errore accumulato su
+$G=500$ porte nel caso in cui l'errore sia sistematico e nel caso in cui
+il segno sia casuale.
+\end{esempio}
+
+\textbf{Caso sistematico.} Gli angoli si sommano: l'errore totale vale
+$G\epsilon=1$ radiante, e l'infedeltà è dell'ordine di
+$\sin^{2}(G\epsilon/2)=\sin^{2}(0{,}5)=0{,}23$.
+
+\textbf{Caso casuale.} Gli angoli compiono un cammino aleatorio e la
+deviazione tipica vale $\sqrt G\,\epsilon=4{,}5\cdot10^{-2}$, con
+infedeltà dell'ordine di $(\sqrt G\epsilon/2)^{2}=5\cdot10^{-4}$.
+
+\framebreak
+
+\begin{nucleo}[Il rapporto fra i due]
+Il rapporto fra le due infedeltà vale $0{,}23/(5\cdot10^{-4})=460$, cioè
+dell'ordine di $G$, in accordo con la diversa legge di accumulo appena ricavata per errori coerenti e casuali. Due macchine con la medesima
+infedeltà per porta, misurata su una porta sola, danno dunque esiti che
+differiscono di oltre due ordini di grandezza su un circuito di
+cinquecento porte, e nessuna misura a porta singola distingue i due
+casi.
+\end{nucleo}
+
+\begin{metodobox}[Come si converte il primo caso nel secondo]
+Il randomized compiling inserisce prima e dopo ciascuna porta una coppia
+di operatori di Pauli scelti a caso e compensati, in modo che
+l'operazione logica resti la stessa mentre l'errore sistematico viene
+riorientato a caso a ogni ripetizione. Il costo è nullo in porte a due
+qubit e la resa è la trasformazione di $(G\epsilon)^{2}$ in
+$G\epsilon^{2}$.
+\end{metodobox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 6: numero di ripetizioni richiesto}
+\footnotesize
+La scelta del numero di ripetizioni non è un dettaglio operativo, e il conto lo mostra.
+
+\begin{esempio}[Consegna]
+Si vuole stabilire se un circuito produca l'esito corretto con
+probabilità $0{,}52$ anziché $0{,}50$. Determinare il numero di
+ripetizioni necessario per una conclusione a tre deviazioni standard, e
+discutere che cosa accada se il dispositivo deriva dell'uno per cento in
+un'ora.
+\end{esempio}
+
+\textbf{Errore statistico.} Con $p\simeq1/2$ si ha
+$\sigma=1/(2\sqrt S)$. Si richiede $3\sigma<\Delta=0{,}02$, quindi
+\[
+S>\left(\frac{3}{2\cdot0{,}02}\right)^{2}=5625 .
+\]
+
+\framebreak
+
+\textbf{Effetto della deriva.} Se la stima richiede un tempo durante il
+quale la macchina si sposta dell'uno per cento, l'errore sistematico
+vale $0{,}01$, cioè metà dell'effetto cercato: aumentare $S$ non serve,
+perché $\sigma$ scende sotto la deriva e la stima converge a un valore
+sbagliato.
+
+\begin{nucleo}[La conclusione operativa]
+Aumentare il numero di ripetizioni non peggiora la statistica in sé, ma oltre un certo punto il beneficio marginale è annullato dal drift non modellato: gli shot aggiuntivi riducono la varianza e non il bias. Il rimedio è
+l'interlacciamento: si alternano le due configurazioni a blocchi di
+poche centinaia di ripetizioni, cosicché la deriva agisca ugualmente su
+entrambe e si elida nella differenza.
+\end{nucleo}
+
+\begin{codicebox}
+La simulazione lo mostra in venti righe: si
+genera una serie di esiti con probabilità che deriva linearmente nel
+tempo, si stima la differenza fra due configurazioni prima in blocchi
+separati e poi interlacciati, e si confrontano le due stime con il
+valore vero.
+\end{codicebox}
+\end{frame}
+
+% =====================================================================
+\parteemblema{\EmbCorrezione}
+\section[Problemi svolti: codici]{Problemi svolti: sindromi, distanze e risorse}
+
+\begin{frame}{Cinque conti sulla correzione}
+\small
+La seconda serie riguarda la parte del capitolo che più facilmente resta
+astratta. Tutti i conti si eseguono a mano, e ciascuno risponde a una
+domanda che ricorre nella progettazione: quale errore produce quale
+sindrome, quanti qubit occorrono per una data affidabilità, e dove
+finisca la maggior parte di essi.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 7: sindrome del codice a tre qubit, verificata}
+\footnotesize
+La sindrome si verifica per calcolo diretto anziché per via generale.
+
+\begin{esempio}[Consegna]
+Codificato lo stato $\alpha\ket{000}+\beta\ket{111}$, applicare $X_2$ e
+verificare per calcolo diretto i valori delle due parità
+$S_1=Z_1Z_2$ e $S_2=Z_2Z_3$. Ripetere con $Z_2$ e commentare.
+\end{esempio}
+
+\textbf{Errore di scambio sul secondo qubit.}
+\[
+X_2\big(\alpha\ket{000}+\beta\ket{111}\big)=\alpha\ket{010}+\beta\ket{101}.
+\]
+Su $\ket{010}$: i primi due qubit sono discordi, quindi $S_1=-1$; il
+secondo e il terzo sono discordi, quindi $S_2=-1$. Su $\ket{101}$ i
+segni sono gli stessi. La sindrome vale dunque $(-1,-1)$ per entrambi i
+termini, ed è per questo che la misura non separa la sovrapposizione:
+essa dà lo stesso esito sui due rami.
+
+\framebreak
+
+\textbf{Errore di fase sul secondo qubit.}
+\[
+Z_2\big(\alpha\ket{000}+\beta\ket{111}\big)=\alpha\ket{000}-\beta\ket{111}.
+\]
+Le parità restano $(+1,+1)$, poiché nessun qubit ha cambiato valore. La
+sindrome è quella dell'assenza di errore, mentre lo stato logico è stato
+alterato in modo irreparabile.
+
+\begin{nucleo}[La lettura corretta del risultato]
+La misura di sindrome non è cieca per un difetto di calibrazione ma per
+costruzione: gli operatori $Z_1Z_2$ e $Z_2Z_3$ commutano con $Z_2$,
+quindi non possono rivelarlo. In generale un errore è rivelabile se e
+soltanto se anticommuta con almeno un generatore, e questo criterio,
+enunciato nella sezione sul formalismo stabilizer, si verifica qui in
+due righe.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 8: quando è conveniente codificare, e quando no}
+\footnotesize
+Il bilancio di un codice va fatto includendo il costo del circuito che lo applica.
+
+\begin{esempio}[Consegna]
+Determinare per quali valori di $p$ il codice a tre qubit riduca
+l'errore, tenendo conto che il circuito di codifica e di sindrome
+impiega $m$ porte anch'esse imperfette.
+\end{esempio}
+
+\textbf{Senza circuito.} La formula esatta è $p_L=3p^2-2p^3$, quindi la codifica
+è conveniente per $p<1/2$. L'approssimazione $p_L\simeq3p^2$ dà invece la condizione sufficiente $p<1/3$ nel regime small-$p$.
+
+\textbf{Con circuito imperfetto.} Il circuito aggiunge un termine
+dell'ordine di $mp$, quindi
+\[
+p_L\simeq 3p^{2}+m p ,
+\]
+e la condizione diventa $3p^{2}+mp<p$, ossia
+\[
+p<\frac{1-m}{3}.
+\]
+
+
+
+\begin{nucleo}[La conclusione, che è severa]
+Con $m\ge1$ la disuguaglianza non ha soluzione: se il circuito di
+correzione costa anche una sola porta con la stessa fedeltà delle altre,
+la codifica non guadagna nulla. Il conto è volutamente grossolano e la
+soluzione reale sta nella tolleranza ai guasti, che riduce il
+coefficiente davanti a $mp$ facendo sì che un guasto singolo non si
+propaghi; ma la lezione resta, ed è che il bilancio di un codice va
+sempre fatto includendo il costo della sua stessa applicazione.
+\end{nucleo}
+
+\begin{fisicabox}[Utilità del modello approssimato]
+Mostra che la correzione d'errore non è un accessorio da applicare a
+posteriori a un dispositivo qualunque. Occorre che la macchina sia già
+buona prima di correggere, e la soglia è la formulazione precisa di
+questo requisito. Un dispositivo sopra soglia non si aggiusta con più
+qubit, esattamente come un fascio che abbia già perso coerenza non si
+recupera aggiungendo fenditure.
+\end{fisicabox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 9: distanza necessaria e numero di qubit}
+\footnotesize
+Il problema traduce un obiettivo di affidabilità in un numero di qubit.
+
+\begin{esempio}[Consegna]
+Con $p=2\cdot10^{-3}$ e soglia $p_{\rm th}=10^{-2}$, determinare la
+distanza del surface code necessaria a ottenere $p_L=10^{-9}$, e il
+numero di qubit fisici per qubit logico.
+\end{esempio}
+
+
+
+\figuraslide[0.46]{\DiagQubitFisici}
+
+
+\textbf{Impostazione.} Con
+$p_L\simeq(p/p_{\rm th})^{\lfloor(d+1)/2\rfloor}$ e
+$p/p_{\rm th}=0{,}2$:
+\[
+0{,}2^{k}=10^{-9}
+\ \Longrightarrow\
+k=\frac{9}{\log_{10}5}=\frac{9}{0{,}699}=12{,}9\ \rightarrow\ k=13 .
+\]
+
+\textbf{Distanza.} Da $\lfloor(d+1)/2\rfloor=13$ segue $d=25$.
+
+\textbf{Qubit.} Con circa $2d^{2}$ qubit fisici per qubit logico:
+\[
+2\cdot25^{2}=1250 .
+\]
+
+
+
+\begin{esempio}[Variante: che cosa cambia migliorando la fedeltà]
+Con $p=10^{-3}$ il rapporto scende a $0{,}1$ e serve $k=9$, quindi
+$d=17$ e $2\cdot17^{2}=578$ qubit. Dimezzare la probabilità di errore
+per porta dimezza il numero di qubit fisici richiesti.
+\end{esempio}
+
+\begin{nucleo}[Rilevanza della fedeltà rispetto al numero di qubit]
+Il numero di qubit dipende dalla fedeltà attraverso il logaritmo del
+rapporto con la soglia, e quel logaritmo compare al denominatore
+dell'esponente. Un fattore due sulla fedeltà vale quindi un fattore due
+sui qubit, mentre un fattore due sui qubit disponibili non cambia
+$p_L$ di alcun ordine di grandezza. È la ragione per cui una macchina
+con pochi qubit molto buoni è più vicina all'obiettivo di una con molti
+qubit mediocri.
+\end{nucleo}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 10: tracciamento dei qubit fisici}
+\footnotesize
+Il conto delle risorse mostra dove finisca la maggior parte dei qubit di una macchina corretta.
+
+\begin{esempio}[Consegna]
+Un algoritmo richiede $2000$ qubit logici e $10^{9}$ porte $T$.
+Stimare il numero di qubit fisici, assumendo $d=25$, e la frazione
+dedicata alla distillazione degli stati magici.
+\end{esempio}
+
+\framebreak
+
+\figuraslide[0.48]{\DiagBudgetErrore}
+
+
+\textbf{Memoria logica.} $2000\cdot1250=2{,}5\cdot10^{6}$ qubit fisici.
+
+\textbf{Distillazione.} Una fabbrica di stati magici occupa
+tipicamente lo spazio di alcune decine di qubit logici e produce uno
+stato ogni pochi cicli di codice. Per sostenere $10^{9}$ porte $T$ in un
+tempo ragionevole occorrono molte fabbriche in parallelo, e nelle stime
+di letteratura esse assorbono da metà a due terzi dell'area totale.
+
+\textbf{Totale.} L'ordine di grandezza risultante è di alcuni milioni di
+qubit fisici, con la maggior parte impiegata nella produzione degli stati che rendono il calcolo universale.
+
+\framebreak
+
+\begin{nucleo}[Il capovolgimento rispetto al capitolo 3]
+Nel capitolo 3 il costo di un algoritmo si contava in porte, e la
+trasformata di Fourier appariva la parte onerosa. Qui il conto si
+capovolge: le porte del gruppo di Clifford, fra cui quelle della
+trasformata, sono quasi gratuite sul codice, mentre le rotazioni non
+Clifford dominano. Progettare un algoritmo per dispositivi con correzione d'errore
+significa quindi minimizzare una grandezza diversa da quella che si
+minimizzava nel capitolo precedente.
+\end{nucleo}
+
+\begin{codicebox}
+Il conto si automatizza in una funzione di tre
+parametri, fedeltà, soglia e obiettivo di errore logico, che restituisce
+distanza e numero di qubit. Riportando in grafico il risultato in
+funzione della fedeltà si ottiene la curva che compare in tutte le
+tabelle di marcia, e la si può confrontare con i valori dichiarati dai
+costruttori.
+\end{codicebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Problema 11: leggere una scheda tecnica}
+\footnotesize
+L'ultimo problema insegna a leggere i dati che un costruttore pubblica.
+
+\begin{esempio}[Consegna]
+Una scheda riporta: $T_1=\SI{120}{\micro\second}$,
+$T_2=\SI{90}{\micro\second}$, durata della porta a due qubit
+$\SI{300}{\nano\second}$, fedeltà media a due qubit $0{,}994$, errore di
+lettura $2\%$. Stabilire la profondità massima utile e se i dati siano
+fra loro coerenti.
+\end{esempio}
+
+\textbf{Coerenza dei dati.} Si verifica $T_2\le2T_1$: $90\le240$,
+soddisfatta. Da $T_2$ e dalla durata della porta si ricava un errore per
+porta dovuto alla sola decoerenza:
+\[
+\frac{\SI{300}{\nano\second}}{\SI{90}{\micro\second}}=3{,}3\cdot10^{-3},
+\]
+maggiore dell'infedeltà dichiarata $6\cdot10^{-3}$ per un fattore due
+soltanto: i due dati sono compatibili, e la decoerenza spiega circa metà
+dell'errore di porta.
+
+\framebreak
+
+\textbf{Profondità utile.} Con infedeltà $6\cdot10^{-3}$ per porta a due
+qubit, la probabilità di esecuzione pulita scende a $1/e$ dopo
+\[
+G^{*}=\frac{1}{6\cdot10^{-3}}\simeq 170
+\]
+porte a due qubit. Aggiungendo l'errore di lettura del due per cento per
+qubit misurato, un circuito su dieci qubit perde un ulteriore
+$1-0{,}98^{10}=18\%$.
+
+\begin{nucleo}[Conclusione]
+La macchina descritta esegue con esito significativo circa centosettanta
+porte a due qubit, che sono poche decine di porte logiche dopo la
+compilazione su una topologia locale. È un dispositivo adatto a
+dimostrazioni e a caratterizzazione, non ad algoritmi con vantaggio
+dimostrato, e il capitolo successivo si occupa proprio di che cosa si
+possa fare in questo regime.
+\end{nucleo}
+\end{frame}
+
+\parteemblema{\EmbDispositivi}
+\section[Sintesi e verifica]{Sintesi del capitolo e autoverifica}
+
+\begin{frame}[allowframebreaks=0.98]{Quadro riassuntivo del rumore e della correzione}
+\small
+Il capitolo ha attraversato canali, decoerenza, codici e soglie. Quel che
+segue è la parte che va ricordata quando le formule non saranno più a portata
+di mano.
+
+\begin{nucleo}[Sintesi]
+\begin{enumerate}\itemsep0.3em
+\item \parolachiave{Il registro non è isolato.} Lo stato si descrive con
+una matrice densità e l'evoluzione con un canale, cioè una somma di
+termini $K\rho K^{\dagger}$. La forma non è postulata: discende
+dall'ipotesi che il sistema allargato sia chiuso.
+\item \parolachiave{L'errore è informazione che se ne va.} Il termine
+fuori diagonale si moltiplica per la sovrapposizione fra i due stati
+dell'ambiente, e quella quantità è la visibilità delle frange.
+\item \parolachiave{La decoerenza spiega il passaggio al classico.} Il
+tasso cresce con il quadrato della separazione fra le alternative, e fra
+un fotone e un granello di polvere ci sono trenta ordini di grandezza di
+tempo di sopravvivenza.
+\end{enumerate}
+\end{nucleo}
+
+\framebreak
+
+\begin{nucleo}[Sintesi, seconda parte]
+\begin{enumerate}\itemsep0.3em
+\setcounter{enumi}{3}
+\item \parolachiave{Non tutti gli errori sono uguali.} Quelli coerenti
+si sommano in ampiezza e crescono come $(G\epsilon)^{2}$, quelli
+stocastici in probabilità e crescono come $G\epsilon^{2}$.
+\item \parolachiave{La correzione è possibile.} Si distribuisce anziché
+copiare, si misura una relazione anziché uno stato, e la misura stessa
+discretizza gli errori continui.
+\item \parolachiave{Sotto la soglia il problema cambia natura.} Da
+limite di principio diventa problema ingegneristico, e il prezzo si misura in qubit
+fisici per qubit logico e in porte $T$ da distillare.
+\end{enumerate}
+\end{nucleo}
+
+\framebreak
+
+\begin{errorebox}[Quattro affermazioni da non fare]
+\begin{itemize}\itemsep0.25em
+\item Che la decoerenza dipenda dall'osservazione da parte di un
+soggetto: nella derivazione non compare alcun osservatore.
+\item Che due macchine con la stessa fedeltà media si comportino allo
+stesso modo: la struttura degli errori conta quanto la loro ampiezza, e
+la soglia si esprime in norma diamante.
+\item Che il numero di qubit sia l'indicatore del progresso: sotto
+soglia i qubit si accumulano, sopra soglia non servono a nulla, e la
+grandezza determinante è la fedeltà.
+\item Che la correzione d'errore elimini il rumore: lo rende
+reversibile a un costo, e il costo domina il bilancio di ogni algoritmo
+realistico.
+\end{itemize}
+\end{errorebox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Autoverifica}
+\small
+Le domande che seguono si rispondono con i soli strumenti del capitolo, e servono a verificare di averlo percorso.
+
+\begin{block}{Domande di controllo}
+\begin{enumerate}\itemsep0.3em
+\item Scrivere gli operatori di Kraus del canale di phase flip e
+verificare che soddisfino la condizione di conservazione della traccia.
+\item Stabilire perché la disuguaglianza $T_2\le 2T_1$ non possa essere
+violata, e che cosa si dovrebbe concludere da una misura che la violi.
+\item Calcolare il tempo di decoerenza di una sovrapposizione in cavità
+con $\bar n=25$ e $T_c=\SI{130}{\milli\second}$, e confrontarlo con il
+tempo di svuotamento del campo.
+\item Dire quante ripetizioni occorrano per distinguere due probabilità
+che differiscono di $0{,}01$ con tre deviazioni standard.
+\end{enumerate}
+\end{block}
+
+\framebreak
+
+\begin{block}{Domande di controllo, seconda parte}
+\begin{enumerate}\itemsep0.3em
+\setcounter{enumi}{4}
+\item Motivare perché la misura delle due parità $Z_1Z_2$ e $Z_2Z_3$ non
+distrugga la sovrapposizione logica, servendosi del prodotto
+$\braket{E_1}{E_0}$.
+\item Verificare che il codice a tre qubit contro lo scambio non rilevi
+un errore $Z$, e indicare quale cambio di base rimedi.
+\item Determinare la distanza necessaria a ottenere $p_L=10^{-9}$ con
+$p=2\cdot10^{-3}$ e soglia $10^{-2}$, e il numero di qubit fisici che ne
+consegue.
+\item Spiegare per quale ragione il conteggio delle porte $T$ abbia
+sostituito il conteggio complessivo delle porte come misura del costo di
+un algoritmo corretto.
+\end{enumerate}
+\end{block}
+
+\framebreak
+
+\begin{block}{Che cosa segue}
+Il capitolo ha precisato che cosa separi un circuito corretto da
+un'esecuzione utile, e a quale prezzo quella distanza si colmi. Restano
+aperte due questioni, che occupano i capitoli successivi.
+
+La prima riguarda ciò che si può fare senza correzione, con i
+dispositivi rumorosi disponibili oggi: è il territorio degli algoritmi
+variazionali e della simulazione, dove il criterio di successo è il confronto equo con il migliore metodo classico.
+
+La seconda riguarda le conseguenze di quanto stabilito nel capitolo 3
+sulla sicurezza dei sistemi in uso, e le contromisure che non richiedono
+alcun dispositivo quantistico: è la crittografia post-quantistica, con la
+sua tempistica dettata dalla durata richiesta alla riservatezza dei dati di oggi.
+\end{block}
+\end{frame}
+\end{document}

@@ -1,0 +1,1367 @@
+% =====================================================================
+%  Capitolo 1 -- Fondamenti
+%  Dal problema del calcolo quantistico al formalismo della meccanica
+%  quantistica: spazi di Hilbert, onde e corpuscoli, quanti, spin.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+
+\title[Capitolo 1 \textbullet\ Fondamenti]{Fondamenti}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\renewcommand{\frontespiziocapitolo}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+      {\small\structure{\textbf{Unità Q1.05}}}\\[1mm]
+      {\LARGE\structure{\textbf{#2}}}\\[2mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+      {\small\corsoautori}\\[0.8mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vspace{2mm}
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Capitolo 1 \textbullet\ Fondamenti di meccanica quantistica per il calcolo}
+
+
+\title[Q1-05-qubit-pauli-circuiti]{Qubit, Pauli e circuiti}
+\renewcommand{\capitolocorrente}{Qubit, Pauli e circuiti}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q1.05}}}\\[1mm]
+    {\LARGE\structure{\textbf{Qubit, Pauli e circuiti}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbBloch}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\parteemblema{\EmbBloch}
+\section{Applicazioni del formalismo}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{L'osservabile più generale di un qubit}
+\setlength{\parskip}{0.34em}%
+\small
+Poiché $\{I,\sigma_x,\sigma_y,\sigma_z\}$ è una base dello spazio delle matrici hermitiane $2\times2$, ogni osservabile di un sistema a due stati si scrive
+\[
+A=a\,I+b\,(\hat n\cdot\vect\sigma),
+\qquad a,b\in\Real,\quad |\hat n|=1 .
+\]
+Poiché $(\hat n\cdot\vect\sigma)^{2}=I$, gli autovalori di $\hat n\cdot\vect\sigma$ sono $\pm1$, e quindi quelli di $A$ sono $a\pm b$. I proiettori sui due autospazi si ottengono in forma chiusa:
+\[
+P_\pm=\frac{I\pm\hat n\cdot\vect\sigma}{2}.
+\]
+
+\begin{esempio}[Verifica delle proprietà dei proiettori]
+Usando $(\hat n\cdot\vect\sigma)^{2}=I$:
+\[
+\begin{gathered}
+P_\pm^{2}=\frac{I\pm 2\hat n\cdot\vect\sigma+I}{4}=\frac{I\pm\hat n\cdot\vect\sigma}{2}=P_\pm \\[1mm]
+P_++P_-=I \\[1mm]
+P_+P_-=\frac{I-(\hat n\cdot\vect\sigma)^{2}}{4}=0 .
+\end{gathered}
+\]
+Inoltre $\operatorname{tr}P_\pm=1$, poiché le matrici di Pauli hanno traccia nulla: ciascun autospazio ha dimensione uno.
+\end{esempio}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Osservabile generale di un qubit: caso numerico}
+\small
+Un'osservabile generica si costruisce combinando le matrici di Pauli, e il caso numerico ne mostra il procedimento.
+
+\begin{esempio}[Calcolo completo su un caso numerico]
+Sia $A=3I+2(\hat n\cdot\vect\sigma)$ con $\hat n=(1,0,1)/\sqrt2$: gli autovalori sono $3\pm2$, cioè $1$ e $5$.
+\end{esempio}
+
+\begin{esempio}[Probabilità dell'autovalore maggiore]
+La probabilità di ottenere $5$ misurando su $\ket0$ è
+\[
+\begin{aligned}
+\Prob(5) &=\bra0 P_+\ket0 \\
+&=\frac{1+\bra0\hat n\cdot\vect\sigma\ket0}{2} \\
+&=\frac{1+n_z}{2} \\
+&=\frac{1+1/\sqrt2}{2} \\
+&=0{,}854 .
+\end{aligned}
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Osservabile generale di un qubit: verifica per via alternativa}
+\small
+Il calcolo prosegue con gli autovalori e le probabilità dei due esiti.
+
+\begin{esempio}[Verifica per via alternativa]
+Il valore atteso è $\langle A\rangle=3+2n_z=3+\sqrt2=4{,}414$, che coincide con $5\cdot 0{,}854+1\cdot 0{,}146$. Le due strade, decomposizione spettrale e calcolo diretto di $\bra\psi A\ket\psi$, danno lo stesso risultato: è la verifica standard di un conto di questo tipo.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.90]{Stern e Gerlach: la misura di $\sigma_z$}
+\small
+Il postulato di proiezione è stato enunciato in forma astratta e merita di essere visto all'opera su un apparato reale, poiché è il punto in cui la teoria fa la sua affermazione più difficile da accettare: la misura non rivela un valore preesistente ma lo produce. L'esperimento seguente, del 1922, precede di tre anni la teoria che qui lo interpreta, e la sua sequenza in cascata costituisce ancora oggi la dimostrazione più diretta del fatto che due osservabili possano essere incompatibili.
+
+\framebreak
+
+\figuraslide[0.70]{\DiagSternGerlach}
+
+Un fascio di atomi neutri con momento magnetico attraversa un campo disomogeneo. La forza subita è proporzionale alla componente del momento magnetico lungo il gradiente, quindi la previsione classica, con momenti orientati a caso, è una banda continua sullo schermo. Il risultato osservato nel 1922 è invece costituito da due sole tracce discrete.
+
+Nel formalismo la lettura è diretta: l'apparato misura l'osservabile $\sigma_z$, i cui autovalori sono $\pm1$, e i due soli esiti possibili corrispondono ai due autovettori $\ket0$ e $\ket1$. Un fascio non polarizzato è descritto da $\rho=I/2$, la cui decomposizione in stati puri non è unica; per uno stato puro $\ket\psi=\alpha\ket0+\beta\ket1$ le probabilità sono $|\alpha|^2$ e $|\beta|^2$.
+
+\begin{esempio}[Calcolo delle frazioni]
+Un fascio preparato nello stato $\ket+$ e inviato in un apparato orientato lungo $z$ produce
+\[
+\Prob(+z)=|\braket{0}{+}|^{2}=\left|\tfrac{1}{\sqrt2}\right|^{2}=\tfrac12,
+\qquad
+\Prob(-z)=\tfrac12 :
+\]
+metà degli atomi in ciascuna traccia.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Apparati in cascata: la misura modifica lo stato}
+\small
+La sequenza di tre esperimenti seguente è il modo più diretto per constatare il postulato di proiezione e l'incompatibilità delle osservabili. In ciascun caso si seleziona l'uscita $+z$ del primo apparato; nella terza sequenza si seleziona anche l'uscita $+x$ del secondo prima di inviarla al terzo.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{4.11cm}p{3.92cm}p{5.29cm}@{}}
+\toprule
+\textbf{Sequenza} & \textbf{Uscite del secondo} & \textbf{Lettura formale}\\
+\midrule
+SG$_z$ poi SG$_z$ & tutto in $+z$, nulla in $-z$ & dopo la prima misura lo stato è $\ket0$, autostato di $\sigma_z$: la seconda misura conferma\\[1mm]
+SG$_z$ poi SG$_x$ & metà in $+x$, metà in $-x$ & $\ket0=\tfrac{1}{\sqrt2}(\ket++\ket-)$, quindi $|\braket{\pm}{0}|^{2}=\tfrac12$\\[1mm]
+SG$_z$ poi SG$_x$ poi SG$_z$ & metà in $+z$, metà in $-z$ & dopo SG$_x$ lo stato è $\ket+$: l'informazione su $\sigma_z$ è stata distrutta\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La terza riga contiene il risultato di maggiore rilievo. Il primo apparato aveva selezionato atomi con $\sigma_z=+1$; dopo la misura lungo $x$ e la secapitolo dell'uscita $+x$, la metà risulta avere $\sigma_z=-1$. La misura intermedia non si limita a leggere il valore di $\sigma_z$ selezionato dal primo apparato: prepara l'autostato $\ket+$, che non ha valore definito di $\sigma_z$.
+
+\begin{errorebox}[Origine non strumentale dell'effetto]
+L'esito non dipende dall'intensità del campo né dalla delicatezza dell'apparato, e non si riduce raffinando la strumentazione. Discende dal fatto che $\ket+$, autostato di $\sigma_x$, non è autostato di $\sigma_z$, cioè da $[\sigma_x,\sigma_z]\neq 0$.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Spin in un campo di direzione qualsiasi}
+\small
+Generalizzando il caso trattato per il campo lungo $z$, l'hamiltoniano di uno spin in un campo $\vect B$ è
+\[
+\hat H=-\vect\mu\cdot\vect B=-\frac{\gamma\hbar}{2}\,\vect B\cdot\vect\sigma
+=-\frac{\gamma\hbar |\vect B|}{2}\,(\hat b\cdot\vect\sigma),
+\qquad \hat b=\frac{\vect B}{|\vect B|} .
+\]
+L'operatore di evoluzione si ottiene per esponenziazione, e ha esattamente la forma della rotazione già ricavata:
+\[
+\begin{aligned}
+\hat U(t) &=\exp\!\left(-\frac{\ii\hat Ht}{\hbar}\right) \\
+&=\exp\!\left(\ii\frac{\gamma|\vect B|t}{2}\,\hat b\cdot\vect\sigma\right) \\
+&=R_{\hat b}(-\gamma|\vect B|t).
+\end{aligned}
+\]
+
+\begin{nucleo}[Interpretazione geometrica]
+Qualunque sia la direzione del campo, l'evoluzione è una rotazione del vettore di Bloch attorno alla direzione del campo, con velocità angolare $\omega_L=\gamma|\vect B|$. Il problema dello spin in campo magnetico si risolve quindi senza risolvere alcuna equazione differenziale: è sufficiente identificare l'asse e l'angolo.
+\end{nucleo}
+
+\begin{esempio}[Uno spin che parte allineato al campo]
+Se $\ket{\psi(0)}$ è autostato di $\hat b\cdot\vect\sigma$, la rotazione lo lascia invariato a meno di una fase globale: lo stato non evolve in senso fisico. È il caso stazionario, e corrisponde al fatto che gli autostati dell'hamiltoniano evolvono solo mediante una fase globale.
+\end{esempio}
+
+\begin{esempio}[Precessione di Larmor e risonanza magnetica]
+Sia $\ket{\psi(0)}=\ket+$. Applicando $R_z$:
+\[
+\ket{\psi(t)}=\frac{1}{\sqrt2}\left(e^{\ii\omega_Lt/2}\ket0+e^{-\ii\omega_Lt/2}\ket1\right)
+\ \simeq\ \frac{1}{\sqrt2}\left(\ket0+e^{-\ii\omega_Lt}\ket1\right),
+\]
+avendo raccolto una fase globale. I valori attesi seguono
+\[
+\langle\sigma_x\rangle=\cos\omega_Lt,
+\qquad
+\langle\sigma_y\rangle=-\sin\omega_Lt,
+\qquad
+\langle\sigma_z\rangle=0 :
+\]
+il vettore di Bloch ruota nel piano equatoriale. Con $B=\SI{1}{\tesla}$ e il rapporto giromagnetico del protone, $\gamma/2\pi=\SI{42.58}{\mega\hertz\per\tesla}$, la frequenza di precessione è di \SI{42.58}{\mega\hertz}: è il principio della risonanza magnetica nucleare e della diagnostica per immagini.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Realizzazione fisica di una porta: oscillazioni di Rabi}
+\small
+Per ruotare uno spin attorno a un asse \emph{equatoriale} si aggiunge al campo statico $B_0\hat z$ un piccolo campo circolarmente rotante nel piano $xy$, di ampiezza $B_1$ e frequenza pari a quella di Larmor. Nel riferimento che ruota con il campo, la risonanza compensa il termine lungo $z$ e resta $B_1$ lungo un asse fisso: l'evoluzione è quindi la rotazione
+\[
+R_{\hat x}(\Omega t),
+\qquad
+\Omega=\gamma B_1
+\quad\text{(frequenza di Rabi)} .
+\]
+La probabilità di trovare lo spin invertito oscilla nel tempo:
+\[
+\Prob(\ket0\to\ket1)=\sin^{2}\frac{\Omega t}{2}.
+\]
+
+\begin{esempio}[Impulsi $\pi$ e $\pi/2$]
+Un impulso di durata $t_\pi=\pi/\Omega$ realizza $R_x(\pi)$, cioè la porta $X$ a meno di una fase: inverte lo spin. Un impulso di durata dimezzata realizza $R_x(\pi/2)$ e porta $\ket0$ in $(\ket0-\ii\ket1)/\sqrt2$: una sovrapposizione equiprobabile, ma non la porta di Hadamard, dalla quale differisce per la fase relativa.
+
+\end{esempio}
+
+\begin{esempio}[Durata di un impulso, caso numerico]
+Per un protone con $\gamma/2\pi=\SI{42.58}{\mega\hertz\per\tesla}$ e $B_1=\SI{1}{\milli\tesla}$:
+\[
+\begin{gathered}
+\Omega=\gamma B_1=\SI{2.68e5}{\radian\per\second},
+\qquad
+\frac{\Omega}{2\pi}=\SI{42.6}{\kilo\hertz},\\[1mm]
+t_\pi=\frac{\pi}{\Omega}=\SI{11.7}{\micro\second}.
+\end{gathered}
+\]
+Le porte di un calcolatore quantistico si realizzano così: non scegliendo una matrice, ma calibrando ampiezza e durata di un impulso. Un errore del \SI{1}{\percent} sulla durata produce un errore di rotazione di \SI{1.8}{\degree}, ed è una delle sorgenti di errore coerente discusse nel capitolo successivo dedicato alla correzione degli errori.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Oscillazioni di Rabi}
+\small
+Una porta si realizza applicando un campo oscillante risonante per una durata assegnata.
+\diagrammacommentato[0.52]{\DiagLarmorRabi}{%
+La popolazione oscilla fra zero e uno con frequenza $\Omega$ proporzionale all'ampiezza del campo. Interrompendo l'impulso a metà periodo si trasferisce l'intera popolazione: è la porta $X$. Interrompendolo a un quarto di periodo si ottiene una sovrapposizione equiprobabile, cioè una porta analoga a $H$. La durata dell'impulso, e non la sua intensità, determina quale porta venga realizzata.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Un secondo sistema a due stati: la molecola di ammoniaca}
+\small
+Un solo esempio di sistema a due stati rischia di far credere che il formalismo sia legato allo spin, e che la sfera di Bloch sia una rappresentazione del momento angolare. Il sistema seguente serve a smentirlo: non ha nulla a che vedere con lo spin, i suoi due stati di base sono due configurazioni geometriche di una molecola, e nondimeno la descrizione matematica è identica fino all'ultimo simbolo. È questa indipendenza dal supporto fisico a rendere sensato parlare di qubit come di un oggetto astratto.
+
+La molecola $\mathrm{NH}_3$ ha forma di piramide, con l'azoto sopra o sotto il piano dei tre idrogeni. Le due configurazioni sono equivalenti per energia, e l'azoto può passare dall'una all'altra attraversando la barriera. Detti $\ket{L}$ e $\ket{R}$ i due stati geometrici, l'hamiltoniano è
+\[
+\hat H=E_0 I-A\,\sigma_x
+=\begin{pmatrix}E_0 & -A\\ -A & E_0\end{pmatrix},
+\]
+dove $A$ misura l'ampiezza di passaggio fra le due configurazioni.
+
+Il termine fuori diagonale coincide con $\sigma_x$, quindi la diagonalizzazione è già nota: gli autostati sono $\ket\pm=(\ket L\pm\ket R)/\sqrt2$ con energie $E_0\mp A$. Lo stato fondamentale non è una delle due configurazioni geometriche, ma la loro sovrapposizione simmetrica.
+
+\begin{esempio}[La riga a \SI{23.87}{\giga\hertz}]
+La separazione fra i due livelli vale $\Delta E=2A$, e la transizione fra essi emette radiazione di frequenza
+\[
+\nu=\frac{2A}{h}=\SI{23.87}{\giga\hertz},
+\qquad
+\lambda=\frac{c}{\nu}=\SI{12.6}{\milli\meter},
+\qquad
+2A=\SI{9.87e-5}{\electronvolt}.
+\]
+È nelle microonde. Questa transizione fu impiegata nel 1954 per il primo maser, antecedente diretto del laser, e serve tuttora come riferimento di frequenza.
+\end{esempio}
+
+\begin{esempio}[Oscillazione fra le due configurazioni]
+Preparando la molecola in $\ket L$, che non è un autostato, l'evoluzione è
+\[
+\ket{\psi(t)}=\cos\!\left(\frac{At}{\hbar}\right)\ket L+\ii\sin\!\left(\frac{At}{\hbar}\right)\ket R,
+\qquad
+\Prob(R)=\sin^{2}\frac{At}{\hbar}.
+\]
+L'azoto oscilla da un lato all'altro con periodo $h/(2A)=\SI{42}{\pico\second}$, senza avere mai l'energia per superare la barriera in senso classico. È il fenomeno del tunneling, e il calcolo è formalmente identico alle oscillazioni di Rabi introdotte per il sistema a due livelli: cambiano i nomi, non le formule.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Misure in basi diverse: la polarizzazione}
+\small
+Il formalismo si applica identicamente alla polarizzazione della luce: gli stati di base sono le due polarizzazioni lineari ortogonali e i polarizzatori realizzano le misure.
+
+\begin{esempio}[Tre polarizzatori]
+Un fascio polarizzato verticalmente, stato $\ket{V}$, attraversa un polarizzatore orizzontale: la probabilità di trasmissione è $|\braket{H}{V}|^{2}=0$, e nulla passa.
+
+Si interpone un terzo polarizzatore a \SI{45}{\degree}, stato $\ket{D}=(\ket H+\ket V)/\sqrt2$. Le trasmissioni si compongono:
+\[
+\begin{aligned}
+\Prob &= |\braket{D}{V}|^{2}\cdot|\braket{H}{D}|^{2} \\
+&= \tfrac12\cdot\tfrac12 \\
+&=\tfrac14 .
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{esempio}[Tre polarizzatori, seguito]
+
+Aggiungendo un elemento assorbente la trasmissione sale da zero a un quarto. Il polarizzatore intermedio proietta e prepara una componente lungo $\ket H$; la stessa legge segue anche dal calcolo classico di Jones.
+\end{esempio}
+
+\begin{esempio}[Legge di Malus come caso particolare]
+Per un angolo generico $\vartheta$ fra i due assi, $\Prob=|\braket{\vartheta}{V}|^{2}=\cos^{2}\vartheta$, che è la legge di Malus, nota dal 1809. Il formalismo quantistico la riproduce come modulo quadrato di un prodotto interno.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Realizzazione ottica delle porte: lamine di ritardo}
+\small
+La polarizzazione della luce fornisce la realizzazione più accessibile delle porte a un qubit. Nella base delle polarizzazioni lineari $\{\ket H,\ket V\}$, una lamina birifrangente introduce un ritardo di fase $\delta$ fra i due assi, cioè applica
+\[
+W(\delta)=\begin{pmatrix}1&0\\0&e^{\ii\delta}\end{pmatrix}
+\;\simeq\; R_z(\delta)
+\quad\text{a meno di una fase globale.}
+\]
+
+\begin{esempio}[Lamina a mezz'onda]
+Con $\delta=\pi$ si ottiene $W(\pi)=\operatorname{diag}(1,-1)=\sigma_z$: la lamina a mezz'onda è la porta $Z$. Ruotandone gli assi di \SI{45}{\degree} si ottiene invece $\sigma_x$, cioè lo scambio $\ket H\leftrightarrow\ket V$. Una lamina a mezz'onda ruotata di un angolo $\vartheta$ realizza la riflessione della polarizzazione rispetto all'asse della lamina, e quindi ruota una polarizzazione lineare di $2\vartheta$.
+\end{esempio}
+
+\begin{esempio}[Lamina a quarto d'onda]
+Con $\delta=\pi/2$ si ottiene $W(\pi/2)=\operatorname{diag}(1,\ii)$, che applicata a $\ket D=(\ket H+\ket V)/\sqrt2$ produce
+\[
+\frac{\ket H+\ii\ket V}{\sqrt2},
+\]
+cioè polarizzazione circolare. La lamina a quarto d'onda, opportunamente orientata, converte polarizzazione lineare in circolare e viceversa: nel linguaggio della sfera di Bloch, porta un punto dell'equatore su un polo dell'asse $y$.
+\end{esempio}
+
+\begin{nucleo}[Universalità del formalismo]
+Spin in campo magnetico, due livelli atomici accoppiati da un laser, inversione dell'ammoniaca, polarizzazione della luce: quattro sistemi fisici completamente diversi, descritti dallo stesso spazio di Hilbert bidimensionale, dalle stesse matrici di Pauli e dalle stesse rotazioni. È questa universalità che rende sensato definire il qubit come oggetto astratto e progettare algoritmi indipendenti dalla piattaforma.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Quattro realizzazioni dello stesso formalismo}
+\small
+Il qubit non è legato a un particolare supporto fisico. Il diagramma raccoglie quattro sistemi a due livelli impiegati nei dispositivi attuali.
+\diagrammacommentato[0.88]{\DiagQubitFisici}{%
+In tutti e quattro i casi il formalismo è identico, e identiche sono le formule ricavate finora: cambia soltanto quali siano i due stati di base e come si realizzino le porte. Le differenze pratiche riguardano il tempo di coerenza, la velocità delle operazioni e la connettività fra qubit, cioè quali coppie possano interagire direttamente.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Analizzatori inclinati, polarizzatori, Larmor}
+\small
+Il formalismo si applica ora a tre dispositivi reali, tutti descritti dalle stesse due matrici.
+
+\begin{esempio}[Stern e Gerlach con analizzatore inclinato]
+Un fascio preparato in $\ket0$ entra in un apparato orientato lungo la direzione $\hat n$ che forma un angolo $\vartheta$ con $z$. L'autostato $+1$ di $\hat n\cdot\vect\sigma$ è $\cos\frac{\vartheta}{2}\ket0+\sin\frac{\vartheta}{2}\ket1$, quindi
+\[
+\Prob(+\hat n)=\left|\cos\frac{\vartheta}{2}\right|^{2}=\cos^{2}\frac{\vartheta}{2}.
+\]
+Per $\vartheta=\SI{0}{\degree}$ si ha $1$; per $\vartheta=\SI{60}{\degree}$ si ha $0{,}75$; per $\vartheta=\SI{90}{\degree}$ si ha $0{,}5$; per $\vartheta=\SI{180}{\degree}$ si ha $0$. La dipendenza da $\vartheta/2$, e non da $\vartheta$, è la firma dello spin semintero.
+\end{esempio}
+
+\begin{esempio}[Catena di $N$ polarizzatori]
+Fra due polarizzatori incrociati si inseriscano $N-1$ polarizzatori intermedi, ciascuno ruotato di $\pi/(2N)$ rispetto al precedente. La trasmissione complessiva è
+\[
+T=\cos^{2N}\!\left(\frac{\pi}{2N}\right).
+\]
+Con $N=2$ si ottiene $0{,}25$; con $N=10$ si ottiene $0{,}78$; con $N=100$ si ottiene $0{,}976$. Al crescere di $N$ la trasmissione tende a $1$: aggiungendo assorbitori si porta la luce da estinta a quasi completamente trasmessa, con la polarizzazione ruotata di \SI{90}{\degree}. Nella descrizione quantistica è un limite di tipo Zenone; lo stesso calcolo vale nell'ottica classica della polarizzazione.
+\end{esempio}
+
+\begin{esempio}[Frequenze di Larmor a confronto]
+Per l'elettrone $\gamma/2\pi=\SI{28.0}{\giga\hertz\per\tesla}$, per il protone $\SI{42.58}{\mega\hertz\per\tesla}$: un rapporto di circa $658$, pari al rapporto delle masse a meno dei fattori $g$. In un campo di \SI{1.5}{\tesla}, tipico di un apparato clinico, i protoni precedono a \SI{63.9}{\mega\hertz}, nella banda delle radiofrequenze, mentre la risonanza elettronica richiederebbe \SI{42}{\giga\hertz}, nelle microonde. La differenza determina l'intera architettura dei due tipi di strumento.
+\end{esempio}
+
+\begin{esempio}[Interferometro con fase incognita]
+Nel circuito $H$--$R_z(\phi)$--$H$ la probabilità dell'esito $0$ vale $\cos^{2}(\phi/2)$. Misurando $N$ volte e osservando una frequenza $\widehat p$, si stima $\phi=2\arccos\sqrt{\widehat p}$ con incertezza
+\[
+\Delta\phi=\frac{1}{\sqrt N}\cdot\frac{\sqrt{\widehat p(1-\widehat p)}}{\bigl|\sin(\phi/2)\cos(\phi/2)\bigr|}
+=\frac{1}{\sqrt N}\quad\text{per }0<\phi<\pi\text{ nell'approssimazione lineare} .
+\]
+Con $N=\num{10000}$ si ottiene $\Delta\phi=\SI{0.01}{\radian}$. La stima di una fase mediante interferenza, con incertezza che scala come $1/\sqrt N$, è la primitiva su cui poggiano l'algoritmo di stima di fase e l'intera metrologia quantistica.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Dal sistema a due stati al bit quantistico}
+\small
+Tutto ciò che serve per definire il qubit è stato costruito. Il confronto con il bit classico si riassume in una tabella.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{3.03cm}p{4.50cm}p{5.48cm}@{}}
+\toprule
+& \textbf{Bit classico} & \textbf{Qubit}\\
+\midrule
+Stato & $b\in\{0,1\}$ & $\ket\psi=\alpha\ket0+\beta\ket1$, $|\alpha|^{2}+|\beta|^{2}=1$\\[1mm]
+Spazio degli stati & due punti & sfera di Bloch\\[1mm]
+Trasformazioni & quattro funzioni booleane & matrici unitarie $2\times2$; a meno di fase globale, rotazioni\\[1mm]
+Reversibilità & non garantita; esistono porte reversibili & garantita per l'evoluzione unitaria, non per misura o reset\\[1mm]
+Lettura & restituisce $b$, non lo altera & $\Prob(0)=|\alpha|^{2}$, $\Prob(1)=|\beta|^{2}$; in generale proietta\\[1mm]
+Grandezze simultanee & tutte definite & solo osservabili che commutano\\[1mm]
+Composizione di $n$ unità & $n$ simboli & $2^{n}$ ampiezze complesse per uno stato generico\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Il qubit non è quindi un oggetto nuovo introdotto per convenzione: è il sistema a due stati della meccanica quantistica, con le regole che i quattro postulati impongono. Le porte a un qubit sono, a meno di una fase globale, le rotazioni $R_{\hat n}(\alpha)$; la misura è la proiezione sugli autostati di $\sigma_z$; l'interferenza è il meccanismo osservato nell'esperimento di Young, riscritto in dimensione due.
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =====================================================================
+\parteemblema{\EmbCircuitoUno}
+\section{Costruire un circuito quantistico}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Struttura di un circuito quantistico}
+\small
+Le sezioni precedenti hanno costruito il formalismo e ne hanno mostrato la corrispondenza con quattro sistemi fisici distinti. Da qui in avanti il supporto fisico esce di scena e resta la sola notazione operativa, cioè il circuito. La scelta ha un costo e un vantaggio, ed è opportuno dichiararli entrambi. Il costo è che si perde di vista che cosa accada nel dispositivo, e con esso ogni intuizione sulle scale di tempo e di energia; il vantaggio è che un circuito si può scrivere, leggere e verificare senza sapere se verrà eseguito su spin nucleari, su ioni intrappolati o su circuiti superconduttivi.
+
+Questa parte del capitolo è la più lunga, e la sua struttura merita di essere annunciata. A un primo nucleo di regole di lettura seguono lunghe serie di esercizi svolti per intero, disposti in ordine di difficoltà crescente e raccolti in blocchi: le porte a un qubit, le sequenze di porte, la misura in basi diverse, i due qubit, le porte controllate, infine alcuni protocolli completi. Ogni blocco si apre con la regola che vi si applica, e i suoi esercizi sono pensati per essere svolti a mano prima di leggerne la soluzione.
+
+\framebreak
+
+\begin{nucleo}[Risultato acquisito e passaggio successivo]
+Le sezioni precedenti hanno percorso una strada che va dai fenomeni al formalismo: la doppia fenditura ha imposto la somma di ampiezze, il corpo nero e il fotoelettrico hanno imposto la discretizzazione, gli spettri hanno imposto i livelli, e i postulati hanno raccolto tutto in quattro enunciati. Il sistema a due stati ne è la realizzazione più piccola, e quattro dispositivi fisici diversi ne condividono la descrizione.
+
+Da qui in avanti quei dispositivi non compaiono più, e resta la sola notazione. La sezione che si apre insegna a usarla, e la parte finale del corso la applicherà ad algoritmi che nessun capitolo precedente ha ancora enunciato.
+\end{nucleo}
+
+\begin{fisicabox}[I due binari da tenere insieme]
+Da qui in avanti l'esposizione procede su due binari paralleli, ed è opportuno dichiararlo perché non li si perda per strada. Sul primo c'è il calcolo: porte, matrici, prodotti, probabilità finali. Sul secondo c'è l'esperimento che rende quelle regole obbligatorie, e che nella quasi totalità dei casi è la doppia fenditura del capitolo precedente.
+\end{fisicabox}
+
+
+
+\begin{fisicabox}[Dizionario fra circuito e banco ottico]
+Il filo del circuito è il fascio che viaggia. La porta di Hadamard è lo specchio semiriflettente che divide il fascio in due cammini, ovvero la coppia di fenditure. Una porta di fase è una lastra di vetro posta su uno dei due cammini, che lo ritarda rispetto all'altro senza attenuarlo. Una seconda Hadamard è il punto in cui i cammini si ricongiungono e i contributi si sommano. Il simbolo di misura è lo schermo, su cui l'arrivo avviene in un punto solo.
+
+Chi tenga presente questa corrispondenza troverà che ogni circuito della parte seguente è un banco ottico disegnato in altro modo, e che ogni risultato sorprendente è già stato incontrato sotto forma di frange.
+\end{fisicabox}
+
+\framebreak
+
+Un circuito quantistico è la descrizione grafica di una sequenza di operazioni su un registro. Nella forma elementare usata in questo capitolo consta di tre parti.
+
+\begin{enumerate}
+\item \parolachiave{Preparazione.} Il registro è inizializzato in uno stato noto, convenzionalmente $\ket{0\dots0}$.
+\item \parolachiave{Evoluzione.} Si applica una successione di operatori unitari $U_1,U_2,\dots,U_n$.
+\item \parolachiave{Misura.} Si misura nella base computazionale, ottenendo una stringa classica di bit.
+\end{enumerate}
+
+Nella notazione grafica ogni linea orizzontale è un qubit, il tempo scorre da sinistra a destra, i riquadri sono porte e il simbolo del misuratore chiude il circuito.
+
+\begin{center}
+\begin{quantikz}[column sep=6mm,row sep=4mm]
+\lstick{$\ket{0}$} & \gate{U_1} & \gate{U_2} & \ \cdots\ & \gate{U_n} & \meter{}
+\end{quantikz}
+\end{center}
+
+\begin{errorebox}[L'ordine di lettura è opposto a quello di scrittura]
+Il circuito si legge da sinistra a destra, ma il prodotto matriciale si compone da destra a sinistra:
+\[
+\ket{\psi_{\text{fin}}}=U_n\cdots U_2U_1\ket{\psi_{\text{in}}},
+\qquad
+U_{\text{tot}}=U_n\cdots U_2U_1 .
+\]
+La porta applicata per prima è la più vicina al ket, cioè la più a destra nel prodotto. È l'errore d'ordine più frequente quando si traduce un disegno in codice.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}{Convenzione di lettura di un circuito}
+\small
+Il diagramma di circuito e la formula matriciale si leggono in versi opposti, ed è una fonte ricorrente di errori di segno e di ordine.
+\diagrammacommentato[0.64]{\DiagCircuitoTempo}{%
+Nel disegno il tempo scorre da sinistra a destra: la prima porta incontrata è la prima applicata. Nella formula $HTH\ket\psi$ la prima porta applicata è quella scritta più a destra, poiché è quella che moltiplica direttamente il vettore. Le due letture sono equivalenti purché si mantenga la convenzione; l'errore nasce quando si trascrive un circuito in formula conservando l'ordine di lettura.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Dal disegno del circuito alla matrice}
+\small
+Gli ultimi esempi usano esplicitamente il formalismo introdotto prima. La procedura è sempre la stessa: si traduce il circuito in un prodotto di matrici, si moltiplica il vettore di stato, poi si applica la regola di Born.
+
+\begin{metodobox}[Procedura di calcolo]
+Per un circuito a un qubit
+\[
+\ket\psi\xrightarrow{U_1}\xrightarrow{U_2}\cdots\xrightarrow{U_n}\text{misura}
+\]
+il calcolo matriciale corrispondente è
+\[
+\ket{\psi_{\rm fin}}=U_n\cdots U_2U_1\ket\psi,
+\qquad
+\Prob(b)=|\braket{b}{\psi_{\rm fin}}|^2 .
+\]
+Le colonne dello stato finale sono le ampiezze; i moduli quadrati sono le probabilità.
+\end{metodobox}
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{2.52cm}p{4.25cm}p{5.60cm}@{}}
+\toprule
+\textbf{Oggetto} & \textbf{Matrice o vettore} & \textbf{Uso nel circuito}\\
+\midrule
+$\ket0,\ket1$ & $\binom10,\binom01$ & stati di base e risultati della misura\\[1mm]
+$X$ & $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ & scambia $\ket0$ e $\ket1$\\[2mm]
+$Z$ & $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ & cambia segno alla sola ampiezza di $\ket1$\\[2mm]
+$H$ & $\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ & passa fra base computazionale e base $\ket\pm$\\[2mm]
+$R_z(\phi)$ & $\begin{pmatrix}e^{-\ii\phi/2}&0\\0&e^{\ii\phi/2}\end{pmatrix}$ & introduce una fase relativa, invisibile finché non si ricombina\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[L'analogia con il calcolo matriciale]
+Disegnare il circuito serve a non perdere l'ordine operativo; moltiplicare le matrici serve a calcolare lo stato. Il circuito è la grammatica, il prodotto matriciale è l'aritmetica.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi a un qubit: porte di base}
+\small
+Questi esempi sono volutamente piccoli: lo scopo è prendere dimestichezza con la traduzione circuito $\leftrightarrow$ matrice.
+
+\begin{esempio}[$H$ su $\ket0$: creare una sovrapposizione]
+\[
+H\ket0=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\binom10
+=\frac1{\sqrt2}\binom11
+=\frac{\ket0+\ket1}{\sqrt2}=\ket+ .
+\]
+La misura nella base computazionale dà $\Prob(0)=\Prob(1)=1/2$.
+\end{esempio}
+
+\begin{esempio}[$X$ dopo $H$: prima sovrappongo, poi scambio]
+\[
+\begin{aligned}
+XH\ket0 &=X\ket+ \\
+&=\frac{\ket1+\ket0}{\sqrt2} \\
+&=\ket+ .
+\end{aligned}
+\]
+Il circuito non cambia lo stato, perché $\ket+$ è autostato di $X$ con autovalore $+1$. In matrice:
+\[
+XH\ket0=\begin{pmatrix}0&1\\1&0\end{pmatrix}\frac1{\sqrt2}\binom11
+=\frac1{\sqrt2}\binom11 .
+\]
+\end{esempio}
+
+\begin{esempio}[$Z$ dopo $H$: la fase cambia, le probabilità no]
+\[
+\begin{aligned}
+ZH\ket0 &=Z\ket+ \\
+&=\frac{\ket0-\ket1}{\sqrt2} \\
+&=\ket- .
+\end{aligned}
+\]
+Se si misura subito in base computazionale si ottiene ancora $1/2$ e $1/2$. La fase relativa, però, non è sparita: una successiva Hadamard la renderà visibile.
+\end{esempio}
+
+\begin{esempio}[$HZH$: una fase diventa un bit]
+\[
+HZH\ket0=H\ket-=\ket1 .
+\]
+Quindi un solo cambio di segno sull'ampiezza di $\ket1$ si trasforma, dopo ricombinazione, nell'esito certo $1$. È il meccanismo elementare dell'interferenza: le ampiezze si sommano o si cancellano.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Tre porte, tre rotazioni di mezzo giro}
+\small
+Le porte $X$, $Z$ e $H$ si descrivono in modo uniforme come rotazioni di $\pi$ attorno a tre assi diversi della sfera di Bloch.
+\diagrammacommentato[0.88]{\DiagTrePorte}{%
+La porta $X$ ruota attorno all'asse $x$ e scambia i due poli, cioè $\ket0$ e $\ket1$. La porta $Z$ ruota attorno all'asse $z$ e scambia i due punti equatoriali $\ket+$ e $\ket-$, lasciando fissi i poli. La porta $H$ ruota attorno alla bisettrice del piano $xz$ e scambia fra loro i due assi, mandando $\ket0$ in $\ket+$. Ciascuna coincide con la propria inversa, perché un mezzo giro ripetuto due volte è un giro intero.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi a un qubit: l'ordine conta}
+\setlength{\parskip}{0.34em}%
+\small
+Il prodotto matriciale non è commutativo. Due circuiti con le stesse porte possono produrre stati diversi se l'ordine cambia.
+
+\begin{esempio}[Circuito $HX$: la porta $X$ agisce per prima]
+\[
+\begin{aligned}
+HX\ket0 &=H\ket1 \\
+&=\frac{\ket0-\ket1}{\sqrt2} \\
+&=\ket- .
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{esempio}[Circuito $XH$: la porta $H$ agisce per prima]
+\[
+\begin{aligned}
+XH\ket0 &=X\ket+ \\
+&=X\,\frac{\ket0+\ket1}{\sqrt2} \\
+&=\frac{\ket1+\ket0}{\sqrt2} \\
+&=\ket+ .
+\end{aligned}
+\]
+Le due uscite hanno le stesse probabilità nella base computazionale, ma sono stati diversi: $\ket+$ e $\ket-$ si distinguono misurando nella base di $X$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi a un qubit: non commutatività e cancellazione}
+\small
+Altri casi mostrano lo stesso fenomeno, cioè che lo scambio dell'ordine cambia il risultato.
+
+\begin{esempio}[La stessa differenza vista come commutatore]
+Le matrici soddisfano
+\[
+HX=ZH,
+\qquad
+XH=HZ,
+\qquad
+HX\neq XH .
+\]
+Il circuito rende visibile questa non commutatività: cambiare l'ordine delle porte cambia il prodotto totale, quindi può cambiare lo stato finale.
+\end{esempio}
+
+\begin{esempio}[Cancellare un'operazione]
+Poiché $H^2=I$, si ha
+\[
+HH\ket0=\ket0,
+\qquad
+HH\ket1=\ket1 .
+\]
+Il circuito $HH$ non equivale a due lanci di moneta: non ci sono due scelte casuali. La prima $H$ crea uno stato coerente, la seconda applica l'inversa della prima. Se fra le due si misura, invece, la coerenza viene persa e il comportamento cambia.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi con rotazioni: preparare stati}
+\small
+Le rotazioni permettono di usare la sfera di Bloch come una calcolatrice geometrica, ma il risultato si controlla sempre con le matrici.
+
+\begin{esempio}[$R_y(\theta)$ prepara le probabilità]
+Con la convenzione
+\[
+R_y(\theta)=\begin{pmatrix}
+\cos(\theta/2)&-\sin(\theta/2)\\
+\sin(\theta/2)&\cos(\theta/2)
+\end{pmatrix}
+\]
+Applicando la rotazione allo stato di partenza si ottiene una sovrapposizione con coefficienti reali, parametrizzata dal solo angolo:
+\[
+R_y(\theta)\ket0=\cos\frac\theta2\ket0+\sin\frac\theta2\ket1 .
+\]
+Quindi la sola rotazione $R_y$ prepara una moneta truccata quantistica: $\Prob(0)=\cos^2(\theta/2)$ e $\Prob(1)=\sin^2(\theta/2)$.
+\end{esempio}
+
+\begin{esempio}[Preparare $75\%$ di zeri]
+Per ottenere $\Prob(0)=0{,}75$ serve $\cos^2(\theta/2)=3/4$, cioè $\theta=\pi/3$. Dunque
+\[
+R_y(\pi/3)\ket0=\frac{\sqrt3}{2}\ket0+\frac12\ket1 .
+\]
+È un esempio semplice ma utile: scegliere una probabilità significa scegliere un angolo sulla sfera di Bloch.
+\end{esempio}
+
+\begin{esempio}[Aggiungere una fase relativa]
+Lo stato
+\[
+\ket\psi=\frac{\sqrt3}{2}\ket0+\frac{\ii}{2}\ket1
+\]
+ha le stesse probabilità dello stato reale preparato con $R_y(\pi/3)$, ma fase relativa $\pi/2$. Si prepara con
+\[
+R_z(\pi/2)R_y(\pi/3)\ket0=e^{-\ii\pi/4}\ket\psi .
+\]
+Il fattore $e^{-\ii\pi/4}$ è una fase globale: il vettore di stato cambia come colonna, ma tutte le probabilità fisiche restano uguali.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempi con fase: quando la fase si vede}
+\small
+Una fase relativa non appare in una misura nella base computazionale, ma diventa osservabile cambiando base prima di misurare.
+
+\begin{esempio}[Solo $R_z(\phi)$: nessun cambiamento nelle probabilità]
+Partendo da $\ket+$,
+\[
+R_z(\phi)\ket+=\frac{e^{-\ii\phi/2}\ket0+e^{\ii\phi/2}\ket1}{\sqrt2}
+\simeq\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2} .
+\]
+\end{esempio}
+
+\begin{esempio}[Solo $R_z(\phi)$: nessun cambiamento nelle probabilità, seguito]
+
+Misurando subito in base computazionale si ottiene ancora
+\[
+\Prob(0)=\Prob(1)=\frac12 .
+\]
+La fase è nel vettore di stato, ma il modulo quadrato di ogni ampiezza non la vede.
+\end{esempio}
+
+\begin{esempio}[$HR_z(\phi)H$: ricombinare la fase]
+La composizione delle tre porte $H R_z(\phi)H$, applicata allo stato iniziale $\ket0$, produce:
+\[
+HR_z(\phi)H\ket0
+=\cos\frac\phi2\ket0-\ii\sin\frac\phi2\ket1 .
+\]
+La regola di Born dà
+\[
+\Prob(0)=\left|\cos\frac\phi2\right|^2,
+\qquad
+\Prob(1)=\left|-\ii\sin\frac\phi2\right|^2.
+\]
+La seconda Hadamard ha convertito una fase relativa in una differenza di probabilità.
+\end{esempio}
+
+\begin{esempio}[Tre valori fondamentali]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{2.2cm}p{4.55cm}p{3.42cm}p{2.35cm}@{}}
+\toprule
+$\phi$ & \textbf{Stato finale} & \textbf{Probabilità} & \textbf{Esito}\\
+\midrule
+$0$ & $\ket0$ & $\Prob(0)=1$ & certo $0$\\
+$\pi/2$ & $\frac1{\sqrt2}(\ket0-\ii\ket1)$ & $\Prob(0)=1/2$ & casuale\\
+$\pi$ & $-\ii\ket1$ & $\Prob(1)=1$ & certo $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Questa tabella è una piccola versione matriciale delle frange di interferenza.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempio fase 1: il circuito interferometrico minimo}
+\small
+Inizia qui la serie sull'interferometro, il circuito che ricorre in ogni algoritmo del corso.
+
+\begin{fisicabox}[È l'esperimento di Young, disegnato in altro modo]
+Il circuito interferometrico sviluppato in questa serie di diapositive è il banco ottico di Young tradotto in notazione circuitale, senza alcuna differenza di sostanza. La prima Hadamard è la coppia di fenditure, che separa l'ampiezza in due cammini; la porta di fase è la lastra di vetro posta su un cammino solo; la seconda Hadamard è il punto in cui i due cammini si ricongiungono e i loro contributi si sommano; la misura è lo schermo.
+
+Il parametro che si farà variare, e che nel banco ottico sarebbe lo spessore della lastra o la posizione sullo schermo, qui è l'angolo della porta di fase. Le probabilità che si otterranno al variare di quell'angolo sono la figura di frange, letta un punto per volta.
+\end{fisicabox}
+
+Il circuito che rende visibile una fase relativa è sempre lo stesso: separa l'ampiezza in due rami, modifica la fase di un ramo, poi ricombina.
+
+\begin{center}
+\begin{quantikz}[column sep=12mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Traduzione matriciale]
+\[
+\ket{\psi_{\rm out}}=H R_z(\phi)H\ket0.
+\]
+La lettura del circuito va da sinistra a destra; il prodotto matriciale agisce da destra a sinistra.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio fase 1: primo passaggio, creare i due rami}
+\small
+La prima Hadamard trasforma il vettore di base in una sovrapposizione coerente.
+\[
+\ket0=\binom10,
+\qquad
+H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Il primo passo apre i due rami con pesi uguali:
+\[
+H\ket0=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\binom10
+=\frac1{\sqrt2}\binom11
+=\frac{\ket0+\ket1}{\sqrt2}=\ket+.
+\]
+
+\begin{nucleo}[Interpretazione per primo passaggio, creare i due rami]
+I due coefficienti non sono due probabilità classiche già scelte: sono due ampiezze che potranno ancora sommarsi o cancellarsi.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio fase 1: secondo passaggio, scrivere la fase}
+\small
+La rotazione attorno a $z$ non cambia i moduli, ma cambia la fase relativa.
+\[
+R_z(\phi)=
+\begin{pmatrix}
+e^{-\ii\phi/2}&0\\0&e^{\ii\phi/2}
+\end{pmatrix}.
+\]
+Il secondo deposita fasi opposte sui due rami, che per angoli piccoli si discostano poco dall'unità:
+\[
+R_z(\phi)H\ket0
+=\frac1{\sqrt2}\binom{e^{-\ii\phi/2}}{e^{\ii\phi/2}}
+\simeq
+\frac1{\sqrt2}\binom1{e^{\ii\phi}}
+=\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2}.
+\]
+
+\begin{errorebox}[Controllo immediato]
+Se si misura in base computazionale, $\Prob(0)=\Prob(1)=1/2$: la fase relativa esiste nel formalismo, ma questa misura non la vede.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}{Esempio fase 1: terzo passaggio, ricombinare}
+\small
+La seconda Hadamard somma e sottrae i due rami.
+\[
+H\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2}
+=\frac12\left[(1+e^{\ii\phi})\ket0+(1-e^{\ii\phi})\ket1\right].
+\]
+Usando
+Riscrivendo somma e differenza di esponenziali con le formule di Eulero, entrambe si esprimono con una sola funzione trigonometrica:
+\[
+1+e^{\ii\phi}=2e^{\ii\phi/2}\cos\frac\phi2,
+\qquad
+1-e^{\ii\phi}=-2\ii e^{\ii\phi/2}\sin\frac\phi2,
+\]
+si ottiene, a meno della fase globale $e^{\ii\phi/2}$,
+\[
+\ket{\psi_{\rm out}}=
+\cos\frac\phi2\ket0-\ii\sin\frac\phi2\ket1.
+\]
+\end{frame}
+
+\begin{frame}{Esempio fase 1: probabilità finali}
+\small
+La regola di Born applicata ai coefficienti finali fornisce le probabilità.
+\[
+\ket{\psi_{\rm out}}=
+\cos\frac\phi2\ket0-\ii\sin\frac\phi2\ket1.
+\]
+I moduli quadrati forniscono allora le probabilità in funzione della sola fase relativa:
+\[
+\Prob(0)=\left|\cos\frac\phi2\right|^2=\cos^2\frac\phi2,
+\qquad
+\Prob(1)=\left|-\ii\sin\frac\phi2\right|^2=\sin^2\frac\phi2.
+\]
+
+\begin{nucleo}[Messaggio per probabilità finali]
+La fase non è stata misurata direttamente: è stata convertita in una differenza di popolazione fra $\ket0$ e $\ket1$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio fase 2: interferenza costruttiva, $\phi=0$}
+\small
+Per $\phi=0$ i due rami arrivano in fase.
+\[
+\frac{\ket0+e^{\ii0}\ket1}{\sqrt2}=\frac{\ket0+\ket1}{\sqrt2}=\ket+.
+\]
+La ricombinazione dà
+\[
+H\ket+=\ket0.
+\]
+Equivalentemente,
+A fase nulla i due rami arrivano in accordo, e l'esito è certo:
+\[
+\Prob(0)=\cos^2 0=1,
+\qquad
+\Prob(1)=\sin^2 0=0.
+\]
+
+\begin{center}
+\begin{quantikz}[column sep=10mm]
+\lstick{$\ket0$} & \gate{H} & \gate{R_z(0)} & \gate{H} & \meter{} & \cw \rstick{$0$ certo}
+\end{quantikz}
+\end{center}
+\end{frame}
+
+\begin{frame}{Esempio fase 3: interferenza distruttiva, $\phi=\pi$}
+\small
+Per $\phi=\pi$ i due rami hanno fase opposta.
+\[
+\frac{\ket0+e^{\ii\pi}\ket1}{\sqrt2}=\frac{\ket0-\ket1}{\sqrt2}=\ket-.
+\]
+La ricombinazione dà
+\[
+H\ket-=\ket1.
+\]
+Equivalentemente,
+A fase pari a mezzo giro i due rami arrivano in opposizione, e la certezza si sposta sull'altro esito:
+\[
+\Prob(0)=\cos^2\frac\pi2=0,
+\qquad
+\Prob(1)=\sin^2\frac\pi2=1.
+\]
+
+\begin{center}
+\begin{quantikz}[column sep=10mm]
+\lstick{$\ket0$} & \gate{H} & \gate{R_z(\pi)} & \gate{H} & \meter{} & \cw \rstick{$1$ certo}
+\end{quantikz}
+\end{center}
+\end{frame}
+
+\begin{frame}{Esempio fase 4: interferenza parziale, $\phi=\pi/2$}
+\small
+Per $\phi=\pi/2$ nessuno dei due esiti viene cancellato del tutto.
+\[
+\ket{\psi_{\rm out}}
+=\cos\frac\pi4\ket0-\ii\sin\frac\pi4\ket1
+=\frac{\ket0-\ii\ket1}{\sqrt2}.
+\]
+A fase intermedia di un quarto di giro l'accordo è parziale e i due esiti si equivalgono:
+\[
+\Prob(0)=\Prob(1)=\frac12.
+\]
+
+\begin{metodobox}[Nota su interferenza parziale, $\phi=\pi/2$]
+La distribuzione finale è bilanciata come dopo una sola $H$, ma lo stato non è $\ket+$: contiene una fase relativa $-\ii$ e si distingue con una misura in un'altra base.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio fase 5: stesso circuito come matrice totale}
+\small
+Lo stesso circuito si riassume in una matrice sola, che si applica poi a qualunque ingresso.
+
+Il prodotto completo è
+\[
+H R_z(\phi) H
+=
+\begin{pmatrix}
+\cos(\phi/2)&-\ii\sin(\phi/2)\\
+-\ii\sin(\phi/2)&\cos(\phi/2)
+\end{pmatrix}
+=R_x(\phi).
+\]
+Applicandolo a $\ket0$:
+\[
+R_x(\phi)\ket0=
+\binom{\cos(\phi/2)}{-\ii\sin(\phi/2)}.
+\]
+
+\begin{nucleo}[Uso del formalismo per stesso circuito come matrice totale]
+Il circuito interferometrico si riduce a una moltiplicazione di matrici unitarie, senza che intervenga alcun postulato ulteriore.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio fase 6: porta $S$ dentro l'interferometro}
+\small
+La porta $S$ è una fase di $\pi/2$ a meno di fase globale:
+\[
+S=\begin{pmatrix}1&0\\0&\ii\end{pmatrix}
+\simeq R_z(\pi/2).
+\]
+Il circuito
+La successione dei tre passaggi si legge in una riga sola, seguendo lo stato da sinistra a destra:
+\[
+\ket0\xrightarrow{H}\ket+\xrightarrow{S}\frac{\ket0+\ii\ket1}{\sqrt2}\xrightarrow{H}
+\frac{(1+\ii)\ket0+(1-\ii)\ket1}{2}
+\]
+produce
+e i moduli quadrati dei due coefficienti risultano uguali, poiché $1+\ii$ e $1-\ii$ hanno lo stesso modulo:
+\[
+\Prob(0)=\frac{|1+\ii|^2}{4}=\frac12,
+\qquad
+\Prob(1)=\frac{|1-\ii|^2}{4}=\frac12.
+\]
+\end{frame}
+
+\begin{frame}{Esempio fase 7: porta $T$ dentro l'interferometro}
+\small
+La porta $T$ introduce una fase di $\pi/4$, cioè $T=\operatorname{diag}(1,e^{\ii\pi/4})\simeq R_z(\pi/4)$.
+La dipendenza generale delle probabilità dalla fase consente di specializzare direttamente il risultato al caso $T$, per cui $\phi=\pi/4$:
+\[
+\begin{aligned}
+\Prob(0) &=\cos^2\frac{\pi}{8} \\
+&=\frac{1+\cos(\pi/4)}2 \\
+&=\frac{1+1/\sqrt2}{2}\simeq0{,}854,
+\end{aligned}
+\]
+Con un ottavo di giro la probabilità dell'esito uno è piccola ma non nulla, ed è il caso di interferenza parziale:
+\[
+\Prob(1)=\sin^2\frac{\pi}{8}
+\simeq0{,}146.
+\]
+
+\textbf{\structure{Abitudine utile.}} Si calcola dapprima il caso generale, e solo in seguito si sostituisce il valore della porta concreta.
+\end{frame}
+
+\begin{frame}{Esempio fase 8: due circuiti quasi uguali}
+\small
+Confrontiamo due circuiti che differiscono solo per l'ultima Hadamard.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm]
+\lstick{$\ket0$} & \gate{H} & \gate{R_z(\phi)} & \meter{} & \cw \rstick{$1/2,1/2$}
+\end{quantikz}
+\qquad
+\begin{quantikz}[column sep=9mm]
+\lstick{$\ket0$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{} & \cw \rstick{$\cos^2\frac\phi2,\sin^2\frac\phi2$}
+\end{quantikz}
+\end{center}
+
+\begin{nucleo}[Conclusione per due circuiti quasi uguali]
+La porta di fase da sola scrive informazione nella fase relativa. La seconda Hadamard sceglie una base in cui quella informazione diventa misurabile.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio fase 9: procedura operativa}
+\small
+Per analizzare un circuito di interferenza a un qubit è opportuno usare sempre la stessa lista.
+
+\begin{enumerate}
+\item Scrivi lo stato iniziale come colonna.
+\item Moltiplica per la prima porta che crea i rami.
+\item Applica la porta che cambia la fase relativa.
+\item Moltiplica per la porta che ricombina.
+\item Prendi il modulo quadrato dei coefficienti finali.
+\end{enumerate}
+
+\begin{nucleo}[Meccanismo del procedimento]
+La stessa procedura vale per una porta, per una catena di porte e per un piccolo algoritmo: cambia solo la matrice totale.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio fase 9: schema riassuntivo}
+\small
+Lo schema riassuntivo raccoglie i tre tempi e la loro funzione.
+
+\begin{metodobox}[Tre passaggi]
+\[
+\ket0\xrightarrow{H}
+\frac{\ket0+\ket1}{\sqrt2}
+\xrightarrow{R_z(\phi)}
+\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2}
+\xrightarrow{H}
+\cos\frac\phi2\ket0-\ii\sin\frac\phi2\ket1.
+\]
+\end{metodobox}
+
+\begin{esempio}[Lettura fisica per schema riassuntivo]
+La prima $H$ crea i cammini, $R_z$ scrive la fase e la seconda $H$ ricombina le ampiezze. La misura vede solo il risultato della ricombinazione.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Due qubit: prodotto tensoriale e CNOT}
+\small
+Nei circuiti a più qubit la nuova operazione formale è il prodotto tensoriale. Se il primo qubit subisce $U$ e il secondo non cambia, la matrice totale è $U\otimes I$.
+
+\begin{metodobox}[Base computazionale a due qubit]
+Si utilizzerà l'ordine
+\[
+\ket{00}=\begin{pmatrix}1\\0\\0\\0\end{pmatrix},\quad
+\ket{01}=\begin{pmatrix}0\\1\\0\\0\end{pmatrix},\quad
+\ket{10}=\begin{pmatrix}0\\0\\1\\0\end{pmatrix},\quad
+\ket{11}=\begin{pmatrix}0\\0\\0\\1\end{pmatrix}.
+\]
+Uno stato generale ha quattro ampiezze: una per ciascuna stringa classica possibile.
+\end{metodobox}
+
+\begin{esempio}[Hadamard sul primo qubit]
+\[
+(H\otimes I)\ket{00}
+=\frac{\ket{00}+\ket{10}}{\sqrt2} .
+\]
+Il primo qubit è in sovrapposizione, il secondo è ancora fissato a $0$.
+\end{esempio}
+
+\begin{esempio}[Preparare uno stato di Bell]
+Applicando poi una CNOT, con il primo qubit come controllo,
+\[
+\mathrm{CNOT}\,(H\otimes I)\ket{00}
+=\frac{\ket{00}+\ket{11}}{\sqrt2} .
+\]
+Il prodotto matriciale ha una lettura circuitale precisa: la CNOT lascia $\ket{00}$ invariato e manda $\ket{10}$ in $\ket{11}$. La misura produce solo $00$ o $11$, con probabilità $1/2$ ciascuno.
+\end{esempio}
+
+\begin{errorebox}[Correlazione non significa ancora non-località]
+La distribuzione $00/11$ mostra correlazione perfetta, ma da sola non dimostra una violazione di Bell: anche due dispositivi classici con un bit condiviso possono produrla. Per vedere il carattere quantistico servono misure in basi diverse.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Due qubit: esempi di porte controllate}
+\small
+Le porte controllate sono il punto in cui la notazione circuitale diventa molto più leggibile della matrice, ma la matrice resta il controllo formale.
+
+\begin{esempio}[CNOT come matrice]
+Nell'ordine $\ket{00},\ket{01},\ket{10},\ket{11}$,
+\[
+\mathrm{CNOT}=\begin{pmatrix}
+1&0&0&0\\
+0&1&0&0\\
+0&0&0&1\\
+0&0&1&0
+\end{pmatrix}.
+\]
+La matrice scambia le ultime due colonne perché il secondo bit viene invertito solo quando il primo vale $1$.
+\end{esempio}
+
+\begin{esempio}[Ingresso classico: comportamento reversibile]
+\[
+\mathrm{CNOT}\ket{00}=\ket{00},\quad
+\mathrm{CNOT}\ket{01}=\ket{01},\quad
+\mathrm{CNOT}\ket{10}=\ket{11},\quad
+\mathrm{CNOT}\ket{11}=\ket{10}.
+\]
+Su stati di base la porta è una funzione classica reversibile: $(a,b)\mapsto(a,b\oplus a)$.
+\end{esempio}
+
+\begin{esempio}[Ingresso in sovrapposizione: linearità]
+Se l'ingresso è
+\[
+\frac{\ket{00}+\ket{10}}{\sqrt2},
+\]
+non si calcola una nuova regola: si usa la linearità.
+\[
+\mathrm{CNOT}\frac{\ket{00}+\ket{10}}{\sqrt2}
+=\frac{\mathrm{CNOT}\ket{00}+\mathrm{CNOT}\ket{10}}{\sqrt2}
+=\frac{\ket{00}+\ket{11}}{\sqrt2} .
+\]
+La stessa matrice agisce su ogni componente della sovrapposizione.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Scelta delle porte: decomposizione di Eulero}
+\small
+Le porte incontrate finora sono state introdotte una per una, ciascuna con la propria giustificazione, e resta il sospetto che l'elenco sia arbitrario o incompleto. La questione si può porre in forma precisa: dato un qualunque effetto che si desideri ottenere su un qubit, esiste sempre una sequenza di porte note che lo realizzi? Per un solo qubit la risposta è affermativa e discende da un fatto geometrico già acquisito, cioè che ogni rotazione dello spazio si scompone in tre rotazioni attorno a due assi fissi.
+
+Il formalismo introdotto fornisce già la risposta al problema pratico di progettare un circuito. Poiché ogni matrice unitaria $2\times2$ si scrive, a meno di una fase globale, come composizione di tre rotazioni attorno a due assi ortogonali,
+\[
+U=e^{\ii\gamma}\,R_z(\beta)\,R_y(\theta)\,R_z(\delta),
+\]
+qualunque operazione su un qubit si realizza con al più tre rotazioni. Su hardware reale gli assi disponibili sono tipicamente $z$, ottenuto per sola attesa o per sfasamento del segnale di controllo, e uno equatoriale, ottenuto con impulsi di Rabi.
+
+\begin{esempio}[Costruire un circuito che prepara uno stato assegnato]
+Si voglia portare $\ket0$ nello stato $\ket\psi=\cos\frac{\theta}{2}\ket0+e^{\ii\varphi}\sin\frac{\theta}{2}\ket1$. Sulla sfera di Bloch occorre spostare il polo nord nel punto di coordinate $(\theta,\varphi)$: è sufficiente una rotazione di $\theta$ attorno a $y$, che porta il vettore nel piano $xz$ all'angolo polare giusto, seguita da una rotazione di $\varphi$ attorno a $z$, che ne fissa l'azimut:
+\[
+R_z(\varphi)\,R_y(\theta)\,\ket0=e^{-\ii\varphi/2}\ket\psi\simeq\ket\psi .
+\]
+Due porte bastano per qualunque stato di un qubit. Per $\theta=\pi/2$ e $\varphi=0$ si ritrova $R_y(\pi/2)\ket0=\ket+$, calcolato in precedenza.
+\end{esempio}
+
+\begin{esempio}[Un caso numerico]
+Per preparare $\ket\psi=\tfrac{\sqrt3}{2}\ket0+\tfrac{\ii}{2}\ket1$ si identificano gli angoli: $\cos\frac{\theta}{2}=\frac{\sqrt3}{2}$ dà $\theta=\pi/3$, e la fase $\ii=e^{\ii\pi/2}$ dà $\varphi=\pi/2$. Il circuito è quindi $R_z(\pi/2)R_y(\pi/3)$ applicato a $\ket0$, e prepara lo stato richiesto a meno della fase globale $e^{-\ii\pi/4}$. Verifica sulle probabilità: $\cos^{2}(\pi/6)=0{,}75$ e $\sin^{2}(\pi/6)=0{,}25$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Significato di insieme universale}
+\small
+La decomposizione appena esposta risolve il problema per un qubit soltanto, e lascia aperta la domanda pratica del progettista: quali porte occorra saper realizzare in un dispositivo perché con esse si possa costruire qualunque circuito. La risposta ha una forma inattesa, poiché richiede di indebolire la domanda prima di poterla soddisfare. Realizzare esattamente ogni trasformazione è impossibile con un repertorio finito, per una ragione di cardinalità che non ha nulla a che vedere con la fisica; ciò che si può ottenere è un'approssimazione arbitrariamente buona, e per gli scopi pratici questo è quanto serve.
+
+Un insieme finito di porte non può generare esattamente tutte le trasformazioni unitarie, che formano un insieme continuo. L'universalità va quindi intesa in senso approssimato.
+\diagrammacommentato[0.38]{\DiagUniversalita}{%
+Il riquadro interno raccoglie le trasformazioni ottenibili esattamente con $\{H, T, \texttt{CNOT}\}$; il riquadro esterno tutte le unitarie. Il teorema di Solovay e Kitaev garantisce che ogni punto del secondo si approssima entro $\varepsilon$ con un numero di porte che cresce come una potenza di $\log(1/\varepsilon)$: un costo modesto, che rende la limitazione priva di conseguenze pratiche.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{L'interferometro a un qubit, passo per passo}
+\setlength{\parskip}{0.34em}%
+\small
+Il circuito che chiude il capitolo traduce l'esperimento di Young in dimensione due. Ai due cammini corrispondono i due stati di base, alla separazione del fascio la prima porta di Hadamard, all'eventuale differenza di cammino la rotazione $R_z(\phi)$, alla ricombinazione la seconda Hadamard.
+
+\begin{center}
+\begin{quantikz}[column sep=6mm,row sep=4mm]
+\lstick{$\ket{0}$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{}
+\end{quantikz}
+\end{center}
+
+Si riportano stato e vettore di Bloch dopo ciascuna porta.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{2.09cm}p{4.13cm}p{3.05cm}p{2.82cm}@{}}
+\toprule
+\textbf{Dopo} & \textbf{Stato} & \textbf{Vettore di Bloch} & \textbf{Misura in $z$}\\
+\midrule
+preparazione & $\ket0$ & $(0,0,1)$, polo nord & esito certo $0$\\
+prima $H$ & $\tfrac{1}{\sqrt2}(\ket0+\ket1)$ & $(1,0,0)$, equatore & equiprobabile\\
+$R_z(\phi)$ & $\tfrac{1}{\sqrt2}(\ket0+e^{\ii\phi}\ket1)$ & $(\cos\phi,\sin\phi,0)$ & equiprobabile\\
+seconda $H$ & $\cos\frac{\phi}{2}\ket0-\ii\sin\frac{\phi}{2}\ket1$ & fuori dall'equatore & $\Prob(0)=\cos^{2}\frac{\phi}{2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Ruolo delle due porte di Hadamard]
+La rotazione $R_z(\phi)$ agisce sulla sola fase relativa, che non compare nelle probabilità della base computazionale: fra la seconda e la terza riga della tabella la misura non cambia. La prima $H$ porta lo stato dove $R_z$ ha effetto, cioè sull'equatore; la seconda riconverte la fase in probabilità. Senza l'una o l'altra il parametro $\phi$ resta invisibile.
+\end{nucleo}
+
+\begin{esempio}[Calcolo matriciale compatto]
+\[
+HR_z(\phi)H\ket0
+=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}e^{-\ii\phi/2}&0\\0&e^{\ii\phi/2}\end{pmatrix}
+\binom11
+=\binom{\cos(\phi/2)}{-\ii\sin(\phi/2)} .
+\]
+La prima componente è l'ampiezza di $0$, la seconda quella di $1$.
+\end{esempio}
+
+\begin{esempio}[Verifica sui casi notevoli]
+Per $\phi=0$ il circuito si riduce a $HH=I$: esito certo $0$. Per $\phi=\pi$ si ha $R_z(\pi)\simeq\sigma_z$ e il circuito diventa $H\sigma_zH=\sigma_x$: esito certo $1$. Per $\phi=\pi/2$ si ha $\Prob(0)=0{,}5$. La curva $\cos^{2}(\phi/2)$ è la legge delle frange di Young, con $\phi$ al posto di $2\pi d\sin\theta/\lambda$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{L'interferometro come schema a blocchi}
+\small
+Il circuito $H$, $R_z(\phi)$, $H$ è il più piccolo esempio completo del meccanismo che tutti gli algoritmi impiegano. È opportuno esaminarlo per funzione dei blocchi anziché per matrici.
+\diagrammacommentato[0.88]{\DiagInterferometroBlocchi}{%
+La prima Hadamard divide l'ampiezza fra due cammini; la rotazione introduce fra essi una differenza di fase; la seconda Hadamard li ricombina, convertendo quella differenza in una differenza di probabilità. Fra le due Hadamard la fase non è osservabile: misurando in quel punto si otterrebbero i due esiti equiprobabili qualunque sia $\phi$. È esattamente lo schema che gli algoritmi a promessa riproducono su $n$ qubit.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Le proprietà che rendono vantaggioso lo schema}
+\small
+L'esercizio appena svolto ha un valore che eccede il caso particolare, ed è opportuno isolarlo prima della prosecuzione. Quel circuito di tre elementi non è un esempio didattico fra i tanti: è la forma minima degli algoritmi interferometrici e oracolari che verranno trattati qui, e molti di essi si ottengono sostituendo l'elemento centrale con qualcosa di più elaborato, lasciando invariati i due esterni. Chi conservi in mente questa struttura leggerà i circuiti dei capitoli successivi riconoscendone subito lo scheletro, anziché seguendone i conti dall'inizio.
+
+Lo schema in tre tempi, \emph{sovrapposizione, azione sulla fase, ricombinazione}, presenta tre proprietà che ne fanno lo scheletro di una vasta classe di algoritmi quantistici basati sull'interferenza.
+
+\begin{enumerate}
+\item \parolachiave{Legge una grandezza altrimenti inaccessibile.} La fase relativa non è osservabile con una misura diretta, poiché il modulo quadrato la elimina. L'interferometro la converte in una differenza di frequenze di esito, che è misurabile.
+
+\item \parolachiave{Interroga una sola volta.} La porta $R_z(\phi)$ viene attraversata da entrambe le componenti della sovrapposizione. Se $\phi$ è prodotto da un dispositivo che rappresenta una funzione incognita, quel dispositivo viene usato \emph{una volta sola} e tuttavia il risultato dipende dal suo effetto su entrambi i valori dell'argomento.
+
+\item \parolachiave{Concentra la probabilità.} Per $\phi=0$ e $\phi=\pi$ l'esito è certo. Non occorre alcuna statistica per distinguere i due casi: una sola esecuzione è sufficiente e non può sbagliare.
+\end{enumerate}
+
+\begin{nucleo}[Schema generale degli algoritmi]
+Molti algoritmi a oracolo e di stima che il corso incontrerà seguono questa forma. Le Hadamard iniziali creano una sovrapposizione; un oracolo o un'evoluzione scrive informazione nelle fasi; una trasformazione finale, Hadamard per Deutsch-Jozsa e Bernstein-Vazirani o Fourier nella stima di fase usata da Shor, la riconverte in probabilità. Altri algoritmi richiedono schemi più articolati.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{La struttura comune degli algoritmi interferometrici}
+\small
+Gli algoritmi trattati nel corso condividono cinque stadi. Riconoscerli aiuta a leggere un circuito nuovo senza doverne seguire i conti.
+\diagrammacommentato[0.82]{\DiagStrutturaAlgoritmo}{%
+Il secondo stadio produce la sovrapposizione, il terzo scrive l'informazione nelle fasi, il quarto la riconverte in probabilità mediante interferenza. I due stadi centrali sono quelli decisivi: senza il terzo non vi sarebbe nulla da leggere, senza il quarto l'informazione resterebbe nelle fasi, che la misura non rivela. La progettazione di un algoritmo consiste nel scegliere la trasformazione del quarto stadio in modo che i termini indesiderati si cancellino.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Un caso minimo di vantaggio: l'algoritmo di Deutsch}
+\small
+Lo schema in tre tempi è stato presentato come struttura ricorrente, e resta da mostrare che produca un vantaggio effettivo su un problema formulabile in modo indipendente da esso. Il caso che segue è il più piccolo possibile, tanto piccolo da apparire artificioso, e la sua importanza è storica prima che pratica: nel 1985 fu il primo esempio in cui un dispositivo quantistico risolve con una sola interrogazione un problema che ne richiede due a qualunque procedimento classico. Il guadagno è di un fattore due e non ha alcun interesse applicativo; ciò che conta è che sia dimostrato, e che il meccanismo da cui discende sia esattamente quello dei due capitoli successivi.
+
+Si consideri una funzione $f:\{0,1\}\to\{0,1\}$, accessibile solo attraverso un dispositivo che la calcola. Esistono quattro funzioni di questo tipo: due \emph{costanti}, con $f(0)=f(1)$, e due \emph{bilanciate}, con $f(0)\neq f(1)$. Il problema è stabilire in quale delle due categorie ricada $f$.
+
+\begin{metodobox}[Costo classico]
+Occorre conoscere sia $f(0)$ sia $f(1)$: nessuna singola valutazione dice nulla sulla categoria. Servono quindi \parolachiave{due} interrogazioni del dispositivo.
+\end{metodobox}
+
+Nella versione quantistica si usa un \parolachiave{oracolo di fase},
+\[
+U_f\ket x=(-1)^{f(x)}\ket x,
+\qquad
+U_f=\begin{pmatrix}(-1)^{f(0)} & 0\\ 0 & (-1)^{f(1)}\end{pmatrix}.
+\]
+È unitario e un $R_z$ generalizzato; per phase kickback conta come una query standard.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Deutsch: i quattro oracoli come matrici}
+\small
+Il caso $n=1$ è abbastanza piccolo da poter scrivere tutte le matrici. La classe della funzione è letta dalla fase relativa introdotta dall'oracolo.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{2.1cm}p{2.35cm}p{3.45cm}p{3.55cm}@{}}
+\toprule
+$f$ & \textbf{Tipo} & $U_f$ & $U_f\ket+ $ a meno di fase globale\\
+\midrule
+$f(0)=0,f(1)=0$ & costante & $I$ & $\ket+$\\[1mm]
+$f(0)=1,f(1)=1$ & costante & $-I$ & $\ket+$\\[1mm]
+$f(0)=0,f(1)=1$ & bilanciata & $Z$ & $\ket-$\\[1mm]
+$f(0)=1,f(1)=0$ & bilanciata & $-Z$ & $\ket-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Oggetto del calcolo]
+Le funzioni costanti non cambiano la direzione dello stato $\ket+$: al massimo introducono una fase globale. Le funzioni bilanciate trasformano $\ket+$ in $\ket-$. La seconda Hadamard misura proprio questa differenza di base: $H\ket+=\ket0$, $H\ket-=\ket1$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il calcolo completo dell'algoritmo di Deutsch}
+\small
+Si applica il circuito $H\,U_f\,H$ a $\ket0$.
+\[
+\ket0\ \xrightarrow{\ H\ }\ \frac{\ket0+\ket1}{\sqrt2}
+\ \xrightarrow{\ U_f\ }\ \frac{(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1}{\sqrt2}.
+\]
+Applicando la seconda Hadamard e raccogliendo i termini:
+\[
+\ket{\psi_{\text{fin}}}
+=\frac{(-1)^{f(0)}+(-1)^{f(1)}}{2}\ket0
++\frac{(-1)^{f(0)}-(-1)^{f(1)}}{2}\ket1 .
+\]
+I due coefficienti sono uno l'opposto dell'altro nel comportamento: se $f(0)=f(1)$ il primo vale $\pm1$ e il secondo $0$; se $f(0)\neq f(1)$ accade l'inverso.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{2.65cm}p{2.38cm}p{3.88cm}p{3.20cm}@{}}
+\toprule
+$(f(0),f(1))$ & \textbf{Tipo} & \textbf{Stato finale} & \textbf{Esito}\\
+\midrule
+$(0,0)$ & costante & $+\ket0$ & $0$ con certezza\\
+$(1,1)$ & costante & $-\ket0$ & $0$ con certezza\\
+$(0,1)$ & bilanciata & $-\ket1$ & $1$ con certezza\\
+$(1,0)$ & bilanciata & $+\ket1$ & $1$ con certezza\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Conclusione per calcolo completo]
+Una sola interrogazione dell'oracolo, rispetto alle due necessarie classicamente, e l'esito è certo. Il guadagno è modesto in valore assoluto, ma il meccanismo è il medesimo che, applicato a $n$ bit nel capitolo dedicato agli algoritmi a oracolo, riduce $2^{n-1}+1$ interrogazioni a una sola.
+\end{nucleo}
+
+\begin{errorebox}[Limiti del risultato]
+Il circuito non fornisce né $f(0)$ né $f(1)$: fornisce soltanto la loro relazione, cioè $f(0)\oplus f(1)$. Si è ottenuta una proprietà \emph{globale} della funzione rinunciando a conoscerne i valori singoli. È il carattere tipico del vantaggio quantistico: non si legge di più, si legge qualcosa di diverso.
+\end{errorebox}
+\end{frame}
+
+
+
+
+% =====================================================================
+%  Esercizi finali: circuiti semplici e calcolo matriciale
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Dalla lettura del circuito alla matrice}
+\small
+Inizia qui la prima serie di esercizi svolti, e il suo scopo è costruire un automatismo, e nulla vi si dimostra. Il passaggio dal disegno alla matrice è l'operazione che si compirà più spesso in tutto il corso, e finché richiede una verifica consapevole sottrae risorse alla comprensione del problema. La sola difficoltà è un'inversione di ordine, che può risultare innaturale in una prima lettura e diventa naturale dopo una decina di applicazioni.
+
+Un circuito si legge da sinistra a destra; il prodotto di matrici si scrive invece con la prima porta applicata a destra.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=4mm]
+\lstick{$\ket{\psi}$} & \gate{U_1} & \gate{U_2} & \gate{U_3} & \rstick{$\ket{\psi_{\rm fin}}$}
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Traduzione formale]
+\[
+\ket{\psi_{\rm fin}}=U_3U_2U_1\ket\psi .
+\]
+Procedura: vettore iniziale, matrici nell'ordine giusto, vettore finale, regola di Born.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il dizionario minimo fra circuiti e matrici}
+\small
+Il dizionario che segue traduce ogni elemento del disegno nel corrispondente oggetto algebrico.
+
+\begin{formulabox}[Vettori e porte]
+\[
+\ket0=\binom10,
+\quad
+\ket1=\binom01,
+\quad
+H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\]
+Le due matrici che intervengono nel circuito sono quelle già note:
+\[
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+\end{formulabox}
+
+\begin{nucleo}[Idea da usare negli esempi]
+Ogni circuito che segue è anche un prodotto di matrici. Il disegno aiuta a vedere l'ordine delle operazioni; il calcolo matriciale verifica esattamente lo stato ottenuto.
+\end{nucleo}
+\end{frame}
+\end{document}

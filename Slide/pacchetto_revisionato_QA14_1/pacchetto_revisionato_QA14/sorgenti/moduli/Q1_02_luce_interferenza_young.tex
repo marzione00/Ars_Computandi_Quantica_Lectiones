@@ -1,0 +1,813 @@
+% =====================================================================
+%  Capitolo 1 -- Fondamenti
+%  Dal problema del calcolo quantistico al formalismo della meccanica
+%  quantistica: spazi di Hilbert, onde e corpuscoli, quanti, spin.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+
+\title[Capitolo 1 \textbullet\ Fondamenti]{Fondamenti}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\renewcommand{\frontespiziocapitolo}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+      {\small\structure{\textbf{Unità Q1.02}}}\\[1mm]
+      {\LARGE\structure{\textbf{#2}}}\\[2mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+      {\small\corsoautori}\\[0.8mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vspace{2mm}
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Capitolo 1 \textbullet\ Fondamenti di meccanica quantistica per il calcolo}
+
+
+\title[Q1-02-luce-interferenza-young]{Luce, interferenza e Young}
+\renewcommand{\capitolocorrente}{Luce, interferenza e Young}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q1.02}}}\\[1mm]
+    {\LARGE\structure{\textbf{Luce, interferenza e Young}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbYoung}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+
+\parteemblema{\EmbDueTeorie}
+\section{Le due teorie della luce}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Due teorie concorrenti della luce}
+\small
+Costruito il formalismo, il corso torna ai fenomeni che lo rendono necessario, e li percorre nell'ordine in cui si presentarono. La sezione sul formalismo quantistico a un qubit ha chiesto al lettore di accettare un requisito senza prova, cioè che due alternative possano sommarsi fino ad annullarsi; le quattro sezioni sulla luce e sull'interferenza forniscono l'evidenza sperimentale che motiva quel requisito, e mostrano perché i modelli classici additivi considerati non riproducano il fenomeno osservato.
+
+Nel Seicento e nel Settecento la natura della luce era oggetto di due teorie concorrenti, entrambe articolate e capaci di rendere conto dei fenomeni allora noti.
+È opportuno insistere su quest'ultimo punto, perché la ricostruzione manualistica tende a presentare la teoria corpuscolare come un errore ingenuo: essa era invece una costruzione coerente, sostenuta dall'autorità di Newton, e prevedeva correttamente sia la riflessione sia la rifrazione. Il suo difetto non consisteva nel non spiegare i fatti noti, ma nel prevedere, per una grandezza che nessuno era ancora in grado di misurare, un valore opposto a quello della teoria rivale.
+
+Il corso prende avvio da questa controversia, e la scelta richiede una giustificazione poiché nulla obbligherebbe a partire di lì. La ragione è che la disputa contiene, in forma ancora direttamente osservabile, la difficoltà concettuale che tutto il seguito affronterà: due descrizioni incompatibili rendono conto degli stessi dati, e soltanto un esperimento costruito appositamente riesce a separarle. Chi segua la vicenda fino in fondo troverà nella sovrapposizione quantistica un concetto già motivato anziché un'assunzione non motivata.
+
+\begin{itemize}
+\item La \parolachiave{teoria corpuscolare}, sostenuta da Newton, descrive la luce come un flusso di particelle emesse dalla sorgente e soggette a forze in prossimità delle superfici.
+\item La \parolachiave{teoria ondulatoria}, sostenuta da Huygens, descrive la luce come una perturbazione che si propaga in un mezzo, secondo il principio per cui ogni punto raggiunto dal fronte d'onda diventa sorgente di onde secondarie.
+\end{itemize}
+
+\begin{nucleo}[Osservazione preliminare]
+Le due teorie non si distinguono per il numero di fenomeni che spiegano. Propagazione rettilinea, riflessione e rifrazione sono spiegate correttamente da entrambe, ciascuna con il proprio meccanismo. La distinzione fra «la luce è fatta di corpuscoli» e «la luce è un'onda» non si risolve elencando i fenomeni, ma individuando i casi in cui le due teorie forniscono previsioni quantitative diverse.
+\end{nucleo}
+
+Le sezioni seguenti esaminano come ciascuna teoria spieghi i medesimi fenomeni e dove le previsioni divergano. La struttura del ragionamento, cioè individuare il punto di divergenza quantitativa fra due descrizioni compatibili con gli stessi dati, ricorre nel confronto fra calcolo classico e quantistico.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La riflessione nelle due teorie}
+\small
+La riflessione è il primo fenomeno su cui le due teorie si confrontano, e su cui entrambe riescono.
+
+\figuraslide[0.74]{\DiagRiflessione}
+
+\textbf{Spiegazione corpuscolare.} Il corpuscolo urta la superficie in modo elastico. La componente della velocità parallela alla superficie si conserva, quella perpendicolare cambia segno. Da questa conservazione segue l'uguaglianza fra angolo di incidenza e angolo di riflessione, $\theta_i=\theta_r$, con lo stesso ragionamento che descrive il rimbalzo di una biglia su una sponda.
+
+\textbf{Spiegazione ondulatoria.} Ogni punto della superficie raggiunto dal fronte d'onda incidente emette un'onda secondaria. L'inviluppo delle onde secondarie costituisce il nuovo fronte. Poiché la velocità di propagazione è la stessa prima e dopo la riflessione, la costruzione geometrica fornisce ancora $\theta_i=\theta_r$.
+
+Le due spiegazioni forniscono la medesima legge degli angoli. La sola misura di $\theta_i=\theta_r$, per quanto accurata, non le distingue; riflettività, polarizzazione e fase forniscono invece osservabili aggiuntive che richiedono una teoria più completa.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La rifrazione e la divergenza delle previsioni}
+\small
+La rifrazione è il punto in cui le due costruzioni cessano di essere equivalenti, ed è quindi la più istruttiva. Entrambe conducono alla medesima legge sperimentale, nota da Snell e da Cartesio e incapace perciò di decidere fra le due; ma vi conducono attribuendo alla velocità della luce nel mezzo più denso valori opposti. La controversia diventa così una questione di misura, e resterà aperta fino a quando quella misura non sarà tecnicamente possibile, cioè fino alla metà dell'Ottocento.
+
+\framebreak
+\figuraslide[0.62]{\DiagRifrazione}
+
+Entrambe le teorie ottengono la legge di Snell $n_1\sin\theta_1=n_2\sin\theta_2$, ma attraverso meccanismi che conducono a previsioni opposte sulla velocità della luce nel mezzo denso.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{4.50cm}p{4.41cm}p{4.41cm}@{}}
+\toprule
+& \textbf{Corpuscoli (Newton)} & \textbf{Onde (Huygens)}\\
+\midrule
+Meccanismo & attrazione normale alla superficie all'ingresso nel mezzo & rallentamento del fronte, con riduzione della lunghezza d'onda\\[1mm]
+Componente parallela & si conserva & si conserva\\[1mm]
+Componente normale & aumenta & diminuisce\\[1mm]
+Previsione sulla velocità & $v_{\text{acqua}}>v_{\text{aria}}$ & $v_{\text{acqua}}<v_{\text{aria}}$\\[1mm]
+Indice di rifrazione & $n=v_2/v_1$ & $n=v_1/v_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Su questo punto le due teorie sono sperimentalmente distinguibili. La misura fu eseguita da Foucault nel 1850: la luce nell'acqua è più lenta che nell'aria, di un fattore prossimo a $1{,}33$, coerente con l'indice di rifrazione. La previsione corpuscolare risulta smentita.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Riflessione e rifrazione}
+\small
+I casi numerici mostrano che le due teorie danno le stesse previsioni finché non si misura la velocità nel mezzo.
+
+\begin{esempio}[Legge di Snell, calcolo diretto]
+Luce che passa dall'aria ($n_1=1$) all'acqua ($n_2=1{,}333$) con incidenza $\theta_1=\SI{45}{\degree}$:
+\[
+\sin\theta_2=\frac{n_1\sin\theta_1}{n_2}=\frac{0{,}7071}{1{,}333}=0{,}5305
+\quad\Longrightarrow\quad
+\theta_2=\SI{32.0}{\degree}.
+\]
+Il raggio si avvicina alla normale, come previsto da entrambe le teorie.
+\end{esempio}
+
+\begin{esempio}[Previsioni discordanti sulla velocità]
+La teoria ondulatoria pone $n=v_1/v_2$, quindi
+\[
+\begin{aligned}
+v_{\text{acqua}} &=\frac{c}{n} \\
+&=\frac{\SI{3.00e8}{\meter\per\second}}{1{,}333} \\
+&=\SI{2.25e8}{\meter\per\second}<c .
+\end{aligned}
+\]
+La teoria corpuscolare pone $n=v_2/v_1$ e prevede $v_{\text{acqua}}=1{,}333\,c=\SI{4.00e8}{\meter\per\second}$, cioè una velocità superiore a quella nel vuoto. Foucault misurò il primo valore. Si osservi che le due previsioni differiscono di un fattore $n^{2}=1{,}78$: non è una differenza sottile, ma occorreva saper misurare la velocità della luce in un tubo di pochi metri d'acqua.
+\end{esempio}
+
+\begin{esempio}[Angolo limite]
+Nel percorso inverso, dall'acqua all'aria, la rifrazione è possibile solo se $\sin\theta_2=n\sin\theta_1\le 1$, cioè
+\[
+\theta_1\le\arcsin\frac{1}{1{,}333}=\SI{48.6}{\degree}.
+\]
+Oltre tale angolo si ha riflessione totale. Il fenomeno è alla base della fibra ottica e segue naturalmente dalla teoria ondulatoria; la sola legge geometrica, però, non costituisce una prova esclusiva rispetto a ogni possibile modello corpuscolare.
+\end{esempio}
+\end{frame}
+
+% =====================================================================
+\parteemblema{\EmbYoung}
+\section{L'esperimento di Young}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{La doppia fenditura: geometria e formule}
+\small
+L'esperimento che Young compie nel 1801 non misura alcuna velocità e non richiede strumenti che il Settecento non possedesse: richiede soltanto l'idea di far giungere la luce nello stesso punto per due strade diverse. Il suo esito è decisivo perché produce un fenomeno che il modello corpuscolare additivo considerato non riproduce: in certi punti dello schermo l'arrivo di luce da due sorgenti produce oscurità. Una somma di contributi corpuscolari non negativi non può dare zero quando entrambi i contributi sono presenti, mentre due onde in opposizione di fase lo danno per costruzione. È utile conservare questa asimmetria, perché ritornerà immutata negli algoritmi quantistici: sommare probabilità non produce mai cancellazione, sommare ampiezze sì.
+
+\figuraslide[0.66]{\DiagYoungGeometria}
+
+Due fenditure separate da una distanza $d$ sono illuminate dalla stessa onda, e si osserva la figura su uno schermo posto a distanza $L\gg d$. In direzione $\theta$ i due cammini differiscono di $\delta=d\sin\theta$, e la condizione di massimo o di minimo dipende soltanto da questa differenza:
+\[
+\begin{gathered}
+\text{massimi:}\quad d\sin\theta_m=m\lambda \\[1mm]
+\text{minimi:}\quad d\sin\theta_m=\Bigl(m+\tfrac12\Bigr)\lambda \\[1mm]
+m\in\mathbb{Z}.
+\end{gathered}
+\]
+Per angoli piccoli si ha $\sin\theta\simeq\tan\theta=y/L$, da cui la posizione delle frange sullo schermo e la loro spaziatura:
+\[
+y_m=m\,\frac{\lambda L}{d},
+\qquad
+\Delta y=\frac{\lambda L}{d}.
+\]
+\end{frame}
+
+\begin{frame}{Geometria della doppia fenditura}
+\small
+La derivazione della differenza di cammino si segue meglio avendo davanti la geometria. Le due fenditure distano $d$, lo schermo si trova a distanza $L$, e il punto osservato è individuato dall'angolo $\theta$.
+\diagrammacommentato[0.36]{\DiagYoungGeom}{%
+I due segmenti tracciati sono i cammini dalle due fenditure al medesimo punto. La loro differenza vale esattamente $\sqrt{L^2+(y+d/2)^2}-\sqrt{L^2+(y-d/2)^2}$; nell'ipotesi $L\gg d$, che il disegno rende plausibile, essa si riduce a $d\sin\theta$. Da qui segue la spaziatura $\Delta y=\lambda L/d$ usata nei calcoli numerici.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Doppia fenditura: derivazione della differenza di cammino}
+\setlength{\parskip}{0.34em}%
+\small
+Si dimostra la relazione $\delta=d\sin\theta$, che è il punto di partenza di tutta la trattazione.
+
+\textbf{Impostazione.} Le due fenditure $S_1$ e $S_2$ distano $d$; il punto $P$ sullo schermo dista $L$ dalla barriera e si trova alla quota $y$. Detti $r_1$ e $r_2$ i due cammini, il teorema di Pitagora fornisce
+\[
+r_1=\sqrt{L^{2}+\left(y-\frac{d}{2}\right)^{2}},
+\qquad
+r_2=\sqrt{L^{2}+\left(y+\frac{d}{2}\right)^{2}} .
+\]
+
+\textbf{Differenza dei quadrati.} Invece di sottrarre direttamente le radici, si sottraggono i quadrati:
+\[
+\begin{aligned}
+r_2^{2}-r_1^{2} &=\left(y+\frac{d}{2}\right)^{2}-\left(y-\frac{d}{2}\right)^{2} \\
+&=\left(y^{2}+yd+\frac{d^{2}}{4}\right)-\left(y^{2}-yd+\frac{d^{2}}{4}\right) \\
+&=2yd .
+\end{aligned}
+\]
+
+\textbf{Fattorizzazione.} Poiché $r_2^{2}-r_1^{2}=(r_2-r_1)(r_2+r_1)$, e ponendo $\delta=r_2-r_1$:
+\[
+\delta=\frac{2yd}{r_1+r_2}.
+\]
+
+\textbf{Approssimazione di campo lontano.} Se $L\gg d$ e $L\gg y$, entrambi i cammini valgono approssimativamente $L$, quindi $r_1+r_2\simeq 2L$ e
+\[
+\delta\simeq\frac{2yd}{2L}=\frac{yd}{L}=d\,\frac{y}{L}\simeq d\sin\theta,
+\]
+avendo identificato $\sin\theta\simeq\tan\theta=y/L$ per angoli piccoli.
+
+\begin{formulabox}[Condizioni di massimo e di minimo]
+Un massimo si ha quando i due contributi arrivano in fase, cioè quando $\delta$ è un multiplo intero di $\lambda$; un minimo quando arrivano in opposizione, cioè quando $\delta$ è un multiplo dispari di mezza lunghezza d'onda:
+\[
+d\sin\theta_m=m\lambda \quad\text{(massimi)},
+\qquad
+d\sin\theta_m=\left(m+\tfrac12\right)\lambda \quad\text{(minimi)}.
+\]
+\end{formulabox}
+
+\textbf{Posizione delle frange.} Sostituendo $\sin\theta\simeq y/L$ nella condizione di massimo:
+\[
+d\,\frac{y_m}{L}=m\lambda
+\qquad\Longrightarrow\qquad
+y_m=m\,\frac{\lambda L}{d},
+\qquad
+\Delta y=y_{m+1}-y_m=\frac{\lambda L}{d}.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Spaziatura delle frange}
+\small
+Si consideri un laser a elio-neon, $\lambda=\SI{633}{\nano\meter}$, due fenditure separate da $d=\SI{0.10}{\milli\meter}$ e uno schermo a $L=\SI{2.0}{\meter}$. La spaziatura delle frange vale
+\[
+\begin{aligned}
+\Delta y &=\frac{\lambda L}{d} \\
+&=\frac{\SI{633e-9}{\meter}\cdot\SI{2.0}{\meter}}{\SI{1.0e-4}{\meter}} \\
+&=\SI{1.27e-2}{\meter} \\
+&=\SI{12.7}{\milli\meter},
+\end{aligned}
+\]
+perfettamente direttamente osservabile.
+
+Il medesimo calcolo mostra perché il fenomeno non si osservi nelle situazioni ordinarie. Con due fessure di una persiana separate da $d=\SI{2}{\centi\meter}$, e luce visibile, la spaziatura sarebbe
+\[
+\begin{aligned}
+\Delta y &=\frac{\SI{633e-9}{\meter}\cdot\SI{2.0}{\meter}}{\SI{2e-2}{\meter}} \\
+&=\SI{6.3e-5}{\meter} \\
+&=\SI{63}{\micro\meter},
+\end{aligned}
+\]
+cioè frange così fitte da risultare indistinguibili. L'interferenza non è assente: è irrisolvibile.
+
+\begin{quotidianobox}[Manifestazioni ordinarie del fenomeno]
+Le iridescenze di un disco ottico e quelle delle ali di alcune farfalle hanno la stessa origine: strutture periodiche con passo confrontabile con la lunghezza d'onda della luce visibile, che separano i colori perché la posizione dei massimi dipende da $\lambda$. La misura di $\Delta y$ su una figura di interferenza è tuttora il metodo più diretto per determinare una lunghezza d'onda.
+\end{quotidianobox}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Misure sulla doppia fenditura}
+\small
+Le misure sulla doppia fenditura permettono di ricavare la lunghezza d'onda da grandezze puramente geometriche.
+
+\begin{esempio}[Misurare una lunghezza d'onda]
+L'esempio applica la relazione tra spaziatura delle frange e lunghezza d'onda. La relazione $\Delta y=\lambda L/d$ si inverte per determinare $\lambda$ da grandezze misurabili con un righello. Con frange distanti $\Delta y=\SI{4.2}{\milli\meter}$, fenditure a $d=\SI{0.25}{\milli\meter}$ e schermo a $L=\SI{1.6}{\meter}$:
+\[
+\begin{aligned}
+\lambda &=\frac{\Delta y\, d}{L} \\
+&=\frac{\SI{4.2e-3}{\meter}\cdot\SI{2.5e-4}{\meter}}{\SI{1.6}{\meter}} \\
+&=\SI{6.56e-7}{\meter} \\
+&=\SI{656}{\nano\meter}.
+\end{aligned}
+\]
+Il valore ottenuto coincide con la riga $\mathrm{H}_\alpha$ dell'idrogeno; l'interpretazione sperimentale è che la misura richiede solo strumenti da banco.
+\end{esempio}
+
+\begin{esempio}[Numero di frange nel massimo centrale]
+Il massimo centrale di diffrazione si estende fino a $|\sin\theta|<\lambda/a$; le frange di interferenza cadono a $\sin\theta=m\lambda/d$. Il numero di frange è quindi il numero degli interi $m$ tali che $|m|<d/a$:
+\[
+N=\#\{m\in\mathbb Z:|m|<d/a\},\qquad N=2\frac{d}{a}-1\quad\text{se }d/a\in\mathbb N .
+\]
+Con $d=\SI{0.20}{\milli\meter}$ e $a=\SI{0.05}{\milli\meter}$ si ha $d/a=4$ e $N=7$ frange. La misura del rapporto $d/a$ si legge direttamente dalla figura, contando le frange.
+\end{esempio}
+
+\begin{esempio}[Numero di fotoni contemporaneamente in volo]
+Con una sorgente a \SI{633}{\nano\meter} attenuata a \SI{1}{\nano\watt}, il flusso è
+\[
+\frac{P}{h\nu}=\frac{\SI{1e-9}{\watt}}{\SI{3.14e-19}{\joule}}=\SI{3.2e9}{\per\second}.
+\]
+Se l'apparato è lungo \SI{1}{\meter}, il tempo di transito è $L/c=\SI{3.3}{\nano\second}$ e il numero medio di fotoni contemporaneamente in volo vale $\num{3.2e9}\cdot\SI{3.3e-9}{\second}\approx 11$. Per scendere sotto l'unità occorre attenuare fino a circa \SI{0.1}{\nano\watt}. La condizione rende rari i fotoni simultanei, ma una sorgente coerente attenuata conserva una probabilità non nulla di impulsi multipli.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La fenditura singola: diffrazione}
+\small
+Prima della prosecuzione occorre trattare un fenomeno che in laboratorio si presenta insieme al precedente e che, se non distinto, ne falsa la lettura. Anche una fenditura sola, purché sufficientemente stretta, produce una figura strutturata anziché un'ombra dai bordi netti. L'origine è la stessa, ondulatoria, ma il fenomeno va tenuto separato dall'interferenza fra due fenditure: nell'esperimento reale i due effetti si sovrappongono, e la figura osservata è il loro prodotto.
+
+\framebreak
+\figuraslide[0.62]{\DiagFendituraSingola}
+
+Una sola fenditura di larghezza $a$ non produce un'ombra netta, ma una distribuzione con un massimo centrale largo e massimi laterali deboli. La spiegazione ondulatoria considera ciascun punto della fenditura come sorgente secondaria e somma i contributi: il primo minimo si ottiene quando i contributi della metà superiore cancellano esattamente quelli della metà inferiore, cioè quando $a\sin\theta=\lambda$. Più in generale, i minimi soddisfano
+\[
+a\sin\theta=m\lambda,\qquad m=\pm1,\pm2,\dots
+\]
+La larghezza angolare del massimo centrale vale quindi $\Delta\theta\simeq 2\lambda/a$.
+
+La struttura della relazione ricorre in forma generale nel capitolo successivo: \emph{restringere la fenditura allarga la figura}. Con $a=\SI{0.05}{\milli\meter}$ e $\lambda=\SI{633}{\nano\meter}$ si ottiene $\Delta\theta\simeq\SI{2.5e-2}{\radian}$, circa \SI{1.5}{\degree}, che a due metri corrisponde a un massimo centrale largo \SI{5}{\centi\meter}.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Fenditura singola: cancellazione a coppie}
+\small
+Si ricava la condizione di minimo $a\sin\theta=m\lambda$ senza ricorrere all'integrale.
+
+\textbf{Impostazione.} La fenditura di larghezza $a$ si immagina divisa in $N$ striscioline uguali, ciascuna sorgente secondaria. La striscia $j$-esima e la striscia $(j+N/2)$-esima, cioè quella corrispondente nella metà inferiore, distano $a/2$.
+
+\textbf{Condizione di cancellazione a coppie.} I contributi di due striscioline che distano $a/2$ si annullano se la loro differenza di cammino vale mezza lunghezza d'onda:
+\[
+\frac{a}{2}\sin\theta=\frac{\lambda}{2}
+\qquad\Longrightarrow\qquad
+a\sin\theta=\lambda .
+\]
+Poiché l'accoppiamento è biunivoco fra le due metà, ogni contributo trova il proprio opposto e l'intensità totale si annulla. È il primo minimo.
+
+\textbf{Minimi successivi.} Dividendo la fenditura in quattro parti anziché due, e accoppiando le striscioline che distano $a/4$, la cancellazione si ha per
+\[
+\frac{a}{4}\sin\theta=\frac{\lambda}{2}
+\qquad\Longrightarrow\qquad
+a\sin\theta=2\lambda,
+\]
+e in generale, con $2m$ parti,
+\[
+a\sin\theta=m\lambda,\qquad m=\pm1,\pm2,\dots
+\]
+Il valore $m=0$ è escluso: corrisponde alla direzione in cui tutti i contributi sono in fase, cioè al massimo centrale.
+
+\textbf{Larghezza del massimo centrale.} Esso si estende fra il primo minimo a sinistra e quello a destra, cioè fra $\sin\theta=-\lambda/a$ e $\sin\theta=+\lambda/a$. Per angoli piccoli,
+\[
+\Delta\theta\simeq\frac{2\lambda}{a}.
+\]
+
+\begin{nucleo}[La relazione che ritornerà in forma generale]
+Riscrivendo, $a\,\Delta\theta\simeq 2\lambda$: il prodotto fra la larghezza della fenditura e la dispersione angolare è dell'ordine della lunghezza d'onda, e non dipende da $a$. Restringere la fenditura, cioè localizzare meglio l'onda in posizione, allarga necessariamente la distribuzione delle direzioni. Con $p=h/\lambda$ e $\Delta p_y\simeq p\,\Delta\theta$ si ottiene $a\,\Delta p_y\simeq 2h$, che è la relazione di indeterminazione a meno di fattori numerici.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{La figura completa: frange dentro l'inviluppo}
+\small
+La figura osservata in laboratorio è il prodotto di due effetti distinti, ed è opportuno saperli separare.
+
+\figuraslide[0.78]{\DiagYoungFrange}
+
+In un esperimento reale le due fenditure hanno larghezza finita, e la figura osservata è il prodotto di due fattori: le frange di interferenza dovute alla separazione $d$ e l'inviluppo di diffrazione dovuto alla larghezza $a$. L'intensità si scrive
+\[
+I(\theta)=I_0\,
+\underbrace{\left[\frac{\sin(\pi a\sin\theta/\lambda)}{\pi a\sin\theta/\lambda}\right]^{2}}_{\text{diffrazione, scala } 1/a}
+\cdot
+\underbrace{\cos^{2}\!\left(\frac{\pi d\sin\theta}{\lambda}\right)}_{\text{interferenza, scala } 1/d}.
+\]
+Poiché $d>a$, le frange di interferenza sono più fitte dell'inviluppo, e si osservano quindi molte frange contenute nel massimo centrale di diffrazione. Il rapporto $d/a$ determina quante.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Trattazione ondulatoria in forma analitica}
+\small
+Si svolge per esteso il calcolo che conduce al termine $\cos^{2}$, la cui struttura ricorre invariata negli algoritmi quantistici trattati nelle sezioni successive.
+
+A ciascuna fenditura si associa un contributo che oscilla nel tempo e nello spazio, rappresentato da un numero complesso di modulo unitario. In un punto dello schermo i due contributi arrivano con una differenza di fase determinata dalla differenza di cammino:
+\[
+\Delta\phi=\frac{2\pi}{\lambda}\,\delta=\frac{2\pi d\sin\theta}{\lambda}.
+\]
+L'ampiezza totale è la \emph{somma} dei due contributi, non la somma delle loro intensità:
+\[
+A_{\text{tot}}=A_1+A_2=A\bigl(1+e^{\ii\Delta\phi}\bigr).
+\]
+L'intensità è il modulo quadrato dell'ampiezza totale:
+\[
+\begin{aligned}
+I=|A_{\text{tot}}|^{2}
+&=|A|^{2}\bigl(1+e^{\ii\Delta\phi}\bigr)\bigl(1+e^{-\ii\Delta\phi}\bigr)\\[1mm]
+&=|A|^{2}\bigl(2+2\cos\Delta\phi\bigr)
+=4|A|^{2}\cos^{2}\!\frac{\Delta\phi}{2}.
+\end{aligned}
+\]
+
+\begin{nucleo}[Regola generale di composizione]
+Si sommano le ampiezze e si eleva al quadrato la somma; non si sommano le intensità. La differenza fra le due operazioni è il termine di interferenza $2\cos\Delta\phi$, che è positivo per alcune direzioni e negativo per altre. Quando $\Delta\phi=\pi$ si ottiene $I=0$: due contributi non nulli si cancellano.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Doppia fenditura: calcolo dell'intensità}
+\small
+Si svolgono tutti i passaggi che conducono da due ampiezze alla legge $\cos^{2}$.
+
+\textbf{Passo 1: le due ampiezze.} A ciascun cammino si associa un'ampiezza complessa di uguale modulo $A$. La differenza di cammino $\delta$ si traduce in una differenza di fase, poiché a un cammino di una lunghezza d'onda corrisponde una fase di $2\pi$:
+\[
+\Delta\phi=\frac{2\pi}{\lambda}\,\delta=\frac{2\pi d\sin\theta}{\lambda}.
+\]
+Prendendo il primo cammino come riferimento di fase:
+\[
+A_1=A,
+\qquad
+A_2=A\,e^{\ii\Delta\phi}.
+\]
+
+\textbf{Passo 2: somma delle ampiezze.}
+Le due ampiezze differiscono per la sola fase accumulata lungo il cammino più lungo, quindi la loro somma si raccoglie a fattore:
+\[
+A_{\text{tot}}=A_1+A_2=A\bigl(1+e^{\ii\Delta\phi}\bigr).
+\]
+
+\textbf{Passo 3: modulo quadrato.} Si moltiplica per il complesso coniugato:
+\[
+\begin{aligned}
+I &=|A_{\text{tot}}|^{2} \\
+&=A_{\text{tot}}A_{\text{tot}}^{*} \\
+&=|A|^{2}\bigl(1+e^{\ii\Delta\phi}\bigr)\bigl(1+e^{-\ii\Delta\phi}\bigr).
+\end{aligned}
+\]
+
+Sviluppando il prodotto dei due binomi:
+\[
+\bigl(1+e^{\ii\Delta\phi}\bigr)\bigl(1+e^{-\ii\Delta\phi}\bigr)
+=1+e^{-\ii\Delta\phi}+e^{\ii\Delta\phi}+\underbrace{e^{\ii\Delta\phi}e^{-\ii\Delta\phi}}_{=\,1}
+=2+\bigl(e^{\ii\Delta\phi}+e^{-\ii\Delta\phi}\bigr).
+\]
+
+\textbf{Passo 4: formula di Eulero.} Poiché $e^{\ii u}+e^{-\ii u}=2\cos u$:
+\[
+I=|A|^{2}\bigl(2+2\cos\Delta\phi\bigr)=2|A|^{2}\bigl(1+\cos\Delta\phi\bigr).
+\]
+
+\textbf{Passo 5: formula di bisezione.} Dall'identità $1+\cos u=2\cos^{2}(u/2)$:
+\[
+\boxed{\ I=4|A|^{2}\cos^{2}\frac{\Delta\phi}{2}
+=4|A|^{2}\cos^{2}\!\left(\frac{\pi d\sin\theta}{\lambda}\right)\ }
+\]
+
+\begin{nucleo}[Differenza rispetto al calcolo classico]
+Il passo 2 è quello caratteristico: si sommano le \emph{ampiezze} e solo al passo 3 si eleva al quadrato. Sommando invece le intensità si otterrebbe $I=|A_1|^{2}+|A_2|^{2}=2|A|^{2}$, costante e priva di frange. La differenza fra i due risultati è il termine $2|A|^{2}\cos\Delta\phi$, detto termine di interferenza, che oscilla fra $+2|A|^{2}$ e $-2|A|^{2}$.
+\end{nucleo}
+
+\textbf{Verifica dei casi limite.} Per $\Delta\phi=0$ si ha $I=4|A|^{2}$, il quadruplo dell'intensità di una singola fenditura: interferenza costruttiva. Per $\Delta\phi=\pi$ si ha $\cos^{2}(\pi/2)=0$ e quindi $I=0$: due contributi non nulli si annullano. L'intensità media su un periodo vale $2|A|^{2}$, in accordo con la conservazione dell'energia.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Somma di ampiezze}
+\small
+Il confronto quantitativo fra somma di ampiezze e somma di probabilità si legge su casi concreti.
+
+\begin{esempio}[Cancellazione esatta]
+Due contributi di uguale modulo e fase opposta:
+\[
+\begin{aligned}
+A_{\text{tot}} &=A+Ae^{\ii\pi} \\
+&=A(1-1) \\
+&=0 .
+\end{aligned}
+\]
+L'intensità è nulla benché ciascun contributo, preso da solo, dia $|A|^{2}$. Chiudendo una delle due fenditure l'intensità in quel punto \emph{aumenta} da $0$ a $|A|^{2}$: è la verifica più diretta che non si sommano le intensità.
+\end{esempio}
+
+\begin{esempio}[Tre fenditure equispaziate]
+Con tre fenditure le ampiezze sono $1$, $e^{\ii\phi}$ ed $e^{2\ii\phi}$, e la somma è una progressione geometrica:
+\[
+A_{\text{tot}}=\frac{1-e^{3\ii\phi}}{1-e^{\ii\phi}},
+\qquad
+I=|A|^{2}\frac{\sin^{2}(3\phi/2)}{\sin^{2}(\phi/2)} .
+\]
+Per $\phi=2\pi/3$ il numeratore si annulla e l'intensità è nulla: compaiono minimi nuovi, assenti con due sole fenditure. In generale $N$ fenditure danno massimi principali più stretti e $N-2$ massimi secondari fra essi. È il principio del reticolo di diffrazione, che consente misure spettroscopiche molto più precise.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Somma di ampiezze nel piano complesso}
+\small
+La differenza fra somma di probabilità e somma di ampiezze si vede meglio disegnando queste ultime come vettori. Ogni cammino contribuisce con un vettore il cui modulo è l'ampiezza e la cui direzione è la fase.
+\framebreak
+\duepianilargo[0.40]{\DiagFaseCancellazione}{%
+Due contributi di pari modulo e fasi $\phi_1$ e $\phi_2$ danno
+\[
+|A_1+A_2|^{2}=2|A|^{2}\bigl(1+\cos\Delta\phi\bigr),
+\qquad
+\Delta\phi=\phi_2-\phi_1 ,
+\]
+mentre la somma delle probabilità darebbe $2|A|^{2}$ qualunque sia
+$\Delta\phi$. Il termine con il coseno vale $+1$ ad accordo completo e
+$-1$ in opposizione, e in quest'ultimo caso il totale si annulla.
+}{%
+Nella figura di sinistra i due vettori sono allineati, cioè $\Delta\phi=0$, e
+il coseno vale uno: si ottiene il massimo. In quella di destra sono opposti,
+$\Delta\phi=\pi$, il coseno vale meno uno e la somma è nulla. Il termine con il
+coseno è dunque il termine di interferenza, ed è ciò che manca alla somma
+classica.}\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Contrasto e visibilità}
+\small
+Il contrasto fra massimi e minimi è la grandezza che si misura, e la sua riduzione anticipa la nozione di decoerenza.
+
+\begin{esempio}[Contrasto ridotto]
+Se i due contributi hanno moduli diversi, $A_1=A$ e $A_2=\kappa A$ con $0<\kappa<1$:
+\[
+I=|A|^{2}\bigl(1+\kappa^{2}+2\kappa\cos\Delta\phi\bigr).
+\]
+\end{esempio}
+
+\begin{esempio}[Visibilità come contrasto normalizzato]
+I valori estremi si hanno per $\cos\Delta\phi=\pm1$, cioè $I_{\max}=|A|^{2}(1+\kappa)^{2}$ e $I_{\min}=|A|^{2}(1-\kappa)^{2}$. La visibilità è il loro contrasto normalizzato:
+\[
+\begin{aligned}
+V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}
+&=\frac{(1+\kappa)^{2}-(1-\kappa)^{2}}{(1+\kappa)^{2}+(1-\kappa)^{2}} \\
+&=\frac{4\kappa}{2+2\kappa^{2}} \\
+&=\frac{2\kappa}{1+\kappa^{2}} .
+\end{aligned}
+\]
+La grandezza $V$ si chiama visibilità. Per $\kappa=1$ vale $1$, cioè contrasto massimo; per $\kappa=0{,}5$ scende a $0{,}8$. La visibilità misura quanto l'interferenza sia effettivamente osservabile, e nel capitolo 2 sarà la grandezza che decresce quando si acquisisce informazione sul cammino.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Costruzione granulare della figura di interferenza}
+\small
+Fino a questo punto la trattazione è stata interamente ondulatoria, e nulla di quanto esposto richiede la meccanica quantistica. L'esperimento seguente cambia la situazione ed è il punto di rottura del capitolo: riducendo l'intensità della sorgente fino a far viaggiare un quanto per volta, la figura di interferenza non svanisce e non si attenua, ma si costruisce un punto alla volta. Ogni singola rivelazione è puntiforme, come ci si attenderebbe da un corpuscolo; la distribuzione statistica di molte rivelazioni riproduce le frange, come ci si attenderebbe da un'onda.
+
+Nessuna delle due teorie settecentesche sopravvive a questo esito. La descrizione che vi sopravvive è quella che il resto del corso adotta: non un oggetto che sia onda oppure corpuscolo, ma ampiezze associate alle due alternative, che contribuiscono coerentemente, e una regola che ne converte il modulo quadro in probabilità di rivelazione.
+
+\figuraslide[0.76]{\DiagAccumulo}
+
+Riducendo l'intensità fino a un regime con numero medio di quanti in volo molto inferiore a uno e rivelazioni ben separate, si osserva quanto segue. Ogni evento produce un punto singolo, localizzato, sul rivelatore: in questo la luce si comporta come un insieme di corpuscoli, e la stessa proprietà è alla base del funzionamento dei sensori fotografici. Nessun singolo evento mostra frange.
+
+Accumulando gli eventi, tuttavia, la distribuzione dei punti riproduce la figura di interferenza prevista dalla teoria ondulatoria. Il carattere ondulatorio non riguarda quindi il singolo evento, ma la \emph{distribuzione di probabilità} che ne governa la posizione.
+
+\begin{nucleo}[Le due nature, entrambe presenti nel medesimo esperimento]
+La luce si manifesta come corpuscolo nella rivelazione, che è puntiforme e discreta, e come onda nella distribuzione degli eventi, che segue la legge $|A_1+A_2|^{2}$. Le due descrizioni non sono in competizione: descrivono due aspetti distinti dello stesso esperimento. La teoria che le contiene entrambe assegna a ciascun cammino un'ampiezza complessa, somma le ampiezze e interpreta il modulo quadrato come probabilità del singolo evento.
+\end{nucleo}
+
+Questa struttura, ampiezze che si sommano e probabilità come modulo quadrato, è precisamente ciò che definisce lo stato di un qubit. Il resto del capitolo è dedicato a costruirne il formalismo.
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Dal punto di rivelazione allo stato a due componenti}
+\small
+Il modo più utile di leggere la doppia fenditura non è: ``il fotone passa da una fenditura ignota''. È invece: prima della rivelazione esistono due alternative fisicamente coerenti, e a ciascuna alternativa si associa un'ampiezza.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  \node[draw,rounded corners,fill=softbg,minimum width=1.4cm,minimum height=0.8cm] (S) at (0,0) {sorgente};
+  \node[draw,circle,fill=white] (A) at (2,0.75) {$A$};
+  \node[draw,circle,fill=white] (B) at (2,-0.75) {$B$};
+  \node[draw,rounded corners,fill=softbg,minimum width=1.3cm,minimum height=0.8cm] (M) at (4.4,0) {$M$};
+  \draw[->,thick,diagblu] (S) -- node[above,sloped] {$a_A$} (A);
+  \draw[->,thick,diagverde] (S) -- node[below,sloped] {$a_B$} (B);
+  \draw[->,thick,diagblu] (A) -- node[above,sloped] {$e^{\ii\phi_A}$} (M);
+  \draw[->,thick,diagverde] (B) -- node[below,sloped] {$e^{\ii\phi_B}$} (M);
+  \node[align=left,font=\scriptsize] at (7.7,0) {$A_M=a_Ae^{\ii\phi_A}+a_Be^{\ii\phi_B}$\\[1mm]
+  $p(M)=|A_M|^2$};
+\end{tikzpicture}
+\end{center}
+
+Nel modello a due cammini si introduce la base
+\[
+\ket A=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\ket B=\begin{pmatrix}0\\1\end{pmatrix},
+\]
+e lo stato prima della ricombinazione diventa
+\[
+\ket\psi=a_A\ket A+a_B\ket B
+=\begin{pmatrix}a_A\\a_B\end{pmatrix},
+\qquad |a_A|^2+|a_B|^2=1 .
+\]
+Il punto essenziale è che $a_A$ e $a_B$ non sono frequenze osservate: sono le quantità che verranno sommate o fatte interferire prima di produrre una probabilità.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Stesso esito: somma di ampiezze}
+\small
+Se due alternative conducono allo stesso esito finale e nessuna informazione fisica permette di distinguerle, l'esito finale riceve la somma coerente dei contributi:
+\[
+A_f=A_{f,A}+A_{f,B},
+\qquad
+p(f)=|A_{f,A}+A_{f,B}|^2 .
+\]
+Sviluppando il modulo quadro:
+\[
+\begin{aligned}
+p(f)&=|A_{f,A}|^2+|A_{f,B}|^2
+     +A_{f,A}A_{f,B}^{*}+A_{f,A}^{*}A_{f,B}\\[1mm]
+&=|A_{f,A}|^2+|A_{f,B}|^2
+     +2\operatorname{Re}(A_{f,A}A_{f,B}^{*}).
+\end{aligned}
+\]
+L'ultimo termine è il termine di interferenza. Può essere positivo, negativo o nullo.
+
+\begin{esempio}[Due contributi identici]
+Se $A_{f,A}=A_{f,B}=1/2$, allora
+\[
+p(f)=\left|\frac12+\frac12\right|^2=1.
+\]
+Le probabilità dei due contributi presi separatamente sarebbero $1/4$ e $1/4$, ma il risultato coerente vale $1$, non $1/2$.
+\end{esempio}
+
+\begin{esempio}[Due contributi opposti]
+Se $A_{f,A}=1/2$ e $A_{f,B}=-1/2$, allora
+\[
+p(f)=\left|\frac12-\frac12\right|^2=0.
+\]
+Due alternative entrambe possibili, considerate separatamente, possono cancellarsi quando portano allo stesso esito finale.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esiti distinguibili: somma di probabilità}
+\small
+Se invece l'apparato conserva informazione su quale cammino sia stato percorso, i due contributi non finiscono più nello stesso stato fisico. Si devono distinguere anche gli stati del rivelatore:
+\[
+\ket\Psi_f=A_{f,A}\ket f\ket{D_A}+A_{f,B}\ket f\ket{D_B}.
+\]
+La probabilità di osservare $f$, ignorando il rivelatore di cammino, contiene il prodotto interno fra le memorie:
+\[
+p(f)=|A_{f,A}|^2+|A_{f,B}|^2
++2\operatorname{Re}\!\left(A_{f,A}A_{f,B}^{*}\braket{D_B}{D_A}\right).
+\]
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Memoria di cammino} & \textbf{Prodotto interno} & \textbf{Effetto}\\
+\midrule
+nessuna informazione & $\braket{D_B}{D_A}=1$ & interferenza piena\\
+informazione parziale & $0<|\braket{D_B}{D_A}|<1$ & visibilità ridotta\\
+informazione perfetta & $\braket{D_B}{D_A}=0$ & interferenza assente\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Anticipazione della nozione di qubit]
+La differenza fra sommare ampiezze e sommare probabilità non è un dettaglio matematico: dipende da quali alternative sono ancora coerenti nello stato fisico complessivo. Il qubit eredita esattamente questa struttura: una base di alternative, coefficienti complessi e probabilità ottenute solo alla misura.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Dal banco ottico al circuito quantistico}
+\small
+La traduzione in linguaggio di circuito è diretta. Si sostituiscono i due cammini con i due stati di base del qubit:
+\[
+\ket A\leftrightarrow\ket0,
+\qquad
+\ket B\leftrightarrow\ket1.
+\]
+
+\begin{center}
+\begin{quantikz}[column sep=7mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{H} & \gate{R_z(\phi)} & \gate{H} & \meter{} 
+\end{quantikz}
+\end{center}
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Ottica} & \textbf{Circuito} & \textbf{Ruolo matematico}\\
+\midrule
+separatore di fascio & $H$ & crea due ampiezze coerenti\\
+differenza di cammino & $R_z(\phi)$ & scrive una fase relativa\\
+ricombinatore & $H$ & somma o sottrae le ampiezze\\
+rivelatore & misura & applica la regola di Born\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In questa lettura il circuito non è un artificio informatico. È una versione finita, a due alternative, della stessa logica fisica che produce le frange: separare, modificare una fase, ricombinare, misurare.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato: interferometro bilanciato}
+\small
+Partiamo da $\ket0$. Il primo elemento crea due cammini:
+\[
+H\ket0=\frac{\ket0+\ket1}{\sqrt2}.
+\]
+Non è ancora una distribuzione classica. È una coppia di ampiezze che potrà interferire.
+
+Inseriamo una fase relativa sul secondo cammino:
+\[
+\ket\psi_1=\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2}.
+\]
+La misura immediata in base computazionale darebbe sempre
+\[
+\Prob(0)=\Prob(1)=\frac12,
+\]
+perché il modulo quadrato non vede la fase.
+
+La ricombinazione con $H$ dà:
+\[
+\begin{aligned}
+H\ket\psi_1
+&=\frac{1}{2}\Bigl[(1+e^{\ii\phi})\ket0+(1-e^{\ii\phi})\ket1\Bigr].
+\end{aligned}
+\]
+Infine applichiamo Born:
+\[
+\Prob(0)=\left|\frac{1+e^{\ii\phi}}{2}\right|^2=\cos^2\frac{\phi}{2},
+\qquad
+\Prob(1)=\sin^2\frac{\phi}{2}.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato: tre valori della fase}
+\small
+Tre valori della fase bastano a percorrere l'intera curva: accordo completo, opposizione e caso intermedio.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$\phi$ & stato prima del secondo $H$ & stato finale & risultato\\
+\midrule
+$0$ & $\frac{\ket0+\ket1}{\sqrt2}$ & $\ket0$ & $0$ certo\\[1.5mm]
+$\pi$ & $\frac{\ket0-\ket1}{\sqrt2}$ & $\ket1$ & $1$ certo\\[1.5mm]
+$\pi/2$ & $\frac{\ket0+\ii\ket1}{\sqrt2}$ & $\frac{(1+\ii)\ket0+(1-\ii)\ket1}{2}$ & $0$ e $1$ equiprobabili\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Nel primo caso le ampiezze verso $\ket0$ si sommano e quelle verso $\ket1$ si cancellano. Nel secondo caso accade il contrario. Nel terzo caso non c'è cancellazione completa: il risultato conserva una fase, ma le probabilità finali sono entrambe $1/2$.
+
+\begin{metodobox}[Procedura da ripetere]
+\begin{enumerate}
+\item Scrivere il vettore iniziale.
+\item Applicare una porta alla volta, senza saltare le ampiezze intermedie.
+\item Identificare dove una fase viene introdotta.
+\item Applicare l'ultima porta che ricombina i cammini.
+\item Calcolare le probabilità solo alla fine.
+\end{enumerate}
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio guidato: informazione di cammino e perdita di visibilità}
+\small
+Riprendiamo lo stato con due cammini, ma aggiungiamo una memoria fisica che può registrare da dove è passato il sistema:
+\[
+\ket\Psi=\frac{\ket0\ket{D_0}+e^{\ii\phi}\ket1\ket{D_1}}{\sqrt2}.
+\]
+Se $\ket{D_0}=\ket{D_1}$, la memoria non distingue nulla e si torna al caso coerente. Se invece $\braket{D_0}{D_1}=0$, i cammini sono perfettamente distinguibili.
+
+Dopo la ricombinazione sul primo qubit, la probabilità dell'esito $0$ è
+\[
+\Prob(0)=\frac12\Bigl[1+\operatorname{Re}\bigl(e^{\ii\phi}\braket{D_0}{D_1}\bigr)\Bigr].
+\]
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Caso} & \textbf{Probabilità} & \textbf{Lettura}\\
+\midrule
+$\braket{D_0}{D_1}=1$ & $\Prob(0)=\cos^2(\phi/2)$ & frange piene\\
+$\braket{D_0}{D_1}=0$ & $\Prob(0)=1/2$ & nessuna frangia\\
+$\braket{D_0}{D_1}=\gamma$ reale & $\Prob(0)=\frac12(1+\gamma\cos\phi)$ & visibilità $|\gamma|$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La perdita di interferenza non richiede che qualcuno legga il rivelatore: è sufficiente che l'informazione di cammino sia fisicamente presente in un grado di libertà distinguibile.
+\end{frame}
+
+\begin{frame}{Due cammini e l'informazione su quale sia percorso}
+\small
+L'interferenza dipende non da ciò che si osserva, ma da ciò che in linea di principio sarebbe osservabile. Il diagramma fissa la situazione da discutere.
+\diagrammacommentato[0.64]{\DiagCammini}{%
+Se nessun apparato registra quale cammino sia stato percorso, le due ampiezze si sommano e la figura di interferenza compare. Se un apparato lo registra, l'interferenza scompare, e ciò avviene anche quando il registro non venga letto da nessuno: è sufficiente che l'informazione esista da qualche parte. Cancellandola in modo coerente prima della lettura, e ricombinando le alternative senza lasciare tracce distinguibili, l'interferenza può ripristinarsi, spesso come frange condizionate al risultato dell'eraser.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Fenomeno, formalismo e calcolo nella procedura finale}
+\small
+La doppia fenditura fornisce la grammatica del primo modulo.
+
+\begin{center}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Fenomeno} & \textbf{Formalismo} & \textbf{Circuito} & \textbf{Laboratorio}\\
+\midrule
+alternative coerenti & $\alpha\ket0+\beta\ket1$ & stato del qubit & array complesso NumPy\\
+fase relativa & $e^{\ii\phi}$ & porta di fase & moltiplicazione di una componente\\
+ricombinazione & prodotto con $H$ & porta Hadamard & matrice per vettore\\
+esito puntiforme & misura & bit classico & campionamento\\
+statistica delle frange & $|\alpha|^2$ & conteggi & istogramma\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\begin{nucleo}[Idea da portare avanti per fenomeno, formalismo, calcolo]
+Lo stato non è l'elenco dei risultati possibili. È l'oggetto matematico che consente di calcolare come le alternative si combinano prima della misura. Il calcolo quantistico sfrutta questa libertà: non legge tutte le ampiezze, ma le fa interferire in modo che la misura finale favorisca gli esiti desiderati.
+\end{nucleo}
+\end{frame}
+\end{document}

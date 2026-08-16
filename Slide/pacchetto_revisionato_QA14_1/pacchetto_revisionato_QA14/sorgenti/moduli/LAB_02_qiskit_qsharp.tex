@@ -1,0 +1,362 @@
+% =====================================================================
+%  Laboratorio del capitolo 1 -- NumPy, Qiskit, Q# e riferimento classico
+%  Accompagna il capitolo 1. I notebook eseguibili sono in notebook/.
+%  Tutti gli output riportati sono quelli realmente prodotti
+%  dall'esecuzione dei notebook allegati.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Laboratorio 1}
+
+\title[Laboratorio del capitolo 1 \textbullet\ NumPy, Qiskit, Q\#]{Laboratorio 1}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\newcommand{\frontespiziolaboratorio}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1.5mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[3mm]
+      {\small\structure{\textbf{Laboratorio del capitolo #1}}}\\[1.5mm]
+      {\LARGE\structure{\textbf{#2}}}\\[3mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[2.5mm]
+      {\small\corsoautori}\\[1mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vfill
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Laboratorio 1 \textbullet\ NumPy, Qiskit, Q\# e il confronto classico}
+
+
+\title[LAB-02-qiskit-qsharp]{Qiskit e Q\#}
+\renewcommand{\capitolocorrente}{Qiskit e Q\#}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Laboratorio 2}}}\\[1mm]
+    {\LARGE\structure{\textbf{Qiskit e Q\#}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbDueLinguaggi}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\parteemblema{\EmbDueLinguaggi}
+\section{Qiskit}
+% =====================================================================
+
+\begin{frame}[fragile,allowframebreaks]{Circuito, simulatore e risultato in Qiskit}
+\small
+Il primo dei tre ambienti è quello che il lettore incontrerà con maggiore probabilità fuori dal corso, ed è anche quello che nasconde di più. Una libreria come questa fa apparire diretto ciò che nelle pagine precedenti ha richiesto pagine di conti, e il rischio è di scambiare la facilità della chiamata per una comprensione del meccanismo. La regola che si adotta nel laboratorio è pertanto la seguente: nessun risultato prodotto da una libreria viene accettato prima di essere stato calcolato a mano, o almeno riprodotto con le operazioni elementari di NumPy.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{3.59cm}p{9.34cm}@{}}
+\toprule
+\textbf{Oggetto} & \textbf{Significato}\\
+\midrule
+\texttt{QuantumCircuit(n,m)} & $n$ qubit e $m$ bit classici in cui scrivere gli esiti\\
+\texttt{Statevector} & il vettore di stato calcolato direttamente: è destinato alla comprensione del procedimento, non all'esecuzione\\
+\texttt{AerSimulator} & il simulatore che esegue il circuito e restituisce conteggi nello stesso formato di una macchina reale\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La distinzione fra i due modi di ottenere un risultato è concettuale e non tecnica: \texttt{Statevector} mostra le ampiezze, che un dispositivo reale non consente di leggere; il simulatore mostra ciò che si osserva.
+
+Lo stato finale è $\ket{1}$: il circuito $HZH$ realizza la porta $X$, come stabilito nel capitolo 1.
+
+\begin{lstlisting}[style=pythoncourse]
+from qiskit import QuantumCircuit, transpile
+from qiskit.quantum_info import Statevector, Operator
+from qiskit_aer import AerSimulator
+
+qc = QuantumCircuit(1)
+qc.h(0); qc.z(0); qc.h(0)
+print(qc.draw(output="text"))
+print("stato finale:", Statevector(qc).data.round(10))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+   +---++---++---+
+q: | H || Z || H |
+   +---++---++---+
+
+stato finale: [0.+0.j 1.+0.j]
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Dai circuiti ai conteggi}
+\textbf{\structure{Interpretazione dei conteggi.}} Il passaggio dal circuito ai conteggi è l'operazione compiuta dal simulatore; è quindi opportuno sapere che cosa essa comporti.
+
+\begin{fisicabox}[Informazione restituita dal simulatore]
+Il conteggio prodotto qui svolge, nel modello computazionale, il ruolo che sullo schermo di Young ha il numero di arrivi in ciascuna regione. Un'esecuzione singola dà un solo esito, come un singolo arrivo, e non dice nulla sulla distribuzione; il numero di ripetizioni scelto nel codice è l'analogo statistico del tempo di esposizione della lastra fotografica.
+
+La formula della fluttuazione campionaria conduce a una regola pratica che vale in tutto il laboratorio: due esecuzioni dello stesso circuito non danno conteggi identici, e la differenza va confrontata con la fluttuazione statistica attesa prima di attribuirla a un errore di programmazione.
+\end{fisicabox}
+
+\small
+Aggiungendo la misura il circuito diventa eseguibile. Il passaggio da \texttt{transpile} adatta il circuito alle istruzioni e ai vincoli del motore di esecuzione (\emph{backend}) scelto; è necessario per un dispositivo fisico e viene mostrato esplicitamente anche sul simulatore.
+
+Gli scarti fra colonna misurata e colonna teorica sono dell'ordine di $0{,}005$, compatibili con $\sigma=\sqrt{p(1-p)/4096}\le 0{,}008$.
+
+\begin{lstlisting}[style=pythoncourse]
+qc = QuantumCircuit(1, 1)
+qc.h(0); qc.z(0); qc.h(0)
+qc.measure(0, 0)
+
+sim = AerSimulator()
+esito = sim.run(transpile(qc, sim), shots=4096, seed_simulator=7).result()
+print("conteggi:", esito.get_counts())
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+conteggi: {'1': 4096}
+\end{lstlisting}
+
+Tutti i \num{4096} esiti valgono $1$: l'esito è certo e nessuna statistica è necessaria. Si confronti con l'interferometro parametrico, dove la certezza si perde per $\phi$ intermedi.
+
+\begin{lstlisting}[style=pythoncourse]
+def interferometro(phi, shots=4096, seed=11):
+    qc = QuantumCircuit(1, 1)
+    qc.h(0); qc.rz(phi, 0); qc.h(0); qc.measure(0, 0)
+    sim = AerSimulator()
+    c = sim.run(transpile(qc, sim),
+                shots=shots, seed_simulator=seed).result().get_counts()
+    return c.get('0', 0) / shots
+
+for phi in np.linspace(0, np.pi, 6):
+    print(f"{phi:6.3f}   {interferometro(phi):.4f}   {np.cos(phi/2)**2:.4f}")
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+  phi        P(0) misurata   cos^2(phi/2)
+ 0.000        1.0000          1.0000
+ 0.628        0.8994          0.9045
+ 1.257        0.6450          0.6545
+ 1.885        0.3413          0.3455
+ 2.513        0.0928          0.0955
+ 3.142        0.0000          0.0000
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Verificare un'identità circuitale e leggere il vettore di Bloch}
+\small
+\texttt{Operator} restituisce la matrice del circuito: è il modo più diretto per controllare un'identità come $HZH=X$.
+
+I quattro stati corrispondono al polo nord, a un punto dell'equatore sull'asse $x$, a un punto a \SI{60}{\degree} dal polo nel piano $xz$, e al polo dell'asse $y$. Tutti hanno $|\vect r|=1$, come deve essere per stati puri.
+
+\begin{lstlisting}[style=pythoncourse]
+qc = QuantumCircuit(1); qc.h(0); qc.z(0); qc.h(0)
+M = Operator(qc).data
+print("matrice di H Z H:\n", M.round(10))
+print("coincide con X ?", np.allclose(M, np.array([[0, 1], [1, 0]])))
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+matrice di H Z H:
+ [[0.+0.j 1.+0.j]
+  [1.+0.j 0.+0.j]]
+coincide con X ? True
+\end{lstlisting}
+
+Le componenti del vettore di Bloch sono i valori attesi delle tre matrici di Pauli, e si ottengono direttamente dallo stato.
+
+\begin{lstlisting}[style=pythoncourse]
+from qiskit.quantum_info import Pauli
+def bloch(qc):
+    sv = Statevector(qc)
+    return [np.real(sv.expectation_value(Pauli(p))) for p in ("X", "Y", "Z")]
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+|0>            r = [0. 0. 1.]   |r| = 1.0000
+H|0> = |+>     r = [1. 0. 0.]   |r| = 1.0000
+Ry(pi/3)|0>    r = [0.866 0.    0.5  ]   |r| = 1.0000
+H poi S        r = [0. 1. 0.]   |r| = 1.0000
+\end{lstlisting}
+
+\end{frame}
+
+% =====================================================================
+\parteemblema{\EmbDueLinguaggi}
+\section{Q\#}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Q\# come linguaggio, non come libreria}
+\small
+Il secondo ambiente serve a mettere in luce, per contrasto, ciò che il primo lascia implicito. Una libreria costruisce un oggetto che descrive un circuito e lo consegna a un simulatore; un linguaggio dedicato impone invece che il programma sia esso stesso il circuito, e con ciò rende visibili vincoli che altrove restano sottintesi: quali qubit siano stati allocati, in quale stato debbano trovarsi al momento del rilascio, quali operazioni ammettano un aggiunto e quali no. Chi non intenda usarlo trarrà comunque profitto dal confronto, poiché quei vincoli valgono anche quando il linguaggio non li controlla.
+
+Q\# è un linguaggio con compilatore proprio, non una libreria Python. Le differenze riguardano l'impostazione più che la sintassi, e si elencano di seguito prima di esaminare il codice.
+
+\begin{nucleo}
+La sintassi e le API Q\# sono versionate: esempi, nomi di pacchetto e modalità di inizializzazione vanno trattati come istruzioni pratiche dell'ambiente del corso, non come affermazioni stabili di teoria quantistica.
+\end{nucleo}
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{3.12cm}p{4.55cm}p{4.91cm}@{}}
+\toprule
+\textbf{Aspetto} & \textbf{Qiskit} & \textbf{Q\#}\\
+\midrule
+Natura & libreria Python & linguaggio con compilatore\\
+Qubit & indici interi in un registro & risorse allocate con \texttt{use}, con ambito e rilascio gestiti dal runtime\\
+Tipi & dinamici, di Python & statici: \texttt{Qubit}, \texttt{Result}, \texttt{Int}, \texttt{Double}, \texttt{Bool}\\
+Misura & istruzione sul circuito & funzione che restituisce un \texttt{Result}\\
+Aggiunto e controllato & API \texttt{inverse()} e \texttt{control()} & functor generabili dal compilatore\\
+Flusso di controllo & il circuito è un dato & condizioni e cicli sono nel linguaggio\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Il qubit come risorsa con durata di vita]
+In Q\# un qubit è una risorsa con durata di vita dichiarata. Alla chiusura del blocco \texttt{use} il qubit deve essere rilasciabile; nei simulatori il runtime può segnalare un rilascio fuori da $\ket{0}$. Non è una prova statica generale del compilatore, ma un controllo operativo sulla corretta gestione della risorsa.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Anatomia di un'operazione}
+\small
+Un'operazione si compone di tre parti distinte, e separarle rende leggibile qualunque programma.
+
+\begin{lstlisting}[style=qsharpcourse]
+operation Interferometro(phi : Double) : Result {
+    use q = Qubit();        // alloca un qubit, inizializzato a |0>
+    H(q);                   // applica una porta
+    Rz(phi, q);             // rotazione di fase, argomento in radianti
+    H(q);
+    return MResetZ(q);      // misura in base Z e riporta il qubit a |0>
+}
+\end{lstlisting}
+
+\begin{itemize}
+\item \texttt{operation} indica una procedura che agisce su qubit. Il codice puramente classico e deterministico si dichiara invece \texttt{function}, e il compilatore ne verifica la purezza.
+\item \texttt{use q = Qubit()} alloca la risorsa. Alla chiusura del blocco il runtime del simulatore può verificare che il qubit sia stato restituito in $\ket{0}$.
+\item \texttt{MResetZ} misura e reimposta in una sola istruzione: è la forma raccomandata, perché rende esplicito il ripristino della risorsa senza codice aggiuntivo.
+\item I tipi sono obbligatori nella firma: \texttt{phi : Double} in ingresso, \texttt{Result} in uscita.
+\end{itemize}
+
+L'esecuzione da Python richiede di dichiarare il programma e poi di eseguirlo un numero fissato di volte.
+
+\begin{lstlisting}[style=pythoncourse]
+from qdk import qsharp
+qsharp.init()
+qsharp.eval(programma_qsharp)          # compila e registra le operazioni
+esiti = qsharp.run("Interferometro(1.5708)", shots=2000)
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+  phi        Zero    One    cos^2(phi/2)
+ 0.000       2000      0      1.0000
+ 0.785       1715    285      0.8536
+ 1.571        981   1019      0.5000
+ 2.356        295   1705      0.1464
+ 3.142          0   2000      0.0000
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Ispezionare lo stato con \texttt{DumpMachine}}
+\small
+Nel simulatore è possibile stampare le ampiezze. Su un dispositivo fisico reale l'istruzione non esiste: è uno strumento diagnostico, non una misura, e va usata con la consapevolezza che rende visibile qualcosa che il modello dichiara inaccessibile.
+
+Le due stampe documentano con precisione il punto discusso nel capitolo 1: dopo $H$ lo stato è $\ket+$; dopo $R_z(\pi)$ le due ampiezze hanno acquistato fasi opposte, mentre i moduli sono rimasti $1/\sqrt2$. Una misura eseguita in questo istante darebbe $(0{,}5;\,0{,}5)$ in entrambi i casi: la differenza è invisibile finché non si applica la seconda Hadamard.
+
+\begin{lstlisting}[style=qsharpcourse]
+operation MostraStato() : Unit {
+    use q = Qubit();
+    H(q);
+    Microsoft.Quantum.Diagnostics.DumpMachine();
+    Rz(3.14159265358979, q);
+    Microsoft.Quantum.Diagnostics.DumpMachine();
+    Reset(q);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+STATE:
+|0>: 0.7071+0.0000i
+|1>: 0.7071+0.0000i
+STATE:
+|0>: 0.0000-0.7071i
+|1>: 0.0000+0.7071i
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Aggiunto e controllato generati dal compilatore}
+\small
+Dichiarando \texttt{is Adj + Ctl} il compilatore costruisce da solo l'operazione inversa e la versione controllata. È una delle ragioni principali per usare un linguaggio dedicato: l'inverso di una sequenza lunga si ottiene senza riscriverla, e senza rischio di errori nell'ordine.
+
+\begin{lstlisting}[style=qsharpcourse]
+operation Preparazione(q : Qubit) : Unit is Adj + Ctl {
+    H(q);
+    T(q);
+    S(q);
+}
+
+operation VerificaInverso() : Result {
+    use q = Qubit();
+    Preparazione(q);
+    Adjoint Preparazione(q);   // il compilatore genera l'inversa
+    return MResetZ(q);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+Preparazione seguita dalla sua inversa: Zero=500/500
+\end{lstlisting}
+
+La composizione di un'operazione con la propria inversa è l'identità, e l'esito è certo. L'inversa di $H\,T\,S$ va letta esplicitamente come $S^\dagger T^\dagger H^\dagger$: l'ordine si rovescia, e questo è precisamente il caso operativo che il compilatore evita.
+
+\begin{metodobox}[Impiego nei capitoli successivi]
+Lo schema \emph{calcola, copia, decalcola} dei capitoli 6 e 10 si basa interamente sulla disponibilità dell'aggiunto: si esegue una trasformazione, si estrae il risultato, e si annulla la trasformazione per liberare i registri ausiliari senza distruggere la sovrapposizione.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[fragile,allowframebreaks]{Il controllo di runtime sul rilascio dei qubit}
+\small
+Il frammento seguente lascia il qubit in $\ket{1}$ alla chiusura del blocco \texttt{use}.
+
+\begin{lstlisting}[style=qsharpcourse]
+operation QubitNonRestituito() : Unit {
+    use q = Qubit();
+    X(q);
+    // manca Reset(q)
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=basecourse,numbers=none]
+errore rilevato dal runtime:
+  Error: Qubit0 released while not in |0> state
+\end{lstlisting}
+
+L'esecuzione fallisce. In Qiskit lo stesso codice non produrrebbe alcun errore, perché un circuito è un oggetto dati e non ha nozione di risorsa da restituire.
+
+\begin{nucleo}[Origine del vincolo]
+Su un dispositivo reale i qubit sono pochi e vengono riassegnati continuamente. Un qubit lasciato in uno stato arbitrario, e magari correlato con altri, corrompe silenziosamente i calcoli successivi. Il controllo del runtime di simulazione trasforma un errore difficile da diagnosticare in un errore direttamente riconoscibile.
+\end{nucleo}
+\end{frame}
+\end{document}

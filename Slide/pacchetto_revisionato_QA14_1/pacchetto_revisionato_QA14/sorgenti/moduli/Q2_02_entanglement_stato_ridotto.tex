@@ -1,0 +1,788 @@
+% =====================================================================
+%  Capitolo 2 -- Registri, entanglement e algoritmi
+%  Struttura e criteri redazionali identici al capitolo 1.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{2}
+\renewcommand{\titolocapitolo}{Registri ed entanglement}
+\renewcommand{\capitolocorrente}{Capitolo 2 \textbullet\ Registri, entanglement e algoritmi}
+
+\title[Capitolo 2 \textbullet\ Registri ed entanglement]{Registri, entanglement e algoritmi}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+
+\title[Q2-02-entanglement-stato-ridotto]{Entanglement, stato ridotto e purezza}
+\renewcommand{\capitolocorrente}{Entanglement, stato ridotto e purezza}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q2.02}}}\\[1mm]
+    {\LARGE\structure{\textbf{Entanglement, stato ridotto e purezza}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbEntanglement}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+% =====================================================================
+\parteemblema{\EmbEntanglement}
+\section[Separabilità]{Stati separabili e stati entangled}
+% =====================================================================
+
+
+\begin{frame}{Stati prodotto e stati entangled}
+\small
+Costruito lo strumento per comporre due sistemi in uno, da esso discende una domanda che il capitolo 1 non poteva porre. Se il prodotto tensoriale genera, a partire da coppie di stati a un qubit, altrettanti stati del registro, resta da stabilire se tutti gli stati del registro si ottengano in questo modo. La risposta è negativa, e la distinzione fra gli stati che si ottengono così e quelli che non vi si riducono è il contenuto dell'intero capitolo. Un conteggio dei parametri lo lascia già prevedere: due stati a un qubit portano quattro parametri reali, mentre uno stato di due qubit ne porta sei.
+\end{frame}
+
+
+\begin{frame}{Stati prodotto e stati entangled (continua)}
+\small
+\begin{fisicabox}[Significato operativo dell'entanglement]
+La distinzione che si sta per introdurre è la più difficile del corso da rendere intuitiva, ed è utile affrontarla con un esempio senza formule, purché sia chiaro che si tratta di un'analogia e se ne dichiari subito il limite. Si immagini di preparare due monete in modo che, comunque le si guardi in un'unica modalità prestabilita, diano sempre lo stesso esito: entrambe testa o entrambe croce, con uguale probabilità. Un simile comportamento si ottiene anche classicamente, per esempio decidendo l'esito in anticipo e associandolo stabilmente alle due monete; l'analogia serve quindi soltanto a isolare la correlazione classica, non a descrivere l'entanglement.
+\end{fisicabox}
+\end{frame}
+
+\begin{frame}{Stati prodotto e stati entangled (continua)}
+\small
+\begin{fisicabox}[Significato operativo dell'entanglement (continua)]
+Il punto rilevante è che, nel caso quantistico, alcune correlazioni, osservate su più impostazioni di misura, non ammettono un modello locale a valori preassegnati; lo dimostreremo con la combinazione CHSH. La verifica sperimentale di questa affermazione occupa la seconda metà del capitolo; per ora basti sapere che «i due qubit non sono due cose separate» significa proprio che nessuna descrizione del primo, presa da sola, contiene tutto ciò che è vero della coppia.
+\end{fisicabox}
+\end{frame}
+
+\begin{frame}{Stati prodotto e stati entangled (continua)}
+\small
+\begin{definizionebox}[Stato prodotto]
+Uno stato puro $\ket{\Psi}$ di due qubit si dice \parolachiave{prodotto}, o \parolachiave{separabile}, se esistono due stati a un qubit tali che
+\[
+\ket{\Psi}=\ket{\psi}\otimes\ket{\varphi} .
+\]
+In caso contrario lo stato si dice \parolachiave{entangled}, ossia intrecciato.
+\end{definizionebox}
+\end{frame}
+
+\begin{frame}{Stati prodotto e stati entangled (continua)}
+\small
+La definizione è di esistenza e non fornisce un criterio operativo: per stabilire se uno stato assegnato sia separabile occorrerebbe tentare di esibire i due fattori, e in caso di insuccesso non si saprebbe distinguere fra l'impossibilità della fattorizzazione e la propria incapacità di trovarla. Il criterio ricavato nella diapositiva seguente elimina la ricerca, riducendo la questione al calcolo di un solo numero.
+
+La distinzione riprende un fenomeno già visto nel capitolo 1. Là si è visto che due stati di un qubit con le medesime probabilità nella base computazionale possono essere fisicamente distinti, e che la differenza risiede nella fase relativa, invisibile a una misura diretta e rivelata da una porta di Hadamard. Qui accade qualcosa di analogo su scala maggiore: due stati di due qubit con le stesse probabilità congiunte possono essere l'uno prodotto e l'altro massimamente entangled, e la differenza si rivela soltanto cambiando base o misurando correlazioni.
+\end{frame}
+
+\begin{frame}{Stati prodotto e stati entangled (continua)}
+\small
+\figuraslide[0.62]{\DiagSeparabile}
+\end{frame}
+
+\begin{frame}{Stati prodotto e stati entangled (continua)}
+\small
+\begin{nucleo}[Rilevanza della distinzione]
+Se lo stato è prodotto, ciascun qubit possiede una descrizione individuale e il registro non contiene informazione ulteriore rispetto ai suoi fattori. Se è entangled, i singoli qubit non hanno un proprio vettore di stato puro che descriva da solo la coppia: hanno invece una matrice densità ridotta. L'informazione distintiva del puro globale risiede nelle correlazioni. Le conseguenze di questa distinzione emergeranno nella traccia parziale e nella disuguaglianza CHSH.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Il criterio del determinante, ricavato}
+\small
+Si cerca la condizione affinché un vettore assegnato sia un prodotto.
+
+\textbf{Impostazione.} Sia
+\[
+\ket{\Psi}=c_{00}\ket{00}+c_{01}\ket{01}+c_{10}\ket{10}+c_{11}\ket{11}.
+\]
+Si chiede quando esistano $\ket{\psi}=(\alpha_0,\alpha_1)^{\!\top}$ e $\ket{\varphi}=(\beta_0,\beta_1)^{\!\top}$ tali che $\ket{\Psi}=\ket{\psi}\otimes\ket{\varphi}$.
+
+\textbf{Confronto componente per componente.} Per definizione di prodotto tensoriale:
+\[
+c_{00}=\alpha_0\beta_0,
+\qquad
+c_{01}=\alpha_0\beta_1,
+\qquad
+c_{10}=\alpha_1\beta_0,
+\qquad
+c_{11}=\alpha_1\beta_1 .
+\]
+
+\textbf{Eliminazione delle incognite.} Si moltiplicano fra loro la prima e la quarta, poi la seconda e la terza:
+\[
+c_{00}\,c_{11}=\alpha_0\beta_0\cdot\alpha_1\beta_1=\alpha_0\alpha_1\beta_0\beta_1,
+\]
+e, con lo stesso conto, il prodotto delle componenti incrociate:
+\[
+c_{01}\,c_{10}=\alpha_0\beta_1\cdot\alpha_1\beta_0=\alpha_0\alpha_1\beta_0\beta_1 .
+\]
+I due prodotti coincidono, quindi la loro differenza è nulla.
+
+\begin{formulabox}[Criterio di separabilità per due qubit]
+\[
+\boxed{\ \ket{\Psi} \text{ è prodotto}\quad\Longleftrightarrow\quad c_{00}c_{11}-c_{01}c_{10}=0\ }
+\]
+La quantità a primo membro è il determinante della matrice $\begin{pmatrix}c_{00}&c_{01}\\ c_{10}&c_{11}\end{pmatrix}$ delle ampiezze.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Criterio del determinante: dimostrazione della sufficienza}
+\small
+Il calcolo del determinante per uno stato prodotto prova che la condizione è \emph{necessaria}. Si dimostra ora che è anche \emph{sufficiente}, cioè che se il determinante si annulla i due fattori esistono.
+
+\textbf{Costruzione dei fattori.} Sia $c_{00}c_{11}=c_{01}c_{10}$ e si supponga dapprima $c_{00}\neq 0$. Si pongono
+\[
+\alpha_0=1,
+\qquad
+\alpha_1=\frac{c_{10}}{c_{00}},
+\qquad
+\beta_0=c_{00},
+\qquad
+\beta_1=c_{01} .
+\]
+
+\framebreak
+
+\textbf{Verifica delle quattro componenti.} La coppia di fattori deve
+riprodurre tutte e quattro le componenti, poiché un accordo su tre sole
+non dimostrerebbe nulla.
+\[
+\begin{aligned}
+\alpha_0\beta_0&=1\cdot c_{00}=c_{00} &&\text{corretta,}\\
+\alpha_0\beta_1&=1\cdot c_{01}=c_{01} &&\text{corretta,}\\
+\alpha_1\beta_0&=\frac{c_{10}}{c_{00}}\cdot c_{00}=c_{10} &&\text{corretta,}\\
+\alpha_1\beta_1&=\frac{c_{10}}{c_{00}}\cdot c_{01}=\frac{c_{01}c_{10}}{c_{00}}
+=\frac{c_{00}c_{11}}{c_{00}}=c_{11} &&\text{corretta,}
+\end{aligned}
+\]
+dove nell'ultimo passaggio si è usata l'ipotesi $c_{01}c_{10}=c_{00}c_{11}$.
+
+\textbf{Normalizzazione.} I due fattori così costruiti non sono in generale normalizzati; li si divide per le rispettive norme, e il prodotto delle due costanti si assorbe in una fase globale, che è inosservabile.
+
+\textbf{Caso $c_{00}=0$.} Allora l'ipotesi impone $c_{01}c_{10}=0$, quindi almeno una fra $c_{01}$ e $c_{10}$ è nulla, e si ripete la costruzione partendo da una componente non nulla. Il criterio è pertanto una condizione necessaria e sufficiente.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Classificazione di stati assegnati}
+\small
+La classificazione di stati assegnati è l'esercizio che mette alla prova il criterio appena dimostrato.
+
+\begin{esempio}[Stato prodotto riconoscibile direttamente]
+L'esempio applica il criterio di separabilità al caso elementare. Per $\ket{\Psi}=\ket{00}$ si ha $c_{00}=1$ e le altre nulle:
+\[
+c_{00}c_{11}-c_{01}c_{10}=1\cdot 0-0\cdot 0=0 .
+\]
+Il risultato del criterio è che lo stato è prodotto, come si vede anche direttamente: $\ket{00}=\ket{0}\otimes\ket{0}$.
+\end{esempio}
+
+\begin{esempio}[Stato prodotto riconoscibile dopo il calcolo]
+Per $\ket{\Psi}=\tfrac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})$ tutte le ampiezze valgono $\tfrac12$:
+\[
+c_{00}c_{11}-c_{01}c_{10}=\tfrac12\cdot\tfrac12-\tfrac12\cdot\tfrac12=0 .
+\]
+Lo stato è prodotto, e i fattori si ricavano con la costruzione della sufficienza: $\alpha_0=1$, $\alpha_1=1$, $\beta_0=\beta_1=\tfrac12$, che normalizzati danno
+\[
+\ket{\Psi}=\ket+\otimes\ket+ .
+\]
+\end{esempio}
+
+\begin{esempio}[Stato entangled]
+L'esempio applica lo stesso criterio a uno stato di Bell. Per $\ket{\Phi^+}=\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$ si ha $c_{00}=c_{11}=\tfrac{1}{\sqrt2}$ e $c_{01}=c_{10}=0$:
+\[
+c_{00}c_{11}-c_{01}c_{10}=\tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2}-0=\tfrac12\neq 0 .
+\]
+La conclusione è che lo stato è entangled. Il valore $\tfrac12$ è il massimo possibile per uno stato normalizzato, e caratterizza gli stati massimamente entangled.
+\end{esempio}
+
+\begin{esempio}[Stato parzialmente entangled]
+Per $\ket{\Psi}=\tfrac{1}{\sqrt5}\bigl(2\ket{00}+\ket{11}\bigr)$:
+\[
+\begin{aligned}
+c_{00}c_{11}-c_{01}c_{10}
+&=\frac{2}{\sqrt5}\cdot\frac{1}{\sqrt5}-0\cdot 0 \\
+&=\frac{2}{5} \\
+&=0{,}4 .
+\end{aligned}
+\]
+Il valore è non nullo ma inferiore a $\tfrac12$: lo stato risulta entangled, ma non massimamente. La misura quantitativa di questa gradazione è oggetto della sezione sulla traccia parziale.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.90]{La base di Bell}
+\small
+I quattro stati seguenti costituiscono una base ortonormale dello spazio di due qubit, e sono tutti massimamente entangled.
+
+\begin{formulabox}[Base di Bell]
+\[
+\ket{\Phi^{\pm}}=\frac{\ket{00}\pm\ket{11}}{\sqrt2},
+\qquad
+\ket{\Psi^{\pm}}=\frac{\ket{01}\pm\ket{10}}{\sqrt2} .
+\]
+\end{formulabox}
+
+\textbf{Verifica dell'ortonormalità.} Si calcola il prodotto interno di due elementi, usando la regola $(\bra{\psi_1}\otimes\bra{\varphi_1})(\ket{\psi_2}\otimes\ket{\varphi_2})=\braket{\psi_1}{\psi_2}\braket{\varphi_1}{\varphi_2}$ e l'ortonormalità della base computazionale:
+\[
+\begin{aligned}
+\braket{\Phi^+}{\Phi^-}
+&=\tfrac12\bigl(\bra{00}+\bra{11}\bigr)\bigl(\ket{00}-\ket{11}\bigr) \\
+&=\tfrac12\bigl(\braket{00}{00}-\braket{00}{11}+\braket{11}{00}-\braket{11}{11}\bigr) \\
+&=\tfrac12\bigl(1-0+0-1\bigr) \\
+&=0 .
+\end{aligned}
+\]
+Gli altri prodotti si calcolano allo stesso modo e sono nulli; ciascuno stato ha norma unitaria.
+
+\textbf{Verifica dell'entanglement.} Per $\ket{\Psi^+}$ si ha $c_{01}=c_{10}=\tfrac{1}{\sqrt2}$ e $c_{00}=c_{11}=0$:
+\[
+c_{00}c_{11}-c_{01}c_{10}=0-\tfrac12=-\tfrac12,
+\]
+di modulo $\tfrac12$: massimamente entangled, come gli altri tre.
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Costruzione circuitale della base di Bell}
+\small
+I quattro stati si producono da quelli della base computazionale con un circuito di due sole porte.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=5mm]
+\lstick{$\ket{b_1}$} & \gate{H} & \ctrl{1} & \qw \\
+\lstick{$\ket{b_0}$} & \qw      & \targ{}  & \qw
+\end{quantikz}
+\end{center}
+
+\textbf{Calcolo per l'ingresso $\ket{00}$.} La porta di Hadamard agisce sul primo qubit:
+\[
+\begin{aligned}
+(H\otimes I)\ket{00}
+&=\frac{\ket{0}+\ket{1}}{\sqrt2}\otimes\ket{0} \\
+&=\frac{\ket{00}+\ket{10}}{\sqrt2} .
+\end{aligned}
+\]
+La porta \texttt{CNOT} inverte il secondo qubit quando il primo vale uno, e lascia invariato il termine con primo qubit nullo:
+\[
+\begin{aligned}
+\texttt{CNOT}\,\frac{\ket{00}+\ket{10}}{\sqrt2}
+&=\frac{\texttt{CNOT}\ket{00}+\texttt{CNOT}\ket{10}}{\sqrt2} \\
+&=\frac{\ket{00}+\ket{11}}{\sqrt2}
+=\ket{\Phi^+} .
+\end{aligned}
+\]
+
+\begin{esempio}[I quattro ingressi e i quattro stati prodotti]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}cccc@{}}
+\toprule
+ingresso & dopo $H\otimes I$ & dopo \texttt{CNOT} & stato di Bell\\
+\midrule
+$\ket{00}$ & $\tfrac{1}{\sqrt2}(\ket{00}+\ket{10})$ & $\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$ & $\ket{\Phi^+}$\\
+$\ket{10}$ & $\tfrac{1}{\sqrt2}(\ket{00}-\ket{10})$ & $\tfrac{1}{\sqrt2}(\ket{00}-\ket{11})$ & $\ket{\Phi^-}$\\
+$\ket{01}$ & $\tfrac{1}{\sqrt2}(\ket{01}+\ket{11})$ & $\tfrac{1}{\sqrt2}(\ket{01}+\ket{10})$ & $\ket{\Psi^+}$\\
+$\ket{11}$ & $\tfrac{1}{\sqrt2}(\ket{01}-\ket{11})$ & $\tfrac{1}{\sqrt2}(\ket{01}-\ket{10})$ & $\ket{\Psi^-}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Il circuito è una trasformazione unitaria e manda quindi una base ortonormale in una base ortonormale: l'unitarietà del circuito è la ragione per cui i quattro stati di Bell formano una base.
+\end{esempio}
+\end{frame}
+
+
+% =====================================================================
+\parteemblema{\EmbEntanglement}
+\section[Stato ridotto]{Traccia parziale e stato ridotto}
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Il problema dello stato di un sottosistema}
+\small
+Il criterio appena dimostrato risponde a una domanda binaria e lascia aperta la questione concettualmente più rilevante. Sapere che uno stato non è prodotto non dice in che senso i due qubit siano legati, né quanto lo siano, né che cosa possa affermare chi disponga di uno solo dei due e non abbia accesso all'altro. Quest'ultima situazione è la più concreta, poiché nei protocolli i due qubit si trovano in luoghi diversi, e richiede uno strumento nuovo: una descrizione del sottosistema che renda conto di tutti gli esiti osservabili localmente e di nessun altro.
+
+Un osservatore che disponga soltanto del primo qubit e non abbia accesso al secondo deve pur essere in grado di prevedere gli esiti delle proprie misure; la domanda è pertanto legittima.
+
+La risposta è che nel caso entangled i singoli qubit non possiedono uno stato proprio nel senso impiegato fino a qui: non esiste alcun vettore $\ket{\psi}$ che li descriva. Occorre uno strumento più generale, che nel capitolo 1 non è necessario perché si tratta di un sistema isolato, e che qui diventa indispensabile.
+
+\begin{definizionebox}[Matrice densità di uno stato puro]
+A uno stato $\ket{\Psi}$ si associa l'operatore
+\[
+\rho=\proj{\Psi},
+\]
+che contiene la medesima informazione fisica per tutte le predizioni di misura. Il valore atteso di un'osservabile si scrive
+\[
+\langle A\rangle=\bra{\Psi} A\ket{\Psi}=\tr\bigl(\rho A\bigr),
+\]
+come si verifica sviluppando la traccia su una base ortonormale.
+\end{definizionebox}
+
+\textbf{Verifica dell'identità.} Sia $\{\ket{e_k}\}$ una base ortonormale. Allora
+\[
+\begin{aligned}
+\tr\bigl(\rho A\bigr)
+&=\sum_k \bra{e_k}\proj{\Psi}A\ket{e_k} \\
+&=\sum_k \braket{e_k}{\Psi}\bra{\Psi}A\ket{e_k} \\
+&=\bra{\Psi}A\Bigl(\sum_k \ket{e_k}\braket{e_k}{\Psi}\Bigr) \\
+&=\bra{\Psi}A\ket{\Psi},
+\end{aligned}
+\]
+dove nell'ultimo passaggio si è usata la relazione di completezza $\sum_k\proj{e_k}=I$.
+
+La formulazione con la matrice densità è equivalente per uno stato puro, ma si estende ai sottosistemi, dove il vettore di stato non esiste.
+\end{frame}
+
+
+
+\begin{frame}[allowframebreaks=0.98]{Definizione della traccia parziale}
+\small
+\textbf{\structure{Definizione.}} La definizione formale traduce in operazione sugli indici l'idea di ignorare un sottosistema.
+
+\begin{definizionebox}[Traccia parziale]
+Dato un operatore densità $\rho_{AB}$ su un registro di due qubit, lo \parolachiave{stato ridotto} del primo qubit è
+\[
+\rho_A=\tr_B\rho_{AB}
+=\sum_{j\in\{0,1\}} \bigl(I\otimes\bra{j}\bigr)\,\rho_{AB}\,\bigl(I\otimes\ket{j}\bigr).
+\]
+La somma viene pertanto effettuata sui valori del secondo qubit, che in tal modo viene eliminato.
+\end{definizionebox}
+
+\textbf{Forma esplicita per elementi di matrice.} Scrivendo $\rho_{AB}$ come matrice $4\times4$ con righe e colonne ordinate secondo $\ket{00},\ket{01},\ket{10},\ket{11}$, la traccia parziale sul secondo qubit somma i blocchi diagonali $2\times2$:
+\[
+\rho_A=
+\begin{pmatrix}
+\rho_{00,00}+\rho_{01,01} & \rho_{00,10}+\rho_{01,11}\\[1mm]
+\rho_{10,00}+\rho_{11,01} & \rho_{10,10}+\rho_{11,11}
+\end{pmatrix}.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.92]{Dal registro al sottosistema}
+\small
+\textbf{\structure{Obiettivo.}} La traccia parziale è l'operazione che risponde alla domanda: che cosa può prevedere chi possiede un solo qubit della coppia.
+\duepianilargo[0.46]{\DiagTracciaParziale}{%
+La traccia parziale somma sugli indici del sottosistema che si vuole ignorare:
+\[
+(\rho_A)_{ij}=\sum_{k}\rho_{ik,jk}.
+\]
+Per lo stato di Bell $\ket{\Phi^+}$ il conto dà
+\[
+\rho_A=\frac{I}{2},
+\]
+cioè la miscela completamente disordinata.
+}{%
+Il riquadro grande del disegno è la matrice del registro completo; le caselle
+che vengono sommate sono quelle con lo stesso indice del secondo qubit, e il
+riquadro piccolo che ne risulta è $\rho_A$. Che per uno stato entangled si
+ottenga l'identità normalizzata significa che chi possiede un solo qubit non
+distingue quello stato da una moneta equa.}\end{frame}
+
+
+
+\begin{frame}[allowframebreaks=0.98]{Traccia parziale di uno stato prodotto}
+\small
+\textbf{\structure{Proprietà.}} Si verifica che per uno stato prodotto la traccia parziale restituisce il fattore atteso.
+
+\textbf{Impostazione.} Sia $\ket{\Psi}=\ket{\psi}\otimes\ket{\varphi}$, con $\ket{\varphi}$ normalizzato. Allora
+\[
+\rho_{AB}=\proj{\Psi}=\bigl(\proj{\psi}\bigr)\otimes\bigl(\proj{\varphi}\bigr).
+\]
+
+\textbf{Calcolo.} Applicando la definizione e la struttura di prodotto:
+\[
+\begin{aligned}
+\rho_A
+&=\sum_j \bigl(I\otimes\bra{j}\bigr)\bigl(\proj{\psi}\otimes\proj{\varphi}\bigr)\bigl(I\otimes\ket{j}\bigr) \\
+&=\proj{\psi}\cdot\sum_j \bra{j}\proj{\varphi}\ket{j} \\
+&=\proj{\psi}\cdot\tr\proj{\varphi} \\
+&=\proj{\psi},
+\end{aligned}
+\]
+poiché la traccia di un proiettore su uno stato normalizzato vale uno.
+
+\begin{nucleo}[Interpretazione]
+Se lo stato complessivo è prodotto, la riduzione è di nuovo pura e coincide con il fattore corrispondente. Il primo qubit possiede pertanto un proprio stato; ignorare il secondo non comporta perdita di informazione su di esso.
+\end{nucleo}
+
+\begin{esempio}[Verifica su $\ket{+}\otimes\ket{0}$]
+Le ampiezze sono $c_{00}=c_{10}=\tfrac{1}{\sqrt2}$ e $c_{01}=c_{11}=0$. La matrice densità ha elementi $\rho_{jk}=c_jc_k^{*}$, quindi i blocchi diagonali danno
+\[
+\rho_A=\begin{pmatrix}
+\tfrac12+0 & 0+\tfrac12\\[1mm]
+0+\tfrac12 & \tfrac12+0
+\end{pmatrix}
+=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+=\proj{+},
+\]
+che è esattamente il primo fattore.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Traccia parziale di uno stato entangled}
+\small
+Applicata a uno stato entangled, la traccia parziale restituisce il caso estremo.
+
+\begin{esempio}[Stato di Bell $\ket{\Phi^+}$, calcolo completo]
+Le ampiezze sono $c_{00}=c_{11}=\tfrac{1}{\sqrt2}$ e $c_{01}=c_{10}=0$. La matrice densità $\rho_{jk}=c_jc_k^{*}$ vale
+\[
+\rho_{AB}=\frac12
+\begin{pmatrix}
+1&0&0&1\\
+0&0&0&0\\
+0&0&0&0\\
+1&0&0&1
+\end{pmatrix},
+\]
+avendo posto le righe e colonne nell'ordine $\ket{00},\ket{01},\ket{10},\ket{11}$.
+
+\end{esempio}
+
+\begin{esempio}[Stato di Bell: applicazione della regola per blocchi della traccia parziale]
+Applicando allo stato di Bell la regola per blocchi della traccia parziale ricavata in precedenza:
+\[
+\begin{aligned}
+(\rho_A)_{00}&=\rho_{00,00}+\rho_{01,01}=\tfrac12+0=\tfrac12,\\
+(\rho_A)_{01}&=\rho_{00,10}+\rho_{01,11}=0+0=0,\\
+(\rho_A)_{10}&=\rho_{10,00}+\rho_{11,01}=0+0=0,\\
+(\rho_A)_{11}&=\rho_{10,10}+\rho_{11,11}=0+\tfrac12=\tfrac12 .
+\end{aligned}
+\]
+
+Nella somma sull'indice del secondo qubit sopravvivono i soli termini
+diagonali, con peso uguale. Quindi
+\[
+\rho_A=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}=\frac{I}{2}.
+\]
+\end{esempio}
+
+\begin{nucleo}[Il risultato e il suo significato]
+Lo stato ridotto è l'identità divisa per due, che descrive la totale assenza di informazione locale: qualunque misura su quel sottosistema, in qualunque base, restituisce i due esiti con probabilità un mezzo. Il singolo qubit di uno stato di Bell non ha alcuna proprietà propria, mentre la coppia si trova in uno stato perfettamente definito. L'informazione risiede interamente nella correlazione.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Purezza come misura quantitativa}
+\small
+La purezza fornisce un numero là dove il criterio dava soltanto una risposta binaria.
+
+\begin{definizionebox}[Purezza]
+Per lo stato ridotto $\rho_A$ di un qubit, la purezza è
+\[
+P=\tr\bigl(\rho_A^{2}\bigr).
+\]
+Vale $P=1$ se e solo se lo stato è puro; vale $P=\tfrac12$ per lo stato massimamente misto di un qubit. In generale $\tfrac12\le P\le 1$.
+\end{definizionebox}
+
+\textbf{Calcolo dei due casi estremi.} Per uno stato prodotto, $\rho_A=\proj\psi$ e $\rho_A^{2}=\rho_A$, quindi
+\[
+P=\tr\rho_A=1 .
+\]
+Per lo stato di Bell, $\rho_A=I/2$ e $\rho_A^{2}=I/4$, quindi
+\[
+P=\tr\frac{I}{4}
+=\frac{1}{4}\tr I
+=\frac{2}{4}
+=\frac12 .
+\]
+
+\begin{nucleo}[Ambito di questa misura]
+Qui la purezza locale viene usata come indicatore di entanglement solo per stati puri bipartiti di due qubit. In generale misura la mixedness dello stato ridotto, non è da sola una misura universale di entanglement per stati misti o sistemi più grandi.
+\end{nucleo}
+
+\begin{esempio}[Uno stato intermedio]
+Per $\ket{\Psi}=\tfrac{1}{\sqrt5}\bigl(2\ket{00}+\ket{11}\bigr)$ si ha $c_{00}=\tfrac{2}{\sqrt5}$ e $c_{11}=\tfrac{1}{\sqrt5}$. I blocchi diagonali danno
+\[
+\rho_A=\begin{pmatrix}\tfrac45 & 0\\ 0 & \tfrac15\end{pmatrix},
+\qquad
+\rho_A^{2}=\begin{pmatrix}\tfrac{16}{25} & 0\\ 0 & \tfrac{1}{25}\end{pmatrix},
+\]
+e quindi
+\[
+P=\frac{16}{25}+\frac{1}{25}
+=\frac{17}{25}
+=0{,}68 .
+\]
+Il valore è compreso fra $\tfrac12$ e $1$: lo stato è entangled, ma non massimamente. La purezza fornisce dunque una misura graduata, che il criterio del determinante non dava.
+\end{esempio}
+
+\begin{esempio}[Confronto fra i tre casi]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+stato & $\rho_A$ & purezza & natura\\
+\midrule
+$\ket+\otimes\ket{0}$ & $\proj+$ & $1$ & prodotto\\
+$\tfrac{1}{\sqrt5}(2\ket{00}+\ket{11})$ & $\operatorname{diag}(0{,}8;\,0{,}2)$ & $0{,}68$ & parzialmente entangled\\
+$\ket{\Phi^+}$ & $I/2$ & $0{,}5$ & massimamente entangled\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Sede dell'informazione in uno stato entangled}
+\small
+La differenza fra stato prodotto e stato entangled si descrive bene in termini di dove sia collocata l'informazione.
+\duepiani[0.32]{\DiagInformazioneRelazione}{%
+Per uno stato prodotto le due matrici ridotte sono pure,
+\[
+\tr(\rho_A^{2})=1,
+\]
+e ciascun qubit possiede un proprio stato. Per lo stato di Bell si ha invece
+\[
+\tr(\rho_A^{2})=\frac12 ,
+\]
+il valore minimo possibile in dimensione due.
+}{%
+Nel disegno il caso prodotto ha l'informazione disposta dentro i due cerchi,
+uno per qubit; nel caso entangled ciascun ridotto è massimamente misto. Questo non significa assenza di stato locale: significa assenza di una direzione di Bloch privilegiata. L'informazione distintiva del puro globale sta nelle correlazioni fra i due qubit.}\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Tre misure di entanglement sulla stessa famiglia}
+\small
+Per questa famiglia di stati puri bipartiti di due qubit, purezza locale, entropia locale e modulo del determinante variano in modo monotono con l'entanglement. Il confronto chiarisce come tre espressioni diverse traducano in numeri diversi la stessa variazione in questo ambito ristretto.
+\framebreak
+\diagrammacommentato[0.62]{\DiagMisureEntanglement}{%
+Le tre curve raggiungono i loro estremi nello stesso punto, $\chi=\pi/4$, dove lo stato è massimamente entangled: entropia e determinante sono massimi, la purezza minima. Agli estremi dell'intervallo lo stato è un prodotto e le tre grandezze assumono i valori opposti. La scelta fra le tre è pertanto di convenienza: l'entropia è la più usata in letteratura, il determinante è il più rapido da calcolare a mano.}
+\end{frame}
+
+\begin{frame}{Stati ridotti sulla sfera di Bloch}
+\small
+Ammettendo la descrizione con matrice densità, lo spazio degli stati di un qubit comprende il volume racchiuso dalla sfera, e non la sola superficie.
+\diagrammacommentato[0.64]{\DiagStatoMisto}{%
+Gli stati puri occupano la superficie e hanno purezza unitaria. Gli stati misti stanno all'interno, e la distanza dal centro misura la purezza. Il centro corrisponde a $I/2$, lo stato di massima ignoranza, che restituisce i due esiti con probabilità un mezzo in qualunque base: è lo stato ridotto di ciascun qubit di una coppia di Bell.}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Entropia di entanglement}
+\small
+Una seconda misura, di uso più frequente in letteratura, si ottiene dagli autovalori dello stato ridotto.
+
+\begin{definizionebox}[Entropia di entanglement]
+Detti $\lambda_k$ gli autovalori di $\rho_A$,
+\[
+S=-\sum_k \lambda_k\log_2\lambda_k,
+\]
+con la convenzione $0\log_2 0=0$. Vale $S=0$ per gli stati prodotto e $S=1$ per uno stato di due qubit massimamente entangled.
+\end{definizionebox}
+
+\begin{esempio}[Calcolo nei tre casi]
+Per lo stato prodotto gli autovalori sono $1$ e $0$:
+\[
+S=-\bigl(1\cdot\log_2 1+0\bigr)=0 .
+\]
+Per lo stato di Bell entrambi valgono $\tfrac12$:
+\[
+S=-\left(\tfrac12\log_2\tfrac12+\tfrac12\log_2\tfrac12\right)
+=-\left(\tfrac12(-1)+\tfrac12(-1)\right)=1 .
+\]
+\end{esempio}
+
+\begin{esempio}[Entropia di uno stato parzialmente entangled]
+Gli autovalori sono $0{,}8$ e $0{,}2$, quindi
+\[
+\begin{aligned}
+S&=-\bigl(0{,}8\log_2 0{,}8+0{,}2\log_2 0{,}2\bigr) \\
+&=-\bigl(0{,}8\cdot(-0{,}3219)+0{,}2\cdot(-2{,}3219)\bigr) \\
+&=0{,}2575+0{,}4644 \\
+&=0{,}7219 .
+\end{aligned}
+\]
+Il valore è intermedio fra $0$ e $1$, coerentemente con la purezza $0{,}68$ calcolata in precedenza.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Decomposizione di Schmidt}
+\small
+Le grandezze introdotte finora, purezza ed entropia, misurano l'entanglement con un numero e non dicono come lo stato sia fatto. Il teorema di Schmidt colma questa lacuna esibendo, per ogni stato di due qubit, una scrittura privilegiata in cui la struttura si ricava direttamente: al più due addendi, ciascuno prodotto di uno stato del primo qubit per uno del secondo, con basi scelte appositamente. Il numero di addendi effettivamente presenti decide la questione, poiché uno solo significa stato prodotto e due significa entangled.
+
+\begin{formulabox}[Enunciato]
+Ogni stato puro di due qubit può essere scritto nella forma
+\[
+\ket{\Psi}=\sum_{k} s_k\,\ket{a_k}\otimes\ket{b_k},
+\qquad
+s_k\ge 0,
+\qquad
+\sum_k s_k^{2}=1,
+\]
+dove $\{\ket{a_k}\}$ e $\{\ket{b_k}\}$ sono basi ortonormali dei due sottosistemi. I coefficienti $s_k$ si chiamano valori di Schmidt, e il loro numero di elementi non nulli è il \parolachiave{rango di Schmidt}.
+\end{formulabox}
+
+\begin{definizionebox}[Decomposizione ai valori singolari]
+Ogni matrice $M$ si scrive come $M=U\Sigma V^{\dagger}$, con $U$ e $V$ unitarie e $\Sigma$ diagonale con elementi reali non negativi, detti \parolachiave{valori singolari}. Geometricamente, nel caso reale euclideo, la decomposizione si interpreta come una rotazione, seguita da una dilatazione lungo gli assi, seguita da una seconda rotazione; nel caso complesso l'immagine va letta come l'analogo unitario della stessa separazione fra cambi di base e fattori di scala.
+\end{definizionebox}
+
+\framebreak
+
+\figuraslide[0.56]{\DiagSVD}
+
+\framebreak
+
+\textbf{Come si ottengono.} Si dispongono le ampiezze in una matrice $2\times2$,
+\[
+M=\begin{pmatrix}c_{00}&c_{01}\\ c_{10}&c_{11}\end{pmatrix},
+\]
+e se ne calcola la decomposizione ai valori singolari $M=U\Sigma V^{\dagger}$. I valori singolari sono i $s_k$, e le colonne di $U$ e di $\overline{V}$ forniscono le due basi.
+
+\begin{nucleo}[Legame con le grandezze precedenti]
+Gli autovalori dello stato ridotto sono i quadrati dei valori di Schmidt: $\lambda_k=s_k^{2}$. L'identità $\lambda_k=s_k^{2}$ collega la decomposizione dello stato puro alla descrizione del sottosistema: il rango di Schmidt vale uno se e solo se lo stato è prodotto, e purezza ed entropia si esprimono direttamente in funzione dei $s_k$.
+\end{nucleo}
+
+\begin{esempio}[Valori di Schmidt nei due casi già trattati]
+Per $\ket{\Phi^+}$ la matrice delle ampiezze è $\tfrac{1}{\sqrt2}I$, i cui valori singolari sono entrambi $\tfrac{1}{\sqrt2}=0{,}7071$: rango due, con valori uguali, cioè massimo entanglement.
+
+Per $\tfrac{1}{\sqrt5}(2\ket{00}+\ket{11})$ la matrice è $\operatorname{diag}\bigl(\tfrac{2}{\sqrt5},\tfrac{1}{\sqrt5}\bigr)$, con valori singolari $0{,}8944$ e $0{,}4472$. I loro quadrati valgono $0{,}8$ e $0{,}2$, che sono gli autovalori dello stato ridotto calcolati in precedenza.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{I valori di Schmidt in tre casi}
+\small
+La decomposizione di Schmidt riduce la descrizione dell'entanglement a due soli numeri non negativi, di cui il diagramma riporta le altezze.
+\diagrammacommentato[0.88]{\DiagSchmidtRango}{%
+Una sola barra non nulla individua uno stato prodotto: il rango di Schmidt vale uno. Due barre disuguali indicano entanglement parziale, due barre uguali entanglement massimo. I quadrati delle altezze sono gli autovalori dello stato ridotto, e da essi si ottengono direttamente purezza ed entropia: le tre grandezze costituiscono quindi tre letture della stessa coppia di numeri.}
+\end{frame}
+
+
+
+\begin{frame}[allowframebreaks=0.98]{Classificazione mediante il criterio, I}
+\small
+Il criterio si applica ora a stati assegnati, senza ragionamenti ma con un conto meccanico.
+
+\begin{esempio}[Cinque stati esaminati con il determinante]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+stato & $c_{00}c_{11}-c_{01}c_{10}$ & esito\\
+\midrule
+$\tfrac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})$ & $0$ & prodotto\\
+$\tfrac12(\ket{00}+\ket{01}+\ket{10}-\ket{11})$ & $-\tfrac12$ & massimamente entangled\\
+$\tfrac15(3\ket{01}+4\ket{10})$ & $-0{,}48$ & entangled, quasi massimo\\
+$\tfrac{1}{\sqrt2}(\ket{00}+\ii\ket{11})$ & $+\tfrac{\ii}{2}$ & massimamente entangled\\
+$\tfrac{1}{\sqrt2}(\ket{01}+\ket{10})$ & $-\tfrac12$ & massimamente entangled\\
+\bottomrule
+\end{tabular}
+\end{center}
+Il modulo del determinante, non il suo valore, misura l'entanglement: il quarto stato ha determinante immaginario puro e modulo $\tfrac12$, dunque è massimamente entangled quanto gli stati di Bell.
+\end{esempio}
+
+\begin{esempio}[Il secondo caso, svolto per esteso]
+Per $\tfrac12(\ket{00}+\ket{01}+\ket{10}-\ket{11})$ tutte le ampiezze valgono $\pm\tfrac12$:
+\[
+\begin{aligned}
+c_{00}c_{11}-c_{01}c_{10}
+&=\tfrac12\cdot\left(-\tfrac12\right)-\tfrac12\cdot\tfrac12 \\
+&=-\tfrac14-\tfrac14 \\
+&=-\tfrac12 .
+\end{aligned}
+\]
+Un solo segno cambiato rispetto al primo caso trasforma uno stato prodotto in uno massimamente entangled. La differenza fra i due non è visibile nelle probabilità della base computazionale, che valgono $\tfrac14$ in entrambi.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Classificazione mediante il criterio, II}
+\small
+Seguono casi in cui la risposta non si ricava direttamente e il criterio va applicato per intero.
+
+\begin{esempio}[Il terzo caso, con coefficienti frazionari]
+Per $\tfrac15(3\ket{01}+4\ket{10})$ si ha $c_{01}=\tfrac35$, $c_{10}=\tfrac45$, $c_{00}=c_{11}=0$:
+\[
+\begin{aligned}
+c_{00}c_{11}-c_{01}c_{10}
+&=0\cdot 0-\frac{3}{5}\cdot\frac{4}{5} \\
+&=-\frac{12}{25} \\
+&=-0{,}48 .
+\end{aligned}
+\]
+Il valore è prossimo a $-0{,}5$ ma non lo raggiunge.
+\end{esempio}
+
+\begin{esempio}[Purezza dello stesso stato, per confronto]
+La purezza dello stato ridotto vale
+\[
+P=\left(\frac{9}{25}\right)^{2}+\left(\frac{16}{25}\right)^{2}
+=\frac{81+256}{625}=\frac{337}{625}=0{,}5392,
+\]
+poco sopra il minimo $0{,}5$: lo stato è quasi massimamente entangled, coerentemente con il determinante.
+\end{esempio}
+
+\begin{esempio}[Controesempio: inapplicabilità del criterio oltre due qubit]
+Per registri di tre o più qubit non esiste un singolo numero che decida la separabilità: la classificazione richiede di specificare rispetto a quale partizione si consideri lo stato. Lo stato $\tfrac{1}{\sqrt2}(\ket{000}+\ket{111})$ è entangled rispetto a ogni bipartizione, mentre $\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})\otimes\ket{0}$ lo è soltanto rispetto alla partizione che separa i primi due qubit dal terzo. Il criterio basato sul determinante delle ampiezze vale unicamente per due qubit.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Stato ridotto e misure di entanglement, I}
+\small
+Dal calcolo dello stato ridotto discendono le misure di entanglement.
+
+\begin{esempio}[Tabella comparativa su cinque stati]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+stato & autovalori di $\rho_A$ & purezza & entropia\\
+\midrule
+$\ket+\otimes\ket+$ & $0;\ 1$ & $1$ & $0$\\
+$\tfrac15(3\ket{01}+4\ket{10})$ & $0{,}36;\ 0{,}64$ & $0{,}5392$ & $0{,}9427$\\
+$\tfrac{1}{\sqrt5}(2\ket{00}+\ket{11})$ & $0{,}2;\ 0{,}8$ & $0{,}68$ & $0{,}7219$\\
+$\ket{\Phi^+}$ & $0{,}5;\ 0{,}5$ & $0{,}5$ & $1$\\
+$\tfrac{1}{\sqrt2}(\ket{00}+\ii\ket{11})$ & $0{,}5;\ 0{,}5$ & $0{,}5$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le due misure ordinano gli stati allo stesso modo: purezza minima corrisponde a entropia massima. La fase $\ii$ nell'ultimo stato non altera l'entanglement, poiché entra nel modulo quadro delle ampiezze.
+\end{esempio}
+
+\begin{esempio}[Calcolo dell'entropia nel secondo caso]
+Con autovalori $0{,}36$ e $0{,}64$:
+\[
+\begin{aligned}
+S&=-\bigl(0{,}36\log_2 0{,}36+0{,}64\log_2 0{,}64\bigr) \\
+&=-\bigl(0{,}36\cdot(-1{,}4739)+0{,}64\cdot(-0{,}6439)\bigr) \\
+&=0{,}5306+0{,}4121 \\
+&=0{,}9427 .
+\end{aligned}
+\]
+Il valore è prossimo a uno, come atteso per uno stato quasi massimamente entangled.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Stato ridotto e misure di entanglement, II}
+\small
+Con stati parametrici le misure variano con continuità; il confronto non si limita più alla classificazione prodotto/entangled, ma diventa una valutazione quantitativa del grado di entanglement.
+
+\begin{esempio}[Verifica della relazione fra purezza e autovalori]
+Per due qubit gli autovalori sono $\lambda$ e $1-\lambda$, quindi
+\[
+P=\lambda^{2}+(1-\lambda)^{2}=2\lambda^{2}-2\lambda+1 .
+\]
+La funzione ha minimo in $\lambda=\tfrac12$, dove vale $\tfrac12$, e massimo agli estremi $\lambda=0$ oppure $\lambda=1$, dove vale $1$. Il calcolo della purezza conferma per via analitica i limiti $\tfrac12\le P\le 1$ enunciati in precedenza.
+\end{esempio}
+
+\begin{esempio}[Controllo numerico della formula]
+Con $\lambda=0{,}36$ si ottiene
+\[
+\begin{aligned}
+P&=2(0{,}36)^{2}-2(0{,}36)+1 \\
+&=2\cdot 0{,}1296-0{,}72+1 \\
+&=0{,}2592-0{,}72+1 \\
+&=0{,}5392,
+\end{aligned}
+\]
+che coincide con il valore in tabella.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Stato ridotto e misure di entanglement, III}
+\small
+In coda si trovano i due estremi, prodotto e massimamente entangled.
+
+\begin{esempio}[Simmetria fra i due sottosistemi]
+Per lo stato $\tfrac{1}{\sqrt5}(2\ket{00}+\ket{11})$ la traccia parziale sul \emph{primo} qubit fornisce
+\[
+\rho_B=\begin{pmatrix}\tfrac45&0\\0&\tfrac15\end{pmatrix},
+\]
+identica a $\rho_A$. Non è un caso: per uno stato puro i due stati ridotti hanno sempre gli stessi autovalori non nulli, poiché entrambi sono determinati dai valori di Schmidt. Purezza ed entropia non dipendono dunque da quale sottosistema si scelga.
+\end{esempio}
+\end{frame}
+\end{document}

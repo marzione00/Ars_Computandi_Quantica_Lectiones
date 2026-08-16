@@ -1,0 +1,1135 @@
+% =====================================================================
+%  Capitolo 1 -- Fondamenti
+%  Dal problema del calcolo quantistico al formalismo della meccanica
+%  quantistica: spazi di Hilbert, onde e corpuscoli, quanti, spin.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{../comune/preambolo_slide}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+
+\title[Capitolo 1 \textbullet\ Fondamenti]{Fondamenti}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\renewcommand{\frontespiziocapitolo}[3]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}\corsotitolo\ \textbullet\ corso di 42 ore}\\[1mm]
+      {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+      {\small\structure{\textbf{Unità Q1.08}}}\\[1mm]
+      {\LARGE\structure{\textbf{#2}}}\\[2mm]
+      \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray} #3\end{minipage}\\[4mm]
+      {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.8mm]
+      {\small\corsoautori}\\[0.8mm]
+      {\footnotesize\color{arsgray}\corsoaffiliazione}
+    \end{center}
+    \vspace{2mm}
+    \mappacorso{#1}
+    {\centering\tiny\color{arsgray}
+     Materiale distribuito con licenza CC BY-NC-SA 4.0\par}
+  \end{frame}}
+
+
+\renewcommand{\capitolocorrente}{Capitolo 1 \textbullet\ Fondamenti di meccanica quantistica per il calcolo}
+
+
+\title[Q1-08-applicazioni-primitiva]{Applicazioni e prima primitiva algoritmica}
+\renewcommand{\capitolocorrente}{Applicazioni e prima primitiva algoritmica}
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Unità Q1.08}}}\\[1mm]
+    {\LARGE\structure{\textbf{Applicazioni e prima primitiva algoritmica}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Materiale didattico del corso di Quantum e Post-Quantum Computing.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbKickback}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+
+\begin{frame}[allowframebreaks=0.98]{Esempio 9: creare uno stato di Bell - circuito}
+\small
+Il circuito che segue è formato da due sole porte, entrambe già note, eppure produce lo stato su cui poggia la trattazione dei registri entangled. È importante perché è il primo caso in cui il risultato non si lascia descrivere come «il primo qubit è in questo stato e il secondo in quest'altro»: nessuna coppia di stati a un qubit riproduce ciò che si ottiene. Le due misure che lo concludono danno esiti singolarmente imprevedibili e sempre concordi fra loro, e la correlazione persiste qualunque distanza separi i due qubit.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{H} & \ctrl{1} & \meter{} & \cw \\
+\lstick{$\ket0$} & \qw      & \targ{}  & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Passaggi per creare uno stato di Bell - circuito]
+\[
+\ket{00} \xrightarrow{H\otimes I}
+\frac{\ket{00}+\ket{10}}{\sqrt2}
+\xrightarrow{\rm CNOT}
+\frac{\ket{00}+\ket{11}}{\sqrt2}=\ket{\Phi^+}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 9: stato di Bell - probabilità}
+\small
+Le probabilità mostrano che solo gli esiti concordi hanno peso.
+
+\begin{metodobox}[Vettore finale]
+\[
+\ket{\Phi^+}=\frac1{\sqrt2}\begin{pmatrix}1\\0\\0\\1\end{pmatrix}.
+\]
+\end{metodobox}
+
+\begin{esempio}[Regola di Born per stato di Bell - probabilità]
+\[
+\Prob(00)=\frac12,
+\quad
+\Prob(01)=0,
+\quad
+\Prob(10)=0,
+\quad
+\Prob(11)=\frac12.
+\]
+Gli esiti sono correlati: compaiono solo $00$ e $11$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 10: Bell state e non separabilità - controllo}
+\small
+Il controllo di separabilità si esegue sui coefficienti, senza bisogno di interpretazioni.
+
+\begin{esempio}[Ipotesi di prodotto]
+Se fosse
+\[
+(a\ket0+b\ket1)\otimes(c\ket0+d\ket1),
+\]
+allora lo sviluppo darebbe
+\[
+ac\ket{00}+ad\ket{01}+bc\ket{10}+bd\ket{11}.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 10: Bell state e non separabilità - conclusione}
+\small
+La conclusione è che nessuna coppia di stati a un qubit riproduce lo stato ottenuto.
+
+\begin{esempio}[Confronto dei coefficienti]
+Per ottenere $\ket{\Phi^+}$ servono $ac\neq0$ e $bd\neq0$, ma anche $ad=0$ e $bc=0$. Le quattro condizioni sono incompatibili.
+\end{esempio}
+
+\begin{nucleo}[Conclusione per bell state e non separabilità - conclusione]
+Il circuito ha prodotto uno stato non separabile. La matrice lo mostra nei coefficienti, il circuito lo mostra nella porta controllata.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Esempio 11: phase kickback - circuito}
+\small
+Il fenomeno che segue è il meccanismo più usato di tutto il corso, ed è opportuno fermarvisi più a lungo di quanto la sua brevità suggerisca. Una porta controllata sembra, per come è disegnata, agire sul solo qubit bersaglio e lasciare intatto il controllo. Preparando il bersaglio in un autostato della porta questa impressione si rivela falsa: il bersaglio resta immutato e il controllo acquista una fase. L'effetto sarà il modo in cui ogni oracolo dei capitoli successivi deposita la propria risposta sulle ampiezze anziché in un registro, e chi lo abbia compreso qui non dovrà più tornarci.
+
+Il target preparato in $\ket-$ trasforma una CNOT in una fase sul controllo.
+
+\begin{center}
+\begin{quantikz}[column sep=10mm,row sep=5mm]
+\lstick{$\ket+$} & \ctrl{1} & \rstick{} \\
+\lstick{$\ket-$} & \targ{}  & \rstick{}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Punto chiave]
+\[
+\begin{aligned}
+X\ket- &=X\frac{\ket0-\ket1}{\sqrt2} \\
+&=\frac{\ket1-\ket0}{\sqrt2} \\
+&=-\ket-.
+\end{aligned}
+\]
+Applicare $X$ al target equivale a moltiplicare per $-1$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 11: phase kickback - passaggi}
+\small
+I passaggi del ritorno di fase si svolgono per intero.
+
+\begin{esempio}[Calcolo sui due rami]
+\[
+\ket+\ket-=\frac{\ket0\ket-+\ket1\ket-}{\sqrt2}.
+\]
+Il ramo $\ket0$ non attiva la CNOT, mentre il ramo $\ket1$ applica $X$ al target:
+\[
+\mathrm{CNOT}(\ket+\ket-)
+=\frac{\ket0\ket--\ket1\ket-}{\sqrt2}
+=\ket-\ket-.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Esempio 12: Deutsch standard a due qubit - circuito}
+\small
+Il circuito di Deutsch riunisce tutti gli elementi visti finora.
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{H} & \gate[wires=2]{U_f} & \gate{H} & \meter{} & \cw \\
+\lstick{$\ket1$} & \gate{H} &                      & \qw      & \qw      &
+\end{quantikz}
+\end{center}
+
+\begin{metodobox}[Oracolo reversibile]
+\[
+U_f\ket{x}\ket{y}=\ket{x}\ket{y\oplus f(x)}.
+\]
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Esempio 12: Deutsch standard a due qubit - target}
+\small
+La preparazione del bersaglio è il passaggio che rende possibile il ritorno di fase.
+
+\begin{esempio}[Preparazione del target]
+\[
+\ket1 \xrightarrow{H} \ket-=\frac{\ket0-\ket1}{\sqrt2}.
+\]
+\end{esempio}
+
+\begin{nucleo}[Ruolo dello stato $\ket-$]
+Il target $\ket-$ trasforma il bit $f(x)$ calcolato dall'oracolo in una fase $(-1)^{f(x)}$ sul ramo $\ket{x}$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio 12: Deutsch standard - kickback dell'oracolo}
+\small
+L'azione dell'oracolo si riduce a un segno che dipende dai valori della funzione.
+
+\begin{esempio}[Uso del formalismo per deutsch standard - kickback dell'oracolo]
+\[
+U_f\ket{x}\ket-
+=\ket{x}\frac{\ket{f(x)}-\ket{1\oplus f(x)}}{\sqrt2}
+=(-1)^{f(x)}\ket{x}\ket-.
+\]
+\end{esempio}
+
+\begin{nucleo}[Effetto della trasformazione]
+Il secondo qubit torna separato. L'informazione utile non è nel target, ma nella fase $(-1)^{f(x)}$ scritta sul primo qubit.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Esempio 13: Deutsch - ultimo prodotto matriciale}
+\small
+L'ultimo prodotto matriciale chiude il calcolo.
+
+Dopo il kickback, il primo qubit è
+\[
+\frac{(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1}{\sqrt2}.
+\]
+La seconda Hadamard dà
+\[
+\ket{\psi_{\rm fin}}
+=\frac{(-1)^{f(0)}+(-1)^{f(1)}}2\ket0
++\frac{(-1)^{f(0)}-(-1)^{f(1)}}2\ket1.
+\]
+\end{frame}
+
+\begin{frame}{Esempio 13: Deutsch - lettura dell'esito}
+\small
+La lettura dell'esito distingue i due casi con una sola interrogazione.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Caso & coefficiente non nullo & esito\\
+\midrule
+$f(0)=f(1)$ & $\pm1$ davanti a $\ket0$ & $0$ certo\\
+$f(0)\neq f(1)$ & $\pm1$ davanti a $\ket1$ & $1$ certo\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Messaggio finale]
+Il circuito non legge $f(0)$ e $f(1)$ separatamente. Usa la linearità per confrontare due fasi e trasforma quel confronto in un bit misurabile.
+\end{nucleo}
+\end{frame}
+\begin{frame}[allowframebreaks=0.98]{Applicazioni elementari - casualità e coerenza}
+\small
+Le due applicazioni che seguono sono le più semplici che producano qualcosa di utile.
+
+\begin{esempio}[Generatore di numeri casuali]
+Il circuito è unicamente $H$ seguito da misura:
+\[
+\ket0\xrightarrow{H}\ket+=\frac{\ket0+\ket1}{\sqrt2},
+\qquad
+\Prob(b)=|\braket{b}{+}|^2=\frac12 .
+\]
+Nel modello ideale il formalismo non predetermina il singolo esito. Una sorgente reale, però, è certificata solo dopo aver dichiarato le ipotesi sul dispositivo, stimato l'entropia e applicato i controlli o l'estrattore necessari. Su $N=\num{10000}$ esecuzioni si ha $\sigma=\sqrt{0{,}25/N}=0{,}005$; uno scarto oltre $3\sigma$, cioè $0{,}015$, è un'anomalia statistica da approfondire, non da solo la prova di un difetto.
+\end{esempio}
+
+\begin{esempio}[Distinzione dal lancio di una moneta]
+Il circuito $HH$ applicato a $\ket0$ restituisce
+\[
+HH\ket0=I\ket0=\ket0
+\]
+con certezza. Una moneta lanciata due volte non torna mai con certezza al valore iniziale. La differenza sta nel fatto che dopo la prima $H$ lo stato non è «zero oppure uno con probabilità un mezzo», ma $\ket+$, che è uno stato definito: la seconda porta agisce su di esso in modo deterministico. Se si misura fra le due porte, invece, l'operazione diventa
+\[
+\ket0\xrightarrow{H}\ket+\xrightarrow{\rm misura}0\text{ oppure }1\xrightarrow{H}\ket+\text{ oppure }\ket-
+\]
+e l'effetto di ritorno certo scompare.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}{Magnetometro - circuito}
+\small
+Il magnetometro è l'applicazione che misura un campo attraverso la fase che esso accumula.
+
+\begin{esempio}[Un magnetometro]
+Uno spin lasciato precedere per un tempo $t$ in un campo $B$ accumula una fase $\phi=\gamma Bt$. Il circuito è
+\[
+\ket0\xrightarrow{H}\ket+\xrightarrow{R_z(\gamma Bt)}
+\frac{\ket0+e^{\ii\gamma Bt}\ket1}{\sqrt2}\xrightarrow{H}\text{misura}.
+\]
+Da
+Dalla probabilità dell'esito nullo in funzione del campo e del tempo
+\[
+\Prob(0)=\left|\bra0H R_z(\gamma Bt)H\ket0\right|^2=\cos^2\frac{\gamma Bt}{2}
+\]
+si ricava $B$. Il formalismo viene usato direttamente: stato iniziale, prodotto di porte, ampiezza finale e regola di Born.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Magnetometro - sensibilità}
+\small
+La sensibilità dipende dal tempo di accumulo, e cresce finché la coerenza lo consente.
+
+\begin{esempio}[Stima della sensibilità]
+L'incertezza sulla fase con $N$ esecuzioni è $\Delta\phi=1/\sqrt N$, quindi
+\[
+\Delta B=\frac{1}{\gamma\,t\,\sqrt N}.
+\]
+Per un protone, con $\gamma=\SI{2.675e8}{\radian\per\second\per\tesla}$, $t=\SI{1}{\second}$ e $N=\num{10000}$, si ottiene
+\[
+\Delta B=\SI{3.7e-11}{\tesla},
+\]
+cioè circa \SI{37}{\pico\tesla}: un milionesimo del campo magnetico terrestre. La sensibilità migliora aumentando $t$ e $N$, fino al limite imposto dalla decoerenza.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Verificare una porta}
+\small
+Verificare una porta significa confrontare l'esito osservato con quello previsto su ingressi noti.
+
+\begin{esempio}[Verificare una porta sconosciuta]
+Data una porta $U$ che si suppone essere $R_z(\phi)$, la si inserisce fra due Hadamard. Il numero da confrontare con i dati è
+\[
+p_0(U)=\left|\bra0H U H\ket0\right|^2 .
+\]
+Se $U=R_z(\phi)$, allora $p_0(U)=\cos^2(\phi/2)$. Una curva compatibile con l'atteso sostiene quel modello e rivela errori di ampiezza o fase, ma non identifica da sola l'intero processo. È una verifica mirata; la caratterizzazione completa richiede tomografia di processo o protocolli equivalenti, discussi nel capitolo successivo dedicato alla correzione degli errori.
+\end{esempio}
+\end{frame}
+
+
+\begin{frame}{Discriminare stati - asse}
+\small
+Discriminare due stati non ortogonali richiede la scelta dell'asse di misura più favorevole.
+
+\begin{esempio}[Discriminazione di due stati non ortogonali]
+Si riceve un qubit preparato in $\ket0$ oppure in $\ket+$, con uguale probabilità. Il formalismo di Bloch dice che una misura lungo $\hat n$ ha
+\[
+\Prob(+\hat n\mid \vect r)=\frac{1+\hat n\cdot\vect r}{2}.
+\]
+L'asse ottimale è quello della differenza dei due vettori,
+\[
+\hat n\propto \vect r_0-\vect r_+=(0,0,1)-(1,0,0)=(-1,0,1),
+\]
+perché lungo quell'asse le proiezioni dei due stati sono opposte e hanno lo stesso modulo.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Discriminare stati - probabilità}
+\small
+Il calcolo fornisce la probabilità di errore associata a quella scelta.
+
+\begin{esempio}[Probabilità di successo]
+Con la regola che assegna l'esito $+\hat n$ allo stato $\ket0$ si ottiene
+\[
+\Prob(\text{corretta})=\cos^{2}\frac{\pi}{8}=0{,}854.
+\]
+Questo è il massimo consentito per due stati puri equiprobabili,
+\[
+P_{\rm Helstrom}=\frac12\left(1+\sqrt{1-|\braket{0}{+}|^{2}}\right)=0{,}854.
+\]
+L'esempio mostra perché la scelta dell'osservabile è parte del circuito: non è sufficiente preparare lo stato, occorre scegliere la base di lettura giusta.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Scegliere la misura}
+\small
+La scelta della misura è un problema di ottimizzazione, e non ha soluzione perfetta.
+
+\begin{esempio}[Confronto fra tre scelte dell'asse di misura]
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}p{4.22cm}p{2.99cm}p{2.99cm}p{3.26cm}@{}}
+\toprule
+\textbf{Asse} & $\Prob(+\hat n\mid\ket0)$ & $\Prob(+\hat n\mid\ket+)$ & \textbf{Successo}\\
+\midrule
+$z=(0,0,1)$ & $1{,}000$ & $0{,}500$ & $0{,}750$\\
+bisettrice $(1,0,1)$ & $0{,}854$ & $0{,}854$ & $0{,}500$\\
+differenza $(-1,0,1)$ & $0{,}854$ & $0{,}146$ & $0{,}854$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La bisettrice interna è la scelta peggiore possibile: entrambi gli stati vi danno lo stesso esito con la stessa probabilità, e la misura non discrimina affatto. La scelta dell'asse è parte integrante del progetto di un protocollo.
+\end{esempio}
+\end{frame}
+
+
+
+
+% =====================================================================
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Applicazioni complete: schema comune}
+\small
+Le serie precedenti hanno esercitato singoli passaggi tecnici. Il blocco che si apre li mette in fila per ottenere qualcosa che abbia un fine. La differenza rispetto agli esercizi è che qui il circuito risponde a una domanda posta dall'esterno: generare un bit imprevedibile, distinguere due stati, trasmettere due bit classici con un solo qubit, spostare uno stato ignoto da un luogo a un altro. Nessuno di questi protocolli richiede strumenti nuovi, e chi abbia svolto gli esercizi precedenti li troverà tutti alla propria portata; ciò che cambia è che occorre decidere quale circuito costruire, e non soltanto calcolarne l'esito.
+
+Negli esempi seguenti non si aggiunge nuovo formalismo: si usa quello appena costruito. Ogni piccolo protocollo viene letto con la stessa catena operativa.
+
+\begin{metodobox}[Cinque passaggi]
+\[
+\ket{\psi_{\rm in}}
+\quad\xrightarrow{\;\text{circuito}\;}
+\quad
+U\ket{\psi_{\rm in}}
+\quad\xrightarrow{\;\text{ampiezze}\;}
+\quad
+\{\alpha_x\}
+\quad\xrightarrow{\;|\alpha_x|^2\;}
+\quad
+\Prob(x).
+\]
+\end{metodobox}
+
+\begin{nucleo}[Criterio didattico]
+Un circuito e un prodotto matriciale sono la stessa istruzione vista in due notazioni diverse. Il circuito chiarisce il flusso; la matrice chiarisce il calcolo.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 1: bit casuale quantistico - circuito}
+\small
+\begin{fisicabox}[Indeterminazione del singolo esito]
+Il circuito seguente è il più corto del capitolo e produce una cosa che nessun programma sa produrre: un bit il cui valore non è determinato da nulla di preesistente. Un generatore ordinario calcola una funzione complicata di un seme, e chi conosca il seme ricostruisce l'intera sequenza; qui non esiste alcun seme, poiché lo stato preparato prima della misura contiene due ampiezze uguali e nessun valore nascosto.
+
+La distinzione non è filosofica e ha una verifica sperimentale: le disuguaglianze discusse nel capitolo sui registri escludono che gli esiti siano fissati in anticipo. Sul piano pratico è la ragione per cui questi dispositivi vengono impiegati dove la prevedibilità di una chiave costituirebbe una vulnerabilità.
+\end{fisicabox}
+
+\begin{center}
+\begin{quantikz}[column sep=11mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{H} & \meter{} & \cw & \rstick{$b$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Calcolo matriciale]
+\[
+H\ket0
+=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}
+=\ket+.
+\]
+I due esiti hanno peso uguale, poiché lo stato è a metà strada fra i due elementi della base di misura:
+\[
+\Prob(0)=|\braket{0}{+}|^2=\frac12,
+\qquad
+\Prob(1)=|\braket{1}{+}|^2=\frac12.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Applicazione 1: bit casuale quantistico - uso corretto}
+\small
+Il generatore va usato con cautela, e le avvertenze che seguono riguardano l'uso pratico.
+
+\begin{esempio}[Grandezze accessibili alla misura]
+Su $N$ ripetizioni il numero $K$ di esiti $1$ non è sempre $N/2$: è una variabile binomiale con
+\[
+\widehat p=K/N,
+\qquad
+\sigma_{\widehat p}=\sqrt{\frac{p(1-p)}N}=\frac1{2\sqrt N}.
+\]
+Per $N=10000$ ci si aspetta una fluttuazione tipica $\sigma_{\widehat p}=0{,}005$.
+\end{esempio}
+
+\begin{nucleo}[Messaggio operativo]
+Il postulato predice la distribuzione ideale. Un generatore reale richiede taratura, test statistici, stima dell'entropia e, se serve, un estrattore.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 2: codifica nelle basi $Z$ e $X$}
+\begin{fisicabox}[Leggere con il polarizzatore sbagliato]
+Il protocollo seguente sfrutta un fatto che chiunque abbia maneggiato due filtri polarizzatori conosce per esperienza. Se il filtro con cui si guarda è orientato come quello con cui la luce è stata preparata, l'esito è certo; se è ruotato di quarantacinque gradi, l'esito è del tutto casuale e in più la luce ne esce riorientata, cosicché l'informazione originaria è perduta.
+
+La codifica seguente mette a frutto entrambe le circostanze: chi conosce l'orientamento legge senza errori, chi non lo conosce ottiene esiti casuali e, misurando, altera irrimediabilmente ciò che passava.
+\end{fisicabox}
+
+\small
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Base & bit $0$ & bit $1$ \\
+\midrule
+$Z$ & $\ket0$ & $\ket1$ \\
+$X$ & $\ket+$ & $\ket-$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{esempio}[Preparazione come circuito]
+\[
+\ket0 \xrightarrow{\;I\;} \ket0,
+\qquad
+\ket0 \xrightarrow{\;X\;} \ket1,
+\qquad
+\ket0 \xrightarrow{\;H\;} \ket+,
+\qquad
+\ket0 \xrightarrow{\;X\;H\;} H\ket1=\ket-.
+\]
+\end{esempio}
+
+\begin{nucleo}[Idea per codifica nelle basi $Z$ e $X$]
+La stessa informazione classica, un bit, può essere scritta in basi quantistiche diverse. La scelta della base è parte del messaggio fisico.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 2: lettura nella base giusta o sbagliata}
+\small
+Leggere nella base sbagliata non produce un errore rilevabile, e questa è la proprietà su cui poggia il protocollo.
+
+\begin{esempio}[Lettura nella base $X$]
+Misurare in base $X$ significa applicare $H$ e poi misurare in base computazionale:
+\[
+\ket+\xrightarrow{H}\ket0,
+\qquad
+\ket-\xrightarrow{H}\ket1.
+\]
+La base corretta legge il bit con probabilità uno.
+\end{esempio}
+
+\begin{esempio}[Base sbagliata]
+Se lo stato è $\ket+$ e si misura direttamente in base $Z$,
+\[
+\Prob(0)=|\braket0+|^2=\frac12,
+\qquad
+\Prob(1)=|\braket1+|^2=\frac12.
+\]
+La misura non rivela il bit scritto nella base $X$: produce un esito casuale e prepara lo stato corrispondente.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 3: un frammento BB84 in una riga}
+\small
+Il frammento di protocollo riunisce in una riga la codifica e la lettura.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{\text{prep}(a,b)} & \gate{\text{mis}(a')} & \meter{} & \rstick{$b'$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Formalismo minimo]
+Sia $a\in\{Z,X\}$ la base di preparazione e $a'$ la base di misura. Se $a=a'$,
+\[
+\Prob(b'=b\mid a'=a)=1.
+\]
+Se $a\neq a'$,
+\[
+\Prob(b'=0)=\Prob(b'=1)=\frac12.
+\]
+\end{esempio}
+
+\begin{nucleo}[Utilità del risultato]
+Un osservatore che sceglie la base sbagliata introduce errori rivelabili quando le basi vengono confrontate sul canale classico.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 4: Bell come calcolo matriciale completo}
+\small
+Il calcolo matriciale completo dello stato di Bell serve da controllo di tutto il procedimento.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket0$} & \gate{H} & \ctrl{1} & \meter{} & \cw \\
+\lstick{$\ket0$} & \qw      & \targ{}  & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Passaggi per bell come calcolo matriciale completo]
+\[
+\ket{00}
+\xrightarrow{H\otimes I}
+\frac{\ket{00}+\ket{10}}{\sqrt2}
+\xrightarrow{\rm CNOT}
+\frac{\ket{00}+\ket{11}}{\sqrt2}=\ket{\Phi^+}.
+\]
+Sul registro entangled soltanto gli esiti concordi hanno peso non nullo, e valgono un mezzo ciascuno:
+\[
+\Prob(00)=\Prob(11)=\frac12,
+\qquad
+\Prob(01)=\Prob(10)=0.
+\]
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 4: risultato del circuito di Bell}
+\small
+È opportuno dichiarare che cosa il circuito dimostri e che cosa no.
+
+\begin{nucleo}[Risultato diretto]
+La misura in base computazionale mostra correlazione perfetta: i due bit sono sempre uguali.
+\end{nucleo}
+
+\begin{esempio}[Controllo con il formalismo]
+Le probabilità marginali sono casuali:
+\[
+\Prob(q_0=0)=\Prob(q_0=1)=\frac12,
+\qquad
+\Prob(q_1=0)=\Prob(q_1=1)=\frac12.
+\]
+La correlazione sta nella distribuzione congiunta, non nei singoli margini.
+\end{esempio}
+
+\begin{metodobox}[Cautela per che cosa dimostra il circuito di Bell]
+Questa sola misura non prova non-località: una sorgente classica con un bit condiviso produrrebbe lo stesso pattern $00/11$. Per Bell-CHSH servono basi diverse.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 5: phase kickback come procedimento operativo}
+\small
+Il ritorno di fase si riassume qui come procedimento da applicare, non come fatto da ricordare.
+
+\begin{center}
+\begin{quantikz}[column sep=9mm,row sep=5mm]
+\lstick{$\ket{x}$} & \ctrl{1} & \rstick{$\ket{x}$} \\
+\lstick{$\ket-$}  & \targ{}  & \rstick{$(-1)^x\ket-$}
+\end{quantikz}
+\end{center}
+
+\begin{esempio}[Due casi]
+\[
+\mathrm{CNOT}\ket0\ket- = \ket0\ket-.
+\]
+Con il bersaglio nello stato $\ket-$ la porta restituisce lo stesso stato cambiato di segno:
+\[
+\mathrm{CNOT}\ket1\ket- = \ket1 X\ket- = -\ket1\ket-.
+\]
+Per linearità, su $\alpha\ket0+\beta\ket1$ si ottiene
+\[
+\alpha\ket0\ket- - \beta\ket1\ket-.
+\]
+\end{esempio}
+\end{frame}
+
+
+
+
+\begin{frame}{Applicazione 5A: separabile o entangled}
+\small
+Stabilire se uno stato sia separabile è un controllo di due righe.
+
+\begin{definizionebox}[Criterio operativo]
+Uno stato puro
+\[
+\ket\psi=A\ket{00}+B\ket{01}+C\ket{10}+D\ket{11}
+\]
+è separabile se può essere scritto come
+\[
+(a\ket0+b\ket1)\otimes(c\ket0+d\ket1).
+\]
+Espandendo il prodotto si ottiene la condizione
+\[
+AD=BC.
+\]
+\end{definizionebox}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 5A: due controlli di separabilità}
+\small
+I due controlli danno lo stesso esito, ed è opportuno saperli eseguire entrambi.
+
+\begin{esempio}[Prodotto per due controlli di separabilità]
+\[
+\ket+\ket0=\frac{\ket{00}+\ket{10}}{\sqrt2}.
+\]
+Qui
+Qui i quattro coefficienti valgono
+\[
+A=\frac1{\sqrt2},\quad B=0,\quad C=\frac1{\sqrt2},\quad D=0,
+\]
+I due prodotti incrociati risultano entrambi nulli e quindi uguali:
+\[
+AD=0=BC.
+\]
+\end{esempio}
+\begin{esempio}[Bell]
+\[
+\ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt2},
+\qquad
+AD=\frac12\neq 0=BC.
+\]
+Lo stato di Bell non è separabile.
+\end{esempio}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 5B: Bell in due basi}
+\small
+Lo stato di Bell misurato in due basi diverse fornisce il materiale per la discussione successiva.
+
+\begin{metodobox}[Cambio di base per bell in due basi]
+\[
+\ket0=\frac{\ket++\ket-}{\sqrt2},
+\qquad
+\ket1=\frac{\ket+-\ket-}{\sqrt2}.
+\]
+Sostituendo nello stato di Bell:
+\[
+\ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt2}
+=\frac{\ket{++}+\ket{--}}{\sqrt2}.
+\]
+\end{metodobox}
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Base & Esiti possibili & Probabilità \\
+\midrule
+$Z\otimes Z$ & $00,11$ & $1/2,1/2$ \\
+$X\otimes X$ & $++,--$ & $1/2,1/2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 5C: no-cloning}
+\small
+Le applicazioni viste finora costruiscono qualcosa. Quella che segue dimostra invece che qualcosa non si può costruire, ed è il primo teorema di impossibilità del corso. La dimostrazione occupa tre righe e non richiede altro che la linearità: si suppone di disporre di un dispositivo che duplichi uno stato ignoto, se ne applica l'azione a una sovrapposizione in due modi diversi, e si constata che i due esiti differiscono. Il risultato ha conseguenze in entrambe le direzioni: rende impossibile intercettare una trasmissione quantistica senza lasciarne traccia, e insieme rende impossibile correggere gli errori copiando i dati, come si fa nei calcolatori ordinari.
+
+\begin{fisicabox}[Impossibilità della copia universale]
+Il divieto che si sta per dimostrare ha una radice semplice. Copiare uno stato significherebbe poterlo esaminare quante volte si vuole senza consumarlo, e quindi determinarne le ampiezze; ma le ampiezze non sono leggibili, come lo schermo di Young mostra a ogni arrivo puntiforme. Un dispositivo che duplicasse uno stato ignoto renderebbe accessibile ciò che per costruzione non lo è.
+
+Il secondo modo di vederlo è quello della dimostrazione. Una copiatrice dovrebbe funzionare su tutti gli stati; se funziona sui due stati di base, la linearità la costringe ad agire su una sovrapposizione applicandola a ciascun addendo separatamente, e ciò che ne esce è una coppia correlata, e non la copia della sovrapposizione. La stessa linearità che permette l'interferenza vieta la copia: sono la medesima proprietà vista da due lati.
+\end{fisicabox}
+
+\begin{metodobox}[Ipotesi di clonatore universale]
+Una porta unitaria $U$ dovrebbe realizzare
+\[
+U\ket\psi\ket0=\ket\psi\ket\psi,
+\qquad
+U\ket\varphi\ket0=\ket\varphi\ket\varphi
+\]
+per qualunque coppia di stati.
+\end{metodobox}
+\begin{esempio}[Prodotto interno per no-cloning]
+L'unitarietà conserva i prodotti interni. Prima della copia:
+\[
+\braket{\psi}{\varphi}.
+\]
+Dopo la copia perfetta:
+\[
+\braket{\psi}{\varphi}\braket{\psi}{\varphi}
+=\braket{\psi}{\varphi}^{2}.
+\]
+Dovrebbe quindi valere $s=s^2$, con $s=\braket{\psi}{\varphi}$.
+\end{esempio}
+\end{frame}
+
+\begin{frame}{Applicazione 5C: conseguenza del no-cloning}
+\small
+La conseguenza del divieto di copia riguarda direttamente la sicurezza delle trasmissioni.
+
+\[
+s=s^2 \quad\Longrightarrow\quad s=0 \text{ oppure } s=1.
+\]
+\begin{nucleo}[Conclusione per conseguenza del no-cloning]
+Si possono copiare stati appartenenti a un insieme ortogonale noto, come $\ket0$ e $\ket1$. Non esiste invece una trasformazione unitaria che copi perfettamente uno stato arbitrario ignoto.
+\end{nucleo}
+\textbf{\structure{Interpretazione.}} Il teorema non vieta ancilla, registri temporanei, trasferimento di stato o misura. Vieta la duplicazione perfetta e indipendente di un'informazione quantistica ignota.
+
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 5D: codifica superdensa}
+\small
+Il protocollo seguente inverte i termini della domanda usuale. Non si chiede quanti qubit occorrano per trasmettere informazione quantistica, ma quanta informazione classica si possa far passare attraverso un solo qubit, avendo però condiviso in anticipo una coppia entangled. La risposta è due bit, cioè il doppio di quanto un qubit possa portare da solo, e il conto delle risorse va tenuto con cura: la coppia è stata distribuita prima, quando ancora non si sapeva che cosa trasmettere, e il costo complessivo resta di due qubit. Il guadagno riguarda il momento in cui la comunicazione avviene, non il totale.
+
+\begin{center}
+\begin{quantikz}[column sep=6mm,row sep=4.5mm]
+\lstick{$\ket0$} & \gate{H} & \ctrl{1} & \gate{Z^{a}} & \gate{X^{b}} & \ctrl{1} & \gate{H} & \meter{} \\
+\lstick{$\ket0$} & \qw      & \targ{}  & \qw          & \qw          & \targ{}  & \qw      & \meter{}
+\end{quantikz}
+\end{center}
+\begin{metodobox}[Lettura per codifica superdensa]
+La prima metà prepara $\ket{\Phi^+}$. La scelta locale $Z^aX^b$ sul primo qubit codifica due bit. La seconda metà è l'inversa della preparazione di Bell e trasforma il messaggio in un esito computazionale.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Applicazione 5D: tabella della codifica superdensa}
+\small
+La tabella raccoglie le quattro combinazioni e i quattro stati corrispondenti.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Messaggio & Operazione & Stato dopo codifica & Esito \\
+\midrule
+$00$ & $I$ & $(\ket{00}+\ket{11})/\sqrt2$ & $00$ \\
+$01$ & $X$ & $(\ket{10}+\ket{01})/\sqrt2$ & $01$ \\
+$10$ & $Z$ & $(\ket{00}-\ket{11})/\sqrt2$ & $10$ \\
+$11$ & $ZX$ & $(\ket{10}-\ket{01})/\sqrt2$ & $11$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{nucleo}[Risorsa]
+Il canale trasporta un solo qubit, ma il protocollo usa una coppia entangled preparata e condivisa prima della comunicazione.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Applicazione 5E: superdense, un caso svolto}
+\small
+Per il messaggio $10$ si applica $Z$ al primo qubit:
+\[
+(Z\otimes I)\ket{\Phi^+}
+=\frac{\ket{00}-\ket{11}}{\sqrt2}.
+\]
+La decodifica applica prima CNOT:
+\[
+\frac{\ket{00}-\ket{11}}{\sqrt2}
+\xrightarrow{\rm CNOT}
+\frac{\ket{00}-\ket{10}}{\sqrt2}
+=\ket-\ket0.
+\]
+Poi applica $H$ al primo qubit:
+\[
+\ket-\ket0\xrightarrow{H\otimes I}\ket{10}.
+\]
+\end{frame}
+
+\begin{frame}[allowframebreaks=0.98]{Applicazione 5F: teletrasporto}
+\small
+Il protocollo che chiude la serie è il più noto e il più frainteso, ed è opportuno sgombrare il campo prima di descriverlo. Non trasporta materia, non trasmette informazione più rapidamente della luce, e non produce copie: lo stato di partenza viene distrutto dalla misura, in accordo con il teorema di non clonazione. Ciò che il protocollo ottiene è il trasferimento di uno stato ignoto usando una risorsa preparata in anticipo, la coppia entangled, e due bit classici trasmessi per via ordinaria. Senza quei due bit il destinatario possiede un qubit il cui stato è indistinguibile dal caso, ed è questa circostanza a garantire che nessuna informazione viaggi più velocemente del canale classico.
+
+\framebreak
+\figuraslide[0.50]{\DiagTeletrasporto}
+
+\begin{fisicabox}[Informazione trasmessa e informazione non trasmessa]
+Il nome del protocollo è infelice, e il modo più rapido per non fraintenderlo consiste nel chiedersi che cosa arrivi a destinazione e per quale strada. La coppia entangled è stata portata sul posto in anticipo, con mezzi ordinari; i due bit prodotti dalla misura viaggiano su un canale ordinario, alla velocità che quel canale consente. Non esiste alcun terzo canale.
+
+Ciò che il protocollo ottiene è che quei due bit, di per sé indistinguibili da due bit casuali, diventino sufficienti a ricostruire uno stato che nessuno ha misurato e nessuno conosce, purché il destinatario disponga della metà della coppia. Poiché lo stato di partenza viene distrutto dalla misura, il risultato non contraddice il teorema di non clonazione: al termine esiste una sola copia, come prima.
+\end{fisicabox}
+
+\begin{metodobox}[Protocollo]
+Si vuole trasferire
+\[
+\ket\psi=\alpha\ket0+\beta\ket1
+\]
+da un qubit a un altro usando una coppia di Bell e due bit classici. Lo stato non viene copiato: dopo la misura sul lato di partenza rimane solo la versione correggibile sul qubit di arrivo.
+\end{metodobox}
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Risorsa & Operazione locale & Comunicazione \\
+\midrule
+$\ket{\Phi^+}$ & misura dei primi due qubit & due bit classici \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Applicazione 5G: teletrasporto, stato iniziale}
+\small
+Il teletrasporto comincia con uno stato ignoto affiancato a una coppia già condivisa.
+
+Lo stato complessivo è
+\[
+\ket\psi\ket{\Phi^+}
+=\frac{1}{\sqrt2}
+(\alpha\ket{000}+\alpha\ket{011}+\beta\ket{100}+\beta\ket{111}).
+\]
+Dopo CNOT tra primo e secondo qubit:
+\[
+\frac{1}{\sqrt2}
+(\alpha\ket{000}+\alpha\ket{011}+\beta\ket{110}+\beta\ket{101}).
+\]
+Dopo $H$ sul primo qubit si raggruppa rispetto ai primi due qubit.
+\end{frame}
+
+\begin{frame}{Applicazione 5H: teletrasporto, quattro rami}
+\small
+I quattro rami corrispondono ai quattro esiti possibili della misura.
+
+Dopo CNOT e $H$:
+\[
+\frac12\bigl(
+\ket{00}(\alpha\ket0+\beta\ket1)
++\ket{01}(\alpha\ket1+\beta\ket0)
+\]
+e i restanti due termini, con il primo qubit a uno, portano il segno cambiato sulla seconda componente:
+\[
++\ket{10}(\alpha\ket0-\beta\ket1)
++\ket{11}(\alpha\ket1-\beta\ket0)
+\bigr).
+\]
+\begin{nucleo}[Lettura per teletrasporto, quattro rami]
+La misura dei primi due qubit seleziona uno dei quattro rami. Il terzo qubit contiene sempre lo stato originale, eventualmente trasformato da $X$, $Z$ o $XZ$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}{Applicazione 5I: teletrasporto, correzioni}
+\small
+Ciascun ramo richiede una correzione diversa, e la tabella le raccoglie.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Esito $(m_0,m_1)$ & Stato del terzo qubit & Correzione \\
+\midrule
+$00$ & $\alpha\ket0+\beta\ket1$ & $I$ \\
+$01$ & $\alpha\ket1+\beta\ket0$ & $X$ \\
+$10$ & $\alpha\ket0-\beta\ket1$ & $Z$ \\
+$11$ & $\alpha\ket1-\beta\ket0$ & $XZ$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{metodobox}[Vincolo causale]
+Le correzioni richiedono i due bit classici. Il protocollo non consente comunicazione superluminale e non viola il no-cloning.
+\end{metodobox}
+\end{frame}
+
+\begin{frame}{Applicazione 6: Deutsch come applicazione completa}
+\small
+L'algoritmo di Deutsch chiude la serie come applicazione completa.
+
+\begin{metodobox}[Lettura del circuito]
+Deutsch usa tre ingredienti già visti: preparare una sovrapposizione, scrivere una funzione come fase, e trasformare la fase in un bit misurabile.
+\end{metodobox}
+
+\begin{esempio}[Catena formale]
+\[
+\ket0
+\xrightarrow{H}
+\frac{\ket0+\ket1}{\sqrt2}
+\xrightarrow{U_f^{\rm fase}}
+\frac{(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1}{\sqrt2}
+\xrightarrow{H}
+(-1)^{f(0)}\ket{f(0)\oplus f(1)}
+\]
+\end{esempio}
+
+\begin{nucleo}[Risultato per deutsch come applicazione completa]
+Una sola interrogazione determina se la funzione è costante o bilanciata. La misura finale non legge i due valori: legge la loro differenza come interferenza.
+\end{nucleo}
+\end{frame}
+
+
+
+% =====================================================================
+% Appendice: convenzioni e notazione
+% =====================================================================
+
+\begin{frame}[allowframebreaks=0.98]{Appendice: convenzioni operative}
+\small
+Le convenzioni raccolte qui non sono universali, e questa è precisamente la ragione per cui vengono elencate. L'ordine dei qubit in un registro, il verso di lettura di un circuito e il segno nella definizione di una porta di fase variano fra i testi e fra le librerie di calcolo, e un conto corretto eseguito con la convenzione sbagliata produce un risultato errato senza dare alcun segnale. Chi confronti i propri conti con un testo diverso o con l'esito di una simulazione dovrebbe quindi cominciare da qui.
+
+Questa appendice raccoglie le convenzioni usate nel capitolo, nel laboratorio e nei notebook.
+
+\begin{metodobox}[Stati, basi e vettori]
+\begin{itemize}
+\item $\ket0=(1,0)^{\!\top}$, $\ket1=(0,1)^{\!\top}$; la misura standard è nella base computazionale $Z$.
+\item Per due qubit l'ordine dei coefficienti è $\ket{00},\ket{01},\ket{10},\ket{11}$.
+\item Il primo simbolo nel ket indica il primo filo del circuito; il secondo simbolo indica il secondo filo.
+\end{itemize}
+\end{metodobox}
+
+\begin{formulabox}[Porte e composizione]
+Se il circuito applica prima $U_1$, poi $U_2$, lo stato finale è
+\[
+\ket{\psi_{\rm out}}=U_2U_1\ket{\psi_{\rm in}} .
+\]
+Il tempo nel circuito scorre da sinistra a destra; nel prodotto matriciale l'operatore più a destra agisce per primo.
+\end{formulabox}
+
+\begin{metodobox}[Misura e probabilità]
+Per uno stato $\ket\psi=\sum_x \alpha_x\ket{x}$ la probabilità dell'esito $x$ è
+\[
+\Prob(x)=|\alpha_x|^2=|\braket{x}{\psi}|^2.
+\]
+Quando si misura in una base diversa, si effettua prima il cambio di base e poi si applica la stessa regola.
+\end{metodobox}
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Teoria} & \textbf{Laboratorio} & \textbf{Notebook}\\
+\midrule
+$\ket\psi$ & array complesso normalizzato & \texttt{psi}\\
+$U\ket\psi$ & prodotto matrice-vettore & \texttt{U @ psi}\\
+$A\otimes B$ & prodotto di Kronecker & \texttt{np.kron(A, B)}\\
+$\Prob(x)=|\alpha_x|^2$ & modulo quadro & \texttt{np.abs(psi)**2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+% =====================================================================
+
+
+\begin{frame}[allowframebreaks=0.98]{Appendice: convenzioni circuitali standard}
+\small
+Per i circuiti quantistici si adottano le convenzioni standard della letteratura di quantum information, così da mantenere compatibili notazione di Dirac, matrici, disegni dei circuiti e implementazioni nei simulatori.
+
+\begin{metodobox}[Base computazionale e fili]
+\begin{itemize}
+\item Un singolo qubit usa la base ordinata $\{\ket0,\ket1\}$ con $\ket0=(1,0)^\top$ e $\ket1=(0,1)^\top$.
+\item Un registro a due qubit usa la base ordinata $\{\ket{00},\ket{01},\ket{10},\ket{11}\}$.
+\item Nel ket $\ket{q_1q_2}$ il primo simbolo identifica il primo filo disegnato, il secondo simbolo il secondo filo.
+\item Il tempo scorre da sinistra a destra nel circuito; nel prodotto matriciale la prima porta applicata compare a destra.
+\end{itemize}
+\end{metodobox}
+
+\begin{center}
+\begin{quantikz}[column sep=8mm,row sep=5mm]
+\lstick{$\ket{q_1}$} & \gate{U_1} & \gate{U_2} & \meter{} \\
+\lstick{$\ket{q_2}$} & \qw        & \gate{V}   & \meter{}
+\end{quantikz}
+\end{center}
+
+Il disegno si legge come sequenza operativa; il calcolo associato è
+\[
+\ket{\psi_{\rm out}}=(U_2\otimes V)(U_1\otimes I)\ket{\psi_{\rm in}}.
+\]
+Questa convenzione sarà mantenuta in tutte le slide, nel laboratorio e nei notebook.
+\end{frame}
+
+
+
+
+\begin{frame}{Appendice: dizionario delle porte elementari - Pauli}
+\small
+Le porte di Pauli sono le trasformazioni elementari sulla base computazionale.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{1.1cm}p{4.2cm}p{6.4cm}@{}}
+\toprule
+\textbf{Porta} & \textbf{Matrice} & \textbf{Azione essenziale}\\
+\midrule
+$I$ & $\begin{pmatrix}1&0\\0&1\end{pmatrix}$ & lascia invariato lo stato\\[1mm]
+$X$ & $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ & scambia $\ket0$ e $\ket1$\\[1mm]
+$Y$ & $\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$ & scambia i due stati introducendo fasi $\pm\ii$\\[1mm]
+$Z$ & $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ & conserva $\ket0$ e cambia segno a $\ket1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ogni riga si verifica moltiplicando la matrice per $\ket0$ e per $\ket1$.
+\end{frame}
+
+\begin{frame}{Appendice: dizionario delle porte elementari - Hadamard}
+\small
+La porta di Hadamard collega la base computazionale alla base $\{\ket+,\ket-\}$.
+\[
+H={1\over\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad
+H\ket0=\ket+,
+\qquad
+H\ket1=\ket-.
+\]
+Essa è anche la trasformazione usata per misurare in base $X$: si applica $H$ e poi si misura nella base computazionale.
+
+\begin{center}
+\begin{quantikz}[column sep=12mm]
+\lstick{$\ket\psi$} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+\end{frame}
+
+\begin{frame}{Appendice: dizionario delle porte elementari - porte di fase}
+\small
+Le porte $S$ e $T$ non scambiano le componenti: modificano la fase relativa della sola ampiezza di $\ket1$.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{1.2cm}p{4.4cm}p{6.4cm}@{}}
+\toprule
+\textbf{Porta} & \textbf{Matrice} & \textbf{Azione essenziale}\\
+\midrule
+$S$ & $\begin{pmatrix}1&0\\0&\ii\end{pmatrix}$ & applica la fase relativa $\pi/2$ alla componente $\ket1$\\[2mm]
+$T$ & $\begin{pmatrix}1&0\\0&e^{\ii\pi/4}\end{pmatrix}$ & applica la fase relativa $\pi/4$ alla componente $\ket1$\\[2mm]
+$R_z(\phi)$ & $\begin{pmatrix}e^{-\ii\phi/2}&0\\0&e^{\ii\phi/2}\end{pmatrix}$ & forma simmetrica usata per le rotazioni fisiche attorno all'asse $z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Il fattore globale non cambia le probabilità di misura, ma la fase relativa diventa osservabile quando il circuito ricombina le ampiezze.
+\end{frame}
+
+
+\begin{frame}{Appendice: misurare in una base diversa - formula}
+\small
+La misura standard del circuito è nella base computazionale. Una misura in una base ortonormale diversa si realizza cambiando prima base e misurando poi nella base computazionale.
+
+Per la base di Hadamard
+\[
+\ket\pm={\ket0\pm\ket1\over\sqrt2},
+\qquad
+\ket\psi=\alpha\ket0+\beta\ket1,
+\]
+le ampiezze sono
+\[
+\braket{+}{\psi}={\alpha+\beta\over\sqrt2},
+\qquad
+\braket{-}{\psi}={\alpha-\beta\over\sqrt2}.
+\]
+Le probabilità dei due esiti sono i moduli quadrati delle due combinazioni:
+\[
+\Prob(+)=\left|{\alpha+\beta\over\sqrt2}\right|^2,
+\qquad
+\Prob(-)=\left|{\alpha-\beta\over\sqrt2}\right|^2.
+\]
+\end{frame}
+
+\begin{frame}{Appendice: misurare in una base diversa - circuito}
+\small
+Il circuito equivalente consiste in un cambio di base con $H$ seguito dalla misura standard.
+
+\begin{center}
+\begin{quantikz}[column sep=12mm,row sep=5mm]
+\lstick{$\ket\psi$} & \gate{H} & \meter{} & \cw
+\end{quantikz}
+\end{center}
+
+Il motivo è
+\[
+H\ket+=\ket0,
+\qquad
+H\ket-=\ket1.
+\]
+Dunque misurare in base $X$ equivale a trasformare i coefficienti con $H$ e poi applicare la regola di Born nella base $Z$.
+\end{frame}
+\end{document}
