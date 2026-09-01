@@ -1,0 +1,5355 @@
+% =====================================================================
+%  Q1.01 -- Dalla doppia fenditura al formalismo quantistico
+%  Versione R2 riallineata alla dispensa: ingresso sperimentale,
+%  progressione per principianti, ipotesi esplicite e raccordi curricolari.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\pdfmapfile{}
+\pdfmapfile{+common/fontmap_lm.map}
+\pdfmapfile{+common/fontmap_cm.map}
+\pdfmapfile{+common/fontmap_cmextra.map}
+\pdfmapfile{+common/fontmap_symbols.map}
+\pdfmapfile{+common/fontmap_euler.map}
+\pdfmapfile{+common/fontmap_latxfont.map}
+\input{common/preambolo_slide}
+
+\makeatletter
+\InputIfFileExists{t1lmr.fd}{}{}
+\InputIfFileExists{t1lmss.fd}{}{}
+\makeatother
+\DeclareFontShape{T1}{lmr}{m}{up}{<->ssub*lmr/m/n}{}
+\DeclareFontShape{T1}{lmr}{b}{up}{<->ssub*lmr/b/n}{}
+\DeclareFontShape{T1}{lmss}{m}{up}{<->ssub*lmss/m/n}{}
+\DeclareFontShape{T1}{lmss}{b}{up}{<->ssub*lmss/b/n}{}
+
+\renewcommand{\numerocapitolo}{1}
+\renewcommand{\titolocapitolo}{Fondamenti}
+\renewcommand{\capitolocorrente}{Dalla doppia fenditura al formalismo quantistico}
+
+\title[Q1.01 -- Dalla doppia fenditura al formalismo]{Dalla doppia fenditura al formalismo quantistico}
+\author[De Corato, Bruschi]{\texorpdfstring{\corsoautori}{Marzio De Corato; Danilo Bruschi}}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+% Copertine di sezione: sono mantenute come nei moduli precedenti,
+% ma non sostituiscono i titoli delle slide di contenuto.
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{arsgray}Unità Q1.01 -- Dalla doppia fenditura al formalismo}\\[2mm]
+      {\color{bostonuniversityred}\rule{0.48\textwidth}{0.6pt}}\\[3mm]
+      {\footnotesize\color{arsgray}Sezione \thesection}\\[2mm]
+      \begin{minipage}{0.82\textwidth}
+        \centering
+        {\Large\structure{\textbf{\insertsection}}}
+      \end{minipage}\\[4mm]
+      \emblemaparte
+    \end{center}
+    \vfill
+  \end{frame}}
+
+% Formato grafico ereditato dal preambolo comune del corso.
+
+% ---------------------------------------------------------------------
+%  Piccoli diagrammi locali, tenuti semplici per non appesantire il mazzo
+% ---------------------------------------------------------------------
+\newcommand{\DiagrammaRiflessione}{%
+\begin{tikzpicture}[scale=0.74,>=Latex]
+  \draw[rulecol,very thick] (-3,0)--(3,0);
+  \draw[dashed,rulecol] (0,-1.5)--(0,2.1);
+  \draw[pianoFisico,very thick,->] (-2.4,1.6)--(0,0);
+  \draw[pianoFisico,very thick,->] (0,0)--(2.4,1.6);
+  \node at (-0.55,0.95) {$\theta_i$};
+  \node at (0.55,0.95) {$\theta_r$};
+  \node[arsgray] at (0,-0.35) {superficie riflettente};
+  \node[pianoFisico] at (-2.25,1.9) {raggio incidente};
+  \node[pianoFisico] at (2.25,1.9) {raggio riflesso};
+\end{tikzpicture}}
+
+\newcommand{\DiagrammaRifrazione}{%
+\begin{tikzpicture}[scale=0.82,>=Latex]
+  \fill[pianoFisicoBg] (-3,-1.8) rectangle (3,0);
+  \draw[rulecol,very thick] (-3,0)--(3,0);
+  \draw[dashed,rulecol] (0,-1.8)--(0,2);
+  \draw[pianoFisico,very thick,->] (-2.4,1.6)--(0,0);
+  \draw[pianoTeorico,very thick,->] (0,0)--(1.2,-1.55);
+  \node[arsgray] at (-2.5,0.35) {aria};
+  \node[arsgray] at (-2.45,-0.35) {acqua/vetro};
+  \node at (-0.55,0.95) {$\theta_1$};
+  \node at (0.45,-0.85) {$\theta_2$};
+\end{tikzpicture}}
+
+\newcommand{\DiagrammaYoung}{%
+\begin{tikzpicture}[scale=0.82,>=Latex]
+  \draw[rulecol,very thick] (-3.1,-1.8)--(-3.1,1.8);
+  \draw[rulecol,very thick] (3.1,-2.0)--(3.1,2.0);
+  \fill[white] (-3.25,0.62) rectangle (-2.95,0.82);
+  \fill[white] (-3.25,-0.82) rectangle (-2.95,-0.62);
+  \node[left] at (-3.18,0.72) {$S_1$};
+  \node[left] at (-3.18,-0.72) {$S_2$};
+  \coordinate (S1) at (-3.0,0.72);
+  \coordinate (S2) at (-3.0,-0.72);
+  \coordinate (P) at (3.1,0.9);
+  \draw[pianoFisico,thick] (S1)--(P);
+  \draw[pianoTeorico,thick] (S2)--(P);
+  \fill[pianoFisico] (P) circle (0.04);
+  \node[right] at (3.1,0.9) {$P$};
+  \draw[<->] (-3.55,-0.72)--(-3.55,0.72) node[midway,left] {$d$};
+  \draw[<->] (-3.0,-1.7)--(3.1,-1.7) node[midway,below] {$L$};
+  \draw[dashed] (-3.0,0)--(3.1,0);
+  \draw[->,arsgray] (-0.1,0)--(0.55,0.1) node[right] {$\theta$};
+\end{tikzpicture}}
+
+\newcommand{\DiagrammaFenditureQubit}{%
+\begin{tikzpicture}[scale=0.83,>=Latex]
+  \node[draw,rounded corners,fill=pianoFisicoBg,minimum width=2.1cm,minimum height=0.7cm] (prep) at (-4,0) {fotone singolo};
+  \node[draw,rounded corners,fill=softbg,minimum width=2.0cm,minimum height=1.6cm] (slits) at (-1.25,0) {\begin{tabular}{c}$\ket L$\\[1mm]$\ket R$\end{tabular}};
+  \node[draw,rounded corners,fill=pianoTeoricoBg,minimum width=2.6cm,minimum height=0.8cm] (rec) at (1.75,0) {ricombinatore};
+  \node[draw,rounded corners,fill=exbg,minimum width=2.2cm,minimum height=1.3cm] (det) at (4.4,0) {\begin{tabular}{c}$D_+$\\$D_-$\end{tabular}};
+  \draw[->,thick,pianoFisico] (prep)--(slits);
+  \draw[->,thick,pianoFisico] (slits)--(rec);
+  \draw[->,thick,pianoFisico] (rec)--(det);
+  \node[arsgray] at (-1.25,-1.35) {base di cammino};
+  \node[arsgray] at (4.4,-1.35) {base interferometrica};
+\end{tikzpicture}}
+
+\newcommand{\EnergyDiagram}[2]{%
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick,pianoFisico] (-1.0,0)--(1.0,0);
+  \node[right] at (1.05,0) {$#1$};
+  \draw[thick,pianoTeorico] (-1.0,1.45)--(1.0,1.45);
+  \node[right] at (1.05,1.45) {$#2$};
+  \draw[<->,rulecol] (-1.25,0)--(-1.25,1.45) node[midway,left] {$\Delta E$};
+\end{tikzpicture}}
+
+\begin{document}
+
+\setlength{\abovedisplayskip}{0.35em}
+\setlength{\belowdisplayskip}{0.35em}
+\setlength{\abovedisplayshortskip}{0.2em}
+\setlength{\belowdisplayshortskip}{0.2em}
+
+
+
+
+% =====================================================================
+%  Q1.01 -- Dalla doppia fenditura al formalismo quantistico
+%  Percorso unitario: dal dato sperimentale al formalismo.
+%  Le sezioni sotto sono commenti editoriali: non generano nuove slide.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% PARTE I -- Fenomeno: dalla registrazione alle frange
+% ---------------------------------------------------------------------
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Parte sperimentale}}}\\[1mm]
+    {\LARGE\structure{\textbf{Luce, interferenza e Young}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Dalle onde classiche alle ampiezze di probabilità.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbYoung}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+\begin{frame}
+\frametitle{Il primo dato: eventi localizzati}
+\footnotesize
+Una sorgente molto attenuata illumina due fenditure e uno schermo sensibile registra i segnali. Ogni acquisizione produce un evento localizzato: compare un punto in una sola posizione. La posizione del singolo evento non è prevedibile con certezza.
+
+\begin{nucleo}[Evento e distribuzione]
+Il punto registrato è un dato individuale; la figura d'interferenza è una proprietà statistica che emerge accumulando molti eventi nelle stesse condizioni di preparazione.
+\end{nucleo}
+
+\begin{itemize}
+  \item un evento non rivela da solo la distribuzione che lo governa;
+  \item una distribuzione richiede molte ripetizioni indipendenti;
+  \item il modello fisico deve spiegare sia la localizzazione dei segnali sia la forma dell'istogramma.
+\end{itemize}
+\rimando{Capitolo 1, ``Cominciare dal record sperimentale''.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Come nasce una figura d'interferenza}
+\footnotesize
+Dividiamo lo schermo in intervalli di posizione e contiamo quanti eventi cadono in ciascuno. Se $N_j$ è il numero di segnali nell'intervallo $j$ e $N$ il numero totale, la frequenza relativa è
+\[
+f_j=\frac{N_j}{N},\qquad \sum_j f_j=1.
+\]
+All'aumentare di $N$, le fluttuazioni relative diminuiscono e compare una successione regolare di massimi e minimi.
+
+\begin{teoriabox}[Il modello]
+Con una sola fenditura aperta si osserva un profilo largo; con entrambe aperte non si ottiene in generale la semplice somma dei due profili. Alcune posizioni diventano più probabili, altre meno probabili.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Tre configurazioni}
+\footnotesize
+Indichiamo con $P_L(x)$ la densità osservata aprendo soltanto la fenditura sinistra, con $P_R(x)$ quella ottenuta aprendo soltanto la destra e con $P_{LR}(x)$ quella misurata con entrambe aperte.
+
+\begin{center}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.37\textwidth}@{}}
+\toprule
+\textbf{Configurazione} & \textbf{Dato} & \textbf{Significato}\\
+\midrule
+solo $L$ & $P_L(x)$ & propagazione attraverso $L$\\
+solo $R$ & $P_R(x)$ & propagazione attraverso $R$\\
+$L$ e $R$ & $P_{LR}(x)$ & alternative presenti nello stesso apparato\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[La discrepanza sperimentale]
+Il modello di corpuscoli classici con cammino ignoto prevede una somma pesata di $P_L$ e $P_R$; l'esperimento interferometrico mostra invece un termine oscillante che può anche ridurre la probabilità.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Il problema posto da una frangia scura}
+\footnotesize
+Consideriamo una posizione $x_0$ nella quale ciascuna fenditura aperta da sola produce eventi:
+\[
+P_L(x_0)>0,\qquad P_R(x_0)>0.
+\]
+Con entrambe aperte può tuttavia accadere
+\[
+P_{LR}(x_0)\simeq0.
+\]
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Vocabolario minimo dell'apparato}
+\footnotesize
+\begin{description}
+  \item[Sorgente] dispositivo che prepara la radiazione in condizioni riproducibili.
+  \item[Fenditura] apertura che seleziona una regione spaziale e contribuisce alla diffrazione.
+  \item[Cammino] etichetta di un'alternativa fisica; non implica una traiettoria classica già posseduta dal fotone.
+  \item[Rivelatore] dispositivo che trasforma l'interazione con la radiazione in un record macroscopico.
+  \item[Coerenza] esistenza di una relazione di fase sufficientemente stabile fra i contributi.
+\end{description}
+
+\begin{teoriabox}[Importante]
+``Alternativa indistinguibile'' significa che nessun grado di libertà accessibile o disperso nell'ambiente conserva un record capace di separare i contributi al medesimo esito finale.
+\end{teoriabox}
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Che cosa chiediamo a una teoria della luce}
+\small
+Una teoria fisica della luce deve collegare una descrizione del fenomeno a previsioni quantitative sugli esiti degli esperimenti: che cosa accade quando un fascio incontra uno specchio, attraversa un mezzo, passa da un'apertura stretta oppure raggiunge uno schermo dopo due cammini possibili.
+
+\begin{fisicabox}[Il criterio sperimentale]
+In laboratorio non osserviamo direttamente ``l'onda'' o ``il corpuscolo'': misuriamo direzioni, tempi di propagazione, intensità e distribuzioni di eventi. La teoria è buona se collega questi dati mediante regole quantitative.
+\end{fisicabox}
+
+Occorre allora stabilire quali fenomeni siano descritti da entrambe le immagini della luce, quali permettano di distinguerle e, soprattutto, quale esperimento renda necessaria la nozione di ampiezza.
+\end{frame}
+
+\begin{frame}
+\frametitle{Due descrizioni della luce}
+\footnotesize
+Tra Seicento e Settecento si confrontano due immagini. La prima tratta la luce come un flusso di corpuscoli; la seconda come una perturbazione ondulatoria i cui contributi possono sovrapporsi e interferire.
+
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\begin{block}{Immagine corpuscolare}
+La luce è descritta come un insieme di particelle emesse dalla sorgente. Il raggio segue traiettorie; riflessione e rifrazione vengono ricondotte a urti o forze in prossimità delle superfici.
+\end{block}
+\column{0.49\textwidth}
+\begin{block}{Immagine ondulatoria}
+La luce è descritta come una perturbazione che si propaga. Ogni punto del fronte d'onda può contribuire al fronte successivo; due contributi possono rinforzarsi o cancellarsi.
+\end{block}
+\end{columns}
+
+\begin{nucleo}[Il confronto decisivo]
+Cerchiamo un esperimento in cui le due immagini non diano soltanto parole diverse per lo stesso fenomeno, ma previsioni diverse per una grandezza misurabile.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{La riflessione}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\column{0.40\textwidth}
+\centering
+\DiagrammaRiflessione
+\column{0.58\textwidth}
+La riflessione è un primo banco di prova, ma non è decisiva.
+\begin{itemize}
+  \item Nel modello corpuscolare il raggio rimbalza: la componente normale della velocità cambia segno.
+  \item Nel modello ondulatorio il fronte riflesso è l'inviluppo delle onde secondarie emesse dalla superficie.
+  \item Entrambi i ragionamenti portano a $\theta_i=\theta_r$.
+\end{itemize}
+\end{columns}
+
+\begin{teoriabox}[Potere discriminante dell'esperimento]
+Un esperimento può confermare una legge senza decidere fra due teorie: serve un fenomeno in cui le previsioni divergano.
+\end{teoriabox}
+\vspace{-0.8em}
+\end{frame}
+
+\begin{frame}
+\frametitle{Rifrazione}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\column{0.40\textwidth}
+\centering
+\DiagrammaRifrazione
+\column{0.57\textwidth}
+La legge degli angoli si scrive nella forma
+\[
+ n_1\sin\theta_1=n_2\sin\theta_2.
+\]
+L'angolo non distingue i due modelli; li separa la previsione sulla velocità della luce nel mezzo più denso.
+
+\begin{center}
+\begin{tabular}{@{}p{0.38\textwidth}p{0.52\textwidth}@{}}
+\toprule
+\textbf{Corpuscoli} & $v_{\rm acqua}>v_{\rm aria}$\\
+\textbf{Onde} & $v_{\rm acqua}<v_{\rm aria}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{columns}
+
+\begin{nucleo}[Previsioni opposte sulla velocità]
+Qui le due immagini non differiscono soltanto nel linguaggio: chiedono una misura della velocità e producono due risposte opposte.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Legge di Snell}
+\small
+Luce dall'aria all'acqua:
+\[
+n_1=1,\qquad n_2=1{,}333,
+\qquad \theta_1=45^\circ.
+\]
+
+\begin{exampleblock}{Angolo rifratto nell'acqua}
+\[
+\sin\theta_2
+=\frac{n_1}{n_2}\sin\theta_1
+=\frac{1}{1{,}333}\,0{,}7071
+=0{,}5304,
+\qquad
+\theta_2=32{,}0^\circ.
+\]
+\end{exampleblock}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{La velocità nel mezzo decide la questione storica}
+\footnotesize
+Nel modello ondulatorio l'indice è
+\[
+n=\frac{c}{v}.
+\]
+Per l'acqua:
+\[
+v_{\rm acqua}=\frac{3{,}00\cdot10^8\,\mathrm{m/s}}{1{,}333}
+=2{,}25\cdot10^8\,\mathrm{m/s}.
+\]
+
+Nel modello corpuscolare storico, invece, il mezzo più denso avrebbe dovuto aumentare la velocità:
+\[
+v_{\rm acqua}\simeq 1{,}333\,c
+=4{,}00\cdot10^8\,\mathrm{m/s}.
+\]
+
+\begin{nucleo}[Esito della disputa storica]
+Le misure ottocentesche, culminate negli esperimenti di Foucault, favoriscono la descrizione ondulatoria. 
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Dalla velocità alla sovrapposizione}
+\footnotesize
+La rifrazione decide una disputa storica, ma non introduce ancora la struttura che useremo nel seguito. Essa confronta raggi, angoli e velocità; l'interferenza, invece, confronta contributi che arrivano allo stesso evento.
+
+\begin{itemize}
+  \item Una traiettoria può essere seguita geometricamente.
+  \item Due alternative coerenti devono essere sommate come ampiezze.
+  \item Una frangia scura mostra che due contributi di ampiezza possono cancellarsi nella costruzione della probabilità dell'esito.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Dalla propagazione alla sovrapposizione}
+\small
+Riflessione e rifrazione descrivono il percorso seguito dalla luce. Young pone una domanda diversa: che cosa accade quando \emph{due percorsi possibili} conducono allo stesso punto dello schermo?
+
+Se apriamo una sola fenditura, misuriamo una certa distribuzione d'intensità. Se apriamo la seconda, una concezione puramente additiva suggerirebbe di ottenere ovunque più luce. L'esperimento mostra invece massimi e minimi alternati.
+
+\begin{nucleo}[La novità]
+La presenza di una seconda alternativa modifica l'esito della prima. Per descrivere il fenomeno occorre conservare, oltre all'ampiezza di ciascun contributo, anche la loro \textbf{fase relativa}.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{L'esperimento di Young}
+\footnotesize
+La stessa sorgente illumina due fenditure; in ogni punto dello schermo arrivano due contributi fisicamente possibili.
+
+\begin{center}
+\DiagrammaYoung
+\end{center}
+
+\begin{nucleo}[Fatto sperimentale]
+La distribuzione osservata è una successione regolare di frange chiare e scure: in alcune regioni la luce è intensa, in altre quasi nulla.
+\end{nucleo}
+\vspace{-1.2em}
+\end{frame}
+
+\begin{frame}
+\frametitle{Che cosa registra lo schermo}
+\footnotesize
+Ogni punto $P$ dello schermo corrisponde a una diversa relazione geometrica fra le due fenditure. I due contributi percorrono distanze leggermente diverse e arrivano quindi con una diversa fase relativa.
+
+\begin{itemize}
+  \item Se le creste delle due onde arrivano insieme, le ampiezze si rinforzano e compare una frangia chiara.
+  \item Se una cresta arriva insieme a un ventre dell'altra onda, le ampiezze si cancellano e compare una frangia scura.
+  \item Spostandosi lungo lo schermo, cambia continuamente la differenza di cammino e quindi cambia la fase.
+\end{itemize}
+
+\begin{fisicabox}[Dal dato geometrico al dato ottico]
+La posizione $y$ sullo schermo non entra direttamente nella legge d'interferenza: determina una differenza di cammino $\delta$, che a sua volta determina una fase $\phi$.
+\end{fisicabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{La differenza di cammino}
+\footnotesize
+Con fenditure separate da $d$ e schermo distante $L$, il punto osservato forma un angolo $\theta$ rispetto alla direzione centrale.
+
+\begin{formulabox}[Approssimazione di Fraunhofer]
+Se $L\gg d$, i due raggi sono quasi paralleli e la differenza di cammino è
+\[
+\delta=d\sin\theta.
+\]
+Per angoli piccoli,
+\[
+\sin\theta\simeq \tan\theta=\frac{y}{L},
+\qquad
+\delta\simeq d\frac{y}{L}.
+\]
+\end{formulabox}
+
+La geometria fornisce quindi il ponte fra ciò che misuriamo sullo schermo e ciò che deve essere confrontato nel modello ondulatorio: una posizione $y$ determina una differenza di cammino $\delta$, e questa determina la fase relativa.
+\end{frame}
+
+\begin{frame}
+\frametitle{Frange chiare e frange scure}
+\par\vspace{0.30em}
+\small
+La differenza di cammino produce una differenza di fase
+\[
+\phi=\frac{2\pi}{\lambda}\delta
+=\frac{2\pi d}{\lambda}\sin\theta.
+\]
+
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{block}{Interferenza costruttiva}
+\[
+\delta=m\lambda,
+\qquad
+\phi=2\pi m.
+\]
+Le due onde arrivano in fase.
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{Interferenza distruttiva}
+\[
+\delta=\left(m+\frac12\right)\lambda,
+\qquad
+\phi=(2m+1)\pi.
+\]
+Le due onde arrivano in opposizione di fase.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{Posizione delle frange di Young}
+\footnotesize
+Siano
+\[
+\lambda=600\,\mathrm{nm},
+\qquad
+L=2{,}0\,\mathrm{m},
+\qquad
+d=0{,}30\,\mathrm{mm}.
+\]
+La distanza fra due massimi successivi è
+\[
+\Delta y=\frac{\lambda L}{d}.
+\]
+
+\begin{exampleblock}{Calcolo numerico}
+\[
+\Delta y
+=\frac{600\cdot10^{-9}\cdot2{,}0}{0{,}30\cdot10^{-3}}\,\mathrm{m}
+=4{,}0\cdot10^{-3}\,\mathrm{m}
+=4{,}0\,\mathrm{mm}.
+\]
+\end{exampleblock}
+
+\begin{teoriabox}[Dipendenza geometrica dell'interfrangia]
+La scala cresce con lunghezza d'onda e distanza dello schermo; diminuisce all'aumentare di $d$.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ricavare la lunghezza d'onda}
+\footnotesize
+In laboratorio si misura
+\[
+\Delta y=3{,}2\,\mathrm{mm},
+\qquad
+L=1{,}6\,\mathrm{m},
+\qquad
+d=0{,}25\,\mathrm{mm}.
+\]
+Dalla formula
+\[
+\Delta y=\frac{\lambda L}{d}
+\]
+si ottiene
+\[
+\lambda=\frac{\Delta y\,d}{L}.
+\]
+
+\begin{exampleblock}{Ricostruzione della lunghezza d'onda}
+\[
+\lambda
+=\frac{3{,}2\cdot10^{-3}\cdot0{,}25\cdot10^{-3}}{1{,}6}
+=5{,}0\cdot10^{-7}\,\mathrm{m}
+=500\,\mathrm{nm}.
+\]
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+\frametitle{Le fenditure reali hanno larghezza finita}
+\footnotesize
+La formula $\Delta y=\lambda L/d$ determina la distanza fra le frange, ma non descrive la loro ampiezza complessiva. Una fenditura reale ha larghezza $a$: punti diversi della stessa apertura emettono contributi con fasi differenti e producono diffrazione.
+
+Nel regime di Fraunhofer, cioè a distanza sufficientemente grande o nel piano focale di una lente, poniamo
+\[
+\beta=\frac{\pi a}{\lambda}\sin\theta,
+\qquad
+\alpha=\frac{\pi d}{\lambda}\sin\theta.
+\]
+
+\begin{nucleo}[Due scale geometriche]
+La distanza $d$ controlla la rapidità delle frange; la larghezza $a$ controlla l'inviluppo entro il quale le frange restano visibili.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Interferenza dentro l'inviluppo di diffrazione}
+\footnotesize
+Per due fenditure rettangolari identiche e illuminate uniformemente,
+\[
+I(\theta)=I_{\mathrm c}
+\left(\frac{\sin\beta}{\beta}\right)^2
+\cos^2\alpha .
+\]
+I due fattori hanno ruoli distinti:
+\begin{itemize}
+  \item $\cos^2\alpha$ produce la successione ravvicinata di massimi e minimi dovuta ai due centri;
+  \item $\left(\sin\beta/\beta\right)^2$ attenua le frange lontane dall'asse a causa della larghezza finita.
+\end{itemize}
+
+\begin{teoriabox}[Ipotesi della formula]
+Fenditure identiche, luce quasi monocromatica, coerenza sufficiente, osservazione in campo lontano e risposta lineare del rivelatore.
+\end{teoriabox}
+\rimando{Capitolo 1, ``La larghezza finita delle fenditure''.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Minimi dell'inviluppo e frange mancanti}
+\small
+L'inviluppo si annulla quando
+\[
+\sin\beta=0,\qquad \beta=n\pi,
+\]
+ossia, per $n\ne0$,
+\[
+a\sin\theta=n\lambda.
+\]
+Se nello stesso angolo cadrebbe anche un massimo a due fenditure, quel massimo non appare: l'ampiezza fornita da ciascuna fenditura è già nulla.
+
+\begin{exampleblock}{Condizione di coincidenza}
+I massimi ideali soddisfano $d\sin\theta=m\lambda$. Un massimo è soppresso quando $m/d=n/a$, cioè quando $m=nd/a$ è intero.
+\end{exampleblock}
+
+L'assenza di una frangia può quindi derivare dalla diffrazione della singola apertura, non da una perdita di coerenza fra i cammini.
+\end{frame}
+
+\begin{frame}
+\frametitle{Campo vicino e campo lontano}
+\footnotesize
+La differenza fra i due regimi riguarda la geometria della propagazione.
+
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{block}{Fresnel: campo vicino}
+La curvatura dei fronti d'onda non è trascurabile. La figura dipende sensibilmente dalla distanza e richiede una fase quadratica nella coordinata dell'apertura.
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{Fraunhofer: campo lontano}
+Le direzioni verso lo schermo sono quasi parallele. La figura è legata alla trasformata spaziale dell'apertura e ammette le formule precedenti.
+\end{block}
+\end{columns}
+
+Una stima utile del passaggio è il numero di Fresnel $N_F=a^2/(\lambda L)$: il regime di Fraunhofer richiede $N_F\ll1$ per la scala trasversa considerata.
+\end{frame}
+
+\begin{frame}
+\frametitle{Perché due intensità non bastano}
+\par\vspace{0.30em}
+\small
+Supponiamo che ciascuna fenditura, presa da sola, produca al punto $P$ la stessa intensità $I_0$.
+
+Se si sommassero intensità indipendenti, si avrebbe sempre
+\[
+I(P)=I_0+I_0=2I_0.
+\]
+Non comparirebbero né massimi più intensi né minimi scuri.
+
+\begin{nucleo}[Perché servono le ampiezze]
+Le frange non sono spiegate sommando quantità osservabili non negative. Bisogna sommare prima grandezze non direttamente osservabili, le ampiezze, e soltanto dopo calcolare l'intensità.
+\end{nucleo}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% PARTE II -- Primo formalismo: ampiezze e fase
+% ---------------------------------------------------------------------
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  \begin{center}
+    {\footnotesize\color{arsgray}\corsotitolo}\\[1mm]
+    {\color{bostonuniversityred}\rule{0.82\textwidth}{0.8pt}}\\[2mm]
+    {\small\structure{\textbf{Parte formale}}}\\[1mm]
+    {\LARGE\structure{\textbf{Spazi di Hilbert, operatori e misura}}}\\[2mm]
+    \begin{minipage}{0.80\textwidth}\centering\footnotesize\color{arsgray}
+      Formalismo elementare della meccanica quantistica: spazi, operatori e misure proiettive.
+    \end{minipage}\\[2mm]
+    \emblemacopertina{\EmbHilbert}
+    \vspace{-1mm}
+    {\color{rulecol}\rule{0.42\textwidth}{0.4pt}}\\[1.5mm]
+    {\small\corsoautori}\\[0.8mm]
+    {\footnotesize\color{arsgray}\corsoaffiliazione}
+  \end{center}
+  \vfill
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Dal problema sperimentale al linguaggio matematico}
+\scriptsize
+La doppia fenditura ha mostrato un fatto che la probabilità classica non spiega: due alternative, ciascuna capace di produrre eventi in una regione, possono cancellarsi quando vengono rese simultaneamente disponibili e indistinguibili.
+
+Per trasformare quell'osservazione in previsioni generali occorrono:
+\begin{itemize}
+  \item numeri complessi capaci di codificare modulo e fase;
+  \item vettori che rappresentino sovrapposizioni di alternative;
+  \item operatori che descrivano trasformazioni e grandezze misurabili;
+  \item una regola che colleghi ampiezze e probabilità.
+\end{itemize}
+
+\begin{nucleo}[Funzione del formalismo]
+Il linguaggio matematico non sostituisce il fenomeno: rende possibile calcolare quali esiti siano ammessi, con quali probabilità e come cambino dopo una trasformazione o una misura.
+\end{nucleo}
+\rimando{Capitolo 1 della dispensa, dalla regola delle ampiezze al qubit di cammino.}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Che cosa impareremo a calcolare}
+\footnotesize
+Alla fine del modulo sapremo passare da una preparazione fisica a una previsione quantitativa:
+\begin{enumerate}
+  \item rappresentare uno stato mediante un ket normalizzato;
+  \item cambiare base senza cambiare lo stato fisico;
+  \item costruire la matrice di un operatore e analizzarne lo spettro;
+  \item calcolare probabilità, valore atteso e varianza;
+  \item determinare lo stato successivo a una misura proiettiva;
+  \item descrivere l'evoluzione unitaria e riconoscere osservabili incompatibili.
+\end{enumerate}
+
+Ogni costruzione verrà accompagnata da un esempio numerico in dimensione due, perché il qubit è il caso più semplice nel quale fase relativa, cambio di base e non commutatività acquistano conseguenze fisiche.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Perché le probabilità classiche non bastano}
+\footnotesize
+Per alternative classiche mutuamente esclusive si sommano probabilità non negative:
+\[
+P=P_L+P_R.
+\]
+Nella doppia fenditura, invece, i contributi coerenti si combinano prima della probabilità:
+\[
+P=|\psi_L+\psi_R|^2
+=|\psi_L|^2+|\psi_R|^2
++2\operatorname{Re}(\psi_L^*\psi_R).
+\]
+
+Il termine incrociato può essere positivo, negativo o nullo. La fase relativa deve dunque essere conservata in oggetti matematici più ricchi delle sole probabilità.
+
+\begin{teoriabox}[Esigenza matematica]
+Cerchiamo una struttura lineare complessa nella quale i contributi possano sommarsi e una norma quadratica trasformi il risultato in probabilità.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Numeri complessi: parte reale, parte immaginaria e modulo}
+\footnotesize
+Un numero complesso si scrive
+\[
+z=a+\ii b,
+\qquad a,b\in\mathbb R,
+\qquad \ii^2=-1.
+\]
+Il coniugato e il modulo sono
+\[
+z^*=a-\ii b,
+\qquad
+|z|=\sqrt{z^*z}=\sqrt{a^2+b^2}.
+\]
+
+\begin{exampleblock}{Calcolo completo}
+Per $z=3+4\ii$,
+\[
+z^*=3-4\ii,
+\qquad
+z^*z=25,
+\qquad
+|z|=5.
+\]
+\end{exampleblock}
+
+Il modulo è non negativo; il numero complesso conserva inoltre un'informazione angolare che diventerà la fase.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Forma polare e formula di Eulero}
+\footnotesize
+Ogni numero complesso non nullo può essere scritto come
+\[
+z=r e^{\ii\phi},
+\qquad
+r=|z|>0,
+\]
+usando la formula di Eulero
+\[
+e^{\ii\phi}=\cos\phi+\ii\sin\phi.
+\]
+Moltiplicare numeri in forma polare significa moltiplicare i moduli e sommare le fasi:
+\[
+(r_1e^{\ii\phi_1})(r_2e^{\ii\phi_2})
+=r_1r_2e^{\ii(\phi_1+\phi_2)}.
+\]
+
+\begin{nucleo}[Perché la forma polare è utile]
+Nell'interferenza il modulo controlla il peso del contributo, mentre la differenza fra le fasi controlla rinforzo e cancellazione.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La fase relativa modifica una probabilità}
+\footnotesize
+Consideriamo due ampiezze bilanciate
+\[
+\alpha=\frac1{\sqrt2},
+\qquad
+\beta=\frac{e^{\ii\phi}}{\sqrt2}.
+\]
+Dopo una ricombinazione simmetrica, l'ampiezza di una porta d'uscita è
+\[
+a_+=\frac{\alpha+\beta}{\sqrt2}
+=\frac{1+e^{\ii\phi}}2.
+\]
+La probabilità è
+\[
+P_+=|a_+|^2=\frac{1+\cos\phi}{2}=\cos^2\frac\phi2.
+\]
+
+Per $\phi=0$ l'esito è certo; per $\phi=\pi$ è impossibile. Il modulo dei singoli contributi è rimasto invariato: è cambiata soltanto la fase relativa.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Fase globale e fase relativa}
+\footnotesize
+Moltiplicare l'intero stato per una stessa fase non cambia alcuna probabilità:
+\[
+\ket\psi\longmapsto e^{\ii\gamma}\ket\psi,
+\qquad
+|\braket\varphi{e^{\ii\gamma}\psi}|^2
+=|\braket\varphi\psi|^2.
+\]
+La fase globale $e^{\ii\gamma}$ è quindi priva di conseguenze osservabili per uno stato isolato.
+
+Al contrario, negli stati
+\[
+\frac{\ket0+\ket1}{\sqrt2},
+\qquad
+\frac{\ket0-\ket1}{\sqrt2},
+\]
+il segno fra le componenti è una fase relativa: i due vettori sono ortogonali e possono essere distinti con certezza in una base appropriata.
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% PARTE III -- Stati, basi e spazi
+% ---------------------------------------------------------------------
+
+\begin{frame}
+\frametitle{Ampiezze complesse e intensità}
+\par\vspace{0.30em}
+\small
+A ciascun cammino associamo un'ampiezza complessa. Nel caso simmetrico:
+\[
+A_L=A_0,
+\qquad
+A_R=A_0 e^{\ii\phi}.
+\]
+L'ampiezza totale è
+\[
+A=A_L+A_R=A_0(1+e^{\ii\phi}).
+\]
+L'intensità è proporzionale al modulo quadrato:
+\[
+I(\phi)\propto |A|^2.
+\]
+
+\begin{teoriabox}[Regola operativa]
+\[
+\boxed{\text{ampiezze si sommano; intensità e probabilità si ottengono dopo.}}
+\]
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Formula dell'interferenza}
+\par\vspace{0.30em}
+\small
+\begin{exampleblock}{Sviluppo del modulo quadrato}
+Si parte dalla somma coerente delle due ampiezze:
+\[
+A=A_0(1+e^{\ii\phi}).
+\]
+\end{exampleblock}
+
+Il modulo quadro dell'ampiezza vale
+\[
+|A|^2=|A_0|^2(1+e^{\ii\phi})(1+e^{-\ii\phi}).
+\]
+Poiché
+\[
+(1+e^{\ii\phi})(1+e^{-\ii\phi})=2+2\cos\phi,
+\]
+si ottiene
+\[
+\boxed{I(\phi)=2I_0(1+\cos\phi)=4I_0\cos^2\frac{\phi}{2}}.
+\]
+\vspace{-1.4em}
+\end{frame}
+
+\begin{frame}
+\frametitle{Una frangia scura non significa assenza di due contributi}
+\small
+Il minimo d'interferenza è il punto concettualmente più istruttivo. Con entrambe le fenditure aperte, ciascun cammino fornisce un contributo non nullo, ma per $\phi=\pi$ le due ampiezze sono opposte:
+\[
+A_L=A_0,\qquad A_R=-A_0.
+\]
+Pertanto
+\[
+A=A_L+A_R=0,
+\qquad I\propto |A|^2=0.
+\]
+
+\begin{nucleo}[Che cosa si cancella]
+Non si cancellano intensità positive già registrate. Si cancellano i contributi complessi che concorrono alla medesima ampiezza di transizione. È questa distinzione che sopravvive, con significato probabilistico, nel caso del fotone singolo.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Tre fasi e tre intensità}
+\par\vspace{0.30em}
+\small
+Usiamo la formula
+\[
+I(\phi)=2I_0(1+\cos\phi).
+\]
+
+\begin{center}
+\begin{tabular}{@{}c c c@{}}
+\toprule
+\textbf{Fase} & \textbf{Calcolo} & \textbf{Esito}\\
+\midrule
+$\phi=0$ & $I=2I_0(1+1)=4I_0$ & massimo\\[1mm]
+$\phi=\pi/2$ & $I=2I_0(1+0)=2I_0$ & valore medio\\[1mm]
+$\phi=\pi$ & $I=2I_0(1-1)=0$ & minimo\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[Cancellazione con due contributi non nulli]
+La presenza di entrambe le fenditure può produrre intensità nulla. Questo fatto non ha analogo in una somma di probabilità classiche indipendenti.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Dalle ampiezze a una colonna complessa}
+\footnotesize
+Se un sistema possiede due alternative di base, raccogliamo le ampiezze in una colonna:
+\[
+\ket\psi=\alpha\ket0+\beta\ket1
+\longleftrightarrow
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}.
+\]
+La condizione
+\[
+|\alpha|^2+|\beta|^2=1
+\]
+garantisce che le probabilità della misura nella base $\{\ket0,\ket1\}$ sommino a uno.
+
+\begin{exampleblock}{Stato normalizzato}
+\[
+\ket\psi=\frac1{\sqrt5}\begin{pmatrix}1\\2\ii\end{pmatrix},
+\qquad
+\frac{|1|^2+|2\ii|^2}{5}=1.
+\]
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Somma vettoriale e sovrapposizione}
+\footnotesize
+Una combinazione lineare di vettori dello spazio appartiene ancora allo spazio:
+\[
+\alpha\ket\psi+\beta\ket\varphi\in\mathcal H.
+\]
+Questa chiusura rende possibile rappresentare sovrapposizioni. Non ogni somma è già uno stato normalizzato; occorre verificarne la norma.
+
+\begin{exampleblock}{Normalizzazione di una somma non ortogonale}
+Se $\ket\psi$ e $\ket\varphi$ sono normalizzati,
+\[
+\|\ket\psi+\ket\varphi\|^2
+=2+2\operatorname{Re}\braket\psi\varphi.
+\]
+Il fattore di normalizzazione dipende quindi dalla loro sovrapposizione.
+\end{exampleblock}
+
+Il prodotto interno, introdotto fra poco, quantifica precisamente questa sovrapposizione.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Ambito e limiti della formulazione}
+\footnotesize
+Questa sezione stabilisce il nucleo del linguaggio matematico usato nel resto del percorso.
+
+\begin{nucleo}[Scelte adottate]
+Nel seguito lavoreremo soprattutto in dimensione finita, con evoluzioni unitarie e misure proiettive. Una sezione finale introdurrà matrici densità e POVM nella misura necessaria a distinguere sovrapposizioni, miscele e descrizioni incomplete.
+\end{nucleo}
+
+Sistemi composti, canali e dinamiche aperte richiederanno strumenti ulteriori. Dichiarare i limiti evita di confondere il modello introduttivo con l'intera teoria, senza rinunciare ai calcoli fondamentali su qubit, basi, operatori e osservabili.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Lo spazio di Hilbert associato al sistema}
+\scriptsize
+A un sistema quantistico si associa uno spazio di Hilbert complesso $\mathcal H$. I vettori non nulli di $\mathcal H$, considerati a meno di normalizzazione e fase globale, rappresentano gli stati puri; in dimensione finita $N$, fissata una base, un vettore si rappresenta mediante una colonna di $N$ coefficienti complessi:
+\[
+\ket\psi \longleftrightarrow
+\begin{pmatrix}\psi_1\\ \vdots\\ \psi_N\end{pmatrix},
+\qquad \psi_k\in\Complex .
+\]
+
+Le operazioni fondamentali sono quelle di ogni spazio vettoriale:
+\[
+\ket\psi+\ket\varphi
+\longleftrightarrow
+\begin{pmatrix}\psi_1+\varphi_1\\ \vdots\\ \psi_N+\varphi_N\end{pmatrix},
+\qquad
+c\ket\psi
+\longleftrightarrow
+\begin{pmatrix}c\psi_1\\ \vdots\\ c\psi_N\end{pmatrix}.
+\]
+
+La rappresentazione a colonna non è il vettore in sé: è la sua immagine dopo aver scelto una base. Lo stesso ket possiede coordinate diverse in basi diverse, mentre lo stato fisico non dipende dalla rappresentazione scelta.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La notazione di Dirac e la distinzione fra vettore e coordinate}
+\scriptsize
+La notazione di Dirac separa opportunamente l'oggetto astratto dalla sua rappresentazione matriciale.
+
+\begin{definizionebox}[Ket, bra e coordinate]
+Il simbolo $\ket\psi$ denota un vettore dello spazio di Hilbert. Una volta scelta una base ortonormale, esso viene rappresentato da una colonna di coordinate; il bra $\bra\psi$ appartiene allo spazio duale e, nella stessa base, è rappresentato dalla riga coniugata:
+\[
+\ket\psi \longleftrightarrow
+\begin{pmatrix}\psi_1\\ \vdots\\ \psi_N\end{pmatrix},
+\qquad
+\bra\psi \longleftrightarrow (\psi_1^*,\ldots,\psi_N^*).
+\]
+\end{definizionebox}
+
+La distinzione è più che notazionale: molte formule risultano indipendenti dalla base proprio perché sono scritte in termini di ket, bra e operatori, non delle loro singole matrici.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Prodotto scalare e prodotto esterno}
+\footnotesize
+L'ordine di bra e ket determina il tipo dell'oggetto ottenuto:
+\[
+\bra\varphi\ket\psi=\braket\varphi\psi\in\mathbb C,
+\qquad
+\ket\psi\bra\varphi:\mathcal H\to\mathcal H.
+\]
+Il primo è un numero complesso; il secondo è un operatore di rango al più uno.
+
+Applicato a un vettore $\ket\chi$, il prodotto esterno agisce come
+\[
+(\ket\psi\bra\varphi)\ket\chi
+=\ket\psi\,\braket\varphi\chi.
+\]
+
+\begin{teoriabox}[Controllo dei tipi]
+Bra, ket, scalare e operatore non sono simboli intercambiabili. Verificare il tipo del risultato previene molti errori di ordine e di dimensione.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Esempio matriciale: interno ed esterno}
+\footnotesize
+Siano
+\[
+\ket\psi=\begin{pmatrix}1\\\ii\end{pmatrix},
+\qquad
+\ket\varphi=\begin{pmatrix}2\\-1\end{pmatrix},
+\qquad
+\bra\varphi=(2,-1).
+\]
+Il prodotto scalare è
+\[
+\braket\varphi\psi=2-\ii.
+\]
+Il prodotto esterno è invece la matrice
+\[
+\ket\psi\bra\varphi
+=\begin{pmatrix}1\\\ii\end{pmatrix}(2,-1)
+=\begin{pmatrix}2&-1\\2\ii&-\ii\end{pmatrix}.
+\]
+Il primo risultato ha dimensione $1\times1$; il secondo $2\times2$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Stati puri, normalizzazione e fase globale}
+\scriptsize
+Nel caso puro un calcolo può essere condotto scegliendo un vettore normalizzato $\ket\psi$, ma lo stato fisico propriamente detto è il raggio che esso determina.
+
+\begin{formulabox}[Normalizzazione e raggi]
+La condizione di normalizzazione è
+\[
+\braket{\psi}{\psi}=1.
+\]
+Due vettori normalizzati che differiscono solo per una fase globale,
+\[
+\ket\psi \quad\text{e}\quad e^{\ii\gamma}\ket\psi,
+\]
+rappresentano lo stesso stato puro.
+\end{formulabox}
+
+Le fasi relative, invece, hanno conseguenze osservabili. Per esempio $\tfrac{1}{\sqrt2}(\ket0+\ket1)$ e $\tfrac{1}{\sqrt2}(\ket0-\ket1)$ non differiscono per una fase globale: sono stati fisicamente distinti e producono risultati diversi in una misura opportuna.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Prodotto interno}
+\footnotesize
+Il prodotto interno è l'operazione che consente di confrontare due vettori e di passare dalla struttura lineare alla struttura probabilistica.
+
+\begin{definizionebox}[Prodotto interno]
+Per due vettori rappresentati nella stessa base ortonormale,
+\[
+\braket{\varphi}{\psi}=\sum_{k=1}^{N}\varphi_k^{*}\psi_k .
+\]
+Esso è lineare nel secondo argomento, antilineare nel primo e soddisfa
+\[
+\braket{\varphi}{\psi}=\braket{\psi}{\varphi}^{*}.
+\]
+\end{definizionebox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Norma e ortogonalità}
+\footnotesize
+La norma associata al prodotto interno è
+\[
+\lVert\psi\rVert=\sqrt{\braket{\psi}{\psi}}.
+\]
+Essa è sempre non negativa e si annulla soltanto per il vettore nullo. Due vettori si dicono ortogonali quando
+\[
+\braket{\varphi}{\psi}=0.
+\]
+
+Nel formalismo quantistico la normalizzazione dello stato,
+\[
+\braket{\psi}{\psi}=1,
+\]
+è la forma algebrica della normalizzazione delle probabilità.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Il coniugato nel prodotto interno}
+\scriptsize
+Il coniugato nel primo fattore non è un dettaglio formale: senza di esso la norma non sarebbe positiva.
+
+\begin{esempio}[Normalizzazione e ortogonalità]
+Siano
+\[
+\ket\psi=\frac{1}{\sqrt2}\begin{pmatrix}1\\ \ii\end{pmatrix},
+\qquad
+\ket\varphi=\frac{1}{\sqrt2}\begin{pmatrix}1\\ -\ii\end{pmatrix}.
+\]
+Allora
+\[
+\braket{\psi}{\psi}=\frac12\bigl(1\cdot1+(-\ii)(\ii)\bigr)=1,
+\]
+mentre
+\[
+\braket{\varphi}{\psi}=\frac12\bigl(1\cdot1+(\ii)(\ii)\bigr)=0.
+\]
+\end{esempio}
+
+Senza coniugare il primo coefficiente, il primo calcolo darebbe $\tfrac12(1+\ii^2)=0$, cioè una norma nulla per un vettore non nullo.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Ampiezze, proiezioni e probabilità}
+\footnotesize
+Per stati puri e misure proiettive, il prodotto interno assume il significato di ampiezza di proiezione.
+
+\begin{formulabox}[Ampiezza di proiezione]
+Se $\ket\varphi$ è normalizzato, l'ampiezza della proiezione di $\ket\psi$ sulla direzione individuata da $\ket\varphi$ è
+\[
+\braket{\varphi}{\psi}.
+\]
+Nel caso di una misura proiettiva sull'autospazio unidimensionale generato da $\ket\varphi$, la probabilità dell'esito corrispondente è
+\[
+\Prob(\varphi|\psi)=|\braket{\varphi}{\psi}|^2.
+\]
+\end{formulabox}
+
+Due stati puri ortogonali possono essere distinti con certezza mediante una misura appropriata; due stati puri non ortogonali non possono essere distinti con certezza in una singola prova mediante una procedura che fornisca sempre una risposta conclusiva.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La disuguaglianza di Cauchy--Schwarz}
+\footnotesize
+Per ogni coppia di vettori di uno spazio con prodotto interno,
+\[
+|\braket\varphi\psi|^2
+\leq
+\braket\varphi\varphi\,\braket\psi\psi.
+\]
+Se entrambi sono normalizzati,
+\[
+0\leq |\braket\varphi\psi|^2\leq1.
+\]
+
+\begin{nucleo}[Significato geometrico]
+L'overlap non può superare il prodotto delle norme. L'uguaglianza vale se e soltanto se i vettori sono linearmente dipendenti; per stati normalizzati rappresentano allora lo stesso raggio a meno di fase globale.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Dimostrazione e fedeltà fra stati puri}
+\scriptsize
+Se $\ket\varphi\ne0$, scegliamo
+\[
+c=\frac{\braket\varphi\psi}{\braket\varphi\varphi}
+\]
+e usiamo la positività della norma:
+\[
+0\leq\|\ket\psi-c\ket\varphi\|^2
+=\braket\psi\psi-
+\frac{|\braket\varphi\psi|^2}{\braket\varphi\varphi}.
+\]
+Moltiplicando per $\braket\varphi\varphi>0$ si ottiene Cauchy--Schwarz.
+
+Per stati puri normalizzati si definisce la fedeltà
+\[
+F(\psi,\varphi)=|\braket\varphi\psi|^2.
+\]
+$F=1$ indica lo stesso stato fisico; $F=0$ stati ortogonali perfettamente distinguibili. I valori intermedi quantificano la sovrapposizione, non una distanza lineare.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Basi ortonormali e risoluzione dell'identità}
+\footnotesize
+Una base ortonormale $\{\ket{e_1},\ldots,\ket{e_N}\}$ soddisfa
+\[
+\braket{e_j}{e_k}=\delta_{jk}
+\]
+e permette di sviluppare qualunque vettore nella forma
+\[
+\ket\psi=\sum_{k=1}^{N}c_k\ket{e_k},
+\qquad
+c_k=\braket{e_k}{\psi}.
+\]
+
+Sostituendo i coefficienti nello sviluppo si ottiene la risoluzione dell'identità:
+\[
+\ket\psi=\sum_k\ket{e_k}\braket{e_k}{\psi}
+\quad\Longrightarrow\quad
+\sum_k\ket{e_k}\bra{e_k}=I.
+\]
+
+Questa formula consente di inserire una somma completa di stati in qualunque calcolo, ed è una delle manipolazioni più frequenti dell'intero corso.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Due basi ortonormali in dimensione due}
+\footnotesize
+In dimensione due useremo spesso la base computazionale
+\[
+\ket0=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+\ket1=\begin{pmatrix}0\\1\end{pmatrix},
+\]
+e la base
+\[
+\ket+=\frac{\ket0+\ket1}{\sqrt2},
+\qquad
+\ket-=\frac{\ket0-\ket1}{\sqrt2}.
+\]
+
+Si verifica immediatamente che
+\[
+\braket{+}{-}=0,
+\qquad
+\proj{+}+\proj{-}=I.
+\]
+
+Lo stesso stato può avere coordinate diverse nelle due basi; per esempio
+\[
+\ket0=\frac{\ket++\ket-}{\sqrt2}.
+\]
+La rappresentazione cambia, ma l'oggetto rappresentato rimane il medesimo.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Coordinate di uno stato in una base ortonormale}
+\footnotesize
+La figura illustra il caso reale bidimensionale: le componenti si ottengono mediante proiezioni ortogonali sui vettori di base.
+
+\begin{center}
+\begingroup\impostascala{0.31}\DiagProiezione\endgroup
+\end{center}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Coefficienti e proiezioni ortogonali}
+\footnotesize
+Il coefficiente lungo una direzione di base è una proiezione:
+\[
+ c_k=\braket{e_k}{\psi},
+ \qquad
+ \ket\psi=\sum_k c_k\ket{e_k}.
+\]
+
+Dall'ortonormalità segue l'identità di Parseval, estensione naturale del teorema di Pitagora a una base ortonormale:
+\[
+\sum_k |c_k|^2=\braket{\psi}{\psi}.
+\]
+
+Per uno stato normalizzato, dunque,
+\[
+\sum_k |c_k|^2=1,
+\]
+che è la forma matematica della normalizzazione delle probabilità in una misura associata a quella base.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Costruire una base ortonormale: Gram--Schmidt}
+\footnotesize
+Da vettori linearmente indipendenti $\ket{v_1},\ket{v_2}$ si costruisce una base ortonormale. Si normalizza il primo:
+\[
+\ket{e_1}=\frac{\ket{v_1}}{\|v_1\|}.
+\]
+Dal secondo si sottrae la componente parallela a $\ket{e_1}$:
+\[
+\ket{u_2}=\ket{v_2}-\ket{e_1}\braket{e_1}{v_2},
+\qquad
+\ket{e_2}=\frac{\ket{u_2}}{\|u_2\|}.
+\]
+
+Per costruzione $\braket{e_1}{u_2}=0$. Il procedimento prosegue sottraendo, a ogni nuovo vettore, tutte le proiezioni sulle direzioni già ottenute.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Gram--Schmidt in dimensione due}
+\footnotesize
+Partiamo da
+\[
+\ket{v_1}=\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+\ket{v_2}=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+Il primo vettore normalizzato è
+\[
+\ket{e_1}=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+Poiché $\braket{e_1}{v_2}=1/\sqrt2$,
+\[
+\ket{u_2}=\begin{pmatrix}1\\0\end{pmatrix}
+-\frac12\begin{pmatrix}1\\1\end{pmatrix}
+=\frac12\begin{pmatrix}1\\-1\end{pmatrix},
+\quad
+\ket{e_2}=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+Si verifica $\braket{e_1}{e_2}=0$ e $\|e_1\|=\|e_2\|=1$.
+\end{frame}
+
+\begin{frame}
+\frametitle{La visibilità delle frange}
+\par\vspace{0.30em}
+\small
+Per descrivere quanto le frange siano nette si usa la visibilità
+\[
+V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}.
+\]
+Nel caso ideale con fenditure uguali:
+\[
+I_{\max}=4I_0,
+\qquad
+I_{\min}=0,
+\]
+perciò
+\[
+V=1.
+\]
+
+\begin{teoriabox}[Visibilità unitaria e minimi nulli]
+Visibilità unitaria significa che l'interferenza è completa: le frange scure sono realmente scure, non soltanto meno luminose.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Frange non perfette}
+\par\vspace{0.30em}
+\small
+Supponiamo di misurare
+\[
+I_{\max}=1000,
+\qquad
+I_{\min}=250
+\]
+in unità arbitrarie.
+
+\begin{exampleblock}{Visibilità del profilo misurato}
+\[
+V=\frac{1000-250}{1000+250}
+=\frac{750}{1250}=0{,}60.
+\]
+\end{exampleblock}
+
+\begin{teoriabox}[Una visibilità ridotta conserva la coerenza parziale]
+La figura conserva interferenza, ma non in forma ideale. Nel seguito vedremo che una causa fondamentale della riduzione di visibilità è l'acquisizione, anche solo potenziale, di informazione sul cammino.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Coerenza: una relazione di fase stabile}
+\footnotesize
+Per contributi con intensità medie $I_L$ e $I_R$, una descrizione generale della figura è
+\[
+I(\phi)=I_L+I_R+2\sqrt{I_LI_R}\,
+\operatorname{Re}\!\left(\gamma e^{\ii\phi}\right),
+\qquad |\gamma|\leq1.
+\]
+Il numero complesso $\gamma$ è il grado di coerenza fra i due contributi.
+
+\begin{itemize}
+  \item $|\gamma|=1$: relazione di fase perfettamente definita;
+  \item $0<|\gamma|<1$: coerenza parziale;
+  \item $\gamma=0$: il termine incrociato scompare nella media.
+\end{itemize}
+
+La fase di $\gamma$ trasla la figura; il suo modulo ne riduce il contrasto.
+\end{frame}
+
+\begin{frame}
+\frametitle{Visibilità con ampiezze sbilanciate}
+\footnotesize
+Se la fase viene esplorata su un intero periodo,
+\[
+I_{\max,\min}=I_L+I_R\pm2\sqrt{I_LI_R}|\gamma|.
+\]
+La visibilità diventa
+\[
+V=\frac{2\sqrt{I_LI_R}}{I_L+I_R}|\gamma|.
+\]
+
+\begin{exampleblock}{Coerenza perfetta ma cammini sbilanciati}
+Per $I_L=9I_0$, $I_R=I_0$ e $|\gamma|=1$,
+\[
+V=\frac{2\sqrt{9I_0^2}}{10I_0}=\frac{6}{10}=0{,}60.
+\]
+\end{exampleblock}
+
+Una visibilità inferiore a uno non dimostra, da sola, decoerenza.
+\end{frame}
+
+\begin{frame}
+\frametitle{Fase fluttuante e media statistica}
+\footnotesize
+Supponiamo che in ogni acquisizione la fase sia $\Phi$, variabile casuale. Il termine interferenziale medio contiene
+\[
+\gamma=\mathbb E\!\left(e^{\ii\Phi}\right),
+\]
+dove $\mathbb E$ indica la media sulle realizzazioni.
+
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{block}{Fase quasi fissa}
+Se $\Phi$ oscilla poco attorno a un valore, $|\gamma|$ resta vicino a uno e le frange sono nette.
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{Fase uniformemente casuale}
+Se $\Phi$ è uniforme in $[0,2\pi)$, allora $\gamma=0$ e le frange scompaiono nella media.
+\end{block}
+\end{columns}
+
+Questo meccanismo è un'operazione di media su rumore classico; va distinto dall'entanglement con un marcatore quantistico, anche se può produrre la stessa distribuzione marginale.
+\end{frame}
+
+\begin{frame}
+\frametitle{Perché il contrasto può diminuire}
+\footnotesize
+Una diagnosi fisica non identifica automaticamente bassa visibilità e informazione di cammino. Almeno quattro effetti possono contribuire:
+\begin{enumerate}
+  \item intensità diverse nei due cammini;
+  \item spettro non monocromatico o fase instabile;
+  \item sorgente estesa, disallineamento o vibrazioni;
+  \item risoluzione spaziale finita del rivelatore;
+  \item correlazione con un marcatore o con l'ambiente.
+\end{enumerate}
+
+\begin{nucleo}[Controllo sperimentale]
+Prima di attribuire la perdita di frange a un processo quantistico, occorre misurare separatamente bilanciamento, stabilità, banda spettrale e funzione di risposta del rivelatore.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Dalla visibilità ai parametri misurati}
+\small
+Con $I_{\max}=1000$ e $I_{\min}=250$ abbiamo $V=0{,}60$. Se i cammini sono stati misurati separatamente e risultano bilanciati, la formula precedente dà
+\[
+|\gamma|=V=0{,}60.
+\]
+Se invece $I_L=9I_0$ e $I_R=I_0$, lo stesso valore $V=0{,}60$ è compatibile con $|\gamma|=1$.
+
+\begin{teoriabox}[Identificabilità del modello]
+La sola coppia $(I_{\max},I_{\min})$ non separa coerenza e sbilanciamento. Servono misure aggiuntive o una calibrazione indipendente dei due cammini.
+\end{teoriabox}
+\rimando{Capitolo 1, ``Coerenza, visibilità e fase casuale''.}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% PARTE IV -- Operatori, misure e trasformazioni
+% ---------------------------------------------------------------------
+
+\begin{frame}
+\frametitle{Dall'intensità continua ai conteggi discreti}
+\small
+Con una sorgente intensa lo schermo mostra direttamente una distribuzione continua d'intensità. Attenuando progressivamente la sorgente, la rivelazione assume invece la forma di eventi discreti e localizzati.
+
+La figura d'interferenza non scompare. Cambia il modo in cui la osserviamo: non è più la luminosità istantanea dello schermo, ma l'istogramma costruito accumulando molti eventi.
+
+\begin{nucleo}[La stessa legge, una diversa lettura]
+Nel regime classico $|A|^2$ è proporzionale all'intensità; nel regime a fotone singolo il corrispondente modulo quadrato determina la probabilità di rivelazione. La struttura matematica dell'interferenza rimane la stessa.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Il fotone singolo e la figura d'interferenza}
+\footnotesize
+La teoria ondulatoria classica descrive bene la figura prodotta da una sorgente intensa. La situazione diventa più istruttiva quando l'apparato opera nel regime di fotoni singoli: ogni rivelazione è un evento indivisibile, mentre la distribuzione di molti eventi conserva l'andamento interferenziale.
+
+\begin{itemize}
+  \item Ogni rivelazione è localizzata: un singolo punto dello schermo registra un evento.
+  \item Ripetendo molte volte l'esperimento, gli eventi si distribuiscono secondo le frange.
+  \item Nel regime in cui i fotoni attraversano l'apparato uno alla volta, la figura non richiede interazioni fra fotoni differenti: emerge dall'accumulo di eventi individuali distribuiti secondo la probabilità interferenziale.
+\end{itemize}
+
+\begin{nucleo}[Localizzazione e legge statistica]
+Il singolo evento è localizzato; la distribuzione statistica degli eventi è governata da ampiezze che interferiscono.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Come nasce la base dei cammini}
+\small
+La base $\{\ket L,\ket R\}$ non viene scelta per comodità algebrica. È imposta dall'apparato: immaginiamo di poter collocare, subito dopo le fenditure, due rivelatori ideali capaci di rispondere alla domanda ``sinistra o destra?''.
+
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{block}{Esito sinistro}
+Un evento attribuito senza ambiguità alla fenditura sinistra viene rappresentato da $\ket L$.
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{Esito destro}
+Un evento attribuito senza ambiguità alla fenditura destra viene rappresentato da $\ket R$.
+\end{block}
+\end{columns}
+
+Poiché i due esiti sono mutuamente esclusivi e perfettamente distinguibili, li rappresentiamo con vettori ortogonali. Il formalismo segue dunque la struttura concreta della misura possibile.
+\end{frame}
+
+\begin{frame}
+\frametitle{I due cammini come spazio bidimensionale}
+\par\vspace{0.30em}
+\small
+Consideriamo due cammini distinguibili, sinistra e destra:
+\[
+\ket L=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+\ket R=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Dopo le due fenditure, nel caso simmetrico, lo stato di cammino è
+\[
+\ket\psi=\frac{\ket L+e^{\ii\phi}\ket R}{\sqrt2}
+=\frac1{\sqrt2}\begin{pmatrix}1\\ e^{\ii\phi}\end{pmatrix}.
+\]
+
+\begin{teoriabox}[Anticipazione dello spazio a due stati]
+La doppia fenditura realizza, nel modo più elementare, uno spazio a due stati: la base scelta è quella delle due alternative spaziali. Questo spazio è il primo esempio concreto del formalismo generale degli stati.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Operatori lineari e rappresentazione matriciale}
+\footnotesize
+Un operatore lineare $\hat A$ trasforma vettori in vettori rispettando le combinazioni lineari:
+\[
+\hat A(\alpha\ket\psi+\beta\ket\varphi)
+=\alpha\hat A\ket\psi+\beta\hat A\ket\varphi.
+\]
+
+Fissata una base ortonormale, i suoi elementi di matrice sono
+\[
+A_{jk}=\bra{e_j}\hat A\ket{e_k}.
+\]
+La decomposizione corrispondente è
+\[
+\hat A=\sum_{j,k}A_{jk}\ket{e_j}\bra{e_k}.
+\]
+
+La matrice dipende dalla base; l'operatore, come trasformazione astratta dello spazio, no.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{L'operatore aggiunto}
+\footnotesize
+L'aggiunto è definito in modo intrinseco, senza richiamare subito le matrici.
+
+\begin{definizionebox}[Aggiunto]
+L'operatore $\hat A^\dagger$ è l'unico operatore tale che, per ogni coppia di vettori,
+\[
+\bigl(\bra\varphi\hat A\ket\psi\bigr)^*
+=\bra\psi\hat A^\dagger\ket\varphi.
+\]
+In una base ortonormale, la sua matrice è la trasposta coniugata della matrice di $\hat A$:
+\[
+(A^\dagger)_{jk}=A_{kj}^*.
+\]
+\end{definizionebox}
+
+Questa definizione consente di distinguere le famiglie di operatori che ricorrono nel formalismo.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Operatori autoaggiunti, unitari e normali}
+\scriptsize
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Famiglia} & \textbf{Definizione} & \textbf{Ruolo nel formalismo}\\
+\midrule
+Autoaggiunti & $\hat A^\dagger=\hat A$ & osservabili e decomposizione spettrale\\
+Unitari & $\hat U^\dagger\hat U=\hat U\hat U^\dagger=I$ & evoluzione dei sistemi chiusi\\
+Normali & $\hat N^\dagger\hat N=\hat N\hat N^\dagger$ & diagonalizzazione unitaria\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+Ogni operatore autoaggiunto o unitario è normale, ma non ogni operatore normale è autoaggiunto o unitario. La normalità è la condizione generale che garantisce, in dimensione finita, una base ortonormale di autovettori.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Operatori positivi e proiettori}
+\footnotesize
+Un operatore $\hat M$ è positivo, scritto $\hat M\geq0$, se
+\[
+\bra\psi\hat M\ket\psi\geq0
+\qquad\text{per ogni }\ket\psi.
+\]
+Gli operatori positivi sono autoaggiunti e hanno autovalori non negativi. Sono positivi, per esempio, $A^\dagger A$ e gli effetti che compariranno nelle POVM.
+
+Un proiettore ortogonale soddisfa
+\[
+P^2=P=P^\dagger.
+\]
+I suoi soli autovalori sono $0$ e $1$; proietta sul sottospazio associato all'autovalore $1$.
+
+\begin{teoriabox}[Relazioni fra le classi]
+Un proiettore è positivo e autoaggiunto, ma è unitario soltanto nel caso $P=I$. Le proprietà vanno verificate separatamente.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Normalizzazione e ortogonalità in un esempio}
+\scriptsize
+Sia
+\[
+\ket v=\begin{pmatrix}1+\ii\\1-\ii\end{pmatrix}.
+\]
+La norma quadrata è
+\[
+\braket v v=|1+\ii|^2+|1-\ii|^2=2+2=4,
+\]
+dunque lo stato normalizzato è
+\[
+\ket{\hat v}=\frac12\begin{pmatrix}1+\ii\\1-\ii\end{pmatrix}.
+\]
+
+Con
+\[
+\ket w=\frac12\begin{pmatrix}1+\ii\\-1+\ii\end{pmatrix}
+\]
+si ha
+\[
+\braket{\hat v}{w}=\frac14\bigl[(1-\ii)(1+\ii)+(1+\ii)(-1+\ii)\bigr]=0.
+\]
+I due vettori sono normalizzati e ortogonali.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Coordinate dello stesso stato in due basi}
+\footnotesize
+Sia
+\[
+\ket\psi=\frac35\ket0+\frac45\ket1.
+\]
+Nella base $\{\ket+,\ket-\}$ i coefficienti si ottengono proiettando:
+\[
+\braket{+}{\psi}
+=\frac{1}{\sqrt2}\Bigl(\frac35+\frac45\Bigr)
+=\frac{7}{5\sqrt2},
+\]
+\[
+\braket{-}{\psi}
+=\frac{1}{\sqrt2}\Bigl(\frac35-\frac45\Bigr)
+=-\frac{1}{5\sqrt2}.
+\]
+
+La normalizzazione è conservata:
+\[
+\left|\frac{7}{5\sqrt2}\right|^2+
+\left|\frac{1}{5\sqrt2}\right|^2
+=\frac{49}{50}+\frac{1}{50}=1.
+\]
+Le probabilità cambiano perché cambia la misura associata alla base.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Dipendenza della rappresentazione matriciale dalla base}
+\footnotesize
+Conviene scegliere un esempio in cui il cambiamento sia visibile. L'operatore
+\[
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\]
+ha questa matrice nella base computazionale. Nella base $\{\ket+,\ket-\}$, invece, le sue azioni sono
+\[
+Z\ket+=\ket-,
+\qquad
+Z\ket-=\ket+.
+\]
+Perciò la matrice rappresentativa diventa
+\[
+[Z]_{\pm}=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+
+L'operatore non è mutato: è cambiato il sistema di coordinate con il quale lo descriviamo.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Formula generale del cambio di base}
+\footnotesize
+Siano $\mathcal B$ e $\mathcal B'$ due basi ortonormali. Costruiamo la matrice unitaria $S$ ponendo nelle sue colonne le coordinate dei vettori di $\mathcal B'$ espresse in $\mathcal B$.
+
+Le coordinate di uno stato e la matrice di un operatore trasformano come
+\[
+[\psi]_{\mathcal B'}=S^\dagger[\psi]_{\mathcal B},
+\qquad
+[A]_{\mathcal B'}=S^\dagger[A]_{\mathcal B}S.
+\]
+
+\begin{nucleo}[Coerenza della rappresentazione]
+Il prodotto $[A][\psi]$ trasforma nello stesso modo del vettore: $S^\dagger A\psi=(S^\dagger AS)(S^\dagger\psi)$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Cambiamento passivo e trasformazione attiva}
+\footnotesize
+Nel cambiamento \emph{passivo} lo stato fisico e l'operatore restano gli stessi; cambiano soltanto le coordinate. Perciò restano invarianti
+\[
+\braket\psi\psi,
+\qquad
+\bra\psi A\ket\psi,
+\qquad
+\operatorname{Tr}A,
+\qquad
+\det A,
+\]
+e lo spettro dell'operatore.
+
+In una trasformazione \emph{attiva}, invece, un operatore unitario modifica realmente lo stato:
+\[
+\ket\psi\longmapsto U\ket\psi.
+\]
+
+\begin{teoriabox}[Una distinzione da mantenere]
+Le formule possono assomigliarsi, ma cambiare descrizione e trasformare fisicamente il sistema sono operazioni concettualmente diverse.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Conservazione del prodotto interno ed evoluzione unitaria}
+\footnotesize
+Nella formulazione ordinaria l'evoluzione di un sistema chiuso è rappresentata da un operatore unitario. La scelta è un postulato fisico, ma possiede una motivazione matematica immediata.
+
+\begin{itemize}
+\item Se $\ket{\psi'}=\hat U\ket\psi$ deve restare normalizzato per ogni stato normalizzato, allora
+\[
+\braket{\psi'}{\psi'}=\bra\psi\hat U^\dagger\hat U\ket\psi=1
+\quad\text{per ogni }\ket\psi,
+\]
+e dunque $\hat U^\dagger\hat U=I$.
+\item Se $\hat U$ è unitario, allora conserva anche i prodotti interni:
+\[
+\braket{\varphi'}{\psi'}=\bra\varphi\hat U^\dagger\hat U\ket\psi=\braket{\varphi}{\psi}.
+\]
+\end{itemize}
+
+Gli stati ortogonali restano ortogonali, e l'evoluzione chiusa è invertibile, con inverso $\hat U^\dagger$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Reversibilità dell'evoluzione chiusa}
+\footnotesize
+Un operatore unitario non può mandare due vettori distinti nello stesso vettore finale: se lo facesse non sarebbe invertibile. Di conseguenza, una trasformazione unitaria non cancella informazione sullo stato iniziale.
+
+\begin{nucleo}[Conseguenza per il calcolo]
+L'evoluzione di un sistema quantistico chiuso è reversibile. Le porte classiche ordinarie, come AND e OR, non lo sono perché molti ingressi possono produrre la stessa uscita. Anche il calcolo classico, tuttavia, può essere reso reversibile introducendo registri ausiliari; questa osservazione diventerà importante quando costruiremo gli oracoli quantistici.
+\end{nucleo}
+
+La misura, come vedremo fra poco, è il punto in cui tale reversibilità cessa di valere per lo stato condizionato all'esito osservato.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Funzioni di un operatore diagonalizzabile}
+\scriptsize
+Se un operatore possiede decomposizione spettrale
+\[
+A=\sum_a aP_a,
+\]
+si definisce una funzione regolare di $A$ applicandola agli autovalori:
+\[
+f(A)=\sum_a f(a)P_a.
+\]
+Ne seguono immediatamente
+\[
+A^n=\sum_a a^nP_a,
+\qquad
+e^A=\sum_a e^aP_a.
+\]
+
+\begin{nucleo}[Vantaggio della diagonalizzazione]
+Un problema matriciale viene ridotto a operazioni scalari sugli autovalori, mentre i proiettori conservano l'informazione sugli autospazi.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{L'Hamiltoniano genera l'evoluzione}
+\footnotesize
+Per un Hamiltoniano indipendente dal tempo,
+\[
+U(t)=e^{-\ii Ht/\hbar}.
+\]
+Poiché $H=H^\dagger$, l'esponenziale è unitario:
+\[
+U^\dagger(t)U(t)=e^{\ii Ht/\hbar}e^{-\ii Ht/\hbar}=I.
+\]
+Per tempi piccoli,
+\[
+U(\Delta t)=I-\frac{\ii}{\hbar}H\Delta t+O(\Delta t^2).
+\]
+
+L'Hamiltoniano è dunque il generatore infinitesimo delle traslazioni temporali; i suoi autovalori fissano le frequenze di fase dei corrispondenti autostati.
+\end{frame}
+
+\begin{frame}
+\frametitle{Ricombinare i cammini cambia la domanda sperimentale}
+\small
+Se inseriamo rivelatori direttamente sui due bracci, chiediamo quale cammino sia stato percorso. Se invece lasciamo i due contributi coerenti e li ricombiniamo, l'apparato non risponde più alla domanda $L/R$: le due uscite distinguono combinazioni coerenti dei cammini.
+
+\[
+\ket+=\frac{\ket L+\ket R}{\sqrt2},\qquad
+\ket-=\frac{\ket L-\ket R}{\sqrt2}.
+\]
+
+\begin{nucleo}[Perché compare una seconda base]
+La base $\{\ket+,\ket-\}$ non è costruita ad hoc. È la base definita fisicamente dal ricombinatore e dai due rivelatori d'uscita: ciascun rivelatore corrisponde a una diversa combinazione di fase dei due cammini.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Due basi per lo stesso sistema fisico}
+\par\vspace{0.30em}
+\small
+La domanda «da quale fenditura è passato?» corrisponde alla base
+\[
+\{\ket L,\ket R\}.
+\]
+La domanda «in quale uscita interferometrica arriva?» corrisponde invece alla base
+\[
+\ket{+}=\frac{\ket L+\ket R}{\sqrt2},
+\qquad
+\ket{-}=\frac{\ket L-\ket R}{\sqrt2}.
+\]
+
+\begin{center}
+\DiagrammaFenditureQubit
+\end{center}
+\end{frame}
+
+\begin{frame}
+\frametitle{Probabilità nell'uscita $+$}
+\par\vspace{0.30em}
+\small
+Stato dopo le fenditure:
+\[
+\ket\psi=\frac{\ket L+e^{\ii\phi}\ket R}{\sqrt2}.
+\]
+Uscita interferometrica:
+\[
+\ket+=\frac{\ket L+\ket R}{\sqrt2}.
+\]
+L'ampiezza dell'esito $+$ è
+\[
+\braket{+}{\psi}
+=\frac{1+e^{\ii\phi}}{2}.
+\]
+Quindi
+\[
+P_+(\phi)=\left|\frac{1+e^{\ii\phi}}{2}\right|^2
+=\frac{1+\cos\phi}{2}
+=\cos^2\frac{\phi}{2}.
+\]
+\end{frame}
+
+\begin{frame}
+\frametitle{Probabilità nell'uscita $-$}
+\par\vspace{0.30em}
+\small
+Per
+\[
+\ket-=\frac{\ket L-\ket R}{\sqrt2}
+\]
+si ottiene
+\[
+\braket{-}{\psi}
+=\frac{1-e^{\ii\phi}}{2}.
+\]
+Pertanto
+\[
+P_-(\phi)=\left|\frac{1-e^{\ii\phi}}{2}\right|^2
+=\frac{1-\cos\phi}{2}
+=\sin^2\frac{\phi}{2}.
+\]
+
+\begin{nucleo}[Conservazione della probabilità]
+\[
+P_+(\phi)+P_-(\phi)=1.
+\]
+La fase non crea né distrugge probabilità: la ridistribuisce fra gli esiti.
+\end{nucleo}
+\vspace{-1.2em}
+\end{frame}
+
+\begin{frame}
+\frametitle{Tre valori della fase in notazione matriciale}
+\par\vspace{0.30em}
+\small
+\begin{center}
+\begin{tabular}{@{}c c c c@{}}
+\toprule
+$\phi$ & $\ket\psi$ & $P_+$ & $P_-$\\
+\midrule
+$0$ & $\frac1{\sqrt2}\binom{1}{1}=\ket+$ & $1$ & $0$\\[2mm]
+$\pi/2$ & $\frac1{\sqrt2}\binom{1}{\ii}$ & $1/2$ & $1/2$\\[2mm]
+$\pi$ & $\frac1{\sqrt2}\binom{1}{-1}=\ket-$ & $0$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{teoriabox}[Fase relativa e base di misura]
+Cambiare la fase relativa non cambia le probabilità di cammino, ma cambia le probabilità nella base interferometrica.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ampiezze, non probabilità di cammino}
+\footnotesize
+Se misuriamo direttamente il cammino nello stato
+\[
+\ket\psi=\frac{\ket L+e^{\ii\phi}\ket R}{\sqrt2},
+\]
+si ottiene sempre
+\[
+P(L)=\frac12,
+\qquad
+P(R)=\frac12,
+\]
+per ogni $\phi$.
+
+Ma se misuriamo nella base $\{\ket+,\ket-\}$:
+\[
+P_+(\phi)=\cos^2\frac{\phi}{2},
+\qquad
+P_-(\phi)=\sin^2\frac{\phi}{2}.
+\]
+
+\medskip
+\textbf{Conseguenza sperimentale.} La fase relativa non modifica le probabilità di cammino; i suoi effetti emergono nella ricombinazione interferometrica.
+\end{frame}
+
+\begin{frame}
+\frametitle{Due preparazioni con gli stessi cammini}
+\footnotesize
+Confrontiamo due procedure che danno $P(L)=P(R)=1/2$.
+
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{block}{Sovrapposizione coerente}
+Ogni prova prepara
+\[
+\ket+=\frac{\ket L+\ket R}{\sqrt2}.
+\]
+La fase relativa è definita.
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{Miscela equiprobabile}
+Metà delle prove prepara $\ket L$, metà prepara $\ket R$, senza coerenza fra le alternative.
+\end{block}
+\end{columns}
+
+Una misura diretta del cammino non distingue le preparazioni; una ricombinazione interferometrica sì.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Autovalori e autovettori}
+\footnotesize
+Un vettore non nullo $\ket a$ è autovettore di $\hat A$ con autovalore $a$ se
+\[
+\hat A\ket a=a\ket a.
+\]
+Gli autovalori si determinano risolvendo
+\[
+\det(\hat A-aI)=0.
+\]
+
+Quando $\hat A$ rappresenta un'osservabile, saranno proprio gli autovalori a costituire i possibili esiti della misura.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Autovalori dell'operatore $X$}
+\footnotesize
+Per
+\[
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+si trova
+\[
+\det(X-aI)=a^2-1,
+\]
+quindi gli autovalori sono $+1$ e $-1$.
+
+Gli autovettori normalizzati sono
+\[
+\ket+=\frac{\ket0+\ket1}{\sqrt2},
+\qquad
+\ket-=\frac{\ket0-\ket1}{\sqrt2}.
+\]
+Essi formano una base ortonormale.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Autostati e valori certi}
+\footnotesize
+Quando $\hat A$ rappresenta un'osservabile, l'equazione agli autovalori traduce una relazione di algebra lineare in una previsione fisica precisa:
+\[
+\hat A\ket a=a\ket a.
+\]
+
+\begin{nucleo}[Autostato ed esito certo]
+Se il sistema è preparato nell'autostato $\ket a$, una misura proiettiva di $A$ restituisce l'esito $a$ con probabilità uno. In questo senso l'osservabile $A$ possiede, in quello stato, un valore definito.
+\end{nucleo}
+
+Nel caso non degenere lo stato, dopo una misura che conferma l'esito $a$, rimane lo stesso raggio. Nel caso degenere, più generale, rimane invece il sottospazio proprio associato all'esito osservato.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Misura certa di $Z$}
+\scriptsize
+Consideriamo
+\[
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\qquad
+\ket\psi=\ket0.
+\]
+
+\begin{esempio}[Probabilità dell'esito $+1$]
+Poiché
+\[
+Z\ket0=+\ket0,
+\qquad
+Z\ket1=-\ket1,
+\]
+la base computazionale è una base di autovettori di $Z$, con autovalori $+1$ e $-1$.
+\[
+\Prob(+1)=|\braket0\psi|^2=1,
+\qquad
+\Prob(-1)=|\braket1\psi|^2=0.
+\]
+\end{esempio}
+
+Ne segue che nello stato $\ket0$ l'osservabile $Z$ ha valore definito $+1$; misurarla non produce una scelta casuale fra due possibilità, ma conferma il valore determinato dalla preparazione.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Lo stesso stato rispetto a un'altra osservabile}
+\scriptsize
+Lo stato $\ket0$ è autostato di $Z$, ma non di $X$. Infatti
+\[
+X\ket0=\ket1,
+\qquad
+\ket0=\frac{\ket+ + \ket-}{\sqrt2}.
+\]
+
+\begin{formulabox}[Misura di $X$ su $\ket0$]
+Gli autostati di $X$ sono $\ket+$ e $\ket-$, con autovalori $+1$ e $-1$. Ne segue
+\[
+\Prob_X(+1)=|\braket+0|^2=\frac12,
+\qquad
+\Prob_X(-1)=|\braket-0|^2=\frac12.
+\]
+Dopo l'esito $+1$ lo stato è $\ket+$; dopo l'esito $-1$ lo stato è $\ket-$.
+\end{formulabox}
+
+Uno stesso stato può dunque avere valore certo per un'osservabile e distribuzione non banale per un'altra. Il contenuto fisico non è nello stato isolato, né nell'operatore isolato, ma nel loro rapporto.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Una misura può preparare un autostato}
+\scriptsize
+Sia
+\[
+\ket\psi=\frac{\sqrt3}{2}\ket0+\frac12\ket1.
+\]
+Una misura di $Z$ dà
+\[
+\Prob(+1)=\left|\frac{\sqrt3}{2}\right|^2=\frac34,
+\qquad
+\Prob(-1)=\left|\frac12\right|^2=\frac14.
+\]
+
+\begin{nucleo}[Stato condizionato all'esito]
+Se l'esito osservato è $+1$, lo stato successivo è
+\[
+\ket\psi\longmapsto \ket0.
+\]
+Se l'esito osservato è $-1$, lo stato successivo è
+\[
+\ket\psi\longmapsto \ket1.
+\]
+\end{nucleo}
+
+La misura registra un numero e, condizionatamente all'esito noto, prepara lo stato nel sottospazio compatibile con quel valore.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Autovettori dell'Hamiltoniano e stati stazionari}
+\scriptsize
+Un ruolo speciale è svolto dagli autovettori dell'Hamiltoniano. Se
+\[
+H\ket{E_n}=E_n\ket{E_n},
+\]
+allora l'evoluzione unitaria generata da $H$ produce
+\[
+\ket{E_n,t}=e^{-\ii E_n t/\hbar}\ket{E_n}.
+\]
+
+\begin{nucleo}[La fase globale non modifica lo stato]
+Il fattore $e^{-\ii E_n t/\hbar}$ è una fase globale. Pertanto l'autostato di energia rappresenta, come stato fisico, lo stesso raggio a ogni istante: le probabilità di misura non cambiano nel tempo per effetto di quella sola fase.
+\end{nucleo}
+
+Per questa ragione gli autostati dell'Hamiltoniano sono detti stati stazionari. La parola non significa che il vettore non cambi, ma che cambia soltanto in modo fisicamente inessenziale.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Sovrapposizioni di autostati e fasi relative}
+\scriptsize
+La situazione cambia se lo stato iniziale è una sovrapposizione di autostati di energia. Per
+\[
+H=E_0\proj0+E_1\proj1,
+\qquad
+\ket{\psi(0)}=\frac{\ket0+\ket1}{\sqrt2},
+\]
+si ottiene
+\[
+\ket{\psi(t)}=\frac{e^{-\ii E_0t/\hbar}\ket0+e^{-\ii E_1t/\hbar}\ket1}{\sqrt2}
+\sim
+\frac{\ket0+e^{-\ii(E_1-E_0)t/\hbar}\ket1}{\sqrt2}.
+\]
+
+La fase globale è stata eliminata; resta una fase relativa, che può modificare le probabilità in un'altra base. Infatti, ponendo $\omega=(E_1-E_0)/\hbar$,
+\[
+\Prob_+(t)=|\braket+{\psi(t)}|^2=\cos^2\frac{\omega t}{2},
+\qquad
+\Prob_-(t)=\sin^2\frac{\omega t}{2}.
+\]
+
+Qui l'autovettore non serve a prevedere un solo esito: serve a scomporre l'evoluzione temporale in modi semplici.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Il teorema spettrale per operatori autoaggiunti}
+\scriptsize
+Gli operatori autoaggiunti sono la classe matematica adatta a rappresentare le osservabili.
+
+\begin{formulabox}[Teorema spettrale, dimensione finita]
+Se $\hat A^\dagger=\hat A$, allora:
+\begin{itemize}
+\item i suoi autovalori sono reali;
+\item autospazi corrispondenti ad autovalori distinti sono ortogonali;
+\item lo spazio si decompone come somma ortogonale degli autospazi.
+\end{itemize}
+Indicando con $P_a$ il proiettore sull'autospazio relativo all'autovalore $a$,
+\[
+\hat A=\sum_a aP_a,
+\qquad
+\sum_aP_a=I,
+\qquad
+P_aP_b=\delta_{ab}P_a.
+\]
+\end{formulabox}
+
+Questa forma tiene conto anche degli autovalori degeneri: un solo esito può corrispondere a un intero sottospazio.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Perché gli autovalori sono reali}
+\footnotesize
+Sia $A=A^\dagger$ e $A\ket a=a\ket a$ con $\ket a\ne0$. Allora
+\[
+\bra aA\ket a=a\braket aa.
+\]
+D'altra parte, usando l'autoaggiuntezza,
+\[
+\bra aA\ket a
+=\bigl(\bra aA^\dagger\ket a\bigr)^*
+=\bigl(\bra aA\ket a\bigr)^*
+=a^*\braket aa.
+\]
+Poiché $\braket aa>0$, segue $a=a^*$: l'autovalore è reale.
+
+\begin{nucleo}[Conseguenza fisica]
+Gli esiti associati a un'osservabile sono numeri reali, come richiede il confronto con una lettura strumentale.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Perché autovalori distinti danno autovettori ortogonali}
+\footnotesize
+Siano $A\ket a=a\ket a$ e $A\ket b=b\ket b$. Calcoliamo lo stesso elemento di matrice in due modi:
+\[
+\bra aA\ket b=b\braket ab.
+\]
+Poiché $A=A^\dagger$ e $a$ è reale,
+\[
+\bra aA\ket b=\braket{Aa}{b}=a\braket ab.
+\]
+Pertanto
+\[
+(a-b)\braket ab=0.
+\]
+Se $a\ne b$, necessariamente $\braket ab=0$.
+
+Nel caso degenere l'ortogonalità non è automatica all'interno dello stesso autospazio, ma vi si può scegliere una base ortonormale.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Dagli autospazi alla decomposizione completa}
+\footnotesize
+In dimensione finita ogni operatore autoaggiunto è normale. Il teorema di diagonalizzazione unitaria garantisce quindi una base ortonormale di autovettori. Raggruppando quelli con lo stesso autovalore si ottiene il proiettore
+\[
+P_a=\sum_{k\in\mathcal I_a}\ket{a,k}\bra{a,k}.
+\]
+La completezza della base dà
+\[
+\sum_aP_a=I,
+\]
+e l'azione di $A$ su ciascun autospazio dà
+\[
+A=\sum_a aP_a.
+\]
+
+Il teorema spettrale collega così un operatore a un insieme completo di esiti reali e sottospazi mutuamente ortogonali.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Decomposizione spettrale di un'osservabile}
+\footnotesize
+La decomposizione spettrale traduce l'operatore in esiti possibili e sottospazi corrispondenti.
+
+\diagrammacommentato[0.64]{\DiagSpettrale}{%
+Gli autovalori sono i soli risultati che una misura proiettiva dell'osservabile può restituire. I proiettori individuano i sottospazi associati agli esiti: sono mutuamente ortogonali, quindi gli esiti si escludono, e la loro somma è l'identità, quindi gli esiti esauriscono tutte le possibilità.}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Una decomposizione spettrale esplicita}
+\footnotesize
+Sia
+\[
+A=\begin{pmatrix}2&1-\ii\\1+\ii&3\end{pmatrix}.
+\]
+La matrice è autoaggiunta. Poiché la traccia è $5$ e il determinante è $4$, l'equazione caratteristica è
+\[
+\lambda^2-5\lambda+4=0,
+\]
+da cui
+\[
+\lambda_1=1,
+\qquad
+\lambda_2=4.
+\]
+
+Autovettori normalizzati corrispondenti sono
+\[
+\ket{v_1}=\frac{1}{\sqrt3}\begin{pmatrix}1-\ii\\-1\end{pmatrix},
+\qquad
+\ket{v_2}=\frac{1}{\sqrt6}\begin{pmatrix}1-\ii\\2\end{pmatrix}.
+\]
+Essi sono ortogonali e
+\[
+A=1\cdot\proj{v_1}+4\cdot\proj{v_2}.
+\]
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Diagonalizzare per calcolare probabilità e medie}
+\scriptsize
+Torniamo all'osservabile
+\[
+A=\begin{pmatrix}2&1-\ii\\1+\ii&3\end{pmatrix}
+=1\cdot\proj{v_1}+4\cdot\proj{v_2},
+\]
+con
+\[
+\ket{v_1}=\frac{1}{\sqrt3}\begin{pmatrix}1-\ii\\-1\end{pmatrix},
+\qquad
+\ket{v_2}=\frac{1}{\sqrt6}\begin{pmatrix}1-\ii\\2\end{pmatrix}.
+\]
+Se lo stato preparato è $\ket0$, i coefficienti nella base degli autostati sono
+\[
+\braket{v_1}{0}=\frac{1+\ii}{\sqrt3},
+\qquad
+\braket{v_2}{0}=\frac{1+\ii}{\sqrt6}.
+\]
+Dunque
+\[
+\Prob(1)=\frac23,
+\qquad
+\Prob(4)=\frac13,
+\qquad
+\langle A\rangle=1\cdot\frac23+4\cdot\frac13=2.
+\]
+Lo stesso numero si ottiene direttamente da $\bra0A\ket0=2$: la diagonalizzazione spiega quali esiti possono comparire e con quali pesi.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Autovalore degenere e proiettore spettrale}
+\scriptsize
+Consideriamo
+\[
+A=\begin{pmatrix}1&0&0\\0&1&0\\0&0&3\end{pmatrix}.
+\]
+L'autovalore $1$ è degenere: il suo autospazio non è una retta, ma il piano generato dai primi due vettori della base. I proiettori spettrali sono
+\[
+P_1=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix},
+\qquad
+P_3=\begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix}.
+\]
+La decomposizione spettrale è dunque
+\[
+A=1\cdot P_1+3\cdot P_3.
+\]
+
+\begin{nucleo}[Esito degenere]
+Un esito di misura può corrispondere a più stati linearmente indipendenti. In tal caso il dato sperimentale determina un sottospazio, non un singolo autovettore.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Misura su un sottospazio degenere}
+\scriptsize
+Sia
+\[
+\ket\psi=\frac{1}{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix}.
+\]
+Le probabilità degli esiti sono
+\[
+\Prob(1)=\lVert P_1\ket\psi\rVert^2=\frac23,
+\qquad
+\Prob(3)=\lVert P_3\ket\psi\rVert^2=\frac13.
+\]
+Se l'esito osservato è $1$, lo stato successivo è
+\[
+\ket\psi\longmapsto
+\frac{P_1\ket\psi}{\lVert P_1\ket\psi\rVert}
+=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\\0\end{pmatrix}.
+\]
+
+Una misura degenere non sceglie necessariamente un autovettore singolo: elimina le componenti incompatibili con l'esito e conserva la componente nello spazio proprio corrispondente.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Proiettori e completezza}
+\footnotesize
+I proiettori elementari della base computazionale sono
+\[
+P_0=\proj0,
+\qquad
+P_1=\proj1.
+\]
+Essi soddisfano
+\[
+P_0^2=P_0,
+\qquad
+P_1^2=P_1,
+\qquad
+P_0P_1=0,
+\qquad
+P_0+P_1=I.
+\]
+
+Applicati allo stato
+\[
+\ket\psi=\frac35\ket0+\frac45\ket1
+\]
+danno
+\[
+P_0\ket\psi=\frac35\ket0,
+\qquad
+\lVert P_0\ket\psi\rVert^2=\frac{9}{25}.
+\]
+La norma quadrata del vettore proiettato è la probabilità dell'esito corrispondente.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Postulati: stato e grandezze fisiche}
+\footnotesize
+Separiamo la descrizione dello stato da quella delle grandezze fisiche, limitandoci qui a spazi finito-dimensionali e stati puri.
+
+\begin{formulabox}[I. Stato]
+A un sistema fisico isolato, a un istante fissato, è associato un ket dello spazio degli stati $\mathcal H$.
+Nei calcoli si sceglie di norma un rappresentante normalizzato; vettori proporzionali descrivono lo stesso stato fisico.
+\end{formulabox}
+
+\begin{formulabox}[II. Grandezze fisiche]
+A ogni grandezza misurabile è associato un operatore autoaggiunto, cioè un'osservabile, agente su $\mathcal H$.
+\end{formulabox}
+
+La differenza è essenziale: lo stato è un vettore, mentre la grandezza fisica è un operatore che agisce sui vettori.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Terzo postulato: gli esiti sono autovalori}
+\footnotesize
+Una volta fissata l'osservabile $A$, la misura non può restituire un numero arbitrario: i risultati possibili sono determinati dallo spettro dell'operatore.
+
+\begin{formulabox}[Esiti possibili]
+I soli risultati possibili della misura della grandezza fisica rappresentata da $A$ sono gli autovalori di $A$.
+\end{formulabox}
+
+Per questa ragione il problema agli autovalori non è un esercizio ausiliario di algebra lineare: è il punto in cui il formalismo determina i valori che possono comparire nell'esperimento.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Quarto postulato: probabilità degli esiti}
+\footnotesize
+Nel caso discreto finito-dimensionale, la decomposizione spettrale dell'osservabile è
+\[
+A=\sum_a aP_a,
+\]
+dove $P_a$ proietta sull'autospazio associato all'autovalore $a$.
+
+\begin{formulabox}[Decomposizione spettrale]
+Se il sistema è nello stato normalizzato $\ket\psi$, la probabilità dell'esito $a$ è
+\[
+\Prob(a)=\lVert P_a\ket\psi\rVert^2=\bra\psi P_a\ket\psi.
+\]
+\end{formulabox}
+
+La formula resta valida anche in presenza di degenerazione: un singolo esito può corrispondere a un intero sottospazio.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Quinto postulato: stato dopo la misura}
+\footnotesize
+Il postulato assegna le probabilità degli esiti e specifica lo stato da usare nelle previsioni successive quando uno di essi viene effettivamente ottenuto.
+
+\begin{formulabox}[Riduzione proiettiva]
+Se la misura di $A$ dà l'esito $a$, e se $\Prob(a)\ne0$, lo stato immediatamente successivo è
+\[
+\ket\psi\longmapsto\frac{P_a\ket\psi}{\lVert P_a\ket\psi\rVert}.
+\]
+\end{formulabox}
+
+Lo stato finale non è un vettore qualunque dell'autospazio: è la componente dello stato iniziale contenuta in quell'autospazio, opportunamente normalizzata.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Sesto postulato: equazione di Schrödinger}
+\footnotesize
+Fra due misure, lo stato di un sistema isolato non viene aggiornato per proiezione: evolve in modo continuo secondo l'equazione di Schrödinger,
+\[
+\ii\hbar\frac{\mathrm d}{\mathrm dt}\ket{\psi(t)}=H\ket{\psi(t)}.
+\]
+
+\begin{nucleo}[Che cos'è l'Hamiltoniano]
+L'Hamiltoniano $H$ è l'osservabile associata all'energia totale del sistema. A seconda del problema, esso contiene energia cinetica, energia potenziale, termini interni e termini di interazione; non è dunque un simbolo generico, ma l'operatore che codifica la struttura fisica del sistema considerato.
+\end{nucleo}
+
+Conoscere $H$ significa conoscere la legge che determina l'evoluzione dello stato, nello stesso senso in cui, in meccanica classica, conoscere l'energia e le forze determina il moto.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Hamiltoniano, energie e fasi dinamiche}
+\footnotesize
+Poiché $H$ è un'osservabile, i suoi autovalori sono i valori possibili dell'energia:
+\[
+H\ket{E_n}=E_n\ket{E_n}.
+\]
+Lo stato $\ket{E_n}$ è dunque uno stato di energia definita.
+
+\begin{formulabox}[Hamiltoniano indipendente dal tempo]
+Se $H$ non dipende dal tempo, la soluzione è
+\[
+\ket{\psi(t)}=e^{-\ii Ht/\hbar}\ket{\psi(0)}.
+\]
+Per un autostato dell'energia:
+\[
+\ket{E_n}\longmapsto e^{-\ii E_nt/\hbar}\ket{E_n}.
+\]
+\end{formulabox}
+
+Nel secondo caso compare soltanto una fase globale; in una sovrapposizione di autostati con energie diverse compaiono invece fasi relative, e dunque un'evoluzione osservabile.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Regola di Born e aggiornamento proiettivo}
+\footnotesize
+Se lo stato immediatamente prima della misura è $\ket\psi$ e l'osservabile è
+\[
+A=\sum_a aP_a,
+\]
+la probabilità di ottenere l'esito $a$ è
+\[
+\Prob(a)=\lVert P_a\ket\psi\rVert^2
+=\bra\psi P_a\ket\psi.
+\]
+
+Se l'esito $a$ viene effettivamente osservato e la probabilità non è nulla, lo stato successivo è
+\[
+\ket\psi\longmapsto
+\frac{P_a\ket\psi}{\lVert P_a\ket\psi\rVert}.
+\]
+
+La formula è quella della misura proiettiva di Lüders; non pretende di descrivere tutte le procedure di misura realizzabili in laboratorio.
+\end{frame}
+
+\begin{frame}
+\frametitle{La matrice densità conserva la differenza}
+\footnotesize
+Nella base $\{\ket L,\ket R\}$, la sovrapposizione è descritta da
+\[
+\rho_+=\ket+\!\bra+
+=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\]
+mentre la miscela equiprobabile è
+\[
+\rho_{\mathrm{mix}}
+=\frac12\ket L\!\bra L+\frac12\ket R\!\bra R
+=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+
+\begin{teoriabox}[Popolazioni e coerenze]
+Gli elementi diagonali danno le probabilità dei cammini; gli elementi fuori diagonale conservano l'informazione di fase necessaria all'interferenza.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{La base interferometrica rende visibili le coerenze}
+\small
+Il proiettore dell'uscita $+$ è
+\[
+P_+=\ket+\!\bra+=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+La regola di Born in forma di traccia è $p_+=\operatorname{Tr}(\rho P_+)$. Pertanto
+\[
+\operatorname{Tr}(\rho_+P_+)=1,
+\qquad
+\operatorname{Tr}(\rho_{\mathrm{mix}}P_+)=\frac12.
+\]
+
+\begin{nucleo}[La ricombinazione converte fase in popolazione]
+Una trasformazione coerente cambia la base nella quale vengono lette le probabilità e rende osservabili gli elementi fuori diagonale.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Purezza come controllo quantitativo}
+\footnotesize
+La quantità $\operatorname{Tr}(\rho^2)$ distingue, in questo caso, le due preparazioni:
+\[
+\operatorname{Tr}(\rho_+^2)=1,
+\qquad
+\operatorname{Tr}(\rho_{\mathrm{mix}}^2)=\frac12.
+\]
+Per uno stato a due livelli vale $1/2\leq\operatorname{Tr}(\rho^2)\leq1$.
+
+\begin{itemize}
+  \item purezza $1$: stato puro, rappresentabile da un singolo ket;
+  \item purezza inferiore a $1$: stato misto;
+  \item purezza $1/2$: miscela massimamente uniforme del sistema a due livelli.
+\end{itemize}
+
+La purezza non dice da sola quale processo fisico abbia prodotto la miscela: preparazione casuale, rumore o correlazione con un ambiente possono condurre alla stessa $\rho$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Perché un singolo ket non è sempre sufficiente}
+\footnotesize
+Un ket normalizzato descrive una preparazione pura. Esistono però situazioni nelle quali:
+\begin{itemize}
+  \item la sorgente prepara casualmente stati diversi e l'etichetta non è disponibile;
+  \item il sistema è correlato con un altro sistema che non viene osservato;
+  \item il rumore rende incompleta la descrizione mediante una sola ampiezza coerente.
+\end{itemize}
+
+Serve un oggetto che produca correttamente tutte le probabilità anche in questi casi. La matrice densità svolge questa funzione senza attribuire una fase relativa a preparazioni che non ne possiedono una.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Stati puri e miscele mediante la matrice densità}
+\footnotesize
+Per uno stato puro,
+\[
+\rho=\ket\psi\bra\psi.
+\]
+Per una preparazione che produce $\ket{\psi_k}$ con probabilità classica $p_k$,
+\[
+\rho=\sum_k p_k\ket{\psi_k}\bra{\psi_k},
+\qquad
+p_k\geq0,
+\qquad
+\sum_kp_k=1.
+\]
+Ogni matrice densità soddisfa
+\[
+\rho=\rho^\dagger,
+\qquad
+\rho\geq0,
+\qquad
+\operatorname{Tr}\rho=1.
+\]
+
+Decomposizioni diverse in miscele di ket possono rappresentare la stessa matrice densità e quindi le stesse statistiche sul sistema.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Sovrapposizione e miscela equiprobabile}
+\footnotesize
+Nella base $\{\ket0,\ket1\}$, la sovrapposizione coerente $\ket+=(\ket0+\ket1)/\sqrt2$ dà
+\[
+\rho_+=\ket+\bra+
+=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+La miscela che prepara $\ket0$ o $\ket1$ con uguale probabilità dà invece
+\[
+\rho_{\mathrm{mix}}=\frac12\proj0+\frac12\proj1
+=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+
+Le diagonali coincidono; gli elementi fuori diagonale, detti coerenze, distinguono le preparazioni in una misura interferometrica.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Purezza e spettro della matrice densità}
+\footnotesize
+La purezza è
+\[
+\mathcal P=\operatorname{Tr}(\rho^2).
+\]
+In dimensione $d$ soddisfa
+\[
+\frac1d\leq\mathcal P\leq1.
+\]
+Vale $\mathcal P=1$ se e soltanto se lo stato è puro; il minimo $1/d$ appartiene allo stato massimamente misto $I/d$.
+
+\begin{exampleblock}{Qubit coerente e qubit massimamente misto}
+\[
+\operatorname{Tr}(\rho_+^2)=1,
+\qquad
+\operatorname{Tr}(\rho_{\mathrm{mix}}^2)=\frac12.
+\]
+\end{exampleblock}
+
+Gli autovalori di $\rho$ sono probabilità non negative che sommano a uno.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La regola di Born in forma di traccia}
+\footnotesize
+Per una misura proiettiva con proiettori $P_a$,
+\[
+p(a)=\operatorname{Tr}(\rho P_a).
+\]
+Se $\rho=\ket\psi\bra\psi$, la formula restituisce
+\[
+\operatorname{Tr}(\ket\psi\bra\psi P_a)
+=\bra\psi P_a\ket\psi.
+\]
+Il valore atteso diventa
+\[
+\langle A\rangle=\operatorname{Tr}(\rho A).
+\]
+
+\begin{nucleo}[Una sola forma per stati puri e misti]
+La traccia estende la regola di Born senza cambiare le previsioni già ottenute con i ket.
+\end{nucleo}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% PARTE V -- Informazione di cammino, commutatori, decoerenza
+% ---------------------------------------------------------------------
+
+\begin{frame}[t]
+\frametitle{Una miscela sbilanciata in due basi}
+\footnotesize
+Consideriamo
+\[
+\rho=0{,}8\proj0+0{,}2\proj1
+=\begin{pmatrix}0{,}8&0\\0&0{,}2\end{pmatrix}.
+\]
+Nella base computazionale,
+\[
+p(0)=0{,}8,
+\qquad
+p(1)=0{,}2.
+\]
+Nella base $\{\ket+,\ket-\}$,
+\[
+p(+)=\operatorname{Tr}(\rho\proj+)=\frac12,
+\qquad
+p(-)=\frac12.
+\]
+La purezza è $0{,}8^2+0{,}2^2=0{,}68$: lo stato non è puro, anche se una misura produce probabilità nettamente sbilanciate.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Misure generalizzate: POVM}
+\footnotesize
+Una POVM è un insieme di operatori positivi $\{E_m\}$ tali che
+\[
+E_m\geq0,
+\qquad
+\sum_mE_m=I.
+\]
+La probabilità dell'esito $m$ è
+\[
+p(m)=\operatorname{Tr}(\rho E_m).
+\]
+I singoli effetti $E_m$ non devono essere proiettori né mutuamente ortogonali.
+
+\begin{exampleblock}{Misura non proiettiva a due esiti}
+Per $0\leq\eta\leq1$,
+\[
+E_0=\eta\proj0,
+\qquad
+E_1=I-E_0
+\]
+descrive un rivelatore con efficienza $\eta$ per la componente $\ket0$.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Statistiche dell'esito e aggiornamento dello stato}
+\footnotesize
+La POVM $\{E_m\}$ determina le probabilità, ma non specifica da sola lo stato successivo. Per descrivere l'aggiornamento si introducono operatori di misura $M_m$ tali che
+\[
+E_m=M_m^\dagger M_m.
+\]
+Condizionato all'esito $m$,
+\[
+\rho\longmapsto
+\rho_m'=\frac{M_m\rho M_m^\dagger}{p(m)},
+\qquad
+p(m)=\operatorname{Tr}(M_m\rho M_m^\dagger).
+\]
+
+\begin{teoriabox}[Informazioni differenti]
+Apparati diversi possono avere la stessa POVM e quindi le stesse statistiche, ma produrre aggiornamenti differenti. La probabilità dell'esito non esaurisce la dinamica della misura.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ridurre l'interferenza a due cammini controllati}
+\footnotesize
+La doppia fenditura possiede uno schermo continuo e un inviluppo di diffrazione. Un interferometro di Mach--Zehnder isola l'algebra essenziale:
+\begin{enumerate}
+  \item un primo divisore di fascio crea due cammini;
+  \item uno sfasatore introduce una fase relativa $\phi$;
+  \item un secondo divisore ricombina i cammini;
+  \item due rivelatori misurano le uscite.
+\end{enumerate}
+
+\begin{center}
+\DiagrammaFenditureQubit
+\end{center}
+\vspace{-0.8em}
+\rimando{Capitolo 1, ``L'interferometro di Mach--Zehnder''.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Il divisore di fascio come Hadamard}
+\small
+Trascurando per il momento le fasi ottiche di riflessione, rappresentiamo un divisore bilanciato mediante
+\[
+H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Se il fotone entra nel cammino $\ket0$,
+\[
+H\ket0=\frac{\ket0+\ket1}{\sqrt2}.
+\]
+
+\begin{teoriabox}[Preparazione coerente dei cammini]
+La trasformazione non sceglie casualmente un cammino già definito: prepara due ampiezze coerenti che potranno essere ricombinate.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Lo sfasatore modifica la fase relativa}
+\small
+Uno sfasatore ideale su un solo braccio è rappresentato da
+\[
+P(\phi)=\begin{pmatrix}1&0\\0&e^{\ii\phi}\end{pmatrix}.
+\]
+Dopo il primo divisore,
+\[
+P(\phi)H\ket0
+=\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2}.
+\]
+
+Le probabilità dei cammini restano entrambe $1/2$: la fase diventa osservabile soltanto quando il secondo divisore somma e sottrae le ampiezze.
+\end{frame}
+
+\begin{frame}
+\frametitle{Calcolo completo delle due uscite}
+\footnotesize
+Lo stato finale è
+\[
+\ket{\psi_{\mathrm f}}=HP(\phi)H\ket0
+=\frac12\Big[(1+e^{\ii\phi})\ket0+(1-e^{\ii\phi})\ket1\Big].
+\]
+Le probabilità dei rivelatori sono
+\[
+p_0=\left|\frac{1+e^{\ii\phi}}2\right|^2
+=\cos^2\frac\phi2,
+\qquad
+p_1=\sin^2\frac\phi2.
+\]
+
+\begin{nucleo}[Controllo di normalizzazione]
+$p_0+p_1=1$ per ogni fase: l'interferometro ridistribuisce la probabilità senza crearla né distruggerla.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Che cosa accade senza il secondo divisore}
+\small
+Se il secondo divisore viene rimosso, i rivelatori misurano direttamente i cammini. Lo stato prima della misura è
+\[
+\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2},
+\]
+ma le probabilità risultano
+\[
+p(0)=p(1)=\frac12,
+\]
+indipendentemente da $\phi$.
+
+\begin{teoriabox}[Ruolo della ricombinazione]
+La fase relativa non è una probabilità nascosta nei singoli bracci. Il secondo divisore la converte in una differenza misurabile fra le popolazioni delle uscite.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Fasi ottiche e convenzioni equivalenti}
+\footnotesize
+Un divisore di fascio reale attribuisce spesso una fase $\ii$ all'ampiezza riflessa, per esempio
+\[
+B=\frac1{\sqrt2}\begin{pmatrix}1&\ii\\ \ii&1\end{pmatrix}.
+\]
+La matrice $B$ non coincide elemento per elemento con $H$, ma le due descrizioni sono collegate da sfasatori locali applicati ai modi di ingresso o di uscita.
+
+\begin{nucleo}[Coerenza della convenzione]
+Le probabilità di un interferometro completo coincidono se tutte le fasi di propagazione, riflessione e trasmissione vengono contabilizzate nella stessa convenzione. Mescolare convenzioni produce invece segni errati e porte d'uscita scambiate.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Dal dispositivo alla matrice}
+\footnotesize
+Gli esercizi che seguono mantengono sempre lo stesso ordine, perché è l'ordine che uno studente di informatica può tradurre immediatamente in calcolo.
+
+\begin{nucleo}[Procedura]
+\begin{enumerate}
+\item si identifica il dispositivo fisico che pone la domanda;
+\item si sceglie una base ordinata e si scrivono vettori e matrici;
+\item si moltiplicano matrici e vettori per riconoscere autostati e probabilità;
+\item si torna al significato fisico dell'esito.
+\end{enumerate}
+\end{nucleo}
+
+Non useremo matrici inventate: polarizzatori, lamine, divisori di fascio e rivelatori fissano le basi sperimentali; il formalismo le traduce in vettori, proiettori e osservabili.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Coordinate della polarizzazione}
+\footnotesize
+Fissiamo la base ordinata delle polarizzazioni lineari
+\[
+\ket H=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\ket V=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Un analizzatore orientato lungo $H/V$ distingue i due esiti associando, per convenzione, $+1$ a $H$ e $-1$ a $V$:
+\[
+Z=\proj H-\proj V
+=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+
+\begin{formulabox}[L'osservabile rappresenta l'apparato]
+La matrice non è un oggetto aggiunto dall'esterno: codifica l'apparato che separa il fascio nei due canali $H$ e $V$.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Riconoscere un autostato}
+\footnotesize
+Prepariamo un fotone in polarizzazione orizzontale:
+\[
+\ket H=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+Moltiplichiamo esplicitamente:
+\[
+Z\ket H=
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\begin{pmatrix}1\\0\end{pmatrix}
+=+\ket H.
+\]
+
+\begin{nucleo}[Verifica dell'autovalore]
+Il vettore ritorna proporzionale a se stesso: $\ket H$ è autovettore di $Z$, con autovalore $+1$.
+\end{nucleo}
+Perciò la misura $H/V$ dà l'esito $+1$ con certezza.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Probabilità e stato successivo}
+\footnotesize
+I proiettori dei due esiti sono
+\[
+P_H=\proj H=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+P_V=\proj V=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+Sul fotone preparato in $\ket H$:
+\[
+P_H\ket H=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+P_V\ket H=\begin{pmatrix}0\\0\end{pmatrix}.
+\]
+Quindi
+\[
+\Prob(H)=\lVert P_H\ket H\rVert^2=1,
+\qquad
+\Prob(V)=\lVert P_V\ket H\rVert^2=0.
+\]
+Dopo l'esito $H$, lo stato normalizzato è ancora $\ket H$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La stessa preparazione davanti a un altro analizzatore}
+\footnotesize
+Manteniamo la preparazione
+\[
+\ket H=\begin{pmatrix}1\\0\end{pmatrix},
+\]
+ma misuriamo nella base diagonale
+\[
+\ket D=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\qquad
+\ket A=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+L'osservabile associata all'analizzatore diagonale è
+\[
+X=\proj D-\proj A=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+\begin{formulabox}[Probabilità trasmessa dall'analizzatore]
+Lo stesso fotone non viene interrogato su $H$ o $V$, ma su $D$ o $A$.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Quando uno stato non è autostato}
+\footnotesize
+Applichiamo l'osservabile diagonale allo stato orizzontale:
+\[
+X\ket H=
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\begin{pmatrix}0\\1\end{pmatrix}=\ket V.
+\]
+Il risultato non è proporzionale a $\ket H$; dunque
+\[
+X\ket H\neq \lambda\ket H\quad\text{per ogni }\lambda.
+\]
+\begin{nucleo}[Dipendenza dall'osservabile]
+$\ket H$ è autostato di $Z$, ma non di $X$. Un valore certo non appartiene allo stato in assoluto: appartiene allo stato rispetto a una determinata osservabile.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Autostati dell'analizzatore diagonale}
+\footnotesize
+Verifichiamo che $\ket D$ e $\ket A$ sono gli autostati di $X$:
+\[
+X\ket D=
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=+\ket D,
+\]
+\[
+X\ket A=
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}-1\\1\end{pmatrix}=-\ket A.
+\]
+L'analizzatore diagonale rende certi gli esiti soltanto per stati preparati lungo $D$ o lungo $A$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Decomporre lo stato nella base misurata}
+\footnotesize
+Lo stato orizzontale si riscrive nella base diagonale come
+\[
+\ket H=\frac{\ket D+\ket A}{\sqrt2}.
+\]
+In coordinate:
+\[
+\frac{\ket D+\ket A}{\sqrt2}
+=\frac1{\sqrt2}\left(
+\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}
++\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}
+\right)
+=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+Dunque
+\[
+\Prob(D)=\left|\frac1{\sqrt2}\right|^2=\frac12,
+\qquad
+\Prob(A)=\frac12.
+\]
+La decomposizione nella base degli autostati è il passaggio che trasforma il vettore in probabilità misurabili.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Stato dopo l'esito diagonale}
+\footnotesize
+Il fotone è preparato in $\ket H$ e l'analizzatore diagonale restituisce l'esito $D$. Il proiettore è
+\[
+P_D=\proj D=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+Calcoliamo:
+\[
+P_D\ket H=\frac12
+\begin{pmatrix}1&1\\1&1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\frac12\begin{pmatrix}1\\1\end{pmatrix}
+=\frac1{\sqrt2}\ket D.
+\]
+La norma è $1/\sqrt2$, dunque
+\[
+\frac{P_D\ket H}{\lVert P_D\ket H\rVert}=\ket D.
+\]
+La misura prepara lo stato compatibile con l'esito osservato.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Tre analizzatori in forma numerica}
+\footnotesize
+Un fotone preparato in $\ket H$ attraversa idealmente un analizzatore $D$ e poi un analizzatore $V$.
+\[
+\ket H=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+\ket D=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+\ket V=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Il passaggio attraverso $D$ ha probabilità
+\[
+\Prob(H\to D)=|\braket D H|^2
+=\left|\frac1{\sqrt2}(1,1)\begin{pmatrix}1\\0\end{pmatrix}\right|^2
+=\frac12.
+\]
+Condizionato al passaggio, lo stato è $\ket D$; quindi
+\[
+\Prob(D\to V)=|\braket V D|^2=\frac12.
+\]
+Ne segue $\Prob(H\to D\to V)=1/4$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Sovrapposizione e miscela: stesso dato, stati diversi}
+\footnotesize
+Confrontiamo due preparazioni che danno gli stessi conteggi nella base $H/V$.
+
+\begin{itemize}
+\item Stato puro: $\ket D=\tfrac1{\sqrt2}(1,1)^T$.
+\item Miscela: metà copie in $\ket H=(1,0)^T$, metà copie in $\ket V=(0,1)^T$.
+\end{itemize}
+
+Entrambe danno
+\[
+\Prob(H)=\Prob(V)=\frac12.
+\]
+Ma nella base diagonale il comportamento è diverso: per lo stato puro
+\[
+\Prob(D)=|\braket D D|^2=1,
+\]
+mentre per la miscela
+\[
+\Prob(D)=\frac12|\braket D H|^2+\frac12|\braket D V|^2=\frac12.
+\]
+Le fasi relative non sono visibili in ogni misura, ma sono fisicamente decisive.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Polarizzazione circolare: la fase come coordinata fisica}
+\footnotesize
+Definiamo, nella base $\{\ket H,\ket V\}$,
+\[
+\ket R=\frac1{\sqrt2}\begin{pmatrix}1\\ i\end{pmatrix},
+\qquad
+\ket L=\frac1{\sqrt2}\begin{pmatrix}1\\ -i\end{pmatrix}.
+\]
+Entrambi danno $\Prob(H)=\Prob(V)=1/2$. Tuttavia sono ortogonali:
+\[
+\braket R L=\frac12(1,-i)\begin{pmatrix}1\\ -i\end{pmatrix}
+=\frac12(1-1)=0.
+\]
+\begin{formulabox}[Effetto della fase relativa]
+Gli stessi conteggi in $H/V$ non bastano a determinare lo stato. La fase relativa distingue due preparazioni fisicamente diverse.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Fase relativa ed esito certo}
+\footnotesize
+Consideriamo la famiglia
+\[
+\ket{\psi_\theta}=\frac1{\sqrt2}\begin{pmatrix}1\\ e^{\ii\theta}\end{pmatrix}.
+\]
+Nella base $H/V$ si ha sempre $\Prob(H)=\Prob(V)=1/2$.
+
+Misuriamo invece nella base circolare. Poiché
+\[
+\bra R=\frac1{\sqrt2}(1,-i),
+\]
+si ottiene
+\[
+\braket R{\psi_\theta}=\frac12(1-i e^{\ii\theta}).
+\]
+Per $\theta=\pi/2$,
+\[
+\braket R{\psi_{\pi/2}}=\frac12(1-i^2)=1,
+\]
+quindi $\Prob(R)=1$. Una fase invisibile in una base diventa certezza in un'altra.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Lamina a mezza onda: una matrice che cambia base}
+\footnotesize
+Una lamina ideale che introduce una fase relativa $\pi$ fra $H$ e $V$ è descritta da
+\[
+U_{\pi}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Sugli stati della base:
+\[
+U_\pi\ket H=\ket H,
+\qquad
+U_\pi\ket V=-\ket V.
+\]
+Su uno stato diagonale:
+\[
+U_\pi\ket D
+=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}
+=\ket A.
+\]
+Un autostato dell'unitaria conserva la direzione; una sovrapposizione può trasformarsi in una polarizzazione diversa.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Lamina a quarto d'onda: fase relativa in coordinate}
+\footnotesize
+Una lamina a quarto d'onda ideale è rappresentata da
+\[
+U_{\pi/2}=\begin{pmatrix}1&0\\0&i\end{pmatrix}.
+\]
+Applicata allo stato diagonale,
+\[
+U_{\pi/2}\ket D
+=\begin{pmatrix}1&0\\0&i\end{pmatrix}
+\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\ i\end{pmatrix}
+=\ket R.
+\]
+Quindi:
+\[
+\Prob(R)=1,
+\qquad
+\Prob(L)=0.
+\]
+La lamina non ha creato informazione dal nulla: ha convertito una fase relativa in una polarizzazione circolare misurabile.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Numero di fotoni: autostati di conteggio}
+\footnotesize
+In uno spazio troncato ai livelli $\ket0$ e $\ket1$, scegliamo
+\[
+\ket0=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\ket1=\begin{pmatrix}0\\1\end{pmatrix},
+\qquad
+N=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+Allora
+\[
+N\ket0=0\ket0,
+\qquad
+N\ket1=1\ket1.
+\]
+Per
+\[
+\ket\psi=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\]
+le probabilità di conteggio sono
+\[
+\Prob(0)=\frac12,
+\qquad
+\Prob(1)=\frac12,
+\qquad
+\langle N\rangle=\frac12.
+\]
+Il valore medio non è un risultato del singolo rivelatore: in ogni prova si conta $0$ oppure $1$ fotone.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Dopo il conteggio: proiezione esplicita}
+\footnotesize
+Riprendiamo
+\[
+\ket\psi=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+P_1=\proj1=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+Se il rivelatore restituisce l'esito $1$,
+\[
+P_1\ket\psi=\begin{pmatrix}0&0\\0&1\end{pmatrix}
+\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Normalizzando,
+\[
+\ket\psi\longmapsto\ket1.
+\]
+Una seconda misura immediata di $N$ darà ancora $1$ con probabilità uno.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Interferometro: cammino e uscita come basi}
+\footnotesize
+Descriviamo i due bracci con
+\[
+\ket0=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\ket1=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Il divisore di fascio prepara, idealmente,
+\[
+\ket+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+La misura diretta del cammino usa la base $\{\ket0,\ket1\}$ e dà $1/2,1/2$.
+
+La ricombinazione, invece, misura nella base
+\[
+\ket+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+\ket-=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+Se lo stato è $\ket+$, l'uscita associata a $\ket+$ è certa.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Fase e frangia in forma matriciale}
+\footnotesize
+Inseriamo in un braccio una fase:
+\[
+\ket{\psi_\phi}=\frac1{\sqrt2}\begin{pmatrix}1\\e^{\ii\phi}\end{pmatrix}.
+\]
+La probabilità dell'uscita $+$ è
+\[
+P(+)=|\braket+{\psi_\phi}|^2
+=\left|\frac1{\sqrt2}(1,1)\frac1{\sqrt2}\begin{pmatrix}1\\e^{\ii\phi}\end{pmatrix}\right|^2.
+\]
+Quindi
+\[
+P(+)=\frac14|1+e^{\ii\phi}|^2
+=\frac12(1+\cos\phi),
+\]
+mentre
+\[
+P(-)=\frac12(1-\cos\phi).
+\]
+La fase relativa non è un commento qualitativo: entra numericamente nelle intensità dei due rivelatori.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Un divisore di fascio come matrice di cambio base}
+\footnotesize
+Nel modello reale più semplice, il divisore di fascio agisce come una trasformazione unitaria analoga a
+\[
+B=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Infatti
+\[
+B\ket0=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=\ket+,
+\qquad
+B\ket1=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}=\ket-.
+\]
+Poiché
+\[
+B^2=I,
+\]
+un secondo divisore uguale ricombina le ampiezze nella base originaria.
+
+\begin{formulabox}[La base ha un significato operativo]
+Un dispositivo fisico può realizzare la trasformazione che collega due basi e rendere osservabili componenti diverse dello stesso stato.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Stern--Gerlach: lo stesso calcolo con spin}
+\footnotesize
+Usiamo la stessa algebra per uno spin a due livelli:
+\[
+\ket{z+}=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+\ket{z-}=\begin{pmatrix}0\\1\end{pmatrix},
+\qquad
+S_z=\frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Allora
+\[
+S_z\ket{z+}=\frac{\hbar}{2}\ket{z+}.
+\]
+Se invece si misura lungo $x$, gli autostati sono
+\[
+\ket{x\pm}=\frac1{\sqrt2}\begin{pmatrix}1\\\pm1\end{pmatrix},
+\]
+e quindi lo stato $\ket{z+}$ dà
+\[
+\Prob(x+)=\Prob(x-)=\frac12.
+\]
+Polarizzazione, cammino e spin sono sistemi fisici diversi, ma condividono la stessa algebra a due dimensioni.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Costruire un'osservabile dagli autostati}
+\footnotesize
+Un apparato assegna $+1$ alla polarizzazione diagonale e $-1$ a quella antidiagonale. Allora
+\[
+A=\proj D-\proj A.
+\]
+Calcoliamo i proiettori:
+\[
+\proj D=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\qquad
+\proj A=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Quindi
+\[
+A=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+-\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Costruire l'osservabile dai suoi autostati significa tradurre matematicamente il dispositivo di misura.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Energia degenere: una matrice che non distingue tutto}
+\footnotesize
+Consideriamo tre livelli ortonormali e, per semplicità numerica,
+\[
+H=\begin{pmatrix}
+0&0&0\\
+0&0&0\\
+0&0&2
+\end{pmatrix}
+\]
+nella base $\{\ket{g_1},\ket{g_2},\ket e\}$. L'energia $0$ è degenere: corrisponde al piano generato da $\ket{g_1}$ e $\ket{g_2}$.
+
+Il proiettore su tale autospazio è
+\[
+P_g=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix},
+\qquad
+P_e=\begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix}.
+\]
+La misura dell'energia distingue il piano fondamentale dal livello eccitato, ma non sceglie una direzione dentro il piano degenere.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Energia degenere: probabilità}
+\footnotesize
+Per lo stato
+\[
+\ket\psi=\frac1{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix},
+\]
+calcoliamo le due componenti spettrali:
+\[
+P_g\ket\psi=\frac1{\sqrt3}\begin{pmatrix}1\\1\\0\end{pmatrix},
+\qquad
+P_e\ket\psi=\frac1{\sqrt3}\begin{pmatrix}0\\0\\1\end{pmatrix}.
+\]
+Le probabilità sono le norme quadratiche:
+\[
+\Prob(E_g)=\lVert P_g\ket\psi\rVert^2=\frac13+\frac13=\frac23,
+\]
+\[
+\Prob(E_e)=\lVert P_e\ket\psi\rVert^2=\frac13.
+\]
+L'esito degenere somma le probabilità di tutte le direzioni appartenenti allo stesso autospazio.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Energia degenere: stato dopo l'esito}
+\footnotesize
+Se si osserva $E_g$, lo stato successivo è la proiezione normalizzata sul sottospazio degenere:
+\[
+\ket\psi\longmapsto
+\frac{P_g\ket\psi}{\lVert P_g\ket\psi\rVert}.
+\]
+Poiché
+\[
+P_g\ket\psi=\frac1{\sqrt3}\begin{pmatrix}1\\1\\0\end{pmatrix},
+\qquad
+\lVert P_g\ket\psi\rVert=\sqrt{\frac23},
+\]
+si ottiene
+\[
+\frac{P_g\ket\psi}{\lVert P_g\ket\psi\rVert}
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\\0\end{pmatrix}.
+\]
+La coerenza interna al sottospazio degenere resta conservata.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Sistemi a due livelli: il significato della base}
+\footnotesize
+Molti sistemi quantistici possiedono due stati che, in un opportuno regime sperimentale, possono essere isolati dal resto dello spettro. In quel regime il loro comportamento essenziale è descritto da uno spazio di Hilbert bidimensionale.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.25\textwidth}p{0.33\textwidth}p{0.32\textwidth}}
+\textbf{Sistema fisico} & \textbf{Base scelta} & \textbf{Significato}\\
+\hline
+Atomo a due livelli & $\ket0\equiv\ket g$, $\ket1\equiv\ket e$ & fondamentale/eccitato\\[0.5ex]
+Fotone polarizzato & $\ket0\equiv\ket H$, $\ket1\equiv\ket V$ & polarizzazioni ortogonali\\[0.5ex]
+Spin $1/2$ & $\ket0\equiv\ket{\uparrow_z}$, $\ket1\equiv\ket{\downarrow_z}$ & esiti lungo $z$\\[0.5ex]
+Qubit fisico & due livelli selezionati & piattaforma da specificare\\
+\end{tabular}
+\end{center}
+
+La notazione $\ket0,\ket1$ indica dunque due stati fisici scelti come riferimento, non necessariamente due ``bit'' classici.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Una stessa algebra, molte realizzazioni}
+\footnotesize
+Lo stesso vettore può ricevere interpretazioni fisiche diverse. Per esempio
+\[
+\ket0=\begin{pmatrix}1\\0\end{pmatrix}
+\]
+può rappresentare lo stato fondamentale di un atomo, la polarizzazione orizzontale di un fotone, oppure lo spin ``su'' lungo un asse fissato.
+
+\begin{nucleo}[Evoluzione delle popolazioni]
+L'algebra resta la stessa; cambia il significato fisico attribuito agli stati della base e ai parametri che compaiono negli operatori.
+\end{nucleo}
+
+Questa è la ragione per cui il calcolo matriciale che segue non è un esercizio astratto: è un linguaggio comune per sistemi sperimentali differenti.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{L'Hamiltoniano come descrizione fisica compatta}
+\footnotesize
+Nel caso più semplice, scegliamo come base gli autostati dell'energia. Per un atomo a due livelli possiamo scrivere
+\[
+\ket0\equiv\ket g,
+\qquad
+\ket1\equiv\ket e,
+\qquad
+H=\begin{pmatrix}E_g&0\\0&E_e\end{pmatrix}.
+\]
+Il significato della matrice è immediato:
+\[
+H\ket g=E_g\ket g,
+\qquad
+H\ket e=E_e\ket e.
+\]
+\begin{formulabox}[Termini diagonali]
+I termini diagonali sono le energie associate agli stati scelti come base. Se l'Hamiltoniano è diagonale in quella base, ogni autostato dell'energia evolve senza trasformarsi nell'altro.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Termini fuori diagonale: accoppiamento}
+\footnotesize
+Quando un campo esterno accoppia i due stati, compaiono termini fuori diagonale. Nel modello più elementare:
+\[
+H=\begin{pmatrix}E_0&V\\V^*&E_1\end{pmatrix}.
+\]
+La lettura fisica è la seguente:
+\[
+\boxed{E_0,E_1\longrightarrow\text{energie dei livelli}},
+\qquad
+\boxed{V,V^*\longrightarrow\text{accoppiamento fra i livelli}}.
+\]
+\begin{nucleo}[Effetto dei termini fuori diagonale]
+Un Hamiltoniano diagonale fa accumulare fasi; un Hamiltoniano con termini fuori diagonale può trasferire ampiezza da uno stato all'altro.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Un autostato dell'energia}
+\footnotesize
+Poniamo, sottraendo una costante all'energia di riferimento,
+\[
+H=\begin{pmatrix}0&0\\0&\hbar\omega\end{pmatrix},
+\qquad
+\ket1=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Allora
+\[
+H\ket1=\hbar\omega\ket1.
+\]
+L'equazione di Schrödinger è
+\[
+i\hbar\frac{d}{dt}\ket{\psi(t)}=H\ket{\psi(t)}.
+\]
+Nel caso iniziale $\ket{\psi(0)}=\ket1$, essa diventa
+\[
+i\hbar\frac{d}{dt}\ket{\psi(t)}=\hbar\omega\ket{\psi(t)}.
+\]
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Autostato dell'energia: soluzione}
+\footnotesize
+La soluzione dell'equazione precedente è
+\[
+\ket{\psi(t)}=e^{-\ii\omega t}\ket1.
+\]
+Il fattore $e^{-\ii\omega t}$ moltiplica l'intero vettore: è dunque una fase globale.
+
+\begin{nucleo}[Conseguenza dell'evoluzione di un autostato]
+Un autostato dell'Hamiltoniano non cambia fisicamente nel tempo: tutte le probabilità di misura restano le stesse. Il vettore si muove nello spazio matematico, ma il raggio fisico rimane immutato.
+\end{nucleo}
+
+Questa è la forma più semplice dell'idea di stato stazionario.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Schrödinger in coordinate}
+\footnotesize
+Prepariamo ora una sovrapposizione,
+\[
+\ket{\psi(0)}=\ket+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+\ket{\psi(t)}=\begin{pmatrix}a(t)\\b(t)\end{pmatrix}.
+\]
+L'equazione di Schrödinger diventa
+\[
+i\hbar\begin{pmatrix}\dot a\\\dot b\end{pmatrix}
+=
+\begin{pmatrix}0&0\\0&\hbar\omega\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}.
+\]
+Quindi
+\[
+i\hbar\dot a=0,
+\qquad
+i\hbar\dot b=\hbar\omega b.
+\]
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Sovrapposizione: fase relativa}
+\footnotesize
+Con $a(0)=b(0)=1/\sqrt2$ si ottiene
+\[
+a(t)=\frac1{\sqrt2},
+\qquad
+b(t)=\frac{e^{-\ii\omega t}}{\sqrt2}.
+\]
+Dunque
+\[
+\ket{\psi(t)}=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\ e^{-\ii\omega t}\end{pmatrix}.
+\]
+Se misuriamo l'energia, le probabilità restano costanti:
+\[
+\Prob(E_0)=\frac12,
+\qquad
+\Prob(E_1)=\frac12.
+\]
+L'evoluzione non è nelle popolazioni energetiche, ma nella fase relativa fra le due componenti.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La fase relativa diventa una probabilità}
+\footnotesize
+Misuriamo nella base
+\[
+\ket+=\frac{\ket0+\ket1}{\sqrt2},
+\qquad
+\ket-=\frac{\ket0-\ket1}{\sqrt2}.
+\]
+Allora
+\[
+\braket{+}{\psi(t)}=\frac{1+e^{-\ii\omega t}}{2},
+\qquad
+\Prob(+)=\left|\frac{1+e^{-\ii\omega t}}{2}\right|^2.
+\]
+La probabilità cambia nel tempo perché questa base fa interferire le due componenti energetiche.
+
+\begin{nucleo}[Fase dinamica e interferenza]
+Come già osservato nella doppia fenditura, la fase relativa fra due alternative non viene letta direttamente: diventa visibile quando le alternative vengono ricombinate.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Calcolo della probabilità}
+\footnotesize
+Svolgiamo il modulo quadrato:
+\[
+\left|1+e^{-\ii\omega t}\right|^2
+=(1+e^{-\ii\omega t})(1+e^{\ii\omega t})
+=2+2\cos\omega t.
+\]
+Poiché
+\[
+2+2\cos\omega t=4\cos^2\frac{\omega t}{2},
+\]
+segue
+\[
+\Prob(+)=\cos^2\frac{\omega t}{2},
+\qquad
+\Prob(-)=\sin^2\frac{\omega t}{2}.
+\]
+\begin{nucleo}[Base energetica e base interferometrica]
+La misura dell'energia non vede la fase relativa; la misura nella base $\{\ket+,\ket-\}$ la converte in una diversa distribuzione di probabilità.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Tre istanti caratteristici}
+\footnotesize
+Dalla formula
+\[
+\Prob(+)=\cos^2\frac{\omega t}{2},
+\qquad
+\Prob(-)=\sin^2\frac{\omega t}{2}
+\]
+si leggono tre casi semplici:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|c|c}
+\textbf{tempo} & \textbf{stato, fissata la fase globale} & \textbf{probabilità}\\
+\hline
+$0$ & $\ket+$ & $\Prob(+)=1$\\
+$\pi/(2\omega)$ & $(\ket0-i\ket1)/\sqrt2$ & $\Prob(+)=\Prob(-)=1/2$\\
+$\pi/\omega$ & $\ket-$ & $\Prob(-)=1$\\
+\end{tabular}
+\end{center}
+Lo stato non cambia popolazione energetica; cambia il modo in cui interferisce in un'altra base.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Un accoppiamento fra i livelli}
+\footnotesize
+Un campo esterno può accoppiare i due stati: per esempio un campo elettromagnetico su una transizione atomica, oppure un campo trasverso per uno spin. Nel modello più semplice:
+\[
+H=\frac{\hbar\Omega}{2}X
+=\frac{\hbar\Omega}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Poiché $X^2=I$,
+\[
+e^{-\ii Ht/\hbar}
+=e^{-\ii\Omega tX/2}
+=I\cos\frac{\Omega t}{2}-\ii X\sin\frac{\Omega t}{2}.
+\]
+Questo Hamiltoniano accoppia le due direzioni della base e produce trasferimento di popolazione fra i livelli.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Oscillazione di popolazione}
+\footnotesize
+Applicando l'evoluzione a $\ket0$ si ottiene
+\[
+\ket{\psi(t)}=
+\cos\frac{\Omega t}{2}\ket0
+-i\sin\frac{\Omega t}{2}\ket1.
+\]
+Le probabilità sono quindi
+\[
+\Prob(0,t)=\cos^2\frac{\Omega t}{2},
+\qquad
+\Prob(1,t)=\sin^2\frac{\Omega t}{2}.
+\]
+Ai tempi caratteristici:
+\[
+t=0:\quad\ket{\psi}=\ket0,
+\qquad
+t=\frac{\pi}{\Omega}:\quad\ket{\psi}=-i\ket1\sim\ket1.
+\]
+L'accoppiamento trasferisce ampiezza da un livello all'altro, fino a invertire la popolazione nel tempo $\pi/\Omega$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Esercizi di consolidamento in coordinate}
+\scriptsize
+Gli esercizi precedenti hanno svolto i passaggi essenziali. Restano alcune verifiche brevi, utili per rendere automatico il metodo.
+
+\begin{verificabox}[Da svolgere]
+\begin{enumerate}
+\item Verificare con una moltiplicazione che $\ket D=\tfrac1{\sqrt2}(1,1)^T$ è autostato di $X$, ma non di $Z$.
+\item Costruire la matrice dell'osservabile che assegna valore $+2$ a $\ket R$ e valore $-2$ a $\ket L$.
+\item Per $\ket\psi=\tfrac35\ket H+\tfrac45\ket V$, calcolare probabilità e stato successivo dopo una misura $H/V$.
+\item Per lo stesso stato, ripetere il calcolo nella base $D/A$.
+\item Per $H=\operatorname{diag}(0,\Delta)$, stabilire quali preparazioni sono stazionarie e quali producono probabilità oscillanti in una misura nella base $\{\ket+,\ket-\}$.
+\end{enumerate}
+\end{verificabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La misura proiettiva e lo stato successivo all'esito}
+\footnotesize
+\begin{center}
+\begingroup\impostascala{0.28}\DiagMisuraProiezione\endgroup
+\end{center}
+
+\begin{nucleo}[Lettura del diagramma]
+La componente dell'autospazio osservato viene conservata e rinormalizzata; le componenti ortogonali non sono più ricostruibili dal solo stato finale condizionato.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Valore atteso e varianza}
+\footnotesize
+Ripetendo molte volte la stessa misura su copie identicamente preparate, la media statistica degli esiti è
+\[
+\langle A\rangle_\psi=\sum_a a\,\Prob(a).
+\]
+Usando la decomposizione spettrale e la regola di Born si ottiene
+\[
+\langle A\rangle_\psi=\bra\psi A\ket\psi.
+\]
+
+La dispersione dei risultati è misurata dalla varianza:
+\[
+(\Delta A)^2=\langle A^2\rangle-\langle A\rangle^2.
+\]
+
+Il valore atteso non è necessariamente un esito possibile della misura; è una media su un insieme di prove ripetute.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Il valore atteso non è necessariamente un esito}
+\footnotesize
+Consideriamo lo stato $\ket0$ e l'operatore
+\[
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Poiché $X\ket0=\ket1$,
+\[
+\langle X\rangle=\bra0X\ket0=0.
+\]
+D'altra parte $X^2=I$, dunque
+\[
+\langle X^2\rangle=1,
+\qquad
+(\Delta X)^2=1-0^2=1.
+\]
+
+La misura di $X$ su $\ket0$ dà gli esiti $+1$ e $-1$ con probabilità $1/2$ ciascuno: la media è nulla, ma nessuna singola misura restituisce il valore $0$.
+\end{frame}
+
+\begin{frame}
+\frametitle{Due apparati, due domande che non coincidono}
+\small
+La stessa incompatibilità, espressa dal formalismo degli operatori non commutanti, acquista qui una forma sperimentale precisa. Possiamo costruire un apparato che distingua i cammini, oppure un apparato che li ricombini e distingua le uscite interferometriche.
+
+Non stiamo interrogando lo stesso oggetto con due etichette diverse. Cambia l'intera procedura di misura:
+\begin{itemize}
+  \item nel primo caso rendiamo fisicamente distinguibili $L$ e $R$;
+  \item nel secondo preserviamo la coerenza fra i cammini e misuriamo $+$ e $-$.
+\end{itemize}
+
+Le matrici $Z$ e $X$ che compariranno nelle slide successive sono la rappresentazione algebrica di queste due configurazioni sperimentali.
+\end{frame}
+
+\begin{frame}
+\frametitle{Le due domande sperimentali}
+\footnotesize
+La doppia fenditura pone due domande diverse.
+
+\begin{block}{Domanda di cammino}
+«Il fotone è passato da $L$ o da $R$?»
+\[
+W=\ket L\bra L-\ket R\bra R
+=\begin{pmatrix}1&0\\0&-1\end{pmatrix}=Z.
+\]
+\end{block}
+
+\begin{block}{Domanda di interferenza}
+«Il fotone esce nel canale $+$ o nel canale $-$?»
+\[
+F=\ket+\bra+ -\ket-\bra-
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}=X.
+\]
+\end{block}
+\vspace{-1.2em}
+\end{frame}
+
+\begin{frame}
+\frametitle{Le due osservabili non commutano}
+\footnotesize
+Calcoliamo esplicitamente:
+\[
+WF=ZX
+=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}
+=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Invece
+\[
+FW=XZ
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix}
+=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Dunque
+\[
+[W,F]=WF-FW
+=\begin{pmatrix}0&2\\-2&0\end{pmatrix}\ne0.
+\]
+\end{frame}
+
+\begin{frame}
+\frametitle{Non commutatività delle due procedure}
+\par\vspace{0.30em}
+\small
+Il conto precedente non è un artificio algebrico: traduce due scelte sperimentali diverse.
+
+\begin{itemize}
+  \item Misurare $W$ significa rendere distinguibili i cammini.
+  \item Misurare $F$ significa ricombinare i cammini e osservare la frangia.
+  \item Le due procedure non sono due letture passive di un medesimo archivio di informazioni.
+\end{itemize}
+
+\begin{nucleo}[Incompatibilità delle due domande sperimentali]
+L'incompatibilità non viene attribuita a un urto accidentale o a un difetto dello strumento. Le due domande sono rappresentate da osservabili che non possiedono una base comune di autostati: uno stato nel quale il cammino è perfettamente definito non è, nello stesso tempo, uno stato con un esito interferometrico definito.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Che cosa significa non commutare}
+\small
+Il commutatore $[W,F]\ne0$ non va letto come una semplice moltiplicazione da eseguire in laboratorio. $W$ e $F$ sono osservabili: per descrivere misure effettive occorrono i loro proiettori e l'aggiornamento dello stato.
+
+\begin{columns}[T,onlytextwidth]
+\column{0.50\textwidth}
+\begin{block}{Misura di cammino}
+\[
+P_L=\ket L\bra L,
+\qquad
+P_R=\ket R\bra R.
+\]
+\end{block}
+\column{0.46\textwidth}
+\begin{block}{Misura interferometrica}
+\[
+P_+=\ket+\bra+,
+\qquad
+P_-=\ket-\bra-.
+\]
+\end{block}
+\end{columns}
+
+\begin{nucleo}[Lettura corretta]
+La non commutatività dice che le due misure non possiedono una decomposizione comune in autostati: rendere certo il cammino modifica le probabilità della misura interferometrica.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Il commutatore e l'ordine delle operazioni}
+\scriptsize
+Il commutatore di due operatori è
+\[
+[A,B]=AB-BA.
+\]
+Esso misura la differenza fra i due ordini di applicazione.
+
+\begin{esempio}[Commutatore di due osservabili]
+Con
+\[
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad
+Y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},
+\qquad
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\]
+si ottiene
+\[
+XY=\ii Z,
+\qquad
+YX=-\ii Z,
+\]
+e quindi
+\[
+[X,Y]=2\ii Z.
+\]
+\end{esempio}
+
+Queste matrici torneranno nello studio dei qubit; qui servono come esempi minimi di operatori autoaggiunti non commutanti.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Compatibilità delle osservabili proiettive}
+\footnotesize
+Nel caso finito-dimensionale e proiettivo, due osservabili autoaggiunte commutano se e solo se ammettono una base ortonormale comune di autovettori, tenendo conto degli eventuali sottospazi degeneri.
+
+\begin{itemize}
+\item Se $[A,B]=0$, le misure proiettive associate sono compatibili: si possono organizzare gli esiti in una decomposizione comune.
+\item Se $[A,B]\ne0$, manca in generale una base comune completa; possono però esistere singoli autovettori comuni.
+\item In quest'ultimo caso l'ordine delle misure può modificare le statistiche successive.
+\end{itemize}
+
+La non commutatività non va dunque identificata con una mera perturbazione strumentale: è una proprietà algebrica delle osservabili, dalla quale discendono precise conseguenze sulle misure compatibili.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La dipendenza dall'ordine delle operazioni}
+\footnotesize
+I due cammini del diagramma corrispondono ai due ordini di applicazione degli operatori.
+
+\diagrammacommentato[0.42]{\DiagCommutatore}{%
+Il cammino superiore applica prima $A$ e poi $B$; quello inferiore applica prima $B$ e poi $A$. Se il commutatore si annulla, i due risultati coincidono per ogni stato. Se non si annulla, la differenza fra i punti di arrivo è precisamente l'azione di $[A,B]$ sullo stato considerato.}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Quando due grandezze possono avere valore definito insieme}
+\footnotesize
+La non commutatività non implica che una misura sia necessariamente rozza: stabilisce che non sempre esiste uno stato nel quale due grandezze siano simultaneamente definite.
+
+\begin{nucleo}[Autostati comuni]
+Se uno stato normalizzato $\ket\psi$ soddisfa
+\[
+A\ket\psi=a\ket\psi,
+\qquad
+B\ket\psi=b\ket\psi,
+\]
+allora una misura proiettiva di $A$ dà certamente $a$ e una misura proiettiva di $B$ dà certamente $b$.
+\end{nucleo}
+
+Quando due osservabili ammettono una base ortonormale comune di autostati, ogni vettore della base attribuisce simultaneamente un valore definito a entrambe. Quando una tale base comune manca, non è possibile preparare, in generale, stati che rendano certe tutte e due le misure.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Il significato fisico della non commutatività}
+\footnotesize
+Nel caso proiettivo finito-dimensionale, la commutazione è la condizione algebrica che consente una descrizione comune degli esiti.
+
+\begin{formulabox}[Compatibilità]
+Se
+\[
+[A,B]=0,
+\]
+le due osservabili possiedono una decomposizione spettrale comune. Gli esiti di $A$ e quelli di $B$ possono allora essere pensati come etichette simultanee dello stesso stato.
+\end{formulabox}
+
+Se invece $[A,B]\ne0$, la misura di una delle due osservabili può trasformare lo stato in modo tale da rendere indeterminata l'altra. Non si tratta di ignoranza classica: manca, nella struttura degli stati, una base che assegni insieme tutti i valori richiesti.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Due prodotti in ordine diverso}
+\footnotesize
+Consideriamo le due osservabili
+\[
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\qquad
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Il primo prodotto vale
+\[
+XZ=
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+=
+\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Il secondo, nello stesso spazio e sugli stessi stati, vale invece
+\[
+ZX=
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+=
+\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Il calcolo mostra già che le due operazioni non sono intercambiabili.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Il commutatore di $X$ e $Z$}
+\footnotesize
+Per definizione,
+\[
+[X,Z]=XZ-ZX.
+\]
+Sostituendo i due prodotti appena calcolati,
+\[
+[X,Z]=
+\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+-
+\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+=
+\begin{pmatrix}0&-2\\2&0\end{pmatrix}.
+\]
+\begin{formulabox}[Il commutatore è non nullo]
+\[
+[X,Z]=\begin{pmatrix}0&-2\\2&0\end{pmatrix}\ne0.
+\]
+La non commutatività significa che non esiste una base ortonormale comune nella quale entrambe le osservabili siano simultaneamente diagonali.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Assenza di autostati comuni}
+\footnotesize
+Gli autostati di $Z$ sono
+\[
+Z\ket0=+\ket0,
+\qquad
+Z\ket1=-\ket1.
+\]
+Se uno stato ha valore definito di $Z$, esso è, salvo fase e normalizzazione, $\ket0$ oppure $\ket1$. Ma
+\[
+X\ket0=\ket1,
+\qquad
+X\ket1=\ket0,
+\]
+e nessuno dei due risultati è proporzionale allo stato iniziale.
+\begin{nucleo}[Certezza incompatibile nelle due basi]
+Uno stato che rende certa la misura di $Z$ non rende certa la misura di $X$: le due domande sperimentali esigono preparazioni diverse.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Certezza per $Z$, dispersione per $X$}
+\footnotesize
+Prepariamo il sistema nello stato $\ket0$. Per $Z$ si ha
+\[
+Z\ket0=+\ket0,
+\qquad
+P_Z(+1)=1,
+\qquad
+P_Z(-1)=0.
+\]
+Per $X$ occorre invece usare gli autostati
+\[
+\ket+=\frac{\ket0+\ket1}{\sqrt2},
+\qquad
+\ket-=\frac{\ket0-\ket1}{\sqrt2}.
+\]
+Poiché
+\[
+\ket0=\frac{\ket++\ket-}{\sqrt2},
+\]
+le probabilità sono
+\[
+P_X(+1)=\left|\braket{+}{0}\right|^2=\frac12,
+\qquad
+P_X(-1)=\left|\braket{-}{0}\right|^2=\frac12.
+\]
+La certezza rispetto a $Z$ è accompagnata da massima indeterminazione rispetto a $X$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Hamiltoniano e osservabili conservate}
+\footnotesize
+L'Hamiltoniano determina l'evoluzione temporale. Perciò la compatibilità con l'Hamiltoniano ha un significato dinamico, non soltanto algebrico.
+
+\begin{itemize}
+\item Se un'osservabile $A$ commuta con $H$, le due grandezze possono avere autostati comuni; in un sistema chiuso, $A$ è allora candidata a rimanere definita durante l'evoluzione.
+\item Se $A$ non commuta con $H$, un autostato di $A$ non è, in generale, uno stato stazionario: l'evoluzione modifica le fasi relative e quindi le probabilità delle misure successive di $A$.
+\end{itemize}
+
+Per esempio, con
+\[
+H_{0}=\frac{\hbar\omega}{2}Z,
+\]
+l'osservabile $Z$ è compatibile con l'energia, mentre $X$ non lo è. Gli autostati di $Z$ sono stazionari; gli autostati di $X$ evolvono acquistando una fase relativa fra $\ket0$ e $\ket1$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Posizione e quantità di moto}
+\footnotesize
+Il caso più noto è quello di posizione e quantità di moto. Qui il formalismo non è più finito-dimensionale, ma la struttura resta la stessa: le due osservabili non possiedono autostati comuni normalizzabili.
+
+\begin{formulabox}[Relazione canonica]
+\[
+[x,p]=\ii\hbar I.
+\]
+Di conseguenza non esiste uno stato nel quale posizione e quantità di moto siano entrambe perfettamente determinate.
+\end{formulabox}
+
+Uno stato molto localizzato nello spazio richiede una sovrapposizione ampia di componenti di momento; uno stato con momento molto definito è invece esteso nello spazio. La disuguaglianza di Heisenberg rende quantitativa questa opposizione.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Energia e tempo: una precisazione necessaria}
+\footnotesize
+Il caso energia-tempo va trattato con maggiore cautela: nel formalismo ordinario il tempo è un parametro dell'evoluzione, non un'osservabile rappresentata da un operatore analogo a $x$ o $p$.
+
+\begin{nucleo}[Fasi energetiche ed evoluzione osservabile]
+Se lo stato è un autostato dell'Hamiltoniano, l'evoluzione produce soltanto una fase globale e le proprietà fisiche restano stazionarie. Se invece lo stato contiene più energie, le componenti acquistano fasi diverse e lo stato cambia fisicamente nel tempo.
+\end{nucleo}
+
+Per questo una grande indeterminazione energetica è associata a un'evoluzione più rapida, mentre energia perfettamente definita significa assenza di evoluzione osservabile dello stato puro.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Dall'apparato alle due basi}
+\footnotesize
+La doppia fenditura, o un interferometro a due bracci, pone due domande sperimentali diverse. Le matrici non vengono scelte dopo il fatto: sono gli apparati a stabilire quale base viene interrogata.
+
+\begin{itemize}
+\item Con rivelatori nei bracci si chiede: quale cammino è stato seguito? La base naturale è $\{\ket L,\ket R\}$.
+\item Con il ricombinatore, invece, i cammini non vengono letti separatamente: le ampiezze si sommano o si sottraggono prima della rivelazione.
+\item Cammino separato e interferenza sono due modi diversi di interrogare lo stesso spazio di Hilbert.
+\item L'osservabile è la traduzione matematica della domanda posta dall'apparato.
+\end{itemize}
+
+\begin{nucleo}[Obiettivo]
+Costruiremo le due osservabili partendo dagli apparati e mostreremo, con il calcolo, che non commutano.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{L'osservabile di cammino}
+\footnotesize
+Nella base dei due cammini $\{\ket L,\ket R\}$, la domanda fisica è: quale rivelatore di braccio scatta? Assegniamo il valore $+1$ al braccio sinistro e il valore $-1$ al braccio destro. L'osservabile corrispondente è
+\[
+W=\ket L\bra L-\ket R\bra R.
+\]
+Nella base ordinata $\{\ket L,\ket R\}$,
+\[
+\ket L\bra L=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+\ket R\bra R=\begin{pmatrix}0&0\\0&1\end{pmatrix},
+\]
+quindi
+\[
+W=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Autostati di cammino}
+\footnotesize
+La matrice appena ottenuta agisce sui due cammini nel modo seguente:
+\[
+W\ket L=+\ket L,\qquad W\ket R=-\ket R.
+\]
+Gli autostati di $W$ sono dunque i cammini stessi. Se lo stato è $\ket L$, l'esito $+1$ è certo; se lo stato è $\ket R$, l'esito $-1$ è certo.
+
+\begin{formulabox}[Dalla domanda sperimentale al proiettore]
+Misurare $W$ significa trasformare la domanda sperimentale ``quale cammino?'' in una misura proiettiva sulla base dei cammini.
+\end{formulabox}
+
+Su una sovrapposizione
+\[
+\ket{\psi_\phi}=\frac{\ket L+e^{\ii\phi}\ket R}{\sqrt2},
+\]
+la misura di $W$ non legge la fase relativa: dà $L$ o $R$ con probabilità $1/2$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Il ricombinatore}
+\footnotesize
+Senza rivelatori nei bracci, i due cammini arrivano a un ricombinatore simmetrico. Con una scelta reale delle fasi, esso agisce così:
+\[
+\ket L\longmapsto \frac{\ket{D_+}+\ket{D_-}}{\sqrt2},\qquad
+\ket R\longmapsto \frac{\ket{D_+}-\ket{D_-}}{\sqrt2}.
+\]
+Se prima del ricombinatore lo stato è
+\[
+\ket\psi=\alpha\ket L+\beta\ket R,
+\]
+allora, per linearità,
+\[
+\ket\psi_{\rm out}=\frac{\alpha+\beta}{\sqrt2}\ket{D_+}
++\frac{\alpha-\beta}{\sqrt2}\ket{D_-}.
+\]
+\medskip
+\textbf{Significato.} Il ricombinatore non legge i cammini separati: rende osservabile la somma o la differenza delle ampiezze.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Probabilità d'uscita}
+\footnotesize
+Dallo stato in uscita
+\[
+\ket\psi_{\rm out}=\frac{\alpha+\beta}{\sqrt2}\ket{D_+}
++\frac{\alpha-\beta}{\sqrt2}\ket{D_-}
+\]
+si ricavano subito le probabilità dei due rivelatori:
+\[
+P(D_+)=\left|\frac{\alpha+\beta}{\sqrt2}\right|^2,
+\qquad
+P(D_-)=\left|\frac{\alpha-\beta}{\sqrt2}\right|^2.
+\]
+Le probabilità dipendono dalla relazione di fase fra $\alpha$ e $\beta$: perciò il ricombinatore è sensibile alla coerenza fra i due cammini.
+
+\begin{formulabox}[Uscite coerenti del ricombinatore]
+I rivelatori d'uscita non rispondono alla domanda ``sinistra o destra?'', ma alla domanda ``somma o differenza coerente?''.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Gli stati d'interferenza}
+\footnotesize
+Le formule del ricombinatore mostrano che l'uscita $D_+$ è certa quando, prima della ricombinazione, lo stato è
+\[
+\ket+=\frac{\ket L+\ket R}{\sqrt2},
+\]
+mentre l'uscita $D_-$ è certa quando lo stato è
+\[
+\ket-=\frac{\ket L-\ket R}{\sqrt2}.
+\]
+Infatti, ponendo $\alpha=\beta=1/\sqrt2$, si ottiene
+\[
+P(D_+)=1,\qquad P(D_-)=0,
+\]
+mentre ponendo $\alpha=1/\sqrt2$ e $\beta=-1/\sqrt2$ si ottiene
+\[
+P(D_+)=0,\qquad P(D_-)=1.
+\]
+Il ricombinatore distingue dunque due stati coerenti: la somma e la differenza delle ampiezze di cammino.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{L'osservabile d'interferenza}
+\footnotesize
+L'osservabile che distingue le due uscite è
+\[
+F=\ket+\bra+ - \ket-\bra-.
+\]
+Sviluppiamo i proiettori nella base $\{\ket L,\ket R\}$:
+\[
+\ket+\bra+=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\qquad
+\ket-\bra-=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Dunque
+\[
+F=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+-\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+\begin{formulabox}[Matrice del ricombinatore]
+La matrice non è scelta ad hoc: è la traduzione del ricombinatore e dei due rivelatori d'uscita.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{I due prodotti}
+\footnotesize
+Le due domande fisiche sono rappresentate da
+\[
+W=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\qquad
+F=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Calcoliamo i prodotti nei due ordini:
+\[
+FW=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\]
+\[
+WF=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+I due prodotti non coincidono: l'ordine delle due domande modifica il risultato algebrico.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Il commutatore}
+\footnotesize
+Dal calcolo precedente,
+\[
+FW=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\qquad
+WF=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Pertanto
+\[
+[F,W]=FW-WF
+=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+-\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+=\begin{pmatrix}0&-2\\2&0\end{pmatrix}\ne0.
+\]
+\begin{nucleo}[Incompatibilità degli apparati]
+L'apparato di cammino e l'apparato interferometrico corrispondono a due osservabili incompatibili. Non esiste una base nella quale siano entrambe simultaneamente diagonali.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La fase relativa produce le frange}
+\scriptsize
+Prima della ricombinazione, poniamo
+\[
+\ket{\psi_\phi}=\frac{\ket L+e^{\ii\phi}\ket R}{\sqrt2}.
+\]
+La probabilità dell'uscita $D_+$ è la probabilità della proiezione su $\ket+$:
+\[
+P(D_+)=\left|\braket{+}{\psi_\phi}\right|^2.
+\]
+Poiché
+\[
+\braket{+}{\psi_\phi}=\frac{1}{2}(1+e^{\ii\phi}),
+\]
+segue
+\[
+P(D_+)=\frac14|1+e^{\ii\phi}|^2
+=\frac12(1+\cos\phi).
+\]
+Analogamente,
+\[
+P(D_-)=\frac12(1-\cos\phi).
+\]
+La frangia non è il risultato della lettura separata dei cammini, ma della loro ricombinazione coerente.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La misura di cammino cancella la fase}
+\footnotesize
+Se si misura la fenditura attraversata, gli esiti hanno probabilità
+\[
+P(L)=P(R)=\frac12.
+\]
+Dopo l'esito $L$ lo stato è $\ket L$; dopo l'esito $R$ lo stato è $\ket R$. In entrambi i casi, dopo il ricombinatore,
+\[
+P(D_+|L)=\left|\braket{+}{L}\right|^2=\frac12,
+\qquad
+P(D_+|R)=\left|\braket{+}{R}\right|^2=\frac12.
+\]
+Senza selezionare l'esito della misura di cammino,
+\[
+P(D_+)=\frac12\cdot\frac12+\frac12\cdot\frac12=\frac12,
+\]
+indipendente da $\phi$.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Cammino e interferenza: conseguenza sperimentale}
+\footnotesize
+Il calcolo precedente consente di separare nettamente due idee che spesso vengono confuse.
+
+\begin{itemize}
+\item La misura di cammino non distrugge l'interferenza perché esercita necessariamente un urto meccanico macroscopico sul fotone.
+\item La distrugge perché rende disponibile l'informazione che distingue $\ket L$ da $\ket R$ e sostituisce la sovrapposizione coerente con alternative esclusive.
+\item Una volta selezionato il cammino, la fase relativa fra $\ket L$ e $\ket R$ non può più manifestarsi nelle probabilità d'uscita.
+\item La non commutatività $[F,W]\ne0$ è la forma algebrica di questo fatto sperimentale.
+\end{itemize}
+
+\begin{formulabox}[Complementarità fra le due misure]
+Conoscere il cammino e osservare l'interferenza richiedono due misure incompatibili sulla stessa preparazione.
+\end{formulabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Senza misura di cammino: interferenza certa}
+\small
+Prepariamo lo stato interferometrico
+\[
+\ket+=\frac{\ket L+\ket R}{\sqrt2}.
+\]
+Se misuriamo direttamente l'osservabile $F$, l'esito $+$ è certo:
+\[
+P_F(+)=|\braket{+}{+}|^2=1.
+\]
+\begin{nucleo}[La ricombinazione conserva la fase relativa]
+Le due alternative di cammino sono rimaste coerenti e vengono ricombinate nella base $\{\ket+,\ket-\}$.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Con misura di cammino: l'interferenza cambia}
+\footnotesize
+Se prima misuriamo il cammino e poi dimentichiamo l'esito, accadono due casi:
+\[
+P(L)=P(R)=\frac12,
+\qquad
+\ket+\longmapsto \ket L \text{ oppure } \ket R.
+\]
+Dopo uno qualunque dei due esiti di cammino,
+\[
+P_F(+|L)=|\braket{+}{L}|^2=\frac12,
+\qquad
+P_F(+|R)=|\braket{+}{R}|^2=\frac12.
+\]
+Perciò
+\[
+P_F(+\;\hbox{dopo misura di cammino})=\frac12.
+\]
+\begin{teoriabox}[Interazione di misura e perdita di coerenza]
+La perdita d'interferenza non dipende dalla lettura dell'esito: basta che l'interazione di misura correli il cammino a stati distinguibili dell'apparato.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Una misura ideale come correlazione}
+\footnotesize
+Sia $\ket{E_0}$ lo stato iniziale del marcatore. Una misura di cammino non distruttiva può essere schematizzata da
+\[
+\ket L\ket{E_0}\longmapsto\ket L\ket{E_L},
+\qquad
+\ket R\ket{E_0}\longmapsto\ket R\ket{E_R}.
+\]
+Per linearità, una sovrapposizione evolve in
+\[
+\frac{\ket L+e^{\ii\phi}\ket R}{\sqrt2}\ket{E_0}
+\longmapsto
+\frac{\ket L\ket{E_L}+e^{\ii\phi}\ket R\ket{E_R}}{\sqrt2}.
+\]
+
+\begin{nucleo}[Lo stato complessivo resta coerente]
+La fase non è necessariamente distrutta nell'insieme cammino--marcatore: viene trasferita nelle correlazioni fra i due sistemi.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Descrivere soltanto il cammino}
+\footnotesize
+Se il marcatore non viene misurato, le probabilità del fotone si calcolano con la matrice ridotta
+\[
+\rho_{\mathrm c}=\operatorname{Tr}_{E}\!\left(\ket\Psi\!\bra\Psi\right).
+\]
+Il risultato è
+\[
+\rho_{\mathrm c}=\frac12\begin{pmatrix}
+1 & e^{-\ii\phi}\braket{E_R}{E_L}\\
+e^{\ii\phi}\braket{E_L}{E_R} & 1
+\end{pmatrix}.
+\]
+
+\begin{teoriabox}[Traccia parziale]
+L'operazione somma su una base completa del sistema non osservato. Non descrive una scelta cosciente: produce tutte le statistiche accessibili con misure eseguite soltanto sul cammino.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Il prodotto interno attenua le coerenze}
+\small
+Gli elementi fuori diagonale della matrice ridotta vengono moltiplicati da
+\[
+\gamma=\braket{E_R}{E_L}.
+\]
+Ne seguono tre regimi:
+\begin{itemize}
+  \item $|\gamma|=1$: i marcatori sono fisicamente equivalenti e la coerenza è piena;
+  \item $0<|\gamma|<1$: gli stati sono parzialmente distinguibili;
+  \item $\gamma=0$: gli stati sono ortogonali e la coerenza locale scompare.
+\end{itemize}
+
+Le popolazioni dei cammini rimangono $1/2$; cambia la possibilità di farli interferire.
+\end{frame}
+
+\begin{frame}
+\frametitle{Una traccia può esistere anche senza essere letta}
+\small
+Supponiamo di non assorbire il fotone sui due cammini, ma di lasciare su un sistema ausiliario una traccia diversa: una diversa polarizzazione, uno stato diverso di un atomo, oppure una qualunque marcatura fisica capace di distinguere $L$ da $R$.
+
+Lo sperimentatore potrebbe anche decidere di non leggere mai questa marcatura. Ciò che conta è che i due cammini abbiano lasciato conseguenze fisiche distinguibili.
+
+\begin{nucleo}[Informazione codificata fisicamente]
+L'informazione di cammino non deve necessariamente trovarsi nella mente di un osservatore. Può essere codificata nello stato di un altro sistema con il quale il fotone si è correlato.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Perché una traccia modifica ciò che osserviamo}
+\footnotesize
+L'interferenza è massima quando le due alternative lasciano indistinguibili i gradi di libertà che non vengono osservati; si riduce progressivamente quando tali gradi di libertà conservano una traccia capace di distinguere i cammini.
+
+\begin{itemize}
+  \item Senza traccia: i due cammini conducono allo stesso stato dell'apparato.
+  \item Con traccia distinguibile: il cammino è scritto in un altro sistema.
+  \item Nei casi intermedi: la somiglianza fra le tracce stabilisce quanta interferenza rimane.
+\end{itemize}
+
+\begin{nucleo}[Criterio di distinguibilità]
+Il problema non è la coscienza dell'osservatore, né un urto generico: è se l'apparato conserva informazione capace di distinguere le alternative.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Perché l'informazione di cammino cancella le frange}
+\small
+Se un apparato lascia una traccia diversa a seconda del cammino, lo stato diventa
+\[
+\ket\Psi
+=\frac{\ket L\ket{E_L}+e^{\ii\phi}\ket R\ket{E_R}}{\sqrt2}.
+\]
+Qui $\ket{E_L}$ e $\ket{E_R}$ sono gli stati del rivelatore, dell'ambiente o di qualunque sistema che possa conservare informazione di cammino.
+
+\begin{nucleo}[Correlazione fra cammino e marcatore]
+La riduzione dell'interferenza dipende dalla correlazione fra cammino e sistema ausiliario: quando i due cammini sono associati a stati ortogonali del marcatore, il termine d'interferenza scompare nella statistica del solo cammino.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Distinguibilità delle tracce e sovrapposizione degli stati}
+\small
+Gli stati $\ket{E_L}$ e $\ket{E_R}$ descrivono la risposta del sistema ausiliario ai due cammini; il loro prodotto interno quantifica la sovrapposizione fra le due risposte.
+
+\begin{itemize}
+  \item Se $\ket{E_L}=\ket{E_R}$, il resto dell'apparato non contiene alcun indizio sul cammino.
+  \item Se $\braket{E_L}{E_R}=0$, le due tracce sono perfettamente distinguibili.
+  \item Nei casi intermedi, l'informazione disponibile è parziale e la visibilità delle frange si riduce gradualmente.
+\end{itemize}
+
+La quantità $|\braket{E_L}{E_R}|$ acquista quindi un significato immediatamente operativo: esprime il grado di sovrapposizione fra gli stati associati alle due alternative.
+\end{frame}
+
+\begin{frame}
+\frametitle{Il termine di interferenza}
+\footnotesize
+Per l'uscita $+$, con
+\[
+\ket+=\frac{\ket L+\ket R}{\sqrt2},
+\]
+l'ampiezza dipende dalla sovrapposizione degli stati del rivelatore.
+
+La probabilità è
+\[
+P_+(\phi)
+=\frac12\left[1+\operatorname{Re}\left(e^{\ii\phi}\braket{E_L}{E_R}\right)\right].
+\]
+Se poniamo
+\[
+\gamma=\braket{E_L}{E_R},
+\]
+l'interferenza è moltiplicata da $|\gamma|$.
+
+\begin{teoriabox}[Visibilità]
+\[
+\boxed{V=|\braket{E_L}{E_R}|.}
+\]
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Tre casi di informazione di cammino}
+\par\vspace{0.30em}
+\small
+\begin{center}
+\begin{tabular}{@{}c c c@{}}
+\toprule
+\textbf{Stati del rivelatore} & $|\braket{E_L}{E_R}|$ & \textbf{Frange}\\
+\midrule
+$\ket{E_L}=\ket{E_R}$ & $1$ & visibilità massima\\[1mm]
+parzialmente sovrapposti & $0<|\gamma|<1$ & contrasto ridotto\\[1mm]
+$\braket{E_L}{E_R}=0$ & $0$ & nessuna frangia\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nucleo}[La correlazione fisica registra il cammino]
+La perdita d'interferenza non nasce dall'ignoranza dello sperimentatore, ma dalla correlazione fisica fra cammino e rivelatore.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Visibilità e informazione di cammino}
+\footnotesize
+Supponiamo che gli stati del rivelatore soddisfino
+\[
+\braket{E_L}{E_R}=0{,}30.
+\]
+Allora
+\[
+V=0{,}30.
+\]
+La probabilità dell'uscita $+$ è
+\[
+P_+(\phi)=\frac12\left(1+0{,}30\cos\phi\right).
+\]
+
+\begin{center}
+\begin{tabular}{@{}c c@{}}
+\toprule
+$\phi$ & $P_+(\phi)$\\
+\midrule
+$0$ & $0{,}65$\\
+$\pi/2$ & $0{,}50$\\
+$\pi$ & $0{,}35$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\frametitle{Distinguibilità ottimale dei due cammini}
+\footnotesize
+Per cammini equiprobabili correlati a marcatori puri $\ket{E_L}$ e $\ket{E_R}$, la distinguibilità ideale è
+\[
+D=\sqrt{1-|\braket{E_L}{E_R}|^2}.
+\]
+$D$ misura quanto bene una misura ottimale sul marcatore possa discriminare le due alternative.
+
+\begin{exampleblock}{Marcatori con overlap $0{,}60$}
+\[
+V=0{,}60,
+\qquad
+D=\sqrt{1-0{,}60^2}=0{,}80.
+\]
+\end{exampleblock}
+
+I numeri non sono percentuali di una proprietà preesistente del fotone: quantificano due prestazioni sperimentali, contrasto e discriminazione.
+\end{frame}
+
+\begin{frame}
+\frametitle{Complementarità come relazione quantitativa}
+\footnotesize
+Nel modello ideale precedente,
+\[
+V^2+D^2=1.
+\]
+In condizioni più generali si ottiene un vincolo
+\[
+V^2+D^2\leq1.
+\]
+
+\begin{teoriabox}[Ipotesi da dichiarare]
+L'uguaglianza richiede due cammini bilanciati, marcatori puri, evoluzione controllata e assenza di ulteriori cause di perdita di contrasto. Stati misti, rumore, risoluzione finita e sbilanciamento rendono in generale la disuguaglianza stretta.
+\end{teoriabox}
+
+La complementarità non è quindi uno slogan: limita simultaneamente la qualità dell'interferenza e la capacità di attribuire il cammino.
+\end{frame}
+
+\begin{frame}
+\frametitle{Esempio: marcatura mediante polarizzazione}
+\footnotesize
+Poniamo un dispositivo che associ polarizzazione orizzontale al cammino $L$ e verticale al cammino $R$:
+\[
+\ket\Psi=\frac{\ket L\ket H+e^{\ii\phi}\ket R\ket V}{\sqrt2}.
+\]
+Poiché $\braket HV=0$, un rivelatore insensibile alla polarizzazione osserva $V=0$.
+
+\begin{nucleo}[Nessun impulso casuale è necessario]
+La scomparsa delle frange deriva dalla distinguibilità degli stati finali completi $\ket L\ket H$ e $\ket R\ket V$. Il modello non richiede di attribuirla a un urto incontrollato o alla conoscenza dell'osservatore.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{La doppia fenditura prepara la decoerenza}
+\par\vspace{0.30em}
+\small
+Nel linguaggio dei sistemi composti, lo stato
+\[
+\frac{\ket L\ket{E_L}+e^{\ii\phi}\ket R\ket{E_R}}{\sqrt2}
+\]
+è uno stato entangled fra sistema e ambiente.
+
+Se non osserviamo l'ambiente, la coerenza fra $\ket L$ e $\ket R$ viene ridotta dal fattore
+\[
+\braket{E_R}{E_L}.
+\]
+
+\begin{teoriabox}[Raccordo con la decoerenza]
+Questo meccanismo anticipa la descrizione della decoerenza: l'interazione con gradi di libertà ambientali può trasferire all'ambiente informazione sulle alternative e ridurre i termini di coerenza osservabili nel sistema.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Molti marcatori deboli producono un effetto forte}
+\footnotesize
+Se il cammino si correla con $N$ gradi di libertà indipendenti, l'overlap complessivo è il prodotto degli overlap individuali:
+\[
+\Gamma_N=\prod_{k=1}^{N}\braket{E_R^{(k)}}{E_L^{(k)}}.
+\]
+Se ogni interazione lascia lo stesso overlap $1-\varepsilon$,
+\[
+|\Gamma_N|=(1-\varepsilon)^N\simeq e^{-N\varepsilon}
+\qquad(\varepsilon\ll1).
+\]
+
+\begin{exampleblock}{Accumulo di tracce quasi impercettibili}
+Per $\varepsilon=10^{-3}$ e $N=10^4$, $V\simeq e^{-10}\simeq4{,}5\times10^{-5}$.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+\frametitle{Decoerenza non significa selezione dell'esito}
+\footnotesize
+L'evoluzione congiunta di sistema e ambiente può restare unitaria, mentre la matrice ridotta del cammino perde rapidamente gli elementi fuori diagonale.
+
+\begin{nucleo}[Che cosa spiega il calcolo]
+Spiega perché osservabili locali non mostrino più interferenza e perché le alternative macroscopiche si comportino come record stabili.
+\end{nucleo}
+
+\begin{alertblock}{Che cosa non segue automaticamente}
+La traccia parziale non seleziona, da sola, un unico evento osservato. Una miscela impropria dovuta all'entanglement non autorizza a concludere che il sistema complessivo abbia scelto uno dei termini prima della registrazione dell'esito.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+\frametitle{Rumore classico e decoerenza quantistica}
+\footnotesize
+Entrambi i meccanismi possono attenuare lo stesso termine fuori diagonale della matrice densità, ma la loro origine è diversa.
+
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{block}{Media su una fase casuale}
+Ogni prova possiede una fase non controllata; si esegue una media statistica su $e^{\ii\Phi}$.
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{Correlazione quantistica}
+La fase è codificata in correlazioni con gradi di libertà non osservati; si esegue una traccia parziale.
+\end{block}
+\end{columns}
+
+Per distinguerli possono servire accesso all'ambiente, misure congiunte o un modello dinamico verificato; la sola marginale del fotone può non bastare.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Il contenuto dell'indeterminazione}
+\footnotesize
+La relazione di indeterminazione non dice che ogni misura sia imprecisa. Dice piuttosto che, per osservabili incompatibili, la preparazione dello stato non può rendere arbitrariamente piccole entrambe le dispersioni.
+
+\begin{itemize}
+\item Autostato di $A$: la misura di $A$ è certa, ma un'osservabile non compatibile con $A$ può risultare dispersa.
+\item Autostato dell'Hamiltoniano: l'energia è definita e lo stato è stazionario; una sovrapposizione di energie diverse evolve perché cambiano le fasi relative.
+\item Doppia fenditura: conoscere il cammino e conservare l'interferenza richiedono informazioni incompatibili sulla stessa preparazione.
+\end{itemize}
+
+La formula di Robertson, introdotta ora, traduce questa struttura qualitativa in un vincolo quantitativo.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{La relazione di Robertson}
+\footnotesize
+Per ogni stato e per ogni coppia di osservabili autoaggiunte,
+\[
+\Delta A\,\Delta B\ge
+\frac12\left|\langle[A,B]\rangle\right|.
+\]
+
+Nel caso di posizione e quantità di moto, per cui
+\[
+[x,p]=\ii\hbar I,
+\]
+si ottiene la relazione di Heisenberg
+\[
+\Delta x\,\Delta p\ge\frac{\hbar}{2}.
+\]
+
+\begin{errorebox}[Non è un limite dovuto agli strumenti]
+La disuguaglianza riguarda le dispersioni statistiche degli esiti su copie identicamente preparate. Non afferma che l'apparato sia imperfetto: esprime un vincolo imposto dalla struttura non commutativa degli operatori.
+\end{errorebox}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Operatori centrati e varianze}
+\footnotesize
+Per dimostrare Robertson si introducono gli operatori centrati
+\[
+\delta A=A-\langle A\rangle I,
+\qquad
+\delta B=B-\langle B\rangle I.
+\]
+Essi hanno valore atteso nullo nello stato considerato.
+
+Le varianze si scrivono come norme:
+\[
+(\Delta A)^2
+=\bra\psi(\delta A)^2\ket\psi
+=\lVert\delta A\ket\psi\rVert^2,
+\]
+\[
+(\Delta B)^2
+=\lVert\delta B\ket\psi\rVert^2.
+\]
+
+Questa riscrittura è il passo che trasforma una domanda statistica in una disuguaglianza di algebra lineare.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{L'applicazione della disuguaglianza di Cauchy--Schwarz}
+\footnotesize
+Poniamo
+\[
+\ket f=\delta A\ket\psi,
+\qquad
+\ket g=\delta B\ket\psi.
+\]
+La disuguaglianza di Cauchy--Schwarz fornisce
+\[
+\lVert f\rVert^2\lVert g\rVert^2\ge|\braket f g|^2.
+\]
+Sostituendo le definizioni:
+\[
+(\Delta A)^2(\Delta B)^2
+\ge
+\left|\bra\psi\delta A\,\delta B\ket\psi\right|^2.
+\]
+
+Da qui in avanti occorre isolare, dentro il prodotto $\delta A\delta B$, la parte che dipende dal commutatore.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Commutatore e anticommutatore}
+\footnotesize
+Il prodotto di due operatori si decompone in parte antisimmetrica e parte simmetrica:
+\[
+\delta A\,\delta B
+=
+\frac{1}{2}[\delta A,\delta B]
++
+\frac{1}{2}\{\delta A,\delta B\},
+\]
+dove
+\[
+[\delta A,\delta B]=\delta A\delta B-\delta B\delta A,
+\qquad
+\{\delta A,\delta B\}=\delta A\delta B+\delta B\delta A.
+\]
+
+Se $A$ e $B$ sono autoaggiunti, il commutatore è antiaggiunto e il suo valore atteso è immaginario puro; l'anticommutatore è autoaggiunto e il suo valore atteso è reale.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Parte reale e parte immaginaria}
+\footnotesize
+Scriviamo
+\[
+\bra\psi[\delta A,\delta B]\ket\psi=\ii c,
+\qquad c\in\Real,
+\]
+e
+\[
+\bra\psi\{\delta A,\delta B\}\ket\psi=d,
+\qquad d\in\Real.
+\]
+Allora
+\[
+\bra\psi\delta A\,\delta B\ket\psi
+=\frac{\ii c}{2}+\frac{d}{2}.
+\]
+Poiché i due addendi sono rispettivamente immaginario puro e reale,
+\[
+\left|\bra\psi\delta A\,\delta B\ket\psi\right|^2
+=\frac{c^2}{4}+\frac{d^2}{4}
+\ge\frac{c^2}{4}.
+\]
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Da Cauchy--Schwarz alla relazione di Robertson}
+\footnotesize
+Combinando il risultato precedente con Cauchy--Schwarz,
+\[
+(\Delta A)^2(\Delta B)^2
+\ge
+\frac14\left|\bra\psi[\delta A,\delta B]\ket\psi\right|^2.
+\]
+Poiché le costanti sottratte commutano con tutto,
+\[
+[\delta A,\delta B]=[A,B].
+\]
+Pertanto
+\[
+\boxed{\Delta A\,\Delta B\ge
+\frac12\left|\langle[A,B]\rangle\right|.}
+\]
+
+\begin{nucleo}[Quando la disuguaglianza è satura]
+L'uguaglianza richiede, oltre all'uguaglianza in Cauchy--Schwarz, che il contributo dell'anticommutatore centrato non renda più alto il limite effettivo. Per uno stato generico, dunque, il limite di Robertson non è necessariamente saturato.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Il caso canonico di posizione e quantità di moto}
+\footnotesize
+Il seguente esempio appartiene al formalismo infinito-dimensionale della meccanica quantistica ordinaria; viene richiamato per collegare la relazione generale di Robertson alla nota disuguaglianza di Heisenberg. Per posizione e quantità di moto il commutatore è proporzionale all'identità:
+\[
+[x,p]=\ii\hbar I.
+\]
+Il valore atteso è quindi indipendente dallo stato:
+\[
+\langle[x,p]\rangle=\ii\hbar.
+\]
+Si ottiene
+\[
+\Delta x\,\Delta p\ge\frac12|\ii\hbar|=\frac{\hbar}{2}.
+\]
+
+In questo caso il limite inferiore è costante: riducendo una delle due dispersioni sotto una certa scala, l'altra deve aumentare.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Saturazione della relazione per lo stato $\ket0$}
+\footnotesize
+Con gli operatori $X,Y,Z$ introdotti sopra,
+\[
+[X,Y]=2\ii Z.
+\]
+La relazione di Robertson diventa
+\[
+\Delta X\,\Delta Y\ge |\langle Z\rangle|.
+\]
+
+Per lo stato $\ket0$ si ha
+\[
+\langle Z\rangle=1,
+\qquad
+\langle X\rangle=\langle Y\rangle=0,
+\qquad
+X^2=Y^2=I.
+\]
+Quindi
+\[
+\Delta X=1,
+\qquad
+\Delta Y=1,
+\qquad
+\Delta X\Delta Y=1,
+\]
+esattamente pari al limite.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Un secondo caso di saturazione}
+\footnotesize
+Consideriamo
+\[
+\ket\psi=\frac{\sqrt3}{2}\ket0+\frac12\ket1.
+\]
+Si calcola
+\[
+\langle X\rangle=\frac{\sqrt3}{2},
+\qquad
+\langle Y\rangle=0,
+\qquad
+\langle Z\rangle=\frac12.
+\]
+Poiché $X^2=Y^2=I$,
+\[
+\Delta X=\sqrt{1-\frac34}=\frac12,
+\qquad
+\Delta Y=1.
+\]
+Dunque
+\[
+\Delta X\Delta Y=\frac12=|\langle Z\rangle|.
+\]
+
+L'esempio satura Robertson; un generico stato non lo fa necessariamente.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Interpretazione geometrica della relazione di Robertson}
+\footnotesize
+La figura rappresenta il vincolo sul piano delle due dispersioni.
+
+\diagrammacommentato[0.36]{\DiagIndeterminazione}{%
+Quando il membro destro è fissato e non nullo, come nel caso di posizione e quantità di moto, il prodotto delle dispersioni non può scendere sotto una certa iperbole. Nel caso generale, invece, il limite inferiore dipende dallo stato attraverso il valore atteso del commutatore.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Esercizio 1: dalla posizione sullo schermo alla fase}
+\footnotesize
+Un rivelatore viene collocato a una distanza trasversa $y$ rispetto al centro della figura. Vogliamo prevedere se quel punto si trovi vicino a una frangia chiara o scura. Il primo passo consiste nel tradurre la geometria in una fase relativa.
+
+Dati
+\[
+\lambda=500\,\mathrm{nm},
+\qquad d=0{,}20\,\mathrm{mm},
+\qquad L=1{,}0\,\mathrm{m},
+\qquad y=1{,}25\,\mathrm{mm},
+\]
+calcolare la fase relativa.
+
+\begin{exampleblock}{Dalla differenza di cammino alla fase}
+\[
+\delta\simeq d\frac{y}{L}
+=0{,}20\cdot10^{-3}\,\frac{1{,}25\cdot10^{-3}}{1}
+=2{,}50\cdot10^{-7}\,\mathrm{m}.
+\]
+\[
+\phi=\frac{2\pi\delta}{\lambda}
+=\frac{2\pi\,2{,}50\cdot10^{-7}}{5{,}00\cdot10^{-7}}
+=\pi.
+\]
+\end{exampleblock}
+\end{frame}
+
+
+% ---------------------------------------------------------------------
+% PARTE VI -- Esercizi, cancellazione e fonti
+% ---------------------------------------------------------------------
+
+\begin{frame}
+\frametitle{Esercizio 2: dalla fase all'esito del rivelatore}
+\footnotesize
+Ora traduciamo la fase calcolata in una previsione sperimentale: quale dei due rivelatori d'uscita può registrare l'evento?
+
+Con la fase dell'esercizio precedente,
+\[
+\phi=\pi.
+\]
+Allora
+\[
+P_+=\cos^2\frac{\pi}{2}=0,
+\qquad
+P_-=\sin^2\frac{\pi}{2}=1.
+\]
+
+\begin{nucleo}[Porta scura e porta chiara]
+Quel punto dello schermo corrisponde a un minimo nel canale $+$ e a un massimo nel canale $-$.
+\end{nucleo}
+
+Nel linguaggio dei vettori:
+\[
+\ket\psi=\frac{\ket L-\ket R}{\sqrt2}=\ket-.
+\]
+\end{frame}
+
+\begin{frame}
+\frametitle{Esercizio 3: ricostruire la fase dalla probabilità}
+\footnotesize
+In un interferometro a due cammini si misura
+\[
+P_+=0{,}75.
+\]
+Poiché
+\[
+P_+=\cos^2\frac{\phi}{2},
+\]
+si ha
+\[
+\cos\frac{\phi}{2}=\sqrt{0{,}75}=\frac{\sqrt3}{2}.
+\]
+Quindi
+\[
+\frac{\phi}{2}=\frac{\pi}{6},
+\qquad
+\phi=\frac{\pi}{3}.
+\]
+
+\begin{teoriabox}[Non unicità della ricostruzione di fase]
+La sola probabilità $P_+$ non determina univocamente la fase: la funzione è periodica e fasi differenti possono produrre lo stesso valore misurato.
+\end{teoriabox}
+\vspace{-1.0em}
+\end{frame}
+
+\begin{frame}
+\frametitle{Esercizio 4: misurare il contrasto di una figura reale}
+\footnotesize
+Una figura sperimentale non possiede massimi e minimi ideali. Dal profilo dei conteggi si leggono
+\[
+I_{\max}=820,
+\qquad
+I_{\min}=180.
+\]
+Calcolare la visibilità.
+
+\begin{exampleblock}{Visibilità e sovrapposizione delle tracce}
+\[
+V=\frac{820-180}{820+180}
+=\frac{640}{1000}=0{,}64.
+\]
+\end{exampleblock}
+
+Se il contrasto è limitato soltanto da informazione di cammino, possiamo interpretare
+\[
+|\braket{E_L}{E_R}|\simeq0{,}64.
+\]
+Il numero misurato non descrive solo l'estetica della figura: misura quanto le due alternative restino indistinguibili per l'apparato.
+\end{frame}
+
+\begin{frame}
+\frametitle{Esercizio 5: un marcatore di cammino quasi perfetto}
+\footnotesize
+Un dispositivo ausiliario lascia due tracce quasi ortogonali a seconda del cammino. Il loro prodotto interno vale
+\[
+\braket{E_L}{E_R}=0{,}05.
+\]
+La visibilità attesa è
+\[
+V=0{,}05.
+\]
+
+\begin{exampleblock}{Probabilità estreme}
+\[
+P_+^{\max}=\frac12(1+0{,}05)=0{,}525,
+\]
+\[
+P_+^{\min}=\frac12(1-0{,}05)=0{,}475.
+\]
+\end{exampleblock}
+
+Le frange sono quasi scomparse: il rivelatore distingue quasi perfettamente i cammini.
+\end{frame}
+
+\begin{frame}
+\frametitle{Esercizio 6: assenza completa di informazione di cammino}
+\par\vspace{0.30em}
+\small
+Se
+\[
+\ket{E_L}=\ket{E_R},
+\]
+allora
+\[
+\braket{E_L}{E_R}=1.
+\]
+La probabilità diventa
+\[
+P_+(\phi)=\frac12(1+\cos\phi)=\cos^2\frac{\phi}{2}.
+\]
+
+\begin{nucleo}[Indistinguibilità completa e interferenza ideale]
+Quando l'apparato non conserva alcuna informazione sul cammino, la figura d'interferenza torna ideale.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Esercizio 7: cammino certo, nessuna interferenza}
+\par\vspace{0.30em}
+\small
+Se il fotone è preparato in
+\[
+\ket\psi=\ket L,
+\]
+le probabilità nella base interferometrica sono
+\[
+\braket{+}{L}=\frac1{\sqrt2},
+\qquad
+\braket{-}{L}=\frac1{\sqrt2}.
+\]
+Pertanto
+\[
+P_+=P_-=\frac12.
+\]
+
+\begin{teoriabox}[Un'alternativa certa elimina il termine incrociato]
+Un cammino certo non produce frange: manca l'alternativa coerente con cui interferire.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Esercizio 8: uno stato sbilanciato}
+\par\vspace{0.30em}
+\small
+Consideriamo
+\[
+\ket\psi=\sqrt{0{,}8}\ket L+e^{\ii\phi}\sqrt{0{,}2}\ket R.
+\]
+L'ampiezza in $\ket+$ è
+\[
+\braket{+}{\psi}
+=\frac{\sqrt{0{,}8}+e^{\ii\phi}\sqrt{0{,}2}}{\sqrt2}.
+\]
+Quindi
+\[
+P_+(\phi)
+=\frac12\left(1+2\sqrt{0{,}8\cdot0{,}2}\cos\phi\right)
+=\frac12\left(1+0{,}8\cos\phi\right).
+\]
+
+\begin{nucleo}[Sbilanciamento e contrasto]
+Lo sbilanciamento fra i cammini riduce il contrasto anche senza rivelatore di cammino.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Marcatura ortogonale e assenza di frange}
+\footnotesize
+Riprendiamo lo stato con polarizzazioni ortogonali:
+\[
+\ket\Psi=\frac{\ket L\ket H+e^{\ii\phi}\ket R\ket V}{\sqrt2}.
+\]
+Se la polarizzazione viene ignorata, $\braket HV=0$ elimina i termini incrociati dalla matrice ridotta. La distribuzione di posizione non mostra frange.
+
+\begin{nucleo}[La coerenza è nelle correlazioni]
+Lo stato complessivo è ancora una sovrapposizione coerente. L'informazione di fase non è disponibile nelle statistiche del solo cammino, ma può emergere in misure congiunte con la polarizzazione.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}
+\frametitle{Cambiare base del marcatore}
+\small
+Definiamo la base diagonale
+\[
+\ket{+_p}=\frac{\ket H+\ket V}{\sqrt2},
+\qquad
+\ket{-_p}=\frac{\ket H-\ket V}{\sqrt2}.
+\]
+Le relazioni inverse sono
+\[
+\ket H=\frac{\ket{+_p}+\ket{-_p}}{\sqrt2},
+\qquad
+\ket V=\frac{\ket{+_p}-\ket{-_p}}{\sqrt2}.
+\]
+
+Questa base non distingue quale polarizzazione, e quindi quale cammino, fosse stata associata allo stato.
+\end{frame}
+
+\begin{frame}
+\frametitle{Due sottoinsiemi con fasi opposte}
+\footnotesize
+Sostituendo le relazioni precedenti,
+\[
+\ket\Psi=\frac12\Big[
+(\ket L+e^{\ii\phi}\ket R)\ket{+_p}
++(\ket L-e^{\ii\phi}\ket R)\ket{-_p}
+\Big].
+\]
+
+\begin{itemize}
+  \item condizionando l'analisi all'esito $+_p$, compare una figura con termine $+\cos\phi$;
+  \item condizionando all'esito $-_p$, compare una figura complementare con termine $-\cos\phi$.
+\end{itemize}
+
+Le due distribuzioni sono una frangia e un'antifràngia: i massimi dell'una coincidono con i minimi dell'altra.
+\end{frame}
+
+\begin{frame}
+\frametitle{Perché la distribuzione totale resta uniforme}
+\small
+Se $P(x|+_p)$ e $P(x|-_p)$ hanno termini interferenziali opposti e i due esiti sono equiprobabili,
+\[
+P(x)=\frac12P(x|+_p)+\frac12P(x|-_p).
+\]
+I termini proporzionali a $\cos\phi(x)$ si cancellano nella somma.
+
+\begin{teoriabox}[Che cosa ricompare]
+Il cancellatore quantistico non ripristina le frange nella distribuzione non condizionata. Le rende visibili nelle correlazioni, dopo aver suddiviso gli eventi secondo l'esito del marcatore.
+\end{teoriabox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Cancellazione quantistica e non segnalazione}
+\footnotesize
+La scelta della base nella quale misurare il marcatore non modifica la distribuzione locale già disponibile sullo schermo. Per riconoscere frangia e antifrangia occorre confrontare i due archivi di dati.
+
+\begin{nucleo}[Nessuna azione retrocausale]
+L'ordine temporale delle misure non consente di inviare informazione verso il passato o a distanza senza comunicazione classica. Il sottoinsieme pertinente può essere identificato soltanto quando i record vengono messi in corrispondenza.
+\end{nucleo}
+
+Il termine ``cancellazione'' indica una misura che non rivela l'etichetta di cammino; non descrive la distruzione di un fatto macroscopico già comunicato.
+\rimando{Capitolo 1, ``Il cancellatore quantistico''.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ciò che Young consegna al corso}
+\footnotesize
+L'esperimento di Young introduce una struttura che ricomparirà continuamente nel corso: alternative fisiche, ampiezze complesse, fase relativa e scelta della misura.
+
+\begin{enumerate}
+  \item Due alternative coerenti possono rinforzarsi o cancellarsi.
+  \item Si sommano le ampiezze; intensità e probabilità vengono calcolate dopo.
+  \item Nel regime a fotone singolo, il modulo quadrato governa la distribuzione degli eventi discreti.
+  \item La misura del cammino e la misura interferometrica corrispondono a osservabili incompatibili.
+  \item Una traccia fisica del cammino riduce l'interferenza nella misura in cui rende distinguibili le alternative.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Dalla doppia fenditura al resto del corso}
+\small
+Young rimane il laboratorio concettuale della sovrapposizione: rende visibile il ruolo della fase e mostra che ciò che può essere distinto sperimentalmente determina quali ampiezze possano ancora interferire.
+
+\begin{nucleo}[Sviluppi successivi]
+Nelle unità successive del corso la descrizione ondulatoria verrà confrontata con la quantizzazione degli scambi energetici, con la struttura atomica e con le proprietà ondulatorie della materia.
+\end{nucleo}
+
+Più avanti, la stessa logica ricomparirà nello studio dei sistemi composti e della decoerenza: l'ambiente può conservare informazione sulle alternative e modificare ciò che resta osservabile nel sistema.
+\end{frame}
+
+\begin{frame}
+\frametitle{Esercizi di verifica finale}
+\par\vspace{0.30em}
+\small
+\begin{enumerate}
+  \item Con $\lambda=650\,\mathrm{nm}$, $L=1{,}2\,\mathrm{m}$ e $d=0{,}40\,\mathrm{mm}$, calcolare $\Delta y$.
+  \item Per $\ket\psi=(\ket L+\ii\ket R)/\sqrt2$, calcolare $P_+$ e $P_-$.
+  \item Trovare una fase $\phi$ tale che $P_+=1/4$.
+  \item Se $|\braket{E_L}{E_R}|=0{,}75$, calcolare $P_+^{\max}$ e $P_+^{\min}$.
+  \item Mostrare, con matrici $2\times2$, che la misura di cammino $W=Z$ e la misura interferometrica $F=X$ non possiedono una base comune di autovettori.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Risposte sintetiche agli esercizi finali}
+\par\vspace{0.30em}
+\small
+\begin{enumerate}
+  \item $\Delta y=\lambda L/d=1{,}95\,\mathrm{mm}$.
+  \item $P_+=|1+\ii|^2/4=1/2$, e analogamente $P_-=1/2$.
+  \item $\cos^2(\phi/2)=1/4$, dunque per esempio $\phi=2\pi/3$.
+  \item $P_+^{\max}=0{,}875$, $P_+^{\min}=0{,}125$.
+  \item Gli autovettori di $Z$ sono $\ket L,\ket R$; gli autovettori di $X$ sono $\ket+,\ket-$. Nessun vettore non nullo appartiene a entrambe le basi come autovettore comune.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Fonti essenziali e criteri di lettura}
+\scriptsize
+Il modulo distingue tre livelli: l'ottica ondulatoria classica, il regime di rivelazione a singolo fotone e la descrizione astratta mediante basi e proiettori. Le formule vengono trasferite da un livello all'altro soltanto quando sono esplicitate le ipotesi fisiche.
+
+\begin{itemize}
+\item D. Halliday, R. Resnick, J. Walker, \emph{Fundamentals of Physics}: riflessione, rifrazione, interferenza e doppia fenditura.
+\item C. C. Gerry, P. L. Knight, \emph{Introductory Quantum Optics}: stati a singolo fotone, divisori di fascio e interferometria quantistica.
+\item S. Haroche, J.-M. Raimond, \emph{Exploring the Quantum}: interferometria, informazione di cammino e complementarità.
+\item N. D. Mermin, \emph{Quantum Computer Science}: sistemi a due stati, basi di misura e descrizione matriciale.
+\end{itemize}
+
+Le relazioni sperimentali dell'ottica classica restano valide nel loro dominio; il passaggio quantistico riguarda la previsione delle probabilità per eventi individuali e il ruolo fisico dell'informazione sulle alternative.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Che cosa stabilisce l'interferenza}
+\footnotesize
+La doppia fenditura non richiede di attribuire al singolo evento una traiettoria ondulatoria. Richiede invece di associare ampiezze complesse alle alternative indistinguibili e di sommarle prima di calcolare la probabilità. La fase relativa determina il termine d'interferenza; geometria e lunghezza d'onda ne fissano la variazione sullo schermo.
+
+\medskip
+Se un sistema ausiliario conserva una traccia del cammino, il contrasto è moltiplicato dal modulo del prodotto interno fra le due tracce. Tracce coincidenti preservano l'interferenza; tracce ortogonali la eliminano. La perdita di frange esprime quindi una correlazione fisica, non una semplice mancanza di conoscenza.
+
+\begin{nucleo}[Raccordo con il seguito del corso]
+Le unità successive mostreranno perché la propagazione ondulatoria non basta a descrivere gli scambi energetici della radiazione, e ricomporranno interferenza, quantizzazione e struttura atomica. Il corso conserva entrambe le evidenze: ampiezze che interferiscono ed esiti di misura discreti.
+\end{nucleo}
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Riferimenti essenziali}
+\footnotesize
+Per questo modulo i riferimenti principali sono i testi di riferimento di meccanica quantistica e informazione quantistica; la notazione e l'ordinamento dei concetti sono adattati alle esigenze del corso.
+
+\begin{itemize}
+\item C. Cohen-Tannoudji, B. Diu, F. Laloë, \emph{Quantum Mechanics}, vol. 1: spazi di Hilbert, osservabili, postulati, relazioni di indeterminazione.
+\item M. A. Nielsen, I. L. Chuang, \emph{Quantum Computation and Quantum Information}: notazione di Dirac, postulati, operatori di misura, circuiti elementari.
+\item M. M. Wilde, \emph{Quantum Information Theory}: stati, misure, operatori e prime nozioni di informazione quantistica.
+\item C. C. Gerry, P. L. Knight, \emph{Introductory Quantum Optics}: polarizzazione, stati di numero, divisori di fascio, interferometri e misura proiettiva in ottica quantistica.
+\end{itemize}
+
+Questo modulo adotta deliberatamente una formulazione proiettiva e finito-dimensionale; le generalizzazioni saranno introdotte quando diventeranno necessarie.
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{Dal dato sperimentale alla previsione quantistica}
+\footnotesize
+Uno stato puro è un raggio di uno spazio di Hilbert; una base ne fornisce le coordinate, un operatore autoaggiunto rappresenta un'osservabile e la regola di Born collega le proiezioni alle probabilità. L'evoluzione chiusa è unitaria, mentre una misura proiettiva aggiorna lo stato nel sottospazio associato all'esito osservato.
+
+\medskip
+Questi enunciati formano un sistema coerente: il teorema spettrale giustifica la decomposizione delle osservabili, i commutatori distinguono le domande sperimentali compatibili e la relazione di Robertson traduce tale struttura in un vincolo sulle dispersioni.
+
+\begin{nucleo}[Continuità del percorso]
+Il percorso ha preso avvio dall'evidenza interferometrica che motiva ampiezze e fase, e ha costruito il linguaggio generale degli stati, degli operatori e della misura. Le unità successive introdurranno la quantizzazione degli scambi energetici, la struttura atomica e l'uso operativo del qubit nei primi circuiti.
+\end{nucleo}
+\end{frame}
+
+\end{document}
