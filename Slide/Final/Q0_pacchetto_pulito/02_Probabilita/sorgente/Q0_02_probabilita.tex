@@ -1,0 +1,1198 @@
+% =====================================================================
+%  Q0.02 -- Probabilità e statistica della misura
+%  Mazzo derivato dalla parte II del manuale "Fondamenti matematici".
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+% Le mappe dei font sono quelle del corso e vengono caricate quando la
+% distribuzione dispone di lmodern. Sulle installazioni prive di
+% lmodern il preambolo condiviso ripiega sulle famiglie URW, che
+% richiedono la mappa di sistema.
+\IfFileExists{lmodern.sty}{%
+  \pdfmapfile{}%
+  \pdfmapfile{+common/fontmap_lm.map}%
+  \pdfmapfile{+common/fontmap_cm.map}%
+  \pdfmapfile{+common/fontmap_cmextra.map}%
+  \pdfmapfile{+common/fontmap_symbols.map}%
+  \pdfmapfile{+common/fontmap_euler.map}%
+  \pdfmapfile{+common/fontmap_latxfont.map}%
+}{}
+\input{common/preambolo_slide}
+\input{preambolo_Q0}
+
+\IfFileExists{lmodern.sty}{%
+  \makeatletter
+  \InputIfFileExists{t1lmr.fd}{}{}
+  \InputIfFileExists{t1lmss.fd}{}{}
+  \makeatother
+  \DeclareFontShape{T1}{lmr}{m}{up}{<->ssub*lmr/m/n}{}
+  \DeclareFontShape{T1}{lmr}{b}{up}{<->ssub*lmr/b/n}{}
+  \DeclareFontShape{T1}{lmss}{m}{up}{<->ssub*lmss/m/n}{}
+  \DeclareFontShape{T1}{lmss}{b}{up}{<->ssub*lmss/b/n}{}
+}{}
+
+\renewcommand{\siglamodulo}{Q0.02}
+\renewcommand{\capitolocorrente}{Modulo Q0.02 \textbullet\ Probabilità e statistica della misura}
+
+\title[Q0.02 -- Probabilità]{Probabilità e statistica della misura}
+\author[De Corato, Bruschi]{\texorpdfstring{\corsoautori}{Marzio De Corato; Danilo Bruschi}}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\begin{document}
+
+\frontespiziomodulo{Q0.02}{Probabilità e statistica della misura}{%
+Esiti ed eventi, variabili aleatorie discrete, valore atteso e varianza,
+prove ripetute, frequenze, condizionamento e indipendenza, distribuzioni
+congiunte, statistica di un'osservabile e regola di Born.}
+
+\indicedelcorso
+
+\begin{frame}[label=q201]
+\frametitle{La probabilità nel formalismo}
+\scriptsize
+\framecompatto
+Il modulo Q0.01 si è chiuso su un calcolo che produceva due numeri, $\tfrac12$ e $\tfrac12$, associati ai valori $3$ e $-1$ di un operatore hermitiano. Quei due numeri sono non negativi e sommano a uno: costituiscono una distribuzione di probabilità.
+
+\begin{block}{Competenze attese}
+\begin{enumerate}\itemsep0.2em
+\item Assegnare probabilità a esiti ed eventi e verificarne la coerenza.
+\item Definire una variabile aleatoria e ricavarne la distribuzione.
+\item Calcolare valore atteso, varianza e loro comportamento sotto trasformazioni affini.
+\item Trattare prove ripetute, frequenze e la loro dispersione.
+\item Condizionare, riconoscere l'indipendenza e usare la formula di Bayes.
+\end{enumerate}
+\end{block}
+
+\begin{teoriabox}[Regola di Born e momenti statistici]
+L'ultima sezione mostra che la regola di Born assegna a ciascun autovalore un peso $|c_k|^{2}$ che soddisfa gli assiomi della probabilità. Media e varianza dell'osservabile si calcolano allora con le formule di questo modulo.
+\end{teoriabox}
+\end{frame}
+
+% =====================================================================
+\begin{frame}[label=q2i01]
+\frametitle{Probabilità e strutture dati: corrispondenze}
+\scriptsize
+\framecompatto
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+oggetto probabilistico & lettura informatica \\
+\midrule
+spazio degli esiti & insieme dei valori possibili di una variabile \\
+distribuzione & vettore di pesi non negativi con somma uno \\
+variabile aleatoria & funzione dagli esiti ai numeri \\
+valore atteso & media pesata, una passata sull'array \\
+varianza & secondo momento meno quadrato della media \\
+prove ripetute & ciclo di esecuzioni indipendenti \\
+frequenza relativa & contatore diviso per il numero di iterazioni \\
+condizionamento & filtro sugli esiti seguito da rinormalizzazione \\
+distribuzione congiunta & tabella a due indici \\
+indipendenza & la tabella è il prodotto esterno delle marginali \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\notaslide{Ogni riga della colonna di destra è implementabile in poche istruzioni, e le due diapositive di pseudocodice che seguono ne sviluppano due.}
+\end{frame}
+
+\parteemblema{\EmbQzEventi}
+\section{Esiti, eventi e probabilità}
+% =====================================================================
+
+\begin{frame}[label=q202]
+\frametitle{Spazio degli esiti ed eventi}
+\scriptsize
+\framecompatto
+\figuraaccanto{%
+\begin{definizionebox}[Esiti, eventi, probabilità]
+Un esperimento aleatorio ha uno spazio di esiti $\Omega=\{\omega_1,\dots,\omega_n\}$. Un evento è un sottoinsieme $E\subseteq\Omega$. Una probabilità assegna a ciascun esito un numero $p_k\ge 0$ con
+\[
+\sum_{k=1}^{n}p_k=1 ,
+\qquad
+\Prob(E)=\sum_{\omega_k\in E}p_k .
+\]
+\end{definizionebox}}{\DiagEventi}{0.45}
+\end{frame}
+
+\begin{frame}[label=q202b]
+\frametitle{Spazio degli esiti ed eventi: regole di base}
+\scriptsize
+\framecompatto
+\intestazionepiano{Proprietà elementari}{arsaccent}
+\[
+\Prob(\Omega)=1,
+\qquad
+\Prob(E^{c})=1-\Prob(E),
+\qquad
+\Prob(E\cup F)=\Prob(E)+\Prob(F)\ \text{se } E\cap F=\varnothing .
+\]
+
+\avvertenza{Errore frequente}{Sommare le probabilità di due eventi che si sovrappongono. Nel caso generale vale $\Prob(E\cup F)=\Prob(E)+\Prob(F)-\Prob(E\cap F)$.}
+\rimando{Capitolo \emph{Probabilità discreta: esiti, eventi e variabili aleatorie}, sezione \emph{Esperimenti, esiti ed eventi}.}
+%
+\end{frame}
+
+\begin{frame}[label=q203]
+\frametitle{Esempio svolto: da pesi a probabilità}
+\footnotesize
+\framecompatto
+\esempiocolonne{Normalizzare i pesi $(3,1,4,2)$ sugli esiti $\omega_1,\dots,\omega_4$}{%
+\emph{Somma dei pesi.}
+\[
+3+1+4+2=10 .
+\]
+\emph{Normalizzazione.} Ciascun peso viene diviso per la somma:
+\[
+p_1=\tfrac{3}{10},
+\qquad
+p_2=\tfrac{1}{10},
+\qquad
+p_3=\tfrac{4}{10}=\tfrac{2}{5},
+\qquad
+p_4=\tfrac{2}{10}=\tfrac{1}{5}.
+\]
+\emph{Probabilità di un evento.} Per $E=\{\omega_1,\omega_3\}$:
+\[
+\Prob(E)=\tfrac{3}{10}+\tfrac{4}{10}=\tfrac{7}{10}.
+\]}{%
+I quattro valori sono non negativi e sommano a $\tfrac{3+1+4+2}{10}=1$. Il complementare soddisfa
+\[
+\Prob(E^{c})=\tfrac{1}{10}+\tfrac{2}{10}=\tfrac{3}{10}=1-\tfrac{7}{10}.
+\]}
+\end{frame}
+
+\begin{frame}[label=q2g4]
+\frametitle{Eventi su un diagramma di insiemi}
+\scriptsize
+\framecompatto
+Gli eventi sono sottoinsiemi dello spazio degli esiti, e le operazioni insiemistiche corrispondono a operazioni sulle probabilità.
+
+\diagrammacommentato[0.60]{\DiagEventi}{%
+La sottrazione dell'intersezione non è facoltativa: sommando le due probabilità l'area comune verrebbe contata due volte, e il risultato potrebbe superare uno.}
+\end{frame}
+
+\begin{frame}[label=q204]
+\frametitle{Il ruolo della normalizzazione}
+\footnotesize
+\framecompatto
+\begin{teoriabox}[Normalizzazione dei pesi]
+Un insieme di pesi non negativi descrive le proporzioni relative fra gli esiti. La divisione per la somma li rende confrontabili con una scala assoluta, nella quale l'evento certo vale uno. La regola di Born produce pesi già normalizzati quando lo stato ha norma unitaria, e questa è la ragione per cui il modulo Q0.01 insisteva sulla normalizzazione dei vettori.
+\end{teoriabox}
+
+\begin{block}{Pesi associati alle coordinate di stato}
+Per uno stato $\psi$ con coordinate $c_k$ in una base ortonormale, i pesi sono
+\[
+p_k=|c_k|^{2},
+\qquad
+\sum_k p_k=\sum_k|c_k|^{2}=\|\psi\|^{2}=1 .
+\]
+La condizione di normalizzazione del vettore diventa la condizione di normalizzazione della distribuzione.
+\end{block}
+\end{frame}
+
+% =====================================================================
+
+\begin{frame}[label=q2t01]
+\frametitle{Assiomi e dati di una probabilità}
+\scriptsize
+\framecompatto
+Gli assiomi impongono a una probabilità di essere non negativa, normalizzata e additiva sugli eventi disgiunti. L'origine dei valori numerici resta esterna agli assiomi: qui le teorie fisiche iniziano a differenziarsi.
+
+\duecolonne{Risultati dagli assiomi}{%
+\begin{itemize}\itemsep0.2em
+\item $\Prob(E^{c})=1-\Prob(E)$, quindi conviene sempre valutare l'evento complementare quando è più semplice.
+\item $\Prob(E\cup F)=\Prob(E)+\Prob(F)-\Prob(E\cap F)$, e la sottrazione non è facoltativa.
+\item $E\subseteq F\Rightarrow\Prob(E)\le\Prob(F)$: la monotonia esclude ogni probabilità superiore a uno.
+\end{itemize}}
+{Dati ancora da fissare}{%
+La regola che assegna i pesi $p_k$. In un modello classico essa proviene da simmetrie o da frequenze osservate; nel formalismo quantistico proverrà dalla regola di Born, che li ricava dallo stato mediante un prodotto interno. La struttura del calcolo, invece, è la stessa nei due casi.}
+
+\notaslide{Le sezioni seguenti sviluppano gli strumenti che agiscono su una distribuzione qualunque. Solo l'ultima sezione specifica da dove i pesi provengano.}
+\end{frame}
+
+\parteemblema{\EmbQzVariabile}
+\section{Variabili aleatorie discrete}
+% =====================================================================
+
+\begin{frame}[label=q206]
+\frametitle{Dalla descrizione degli esiti ai valori numerici}
+\footnotesize
+\framecompatto
+\begin{definizionebox}[Variabile aleatoria discreta]
+Una variabile aleatoria è una funzione $X:\Omega\to\Real$. La sua distribuzione assegna a ciascun valore $x$ assunto da $X$ la probabilità
+\[
+\Prob(X=x)=\sum_{\omega:\,X(\omega)=x}\Prob(\{\omega\}) .
+\]
+\end{definizionebox}
+
+Esiti distinti possono avere la stessa immagine numerica: in tal caso le rispettive probabilità si sommano, e la distribuzione ha meno valori dello spazio degli esiti.
+
+\intestazionepiano{Corrispondenza con il formalismo}{pianoTeorico}
+Il ruolo della variabile aleatoria sarà svolto dall'osservabile, e i valori assunti saranno i suoi autovalori. La somma delle probabilità di esiti con la stessa immagine corrisponde alla degenerazione di un autovalore.
+\rimando{Sezione \emph{Variabili aleatorie discrete e distribuzioni}.}
+\end{frame}
+
+\begin{frame}[label=q207]
+\frametitle{Esempio svolto: costruire una distribuzione}
+\scriptsize
+\framecompatto
+\esempiocolonne{Distribuzione di $X$ con $X(\omega_1)=0$, $X(\omega_2)=3$, $X(\omega_3)=0$, $X(\omega_4)=5$}{%
+Le probabilità degli esiti sono $\tfrac{3}{10}$, $\tfrac{1}{10}$, $\tfrac{4}{10}$, $\tfrac{2}{10}$. Il valore $0$ è assunto da $\omega_1$ e $\omega_3$, quindi le rispettive probabilità si sommano:
+\[
+\Prob(X=0)=\tfrac{7}{10},
+\qquad
+\Prob(X=3)=\tfrac{1}{10},
+\qquad
+\Prob(X=5)=\tfrac{2}{10}.
+\]}{%
+La distribuzione è normalizzata. Lo spazio aveva quattro esiti e la distribuzione ne ha tre: i due esiti con la stessa immagine si sono fusi.}
+\end{frame}
+
+\begin{frame}[label=q208]
+\frametitle{Lettura della distribuzione ottenuta}
+\footnotesize
+\framecompatto
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+valore $x$ & $0$ & $3$ & $5$ \\
+\midrule
+$\Prob(X=x)$ & $7/10$ & $1/10$ & $2/10$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{block}{Informazioni leggibili dalla tabella}
+Ogni quantità statistica di $X$ discende da questa tabella: valore atteso, varianza, probabilità di eventi come $\{X>1\}$, che vale
+\[
+\Prob(X>1)=\tfrac{1}{10}+\tfrac{2}{10}=\tfrac{3}{10}.
+\]
+Lo spazio degli esiti non serve più una volta ottenuta la distribuzione.
+\end{block}
+
+\begin{teoriabox}[Anticipazione]
+Nella misura quantistica la tabella si costruisce accoppiando gli autovalori dell'osservabile ai pesi $|c_k|^{2}$ dello stato. La struttura è identica, e cambia soltanto il modo di ottenere i pesi.
+\end{teoriabox}
+\end{frame}
+
+% =====================================================================
+
+\begin{frame}[label=q2t02]
+\frametitle{Variabile aleatoria come funzione}
+\scriptsize
+\framecompatto
+Lo spazio degli esiti descrive che cosa accade; la variabile aleatoria assegna a ciascun esito il numero che si legge sullo strumento. Le due descrizioni vanno tenute separate.
+
+\intestazionepiano{Proprietà delle variabili aleatorie}{arsaccent}
+\begin{enumerate}\itemsep0.2em
+\item Esiti distinti possono avere la stessa immagine numerica: la distribuzione ha allora meno valori dello spazio degli esiti, e le probabilità si sommano.
+\item Una funzione $g$ applicata a $X$ produce una nuova variabile con gli stessi pesi e valori trasformati.
+\item Ogni quantità statistica dipende dalla sola distribuzione: una volta ottenuta la tabella, lo spazio degli esiti non serve più.
+\end{enumerate}
+
+\intestazionepiano{Caso quantistico: autostati e autovalori}{pianoTeorico}
+Nel formalismo quantistico gli esiti sono gli autostati e i valori numerici gli autovalori. Il primo punto corrisponde alla degenerazione: due autostati distinti con lo stesso autovalore danno un unico valore letto, e le rispettive probabilità si sommano.
+\end{frame}
+
+\begin{frame}[label=q2g1]
+\frametitle{Lo spazio delle distribuzioni}
+\scriptsize
+\framecompatto
+Una distribuzione su tre esiti è un punto di un triangolo. Il vincolo di normalizzazione toglie un grado di libertà ai tre pesi.
+
+\diagrammacommentato[0.60]{\DiagSimplesso}{%
+I vertici sono le distribuzioni deterministiche, quelle a varianza nulla; il centro è la distribuzione uniforme. Il vincolo di normalizzazione riduce i tre pesi a due gradi di libertà, e le distribuzioni riempiono un triangolo anziché uno spazio tridimensionale.}
+\end{frame}
+
+\parteemblema{\EmbQzMedia}
+\section{Valore atteso}
+% =====================================================================
+
+\begin{frame}[label=q210]
+\frametitle{Definizione e trasformazioni}
+\scriptsize
+\framecompatto
+\begin{definizionebox}[Valore atteso]
+\[
+\E[X]=\sum_{x}x\,\Prob(X=x).
+\]
+\end{definizionebox}
+
+\intestazionepiano{Proprietà di calcolo}{arsaccent}
+\[
+\E[aX+b]=a\,\E[X]+b ,
+\qquad
+\E[X+Y]=\E[X]+\E[Y],
+\qquad
+\E[g(X)]=\sum_x g(x)\Prob(X=x).
+\]
+La linearità vale per qualunque coppia di variabili, anche dipendenti.
+
+\avvertenza{Errore frequente}{Scrivere $\E[X^{2}]=\E[X]^{2}$. Le due quantità coincidono soltanto quando $X$ è deterministica, e la loro differenza è precisamente la varianza.}
+\rimando{Sezione \emph{Valore atteso e trasformazioni}.}
+\figuraaccanto{%
+}{\DiagBaricentro}{0.24}
+\end{frame}
+
+\begin{frame}[label=q211]
+\frametitle{Esempio svolto: valore atteso e momento secondo}
+\footnotesize
+\framecompatto
+\esempiocolonne{Calcolare $\E[X]$ e $\E[X^{2}]$ per la distribuzione della sezione precedente}{%
+\emph{Valore atteso.} Si moltiplica ciascun valore per la propria probabilità:
+\[
+\E[X]=0\cdot\tfrac{7}{10}+3\cdot\tfrac{1}{10}+5\cdot\tfrac{2}{10}
+=0+\tfrac{3}{10}+\tfrac{10}{10}=\tfrac{13}{10}=1{,}3 .
+\]
+\emph{Momento secondo.} Si applica la formula con $g(x)=x^{2}$, senza modificare le probabilità:
+\[
+\E[X^{2}]=0^{2}\cdot\tfrac{7}{10}+3^{2}\cdot\tfrac{1}{10}+5^{2}\cdot\tfrac{2}{10}
+=\tfrac{9}{10}+\tfrac{50}{10}=\tfrac{59}{10}=5{,}9 .
+\]}{%
+Il valore atteso cade fra il minimo e il massimo dei valori assunti, $0\le 1{,}3\le 5$, come deve accadere per ogni media pesata. Inoltre $\E[X^{2}]=5{,}9$ supera $\E[X]^{2}=1{,}69$, differenza che la prossima sezione identifica con la varianza.}
+\end{frame}
+
+
+% =====================================================================
+
+\begin{frame}[label=q2t03]
+\frametitle{Il valore atteso come media pesata}
+\scriptsize
+\framecompatto
+Il valore atteso è la media dei valori pesata con le probabilità. Non è il valore più probabile né un valore che debba essere assunto: per una variabile a valori $\pm 1$ equiprobabili vale zero, che non è fra i valori possibili.
+
+\duecolonne{Le proprietà che si usano}{%
+\[
+\E[aX+b]=a\E[X]+b ,
+\]
+\[
+\E[X+Y]=\E[X]+\E[Y] .
+\]
+La seconda vale anche per variabili dipendenti.}
+{L'errore da evitare}{%
+Per una funzione non affine $\E[g(X)]$ e $g(\E[X])$ sono in generale diversi. La differenza fra $\E[X^{2}]$ e $\E[X]^{2}$ è la varianza, e si annulla soltanto se la variabile assume un unico valore.}
+
+\notaslide{Nel modulo Q0.03 il valore atteso di un'osservabile si scriverà $\mel{\psi}{A}{\psi}$, e la sua realtà discenderà dal carattere hermitiano di $A$.}
+\end{frame}
+
+\begin{frame}[fragile,label=q2i02]
+\frametitle{Pseudocodice: campionare da una distribuzione discreta}
+\scriptsize
+\framecompatto
+Simulare una misura significa estrarre un valore secondo i pesi.
+
+\begin{codicebox}[Estrazione con il metodo della somma cumulativa]
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
+input:  x[1..m] valori, p[1..m] pesi con somma 1
+output: un valore estratto secondo p
+
+u = random_uniform(0, 1)
+acc = 0
+for k = 1 to m:
+    acc = acc + p[k]
+    if u < acc:
+        return x[k]
+return x[m]              # rete di sicurezza per gli arrotondamenti
+\end{lstlisting}
+\end{codicebox}
+
+\avvertenza{Note implementative}{L'ultima riga serve perché la somma dei pesi in virgola mobile può risultare minore di uno. Con molte estrazioni conviene precalcolare le somme cumulative e cercare per bisezione.}
+\end{frame}
+
+\parteemblema{\EmbQzVarianza}
+\section{Varianza e scarto quadratico medio}
+% =====================================================================
+
+\begin{frame}[label=q2g8]
+\frametitle{Stessa media, dispersioni diverse}
+\scriptsize
+\framecompatto
+Le due distribuzioni hanno lo stesso baricentro e occupano intervalli molto diversi.
+
+\diagrammacommentato[1.0]{\DiagDispersioneConfronto}{%
+La media da sola non caratterizza una distribuzione. Il secondo momento distingue i due casi, e lo scarto quadratico medio ne dà la misura nelle stesse unità dei valori.}
+\end{frame}
+
+\begin{frame}[label=q214]
+\frametitle{Definizione e formula operativa}
+\scriptsize
+\framecompatto
+\figuraaccanto{%
+\begin{definizionebox}[Varianza e scarto quadratico medio]
+\[
+\Var(X)=\E\bigl[(X-\E[X])^{2}\bigr],
+\qquad
+\sigma_X=\sqrt{\Var(X)} .
+\]
+\end{definizionebox}
+
+\intestazionepiano{Forma usata nei conti}{arsaccent}
+\[
+\Var(X)=\E[X^{2}]-\E[X]^{2} ,
+\]
+\[
+\Var(aX+b)=a^{2}\Var(X),
+\qquad
+\sigma_{aX+b}=|a|\,\sigma_X .
+\]
+La costante additiva sposta la distribuzione e non ne cambia la dispersione.}{\DiagDispersioneConfronto}{0.40}
+\end{frame}
+
+\begin{frame}[label=q214b]
+\frametitle{Definizione e formula operativa: proprietà}
+\scriptsize
+\framecompatto
+\intestazionepiano{Varianza degli esiti di misura}{pianoTeorico}
+La varianza di un'osservabile misura quanto gli esiti di misure ripetute si disperdano attorno alla media. Essa si annulla se e soltanto se lo stato è autostato dell'osservabile, e in tal caso il risultato della misura è certo.
+\rimando{Sezione \emph{Varianza e scarto quadratico medio}.}
+\end{frame}
+
+\begin{frame}[label=q215]
+\frametitle{Esempio svolto: varianza per due vie}
+\footnotesize
+\framecompatto
+\esempiopieno{Calcolare $\Var(X)$ per la distribuzione già usata}{%
+%
+\emph{Prima via: formula operativa.}
+\[
+\Var(X)=\E[X^{2}]-\E[X]^{2}=5{,}9-(1{,}3)^{2}=5{,}9-1{,}69=4{,}21 .
+\]
+\emph{Seconda via: definizione.} Gli scarti dalla media $1{,}3$ valgono $-1{,}3$, $1{,}7$ e $3{,}7$, quindi
+\[
+\Var(X)=(1{,}69)\tfrac{7}{10}+(2{,}89)\tfrac{1}{10}+(13{,}69)\tfrac{2}{10}
+\]
+\[
+=1{,}183+0{,}289+2{,}738=4{,}21 .
+\]
+\emph{Scarto quadratico medio.}
+\[
+\sigma_X=\sqrt{4{,}21}\simeq 2{,}05 .
+\]}
+\notaslide{\textbf{Controllo.} Le due vie coincidono. La varianza è positiva, come deve essere per una variabile che assume più di un valore.}
+\end{frame}
+
+
+% =====================================================================
+
+\begin{frame}[label=q2t04]
+\frametitle{Secondo momento e dispersione}
+\scriptsize
+\framecompatto
+Due distribuzioni con la stessa media possono avere comportamenti molto diversi. Il secondo momento misura quanto i valori si disperdano attorno alla media, informazione che il primo momento non contiene.
+
+\intestazionepiano{Da dove viene la formula operativa}{arsaccent}
+Sviluppando il quadrato nella definizione e usando la linearità,
+\[
+\E\bigl[(X-\mu)^{2}\bigr]
+=\E[X^{2}]-2\mu\E[X]+\mu^{2}
+=\E[X^{2}]-\mu^{2},
+\]
+poiché $\E[X]=\mu$. La forma $\E[X^{2}]-\E[X]^{2}$ richiede quindi due sole somme pesate anziché il calcolo esplicito degli scarti.
+
+\duecolonne{Comportamento sotto trasformazioni}{%
+\[
+\Var(aX+b)=a^{2}\Var(X),
+\qquad
+\sigma_{aX+b}=|a|\,\sigma_X .
+\]
+La traslazione non altera la dispersione; il fattore di scala entra al quadrato nella varianza e in modulo nello scarto.}
+{Scarto tipico e unità di misura}{%
+Lo scarto quadratico medio ha le stesse unità della variabile, quindi si confronta direttamente con i valori e con la media. La varianza, che ha unità al quadrato, è più comoda nei conti e meno nell'interpretazione.}
+\end{frame}
+
+\begin{frame}[label=q2g2]
+\frametitle{Media e varianza come equilibrio}
+\scriptsize
+\framecompatto
+Collocando nei valori $x_k$ masse pari alle probabilità $p_k$, la media è il baricentro e la varianza il momento d'inerzia rispetto ad esso.
+
+\diagrammacommentato[0.50]{\DiagBaricentro}{%
+Con masse pari alle probabilità collocate nei valori, la media è il baricentro e la varianza il momento d'inerzia rispetto ad esso. La media cade quindi sempre fra il minimo e il massimo, e gli scarti grandi pesano più che proporzionalmente perché entrano al quadrato.}
+\end{frame}
+
+\parteemblema{\EmbQzBinomiale}
+\section{Prove ripetute e distribuzione binomiale}
+% =====================================================================
+
+\begin{frame}[label=q218]
+\frametitle{Prova di Bernoulli e conteggio dei successi}
+\scriptsize
+\framecompatto
+\begin{definizionebox}[Schema binomiale]
+Si eseguono $n$ prove indipendenti, ciascuna con probabilità di successo $p$. La variabile $K$ conta i successi e ha distribuzione
+\[
+\Prob(K=k)=\binom{n}{k}p^{k}(1-p)^{n-k},
+\qquad k=0,1,\dots,n .
+\]
+\end{definizionebox}
+
+\intestazionepiano{Media e varianza}{arsaccent}
+\[
+\E[K]=np ,
+\qquad
+\Var(K)=np(1-p).
+\]
+
+\intestazionepiano{Applicazione alle misure ripetute}{pianoTeorico}
+La misura ripetuta di un qubit preparato sempre nello stesso stato è uno schema binomiale: ogni ripetizione dà esito $0$ oppure $1$ con probabilità fissate dalla regola di Born. Il conteggio degli esiti in un esperimento è governato da questa distribuzione.
+\rimando{Capitolo \emph{Prove ripetute e statistica dei dati}.}
+\figuraaccanto{%
+}{\DiagBinomiale}{0.40}
+\end{frame}
+
+\begin{frame}[label=q219]
+\frametitle{Esempio svolto: quattro prove con $p=1/3$}
+\scriptsize
+\framecompatto
+\esempioduecolonne{Calcolare $\Prob(K=0)$, $\Prob(K=1)$ e $\Prob(K\ge 1)$ per $n=4$ e $p=\tfrac13$}
+{I due casi elementari}{%
+\[
+\Prob(K=0)=\Bigl(\tfrac23\Bigr)^{4}=\tfrac{16}{81},
+\]
+\[
+\Prob(K=1)=4\cdot\tfrac13\cdot\tfrac{8}{27}=\tfrac{32}{81},
+\]
+dove $4$ è il coefficiente binomiale $\binom{4}{1}$.}
+{Complementare e controlli}{%
+\[
+\Prob(K\ge 1)=1-\tfrac{16}{81}=\tfrac{65}{81}\simeq 0{,}80 ,
+\]
+per una somma anziché per quattro. Media e varianza valgono
+\[
+\E[K]=\tfrac43 ,
+\qquad
+\Var(K)=\tfrac89 .
+\]}
+\end{frame}
+
+\begin{frame}[label=q2g5]
+\frametitle{Forma della distribuzione binomiale}
+\scriptsize
+\framecompatto
+Le cinque probabilità dell'esempio con $n=4$ e $p=\tfrac13$, con la media indicata.
+
+\diagrammacommentato[1.0]{\DiagBinomiale}{%
+La distribuzione è asimmetrica perché $p$ è diverso da $\tfrac12$, e il valore atteso $np$ non coincide con il valore più probabile. Per $n$ grande la forma si avvicina a una campana centrata in $np$.}
+\end{frame}
+
+\begin{frame}[label=q220]
+\frametitle{La distribuzione completa}
+\footnotesize
+\framecompatto
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$k$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+\midrule
+$\Prob(K=k)$ & $16/81$ & $32/81$ & $24/81$ & $8/81$ & $1/81$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\intestazionepiano{Controllo del risultato}{pianoTeorico}
+La somma dei numeratori vale $16+32+24+8+1=81$, quindi la distribuzione è normalizzata. Il valore atteso ricavato dalla tabella conferma la formula:
+\[
+\E[K]=\frac{0\cdot 16+1\cdot 32+2\cdot 24+3\cdot 8+4\cdot 1}{81}
+=\frac{32+48+24+4}{81}=\frac{108}{81}=\frac43 .
+\]
+
+\avvertenza{Errore frequente}{Dimenticare il coefficiente binomiale e calcolare la sola probabilità di una particolare successione di esiti. Il coefficiente conta in quanti modi i $k$ successi possono disporsi fra le $n$ prove.}
+\end{frame}
+
+% =====================================================================
+\begin{frame}[label=q2t05]
+\frametitle{Schema binomiale e misura ripetuta}
+\scriptsize
+\framecompatto
+Una misura ripetuta su stati preparati in modo identico produce una successione di esiti indipendenti, ciascuno con la stessa probabilità: è lo schema di Bernoulli.
+
+\duecolonne{Le ipotesi da verificare}{%
+\begin{itemize}\itemsep0.2em
+\item Le prove sono indipendenti.
+\item La probabilità di successo è la stessa in ogni prova.
+\item Si conta il numero di successi, non il loro ordine.
+\end{itemize}
+La terza giustifica il coefficiente binomiale, che conta le disposizioni dei $k$ successi.}
+{Dati forniti}{%
+\[
+\E[K]=np ,
+\qquad
+\Var(K)=np(1-p),
+\]
+quindi sia il conteggio atteso sia la fluttuazione da attendersi. Il confronto fra scarto osservato e scarto previsto è il criterio con cui si giudica un dato sperimentale.}
+
+\notaslide{Nel corso il caso tipico è la preparazione ripetuta di uno stesso stato: le probabilità vengono dalla regola di Born, il conteggio segue la binomiale.}
+\end{frame}
+
+\parteemblema{\EmbQzFrequenze}
+\section{Frequenze e media campionaria}
+% =====================================================================
+
+\begin{frame}[label=q2g10]
+\frametitle{Banda di uno scarto tipico}
+\scriptsize
+\framecompatto
+Ripetendo l'intero esperimento, le frequenze osservate si distribuiscono attorno alla previsione.
+
+\diagrammacommentato[1.0]{\DiagBandaScarto}{%
+Circa due terzi dei valori cadono entro uno scarto tipico dalla previsione. Il confronto fra lo scarto osservato e la larghezza della banda è il criterio con cui si giudica se un dato sia compatibile con l'ipotesi.}
+\end{frame}
+
+\begin{frame}[label=q222]
+\frametitle{Dalla probabilità ai dati osservati}
+\scriptsize
+\framecompatto
+\figuraaccantostretta{%
+\begin{definizionebox}[Frequenza relativa e media campionaria]
+Su $n$ ripetizioni indipendenti, la frequenza relativa dei successi è
+\[
+\hat p=\frac{K}{n},
+\]
+e la media campionaria di $n$ osservazioni $x_1,\dots,x_n$ è $\bar x=\tfrac1n\sum_i x_i$.
+\end{definizionebox}
+
+\intestazionepiano{Media e dispersione della frequenza}{arsaccent}
+\[
+\E[\hat p\,]=p ,
+\qquad
+\Var(\hat p\,)=\frac{p(1-p)}{n},
+\qquad
+\sigma_{\hat p}=\sqrt{\frac{p(1-p)}{n}} .
+\]}{\DiagErroreRadice}{0.36}
+\end{frame}
+
+\begin{frame}[label=q222b]
+\frametitle{Dalla probabilità ai dati osservati: stime}
+\scriptsize
+\framecompatto
+\intestazionepiano{Uso pratico}{pianoTeorico}
+La dispersione decresce come $1/\sqrt n$. Dimezzare l'incertezza di una stima richiede quindi di quadruplicare il numero di ripetizioni, e questo governa il costo sperimentale di ogni misura su un dispositivo quantistico.
+\rimando{Sezione \emph{Frequenze e media campionaria}.}
+\end{frame}
+
+\begin{frame}[label=q223]
+\frametitle{Esempio svolto: dispersione di una frequenza}
+\scriptsize
+\framecompatto
+\esempiocolonne{Con $p=\tfrac12$ e $n=400$, valutare lo scarto tipico e giudicare un esito di $216$ successi}{%
+\[
+\sigma_{\hat p}=\sqrt{\frac{0{,}25}{400}}=\frac{0{,}5}{20}=0{,}025 ,
+\qquad
+\hat p=\frac{216}{400}=0{,}54 ,
+\]
+e lo scarto dalla previsione, in unità di $\sigma$, vale
+\[
+\frac{0{,}04}{0{,}025}=1{,}6 .
+\]}{%
+Uno scarto di $1{,}6$ deviazioni tipiche è compatibile con $p=\tfrac12$: l'esito non fornisce evidenza contro l'ipotesi.}
+\end{frame}
+
+
+% =====================================================================
+
+\begin{frame}[label=q2g6]
+\frametitle{Il costo della precisione}
+\scriptsize
+\framecompatto
+La dispersione della frequenza segue $\sigma_{\hat p}=\sqrt{p(1-p)/n}$, curva che decresce lentamente.
+
+\diagrammacommentato[1.0]{\DiagErroreRadice}{%
+Passare da quattrocento a milleseicento ripetizioni dimezza la dispersione. Ogni cifra ulteriore di precisione costa un fattore cento sul numero di misure, e questo fissa la durata di un esperimento.}
+\end{frame}
+
+\begin{frame}[label=q2d1]
+\frametitle{Le frequenze si stabilizzano al crescere delle prove}
+\footnotesize
+La frequenza relativa di un esito fluttua nelle prime ripetizioni e si avvicina alla probabilità al crescere del loro numero, con una dispersione che decresce come $1/\sqrt n$.
+
+\diagrammacommentato[0.72]{\DiagAccumulo}{%
+L'andamento spiega perché la stima di una probabilità richieda molte ripetizioni: dimezzare l'incertezza costa un fattore quattro sul numero di prove, come mostrato nell'esempio precedente.}
+\end{frame}
+
+\begin{frame}[label=q2t06]
+\frametitle{Precisione e numero di prove}
+\scriptsize
+\framecompatto
+La frequenza osservata è una stima della probabilità, e come ogni stima porta con sé una dispersione. Il modo in cui tale dispersione decresce fissa il costo sperimentale di ogni misura.
+
+\intestazionepiano{Derivazione}{arsaccent}
+La frequenza è $\hat p=K/n$ con $K$ binomiale. Dalla regola $\Var(aX)=a^{2}\Var(X)$ segue
+\[
+\Var(\hat p)=\frac{1}{n^{2}}\,np(1-p)=\frac{p(1-p)}{n},
+\qquad
+\sigma_{\hat p}=\sqrt{\frac{p(1-p)}{n}} .
+\]
+
+\duecolonne{Lettura}{%
+Il valore atteso della frequenza è $p$ per ogni $n$: la stima non è distorta. La dispersione decresce come $1/\sqrt n$, quindi dimezzare l'incertezza richiede quattro volte le prove e ridurla di un fattore dieci ne richiede cento volte.}
+{Applicazione alle misure ripetute}{%
+Il numero di ripetizioni necessarie per distinguere due stati con una data confidenza si ricava da questa formula. È la ragione per cui un esperimento su un dispositivo quantistico si misura in migliaia di ripetizioni.}
+\end{frame}
+
+\parteemblema{\EmbQzBayes}
+\section{Condizionamento, indipendenza e Bayes}
+% =====================================================================
+
+\begin{frame}[label=q2g9]
+\frametitle{Restrizione e rinormalizzazione in figura}
+\scriptsize
+\framecompatto
+Condizionare su $F$ significa scartare gli esiti incompatibili con $F$ e riscalare le probabilità rimaste.
+
+\diagrammacommentato[0.60]{\DiagRestrizione}{%
+Il numeratore della definizione compie la restrizione, il denominatore la rinormalizzazione. Nel modulo Q0.03 la misura quantistica avrà la stessa struttura, con la differenza che l'operazione modifica lo stato del sistema.}
+\end{frame}
+
+\begin{frame}[label=q226]
+\frametitle{Probabilità condizionata}
+\scriptsize
+\framecompatto
+\figuraaccanto{%
+\begin{definizionebox}[Condizionamento e indipendenza]
+Per $\Prob(F)>0$,
+\[
+\Prob(E\mid F)=\frac{\Prob(E\cap F)}{\Prob(F)} .
+\]
+Due eventi sono indipendenti quando $\Prob(E\cap F)=\Prob(E)\Prob(F)$, condizione equivalente a $\Prob(E\mid F)=\Prob(E)$.
+\end{definizionebox}}{\DiagRestrizione}{0.40}
+\end{frame}
+
+\begin{frame}[label=q226b]
+\frametitle{Probabilità condizionata: formule}
+\scriptsize
+\framecompatto
+\intestazionepiano{Probabilità totale e formula di Bayes}{arsaccent}
+\[
+\Prob(F)=\Prob(F\mid E)\Prob(E)+\Prob(F\mid E^{c})\Prob(E^{c}),
+\]
+\[
+\Prob(E\mid F)=\frac{\Prob(F\mid E)\,\Prob(E)}{\Prob(F)} .
+\]
+
+\avvertenza{Errore frequente}{Scambiare $\Prob(E\mid F)$ con $\Prob(F\mid E)$: i denominatori sono diversi, e l'esempio seguente mostra quanto i valori possano distare.}
+\rimando{Sezione \emph{Condizionamento, indipendenza e Bayes}.}
+\end{frame}
+
+\begin{frame}[label=q227]
+\frametitle{Esempio svolto: inversione con la formula di Bayes}
+\scriptsize
+\framecompatto
+\esempioduecolonne{Un rivelatore ha $\Prob(+\mid D)=0{,}9$ e $\Prob(+\mid D^{c})=0{,}05$; la condizione $D$ ha probabilità $0{,}02$. Calcolare $\Prob(D\mid +)$}
+{Probabilità totale}{%
+\[
+\Prob(+)=0{,}9\cdot 0{,}02+0{,}05\cdot 0{,}98 ,
+\]
+e i due addendi valgono
+\[
+0{,}018
+\qquad\text{e}\qquad
+0{,}049 ,
+\]
+quindi $\Prob(+)=0{,}067$.}
+{Inversione e controllo}{%
+\[
+\Prob(D\mid +)=\frac{0{,}018}{0{,}067}=\frac{18}{67}\simeq 0{,}269 .
+\]
+Il valore è molto inferiore a $\Prob(+\mid D)=0{,}9$: la rarità della condizione rende prevalenti i falsi positivi. Inoltre $\Prob(D^{c}\mid +)=\tfrac{49}{67}$, e le due condizionate sommano a uno.}
+\end{frame}
+
+% =====================================================================
+
+\begin{frame}[label=q2t07]
+\frametitle{Condizionamento come restrizione e rinormalizzazione}
+\scriptsize
+\framecompatto
+Condizionare significa restringere lo spazio degli esiti a quelli compatibili con l'informazione acquisita, e rinormalizzare affinché la nuova distribuzione sommi a uno.
+
+\duecolonne{Restrizione e rinormalizzazione}{%
+\[
+\Prob(E\mid F)=\frac{\Prob(E\cap F)}{\Prob(F)} .
+\]
+Il numeratore restringe, il denominatore rinormalizza. Se $\Prob(E\mid F)=\Prob(E)$ l'informazione non ha modificato nulla, ed è la definizione di indipendenza.}
+{Inversione con Bayes}{%
+Le due condizionate $\Prob(E\mid F)$ e $\Prob(F\mid E)$ hanno denominatori diversi e possono avere valori molto distanti. La formula di Bayes le collega passando per le probabilità marginali, e mostra che una condizione rara resta poco probabile anche dopo un segnale positivo affidabile.}
+
+\notaslide{Nel modulo Q0.03 la misura quantistica avrà una struttura formalmente analoga: il proiettore restringe, la divisione per la norma rinormalizza. La differenza è che lì l'operazione modifica lo stato del sistema, non soltanto la descrizione che se ne ha.}
+\end{frame}
+
+\begin{frame}[label=q2g3]
+\frametitle{Bayes come rapporto fra aree}
+\scriptsize
+\framecompatto
+Il rettangolo unitario si divide in due colonne di larghezza pari alle probabilità delle due ipotesi; l'altezza scura di ciascuna è la probabilità del segnale positivo sotto quell'ipotesi.
+
+\diagrammacommentato[0.60]{\DiagBayesAree}{%
+Le due aree scure sono i due modi di ottenere un segnale positivo, e $\Prob(D\mid +)$ è la frazione della prima sul totale. La colonna sinistra è stretta perché la condizione è rara: anche con un rivelatore affidabile la striscia di destra può avere area maggiore.}
+\end{frame}
+
+\parteemblema{\EmbQzCongiunta}
+\section{Distribuzioni congiunte}
+% =====================================================================
+
+\begin{frame}[label=q2g7]
+\frametitle{Indipendenza come griglia rettangolare}
+\scriptsize
+\framecompatto
+Una distribuzione congiunta su due variabili binarie si legge come suddivisione di un quadrato di area unitaria.
+
+\diagrammacommentato[0.60]{\DiagCongiunta}{%
+Nel caso indipendente i tagli sono due sole rette, una per variabile, e ogni cella è il prodotto delle due larghezze. Nel caso dipendente le proporzioni cambiano da riga a riga, e le marginali non bastano a ricostruire la congiunta.}
+\end{frame}
+
+\begin{frame}[label=q229]
+\frametitle{Congiunte, marginali e indipendenza}
+\scriptsize
+\framecompatto
+%
+\begin{definizionebox}[Distribuzione congiunta e marginali]
+Per due variabili discrete,
+\[
+p_{XY}(x,y)=\Prob(X=x,\,Y=y),
+\qquad
+p_X(x)=\sum_y p_{XY}(x,y),
+\qquad
+p_Y(y)=\sum_x p_{XY}(x,y).
+\]
+Le variabili sono indipendenti quando $p_{XY}(x,y)=p_X(x)p_Y(y)$ per ogni coppia.
+\end{definizionebox}
+
+\intestazionepiano{Covarianza}{arsaccent}
+\[
+\Cov(X,Y)=\E[XY]-\E[X]\E[Y] .
+\]
+L'indipendenza implica covarianza nulla; il viceversa non vale.
+
+\end{frame}
+
+\begin{frame}[label=q229b]
+\frametitle{Congiunte, marginali e indipendenza: relazioni}
+\scriptsize
+\framecompatto
+\intestazionepiano{Corrispondenza con i sistemi composti}{pianoTeorico}
+Le marginali corrispondono alle statistiche ottenute misurando un solo sottosistema. Una congiunta non fattorizzabile è l'analogo classico degli stati non fattorizzabili incontrati nel prodotto tensoriale del modulo Q0.01.
+\rimando{Capitolo \emph{Distribuzioni congiunte e ponte verso la misura quantistica}.}
+\end{frame}
+
+\begin{frame}[label=q230]
+\frametitle{Esempio svolto: marginali di una congiunta}
+\footnotesize
+\framecompatto
+\esempiocolonne{Ricavare le marginali della tabella seguente}{%
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $Y=0$ & $Y=1$ & marginale di $X$ \\
+\midrule
+$X=0$ & $1/5$ & $1/10$ & $3/10$ \\
+$X=1$ & $3/10$ & $2/5$ & $7/10$ \\
+\midrule
+marginale di $Y$ & $1/2$ & $1/2$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Prima riga.} $\tfrac15+\tfrac1{10}=\tfrac{2}{10}+\tfrac{1}{10}=\tfrac{3}{10}$.
+
+\emph{Seconda riga.} $\tfrac{3}{10}+\tfrac25=\tfrac{3}{10}+\tfrac{4}{10}=\tfrac{7}{10}$.
+
+\emph{Prima colonna.} $\tfrac15+\tfrac{3}{10}=\tfrac{5}{10}=\tfrac12$; la seconda colonna dà lo stesso valore.}{%
+Le due marginali sono normalizzate, e la somma di tutte e quattro le celle vale $\tfrac{2+1+3+4}{10}=1$.}
+\end{frame}
+
+\begin{frame}[label=q231]
+\frametitle{Esempio svolto: indipendenza e covarianza}
+\scriptsize
+\framecompatto
+\esempiocolonne{Stabilire se $X$ e $Y$ della tabella sono indipendenti, e calcolarne la covarianza}{%
+\emph{Controllo di indipendenza.} Si confronta una cella con il prodotto delle marginali:
+\[
+p_{XY}(0,0)=\tfrac15=0{,}2 ,
+\qquad
+p_X(0)\,p_Y(0)=\tfrac{3}{10}\cdot\tfrac12=0{,}15 .
+\]
+I due valori differiscono, quindi le variabili non sono indipendenti.
+
+\emph{Valore atteso del prodotto.} Il prodotto $XY$ vale $1$ nella sola cella $(1,1)$:
+\[
+\E[XY]=1\cdot\tfrac25=0{,}4 .
+\]
+\emph{Covarianza.} Con $\E[X]=\tfrac{7}{10}$ e $\E[Y]=\tfrac12$:
+\[
+\Cov(X,Y)=0{,}4-0{,}7\cdot 0{,}5=0{,}4-0{,}35=0{,}05 .
+\]}{%
+La covarianza è diversa da zero, in accordo con la dipendenza già rilevata. Il segno positivo indica che i valori alti di $X$ si accompagnano ai valori alti di $Y$.}
+\end{frame}
+
+% =====================================================================
+
+\begin{frame}[label=q2t08]
+\frametitle{Marginali, indipendenza e correlazione}
+\scriptsize
+\framecompatto
+Una distribuzione congiunta contiene più informazione delle sue marginali. Il divario fra le due è ciò che si chiama correlazione.
+
+\intestazionepiano{Casi da distinguere}{arsaccent}
+\begin{enumerate}\itemsep0.2em
+\item Indipendenza: $p_{XY}(x,y)=p_X(x)p_Y(y)$ per ogni coppia. La congiunta si ricostruisce dalle marginali.
+\item Covarianza nulla senza indipendenza: le marginali non bastano, ma la dipendenza non si manifesta al primo ordine.
+\item Dipendenza con covarianza diversa da zero: il caso più comune, che l'esempio della sezione illustra.
+\end{enumerate}
+
+\intestazionepiano{Limiti del confronto classico-quantistico}{pianoTeorico}
+Uno stato quantistico non fattorizzabile ricorda una congiunta non fattorizzabile: la condizione algebrica è formalmente simile. Le correlazioni quantistiche, però, non si riducono a una distribuzione congiunta classica sui valori delle osservabili; questo limite riapparirà nello studio delle disuguaglianze di Bell.
+\end{frame}
+
+\begin{frame}[fragile,label=q2i03]
+\frametitle{Pseudocodice: media e varianza da una lista di esiti}
+\scriptsize
+\framecompatto
+Dopo $n$ ripetizioni si hanno gli esiti e se ne vogliono media e dispersione.
+
+\begin{codicebox}[Accumulo stabile in una sola passata]
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
+input:  x[1..n] esiti osservati
+output: media e varianza campionaria
+
+media = 0
+m2    = 0
+for k = 1 to n:
+    d      = x[k] - media
+    media  = media + d / k          # media aggiornata
+    m2     = m2 + d * (x[k] - media)
+varianza = m2 / n        # dispersione campionaria
+\end{lstlisting}
+\end{codicebox}
+
+\avvertenza{Formula incrementale}{La differenza $\E[X^{2}]-\E[X]^{2}$ produce cancellazione quando la media è grande rispetto alla dispersione. L'aggiornamento incrementale evita la sottrazione.}
+\end{frame}
+
+\parteemblema{\EmbQzOsservabile}
+\section{Statistica di un'osservabile}
+% =====================================================================
+
+\begin{frame}[label=q233]
+\frametitle{Spettro e pesi}
+\footnotesize
+\framecompatto
+\begin{definizionebox}[Distribuzione associata a un'osservabile]
+Dato un operatore hermitiano con autovalori $\lambda_1,\dots,\lambda_m$ e pesi $p_1,\dots,p_m$ non negativi e di somma uno, la variabile aleatoria associata assume il valore $\lambda_k$ con probabilità $p_k$. Allora
+\[
+\E=\sum_k\lambda_kp_k ,
+\qquad
+\E_2=\sum_k\lambda_k^{2}p_k ,
+\qquad
+\Var=\E_2-\E^{2} .
+\]
+\end{definizionebox}
+
+\intestazionepiano{Struttura del calcolo}{pianoTeorico}
+Il calcolo è quello della sezione sul valore atteso, con i valori forniti dallo spettro anziché da una tabella empirica. La sola parte propriamente quantistica sarà la regola che produce i pesi.
+\rimando{Sezione \emph{Statistica di un'osservabile}.}
+\figuraaccanto{%
+}{\DiagPesiSpettro}{0.40}
+\end{frame}
+
+\begin{frame}[label=q234]
+\frametitle{Esempio svolto: tre autovalori}
+\scriptsize
+\framecompatto
+\esempiocolonne{Calcolare media, momento secondo e varianza per $\lambda=(2,0,-3)$ con pesi $(\tfrac12,\tfrac16,\tfrac13)$}{%
+I pesi sono normalizzati, $\tfrac{3+1+2}{6}=1$. Allora
+\[
+\E=2\cdot\tfrac12+(-3)\cdot\tfrac13=1-1=0 ,
+\]
+\[
+\E_2=4\cdot\tfrac12+9\cdot\tfrac13=2+3=5 ,
+\]
+\[
+\Var=5-0^{2}=5 ,
+\qquad
+\sigma=\sqrt5\simeq 2{,}24 .
+\]}{%
+Media nulla non significa dispersione nulla: gli scarti si compensano nel primo momento e si sommano nel secondo.}
+\end{frame}
+
+\begin{frame}[label=q235]
+\frametitle{Il caso deterministico}
+\footnotesize
+\framecompatto
+\begin{block}{Quando la misura ha esito certo}
+Se un peso vale $1$ e gli altri $0$, per esempio $p_1=1$, allora
+\[
+\E=\lambda_1 ,
+\qquad
+\E_2=\lambda_1^{2},
+\qquad
+\Var=\lambda_1^{2}-\lambda_1^{2}=0 .
+\]
+\end{block}
+
+\intestazionepiano{Caso deterministico e autostati}{pianoTeorico}
+Il caso deterministico corrisponde a uno stato che coincide con un autovettore dell'osservabile. Il modulo Q0.03 mostrerà che allora la misura restituisce sempre lo stesso autovalore e lo stato non viene modificato.
+
+\avvertenza{Errore frequente}{Concludere che una varianza nulla indichi assenza di fenomeni quantistici. Essa indica soltanto che lo stato è autostato di quella particolare osservabile; per un'osservabile che non commuta con essa la varianza sarà in generale diversa da zero.}
+\end{frame}
+
+% =====================================================================
+
+\begin{frame}[label=q2t09]
+\frametitle{La statistica di un'osservabile prima di sapere da dove vengano i pesi}
+\scriptsize
+\framecompatto
+Assegnati i valori possibili e i rispettivi pesi, media e varianza si calcolano con le formule delle sezioni precedenti. Nulla di quanto segue dipende dall'origine quantistica dei pesi.
+
+\duecolonne{Le formule}{%
+\[
+\E=\sum_k\lambda_kp_k ,
+\qquad
+\E_2=\sum_k\lambda_k^{2}p_k ,
+\]
+\[
+\Var=\E_2-\E^{2},
+\qquad
+\sigma=\sqrt{\Var} .
+\]}
+{I due controlli}{%
+La media cade sempre fra l'autovalore minimo e il massimo, poiché è una media pesata. La varianza è non negativa e si annulla soltanto se un peso vale uno, situazione che corrisponde a una misura di esito certo.}
+
+\notaslide{La sezione successiva introduce l'ingrediente quantistico: la regola che ricava i pesi dallo stato, $p_k=|\langle u_k,\psi\rangle|^{2}$. Una volta assegnati quei pesi, il calcolo resta quello sviluppato qui.}
+\end{frame}
+
+\parteemblema{\EmbQzBorn}
+\section{La regola di Born}
+% =====================================================================
+
+\begin{frame}[label=q2g11]
+\frametitle{Dallo spettro alla distribuzione}
+\scriptsize
+\framecompatto
+La regola di Born associa a ciascun autovalore un peso, e la coppia costituisce una distribuzione di probabilità ordinaria.
+
+\diagrammacommentato[1.0]{\DiagPesiSpettro}{%
+Le due barre corrispondono agli autovalori $3$ e $-1$ dell'esempio del modulo, con pesi $\tfrac{9}{10}$ e $\tfrac{1}{10}$. Il valore medio cade fra i due valori e non coincide con nessuno di essi.}
+\end{frame}
+
+\begin{frame}[label=q237]
+\frametitle{Enunciato e verifica degli assiomi}
+\footnotesize
+\framecompatto
+\begin{definizionebox}[Regola di Born]
+Per uno stato normalizzato $\psi$ e un'osservabile hermitiana con autovettori ortonormali $u_k$ e autovalori $\lambda_k$, la misura restituisce $\lambda_k$ con probabilità
+\[
+p_k=\bigl|\langle u_k,\psi\rangle\bigr|^{2} .
+\]
+\end{definizionebox}
+
+\intestazionepiano{Pesi di Born come probabilità}{pianoTeorico}
+Ciascun $p_k$ è il modulo quadro di un numero complesso, quindi non negativo. La somma vale uno per la relazione di completezza:
+\[
+\sum_k p_k=\sum_k\langle\psi,u_k\rangle\langle u_k,\psi\rangle
+=\Bigl\langle\psi,\Bigl(\sum_k u_ku_k^{\dagger}\Bigr)\psi\Bigr\rangle
+=\langle\psi,\psi\rangle=1 .
+\]
+Gli assiomi della probabilità discendono dunque dall'ortonormalità della base spettrale.
+\rimando{Sezione \emph{La regola di Born}.}
+\end{frame}
+
+\begin{frame}[label=q238]
+\frametitle{Esempio svolto: pesi di Born (parte prima)}
+\footnotesize
+\framecompatto
+\esempiopieno{Calcolare i pesi per $M=\begin{pmatrix}1&-2\ii\\ 2\ii&1\end{pmatrix}$ nello stato $\psi=\tfrac{1}{\sqrt5}(2,\ii)^{T}$}{%
+Dal modulo Q0.01 sono noti spettro e autovettori normalizzati:
+\[
+\lambda_1=3,\quad u_1=\tfrac{1}{\sqrt2}\begin{pmatrix}-\ii\\ 1\end{pmatrix};
+\qquad
+\lambda_2=-1,\quad u_2=\tfrac{1}{\sqrt2}\begin{pmatrix}\ii\\ 1\end{pmatrix}.
+\]
+\emph{Primo prodotto interno.} Il coniugio agisce sulle componenti di $u_1$:
+\[
+\langle u_1,\psi\rangle=\frac{1}{\sqrt{10}}\bigl[(-\ii)^{*}\cdot 2+1^{*}\cdot \ii\bigr]
+=\frac{1}{\sqrt{10}}\bigl[2\ii+\ii\bigr]=\frac{3\ii}{\sqrt{10}} .
+\]
+\emph{Secondo prodotto interno.}
+\[
+\langle u_2,\psi\rangle=\frac{1}{\sqrt{10}}\bigl[(\ii)^{*}\cdot 2+\ii\bigr]
+=\frac{1}{\sqrt{10}}\bigl[-2\ii+\ii\bigr]=\frac{-\ii}{\sqrt{10}} .
+\]}
+\end{frame}
+
+\begin{frame}[label=q239]
+\frametitle{Esempio svolto: pesi di Born (parte seconda)}
+\scriptsize
+\framecompatto
+\emph{Moduli quadri.}
+\[
+p_1=\Bigl|\frac{3\ii}{\sqrt{10}}\Bigr|^{2}=\frac{9}{10},
+\qquad
+p_2=\Bigl|\frac{-\ii}{\sqrt{10}}\Bigr|^{2}=\frac{1}{10}.
+\]
+
+\emph{Statistica dell'osservabile.}
+\[
+\E=3\cdot\tfrac{9}{10}+(-1)\cdot\tfrac{1}{10}=\tfrac{27-1}{10}=\tfrac{26}{10}=2{,}6 ,
+\]
+\[
+\E_2=9\cdot\tfrac{9}{10}+1\cdot\tfrac{1}{10}=\tfrac{82}{10}=8{,}2 ,
+\]
+\[
+\Var=8{,}2-(2{,}6)^{2}=8{,}2-6{,}76=1{,}44 ,
+\qquad
+\sigma=1{,}2 .
+\]
+
+\begin{verifica}
+I pesi sommano a uno. Il valore medio si ritrova per via matriciale:
+\[
+\psi^{\dagger}M\psi=\tfrac15\bigl(2\quad -\ii\bigr)\begin{pmatrix}4\\ 5\ii\end{pmatrix}
+=\tfrac15\bigl[8+5\bigr]=\tfrac{13}{5}=2{,}6 ,
+\]
+e allo stesso modo $\psi^{\dagger}M^{2}\psi=\tfrac{41}{5}=8{,}2$, con $M^{2}=\begin{pmatrix}5&-4\ii\\ 4\ii&5\end{pmatrix}$.
+\end{verifica}
+\end{frame}
+
+
+\begin{frame}[label=q241]
+\frametitle{Procedura per il calcolo statistico}
+\footnotesize
+\framecompatto
+\intestazionepiano{Procedura per la statistica della misura}{arsaccent}
+\begin{enumerate}\itemsep0.2em
+\item Si elencano i valori possibili: esiti di un esperimento oppure autovalori di un'osservabile.
+\item Si assegnano i pesi e se ne verifica la normalizzazione.
+\item Si calcolano media e momento secondo come somme pesate.
+\item Si ricava la varianza come differenza fra momento secondo e quadrato della media.
+\item Si controlla che la media cada fra il minimo e il massimo dei valori e che la varianza sia non negativa.
+\end{enumerate}
+
+\avvertenza{Errori tipici da evitare}{Confondere $\E[X^{2}]$ con $\E[X]^{2}$; sommare probabilità di eventi non disgiunti; scambiare i due termini di un condizionamento.}
+\end{frame}
+
+\begin{frame}[label=q242]
+\frametitle{Sintesi del modulo}
+\footnotesize
+\framecompatto
+\begin{block}{Formule di riferimento}
+\[
+\sum_kp_k=1,
+\qquad
+\E=\sum_k\lambda_kp_k ,
+\qquad
+\Var=\sum_k\lambda_k^{2}p_k-\Bigl(\sum_k\lambda_kp_k\Bigr)^{2},
+\]
+\[
+p_k=|\langle u_k,\psi\rangle|^{2},
+\qquad
+\sigma_{\hat p}=\sqrt{\frac{p(1-p)}{n}} .
+\]
+\end{block}
+
+\begin{teoriabox}[Ambito di applicazione delle formule]
+Le prime tre governano la previsione teorica di una misura ripetuta; la quarta la collega allo stato; l'ultima quantifica quante ripetizioni servano per stimare una probabilità con una data precisione.
+\end{teoriabox}
+
+\begin{center}
+{\footnotesize\color{arsgray}Modulo Q0.02 concluso. Prosecuzione: Q0.03, formalismo di Dirac.}
+\end{center}
+\end{frame}
+
+\end{document}

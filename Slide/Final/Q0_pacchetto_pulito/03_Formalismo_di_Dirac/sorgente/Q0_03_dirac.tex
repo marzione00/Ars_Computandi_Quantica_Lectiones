@@ -1,0 +1,1711 @@
+% =====================================================================
+%  Q0.03 -- Il formalismo di Dirac
+%  Mazzo derivato dalle parti III e IV del manuale "Fondamenti matematici".
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\IfFileExists{lmodern.sty}{%
+  \pdfmapfile{}%
+  \pdfmapfile{+common/fontmap_lm.map}%
+  \pdfmapfile{+common/fontmap_cm.map}%
+  \pdfmapfile{+common/fontmap_cmextra.map}%
+  \pdfmapfile{+common/fontmap_symbols.map}%
+  \pdfmapfile{+common/fontmap_euler.map}%
+  \pdfmapfile{+common/fontmap_latxfont.map}%
+}{}
+\input{common/preambolo_slide}
+\input{preambolo_Q0}
+
+\IfFileExists{lmodern.sty}{%
+  \makeatletter
+  \InputIfFileExists{t1lmr.fd}{}{}
+  \InputIfFileExists{t1lmss.fd}{}{}
+  \makeatother
+  \DeclareFontShape{T1}{lmr}{m}{up}{<->ssub*lmr/m/n}{}
+  \DeclareFontShape{T1}{lmr}{b}{up}{<->ssub*lmr/b/n}{}
+  \DeclareFontShape{T1}{lmss}{m}{up}{<->ssub*lmss/m/n}{}
+  \DeclareFontShape{T1}{lmss}{b}{up}{<->ssub*lmss/b/n}{}
+}{}
+
+\renewcommand{\siglamodulo}{Q0.03}
+\renewcommand{\capitolocorrente}{Modulo Q0.03 \textbullet\ Il formalismo di Dirac}
+
+\title[Q0.03 -- Formalismo di Dirac]{Il formalismo di Dirac}
+\author[De Corato, Bruschi]{\texorpdfstring{\corsoautori}{Marzio De Corato; Danilo Bruschi}}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+
+\begin{document}
+
+\frontespiziomodulo{Q0.03}{Il formalismo di Dirac}{%
+Ket e bra, prodotto interno e prodotto diadico, proiettori, operatori,
+autostati, decomposizione spettrale, misura e aggiornamento dello stato,
+valore medio e varianza, osservabili incompatibili, sistemi composti.}
+
+\indicedelcorso
+
+\begin{frame}[label=q301]
+\frametitle{Il ruolo della notazione di Dirac}
+\scriptsize
+\framecompatto
+Il modulo Q0.01 ha stabilito le identità dell'algebra lineare, il modulo Q0.02 il vocabolario probabilistico. Qui non si introduce alcuna algebra nuova: si cambia scrittura.
+
+\begin{teoriabox}[Indipendenza dalla rappresentazione]
+La scrittura a colonne presuppone una base. La notazione di Dirac separa l'oggetto dalla sua rappresentazione, e rende manifesto quali formule valgano indipendentemente dalla base scelta. La decomposizione spettrale del modulo Q0.01,
+\[
+H=\sum_k\lambda_k u_ku_k^{\dagger},
+\]
+si riscrive
+\[
+H=\sum_k\lambda_k\ket{u_k}\bra{u_k},
+\]
+e la seconda forma esibisce gli autostati e i proiettori senza fissare coordinate.
+\end{teoriabox}
+
+\begin{block}{Competenze attese}
+Scrivere stati come ket e normalizzarli; calcolare prodotti interni e diadici; costruire proiettori; determinare autostati e decomposizione spettrale; applicare la regola di Born con aggiornamento dello stato; calcolare valore medio e varianza di un'osservabile.
+\end{block}
+\end{frame}
+
+% =====================================================================
+\begin{frame}[label=q3i01]
+\frametitle{Formalismo di Dirac nel linguaggio del programmatore}
+\scriptsize
+\framecompatto
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+oggetto del formalismo & lettura informatica \\
+\midrule
+$\ket\psi$ & stato del registro, array di ampiezze \\
+$\bra\varphi$ & funzione che consuma uno stato e restituisce un numero \\
+$\braket{\varphi}{\psi}$ & applicazione della funzione allo stato \\
+$\ket\psi\bra\varphi$ & operatore, cioè trasformazione di stati \\
+base ortonormale & codifica in cui le componenti si leggono per proiezione \\
+operatore unitario & porta, trasformazione reversibile del registro \\
+operatore hermitiano & osservabile, insieme dei valori leggibili \\
+proiettore & selettore dell'esito, con aggiornamento dello stato \\
+$\ket a\otimes\ket b$ & registro composto, non due registri separati \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\avvertenza{Limiti dell’analogia informatica}{La misura non è una lettura di variabile: consuma lo stato e non è ripetibile su ciò che c'era prima. E nessuna funzione duplica uno stato sconosciuto, il che non è un limite del linguaggio ma una conseguenza della linearità.}
+\end{frame}
+
+\parteemblema{\EmbQzKet}
+\section{Dal vettore al ket}
+% =====================================================================
+
+\begin{frame}[label=q302]
+\frametitle{Il ket come vettore di stato}
+\scriptsize
+\framecompatto
+\figuraaccanto{%
+\begin{definizionebox}[Ket]
+Il simbolo $\ket{\psi}$ denota un vettore dello spazio di Hilbert $\mathcal H$. Fissata una base ortonormale $\{\ket{0},\ket{1}\}$ di $\Complex^{2}$, esso si scrive
+\[
+\ket{\psi}=c_0\ket{0}+c_1\ket{1}
+\longleftrightarrow
+\begin{pmatrix}c_0\\ c_1\end{pmatrix},
+\qquad c_0,c_1\in\Complex .
+\]
+\end{definizionebox}
+
+La colonna a destra è la rappresentazione del ket nella base scelta. Lo stesso ket ha colonne diverse in basi diverse, mentre lo stato che esso descrive non dipende dalla rappresentazione.}{\DiagSferaBloch}{0.36}
+\end{frame}
+
+\begin{frame}[label=q302b]
+\frametitle{Ket come vettore di stato: regole}
+\scriptsize
+\framecompatto
+\intestazionepiano{Normalizzazione e fase globale}{arsaccent}
+\[
+\braket{\psi}{\psi}=1 ,
+\qquad
+\ket{\psi}\ \text{e}\ e^{\ii\gamma}\ket{\psi}\ \text{descrivono lo stesso stato.}
+\]
+Le fasi relative fra le componenti, invece, hanno conseguenze osservabili.
+\rimando{Capitolo \emph{Ket, bra e grammatica della notazione di Dirac}, sezione \emph{Il ket come vettore di stato}.}
+%
+\end{frame}
+
+\begin{frame}[label=q303]
+\frametitle{Esempio svolto: normalizzare un ket}
+\footnotesize
+\framecompatto
+\esempiocolonne{Normalizzare $\ket{v}=2\ket{0}+\ii\ket{1}$}{%
+\emph{Norma quadra.} Si sommano i moduli quadri delle componenti:
+\[
+\braket{v}{v}=|2|^{2}+|\ii|^{2}=4+1=5 .
+\]
+\emph{Divisione per la norma.}
+\[
+\ket{\psi}=\frac{\ket{v}}{\sqrt5}=\frac{1}{\sqrt5}\bigl(2\ket{0}+\ii\ket{1}\bigr)
+\longleftrightarrow
+\frac{1}{\sqrt5}\begin{pmatrix}2\\ \ii\end{pmatrix}.
+\]}{%
+\[
+\braket{\psi}{\psi}=\frac{|2|^{2}+|\ii|^{2}}{5}=\frac{5}{5}=1 .
+\]
+Il coefficiente immaginario contribuisce con il proprio modulo quadro, che vale uno: omettere il modulo e sommare $4+\ii^{2}=3$ è l'errore più comune in questo calcolo.}
+
+\ripresa{questo stato ricorre in tutto il modulo e si indica con $\ket{\psi}$.}
+\end{frame}
+
+\begin{frame}[label=q3g3]
+\frametitle{Fase globale e fase relativa sulla sfera}
+\scriptsize
+\framecompatto
+Moltiplicare l'intero ket per una fase non cambia nulla di osservabile; cambiare la fase di una sola componente produce uno stato diverso.
+
+\diagrammacommentato[0.34]{\DiagFasi}{%
+A sinistra i due vettori descrivono lo stesso stato, poiché tutte le probabilità coincidono. A destra $\ket{+}$ e $\ket{-}$ differiscono per il segno della seconda componente e sono ortogonali: una misura di $X$ li distingue con certezza.}
+\end{frame}
+
+\begin{frame}[label=q304]
+\frametitle{Fase globale e fase relativa}
+\footnotesize
+\framecompatto
+\begin{block}{Fase globale e fase relativa}
+\[
+\ket{+}=\frac{1}{\sqrt2}\bigl(\ket{0}+\ket{1}\bigr),
+\qquad
+\ket{-}=\frac{1}{\sqrt2}\bigl(\ket{0}-\ket{1}\bigr).
+\]
+I due ket non differiscono per una fase globale: il segno agisce sulla sola seconda componente. Essi sono ortogonali, e una misura opportuna li distingue con certezza.
+\end{block}
+
+\begin{formulabox}[Confronto formale]
+\[
+e^{\ii\gamma}\ket{\psi}:\ \text{stessa fisica},
+\qquad
+c_0\ket{0}+e^{\ii\gamma}c_1\ket{1}:\ \text{fisica diversa}.
+\]
+\end{formulabox}
+
+\avvertenza{Errore frequente}{Trattare il segno interno a una sovrapposizione come irrilevante. La differenza fra $\ket{+}$ e $\ket{-}$ è ciò che rende possibile l'interferenza.}
+\end{frame}
+
+% =====================================================================
+
+\begin{frame}[label=q3t01]
+\frametitle{Informazione contenuta in un ket}
+\scriptsize
+\framecompatto
+Il ket rappresenta la preparazione di un sistema: tutto ciò che si può prevedere sugli esiti di qualunque misura è contenuto in esso. Due preparazioni che producono le stesse previsioni sono lo stesso stato.
+
+\duecolonne{Informazione presente}{%
+I moduli dei coefficienti, che fissano le probabilità nella base scelta, e le fasi relative fra i coefficienti, che fissano le probabilità in tutte le altre basi. La coppia $\ket{+}$ e $\ket{-}$ differisce per una sola fase relativa e viene distinta con certezza da una misura di $X$.}
+{Informazione non presente}{%
+La fase globale: $\ket{\psi}$ e $e^{\ii\gamma}\ket{\psi}$ danno le stesse probabilità per ogni osservabile, poiché il fattore si elide nel modulo quadro. Lo stato è quindi il ket a meno di fase e di normalizzazione, e per questo si lavora sempre con ket normalizzati.}
+
+\intestazionepiano{Normalizzazione dello stato}{arsaccent}
+La regola di Born assegna probabilità pari a $|\braket{u_k}{\psi}|^{2}$. La somma di tali pesi vale $\braket{\psi}{\psi}$, e coincide con uno soltanto per ket normalizzati. Un ket non normalizzato produce pesi che non sommano a uno e non sono interpretabili.
+\end{frame}
+
+\begin{frame}[label=q3b1]
+\frametitle{Rappresentazione degli stati sulla sfera di Bloch}
+\scriptsize
+\framecompatto
+Ogni stato di un qubit si scrive, a meno di fase globale, con due soli angoli:
+\[
+\ket\psi=\cos\frac{\theta}{2}\ket0+e^{\ii\varphi}\sin\frac{\theta}{2}\ket1 ,
+\qquad
+0\le\theta\le\pi,\quad 0\le\varphi<2\pi .
+\]
+
+\diagrammacommentato[0.50]{\DiagSferaBloch}{%
+I due parametri sono le coordinate di un punto sulla sfera. Il vettore $\vec r$ ha per componenti i tre valori medi $\langle X\rangle$, $\langle Y\rangle$, $\langle Z\rangle$, e lunghezza uno per ogni stato puro.}
+\end{frame}
+
+\parteemblema{\EmbQzBra}
+\section{Bra e prodotto interno}
+% =====================================================================
+
+\begin{frame}[label=q3g6]
+\frametitle{Forma di ket, bra e prodotti}
+\scriptsize
+\framecompatto
+Il controllo delle forme precede il controllo dei valori: righe e colonne si combinano in due modi soltanto.
+
+\diagrammacommentato[0.60]{\DiagKetBraForma}{%
+Una riga per una colonna dà un numero, una colonna per una riga dà una matrice. Quasi tutti gli errori di questa notazione consistono nello scambiare i due ordini.}
+\end{frame}
+
+\begin{frame}[label=q306]
+\frametitle{Dal ket al bra}
+\footnotesize
+\framecompatto
+\begin{definizionebox}[Bra]
+A ogni ket corrisponde un bra $\bra{\psi}$, elemento dello spazio duale. Nella stessa base ortonormale il bra è la riga coniugata:
+\[
+\ket{\psi}\longleftrightarrow\begin{pmatrix}c_0\\ c_1\end{pmatrix},
+\qquad
+\bra{\psi}\longleftrightarrow\bigl(c_0^{*}\quad c_1^{*}\bigr).
+\]
+\end{definizionebox}
+
+\intestazionepiano{Antilinearità della corrispondenza}{arsaccent}
+\[
+\ket{\chi}=a\ket{\varphi}+b\ket{\psi}
+\quad\Longrightarrow\quad
+\bra{\chi}=a^{*}\bra{\varphi}+b^{*}\bra{\psi} .
+\]
+
+\avvertenza{Errore frequente}{Passare al bra senza coniugare i coefficienti. Il coniugio è ciò che rende $\braket{\psi}{\psi}$ reale e non negativo, e senza di esso la normalizzazione perde significato.}
+\rimando{Sezione \emph{Dal ket al bra}.}
+\end{frame}
+
+
+\begin{frame}[label=q308]
+\frametitle{Il prodotto interno}
+\scriptsize
+\framecompatto
+\figuraaccantostretta{%
+\begin{definizionebox}[Prodotto interno in notazione di Dirac]
+\[
+\braket{\varphi}{\psi}=\sum_k\varphi_k^{*}\psi_k\in\Complex .
+\]
+Esso è antilineare nel bra, lineare nel ket, e soddisfa $\braket{\psi}{\varphi}=\braket{\varphi}{\psi}^{*}$.
+\end{definizionebox}
+
+\intestazionepiano{Base ortonormale}{arsaccent}
+\[
+\braket{j}{k}=\delta_{jk},
+\qquad
+c_k=\braket{k}{\psi},
+\qquad
+\ket{\psi}=\sum_k\braket{k}{\psi}\ket{k} .
+\]
+Le coordinate di un ket in una base ortonormale si leggono con un prodotto interno, senza risolvere sistemi.}{\DiagProiezione}{0.36}
+\end{frame}
+
+\begin{frame}[label=q308b]
+\frametitle{Prodotto interno: ampiezze e probabilità}
+\scriptsize
+\framecompatto
+\intestazionepiano{Grandezza calcolata}{pianoTeorico}
+%
+Il modulo quadro $|\braket{\varphi}{\psi}|^{2}$ è la probabilità di trovare lo stato $\ket{\psi}$ nello stato $\ket{\varphi}$ in una misura che li distingua. La disuguaglianza di Cauchy--Schwarz garantisce che tale numero non superi uno per ket normalizzati.
+\end{frame}
+
+\begin{frame}[label=q309]
+\frametitle{Esempio svolto: prodotto interno e probabilità}
+\footnotesize
+\framecompatto
+\esempiocolonne{Calcolare $\braket{\varphi}{\psi}$ e $|\braket{\varphi}{\psi}|^{2}$ per $\ket{\varphi}=\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$ e $\ket{\psi}=\tfrac{1}{\sqrt5}(2\ket{0}+\ii\ket{1})$}{%
+\emph{Bra del primo stato.} I coefficienti sono reali, quindi $\bra{\varphi}=\tfrac{1}{\sqrt2}(\bra{0}+\bra{1})$.
+\emph{Prodotto.} Con $\braket{j}{k}=\delta_{jk}$ sopravvivono i soli termini a indici uguali:
+\[
+\braket{\varphi}{\psi}=\frac{1}{\sqrt{10}}\bigl[1\cdot 2+1\cdot \ii\bigr]=\frac{2+\ii}{\sqrt{10}} .
+\]
+\emph{Modulo quadro.}
+\[
+|\braket{\varphi}{\psi}|^{2}=\frac{|2+\ii|^{2}}{10}=\frac{4+1}{10}=\frac12 .
+\]}{%
+Il valore $\tfrac12$ sta fra zero e uno, come impone Cauchy--Schwarz per ket normalizzati. Scambiando bra e ket si ottiene il coniugato, con lo stesso modulo quadro.}
+\end{frame}
+
+\begin{frame}[label=q3g7]
+\frametitle{Stati notevoli di un qubit}
+\scriptsize
+\framecompatto
+I quattro stati usati di continuo nel corso si dispongono sul cerchio reale a passi di quarantacinque gradi.
+
+\diagrammacommentato[0.60]{\DiagStatiNotevoli}{%
+Ogni ket di una base ha proiezione di modulo $1/\sqrt2$ su ciascun ket dell'altra: le due basi sono non allineate, e una misura nell'una cancella l'informazione relativa all'altra.}
+\end{frame}
+
+\begin{frame}[label=q310]
+\frametitle{Ortogonalità e basi}
+\footnotesize
+\framecompatto
+\begin{block}{Basi ortonormali di $\Complex^{2}$}
+\[
+\{\ket{0},\ket{1}\},
+\qquad
+\Bigl\{\ket{\pm}=\tfrac{1}{\sqrt2}(\ket{0}\pm\ket{1})\Bigr\},
+\qquad
+\Bigl\{\ket{y_\pm}=\tfrac{1}{\sqrt2}(\ket{0}\pm \ii\ket{1})\Bigr\}.
+\]
+\end{block}
+
+\intestazionepiano{Controllo del risultato}{pianoTeorico}
+Le tre coppie sono ortonormali. Per la terza:
+\[
+\braket{y_+}{y_-}=\tfrac12\bigl[1\cdot 1+(\ii)^{*}(-\ii)\bigr]
+=\tfrac12\bigl[1+(-\ii)(-\ii)\bigr]=\tfrac12\bigl[1-1\bigr]=0 ,
+\]
+\[
+\braket{y_+}{y_+}=\tfrac12\bigl[1+(-\ii)(\ii)\bigr]=\tfrac12[1+1]=1 .
+\]
+
+\intestazionepiano{Basi non allineate}{pianoTeorico}
+Ciascuno dei ket di una base ha modulo quadro $\tfrac12$ rispetto a ogni ket di un'altra fra le tre. Basi con questa proprietà si dicono mutuamente non allineate, e la misura in una di esse cancella ogni informazione relativa alle altre.
+\end{frame}
+
+% =====================================================================
+
+\begin{frame}[label=q3d1]
+\frametitle{Il prodotto interno come proiezione}
+\footnotesize
+Le coordinate di un ket in una base ortonormale si leggono proiettando.
+
+\diagrammacommentato[0.50]{\DiagProiezione}{%
+Le componenti sono ortogonali, quindi i loro moduli quadri ricostruiscono la norma del ket e sommano a uno.}
+\end{frame}
+
+\begin{frame}[label=q3t02]
+\frametitle{Bra e ket come oggetti distinti}
+\scriptsize
+\framecompatto
+Il bra non è una scrittura alternativa del ket: è un oggetto di natura diversa, una applicazione che a ogni ket associa un numero. La notazione rende visibile questa differenza e, con essa, il tipo di ogni espressione.
+
+\duecolonne{La regola di lettura}{%
+Un bra a sinistra e un ket a destra danno un numero; un ket a sinistra e un bra a destra danno un operatore:
+\[
+\braket{\varphi}{\psi}\in\Complex ,
+\qquad
+\ket{\psi}\bra{\varphi}:\mathcal H\to\mathcal H .
+\]
+Controllare il tipo del risultato atteso, prima di calcolarlo, intercetta la maggior parte degli errori.}
+{L'antilinearità}{%
+Il passaggio da ket a bra coniuga i coefficienti:
+\[
+\ket{\chi}=a\ket{\varphi}+b\ket{\psi}
+\ \Longrightarrow\
+\bra{\chi}=a^{*}\bra{\varphi}+b^{*}\bra{\psi}.
+\]
+È la stessa antilinearità del prodotto interno del modulo Q0.01, resa qui esplicita nella notazione.}
+
+\notaslide{La relazione di completezza $\sum_k\ket{k}\bra{k}=\I$ combina i due oggetti e permette di inserire una base dentro un calcolo. È una delle mosse più ricorrenti del formalismo.}
+\end{frame}
+
+\begin{frame}[label=q3b2]
+\frametitle{La sfera di Bloch: la cautela sull'angolo}
+\scriptsize
+\framecompatto
+La rappresentazione è comoda a una condizione: gli angoli sulla sfera non sono gli angoli fra i ket.
+
+\duecolonne{Il fattore due}{%
+Nella scrittura compare $\theta/2$, quindi due stati che sulla sfera distano $\theta$ hanno prodotto interno
+\[
+|\braket{\psi_1}{\psi_2}|^{2}=\cos^{2}\frac{\theta}{2}.
+\]
+Stati ortogonali stanno agli antipodi, a $180$ gradi sulla sfera, e non a novanta come l'ortogonalità potrebbe suggerire.}
+{Limiti della sfera}{%
+La fase globale, che non è osservabile, non compare: è il pregio della rappresentazione. Non compaiono nemmeno gli stati di più di due livelli, per i quali la sfera non esiste in questa forma: tutto ciò che segue vale per un solo qubit.}
+
+\avvertenza{Errore frequente}{Leggere l'ortogonalità come perpendicolarità sulla sfera. La perpendicolarità sulla sfera, per esempio fra $\ket0$ e $\ket{+}$, corrisponde a prodotto interno di modulo quadro $\tfrac12$, cioè a esiti equiprobabili.}
+\end{frame}
+
+\begin{frame}[label=q3i02]
+\frametitle{La notazione di Dirac come sistema di tipi}
+\scriptsize
+\framecompatto
+La notazione porta con sé un controllo di correttezza analogo a quello di un compilatore: ogni scrittura ha un tipo, e le composizioni ammesse sono poche.
+
+\duecolonne{Tipi e composizioni ammesse}{%
+\[
+\bra\varphi\,\ket\psi\ \to\ \text{scalare},
+\qquad
+\ket\psi\,\bra\varphi\ \to\ \text{operatore},
+\]
+\[
+A\,\ket\psi\ \to\ \text{ket},
+\qquad
+\bra\varphi\,A\ \to\ \text{bra},
+\]
+\[
+\mel{\varphi}{A}{\psi}\ \to\ \text{scalare}.
+\]
+Scritture come $\ket\psi\ket\varphi$ nello stesso spazio, oppure $A\bra\varphi$, non sono ammesse: il tipo non torna.}
+{Come si usa in pratica}{%
+Prima di svolgere un calcolo si dichiara il tipo del risultato atteso. Se il conto produce una matrice dove serviva un numero, l'errore è nell'ordine dei simboli e non nell'aritmetica, e si trova senza rifare i conti.
+
+Il coniugio è parte del tipo: passare da ket a bra è una conversione che coniuga i coefficienti, non una semplice trasposizione.}
+
+\notaslide{Lo stesso controllo vale per le dimensioni nei sistemi composti: un operatore su un qubit non si applica a un registro di due senza essere prima esteso con $A\otimes\I$.}
+\end{frame}
+
+\parteemblema{\EmbQzDiade}
+\section{Prodotto diadico e proiettori}
+% =====================================================================
+
+\begin{frame}[label=q312]
+\frametitle{L'ordine dei simboli determina il tipo}
+\scriptsize
+\framecompatto
+\begin{formulabox}[Due prodotti, due oggetti]
+\[
+\braket{\varphi}{\psi}\in\Complex ,
+\qquad
+\ket{\psi}\bra{\varphi}:\mathcal H\to\mathcal H .
+\]
+Il primo è un numero, il secondo un operatore di rango al più uno.
+\end{formulabox}
+
+L'azione del prodotto diadico su un ket si legge associando i simboli in modo diverso:
+\[
+\bigl(\ket{\psi}\bra{\varphi}\bigr)\ket{\chi}
+=\ket{\psi}\braket{\varphi}{\chi}
+=\braket{\varphi}{\chi}\,\ket{\psi} .
+\]
+Il risultato è il ket $\ket{\psi}$ moltiplicato per un numero complesso.
+
+\avvertenza{Errore frequente}{Scambiare i due prodotti e ottenere una matrice dove il calcolo richiede un numero. Il controllo del tipo precede sempre il controllo del valore: riga per colonna dà uno scalare, colonna per riga dà una matrice.}
+\rimando{Capitolo \emph{Prodotti diadici, proiettori e basi}.}
+\figuraaccanto{%
+}{\DiagKetBraForma}{0.40}
+\end{frame}
+
+\begin{frame}[label=q313]
+\frametitle{Esempio svolto: interno contro diadico}
+\footnotesize
+\framecompatto
+\esempiocolonne{Calcolare $\braket{\varphi}{\psi}$ e $\ket{\psi}\bra{\varphi}$ per gli stessi due ket di prima}{%
+\emph{Prodotto interno.} Già calcolato:
+\[
+\braket{\varphi}{\psi}=\frac{2+\ii}{\sqrt{10}} .
+\]
+\emph{Prodotto diadico.} Si moltiplica la colonna per la riga:
+\[
+\ket{\psi}\bra{\varphi}
+=\frac{1}{\sqrt{10}}\begin{pmatrix}2\\ \ii\end{pmatrix}\bigl(1\quad 1\bigr)
+=\frac{1}{\sqrt{10}}\begin{pmatrix}2&2\\ \ii&\ii\end{pmatrix}.
+\]}{%
+Il primo risultato ha dimensione $1\times 1$, il secondo $2\times 2$. La traccia del secondo riproduce il primo:
+\[
+\tr\bigl(\ket{\psi}\bra{\varphi}\bigr)=\frac{2+\ii}{\sqrt{10}}=\braket{\varphi}{\psi} ,
+\]
+identità valida per ogni coppia di ket e utile come controllo rapido.}
+\end{frame}
+
+\begin{frame}[label=q3g8]
+\frametitle{Completezza dei proiettori}
+\scriptsize
+\framecompatto
+Le due componenti ricostruiscono il ket: è il contenuto della relazione $\sum_kP_k=\I$.
+
+\diagrammacommentato[0.60]{\DiagCompletezza}{%
+La somma dei moduli quadri delle due componenti è la norma quadra del ket, e vale uno per stati normalizzati. È la ragione per cui i pesi di Born sommano a uno.}
+\end{frame}
+
+\begin{frame}[label=q314]
+\frametitle{Proiettori in notazione di Dirac}
+\footnotesize
+\framecompatto
+%
+\begin{definizionebox}[Proiettore su un ket normalizzato]
+\[
+P_\psi=\ket{\psi}\bra{\psi},
+\qquad
+P_\psi^{2}=P_\psi ,
+\qquad
+P_\psi^{\dagger}=P_\psi ,
+\qquad
+\tr P_\psi=1 .
+\]
+\end{definizionebox}
+
+L'idempotenza discende dalla normalizzazione:
+\[
+P_\psi^{2}=\ket{\psi}\braket{\psi}{\psi}\bra{\psi}=\ket{\psi}\cdot 1\cdot\bra{\psi}=P_\psi .
+\]
+
+\end{frame}
+
+\begin{frame}[label=q314b]
+\frametitle{Proiettori in notazione di Dirac: identità}
+\footnotesize
+\framecompatto
+\intestazionepiano{Relazione di completezza}{arsaccent}
+Per una base ortonormale $\{\ket{k}\}$,
+\[
+\sum_k\ket{k}\bra{k}=\I .
+\]
+L'identità può essere inserita in un calcolo per introdurre una base. Questa manovra ricorre continuamente nel formalismo.
+\end{frame}
+
+\begin{frame}[label=q315]
+\frametitle{Esempio svolto: proiettore su uno stato assegnato}
+\scriptsize
+\framecompatto
+\esempioduecolonne{Costruire $P_\psi=\ket{\psi}\bra{\psi}$ per $\ket{\psi}=\tfrac{1}{\sqrt5}(2\ket{0}+\ii\ket{1})$}
+{Colonna per riga coniugata}{%
+\[
+P_\psi=\frac{1}{5}\begin{pmatrix}2\\ \ii\end{pmatrix}\bigl(2\quad -\ii\bigr),
+\]
+e i quattro elementi valgono $4$, $-2\ii$, $2\ii$ e $\ii(-\ii)=1$, quindi
+\[
+P_\psi=\frac{1}{5}\begin{pmatrix}4&-2\ii\\ 2\ii&1\end{pmatrix}.
+\]}
+{Controllo}{%
+La traccia vale $\tfrac{4+1}{5}=1$ e la matrice è hermitiana. L'idempotenza si controlla sull'elemento di posto $(1,1)$:
+\[
+\frac{16+(-2\ii)(2\ii)}{25}=\frac{20}{25}=\frac45 ,
+\]
+che coincide con l'elemento corrispondente di $P_\psi$.}
+\end{frame}
+
+
+
+
+% =====================================================================
+\begin{frame}[label=q3t03]
+\frametitle{Il proiettore come oggetto centrale del formalismo}
+\scriptsize
+\framecompatto
+Un proiettore risponde alla domanda: quanta parte dello stato giace lungo una direzione assegnata. Le tre proprietà che lo definiscono traducono ciascuna un requisito.
+
+\intestazionepiano{Proprietà essenziali}{arsaccent}
+\begin{enumerate}\itemsep0.2em
+\item $P^{2}=P$: proiettare due volte equivale a proiettare una volta, poiché la componente estratta giace già nella direzione.
+\item $P^{\dagger}=P$: la proiezione è ortogonale, quindi la parte scartata non contribuisce alla direzione conservata.
+\item $\tr P=1$ per un proiettore su una direzione: la traccia conta le dimensioni del sottospazio su cui si proietta.
+\end{enumerate}
+
+\duecolonne{Somma e completezza}{%
+Per una base ortonormale i proiettori sui suoi ket sommano all'identità. La proprietà esprime il fatto che le componenti lungo le direzioni della base ricostruiscono l'intero stato.}
+{Uso nella misura}{%
+Nel postulato di misura la probabilità di un esito è la norma quadra della componente proiettata, e lo stato successivo alla misura è quella componente rinormalizzata. Il proiettore compare quindi in entrambe le parti del postulato.}
+\end{frame}
+
+\begin{frame}[label=q3b3]
+\frametitle{La sfera di Bloch: le fasi}
+\scriptsize
+\framecompatto
+I due tipi di fase incontrati nella prima sezione hanno sulla sfera una lettura immediata.
+
+\diagrammacommentato[0.50]{\DiagBlochFasi}{%
+La fase globale non muove il punto: due ket che differiscono per $e^{\ii\gamma}$ danno lo stesso $\vec r$. La fase relativa $\varphi$ è invece la longitudine, e percorrendo l'equatore si passa con continuità da $\ket{+}$ a $\ket{-}$, che sono stati distinti e ortogonali.}
+\end{frame}
+
+\parteemblema{\EmbQzPauli}
+\section{Operatori in notazione di Dirac}
+% =====================================================================
+
+\begin{frame}[label=q320]
+\frametitle{Operatori, elementi di matrice, aggiunto}
+\scriptsize
+\framecompatto
+\figuraaccanto{%
+\begin{definizionebox}[Elemento di matrice]
+Per un operatore lineare $A$ e due ket di una base ortonormale,
+\[
+A_{jk}=\mel{j}{A}{k} ,
+\qquad
+A=\sum_{j,k}A_{jk}\ket{j}\bra{k} .
+\]
+\end{definizionebox}
+
+La seconda scrittura si ottiene inserendo due volte la completezza, $A=\I A\I$: una matrice è la collezione degli elementi di matrice in una base assegnata.}{\DiagBlochAssi}{0.36}
+\end{frame}
+
+\begin{frame}[label=q320b]
+\frametitle{Operatori, elementi di matrice, aggiunto: regole}
+\scriptsize
+\framecompatto
+\intestazionepiano{Aggiunto}{arsaccent}
+\[
+\mel{\varphi}{A^{\dagger}}{\psi}=\mel{\psi}{A}{\varphi}^{*},
+\qquad
+(AB)^{\dagger}=B^{\dagger}A^{\dagger},
+\qquad
+\bigl(\ket{\psi}\bra{\varphi}\bigr)^{\dagger}=\ket{\varphi}\bra{\psi} .
+\]
+
+\intestazionepiano{Due classi di operatori}{pianoTeorico}
+Le osservabili sono hermitiane, $A^{\dagger}=A$, con autovalori reali; le evoluzioni sono unitarie, $U^{\dagger}U=\I$, e conservano i prodotti interni.
+\rimando{Capitolo \emph{Operatori quantistici}, sezioni \emph{Aggiunto hermitiano} e \emph{Pauli e Hadamard}.}
+\end{frame}
+
+\begin{frame}[label=q3g9]
+\frametitle{$X$ e $Z$ come riflessioni}
+\scriptsize
+\framecompatto
+Le due matrici agiscono sul cerchio reale come riflessioni rispetto a due rette diverse.
+
+\diagrammacommentato[0.60]{\DiagPauliRiflessioni}{%
+La riflessione conserva la norma, come deve essere per un operatore unitario, e ha autovalori $+1$ e $-1$: gli autostati sono le direzioni dell'asse e quella ortogonale.}
+\end{frame}
+
+\begin{frame}[label=q321]
+\frametitle{Le matrici di Pauli}
+\scriptsize
+\framecompatto
+\begin{formulabox}[Definizione in notazione di Dirac]
+\[
+X=\ket{0}\bra{1}+\ket{1}\bra{0},
+\qquad
+Y=-\ii\ket{0}\bra{1}+\ii\ket{1}\bra{0},
+\qquad
+Z=\ket{0}\bra{0}-\ket{1}\bra{1} .
+\]
+Le rappresentazioni nella base $\{\ket{0},\ket{1}\}$ sono
+\[
+X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix},
+\qquad
+Y=\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix},
+\qquad
+Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}.
+\]
+\end{formulabox}
+
+\begin{block}{Proprietà comuni alle tre}
+Ciascuna è hermitiana e unitaria, ha quadrato uguale all'identità, traccia nulla e autovalori $\pm 1$. La condizione $A^{2}=\I$ con $A$ hermitiana costringe infatti lo spettro a $\{+1,-1\}$.
+\end{block}
+
+\avvertenza{Errore frequente}{Leggere $Y$ come una matrice non hermitiana per la presenza dell'unità immaginaria. Gli elementi extradiagonali $-\ii$ e $+\ii$ sono coniugati, quindi la condizione $Y^{\dagger}=Y$ è soddisfatta.}
+\end{frame}
+
+\begin{frame}[label=q322]
+\frametitle{Esempio svolto: azione di un operatore su un ket}
+\footnotesize
+\framecompatto
+\esempiocolonne{Calcolare $Y\ket{\psi}$ per $\ket{\psi}=\tfrac{1}{\sqrt5}(2\ket{0}+\ii\ket{1})$}{%
+\emph{Prima via: notazione di Dirac.} Si applica $Y=-\ii\ket{0}\bra{1}+\ii\ket{1}\bra{0}$ e si usano $\braket{1}{\psi}=\tfrac{\ii}{\sqrt5}$ e $\braket{0}{\psi}=\tfrac{2}{\sqrt5}$:
+\[
+Y\ket{\psi}=-\ii\,\tfrac{\ii}{\sqrt5}\ket{0}+\ii\,\tfrac{2}{\sqrt5}\ket{1}
+=\tfrac{1}{\sqrt5}\ket{0}+\tfrac{2\ii}{\sqrt5}\ket{1} ,
+\]
+poiché $-\ii\cdot\ii=1$.
+
+\emph{Seconda via: matrici.}
+\[
+\frac{1}{\sqrt5}\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix}\begin{pmatrix}2\\ \ii\end{pmatrix}
+=\frac{1}{\sqrt5}\begin{pmatrix}-\ii\cdot \ii\\ \ii\cdot 2\end{pmatrix}
+=\frac{1}{\sqrt5}\begin{pmatrix}1\\ 2\ii\end{pmatrix}.
+\]}{%
+Le due vie coincidono. La norma è conservata, come deve accadere per un operatore unitario:
+\[
+\frac{|1|^{2}+|2\ii|^{2}}{5}=\frac{1+4}{5}=1 .
+\]}
+\end{frame}
+
+\begin{frame}[label=q323]
+\frametitle{L'operatore di Hadamard}
+\scriptsize
+\framecompatto
+\begin{formulabox}[Definizione e azione sulla base]
+\[
+H=\ket{+}\bra{0}+\ket{-}\bra{1}
+=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix},
+\]
+\[
+H\ket{0}=\ket{+},
+\qquad
+H\ket{1}=\ket{-} .
+\]
+\end{formulabox}
+
+\intestazionepiano{Controllo del risultato}{pianoTeorico}
+L'operatore è simultaneamente hermitiano e unitario, quindi coincide con la propria inversa:
+\[
+H^{2}=\frac{1}{2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}
+=\frac{1}{2}\begin{pmatrix}2&0\\ 0&2\end{pmatrix}=\I .
+\]
+Ne segue $H\ket{+}=\ket{0}$ e $H\ket{-}=\ket{1}$: l'operatore scambia le due basi in entrambe le direzioni.
+
+\intestazionepiano{Hadamard come cambio di base}{pianoTeorico}
+Hadamard è l'operazione che porta uno stato di base in una sovrapposizione bilanciata, e costituisce il primo passo di quasi tutti gli algoritmi quantistici del corso.
+\end{frame}
+
+
+% =====================================================================
+
+\begin{frame}[label=q3t04]
+\frametitle{Osservabili come operatori}
+\scriptsize
+\framecompatto
+Una grandezza misurabile non è un numero associato allo stato, poiché lo stesso stato può dare esiti diversi in misure ripetute. È invece un operatore, e i numeri che la misura restituisce sono i suoi autovalori.
+
+\duecolonne{Vincoli dell'hermitianità}{%
+Gli autovalori sono reali, quindi leggibili su uno strumento, e gli autostati relativi ad autovalori distinti sono ortogonali, quindi distinguibili con certezza da un'unica misura. Le due proprietà sono ciò che rende l'insieme degli esiti una partizione dello spazio.}
+{Dove entra la base}{%
+Gli elementi di matrice $\mel{j}{A}{k}$ dipendono dalla base; autovalori, traccia e determinante no. Le previsioni fisiche del corso, valore medio e varianza compresi, si esprimono soltanto mediante queste ultime quantità.}
+
+\notaslide{Le matrici di Pauli sono la base di tutte le osservabili di un qubit: ogni operatore hermitiano $2\times 2$ si scrive come combinazione reale di $\I$, $X$, $Y$ e $Z$. È la ragione per cui il corso le incontra prima di ogni altra.}
+\end{frame}
+
+\begin{frame}[label=q3b4]
+\frametitle{La sfera di Bloch: le osservabili come assi}
+\scriptsize
+\framecompatto
+Ciascuna delle tre matrici di Pauli individua un asse della sfera, e i suoi due autostati stanno ai poli di quell'asse.
+
+\diagrammacommentato[0.50]{\DiagBlochAssi}{%
+Misurare $Z$ significa scegliere l'asse verticale, misurare $X$ quello orizzontale. I tre assi sono mutuamente ortogonali nello spazio della sfera, e questa ortogonalità corrisponde all'incompatibilità delle tre osservabili: un vettore allineato con un asse ha componente nulla sugli altri due.}
+\end{frame}
+
+\parteemblema{\EmbBloch}
+\section{Autovalori e autostati}
+% =====================================================================
+
+\begin{frame}[label=q326]
+\frametitle{Il problema agli autovalori in notazione di Dirac}
+\scriptsize
+\framecompatto
+%
+\begin{definizionebox}[Autostato]
+\[
+A\ket{a}=a\ket{a},
+\qquad
+\ket{a}\neq 0 .
+\]
+Per $A$ hermitiano gli autovalori $a$ sono reali e gli autostati relativi ad autovalori distinti sono ortogonali.
+\end{definizionebox}
+
+\intestazionepiano{Dimostrazione dell'ortogonalità in tre righe}{pianoTeorico}
+Da $A\ket{a}=a\ket{a}$ e $A\ket{b}=b\ket{b}$ con $a\neq b$ segue
+\[
+\mel{b}{A}{a}=a\braket{b}{a},
+\qquad
+\mel{b}{A}{a}=\bigl(\mel{a}{A}{b}\bigr)^{*}=b^{*}\braket{b}{a}=b\braket{b}{a} .
+\]
+Sottraendo, $(a-b)\braket{b}{a}=0$, e poiché $a\neq b$ resta $\braket{b}{a}=0$.
+
+\end{frame}
+
+\begin{frame}[label=q326b]
+\frametitle{Autovalori in notazione di Dirac: risultati}
+\scriptsize
+\framecompatto
+\avvertenza{Errore frequente}{Concludere l'ortogonalità anche per autostati relativi allo stesso autovalore. In presenza di degenerazione l'ortogonalità va imposta, per esempio con il procedimento di Gram--Schmidt.}
+\rimando{Capitolo \emph{Autovalori e autostati}, sezione \emph{Autovalori reali degli operatori hermitiani}.}
+%
+\end{frame}
+
+\begin{frame}[label=q327]
+\frametitle{Esempio svolto: autostati di $Y$ (parte prima)}
+\scriptsize
+\framecompatto
+\esempioduecolonne{Autovalori e primo autostato di $Y=\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix}$}
+{Autovalori}{%
+Traccia nulla e determinante
+\[
+\det Y=-(-\ii)(\ii)=-1
+\]
+danno $\lambda^{2}-1=0$, quindi $\lambda=\pm 1$.}
+{Autostato per $\lambda=+1$}{%
+\[
+Y-\I=\begin{pmatrix}-1&-\ii\\ \ii&-1\end{pmatrix},
+\qquad
+c_0=-\ii c_1 .
+\]
+Con $c_1=\ii$ si ottiene $c_0=1$, quindi
+\[
+\ket{y_+}=\tfrac{1}{\sqrt2}(\ket{0}+\ii\ket{1}).
+\]}
+\end{frame}
+
+\begin{frame}[label=q328]
+\frametitle{Esempio svolto: autostati di $Y$ (parte seconda)}
+\scriptsize
+\framecompatto
+\emph{Autostato per $\lambda=-1$.}
+\[
+Y+\I=\begin{pmatrix}1&-\ii\\ \ii&1\end{pmatrix},
+\qquad
+c_0-\ii c_1=0
+\quad\Longrightarrow\quad
+c_0=\ii c_1 .
+\]
+Con $c_1=-\ii$ si ottiene $c_0=\ii(-\ii)=1$, quindi
+\[
+\ket{y_-}=\frac{1}{\sqrt2}\bigl(\ket{0}-\ii\ket{1}\bigr).
+\]
+
+\begin{verifica}
+Si applica $Y$ a ciascun autostato:
+\[
+Y\ket{y_+}=\frac{1}{\sqrt2}\begin{pmatrix}-\ii\cdot \ii\\ \ii\cdot 1\end{pmatrix}
+=\frac{1}{\sqrt2}\begin{pmatrix}1\\ \ii\end{pmatrix}=+\ket{y_+} ,
+\]
+\[
+Y\ket{y_-}=\frac{1}{\sqrt2}\begin{pmatrix}-\ii(-\ii)\\ \ii\end{pmatrix}
+=\frac{1}{\sqrt2}\begin{pmatrix}-1\\ \ii\end{pmatrix}=-\ket{y_-} .
+\]
+I due autostati sono ortogonali, come già verificato, e normalizzati.
+\end{verifica}
+\end{frame}
+
+\begin{frame}[label=q329]
+\frametitle{Autostati e basi: quadro riassuntivo}
+\footnotesize
+\framecompatto
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+osservabile & autostato per $+1$ & autostato per $-1$ & base \\
+\midrule
+$Z$ & $\ket{0}$ & $\ket{1}$ & computazionale \\
+$X$ & $\ket{+}$ & $\ket{-}$ & di Hadamard \\
+$Y$ & $\ket{y_+}$ & $\ket{y_-}$ & circolare \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\intestazionepiano{Lettura della tabella}{pianoTeorico}
+Misurare $Z$, $X$ oppure $Y$ significa scegliere in quale delle tre basi decomporre lo stato. Le tre basi sono mutuamente non allineate: un autostato di una qualsiasi di esse fornisce esiti equiprobabili quando si misura una delle altre due.
+
+\avvertenza{Errore frequente}{Ritenere che uno stato abbia un valore definito di tutte le osservabili. Lo stato $\ket{0}$ ha valore certo per $Z$ e valore del tutto indeterminato per $X$ e per $Y$.}
+\end{frame}
+
+% =====================================================================
+
+\begin{frame}[label=q3t05]
+\frametitle{Stato e valori definiti delle osservabili}
+\scriptsize
+\framecompatto
+Uno stato è autostato di alcune osservabili e sovrapposizione rispetto ad altre. La differenza non riguarda la conoscenza che si ha del sistema: riguarda la relazione fra lo stato e la base propria dell'osservabile scelta.
+
+\intestazionepiano{Il caso a due livelli}{arsaccent}
+Lo stato $\ket{0}$ è autostato di $Z$, quindi una misura di $Z$ restituisce con certezza $+1$. Lo stesso stato si scrive
+\[
+\ket{0}=\tfrac{1}{\sqrt2}\bigl(\ket{+}+\ket{-}\bigr),
+\]
+e una misura di $X$ dà $\pm 1$ con probabilità $\tfrac12$ ciascuna. Le due affermazioni non sono in conflitto: riguardano osservabili diverse.
+
+\duecolonne{Basi non allineate}{%
+Le basi di $X$, $Y$ e $Z$ hanno la proprietà che ogni ket di una ha modulo quadro $\tfrac12$ rispetto a ogni ket delle altre. Una misura in una di esse cancella l'informazione relativa alle altre due.}
+{Conseguenza operativa}{%
+Prima di calcolare una probabilità occorre stabilire in quale base si sta misurando. Lo stesso stato produce distribuzioni diverse in basi diverse, e la domanda "quanto vale l'osservabile" è mal posta finché la misura non è specificata.}
+\end{frame}
+
+\begin{frame}[label=q3g2]
+\frametitle{Basi non allineate sulla sfera}
+\scriptsize
+\framecompatto
+Le basi di $Z$ e di $X$ sono ruotate di quarantacinque gradi l'una rispetto all'altra.
+
+\diagrammacommentato[0.42]{\DiagBasiNonAllineate}{%
+Lo stato $\ket0$ è autostato di $Z$, e le sue proiezioni sulla base di $X$ hanno moduli quadri $\tfrac12$ e $\tfrac12$. Basi ruotate di quarantacinque gradi sono non allineate: uno stato determinato rispetto a una è del tutto indeterminato rispetto all'altra.}
+\end{frame}
+
+\begin{frame}[label=q3b5]
+\frametitle{La sfera di Bloch: la misura come proiezione sull'asse}
+\scriptsize
+\framecompatto
+La probabilità degli esiti di una misura di $Z$ si legge sulla componente verticale del vettore di Bloch.
+
+\diagrammacommentato[0.50]{\DiagBlochMisura}{%
+Con $\langle Z\rangle=\cos\theta$ le due probabilità valgono $\tfrac{1\pm\cos\theta}{2}$, cioè $\cos^{2}(\theta/2)$ e $\sin^{2}(\theta/2)$. Ai poli una delle due si annulla e la misura ha esito certo; sull'equatore valgono entrambe $\tfrac12$.}
+\end{frame}
+
+\parteemblema{\EmbQzSpettraleDirac}
+\section{Decomposizione spettrale}
+% =====================================================================
+
+\begin{frame}[label=q331]
+\frametitle{Enunciato}
+\footnotesize
+\framecompatto
+%
+\begin{formulabox}[Teorema spettrale in notazione di Dirac]
+Per un operatore hermitiano con autovalori distinti $\lambda_k$ e autostati ortonormali $\ket{u_k}$,
+\[
+A=\sum_k\lambda_k\ket{u_k}\bra{u_k}=\sum_k\lambda_kP_k ,
+\]
+\[
+\sum_kP_k=\I ,
+\qquad
+P_jP_k=\delta_{jk}P_k ,
+\qquad
+f(A)=\sum_kf(\lambda_k)P_k .
+\]
+\end{formulabox}
+
+\end{frame}
+
+\begin{frame}[label=q331b]
+\frametitle{Enunciato: forme utili}
+\footnotesize
+\framecompatto
+\intestazionepiano{Forma più utile nei calcoli}{pianoTeorico}
+La scrittura spettrale separa i due ingredienti di un'osservabile: i valori che la misura può restituire e i sottospazi ai quali essi corrispondono. La sezione sulla misura mostrerà che i proiettori $P_k$ governano l'aggiornamento dello stato, mentre gli autovalori compaiono solo nel valore letto.
+\rimando{Capitolo \emph{Spettro in notazione di Dirac}, sezione \emph{Decomposizione spettrale}.}
+\end{frame}
+
+\begin{frame}[label=q332]
+\frametitle{Esempio svolto: decomposizione spettrale di $Y$}
+\scriptsize
+\framecompatto
+\esempiocolonne{Costruire $P_\pm$ e verificare $Y=P_+-P_-$}{%
+\emph{Primo proiettore.}
+\[
+P_+=\ket{y_+}\bra{y_+}
+=\frac{1}{2}\begin{pmatrix}1\\ \ii\end{pmatrix}\bigl(1\quad -\ii\bigr)
+=\frac{1}{2}\begin{pmatrix}1&-\ii\\ \ii&1\end{pmatrix},
+\]
+dove si è usato $\ii\cdot(-\ii)=1$.
+\emph{Secondo proiettore.}
+\[
+P_-=\ket{y_-}\bra{y_-}
+=\frac{1}{2}\begin{pmatrix}1\\ -\ii\end{pmatrix}\bigl(1\quad \ii\bigr)
+=\frac{1}{2}\begin{pmatrix}1&\ii\\ -\ii&1\end{pmatrix}.
+\]
+\emph{Differenza.}
+\[
+P_+-P_-=\frac{1}{2}\begin{pmatrix}0&-2\ii\\ 2\ii&0\end{pmatrix}
+=\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix}=Y .
+\]}{%
+La somma dei due proiettori vale l'identità, $P_++P_-=\tfrac12\begin{pmatrix}2&0\\ 0&2\end{pmatrix}=\I$, e ciascuno ha traccia uno.}
+\end{frame}
+
+
+\begin{frame}[label=q334]
+\frametitle{Traccia e proprietà indipendenti dalla base}
+\scriptsize
+\framecompatto
+\begin{formulabox}[Traccia in notazione di Dirac]
+\[
+\tr A=\sum_k\mel{k}{A}{k},
+\qquad
+\tr(AB)=\tr(BA),
+\qquad
+\tr\bigl(\ket{\psi}\bra{\varphi}\bigr)=\braket{\varphi}{\psi} .
+\]
+La traccia non dipende dalla base ortonormale usata per calcolarla.
+\end{formulabox}
+
+\intestazionepiano{Controllo del risultato}{pianoTeorico}
+Per un operatore hermitiano la decomposizione spettrale fornisce
+\[
+\tr A=\sum_k\lambda_k\tr P_k=\sum_k\lambda_k ,
+\]
+poiché ogni proiettore su una direzione ha traccia uno. Per $Y$ si ritrova $\tr Y=1+(-1)=0$, in accordo con la diagonale nulla della sua rappresentazione.
+
+\intestazionepiano{Traccia e valore medio}{pianoTeorico}
+Il valore medio di un'osservabile si scriverà $\tr\bigl(A\ket{\psi}\bra{\psi}\bigr)$. La stessa forma si estende agli stati statistici e apre la teoria degli operatori densità.
+\end{frame}
+
+% =====================================================================
+\begin{frame}[label=q3t06]
+\frametitle{Decomposizione spettrale e misura}
+\scriptsize
+\framecompatto
+La scrittura $A=\sum_k\lambda_kP_k$ non è una forma alternativa della matrice: separa i valori che la misura può restituire dai sottospazi che li realizzano, e rende ogni calcolo successivo indipendente dalla base.
+
+\duecolonne{Risultati immediati}{%
+\[
+A^{m}=\sum_k\lambda_k^{m}P_k ,
+\qquad
+f(A)=\sum_kf(\lambda_k)P_k ,
+\]
+\[
+\tr A=\sum_k\lambda_k ,
+\qquad
+\Prob(\lambda_k)=\mel{\psi}{P_k}{\psi} .
+\]
+Potenze, funzioni, traccia e probabilità discendono tutte dalla stessa scrittura.}
+{Termini incrociati nulli}{%
+I proiettori spettrali soddisfano $P_jP_k=\delta_{jk}P_k$. Nel prodotto $A^{2}=\sum_{j,k}\lambda_j\lambda_kP_jP_k$ sopravvivono quindi i soli termini con $j=k$, e resta $\sum_k\lambda_k^{2}P_k$. La stessa cancellazione vale per ogni potenza e, per limite, per ogni funzione sviluppabile in serie.}
+
+\notaslide{La sezione sulla misura mostra che i proiettori governano l'aggiornamento dello stato, mentre gli autovalori compaiono soltanto nel numero letto sullo strumento.}
+\end{frame}
+
+\parteemblema{\EmbQzMisura}
+\section{Misura e aggiornamento dello stato}
+% =====================================================================
+
+\begin{frame}[label=q3g4]
+\frametitle{Due misure incompatibili in successione}
+\scriptsize
+\framecompatto
+Partendo da $\ket{+}$ si misura $Z$, poi $X$, e si osserva che cosa resta dell'informazione iniziale.
+
+\diagrammacommentato[0.60]{\DiagSequenzaMisure}{%
+La misura intermedia riporta lo stato sugli autostati di $X$ e cancella l'esito della prima: una terza misura di $Z$ torna equiprobabile. Senza la misura intermedia essa restituirebbe con certezza il valore già ottenuto.}
+\end{frame}
+
+\begin{frame}[label=q336]
+\frametitle{Probabilità e aggiornamento nella misura}
+\footnotesize
+\framecompatto
+\figuraaccantostretta{%
+\begin{definizionebox}[Regola di Born e proiezione]
+Misurando l'osservabile $A=\sum_k\lambda_kP_k$ sullo stato normalizzato $\ket{\psi}$:
+\[
+\Prob(\lambda_k)=\bigl\|P_k\ket{\psi}\bigr\|^{2}=\mel{\psi}{P_k}{\psi} ,
+\]
+e, ottenuto l'esito $\lambda_k$, lo stato diventa
+\[
+\ket{\psi'}=\frac{P_k\ket{\psi}}{\bigl\|P_k\ket{\psi}\bigr\|} .
+\]
+\end{definizionebox}
+
+Per un autovalore non degenere il proiettore è $P_k=\ket{u_k}\bra{u_k}$, la probabilità si riduce a $|\braket{u_k}{\psi}|^{2}$ e lo stato dopo la misura è $\ket{u_k}$ a meno di una fase globale.}{\DiagBlochCollasso}{0.36}
+\end{frame}
+
+\begin{frame}[label=q336b]
+\frametitle{Misura: probabilità e stato successivo}
+\footnotesize
+\framecompatto
+\intestazionepiano{Aspetto propriamente quantistico}{pianoTeorico}
+La prima parte riproduce la struttura probabilistica del modulo Q0.02. La seconda non ha analogo classico: la misura modifica lo stato, e una seconda misura della stessa osservabile restituisce con certezza il medesimo esito.
+\rimando{Capitolo \emph{Misura quantistica: distribuzione degli esiti e aggiornamento dello stato}.}
+\end{frame}
+
+\begin{frame}[label=q337]
+\frametitle{Esempio svolto: misura di $Y$ (probabilità)}
+\scriptsize
+\framecompatto
+\esempioduecolonne{Probabilità degli esiti di $Y$ nello stato $\ket{\psi}=\tfrac{1}{\sqrt5}(2\ket{0}+\ii\ket{1})$}
+{Ampiezze degli esiti}{%
+Il bra di $\ket{y_+}$ ha seconda componente $-\ii$:
+\[
+\braket{y_+}{\psi}=\frac{2+1}{\sqrt{10}}=\frac{3}{\sqrt{10}} .
+\]
+Quello di $\ket{y_-}$ ha seconda componente $+\ii$:
+\[
+\braket{y_-}{\psi}=\frac{2-1}{\sqrt{10}}=\frac{1}{\sqrt{10}} .
+\]}
+{Moduli quadri}{%
+\[
+\Prob(+1)=\frac{9}{10},
+\qquad
+\Prob(-1)=\frac{1}{10} ,
+\]
+e le due probabilità sommano a uno, come garantisce la completezza $P_++P_-=\I$.}
+\end{frame}
+
+\begin{frame}[label=q338]
+\frametitle{Esempio svolto: misura di $Y$ (stato dopo la misura)}
+\footnotesize
+\framecompatto
+\esempiocolonne{Determinare lo stato successivo all'esito $+1$ e l'esito di una seconda misura}{%
+\emph{Proiezione.}
+\[
+P_+\ket{\psi}=\ket{y_+}\braket{y_+}{\psi}=\frac{3}{\sqrt{10}}\ket{y_+} .
+\]
+\emph{Normalizzazione.} La norma del proiettato vale $3/\sqrt{10}$, quindi
+\[
+\ket{\psi'}=\frac{P_+\ket{\psi}}{\|P_+\ket{\psi}\|}=\ket{y_+} .
+\]
+\emph{Seconda misura.} Sullo stato $\ket{y_+}$ le probabilità diventano
+\[
+\Prob(+1)=|\braket{y_+}{y_+}|^{2}=1 ,
+\qquad
+\Prob(-1)=|\braket{y_-}{y_+}|^{2}=0 .
+\]}{%
+La ripetizione immediata della stessa misura conferma l'esito con certezza. Lo stato iniziale $\ket{\psi}$ non è più recuperabile: l'informazione sulle ampiezze originarie è andata perduta nella proiezione.}
+\end{frame}
+
+
+% =====================================================================
+
+\begin{frame}[label=q3d2]
+\frametitle{La misura come proiezione e rinormalizzazione}
+\footnotesize
+Il postulato di misura si legge in due tempi: il proiettore seleziona la componente associata all'esito, la divisione per la sua norma riporta lo stato a norma unitaria.
+
+\diagrammacommentato[0.60]{\DiagMisuraProiezione}{%
+La componente lungo l'autostato non selezionato è perduta, e con essa l'informazione sulle ampiezze iniziali.}
+\end{frame}
+
+\begin{frame}[label=q3g1]
+\frametitle{La regola di Born sul cerchio}
+\scriptsize
+\framecompatto
+Per uno stato reale a due livelli le ampiezze sono coseno e seno dell'angolo con il primo autostato.
+
+\diagrammacommentato[0.34]{\DiagBornCerchio}{%
+Le ampiezze sono coseno e seno dell'angolo con il primo autostato, quindi $\Prob(\lambda_1)=\cos^{2}\theta$ e $\Prob(\lambda_2)=\sin^{2}\theta$: la normalizzazione coincide con l'identità fondamentale della trigonometria.}
+\end{frame}
+
+\parteemblema{\EmbQzMedieBloch}
+\section{Valore medio e varianza}
+% =====================================================================
+
+\begin{frame}[label=q341]
+\frametitle{Media e varianza di un'osservabile}
+\scriptsize
+\framecompatto
+\figuraaccantostretta{%
+\begin{formulabox}[Valore medio e varianza di un'osservabile]
+\[
+\langle A\rangle_\psi=\mel{\psi}{A}{\psi}=\sum_k\lambda_k\Prob(\lambda_k),
+\]
+\[
+(\Delta A)^{2}=\langle A^{2}\rangle_\psi-\langle A\rangle_\psi^{2}
+=\mel{\psi}{A^{2}}{\psi}-\mel{\psi}{A}{\psi}^{2} .
+\]
+\end{formulabox}
+
+L'uguaglianza fra le due espressioni del valore medio si ottiene inserendo la decomposizione spettrale:
+\[
+\mel{\psi}{A}{\psi}=\sum_k\lambda_k\mel{\psi}{P_k}{\psi}=\sum_k\lambda_k\Prob(\lambda_k) .
+\]
+Il primo membro non richiede di conoscere lo spettro, il secondo lo richiede: si sceglie la via più breve secondo i dati disponibili.}{\DiagBlochMedie}{0.36}
+\end{frame}
+
+\begin{frame}[label=q341b]
+\frametitle{Media e varianza: casi limite}
+\scriptsize
+\framecompatto
+\intestazionepiano{Quando la varianza si annulla}{pianoTeorico}
+La varianza è nulla se e soltanto se $\ket{\psi}$ è autostato di $A$. In tal caso una sola probabilità vale uno e la misura ha esito certo, situazione che il modulo Q0.02 aveva descritto come caso deterministico.
+\rimando{Capitolo \emph{Statistica delle osservabili: valore atteso, secondo momento e varianza}.}
+%
+\end{frame}
+
+\begin{frame}[label=q342]
+\frametitle{Esempio svolto: valore medio per due vie}
+\footnotesize
+\framecompatto
+\esempiopieno{Calcolare $\langle Y\rangle_\psi$ per $\ket{\psi}=\tfrac{1}{\sqrt5}(2\ket{0}+\ii\ket{1})$}{%
+%
+\emph{Prima via: elemento di matrice.} Dal calcolo già svolto, $Y\ket{\psi}=\tfrac{1}{\sqrt5}(\ket{0}+2\ii\ket{1})$, quindi
+\[
+\mel{\psi}{Y}{\psi}=\frac{1}{5}\bigl(2\quad -\ii\bigr)\begin{pmatrix}1\\ 2\ii\end{pmatrix}
+=\frac{1}{5}\bigl[2+(-\ii)(2\ii)\bigr]=\frac{2+2}{5}=\frac45 .
+\]
+\emph{Seconda via: media pesata.} Con le probabilità della sezione precedente,
+\[
+\langle Y\rangle_\psi=(+1)\tfrac{9}{10}+(-1)\tfrac{1}{10}=\tfrac{8}{10}=\tfrac45 .
+\]}
+\notaslide{\textbf{Controllo.} Le due vie coincidono, e il valore è reale e compreso fra $-1$ e $+1$, ossia fra il minimo e il massimo autovalore, come deve accadere per ogni osservabile hermitiana.}
+\end{frame}
+
+\begin{frame}[label=q343]
+\frametitle{Esempio svolto: varianza e scarto}
+\footnotesize
+\framecompatto
+\esempiopieno{Calcolare $(\Delta Y)^{2}$ e $\Delta Y$ nello stesso stato}{%
+%
+\emph{Momento secondo.} Poiché $Y^{2}=\I$,
+\[
+\langle Y^{2}\rangle_\psi=\mel{\psi}{\I}{\psi}=\braket{\psi}{\psi}=1 .
+\]
+\emph{Varianza.}
+\[
+(\Delta Y)^{2}=1-\Bigl(\tfrac45\Bigr)^{2}=1-\tfrac{16}{25}=\tfrac{9}{25}=0{,}36 .
+\]
+\emph{Scarto.}
+\[
+\Delta Y=\sqrt{0{,}36}=0{,}6 .
+\]}
+\notaslide{\textbf{Controllo.} Il risultato si ritrova dalla distribuzione degli esiti: con valori $\pm 1$ e probabilità $\tfrac{9}{10}$ e $\tfrac{1}{10}$,
+\[
+\langle Y^{2}\rangle=1\cdot\tfrac{9}{10}+1\cdot\tfrac{1}{10}=1 ,
+\qquad
+(\Delta Y)^{2}=1-\tfrac{16}{25}=\tfrac{9}{25} .
+\]
+Lo scarto è diverso da zero perché lo stato non è autostato di $Y$.}
+\end{frame}
+
+
+% =====================================================================
+
+\begin{frame}[label=q3t07]
+\frametitle{Misura quantistica e condizionamento classico}
+\scriptsize
+\framecompatto
+Il postulato di misura ha la stessa forma del condizionamento del modulo Q0.02: si restringe e si rinormalizza. La differenza sta in ciò su cui l'operazione agisce.
+
+\duecolonne{Caso classico}{%
+Il condizionamento aggiorna la descrizione che si ha del sistema. Il sistema stesso non viene modificato: l'informazione mancava all'osservatore, e la misura la rende disponibile. Ripetendo l'osservazione si ritrova lo stesso valore perché quel valore era già determinato.}
+{Caso quantistico}{%
+La proiezione modifica lo stato. Ripetendo immediatamente la misura si ritrova lo stesso esito, ma inserendo fra le due una misura di un'osservabile incompatibile l'esito iniziale non è più garantito. La componente scartata è perduta, e con essa le ampiezze di partenza.}
+
+\intestazionepiano{Differenza tra aggiornamento classico e quantistico}{arsaccent}
+La struttura probabilistica è quella del modulo Q0.02; l'irreversibilità dell'aggiornamento non lo è. Nessun modello classico in cui i valori siano determinati prima della misura riproduce tutte le previsioni del formalismo, e il corso tornerà su questa affermazione con le disuguaglianze di Bell.
+\end{frame}
+
+\begin{frame}[label=q3b6]
+\frametitle{La sfera di Bloch: il salto dopo la misura}
+\scriptsize
+\framecompatto
+L'aggiornamento dello stato, sulla sfera, è un salto del punto su uno dei due poli dell'asse misurato.
+
+\diagrammacommentato[0.50]{\DiagBlochCollasso}{%
+Le due frecce tratteggiate portano ai due esiti, con le rispettive probabilità. Dopo il salto la componente lungo gli altri due assi è nulla: l'informazione sulla longitudine, cioè sulla fase relativa, è perduta e nessuna misura successiva la recupera.}
+\end{frame}
+
+\parteemblema{\EmbQzIncompatibili}
+\section{Osservabili incompatibili}
+% =====================================================================
+
+\begin{frame}[label=q3g10]
+\frametitle{Relazione di indeterminazione sulla sfera}
+\scriptsize
+\framecompatto
+Le basi di $Z$ e di $X$ sono ruotate l'una rispetto all'altra: uno stato allineato con la prima è equidistante dai due ket della seconda.
+
+\diagrammacommentato[0.60]{\DiagRobertson}{%
+Lo stato $\ket{+}$ ha dispersione nulla per $X$ e massima per $Z$, e satura la relazione di Robertson. Nessuna preparazione rende piccole entrambe le dispersioni, poiché le due basi non possono essere allineate insieme.}
+\end{frame}
+
+\begin{frame}[label=q346]
+\frametitle{Commutatore e compatibilità}
+\footnotesize
+\framecompatto
+\figuraaccanto{%
+\begin{definizionebox}[Osservabili compatibili]
+Due osservabili sono compatibili quando $[A,B]=AB-BA=0$. In tal caso esiste una base di autostati comuni, e le due misure possono essere eseguite in qualunque ordine con gli stessi esiti.
+\end{definizionebox}
+
+\intestazionepiano{Relazione di indeterminazione di Robertson}{arsaccent}
+\[
+\Delta A\,\Delta B\ \ge\ \frac{1}{2}\bigl|\langle[A,B]\rangle_\psi\bigr| .
+\]}{\DiagBlochAssi}{0.36}
+\end{frame}
+
+\begin{frame}[label=q346b]
+\frametitle{Commutatore e compatibilità: criteri}
+\footnotesize
+\framecompatto
+\intestazionepiano{Lettura}{pianoTeorico}
+Il membro di destra dipende dallo stato: la relazione vincola il prodotto delle dispersioni soltanto quando il valore medio del commutatore è diverso da zero. Un commutatore nullo lascia il vincolo inattivo, coerentemente con la compatibilità.
+\rimando{Capitolo \emph{Approfondimenti su spettro e autostati}.}
+\end{frame}
+
+\begin{frame}[label=q347]
+\frametitle{Esempio svolto: commutatore di $Y$ e $Z$}
+\footnotesize
+\framecompatto
+\esempiocolonne{Calcolare $[Y,Z]$}{%
+\emph{Primo prodotto.}
+\[
+YZ=\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix}\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}
+=\begin{pmatrix}0&\ii\\ \ii&0\end{pmatrix}.
+\]
+\emph{Secondo prodotto.}
+\[
+ZY=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix}
+=\begin{pmatrix}0&-\ii\\ -\ii&0\end{pmatrix}.
+\]
+\emph{Differenza.}
+\[
+[Y,Z]=\begin{pmatrix}0&2\ii\\ 2\ii&0\end{pmatrix}=2\ii X .
+\]}{%
+Il risultato è antihermitiano, come ogni commutatore di due operatori hermitiani, e $\ii^{-1}[Y,Z]=2X$ è hermitiano. Le due osservabili non commutano, quindi non ammettono autostati comuni.}
+\end{frame}
+
+\begin{frame}[label=q348]
+\frametitle{Esempio svolto: relazione di indeterminazione saturata}
+\footnotesize
+\framecompatto
+\esempiopieno{Verificare la relazione di Robertson per $Y$ e $Z$ nello stato $\ket{+}$}{%
+%
+\emph{Valori medi.}
+\[
+\langle Y\rangle_+=\mel{+}{Y}{+}=0 ,
+\qquad
+\langle Z\rangle_+=\mel{+}{Z}{+}=0 .
+\]
+\emph{Dispersioni.} Poiché $Y^{2}=Z^{2}=\I$,
+\[
+(\Delta Y)^{2}=1-0=1 ,
+\qquad
+(\Delta Z)^{2}=1-0=1 ,
+\qquad
+\Delta Y\,\Delta Z=1 .
+\]
+\emph{Membro di destra.} Con $[Y,Z]=2\ii X$ e $\mel{+}{X}{+}=1$:
+\[
+\tfrac12\bigl|\langle[Y,Z]\rangle_+\bigr|=\tfrac12\bigl|2\ii\cdot 1\bigr|=1 .
+\]}
+\notaslide{\textbf{Controllo.} I due membri coincidono: lo stato $\ket{+}$ satura la relazione. Il prodotto delle dispersioni non può essere reso più piccolo di uno, e nessuna preparazione rende contemporaneamente determinate $Y$ e $Z$.}
+\end{frame}
+
+% =====================================================================
+
+\begin{frame}[label=q3d3]
+\frametitle{Il commutatore come difetto di chiusura}
+\footnotesize
+Due osservabili commutano quando l'ordine delle due operazioni è indifferente. Il commutatore misura di quanto i due percorsi non si chiudano.
+
+\diagrammacommentato[0.72]{\DiagCommutatore}{%
+Uno scarto diverso da zero impedisce l'esistenza di una base di autostati comuni, e la relazione di Robertson traduce tale scarto in un limite inferiore per il prodotto delle dispersioni.}
+\end{frame}
+
+\begin{frame}[label=q3t08]
+\frametitle{Dispersione di un'osservabile}
+\scriptsize
+\framecompatto
+Media e varianza si calcolano con le formule del modulo Q0.02, applicate agli autovalori con i pesi forniti dalla regola di Born. La loro lettura, però, cambia.
+
+\duecolonne{Calcolo diretto e calcolo spettrale}{%
+\[
+\langle A\rangle=\mel{\psi}{A}{\psi}=\sum_k\lambda_k\Prob(\lambda_k),
+\]
+\[
+(\Delta A)^{2}=\langle A^{2}\rangle-\langle A\rangle^{2}.
+\]
+La prima forma non richiede di conoscere lo spettro, la seconda sì: si sceglie secondo i dati disponibili, e il confronto fra le due è il controllo naturale del conto.}
+{Quando la dispersione si annulla}{%
+$\Delta A=0$ se e soltanto se $\ket{\psi}$ è autostato di $A$. La dispersione non misura quindi un difetto dello strumento né una conoscenza incompleta: misura quanto lo stato preparato si discosti dagli autostati dell'osservabile scelta.}
+
+\notaslide{Uno stesso stato può avere dispersione nulla per un'osservabile e massima per un'altra. La sezione successiva mostra che le due cose non possono essere rese piccole insieme quando le osservabili non commutano.}
+\end{frame}
+
+\begin{frame}[label=q3b7]
+\frametitle{La sfera di Bloch: valori medi e dispersioni}
+\scriptsize
+\framecompatto
+Le tre componenti del vettore di Bloch sono i tre valori medi, e le dispersioni si ricavano da esse senza altri conti.
+
+\diagrammacommentato[0.50]{\DiagBlochMedie}{%
+Da $\vec r=(\langle X\rangle,\langle Y\rangle,\langle Z\rangle)$ e da $X^{2}=Y^{2}=Z^{2}=\I$ segue $(\Delta Z)^{2}=1-\langle Z\rangle^{2}$, e analogamente per gli altri due assi. Per uno stato puro $\|\vec r\|=1$, quindi le tre dispersioni non possono annullarsi insieme: allinearsi a un asse costa indeterminazione massima sugli altri due.}
+\end{frame}
+
+\parteemblema{\EmbEntanglement}
+\section{Sistemi composti}
+% =====================================================================
+
+\begin{frame}[label=q3g5]
+\frametitle{Base di due qubit}
+\scriptsize
+\framecompatto
+Ogni ket di base del primo sistema si combina con ogni ket di base del secondo.
+
+\diagrammacommentato[0.60]{\DiagBaseProdotto}{%
+Le combinazioni sono quattro e non quattro per caso: sono il prodotto delle due dimensioni. Con $N$ qubit i rami dell'albero diventano $2^{N}$, e con essi le ampiezze da specificare.}
+\end{frame}
+
+\begin{frame}[label=q350]
+\frametitle{Ket di più sistemi}
+\scriptsize
+\framecompatto
+\figuraaccanto{%
+\begin{definizionebox}[Notazione per il prodotto tensoriale]
+\[
+\ket{a}\otimes\ket{b}=\ket{a}\ket{b}=\ket{ab} .
+\]
+Per due qubit la base prodotto è $\{\ket{00},\ket{01},\ket{10},\ket{11}\}$, e lo spazio ha dimensione quattro.
+\end{definizionebox}
+
+\intestazionepiano{Operatori locali e prodotto interno}{arsaccent}
+\[
+(A\otimes B)\bigl(\ket{a}\otimes\ket{b}\bigr)=A\ket{a}\otimes B\ket{b},
+\]
+\[
+\bigl(\bra{a}\otimes\bra{b}\bigr)\bigl(\ket{c}\otimes\ket{d}\bigr)=\braket{a}{c}\braket{b}{d} .
+\]}{\DiagBaseProdotto}{0.40}
+\end{frame}
+
+\begin{frame}[label=q350b]
+\frametitle{Ket di più sistemi: dimensioni e operatori}
+\scriptsize
+\framecompatto
+\avvertenza{Errore frequente}{Sommare le dimensioni anziché moltiplicarle. Due qubit non danno uno spazio di dimensione quattro per convenzione, ma perché ogni coppia di ket di base genera un elemento della base prodotto.}
+\rimando{Capitolo \emph{Dalla rappresentazione alla notazione di Dirac}, sezione \emph{Sistemi composti e ket multipli}.}
+%
+\end{frame}
+
+
+\begin{frame}[label=q352]
+\frametitle{Esempio svolto: uno stato non fattorizzabile}
+\footnotesize
+\framecompatto
+\esempiocolonne{Stabilire se $\ket{\Phi}=\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$ è un prodotto di due ket a un qubit}{%
+Si suppone $\ket{\Phi}=(a\ket{0}+b\ket{1})\otimes(c\ket{0}+d\ket{1})$ e si sviluppa:
+\[
+ac\ket{00}+ad\ket{01}+bc\ket{10}+bd\ket{11} .
+\]
+Il confronto con i coefficienti di $\ket{\Phi}$ impone
+\[
+ac=\tfrac{1}{\sqrt2},
+\qquad
+ad=0 ,
+\qquad
+bc=0 ,
+\qquad
+bd=\tfrac{1}{\sqrt2} .
+\]
+Da $ac\neq 0$ segue $a\neq 0$ e $c\neq 0$; allora $ad=0$ impone $d=0$ e $bc=0$ impone $b=0$, in contraddizione con $bd=\tfrac{1}{\sqrt2}$.}{%
+La condizione compatta è $\alpha_{00}\alpha_{11}=\alpha_{01}\alpha_{10}$, che qui darebbe $\tfrac12=0$. Lo stato $\ket{\Phi}$ è correlato: misurando il primo qubit si ottiene $0$ oppure $1$ con probabilità $\tfrac12$, e l'esito del secondo risulta determinato.}
+\end{frame}
+
+% =====================================================================
+
+\begin{frame}[label=q3d4]
+\frametitle{Lo spazio prodotto di due sistemi}
+\footnotesize
+Lo spazio di due qubit ha per base i quattro prodotti dei ket di base, e dimensione pari al prodotto delle dimensioni.
+
+\diagrammacommentato[0.72]{\DiagProdottoTensoriale}{%
+La crescita è esponenziale nel numero di sottosistemi: $n$ qubit richiedono $2^{n}$ ampiezze. È la ragione per cui la simulazione classica di un registro quantistico diventa rapidamente impraticabile.}
+\end{frame}
+
+\begin{frame}[label=q3t09]
+\frametitle{La relazione di indeterminazione: portata e limiti}
+\scriptsize
+\framecompatto
+\begin{teoriabox}[Relazione di Robertson]
+\[
+\Delta A\,\Delta B\ \ge\ \tfrac12\bigl|\langle[A,B]\rangle_\psi\bigr| .
+\]
+\end{teoriabox}
+
+\duecolonne{Afferma}{%
+Un vincolo sulle dispersioni di due osservabili nello stesso stato. Le due dispersioni si riferiscono a due insiemi distinti di misure, ciascuno eseguito su copie preparate in modo identico: la relazione riguarda le preparazioni, non una singola misura congiunta.}
+{Non afferma}{%
+Non riguarda l'accuratezza degli strumenti né un disturbo introdotto dall'atto di misura. Il membro di destra dipende dallo stato: se il valore medio del commutatore si annulla il vincolo diventa inattivo, pur restando le osservabili incompatibili.}
+
+\notaslide{Il legame con il modulo Q0.01 è diretto: due osservabili ammettono autostati comuni se e soltanto se commutano. La relazione di Robertson è la versione quantitativa di quel criterio.}
+\end{frame}
+
+\begin{frame}[label=q3b8]
+\frametitle{La sfera di Bloch: le porte come rotazioni}
+\scriptsize
+\framecompatto
+Una trasformazione unitaria conserva la norma del vettore di Bloch, quindi lo muove sulla superficie della sfera senza deformarla.
+
+\diagrammacommentato[0.50]{\DiagRotazioneBloch}{%
+Ogni operatore unitario a un qubit è una rotazione attorno a un asse. L'esponenziale $e^{-\ii\alpha(\hat n\cdot\vec\sigma)/2}$ ruota di $\alpha$ attorno a $\hat n$, e il fattore due nell'esponente è lo stesso fattore due che compare in $\theta/2$: una rotazione di $2\pi$ riporta il punto al suo posto e cambia il segno del ket.}
+\end{frame}
+
+\parteemblema{\EmbRiferimenti}
+\section{Problema integrato}
+% =====================================================================
+
+\begin{frame}[label=q354]
+\frametitle{Problema integrato di Dirac: enunciato}
+\footnotesize
+\framecompatto
+\begin{block}{Traccia}
+Siano
+\[
+A=\begin{pmatrix}1&1-\ii\\ 1+\ii&0\end{pmatrix},
+\qquad
+\ket{\psi}=\frac{1}{\sqrt5}\bigl(2\ket{0}+\ii\ket{1}\bigr).
+\]
+\begin{enumerate}\itemsep0.2em
+\item Verificare che $A$ è hermitiano e determinarne autovalori e autostati normalizzati.
+\item Scrivere la decomposizione spettrale e controllare la completezza.
+\item Calcolare le probabilità degli esiti di una misura di $A$ su $\ket{\psi}$.
+\item Ricavare $\langle A\rangle_\psi$ e $\Delta A$, confrontando la via spettrale con quella matriciale.
+\item Indicare lo stato successivo all'esito maggiore.
+\end{enumerate}
+\end{block}
+
+Il problema riunisce l'intero modulo e ripercorre, nella nuova notazione, il percorso già seguito in Q0.01 e in Q0.02.
+\end{frame}
+
+\begin{frame}[label=q355]
+\frametitle{Problema integrato: spettro}
+\footnotesize
+\framecompatto
+\emph{Punto 1.} La diagonale è reale e gli elementi extradiagonali sono coniugati, quindi $A^{\dagger}=A$. Traccia e determinante valgono
+\[
+\tr A=1 ,
+\qquad
+\det A=1\cdot 0-(1-\ii)(1+\ii)=-2 ,
+\]
+da cui
+\[
+\lambda^{2}-\lambda-2=0
+\quad\Longrightarrow\quad
+(\lambda-2)(\lambda+1)=0 ,
+\qquad
+\lambda_1=2,\quad \lambda_2=-1 .
+\]
+
+\emph{Autostato per $\lambda_1=2$.} Dalla prima riga di $A-2\I$:
+\[
+-c_0+(1-\ii)c_1=0
+\quad\Longrightarrow\quad
+c_0=(1-\ii)c_1 ,
+\qquad
+\ket{u_1}=\frac{1}{\sqrt3}\begin{pmatrix}1-\ii\\ 1\end{pmatrix},
+\]
+poiché $|1-\ii|^{2}+1=3$.
+
+\emph{Autostato per $\lambda_2=-1$.} Dalla prima riga di $A+\I$:
+\[
+2c_0+(1-\ii)c_1=0 ,
+\qquad
+\ket{u_2}=\frac{1}{\sqrt6}\begin{pmatrix}-1+\ii\\ 2\end{pmatrix},
+\]
+con $|-1+\ii|^{2}+4=6$.
+\end{frame}
+
+\begin{frame}[label=q356]
+\frametitle{Problema integrato: proiettori e completezza}
+\footnotesize
+\framecompatto
+\emph{Punto 2.}
+\[
+P_1=\ket{u_1}\bra{u_1}
+=\frac{1}{3}\begin{pmatrix}1-\ii\\ 1\end{pmatrix}\bigl(1+\ii\quad 1\bigr)
+=\frac{1}{3}\begin{pmatrix}2&1-\ii\\ 1+\ii&1\end{pmatrix},
+\]
+\[
+P_2=\ket{u_2}\bra{u_2}
+=\frac{1}{6}\begin{pmatrix}-1+\ii\\ 2\end{pmatrix}\bigl(-1-\ii\quad 2\bigr)
+=\frac{1}{6}\begin{pmatrix}2&-2+2\ii\\ -2-2\ii&4\end{pmatrix}.
+\]
+
+\begin{verifica}
+Riducendo $P_1$ al denominatore sei:
+\[
+P_1+P_2=\frac{1}{6}\begin{pmatrix}4&2-2\ii\\ 2+2\ii&2\end{pmatrix}
++\frac{1}{6}\begin{pmatrix}2&-2+2\ii\\ -2-2\ii&4\end{pmatrix}=\I .
+\]
+La ricostruzione conferma la decomposizione:
+\[
+2P_1-P_2=\frac{1}{6}\begin{pmatrix}8&4-4\ii\\ 4+4\ii&4\end{pmatrix}
+-\frac{1}{6}\begin{pmatrix}2&-2+2\ii\\ -2-2\ii&4\end{pmatrix}
+=\begin{pmatrix}1&1-\ii\\ 1+\ii&0\end{pmatrix}=A .
+\]
+\end{verifica}
+\end{frame}
+
+\begin{frame}[label=q357]
+\frametitle{Problema integrato: probabilità degli esiti}
+\footnotesize
+\framecompatto
+\emph{Punto 3.} Le ampiezze si calcolano con i bra degli autostati.
+\[
+\braket{u_1}{\psi}=\frac{1}{\sqrt{15}}\bigl[(1+\ii)\cdot 2+1\cdot \ii\bigr]
+=\frac{2+3\ii}{\sqrt{15}} ,
+\]
+dove il coniugato di $1-\ii$ è $1+\ii$.
+\[
+\braket{u_2}{\psi}=\frac{1}{\sqrt{30}}\bigl[(-1-\ii)\cdot 2+2\cdot \ii\bigr]
+=\frac{-2-2\ii+2\ii}{\sqrt{30}}=\frac{-2}{\sqrt{30}} .
+\]
+
+\emph{Moduli quadri.}
+\[
+\Prob(2)=\frac{|2+3\ii|^{2}}{15}=\frac{4+9}{15}=\frac{13}{15},
+\qquad
+\Prob(-1)=\frac{4}{30}=\frac{2}{15} .
+\]
+
+\begin{verifica}
+\[
+\frac{13}{15}+\frac{2}{15}=1 .
+\]
+L'esito $2$ è nettamente più probabile, poiché $\ket{\psi}$ è quasi allineato con $\ket{u_1}$.
+\end{verifica}
+\end{frame}
+
+\begin{frame}[label=q358]
+\frametitle{Problema integrato: media e dispersione}
+\footnotesize
+\framecompatto
+\emph{Punto 4, via spettrale.}
+\[
+\langle A\rangle_\psi=2\cdot\tfrac{13}{15}+(-1)\cdot\tfrac{2}{15}
+=\tfrac{26-2}{15}=\tfrac{24}{15}=\tfrac85=1{,}6 ,
+\]
+\[
+\langle A^{2}\rangle_\psi=4\cdot\tfrac{13}{15}+1\cdot\tfrac{2}{15}
+=\tfrac{54}{15}=\tfrac{18}{5}=3{,}6 .
+\]
+\emph{Varianza.}
+\[
+(\Delta A)^{2}=3{,}6-(1{,}6)^{2}=3{,}6-2{,}56=1{,}04 ,
+\qquad
+\Delta A\simeq 1{,}02 .
+\]
+
+\begin{verifica}
+\emph{Via matriciale.} Da $A\ket{\psi}=\tfrac{1}{\sqrt5}(3+\ii,\ 2+2\ii)^{T}$ segue
+\[
+\mel{\psi}{A}{\psi}=\tfrac15\bigl[2(3+\ii)+(-\ii)(2+2\ii)\bigr]
+=\tfrac15\bigl[6+2\ii-2\ii+2\bigr]=\tfrac85 .
+\]
+Con $A^{2}=\begin{pmatrix}3&1-\ii\\ 1+\ii&2\end{pmatrix}$ si ottiene $\mel{\psi}{A^{2}}{\psi}=\tfrac{18}{5}$, in accordo con la via spettrale.
+\end{verifica}
+\end{frame}
+
+\begin{frame}[label=q359]
+\frametitle{Problema integrato: stato dopo la misura}
+\footnotesize
+\framecompatto
+\emph{Punto 5.} L'autovalore $2$ non è degenere, quindi il proiettore è $P_1=\ket{u_1}\bra{u_1}$ e
+\[
+\ket{\psi'}=\frac{P_1\ket{\psi}}{\|P_1\ket{\psi}\|}
+=\frac{\ket{u_1}\braket{u_1}{\psi}}{|\braket{u_1}{\psi}|}
+=e^{\ii\gamma}\ket{u_1} ,
+\]
+con
+\[
+e^{\ii\gamma}=\frac{\braket{u_1}{\psi}}{|\braket{u_1}{\psi}|}=\frac{2+3\ii}{\sqrt{13}} .
+\]
+La fase globale è priva di conseguenze osservabili, quindi lo stato successivo alla misura è $\ket{u_1}$.
+
+\begin{verifica}
+Su $\ket{u_1}$ il valore medio diventa $\langle A\rangle=2$ e la varianza si annulla:
+\[
+\langle A^{2}\rangle-\langle A\rangle^{2}=4-4=0 .
+\]
+Una seconda misura restituisce con certezza l'autovalore $2$.
+\end{verifica}
+\end{frame}
+
+\begin{frame}[label=q360]
+\frametitle{Procedura per la misura di un’osservabile}
+\footnotesize
+\framecompatto
+\intestazionepiano{Procedura di calcolo}{arsaccent}
+\begin{enumerate}\itemsep0.2em
+\item Si normalizza lo stato e si verifica $\braket{\psi}{\psi}=1$.
+\item Si determinano autovalori e autostati ortonormali dell'osservabile.
+\item Si costruiscono i proiettori e si controlla $\sum_kP_k=\I$.
+\item Si calcolano le ampiezze $\braket{u_k}{\psi}$ e i loro moduli quadri, controllando che sommino a uno.
+\item Si ricavano media e varianza, e si confronta il risultato con il calcolo diretto di $\mel{\psi}{A}{\psi}$.
+\item Se richiesto, si scrive lo stato successivo alla misura, rinormalizzato.
+\end{enumerate}
+
+\intestazionepiano{Controlli di coerenza}{pianoTeorico}
+La somma delle probabilità deve valere uno e il valore medio deve cadere fra l'autovalore minimo e quello massimo. Entrambi costano poche righe e individuano coniugi dimenticati, normalizzazioni omesse e proiettori mal costruiti.
+\end{frame}
+
+\begin{frame}[label=q361]
+\frametitle{Errori tipici del formalismo}
+\footnotesize
+\framecompatto
+\avvertenza{Confusioni da evitare}{\begin{enumerate}\itemsep0.2em
+\item Passare da ket a bra senza coniugare i coefficienti.
+\item Confondere $\braket{\varphi}{\psi}$, che è un numero, con $\ket{\psi}\bra{\varphi}$, che è un operatore.
+\item Sommare ampiezze quando vanno sommate probabilità, o viceversa.
+\item Costruire un proiettore da un ket non normalizzato.
+\item Dimenticare di rinormalizzare lo stato dopo la proiezione.
+\item Attribuire a uno stato valori definiti di osservabili che non commutano.
+\end{enumerate}}
+
+\intestazionepiano{Controllo dimensionale}{pianoTeorico}
+Prima di ogni calcolo conviene stabilire il tipo del risultato atteso: numero, ket oppure operatore. Un risultato del tipo sbagliato segnala un errore di ordine dei simboli, che è la causa più comune degli sbagli in questa notazione.
+\end{frame}
+
+\begin{frame}[label=q362]
+\frametitle{Sintesi del modulo}
+\footnotesize
+\framecompatto
+\begin{block}{Formule fondamentali}
+\[
+\braket{\psi}{\psi}=1 ,
+\qquad
+c_k=\braket{k}{\psi},
+\qquad
+\sum_k\ket{k}\bra{k}=\I ,
+\qquad
+A=\sum_k\lambda_k\ket{u_k}\bra{u_k},
+\]
+\[
+\Prob(\lambda_k)=|\braket{u_k}{\psi}|^{2},
+\qquad
+\ket{\psi'}=\frac{P_k\ket{\psi}}{\|P_k\ket{\psi}\|},
+\qquad
+\langle A\rangle=\mel{\psi}{A}{\psi},
+\qquad
+(\Delta A)^{2}=\langle A^{2}\rangle-\langle A\rangle^{2} .
+\]
+\end{block}
+
+\begin{teoriabox}[Dall’algebra lineare al formalismo di misura]
+Q0.01 ha fornito le identità algebriche, Q0.02 il vocabolario probabilistico, Q0.03 la notazione che li unisce. Nessuna delle formule sopra contiene matematica non già dimostrata nei primi due moduli: la parte propriamente quantistica sta nella regola che collega i pesi allo stato e nell'aggiornamento successivo alla misura.
+\end{teoriabox}
+
+\begin{center}
+{\footnotesize\color{arsgray}Fine del modulo preliminare Q0.}
+\end{center}
+\end{frame}
+
+\end{document}
