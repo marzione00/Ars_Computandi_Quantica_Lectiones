@@ -1,0 +1,2618 @@
+% =====================================================================
+%  Libreria di diagrammi TikZ per le presentazioni del corso.
+%  Ogni diagramma è un comando senza argomenti, richiamabile dalle slide.
+%  Blocco fondamenti (incontri 1-4).
+% =====================================================================
+
+% --- Colori dedicati ai diagrammi ------------------------------------
+% I tre nomi sono gia' associati, nel preambolo, ai colori dei tre piani
+% (fisico, teorico, computazionale). Ridefinirli qui riporterebbe le
+% figure alla palette precedente e le renderebbe diverse dai riquadri che
+% le commentano; si dichiarano percio' soltanto se mancanti.
+\providecolor{diagblu}{RGB}{38,78,112}
+\providecolor{diagverde}{RGB}{54,104,72}
+\providecolor{diagocra}{RGB}{164,120,44}
+
+% ---------------------------------------------------------------------
+% 1. Spettro del corpo nero: legge di Rayleigh-Jeans contro legge di Planck
+% ---------------------------------------------------------------------
+\newcommand{\DiagCorpoNero}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.4cm,height=4.4cm,
+  xlabel={lunghezza d'onda $\lambda$ [\si{\micro\meter}]},
+  ylabel={emissione (unità arbitrarie)},
+  xmin=0.15,xmax=2.6,ymin=0,ymax=0.26,
+  domain=0.15:2.6,samples=220,
+  axis lines=left,
+  every axis plot/.append style={line width=1pt},
+  label style={font=\scriptsize},tick label style={font=\scriptsize},
+  legend style={font=\scriptsize,draw=none,fill=none,at={(0.98,0.98)},anchor=north east},
+  grid=major,grid style={black!8},
+  clip=true]
+  \addplot[diagblu,restrict y to domain=0:0.26]
+      {1/(x^5*(exp(14388/(x*5000))-1))};
+  \addlegendentry{Planck, $T=\SI{5000}{\kelvin}$}
+  \addplot[arsaccent,dashed,restrict y to domain=0:0.26]
+      {5000/(14388*x^4)};
+  \addlegendentry{Rayleigh--Jeans}
+  \addplot[diagverde,restrict y to domain=0:0.26]
+      {1/(x^5*(exp(14388/(x*4000))-1))};
+  \addlegendentry{Planck, $T=\SI{4000}{\kelvin}$}
+  \node[font=\scriptsize,color=arsaccent,anchor=north west]
+     at (axis cs:0.30,0.245) {divergenza per $\lambda\to 0$};
+\end{axis}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 2. Effetto fotoelettrico: energia cinetica massima contro frequenza
+% ---------------------------------------------------------------------
+\newcommand{\DiagFotoelettrico}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.0cm,height=3.7cm,
+  xlabel={frequenza $\nu$ [$10^{14}$ Hz]},
+  ylabel={$E_{\text{cin}}^{\max}$ [eV]},
+  xmin=3.5,xmax=12,ymin=-0.6,ymax=3.2,
+  axis lines=left,
+  label style={font=\scriptsize},tick label style={font=\scriptsize},
+  legend style={font=\scriptsize,draw=none,fill=none,at={(0.02,0.98)},anchor=north west},
+  grid=major,grid style={black!8}]
+  % E = h nu - W, con W = 2,28 eV (sodio): pendenza h = 0,4136 eV per 10^14 Hz
+  \addplot[diagblu,line width=1pt,domain=5.512:12]{0.4136*x-2.28};
+  \addlegendentry{sodio, $W=\SI{2.28}{\electronvolt}$}
+  \addplot[diagverde,line width=1pt,dashed,domain=6.53:12]{0.4136*x-2.70};
+  \addlegendentry{metallo con $W$ maggiore}
+  \addplot[only marks,mark=*,mark size=1.3pt,arsaccent] coordinates {(5.512,0)};
+  \node[font=\scriptsize,color=arsaccent,anchor=north] at (axis cs:5.512,-0.08){$\nu_0$};
+\end{axis}
+\node[font=\scriptsize,color=arsgray,anchor=west,text width={3.1cm*\figscalaslide}]
+   at (7.9,2.4) {la pendenza è $h$ e non dipende dal metallo; cambia solo l'intercetta};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 3. Serie di Balmer: righe visibili dell'idrogeno
+% ---------------------------------------------------------------------
+\newcommand{\DiagRigheBalmer}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1mm,y=1mm]
+  % banda spettrale continua di riferimento
+  \shade[left color=violet!55,right color=red!65] (0,0) rectangle (90,7);
+  \node[font=\scriptsize,anchor=north] at (0,-0.5) {\SI{400}{\nano\meter}};
+  \node[font=\scriptsize,anchor=north] at (90,-0.5) {\SI{700}{\nano\meter}};
+  % righe: 410,2  434,0  486,1  656,3 nm  -> posizione (lambda-400)/300*90
+  \foreach \lam/\etichetta in {410.2/{$\mathrm{H}_\delta$},434.0/{$\mathrm{H}_\gamma$},
+                               486.1/{$\mathrm{H}_\beta$},656.3/{$\mathrm{H}_\alpha$}}{
+    \pgfmathsetmacro{\xpos}{(\lam-400)/300*90}
+    \draw[white,line width=1.1pt] (\xpos,0) -- (\xpos,7);
+    \draw[arsgray,line width=0.4pt] (\xpos,7) -- (\xpos,10.5);
+    \node[font=\scriptsize,color=arsgray,anchor=south] at (\xpos,10.5) {\etichetta};
+    \node[font=\diagminimo,color=arsgray,anchor=north,rotate=90] at (\xpos,-3.2) {\lam};
+  }
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={3.2cm*\figscalaslide}]
+     at (95,5) {quattro righe nette in un fondo continuo: la fisica classica non prevede alcuna selezione di frequenze};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 4. Livelli di Bohr e transizioni della serie di Balmer
+% ---------------------------------------------------------------------
+\newcommand{\DiagLivelliBohr}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  % E_n = -13,6/n^2 eV, scala verticale lineare: y = 0.28*(E+13.6).
+  % I livelli superiori convergono: le loro etichette sono portate fuori
+  % dalla zona di addensamento e collegate da linee di richiamo.
+  \foreach \n/\E in {1/-13.6,2/-3.40,3/-1.51,4/-0.85,5/-0.54}{
+    \pgfmathsetmacro{\y}{0.28*(\E+13.6)}
+    \draw[diagblu,line width=0.9pt] (0,\y) -- (4.2,\y);}
+  \draw[black!35,dashed] (0,3.808) -- (4.2,3.808);
+  % etichette dei livelli bassi, dove lo spazio basta
+  \foreach \n/\E in {1/-13.6,2/-3.40}{
+    \pgfmathsetmacro{\y}{0.28*(\E+13.6)}
+    \node[font=\diagminimo,color=arsgray,anchor=east,inner sep=1.5pt] at (-0.12,\y) {\E\,eV};
+    \node[font=\scriptsize,color=arsgray,anchor=west,inner sep=1.5pt] at (4.32,\y) {$n=\n$};}
+  % livelli addensati: etichette scaglionate con linea di richiamo
+  \foreach \n/\E/\yl in {3/-1.51/2.30, 4/-0.85/3.30, 5/-0.54/4.10}{
+    \pgfmathsetmacro{\y}{0.28*(\E+13.6)}
+    \draw[black!35,line width=0.3pt] (4.25,\y) -- (5.85,\yl);
+    \node[font=\diagminimo,color=arsgray,anchor=west,inner sep=1.5pt] at (5.9,\yl)
+      {$n=\n$,\ \E\,eV};}
+  \draw[black!35,line width=0.3pt] (4.25,3.808) -- (5.85,4.80);
+  \node[font=\diagminimo,color=arsgray,anchor=west,inner sep=1.5pt] at (5.9,4.80)
+    {$n\to\infty$: ionizzazione};
+  % transizioni verso n=2, con legenda a destra
+  \pgfmathsetmacro{\ydue}{0.28*(-3.40+13.6)}
+  \foreach \n/\E/\col/\lab/\xa/\yl in {3/-1.51/red/656/1.0/1.60, 4/-0.85/cyan/486/2.1/1.10, 5/-0.54/blue/434/3.2/0.60}{
+    \pgfmathsetmacro{\y}{0.28*(\E+13.6)}
+    \draw[-{Latex[length=1.6mm]},\col!70!black,line width=0.8pt] (\xa,\y) -- (\xa,\ydue);
+    \draw[\col!70!black,line width=0.3pt,dotted] (\xa,{(\y+\ydue)/2}) -- (5.85,\yl);
+    \node[font=\diagminimo,color=\col!60!black,anchor=west,inner sep=1.5pt] at (5.9,\yl)
+      {$n=\n\to 2$:\ \lab\,nm};}
+  \node[font=\diagminimo,color=arsgray,anchor=north,text width={5.6cm*\figscalaslide},align=center]
+     at (2.1,-0.35) {Ogni riga corrisponde a una differenza fra due livelli: $h\nu=E_{n}-E_{m}$.};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 5. Diffusione Compton
+% ---------------------------------------------------------------------
+\newcommand{\DiagCompton}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  % fotone incidente
+  \draw[decorate,decoration={snake,amplitude=1.1pt,segment length=4pt},
+        diagocra,line width=1pt,-{Latex[length=1.8mm]}] (-3.2,0) -- (-0.35,0);
+  \node[font=\scriptsize,color=diagocra,anchor=south] at (-1.8,0.18) {$\lambda$};
+  % elettrone bersaglio
+  \filldraw[diagblu] (0,0) circle (2.2pt);
+  \node[font=\scriptsize,color=diagblu,anchor=north east] at (-0.05,-0.12) {elettrone};
+  % fotone diffuso
+  \draw[decorate,decoration={snake,amplitude=1.1pt,segment length=4.6pt},
+        diagocra,line width=1pt,-{Latex[length=1.8mm]}] (0.35,0.2) -- (2.6,1.55);
+  \node[font=\scriptsize,color=diagocra,anchor=south west] at (1.7,1.2)
+       {$\lambda'>\lambda$};
+  % elettrone di rinculo
+  \draw[-{Latex[length=1.8mm]},diagblu,line width=1pt] (0.3,-0.18) -- (2.4,-1.25);
+  \node[font=\scriptsize,color=diagblu,anchor=north west] at (1.6,-0.95) {rinculo};
+  % angolo
+  \draw[black!45] (0.9,0) arc (0:31:0.9);
+  \node[font=\scriptsize,color=arsgray] at (1.15,0.28) {$\theta$};
+  \draw[black!25,dashed] (0,0) -- (2.9,0);
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={4.2cm*\figscalaslide}] at (3.1,0)
+       {$\displaystyle \lambda'-\lambda=\frac{h}{m_e c}\,(1-\cos\theta)$\\[1mm]
+        con $h/(m_e c)=\SI{2.426}{\pico\meter}$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 6. Onda stazionaria sull'orbita: condizione di de Broglie
+% ---------------------------------------------------------------------
+\newcommand{\DiagDeBroglie}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \foreach \nlobi/\dx/\testo in {6/0/{$2\pi r = 6\lambda$: ammessa},
+                                 5.4/4.4/{non intera: esclusa}}{
+    \begin{scope}[shift={(\dx,0)}]
+      \draw[black!22,dashed] (0,0) circle (1.15);
+      \draw[diagblu,line width=0.9pt,samples=220,domain=0:360,smooth,variable=\t]
+        plot ({(1.15+0.20*sin(\nlobi*\t))*cos(\t)},{(1.15+0.20*sin(\nlobi*\t))*sin(\t)});
+      \filldraw[arsaccent] (0,0) circle (1.6pt);
+      \node[font=\scriptsize,color=arsgray,anchor=north,text width={3.2cm*\figscalaslide},align=center]
+         at (0,-1.55) {\testo};
+    \end{scope}}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 7. Diffrazione di elettroni su reticolo cristallino (Davisson-Germer)
+% ---------------------------------------------------------------------
+\newcommand{\DiagDavissonGermer}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \foreach \i in {0,...,6}{\foreach \j in {0,...,3}{
+     \filldraw[diagblu!70] (\i*0.55,-\j*0.55) circle (1.5pt);}}
+  \draw[-{Latex[length=1.8mm]},arsaccent,line width=1pt] (-1.5,1.7) -- (1.1,0.15);
+  \draw[-{Latex[length=1.8mm]},diagverde,line width=1pt] (1.1,0.15) -- (3.7,1.7);
+  \node[font=\scriptsize,color=arsaccent,anchor=east] at (-1.55,1.7) {fascio di elettroni};
+  \node[font=\scriptsize,color=diagverde,anchor=west] at (3.75,1.7) {massimo di diffrazione};
+  \draw[black!30,dashed] (-0.4,0.15) -- (4.2,0.15);
+  \draw[black!45] (1.75,0.15) arc (0:31:0.65);
+  \node[font=\scriptsize,color=arsgray] at (2.0,0.42) {$\theta$};
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={3.6cm*\figscalaslide}] at (4.3,0.7)
+     {condizione di Bragg\\ $2d\sin\theta = m\lambda$\\[1mm]
+      con $\lambda=h/p$ misurata sugli elettroni};
+  \node[font=\scriptsize,color=arsgray,anchor=north] at (1.65,-1.9)
+     {reticolo di nichel, passo $d$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 8. Cronologia 1900-1932
+% ---------------------------------------------------------------------
+\newcommand{\DiagCronologia}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[rulecol,line width=1.1pt,-{Latex[length=2mm]}] (0,0) -- (13.4,0);
+  \foreach \x/\anno/\su/\testo in {
+     0.3/1900/1/{Planck: quanti di energia},
+     1.4/1905/0/{Einstein: quanti di luce},
+     3.1/1913/1/{Bohr: livelli discreti},
+     5.1/1922/0/{Stern e Gerlach: due sole tracce},
+     5.9/1923/1/{Compton: il fotone ha impulso},
+     6.9/1924/0/{de Broglie: onde di materia},
+     8.1/1925/1/{Heisenberg: meccanica delle matrici},
+     9.3/1926/0/{Schrödinger e Born},
+     10.6/1927/1/{indeterminazione; elettroni diffratti},
+     12.3/1932/0/{von Neumann: spazi di Hilbert}}{
+    \filldraw[arsaccent] (\x,0) circle (1.7pt);
+    \ifnum\su=1
+      \draw[black!35] (\x,0.06) -- (\x,0.55);
+      \node[font=\diagminimo,color=arsgray,anchor=south,text width={1.85cm*\figscalaslide},align=center]
+        at (\x,0.55) {\textbf{\anno}\\ \testo};
+    \else
+      \draw[black!35] (\x,-0.06) -- (\x,-0.55);
+      \node[font=\diagminimo,color=arsgray,anchor=north,text width={1.85cm*\figscalaslide},align=center]
+        at (\x,-0.55) {\textbf{\anno}\\ \testo};
+    \fi}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 9. Quantizzazione: scala continua contro scala a gradini
+% ---------------------------------------------------------------------
+\newcommand{\DiagContinuoDiscreto}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \begin{scope}
+    \shade[bottom color=diagblu!10,top color=diagblu!65] (0,0) rectangle (1.1,3.4);
+    \draw[black!45] (0,0) rectangle (1.1,3.4);
+    \node[font=\scriptsize,color=arsgray,anchor=north,text width={2.6cm*\figscalaslide},align=center]
+       at (0.55,-0.15) {energia continua\\ (fisica classica)};
+    \draw[-{Latex[length=1.6mm]},arsgray] (1.45,0) -- (1.45,3.4);
+    \node[font=\scriptsize,color=arsgray,rotate=90,anchor=south] at (1.32,1.7) {$E$};
+  \end{scope}
+  \begin{scope}[shift={(4.2,0)}]
+    \foreach \k in {0,...,5}{
+      \draw[diagblu,line width=1pt] (0,\k*0.62) -- (1.1,\k*0.62);
+      \node[font=\diagminimo,color=arsgray,anchor=west] at (1.2,\k*0.62) {$\k h\nu$};}
+    \node[font=\scriptsize,color=arsgray,anchor=north,text width={2.8cm*\figscalaslide},align=center]
+       at (0.55,-0.15) {energia in multipli di $h\nu$\\ (ipotesi di Planck)};
+  \end{scope}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 10. Catena concettuale dell'incontro: dalle anomalie alla teoria
+% ---------------------------------------------------------------------
+\newcommand{\DiagCatenaStorica}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,
+  nodo/.style={draw=rulecol,fill=softbg,rounded corners=1pt,inner sep=3pt,
+               font=\scriptsize,text width={2.5cm*\figscalaslide},align=center,minimum height=1.05cm},
+  fre/.style={-{Latex[length=1.8mm]},arsgray,line width=0.7pt}]
+  \node[nodo] (a) at (0,0) {tre anomalie sperimentali};
+  \node[nodo] (b) at (3.1,0) {ipotesi discrete introdotte caso per caso};
+  \node[nodo] (c) at (6.2,0) {onde di materia: una sola idea unificante};
+  \node[nodo] (d) at (9.3,0) {formalismo completo, 1925--1932};
+  \node[nodo] (e) at (12.4,0) {qubit come sistema a due stati};
+  \draw[fre] (a) -- (b); \draw[fre] (b) -- (c);
+  \draw[fre] (c) -- (d); \draw[fre] (d) -- (e);
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (1.55,-0.72) {1900--1913};
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (4.65,-0.72) {1922--1924};
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (7.75,-0.72) {1925--1932};
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (10.85,-0.72) {incontri 3--5};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 11. Confronto fra scale: quando il quanto si vede e quando no
+% ---------------------------------------------------------------------
+\newcommand{\DiagScaleDeBroglie}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[rulecol,line width=1pt,-{Latex[length=2mm]}] (0,0) -- (12.6,0);
+  \node[font=\scriptsize,color=arsgray,anchor=north east] at (12.6,-1.55)
+     {$\lambda_{\text{dB}}=h/p$ decrescente};
+  \foreach \x/\ogg/\val/\nota in {
+     0.9/{elettrone a \SI{54}{\electronvolt}}/{\SI{167}{\pico\meter}}/{paragonabile al passo di un cristallo},
+     4.5/{elettrone a \SI{50}{\kilo\electronvolt}}/{\SI{5.36}{\pico\meter}}/{microscopia elettronica},
+     8.1/{atomo di argon a \SI{300}{\kelvin}}/{$\sim\SI{16}{\pico\meter}$}/{interferometria atomica},
+     11.4/{pallina da tennis}/{$\sim 10^{-34}\,$m}/{nessun effetto osservabile}}{
+    \filldraw[arsaccent] (\x,0) circle (1.8pt);
+    \draw[black!35] (\x,0.06) -- (\x,0.5);
+    \node[font=\diagminimo,color=arsgray,anchor=south,text width={2.5cm*\figscalaslide},align=center]
+       at (\x,0.5) {\ogg\\ \textbf{\val}};
+    \node[font=\diagminimo,color=arsgray,anchor=north,text width={2.5cm*\figscalaslide},align=center]
+       at (\x,-0.12) {\nota};}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 12. Riflessione: spiegazione corpuscolare e spiegazione ondulatoria
+% ---------------------------------------------------------------------
+\newcommand{\DiagRiflessione}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \begin{scope}
+    \fill[black!8] (-0.2,-0.45) rectangle (4.4,0);
+    \draw[black!55,line width=0.8pt] (-0.2,0) -- (4.4,0);
+    \draw[black!30,dashed] (2.1,0) -- (2.1,2.2);
+    \draw[-{Latex[length=1.8mm]},arsaccent,line width=1pt] (0.3,2.0) -- (2.05,0.05);
+    \draw[-{Latex[length=1.8mm]},arsaccent,line width=1pt] (2.15,0.05) -- (3.9,2.0);
+    \filldraw[arsaccent] (1.1,1.1) circle (1.5pt);
+    \filldraw[arsaccent] (3.1,1.1) circle (1.5pt);
+    \draw[black!45] (2.1,0.75) arc (90:132:0.75);
+    \draw[black!45] (2.1,0.75) arc (90:48:0.75);
+    \node[font=\scriptsize] at (1.72,0.95) {$\theta_i$};
+    \node[font=\scriptsize] at (2.5,0.95) {$\theta_r$};
+    \node[font=\scriptsize,color=arsgray,anchor=north,text width={4.6cm*\figscalaslide},align=center]
+      at (2.1,-0.6) {\textbf{corpuscoli}: urto elastico sulla superficie;\\
+      la componente parallela si conserva, quella normale si inverte};
+  \end{scope}
+  \begin{scope}[shift={(6.4,0)}]
+    \fill[black!8] (-0.2,-0.45) rectangle (4.4,0);
+    \draw[black!55,line width=0.8pt] (-0.2,0) -- (4.4,0);
+    \foreach \k in {0,1,2,3}{
+      \draw[diagblu,line width=0.7pt] ({0.15+0.52*\k},2.15) -- ({1.75+0.52*\k},0.35);}
+    \foreach \k in {0,1,2,3}{
+      \draw[diagverde,line width=0.7pt] ({2.35+0.52*\k},0.35) -- ({3.95+0.52*\k},2.15);}
+    \draw[-{Latex[length=1.6mm]},diagblu] (0.9,2.3) -- (1.6,1.5);
+    \draw[-{Latex[length=1.6mm]},diagverde] (3.0,1.5) -- (3.7,2.3);
+    \node[font=\scriptsize,color=arsgray,anchor=north,text width={4.6cm*\figscalaslide},align=center]
+      at (2.1,-0.6) {\textbf{onde}: ogni punto del fronte è sorgente secondaria;\\
+      l'inviluppo delle secondarie è il fronte riflesso};
+  \end{scope}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% ---------------------------------------------------------------------
+\newcommand{\DiagRifrazione}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \begin{scope}
+    \fill[diagblu!8] (-0.2,-2.0) rectangle (4.2,0);
+    \draw[black!55,line width=0.8pt] (-0.2,0) -- (4.2,0);
+    \draw[black!30,dashed] (2.0,-2.0) -- (2.0,1.9);
+    \draw[-{Latex[length=1.8mm]},arsaccent,line width=1pt] (0.5,1.75) -- (1.95,0.05);
+    \draw[-{Latex[length=1.8mm]},arsaccent,line width=1pt] (2.02,-0.05) -- (2.75,-1.85);
+    \node[font=\scriptsize] at (1.62,0.62) {$\theta_1$};
+    \node[font=\scriptsize] at (2.28,-0.72) {$\theta_2$};
+    \node[font=\diagminimo,color=arsgray,anchor=west] at (-0.15,1.5) {aria};
+    \node[font=\diagminimo,color=arsgray,anchor=west] at (-0.15,-1.7) {acqua};
+    \node[font=\scriptsize,color=arsgray,anchor=north,text width={4.4cm*\figscalaslide},align=center]
+      at (2.0,-2.15) {\textbf{corpuscoli} (Newton): attrazione normale alla superficie,\\
+      quindi $v_2>v_1$ e $n=v_2/v_1$};
+  \end{scope}
+  \begin{scope}[shift={(6.2,0)}]
+    \fill[diagblu!8] (-0.2,-2.0) rectangle (4.2,0);
+    \draw[black!55,line width=0.8pt] (-0.2,0) -- (4.2,0);
+    \foreach \k in {0,1,2,3}{
+      \draw[diagblu,line width=0.7pt] ({0.2+0.55*\k},1.9) -- ({1.75+0.55*\k},0.15);}
+    \foreach \k in {0,1,2}{
+      \draw[diagverde,line width=0.7pt] ({1.9+0.30*\k},-0.15) -- ({2.75+0.30*\k},-1.85);}
+    \node[font=\scriptsize,color=diagblu,anchor=west] at (3.05,1.35) {$\lambda_1$};
+    \node[font=\scriptsize,color=diagverde,anchor=west] at (3.0,-1.1) {$\lambda_2<\lambda_1$};
+    \node[font=\scriptsize,color=arsgray,anchor=north,text width={4.4cm*\figscalaslide},align=center]
+      at (2.0,-2.15) {\textbf{onde} (Huygens): i fronti rallentano nel mezzo denso,\\
+      quindi $v_2<v_1$ e $n=v_1/v_2$};
+  \end{scope}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 14. Geometria della doppia fenditura di Young
+% ---------------------------------------------------------------------
+\newcommand{\DiagYoungGeometria}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  % barriera con due fenditure
+  \fill[black!65] (0,-2.4) rectangle (0.16,-0.42);
+  \fill[black!65] (0,-0.26) rectangle (0.16,0.26);
+  \fill[black!65] (0,0.42) rectangle (0.16,2.4);
+  \node[font=\scriptsize,color=arsgray,anchor=north] at (0.08,-2.5) {barriera};
+  % fronti incidenti
+  \foreach \k in {1,2,3}{
+    \draw[diagblu,line width=0.6pt] (-0.35*\k,-1.9) -- (-0.35*\k,1.9);}
+  \draw[-{Latex[length=1.6mm]},diagblu] (-1.4,2.15) -- (-0.35,2.15);
+  \node[font=\scriptsize,color=diagblu,anchor=east] at (-1.45,2.15) {onda piana};
+  % due sorgenti secondarie
+  \filldraw[arsaccent] (0.08,0.34) circle (1.6pt);
+  \filldraw[arsaccent] (0.08,-0.34) circle (1.6pt);
+  \node[font=\scriptsize,color=arsaccent,anchor=east] at (-0.06,0.62) {$S_1$};
+  \node[font=\scriptsize,color=arsaccent,anchor=east] at (-0.06,-0.66) {$S_2$};
+  \draw[|-|,black!50] (0.62,-0.34) -- (0.62,0.34);
+  \node[font=\scriptsize,color=arsgray,anchor=west] at (0.68,0) {$d$};
+  % cammini
+  \draw[arsaccent,line width=0.7pt] (0.08,0.34) -- (6.6,1.35);
+  \draw[arsaccent,line width=0.7pt] (0.08,-0.34) -- (6.6,1.35);
+  \draw[black!30,dashed] (0.08,0) -- (6.6,0);
+  % schermo
+  \draw[black!60,line width=1.1pt] (6.6,-2.4) -- (6.6,2.4);
+  \node[font=\scriptsize,color=arsgray,anchor=south,rotate=-90] at (6.85,0) {schermo};
+  \draw[|-|,black!50] (0.08,-2.75) -- (6.6,-2.75);
+  \node[font=\scriptsize,color=arsgray,anchor=north] at (3.3,-2.72) {$L\gg d$};
+  \node[font=\scriptsize,color=arsaccent,anchor=west] at (6.7,1.35) {$y$};
+  \draw[black!45] (1.5,0) arc (0:9:1.5);
+  \node[font=\scriptsize,color=arsgray] at (1.75,0.2) {$\theta$};
+  % differenza di cammino
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={4.3cm*\figscalaslide}] at (7.3,0.2)
+     {differenza di cammino\\[0.6mm]
+      $\delta=d\sin\theta$\\[1.2mm]
+      massimi: $\delta=m\lambda$\\
+      minimi: $\delta=(m+\tfrac12)\lambda$\\[1.2mm]
+      $y_m\simeq m\,\dfrac{\lambda L}{d}$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 15. Figura di interferenza: frange e inviluppo di diffrazione
+% ---------------------------------------------------------------------
+\newcommand{\DiagYoungFrange}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=9.4cm,height=4.6cm,
+  xlabel={posizione sullo schermo (unità di $\lambda L/d$)},
+  ylabel={intensità},
+  xmin=-5,xmax=5,ymin=0,ymax=1.12,
+  domain=-5:5,samples=700,
+  axis lines=left,ytick=\empty,
+  label style={font=\scriptsize},tick label style={font=\scriptsize},
+  legend style={font=\scriptsize,draw=none,fill=none,at={(0.99,0.99)},anchor=north east},
+  grid=major,grid style={black!8}]
+  % inviluppo di singola fenditura: sinc^2 con a = d/4
+  \addplot[arsaccent,dashed,line width=0.9pt]
+    {(abs(x)<0.001)*1 + (abs(x)>=0.001)*(sin(deg(pi*x/4))/(pi*x/4))^2};
+  \addlegendentry{inviluppo: singola fenditura}
+  % frange: cos^2 modulato dall'inviluppo
+  \addplot[diagblu,line width=0.9pt]
+    {((abs(x)<0.001)*1 + (abs(x)>=0.001)*(sin(deg(pi*x/4))/(pi*x/4))^2)*(cos(deg(pi*x)))^2};
+  \addlegendentry{doppia fenditura}
+\end{axis}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 16. Fenditura singola: geometria della diffrazione
+% ---------------------------------------------------------------------
+\newcommand{\DiagFendituraSingola}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \fill[black!65] (0,-2.3) rectangle (0.16,-0.55);
+  \fill[black!65] (0,0.55) rectangle (0.16,2.3);
+  \draw[|-|,black!55] (-0.35,-0.55) -- (-0.35,0.55);
+  \node[font=\scriptsize,color=arsgray,anchor=east] at (-0.42,0) {$a$};
+  \foreach \k in {1,2}{\draw[diagblu,line width=0.6pt] (-0.9-0.32*\k,-1.9) -- (-0.9-0.32*\k,1.9);}
+  % sorgenti secondarie lungo la fenditura
+  \foreach \y in {-0.45,-0.27,-0.09,0.09,0.27,0.45}{
+    \filldraw[arsaccent] (0.08,\y) circle (1.0pt);
+    \draw[arsaccent!55,line width=0.35pt] (0.08,\y) -- (5.6,1.15);}
+  \draw[black!30,dashed] (0.08,0) -- (5.6,0);
+  \draw[black!60,line width=1.1pt] (5.6,-2.3) rectangle (5.72,2.3);
+  \draw[black!45] (1.4,0) arc (0:12:1.4);
+  \node[font=\scriptsize,color=arsgray] at (1.66,0.22) {$\theta$};
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={4.6cm*\figscalaslide}] at (6.2,0.3)
+     {i contributi dei punti della fenditura si cancellano a coppie quando\\[0.8mm]
+      $a\sin\theta=m\lambda$, \; $m=\pm1,\pm2,\dots$\\[1.2mm]
+      larghezza del massimo centrale:\\ $\Delta\theta\simeq 2\lambda/a$};
+  \node[font=\scriptsize,color=arsgray,anchor=north,text width={5cm*\figscalaslide},align=center] at (2.6,-2.5)
+     {ogni punto della fenditura è sorgente secondaria (principio di Huygens)};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 17. Costruzione granulare della figura di interferenza
+% ---------------------------------------------------------------------
+\newcommand{\DiagAccumulo}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+ \foreach \idx/\N/\etichetta in {0/40/{$\sim 40$ eventi}, 1/300/{$\sim 300$ eventi},
+                                 2/3000/{$\sim 3000$ eventi}}{
+  \begin{scope}[shift={(\idx*4.6,0)}]
+    \draw[black!45] (0,0) rectangle (4.0,2.0);
+    \pgfmathsetseed{7+\idx}
+    \foreach \p in {1,...,\N}{
+      % campionamento per rigetto sulla densità cos^2 modulata
+      \pgfmathsetmacro{\xr}{rnd*4.0}
+      \pgfmathsetmacro{\dens}{(cos(deg(pi*(\xr-2.0))))^2*exp(-((\xr-2.0)^2)/3.2)}
+      \pgfmathsetmacro{\u}{rnd}
+      \ifdim\u pt<\dens pt
+        \pgfmathsetmacro{\yr}{rnd*2.0}
+        \filldraw[diagblu!85] (\xr,\yr) circle (0.35pt);
+      \fi}
+    \node[font=\scriptsize,color=arsgray,anchor=north] at (2.0,-0.15) {\etichetta};
+  \end{scope}}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 18. Sfera di Bloch
+% ---------------------------------------------------------------------
+\newcommand{\DiagSferaBloch}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,scale=1.0]
+  \draw[black!22] (0,0) circle (2);
+  \draw[black!22] (0,0) ellipse (2 and 0.62);
+  \draw[-{Latex[length=1.8mm]},black!60] (0,-2.35) -- (0,2.5) node[right,font=\scriptsize] {$z$};
+  \draw[-{Latex[length=1.8mm]},black!60] (-2.35,0) -- (2.5,0) node[right,font=\scriptsize] {$x$};
+  \draw[-{Latex[length=1.8mm]},black!60] (1.25,-0.95) -- (-1.45,1.1) node[left,font=\scriptsize] {$y$};
+  \node[font=\scriptsize,color=arsaccentdark,anchor=south west] at (0.07,2.0) {$\ket0$};
+  \node[font=\scriptsize,color=arsaccentdark,anchor=north west] at (0.07,-2.0) {$\ket1$};
+  \node[font=\scriptsize,color=arsaccentdark,anchor=west] at (2.05,-0.16) {$\ket+$};
+  \node[font=\scriptsize,color=arsaccentdark,anchor=east] at (-2.05,-0.16) {$\ket-$};
+  \node[font=\scriptsize,color=arsaccentdark,anchor=south east] at (-1.3,1.0) {$\ket{{+}\ii}$};
+  \draw[-{Latex[length=2mm]},arsaccent,line width=1.1pt] (0,0) -- (1.05,1.35);
+  \node[font=\scriptsize,color=arsaccent,anchor=south west] at (1.0,1.3) {$\vect{r}$};
+  \draw[black!45,dashed] (1.05,1.35) -- (1.05,0.33) -- (0,0);
+  \draw[black!45] (0,0.85) arc (90:52:0.85);
+  \node[font=\scriptsize,color=arsgray] at (0.26,0.95) {$\theta$};
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={4.5cm*\figscalaslide}] at (2.9,0.7)
+     {$\ket\psi=\cos\dfrac{\theta}{2}\ket0+e^{\ii\varphi}\sin\dfrac{\theta}{2}\ket1$\\[2mm]
+      $\vect{r}=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)$\\[2mm]
+      $r_k=\langle\sigma_k\rangle$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 19. Rotazione sulla sfera di Bloch
+% ---------------------------------------------------------------------
+\newcommand{\DiagRotazioneBloch}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[black!20] (0,0) circle (1.9);
+  \draw[black!20] (0,0) ellipse (1.9 and 0.58);
+  \draw[-{Latex[length=1.6mm]},black!55] (0,-2.2) -- (0,2.35) node[right,font=\scriptsize]{$z$};
+  \draw[-{Latex[length=2mm]},diagverde,line width=1.1pt] (0,0) -- (0,1.9);
+  \node[font=\scriptsize,color=diagverde,anchor=east] at (-0.08,1.6) {$\hat n$};
+  \draw[-{Latex[length=2mm]},arsaccent,line width=1.1pt] (0,0) -- (1.45,0.95);
+  \draw[-{Latex[length=2mm]},arsaccent!45,line width=1.1pt] (0,0) -- (-0.35,1.15);
+  \draw[black!22] (0,0.95) ellipse (1.45 and 0.44);
+  \draw[-{Latex[length=1.6mm]},arsgray] (1.45,0.95) arc (0:150:1.45 and 0.44);
+  \node[font=\scriptsize,color=arsgray,anchor=south] at (0.2,1.5) {$\alpha$};
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={5.4cm*\figscalaslide}] at (2.6,0.2)
+     {$R_{\hat n}(\alpha)=\exp\!\left(-\ii\dfrac{\alpha}{2}\,\hat n\cdot\vect{\sigma}\right)$\\[2mm]
+      $=\cos\dfrac{\alpha}{2}\,I-\ii\sin\dfrac{\alpha}{2}\,(\hat n\cdot\vect{\sigma})$\\[2mm]
+      ruota $\vect{r}$ di $\alpha$ attorno a $\hat n$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 20. Stern e Gerlach: schema dell'apparato
+% ---------------------------------------------------------------------
+\newcommand{\DiagSternGerlach}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \node[draw=black!55,fill=black!6,minimum width=1.0cm,minimum height=0.7cm,
+        font=\scriptsize,align=center] (forno) at (0,0) {forno};
+  \draw[-{Latex[length=1.6mm]},arsgray] (0.55,0) -- (1.5,0);
+  \draw[black!55,fill=black!12] (1.5,-0.55) rectangle (1.68,-0.09);
+  \draw[black!55,fill=black!12] (1.5,0.09) rectangle (1.68,0.55);
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (1.6,-0.6) {collimatore};
+  % magnete
+  \draw[black!55,fill=diagblu!12] (2.4,0.35) -- (4.6,0.35) -- (4.6,1.05) -- (2.4,1.05) -- cycle;
+  \draw[black!55,fill=arsaccent!10] (2.4,-0.35) -- (4.6,-0.35) -- (4.6,-1.05) -- (2.4,-1.05) -- cycle;
+  \node[font=\scriptsize,color=diagblu] at (3.5,0.7) {N};
+  \node[font=\scriptsize,color=arsaccent] at (3.5,-0.7) {S};
+  \node[font=\scriptsize,color=arsgray,anchor=south,text width={2.6cm*\figscalaslide},align=center]
+     at (3.5,1.15) {campo disomogeneo, $\partial B_z/\partial z\neq 0$};
+  \draw[arsgray,line width=0.8pt] (1.75,0) -- (2.4,0);
+  \draw[arsgray,line width=0.8pt] (2.4,0) .. controls (3.6,0) .. (6.3,0.62);
+  \draw[arsgray,line width=0.8pt] (2.4,0) .. controls (3.6,0) .. (6.3,-0.62);
+  \draw[black!60,line width=1.1pt] (6.4,-1.3) -- (6.4,1.3);
+  \filldraw[arsaccent] (6.4,0.62) circle (1.7pt);
+  \filldraw[arsaccent] (6.4,-0.62) circle (1.7pt);
+  \node[font=\scriptsize,color=arsgray,anchor=west] at (6.55,0.62) {$s_z=+\hbar/2$};
+  \node[font=\scriptsize,color=arsgray,anchor=west] at (6.55,-0.62) {$s_z=-\hbar/2$};
+  \node[font=\diagminimo,color=arsgray,anchor=north,text width={3.4cm*\figscalaslide},align=center] at (6.4,-1.4)
+     {previsione classica: banda continua};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 21. Proiezione ortogonale e decomposizione su una base
+% ---------------------------------------------------------------------
+\newcommand{\DiagProiezione}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (-0.4,0) -- (5.2,0) node[right,font=\scriptsize]{$\ket{e_1}$};
+  \draw[->,black!55] (0,-0.4) -- (0,3.6) node[above,font=\scriptsize]{$\ket{e_2}$};
+  % vettore
+  \draw[->,arsaccent,line width=1.1pt] (0,0) -- (3.6,2.7)
+        node[above right,font=\scriptsize,color=arsaccent]{$\ket\psi$};
+  % componenti
+  \draw[->,diagblu,line width=0.9pt] (0,0) -- (3.6,0)
+        node[below,font=\scriptsize,color=diagblu,pos=0.55]{$c_1=\braket{e_1}{\psi}$};
+  \draw[->,diagverde,line width=0.9pt] (0,0) -- (0,2.7)
+        node[left,font=\scriptsize,color=diagverde,pos=0.6]{$c_2=\braket{e_2}{\psi}$};
+  % tratteggi e angolo retto
+  \draw[black!35,dashed] (3.6,0) -- (3.6,2.7) -- (0,2.7);
+  \draw[black!45] (3.35,0) rectangle (3.6,0.25);
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width=3.8cm] at (5.6,1.8)
+    {$\ket\psi=c_1\ket{e_1}+c_2\ket{e_2}$\\[1.5mm]
+     $c_k=\braket{e_k}{\psi}$\\[1.5mm]
+     $|c_1|^{2}+|c_2|^{2}=1$};
+  \node[font=\scriptsize,color=arsgray,anchor=north,text width=6.4cm,align=center]
+    at (2.6,-0.9) {La componente si ottiene proiettando: il prodotto interno misura quanto di $\ket{e_k}$ è contenuto in $\ket\psi$.};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 22. La misura come proiezione, con rinormalizzazione
+% ---------------------------------------------------------------------
+\newcommand{\DiagMisuraProiezione}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (-0.3,0) -- (4.6,0) node[right,font=\scriptsize]{$\ket0$};
+  \draw[->,black!55] (0,-0.3) -- (0,3.4) node[above,font=\scriptsize]{$\ket1$};
+  \draw[->,arsaccent,line width=1.1pt] (0,0) -- (3.0,2.0)
+        node[above right,font=\scriptsize,color=arsaccent]{$\ket\psi$};
+  % proiezione su |0>
+  \draw[black!35,dashed] (3.0,2.0) -- (3.0,0);
+  \draw[->,diagblu,line width=1.0pt] (0,0) -- (3.0,0);
+  \node[font=\scriptsize,color=diagblu,anchor=north] at (1.5,-0.12) {$P_0\ket\psi=\alpha\ket0$};
+  % stato dopo la misura, rinormalizzato
+  \draw[->,diagverde,line width=1.2pt] (0,0.45) -- (4.3,0.45);
+  \node[font=\scriptsize,color=diagverde,anchor=south] at (2.15,0.58)
+       {$P_0\ket\psi/\lVert P_0\ket\psi\rVert=\ket0$};
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width=4.2cm] at (5.0,2.2)
+    {\textbf{Esito 0}, con probabilità\\[1mm]
+     $\Prob(0)=\lVert P_0\ket\psi\rVert^{2}=|\alpha|^{2}$\\[2mm]
+     Lo stato viene proiettato e poi\\ riportato a norma unitaria: la\\
+     componente lungo $\ket1$ è perduta.};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 23. Il commutatore come difetto di chiusura
+% ---------------------------------------------------------------------
+\newcommand{\DiagCommutatore}{%
+\gdef\ultimadidascalia{Se i due cammini conducono allo stesso stato il commutatore è nullo e le due osservabili sono compatibili; altrimenti l'ordine delle operazioni è rilevante.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,
+  st/.style={draw=rulecol,fill=softbg,rounded corners=1pt,inner sep=3pt,
+             font=\scriptsize,minimum width=1.5cm,minimum height=0.7cm}]
+  \node[st] (i)  at (0,1.2)   {$\ket\psi$};
+  \node[st] (a1) at (2.4,2.4) {$\hat A\ket\psi$};
+  \node[st] (b1) at (2.4,0)   {$\hat B\ket\psi$};
+  \node[st] (ab) at (5.0,2.4) {$\hat B\hat A\ket\psi$};
+  \node[st] (ba) at (5.0,0)   {$\hat A\hat B\ket\psi$};
+  \draw[->,arsaccent] (i) -- node[above left,font=\diagminimo]{$\hat A$} (a1);
+  \draw[->,diagblu]   (i) -- node[below left,font=\diagminimo]{$\hat B$} (b1);
+  \draw[->,diagblu]   (a1) -- node[above,font=\diagminimo]{$\hat B$} (ab);
+  \draw[->,arsaccent] (b1) -- node[below,font=\diagminimo]{$\hat A$} (ba);
+  \draw[<->,arsgray,dashed] (ab) -- node[right,font=\scriptsize,align=left]
+       {\ differenza:\\[0.4mm] \ $[\hat A,\hat B]\ket\psi$} (ba);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 24. Decomposizione spettrale di un operatore hermitiano
+% ---------------------------------------------------------------------
+\newcommand{\DiagSpettrale}{%
+\gdef\ultimadidascalia{Gli autovalori sono i soli esiti possibili di una misura; i proiettori scompongono lo spazio in sottospazi ortogonali che lo esauriscono.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[draw=rulecol,fill=softbg,rounded corners=1pt] (-0.55,2.0) rectangle (0.55,2.8);
+  \node[font=\scriptsize] at (0,2.4) {$\hat A$};
+  % autospazi: un raggio per ciascun autovalore
+  \foreach \k/\y/\lab/\col in {1/3.6/{a_1}/arsaccent, 2/2.4/{a_2}/diagblu, 3/1.2/{a_3}/diagverde}{
+    \draw[draw=\col,fill=\col!8,rounded corners=1pt] (1.9,\y-0.36) rectangle (5.0,\y+0.36);
+    \node[font=\scriptsize,color=\col] at (3.45,\y) {$\hat P_{\k}$, autovalore $\lab$};
+    \draw[->,arsgray] (0.65,2.4) -- (1.82,\y);
+  }
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width=3.6cm] at (5.4,2.4)
+    {$\hat A=\displaystyle\sum_k a_k\hat P_k$\\[2mm]
+     $\hat P_j\hat P_k=\delta_{jk}\hat P_k$\\[2mm]
+     $\displaystyle\sum_k \hat P_k=I$};
+\end{tikzpicture}}
+
+% =====================================================================
+%  Diagrammi del capitolo 2: registri, entanglement, algoritmi
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% 25. Registro di tre qubit e sua base
+% ---------------------------------------------------------------------
+\newcommand{\DiagRegistro}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \foreach \i/\n in {0/{q_2}, 1/{q_1}, 2/{q_0}}{
+    \draw[black!55,line width=0.7pt] (0,-\i*0.8) -- (3.0,-\i*0.8);
+    \node[font=\scriptsize,anchor=east] at (-0.15,-\i*0.8) {$\n$};
+    \draw[draw=rulecol,fill=softbg,rounded corners=1pt] (0.9,-\i*0.8-0.24) rectangle (1.5,-\i*0.8+0.24);
+    \node[font=\scriptsize] at (1.2,-\i*0.8) {$\ket{b}$};}
+  \draw[decorate,decoration={brace,amplitude=4pt},black!55] (3.25,0.3) -- (3.25,-1.9);
+  \node[font=\scriptsize,anchor=west,text width={6.2cm*\figscalaslide}] at (3.65,-0.8)
+    {Lo stato del registro è un vettore di $2^{3}=8$ ampiezze:\\[1mm]
+     $\ket\Psi=\displaystyle\sum_{b_2b_1b_0} c_{b_2b_1b_0}\ket{b_2b_1b_0}$\\[1mm]
+     e non una terna di stati a un qubit.};
+  \node[font=\diagminimo,color=arsgray,anchor=north,text width={9.6cm*\figscalaslide},align=center] at (4.4,-2.35)
+    {$\ket{000}\ \ \ket{001}\ \ \ket{010}\ \ \ket{011}\ \ \ket{100}\ \ \ket{101}\ \ \ket{110}\ \ \ket{111}$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 26. Prodotto tensoriale: le componenti come prodotti di ampiezze
+% ---------------------------------------------------------------------
+\newcommand{\DiagProdottoTensoriale}{%
+\gdef\ultimadidascalia{Ogni componente del prodotto è il prodotto di una componente del primo fattore per una del secondo: da $2+2$ numeri se ne ottengono $2\times 2$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[draw=diagblu,fill=diagblu!8,rounded corners=1pt,inner sep=3pt,
+        font=\scriptsize,align=center] (a) at (0,1.4)
+        {$\ket\psi=\begin{pmatrix}\alpha_0\\ \alpha_1\end{pmatrix}$};
+  \node[draw=diagverde,fill=diagverde!8,rounded corners=1pt,inner sep=3pt,
+        font=\scriptsize,align=center] (b) at (0,-0.4)
+        {$\ket\varphi=\begin{pmatrix}\beta_0\\ \beta_1\end{pmatrix}$};
+  \node[draw=arsaccent,fill=arsaccent!6,rounded corners=1pt,inner sep=4pt,
+        font=\scriptsize,align=left] (c) at (4.6,0.5)
+        {$\ket\psi\otimes\ket\varphi=
+          \begin{pmatrix}\alpha_0\beta_0\\ \alpha_0\beta_1\\ \alpha_1\beta_0\\ \alpha_1\beta_1\end{pmatrix}
+          \begin{matrix}\ \scriptstyle\ket{00}\\ \ \scriptstyle\ket{01}\\ \ \scriptstyle\ket{10}\\ \ \scriptstyle\ket{11}\end{matrix}$};
+  \draw[->,arsgray] (a) -- (2.4,0.9);
+  \draw[->,arsgray] (b) -- (2.4,0.1);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 27. Stati prodotto e stati entangled
+% ---------------------------------------------------------------------
+\newcommand{\DiagSeparabile}{%
+\gdef\ultimadidascalia{Gli stati prodotto costituiscono un sottoinsieme proprio: quasi ogni stato di due qubit è entangled.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[draw=black!45,fill=black!3,rounded corners=3pt] (0,0) rectangle (9.2,3.2);
+  \node[font=\scriptsize,anchor=north west] at (0.15,3.1) {stati puri di due qubit};
+  \draw[draw=diagblu,fill=diagblu!10,rounded corners=3pt] (0.5,0.5) rectangle (3.6,2.5);
+  \node[font=\scriptsize,color=diagblu,align=center] at (2.05,1.9) {stati prodotto\\ $\ket\psi\otimes\ket\varphi$};
+  \node[font=\diagminimo,color=diagblu,align=center] at (2.05,1.0) {$\alpha\delta-\beta\gamma=0$};
+  \node[font=\scriptsize,color=arsaccent,align=center] at (6.4,2.15) {stati entangled};
+  \node[font=\diagminimo,color=arsaccent,align=center] at (6.4,1.60) {$\alpha\delta-\beta\gamma\neq 0$};
+  \node[font=\diagminimo,color=arsaccent,align=center] at (6.4,1.10) {fra questi i quattro stati di Bell};
+  \filldraw[arsaccent] (6.15,0.55) circle (1.5pt);
+  \node[font=\scriptsize,color=arsgray,anchor=west] at (6.32,0.55) {$\ket{\Phi^+}$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 28. Traccia parziale
+% ---------------------------------------------------------------------
+\newcommand{\DiagTracciaParziale}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[draw=arsaccent,fill=arsaccent!6,rounded corners=2pt,inner sep=4pt,
+        font=\scriptsize,align=center] (r) at (0,0)
+        {registro $AB$\\ $\rho_{AB}=\proj{\Psi}$\\ stato puro};
+  \node[draw=diagblu,fill=diagblu!8,rounded corners=2pt,inner sep=4pt,
+        font=\scriptsize,align=center] (a) at (5.2,1.0)
+        {sottosistema $A$\\ $\rho_A=\operatorname{tr}_B\rho_{AB}$};
+  \node[draw=diagverde,fill=diagverde!8,rounded corners=2pt,inner sep=4pt,
+        font=\scriptsize,align=center] (b) at (5.2,-1.0)
+        {sottosistema $B$\\ $\rho_B=\operatorname{tr}_A\rho_{AB}$};
+  \draw[->,arsgray] (r) -- node[above,font=\diagminimo,sloped]{si somma su $B$} (a);
+  \draw[->,arsgray] (r) -- node[below,font=\diagminimo,sloped]{si somma su $A$} (b);
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={4.4cm*\figscalaslide}] at (7.9,0)
+    {Se $\ket\Psi$ è entangled i due stati ridotti sono \emph{misti}: la purezza $\operatorname{tr}\rho_A^{2}$ scende sotto l'unità.};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 29. Apparato per la disuguaglianza CHSH
+% ---------------------------------------------------------------------
+\newcommand{\DiagCHSH}{%
+\gdef\ultimadidascalia{$S=E(a,b)-E(a,b')+E(a',b)+E(a',b')$, con $E$ media del prodotto dei due esiti.\\ Modelli locali: $|S|\le 2$.\qquad Meccanica quantistica: fino a $2\sqrt2\simeq 2{,}83$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[draw=rulecol,fill=softbg,rounded corners=2pt,inner sep=3pt,
+        font=\scriptsize,align=center] (s) at (0,0) {sorgente\\ $\ket{\Phi^+}$};
+  \draw[arsgray,line width=0.8pt] (s.west) -- (-2.6,0);
+  \draw[arsgray,line width=0.8pt] (s.east) -- (2.6,0);
+  \node[draw=diagblu,fill=diagblu!8,rounded corners=2pt,inner sep=3pt,
+        font=\scriptsize,align=center] (A) at (-3.7,0) {analizzatore $A$\\ angolo $a$ oppure $a'$};
+  \node[draw=diagverde,fill=diagverde!8,rounded corners=2pt,inner sep=3pt,
+        font=\scriptsize,align=center] (B) at (3.7,0) {analizzatore $B$\\ angolo $b$ oppure $b'$};
+  \node[font=\scriptsize,anchor=east] at (-5.1,0.45) {$+1$};
+  \node[font=\scriptsize,anchor=east] at (-5.1,-0.45) {$-1$};
+  \draw[->,black!55] (A.west) -- (-5.2,0.45);
+  \draw[->,black!55] (A.west) -- (-5.2,-0.45);
+  \draw[->,black!55] (B.east) -- (5.2,0.45);
+  \draw[->,black!55] (B.east) -- (5.2,-0.45);
+  \node[font=\scriptsize,anchor=west] at (5.3,0.45) {$+1$};
+  \node[font=\scriptsize,anchor=west] at (5.3,-0.45) {$-1$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 30. Struttura di una porta controllata
+% ---------------------------------------------------------------------
+\newcommand{\DiagPorteControllate}{%
+\gdef\ultimadidascalia{Su un controllo in sovrapposizione la porta agisce su entrambe le componenti, senza che il valore del controllo venga letto.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[black!55] (0,0.7) -- (4.6,0.7);
+  \draw[black!55] (0,-0.7) -- (4.6,-0.7);
+  \node[font=\scriptsize,anchor=east] at (-0.15,0.7) {controllo};
+  \node[font=\scriptsize,anchor=east] at (-0.15,-0.7) {bersaglio};
+  \filldraw[black] (2.3,0.7) circle (2.2pt);
+  \draw[black] (2.3,0.7) -- (2.3,-0.7);
+  \draw[draw=black,fill=white] (1.95,-1.02) rectangle (2.65,-0.38);
+  \node[font=\scriptsize] at (2.3,-0.7) {$U$};
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={5.4cm*\figscalaslide}] at (5.0,0)
+    {$\ket0\ket\varphi\ \mapsto\ \ket0\ket\varphi$\\[1.5mm]
+     $\ket1\ket\varphi\ \mapsto\ \ket1\,U\ket\varphi$\\[2.5mm]
+     In forma matriciale, con la base ordinata:\\[1mm]
+     $C_U=\begin{pmatrix} I & 0\\ 0 & U\end{pmatrix}$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 31. Struttura di un oracolo
+% ---------------------------------------------------------------------
+\newcommand{\DiagOracolo}{%
+\gdef\ultimadidascalia{Il registro di ingresso resta invariato; il risultato è scritto sull'ausiliario mediante somma modulo due, operazione reversibile per costruzione.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[draw=black,fill=softbg,rounded corners=1pt] (2.0,-1.5) rectangle (3.6,1.1);
+  \node[font=\scriptsize,align=center] at (2.8,-0.2) {$U_f$};
+  \foreach \i in {0,1,2}{
+    \draw[black!55] (0,0.8-\i*0.5) -- (2.0,0.8-\i*0.5);
+    \draw[black!55] (3.6,0.8-\i*0.5) -- (5.6,0.8-\i*0.5);}
+  \draw[black!55] (0,-1.2) -- (2.0,-1.2);
+  \draw[black!55] (3.6,-1.2) -- (5.6,-1.2);
+  \node[font=\scriptsize,anchor=east] at (-0.15,0.3) {$\ket{x}$};
+  \node[font=\scriptsize,anchor=east] at (-0.15,-1.2) {$\ket{y}$};
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.15,0.8) {$n$ qubit};
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.15,-1.55) {ausiliario};
+  \node[font=\scriptsize,anchor=west] at (5.75,0.3) {$\ket{x}$};
+  \node[font=\scriptsize,anchor=west] at (5.75,-1.2) {$\ket{y\oplus f(x)}$};
+\end{tikzpicture}}
+
+% =====================================================================
+%  Diagrammi del capitolo 2, parte informatica e storica
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% 32. Classi di complessita' e loro inclusioni note
+% ---------------------------------------------------------------------
+\newcommand{\DiagClassi}{%
+\gdef\ultimadidascalia{Le inclusioni $\mathrm{P}\subseteq\mathrm{BPP}\subseteq\mathrm{BQP}\subseteq\mathrm{PSPACE}$ sono dimostrate; nessuna è nota essere stretta. La posizione reciproca di NP e BQP è aperta: non si sa se NP $\subseteq$ BQP, né il contrario.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[draw=black!45,fill=black!3,rounded corners=4pt] (0,0) rectangle (10.4,5.4);
+  \node[font=\scriptsize,anchor=north east,color=arsgray] at (10.25,5.3) {PSPACE};
+  \draw[draw=arsaccent,fill=arsaccent!7,rounded corners=4pt] (0.5,0.5) rectangle (7.2,4.5);
+  \node[font=\scriptsize,anchor=north west,color=arsaccent] at (0.7,4.35) {BQP};
+  \draw[draw=diagblu,fill=diagblu!10,rounded corners=4pt] (1.0,1.0) rectangle (5.0,3.8);
+  \node[font=\scriptsize,anchor=north west,color=diagblu] at (1.2,3.65) {BPP};
+  \draw[draw=diagverde,fill=diagverde!14,rounded corners=4pt] (1.5,1.5) rectangle (3.9,3.1);
+  \node[font=\scriptsize,color=diagverde] at (2.7,2.3) {P};
+  \draw[draw=black!60,dashed,rounded corners=4pt] (4.2,0.9) rectangle (9.6,4.9);
+  \node[font=\scriptsize,anchor=north east,color=black!60] at (9.45,4.75) {NP};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 33. Modello a interrogazioni
+% ---------------------------------------------------------------------
+\newcommand{\DiagInterrogazioni}{%
+\gdef\ultimadidascalia{Si conta soltanto il numero di frecce, non le operazioni interne all'algoritmo. È il modello in cui le separazioni di Deutsch--Jozsa, Bernstein--Vazirani e Simon sono \emph{dimostrate}.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[draw=rulecol,fill=softbg,rounded corners=2pt] (0,0) rectangle (3.1,2.2);
+  \node[font=\scriptsize,align=center] at (1.55,1.1) {algoritmo\\ (risorse non contate)};
+  \draw[draw=arsaccent,fill=arsaccent!7,rounded corners=2pt] (6.0,0) rectangle (9.1,2.2);
+  \node[font=\scriptsize,align=center] at (7.55,1.1) {oracolo $U_f$\\ (scatola nera)};
+  \draw[->,diagblu,line width=0.9pt] (3.25,1.5) -- node[above,font=\diagminimo,color=diagblu]{interrogazione} (5.85,1.5);
+  \draw[<-,diagverde,line width=0.9pt] (3.25,0.7) -- node[below,font=\diagminimo,color=diagverde]{risposta} (5.85,0.7);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 34. Cancellazione irreversibile e limite di Landauer
+% ---------------------------------------------------------------------
+\newcommand{\DiagLandauer}{%
+\gdef\ultimadidascalia{A \SI{300}{\kelvin} il limite vale \SI{2.87e-21}{\joule}, cioè \SI{17.9}{\milli\electronvolt} per bit: cinque ordini di grandezza sotto il consumo di un transistore attuale. Il calcolo reversibile evita del tutto questo costo.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  % due buche prima
+  \draw[black!55] (0,0) .. controls (0.5,1.4) and (1.0,1.4) .. (1.5,0)
+                    .. controls (2.0,1.4) and (2.5,1.4) .. (3.0,0);
+  \filldraw[diagblu] (0.75,0.12) circle (2.2pt);
+  \node[font=\scriptsize,anchor=north,align=center] at (1.5,-0.15) {due stati accessibili\\ entropia $k_B\ln 2$};
+  \draw[->,arsgray] (3.4,0.6) -- node[above,font=\diagminimo]{cancellazione} (5.0,0.6);
+  % una buca dopo
+  \draw[black!55] (5.4,0) .. controls (6.2,1.6) and (7.0,1.6) .. (7.8,0);
+  \filldraw[diagverde] (6.6,0.1) circle (2.2pt);
+  \node[font=\diagminimo,anchor=north,align=center] at (6.6,-0.15) {un solo stato\\ entropia nulla};
+  \draw[->,arsaccent,line width=0.9pt] (6.6,1.75) -- (6.6,2.5);
+  \node[font=\scriptsize,color=arsaccent,anchor=west,align=left] at (6.9,2.3)
+    {calore ceduto\\ $Q\ge k_BT\ln 2$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 35. Struttura comune agli algoritmi a sottogruppo nascosto
+% ---------------------------------------------------------------------
+\newcommand{\DiagSottogruppo}{%
+\gdef\ultimadidascalia{Simon e Shor condividono lo schema e differiscono per il gruppo su cui si lavora: $(\mathbb{Z}_2)^{n}$ nel primo caso, $\mathbb{Z}_N$ nel secondo. Il passaggio dall'uno all'altro sostituisce Hadamard con la trasformata di Fourier.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,
+  st/.style={draw=rulecol,fill=softbg,rounded corners=2pt,inner sep=3pt,
+             font=\scriptsize,align=center,minimum height=0.85cm,text width={2.15cm*\figscalaslide}}]
+  \node[st] (a) at (0,0)   {sovrapposizione uniforme};
+  \node[st] (b) at (2.8,0) {oracolo\\ $U_f$};
+  \node[st] (c) at (5.6,0) {trasformata};
+  \node[st] (d) at (8.4,0) {misura};
+  \node[st] (e) at (11.2,0){sistema lineare};
+  \foreach \i/\j in {a/b, b/c, c/d, d/e} \draw[->,arsgray] (\i) -- (\j);
+  \node[font=\diagminimo,color=diagblu,anchor=north,align=center,text width={2.6cm*\figscalaslide}] at (5.6,-0.75)
+    {Hadamard per Simon,\\ Fourier per Shor};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 36. Protocollo BB84
+% ---------------------------------------------------------------------
+\newcommand{\DiagBBottantaquattro}{%
+\gdef\ultimadidascalia{Le due basi impiegate non sono ortogonali fra loro, quindi l'intercettatore non può copiare i qubit (non clonazione) né misurarli senza alterarli. Confrontando pubblicamente le basi e sacrificando parte dei bit, le due parti stimano il tasso di errore: un'intercettazione lo porta al \SI{25}{\percent}.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[draw=diagblu,fill=diagblu!8,rounded corners=2pt,inner sep=3pt,
+        font=\scriptsize,align=center] (A) at (0,0) {mittente\\ sceglie bit e base};
+  \node[draw=diagverde,fill=diagverde!8,rounded corners=2pt,inner sep=3pt,
+        font=\scriptsize,align=center] (B) at (9.0,0) {destinatario\\ sceglie base a caso};
+  \draw[->,arsgray,line width=0.8pt] (A) -- node[above,font=\diagminimo]{qubit} (B);
+  \node[draw=arsaccent,fill=arsaccent!8,rounded corners=2pt,inner sep=2pt,
+        font=\diagminimo,align=center] (E) at (4.5,1.35) {intercettatore\\ deve misurare};
+  \draw[->,arsaccent,dashed] (E) -- (4.5,0.18);
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 37. Cronologia della non localita'
+% ---------------------------------------------------------------------
+\newcommand{\DiagCronologiaBell}{%
+\gdef\ultimadidascalia{Fra l'obiezione e la sua prima verifica sperimentale trascorrono quasi quarant'anni, e altri cinquanta prima che tutte le lacune siano chiuse.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55,line width=0.8pt] (0,0) -- (12.6,0);
+  % le etichette si alternano sopra e sotto l'asse per evitare sovrapposizioni
+  \foreach \x/\anno/\evento/\col/\dir in {
+    0.7/1935/{EPR: la teoria\\ è incompleta?}/diagblu/-1,
+    2.9/1935/{Schrödinger:\\ \emph{Verschränkung}}/diagblu/1,
+    5.1/1964/{Bell: la questione\\ diventa sperimentale}/arsaccent/-1,
+    7.2/1972/{Freedman e Clauser:\\ prima verifica}/diagverde/1,
+    9.1/1982/{Aspect: scelta\\ durante il volo}/diagverde/-1,
+    10.9/2015/{esperimenti privi\\ di lacune}/diagverde/1,
+    12.3/2022/{Nobel per la fisica}/arsaccent/-1}{
+    \filldraw[\col] (\x,0) circle (2.4pt);
+    \draw[\col,line width=0.5pt] (\x,0) -- (\x,0.30*\dir);
+    \node[font=\diagminimo\bfseries,color=\col,anchor=\ifnum\dir>0 south\else north\fi]
+      at (\x,0.34*\dir) {\anno};
+    \node[font=\diagminimo,color=arsgray,anchor=\ifnum\dir>0 south\else north\fi,
+          align=center,text width={2.0cm*\figscalaslide}] at (\x,0.68*\dir) {\evento};}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 38. Le tre lacune sperimentali
+% ---------------------------------------------------------------------
+\newcommand{\DiagLacune}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \foreach \i/\nome/\desc/\chiusa/\col in {
+    0/{rivelazione}/{i rivelatori perdono parte delle coppie: il campione osservato potrebbe non essere rappresentativo}/{1972--2013}/diagblu,
+    1/{località}/{i due apparati potrebbero comunicare a velocità inferiore a quella della luce}/{1982}/diagverde,
+    2/{libertà di scelta}/{la scelta degli angoli potrebbe essere correlata con la sorgente}/{2015--2018}/arsaccent}{
+    \draw[draw=\col,fill=\col!8,rounded corners=2pt] (0,-\i*2.4) rectangle (11.6,-\i*2.4+2.0);
+    \node[font=\scriptsize\bfseries,color=\col,anchor=north west,text width={2.9cm*\figscalaslide}] at (0.2,-\i*2.4+1.85) {\nome};
+    \node[font=\diagminimo,color=arsgray,anchor=north west,text width={4.6cm*\figscalaslide},align=left] at (4.0,-\i*2.4+1.87) {\desc};
+    \node[font=\diagminimo,color=\col,anchor=north east,align=right,text width={2.4cm*\figscalaslide}] at (11.4,-\i*2.4+1.85) {chiusa nel \chiusa};}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 39. Decomposizione ai valori singolari
+% ---------------------------------------------------------------------
+\newcommand{\DiagSVD}{%
+\gdef\ultimadidascalia{Ogni matrice si scrive come rotazione, dilatazione lungo gli assi, seconda rotazione. Applicata alla matrice delle ampiezze, la decomposizione fornisce le due basi in cui lo stato assume la forma di Schmidt.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[draw=arsaccent,fill=arsaccent!7,rounded corners=1pt,inner sep=4pt,
+        font=\scriptsize] (M) at (0,0) {$M=\begin{pmatrix}c_{00}&c_{01}\\ c_{10}&c_{11}\end{pmatrix}$};
+  \draw[->,arsgray] (2.1,0) -- (3.1,0);
+  \node[draw=diagblu,fill=diagblu!8,rounded corners=1pt,inner sep=3pt,
+        font=\scriptsize] (U) at (4.0,0) {$U$};
+  \node[draw=diagverde,fill=diagverde!10,rounded corners=1pt,inner sep=3pt,
+        font=\scriptsize] (S) at (5.6,0) {$\Sigma=\operatorname{diag}(s_1,s_2)$};
+  \node[draw=diagblu,fill=diagblu!8,rounded corners=1pt,inner sep=3pt,
+        font=\scriptsize] (V) at (8.1,0) {$V^{\dagger}$};
+  \node[font=\diagminimo,color=diagblu,anchor=north,align=center,text width={1.5cm*\figscalaslide}] at (4.0,-0.55) {base del primo qubit};
+  \node[font=\diagminimo,color=diagverde,anchor=north,align=center,text width={2.3cm*\figscalaslide}] at (5.9,-0.55) {valori di Schmidt, reali e non negativi};
+  \node[font=\diagminimo,color=diagblu,anchor=north,align=center,text width={1.6cm*\figscalaslide}] at (8.3,-0.55) {base del secondo qubit};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 40. Paradosso del compleanno
+% ---------------------------------------------------------------------
+\newcommand{\DiagCompleanno}{%
+\gdef\ultimadidascalia{Estraendo a caso da $N$ valori, una ripetizione compare dopo circa $\sqrt N$ estrazioni e non dopo $N/2$: è la ragione per cui il costo classico del problema di Simon è $2^{n/2}$ e non $2^{n}$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[->,black!55] (0,0) -- (8.6,0) node[right,font=\diagminimo]{$k$ estrazioni};
+  \draw[->,black!55] (0,0) -- (0,3.2) node[above,font=\diagminimo]{$\Prob$};
+  \draw[black!35,dashed] (0,2.6) -- (8.4,2.6);
+  \node[font=\diagminimo,anchor=east,color=arsgray] at (-0.1,2.6) {$1$};
+  \draw[arsaccent,line width=1.1pt,smooth,domain=0:8.4,samples=60]
+        plot (\x, {2.6*(1-exp(-\x*\x/8))});
+  \draw[diagblu,dashed] (2.35,0) -- (2.35,1.3);
+  \draw[diagblu,dashed] (0,1.3) -- (2.35,1.3);
+  \filldraw[diagblu] (2.35,1.3) circle (1.6pt);
+  \node[font=\diagminimo,color=diagblu,anchor=west] at (2.5,1.15) {$k\simeq\sqrt{N}$: probabilità $1/2$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 41. Gerarchia dei problemi NP
+% ---------------------------------------------------------------------
+\newcommand{\DiagNPcompleti}{%
+\gdef\ultimadidascalia{Un problema è NP-completo se ogni altro problema di NP vi si riduce in tempo polinomiale: risolverne uno risolverebbe l'intera classe. La fattorizzazione è in NP ma non è nota essere NP-completa, ed è questa circostanza a rendere plausibile il risultato di Shor.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[draw=black!50,fill=black!3,rounded corners=3pt] (0,0) rectangle (9.6,3.4);
+  \node[font=\scriptsize,anchor=north west,color=black!60] at (0.2,3.25) {NP};
+  \draw[draw=diagverde,fill=diagverde!12,rounded corners=3pt] (0.6,0.5) rectangle (4.0,2.4);
+  \node[font=\scriptsize,color=diagverde] at (2.3,1.45) {P};
+  \draw[draw=arsaccent,fill=arsaccent!10,rounded corners=3pt] (5.4,0.5) rectangle (9.0,2.4);
+  \node[font=\scriptsize,color=arsaccent,align=center] at (7.2,1.45) {NP-completi\\ {\tiny SAT, commesso viaggiatore}};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={1.9cm*\figscalaslide}] at (4.7,2.2) {problemi intermedi};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 42. Frazioni continue
+% ---------------------------------------------------------------------
+\newcommand{\DiagFrazioniContinue}{%
+\gdef\ultimadidascalia{L'algoritmo classico estrae dalla misura, che fornisce un multiplo approssimato di $2^{m}/r$, la frazione con denominatore più piccolo compatibile con la precisione disponibile. È aritmetica dei razionali, nota dall'antichità e priva di componenti quantistiche.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[font=\scriptsize,align=left,anchor=west] at (0,1.1)
+    {$\dfrac{x}{2^{m}}=a_0+\cfrac{1}{a_1+\cfrac{1}{a_2+\cfrac{1}{\ddots}}}$};
+  \draw[->,arsgray] (3.3,1.0) -- (4.4,1.0);
+  \node[draw=diagverde,fill=diagverde!8,rounded corners=1pt,inner sep=3pt,
+        font=\scriptsize,align=center,anchor=west] at (4.6,1.0)
+    {successione di frazioni\\ $\dfrac{p_1}{q_1},\ \dfrac{p_2}{q_2},\ \dots$};
+  \draw[->,arsgray] (8.7,1.0) -- (9.7,1.0);
+  \node[draw=arsaccent,fill=arsaccent!8,rounded corners=1pt,inner sep=3pt,
+        font=\scriptsize,align=center,anchor=west] at (9.9,1.0) {periodo\\ $r=q_k$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 43. Argomento EPR in forma schematica
+% ---------------------------------------------------------------------
+\newcommand{\DiagEPR}{%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,
+  pr/.style={draw=diagblu,fill=diagblu!8,rounded corners=2pt,inner sep=3pt,
+             font=\scriptsize,align=center,text width={3.3cm*\figscalaslide}}]
+  \node[pr] (p1) at (0,1.6) {\textbf{Premessa 1}\\ criterio di realtà};
+  \node[pr] (p2) at (0,0)   {\textbf{Premessa 2}\\ località: la misura su $A$ non altera $B$};
+  \node[pr] (p3) at (0,-1.6){\textbf{Premessa 3}\\ correlazioni perfette lungo $z$ e lungo $x$};
+  \node[draw=arsaccent,fill=arsaccent!8,rounded corners=2pt,inner sep=4pt,
+        font=\scriptsize,align=center,text width={3.6cm*\figscalaslide}] (c) at (5.6,0)
+        {\textbf{Conclusione}\\ entrambe le componenti hanno valore definito, dunque la teoria è incompleta};
+  \foreach \i in {p1,p2,p3} \draw[->,arsgray] (\i) -- (c);
+  \node[draw=diagverde,fill=diagverde!10,rounded corners=2pt,inner sep=3pt,
+        font=\scriptsize,align=center,text width={3.4cm*\figscalaslide}] (b) at (10.6,0)
+        {\textbf{CHSH}\\ la conclusione è falsificata dall'esperimento};
+  \draw[->,diagverde,line width=0.9pt] (c) -- (b);
+  \node[font=\diagminimo,color=arsaccent,anchor=north,align=center,text width={5.0cm*\figscalaslide}] at (8.1,-1.6)
+    {poiché le premesse 1 e 3 sono verificate,\\ a cadere è la premessa 2};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 44. Confronto dei costi dei tre algoritmi
+% ---------------------------------------------------------------------
+\newcommand{\DiagCostiAlgoritmi}{%
+\gdef\ultimadidascalia{Sull'asse verticale, in scala logaritmica, il costo classico di Simon cresce linearmente perché esponenziale; quello di Bernstein e Vazirani è lineare; il costo quantistico è costante in tutti e tre i problemi.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[->,black!55] (0,0) -- (9.4,0) node[right,font=\diagminimo]{$n$};
+  \draw[->,black!55] (0,0) -- (0,4.2) node[above,font=\diagminimo]{interrogazioni (scala log)};
+  % esponenziale
+  \draw[arsaccent,line width=1.1pt] (0.3,0.2) -- (8.6,3.9);
+  \node[font=\scriptsize,color=arsaccent,anchor=south east,inner sep=1.5pt] at (8.6,3.95) {$2^{n/2}$ (Simon classico)};
+  % lineare
+  \draw[diagblu,line width=1.0pt] (0.3,0.2) .. controls (4,1.1) .. (8.6,1.5);
+  \node[font=\diagminimo,color=diagblu,anchor=south east,inner sep=1.5pt] at (8.6,1.58) {$n$ (Bernstein--Vazirani classico)};
+  % costante
+  \draw[diagverde,line width=1.0pt] (0.3,0.35) -- (8.6,0.35);
+  \node[font=\diagminimo,color=diagverde,anchor=south east,inner sep=1.5pt] at (8.6,0.45) {$1$ (quantistico, tutti e tre)};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% 45. Ordinamento dei qubit e convenzione sugli indici
+% ---------------------------------------------------------------------
+\newcommand{\DiagOrdinamento}{%
+\gdef\ultimadidascalia{La posizione nella colonna coincide con il valore della stringa letta in binario. La convenzione va fissata una volta per tutte, poiché la maggior parte degli errori di calcolo con due qubit deriva da uno scambio di ordine.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \foreach \i/\bin/\dec in {0/{00}/0, 1/{01}/1, 2/{10}/2, 3/{11}/3}{
+    \draw[draw=rulecol,fill=softbg,rounded corners=1pt] (\i*2.5,0) rectangle (\i*2.5+2.0,0.85);
+    \node[font=\scriptsize] at (\i*2.5+1.0,0.42) {$\ket{\bin}$};
+    \node[font=\diagminimo,color=arsgray,anchor=north] at (\i*2.5+1.0,-0.08) {componente \dec};}
+  \node[font=\diagminimo,color=diagblu,anchor=south,align=center] at (1.0,0.95) {primo qubit\\ (più significativo)};
+  \draw[diagblu,->] (0.62,0.92) -- (0.62,0.6);
+  \node[font=\diagminimo,color=diagverde,anchor=south,align=center] at (8.5,0.95) {secondo qubit\\ (meno significativo)};
+  \draw[diagverde,->] (9.0,0.92) -- (9.0,0.6);
+\end{tikzpicture}}
+
+% =====================================================================
+%  Serie 46-57: intuizione geometrica e visiva
+% =====================================================================
+
+% 46. Sfera di Bloch con i sei stati notevoli
+\newcommand{\DiagBlochSei}{%
+\gdef\ultimadidascalia{Stati ortogonali stanno agli antipodi, non a novanta gradi: l'angolo sulla sfera è il doppio di quello nello spazio degli stati.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,scale=1.0]
+  \draw[black!30] (0,0) circle (2.2);
+  \draw[black!25,dashed] (0,0) ellipse (2.2 and 0.62);
+  \draw[->,black!55] (0,0) -- (0,2.6) node[above,font=\scriptsize]{$z$};
+  \draw[->,black!55] (0,0) -- (2.7,0) node[right,font=\scriptsize]{$x$};
+  \draw[->,black!55] (0,0) -- (-1.25,-1.1) node[below left,font=\scriptsize]{$y$};
+  \foreach \x/\y/\lab/\col in {0/2.2/{\ket0}/arsaccent, 0/-2.2/{\ket1}/arsaccent,
+                               2.2/0/{\ket+}/diagblu, -2.2/0/{\ket-}/diagblu}{
+    \filldraw[\col] (\x,\y) circle (2.4pt);
+    \node[font=\scriptsize,color=\col,anchor=south west] at (\x+0.08,\y+0.06) {$\lab$};}
+  \filldraw[diagverde] (-1.02,-0.9) circle (2.2pt);
+  \node[font=\scriptsize,color=diagverde,anchor=east] at (-1.15,-0.98) {$\ket{-\ii}$};
+  \filldraw[diagverde] (1.02,0.9) circle (2.2pt);
+  \node[font=\scriptsize,color=diagverde,anchor=west] at (1.15,0.98) {$\ket{+\ii}$};
+\end{tikzpicture}}
+
+% 47. Rotazione e angolo dimezzato
+\newcommand{\DiagAngoloDimezzato}{%
+\gdef\ultimadidascalia{Il fattore un mezzo nell'esponente di $R_{\hat n}(\alpha)$ è ciò che rende la rotazione di $2\pi$ pari a $-I$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[black!30] (0,0) circle (1.9);
+  \draw[->,arsaccent,line width=1pt] (0,0) -- (0,1.9);
+  \node[font=\scriptsize,color=arsaccent,anchor=south] at (0,1.95) {$\ket0$};
+  \draw[->,diagblu,line width=1pt] (0,0) -- (1.9,0);
+  \node[font=\scriptsize,color=diagblu,anchor=west] at (1.95,0) {$\ket+$};
+  \draw[arsgray,->] (0,0.9) arc (90:0:0.9);
+  \node[font=\scriptsize,color=arsgray] at (0.82,0.82) {$\pi/2$};
+  \draw[draw=rulecol,fill=softbg,rounded corners=1pt] (3.1,0.2) rectangle (8.4,1.5);
+  \node[font=\scriptsize,align=left,anchor=west] at (3.25,0.85)
+    {sulla sfera: rotazione di $\pi/2$\\[1mm]
+     nello spazio degli stati: $\ket0\to\ket+$, cioè metà angolo};
+\end{tikzpicture}}
+
+% 48. Le tre porte e il loro effetto sui poli
+\newcommand{\DiagTrePorte}{%
+\gdef\ultimadidascalia{La porta $X$ scambia i poli, la $Z$ scambia i punti equatoriali sull'asse $x$, la $H$ scambia i due assi. Ciascuna è una rotazione di mezzo giro attorno a un asse diverso.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \foreach \i/\nome/\da/\a/\col in {0/{X}/{\ket0}/{\ket1}/arsaccent,
+                                    1/{Z}/{\ket+}/{\ket-}/diagblu,
+                                    2/{H}/{\ket0}/{\ket+}/diagverde}{
+    \draw[draw=\col,fill=\col!8,rounded corners=2pt] (\i*4.1,0) rectangle (\i*4.1+3.5,1.5);
+    \node[font=\scriptsize\bfseries,color=\col,anchor=north west] at (\i*4.1+0.15,1.38) {porta $\nome$};
+    \node[font=\scriptsize,anchor=west] at (\i*4.1+0.3,0.65) {$\da$};
+    \draw[->,\col] (\i*4.1+1.1,0.65) -- (\i*4.1+2.2,0.65);
+    \node[font=\scriptsize,anchor=west] at (\i*4.1+2.4,0.65) {$\a$};}
+\end{tikzpicture}}
+
+% 49. Dal bit al qubit: confronto degli spazi
+\newcommand{\DiagSpaziStati}{%
+\gdef\ultimadidascalia{Il bit classico ammette due soli stati; il qubit un continuo, di cui quei due sono i poli. Le porte quantistiche muovono con continuità su questa superficie.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \node[font=\scriptsize\bfseries,color=diagblu,anchor=south] at (1.6,2.6) {bit classico};
+  \filldraw[diagblu] (0.6,1.4) circle (3pt); \node[font=\scriptsize,anchor=south] at (0.6,1.6) {$0$};
+  \filldraw[diagblu] (2.6,1.4) circle (3pt); \node[font=\scriptsize,anchor=south] at (2.6,1.6) {$1$};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={3.2cm*\figscalaslide}] at (1.6,0.9)
+    {due punti isolati\\ nessun cammino intermedio};
+  \node[font=\scriptsize\bfseries,color=arsaccent,anchor=south] at (7.4,2.6) {qubit};
+  \draw[arsaccent,line width=0.8pt] (7.4,1.4) circle (1.05);
+  \draw[arsaccent!45,dashed] (7.4,1.4) ellipse (1.05 and 0.3);
+  \filldraw[arsaccent] (7.4,2.45) circle (2.2pt);
+  \filldraw[arsaccent] (7.4,0.35) circle (2.2pt);
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={3.6cm*\figscalaslide}] at (7.4,0.1)
+    {superficie continua\\ i due poli sono i valori classici};
+\end{tikzpicture}}
+
+% 50. Struttura di un algoritmo quantistico
+\newcommand{\DiagStrutturaAlgoritmo}{%
+\gdef\ultimadidascalia{La progettazione consiste nel disporre le fasi in modo che l'interferenza concentri la probabilità sull'esito cercato. Senza il terzo e il quarto passo la sovrapposizione non offre alcun vantaggio.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,
+  st/.style={draw=rulecol,fill=softbg,rounded corners=2pt,inner sep=3pt,
+             font=\scriptsize,align=center,text width={2.05cm*\figscalaslide},minimum height=0.95cm}]
+  \node[st,fill=diagblu!10,draw=diagblu] (a) at (0,0) {preparazione\\ $\ket{0\cdots0}$};
+  \node[st,fill=diagverde!10,draw=diagverde] (b) at (2.7,0) {sovrapposizione\\ $H^{\otimes n}$};
+  \node[st,fill=arsaccent!10,draw=arsaccent] (c) at (5.4,0) {oracolo\\ scrive le fasi};
+  \node[st,fill=diagverde!10,draw=diagverde] (d) at (8.1,0) {interferenza\\ trasformata};
+  \node[st,fill=diagblu!10,draw=diagblu] (e) at (10.8,0) {misura\\ un solo esito};
+  \foreach \i/\j in {a/b, b/c, c/d, d/e} \draw[->,arsgray] (\i) -- (\j);
+  \node[font=\diagminimo,color=arsaccent,anchor=north,align=center,text width={2.6cm*\figscalaslide}] at (5.4,-0.65)
+    {l'informazione entra\\ come segno, non come valore};
+  \node[font=\diagminimo,color=diagverde,anchor=north,align=center,text width={2.6cm*\figscalaslide}] at (8.1,-0.65)
+    {i cammini errati\\ si cancellano};
+\end{tikzpicture}}
+
+% 51. Perchè la sovrapposizione da sola non è sufficiente
+\newcommand{\DiagSovrapposizioneNonBasta}{%
+\gdef\ultimadidascalia{Una sovrapposizione di $2^{n}$ termini non è di per sé utile: senza un meccanismo che cancelli i termini indesiderati, la misura equivale a un'estrazione a sorte.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[font=\scriptsize\bfseries,color=arsaccent,anchor=south west] at (0,2.5) {senza interferenza};
+  \draw[black!45] (0,0) -- (4.4,0);
+  \foreach \i in {0,...,7}{\draw[arsaccent,line width=2.5pt] (0.3+\i*0.55,0) -- (0.3+\i*0.55,0.55);}
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={4.4cm*\figscalaslide}] at (2.2,-0.15)
+    {tutti gli esiti equiprobabili:\\ la misura ne restituisce uno a caso};
+  \node[font=\scriptsize\bfseries,color=diagverde,anchor=south west] at (6.4,2.5) {con interferenza};
+  \draw[black!45] (6.4,0) -- (10.8,0);
+  \foreach \i/\h in {0/0.06, 1/0.04, 2/0.05, 3/2.1, 4/0.05, 5/0.04, 6/0.06, 7/0.04}{
+    \draw[diagverde,line width=2.5pt] (6.7+\i*0.55,0) -- (6.7+\i*0.55,\h);}
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={4.4cm*\figscalaslide}] at (8.6,-0.15)
+    {la probabilità si concentra:\\ la misura restituisce la risposta};
+\end{tikzpicture}}
+
+% 52. Confronto fra i tre ambienti di laboratorio
+\newcommand{\DiagTreAmbienti}{%
+\gdef\ultimadidascalia{Gli stessi compiti risolti nei tre ambienti: il confronto non serve a stabilire una gerarchia, ma a rendere visibile quale proprietà appartenga a quale modello.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \foreach \i/\nome/\ruolo/\col in {
+    0/{C++}/{riferimento classico:\\ mostra che cosa il modello\\ classico può e non può fare}/diagblu,
+    1/{Q\#}/{linguaggio dedicato:\\ tipi, risorse, vincoli\\ verificati dal compilatore}/arsaccent,
+    2/{Qiskit}/{libreria industriale:\\ circuiti, simulatore,\\ esecuzione su hardware}/diagverde}{
+    \draw[draw=\col,fill=\col!8,rounded corners=3pt] (\i*4.1,0) rectangle (\i*4.1+3.7,2.4);
+    \node[font=\scriptsize\bfseries,color=\col,anchor=north] at (\i*4.1+1.85,2.28) {\nome};
+    \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={3.3cm*\figscalaslide}] at (\i*4.1+1.85,1.75) {\ruolo};}
+\end{tikzpicture}}
+
+% 53. Registro classico contro registro quantistico, crescita
+\newcommand{\DiagCrescitaRegistro}{%
+\gdef\ultimadidascalia{In scala logaritmica la crescita esponenziale è una retta. La distanza fra le due rette è l'informazione contenuta nelle correlazioni, che nessun qubit possiede singolarmente.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.8,0) node[right,font=\diagminimo]{numero di unità $n$};
+  \draw[->,black!55] (0,0) -- (0,3.6) node[above,font=\diagminimo]{parametri (scala log)};
+  % in scala logaritmica una crescita lineare non è una retta ma una curva
+  % che si appiattisce: y proporzionale a log(2n), normalizzata sul punto n=1.
+  % il tick a x mostra n = x+0.7, e l'unita' verticale vale 0.392 per grado
+  % logaritmico: la curva è quindi y = 0.25 + 0.392*log2(x+0.7).
+  \draw[diagblu,line width=1.1pt] plot[domain=0.3:8.2,samples=60,smooth]
+    (\x,{0.25+0.392*ln(\x+0.7)/ln(2)});
+  \node[font=\scriptsize,color=diagblu,anchor=north east,inner sep=1.5pt]
+     at (8.2,1.08) {$2n$: qubit indipendenti};
+  \draw[arsaccent,line width=1.1pt] (0.3,0.25) -- (8.2,3.35);
+  \node[font=\scriptsize,color=arsaccent,anchor=south east,inner sep=1.5pt]
+     at (8.2,3.42) {$2\cdot 2^{n}-2$: registro};
+  \foreach \x/\n/\v in {1.3/2/6, 3.3/4/30, 5.3/6/126, 7.3/8/510}{
+    \draw[black!35,dashed] (\x,0) -- (\x,0.25+\x*0.39);
+    \node[font=\diagminimo,color=arsgray,anchor=north] at (\x,-0.08) {$n{=}\n$};}
+\end{tikzpicture}}
+
+% 54. Che cosa la misura distrugge
+\newcommand{\DiagMisuraDistrugge}{%
+\gdef\ultimadidascalia{La misura non rivela lo stato: ne estrae un bit e distrugge il resto. Per ricostruire $\alpha$ e $\beta$ occorrono molte copie preparate allo stesso modo.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[draw=diagverde,fill=diagverde!8,rounded corners=2pt,inner sep=4pt,
+        font=\scriptsize,align=center,text width={3.0cm*\figscalaslide}] (pre) at (0,0)
+        {prima\\ $\alpha\ket0+\beta\ket1$\\ due numeri complessi};
+  \draw[->,arsaccent,line width=1pt] (1.7,0) -- node[above,font=\diagminimo,color=arsaccent]{misura} (4.0,0);
+  \node[draw=arsaccent,fill=arsaccent!8,rounded corners=2pt,inner sep=4pt,
+        font=\scriptsize,align=center,text width={3.0cm*\figscalaslide}] (post) at (5.7,0)
+        {dopo\\ $\ket0$ oppure $\ket1$\\ un solo bit};
+  \node[draw=black!45,fill=black!4,rounded corners=2pt,inner sep=3pt,
+        font=\diagminimo,align=left,text width={4.0cm*\figscalaslide},anchor=west] at (7.9,0)
+        {perduto:\\ $\bullet$ la fase relativa\\ $\bullet$ il rapporto dei moduli\\ $\bullet$ ogni correlazione con altri qubit};
+\end{tikzpicture}}
+
+% 55. Entanglement come informazione nella relazione
+\newcommand{\DiagInformazioneRelazione}{%
+\gdef\ultimadidascalia{Nel caso entangled la somma delle informazioni sulle parti è inferiore all'informazione sul tutto: è la circostanza che la traccia parziale rende quantitativa.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \node[font=\scriptsize\bfseries,color=diagblu,anchor=south] at (2.0,2.9) {stato prodotto};
+  \draw[diagblu,fill=diagblu!12] (1.0,1.7) circle (0.55);
+  \node[font=\diagminimo,color=diagblu] at (1.0,1.7) {info};
+  \draw[diagblu,fill=diagblu!12] (3.0,1.7) circle (0.55);
+  \node[font=\diagminimo,color=diagblu] at (3.0,1.7) {info};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={3.6cm*\figscalaslide}] at (2.0,0.95)
+    {ciascun qubit possiede il proprio stato};
+  \node[font=\scriptsize\bfseries,color=arsaccent,anchor=south] at (8.0,2.9) {stato entangled};
+  \draw[arsaccent,fill=black!4] (7.0,1.7) circle (0.55);
+  \node[font=\diagminimo,color=black!45] at (7.0,1.7) {$I/2$};
+  \draw[arsaccent,fill=black!4] (9.0,1.7) circle (0.55);
+  \node[font=\diagminimo,color=black!45] at (9.0,1.7) {$I/2$};
+  \draw[arsaccent,line width=1.4pt] (7.55,1.7) -- (8.45,1.7);
+  \node[font=\diagminimo,color=arsaccent,anchor=south] at (8.0,1.78) {info};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={3.8cm*\figscalaslide}] at (8.0,0.95)
+    {i singoli sono massimamente misti: l'informazione sta nel legame};
+\end{tikzpicture}}
+
+% 56. Le tre misure di entanglement a confronto
+\newcommand{\DiagMisureEntanglement}{%
+\gdef\ultimadidascalia{Sulla famiglia $\cos\chi\ket{00}+\sin\chi\ket{11}$ le tre grandezze ordinano gli stati allo stesso modo: entropia e determinante massimi, purezza minima, tutti in $\chi=\pi/4$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.6,0) node[right,font=\diagminimo]{$\chi$};
+  \draw[->,black!55] (0,0) -- (0,2.9) node[above,font=\diagminimo]{valore};
+  \draw[arsaccent,line width=1.0pt,smooth,domain=0:8.0,samples=50]
+       plot (\x, {2.4*sin(deg(\x*3.1416/8))*sin(deg(\x*3.1416/8))});
+  \node[font=\diagminimo,color=arsaccent,anchor=south] at (4.0,2.45) {entropia $S$};
+  \draw[diagblu,line width=1.0pt,smooth,domain=0:8.0,samples=50]
+       plot (\x, {2.4 - 1.2*sin(deg(\x*3.1416/8))*sin(deg(\x*3.1416/8))});
+  \node[font=\diagminimo,color=diagblu,anchor=north] at (4.0,1.15) {purezza $P$};
+  \draw[diagverde,line width=1.0pt,smooth,domain=0:8.0,samples=50]
+       plot (\x, {1.2*sin(deg(\x*3.1416/4))});
+  \node[font=\diagminimo,color=diagverde,anchor=south west] at (1.4,0.85) {$|\det|$};
+  \draw[black!30,dashed] (4.0,0) -- (4.0,2.5);
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (4.0,-0.08) {$\pi/4$};
+\end{tikzpicture}}
+
+% 57. Il salto fra correlazione classica e quantistica
+\newcommand{\DiagSaltoCorrelazione}{%
+\gdef\ultimadidascalia{La distanza fra i due livelli è misurabile: con un centinaio di coppie si superano cinque deviazioni standard, e nessun modello a valori prestabiliti può colmarla.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[->,black!55] (0,0) -- (0,3.4) node[above,font=\diagminimo]{$S$};
+  \draw[black!45] (-0.15,0) -- (9.2,0);
+  \draw[diagblu,line width=1.6pt] (0.6,1.7) -- (4.0,1.7);
+  \node[font=\diagminimo,color=diagblu,anchor=south,align=center] at (2.3,1.78) {modelli locali\\ $|S|\le 2$};
+  \draw[arsaccent,line width=1.6pt] (5.2,2.4) -- (8.6,2.4);
+  \node[font=\diagminimo,color=arsaccent,anchor=south,align=center] at (6.9,2.48) {meccanica quantistica\\ fino a $2\sqrt2\simeq 2{,}83$};
+  \draw[black!30,dashed] (0,1.7) -- (9.0,1.7);
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.1,1.7) {$2$};
+  \draw[black!30,dashed] (0,2.4) -- (9.0,2.4);
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.1,2.4) {$2{,}83$};
+  \draw[<->,diagverde,line width=0.9pt] (4.6,1.7) -- (4.6,2.4);
+  \node[font=\diagminimo,color=diagverde,anchor=west] at (4.7,2.05) {$0{,}83$};
+\end{tikzpicture}}
+
+% 58. Oracolo classico e oracolo quantistico
+\newcommand{\DiagDueOracoli}{%
+\gdef\ultimadidascalia{La sovrapposizione consente di interrogare tutti gli ingressi in una volta, ma non di leggerne tutte le risposte: il vantaggio esiste solo se la domanda riguarda una proprietà globale.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[font=\scriptsize\bfseries,color=diagblu,anchor=south west] at (0,2.5) {interrogazione classica};
+  \foreach \i/\x in {0/0.4, 1/1.4, 2/2.4, 3/3.4}{
+    \draw[diagblu,fill=diagblu!10,rounded corners=1pt] (\x,1.4) rectangle (\x+0.7,2.1);
+    \node[font=\scriptsize,color=diagblu] at (\x+0.35,1.75) {$x_\i$};}
+  \node[font=\scriptsize,color=arsgray,anchor=north,align=center,text width={4.4cm*\figscalaslide}] at (2.4,1.25)
+    {un ingresso per volta,\\ $2^{n}$ interrogazioni al peggio};
+  \node[font=\scriptsize\bfseries,color=arsaccent,anchor=south west] at (6.2,2.5) {interrogazione quantistica};
+  \draw[arsaccent,fill=arsaccent!10,rounded corners=1pt] (6.6,1.4) rectangle (10.4,2.1);
+  \node[font=\scriptsize,color=arsaccent] at (8.5,1.75) {$\sum_x \ket{x}$, tutti insieme};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={4.4cm*\figscalaslide}] at (8.5,1.25)
+    {una sola interrogazione,\\ ma la misura restituisce un solo esito};
+\end{tikzpicture}}
+
+% 59. Il ruolo della fase nella cancellazione
+\newcommand{\DiagFaseCancellazione}{%
+\gdef\ultimadidascalia{Le ampiezze si sommano come vettori nel piano complesso. La cancellazione è impossibile per le probabilità, che sono numeri non negativi.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!45] (-0.3,0) -- (2.4,0); \draw[->,black!45] (0,-1.3) -- (0,1.3);
+  \draw[->,diagblu,line width=1.1pt] (0,0) -- (1.7,0.9);
+  \node[font=\scriptsize,color=diagblu,anchor=south west] at (1.7,0.9) {$A_1$};
+  \draw[->,diagverde,line width=1.1pt] (0,0) -- (1.7,-0.9);
+  \node[font=\scriptsize,color=diagverde,anchor=north west] at (1.7,-0.9) {$A_2$};
+  \draw[->,arsaccent,line width=1.3pt] (0,0) -- (3.4,0);
+  \node[font=\diagminimo,color=arsaccent,anchor=south] at (2.9,0.06) {somma};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={3.8cm*\figscalaslide}] at (1.7,-1.5) {fasi concordi: rinforzo};
+  \draw[->,black!45] (6.3,0) -- (9.0,0); \draw[->,black!45] (6.6,-1.3) -- (6.6,1.3);
+  \draw[->,diagblu,line width=1.1pt] (6.6,0) -- (8.3,0.9);
+  \node[font=\scriptsize,color=diagblu,anchor=south west] at (8.3,0.9) {$A_1$};
+  \draw[->,diagverde,line width=1.1pt] (6.6,0) -- (4.9,-0.9);
+  \node[font=\scriptsize,color=diagverde,anchor=north east] at (4.9,-0.9) {$A_2$};
+  \filldraw[arsaccent] (6.6,0) circle (2.4pt);
+  \node[font=\diagminimo,color=arsaccent,anchor=south west] at (6.7,0.06) {somma nulla};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={4.2cm*\figscalaslide}] at (6.6,-1.5) {fasi opposte: cancellazione};
+\end{tikzpicture}}
+
+% =====================================================================
+%  Serie 60-75
+% =====================================================================
+
+% 60. Interferometro a un qubit, schema a blocchi
+\newcommand{\DiagInterferometroBlocchi}{%
+\gdef\ultimadidascalia{$\Prob(0)=\cos^{2}(\phi/2)$. La fase, invisibile fra le due Hadamard, diventa una differenza di probabilità dopo la seconda: è il meccanismo comune a tutti gli algoritmi.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,
+  b/.style={draw=rulecol,fill=softbg,rounded corners=2pt,inner sep=3pt,
+            font=\scriptsize,align=center,minimum height=0.9cm,text width={1.9cm*\figscalaslide}}]
+  \node[b,draw=diagblu,fill=diagblu!10] (i) at (0,0) {$\ket0$};
+  \node[b,draw=diagverde,fill=diagverde!10] (h1) at (2.5,0) {$H$\\ {\tiny divide}};
+  \node[b,draw=arsaccent,fill=arsaccent!10] (rz) at (5.0,0) {$R_z(\phi)$\\ {\tiny sfasa}};
+  \node[b,draw=diagverde,fill=diagverde!10] (h2) at (7.5,0) {$H$\\ {\tiny ricombina}};
+  \node[b,draw=diagblu,fill=diagblu!10] (m) at (10.0,0) {misura};
+  \foreach \a/\bb in {i/h1, h1/rz, rz/h2, h2/m} \draw[->,arsgray] (\a) -- (\bb);
+\end{tikzpicture}}
+
+% 61. Effetto fotoelettrico: soglia
+\newcommand{\DiagSoglia}{%
+\gdef\ultimadidascalia{La pendenza vale $h$ e non dipende dal materiale; l'intercetta è $-W$, caratteristica del metallo. L'intensità cambia il numero di elettroni, non la loro energia.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.4,0) node[right,font=\diagminimo]{frequenza $\nu$};
+  \draw[->,black!55] (0,-0.2) -- (0,3.2) node[above,font=\diagminimo]{$E_{\text{cin}}^{\max}$};
+  \draw[arsaccent,line width=1.2pt] (2.4,0) -- (7.8,2.7);
+  \draw[black!45,dashed] (2.4,0) -- (2.4,-0.5);
+  \node[font=\scriptsize,color=arsgray,anchor=north] at (2.4,-0.55) {$\nu_0=W/h$};
+  \draw[diagblu,line width=1.2pt] (0.2,0) -- (2.4,0);
+  \node[font=\diagminimo,color=diagblu,anchor=south] at (1.2,0.05) {nessun elettrone};
+  \node[font=\diagminimo,color=arsaccent,anchor=west] at (6.2,2.35) {pendenza $h$};
+\end{tikzpicture}}
+
+% 62. Corpo nero: le tre curve
+\newcommand{\DiagCorpoNeroCurve}{%
+\gdef\ultimadidascalia{La formula classica diverge come $\lambda^{-4}$; la sommatoria di Planck la rende finita. La differenza sta nel sostituire un integrale con una somma su quanti discreti.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.6,0) node[right,font=\diagminimo]{$\lambda$};
+  \draw[->,black!55] (0,0) -- (0,3.5) node[above,font=\diagminimo]{densità spettrale};
+  % curve calcolate a parte e tabulate: pgf non regge la divergenza di Rayleigh--Jeans
+  \draw[diagblu,line width=1.1pt] plot coordinates {(1.55,3.200) (1.72,3.200) (1.88,2.628) (2.05,1.873) (2.21,1.371) (2.38,1.026) (2.55,0.784) (2.71,0.608) (2.88,0.480) (3.05,0.383) (3.21,0.310) (3.38,0.253) (3.54,0.209) (3.71,0.174) (3.88,0.146) (4.04,0.123) (4.21,0.105) (4.38,0.090) (4.54,0.078) (4.71,0.067) (4.88,0.058) (5.04,0.051) (5.21,0.045) (5.37,0.040) (5.54,0.035) (5.71,0.031) (5.87,0.028) (6.04,0.025) (6.20,0.022) (6.37,0.020) (6.54,0.018) (6.70,0.016) (6.87,0.015) (7.04,0.013) (7.20,0.012) (7.37,0.011) (7.53,0.010) (7.70,0.009) (7.87,0.009) (8.03,0.008) (8.20,0.007)};
+  \node[font=\diagminimo,color=diagblu,anchor=west] at (1.7,3.05) {Rayleigh--Jeans: diverge};
+  \draw[arsaccent,line width=1.2pt] plot coordinates {(0.35,0.370) (0.55,0.755) (0.74,1.162) (0.94,1.534) (1.13,1.839) (1.33,2.060) (1.53,2.193) (1.72,2.245) (1.92,2.226) (2.12,2.149) (2.31,2.029) (2.51,1.880) (2.70,1.713) (2.90,1.538) (3.10,1.364) (3.29,1.196) (3.49,1.038) (3.69,0.892) (3.88,0.761) (4.08,0.644) (4.27,0.542) (4.47,0.453) (4.67,0.376) (4.86,0.311) (5.06,0.256) (5.26,0.209) (5.45,0.171) (5.65,0.139) (5.84,0.112) (6.04,0.090) (6.24,0.073) (6.43,0.058) (6.63,0.047) (6.83,0.037) (7.02,0.030) (7.22,0.023) (7.41,0.019) (7.61,0.015) (7.81,0.012) (8.00,0.009) (8.20,0.007)};
+  \node[font=\diagminimo,color=arsaccent,anchor=west] at (2.4,2.05) {Planck: finita};
+  \draw[diagverde,line width=1.0pt,dashed] plot coordinates {(0.35,0.159) (0.55,0.440) (0.74,0.808) (0.94,1.192) (1.13,1.540) (1.33,1.815) (1.53,2.003) (1.72,2.102) (1.92,2.122) (2.12,2.076) (2.31,1.979) (2.51,1.846) (2.70,1.690) (2.90,1.524) (3.10,1.354) (3.29,1.190) (3.49,1.034) (3.69,0.890) (3.88,0.760) (4.08,0.643) (4.27,0.541) (4.47,0.452) (4.67,0.376) (4.86,0.311) (5.06,0.256) (5.26,0.209) (5.45,0.171) (5.65,0.139) (5.84,0.112) (6.04,0.090) (6.24,0.073) (6.43,0.058) (6.63,0.047) (6.83,0.037) (7.02,0.030) (7.22,0.023) (7.41,0.019) (7.61,0.015) (7.81,0.012) (8.00,0.009) (8.20,0.007)};
+  \node[font=\diagminimo,color=diagverde,anchor=west] at (4.4,0.72) {Wien: buona solo a $\lambda$ piccoli};
+\end{tikzpicture}}
+
+\newcommand{\DiagLivelliBohrSerie}{%
+\gdef\ultimadidascalia{I livelli si addensano come $-E_R/n^{2}$: la differenza fra livelli alti tende a zero, ed è la ragione per cui le serie spettrali convergono a un limite.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \foreach \n/\y in {1/0.0, 2/2.55, 3/3.02, 4/3.19, 5/3.26}{
+    \draw[black!60,line width=0.9pt] (0,\y) -- (4.2,\y);
+    \node[font=\diagminimo,color=arsgray,anchor=west] at (4.3,\y) {$n=\n$};}
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.1,0.0) {$-13{,}6$ eV};
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.1,2.55) {$-3{,}40$ eV};
+  \draw[->,arsaccent,line width=1pt] (1.0,2.55) -- (1.0,0.06);
+  \node[font=\diagminimo,color=arsaccent,anchor=west] at (1.1,1.3) {Lyman $\alpha$};
+  \draw[->,diagblu,line width=1pt] (2.6,3.02) -- (2.6,2.61);
+  \node[font=\diagminimo,color=diagblu,anchor=west] at (2.7,2.8) {Balmer $\alpha$};
+  \draw[black!35,dashed] (0,3.4) -- (4.2,3.4);
+  \node[font=\diagminimo,color=arsgray,anchor=west] at (4.3,3.4) {$n\to\infty$: ionizzazione};
+\end{tikzpicture}}
+
+% 64. Compton: geometria dell'urto
+\newcommand{\DiagComptonGeom}{%
+\gdef\ultimadidascalia{$\Delta\lambda=\lambda_C(1-\cos\theta)$ con $\lambda_C=\SI{2.4263}{\pico\meter}$. Lo spostamento non dipende dalla lunghezza d'onda incidente: è per questo che serve la banda dei raggi X.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,arsaccent,line width=1.1pt,decorate,decoration={snake,amplitude=1.1pt,segment length=5pt}]
+       (-3.2,0) -- (0,0);
+  \node[font=\diagminimo,color=arsaccent,anchor=south] at (-1.7,0.14) {$\lambda$};
+  \filldraw[black!55] (0,0) circle (2.2pt);
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (0,-0.12) {elettrone a riposo};
+  \draw[->,arsaccent,line width=1.1pt,decorate,decoration={snake,amplitude=1.1pt,segment length=5pt}]
+       (0,0) -- (2.6,1.5);
+  \node[font=\diagminimo,color=arsaccent,anchor=south west] at (2.6,1.5) {$\lambda'>\lambda$};
+  \draw[->,diagblu,line width=1.1pt] (0,0) -- (2.4,-1.2);
+  \node[font=\diagminimo,color=diagblu,anchor=north west] at (2.4,-1.2) {elettrone di rinculo};
+  \draw[arsgray] (0.9,0) arc (0:30:0.9);
+  \node[font=\diagminimo,color=arsgray] at (1.1,0.28) {$\theta$};
+  \draw[arsgray] (0.7,0) arc (0:-26:0.7);
+  \node[font=\diagminimo,color=arsgray] at (0.9,-0.26) {$\varphi$};
+\end{tikzpicture}}
+
+% 65. Doppia fenditura: geometria del cammino
+\newcommand{\DiagYoungGeom}{%
+\gdef\ultimadidascalia{La differenza di cammino vale $\delta\simeq d\sin\theta$ nell'approssimazione di campo lontano; le frange distano $\Delta y=\lambda L/d$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[black!55,line width=1.2pt] (0,-1.6) -- (0,-0.3);
+  \draw[black!55,line width=1.2pt] (0,-0.05) -- (0,0.05);
+  \draw[black!55,line width=1.2pt] (0,0.3) -- (0,1.6);
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.12,0.18) {$d$};
+  \draw[<->,black!45] (-0.35,-0.18) -- (-0.35,0.18);
+  \draw[diagblu] (0,0.18) -- (6.4,1.05);
+  \draw[diagverde] (0,-0.18) -- (6.4,1.05);
+  \draw[black!55,line width=1.2pt] (6.4,-1.6) -- (6.4,1.8);
+  \filldraw[arsaccent] (6.4,1.05) circle (2.0pt);
+  \node[font=\diagminimo,color=arsaccent,anchor=west] at (6.5,1.05) {punto sullo schermo};
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (3.2,-1.1) {$L\gg d$};
+  \draw[<->,black!45] (0,-1.35) -- (6.4,-1.35);
+\end{tikzpicture}}
+
+% 66. Postulati in schema
+\newcommand{\DiagPostulati}{%
+\gdef\ultimadidascalia{Il terzo è l'unico non lineare e l'unico irreversibile: tutta la specificità del formalismo si concentra lì.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,
+  p/.style={draw=rulecol,fill=softbg,rounded corners=2pt,inner sep=3pt,
+            font=\scriptsize,align=center,text width={2.55cm*\figscalaslide},minimum height=1.15cm}]
+  \node[p,draw=diagblu,fill=diagblu!10] (a) at (0,0) {\textbf{1. stato}\\ vettore normalizzato};
+  \node[p,draw=diagverde,fill=diagverde!10] (b) at (3.1,0) {\textbf{2. osservabili}\\ operatori hermitiani};
+  \node[p,draw=arsaccent,fill=arsaccent!10] (c) at (6.2,0) {\textbf{3. misura}\\ Born e proiezione};
+  \node[p,draw=diagblu,fill=diagblu!10] (d) at (9.3,0) {\textbf{4. evoluzione}\\ unitaria};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.8cm*\figscalaslide}] at (0,-0.75) {che cosa è il sistema};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.8cm*\figscalaslide}] at (3.1,-0.75) {che cosa si può chiedere};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.8cm*\figscalaslide}] at (6.2,-0.75) {che cosa si ottiene};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.8cm*\figscalaslide}] at (9.3,-0.75) {come cambia nel tempo};
+\end{tikzpicture}}
+
+% 67. Commutatore e indeterminazione
+\newcommand{\DiagIndeterminazione}{%
+\gdef\ultimadidascalia{Il vincolo è un'iperbole: ridurre l'indeterminazione su una grandezza costringe ad accrescerla sull'altra. Se le due commutano, l'iperbole degenera negli assi e non vi è vincolo.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  % il campitura precede curva ed etichette, altrimenti le copre
+  \fill[diagverde!14] plot[domain=0.65:6.0,samples=60] (\x,{2.0/\x}) -- (6.0,3.3) -- (0.65,3.3) -- cycle;
+  \draw[->,black!55] (0,0) -- (6.4,0) node[right,font=\diagminimo]{$\Delta A$};
+  \draw[->,black!55] (0,0) -- (0,3.4) node[above,font=\diagminimo]{$\Delta B$};
+  \draw[arsaccent,line width=1.2pt,smooth,domain=0.65:6.0,samples=60]
+       plot (\x, {2.0/\x});
+  \node[font=\diagminimo,color=diagverde] at (4.1,2.7) {regione ammessa};
+  \node[font=\diagminimo,color=black!45] at (1.15,0.35) {vietata};
+  \node[font=\diagminimo,color=arsaccent,anchor=west] at (2.05,1.45)
+       {$\Delta A\,\Delta B=\tfrac12\,|\langle[\hat A,\hat B]\rangle|$};
+\end{tikzpicture}}
+
+% 68. Universalita' di un insieme di porte
+\newcommand{\DiagUniversalita}{%
+\gdef\ultimadidascalia{Un insieme finito di porte non genera esattamente tutte le unitarie, che sono un continuo, ma le approssima con precisione arbitraria a costo polilogaritmico.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[draw=arsaccent,fill=arsaccent!7,rounded corners=4pt] (0,0) rectangle (10.8,4.4);
+  \node[font=\scriptsize,anchor=north west,color=arsaccent] at (0.25,4.25) {tutte le unitarie su $n$ qubit};
+  \draw[draw=diagblu,fill=diagblu!12,rounded corners=3pt] (0.7,0.7) rectangle (4.4,3.1);
+  \node[font=\scriptsize,color=diagblu,align=center] at (2.55,1.9) {generate da\\ $\{H, T, \texttt{CNOT}\}$};
+  \draw[->,diagverde,line width=1pt] (4.7,1.9) -- (6.5,1.9);
+  \node[font=\diagminimo,color=diagverde,anchor=north,align=center] at (5.6,1.72) {approssimazione\\ a precisione $\varepsilon$};
+  \node[font=\scriptsize,color=arsgray,anchor=west,align=left,text width={3.6cm*\figscalaslide}] at (6.8,1.9)
+    {costo: $O(\log^{c}(1/\varepsilon))$ porte, per Solovay e Kitaev};
+\end{tikzpicture}}
+
+% 69. Correzione d'errore: ridondanza
+\newcommand{\DiagCorrezione}{%
+\gdef\ultimadidascalia{La ridondanza quantistica non è una copia, che il teorema di non clonazione vieta: è un entanglement con qubit ausiliari, letti al posto dei dati.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[font=\scriptsize\bfseries,color=diagblu,anchor=south west] at (0,2.4) {codice classico a ripetizione};
+  \node[font=\scriptsize,anchor=west] at (0,1.7) {$0 \to 000$, \ $1 \to 111$};
+  \node[font=\diagminimo,color=arsgray,anchor=north west,text width={4.6cm*\figscalaslide}] at (0,1.25)
+    {si legge ogni bit e si decide a maggioranza: la lettura non altera nulla};
+  \node[font=\scriptsize\bfseries,color=arsaccent,anchor=south west] at (5.8,2.4) {codice quantistico};
+  \node[font=\scriptsize,anchor=west] at (5.8,1.7) {$\ket\psi \to$ stato entangled su 3 qubit};
+  \node[font=\diagminimo,color=arsgray,anchor=north west,text width={5.0cm*\figscalaslide}] at (5.8,1.25)
+    {non si può leggere lo stato: si misurano \emph{sindromi}, che rivelano l'errore senza rivelare lo stato};
+\end{tikzpicture}}
+
+% 70. Decoerenza come perdita di fase
+\newcommand{\DiagDecoerenza}{%
+\gdef\ultimadidascalia{La coerenza decade esponenzialmente. Il numero di porte eseguibili è il rapporto fra $T_2$ e la durata di una porta: è la cifra che determina che cosa sia calcolabile oggi.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.6,0) node[right,font=\diagminimo]{tempo};
+  \draw[->,black!55] (0,0) -- (0,2.9) node[above,font=\diagminimo]{visibilità};
+  \draw[arsaccent,line width=1.2pt,smooth,domain=0:8.2,samples=60]
+       plot (\x, {2.5*exp(-\x/3.2)});
+  \node[font=\scriptsize,color=arsaccent,anchor=west] at (4.4,1.0) {$V(t)=e^{-t/T_2}$};
+  \draw[black!35,dashed] (0,0.92) -- (8.2,0.92);
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.1,0.92) {$1/e$};
+  \draw[black!35,dashed] (3.2,0) -- (3.2,0.92);
+  \node[font=\scriptsize,color=arsgray,anchor=north] at (3.2,-0.08) {$T_2$};
+\end{tikzpicture}}
+
+% =====================================================================
+%  Serie 71-90
+% =====================================================================
+
+\newcommand{\DiagAmpiezzaProb}{%
+\gdef\ultimadidascalia{L'operazione è irreversibile: dalla probabilità non si risale alla fase. Tutti i fenomeni di interferenza vivono nel primo riquadro e scompaiono nel secondo.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[draw=diagblu,fill=diagblu!10,rounded corners=2pt,inner sep=4pt,font=\scriptsize,
+        align=center,text width={3.0cm*\figscalaslide}] (a) at (0,0) {ampiezza $c$\\ numero complesso\\ può cancellarsi};
+  \draw[->,arsaccent,line width=1pt] (1.75,0) -- node[above,font=\diagminimo,color=arsaccent]{$|\cdot|^{2}$} (4.0,0);
+  \node[draw=diagverde,fill=diagverde!10,rounded corners=2pt,inner sep=4pt,font=\scriptsize,
+        align=center,text width={3.0cm*\figscalaslide}] (b) at (5.75,0) {probabilità $|c|^{2}$\\ numero reale $\ge 0$\\ non può cancellarsi};
+\end{tikzpicture}}
+
+\newcommand{\DiagBaseComputazionale}{%
+\gdef\ultimadidascalia{Otto stati per tre qubit: la posizione nella lista è il valore della stringa in binario. Il numero di componenti raddoppia a ogni qubit aggiunto.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \foreach \i/\b in {0/000, 1/001, 2/010, 3/011, 4/100, 5/101, 6/110, 7/111}{
+    \draw[draw=rulecol,fill=softbg,rounded corners=1pt] (\i*1.32,0) rectangle (\i*1.32+1.15,0.8);
+    \node[font=\diagminimo] at (\i*1.32+0.575,0.4) {$\ket{\b}$};
+    \node[font=\diagminimo,color=arsgray,anchor=north] at (\i*1.32+0.575,-0.05) {\i};}
+\end{tikzpicture}}
+
+\newcommand{\DiagCircuitoTempo}{%
+\gdef\ultimadidascalia{La lettura del circuito e quella della formula sono opposte: $HTH$ si applica da destra a sinistra, mentre il disegno si percorre da sinistra a destra.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[black!55] (0,0.6) -- (9.0,0.6);
+  \draw[black!55] (0,-0.6) -- (9.0,-0.6);
+  \foreach \x/\g in {1.6/{H}, 4.2/{T}, 7.0/{H}}{
+    \draw[draw=black,fill=white] (\x-0.32,0.28) rectangle (\x+0.32,0.92);
+    \node[font=\scriptsize] at (\x,0.6) {$\g$};}
+  \filldraw[black] (2.9,0.6) circle (2pt);
+  \draw[black] (2.9,0.6) -- (2.9,-0.6);
+  \draw[black] (2.9,-0.6) circle (0.16);
+  \draw[black] (2.74,-0.6) -- (3.06,-0.6);
+  \draw[->,arsgray] (0,-1.35) -- (9.0,-1.35);
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (4.5,-1.42) {il tempo scorre da sinistra a destra};
+\end{tikzpicture}}
+
+\newcommand{\DiagNumeroPorte}{%
+\gdef\ultimadidascalia{In scala logaritmica le rette hanno pendenza pari all'esponente. Grover dimezza l'esponente ma non lo elimina: resta esponenziale.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.4,0) node[right,font=\diagminimo]{$n$};
+  \draw[->,black!55] (0,0) -- (0,3.2) node[above,font=\diagminimo]{porte (log)};
+  \draw[diagverde,line width=1.1pt] (0.3,0.3) -- (7.9,0.85);
+  \node[font=\scriptsize,color=diagverde,anchor=west] at (5.4,0.6) {QFT: $O(n^{2})$};
+  \draw[diagblu,line width=1.1pt] (0.3,0.3) -- (7.9,1.7);
+  \node[font=\scriptsize,color=diagblu,anchor=west] at (5.0,1.55) {Grover: $O(2^{n/2})$};
+  \draw[arsaccent,line width=1.1pt] (0.3,0.3) -- (7.9,3.0);
+  \node[font=\scriptsize,color=arsaccent,anchor=west] at (4.4,2.85) {ricerca esaustiva: $O(2^{n})$};
+\end{tikzpicture}}
+
+\newcommand{\DiagStatoMisto}{%
+\gdef\ultimadidascalia{La palla di Bloch, non la sola sfera, è lo spazio degli stati di un qubit quando si ammette la descrizione con matrice densità.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[black!30] (0,0) circle (1.5);
+  \filldraw[arsaccent] (1.06,1.06) circle (2.4pt);
+  \node[font=\diagminimo,color=arsaccent,anchor=south west] at (1.1,1.1) {puro};
+  \filldraw[diagblu] (0.5,0.35) circle (2.4pt);
+  \node[font=\diagminimo,color=diagblu,anchor=north west] at (0.35,0.18) {parzialmente misto};
+  \filldraw[black!55] (0,0) circle (2.6pt);
+  \node[font=\diagminimo,color=black!55,anchor=north] at (0,-0.15) {$I/2$};
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={5.6cm*\figscalaslide}] at (3.4,0)
+    {Gli stati puri stanno sulla superficie, quelli misti all'interno. Il centro è lo stato di massima ignoranza, che dà esiti equiprobabili in ogni base.};
+\end{tikzpicture}}
+
+\newcommand{\DiagProiettoriSomma}{%
+\gdef\ultimadidascalia{La normalizzazione non è un'ipotesi aggiuntiva: discende dalla completezza dei proiettori.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (3.6,0); \draw[->,black!55] (0,0) -- (0,2.8);
+  \draw[->,arsaccent,line width=1.1pt] (0,0) -- (2.4,2.0);
+  \node[font=\diagminimo,color=arsaccent,anchor=south west] at (2.4,2.0) {$\ket\psi$};
+  \draw[->,diagblu,line width=1pt] (0,0) -- (2.4,0);
+  \node[font=\scriptsize,color=diagblu,anchor=north] at (1.2,-0.05) {$P_0\ket\psi$};
+  \draw[->,diagverde,line width=1pt] (0,0) -- (0,2.0);
+  \node[font=\scriptsize,color=diagverde,anchor=east] at (-0.05,1.0) {$P_1\ket\psi$};
+  \draw[black!35,dashed] (2.4,0) -- (2.4,2.0) -- (0,2.0);
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={5.4cm*\figscalaslide}] at (4.2,1.2)
+    {$P_0+P_1=I$: le due componenti ricostruiscono il vettore.\\[2mm]
+     $\Prob(0)+\Prob(1)=1$ è il teorema di Pitagora applicato alle ampiezze.};
+\end{tikzpicture}}
+
+\newcommand{\DiagCammini}{%
+\gdef\ultimadidascalia{Se nulla registra quale cammino sia stato percorso, le due ampiezze si sommano e interferiscono. Se un apparato lo registra, anche senza che nessuno lo legga, l'interferenza scompare.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \filldraw[black!55] (0,0) circle (2pt);
+  \node[font=\diagminimo,anchor=east] at (-0.1,0) {sorgente};
+  \filldraw[black!55] (6.4,0) circle (2pt);
+  \node[font=\diagminimo,anchor=west] at (6.5,0) {rivelatore};
+  \draw[diagblu,line width=1pt] (0,0) .. controls (2.1,1.4) and (4.3,1.4) .. (6.4,0);
+  \node[font=\diagminimo,color=diagblu] at (3.2,1.15) {cammino 1};
+  \draw[diagverde,line width=1pt] (0,0) .. controls (2.1,-1.4) and (4.3,-1.4) .. (6.4,0);
+  \node[font=\diagminimo,color=diagverde] at (3.2,-1.15) {cammino 2};
+\end{tikzpicture}}
+
+\newcommand{\DiagQuantoEnergia}{%
+\gdef\ultimadidascalia{La quantizzazione non riguarda la luce in generale, ma lo scambio di energia con la materia: è l'ipotesi che rende finita la somma del corpo nero.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (0,3.0) node[above,font=\diagminimo]{$E$};
+  \node[font=\scriptsize\bfseries,color=diagblu,anchor=south] at (1.6,3.0) {classico};
+  \fill[diagblu!22] (0.9,0) rectangle (2.3,2.6);
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.6cm*\figscalaslide}] at (1.6,-0.1)
+    {continuo:\\ ogni valore ammesso};
+  \draw[->,black!55] (5.2,0) -- (5.2,3.0);
+  \node[font=\scriptsize\bfseries,color=arsaccent,anchor=south] at (6.8,3.0) {quantistico};
+  \foreach \k in {0,1,2,3,4}{
+    \draw[arsaccent,line width=1.5pt] (6.1,\k*0.62) -- (7.5,\k*0.62);
+    \node[font=\diagminimo,color=arsgray,anchor=west] at (7.6,\k*0.62) {$\k h\nu$};}
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.8cm*\figscalaslide}] at (6.8,-0.1)
+    {discreto:\\ multipli di $h\nu$};
+\end{tikzpicture}}
+
+\newcommand{\DiagRegistroAusiliario}{%
+\gdef\ultimadidascalia{L'ausiliario torna in $\ket0$ ed è riutilizzabile. Senza il terzo passo resterebbe entangled con i dati, distruggendo la sovrapposizione.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[black!55] (0,0.8) -- (8.6,0.8);
+  \draw[black!55] (0,0.2) -- (8.6,0.2);
+  \draw[black!55] (0,-0.8) -- (8.6,-0.8);
+  \node[font=\diagminimo,anchor=east] at (-0.12,0.5) {dati};
+  \node[font=\diagminimo,anchor=east] at (-0.12,-0.8) {ausiliario};
+  \draw[draw=diagblu,fill=diagblu!10,rounded corners=1pt] (1.4,-1.05) rectangle (2.8,1.05);
+  \node[font=\diagminimo,color=diagblu] at (2.1,0) {calcola};
+  \draw[draw=diagverde,fill=diagverde!10,rounded corners=1pt] (3.6,-1.05) rectangle (5.0,1.05);
+  \node[font=\diagminimo,color=diagverde] at (4.3,0) {copia};
+  \draw[draw=arsaccent,fill=arsaccent!10,rounded corners=1pt] (5.8,-1.05) rectangle (7.2,1.05);
+  \node[font=\diagminimo,color=arsaccent,align=center] at (6.5,0) {decalcola};
+\end{tikzpicture}}
+
+\newcommand{\DiagSchmidtRango}{%
+\gdef\ultimadidascalia{Il numero di barre non nulle è il rango di Schmidt; la loro uguaglianza misura l'entanglement. I quadrati sono gli autovalori dello stato ridotto.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \foreach \i/\nome/\s/\col in {0/{stato prodotto}/{$s_1=1,\ s_2=0$}/diagblu,
+                                1/{parzialmente entangled}/{$s_1=0{,}89,\ s_2=0{,}45$}/diagverde,
+                                2/{massimamente entangled}/{$s_1=s_2=0{,}71$}/arsaccent}{
+    \draw[draw=\col,fill=\col!8,rounded corners=2pt] (\i*4.1,0.5) rectangle (\i*4.1+3.7,2.3);
+    \node[font=\scriptsize\bfseries,color=\col,anchor=north,align=center,text width={3.4cm*\figscalaslide}]
+      at (\i*4.1+1.85,2.2) {\nome};
+    \node[font=\diagminimo,color=arsgray,anchor=north] at (\i*4.1+1.85,1.5) {\s};}
+  \draw[diagblu,line width=3pt] (1.2,0.85) -- (1.2,1.25);
+  \draw[diagverde,line width=3pt] (5.0,0.85) -- (5.0,1.2);
+  \draw[diagverde,line width=3pt] (5.5,0.85) -- (5.5,1.03);
+  \draw[arsaccent,line width=3pt] (9.1,0.85) -- (9.1,1.13);
+  \draw[arsaccent,line width=3pt] (9.6,0.85) -- (9.6,1.13);
+\end{tikzpicture}}
+
+\newcommand{\DiagOracoloFase}{%
+\gdef\ultimadidascalia{L'oracolo lascia invariati i moduli e cambia il segno dove $f(x)=1$. Le probabilità non cambiano: l'informazione è tutta nelle fasi, e diventa leggibile solo dopo l'interferenza.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \foreach \i/\x/\seg/\col in {0/0.6/{+}/diagverde, 1/1.9/{-}/arsaccent, 2/3.2/{+}/diagverde,
+                               3/4.5/{+}/diagverde, 4/5.8/{-}/arsaccent, 5/7.1/{+}/diagverde,
+                               6/8.4/{-}/arsaccent, 7/9.7/{+}/diagverde}{
+    \draw[\col,line width=2.6pt] (\x,0) -- (\x,1.3);
+    \node[font=\diagminimo,color=\col,anchor=south] at (\x,1.32) {$\seg$};
+    \node[font=\diagminimo,color=arsgray,anchor=north] at (\x,-0.06) {$\i$};}
+  \draw[black!45] (0.2,0) -- (10.1,0);
+\end{tikzpicture}}
+
+\newcommand{\DiagTeletrasporto}{%
+\gdef\ultimadidascalia{Non è una copia e non è superluminale: senza i due bit classici, che viaggiano a velocità finita, il destinatario possiede uno stato massimamente misto.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[draw=diagblu,fill=diagblu!8,rounded corners=2pt,inner sep=3pt,font=\scriptsize,
+        align=center,text width={2.4cm*\figscalaslide}] (a) at (0,0) {mittente\\ $\ket\psi$ + metà coppia};
+  \node[draw=diagverde,fill=diagverde!8,rounded corners=2pt,inner sep=3pt,font=\scriptsize,
+        align=center,text width={2.4cm*\figscalaslide}] (b) at (8.4,0) {destinatario\\ metà coppia};
+  \draw[arsaccent,line width=1pt,dashed] (a) -- node[above,font=\diagminimo,color=arsaccent]{coppia entangled, distribuita prima} (b);
+  \draw[->,diagblu,line width=1.1pt] (1.4,-1.0) -- node[below,font=\diagminimo,color=diagblu]{due bit classici} (7.0,-1.0);
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={3.6cm*\figscalaslide}] at (0,-0.9)
+    {misura di Bell:\\ $\ket\psi$ viene distrutto};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={3.4cm*\figscalaslide}] at (8.4,-0.9)
+    {correzioni $X$ e $Z$:\\ $\ket\psi$ ricostruito};
+\end{tikzpicture}}
+
+\newcommand{\DiagBudgetErrore}{%
+\gdef\ultimadidascalia{La probabilità di successo decade come $(1-\varepsilon)^{G}$. Con $\varepsilon=10^{-3}$ un circuito di settecento porte riesce nella metà dei casi: è il vincolo che limita ciò che si esegue oggi senza correzione.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.6,0) node[right,font=\diagminimo]{numero di porte $G$};
+  \draw[->,black!55] (0,0) -- (0,3.0) node[above,font=\diagminimo]{$P_{\text{succ}}$};
+  \draw[arsaccent,line width=1.2pt] plot coordinates
+    {(0.2,2.7) (1.0,2.44) (2.0,2.13) (3.0,1.86) (4.0,1.62) (5.0,1.41) (6.0,1.23) (7.0,1.07) (8.0,0.93)};
+  \node[font=\scriptsize,color=arsaccent,anchor=west] at (4.6,1.75) {$\varepsilon=10^{-4}$};
+  \draw[diagblu,line width=1.2pt] plot coordinates
+    {(0.2,2.7) (1.0,2.0) (2.0,1.35) (3.0,0.91) (4.0,0.61) (5.0,0.41) (6.0,0.28) (7.0,0.19) (8.0,0.12)};
+  \node[font=\scriptsize,color=diagblu,anchor=west] at (3.0,0.98) {$\varepsilon=10^{-3}$};
+  \draw[black!35,dashed] (0,1.35) -- (8.2,1.35);
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.1,1.35) {$50\%$};
+\end{tikzpicture}}
+
+\newcommand{\DiagDueLimiti}{%
+\gdef\ultimadidascalia{Tenere distinte le due colonne evita sia l'entusiasmo ingiustificato sia lo scetticismo mal riposto.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[draw=diagblu,fill=diagblu!8,rounded corners=3pt] (0,0) rectangle (5.3,4.2);
+  \node[font=\scriptsize\bfseries,color=diagblu,anchor=north] at (2.65,4.05) {limiti strutturali};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=left,text width={4.7cm*\figscalaslide}] at (2.65,3.55)
+    {$\bullet$ non clonazione\\ $\bullet$ misura distruttiva\\ $\bullet$ stati non ortogonali indistinguibili\\ $\bullet$ un solo esito per esecuzione};
+  \node[font=\diagminimo,color=diagblu,anchor=south,align=center,text width={4.7cm*\figscalaslide}] at (2.65,0.15) {discendono dai postulati: non cambieranno};
+  \draw[draw=arsaccent,fill=arsaccent!8,rounded corners=3pt] (6.0,0) rectangle (11.3,4.2);
+  \node[font=\scriptsize\bfseries,color=arsaccent,anchor=north] at (8.65,4.05) {limiti tecnologici};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=left,text width={4.7cm*\figscalaslide}] at (8.65,3.55)
+    {$\bullet$ errore per porta $\sim 10^{-3}$\\ $\bullet$ tempo di coerenza finito\\ $\bullet$ connettività limitata\\ $\bullet$ numero di qubit};
+  \node[font=\diagminimo,color=arsaccent,anchor=south,align=center,text width={4.7cm*\figscalaslide}] at (8.65,0.15) {dipendono dai dispositivi: cambieranno};
+\end{tikzpicture}}
+
+\newcommand{\DiagConfrontoCosti}{%
+\gdef\ultimadidascalia{Solo le prime tre righe sono separazioni dimostrate, e soltanto relativamente a un oracolo. Le ultime due confrontano il miglior algoritmo noto, non un limite inferiore.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \node[font=\scriptsize,anchor=west] at (0,2.6) {\textbf{problema}};
+  \node[font=\scriptsize,anchor=west] at (4.0,2.6) {\textbf{classico}};
+  \node[font=\scriptsize,anchor=west] at (7.4,2.6) {\textbf{quantistico}};
+  \foreach \i/\p/\c/\q/\col in {
+    0/{Deutsch--Jozsa}/{$2^{n-1}+1$}/{$1$}/diagblu,
+    1/{Bernstein--Vazirani}/{$n$}/{$1$}/diagverde,
+    2/{Simon}/{$\Theta(2^{n/2})$}/{$\Theta(n)$}/arsaccent,
+    3/{ricerca non strutturata}/{$\Theta(2^{n})$}/{$\Theta(2^{n/2})$}/diagblu,
+    4/{fattorizzazione}/{subesponenziale}/{polinomiale}/diagverde}{
+    \node[font=\diagminimo,anchor=west,color=\col] at (0,2.1-\i*0.42) {\p};
+    \node[font=\diagminimo,anchor=west] at (4.0,2.1-\i*0.42) {\c};
+    \node[font=\diagminimo,anchor=west] at (7.4,2.1-\i*0.42) {\q};}
+  \draw[black!30] (0,2.35) -- (10.4,2.35);
+\end{tikzpicture}}
+
+\newcommand{\DiagSindrome}{%
+\gdef\ultimadidascalia{Si misurano le ancelle, non i dati: la sindrome rivela quale errore sia avvenuto senza rivelare lo stato codificato, che resterebbe distrutto dalla lettura.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \foreach \i in {0,1,2}{\draw[black!55] (0,1.0-\i*0.55) -- (7.6,1.0-\i*0.55);}
+  \node[font=\diagminimo,anchor=east] at (-0.1,0.45) {dati};
+  \foreach \i in {0,1}{\draw[black!55] (0,-0.75-\i*0.5) -- (7.6,-0.75-\i*0.5);}
+  \node[font=\diagminimo,anchor=east] at (-0.1,-1.0) {ancelle};
+  \draw[draw=diagverde,fill=diagverde!10,rounded corners=1pt] (2.2,-1.4) rectangle (3.6,1.15);
+  \node[font=\diagminimo,color=diagverde,align=center] at (2.9,-0.1) {misura di\\ sindrome};
+  \draw[draw=arsaccent,fill=arsaccent!10,rounded corners=1pt] (4.8,0.15) rectangle (6.2,1.15);
+  \node[font=\diagminimo,color=arsaccent] at (5.5,0.65) {correzione};
+  \draw[->,diagverde,line width=0.8pt] (3.6,-1.0) .. controls (4.4,-1.0) and (4.6,0.0) .. (5.5,0.1);
+\end{tikzpicture}}
+
+\newcommand{\DiagLarmorRabi}{%
+\gdef\ultimadidascalia{Le oscillazioni di Rabi: la popolazione si trasferisce avanti e indietro fra i due livelli. Un impulso di durata pari a metà periodo realizza la porta $X$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.6,0) node[right,font=\diagminimo]{tempo};
+  \draw[->,black!55] (0,0) -- (0,2.6) node[above,font=\diagminimo]{$\Prob(1)$};
+  \draw[arsaccent,line width=1.2pt] plot coordinates
+    {(0,0) (0.5,0.28) (1.0,0.95) (1.5,1.72) (2.0,2.2) (2.5,2.32) (3.0,2.05) (3.5,1.4)
+     (4.0,0.65) (4.5,0.12) (5.0,0.02) (5.5,0.32) (6.0,1.02) (6.5,1.78) (7.0,2.24) (7.5,2.32) (8.0,2.0)};
+  \draw[black!35,dashed] (0,2.32) -- (8.2,2.32);
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.1,2.32) {$1$};
+  \draw[<->,diagblu] (2.5,0.45) -- (7.5,0.45);
+  \node[font=\diagminimo,color=diagblu,anchor=south] at (5.0,0.5) {periodo $2\pi/\Omega$};
+\end{tikzpicture}}
+
+\newcommand{\DiagMappaCorso}{%
+\gdef\ultimadidascalia{Ogni capitolo presuppone il precedente e nulla di più: i richiami incrociati sono espliciti nel testo.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,
+  c/.style={draw=rulecol,fill=softbg,rounded corners=2pt,inner sep=3pt,
+            font=\scriptsize,align=center,text width={2.35cm*\figscalaslide},minimum height=1.05cm}]
+  \node[c,draw=diagblu,fill=diagblu!10] (a) at (0,0) {\textbf{1}\\ fondamenti\\ un qubit};
+  \node[c,draw=diagverde,fill=diagverde!10] (b) at (3.0,0) {\textbf{2}\\ registri\\ entanglement};
+  \node[c,draw=arsaccent,fill=arsaccent!10] (c) at (6.0,0) {\textbf{3--5}\\ algoritmi\\ e complessità};
+  \node[c,draw=black!45,fill=black!5] (d) at (9.0,0) {\textbf{6--8}\\ crittografia\\ post-quantistica};
+  \foreach \i/\j in {a/b, b/c, c/d} \draw[->,arsgray] (\i) -- (\j);
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.8cm*\figscalaslide}] at (0,-0.68) {postulati, Bloch, porte};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.8cm*\figscalaslide}] at (3.0,-0.68) {CHSH, oracoli, Simon};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.8cm*\figscalaslide}] at (6.0,-0.68) {Grover, Fourier, Shor};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.8cm*\figscalaslide}] at (9.0,-0.68) {reticoli, firme, migrazione};
+\end{tikzpicture}}
+
+\newcommand{\DiagErroreStatistico}{%
+\gdef\ultimadidascalia{Per guadagnare una cifra decimale occorrono cento volte più esecuzioni. È la stessa legge del campionamento classico, e vale per ogni stima ottenuta da misure ripetute.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.6,0) node[right,font=\diagminimo]{$N$ (scala log)};
+  \draw[->,black!55] (0,0) -- (0,2.9) node[above,font=\diagminimo]{errore};
+  \draw[arsaccent,line width=1.2pt] plot coordinates
+    {(0.5,2.5) (2.2,1.75) (3.9,1.0) (5.6,0.5) (7.3,0.2)};
+  \node[font=\scriptsize,color=arsaccent,anchor=west] at (4.2,1.15) {$\propto N^{-1/2}$};
+  \foreach \x/\n in {0.5/{$10^{2}$}, 2.2/{$10^{3}$}, 3.9/{$10^{4}$}, 5.6/{$10^{5}$}, 7.3/{$10^{6}$}}{
+    \node[font=\diagminimo,color=arsgray,anchor=north] at (\x,-0.08) {\n};}
+\end{tikzpicture}}
+
+\newcommand{\DiagQubitFisici}{%
+\gdef\ultimadidascalia{Il formalismo non dipende dalla realizzazione: qualunque sistema a due livelli ben isolato è un qubit. Le differenze riguardano tempo di coerenza, velocità e connettività.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \foreach \i/\nome/\due/\col in {
+    0/{spin nucleare}/{$\ket{\uparrow},\ \ket{\downarrow}$}/diagblu,
+    1/{polarizzazione}/{$\ket{H},\ \ket{V}$}/diagverde,
+    2/{livelli atomici}/{fondamentale, eccitato}/arsaccent,
+    3/{circuito superconduttore}/{due livelli di carica}/diagblu}{
+    \draw[draw=\col,fill=\col!8,rounded corners=2pt] (\i*2.95,0.0) rectangle (\i*2.95+2.65,2.9);
+    \node[font=\diagminimo\bfseries,color=\col,anchor=north,align=center,text width={2.35cm*\figscalaslide}]
+      at (\i*2.95+1.32,2.78) {\nome};
+    \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.35cm*\figscalaslide}]
+      at (\i*2.95+1.32,1.35) {\due};}
+\end{tikzpicture}}
+
+% =====================================================================
+%  Capitolo 3: amplificazione, trasformata, fattorizzazione
+% =====================================================================
+
+\newcommand{\DiagGroverPiano}{%
+\gdef\ultimadidascalia{Lo stato resta sempre nel piano generato dai due vettori, e la ricerca diventa una rotazione in due dimensioni. L'arco segnato vale $2\vartheta$ per costruzione: la figura è generata da $\sin\vartheta=\sqrt{1/N}$ con $N=16$, e i nomi degli assi sono quelli introdotti nella diapositiva precedente.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \pgfmathsetmacro{\th}{asin(sqrt(1/16))}
+  \draw[->,black!55] (0,0) -- (5.2,0)
+    node[right,font=\scriptsize]{$\ket\alpha$: non soluzioni};
+  \draw[->,black!55] (0,0) -- (0,3.6)
+    node[above,font=\scriptsize]{$\ket\beta$: la soluzione};
+  \draw[->,diagblu,line width=1.1pt] (0,0) -- (\th:4.3);
+  \node[font=\scriptsize,color=diagblu,anchor=west] at (\th:4.4) {$\ket{s}$ iniziale};
+  \draw[->,arsaccent,line width=1.1pt] (0,0) -- (3*\th:4.3);
+  \node[font=\scriptsize,color=arsaccent,anchor=south west] at (3*\th:4.4) {dopo un'iterazione};
+  \draw[arsgray,line width=0.5pt] (\th:1.7) arc (\th:3*\th:1.7);
+  \node[font=\scriptsize,color=arsgray,anchor=west] at (2*\th:1.85) {$2\vartheta$};
+\end{tikzpicture}}
+
+\newcommand{\DiagGroverRotazione}{%
+\gdef\ultimadidascalia{L'oracolo riflette rispetto all'asse $\ket\alpha$ delle non soluzioni, la diffusione rispetto a $\ket{s}$. La composizione di due riflessioni è una rotazione, di angolo pari al doppio di quello fra i due assi. Gli angoli del disegno sono calcolati da $\sin\vartheta=\sqrt{1/N}$ con $N=16$, quindi il vettore finale forma esattamente il triplo dell'angolo iniziale.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  % geometria calcolata: nessuna coordinata collocata a mano
+  \pgfmathsetmacro{\th}{asin(sqrt(1/16))}   % 14,478 gradi
+  \draw[black!30] (0,0) -- (5.0,0);
+  \draw[->,diagblu,line width=1pt] (0,0) -- (\th:3.8);
+  \node[font=\scriptsize,color=diagblu,anchor=west] at (\th:3.9) {$\ket\psi$};
+  \draw[->,diagverde,line width=1pt] (0,0) -- (-\th:3.8);
+  \node[font=\scriptsize,color=diagverde,anchor=west] at (-\th:3.9) {dopo l'oracolo};
+  \draw[->,arsaccent,line width=1.2pt] (0,0) -- (3*\th:3.8);
+  \node[font=\scriptsize,color=arsaccent,anchor=south west] at (3*\th:3.9) {dopo la diffusione};
+  \draw[arsaccent,line width=0.5pt] (\th:2.0) arc (\th:3*\th:2.0);
+  \node[font=\scriptsize,color=arsaccent,anchor=west] at (2*\th:2.15) {$2\vartheta$};
+\end{tikzpicture}}
+
+\newcommand{\DiagGroverProbabilita}{%
+\gdef\ultimadidascalia{La probabilità è periodica: iterare oltre l'ottimo la fa diminuire. Non è un algoritmo che migliora indefinitamente, e occorre conoscere $N$ per fermarsi al momento giusto. La curva è tracciata da $\Prob=\sin^{2}((2k+1)\vartheta)$ con $N=16$: il massimo cade in $k=2{,}61$ e il minimo in $k=5{,}72$, e la retta dell'ottimo passa per il massimo anziché accanto.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \pgfmathsetmacro{\th}{asin(sqrt(1/16))}      % gradi
+  \pgfmathsetmacro{\kopt}{90/(2*\th)-0.5}      % 2,608
+  \draw[->,black!55] (0,0) -- (9.4,0) node[right,font=\scriptsize]{iterazioni $k$};
+  \draw[->,black!55] (0,0) -- (0,3.2) node[above,font=\scriptsize]{$\Prob$};
+  \draw[black!35,dashed] (0,2.75) -- (9.2,2.75);
+  \node[font=\scriptsize,color=arsgray,anchor=east] at (-0.1,2.75) {$1$};
+  % la curva discende dalla formula, campionata a passo costante
+  \draw[arsaccent,line width=1.2pt] plot[domain=0:9,samples=181,smooth]
+    (\x,{2.75*sin((2*\x+1)*\th)^2});
+  \draw[diagverde,dashed] (\kopt,0) -- (\kopt,2.75);
+  \node[font=\scriptsize,color=diagverde,anchor=north,align=center,text width={2.6cm*\figscalaslide}]
+    at (\kopt,-0.08) {ottimo\\ $k\simeq(\pi/4)\sqrt N$};
+\end{tikzpicture}}
+
+\newcommand{\DiagQFTcircuito}{%
+\gdef\ultimadidascalia{Ogni qubit riceve una Hadamard e poi rotazioni controllate di angolo dimezzato a ogni passo. Lo scambio finale rovescia l'ordine, che la costruzione produce invertito.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \foreach \i in {0,1,2}{\draw[black!55] (0,1.1-\i*0.85) -- (9.4,1.1-\i*0.85);
+    \node[font=\scriptsize,anchor=east] at (-0.1,1.1-\i*0.85) {$q_\i$};}
+  \foreach \x/\y/\g in {1.0/1.1/{H}, 4.3/0.25/{H}, 7.2/-0.6/{H}}{
+    \draw[draw=black,fill=white] (\x-0.3,\y-0.28) rectangle (\x+0.3,\y+0.28);
+    \node[font=\diagminimo] at (\x,\y) {$\g$};}
+  \foreach \x/\ya/\yb/\r in {2.0/1.1/0.25/{R_2}, 3.0/1.1/-0.6/{R_3}, 5.3/0.25/-0.6/{R_2}}{
+    \filldraw[black] (\x,\ya) circle (1.8pt);
+    \draw[black] (\x,\ya) -- (\x,\yb);
+    \draw[draw=black,fill=white] (\x-0.26,\yb-0.24) rectangle (\x+0.26,\yb+0.24);
+    \node[font=\diagminimo] at (\x,\yb) {$\r$};}
+  \draw[diagverde,line width=0.8pt] (8.6,1.1) -- (8.6,-0.6);
+  \filldraw[diagverde] (8.6,1.1) circle (1.8pt);
+  \filldraw[diagverde] (8.6,-0.6) circle (1.8pt);
+  \node[font=\diagminimo,color=diagverde,anchor=north] at (8.6,-0.9) {scambio};
+\end{tikzpicture}}
+
+\newcommand{\DiagQPEcircuito}{%
+\gdef\ultimadidascalia{Le potenze controllate scrivono nelle fasi del registro superiore i multipli di $\varphi$; la trasformata inversa li converte in un numero binario leggibile.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \foreach \i in {0,1,2}{\draw[black!55] (0,1.2-\i*0.72) -- (9.6,1.2-\i*0.72);}
+  \draw[black!55,line width=1.2pt] (0,-1.3) -- (9.6,-1.3);
+  \node[font=\diagminimo,anchor=east] at (-0.1,0.48) {registro di fase};
+  \node[font=\diagminimo,anchor=east] at (-0.1,-1.3) {autostato $\ket u$};
+  \draw[draw=rulecol,fill=softbg,rounded corners=1pt] (0.7,-0.3) rectangle (1.5,1.5);
+  \node[font=\scriptsize,rotate=90] at (1.1,0.6) {$H^{\otimes m}$};
+  \foreach \x/\y/\p in {2.6/1.2/{U^{4}}, 4.0/0.48/{U^{2}}, 5.4/-0.24/{U^{1}}}{
+    \filldraw[black] (\x,\y) circle (1.8pt);
+    \draw[black] (\x,\y) -- (\x,-1.3);
+    \draw[draw=black,fill=white] (\x-0.36,-1.56) rectangle (\x+0.36,-1.04);
+    \node[font=\diagminimo] at (\x,-1.3) {$\p$};}
+  \draw[draw=diagverde,fill=diagverde!10,rounded corners=1pt] (6.6,-0.3) rectangle (7.8,1.5);
+  \node[font=\scriptsize,color=diagverde,rotate=90] at (7.2,0.6) {QFT$^{\dagger}$};
+  \node[font=\diagminimo,anchor=west] at (8.2,0.6) {misura};
+\end{tikzpicture}}
+
+\newcommand{\DiagRiduzioneShor}{%
+\gdef\ultimadidascalia{Tre passi su quattro sono classici e noti da secoli. La parte quantistica serve unicamente a determinare il periodo, che classicamente costerebbe tempo subesponenziale.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,
+  b/.style={draw=rulecol,fill=softbg,rounded corners=2pt,inner sep=3pt,
+            font=\scriptsize,align=center,text width={2.5cm*\figscalaslide},minimum height=1.0cm}]
+  \node[b,draw=diagblu,fill=diagblu!10] (a) at (0,0) {fattorizzare $N$};
+  \node[b,draw=diagblu,fill=diagblu!10] (b) at (3.1,0) {scegliere $a$\\ e cercare $r$};
+  \node[b,draw=arsaccent,fill=arsaccent!10] (c) at (6.2,0) {stima di fase\\ (quantistica)};
+  \node[b,draw=diagverde,fill=diagverde!10] (d) at (9.3,0) {$\gcd(a^{r/2}\pm1,N)$};
+  \foreach \i/\j in {a/b, b/c, c/d} \draw[->,arsgray] (\i) -- (\j);
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.9cm*\figscalaslide}] at (0,-0.65) {aritmetica classica};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.9cm*\figscalaslide}] at (3.1,-0.65) {aritmetica classica};
+  \node[font=\diagminimo,color=arsaccent,anchor=north,align=center,text width={2.9cm*\figscalaslide}] at (6.2,-0.65) {unico passo quantistico};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={2.9cm*\figscalaslide}] at (9.3,-0.65) {algoritmo di Euclide};
+\end{tikzpicture}}
+
+\newcommand{\DiagPeriodoMisura}{%
+\gdef\ultimadidascalia{Con $r=4$ compaiono quattro picchi. La loro spaziatura è $2^{m}/r$: dalla posizione di uno solo, mediante frazioni continue, si risale a $r$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (10.0,0) node[right,font=\diagminimo]{esito $y$};
+  \draw[->,black!55] (0,0) -- (0,2.8) node[above,font=\diagminimo]{$\Prob$};
+  \foreach \x in {0.4, 2.7, 5.0, 7.3}{
+    \draw[arsaccent,line width=2.4pt] (\x,0) -- (\x,2.4);
+    \foreach \d in {-0.34,-0.17,0.17,0.34}{
+      \draw[arsaccent!45,line width=1.6pt] (\x+\d,0) -- (\x+\d,{0.28/(abs(\d)*6)});}}
+  \foreach \x/\k in {0.4/0, 2.7/1, 5.0/2, 7.3/3}{
+    \node[font=\scriptsize,color=arsgray,anchor=north] at (\x,-0.08) {$\k\,2^{m}/r$};}
+\end{tikzpicture}}
+
+\newcommand{\DiagRisorseRSA}{%
+\gdef\ultimadidascalia{Il fattore mille fra qubit logici e fisici è il costo della correzione d'errore, e dipende dal tasso di errore per porta. Le stime pubblicate si sono ridotte di oltre un ordine di grandezza fra il 2019 e oggi, per miglioramenti nei codici e non nei dispositivi.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[draw=diagblu,fill=diagblu!10,rounded corners=2pt] (0,1.2) rectangle (3.0,2.4);
+  \node[font=\diagminimo,color=diagblu,align=center,text width={2.7cm*\figscalaslide}] at (1.5,1.8)
+    {algoritmo puro\\ $\approx 4000$ qubit logici};
+  \draw[->,arsaccent,line width=1pt] (3.2,1.8) -- (4.6,1.8);
+  \node[font=\diagminimo,color=arsaccent,anchor=south,align=center,text width={1.6cm*\figscalaslide}] at (3.9,1.9) {correzione d'errore};
+  \draw[draw=arsaccent,fill=arsaccent!10,rounded corners=2pt] (4.8,1.2) rectangle (8.0,2.4);
+  \node[font=\diagminimo,color=arsaccent,align=center,text width={2.9cm*\figscalaslide}] at (6.4,1.8)
+    {realizzazione\\ alcuni milioni di qubit fisici};
+  \draw[draw=diagverde,fill=diagverde!10,rounded corners=2pt] (8.4,1.2) rectangle (11.4,2.4);
+  \node[font=\diagminimo,color=diagverde,align=center,text width={2.7cm*\figscalaslide}] at (9.9,1.8)
+    {tempo di esecuzione\\ alcune ore};
+  \draw[->,arsgray] (8.1,1.8) -- (8.3,1.8);
+\end{tikzpicture}}
+
+\newcommand{\DiagConteggio}{%
+\gdef\ultimadidascalia{L'angolo iniziale porta l'informazione sul numero di soluzioni. Applicando la stima di fase all'operatore di Grover se ne ricava $\vartheta$, e quindi $M$, senza esibire alcuna soluzione.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[black!35] (0,0) circle (2.0);
+  \draw[->,black!55] (-2.4,0) -- (2.4,0) node[right,font=\diagminimo]{$\ket\alpha$};
+  \draw[->,black!55] (0,-0.4) -- (0,2.4) node[above,font=\diagminimo]{$\ket\beta$};
+  % angoli calcolati da sin(theta)=sqrt(M/N) con N=256: 3,58 / 14,48 / 30,00
+  \foreach \m/\col in {1/diagblu, 16/diagverde, 64/arsaccent}{
+    \pgfmathsetmacro{\ang}{asin(sqrt(\m/256))}
+    \draw[->,\col,line width=1pt] (0,0) -- (\ang:2.0);
+    \node[font=\scriptsize,color=\col,anchor=west] at (\ang:2.15) {$M=\m$};}
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={5.4cm*\figscalaslide}] at (3.6,0.6)
+    {$\sin\vartheta=\sqrt{M/N}$, qui con $N=256$\\[2mm]
+     Stimare $\vartheta$ equivale a contare le soluzioni: $M=N\sin^{2}\vartheta$.};
+\end{tikzpicture}}
+
+\newcommand{\DiagSogliaCodice}{%
+\gdef\ultimadidascalia{Sotto la soglia l'errore logico decade esponenzialmente nella distanza; sopra, aumentare il codice non serve a nulla. È la ragione per cui il tasso di errore per porta pesa più del numero di qubit.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.6,0) node[right,font=\diagminimo]{distanza $d$ del codice};
+  \draw[->,black!55] (0,0) -- (0,3.2) node[above,font=\diagminimo]{errore logico (log)};
+  \draw[arsaccent,line width=1.2pt] (0.4,2.9) -- (7.8,2.9);
+  \node[font=\scriptsize,color=arsaccent,anchor=west] at (4.0,3.05) {$p=10^{-2}$: sopra soglia, non migliora};
+  \draw[diagblu,line width=1.2pt] (0.4,2.6) -- (7.8,0.5);
+  \node[font=\scriptsize,color=diagblu,anchor=west] at (5.2,0.85) {$p=10^{-3}$};
+  \draw[diagverde,line width=1.2pt] (0.4,2.2) -- (7.8,0.15);
+  \node[font=\scriptsize,color=diagverde,anchor=west] at (5.2,0.3) {$p=10^{-4}$};
+\end{tikzpicture}}
+
+\newcommand{\DiagDueVantaggi}{%
+\gdef\ultimadidascalia{La distinzione governa le scelte crittografiche: RSA va sostituito, AES va soltanto allungato. Confondere le due colonne è l'errore più frequente nelle discussioni divulgative.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[draw=arsaccent,fill=arsaccent!8,rounded corners=3pt] (0,0) rectangle (5.4,2.6);
+  \node[font=\scriptsize\bfseries,color=arsaccent,anchor=north] at (2.7,2.48) {vantaggio esponenziale};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=left,text width={4.9cm*\figscalaslide}] at (2.7,2.0)
+    {$\bullet$ richiede struttura algebrica\\ $\bullet$ Simon, Shor, stima di fase\\ $\bullet$ raddoppiare i parametri non è sufficiente\\ $\bullet$ impone di cambiare algoritmo};
+  \draw[draw=diagblu,fill=diagblu!8,rounded corners=3pt] (6.0,0) rectangle (11.4,2.6);
+  \node[font=\scriptsize\bfseries,color=diagblu,anchor=north] at (8.7,2.48) {vantaggio quadratico};
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=left,text width={4.9cm*\figscalaslide}] at (8.7,2.0)
+    {$\bullet$ non richiede alcuna struttura\\ $\bullet$ Grover, amplificazione\\ $\bullet$ raddoppiare la chiave lo annulla\\ $\bullet$ non impone di cambiare algoritmo};
+\end{tikzpicture}}
+
+\newcommand{\DiagOrdineGruppo}{%
+\gdef\ultimadidascalia{Il logaritmo discreto chiede, dato $y=g^{x}$, di determinare $x$. La struttura ciclica è la stessa che rende trattabile la ricerca del periodo, e l'algoritmo si adatta con modifiche modeste.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[black!35] (0,0) circle (1.7);
+  \foreach \k/\v in {1/3, 2/2, 3/6, 4/4, 5/5, 6/1}{
+    \filldraw[arsaccent] ({90-\k*60}:1.7) circle (2.2pt);
+    \node[font=\scriptsize,color=arsgray] at ({90-\k*60}:2.05) {$3^{\k}{=}\v$};}
+  \draw[->,arsaccent,line width=0.7pt] (30:1.55) arc (30:-25:1.55);
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={5.6cm*\figscalaslide}] at (2.8,0)
+    {Le potenze di $3$ modulo $7$ percorrono tutti i sei residui non nulli prima di tornare a $1$: l'elemento è un generatore, e l'ordine del gruppo è $6$.};
+\end{tikzpicture}}
+
+\newcommand{\DiagConfrontoModelli}{%
+\gdef\ultimadidascalia{Il confronto non ha un verso unico: le prime due righe favoriscono il modello classico, le successive tre quello quantistico, l'ultima di nuovo il classico. Nessun modello domina l'altro su tutte le voci.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \node[font=\scriptsize\bfseries,anchor=west] at (0,3.3) {operazione};
+  \node[font=\scriptsize\bfseries,anchor=west,color=diagblu] at (4.2,3.3) {classico};
+  \node[font=\scriptsize\bfseries,anchor=west,color=arsaccent] at (8.0,3.3) {quantistico};
+  \draw[black!30] (0,3.1) -- (11.6,3.1);
+  \foreach \i/\op/\cl/\qu in {
+    0/{leggere lo stato}/{una operazione}/{molte esecuzioni, solo moduli},
+    1/{copiare}/{sempre possibile}/{vietato},
+    2/{sommare contributi}/{additivi}/{possono cancellarsi},
+    3/{ricerca in $N$}/{$N/2$}/{$(\pi/4)\sqrt N$},
+    4/{trasformata}/{$O(N\log N)$, leggibile}/{$O(n^{2})$, non leggibile},
+    5/{fattorizzare}/{subesponenziale}/{polinomiale},
+    6/{errore per operazione}/{$\sim10^{-18}$}/{$\sim10^{-3}$}}{
+    \node[font=\diagminimo,anchor=west] at (0,2.75-\i*0.42) {\op};
+    \node[font=\diagminimo,anchor=west,color=diagblu] at (4.2,2.75-\i*0.42) {\cl};
+    \node[font=\diagminimo,anchor=west,color=arsaccent] at (8.0,2.75-\i*0.42) {\qu};}
+\end{tikzpicture}}
+
+% =====================================================================
+%  Capitolo 3, seconda serie
+% =====================================================================
+
+\newcommand{\DiagRicercaClassica}{%
+\gdef\ultimadidascalia{Ogni interrogazione esclude un solo ingresso: la posizione di $w$ è uniforme, e il numero atteso di tentativi vale $(N+1)/2$. Nessun ordine di scansione migliora la media, poiché la funzione non offre alcuna indicazione.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \foreach \i in {0,...,9}{
+    \draw[draw=rulecol,fill=softbg,rounded corners=1pt] (\i*1.05,0) rectangle (\i*1.05+0.9,0.75);}
+  \draw[draw=arsaccent,fill=arsaccent!25,rounded corners=1pt] (6*1.05,0) rectangle (6*1.05+0.9,0.75);
+  \node[font=\diagminimo,color=arsaccent] at (6*1.05+0.45,0.375) {$w$};
+  \foreach \i in {0,...,6}{\draw[->,diagblu,line width=0.6pt] (\i*1.05+0.45,-0.25) -- (\i*1.05+0.45,-0.05);}
+  \node[font=\diagminimo,color=diagblu,anchor=north] at (3.2,-0.4) {sette interrogazioni prima di trovarla};
+\end{tikzpicture}}
+
+\newcommand{\DiagAmpiezzeIterazioni}{%
+\gdef\ultimadidascalia{La barra in rosso è l'ampiezza della soluzione. L'oracolo ne cambia il segno senza toccarne il modulo; la diffusione la porta a $1$ mentre annulla le altre. Nel caso $N=4$ una sola iterazione è esatta.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \foreach \g/\x/\hs/\ha/\lab in {0/0/0.60/0.60/{iniziale}, 1/3.3/0.60/-0.60/{dopo l'oracolo},
+                                  2/6.6/1.50/0.30/{dopo la diffusione}}{
+    \draw[black!45] (\x,0) -- (\x+2.6,0);
+    \foreach \i in {0,...,3}{
+      \ifnum\i=3
+        \draw[arsaccent,line width=3pt] (\x+0.4+\i*0.6,0) -- (\x+0.4+\i*0.6,\hs);
+      \else
+        \draw[diagblu,line width=3pt] (\x+0.4+\i*0.6,0) -- (\x+0.4+\i*0.6,\ha);
+      \fi}
+    \node[font=\diagminimo,color=arsgray,anchor=north] at (\x+1.3,-0.75) {\lab};}
+\end{tikzpicture}}
+
+\newcommand{\DiagLimiteInferiore}{%
+\gdef\ultimadidascalia{Confrontando l'evoluzione con l'oracolo che marca $w$ e quella con l'oracolo nullo, la loro distanza cresce al più come $k/\sqrt N$. Perché la misura le distingua occorre che raggiunga l'unità, da cui $k=\Omega(\sqrt N)$: Grover è ottimale.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[->,black!55] (0,0) -- (8.8,0) node[right,font=\diagminimo]{interrogazioni $k$};
+  \draw[->,black!55] (0,0) -- (0,3.0) node[above,font=\diagminimo]{distanza fra gli stati};
+  \draw[arsaccent,line width=1.2pt] (0.3,0.1) -- (8.0,2.6);
+  \node[font=\diagminimo,color=arsaccent,anchor=west] at (4.6,2.0) {cresce come $k/\sqrt N$};
+  \draw[black!35,dashed] (0,2.2) -- (8.4,2.2);
+  \node[font=\diagminimo,color=arsgray,anchor=east] at (-0.1,2.2) {soglia};
+  \draw[diagverde,dashed] (6.75,0) -- (6.75,2.2);
+  \node[font=\diagminimo,color=diagverde,anchor=north] at (6.75,-0.08) {$k\sim\sqrt N$};
+\end{tikzpicture}}
+
+\newcommand{\DiagDFTperiodica}{%
+\gdef\ultimadidascalia{La periodicità, distribuita su tutti i campioni nel primo dominio, diventa un singolo picco nel secondo. È la proprietà su cui si fondano tanto la ricerca del periodo quanto l'analisi di segnali classica.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \node[font=\scriptsize\bfseries,color=diagblu,anchor=south west] at (0,2.5) {successione, dominio del tempo};
+  \draw[black!45] (0,0.9) -- (4.6,0.9);
+  \foreach \i/\h in {0/0.5, 1/-0.5, 2/0.5, 3/-0.5, 4/0.5, 5/-0.5, 6/0.5, 7/-0.5}{
+    \draw[diagblu,line width=2.4pt] (0.3+\i*0.55,0.9) -- (0.3+\i*0.55,0.9+\h);}
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (2.3,0.2) {periodo $r=2$};
+  \node[font=\scriptsize\bfseries,color=arsaccent,anchor=south west] at (6.2,2.5) {trasformata, dominio delle frequenze};
+  \draw[black!45] (6.2,0.9) -- (10.8,0.9);
+  \foreach \i/\h in {0/0.03, 1/0.03, 2/1.4, 3/0.03, 4/0.03, 5/0.03, 6/0.03, 7/0.03}{
+    \draw[arsaccent,line width=2.4pt] (6.5+\i*0.55,0.9) -- (6.5+\i*0.55,0.9+\h);}
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (8.5,0.2) {picco in $k=N/r=4$};
+\end{tikzpicture}}
+
+\newcommand{\DiagFFTricorsione}{%
+\gdef\ultimadidascalia{La ricorsione $T(N)=2T(N/2)+O(N)$ produce un albero di $\log_2 N$ livelli, ciascuno di costo lineare: il totale è $O(N\log N)$. La struttura è la medesima che il circuito quantistico realizza con rotazioni controllate.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,
+  b/.style={draw=rulecol,fill=softbg,rounded corners=2pt,inner sep=2pt,font=\diagminimo,minimum width=1.5cm}]
+  \node[b,draw=arsaccent,fill=arsaccent!10] (a) at (4.6,2.4) {$N=8$};
+  \node[b,draw=diagblu,fill=diagblu!10] (b1) at (2.3,1.4) {pari, $N=4$};
+  \node[b,draw=diagblu,fill=diagblu!10] (b2) at (6.9,1.4) {dispari, $N=4$};
+  \node[b,draw=diagverde,fill=diagverde!10] (c1) at (0.9,0.4) {$N=2$};
+  \node[b,draw=diagverde,fill=diagverde!10] (c2) at (3.7,0.4) {$N=2$};
+  \node[b,draw=diagverde,fill=diagverde!10] (c3) at (5.5,0.4) {$N=2$};
+  \node[b,draw=diagverde,fill=diagverde!10] (c4) at (8.3,0.4) {$N=2$};
+  \foreach \x/\y in {a/b1, a/b2, b1/c1, b1/c2, b2/c3, b2/c4} \draw[->,arsgray] (\x) -- (\y);
+  \node[font=\scriptsize,color=arsgray,anchor=west] at (9.4,1.4) {$\log_2 N$ livelli};
+  \node[font=\diagminimo,color=arsgray,anchor=west] at (9.4,0.4) {$O(N)$ per livello};
+\end{tikzpicture}}
+
+\newcommand{\DiagFaseKickback}{%
+\gdef\ultimadidascalia{La fase dell'autovalore, inosservabile sul bersaglio perché globale, si trasferisce sul controllo dove diventa relativa e quindi misurabile. È il ritorno di fase del capitolo 2, impiegato qui come strumento di lettura.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[black!55] (0,0.9) -- (7.6,0.9);
+  \draw[black!55,line width=1.2pt] (0,-0.5) -- (7.6,-0.5);
+  \node[font=\diagminimo,anchor=east] at (-0.1,0.9) {controllo $\ket+$};
+  \node[font=\diagminimo,anchor=east] at (-0.1,-0.5) {autostato $\ket u$};
+  \filldraw[black] (3.2,0.9) circle (2pt);
+  \draw[black] (3.2,0.9) -- (3.2,-0.5);
+  \draw[draw=black,fill=white] (2.85,-0.78) rectangle (3.55,-0.22);
+  \node[font=\diagminimo] at (3.2,-0.5) {$U$};
+  \node[font=\scriptsize,color=arsaccent,anchor=south,align=center,text width={4.0cm*\figscalaslide}] at (5.6,1.0)
+    {$(\ket0+e^{2\pi\ii\varphi}\ket1)/\sqrt2$};
+  \node[font=\diagminimo,color=diagverde,anchor=north,align=center,text width={3.0cm*\figscalaslide}] at (5.6,-0.65) {$\ket u$ invariato};
+\end{tikzpicture}}
+
+\newcommand{\DiagRadiciUnita}{%
+\gdef\ultimadidascalia{Le fasi che compaiono nella trasformata sono queste radici. Nel caso $N=2$ si riducono a $\pm1$, e la trasformata degenera nella porta di Hadamard del capitolo 2.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \draw[black!30] (0,0) circle (1.9);
+  \draw[->,black!50] (-2.3,0) -- (2.5,0)
+     node[below right,font=\scriptsize,color=black!55]{$\Re$};
+  \draw[->,black!50] (0,-2.3) -- (0,2.5)
+     node[above left,font=\scriptsize,color=black!55]{$\Im$};
+  \foreach \k in {0,...,7}{
+    \filldraw[arsaccent] ({\k*45}:1.9) circle (2.2pt);
+    \node[font=\scriptsize,color=arsgray] at ({\k*45}:2.42) {$\omega^{\k}$};}
+  \draw[->,diagblu,line width=0.9pt] (0,0) -- (45:1.9);
+  \node[font=\diagminimo,color=diagblu,anchor=south west] at (0.7,0.55) {$\omega$};
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={5.4cm*\figscalaslide}] at (3.0,0.2)
+    {Con $N=8$ le potenze di $\omega=e^{2\pi\ii/8}$ percorrono gli otto vertici e tornano al punto di partenza. La somma di tutte vale zero, ed è l'identità che dimostra l'unitarietà della trasformata.};
+\end{tikzpicture}}
+
+\newcommand{\DiagPrecisioneFase}{%
+\gdef\ultimadidascalia{Con fase non rappresentabile la distribuzione si allarga attorno all'intero più vicino. Aggiungendo qubit il picco si stringe e la coda decade: la probabilità dell'esito corretto supera $4/\pi^{2}$ per ogni $m$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex]
+  \foreach \g/\x/\m in {0/0/{$m=3$}, 1/3.8/{$m=5$}, 2/7.6/{$m=8$}}{
+    \draw[black!45] (\x,0) -- (\x+3.0,0);
+    \node[font=\diagminimo,color=arsgray,anchor=north] at (\x+1.5,-0.7) {\m};}
+  \foreach \i/\h in {0/0.15, 1/0.35, 2/1.30, 3/0.95, 4/0.30, 5/0.15}{
+    \draw[diagblu,line width=2.2pt] (0.3+\i*0.5,0) -- (0.3+\i*0.5,\h);}
+  \foreach \i/\h in {0/0.08, 1/0.18, 2/1.75, 3/0.45, 4/0.14, 5/0.08}{
+    \draw[diagverde,line width=2.2pt] (4.1+\i*0.5,0) -- (4.1+\i*0.5,\h);}
+  \foreach \i/\h in {0/0.03, 1/0.06, 2/2.10, 3/0.12, 4/0.05, 5/0.03}{
+    \draw[arsaccent,line width=2.2pt] (7.9+\i*0.5,0) -- (7.9+\i*0.5,\h);}
+\end{tikzpicture}}
+
+\newcommand{\DiagCongruenzaQuadrati}{%
+\gdef\ultimadidascalia{La catena non contiene alcun elemento quantistico: è il metodo delle congruenze fra quadrati, impiegato dal Settecento e alla base del crivello quadratico. Il periodo fornisce il $b$ che il metodo richiede.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,>=Latex,
+  b/.style={draw=rulecol,fill=softbg,rounded corners=2pt,inner sep=3pt,font=\scriptsize,
+            align=center,text width={2.5cm*\figscalaslide},minimum height=0.95cm}]
+  \node[b,draw=diagblu,fill=diagblu!10] (a) at (0,0) {$a^{r}\equiv 1$\\ con $r$ pari};
+  \node[b,draw=diagblu,fill=diagblu!10] (b) at (3.2,0) {$b=a^{r/2}$\\ $b^{2}\equiv 1$};
+  \node[b,draw=diagverde,fill=diagverde!10] (c) at (6.4,0) {$N\mid(b-1)(b+1)$};
+  \node[b,draw=arsaccent,fill=arsaccent!10] (d) at (9.6,0) {$\gcd(b\mp1,N)$\\ fattori};
+  \foreach \x/\y in {a/b, b/c, c/d} \draw[->,arsgray] (\x) -- (\y);
+  \node[font=\diagminimo,color=arsgray,anchor=north,align=center,text width={3.0cm*\figscalaslide}] at (6.4,-0.62)
+    {purché $b\not\equiv\pm1$};
+\end{tikzpicture}}
+
+\newcommand{\DiagCostoShor}{%
+\gdef\ultimadidascalia{La parte quantistica domina il costo asintotico ma non la varietà dei passaggi: due dei tre blocchi sono algoritmi classici, e il primo e il terzo si eseguono su un elaboratore ordinario in millisecondi.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[draw=diagblu,fill=diagblu!18] (0,0.9) rectangle (2.2,3.0);
+  \node[font=\diagminimo,color=diagblu,align=center,text width={1.95cm*\figscalaslide}] at (1.1,1.95) {scelta di $a$\\ $O(\log N)$};
+  \draw[draw=arsaccent,fill=arsaccent!25] (2.4,0.9) rectangle (8.4,3.0);
+  \node[font=\diagminimo,color=arsaccent,align=center,text width={5.7cm*\figscalaslide}] at (5.4,1.95) {stima di fase: $O((\log N)^{3})$ porte quantistiche};
+  \draw[draw=diagverde,fill=diagverde!18] (8.6,0.9) rectangle (11.2,3.0);
+  \node[font=\diagminimo,color=diagverde,align=center,text width={2.35cm*\figscalaslide}] at (9.9,1.95) {Euclide e frazioni continue\\ $O((\log N)^{2})$};
+  \draw[<->,black!55] (0,0.55) -- (11.2,0.55);
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (5.6,0.45) {costo complessivo};
+\end{tikzpicture}}
+
+% =====================================================================
+%  Blocco informazione classica e quantistica (capitoli 4 e 5).
+%  Fino a questa aggiunta i moduli Q5_01-Q5_04 e Q4_02, Q4_04 erano
+%  privi di figure: 274 pagine di teoria dell'informazione senza alcun
+%  supporto visivo. I diagrammi che seguono coprono le nozioni che
+%  ammettono una lettura geometrica o combinatoria.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Entropia binaria: la curva e i valori usati nel testo
+% ---------------------------------------------------------------------
+\newcommand{\DiagEntropiaBinaria}{%
+\gdef\ultimadidascalia{L'entropia di una sorgente binaria vale zero agli estremi, dove l'esito è certo, e un bit a $p=1/2$, dove l'incertezza è massima. La curva è simmetrica rispetto a $p=1/2$: una sorgente che dà testa nove volte su dieci ha la stessa entropia di una che dà croce nove volte su dieci.}%
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.0cm,height=3.7cm,
+  xlabel={$p$},ylabel={$H_2(p)$ [bit]},
+  xmin=0,xmax=1,ymin=0,ymax=1.12,
+  domain=0.0015:0.9985,samples=200,
+  axis lines=left,
+  xtick={0,0.1,0.5,0.9,1},ytick={0,0.469,1},
+  yticklabels={$0$,$0{,}469$,$1$},
+  label style={font=\scriptsize},tick label style={font=\diagminimo},
+  grid=major,grid style={black!8}]
+  \addplot[diagblu,line width=1.1pt]{-x*log2(x)-(1-x)*log2(1-x)};
+  \addplot[only marks,mark=*,mark size=1.4pt,arsaccent]
+     coordinates {(0.1,0.469) (0.5,1) (0.9,0.469)};
+  \draw[arsaccent,dashed,line width=0.4pt]
+     (axis cs:0.1,0) -- (axis cs:0.1,0.469) -- (axis cs:0.9,0.469) -- (axis cs:0.9,0);
+\end{axis}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Entropie congiunte e informazione mutua: la lettura insiemistica
+% ---------------------------------------------------------------------
+\newcommand{\DiagVennInformazione}{%
+\gdef\ultimadidascalia{Le tre regioni si sommano all'entropia congiunta. L'informazione mutua è la parte comune, cioè quanto conoscere una variabile riduce in media l'incertezza sull'altra; le parti esclusive sono le entropie condizionate. La rappresentazione è un ausilio mnemonico, non una dimostrazione.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \begin{scope}
+    \clip (3.05,0) circle (2.15);
+    \fill[arsaccent!16] (1.35,0) circle (2.15);
+  \end{scope}
+  \draw[diagblu,line width=0.9pt] (1.35,0) circle (2.15);
+  \draw[diagverde,line width=0.9pt] (3.05,0) circle (2.15);
+  \node[font=\scriptsize,color=diagblu] at (-0.2,1.75) {$H(X)$};
+  \node[font=\scriptsize,color=diagverde] at (4.6,1.75) {$H(Y)$};
+  \node[font=\scriptsize,color=diagblu,align=center] at (0.5,0) {$H(X\mid Y)$};
+  \node[font=\scriptsize,color=arsaccent,align=center] at (2.2,0) {$I(X;Y)$};
+  \node[font=\scriptsize,color=diagverde,align=center] at (3.9,0) {$H(Y\mid X)$};
+  \draw[rulecol,line width=0.5pt] (-0.9,-2.45) -- (5.3,-2.45);
+  \node[font=\scriptsize,color=arsgray,anchor=north] at (2.2,-2.55) {$H(X,Y)$: unione delle due regioni};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Insieme tipico: poche sequenze, quasi tutta la probabilita'
+% ---------------------------------------------------------------------
+\newcommand{\DiagInsiemeTipico}{%
+\gdef\ultimadidascalia{Le sequenze possibili sono $2^{n}$; quelle tipiche sono circa $2^{nH}$, e per $H<1$ costituiscono una frazione che si annulla esponenzialmente. Nondimeno la loro probabilità complessiva tende a uno: la compressione consiste nel numerare le sole sequenze tipiche, il che richiede $nH$ bit invece di $n$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[draw=rulecol,fill=black!4,rounded corners=3pt] (0,0) rectangle (8.6,4.2);
+  \node[font=\scriptsize,color=arsgray,anchor=north west] at (0.18,4.05)
+     {tutte le sequenze di lunghezza $n$: $2^{n}$};
+  \draw[draw=diagblu,fill=diagblu!16,rounded corners=3pt] (0.55,0.75) rectangle (3.35,2.95);
+  \node[font=\scriptsize,color=diagblu,align=center] at (1.95,1.85)
+     {insieme tipico\\ $\approx 2^{nH}$ sequenze};
+  \node[font=\diagminimo,color=diagblu,anchor=north,align=center] at (1.95,0.62)
+     {probabilità complessiva $\to 1$};
+  \node[font=\diagminimo,color=arsgray,anchor=west,text width={4.5cm*\figscalaslide}] at (3.9,2.0)
+     {ciascuna sequenza tipica ha probabilità circa $2^{-nH}$; le altre sono
+      innumerevoli e, prese insieme, quasi impossibili};
+  \node[font=\scriptsize,color=arsaccent,anchor=north] at (4.3,-0.25)
+     {frazione tipica $2^{-n(1-H)}\to 0$, probabilità tipica $\to 1$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Disuguaglianza di Jensen: la corda sta sotto la curva concava
+% ---------------------------------------------------------------------
+\newcommand{\DiagJensen}{%
+\gdef\ultimadidascalia{Per una funzione concava la corda che congiunge due punti del grafico giace sotto il grafico stesso. La media dei valori della funzione è quindi non superiore alla funzione della media, e da questa sola proprietà discendono la non negatività dell'entropia relativa e le tre disuguaglianze del capitolo.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[->,black!55] (0,0) -- (6.6,0) node[right,font=\diagminimo]{$x$};
+  \draw[->,black!55] (0,0) -- (0,3.7) node[above,font=\diagminimo]{$f(x)$};
+  \draw[diagblu,line width=1.1pt,domain=0.35:6.0,samples=80,smooth,variable=\x]
+     plot (\x,{1.35*ln(\x+0.55)+0.35});
+  \pgfmathsetmacro{\xa}{0.9}\pgfmathsetmacro{\ya}{1.35*ln(\xa+0.55)+0.35}
+  \pgfmathsetmacro{\xb}{5.4}\pgfmathsetmacro{\yb}{1.35*ln(\xb+0.55)+0.35}
+  \pgfmathsetmacro{\xm}{(\xa+\xb)/2}\pgfmathsetmacro{\ym}{(\ya+\yb)/2}
+  \pgfmathsetmacro{\yf}{1.35*ln(\xm+0.55)+0.35}
+  \draw[arsaccent,line width=0.9pt] (\xa,\ya) -- (\xb,\yb);
+  \filldraw[diagblu] (\xa,\ya) circle (1.5pt) (\xb,\yb) circle (1.5pt);
+  \filldraw[arsaccent] (\xm,\ym) circle (1.5pt);
+  \filldraw[diagverde] (\xm,\yf) circle (1.5pt);
+  \draw[black!35,dashed] (\xm,0) -- (\xm,\yf);
+  \draw[diagverde,line width=0.5pt,{Latex[length=1.5mm]}-{Latex[length=1.5mm]}]
+     (\xm+0.14,\ym) -- (\xm+0.14,\yf);
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (\xa,-0.1) {$x_1$};
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (\xb,-0.1) {$x_2$};
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (\xm,-0.1) {$\mathbb{E}[X]$};
+  \node[font=\diagminimo,color=diagverde,anchor=south west] at (\xm+0.30,\yf+0.10) {$f(\mathbb{E}[X])$};
+  \node[font=\diagminimo,color=arsaccent,anchor=north west] at (\xm+0.30,\ym-0.14) {$\mathbb{E}[f(X)]$};
+  \node[font=\diagminimo,color=arsgray,anchor=north east,text width={3.0cm*\figscalaslide},align=right] at (6.5,1.3)
+     {la distanza fra i due punti è l'entità della disuguaglianza};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Albero di Huffman dell'esempio a cinque simboli
+% ---------------------------------------------------------------------
+\newcommand{\DiagAlberoHuffman}{%
+\gdef\ultimadidascalia{L'albero dell'esempio a cinque simboli. Le tre fusioni procedono dai due pesi minori: prima $d$ ed $e$, poi $b$ e $c$, poi i due nodi risultanti. Il simbolo più probabile pende dalla radice e riceve una parola di un bit; gli altri quattro scendono di tre livelli.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,
+   nodo/.style={draw=rulecol,fill=black!4,rounded corners=2pt,inner sep=1.6pt,font=\diagminimo},
+   fog/.style={draw=diagblu,fill=diagblu!12,rounded corners=2pt,inner sep=2pt,font=\scriptsize}]
+  \node[nodo] (r) at (2.7,3.6) {$1{,}0$};
+  \node[fog]  (a) at (0.9,2.4) {$a$ \, $0{,}4$};
+  \node[nodo] (n6) at (4.55,2.4) {$0{,}6$};
+  \node[nodo] (n4) at (2.85,1.2) {$0{,}4$};
+  \node[nodo] (n2) at (6.25,1.2) {$0{,}2$};
+  \node[fog]  (b) at (2.0,0.0) {$b$ \, $0{,}2$};
+  \node[fog]  (c) at (3.7,0.0) {$c$ \, $0{,}2$};
+  \node[fog]  (d) at (5.4,0.0) {$d$ \, $0{,}1$};
+  \node[fog]  (e) at (7.1,0.0) {$e$ \, $0{,}1$};
+  \foreach \u/\v/\b in {r/a/0,r/n6/1,n6/n4/0,n6/n2/1,n4/b/0,n4/c/1,n2/d/0,n2/e/1}{
+     \draw[rulecol,line width=0.6pt] (\u) -- node[midway,font=\diagminimo,color=arsaccent,
+        inner sep=1pt,fill=white] {\b} (\v);}
+  \node[font=\diagminimo,color=arsgray,anchor=west,text width={4.1cm*\figscalaslide}] at (8.1,2.4)
+     {$\ell(a)=1$\\ $\ell(b)=\ell(c)=\ell(d)=\ell(e)=3$\\[0.6mm]
+      $L=2{,}2$ bit contro $H=2{,}122$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% I due canali classici di riferimento
+% ---------------------------------------------------------------------
+\newcommand{\DiagCanaliClassici}{%
+\gdef\ultimadidascalia{A sinistra il canale binario simmetrico inverte il bit con probabilità $p$ e non segnala l'inversione. A destra il canale a cancellazione perde il bit con probabilità $\varepsilon$, e il ricevente sa in quali posizioni ciò sia avvenuto. La differenza fra le due capacità misura il valore di quella segnalazione.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,
+   pt/.style={circle,fill=diagblu,inner sep=1.3pt}]
+  % --- BSC
+  \node[font=\scriptsize,color=arsgray] at (1.5,3.3) {canale binario simmetrico};
+  \node[pt] (x0) at (0.4,2.4) {}; \node[pt] (x1) at (0.4,0.9) {};
+  \node[pt] (y0) at (2.6,2.4) {}; \node[pt] (y1) at (2.6,0.9) {};
+  \node[font=\diagminimo,anchor=east] at (0.25,2.4) {$0$};
+  \node[font=\diagminimo,anchor=east] at (0.25,0.9) {$1$};
+  \node[font=\diagminimo,anchor=west] at (2.75,2.4) {$0$};
+  \node[font=\diagminimo,anchor=west] at (2.75,0.9) {$1$};
+  \draw[-{Latex[length=1.4mm]},diagverde,line width=0.8pt] (x0)--(y0)
+     node[midway,above,font=\diagminimo,color=diagverde]{$1-p$};
+  \draw[-{Latex[length=1.4mm]},diagverde,line width=0.8pt] (x1)--(y1)
+     node[midway,below,font=\diagminimo,color=diagverde]{$1-p$};
+  \draw[-{Latex[length=1.4mm]},arsaccent,line width=0.8pt] (x0)--(y1)
+     node[pos=0.28,above right,font=\diagminimo,color=arsaccent,inner sep=1pt]{$p$};
+  \draw[-{Latex[length=1.4mm]},arsaccent,line width=0.8pt] (x1)--(y0);
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (1.5,0.35) {$C=1-H_2(p)$};
+  \node[font=\diagminimo,color=arsaccent,anchor=north] at (1.5,-0.15) {$p=0{,}1$: $C=0{,}531$};
+  % --- BEC
+  \node[font=\scriptsize,color=arsgray] at (6.4,3.3) {canale a cancellazione};
+  \node[pt] (u0) at (5.3,2.4) {}; \node[pt] (u1) at (5.3,0.9) {};
+  \node[pt] (v0) at (7.5,2.7) {}; \node[pt] (vq) at (7.5,1.65) {}; \node[pt] (v1) at (7.5,0.6) {};
+  \node[font=\diagminimo,anchor=east] at (5.15,2.4) {$0$};
+  \node[font=\diagminimo,anchor=east] at (5.15,0.9) {$1$};
+  \node[font=\diagminimo,anchor=west] at (7.65,2.7) {$0$};
+  \node[font=\diagminimo,anchor=west] at (7.65,1.65) {$?$};
+  \node[font=\diagminimo,anchor=west] at (7.65,0.6) {$1$};
+  \draw[-{Latex[length=1.4mm]},diagverde,line width=0.8pt] (u0)--(v0)
+     node[midway,above,font=\diagminimo,color=diagverde]{$1-\varepsilon$};
+  \draw[-{Latex[length=1.4mm]},diagverde,line width=0.8pt] (u1)--(v1)
+     node[midway,below,font=\diagminimo,color=diagverde]{$1-\varepsilon$};
+  \draw[-{Latex[length=1.4mm]},diagocra,line width=0.8pt] (u0)--(vq);
+  \draw[-{Latex[length=1.4mm]},diagocra,line width=0.8pt] (u1)--(vq)
+     node[pos=0.42,below right,font=\diagminimo,color=diagocra,inner sep=1pt]{$\varepsilon$};
+  \node[font=\diagminimo,color=arsgray,anchor=north] at (6.4,0.35) {$C=1-\varepsilon$};
+  \node[font=\diagminimo,color=arsaccent,anchor=north] at (6.4,-0.15) {$\varepsilon=0{,}1$: $C=0{,}9$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Capacita' dei due canali a confronto
+% ---------------------------------------------------------------------
+\newcommand{\DiagCapacitaCanali}{%
+\gdef\ultimadidascalia{La capacità del canale a cancellazione decresce linearmente con la frazione di simboli persi. Quella del canale binario simmetrico crolla più rapidamente, si annulla a metà, dove l'uscita è indipendente dall'ingresso, e risale perché un'inversione quasi certa si corregge invertendo l'uscita.}%
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.0cm,height=3.7cm,
+  xlabel={probabilità di rumore},ylabel={capacità [bit per uso]},
+  xmin=0,xmax=1,ymin=0,ymax=1.12,
+  domain=0.0015:0.9985,samples=200,
+  axis lines=left,
+  xtick={0,0.1,0.5,1},ytick={0,0.531,1},
+  yticklabels={$0$,$0{,}531$,$1$},
+  label style={font=\scriptsize},tick label style={font=\diagminimo},
+  legend style={font=\diagminimo,draw=none,fill=none,at={(0.5,1.02)},anchor=south},
+  legend columns=2,
+  grid=major,grid style={black!8}]
+  \addplot[diagblu,line width=1.1pt]{1+x*log2(x)+(1-x)*log2(1-x)};
+  \addlegendentry{$C_{\rm BSC}=1-H_2(p)$}
+  \addplot[diagverde,line width=1.1pt,dashed,domain=0:1]{1-x};
+  \addlegendentry{$C_{\rm BEC}=1-\varepsilon$}
+  \addplot[only marks,mark=*,mark size=1.3pt,arsaccent]
+     coordinates {(0.1,0.531) (0.1,0.9)};
+  \node[font=\diagminimo,color=arsaccent,anchor=west] at (axis cs:0.14,0.9) {$0{,}9$};
+\end{axis}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Entropia relativa fra due distribuzioni
+% ---------------------------------------------------------------------
+\newcommand{\DiagEntropiaRelativa}{%
+\gdef\ultimadidascalia{L'entropia relativa misura il prezzo in bit di descrivere la sorgente vera $p$ con un codice costruito sul modello $q$. Si annulla soltanto quando le due distribuzioni coincidono, e cresce quando il modello assegna probabilità piccola a esiti frequenti. Minimizzare l'entropia incrociata equivale quindi a minimizzarla.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[->,black!55] (0,0) -- (7.4,0);
+  \draw[->,black!55] (0,0) -- (0,3.1) node[above,font=\diagminimo]{probabilità};
+  \foreach \i/\p/\q/\lab in {0/0.45/0.25/{$x_1$},1/0.30/0.20/{$x_2$},2/0.15/0.30/{$x_3$},3/0.10/0.25/{$x_4$}}{
+    \pgfmathsetmacro{\xb}{0.9+1.55*\i}
+    \draw[draw=diagblu,fill=diagblu!30] (\xb,0) rectangle (\xb+0.5,{5.6*\p});
+    \draw[draw=diagocra,fill=diagocra!25] (\xb+0.55,0) rectangle (\xb+1.05,{5.6*\q});
+    \node[font=\diagminimo,color=arsgray,anchor=north] at (\xb+0.52,-0.1) {\lab};}
+  \node[font=\diagminimo,color=diagblu,anchor=west] at (5.9,2.75) {$p$: sorgente vera};
+  \node[font=\diagminimo,color=diagocra,anchor=west] at (5.9,2.35) {$q$: modello adottato};
+  \node[font=\scriptsize,color=arsaccent,anchor=north,align=center] at (3.6,-0.85)
+     {$D(p\Vert q)=\sum_x p(x)\log_2\dfrac{p(x)}{q(x)}\ \ge 0$,\quad
+      con uguaglianza soltanto per $p=q$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Entropia di von Neumann letta sulla palla di Bloch
+% ---------------------------------------------------------------------
+\newcommand{\DiagBlochEntropia}{%
+\gdef\ultimadidascalia{Sezione della palla di Bloch. Gli stati puri stanno sulla superficie e hanno entropia nulla; allontanandosi dalla superficie la miscela cresce e con essa l'entropia, che raggiunge un bit al centro, dove lo stato è la miscela massima. L'entropia dipende dal solo raggio: $S=H_2\bigl((1+r)/2\bigr)$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \foreach \r/\c in {2.0/2,1.4/10,0.8/22,0.25/38}{
+     \draw[draw=none,fill=diagblu!\c] (0,0) circle (\r);}
+  \draw[diagblu,line width=1pt] (0,0) circle (2.0);
+  \foreach \r/\s in {1.4/{$S=0{,}39$},0.8/{$S=0{,}72$}}{
+     \draw[black!30,dashed,line width=0.4pt] (0,0) circle (\r);
+     \node[font=\diagminimo,color=arsgray,anchor=south,fill=white,inner sep=0.8pt]
+        at (200:\r) {\s};}
+  \filldraw[arsaccent] (0,0) circle (1.6pt);
+  \draw[-{Latex[length=1.6mm]},arsaccent,line width=0.9pt] (0,0) -- (35:2.0);
+  \node[font=\diagminimo,color=arsaccent,anchor=south west] at (25:1.15) {$r$};
+  \node[font=\scriptsize,color=diagblu,anchor=south] at (0,2.1) {stati puri: $S=0$};
+  \node[font=\scriptsize,color=arsaccent,anchor=north,align=center] at (0,-0.25)
+     {$\rho=I/2$\\ $S=1$};
+  \node[font=\diagminimo,color=arsgray,anchor=north west,text width={4.0cm*\figscalaslide}] at (2.4,2.0)
+     {il raggio $r$ è la lunghezza del vettore di Bloch: gli autovalori
+      valgono $(1\pm r)/2$ e l'entropia è quella binaria di tale coppia};
+  \node[font=\diagminimo,color=arsgray,anchor=north west,text width={4.0cm*\figscalaslide}] at (2.4,-0.9)
+     {la miscela non registra come sia stata preparata: ensemble diversi
+      con la stessa $\rho$ sono indistinguibili};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Purificazione
+% ---------------------------------------------------------------------
+\newcommand{\DiagPurificazione}{%
+\gdef\ultimadidascalia{Ogni stato misto si ottiene da uno stato puro di un sistema più grande ignorando una parte. Il riferimento non deve esistere fisicamente: la purificazione è uno strumento di dimostrazione, e la sua libertà di scelta è controllata dal fatto che due purificazioni dello stesso stato differiscono per un'unitaria sul solo riferimento.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,
+   box/.style={draw=rulecol,rounded corners=3pt,minimum height=1.5cm,font=\scriptsize}]
+  \draw[draw=diagverde,fill=diagverde!8,rounded corners=4pt] (0,-0.2) rectangle (5.4,2.5);
+  \node[font=\scriptsize,color=diagverde,anchor=north west] at (0.15,2.4)
+     {sistema composto in stato puro $\ket{\psi}_{AR}$};
+  \node[box,fill=diagblu!14,draw=diagblu,minimum width=2.0cm] (A) at (1.4,0.85) {$A$};
+  \node[box,fill=black!5,minimum width=2.0cm] (R) at (4.0,0.85) {$R$: riferimento};
+  \draw[diagblu,line width=0.9pt] (A) -- (R);
+  \draw[-{Latex[length=2mm]},arsaccent,line width=0.9pt] (5.7,1.15) -- (7.0,1.15)
+     node[midway,above,font=\diagminimo,color=arsaccent]{$\tr_R$};
+  \node[box,fill=diagblu!14,draw=diagblu,minimum width=2.2cm] (rho) at (8.3,1.15)
+     {$\rho_A$ misto};
+  \node[font=\diagminimo,color=arsgray,anchor=north,text width={3.2cm*\figscalaslide},align=center] at (8.3,0.25)
+     {$S(\rho_A)=S(\rho_R)$: le due parti hanno la stessa entropia};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Distanza in traccia e fedelta' su due stati puri
+% ---------------------------------------------------------------------
+\newcommand{\DiagDistanzaTraccia}{%
+\gdef\ultimadidascalia{Per due stati puri di un qubit la distanza in traccia è il seno dell'angolo che li separa sulla sfera, e la fedeltà il coseno del semiangolo fra i vettori di stato. Stati vicini sulla sfera sono difficili da distinguere: la probabilità di errore della misura ottimale vale $\bigl(1-D\bigr)/2$.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \draw[black!25] (0,0) circle (2.1);
+  \draw[black!20,dashed] (-2.1,0) -- (2.1,0);
+  \draw[-{Latex[length=1.7mm]},diagblu,line width=1pt] (0,0) -- (68:2.1);
+  \draw[-{Latex[length=1.7mm]},diagverde,line width=1pt] (0,0) -- (18:2.1);
+  \node[font=\scriptsize,color=diagblu,anchor=south west] at (68:2.15) {$\ket{\psi_0}$};
+  \node[font=\scriptsize,color=diagverde,anchor=west] at (18:2.2) {$\ket{\psi_1}$};
+  \draw[arsaccent,line width=0.8pt] (68:2.1) -- (18:2.1);
+  \node[font=\diagminimo,color=arsaccent,anchor=west] at (43:2.35) {corda};
+  \draw[black!45] (0.75,0) arc (0:18:0.75);
+  \draw[black!45] (0:0.95) arc (0:68:0.95);
+  \node[font=\diagminimo,color=arsgray] at (42:1.25) {$\theta$};
+  \node[font=\scriptsize,color=arsgray,anchor=west,text width={4.3cm*\figscalaslide}] at (2.7,0.55)
+     {$D(\rho_0,\rho_1)=\sin\theta$\\[0.8mm]
+      $F=\lvert\braket{\psi_0}{\psi_1}\rvert=\cos(\theta/2)$\\[0.8mm]
+      $P_e=\dfrac{1-D}{2}$};
+  \node[font=\diagminimo,color=arsgray,anchor=west,text width={4.3cm*\figscalaslide}] at (2.7,-1.3)
+     {stati ortogonali: $\theta$ retto sulla sfera corrisponde a
+      $D=1$ e discriminazione certa};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% La catena di Holevo: dal simbolo classico all'esito della misura
+% ---------------------------------------------------------------------
+\newcommand{\DiagCatenaHolevo}{%
+\gdef\ultimadidascalia{La catena che va dal simbolo classico all'esito della misura attraversa una codifica in stati quantistici. L'informazione mutua fra estremi non può superare $\chi$, che a sua volta non supera l'entropia della sorgente; il primo confine è saturato solo da stati ortogonali, e la perdita fra i due misura la sovrapposizione degli stati impiegati.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,
+   st/.style={draw=rulecol,fill=black!4,rounded corners=3pt,minimum height=1.1cm,
+              minimum width=2.1cm,font=\scriptsize,align=center}]
+  \node[st,fill=diagverde!12,draw=diagverde] (X) at (0,0) {$X$\\ \diagminimo simbolo};
+  \node[st,fill=diagblu!12,draw=diagblu] (P) at (2.9,0) {$\rho_x$\\ \diagminimo preparazione};
+  \node[st] (N) at (5.8,0) {$\mathcal{N}$\\ \diagminimo canale};
+  \node[st,fill=diagocra!14,draw=diagocra] (M) at (8.7,0) {POVM\\ \diagminimo misura};
+  \node[st,fill=diagverde!12,draw=diagverde] (Y) at (11.6,0) {$Y$\\ \diagminimo esito};
+  \foreach \u/\v in {X/P,P/N,N/M,M/Y}{
+     \draw[-{Latex[length=1.8mm]},rulecol,line width=0.8pt] (\u) -- (\v);}
+  \draw[arsaccent,line width=0.7pt,{Latex[length=1.5mm]}-{Latex[length=1.5mm]}]
+     (0,-1.0) -- (11.6,-1.0);
+  \node[font=\scriptsize,color=arsaccent,anchor=north] at (5.8,-1.1) {$I(X;Y)$};
+  \node[font=\scriptsize,color=arsgray,anchor=south,align=center] at (5.8,1.05)
+     {$I(X;Y)\ \le\ \chi=S\bigl(\textstyle\sum_x p_x\rho_x\bigr)-\sum_x p_x S(\rho_x)\ \le\ H(X)$};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Le capacita' del canale di dephasing
+% ---------------------------------------------------------------------
+\newcommand{\DiagCapacitaQuantistiche}{%
+\gdef\ultimadidascalia{Il canale di dephasing conserva le popolazioni e riduce le coerenze. La capacità classica resta massima per qualunque intensità del rumore, poiché i due stati di base non vengono mai confusi; la capacità quantistica si annulla dove le coerenze sono cancellate del tutto. Un mezzo può quindi trasportare bit in modo perfetto e qubit per nulla.}%
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.2cm,height=3.7cm,
+  xlabel={$p$, intensità del dephasing},ylabel={capacità [per uso]},
+  xmin=0,xmax=0.5,ymin=0,ymax=1.15,
+  domain=0.0015:0.4985,samples=200,
+  axis lines=left,
+  xtick={0,0.1,0.25,0.5},ytick={0,0.189,0.531,1},
+  yticklabels={$0$,$0{,}189$,$0{,}531$,$1$},
+  label style={font=\scriptsize},tick label style={font=\diagminimo},
+  legend style={font=\diagminimo,draw=none,fill=none,at={(0.98,0.72)},anchor=east},
+  grid=major,grid style={black!8}]
+  \addplot[diagverde,line width=1.1pt,domain=0:0.5]{1};
+  \addlegendentry{$C=1$: capacità classica}
+  \addplot[diagblu,line width=1.1pt]{1+x*log2(x)+(1-x)*log2(1-x)};
+  \addlegendentry{$Q=1-H_2(p)$: capacità quantistica}
+  \addplot[only marks,mark=*,mark size=1.3pt,arsaccent]
+     coordinates {(0.1,0.531) (0.25,0.189) (0.5,0)};
+\end{axis}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Le conversioni fra risorse
+% ---------------------------------------------------------------------
+\newcommand{\DiagRisorse}{%
+\gdef\ultimadidascalia{Le tre risorse si convertono l'una nell'altra soltanto nei versi indicati. Il teletrasporto sostituisce un qubit con due bit classici e una coppia condivisa; la codifica densa fa il cammino inverso. Nessuna delle due conversioni funziona senza entanglement, e l'entanglement da solo non trasmette nulla.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,
+   ris/.style={draw,rounded corners=3pt,minimum height=0.95cm,minimum width=2.4cm,
+               font=\scriptsize,align=center}]
+  \node[ris,draw=diagblu,fill=diagblu!12] (q) at (0,3.4) {1 qubit};
+  \node[ris,draw=diagverde,fill=diagverde!12] (c) at (7.4,3.4) {2 bit classici};
+  \node[ris,draw=diagocra,fill=diagocra!14] (e) at (3.7,0.3) {1 ebit};
+  \draw[-{Latex[length=2mm]},arsaccent,line width=0.9pt] (q) to[bend left=20] (c);
+  \node[font=\diagminimo,color=arsaccent,align=center] at (3.7,4.75)
+     {teletrasporto:\ \ $1$ qubit $\le\ 2$ cbit $+\ 1$ ebit};
+  \draw[-{Latex[length=2mm]},diagblu,line width=0.9pt] (c) to[bend left=20] (q);
+  \node[font=\diagminimo,color=diagblu,align=center] at (3.7,2.05)
+     {codifica densa:\ \ $2$ cbit $\le\ 1$ qubit $+\ 1$ ebit};
+  \draw[rulecol,dashed,line width=0.7pt] (e) -- (0.7,2.85);
+  \draw[rulecol,dashed,line width=0.7pt] (e) -- (6.7,2.85);
+  \node[font=\diagminimo,color=arsgray,anchor=north,text width={6.4cm*\figscalaslide},align=center] at (3.7,-0.35)
+     {consumata da entrambe le conversioni e da sola inutile: una coppia condivisa
+      non trasporta alcun messaggio};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Distillazione e diluizione
+% ---------------------------------------------------------------------
+\newcommand{\DiagDistillazione}{%
+\gdef\ultimadidascalia{Molte copie di uno stato parzialmente entangled si convertono, con operazioni locali e comunicazione classica, in un numero minore di coppie perfette, e il rapporto tende all'entropia di entanglement dello stato. La conversione inversa richiede lo stesso rapporto: per stati puri e molte copie le due grandezze coincidono.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,
+   cop/.style={draw=diagblu,fill=diagblu!12,rounded corners=2pt,
+               minimum width=0.62cm,minimum height=0.46cm,inner sep=0pt},
+   perf/.style={draw=diagocra,fill=diagocra!22,rounded corners=2pt,
+               minimum width=0.62cm,minimum height=0.46cm,inner sep=0pt}]
+  \foreach \i in {0,...,7}{\node[cop] at ({0.72*\i},2.3) {};}
+  \foreach \i in {0,...,7}{\node[cop] at ({0.72*\i},1.65) {};}
+  \node[font=\scriptsize,color=diagblu,anchor=south,align=center] at (2.5,2.8)
+     {$n$ copie di $\ket{\psi}$ parzialmente entangled};
+  \draw[-{Latex[length=2mm]},arsaccent,line width=0.9pt] (5.9,1.95) -- (7.4,1.95)
+     node[midway,above,font=\diagminimo,color=arsaccent]{LOCC};
+  \foreach \i in {0,...,3}{\node[perf] at ({7.9+0.72*\i},1.95) {};}
+  \node[font=\scriptsize,color=diagocra,anchor=south,align=center] at (8.95,2.5)
+     {$m\approx nE(\psi)$ coppie perfette};
+  \node[font=\scriptsize,color=arsgray,anchor=north,align=center] at (4.6,0.75)
+     {$E(\psi)=S(\rho_A)$: entropia dello stato ridotto,
+      cioè il ritmo di conversione in entrambi i versi};
+  \draw[-{Latex[length=2mm]},diagblu,line width=0.7pt,dashed] (7.4,1.42) -- (5.9,1.42)
+     node[midway,above,font=\diagminimo,color=diagblu,yshift=-0.5mm]{diluizione};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% I tre canali di rumore visti come deformazioni della sfera di Bloch
+% ---------------------------------------------------------------------
+\newcommand{\DiagCanaliBloch}{%
+\gdef\ultimadidascalia{Ogni canale di rumore deforma la sfera di Bloch in un modo che lo caratterizza. Il dephasing schiaccia la sfera verso l'asse che congiunge i due stati di base, lasciandone intatte le popolazioni; il depolarizzante la contrae uniformemente verso il centro; lo smorzamento di ampiezza la trascina verso il polo che rappresenta lo stato di minima energia.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm]
+  \foreach \dx/\tit in {0/{dephasing},4.6/{depolarizzante},9.2/{smorzamento di ampiezza}}{
+    \begin{scope}[shift={(\dx,0)}]
+      \draw[black!22,dashed] (0,0) circle (1.5);
+      \draw[black!25,dashed] (0,0) ellipse (1.5 and 0.42);
+      \filldraw[black!45] (0,0) circle (1.1pt);
+      \node[font=\diagminimo,color=arsgray,anchor=south] at (0,1.55) {$\ket0$};
+      \node[font=\diagminimo,color=arsgray,anchor=north] at (0,-1.6) {$\ket1$};
+      \node[font=\scriptsize,color=arsgray,anchor=north] at (0,-2.15) {\tit};
+    \end{scope}}
+  % dephasing: ellisse schiacciata in orizzontale
+  \draw[diagblu,line width=1pt,fill=diagblu!10] (0,0) ellipse (0.55 and 1.5);
+  \draw[-{Latex[length=1.4mm]},arsaccent,line width=0.7pt] (1.35,0.35) -- (0.65,0.12);
+  \draw[-{Latex[length=1.4mm]},arsaccent,line width=0.7pt] (-1.35,0.35) -- (-0.65,0.12);
+  % depolarizzante: cerchio piu' piccolo
+  \draw[diagverde,line width=1pt,fill=diagverde!10] (4.6,0) circle (0.85);
+  \foreach \a in {30,120,210,300}{
+    \draw[-{Latex[length=1.4mm]},arsaccent,line width=0.7pt]
+      ($(4.6,0)+(\a:1.42)$) -- ($(4.6,0)+(\a:0.95)$);}
+  % smorzamento: cerchio ridotto e spostato verso il polo nord
+  \draw[diagocra,line width=1pt,fill=diagocra!12] (9.2,0.62) circle (0.88);
+  \foreach \a in {250,290,200,340}{
+    \draw[-{Latex[length=1.4mm]},arsaccent,line width=0.7pt]
+      ($(9.2,0)+(\a:1.44)$) -- ($(9.2,0.62)+(\a:0.95)$);}
+  \node[font=\diagminimo,color=diagblu,anchor=north,text width={2.6cm*\figscalaslide},align=center] at (0,-2.55)
+     {le popolazioni restano, le coerenze si riducono};
+  \node[font=\diagminimo,color=diagverde,anchor=north,text width={2.6cm*\figscalaslide},align=center] at (4.6,-2.55)
+     {contrazione isotropa verso la miscela massima};
+  \node[font=\diagminimo,color=diagocra,anchor=north,text width={2.9cm*\figscalaslide},align=center] at (9.2,-2.55)
+     {tutto il volume converge allo stato fondamentale};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Connettivita' del dispositivo e instradamento
+% ---------------------------------------------------------------------
+\newcommand{\DiagConnettivita}{%
+\gdef\ultimadidascalia{Il circuito scritto suppone che ogni coppia di qubit possa interagire; il dispositivo consente le sole coppie collegate. Una porta fra qubit lontani va realizzata avvicinandoli con una catena di scambi, ciascuno dei quali costa porte fisiche ed espone i qubit al rumore per il tempo necessario.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,
+   qb/.style={circle,draw=diagblu,fill=diagblu!12,inner sep=0pt,minimum size=0.52cm,
+              font=\diagminimo}]
+  \foreach \i in {0,1,2,3}{\foreach \j in {0,1,2}{
+     \node[qb] (n\i\j) at ({1.15*\i},{1.15*\j}) {};}}
+  \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+     \draw[rulecol,line width=0.6pt] (n\i\j) -- (n\the\numexpr\i+1\relax\j);}}
+  \foreach \i in {0,1,2,3}{\foreach \j in {0,1}{
+     \draw[rulecol,line width=0.6pt] (n\i\j) -- (n\i\the\numexpr\j+1\relax);}}
+  \node[qb,fill=arsaccent!25,draw=arsaccent] at (0,0) {};
+  \node[qb,fill=arsaccent!25,draw=arsaccent] at (3.45,2.3) {};
+  \node[font=\diagminimo,color=arsaccent,anchor=north east] at (-0.15,-0.15) {$q_i$};
+  \node[font=\diagminimo,color=arsaccent,anchor=south west] at (3.6,2.45) {$q_j$};
+  \draw[arsaccent,line width=1pt,dashed,-{Latex[length=1.6mm]}]
+     (0.25,0.25) .. controls (1.6,0.6) and (2.2,1.9) .. (3.2,2.15);
+  \node[font=\diagminimo,color=arsaccent,anchor=west,text width={3.4cm*\figscalaslide}] at (4.2,1.15)
+     {porta richiesta fra qubit non adiacenti: nessun collegamento diretto};
+  \draw[diagverde,line width=1.4pt,opacity=0.55] (0,0) -- (1.15,0) -- (1.15,1.15);
+  \node[font=\diagminimo,color=diagverde,anchor=north] at (0.58,-0.38) {\textsc{swap}};
+  \node[font=\diagminimo,color=diagverde,anchor=west] at (1.32,0.58) {\textsc{swap}};
+  \node[font=\diagminimo,color=diagverde,anchor=north,text width={7.6cm*\figscalaslide},align=center] at (2.4,-0.95)
+     {due scambi portano $q_i$ accanto a $q_j$; il costo cresce con la distanza sul reticolo};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Struttura di un caso diagnostico del laboratorio in C++
+% ---------------------------------------------------------------------
+\newcommand{\DiagPipelineDiagnostica}{%
+\gdef\ultimadidascalia{Ogni caso diagnostico ha la medesima struttura: una preparazione, l'operazione sotto esame, molte ripetizioni della misura e il confronto delle frequenze osservate con le due previsioni. Il programma in C++ resta corretto come programma; è la previsione che ne discende a essere falsificata dai conteggi.}%
+\begin{tikzpicture}[scale=\figscalaslide,x=1cm,y=1cm,
+   st/.style={draw=rulecol,fill=black!4,rounded corners=3pt,minimum height=1.0cm,
+              minimum width=2.3cm,font=\scriptsize,align=center},
+   pr/.style={draw,rounded corners=3pt,minimum height=1.0cm,minimum width=3.0cm,
+              font=\scriptsize,align=center}]
+  \node[st] (p) at (0,2.4) {preparazione};
+  \node[st] (o) at (3.0,2.4) {operazione\\ sotto esame};
+  \node[st] (m) at (6.0,2.4) {$N$ misure\\ ripetute};
+  \node[st] (fr) at (9.0,2.4) {frequenze\\ osservate};
+  \foreach \u/\v in {p/o,o/m,m/fr}{
+     \draw[-{Latex[length=1.8mm]},rulecol,line width=0.8pt] (\u) -- (\v);}
+  \node[pr,draw=diagocra,fill=diagocra!14] (cpp) at (5.1,0.35) {previsione del modello\\ classico in C++};
+  \node[pr,draw=diagblu,fill=diagblu!12] (qm) at (9.3,0.35) {previsione del\\ formalismo quantistico};
+  \draw[-{Latex[length=1.6mm]},diagocra,line width=0.7pt,dashed] (cpp) -- (7.9,1.9);
+  \draw[-{Latex[length=1.6mm]},diagblu,line width=0.7pt,dashed] (qm) -- (9.3,1.9);
+  \node[font=\diagminimo,color=arsaccent,anchor=north,text width={8.6cm*\figscalaslide},align=center] at (5.4,-0.45)
+     {il confronto discrimina le due previsioni: nei casi da uno a cinque il programma
+      classico non riproduce l'esito, nel sesto lo riproduce ed è nondimeno falso come
+      modello del mondo};
+\end{tikzpicture}}

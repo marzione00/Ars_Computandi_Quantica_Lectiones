@@ -1,0 +1,39 @@
+\frametitle{Problema integrato: verifica numerica e collegamenti}
+\scriptsize
+\framecompatto
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.52\textwidth}
+\begin{codicebox}[Lo stesso problema in NumPy]
+\begin{lstlisting}[style=pythoncourse,numbers=none]
+M = np.array([[1, -2j], [2j, 1]])
+np.allclose(M, M.conj().T)      # punto 1
+
+# eigh, non eig: M e' hermitiana
+w, U = np.linalg.eigh(M)        # [-1, 3]
+
+P = [np.outer(U[:,k], U[:,k].conj())
+     for k in (0, 1)]
+np.allclose(P[0]+P[1], np.eye(2))
+np.allclose(w[0]*P[0]+w[1]*P[1], M)
+
+v = np.array([1, 0])
+v.conj() @ M @ v                # 1
+v.conj() @ (M @ M) @ v          # 5
+\end{lstlisting}
+\end{codicebox}
+
+\column{0.44\textwidth}
+\avvertenza{eigh contro eig}{Per una matrice hermitiana si usa
+\texttt{eigh}: dà autovalori reali in ordine crescente e una base
+ortonormale. Con \texttt{eig} gli autovalori arrivano complessi, con
+parte immaginaria dell'ordine dell'errore di macchina.}
+
+\intestazionepiano{Dove prosegue}{pianoTeorico}
+I due pesi $\tfrac12$ formano una distribuzione di probabilità sui
+valori $3$ e $-1$: il modulo Q0.02 ne ricava la varianza $5-1^{2}=4$, il
+modulo Q0.03 rilegge il calcolo come misura di $M$ nello stato
+$\ket{v}$.
+
+\end{columns}

@@ -1,0 +1,41 @@
+\frametitle{Calcolo mediante diagonalizzazione: formule}
+\footnotesize
+\framecompatto
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.46\textwidth}
+\avvertenza{Errore frequente}{Applicare $f$ elemento per elemento. Per
+$A=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$ l'esponenziale calcolato
+elemento per elemento darebbe una matrice di elementi $1$ ed $e$, mentre
+il risultato corretto, ricavato nella diapositiva seguente, contiene
+coseni e seni iperbolici.}
+
+\intestazionepiano{Due funzioni diverse}{pianoTeorico}
+\texttt{np.exp} applica l'esponenziale a ciascun elemento e ignora la
+struttura di matrice. \texttt{expm} passa per lo spettro, ed è l'unica
+delle due che soddisfa $e^{A}e^{-A}=I$.
+
+\column{0.50\textwidth}
+\begin{codicebox}[Le due strade a confronto]
+\begin{lstlisting}[style=pythoncourse,numbers=none]
+from scipy.linalg import expm
+A = np.array([[0., 1.], [1., 0.]])
+
+np.exp(A)     # elemento per elemento
+# [[1.      , 2.718...],
+#  [2.718..., 1.      ]]
+
+expm(A)       # funzione di matrice
+# [[1.543..., 1.175...],
+#  [1.175..., 1.543...]]
+# cioe' [[cosh 1, sinh 1],
+#        [sinh 1, cosh 1]]
+
+np.allclose(expm(A) @ expm(-A), np.eye(2))
+\end{lstlisting}
+\end{codicebox}
+
+\end{columns}
+
+\rimando{Capitolo \emph{Funzioni di matrici}.}

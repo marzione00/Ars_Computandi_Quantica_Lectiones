@@ -45,92 +45,76 @@ Esiti ed eventi, variabili aleatorie discrete, valore atteso e varianza,
 prove ripetute, frequenze, condizionamento e indipendenza, distribuzioni
 congiunte, statistica di un'osservabile e regola di Born.}
 
-\indicedelcorso
 
-\begin{frame}[label=q201]
-\frametitle{La probabilità nel formalismo}
-\scriptsize
-\framecompatto
-Il modulo Q0.01 si è chiuso su un calcolo che produceva due numeri, $\tfrac12$ e $\tfrac12$, associati ai valori $3$ e $-1$ di un operatore hermitiano. Quei due numeri sono non negativi e sommano a uno: costituiscono una distribuzione di probabilità.
-
-\begin{block}{Competenze attese}
-\begin{enumerate}\itemsep0.2em
-\item Assegnare probabilità a esiti ed eventi e verificarne la coerenza.
-\item Definire una variabile aleatoria e ricavarne la distribuzione.
-\item Calcolare valore atteso, varianza e loro comportamento sotto trasformazioni affini.
-\item Trattare prove ripetute, frequenze e la loro dispersione.
-\item Condizionare, riconoscere l'indipendenza e usare la formula di Bayes.
-\end{enumerate}
-\end{block}
-
-\begin{teoriabox}[Regola di Born e momenti statistici]
-L'ultima sezione mostra che la regola di Born assegna a ciascun autovalore un peso $|c_k|^{2}$ che soddisfa gli assiomi della probabilità. Media e varianza dell'osservabile si calcolano allora con le formule di questo modulo.
-\end{teoriabox}
-\end{frame}
-
-% =====================================================================
-\begin{frame}[label=q2i01]
-\frametitle{Probabilità e strutture dati: corrispondenze}
-\scriptsize
-\framecompatto
-\begin{center}
-\begin{tabular}{@{}ll@{}}
-\toprule
-oggetto probabilistico & lettura informatica \\
-\midrule
-spazio degli esiti & insieme dei valori possibili di una variabile \\
-distribuzione & vettore di pesi non negativi con somma uno \\
-variabile aleatoria & funzione dagli esiti ai numeri \\
-valore atteso & media pesata, una passata sull'array \\
-varianza & secondo momento meno quadrato della media \\
-prove ripetute & ciclo di esecuzioni indipendenti \\
-frequenza relativa & contatore diviso per il numero di iterazioni \\
-condizionamento & filtro sugli esiti seguito da rinormalizzazione \\
-distribuzione congiunta & tabella a due indici \\
-indipendenza & la tabella è il prodotto esterno delle marginali \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\notaslide{Ogni riga della colonna di destra è implementabile in poche istruzioni, e le due diapositive di pseudocodice che seguono ne sviluppano due.}
-\end{frame}
 
 \parteemblema{\EmbQzEventi}
-\section{Esiti, eventi e probabilità}
-% =====================================================================
-
 \begin{frame}[label=q202]
 \frametitle{Spazio degli esiti ed eventi}
+
 \scriptsize
 \framecompatto
-\figuraaccanto{%
+
 \begin{definizionebox}[Esiti, eventi, probabilità]
-Un esperimento aleatorio ha uno spazio di esiti $\Omega=\{\omega_1,\dots,\omega_n\}$. Un evento è un sottoinsieme $E\subseteq\Omega$. Una probabilità assegna a ciascun esito un numero $p_k\ge 0$ con
-\[
-\sum_{k=1}^{n}p_k=1 ,
-\qquad
-\Prob(E)=\sum_{\omega_k\in E}p_k .
-\]
-\end{definizionebox}}{\DiagEventi}{0.45}
-\end{frame}
 
-\begin{frame}[label=q202b]
-\frametitle{Spazio degli esiti ed eventi: regole di base}
-\scriptsize
-\framecompatto
-\intestazionepiano{Proprietà elementari}{arsaccent}
+Un esperimento aleatorio ha uno spazio di esiti
 \[
-\Prob(\Omega)=1,
-\qquad
-\Prob(E^{c})=1-\Prob(E),
-\qquad
-\Prob(E\cup F)=\Prob(E)+\Prob(F)\ \text{se } E\cap F=\varnothing .
+\Omega=\{\omega_1,\dots,\omega_n\}.
 \]
 
-\avvertenza{Errore frequente}{Sommare le probabilità di due eventi che si sovrappongono. Nel caso generale vale $\Prob(E\cup F)=\Prob(E)+\Prob(F)-\Prob(E\cap F)$.}
-\rimando{Capitolo \emph{Probabilità discreta: esiti, eventi e variabili aleatorie}, sezione \emph{Esperimenti, esiti ed eventi}.}
-%
+Un evento è un sottoinsieme $E\subseteq\Omega$.
+Una probabilità assegna a ciascun esito un numero $p_k\ge 0$ con
+\[
+\sum_{k=1}^{n}p_k=1,
+\qquad
+\Prob(E)=\sum_{\omega_k\in E}p_k.
+\]
+
+\end{definizionebox}
+
+\vspace{0.55em}
+
+\begin{esempio}[Lancio di un dado]
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.54\textwidth}
+
+Lanciamo un dado equilibrato. Gli esiti possibili sono
+\[
+\Omega=\{1,2,3,4,5,6\}.
+\]
+
+Consideriamo l'evento
+\[
+E=\{\text{esce un numero pari}\}
+  =\{2,4,6\}.
+\]
+
+\end{column}
+
+\begin{column}{0.42\textwidth}
+
+Poiché ogni esito ha probabilità
+\[
+p_k=\frac16,
+\]
+la probabilità dell'evento è
+\[
+\Prob(E)
+=
+\frac16+\frac16+\frac16
+=
+\frac12.
+\]
+
+\end{column}
+
+\end{columns}
+
+\end{esempio}
+
 \end{frame}
+
 
 \begin{frame}[label=q203]
 \frametitle{Esempio svolto: da pesi a probabilità}
@@ -161,34 +145,281 @@ I quattro valori sono non negativi e sommano a $\tfrac{3+1+4+2}{10}=1$. Il compl
 \]}
 \end{frame}
 
-\begin{frame}[label=q2g4]
-\frametitle{Eventi su un diagramma di insiemi}
+\begin{frame}[label=q202b]
+\frametitle{Operazioni tra eventi}
+
 \scriptsize
 \framecompatto
-Gli eventi sono sottoinsiemi dello spazio degli esiti, e le operazioni insiemistiche corrispondono a operazioni sulle probabilità.
 
-\diagrammacommentato[0.60]{\DiagEventi}{%
-La sottrazione dell'intersezione non è facoltativa: sommando le due probabilità l'area comune verrebbe contata due volte, e il risultato potrebbe superare uno.}
-\end{frame}
+% ==========================================================
+% RAPPRESENTAZIONE INSIEMISTICA
+% ==========================================================
+\intestazionepiano{Rappresentazione insiemistica}{diagblu}
 
-\begin{frame}[label=q204]
-\frametitle{Il ruolo della normalizzazione}
-\footnotesize
-\framecompatto
-\begin{teoriabox}[Normalizzazione dei pesi]
-Un insieme di pesi non negativi descrive le proporzioni relative fra gli esiti. La divisione per la somma li rende confrontabili con una scala assoluta, nella quale l'evento certo vale uno. La regola di Born produce pesi già normalizzati quando lo stato ha norma unitaria, e questa è la ragione per cui il modulo Q0.01 insisteva sulla normalizzazione dei vettori.
-\end{teoriabox}
+\vspace{0.15em}
 
-\begin{block}{Pesi associati alle coordinate di stato}
-Per uno stato $\psi$ con coordinate $c_k$ in una base ortonormale, i pesi sono
+\begin{center}
+\begin{tikzpicture}[
+    scale=0.72,
+    x=1cm,
+    y=1cm,
+    >=Latex
+]
+
+% ----------------------------------------------------------
+% COMPLEMENTARE
+% ----------------------------------------------------------
+\node[
+    font=\scriptsize\bfseries,
+    color=arsgray
+] at (1.8,1.85)
+{Complementare $E^c$};
+
+\fill[arsaccent!18]
+    (0,-1.25) rectangle (3.6,1.25);
+
+\fill[white]
+    (1.8,0) circle (0.82);
+
+\draw[black!55]
+    (0,-1.25) rectangle (3.6,1.25);
+
+\node[
+    font=\scriptsize,
+    color=black!60,
+    anchor=north east
+] at (3.48,1.18)
+{$\Omega$};
+
+\draw[
+    diagblu,
+    line width=0.9pt
+]
+    (1.8,0) circle (0.82);
+
+\node[
+    font=\scriptsize,
+    color=diagblu
+] at (1.8,0)
+{$E$};
+
+\node[
+    font=\scriptsize,
+    color=arsaccent
+] at (0.55,-0.78)
+{$E^c$};
+
+
+% ----------------------------------------------------------
+% UNIONE
+% ----------------------------------------------------------
+\node[
+    font=\scriptsize\bfseries,
+    color=arsgray
+] at (6.2,1.85)
+{Unione $E\cup F$};
+
+\draw[black!55]
+    (4.4,-1.25) rectangle (8.0,1.25);
+
+\node[
+    font=\scriptsize,
+    color=black!60,
+    anchor=north east
+] at (7.88,1.18)
+{$\Omega$};
+
+\fill[arsaccent!24]
+    (5.72,0) circle (0.92);
+
+\fill[arsaccent!24]
+    (6.68,0) circle (0.92);
+
+\draw[
+    diagblu,
+    line width=0.9pt
+]
+    (5.72,0) circle (0.92);
+
+\draw[
+    diagverde,
+    line width=0.9pt
+]
+    (6.68,0) circle (0.92);
+
+\node[
+    font=\scriptsize,
+    color=diagblu
+] at (5.23,0)
+{$E$};
+
+\node[
+    font=\scriptsize,
+    color=diagverde
+] at (7.17,0)
+{$F$};
+
+
+% ----------------------------------------------------------
+% INTERSEZIONE
+% ----------------------------------------------------------
+\node[
+    font=\scriptsize\bfseries,
+    color=arsgray
+] at (10.6,1.85)
+{Intersezione $E\cap F$};
+
+\draw[black!55]
+    (8.8,-1.25) rectangle (12.4,1.25);
+
+\node[
+    font=\scriptsize,
+    color=black!60,
+    anchor=north east
+] at (12.28,1.18)
+{$\Omega$};
+
+\begin{scope}
+    \clip (10.12,0) circle (0.92);
+    \fill[arsaccent!30]
+        (11.08,0) circle (0.92);
+\end{scope}
+
+\draw[
+    diagblu,
+    line width=0.9pt
+]
+    (10.12,0) circle (0.92);
+
+\draw[
+    diagverde,
+    line width=0.9pt
+]
+    (11.08,0) circle (0.92);
+
+\node[
+    font=\scriptsize,
+    color=diagblu
+] at (9.63,0)
+{$E$};
+
+\node[
+    font=\scriptsize,
+    color=diagverde
+] at (11.57,0)
+{$F$};
+
+\draw[
+    arsaccent,
+    ->,
+    line width=0.7pt
+]
+    (10.60,-1.05) -- (10.60,-0.38);
+
+\node[
+    font=\scriptsize,
+    color=arsaccent,
+    anchor=north
+] at (10.60,-1.07)
+{$E\cap F$};
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.20em}
+
+% ==========================================================
+% REGOLE DI PROBABILITÀ
+% ==========================================================
+\intestazionepiano{Regole di probabilità}{arsaccent}
+
+\vspace{-0.15em}
+
 \[
-p_k=|c_k|^{2},
+\Prob(\Omega)=1,
 \qquad
-\sum_k p_k=\sum_k|c_k|^{2}=\|\psi\|^{2}=1 .
+\Prob(E^c)=1-\Prob(E).
 \]
-La condizione di normalizzazione del vettore diventa la condizione di normalizzazione della distribuzione.
-\end{block}
+
+\vspace{-0.65em}
+
+\[
+\Prob(E\cup F)
+=
+\Prob(E)+\Prob(F)-\Prob(E\cap F).
+\]
+
+\vspace{-0.15em}
+
+\notaslide{%
+Nell'unione, la probabilità di $E\cap F$ va sottratta:
+la zona comune appartiene sia a $E$ sia a $F$ e verrebbe
+altrimenti contata due volte.}
+
 \end{frame}
+
+
+
+\begin{frame}[label=q202c]
+\frametitle{Esempio: operazioni tra eventi}
+
+\scriptsize
+\framecompatto
+
+\begin{esempio}[Lancio di un dado]
+
+Sia
+\[
+\Omega=\{1,2,3,4,5,6\}.
+\]
+
+Consideriamo gli eventi
+\[
+E=\{\text{numero pari}\}=\{2,4,6\},
+\qquad
+F=\{\text{numero maggiore di }3\}=\{4,5,6\}.
+\]
+
+Allora
+\[
+E\cap F=\{4,6\},
+\qquad
+E\cup F=\{2,4,5,6\},
+\qquad
+E^c=\{1,3,5\}.
+\]
+
+Poiché il dado è equilibrato,
+\[
+\Prob(E)=\frac36=\frac12,
+\qquad
+\Prob(F)=\frac36=\frac12,
+\qquad
+\Prob(E\cap F)=\frac26=\frac13.
+\]
+
+Quindi
+\[
+\Prob(E\cup F)
+=
+\Prob(E)+\Prob(F)-\Prob(E\cap F)
+=
+\frac12+\frac12-\frac13
+=
+\frac23.
+\]
+
+\end{esempio}
+
+\notaslide{%
+La somma $\Prob(E)+\Prob(F)$ conta due volte gli esiti comuni
+$\{4,6\}$. Per questo si sottrae $\Prob(E\cap F)$.}
+
+\end{frame}
+
+
+
+
 
 % =====================================================================
 
@@ -210,194 +441,652 @@ La regola che assegna i pesi $p_k$. In un modello classico essa proviene da simm
 \notaslide{Le sezioni seguenti sviluppano gli strumenti che agiscono su una distribuzione qualunque. Solo l'ultima sezione specifica da dove i pesi provengano.}
 \end{frame}
 
+
+
+\begin{frame}[label=q2t01]
+\frametitle{Perché questi assiomi?}
+
+\scriptsize
+\framecompatto
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.48\textwidth}
+\begin{definizionebox}[Le regole minime]
+Una probabilità deve soddisfare:
+
+\[
+\Prob(E)\ge 0
+\]
+
+\[
+\Prob(\Omega)=1
+\]
+
+Se $E\cap F=\varnothing$, allora
+\[
+\Prob(E\cup F)=\Prob(E)+\Prob(F).
+\]
+
+\end{definizionebox}
+\end{column}
+
+\hfill
+
+\begin{column}{0.48\textwidth}
+\begin{esempio}[Perché sono naturali?]
+
+\textbf{Non negatività.}
+Una probabilità misura quanto un evento è possibile:
+non può essere negativa.
+
+\medskip
+
+\textbf{Normalizzazione.}
+Qualcosa nello spazio degli esiti accade certamente:
+\[
+\Prob(\Omega)=1.
+\]
+
+\medskip
+
+\textbf{Additività.}
+Se due eventi non possono accadere insieme, la probabilità
+che accada uno dei due è la somma delle probabilità.
+
+\end{esempio}
+\end{column}
+
+\end{columns}
+
+\vspace{0.55em}
+
+\notaslide{%
+Gli assiomi non dicono ancora come assegnare i numeri $p_k$:
+stabiliscono solo le regole minime che ogni assegnazione coerente
+deve rispettare.}
+
+\end{frame}
 \parteemblema{\EmbQzVariabile}
 \section{Variabili aleatorie discrete}
 % =====================================================================
 
 \begin{frame}[label=q206]
 \frametitle{Dalla descrizione degli esiti ai valori numerici}
-\footnotesize
+
+\scriptsize
 \framecompatto
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.43\textwidth}
 \begin{definizionebox}[Variabile aleatoria discreta]
-Una variabile aleatoria è una funzione $X:\Omega\to\Real$. La sua distribuzione assegna a ciascun valore $x$ assunto da $X$ la probabilità
+
+Una variabile aleatoria è una funzione
 \[
-\Prob(X=x)=\sum_{\omega:\,X(\omega)=x}\Prob(\{\omega\}) .
+X:\Omega\to\Real
 \]
+che associa un numero a ciascun esito.
+
+La distribuzione di $X$ è data da
+\[
+\Prob(X=x)
+=
+\sum_{\omega:\,X(\omega)=x}
+\Prob(\{\omega\}).
+\]
+
+\medskip
+
+Esiti diversi possono avere la stessa immagine numerica.
+
 \end{definizionebox}
+\end{column}
 
-Esiti distinti possono avere la stessa immagine numerica: in tal caso le rispettive probabilità si sommano, e la distribuzione ha meno valori dello spazio degli esiti.
+\hfill
 
-\intestazionepiano{Corrispondenza con il formalismo}{pianoTeorico}
-Il ruolo della variabile aleatoria sarà svolto dall'osservabile, e i valori assunti saranno i suoi autovalori. La somma delle probabilità di esiti con la stessa immagine corrisponde alla degenerazione di un autovalore.
-\rimando{Sezione \emph{Variabili aleatorie discrete e distribuzioni}.}
+\begin{column}{0.53\textwidth}
+\begin{esempio}[Due lanci di una moneta]
+
+Consideriamo
+\[
+\Omega=\{TT,TC,CT,CC\},
+\]
+con esiti equiprobabili.
+
+Definiamo $X$ come il numero di teste ottenute:
+\[
+\begin{array}{c|cccc}
+\omega    & TT & TC & CT & CC\\
+\hline
+X(\omega) & 2  & 1  & 1  & 0
+\end{array}
+\]
+
+Quindi
+\[
+X(\Omega)=\{0,1,2\}.
+\]
+
+In particolare,
+\[
+\Prob(X=1)
+=
+\Prob(TC)+\Prob(CT)
+=
+\frac14+\frac14
+=
+\frac12.
+\]
+
+\end{esempio}
+\end{column}
+
+\end{columns}
+
+\vspace{0.35em}
+
+\notaslide{%
+La variabile aleatoria raggruppa gli esiti di $\Omega$
+secondo il valore numerico che viene loro assegnato.}
+
 \end{frame}
+
 
 \begin{frame}[label=q207]
 \frametitle{Esempio svolto: costruire una distribuzione}
+
 \scriptsize
 \framecompatto
-\esempiocolonne{Distribuzione di $X$ con $X(\omega_1)=0$, $X(\omega_2)=3$, $X(\omega_3)=0$, $X(\omega_4)=5$}{%
-Le probabilità degli esiti sono $\tfrac{3}{10}$, $\tfrac{1}{10}$, $\tfrac{4}{10}$, $\tfrac{2}{10}$. Il valore $0$ è assunto da $\omega_1$ e $\omega_3$, quindi le rispettive probabilità si sommano:
-\[
-\Prob(X=0)=\tfrac{7}{10},
-\qquad
-\Prob(X=3)=\tfrac{1}{10},
-\qquad
-\Prob(X=5)=\tfrac{2}{10}.
-\]}{%
-La distribuzione è normalizzata. Lo spazio aveva quattro esiti e la distribuzione ne ha tre: i due esiti con la stessa immagine si sono fusi.}
-\end{frame}
 
-\begin{frame}[label=q208]
-\frametitle{Lettura della distribuzione ottenuta}
-\footnotesize
-\framecompatto
-\begin{center}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-valore $x$ & $0$ & $3$ & $5$ \\
-\midrule
-$\Prob(X=x)$ & $7/10$ & $1/10$ & $2/10$ \\
-\bottomrule
-\end{tabular}
-\end{center}
+\begin{esempio}[Una variabile aleatoria su sei esiti]
 
-\begin{block}{Informazioni leggibili dalla tabella}
-Ogni quantità statistica di $X$ discende da questa tabella: valore atteso, varianza, probabilità di eventi come $\{X>1\}$, che vale
+Sia
 \[
-\Prob(X>1)=\tfrac{1}{10}+\tfrac{2}{10}=\tfrac{3}{10}.
+\Omega=\{\omega_1,\omega_2,\omega_3,\omega_4,\omega_5,\omega_6\}.
 \]
-Lo spazio degli esiti non serve più una volta ottenuta la distribuzione.
-\end{block}
 
-\begin{teoriabox}[Anticipazione]
-Nella misura quantistica la tabella si costruisce accoppiando gli autovalori dell'osservabile ai pesi $|c_k|^{2}$ dello stato. La struttura è identica, e cambia soltanto il modo di ottenere i pesi.
-\end{teoriabox}
+\[
+\begin{array}{c|cccccc}
+\omega & \omega_1 & \omega_2 & \omega_3 & \omega_4 & \omega_5 & \omega_6\\
+\hline
+\Prob(\{\omega\}) &
+\tfrac{1}{12} & \tfrac{2}{12} & \tfrac{3}{12} &
+\tfrac{1}{12} & \tfrac{4}{12} & \tfrac{1}{12}\\
+X(\omega) &
+0 & 2 & 0 & 5 & 2 & 5
+\end{array}
+\]
+
+\medskip
+
+Gli esiti con la stessa immagine numerica vengono raggruppati:
+
+\[
+\Prob(X=0)
+=
+\Prob(\omega_1)+\Prob(\omega_3)
+=
+\tfrac{1}{12}+\tfrac{3}{12}
+=
+\tfrac{4}{12}.
+\]
+
+\[
+\Prob(X=2)
+=
+\Prob(\omega_2)+\Prob(\omega_5)
+=
+\tfrac{2}{12}+\tfrac{4}{12}
+=
+\tfrac{6}{12}.
+\]
+
+\[
+\Prob(X=5)
+=
+\Prob(\omega_4)+\Prob(\omega_6)
+=
+\tfrac{1}{12}+\tfrac{1}{12}
+=
+\tfrac{2}{12}.
+\]
+
+\end{esempio}
+
 \end{frame}
 
 % =====================================================================
-
 \begin{frame}[label=q2t02]
 \frametitle{Variabile aleatoria come funzione}
+
 \scriptsize
 \framecompatto
-Lo spazio degli esiti descrive che cosa accade; la variabile aleatoria assegna a ciascun esito il numero che si legge sullo strumento. Le due descrizioni vanno tenute separate.
 
-\intestazionepiano{Proprietà delle variabili aleatorie}{arsaccent}
-\begin{enumerate}\itemsep0.2em
-\item Esiti distinti possono avere la stessa immagine numerica: la distribuzione ha allora meno valori dello spazio degli esiti, e le probabilità si sommano.
-\item Una funzione $g$ applicata a $X$ produce una nuova variabile con gli stessi pesi e valori trasformati.
-\item Ogni quantità statistica dipende dalla sola distribuzione: una volta ottenuta la tabella, lo spazio degli esiti non serve più.
-\end{enumerate}
+\begin{columns}[T,onlytextwidth]
 
-\intestazionepiano{Caso quantistico: autostati e autovalori}{pianoTeorico}
-Nel formalismo quantistico gli esiti sono gli autostati e i valori numerici gli autovalori. Il primo punto corrisponde alla degenerazione: due autostati distinti con lo stesso autovalore danno un unico valore letto, e le rispettive probabilità si sommano.
+\begin{column}{0.47\textwidth}
+\begin{definizionebox}[Due livelli da distinguere]
+
+Lo spazio degli esiti descrive ciò che può accadere:
+\[
+\omega\in\Omega .
+\]
+
+La variabile aleatoria assegna un numero a ciascun esito:
+\[
+X:\Omega\to\Real.
+\]
+
+\medskip
+
+Il valore letto non è l'esito: è una sua
+\textbf{immagine numerica}.
+
+\end{definizionebox}
+\end{column}
+
+\hfill
+
+\begin{column}{0.49\textwidth}
+\begin{esempio}[Raggruppare gli esiti]
+
+\[
+\begin{array}{c|cccc}
+\omega & \omega_1 & \omega_2 & \omega_3 & \omega_4\\
+\hline
+X(\omega) & 0 & 1 & 1 & 2
+\end{array}
+\]
+
+\medskip
+
+Gli esiti $\omega_2$ e $\omega_3$ sono distinti, ma producono
+lo stesso valore numerico:
+\[
+X(\omega_2)=X(\omega_3)=1.
+\]
+
+Perciò nella distribuzione le loro probabilità si sommano:
+\[
+\Prob(X=1)
+=
+\Prob(\omega_2)+\Prob(\omega_3).
+\]
+
+\end{esempio}
+\end{column}
+
+\end{columns}
+
+\vspace{0.45em}
+
+\notaslide{%
+Una variabile aleatoria non cambia lo spazio degli esiti:
+lo rilegge attraverso i valori numerici che ci interessano.}
+
 \end{frame}
 
-\begin{frame}[label=q2g1]
-\frametitle{Lo spazio delle distribuzioni}
+
+\begin{frame}[label=q2t03]
+\frametitle{Perché passare alla distribuzione?}
+
 \scriptsize
 \framecompatto
-Una distribuzione su tre esiti è un punto di un triangolo. Il vincolo di normalizzazione toglie un grado di libertà ai tre pesi.
 
-\diagrammacommentato[0.60]{\DiagSimplesso}{%
-I vertici sono le distribuzioni deterministiche, quelle a varianza nulla; il centro è la distribuzione uniforme. Il vincolo di normalizzazione riduce i tre pesi a due gradi di libertà, e le distribuzioni riempiono un triangolo anziché uno spazio tridimensionale.}
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.48\textwidth}
+\begin{definizionebox}[Prima: esiti]
+
+Lo spazio degli esiti può essere dettagliato:
+
+\[
+\Omega=\{\omega_1,\omega_2,\omega_3,\omega_4,\dots\}.
+\]
+
+Ma spesso non interessa quale esito elementare si è verificato.
+
+\medskip
+
+Interessa solo il valore numerico prodotto da una certa misura:
+
+\[
+X(\omega).
+\]
+
+\end{definizionebox}
+\end{column}
+
+\hfill
+
+\begin{column}{0.48\textwidth}
+\begin{esempio}[Dopo: distribuzione]
+
+Una volta costruita la distribuzione,
+
+\[
+\begin{array}{c|ccc}
+x & 0 & 1 & 2\\
+\hline
+\Prob(X=x) & \tfrac14 & \tfrac12 & \tfrac14
+\end{array}
+\]
+
+possiamo calcolare direttamente quantità come
+
+\[
+\text{valore medio},\qquad
+\text{varianza},\qquad
+\text{probabilità di intervalli}.
+\]
+
+\end{esempio}
+\end{column}
+
+\end{columns}
+
+\vspace{0.45em}
+
+\notaslide{%
+La distribuzione è il riassunto operativo della variabile aleatoria:
+conserva le probabilità dei valori osservabili e permette di fare
+i calcoli senza tornare ogni volta agli esiti elementari.}
+
 \end{frame}
+
 
 \parteemblema{\EmbQzMedia}
 \section{Valore atteso}
 % =====================================================================
 
 \begin{frame}[label=q210]
-\frametitle{Definizione e trasformazioni}
+\frametitle{Valore atteso}
+
 \scriptsize
 \framecompatto
-\begin{definizionebox}[Valore atteso]
+
+\begin{columns}[T,onlytextwidth]
+
+% ==========================================================
+% DEFINIZIONE E PROPRIETÀ
+% ==========================================================
+\begin{column}{0.48\textwidth}
+
+\begin{definizionebox}[Definizione]
+Il valore atteso di una variabile aleatoria discreta è
+
 \[
-\E[X]=\sum_{x}x\,\Prob(X=x).
+\E[X]
+=
+\sum_x x\,\Prob(X=x).
 \]
+
+È quindi una \textbf{media pesata} dei valori possibili,
+con pesi dati dalle rispettive probabilità.
 \end{definizionebox}
 
-\intestazionepiano{Proprietà di calcolo}{arsaccent}
-\[
-\E[aX+b]=a\,\E[X]+b ,
-\qquad
-\E[X+Y]=\E[X]+\E[Y],
-\qquad
-\E[g(X)]=\sum_x g(x)\Prob(X=x).
-\]
-La linearità vale per qualunque coppia di variabili, anche dipendenti.
+\vspace{0.35em}
 
-\avvertenza{Errore frequente}{Scrivere $\E[X^{2}]=\E[X]^{2}$. Le due quantità coincidono soltanto quando $X$ è deterministica, e la loro differenza è precisamente la varianza.}
-\rimando{Sezione \emph{Valore atteso e trasformazioni}.}
-\figuraaccanto{%
-}{\DiagBaricentro}{0.24}
+\intestazionepiano{Proprietà di calcolo}{arsaccent}
+
+\[
+\E[aX+b]
+=
+a\,\E[X]+b,
+\]
+
+\[
+\E[X+Y]
+=
+\E[X]+\E[Y],
+\]
+
+\[
+\E[g(X)]
+=
+\sum_x g(x)\Prob(X=x).
+\]
+
+\end{column}
+
+\hfill
+
+% ==========================================================
+% ESEMPIO
+% ==========================================================
+\begin{column}{0.48\textwidth}
+
+\begin{esempio}[Un esempio numerico]
+
+Supponiamo che $X$ abbia distribuzione
+
+\[
+\begin{array}{c|ccc}
+x & 0 & 2 & 5\\
+\hline
+\Prob(X=x) &
+\tfrac{4}{12} &
+\tfrac{6}{12} &
+\tfrac{2}{12}
+\end{array}
+\]
+
+Allora
+
+\[
+\begin{aligned}
+\E[X]
+&=
+0\cdot\frac{4}{12}
++
+2\cdot\frac{6}{12}
++
+5\cdot\frac{2}{12}
+\\[0.3em]
+&=
+\frac{22}{12}
+=
+\frac{11}{6}.
+\end{aligned}
+\]
+
+\medskip
+
+Il valore atteso non deve necessariamente essere
+uno dei valori effettivamente assunti da $X$.
+
+\end{esempio}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.35em}
+
+\begin{center}
+\begingroup
+\impostascala{0.72}
+\DiagBaricentro
+\endgroup
+\end{center}
+
 \end{frame}
+
 
 \begin{frame}[label=q211]
-\frametitle{Esempio svolto: valore atteso e momento secondo}
-\footnotesize
-\framecompatto
-\esempiocolonne{Calcolare $\E[X]$ e $\E[X^{2}]$ per la distribuzione della sezione precedente}{%
-\emph{Valore atteso.} Si moltiplica ciascun valore per la propria probabilità:
-\[
-\E[X]=0\cdot\tfrac{7}{10}+3\cdot\tfrac{1}{10}+5\cdot\tfrac{2}{10}
-=0+\tfrac{3}{10}+\tfrac{10}{10}=\tfrac{13}{10}=1{,}3 .
-\]
-\emph{Momento secondo.} Si applica la formula con $g(x)=x^{2}$, senza modificare le probabilità:
-\[
-\E[X^{2}]=0^{2}\cdot\tfrac{7}{10}+3^{2}\cdot\tfrac{1}{10}+5^{2}\cdot\tfrac{2}{10}
-=\tfrac{9}{10}+\tfrac{50}{10}=\tfrac{59}{10}=5{,}9 .
-\]}{%
-Il valore atteso cade fra il minimo e il massimo dei valori assunti, $0\le 1{,}3\le 5$, come deve accadere per ogni media pesata. Inoltre $\E[X^{2}]=5{,}9$ supera $\E[X]^{2}=1{,}69$, differenza che la prossima sezione identifica con la varianza.}
-\end{frame}
+\frametitle{Momento secondo}
 
-
-% =====================================================================
-
-\begin{frame}[label=q2t03]
-\frametitle{Il valore atteso come media pesata}
 \scriptsize
 \framecompatto
-Il valore atteso è la media dei valori pesata con le probabilità. Non è il valore più probabile né un valore che debba essere assunto: per una variabile a valori $\pm 1$ equiprobabili vale zero, che non è fra i valori possibili.
 
-\duecolonne{Le proprietà che si usano}{%
-\[
-\E[aX+b]=a\E[X]+b ,
-\]
-\[
-\E[X+Y]=\E[X]+\E[Y] .
-\]
-La seconda vale anche per variabili dipendenti.}
-{L'errore da evitare}{%
-Per una funzione non affine $\E[g(X)]$ e $g(\E[X])$ sono in generale diversi. La differenza fra $\E[X^{2}]$ e $\E[X]^{2}$ è la varianza, e si annulla soltanto se la variabile assume un unico valore.}
+\begin{columns}[T,onlytextwidth]
 
-\notaslide{Nel modulo Q0.03 il valore atteso di un'osservabile si scriverà $\mel{\psi}{A}{\psi}$, e la sua realtà discenderà dal carattere hermitiano di $A$.}
+\begin{column}{0.48\textwidth}
+
+\begin{definizionebox}[Definizione]
+Il momento secondo di una variabile aleatoria discreta è
+
+\[
+\E[X^2]
+=
+\sum_x x^2\,\Prob(X=x).
+\]
+
+Si calcola come il valore atteso, ma usando i valori
+quadrati.
+
+\[
+x
+\quad\longmapsto\quad
+x^2.
+\]
+
+\end{definizionebox}
+
+\end{column}
+
+\hfill
+
+\begin{column}{0.48\textwidth}
+
+\begin{esempio}[Stessa distribuzione]
+
+\[
+\begin{array}{c|ccc}
+x & 0 & 2 & 5\\
+\hline
+\Prob(X=x) &
+\tfrac{4}{12} &
+\tfrac{6}{12} &
+\tfrac{2}{12}
+\end{array}
+\]
+
+Allora
+
+\[
+\begin{array}{c|ccc}
+x^2 & 0 & 4 & 25
+\end{array}
+\]
+
+e quindi
+
+\[
+\E[X^2]
+=
+0\cdot\tfrac{4}{12}
++
+4\cdot\tfrac{6}{12}
++
+25\cdot\tfrac{2}{12}
+=
+\tfrac{37}{6}.
+\]
+
+\end{esempio}
+
+\end{column}
+
+\end{columns}
+
+\notaslide{%
+Nel momento secondo le probabilità non cambiano:
+cambiano solo i valori della variabile, che vengono elevati al quadrato.}
+
 \end{frame}
 
-\begin{frame}[fragile,label=q2i02]
-\frametitle{Pseudocodice: campionare da una distribuzione discreta}
+
+\begin{frame}[label=q212]
+\frametitle{Esempio: media e momento secondo}
+
 \scriptsize
 \framecompatto
-Simulare una misura significa estrarre un valore secondo i pesi.
 
-\begin{codicebox}[Estrazione con il metodo della somma cumulativa]
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
-input:  x[1..m] valori, p[1..m] pesi con somma 1
-output: un valore estratto secondo p
+\begin{esempio}[Confronto sullo stesso esempio]
 
-u = random_uniform(0, 1)
-acc = 0
-for k = 1 to m:
-    acc = acc + p[k]
-    if u < acc:
-        return x[k]
-return x[m]              # rete di sicurezza per gli arrotondamenti
-\end{lstlisting}
-\end{codicebox}
+Sia
 
-\avvertenza{Note implementative}{L'ultima riga serve perché la somma dei pesi in virgola mobile può risultare minore di uno. Con molte estrazioni conviene precalcolare le somme cumulative e cercare per bisezione.}
+\[
+\begin{array}{c|ccc}
+x & 0 & 2 & 5\\
+\hline
+\Prob(X=x) &
+\tfrac{4}{12} &
+\tfrac{6}{12} &
+\tfrac{2}{12}
+\end{array}
+\]
+
+\medskip
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.48\textwidth}
+
+\intestazionepiano{Valore atteso}{diagblu}
+
+\[
+\begin{aligned}
+\E[X]
+&=
+0\cdot\tfrac{4}{12}
++
+2\cdot\tfrac{6}{12}
++
+5\cdot\tfrac{2}{12}
+\\
+&=
+\tfrac{22}{12}
+=
+\tfrac{11}{6}.
+\end{aligned}
+\]
+
+\end{column}
+
+\hfill
+
+\begin{column}{0.48\textwidth}
+
+\intestazionepiano{Momento secondo}{arsaccent}
+
+\[
+\begin{aligned}
+\E[X^2]
+&=
+0^2\cdot\tfrac{4}{12}
++
+2^2\cdot\tfrac{6}{12}
++
+5^2\cdot\tfrac{2}{12}
+\\
+&=
+\tfrac{74}{12}
+=
+\tfrac{37}{6}.
+\end{aligned}
+\]
+
+\end{column}
+
+\end{columns}
+
+\medskip
+
+Il momento secondo non è il quadrato della media:
+
+\[
+\E[X^2]=\frac{37}{6},
+\qquad
+\E[X]^2=\left(\frac{11}{6}\right)^2=\frac{121}{36}.
+\]
+
+\end{esempio}
+
 \end{frame}
+
 
 \parteemblema{\EmbQzVarianza}
 \section{Varianza e scarto quadratico medio}
@@ -435,17 +1124,10 @@ La media da sola non caratterizza una distribuzione. Il secondo momento distingu
 \qquad
 \sigma_{aX+b}=|a|\,\sigma_X .
 \]
-La costante additiva sposta la distribuzione e non ne cambia la dispersione.}{\DiagDispersioneConfronto}{0.40}
+La costante additiva sposta la distribuzione e non ne cambia la dispersione.}{\DiagDispersioneConfronto}{0.8}
 \end{frame}
 
-\begin{frame}[label=q214b]
-\frametitle{Definizione e formula operativa: proprietà}
-\scriptsize
-\framecompatto
-\intestazionepiano{Varianza degli esiti di misura}{pianoTeorico}
-La varianza di un'osservabile misura quanto gli esiti di misure ripetute si disperdano attorno alla media. Essa si annulla se e soltanto se lo stato è autostato dell'osservabile, e in tal caso il risultato della misura è certo.
-\rimando{Sezione \emph{Varianza e scarto quadratico medio}.}
-\end{frame}
+
 
 \begin{frame}[label=q215]
 \frametitle{Esempio svolto: varianza per due vie}
