@@ -1,0 +1,255 @@
+% Sillabazione italiana. Senza i pattern italiani pdflatex applica quelli
+% inglesi e spezza "riv-e-la-tore", "del-i-cato", "cias-cuna". Il caricamento
+% è condizionato perché non tutte le installazioni hanno texlive-lang-italian.
+\IfFileExists{italian.ldf}{\usepackage[italian]{babel}}{}
+\setlength{\emergencystretch}{2.2em}
+% Spaziatura italiana: dopo il punto uno spazio solo, non due.
+\frenchspacing
+
+% Comandi specifici del modulo Q0.00.
+\newcommand{\evidenza}[1]{{\color{corsoRosso}\bfseries #1}}
+\newcommand{\parolachiave}[1]{{\color{corsoRosso}\bfseries #1}}
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\Complex}{\mathbb{C}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\mid #2\rangle}
+
+\tikzset{
+  asse/.style={-{Latex[length=2mm]},line width=.65pt,draw=corsoTesto},
+  flusso/.style={-{Latex[length=2.2mm]},line width=1pt,draw=corsoRosso},
+  flussoblu/.style={-{Latex[length=2.2mm]},line width=1pt,draw=pianoFisico},
+  nodo/.style={rounded corners=1.4mm,draw=corsoGrigio!85!black,fill=white,inner sep=2.5mm,align=center},
+  nodorosso/.style={rounded corners=1.4mm,draw=corsoRosso,fill=corsoRosa,inner sep=2.5mm,align=center},
+  nodoblu/.style={rounded corners=1.4mm,draw=pianoFisico,fill=corsoAzzurroChiaro,inner sep=2.5mm,align=center},
+  nodoverde/.style={rounded corners=1.4mm,draw=pianoTeorico,fill=corsoVerdeChiaro,inner sep=2.5mm,align=center},
+  particella/.style={circle,fill=corsoRosso!75,draw=corsoRossoScuro,minimum size=2.7mm,inner sep=0pt},
+  fotone/.style={decorate,decoration={snake,amplitude=.8mm,segment length=3mm},draw=pianoFisico,line width=.9pt},
+}
+
+% ---------------------------------------------------------------------
+% Iterazione 4: emblema di sezione ridisegnato.
+% Nella versione precedente la figura era ancorata al centro pagina e il
+% titolo partiva a 6.75 cm dal bordo sinistro: ogni emblema largo più di
+% nove centimetri finiva dentro il testo. Qui titolo e figura occupano
+% due fasce orizzontali separate e non possono sovrapporsi.
+% ---------------------------------------------------------------------
+% Il quarto argomento è il filo: la frase che lega questo atto al precedente.
+% Senza, gli emblemi leggono come inizi di capitoli indipendenti.
+\renewcommand{\parteemblema}[4]{%
+  \begin{frame}<1>[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[corsoGrigioChiaro] (current page.south west) rectangle (current page.north east);
+      \fill[corsoRosso] (current page.north west) rectangle ([yshift=-.22cm]current page.north east);
+      \node[anchor=north west,text width=13.6cm,align=left,
+        execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\raggedright}]
+        at ([xshift=1.2cm,yshift=-.78cm]current page.north west)
+        {{\color{corsoGrigio!58!black}\footnotesize\itshape #1}\\[.62em]
+         {\color{corsoRosso}\fontsize{19}{22}\selectfont\bfseries #2}\\[.38em]
+         {\color{corsoTesto}\small #3}};
+      \draw[corsoRosso,line width=.5pt]
+        ([xshift=1.2cm,yshift=-3.92cm]current page.north west) --
+        ([xshift=-1.2cm,yshift=-3.92cm]current page.north east);
+      \node[anchor=north] at ([yshift=-4.15cm]current page.north) {\scalebox{.68}{#4}};
+    \end{tikzpicture}
+  \end{frame}}
+
+% ---------------------------------------------------------------------
+% Sei modelli di frame, per evitare l'effetto "cento slide tutte uguali".
+% ---------------------------------------------------------------------
+
+% Figura grande con una riga di introduzione. Il modello più frequente.
+\newcommand{\Vf}[3]{%
+\begin{frame}\frametitle{#1}
+\small\framecompatto
+#2
+\vfill
+\begin{center}\scalebox{.86}{#3}\end{center}
+\vfill
+\end{frame}}
+
+% Come sopra, con l'idea da portare via. Usato solo nei momenti cardine.
+\newcommand{\Vfi}[4]{%
+\begin{frame}\frametitle{#1}
+\small\framecompatto
+#2
+\vspace{-.15em}
+\vfill
+\begin{center}\scalebox{.70}{#3}\end{center}
+\vfill
+\vspace{-.2em}
+{\footnotesize\begin{nucleo}[Osservazione]#4\end{nucleo}}
+\end{frame}}
+
+% Slide silenziosa: soltanto titolo e figura.
+\newcommand{\Vmuta}[2]{%
+\begin{frame}\frametitle{#1}
+\vfill
+\begin{center}\scalebox{.92}{#2}\end{center}
+\vfill
+\end{frame}}
+
+% Slide tipografica: una sola frase, grande, al centro.
+\newcommand{\Vfrase}[2]{%
+\begin{frame}\frametitle{#1}
+\vfill
+\begin{center}
+\begin{minipage}{.86\textwidth}
+\centering\color{corsoTesto}\fontsize{17}{22}\selectfont #2
+\end{minipage}
+\end{center}
+\vfill
+\end{frame}}
+
+% Slide di domanda: il problema lasciato aperto dalla sezione precedente.
+\newcommand{\Vdomanda}[3]{%
+\begin{frame}\frametitle{#1}
+\vfill
+\begin{center}
+\begin{minipage}{.86\textwidth}
+\centering
+{\color{corsoGrigio!55!black}\small #2}\\[1.1em]
+{\color{corsoRosso}\fontsize{19}{24}\selectfont\bfseries #3}
+\end{minipage}
+\end{center}
+\vfill
+\end{frame}}
+
+% Snodo fra due atti: che cosa abbiamo ottenuto, che cosa resta scoperto.
+\newcommand{\Vsnodo}[5]{%
+\begin{frame}<#1>\frametitle{#2}
+\small\framecompatto
+\vfill
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\intestazionepiano{Risultati}{pianoTeorico}
+#3
+\end{column}
+\begin{column}{.46\textwidth}
+\intestazionepiano{Questioni aperte}{corsoRosso}
+#4
+\end{column}
+\end{columns}
+\vfill
+\begin{center}\scalebox{.60}{#5}\end{center}
+\vfill
+\end{frame}}
+
+% ---------------------------------------------------------------------
+% Varianti a passo fissato. Servono quando una figura costruita a passi
+% deve comparire ferma su un passo preciso: altrimenti un frame ripete
+% la costruzione dall'inizio e anticipa la slide successiva.
+% Il primo argomento è la specifica di overlay del frame, ad esempio 1-3.
+% ---------------------------------------------------------------------
+\newcommand{\Vfp}[4]{%
+\begin{frame}<#1>\frametitle{#2}
+\small\framecompatto
+#3
+\vfill
+\begin{center}\scalebox{.86}{#4}\end{center}
+\vfill
+\end{frame}}
+
+\newcommand{\Vfip}[5]{%
+\begin{frame}<#1>\frametitle{#2}
+\small\framecompatto
+#3
+\vspace{-.15em}
+\vfill
+\begin{center}\scalebox{.70}{#4}\end{center}
+\vfill
+\vspace{-.2em}
+{\footnotesize\begin{nucleo}[Osservazione]#5\end{nucleo}}
+\end{frame}}
+
+% =====================================================================
+% Iterazione 5 -- impianto discorsivo
+%
+% Il registro cambia: le slide devono reggere la lettura in autonomia,
+% quindi la prosa passa da una riga a tre o quattro capoversi. Prosa
+% estesa e figura da tredici centimetri non stanno sulla stessa pagina,
+% e i modelli qui sotto risolvono il conflitto in due modi diversi:
+% la figura si stringe accanto al testo, oppure occupa una pagina sua.
+% =====================================================================
+
+% Prosa a piena pagina. Regge tre o quattro capoversi.
+\newcommand{\Vprosa}[2]{%
+\begin{frame}\frametitle{#1}
+\footnotesize\framecompatto
+\setlength{\parskip}{.62em}
+\vspace{.3em}
+#2
+\vfill
+\end{frame}}
+
+% Prosa a sinistra, figura stretta a destra. Regge due capoversi.
+\newcommand{\Vdue}[3]{%
+\begin{frame}\frametitle{#1}
+\small\framecompatto
+\vspace{.2em}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.555\textwidth}
+\setlength{\parskip}{.58em}\setlength{\emergencystretch}{4em}
+#2
+\end{column}
+\begin{column}{.415\textwidth}
+\vspace{1.1em}
+\begin{center}\resizebox{\linewidth}{!}{#3}\end{center}
+\end{column}
+\end{columns}
+\vfill
+\end{frame}}
+
+% Come sopra, con la figura a sinistra: serve a spezzare la simmetria
+% quando due slide a due colonne cadono una dopo l'altra.
+\newcommand{\Vduerov}[3]{%
+\begin{frame}\frametitle{#1}
+\small\framecompatto
+\vspace{.2em}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.415\textwidth}
+\vspace{1.1em}
+\begin{center}\resizebox{\linewidth}{!}{#3}\end{center}
+\end{column}
+\begin{column}{.555\textwidth}
+\setlength{\parskip}{.58em}\setlength{\emergencystretch}{4em}
+#2
+\end{column}
+\end{columns}
+\vfill
+\end{frame}}
+
+% Richiamo all'esperienza informatica del pubblico. Due righe, mai di più,
+% e mai su due slide consecutive.
+\newtcolorbox{giaincontrato}{enhanced,breakable=false,
+  colback=corsoOcraChiaro,colframe=corsoOcraChiaro,
+  colbacktitle=corsoOcraChiaro,coltitle=pianoCodice,fonttitle=\bfseries\footnotesize,
+  title={Esempio},
+  boxrule=0pt,arc=1.2mm,left=1.4mm,right=1.4mm,top=.9mm,bottom=.9mm,
+  width=\dimexpr\linewidth-3pt\relax,
+  before skip=1.4mm,after skip=1mm,fontupper=\footnotesize}
+
+
+
+% ---------------------------------------------------------------------
+% Prosa con vignetta a destra. Variante scelta dopo il confronto fra tre
+% impaginazioni: colonna destra al 40 per cento, che e' l'unica in cui la
+% figura resta leggibile senza sacrificare la prosa.
+% Le vignette sono disegnate compatte, su un riquadro di circa 6,2 x 4,8 cm.
+% ---------------------------------------------------------------------
+\newcommand{\Vprosaf}[4]{%
+\begin{frame}\frametitle{#1}
+\footnotesize\framecompatto
+\setlength{\emergencystretch}{4em}
+\vspace{.15em}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.60\textwidth}#2\end{column}
+\begin{column}{.375\textwidth}
+\vspace{-.5em}\begin{center}\resizebox{\linewidth}{!}{#4}\end{center}
+\end{column}
+\end{columns}
+\setlength{\parskip}{.46em}
+\par\vspace{.22em}
+#3
+\vfill
+\end{frame}}

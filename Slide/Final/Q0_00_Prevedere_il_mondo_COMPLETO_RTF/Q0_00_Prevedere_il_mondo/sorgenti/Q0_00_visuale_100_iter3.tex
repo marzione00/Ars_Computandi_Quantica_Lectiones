@@ -1,0 +1,1213 @@
+% =====================================================================
+% Q0.00 -- Simulare il mondo: edizione per studenti di informatica, 192 frame
+% Iterazione 4: revisione narrativa, visuale e linguistica completa.
+%
+% 192 frame logici. Il numero di pagine del PDF è maggiore perché
+% una trentina di frame sono costruiti a passi con gli overlay Beamer;
+% la numerazione in basso conta i frame, non le pagine.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{common/preambolo_slide}
+\input{preambolo_Q0}
+\input{q000_visual100_iter3_tikz}
+
+\renewcommand{\siglamodulo}{Q0.00}
+\renewcommand{\capitolocorrente}{Modulo Q0.00 \textbullet\ Simulare il mondo}
+\title[Q0.00 -- Simulare il mondo]{Simulare il mondo: fisica e calcolo}
+\author[De Corato, Bruschi]{\corsoautori}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+\pgfmathsetseed{20260912}
+
+\begin{document}
+
+% =====================================================================
+% APERTURA
+% =====================================================================
+
+\frontespiziomodulo{Modulo Q0.00}{Simulare il mondo: fisica e calcolo}{%
+Una simulazione richiede una descrizione del sistema e una regola per calcolarne l'evoluzione. Il percorso esamina queste scelte nella meccanica classica, nella fisica statistica e nella teoria quantistica. Gli esperimenti e i diagrammi introducono i concetti fisici a partire da problemi familiari a chi studia informatica.}{%
+\begin{tikzpicture}[scale=.62]
+  \draw[corsoGrigio,line width=5pt,line cap=round] (-3.8,0)--(3.8,0);
+  \foreach \x/\lab/\col in {-3.4/{punto}/pianoFisico,-2.25/{nube}/pianoCodice,-1.1/{onda}/pianoTeorico,.05/{eventi}/corsoRosso,1.2/{ampiezza}/pianoFisico,2.35/{qubit}/pianoTeorico,3.5/{ambiente}/pianoCodice}{%
+    \fill[\col] (\x,0) circle (3.2pt);\node[font=\tiny,align=center] at (\x,-.5) {\lab};}
+\end{tikzpicture}}
+
+\Vf{Il progetto di una simulazione}{%
+Per simulare un fenomeno occorre stabilire quali risultati prevedere e con quale precisione. La scelta determina i dati da conservare e le leggi da applicare. Il confronto con le misure permette di valutare la descrizione adottata.}{\VStorySpine}
+
+\Vf{Il linguaggio dei diagrammi}{%
+I diagrammi distinguono gli stati del sistema, le alternative del modello e gli esiti osservati. Le tracce lasciate nell'ambiente indicano interazioni di cui la simulazione deve tenere conto. Colori e simboli conservano lo stesso significato lungo il percorso.}{\VGrammatica}
+
+\Vf{Il confronto fra modello ed esperimento}{%
+Una simulazione produce previsioni da confrontare con le misure. Uno scostamento può richiedere dati più precisi, un calcolo più accurato oppure una diversa descrizione fisica del fenomeno.}{\VMetodoLezione}
+
+% =====================================================================
+\section{Parte I -- La simulazione classica}
+\parteemblema{La prima simulazione segue il moto di una pallina a partire dai dati disponibili.}%
+{Parte I \textbullet\ La simulazione classica}%
+{Lo stato contiene le informazioni che le leggi del moto richiedono per proseguire il calcolo.}{\VTraiettoriaPiena}
+
+\Vf{La simulazione del moto}{%
+Vogliamo calcolare la posizione di una pallina negli istanti successivi. Il primo problema consiste nello scegliere i dati iniziali: conoscere il punto occupato sul tavolo fornisce soltanto una parte delle informazioni necessarie.}{\VTavolo}
+
+\Vprosaf{Posizione e velocità}{%
+Una fotografia individua la posizione della pallina in un istante. La
+stessa immagine può corrispondere a una pallina ferma oppure in movimento,
+con velocità e direzioni diverse. Queste situazioni conducono a posizioni
+future differenti.}{%
+La posizione fornisce una descrizione parziale del moto. Per aggiornare i dati occorre conoscere anche la velocità, che specifica la rapidità e la direzione dello spostamento.
+
+Due palline nello stesso punto possono avere evoluzioni diverse. Se il programma conserva soltanto la posizione, assegna gli stessi dati a situazioni che dovrebbe distinguere.
+
+La misura della velocità richiede un confronto fra istanti diversi. Una seconda osservazione della pallina permette di stimare l'informazione necessaria a completare lo stato iniziale.}{\VgFotografia}
+
+\Vf{La misura dello spostamento}{%
+Due fotografie, separate da un intervallo di tempo noto, mostrano lo spostamento della pallina. Il rapporto fra spostamento e intervallo fornisce una velocità media, utile per stimare quella iniziale quando l'intervallo è abbastanza breve.}{\VDueFoto}
+
+\Vprosaf{Lo stato fisico e i dati del programma}{%
+Per descrivere la pallina conserviamo posizione e velocità. Le leggi del moto stabiliscono come queste grandezze cambiano sotto l'azione delle forze. Lo stato iniziale diventa così il dato da cui avviare la simulazione.}{%
+Chiamiamo stato del sistema l'insieme delle informazioni che, insieme alle leggi fisiche, ne determina l'evoluzione. Nel programma, queste informazioni occupano campi distinti di una struttura di dati.
+
+Per simulare più corpi occorre descrivere ciascuno di essi e specificare le interazioni. Nel modello di particelle puntiformi, posizione e velocità di ogni particella costituiscono lo stato da aggiornare.
+
+Lo stato presente riassume gli effetti della storia precedente. Per proseguire il calcolo basta disporre dei dati attuali e delle leggi: l'archivio di tutte le posizioni passate serve soltanto se vogliamo conservare la traiettoria.}{\VgStato}
+
+\Vdue{Il calcolo della traiettoria}{%
+Il programma aggiorna lo stato a intervalli di tempo successivi. A ogni passo usa le forze per calcolare la variazione del moto. Le posizioni ottenute approssimano la traiettoria continua prevista dal modello.
+
+La scelta dell'intervallo e del metodo numerico determina l'accuratezza del calcolo. Riducendo il passo possiamo verificare se la previsione si stabilizza alla precisione richiesta.}%
+{\VTraiettoriaPiena}
+
+\Vfrase{L'evoluzione dello stato}{%
+Nella simulazione classica, lo stato iniziale e le leggi del moto definiscono il problema da risolvere. Il calcolo numerico ne approssima l'evoluzione.}
+
+\Vduerov{La riproducibilità del calcolo}{%
+Un programma deterministico, eseguito nelle stesse condizioni numeriche e con gli stessi dati, riproduce la stessa sequenza di stati. La proprietà permette di ripetere e confrontare le simulazioni.
+
+Nell'esperimento, la preparazione ha una precisione finita e il sistema interagisce con l'esterno. Per confrontare il calcolo con le misure occorre rappresentare anche queste condizioni.}%
+{\VStessaPartenza}
+
+\Vprosaf{Laplace e la previsione completa}{%
+All'inizio dell'Ottocento Pierre-Simon de Laplace immaginò un'intelligenza
+capace di conoscere lo stato di tutte le particelle dell'universo e di
+calcolarne l'evoluzione. Per un'intelligenza dotata di queste capacità,
+passato e futuro sarebbero interamente ricostruibili a partire dal
+presente.}{%
+Nella concezione deterministica di Laplace, le leggi e lo stato iniziale individuano l'evoluzione. Il presente contiene quindi le informazioni necessarie a ricostruire il moto, purché siano conosciute esattamente.
+
+Una simulazione traduce questa idea in un problema concreto. Le misure hanno una precisione finita, la memoria conserva un numero limitato di cifre e il calcolo richiede tempo.
+
+L'ideale di Laplace permette di distinguere la determinazione del futuro da parte delle leggi dalla possibilità di prevederlo con le risorse disponibili.}{\VgOrologio}
+
+\Vf{La sensibilità ai dati iniziali}{%
+Eseguiamo due simulazioni con dati iniziali quasi identici. In un sistema caotico, la piccola differenza può crescere fino a produrre traiettorie nettamente separate. La previsione dettagliata conserva affidabilità soltanto entro un certo intervallo.}{\VDivergenza}
+
+\Vprosa{La precisione e il tempo di previsione}{%
+Nel calcolatore, posizione e velocità hanno una rappresentazione finita. Le cifre conservate limitano la precisione dei dati e ogni aggiornamento può introdurre errori numerici.
+
+Nei sistemi caotici, piccole differenze iniziali possono crescere rapidamente. Una maggiore precisione prolunga il tempo di previsione, con un costo che può diventare molto elevato rispetto al guadagno ottenuto.
+
+Occorre distinguere l'incertezza delle misure dall'approssimazione del calcolo. Variare il passo temporale e la precisione numerica aiuta a riconoscere gli effetti del metodo usato. L'adeguatezza del modello richiede anche il confronto con l'esperimento.
+
+\begin{giaincontrato}
+Due simulazioni con dati leggermente diversi possono divergere pur usando lo stesso programma corretto. Il confronto va riferito alla precisione e al tempo di previsione richiesti.
+\end{giaincontrato}}
+
+\Vfrase{Determinismo e prevedibilità}{%
+Le leggi determinano l'evoluzione del modello. La previsione accessibile dipende dalla precisione dei dati e dalla crescita degli errori durante il calcolo.}
+
+\Vduerov{L'incertezza nei dati iniziali}{%
+Le misure individuano lo stato iniziale entro un margine di precisione. Un unico insieme di valori inserito nel programma rappresenta quindi soltanto una delle condizioni compatibili con i dati.
+
+Per valutare questa incertezza possiamo eseguire più simulazioni, variando lo stato iniziale entro gli intervalli ammessi. Il confronto fra le traiettorie mostra quanto dipenda dalla preparazione il risultato previsto.}%
+{\VLeggeNotaPartenzaIgnota}
+
+\Vf{Un insieme di simulazioni}{%
+Ogni punto della nube rappresenta uno stato iniziale compatibile con le misure. Seguendone l'evoluzione otteniamo un insieme di traiettorie, dal quale stimare la distribuzione dei risultati.}{\VPuntoDiventaNube}
+
+\Vprosaf{La previsione probabilistica classica}{%
+Le traiettorie dell'insieme seguono le stesse leggi del moto. I pesi assegnati alle condizioni iniziali rappresentano le informazioni disponibili sulla preparazione. La nube può deformarsi e occupare regioni diverse durante l'evoluzione.}{%
+Una simulazione può propagare una distribuzione di probabilità oppure seguirne un campione di stati iniziali. In entrambi i casi, la scelta dei pesi fa parte del modello e deve rispecchiare la preparazione.
+
+Nel modello classico, ogni pallina percorre una traiettoria definita. La distribuzione descrive l'incertezza di chi effettua la previsione e permette di stimare la probabilità dei risultati.
+
+Il campionamento consente di studiare l'insieme con un numero finito di esecuzioni. La precisione delle stime dipende anche dalla quantità e dalla scelta dei campioni.}{\VgDaDoveProb}
+
+\Vfi{I dati iniziali e la forma della previsione}{%
+Con uno stato iniziale assegnato calcoliamo una traiettoria. Quando i dati lasciano aperte diverse condizioni di partenza, propaghiamo una distribuzione oppure un campione di stati.}{\VCheckpointUno}%
+{La previsione probabilistica conserva le leggi del modello e rappresenta l'incertezza sui dati iniziali.}
+
+\Vdomanda{La simulazione con dati incompleti}{Le misure ammettono diverse condizioni iniziali, ciascuna con la propria evoluzione.}%
+{Quali proprietà del sistema possiamo prevedere con precisione?}
+
+% =====================================================================
+\section{Parte II -- La simulazione statistica}
+\parteemblema{Un insieme di simulazioni permette di studiare l'incertezza e il comportamento collettivo.}%
+{Parte II \textbullet\ La simulazione statistica}%
+{La scelta delle grandezze osservate determina il dettaglio da conservare nel modello.}{\VCheckpointDue}
+
+\Vdue{La simulazione di un lancio}{%
+Per ricostruire il moto di una moneta servono dati sulla spinta iniziale e sulle interazioni con aria e tavolo. Nel modello classico il risultato dipende da queste condizioni.
+
+Se interessano soltanto le frequenze delle due facce, possiamo usare un modello probabilistico del lancio. Le probabilità assegnate devono corrispondere alle condizioni dell'esperimento.}%
+{\VMoneta}
+
+\Vprosa{Il campionamento e i numeri pseudocasuali}{%
+Un modello di moneta equilibrata assegna uguale probabilità ai due esiti. Per simularne una successione, il programma può campionare ogni risultato mediante un generatore pseudocasuale.
+
+Il generatore aggiorna uno stato interno secondo una regola deterministica. Il seme inizializza quello stato. A parità di algoritmo e di seme, la sequenza si ripete e l'esperimento numerico diventa riproducibile.
+
+Le proprietà statistiche della sequenza devono essere adeguate alla simulazione. Una successione dall'aspetto irregolare può contenere correlazioni che alterano le stime.
+
+\begin{giaincontrato}
+Conservare il seme permette di ripetere gli stessi campioni e confrontare due versioni del programma nelle medesime condizioni.
+\end{giaincontrato}
+
+Un generatore con stato finito, privo di nuovi ingressi, entra prima o poi in un ciclo. Il periodo della sequenza pone un limite alla sua estensione.}
+
+\Vfrase{Il significato del campionamento}{%
+Il campionamento produce esiti secondo le probabilità assegnate dal modello. La validità di quelle probabilità dipende dal confronto con il sistema fisico.}
+
+\Vduerov{La memoria di una simulazione molecolare}{%
+Per simulare poche particelle conserviamo posizione e velocità di ciascuna. A precisione fissata, la memoria dello stato cresce con il loro numero. Il costo degli aggiornamenti dipende anche dalle interazioni.
+
+Un gas macroscopico contiene un numero enorme di molecole. Acquisire e controllare tutti i dati iniziali diventa impraticabile. Le grandezze collettive offrono una descrizione accessibile alle misure.}%
+{\VPocheMolte}
+
+\Vprosaf{La scelta delle grandezze da prevedere}{%
+Per studiare la pressione di un gas interessa l'effetto collettivo degli urti sulle pareti. Una simulazione deve conservare il dettaglio necessario a prevedere questa grandezza con la precisione richiesta.}{%
+Pressione, temperatura e volume descrivono proprietà macroscopiche del gas. Moltissime configurazioni delle particelle corrispondono agli stessi valori di queste grandezze.
+
+Possiamo calcolare le proprietà collettive a partire dalle traiettorie oppure costruire un modello che segua direttamente distribuzioni e valori medi. La seconda scelta richiede leggi adeguate a descriverne l'evoluzione.
+
+La fisica statistica collega le configurazioni microscopiche alle regolarità studiate dalla termodinamica. Il numero di dati necessari dipende quindi anche dal risultato che vogliamo ottenere.}{\VgCambiareDomanda}
+
+\Vf{Il gas nel contenitore diviso in due}{%
+La paratia confina inizialmente il gas nella metà sinistra. Dopo la rimozione, seguiamo il moto delle particelle e registriamo quante occupano ciascuna metà. Il conteggio descrive l'espansione a una risoluzione scelta.}{\VScatola}
+
+\Vprosaf{Gli urti e l'evoluzione del gas}{%
+Dopo la rimozione della paratia, il gas occupa tutta la scatola. Su tempi
+ordinari, una ricomposizione spontanea nella sola metà iniziale è
+estremamente improbabile. Il comportamento collettivo presenta così
+una direzione riconoscibile.}{%
+Le leggi degli urti elastici ammettono l'evoluzione inversa. Nel modello ideale, invertire tutte le velocità permette di ripercorrere il moto precedente.
+
+Una simulazione molecolare può mostrare l'espansione del gas a partire da leggi reversibili. Per interpretare il risultato occorre considerare anche la preparazione iniziale, con tutte le particelle confinate su un lato.
+
+Il comportamento macroscopico va valutato su un insieme di condizioni iniziali. Il confronto fra esecuzioni permette di distinguere le evoluzioni frequenti dalle configurazioni eccezionali.}{\VgUnUrtoLaScatola}
+
+\Vdue{Le configurazioni e il conteggio collettivo}{%
+Nel contenitore diviso in due, registriamo il lato occupato da ogni particella. Una stringa di bit rappresenta queste assegnazioni, lasciando escluse le posizioni precise e le velocità.
+
+Se conserviamo soltanto il numero di particelle a sinistra, stringhe diverse producono lo stesso dato. La descrizione collettiva raggruppa così molte configurazioni. Il numero di assegnazioni associate a ogni conteggio permette di studiare l'equilibrio.}%
+{\VMicroMacroNuovo}
+
+\Vprosa{Il conteggio delle stringhe}{%
+Consideriamo otto particelle e registriamo soltanto il lato occupato da ciascuna. Gli otto bit ammettono 256 stringhe. Una sola corrisponde a tutte le particelle a sinistra, mentre 70 ne collocano quattro per lato.
+
+Il conteggio delle particelle a sinistra assume nove valori, da zero a otto. Da questo solo numero possiamo risalire a un insieme di stringhe compatibili, ciascuna con diverse assegnazioni individuali.
+
+Per un numero elevato di particelle, le assegnazioni quasi equilibrate sono enormemente più numerose di quelle concentrate su un lato. Nel modello di equilibrio con metà equivalenti e assegnazioni equiprobabili, questa numerosità determina le probabilità dei conteggi.
+
+\begin{giaincontrato}
+Il conteggio riunisce stringhe diverse nello stesso valore. Ricostruire la stringa iniziale richiederebbe ulteriori informazioni.
+\end{giaincontrato}}
+
+\Vf{La distribuzione dei conteggi}{%
+Il diagramma schematizza il numero di assegnazioni associato alle diverse ripartizioni fra le due metà. Le colonne centrali rappresentano conteggi vicini all'equilibrio, compatibili con molte più configurazioni.}{\VConteggio}
+
+\Vprosaf{Il campionamento delle configurazioni}{%
+Campionando assegnazioni equiprobabili dei lati, i conteggi si concentrano vicino al centro. La distribuzione riflette il numero di stringhe compatibili con ogni ripartizione. Il moto reale richiede anche una legge di evoluzione.}{%
+Nel modello più semplice, scegliamo a ogni passo una particella con uguale probabilità e cambiamo il lato che occupa. È una descrizione schematica degli scambi fra le due metà, con una regola dichiarata esplicitamente.
+
+Ripetendo l'operazione a partire da tutte le particelle a sinistra, il conteggio si avvicina alla zona centrale e continua a fluttuare. A ogni passo cambia di uno, perché spostiamo una sola particella.
+
+Il conteggio rende visibile il ruolo della numerosità delle configurazioni. Per descrivere quantitativamente un gas reale, la regola degli scambi deve rispecchiare la dinamica e le condizioni fisiche considerate.}{\VgMaggioranza}
+
+\Vfrase{L'equilibrio nella descrizione statistica}{%
+La preparazione iniziale e la dinamica degli scambi spiegano l'avvicinamento del gas all'equilibrio. Le configurazioni quasi uniformi sono le più numerose.}
+
+\Vduerov{Le fluttuazioni e il ritorno}{%
+Nel modello degli scambi, anche una configurazione con tutte le particelle da un lato rimane accessibile. Aumentando il numero delle particelle, un simile evento diventa estremamente raro.
+
+Un'osservazione finita può quindi mostrare un gas stabilmente vicino all'equilibrio pur descrivendo un sistema che ammette ritorni. La durata dell'osservazione va confrontata con i tempi caratteristici del modello.}%
+{\VFrecciaTempo}
+
+\Vprosaf{L'entropia e la freccia del tempo}{%
+Il raffreddamento del caffè e la diffusione dell'inchiostro hanno una direzione riconoscibile. La descrizione statistica la collega alla preparazione iniziale e alla numerosità delle configurazioni compatibili con lo stato macroscopico.}{%
+L'entropia di Boltzmann misura, attraverso il logaritmo, il numero di configurazioni microscopiche compatibili con una descrizione macroscopica. Per il conteggio dei lati, le ripartizioni quasi equilibrate corrispondono a valori maggiori.
+
+Nel gas inizialmente confinato, la dinamica conduce tipicamente verso questi stati. L'entropia descrive la numerosità delle configurazioni accessibili alla risoluzione scelta. Il solo conteggio va quindi accompagnato dallo studio del moto e della preparazione.
+
+La freccia del tempo pone anche il problema dell'origine delle condizioni iniziali. Nella simulazione le fissiamo esplicitamente. Nella descrizione fisica occorre spiegare come il sistema sia stato preparato.}{\VgCaffe}
+
+\Vf{L'inversione della simulazione}{%
+Dopo l'espansione invertiamo simultaneamente tutte le velocità e lasciamo proseguire il moto. Nel modello ideale il gas ripercorre la traiettoria precedente. Il ritorno numerico richiede un metodo che conservi la reversibilità.}%
+{\VLoschmidt}
+
+\Vprosaf{Loschmidt e il controllo dello stato}{%
+L'obiezione di Loschmidt mostra che le leggi reversibili ammettono anche un'evoluzione inversa, con entropia decrescente. La spiegazione statistica deve quindi includere le condizioni iniziali e la probabilità delle configurazioni.}{%
+Per invertire il moto ideale basta lo stato completo nell'istante scelto. Conservare tutta la storia è superfluo: le leggi reversibili consentono di ricostruirla a partire da quello stato.
+
+In un gas macroscopico, acquisire le informazioni e invertire con precisione ogni velocità richiede un controllo irrealizzabile nelle condizioni ordinarie. L'amplificazione delle perturbazioni compromette il ritorno. La validità dell'obiezione teorica resta intatta.
+
+Nel calcolatore possiamo confrontare un'evoluzione reversibile con una copia perturbata. Il confronto permette di separare la sensibilità del modello dagli errori introdotti dall'arrotondamento e dal metodo numerico.}{\VgLoschmidtVig}
+
+\Vduerov{Il dettaglio e la precisione finita}{%
+La trasformazione del panettiere, discussa da Prigogine, stira e ripiega una macchia colorata. Il colore si distribuisce in filamenti sempre più sottili, conservando l'area nella descrizione esatta.
+
+Una griglia finita smette di distinguere quei filamenti e restituisce una tinta uniforme. Il confronto fra risoluzioni mostra quali dettagli il calcolo riesce ancora a rappresentare. L'arrotondamento può rendere irreversibile l'aggiornamento numerico.}%
+{\VPanettiere}
+
+\Vfp{1}{Poincaré e i cicli di un programma}{%
+Un aggiornamento invertibile su un insieme finito di stati ritorna allo stato iniziale. Poincaré descrive ritorni arbitrariamente vicini per quasi tutte le condizioni iniziali, quando gli stati accessibili occupano una regione di volume finito e la dinamica conserva quel volume. Per un gas macroscopico i tempi tipici sono inaccessibili.}{\VRitornoPoincare}
+
+\Vdue{La risoluzione del modello}{%
+Dividiamo il contenitore in celle e conserviamo il numero di particelle in ciascuna. Celle più grandi riducono il dettaglio spaziale e la quantità di dati.
+
+Per prevedere l'evoluzione dei conteggi servono anche regole sugli scambi fra celle. La riduzione dei dati richiede quindi ipotesi fisiche adeguate alle grandezze osservate.
+
+La scelta della risoluzione va valutata confrontando le previsioni con le misure e con descrizioni più dettagliate.}%
+{\VGranaGrossa}
+
+\Vduerov{Una configurazione e la sua distribuzione}{%
+Una singola esecuzione della simulazione molecolare segue una configurazione definita. L'insieme delle esecuzioni rappresenta l'incertezza sui dati iniziali.
+
+La distribuzione di probabilità assegna pesi alle configurazioni compatibili con la preparazione. Una tabella completa può richiedere molti dati. Il campionamento permette di stimarne alcune proprietà usando un insieme finito di traiettorie.}%
+{\VPuntoNascosto}
+
+\Vprosaf{Le ipotesi del modello classico}{%
+Nella descrizione classica, un gas ha una configurazione definita anche
+quando ne conosciamo soltanto pressione e temperatura. Una moneta
+coperta presenta già una faccia, prima che venga osservata.}{%
+Nella simulazione classica lo stato assegna valori definiti alle grandezze di ogni particella. La distribuzione di probabilità riassume l'incertezza su questi valori, che la misura permette di conoscere più precisamente.
+
+Applicare lo stesso schema ai fenomeni quantistici significa formulare ipotesi da verificare. Un modello deve riprodurre i risultati anche quando cambiano le condizioni dell'apparato.
+
+La doppia fenditura metterà alla prova il modello dei cammini indipendenti. Gli esperimenti sulle correlazioni fra sistemi separati permetteranno poi di esaminare una classe più ampia di descrizioni, con ipotesi esplicite sulle influenze a distanza.}{\VgValoreSotto}
+
+\Vsnodo{1}{Le rappresentazioni della simulazione classica}{%
+Una traiettoria segue uno stato definito. Un insieme di esecuzioni rappresenta l'incertezza. I conteggi e le grandezze macroscopiche riassumono il comportamento collettivo.
+
+La scelta della rappresentazione dipende dalle proprietà da prevedere e dalla precisione richiesta.}{%
+Questi modelli assegnano proprietà definite alle particelle e trattano la probabilità come incertezza sulla configurazione.
+
+Il confronto con l'interferenza permetterà di verificare se questa descrizione sia sufficiente per le particelle singole.}{\VCheckpointDue}
+
+\Vdomanda{La verifica delle ipotesi}{%
+Il modello classico descrive particelle con proprietà definite e una distribuzione sui dati iniziali.}{Quale previsione produce nell'esperimento delle due fenditure?}
+
+% =====================================================================
+\section{Parte III -- Onde e interferenza}
+\parteemblema{Le onde richiedono una descrizione distribuita nello spazio. La loro sovrapposizione introduce il ruolo della fase.}%
+{Parte III \textbullet\ Onde e interferenza}%
+{La simulazione dell'interferenza deve conservare la relazione fra i contributi.}{\VProfiloFrange}
+
+\Vprosa{La simulazione di un'onda}{%
+Per descrivere un'onda d'acqua seguiamo lo spostamento della superficie in molti punti. Una griglia spaziale permette di rappresentare il profilo e di calcolarne l'evoluzione a intervalli successivi.
+
+Due perturbazioni possono produrre, nello stesso punto, effetti di segno opposto. Una solleva la superficie, l'altra la abbassa. Nel regime in cui vale la sovrapposizione, il profilo risultante si ottiene sommando i loro valori.
+
+La somma può annullarsi anche quando ciascuna perturbazione, presa separatamente, è presente. Per prevedere il risultato servono il segno e la relazione temporale fra i contributi.
+
+Questa proprietà appartiene alla fisica classica delle onde. Il suo studio fornisce gli strumenti per descrivere l'interferenza che osserveremo anche con particelle singole.}
+
+\Vdue{Ampiezza e fase di un'onda}{%
+Un'onda periodica attraversa ripetutamente le fasi di un'oscillazione. L'ampiezza misura il massimo scostamento dall'equilibrio. La fase indica la posizione nel ciclo, per esempio il passaggio per un massimo.
+
+Nella simulazione, queste informazioni permettono di ricostruire il valore della perturbazione. La sola intensità lascia esclusa la fase, necessaria a prevedere la sovrapposizione.}%
+{\VOndaSola}
+
+\Vprosa{La fase nella rappresentazione dell'onda}{%
+Due onde della stessa frequenza possono raggiungere il massimo insieme oppure con un ritardo reciproco. La differenza di fase esprime questo sfasamento rispetto alla durata di un ciclo.
+
+Una simulazione che conserva soltanto l'intensità di ciascuna onda assegna gli stessi dati a situazioni con fasi diverse. Dopo la sovrapposizione, queste situazioni possono dare risultati differenti.
+
+Occorre quindi conservare anche la relazione di fase. Un cambiamento del ritardo permette di passare dal rinforzo alla cancellazione dei contributi, pur mantenendo uguali le singole intensità.
+
+Il problema riguarda la scelta dello stato da rappresentare: i dati devono consentire di prevedere gli effetti delle operazioni successive.}
+
+\Vf{La somma di due onde}{%
+Sovrapponiamo due onde con la stessa ampiezza e frequenza.
+Il risultato cambia al variare della differenza di fase.}{\VSommaOnde}
+
+\Vprosa{Interferenza costruttiva e distruttiva}{%
+Quando le creste delle due onde coincidono, i contributi si rafforzano. Con ampiezze uguali, l'oscillazione risultante ha ampiezza doppia. Si parla di interferenza costruttiva.
+
+Quando una cresta coincide con una valle di uguale ampiezza, i contributi si compensano. L'oscillazione risultante si annulla nel punto considerato. È il caso dell'interferenza distruttiva.
+
+Il calcolo somma i valori delle perturbazioni prima di ricavare l'intensità. La loro relazione di fase determina la distribuzione osservata nello spazio.
+
+Fra rinforzo massimo e cancellazione completa esistono tutti i casi intermedi, che la simulazione deve riprodurre al variare dello sfasamento.
+
+\begin{giaincontrato}
+Nell'elaborazione audio, due segnali uguali e di segno opposto si cancellano campione per campione. Un ritardo modifica il risultato della somma.
+\end{giaincontrato}}
+
+\Vfrase{L'effetto della sovrapposizione}{%
+Due onde, ciascuna con un effetto misurabile,
+possono produrre insieme un effetto minore o nullo.
+Il risultato dipende dalla loro differenza di fase.}
+
+\Vf{Variare la fase relativa}{%
+Manteniamo costanti le ampiezze delle due onde e variamo
+il ritardo reciproco. L'intensità risultante cambia con continuità.}%
+{\VManopolaFase}
+
+\Vprosa{La fase come parametro di controllo}{%
+In una simulazione possiamo variare la fase relativa e calcolare l'intensità risultante. Il parametro corrisponde a interventi fisici, come una variazione della lunghezza di un cammino.
+
+Il confronto va ripetuto per più valori del parametro. Riprodurre una sola figura potrebbe nascondere una descrizione incompleta del fenomeno. La variazione controllata verifica la relazione prevista fra fase e intensità.
+
+Le intensità dei contributi separati possono restare costanti mentre cambia il risultato dopo la ricombinazione. Questo comportamento permette di riconoscere il ruolo della fase nei dati del modello.
+
+Negli esperimenti quantistici, lo stesso controllo modificherà le probabilità degli esiti e fornirà un'operazione elementare di calcolo.}
+
+\Vf{Le onde attraverso due fenditure}{%
+Un'onda d'acqua incontra una barriera. Osserviamo prima la
+propagazione attraverso una sola apertura, poi attraverso due.}{\VFenditureAcqua}
+
+\Vduerov{Massimi e minimi di intensità}{%
+Le aperture si comportano come sorgenti con una relazione di fase stabile. I contributi percorrono distanze diverse prima di raggiungere il punto di osservazione.
+
+Il modello calcola la fase accumulata su ciascun percorso e somma i contributi. Onde in fase si rafforzano. Uno sfasamento di mezzo ciclo produce una compensazione, completa quando le ampiezze sono uguali.}%
+{\VProfiloFrange}
+
+\Vprosa{La previsione della figura di interferenza}{%
+La simulazione calcola l'oscillazione risultante nei punti di osservazione. L'intensità presenta massimi e minimi che formano la figura di interferenza. Le bande visibili prendono il nome di frange.
+
+La posizione delle frange dipende dalla geometria dell'apparato, dalla lunghezza d'onda e dalla fase relativa. Questi parametri collegano il calcolo alle condizioni sperimentali.
+
+Se la fase varia durante l'acquisizione, il risultato osservato comprende la media di figure differenti. Le fluttuazioni possono ridurre il contrasto anche quando ogni singola figura presenta frange definite.
+
+Il modello deve quindi rappresentare le condizioni della misura e il tempo su cui raccogliamo i dati. Le intensità misurate separatamente lasciano indeterminata la relazione fra i due contributi.}
+
+\Vfi{La distribuzione con una sola fenditura}{%
+Chiudendo una delle aperture scompaiono le frange dovute ai due
+cammini. Rimane la distribuzione prodotta dalla fenditura aperta,
+che può presentare effetti di diffrazione.}{\VUnaFenditura}%
+{Le frange a due fenditure richiedono la sovrapposizione di contributi coerenti.}
+
+\Vf{Il controllo dell'interferenza}{%
+Un primo elemento separa il fascio in due contributi, che percorrono cammini
+diversi. Una lastra modifica la fase su uno dei cammini. La ricombinazione
+produce un'intensità che dipende dalla differenza di fase.}{\VDividiRicombina}
+
+\Vprosa{La simulazione dell'interferometro}{%
+L'interferometro consente di associare ogni elemento dell'apparato a una trasformazione dei dati che descrivono l'onda.
+
+Il separatore prepara due contributi con una relazione di fase definita. Il programma conserva le loro ampiezze e segue la propagazione lungo i due cammini.
+
+Una variazione della lunghezza o del materiale attraversato modifica la fase accumulata. Nel modello aggiorniamo il contributo corrispondente al cammino interessato.
+
+Alla ricombinazione sommiamo i contributi e calcoliamo le intensità alle uscite. La sequenza collega così le operazioni del simulatore agli interventi fisici sull'apparato.}
+
+\Vfrase{Il ruolo della fase relativa}{%
+La simulazione dell'interferometro conserva ampiezza e fase dei contributi. La loro ricombinazione determina l'intensità prevista alle uscite.}
+
+\Vdomanda{L'esperimento con particelle singole}{%
+Un'onda estesa raggiunge entrambe le aperture e produce interferenza. Ripetiamo l'esperimento emettendo una particella per volta.}%
+{Quale modello riproduce la distribuzione degli impatti?}
+
+% =====================================================================
+\section{Parte IV -- L'interferenza di particelle singole}
+\parteemblema{La simulazione delle onde riproduce le frange. L'emissione di particelle singole richiede di descrivere anche gli eventi localizzati.}%
+{Parte IV \textbullet\ L'interferenza di particelle singole}%
+{Il confronto sperimentale stabilisce quali ipotesi sui cammini sono ammissibili.}{\VFrangeDaEventi}
+
+\Vprosa{La simulazione degli impatti}{%
+Consideriamo una sorgente tanto debole da rendere trascurabile la presenza simultanea di più particelle nell'apparato. Lo schermo registra eventi localizzati, ciascuno con una posizione definita.
+
+Il simulatore deve prevedere la distribuzione di queste posizioni. Possiamo confrontare il suo istogramma con quello ottenuto ripetendo l'esperimento nelle stesse condizioni.
+
+L'interferenza di particelle singole è stata osservata con fotoni, elettroni, atomi e molecole. La descrizione deve quindi collegare la localizzazione di ogni rivelazione alla figura formata dall'insieme degli eventi.
+
+Esaminiamo un primo modello: ogni particella segue un cammino definito e l'apertura dell'altra fenditura lascia invariato il suo comportamento. Queste ipotesi determinano una previsione verificabile.}
+
+\Vf{Sorgente, fenditure e schermo}{%
+La sorgente emette particelle singole verso una barriera con due
+fenditure. Lo schermo registra la posizione di ciascun impatto.}{\VApparato}
+
+\Vprosa{Un modello con cammini indipendenti}{%
+Il programma sceglie una fenditura e genera un impatto secondo la distribuzione associata a quel cammino. I pesi dei due cammini riflettono le condizioni di emissione.
+
+Assumiamo che ciascun contributo rimanga invariato quando apriamo l'altra fenditura. La distribuzione complessiva si ottiene allora sommando i conteggi previsti per i due gruppi di particelle.
+
+Verifichiamo la previsione misurando prima con una fenditura, poi con l'altra e infine con entrambe. Le distribuzioni vanno confrontate usando flussi incidenti e tempi di acquisizione coerenti.
+
+Il profilo schematico rappresenta la somma dei contributi separati. Un eventuale scostamento sistematico dai dati richiederebbe di rivedere le ipotesi fisiche del modello.}
+
+\Vfi{La somma dei contributi separati}{%
+Misuriamo la distribuzione degli impatti con ciascuna fenditura
+aperta separatamente. Il modello dei cammini indipendenti prevede,
+con entrambe aperte, la somma dei due contributi.}{\VSommaClassica}%
+{La previsione esclude minimi prodotti dalla cancellazione fra i due cammini.}
+
+\Vf{La formazione della figura di interferenza}{%
+Con entrambe le fenditure aperte, ogni particella produce un impatto
+localizzato. La figura emerge accumulando un numero crescente di eventi.}{\VAccumulo}
+
+\Vprosa{Gli eventi e la distribuzione}{%
+I primi impatti appaiono dispersi. Accumulando eventi, alcune regioni si popolano più di altre e la distribuzione assume una struttura a frange.
+
+Una simulazione deve riprodurre questa distribuzione entro l'incertezza dovuta al numero finito di campioni. Il confronto riguarda le frequenze degli impatti nelle diverse regioni dello schermo.
+
+Ogni evento è localizzato. La struttura a frange appartiene all'insieme delle ripetizioni e persiste quando la presenza simultanea di più particelle nell'apparato è trascurabile.
+
+Il modello dei cammini indipendenti produce eventi localizzati, con una distribuzione priva dei minimi osservati. La scelta delle probabilità richiede quindi una diversa descrizione fisica.}
+
+\Vfrase{I risultati richiesti al simulatore}{%
+Ogni esecuzione produce un impatto localizzato. Le frequenze di molti impatti devono riprodurre la figura di interferenza osservata.}
+
+\Vduerov{Il confronto fra una e due fenditure}{%
+Con una sola fenditura aperta osserviamo la distribuzione propria
+di quell'apertura, che include la diffrazione.
+
+Aprendo anche la seconda compaiono le frange dovute all'interferenza
+fra i due cammini. Il confronto permette di isolare l'effetto della
+loro presenza simultanea.}%
+{\VUnaVsDue}
+
+\Vfi{Lo scostamento dalla previsione}{%
+Confrontiamo la distribuzione misurata con la somma dei contributi
+separati. Le differenze sono particolarmente evidenti nei minimi.}{\VPrevisioneControDato}%
+{In alcune regioni, a parità di emissione incidente, l'apertura della seconda fenditura riduce il numero di impatti.}
+
+\Vprosa{La verifica del modello dei cammini}{%
+Nei minimi della figura, le due aperture producono insieme meno impatti di una sola, a parità di emissione incidente. Il calcolo basato sulla somma dei contributi separati manca questo risultato.
+
+La difficoltà riguarda le ipotesi del modello. Abbiamo assunto che ciascun cammino conservi la distribuzione misurata con l'altra apertura chiusa. Gli esperimenti mostrano che questa indipendenza è insufficiente.
+
+La regola di addizione delle probabilità per eventi che si escludono resta valida. Occorre rivedere le distribuzioni assegnate e la descrizione dell'apparato che le determina.
+
+\begin{giaincontrato}
+Sommando due istogrammi di conteggi positivi, nessuna colonna può diventare più bassa di entrambe le colonne iniziali.
+\end{giaincontrato}
+
+Più campioni migliorano la stima della distribuzione prevista. Uno scostamento sistematico dai dati richiede di riesaminare le ipotesi.}
+
+\Vfrase{La revisione delle ipotesi fisiche}{%
+La distribuzione a due fenditure dipende dalla presenza congiunta delle aperture. Il modello deve conservare questa dipendenza nel calcolo degli esiti.}
+
+\Vprosa{Le descrizioni compatibili con l'esperimento}{%
+L'emissione di particelle singole esclude gli urti reciproci come origine delle frange nelle condizioni considerate. La figura riguarda la distribuzione di esperimenti ripetuti sul singolo sistema.
+
+La doppia fenditura mette alla prova il modello dei cammini indipendenti. Alcuni modelli includono una traiettoria e un'onda sensibile a entrambe le aperture, capaci di riprodurre l'interferenza.
+
+Il confronto sperimentale deve quindi specificare le ipotesi esaminate. Uno scostamento sistematico che supera le incertezze del confronto indica un limite del modello.
+
+Nella simulazione adotteremo la descrizione quantistica mediante ampiezze. Gli esperimenti sulle correlazioni fra sistemi separati permetteranno poi di discutere ulteriori vincoli sui modelli fisici.}
+
+\Vf{La registrazione del cammino}{%
+Aggiungiamo un rivelatore capace di distinguere la fenditura attraversata e lasciamo proseguire la particella. La simulazione deve includere l'interazione con questo nuovo elemento dell'apparato.}{\VRivelatoreCammino}
+
+\Vprosa{Informazione sul cammino e interferenza}{%
+Un rivelatore che distingue completamente i cammini associa a ciascuna alternativa una traccia riconoscibile. Questa interazione modifica la distribuzione degli impatti, dalla quale scompaiono le frange.
+
+Nel modello ideale, che conserva i contributi dei singoli cammini, la distribuzione risultante coincide con la loro somma. Una distinzione parziale può lasciare frange di contrasto ridotto, secondo la coerenza residua.
+
+Il simulatore deve quindi rappresentare anche gli stati del rivelatore e il loro legame con il cammino. La sola posizione finale della particella fornisce una descrizione incompleta dell'esperimento.
+
+L'effetto riguarda un'interazione fisica e si osserva anche quando lo scambio di energia è trascurabile. La lettura successiva della registrazione rende accessibile una traccia già prodotta nell'apparato.}
+
+\Vsnodo{3}{I dati necessari alla previsione}{%
+Contributi coerenti e cammini indistinguibili producono frange. Una registrazione completa del cammino elimina questa interferenza.}{%
+Le ampiezze descrivono contributi capaci di rafforzarsi o compensarsi. Per includere il rivelatore occorre rappresentarne la correlazione con i cammini.}{\VPrevisioneControDato}
+
+\Vfp{1}{La rappresentazione mediante frecce}{%
+Associamo a ciascun cammino una freccia. La sua lunghezza e la sua
+direzione permettono di rappresentare sia il peso del contributo
+sia la fase.}{\VFrecceAmpiezza}
+
+\Vprosa{Le ampiezze come dati del simulatore}{%
+Associamo a ogni cammino un'ampiezza di probabilità, rappresentata da una freccia. La lunghezza ne esprime l'entità e la direzione rappresenta la fase.
+
+Nel calcolatore, la freccia può essere descritta mediante due componenti numeriche, come un punto del piano. La somma delle ampiezze si esegue sommando le componenti corrispondenti.
+
+Frecce allineate si rafforzano. Frecce uguali e opposte si annullano. Il risultato dipende quindi da informazioni che il solo peso probabilistico di ogni cammino lascia escluse.
+
+Dopo la somma ricaviamo la probabilità dalla freccia risultante. Questa rappresentazione permette di calcolare i massimi e i minimi osservati sullo schermo.}
+
+\Vf{Rinforzo e cancellazione delle ampiezze}{%
+Ampiezze allineate producono una risultante maggiore. Ampiezze
+quasi opposte possono compensarsi: la probabilità dell'impatto
+nella regione considerata si riduce.}{\VFrecceAmpiezza}
+
+\Vfi{Ampiezza e fase}{%
+La lunghezza della freccia rappresenta il modulo dell'ampiezza. La direzione ne indica la fase rispetto a un riferimento. Entrambe servono a calcolare la somma dei contributi.}{\VAnatomiaFreccia}%
+{Per contributi coerenti e indistinguibili, si sommano prima le ampiezze e si ricava poi la probabilità dalla risultante.}
+
+\Vprosa{Il calcolo delle probabilità}{%
+Per ogni posizione dello schermo, calcoliamo le ampiezze dei cammini coerenti e indistinguibili che conducono a quell'esito. Sommiamo quindi le frecce, conservando le fasi relative.
+
+La regola di Born associa all'esito il quadrato della lunghezza della risultante. Con una descrizione normalizzata, i pesi di tutti gli esiti possibili sommano a uno e costituiscono una distribuzione di probabilità.
+
+Il programma può infine campionare una posizione secondo questa distribuzione. Ripetendo l'operazione genera un istogramma degli impatti da confrontare con l'esperimento.
+
+Il generatore pseudocasuale interviene nel campionamento. La descrizione mediante ampiezze determina le probabilità da campionare e riproduce la loro dipendenza dalla fase.}
+
+\Vduerov{Le informazioni conservate dai due modelli}{%
+Per una moneta coperta, la distribuzione assegna una probabilità alle due facce. Il modello considera definita la faccia presente, anche quando la ignoriamo.
+
+Nell'interferometro, la previsione dipende anche dalla fase relativa. Una simulazione che sceglie in anticipo un cammino e conserva soltanto le distribuzioni separate perde questa relazione e manca le frange.}%
+{\VProbabilitaDueSensi}
+
+\Vprosa{La verifica della nuova rappresentazione}{%
+La descrizione mediante ampiezze riproduce le frange e permette di calcolarne lo spostamento quando cambia la fase relativa. Il controllo riguarda così più condizioni dello stesso apparato.
+
+Il campionamento delle probabilità risultanti produce eventi localizzati. Aumentando il numero delle ripetizioni, l'istogramma rende sempre più riconoscibile la distribuzione prevista.
+
+Questa simulazione classica di un esperimento quantistico è possibile per un sistema semplice. Il suo costo diventerà un problema quando considereremo stati composti da molti sistemi.
+
+La doppia fenditura verifica il modello dei cammini indipendenti. Gli esperimenti sulle correlazioni esamineranno ipotesi più generali, precisando il ruolo della località e delle scelte di misura.}
+
+\Vfrase{La distinguibilità dei cammini}{%
+Quando il cammino è registrato in modo completo,
+l'interferenza scompare dalla distribuzione sullo schermo.
+I contributi dei due cammini si sommano allora come probabilità.}
+
+\Vfi{La simulazione dell'interferenza quantistica}{%
+Il simulatore conserva le ampiezze, le ricombina e ricava le probabilità. Il campionamento produce eventi le cui frequenze riproducono la figura prevista.}{\VFrangeDaEventi}%
+{La fase relativa modifica le probabilità che il programma usa per generare gli esiti.}
+
+\Vdomanda{Il controllo dello stato quantistico}{%
+La simulazione dell'interferometro collega le trasformazioni delle ampiezze alle probabilità degli esiti.}{Come si descrivono queste operazioni su un sistema a due stati?}
+
+% =====================================================================
+\section{Parte V -- Il qubit}
+\parteemblema{Le ampiezze permettono di descrivere e simulare un sistema quantistico con due stati di riferimento.}%
+{Parte V \textbullet\ Il qubit}%
+{La preparazione dello stato e le sue trasformazioni definiscono le operazioni sul qubit.}{\VMappaQubit}
+
+\Vprosa{La simulazione di un qubit}{%
+Un qubit è un sistema quantistico con due stati di riferimento distinguibili. Una sua sovrapposizione si descrive mediante due ampiezze, con lunghezze e fase relativa definite.
+
+Per simularlo su un calcolatore classico conserviamo queste ampiezze e le aggiorniamo secondo le trasformazioni applicate. La rappresentazione riprende quella usata per i due cammini dell'interferometro.
+
+La misura restituisce uno dei due esiti con probabilità ricavate dallo stato. Nel programma possiamo generare l'esito attraverso un campionamento e aggiornare lo stato in accordo con la misura.
+
+La descrizione fisica precisa quindi le operazioni ammesse sui dati. La possibilità di rappresentare un qubit con pochi numeri consente di esplorarne direttamente il comportamento.}
+
+\Vf{La variazione della fase relativa}{%
+Manteniamo uguali le lunghezze delle ampiezze associate ad A e B.
+Variando il loro angolo relativo cambia la risultante dopo
+la ricombinazione.}{\VTreAllineamenti}
+
+\Vprosa{Stessi pesi e fasi diverse}{%
+Le tre situazioni illustrate hanno ampiezze della stessa lunghezza. Una misura che distingue direttamente A e B assegna quindi le stesse probabilità nei tre casi.
+
+La fase relativa cambia. Dopo la ricombinazione, le ampiezze possono rafforzarsi oppure compensarsi e producono probabilità differenti.
+
+Nel simulatore, memorizzare soltanto le probabilità di A e B rende indistinguibili stati con evoluzioni successive diverse. Conservare anche la fase permette di prevedere correttamente l'effetto della ricombinazione.
+
+Nell'apparato, lo sfasamento si controlla variando un cammino o applicando impulsi appropriati. Nel calcolo, lo stesso intervento corrisponde a una trasformazione delle ampiezze.}
+
+\Vduerov{Due stati di riferimento}{%
+A e B possono indicare due cammini oppure due stati distinti di uno stesso oggetto. Le etichette identificano i riferimenti scelti per rappresentare il sistema.
+
+La descrizione richiede di preparare quei due stati e le loro sovrapposizioni. Nel modello conserviamo le ampiezze associate e specifichiamo le trasformazioni che l'apparato può realizzare.}%
+{\VDueAlternativeAstratte}
+
+\Vprosa{Le realizzazioni fisiche del qubit}{%
+In un atomo possiamo scegliere due livelli di energia e controllarne le sovrapposizioni mediante un campo elettromagnetico. La simulazione deve rappresentare l'effetto di quel campo sulle ampiezze.
+
+Per un fotone possiamo usare due polarizzazioni perpendicolari. Gli elementi ottici modificano le loro ampiezze e la fase relativa secondo leggi note.
+
+Alcuni circuiti superconduttori impiegano stati con correnti opposte. Altri utilizzano due livelli di energia selezionati. Ogni realizzazione ha condizioni operative e sorgenti di errore proprie.
+
+Il modello astratto del qubit descrive la struttura comune. Il confronto con un dispositivo concreto richiede anche i parametri fisici che ne determinano le operazioni.}
+
+\Vfi{La definizione di qubit}{%
+Un qubit è un sistema quantistico descritto mediante due stati
+di riferimento distinguibili. Può essere preparato anche in una
+loro sovrapposizione, con ampiezze e fase relativa definite.}{\VQubitBattesimo}%
+{Nel simulatore classico, lo stato puro del qubit si rappresenta con due ampiezze normalizzate.}
+
+\Vduerov{La moneta coperta e il qubit}{%
+La moneta coperta presenta già una faccia. Per descrivere l'incertezza basta assegnare probabilità alle due possibilità.
+
+Un qubit in sovrapposizione richiede anche la fase relativa delle componenti. Due preparazioni con le stesse probabilità nella misura diretta possono dare risultati diversi dopo una ricombinazione. Il simulatore deve conservare questa distinzione nello stato.}%
+{\VMonetaVsQubit}
+
+\Vprosa{La verifica dello stato rappresentato}{%
+Per verificare la rappresentazione del qubit consideriamo due preparazioni con le stesse probabilità nei due stati di riferimento. Una misura diretta produce frequenze uguali.
+
+Applichiamo poi un'operazione che ricombina le componenti. Se le fasi relative iniziali sono diverse, le probabilità finali possono cambiare. La prova rende osservabile l'informazione conservata nelle ampiezze.
+
+Se un'interazione registra completamente quale componente è presente, le statistiche del solo qubit coincidono con quelle di una miscela nei casi considerati. La descrizione dell'interazione richiede di includere anche il sistema che conserva la traccia.
+
+Questo confronto stabilisce quali dati siano necessari per simulare le operazioni successive e quali aspetti dello stato una singola misura possa rivelare.}
+
+\Vfrase{La fase nella descrizione del qubit}{%
+Le probabilità dei due esiti lasciano indeterminata la fase relativa. Per prevedere una successiva ricombinazione occorre conservare anche questa informazione.}
+
+\Vfp{1-3}{La rappresentazione sulla sfera}{%
+Gli stati puri di un qubit, corrispondenti a preparazioni pienamente
+definite, si rappresentano sulla superficie di una sfera. I poli
+indicano i due stati di riferimento.}{\VMappaQubit}
+
+\Vprosa{Le coordinate della sfera}{%
+La sfera rappresenta gli stati del qubit. Le sue coordinate descrivono la preparazione quantistica, mentre la posizione dell'oggetto nello spazio appartiene a un'altra parte del modello.
+
+La superficie corrisponde agli stati puri e l'interno alle miscele. I poli identificano i due stati di riferimento, che la misura lungo l'asse verticale distingue con certezza.
+
+Per un punto della superficie, la posizione fra i poli determina le probabilità dei due esiti. L'angolo attorno all'asse rappresenta la fase relativa e cambia l'effetto di una ricombinazione.
+
+La stessa preparazione può essere esaminata lungo assi di misura diversi. La simulazione deve usare l'operazione di misura scelta per ricavare le probabilità appropriate.}
+
+\Vfrase{Gli stati e gli esiti della misura}{%
+Il simulatore può conservare le ampiezze del qubit. Una misura fisica a due esiti restituisce un solo risultato e rende accessibile un'informazione limitata sulla preparazione.}
+
+\Vfp{4}{La fase lungo l'equatore}{%
+Sull'equatore, la misura lungo l'asse verticale assegna uguale
+probabilità ai due esiti. La posizione attorno all'asse cambia
+la fase relativa e quindi l'effetto della ricombinazione.}{\VMappaQubit}
+
+\Vf{Le porte quantistiche}{%
+Una porta ideale trasforma le ampiezze in modo controllato. La simulazione applica la corrispondente operazione allo stato. Per un singolo qubit, l'effetto si rappresenta come una rotazione della sfera.}{\VPortaComeMossa}
+
+\Vprosa{L'aggiornamento reversibile del qubit}{%
+Una porta quantistica ideale modifica le ampiezze e conserva la normalizzazione dello stato. Le operazioni successive agiscono sullo stato risultante, secondo l'ordine previsto dal circuito.
+
+Ogni porta ideale ha una trasformazione inversa. Applicarla permette di recuperare lo stato iniziale anche quando chi controlla il dispositivo ignora le ampiezze della preparazione.
+
+Il confronto con Loschmidt riguarda la reversibilità dell'evoluzione controllata. Nel simulatore possiamo verificare il recupero e misurare lo scostamento introdotto dagli errori numerici.
+
+La misura produce invece un risultato classico e aggiorna lo stato secondo l'esito. Per descriverla occorre specificare l'operazione di misura, oltre alla sequenza delle porte.}
+
+\Vfi{La composizione delle operazioni}{%
+La sequenza dell'interferometro prepara una sovrapposizione, varia la fase e ricombina le componenti. Ogni operazione aggiorna le ampiezze prodotte dalla precedente.}{\VDividiRicombina}%
+{Le operazioni devono conservare la fase fino alla ricombinazione.}
+
+\Vdomanda{Le operazioni e il problema di calcolo}{%
+Il modello descrive lo stato del qubit e permette di simulare sequenze di trasformazioni controllate.}%
+{Quale sequenza produce informazioni utili sul problema assegnato?}
+
+% =====================================================================
+\section{Parte VI -- Il calcolo quantistico}
+\parteemblema{La sequenza delle porte definisce un procedimento che possiamo simulare oppure realizzare su un dispositivo quantistico.}%
+{Parte VI \textbullet\ Il calcolo quantistico}%
+{Il problema assegnato determina la preparazione, le operazioni e le informazioni da ricavare dalle misure.}{\VRinforzaCancella}
+
+\Vf{L'apparato e la sequenza delle porte}{%
+Il circuito rappresenta le operazioni dell'interferometro nell'ordine di applicazione. Ogni porta corrisponde a una trasformazione dello stato, che il simulatore può eseguire sulle ampiezze.}{\VInterferometroCircuito}
+
+\Vprosa{Il circuito come descrizione del calcolo}{%
+Un circuito specifica le operazioni sullo stato, indipendentemente dai dettagli del dispositivo. La stessa sequenza può essere studiata in una simulazione e tradotta in controlli fisici appropriati.
+
+La linea orizzontale rappresenta il qubit durante l'evoluzione. I riquadri indicano le porte, applicate da sinistra a destra. Il simbolo finale specifica la misura.
+
+Nel simulatore, ogni porta riceve lo stato prodotto dalla precedente e ne aggiorna le ampiezze. L'ordine conta, perché scambiare due trasformazioni può cambiare il risultato.
+
+La misura restituisce un dato classico. Le probabilità di quel dato dipendono dalla preparazione iniziale e dall'intera sequenza delle operazioni.}
+
+\Vf{Uno schema di algoritmo quantistico}{%
+Lo schema illustra una famiglia di procedure: una preparazione iniziale, la codifica del problema, una ricombinazione e la misura. La simulazione permette di esaminarne gli effetti sullo stato.}{\VQuattroPassi}
+
+\Vprosa{La preparazione del risultato}{%
+La preparazione definisce lo stato iniziale del registro. Nel simulatore assegniamo le ampiezze corrispondenti, che le porte successive trasformeranno.
+
+La codifica collega il problema alle operazioni. In alcuni algoritmi, le componenti acquisiscono fasi diverse secondo una proprietà dei dati o della funzione da studiare.
+
+La ricombinazione trasforma quelle relazioni in probabilità degli esiti. La sequenza deve produrre risultati dai quali ricavare l'informazione cercata con l'affidabilità richiesta.
+
+La misura genera un dato classico. Per stimare una grandezza fisica o ottenere la risposta di un algoritmo possono servire più esecuzioni e un'elaborazione dei risultati.}
+
+\Vfrase{L'informazione accessibile alla misura}{%
+Il circuito prepara una distribuzione di risultati. Ogni misura ne restituisce un esito. La procedura deve permettere di ricavare dai dati l'informazione cercata.}
+
+\Vprosa{La memoria di uno stato quantistico}{%
+La rappresentazione completa di uno stato puro generale richiede due ampiezze per un qubit, quattro per due qubit, otto per tre. Ogni qubit aggiunto raddoppia il numero delle componenti.
+
+A precisione fissata, la memoria di questa rappresentazione cresce quindi esponenzialmente. Le ampiezze appartengono alle configurazioni dell'intero registro e comprendono le relazioni di fase.
+
+Anche una tabella completa delle probabilità classiche su tutte le stringhe di bit cresce esponenzialmente. Una singola configurazione, una distribuzione classica e uno stato quantistico sono oggetti distinti, con dati e regole di evoluzione propri.
+
+Alcuni stati ammettono descrizioni più compatte e simulazioni efficienti. Il costo va valutato rispetto alla struttura del sistema e alle proprietà da prevedere.}
+
+\Vduerov{L'interferenza nel progetto del circuito}{%
+Le porte modificano le ampiezze e le fasi associate alle configurazioni. La loro sequenza deve aumentare la probabilità di risultati dai quali ricavare l'informazione cercata.
+
+Il disegno mostra il principio geometrico: frecce quasi allineate si rinforzano, mentre un percorso chiuso di frecce si annulla. La simulazione permette di verificare questi effetti. La scelta delle porte richiede una costruzione specifica per il problema.}%
+{\VRinforzaCancella}
+
+\Vprosa{La simulazione quantistica e gli algoritmi}{%
+La simulazione quantistica usa un sistema controllabile per studiarne un altro. Si prepara uno stato appropriato, si realizza un'evoluzione corrispondente al modello e si misurano le proprietà di interesse, per esempio energie o correlazioni in una molecola.
+
+Il vantaggio possibile dipende dal costo dell'intera procedura. La preparazione e la lettura devono consentire di ottenere i dati richiesti con risorse sostenibili. Il registro evolve fisicamente secondo operazioni quantistiche.
+
+Altri algoritmi usano queste operazioni per problemi diversi. Shor affronta la fattorizzazione degli interi. Grover riduce, nel modello di ricerca previsto, il numero di interrogazioni necessarie a individuare un elemento.
+
+Il confronto con i metodi classici dipende dal problema e dalle risorse conteggiate. La simulazione di un sistema fisico costituisce una motivazione specifica per il calcolo quantistico.}
+
+\Vduerov{La stima delle proprietà osservabili}{%
+Una misura del registro restituisce un esito, spesso una stringa di bit. Nella simulazione quantistica, ripetendo la preparazione e la misura possiamo stimare probabilità, valori medi e correlazioni.
+
+La scelta delle misure dipende dalla grandezza cercata. Il numero delle ripetizioni contribuisce al costo necessario per raggiungere la precisione richiesta. La lettura completa di tutte le ampiezze sarebbe un compito ulteriore.}%
+{\VUnSoloEsito}
+
+\Vf{Le condizioni del vantaggio quantistico}{%
+Il vantaggio va valutato per un problema definito e a parità di accuratezza. Il confronto comprende le risorse della procedura quantistica e quelle dei metodi classici pertinenti.}{\VVantaggioONo}
+
+\Vprosa{Il costo complessivo della simulazione}{%
+Per confrontare due metodi fissiamo il sistema, la proprietà da prevedere e la precisione richiesta. Possiamo quindi conteggiare memoria, tempo di calcolo o numero di operazioni, secondo il problema.
+
+La simulazione classica completa dello stato è un possibile riferimento. Metodi che sfruttano simmetrie o altre strutture possono ridurne il costo. Il confronto deve considerare anche queste possibilità.
+
+Su un dispositivo quantistico servono la preparazione dello stato, le operazioni di evoluzione e le misure necessarie alla stima. La protezione dagli errori aggiunge ulteriori risorse.
+
+Una previsione di vantaggio richiede quindi un'analisi dell'intera procedura. Il numero di ampiezze della rappresentazione completa descrive un costo specifico, la cui rilevanza dipende dal metodo adottato.}
+
+\Vfrase{Il problema e le risorse richieste}{%
+La scelta del simulatore dipende dalle proprietà da calcolare. Un vantaggio quantistico richiede una procedura completa, confrontata con i metodi classici alla stessa precisione.}
+
+\Vf{La conservazione della coerenza}{%
+Il circuito richiede che le relazioni di fase utili al calcolo restino disponibili fino alla ricombinazione. Il modello del dispositivo deve descrivere anche le interazioni che possono alterarle.}{\VCoerenzaRisorsa}
+
+\Vprosa{Gli errori nella simulazione del dispositivo}{%
+La simulazione ideale applica esattamente le porte previste dal circuito. Un dispositivo reale può introdurre errori di controllo e interagire con l'ambiente. Le probabilità finali cambiano di conseguenza.
+
+Per valutare l'affidabilità, il modello deve includere durata e precisione delle operazioni. Le caratteristiche del rumore vanno ricavate da misure pertinenti alla realizzazione fisica.
+
+Il tempo di coerenza descrive la stabilità di alcune relazioni quantistiche. Confrontarlo con i tempi delle porte aiuta a individuare le sequenze realizzabili con errori contenuti.
+
+Per calcoli estesi occorrono strategie di protezione e correzione. La simulazione serve anche a valutare come queste procedure modificano il costo e l'accuratezza dei risultati.}
+
+\Vfrase{Le risorse di un processore}{%
+L'affidabilità di un processore dipende dalla precisione delle operazioni e dal controllo delle interazioni. Il numero di qubit va valutato insieme a queste condizioni.}
+
+\Vdomanda{La rappresentazione di un registro}{%
+Per un qubit conserviamo due ampiezze. Con più qubit, le componenti si riferiscono alle configurazioni dell'insieme.}%
+{Quando occorre descrivere i qubit congiuntamente?}
+
+% =====================================================================
+\section{Parte VII -- Entanglement e correlazioni}
+\parteemblema{La descrizione di un registro deve riprodurre anche le correlazioni fra le misure sui suoi componenti.}%
+{Parte VII \textbullet\ Entanglement e correlazioni}%
+{Lo stato congiunto determina sia le statistiche locali sia le relazioni fra gli esiti.}{\VNonSeparabile}
+
+\Vprosa{Le quattro ampiezze di due qubit}{%
+Due qubit ammettono quattro combinazioni degli stati di riferimento: 00, 01, 10 e 11. Lo stato puro generale assegna un'ampiezza a ciascuna combinazione.
+
+In alcuni casi, le quattro ampiezze si ricavano da due stati indipendenti, uno per qubit. In altri, lo stato della coppia richiede una descrizione congiunta. Questa proprietà prende il nome di entanglement.
+
+Nel simulatore, due record che conservino soltanto lo stato locale di ciascun qubit possono quindi perdere informazioni necessarie a prevedere le correlazioni.
+
+Per esaminarle prepariamo molte coppie nello stesso modo, misuriamo i due sistemi e associamo gli esiti della stessa coppia. Variando le misure possiamo verificare le previsioni dello stato congiunto.}
+
+\Vf{La preparazione e la separazione della coppia}{%
+Prepariamo una coppia entangled e separiamo i qubit. Ogni sede registra la scelta di misura e il risultato. Il confronto associa i dati provenienti dalla stessa coppia.}{\VPreparazioneComune}
+
+\Vfp{1}{Le statistiche di un singolo sistema}{%
+Nella preparazione scelta, ciascun esito locale ha probabilità pari alla metà. Un istogramma costruito usando soltanto i dati di una sede descrive queste frequenze.}{\VEsitiSingoli}
+
+\Vfp{2}{Le correlazioni fra i risultati}{%
+Associando i risultati della stessa coppia emerge una relazione precisa. Le statistiche delle singole sequenze lasciano esclusa questa informazione congiunta.}{\VEsitiSingoli}
+
+\Vprosa{Le correlazioni e i dati congiunti}{%
+Per lo stato e la misura scelti, i risultati della stessa coppia sono sempre opposti nel caso ideale. Ogni esito locale ha probabilità pari alla metà.
+
+Un programma classico può riprodurre questa correlazione generando un bit e assegnando all'altra sede il bit opposto. Le due sequenze hanno le frequenze locali richieste e una relazione perfetta.
+
+La sola anticorrelazione lungo un asse ammette quindi una spiegazione classica. Anche due buste con biglietti di colori opposti producono esiti individualmente incerti e correlati.
+
+La verifica della preparazione quantistica richiede più scelte di misura. Il problema consiste nel riprodurre con lo stesso modello le correlazioni di tutte le combinazioni considerate.}
+
+\Vfi{Lo stato entangled}{%
+Lo stato entangled determina le probabilità dei risultati e le correlazioni fra essi. Per verificarne la descrizione occorre confrontare più scelte di misura, oltre alla singola anticorrelazione osservata.}{\VNonSeparabile}%
+{Uno stato entangled richiede una descrizione congiunta, impossibile da ottenere mescolando soltanto preparazioni separate dei due sistemi.}
+
+\Vprosa{Un modello con due processi locali}{%
+Consideriamo due processi che ricevono dati coordinati da una sorgente comune. Possiamo pensare a istruzioni predefinite oppure a semi correlati per generare le risposte.
+
+Dopo la separazione, ciascun processo riceve la propria scelta di misura e produce un esito usando soltanto quell'ingresso e i dati della sorgente. La scelta remota rimane esclusa dai suoi ingressi.
+
+Assumiamo inoltre che le scelte delle misure siano indipendenti dai dati distribuiti dalla sorgente. Queste condizioni traducono nel modello la località e l'indipendenza della preparazione dalle scelte.
+
+La procedura riproduce facilmente l'anticorrelazione lungo un asse. Il confronto con più misure stabilirà quali correlazioni la stessa struttura possa generare.}
+
+\Vduerov{Le risposte predefinite del modello locale}{%
+Le istruzioni rappresentano risposte assegnate alle possibili misure. La sorgente coordina i due sistemi, che dopo la separazione usano soltanto la scelta locale.
+
+Il disegno corrisponde a due processi con dati iniziali condivisi e ingressi locali indipendenti dalla preparazione. Il confronto delle loro uscite permette di calcolare le correlazioni previste.}%
+{\VFoglietti}
+
+\Vprosa{Il vincolo di Bell sui modelli locali}{%
+Bell mostrò che le descrizioni locali impongono limiti a determinate combinazioni delle correlazioni. Il confronto richiede più scelte di misura per ciascuna sede.
+
+Per ogni coppia registriamo le due scelte e gli esiti. Raggruppiamo poi i dati secondo la combinazione delle misure e calcoliamo le correlazioni corrispondenti.
+
+Nel modello delle istruzioni, le risposte assegnate alle diverse scelte devono essere compatibili fra loro. Questa condizione produce una disuguaglianza, valida anche quando mescoliamo preparazioni differenti.
+
+Il vincolo si estende ai modelli locali con risposte probabilistiche. Dipende dalla località e dall'indipendenza delle scelte dai dati della sorgente, che restano ipotesi esplicite della prova.}
+
+\Vduerov{Il confronto con il limite locale}{%
+La disuguaglianza stabilisce un limite per i modelli locali con le ipotesi dichiarate. Un programma che le rispetta deve produrre correlazioni compatibili con quel limite.
+
+Per stati e misure opportuni, la teoria quantistica prevede valori superiori. Gli esperimenti osservano correlazioni compatibili con la previsione quantistica.}%
+{\VTettoCorrelazioni}
+
+\Vfrase{Le verifiche sperimentali}{%
+Dagli anni Settanta, gli esperimenti hanno sottoposto
+a controlli sempre più stringenti le disuguaglianze di Bell.
+Queste ricerche sono al centro del Nobel per la fisica 2022
+ad Aspect, Clauser e Zeilinger.}
+
+\Vprosa{La portata del vincolo di Bell}{%
+Le correlazioni osservate sono incompatibili con modelli che soddisfano insieme località e indipendenza delle scelte dalla preparazione. Il risultato stabilisce un limite per questa classe di modelli fisici.
+
+Un simulatore classico centrale può calcolare le probabilità quantistiche della coppia e campionare gli esiti congiunti. Dispone di entrambe le scelte di misura e della descrizione dell'intero sistema.
+
+Il vincolo di Bell riguarda la separazione degli ingressi nei modelli locali. La possibilità di simulare numericamente una coppia quantistica resta compatibile con la violazione di quel vincolo.
+
+Nell'esperimento, le statistiche locali restano indipendenti dalla scelta remota. Per riconoscere le correlazioni occorre confrontare i dati mediante una comunicazione ordinaria.}
+
+\Vfrase{Correlazioni e comunicazione}{%
+Ogni sede registra esiti con statistiche indipendenti dalla scelta remota. Le correlazioni diventano accessibili attraverso il confronto dei dati delle due sedi.}
+
+\Vf{La rappresentazione delle configurazioni congiunte}{%
+Le componenti dello stato appartengono alle configurazioni dell'intero registro. Le porte possono modificarne le relazioni. Ogni qubit aggiunto raddoppia il numero di ampiezze nella rappresentazione completa.}{\VPiuQubitAlternative}
+
+\Vfrase{Le interazioni nel modello del processore}{%
+Le interazioni controllate fra qubit realizzano le porte. Le interazioni con l'ambiente possono alterare lo stato e cambiare le probabilità dei risultati.}
+
+\Vdomanda{L'estensione del sistema simulato}{%
+Un qubit reale interagisce con l'apparato e con l'ambiente. Queste interazioni possono produrre correlazioni che cambiano gli esiti.}%
+{Quali sistemi occorre includere per prevedere l'interferenza?}
+
+% =====================================================================
+\section{Parte VIII -- Decoerenza e ambiente}
+\parteemblema{La simulazione del solo qubit può trascurare interazioni che modificano le probabilità osservate.}%
+{Parte VIII \textbullet\ Decoerenza e ambiente}%
+{Il modello deve descrivere come l'ambiente conserva informazioni sulle alternative del sistema.}{\VFrangeVia}
+
+\Vprosa{L'ambiente nella simulazione}{%
+Il rivelatore di cammino interagisce con la particella e modifica l'interferenza. In un modello completo, lo stato comprende entrambi i sistemi e la loro correlazione.
+
+Anche l'ambiente può conservare tracce del cammino. Un fotone diffuso o una molecola del gas residuo possono uscire dall'interazione in stati diversi secondo l'alternativa coinvolta.
+
+La simulazione deve quindi specificare quali elementi ambientali seguire. Quando interessano soltanto i risultati sul sistema, possiamo ricavare da una descrizione congiunta le probabilità delle misure locali.
+
+L'attenuazione delle frange dipende dall'interazione fisica. Il modello deve riprodurla anche quando le tracce ambientali restano fuori dall'apparato di lettura.}
+
+\Vf{L'informazione trasferita all'ambiente}{%
+Il fotone assume uno stato finale che può dipendere dal cammino della particella. Per simulare l'effetto sull'interferenza occorre descrivere questa correlazione.}{\VAmbienteTocca}
+
+\Vprosa{Gli stati ambientali associati ai cammini}{%
+Nel modello assegniamo a ciascun cammino lo stato ambientale prodotto dall'interazione. La distinguibilità di questi stati determina quanto l'ambiente possa conservare informazioni sulle alternative.
+
+Quando gli stati coincidono, l'ambiente lascia indistinguibili i cammini. Una relazione di fase conservata permette ancora l'interferenza. Stati progressivamente distinguibili possono ridurne il contrasto.
+
+Con tracce perfettamente distinguibili, le frange scompaiono dalla distribuzione sul solo schermo. Le correlazioni rimangono nella descrizione congiunta del sistema e dell'ambiente.
+
+Il simulatore deve tenere distinta l'evoluzione complessiva dalle probabilità ricavate per una misura locale. La differenza riguarda quali sistemi la misura coinvolge.}
+
+\Vfrase{Un processo fisico di correlazione}{%
+L'attenuazione dell'interferenza dipende dagli stati
+che l'ambiente assume in relazione alle due alternative.
+Il processo avviene anche quando nessuno legge le tracce.}
+
+\Vf{L'attenuazione delle frange}{%
+Il contrasto delle frange diminuisce al crescere dell'informazione sul
+cammino conservata nell'ambiente. Le frange scompaiono quando le tracce
+consentono di distinguere con certezza i due percorsi.}{\VFrangeSbiadite}
+
+\Vprosa{La previsione del contrasto}{%
+Un'interazione che produce stati ambientali quasi coincidenti conserva gran parte dell'interferenza. La distribuzione locale può quindi presentare ancora frange ben visibili.
+
+Se le tracce diventano più distinguibili, il contrasto può diminuire. La relazione quantitativa dipende dalla preparazione e dall'interazione scelte. Il modello deve precisare queste condizioni.
+
+Nella simulazione possiamo variare il parametro che regola l'interazione e calcolare il contrasto corrispondente. Il confronto con le misure permette di verificarne l'andamento.
+
+Un rumore che altera le fasi può contribuire alla perdita di contrasto. Per prevedere un recupero dell'interferenza occorre descrivere come il rumore agisce sulle fasi.}
+
+\Vfip{3}{La decoerenza}{%
+La decoerenza attenua l'interferenza locale attraverso le correlazioni con l'ambiente. La simulazione dell'insieme permette di ricavare le statistiche del solo sistema.}{\VAmbienteTocca}%
+{La decoerenza può avvenire anche con una perdita di energia trascurabile.}
+
+\Vduerov{La descrizione ridotta del sistema}{%
+Se osserviamo soltanto il qubit, ricaviamo le probabilità locali dalla descrizione congiunta. Dopo decoerenza completa, esse coincidono con quelle di una miscela delle alternative considerate.
+
+La descrizione ridotta conserva le informazioni necessarie alle misure locali. Per prevedere operazioni sull'insieme, comprese eventuali procedure di recupero, occorre tenere conto anche delle correlazioni con l'ambiente.}%
+{\VIgnoranzaVsCoerenza}
+
+\Vprosa{Il controllo degli errori}{%
+Quando pochi sistemi ambientali restano controllabili, operazioni sull'insieme possono recuperare l'interferenza. La simulazione deve includere quei sistemi per prevedere l'effetto del recupero.
+
+La correzione degli errori usa una codifica distribuita su più qubit. Le relazioni del codice permettono di riconoscere determinate alterazioni e guidare una correzione.
+
+Si misurano indizi dell'errore preservando l'informazione quantistica codificata. La ridondanza richiede qubit e operazioni aggiuntive, che contribuiscono al costo complessivo.
+
+Il modello del rumore stabilisce quali errori considerare. Per valutare una procedura confrontiamo le probabilità dei risultati con e senza correzione, alla stessa precisione richiesta.}
+
+\Vfrase{La stabilità delle configurazioni macroscopiche}{%
+Le interazioni ambientali distinguono rapidamente
+molte configurazioni macroscopiche. La conseguente
+soppressione dell'interferenza contribuisce a spiegare
+la stabilità del comportamento classico osservato.}
+
+\Vprosa{Le scale fisiche della decoerenza}{%
+Un oggetto macroscopico interagisce continuamente con l'ambiente. Posizioni diverse possono produrre stati ambientali distinguibili attraverso la radiazione diffusa e gli urti.
+
+La rapidità della decoerenza dipende dall'interazione, dalle condizioni ambientali e dalla separazione fra le configurazioni. La dimensione dell'oggetto va valutata insieme a questi parametri.
+
+In condizioni ordinarie, l'interferenza fra posizioni molto separate si attenua rapidamente. Un buon isolamento permette di studiare la coerenza anche in sistemi relativamente grandi. Il modello deve riferirsi alla scala del fenomeno osservato.
+
+Il modello di decoerenza descrive l'attenuazione locale dell'interferenza. Il significato del singolo esito della misura richiede un'ulteriore discussione.}
+
+\Vduerov{La protezione dei processori quantistici}{%
+Il progetto del dispositivo controlla le interazioni indesiderate mediante schermature, vuoto e condizioni termiche appropriate. La simulazione deve usare parametri riferiti alla piattaforma considerata.
+
+Nei processori superconduttori, il criostato mantiene temperature molto basse e riduce le eccitazioni termiche. Altre realizzazioni richiedono condizioni specifiche di isolamento e controllo.}%
+{\VProteggere}
+
+\Vfi{Le condizioni per osservare la coerenza}{%
+L'interferenza osservabile dipende dalla preparazione, dall'interazione con l'ambiente e dalla durata dell'esperimento. Queste condizioni definiscono i parametri del modello.}{\VConfineScala}%
+{La perdita di interferenza dipende da quanto rapidamente l'ambiente distingue gli stati.}
+
+\Vdomanda{Le descrizioni ridotte e l'irreversibilità}{%
+Nel gas e nel sistema quantistico, le previsioni dipendono dal dettaglio conservato e dalle correlazioni accessibili.}%
+{Quali condizioni permettono di descrivere soltanto una parte del sistema?}
+
+% =====================================================================
+\section{Ripresa -- Reversibilità e irreversibilità}
+\parteemblema{Il gas e il sistema quantistico richiedono di distinguere la dinamica dell'insieme dalle informazioni conservate in una descrizione ridotta.}%
+{Ripresa \textbullet\ Reversibilità e irreversibilità}%
+{Il confronto chiarisce il ruolo delle correlazioni e le condizioni necessarie al recupero.}{\VDueIrreversibilita}
+
+\Vprosa{Prigogine, Haroche e le descrizioni ridotte}{%
+La costruzione di una simulazione pone il problema del dettaglio necessario a prevedere un fenomeno. La descrizione dell'insieme e quella delle grandezze osservate possono richiedere informazioni differenti.
+
+Prigogine e Stengers studiano instabilità e correlazioni nella discussione dell'irreversibilità. Haroche e Raimond descrivono la perdita di interferenza attraverso l'interazione fra sistema e ambiente.
+
+Il confronto permette di esaminare quali relazioni una descrizione locale o macroscopica lasci escluse. Le procedure di recupero mostrano quando quelle relazioni tornino necessarie alla previsione.
+
+Le interpretazioni dei due problemi restano specifiche. Prigogine attribuisce all'irreversibilità un ruolo nella formulazione delle leggi, distinto dalla sua descrizione attraverso limiti di osservazione e controllo.}
+
+% --- il nucleo del parallelo -------------------------------------------
+\Vprosa{La dinamica dell'insieme e i risultati locali}{%
+Nella simulazione molecolare, lo stato comprende posizione e velocità di tutte le particelle rappresentate. I conteggi nelle celle si ricavano da quei dati e offrono una descrizione meno dettagliata.
+
+Gli urti creano correlazioni fra i moti. Un modello che conservi soltanto distribuzioni individuali deve introdurre ipotesi per descrivere gli effetti di quelle relazioni sull'evoluzione successiva.
+
+Nella simulazione quantistica, lo stato congiunto comprende sistema e ambiente. Le probabilità di una misura sul solo sistema si ricavano da questa descrizione, lasciando inaccessibile una parte delle correlazioni.
+
+La scelta dei dati da conservare dipende dalle operazioni da prevedere. Una descrizione adeguata alle misure locali può risultare insufficiente per calcolare un recupero che coinvolga l'insieme.}
+
+\Vf{Le descrizioni e l'informazione accessibile}{%
+Le leggi dell'insieme vanno confrontate con i dati conservati e i risultati osservati.}%
+{\VDueIrreversibilita}
+
+\Vf{L'eco come verifica del modello}{%
+Lo sfasamento attenua il segnale. Un impulso ne compensa una parte e produce un'eco. Il modello deve descrivere anche il recupero.}{\VEco}
+
+\Vprosa{Le informazioni necessarie al recupero}{%
+Negli esperimenti di risonanza magnetica, gli spin possono risentire di campi leggermente diversi. Accumulano fasi differenti e il segnale complessivo diminuisce.
+
+Un impulso applicato al momento opportuno rifocalizza lo sfasamento dovuto a differenze sufficientemente stabili. Le componenti tornano in fase e producono un'eco.
+
+Per prevedere l'eco, il modello deve conservare le informazioni pertinenti alla dispersione delle fasi. Una legge di semplice decadimento del segnale può descrivere l'attenuazione e mancare il recupero.
+
+Il confronto con Loschmidt riguarda un'inversione controllata. L'eco compensa una causa specifica dello sfasamento. Le interazioni e le variazioni che restano escluse da quel controllo ne limitano l'ampiezza.}
+
+
+\Vf{Le condizioni del recupero}{%
+Le interazioni possono distribuire informazioni fra più sistemi. Recuperare il segnale richiede un controllo delle relazioni prodotte. Il modello deve rappresentare le operazioni effettivamente disponibili.}{\VPassivoAttivo}
+
+\Vprosa{La cancellazione quantistica e i dati condizionati}{%
+Nel quantum eraser, un rivelatore registra il cammino e le frange scompaiono dalla distribuzione sullo schermo. La descrizione congiunta conserva le correlazioni fra particella e rivelatore.
+
+Haroche e Raimond discutono una misura del rivelatore che combina le registrazioni dei due cammini. Raggruppando gli impatti secondo il risultato di quella misura, emergono frange sfasate fra i gruppi.
+
+Nel simulatore possiamo costruire sia l'istogramma complessivo sia quelli condizionati all'esito del rivelatore. La somma dei gruppi conserva la distribuzione priva di frange. Il confronto richiede di associare correttamente i dati delle due misure.
+
+Un'altra procedura, in apparati controllati, annulla l'interazione iniziale attraverso un'operazione sull'insieme. La selezione dei dati e l'inversione fisica sono interventi distinti, da rappresentare con operazioni appropriate.}
+
+\Vduerov{Le variabili conservate nel modello}{%
+Il modello di una pallina richiede pochi dati. Quello di un gas macroscopico coinvolge un numero enorme di coordinate e velocità. La descrizione collettiva ne conserva soltanto alcune proprietà.
+
+Anche un qubit può richiedere un ambiente molto esteso per descriverne l'evoluzione. Il costo dipende dalle variabili e dalle correlazioni necessarie alla previsione, oltre che dalla dimensione del sistema osservato.}%
+{\VGradiDiLiberta}
+
+\Vf{Le tracce distribuite nell'ambiente}{%
+Molte interazioni deboli possono lasciare tracce parziali del
+cammino. Nel caso illustrato, la loro informazione complessiva
+permette di distinguere le alternative.}{\VAmbienteTestimoni}
+
+\Vprosa{Il controllo delle correlazioni ambientali}{%
+L'informazione sul cammino può essere concentrata in un rivelatore oppure distribuita fra molti sistemi. La possibilità di recuperare l'interferenza dipende dal controllo di questi stati e delle loro relazioni.
+
+Spegnere un rivelatore dopo la registrazione lascia intatte le correlazioni prodotte. Una procedura di recupero deve specificare quale trasformazione applicare oppure quali risultati confrontare.
+
+Nella simulazione completa di un modello piccolo possiamo conservare tutte le ampiezze congiunte. Per ambienti estesi, la rappresentazione diventa onerosa e si ricorre a descrizioni ridotte, la cui adeguatezza va verificata.
+
+Il limite numerico e quello sperimentale riguardano operazioni diverse. Il calcolatore conserva dati del modello, mentre l'esperimento deve preparare e controllare stati fisici.}
+
+
+\Vf{Le correlazioni prodotte dagli urti}{%
+Un urto mette in relazione le velocità delle particelle. Gli incontri successivi estendono i legami a gruppi più numerosi. Le distribuzioni dei singoli moti lasciano escluse alcune di queste correlazioni.}{\VStoriaCorrelazioni}
+
+\Vprosa{Le correlazioni nella simulazione del gas}{%
+Nella descrizione discussa da Prigogine, gli urti producono correlazioni che coinvolgono gruppi progressivamente più estesi. Il moto di una particella conserva un legame con quello delle particelle incontrate.
+
+Una simulazione che segue tutte le particelle del modello rappresenta queste relazioni attraverso la dinamica congiunta. Un calcolo basato soltanto su distribuzioni individuali deve approssimare l'effetto dei legami che lascia esclusi.
+
+Le ipotesi sulle correlazioni contribuiscono quindi a determinare l'ambito di validità del modello ridotto. Una preparazione capace di produrre il ritorno di Loschmidt richiede relazioni molto particolari fra le velocità.
+
+Prigogine attribuisce alla dinamica delle correlazioni un ruolo nella formulazione dell'irreversibilità. Il confronto con la decoerenza riguarda l'informazione distribuita nell'insieme, con significati fisici differenti nei due casi.}
+
+\Vf{Decoerenza e smorzamento}{%
+In alcuni modelli, lo stesso accoppiamento ambientale produce
+sia smorzamento del moto sia perdita di coerenza.
+Le due conseguenze possono avere tempi molto diversi.}{\VAttritoEDecoerenza}
+
+\Vprosa{Le scale temporali nel modello di Haroche}{%
+Haroche e Raimond considerano un oggetto pesante soggetto agli urti delle molecole circostanti. Nel modello discusso, il tempo di decoerenza diminuisce con il quadrato della separazione fra le due posizioni della sovrapposizione.
+
+Il confronto usa una scala microscopica, la lunghezza d'onda termica, che dipende dalla massa e dalla temperatura. La distanza fra le posizioni viene rapportata a questa scala.
+
+Se la separazione è un milione di volte maggiore, il rapporto fra tempo di smorzamento e tempo di decoerenza è dell'ordine di mille miliardi. A uno smorzamento di un secondo corrisponde, nell'esempio, una decoerenza di circa un millesimo di miliardesimo di secondo.
+
+Una simulazione deve distinguere queste scale. Un modello che riproduce l'attenuazione del moto richiede ulteriori verifiche per descrivere la perdita di interferenza.}
+
+\Vduerov{La sensibilità delle sovrapposizioni estese}{%
+Le tracce ambientali possono distinguere rapidamente posizioni molto separate. La massa e la temperatura influiscono sulle scale fisiche della decoerenza.
+
+Il confronto fra oggetti diversi richiede quindi di specificare la separazione degli stati e l'isolamento. Questi parametri determinano le condizioni a cui riferire la simulazione.}%
+{\VScalaTempi}
+
+
+\Vduerov{Le ipotesi fisiche dei due modelli}{%
+Prigogine attribuisce un ruolo centrale all'instabilità nella formulazione statistica dell'irreversibilità, per le classi di sistemi che studia.
+
+La decoerenza richiede un'interazione capace di correlare l'ambiente con le componenti considerate. Un modello deve precisare questa interazione e le condizioni che rendono distinguibili gli stati ambientali.}%
+{\VPrecondizione}
+
+\Vprosa{La preparazione e le interazioni}{%
+Un pendolo ideale isolato può oscillare conservando l'energia. La sua dinamica ammette l'evoluzione inversa. Una simulazione che mostri un decadimento deve chiarirne l'origine nel modello o nel metodo numerico.
+
+Per il gas, la descrizione dell'irreversibilità richiede condizioni iniziali, dinamica e grandezze osservate. L'instabilità può amplificare gli effetti dei dettagli microscopici, con un ruolo da precisare nel sistema considerato.
+
+Per il qubit, il modello deve includere le interazioni che modificano le probabilità e la coerenza. Un migliore isolamento può ridurne gli effetti e rendere osservabili sequenze più lunghe.
+
+La verifica confronta quindi preparazioni e condizioni controllate. Cambiare un parametro fisico consente di valutare se il modello ne preveda correttamente le conseguenze.}
+
+\Vf{La scelta delle proprietà robuste}{%
+Le grandezze collettive descrivono regolarità del gas. Nel sistema quantistico, l'interazione ambientale determina quali stati conservano meglio le proprie caratteristiche.}{\VVariabiliRobuste}
+
+\Vprosa{Gli stati stabili nell'interazione ambientale}{%
+Le grandezze termodinamiche descrivono regolarità macroscopiche alle scale considerate. La scelta delle variabili utili dipende dalle proprietà fisiche del sistema.
+
+Nella decoerenza, alcuni stati conservano meglio le proprie caratteristiche sotto l'interazione ambientale. Sono chiamati stati puntatore, per analogia con posizioni stabili dell'indice di uno strumento.
+
+Le sovrapposizioni di stati puntatore distinti possono perdere rapidamente l'interferenza. L'ambiente ne distingue le componenti e modifica le statistiche osservabili sul sistema.
+
+Un modello del rumore deve rappresentare questa dipendenza dagli stati. Essa aiuta a scegliere preparazioni e codifiche più robuste. La descrizione del singolo esito della misura resta una questione ulteriore.}
+
+\Vf{Le correlazioni conservate dal modello}{%
+Le previsioni possono dipendere da relazioni fra più elementi. Una descrizione ridotta deve precisare quali correlazioni conserva e come approssima gli effetti delle altre.}%
+{\VDueLivelli}
+
+\Vprosa{Le distribuzioni classiche e gli stati quantistici}{%
+Nella simulazione classica, una traiettoria segue uno stato iniziale definito. Una distribuzione rappresenta un insieme di condizioni possibili, mentre un campione permette di stimarne alcune proprietà.
+
+Prigogine propone, per determinate classi di sistemi instabili, una descrizione statistica fondamentale. La sua ricerca attribuisce alle distribuzioni e alle correlazioni un ruolo nella formulazione delle leggi irreversibili.
+
+Nel caso quantistico, uno stato puro descrive una preparazione mediante ampiezze. Se il sistema sviluppa entanglement con l'ambiente, le sue statistiche locali richiedono in generale una descrizione mista.
+
+Questi oggetti hanno interpretazioni e regole di aggiornamento diverse. Il simulatore deve specificare quale rappresenta e quali operazioni sono compatibili con quella scelta.}
+
+\Vfp{1-2}{Le ricorrenze e il tempo di osservazione}{%
+Sistemi classici e quantistici possono mostrare ritorni sotto condizioni appropriate. La simulazione deve distinguere le ricorrenze del modello dai cicli introdotti dalla rappresentazione numerica finita.}{\VRitornoPoincare}
+
+\Vprosa{Le ricorrenze fisiche e i cicli numerici}{%
+Un programma deterministico con stato finito, privo di nuovi ingressi, entra in un ciclo. Se l'aggiornamento è invertibile, quel ciclo comprende lo stato iniziale. Nei generatori pseudocasuali, la ripetizione fissa il periodo.
+
+La ricorrenza di Poincaré ha ipotesi fisiche specifiche: gli stati accessibili occupano una regione di volume finito e la dinamica conserva quel volume. Il ritorno è arbitrariamente vicino allo stato iniziale per quasi tutte le condizioni.
+
+Anche un sistema quantistico isolato, con un numero finito di stati di riferimento e leggi costanti nel tempo, ammette ritorni approssimati. Le ampiezze assumono valori continui e richiedono un argomento diverso dai cicli di una macchina a stati finiti.
+
+I tempi possono essere enormi per un gas macroscopico. Sistemi quantistici e ambienti piccoli, opportunamente controllati, permettono di osservare ritorni e rinascite della coerenza.}
+
+
+\Vf{Il problema del tempo e quello della misura}{%
+La simulazione descrive l'evoluzione secondo un modello. Il rapporto fra leggi reversibili, irreversibilità osservata e risultati della misura richiede anche un'interpretazione fisica.}{\VDueParadossi}
+
+\Vprosa{Le previsioni e il significato del modello}{%
+Una simulazione esegue le leggi e le ipotesi che abbiamo scelto. Il confronto con le misure permette di valutarne le previsioni nelle condizioni considerate.
+
+Per il gas occorre spiegare l'evoluzione macroscopica a partire dalla preparazione iniziale. Per la misura quantistica occorre collegare lo stato complessivo ai risultati registrati. Le due questioni hanno contenuti fisici distinti.
+
+La decoerenza descrive l'attenuazione locale dell'interferenza. Il campionamento degli esiti applica una regola probabilistica della teoria e lascia aperta la discussione sul significato del singolo risultato.
+
+Prigogine accosta il problema del tempo a quello della misura e cerca una formulazione con leggi intrinsecamente irreversibili. La sua posizione va distinta dalle spiegazioni fondate sulla dinamica reversibile e sulle condizioni del sistema.}
+
+\Vprosa{Le interpretazioni dell'irreversibilità}{%
+Nella trattazione usuale, la dinamica microscopica resta reversibile. La descrizione dell'evoluzione macroscopica considera le condizioni iniziali, le proprietà statistiche e le grandezze osservate.
+
+Prigogine sostiene che l'irreversibilità debba entrare nella formulazione delle leggi. Nei sistemi da lui studiati, instabilità e correlazioni motivano una descrizione statistica fondamentale.
+
+Il limite di memoria di un calcolatore riguarda la rappresentazione numerica. La scelta delle variabili riguarda il modello. L'interpretazione dell'irreversibilità richiede di chiarire il rapporto di entrambi con la dinamica fisica.
+
+Nel caso quantistico, la decoerenza produce previsioni verificabili sulla perdita di interferenza. Il significato dello stato complessivo e del singolo esito rimane oggetto delle diverse interpretazioni della teoria.}
+
+
+\Vduerov{Il mantenimento delle condizioni operative}{%
+Le strutture dissipative studiate da Prigogine mantengono un'organizzazione lontano dall'equilibrio grazie a flussi di energia o materia.
+
+Per un processore superconduttore, la refrigerazione mantiene le condizioni termiche richieste. Il confronto riguarda il costo del mantenimento operativo. Identificare il processore con una struttura dissipativa richiederebbe ulteriori argomenti fisici.}%
+{\VStrutturaDissipativa}
+
+\Vprosa{Il costo dell'apparato di simulazione}{%
+Un simulatore quantistico richiede un apparato capace di preparare, controllare e misurare gli stati. Le risorse comprendono anche il mantenimento delle condizioni fisiche necessarie.
+
+Nelle realizzazioni superconduttrici, il criostato limita le eccitazioni termiche. I circuiti di controllo e le schermature concorrono alla precisione delle operazioni. Altre piattaforme usano apparati differenti.
+
+La coerenza dipende dalla preparazione e dalle interazioni, oltre che dalle condizioni termiche. Il modello del dispositivo deve includere gli effetti rilevanti alla scala del calcolo.
+
+Il confronto fra metodi di simulazione richiede quindi di dichiarare le risorse conteggiate. Il costo complessivo comprende l'algoritmo e la sua realizzazione fisica.}
+
+\Vdomanda{La scelta del modello di simulazione}{%
+Il percorso ha collegato la rappresentazione dello stato alle leggi di evoluzione e alle misure con cui verificarle.}%
+{Quale descrizione permette di prevedere il fenomeno alla precisione richiesta?}
+
+% =====================================================================
+
+
+\section{Sintesi}
+\parteemblema{La costruzione della simulazione collega le proprietà da prevedere alla rappresentazione dello stato e alle operazioni del modello.}%
+{Sintesi \textbullet\ Le scelte della simulazione}%
+{Il confronto con gli esperimenti stabilisce l'accuratezza e l'ambito di validità delle previsioni.}{\VStorySpine}
+
+\Vmuta{Le rappresentazioni del sistema}{\VFinalLadder}
+
+\Vprosa{La costruzione dei diversi modelli}{%
+Per la pallina, posizione e velocità definiscono lo stato da aggiornare. La precisione dei dati e del metodo numerico limita l'affidabilità della traiettoria calcolata.
+
+Per il gas, possiamo seguire le particelle oppure descrivere distribuzioni e conteggi collettivi. La preparazione e la dinamica spiegano l'avvicinamento all'equilibrio. Le correlazioni diventano decisive quando studiamo un recupero.
+
+Nell'interferenza quantistica, le ampiezze conservano la fase e determinano le probabilità degli eventi. Il campionamento permette di confrontare la distribuzione prevista con gli impatti osservati.
+
+Con più qubit, lo stato congiunto pone un problema di rappresentazione e di costo. L'ambiente richiede di precisare il confine del sistema e le correlazioni necessarie alle previsioni. Un dispositivo quantistico controllabile offre un'ulteriore possibilità di simulazione.}
+
+\Vf{Le informazioni necessarie alla simulazione}{%
+La proprietà da prevedere determina il modello: traiettorie per il moto, distribuzioni per gli insiemi, ampiezze per l'interferenza e correlazioni per le misure congiunte.}{\VQuattroPrevisioni}
+
+\Vprosa{Gli strumenti per sviluppare le simulazioni}{%
+L'algebra lineare darà una forma precisa alle ampiezze e alle loro trasformazioni. Permetterà di tradurre i diagrammi in operazioni numeriche e di costruire simulatori di circuiti.
+
+Lo studio degli algoritmi chiarirà come collegare un problema a una sequenza di porte. Il confronto delle risorse richiederà di fissare la precisione e di considerare i metodi classici pertinenti.
+
+I modelli del rumore permetteranno di studiare il dispositivo fisico e le procedure di correzione degli errori. Le misure forniranno i parametri necessari a verificarne l'accuratezza.
+
+Le applicazioni comprenderanno la simulazione di sistemi quantistici e i problemi di calcolo che usano le stesse operazioni. La crittografia post-quantistica esaminerà le conseguenze per la progettazione dei sistemi di protezione.}
+
+\Vfi{La rappresentazione e le operazioni ammesse}{%
+La distinzione fra miscela e sovrapposizione stabilisce quali informazioni conservare. La fase rende prevedibili gli effetti delle operazioni che ricombinano le componenti.}{\VMonetaVsQubit}%
+{Il formalismo consentirà di tradurre queste relazioni in calcoli e di verificarne le previsioni.}
+
+\Vfrase{La simulazione e il confronto con il mondo}{%
+Simulare un fenomeno richiede uno stato adeguato, leggi di evoluzione e un confronto con le misure. La precisione richiesta determina il dettaglio del modello e le risorse del calcolo.}
+
+\end{document}

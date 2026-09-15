@@ -1,0 +1,209 @@
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=.94]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{ragged2e}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\pdfmapfile{+latxfont.map}
+\pdfmapfile{+uhv.map}
+\pdfmapfile{+pdftex35.map}
+
+\definecolor{corsoRosso}{HTML}{C60000}
+\definecolor{corsoRossoScuro}{HTML}{8E0000}
+\definecolor{corsoRosa}{HTML}{F9DEDE}
+\definecolor{corsoRosaTitolo}{HTML}{F3C6C6}
+\definecolor{corsoGrigio}{HTML}{D9D9D9}
+\definecolor{corsoGrigioChiaro}{HTML}{F1F1F1}
+\definecolor{corsoTesto}{HTML}{222222}
+\definecolor{pianoFisico}{HTML}{315B87}
+\definecolor{pianoTeorico}{HTML}{2F6B4F}
+\definecolor{pianoCodice}{HTML}{9A6512}
+\definecolor{corsoVerdeChiaro}{HTML}{DDEFD9}
+\definecolor{corsoAzzurroChiaro}{HTML}{DFEAF4}
+\definecolor{corsoOcraChiaro}{HTML}{F5E8CF}
+
+\setbeamercolor{normal text}{fg=corsoTesto,bg=white}
+\setbeamercolor{structure}{fg=corsoRosso}
+\setbeamercolor{frametitle}{fg=corsoRosso,bg=corsoGrigioChiaro}
+\setbeamercolor{itemize item}{fg=corsoRosso}
+\setbeamercolor{itemize subitem}{fg=corsoRossoScuro}
+\setbeamercolor{enumerate item}{fg=corsoRosso}
+\setbeamercolor{author in head/foot}{fg=white,bg=corsoRossoScuro}
+\setbeamercolor{title in head/foot}{fg=corsoRosso,bg=white}
+\setbeamercolor{date in head/foot}{fg=corsoRossoScuro,bg=corsoGrigio}
+\setbeamerfont{frametitle}{size={\fontsize{15}{17}\selectfont},series=\mdseries}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raise0.15ex\hbox{\color{corsoRosso}\scriptsize$\bullet$}}
+\setbeamertemplate{itemize subitem}{\raise0.15ex\hbox{\color{corsoRossoScuro}\tiny$\blacktriangleright$}}
+
+\newcommand{\corsoautori}{Marzio De Corato \quad Danilo Bruschi}
+\newcommand{\corsoaffiliazione}{Dipartimento di Informatica\\``Giovanni Degli Antoni''\\Università degli Studi di Milano}
+\newcommand{\siglamodulo}{Q0.00}
+\newcommand{\capitolocorrente}{Dal determinismo alla probabilità quantistica}
+
+\makeatletter
+\setbeamertemplate{headline}{%
+  \leavevmode
+  \begin{tikzpicture}
+    \fill[corsoGrigio] (0,0) rectangle (\paperwidth,0.22cm);
+    \pgfmathsetmacro{\corsoratio}{min(1,max(0,\insertframenumber/max(1,\inserttotalframenumber)))}
+    \pgfmathsetlengthmacro{\corsowidth}{\corsoratio*\paperwidth}
+    \fill[corsoRosso] (0,0) rectangle (\corsowidth,0.22cm);
+    \node[anchor=center,font=\fontsize{3.2}{3.5}\selectfont,text=corsoRossoScuro]
+      at (.5\paperwidth,0.11cm) {\ifx\insertsectionhead\@empty\capitolocorrente\else\insertsectionhead\fi};
+  \end{tikzpicture}%
+}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.72cm,dp=0.10cm,leftskip=0.34cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.25ex,dp=.8ex,center]{author in head/foot}%
+      De Corato, Bruschi (UniMi)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.25ex,dp=.8ex,center]{title in head/foot}%
+      \siglamodulo{} -- Dal determinismo al quantistico
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.32\paperwidth,ht=2.25ex,dp=.8ex,rightskip=.6em]{date in head/foot}%
+      \hfill\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+}
+\makeatother
+
+\newcommand{\framecompatto}{%
+  \setlength{\parskip}{0.48em}%
+  \setlength{\abovedisplayskip}{0.35em}%
+  \setlength{\belowdisplayskip}{0.35em}%
+  \setlength{\abovedisplayshortskip}{0.2em}%
+  \setlength{\belowdisplayshortskip}{0.2em}%
+  \justifying
+}
+
+\newtcolorbox{nucleo}[1][]{enhanced,breakable=false,colback=corsoRosa,colframe=corsoRosa,
+  colbacktitle=corsoRosaTitolo,coltitle=corsoRosso,fonttitle=\bfseries,
+  title={#1},boxrule=0pt,arc=1.2mm,left=1.2mm,right=1.2mm,top=.8mm,bottom=.8mm,
+  before skip=1mm,after skip=1mm}
+\newtcolorbox{definizionebox}[1][]{enhanced,breakable=false,colback=corsoVerdeChiaro,colframe=corsoVerdeChiaro,
+  colbacktitle=corsoVerdeChiaro,coltitle=pianoTeorico,fonttitle=\bfseries,
+  title={#1},boxrule=0pt,arc=1.2mm,left=1.2mm,right=1.2mm,top=.8mm,bottom=.8mm,
+  before skip=1mm,after skip=1mm}
+\newtcolorbox{formulabox}[1][]{enhanced,breakable=false,colback=corsoAzzurroChiaro,colframe=corsoAzzurroChiaro,
+  colbacktitle=corsoAzzurroChiaro,coltitle=pianoFisico,fonttitle=\bfseries,
+  title={#1},boxrule=0pt,arc=1.2mm,left=1.2mm,right=1.2mm,top=.8mm,bottom=.8mm,
+  before skip=1mm,after skip=1mm}
+\newtcolorbox{metodobox}[1][]{enhanced,breakable=false,colback=corsoOcraChiaro,colframe=corsoOcraChiaro,
+  colbacktitle=corsoOcraChiaro,coltitle=pianoCodice,fonttitle=\bfseries,
+  title={#1},boxrule=0pt,arc=1.2mm,left=1.2mm,right=1.2mm,top=.8mm,bottom=.8mm,
+  before skip=1mm,after skip=1mm}
+\newtcolorbox{analogia}[1][]{enhanced,breakable=false,colback=corsoVerdeChiaro,colframe=corsoVerdeChiaro,
+  colbacktitle=corsoVerdeChiaro,coltitle=pianoTeorico,fonttitle=\bfseries,
+  title={#1},boxrule=0pt,arc=1.2mm,left=1.2mm,right=1.2mm,top=.8mm,bottom=.8mm,
+  before skip=1mm,after skip=1mm}
+\newtcolorbox{obiettivi}[1][]{enhanced,breakable=false,colback=corsoRosa,colframe=corsoRosa,
+  colbacktitle=corsoRosaTitolo,coltitle=corsoRosso,fonttitle=\bfseries,
+  title={#1},boxrule=0pt,arc=1.2mm,left=1.2mm,right=1.2mm,top=.8mm,bottom=.8mm,
+  before skip=1mm,after skip=1mm}
+
+\newcommand{\avvertenza}[2]{%
+  \par\smallskip{\color{corsoRosso}\bfseries #1.}\enspace #2\par
+}
+
+\newcommand{\intestazionepiano}[2]{%
+  \par\smallskip
+  {\color{#2}\bfseries #1}\par\vspace{-0.25em}
+  {\color{#2}\rule{\linewidth}{0.45pt}}\par\vspace{-0.35em}
+}
+
+\newcommand{\duecolonne}[4]{%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.485\textwidth}
+      \intestazionepiano{#1}{corsoRosso}
+      #2
+    \end{column}
+    \begin{column}{.485\textwidth}
+      \intestazionepiano{#3}{pianoFisico}
+      #4
+    \end{column}
+  \end{columns}
+}
+
+\newcommand{\notaslide}[1]{%
+  \par\smallskip{\color{corsoGrigio!55!black}\scriptsize #1}\par
+}
+
+\newcommand{\corsocitazione}[1]{%
+  \par\smallskip{\color{corsoGrigio!55!black}\tiny Fonte: #1}\par
+}
+
+\newcommand{\frontespiziomodulo}[4]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \draw[corsoRosso,line width=.45pt] ([xshift=1.15cm,yshift=-1.05cm]current page.north west) --
+        ([xshift=-1.15cm,yshift=-1.05cm]current page.north east);
+      \node[anchor=north,font=\small,text=corsoTesto] at ([yshift=-.38cm]current page.north)
+        {Quantum e Post-Quantum Computing $\bullet$ modulo preliminare};
+      \node[anchor=center] at ([xshift=-4.25cm,yshift=-.12cm]current page.center) {#4};
+      \node[anchor=north west,text width=7.75cm,align=left]
+        at ([xshift=7.25cm,yshift=-1.30cm]current page.north west)
+        {{\color{corsoRosso}\bfseries #1}\\[.65em]
+         {\color{corsoRosso}\fontsize{19}{22}\selectfont\bfseries #2}};
+      \node[anchor=north west,text width=7.75cm,align=left,font=\small]
+        at ([xshift=7.25cm,yshift=-3.45cm]current page.north west)
+        {\rule{1.6cm}{.35pt}\\[.45em]#3};
+      \node[anchor=south west,text width=6.35cm,align=left]
+        at ([xshift=.85cm,yshift=.55cm]current page.south west)
+        {{\normalsize\corsoautori}\\[-.05em]{\scriptsize\corsoaffiliazione}};
+      \node[anchor=south,font=\tiny,text=corsoGrigio!55!black] at ([yshift=.22cm]current page.south)
+        {Materiale distribuito con licenza CC BY-NC-SA 4.0};
+    \end{tikzpicture}
+  \end{frame}
+}
+
+\newcommand{\parteemblema}[3]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[corsoGrigioChiaro] (current page.south west) rectangle (current page.north east);
+      \fill[corsoRosso] (current page.north west) rectangle ([yshift=-.22cm]current page.north east);
+      \node[anchor=center] at ([xshift=-3.8cm]current page.center) {#3};
+      \node[anchor=south west,text width=8.45cm,align=left,
+        execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\raggedright}]
+        at ([xshift=6.75cm,yshift=.35cm]current page.west)
+        {{\color{corsoRosso}\fontsize{17}{20}\selectfont\bfseries #1}};
+      \node[anchor=north west,text width=8.45cm,align=left,
+        execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\raggedright}]
+        at ([xshift=6.75cm,yshift=.05cm]current page.west)
+        {{\color{corsoTesto}\normalsize #2}};
+      \draw[corsoRosso,line width=.5pt]
+        ([xshift=6.75cm,yshift=-2.05cm]current page.west) --
+        ([xshift=15.2cm,yshift=-2.05cm]current page.west);
+    \end{tikzpicture}
+  \end{frame}
+}
+
+\newcommand{\indicedelcorso}{%
+  \begin{frame}[plain]
+    \frametitle{Indice}
+    \small\framecompatto
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{.48\textwidth}\tableofcontents[sections={1-5},hideallsubsections]\end{column}
+      \begin{column}{.48\textwidth}\tableofcontents[sections={6-10},hideallsubsections]\end{column}
+    \end{columns}
+  \end{frame}
+}
