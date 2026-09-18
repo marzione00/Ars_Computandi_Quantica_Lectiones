@@ -1,0 +1,1436 @@
+% =====================================================================
+% Q0.00 -- Revisione grafica, settembre 2026
+% Disegni vettoriali originali; campioni simulati in dati/coordinate.tex.
+% Tema comune in common/preambolo_slide.tex; navigazione in q000_navigazione.tex.
+% =====================================================================
+\input{dati/coordinate}
+\newif\ifGcompact
+\Gcompactfalse
+\let\GoriginalVdue\Vdue
+\renewcommand{\Vdue}[3]{\GoriginalVdue{#1}{#2}{{\Gcompacttrue #3}}}
+\let\GoriginalVduerov\Vduerov
+\renewcommand{\Vduerov}[3]{\GoriginalVduerov{#1}{#2}{{\Gcompacttrue #3}}}
+\let\GoriginalVprosaf\Vprosaf
+\renewcommand{\Vprosaf}[4]{\GoriginalVprosaf{#1}{#2}{#3}{{\Gcompacttrue #4}}}
+\tikzset{
+ gtext/.style={font=\fontsize{10}{11.5}\selectfont,text=corsoTesto,align=center},
+ gsmall/.style={font=\fontsize{9}{10.2}\selectfont,text=corsoTesto!85,align=center},
+ ghead/.style={font=\fontsize{10}{11.5}\selectfont\bfseries,text=pianoFisico,align=center},
+ gnote/.style={font=\fontsize{8}{9}\selectfont,text=corsoTesto!75,align=center},
+ gpanel/.style={draw=corsoGrigio!80!black,line width=.55pt,rounded corners=1.2mm,fill=white},
+ gaxis/.style={draw=corsoTesto!75,line width=.65pt,-{Latex[length=1.7mm]}},
+ gtime/.style={draw=corsoTesto,line width=1.05pt,-{Latex[length=2.2mm]}},
+ gcor/.style={draw=pianoCodice,line width=1.35pt},
+ gstate/.style={draw=corsoRosso,line width=1.6pt,-{Latex[length=2.5mm]}},
+ gbox/.style={draw=pianoFisico,fill=corsoAzzurroChiaro!60,line width=.8pt,rounded corners=1mm,
+    font=\fontsize{10}{11.5}\selectfont,align=center,inner sep=2.3mm},
+ sussurro/.style={font=\scriptsize,text=corsoTesto!80,align=center}
+}
+\newenvironment{Gwide}{\begin{tikzpicture}[x=1cm,y=1cm]
+ \path[use as bounding box] (-7.15,-2.62) rectangle (7.15,2.45);}{\end{tikzpicture}}
+\newenvironment{Gmini}{\begin{tikzpicture}[x=1cm,y=1cm]
+ \path[use as bounding box] (-3.1,-1.75) rectangle (3.1,1.75);}{\end{tikzpicture}}
+\newcommand{\Gcaption}[1]{\node[gnote,text width=14.0cm] at (0,-2.42) {#1};}
+\newcommand{\Gpanelhead}[2]{\node[ghead] at (#1,2.12) {#2};}
+% State vector in orthographic projection. Unit z projects to (0,.96).
+\newcommand{\Gsphere}[4]{% shift, polar angle, azimuth, radius
+ \begin{scope}[shift={#1}]
+  \fill[corsoAzzurroChiaro!25] (0,0) circle (#4);
+  \draw[corsoTesto!50,line width=.65pt] (0,0) circle (#4);
+  \draw[corsoTesto!35,dashed,line width=.6pt] (#4,0) arc (0:180:#4 and {.28*#4});
+  \draw[corsoTesto!65,line width=.75pt] (-#4,0) arc (180:360:#4 and {.28*#4});
+  \draw[corsoTesto!30,line width=.5pt] (0,{-.96*#4})--(0,{.96*#4});
+  \fill[pianoFisico] (0,{.96*#4}) circle (1.7pt);
+  \fill[pianoTeorico] (0,{-.96*#4}) circle (1.7pt);
+  \coordinate (gvector) at ({#4*sin(#2)*cos(#3)},{#4*(.28*sin(#2)*sin(#3)+.96*cos(#2))});
+  \draw[gstate] (0,0)--(gvector);
+  \fill[corsoRosso] (gvector) circle (2.4pt);
+ \end{scope}}
+\newcommand{\Gbars}[3]{% shift, P(A), height
+ \begin{scope}[shift={#1}]
+  \draw[corsoTesto!65,line width=.65pt] (-.25,0)--(2.1,0);
+  \draw[corsoGrigio,dashed] (-.25,#3)--(2.1,#3);
+  \fill[pianoFisico!75] (0,0) rectangle (.58,{#2*#3});
+  \fill[pianoTeorico!75] (1.18,0) rectangle (1.76,{(1-#2)*#3});
+  \node[gsmall,anchor=north] at (.29,-.10) {A};
+  \node[gsmall,anchor=north] at (1.47,-.10) {B};
+  \pgfmathtruncatemacro\gpA{round(100*#2)}\pgfmathtruncatemacro\gpB{100-\gpA}
+  \node[gsmall,anchor=south] at (.29,{#2*#3+.10}) {\gpA\%};
+  \node[gsmall,anchor=south] at (1.47,{(1-#2)*#3+.10}) {\gpB\%};
+ \end{scope}}
+% New frame type; existing title strip, header and footer are inherited.
+\newcommand{\Gframe}[4]{%
+ \begin{frame}<#1>\frametitle{#2}
+ \small\framecompatto #3
+ \vfill\begin{center}\scalebox{.92}{#4}\end{center}\vfill
+ \end{frame}}
+
+% Intensità della somma di due onde sinusoidali di uguale ampiezza.
+% t è il ritardo diviso per il periodo: I/I_max = (1 + cos(2*pi*t))/2.
+% I_max = 4*I_0, dove I_0 è l'intensità di un solo contributo.
+\newcommand{\GIntensitaFase}{%
+ \begin{Gwide}
+  \node[ghead,anchor=west] at (-5.85,2.08) {Intensità rispetto al massimo};
+  \draw[gaxis] (-5.30,-1.15)--(2.65,-1.15);
+  \draw[gaxis] (-5.30,-1.15)--(-5.30,1.78);
+  \foreach \p/\lab in {0/0,0.5/50,1/100}{
+   \draw[corsoGrigio,dashed] (-5.30,{-1.15+2.55*\p})--(2.30,{-1.15+2.55*\p});
+   \node[gsmall,anchor=east] at (-5.45,{-1.15+2.55*\p}) {\lab\%};}
+  \foreach \t/\lab in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+   \draw[corsoTesto!60] ({-5.30+7.60*\t},-1.15)--++(0,-.10);
+   \node[gsmall,anchor=north] at ({-5.30+7.60*\t},-1.30) {\lab};}
+  \draw[pianoFisico,line width=1.55pt,domain=0:1,samples=121]
+   plot ({-5.30+7.60*\x},{-1.15+2.55*(1+cos(360*\x))/2});
+  \node[gsmall] at (-1.5,-1.93) {Ritardo reciproco (frazioni di ciclo)};
+  \draw[corsoGrigio] (3.10,-1.40)--(3.10,1.80);
+  \only<1>{%
+   \fill[corsoRosso] (-5.30,1.40) circle (3.6pt);
+   \node[ghead,text width=3.6cm] at (5.05,1.35) {In fase};
+   \node[font=\fontsize{25}{28}\selectfont,text=corsoRosso] at (5.05,.36) {100\%};
+   \node[gtext,text width=3.6cm] at (5.05,-.67) {rinforzo massimo};}
+  \only<2>{%
+   \draw[corsoRosso!70,dashed] (-3.40,-1.15)--(-3.40,.125);
+   \fill[corsoRosso] (-3.40,.125) circle (3.6pt);
+   \node[ghead,text width=3.6cm] at (5.05,1.35) {Un quarto di ciclo};
+   \node[font=\fontsize{25}{28}\selectfont,text=corsoRosso] at (5.05,.36) {50\%};
+   \node[gtext,text width=3.6cm] at (5.05,-.67) {metà dell'intensità massima};}
+  \only<3>{%
+   \fill[corsoRosso] (-1.50,-1.15) circle (3.6pt);
+   \node[ghead,text width=3.6cm] at (5.05,1.35) {Mezzo ciclo};
+   \node[font=\fontsize{25}{28}\selectfont,text=corsoRosso] at (5.05,.36) {0\%};
+   \node[gtext,text width=3.6cm] at (5.05,-.67) {cancellazione completa};}
+  \Gcaption{Due onde sinusoidali di uguale ampiezza e frequenza. Curva teorica, normalizzata al massimo previsto.}
+ \end{Gwide}}
+
+% =====================================================================
+% I. PARTICELLA CLASSICA E AGGIORNAMENTO NUMERICO
+% =====================================================================
+\renewcommand{\VgStato}{%
+ \begin{Gmini}
+  \node[ghead] at (0,1.45) {Stato corrente};
+  \draw[gpanel] (-2.65,-1.20) rectangle (2.65,1.10);
+  \draw[corsoGrigio] (-2.65,.05)--(2.65,.05);
+  \node[gtext,anchor=west] at (-2.4,.58) {posizione};
+  \node[gtext,anchor=west] at (-2.4,-.55) {velocità};
+  \fill[corsoRosso] (1.65,.58) circle (.10);
+  \draw[gstate] (1.1,-.55)--(2.2,-.55);
+ \end{Gmini}}
+\newcommand{\GClassicalStep}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.4}{Sistema fisico}\Gpanelhead{.1}{Stato corrente}\Gpanelhead{4.7}{Traiettoria archiviata}
+  \draw[corsoTesto!65] (-6.8,-.30)--(-2.3,-.30);
+  \foreach \x in {-6.5,-5.5,-4.5,-3.5,-2.5}{\draw[corsoGrigio] (\x,-.4)--(\x,-.2);}
+  \only<1>{\def\gx{-6.3}\def\gp{0}\def\gt{0}}
+  \only<2>{\def\gx{-5.15}\def\gp{1}\def\gt{1}}
+  \only<3->{\def\gx{-4}\def\gp{2}\def\gt{2}}
+  \fill[corsoRosso] (\gx,-.3) circle (.16);
+  \draw[fA,line width=1.6pt] (\gx,-.3)--++(.85,0);
+  \node[gsmall] at (-4.6,-1.15) {moto rettilineo uniforme};
+  \draw[gtime] (-2.0,.1)--(-1.4,.1);
+  \draw[gpanel] (-1.15,-1.12) rectangle (1.4,1.25);
+  \foreach \y/\label/\value in {.80/posizione/\gp,.08/velocità/1,-.64/istante/\gt}{
+   \node[gsmall,anchor=west] at (-.94,\y) {\label};
+   \node[gtext,text=corsoRosso,anchor=east] at (1.18,\y) {\value};}
+  \draw[gtime] (1.65,.1)--(2.25,.1);
+  \draw[gaxis] (2.7,-1.10)--(6.5,-1.10) node[gsmall,anchor=north] {istante};
+  \draw[gaxis] (2.7,-1.10)--(2.7,1.4);
+  \node[gsmall] at (4.75,1.55) {posizione};
+  \fill[corsoRosso] (2.9,-.90) circle (.08);
+  \node[gsmall,anchor=north] at (2.9,-1.10) {0};
+  \visible<2->{\draw[pianoFisico,line width=1.15pt] (2.9,-.9)--(4.25,.0);
+    \fill[corsoRosso] (4.25,0) circle (.08);\node[gsmall,anchor=north] at (4.25,-1.10) {1};}
+  \visible<3->{\draw[pianoFisico,line width=1.15pt] (4.25,0)--(5.6,.9);
+    \fill[corsoRosso] (5.6,.9) circle (.08);\node[gsmall,anchor=north] at (5.6,-1.10) {2};}
+  \Gcaption{Esempio numerico in unità convenzionali. Ogni passo aggiorna lo stato e aggiunge un punto all'archivio.}
+ \end{Gwide}}
+\renewcommand{\VTraiettoriaPiena}{%
+ \ifGcompact
+ \begin{Gmini}
+  \node[ghead] at (0,1.45) {Passi successivi};
+  \draw[gaxis] (-2.65,-.75)--(2.65,-.75);
+  \draw[pianoFisico,line width=1.5pt] (-2.2,-.55)--(0,.15)--(2.2,.85);
+  \foreach \x/\y/\lab in {-2.2/-.55/0,0/.15/1,2.2/.85/2}{
+   \fill[corsoRosso] (\x,\y) circle (.10);\node[gsmall] at (\x,-1.12) {passo \lab};}
+ \end{Gmini}
+ \else
+ \begin{Gwide}
+  \Gpanelhead{0}{Stato iniziale e legge del moto}
+  \draw[gaxis] (-6,-1.2)--(6.1,-1.2) node[gsmall,anchor=north] {tempo};
+  \draw[gaxis] (-6,-1.2)--(-6,1.50);
+  \node[gsmall,rotate=90] at (-6.5,.2) {posizione};
+  \draw[pianoFisico,line width=1.7pt] plot[smooth] coordinates {(-5.7,-.9)(-3.4,.3)(-1.2,1.0)(1,.5)(3.2,-.5)(5.7,.65)};
+  \foreach \x/\y/\lab in {-5.7/-.9/iniziale,-1.2/1.0/intermedio,5.7/.65/finale}{
+   \fill[corsoRosso] (\x,\y) circle (.085);\node[gsmall,anchor=south] at (\x,\y+.2) {\lab};}
+  \Gcaption{Schema qualitativo della traiettoria. I punti corrispondono a stati registrati dal programma.}
+ \end{Gwide}\fi}
+\newcommand{\GConvergenza}{%
+ \begin{Gwide}
+  \foreach \off/\n/\lab in {-4.65/4/{4 intervalli},0/8/{8 intervalli},4.65/16/{16 intervalli}}{
+   \node[ghead] at (\off,1.95) {\lab};
+   \begin{scope}[shift={(\off,0)}]
+    \draw[gaxis] (-1.9,-1.30)--(1.95,-1.30);
+    \draw[gaxis] (-1.85,-1.30)--(-1.85,1.25);
+    \draw[corsoTesto!45,line width=.85pt,domain=0:1,samples=81] plot ({-1.7+3.4*\x},{-1.12+2.25*sin(180*\x)});
+    \draw[pianoFisico,line width=1.35pt] plot[domain=0:1,samples=\numexpr\n+1\relax] ({-1.7+3.4*\x},{-1.12+2.25*sin(180*\x)});
+    \foreach \i in {0,...,\n}{\fill[corsoRosso] ({-1.7+3.4*\i/\n},{-1.12+2.25*sin(180*\i/\n)}) circle (.037);}
+    \node[gsmall] at (0,-1.68) {stessa durata};
+   \end{scope}}
+  \Gcaption{Campionamento di una curva nota: confronto della risoluzione. L'errore di integrazione richiede un test separato.}
+ \end{Gwide}}
+\renewcommand{\VStessaPartenza}{%
+ \ifGcompact
+ \begin{Gmini}
+  \foreach \y/\lab/\c in {1/1/pianoFisico,0/2/pianoTeorico,-1/3/corsoRosso}{
+    \node[gsmall,anchor=east] at (-2.2,\y) {\lab};
+    \draw[\c,line width=1.15pt] plot[smooth] coordinates {(-2,\y)(-1,\y+.28)(0,\y-.1)(1,\y+.2)(2.65,\y+.15)};
+    \fill[\c] (-2,\y) circle (.07);}
+ \end{Gmini}
+ \else
+ \begin{Gwide}
+  \foreach \y/\lab/\c in {1.1/1/pianoFisico,0/2/pianoTeorico,-1.1/3/corsoRosso}{
+    \node[ghead,anchor=east] at (-4.6,\y) {esecuzione \lab};
+    \draw[\c,line width=1.5pt] plot[smooth] coordinates {(-4.2,\y)(-2.2,\y+.32)(0,\y-.15)(2.2,\y+.39)(5.8,\y+.18)};}
+  \Gcaption{Stesso algoritmo, stessi dati iniziali e stesse condizioni numeriche.}
+ \end{Gwide}\fi}
+
+% =====================================================================
+% II. MICROSTATI, CONTEGGI E INVERSIONE
+% =====================================================================
+\newcommand{\Gbitrow}[3]{% shift, binary list, side length
+ \begin{scope}[shift={#1}]
+  \edef\glist{#2}\foreach \i/\v in \glist{
+   \ifnum\v=0\def\gc{pianoFisico}\else\def\gc{pianoTeorico}\fi
+   \filldraw[fill=\gc!12,draw=\gc,line width=.6pt] ({(\i-1)*#3},0) rectangle ({\i*#3-.045},#3);
+   \node[gsmall,text=\gc] at ({(\i-.5)*#3-.022},{.5*#3}) {\v};}
+ \end{scope}}
+\newcommand{\GBinario}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.8}{Particelle identificate}\Gpanelhead{.3}{Stringa dello stato}\Gpanelhead{5.3}{Macrostato}
+  \draw[gpanel] (-6.8,-1.2) rectangle (-2.8,1.35);
+  \draw[corsoTesto!50,dashed] (-4.8,-1.2)--(-4.8,1.35);
+  \node[gsmall] at (-5.8,1.60) {sinistra: 0};\node[gsmall] at (-3.8,1.6) {destra: 1};
+  \only<1>{\def\gl{1/0,2/1,3/0,4/1,5/0,6/1,7/0,8/1}}
+  \only<2>{\def\gl{1/0,2/0,3/0,4/0,5/1,6/1,7/1,8/1}}
+  \only<3->{\def\gl{1/1,2/0,3/0,4/1,5/1,6/0,7/0,8/1}}
+  \foreach \i/\b in \gl{
+   \pgfmathsetmacro\xx{-6.18+2*\b+.73*mod(\i,2)}
+   \pgfmathsetmacro\yy{.93-.59*floor((\i-1)/2)}
+   \ifnum\b=0\def\gc{pianoFisico}\else\def\gc{pianoTeorico}\fi
+   \node[circle,fill=\gc!15,draw=\gc,minimum size=.38cm,inner sep=0,font=\fontsize{9}{10}\selectfont,text=\gc] at (\xx,\yy) {\i};}
+  \draw[gtime] (-2.55,.15)--(-1.93,.15);
+  \Gbitrow{(-1.62,-.05)}{\gl}{.47}
+  \foreach \i in {1,...,8}{\node[gnote] at ({-1.62+(\i-.5)*.47-.022},.65) {\i};}
+  \node[gsmall] at (.3,-.85) {una casella per particella};
+  \draw[gtime] (2.5,.15)--(3.35,.15);
+  \node[gbox,minimum width=2.6cm,minimum height=1.65cm] at (5.1,.15) {\textbf{4}\\particelle a sinistra};
+  \node[gsmall] at (5.1,-1.25) {stesso conteggio};
+  \Gcaption{Modello binario: posizioni precise e velocità sono escluse. Tre stringhe differenti producono lo stesso macrostato.}
+ \end{Gwide}}
+\renewcommand{\VMicroMacroNuovo}{%
+ \ifGcompact
+ \begin{Gmini}
+  \node[ghead] at (0,1.5) {Stringhe diverse};
+  \Gbitrow{(-2.7,.75)}{1/0,2/1,3/0,4/1,5/0,6/1,7/0,8/1}{.40}
+  \Gbitrow{(-2.7,-.10)}{1/0,2/0,3/0,4/0,5/1,6/1,7/1,8/1}{.40}
+  \Gbitrow{(-2.7,-.95)}{1/1,2/0,3/0,4/1,5/1,6/0,7/0,8/1}{.40}
+  \foreach \y in {.95,.1,-.75}{\draw[gtime] (.8,\y)--(1.7,0);}
+  \node[gbox,minimum width=.8cm] at (2.25,0) {4};
+  \node[gsmall] at (0,-1.55) {numero di zeri};
+ \end{Gmini}
+ \else
+ \begin{Gwide}
+  \Gpanelhead{-3.8}{Microstati binari}\Gpanelhead{3.7}{Macrostato}
+  \Gbitrow{(-6.05,.95)}{1/0,2/1,3/0,4/1,5/0,6/1,7/0,8/1}{.62}
+  \Gbitrow{(-6.05,-.2)}{1/0,2/0,3/0,4/0,5/1,6/1,7/1,8/1}{.62}
+  \Gbitrow{(-6.05,-1.35)}{1/1,2/0,3/0,4/1,5/1,6/0,7/0,8/1}{.62}
+  \foreach \y in {1.25,.1,-1.05}{\draw[gtime] (-.75,\y)--(1.8,.1);}
+  \node[gbox,minimum width=3.2cm,minimum height=1.65cm] at (3.7,.1) {\textbf{4 a sinistra}\\4 a destra};
+  \Gcaption{Ogni riga assegna otto particelle alle due metà: 0 = sinistra, 1 = destra.}
+ \end{Gwide}\fi}
+\renewcommand{\VConteggio}{%
+ \begin{Gwide}
+  \Gpanelhead{0}{Otto particelle: 256 assegnazioni}
+  \draw[gaxis] (-5.9,-1.3)--(6.0,-1.3);
+  \draw[gaxis] (-5.9,-1.3)--(-5.9,1.65);
+  \node[gsmall,rotate=90] at (-6.55,.0) {numero di stringhe};
+  \foreach \k/\n in {0/1,1/8,2/28,3/56,4/70,5/56,6/28,7/8,8/1}{
+   \pgfmathsetmacro\x{-5.2+1.3*\k}
+   \ifnum\k=4\def\gc{corsoRosso}\else\def\gc{pianoFisico}\fi
+   \fill[\gc!72] (\x-.35,-1.3) rectangle (\x+.35,{-1.3+.035*\n});
+   \node[gsmall,anchor=south,text=\gc] at (\x,{-1.22+.035*\n}) {\n};
+   \node[gsmall,inner sep=.5pt,anchor=north] at (\x,-1.40) {\k};}
+  \node[gsmall,inner sep=.5pt] at (0,-2.03) {particelle a sinistra};
+  \Gcaption{Conteggio esatto delle stringhe. Halliday--Resnick--Walker, sezione 20.4.}
+ \end{Gwide}}
+\newcommand{\GScambioBit}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.7}{Selezione}\Gpanelhead{0}{Aggiornamento}\Gpanelhead{4.8}{Conteggio}
+  \Gbitrow{(-6.5,.35)}{1/0,2/0,3/1,4/0,5/1,6/1,7/0,8/1}{.47}
+  \draw[corsoRosso,line width=1.6pt,rounded corners=.4mm] (-5.09,.27) rectangle (-4.625,.90);
+  \node[gsmall] at (-4.7,-.35) {particella 4 selezionata};
+  \draw[gtime] (-2.35,.55)--(-1.65,.55);
+  \node[gbox,minimum width=2.55cm,minimum height=1.15cm] at (0,.55) {casella 4\\da 0 a 1};
+  \draw[gtime] (1.7,.55)--(2.35,.55);
+  \node[gbox,minimum width=2.8cm,minimum height=1.15cm] at (4.7,.55) {a sinistra\\da 4 a 3};
+  \Gbitrow{(-1.85,-1.45)}{1/0,2/0,3/1,4/1,5/1,6/1,7/0,8/1}{.47}
+  \Gcaption{Regola casuale del modello binario: a ogni passo si sceglie una particella e si cambia il lato assegnato.}
+ \end{Gwide}}
+\renewcommand{\VgUnUrtoLaScatola}{%
+ \begin{Gmini}
+  \node[ghead] at (0,1.47) {Espansione e ritorno};
+  \foreach \o in {-1.75,1.75}{\draw[gpanel] (\o-.8,-.75) rectangle (\o+.8,.6);}
+  \foreach \i in {1,...,9}{\pgfmathsetmacro\x{-2.35+.18*mod(\i,3)}\pgfmathsetmacro\y{-.48+.3*floor((\i-1)/3)}\fill[pianoFisico] (\x,\y) circle (.052);}
+  \foreach \i in {1,...,9}{\pgfmathsetmacro\x{1.17+.50*mod(\i,3)}\pgfmathsetmacro\y{-.48+.3*floor((\i-1)/3)}\fill[pianoFisico] (\x,\y) circle (.052);}
+  \draw[gtime] (-.8,.33)--(.8,.33);
+  \draw[pianoCodice,dashed,line width=.85pt,-{Latex[length=1.8mm]}] (.8,-.43)--(-.8,-.43);
+  \node[gsmall] at (0,-1.25) {ritorno spontaneo estremamente raro};
+ \end{Gmini}}
+\renewcommand{\VLoschmidt}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.70}{Preparazione}\Gpanelhead{0}{Espansione}\Gpanelhead{4.70}{Inversione ideale}
+  \foreach \off/\cmd in {-6.65/GgasInitial,-1.95/GgasExpanded,2.75/GgasReturn}{
+   \begin{scope}[shift={(\off,-.55)},scale=.50]
+    \draw[gpanel] (0,0) rectangle (7.8,2.8);
+    \csname\cmd\endcsname
+   \end{scope}}
+  \draw[gtime] (-2.55,.15)--(-2.12,.15);\draw[gtime] (2.12,.15)--(2.55,.15);
+  \node[gsmall] at (-4.7,-1.12) {particelle nella metà sinistra};
+  \node[gsmall] at (0,-1.12) {riflessioni sulle pareti};
+  \node[gsmall] at (4.7,-1.12) {ritorno alle posizioni iniziali};
+  \node[gsmall,text=pianoCodice] at (2.32,1.30) {velocità\\invertite};
+  \Gcaption{Simulazione di particelle indipendenti con riflessioni elastiche. Frecce = velocità; unità convenzionali.}
+ \end{Gwide}}
+\newcommand{\GInversionePerturbata}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.8}{Stato espanso}\Gpanelhead{.2}{Controllo}\Gpanelhead{4.75}{Dopo il ritorno}
+  \foreach \y/\label/\data in {.65/{inversione esatta}/GgasReturn,-1.10/{inversione perturbata}/GgasPerturbed}{
+   \begin{scope}[shift={(-6.7,\y-.48)},scale=.43]\draw[gpanel] (0,0) rectangle (7.8,2.8);\GgasExpanded\end{scope}
+   \node[gbox,text width=2.30cm,minimum height=.8cm] (control) at (.1,\y+.11) {\label};
+   \draw[gtime] (-2.9,\y+.11)--(control.west);\draw[gtime] (control.east)--(2.7,\y+.11);
+   \begin{scope}[shift={(3.05,\y-.48)},scale=.43]\draw[gpanel] (0,0) rectangle (7.8,2.8);\csname\data\endcsname\end{scope}}
+  \Gcaption{Stesse posizioni di partenza. Nella seconda riga, piccole perturbazioni delle velocità alterano il ritorno.}
+ \end{Gwide}}
+\renewcommand{\VgLoschmidtVig}{%
+ \begin{Gmini}
+  \node[ghead] at (0,1.45) {Controllo delle velocità};
+  \foreach \x/\dx in {-1.8/.7,0/-.6,1.8/.6}{
+   \fill[pianoFisico] (\x,.45) circle (.09);\draw[fA] (\x,.45)--++(\dx,0);
+   \fill[pianoFisico] (\x,-.7) circle (.09);\draw[fO] (\x,-.7)--++(-\dx,0);}
+  \node[gsmall] at (0,-1.38) {posizioni conservate, velocità opposte};
+ \end{Gmini}}
+
+% =====================================================================
+% III. CAMPO ONDULATORIO E CAMPIONAMENTO SPAZIALE
+% =====================================================================
+\pgfmathdeclarefunction{genvelope}{1}{\pgfmathparse{abs(#1)<.00001 ? 1 : (sin(54*#1)/(pi*.30*#1+0.000000001))^2}}
+\renewcommand{\VOndaSola}{%
+ \ifGcompact
+ \begin{Gmini}
+  \draw[gaxis] (-2.85,0)--(2.85,0);\draw[gaxis] (-2.65,-1.1)--(-2.65,1.4);
+  \draw[pianoFisico,line width=1.5pt,domain=-2.6:2.6,samples=100] plot (\x,{.9*sin(130*(\x+2.6))});
+  \draw[<->,corsoRosso] (-1.96,0)--(-1.96,.9);
+  \node[gsmall] at (.3,-1.45) {profilo spaziale a un istante};
+ \end{Gmini}
+ \else
+ \begin{Gwide}
+  \Gpanelhead{0}{Profilo del campo a un istante fissato}
+  \draw[gaxis] (-6.15,0)--(6.1,0) node[gsmall,anchor=north] {posizione};
+  \draw[gaxis] (-5.95,-1.35)--(-5.95,1.65);
+  \node[gsmall,rotate=90] at (-6.55,.1) {valore del campo};
+  \draw[pianoFisico,line width=1.7pt,domain=-5.8:5.8,samples=181] plot (\x,{1.04*sin(90*(\x+5.8))});
+  \draw[<->,corsoRosso,line width=1.0pt] (-4.8,0)--(-4.8,1.04);
+  \node[gsmall,text=corsoRosso,anchor=west] at (-4.55,.50) {ampiezza};
+  \draw[<->,pianoCodice,line width=.85pt] (-4.8,-1.52)--(-.8,-1.52);
+  \node[gsmall,text=pianoCodice,anchor=north] at (-2.8,-1.57) {un periodo spaziale};
+  \Gcaption{Schema ondulatorio. L'ampiezza fissa l'escursione; la fase determina la posizione di creste e minimi.}
+ \end{Gwide}\fi}
+\renewcommand{\VSommaOnde}{%
+ \begin{Gwide}
+  \only<1>{\def\gph{0}\def\glab{contributi in fase}}
+  \only<2>{\def\gph{90}\def\glab{fase intermedia}}
+  \only<3->{\def\gph{180}\def\glab{contributi in opposizione}}
+  \Gpanelhead{0}{\glab}
+  \foreach \y/\lab/\c in {1.10/A/pianoFisico,0/B/pianoTeorico,-1.25/somma/corsoRosso}{
+   \draw[corsoTesto!35] (-4.8,\y)--(5.9,\y);\node[ghead,text=\c,anchor=east] at (-5.15,\y) {\lab};}
+  \draw[pianoFisico,line width=1.2pt,domain=-4.7:5.8,samples=161] plot (\x,{1.1+.38*sin(85*(\x+4.7))});
+  \draw[pianoTeorico,line width=1.2pt,dashed,domain=-4.7:5.8,samples=161] plot (\x,{.38*sin(85*(\x+4.7)+\gph)});
+  \draw[corsoRosso,line width=1.7pt,domain=-4.7:5.8,samples=161] plot (\x,{-1.25+.38*(sin(85*(\x+4.7))+sin(85*(\x+4.7)+\gph))});
+  \Gcaption{Stessa coordinata orizzontale e stessa scala verticale nelle tre righe. La somma viene calcolata punto per punto.}
+ \end{Gwide}}
+\renewcommand{\VManopolaFase}{\VSommaOnde}
+\newcommand{\GCampioniOnda}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.4}{Campo continuo}\Gpanelhead{4.15}{Valori sulla griglia}
+  \draw[gaxis] (-6.3,-.05)--(-.4,-.05);
+  \draw[pianoFisico,line width=1.4pt,domain=0:8,samples=129] plot ({-6+.66*\x},{sin(45*\x)});
+  \foreach \i in {0,...,8}{
+   \draw[corsoGrigio,dashed] ({-6+.66*\i},-1.30)--({-6+.66*\i},1.30);
+   \fill[corsoRosso] ({-6+.66*\i},{sin(45*\i)}) circle (.065);}
+  \draw[gtime] (.0,.1)--(1.0,.1);
+  \draw[gpanel] (1.45,-1.65) rectangle (6.7,1.45);
+  \node[ghead] at (2.45,1.10) {indice};\node[ghead] at (4.7,1.1) {campo};
+  \foreach \i/\y/\v in {0/.55/0,1/.05/{0,71},2/-.45/1,3/-.95/{0,71},4/-1.45/0}{
+   \node[gsmall] at (2.45,\y) {\i};\node[gtext,text=pianoFisico] at (4.7,\y) {\v};}
+  \node[gsmall] at (-3.25,-1.72) {campioni equidistanti};
+  \Gcaption{Esempio numerico, ampiezza massima uguale a 1. La tabella riporta i primi cinque campioni della curva.}
+ \end{Gwide}}
+
+% =====================================================================
+% IV. APPARATO, IMPATTI E AMPIEZZE
+% =====================================================================
+\newcommand{\Gslits}[1]{%
+ \draw[corsoTesto,line width=2.7pt] (#1,-1.55)--(#1,-.79) (#1,-.41)--(#1,.41) (#1,.79)--(#1,1.55);
+ \node[gsmall,text=pianoFisico,anchor=east] at (#1-.17,.60) {A};
+ \node[gsmall,text=pianoTeorico,anchor=east] at (#1-.17,-.60) {B};}
+\renewcommand{\VApparato}{%
+ \begin{Gwide}
+  \Gpanelhead{-5.8}{Sorgente}\Gpanelhead{-2.5}{Due aperture}\Gpanelhead{4.5}{Rivelazione}
+  \node[gbox,minimum width=1.7cm,minimum height=1.0cm] at (-5.8,0) {emissione\\singola};
+  \visible<2->{\draw[gtime] (-4.85,0)--(-3.2,0);\fill[corsoRosso] (-3.7,0) circle (.075);}
+  \visible<3->{\Gslits{-2.5}}
+  \visible<4->{\draw[corsoTesto,line width=2.2pt] (4.5,-1.55)--(4.5,1.55);
+   \node[gsmall,anchor=west] at (4.72,-1.05) {schermo};}
+  \visible<5->{\draw[camminoA] (-2.5,.6)--(4.5,.42);\draw[camminoB,dashed] (-2.5,-.6)--(4.5,.42);
+   \fill[corsoRosso] (4.5,.42) circle (.105);\node[gsmall,anchor=west,text=corsoRosso] at (4.72,.65) {impatto};}
+  \Gcaption{Vista laterale. Le linee individuano due alternative geometriche associate alla stessa regione di rivelazione.}
+ \end{Gwide}}
+\renewcommand{\VAccumulo}{%
+ \begin{Gwide}
+  \only<1>{\def\Gn{1}}\only<2>{\def\Gn{20}}\only<3>{\def\Gn{100}}\only<4->{\def\Gn{500}}
+  \Gpanelhead{-3.45}{Schermo visto frontalmente}\Gpanelhead{3.45}{Istogramma degli stessi eventi}
+  \draw[gpanel,fill=corsoGrigioChiaro!45] (-6.25,-1.30) rectangle (-.65,1.10);
+  \csname Gpoints\Gn\endcsname
+  \node[gsmall,text=corsoRosso] at (-3.45,1.55) {\ifnum\Gn=1 1 evento accumulato\else\Gn\ eventi accumulati\fi};
+  \node[gsmall] at (-3.45,-1.72) {posizione orizzontale};
+  \draw[gaxis] (.60,-1.30)--(6.45,-1.30);
+  \draw[gaxis] (.60,-1.30)--(.60,1.32);
+  \csname Ghist\Gn\endcsname
+  \only<4->{\csname GhistExpected\Gn\endcsname}
+  \node[gsmall,anchor=east] at (.47,-1.30) {0};
+  \node[gsmall,anchor=east] at (.47,1.10) {\csname GhistMax\Gn\endcsname};
+  \foreach \x/\lab in {.60/{-3},3.39/0,6.18/3}{\node[gsmall,anchor=north] at (\x,-1.38) {\lab};}
+  \node[gsmall] at (3.4,1.55) {conteggi per intervallo};
+  \node[gsmall] at (3.45,-1.96) {posizione, unità convenzionali};
+  \Gcaption{Campioni simulati, sequenza cumulativa. La scala dei conteggi è indicata sull'asse; in rosso l'attesa del modello.}
+ \end{Gwide}}
+\renewcommand{\VFrangeDaEventi}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.45}{500 impatti simulati}\Gpanelhead{3.45}{Distribuzione delle posizioni}
+  \draw[gpanel,fill=corsoGrigioChiaro!45] (-6.25,-1.30) rectangle (-.65,1.10);\csname Gpoints500\endcsname
+  \draw[gaxis] (.60,-1.30)--(6.45,-1.30);\draw[gaxis] (.60,-1.30)--(.60,1.32);
+  \csname Ghist500\endcsname\csname GhistExpected500\endcsname
+  \node[gsmall] at (3.45,-1.68) {stessi intervalli dello schermo};
+  \Gcaption{Elaborazione numerica didattica. Riferimento fisico: Haroche--Raimond, sezione 2.2.1.}
+ \end{Gwide}}
+\renewcommand{\VEventiEFrangeSemplici}{\VFrangeDaEventi}
+\renewcommand{\VPrevisioneControDato}{%
+ \begin{Gwide}
+  \visible<3->{\foreach \x in {-4.80,-2.88,-.96,.96,2.88,4.80}{
+   \fill[corsoRosa!70] (\x-.10,-1.50) rectangle (\x+.10,.65);}}
+  \draw[gaxis] (-6,-1.50)--(6.25,-1.50);
+  \draw[gaxis] (-6,-1.50)--(-6,1.60);
+  \node[gsmall,rotate=90] at (-6.62,.05) {intensità relativa};
+  \draw[pianoCodice,dashed,line width=1.5pt] plot coordinates {\GcurveClassical};
+  \node[gsmall,text=pianoCodice] at (-2.9,2.00) {somma dei contributi separati};
+  \visible<2->{\draw[corsoRosso,line width=1.8pt] plot coordinates {\GcurveQuantum};
+   \node[gsmall,text=corsoRosso] at (3.5,2.00) {profilo del modello coerente};}
+  \node[gsmall] at (0,-1.88) {posizione sullo schermo};
+  \Gcaption{Curve teoriche illustrative, stessi contributi e stesso flusso incidente. Nessun dato sperimentale è riprodotto.}
+ \end{Gwide}}
+\renewcommand{\VSommaClassica}{%
+ \begin{Gwide}
+  \Gpanelhead{0}{Contributi di due aperture equivalenti}
+  \draw[gaxis] (-6,-1.5)--(6.25,-1.5);\draw[gaxis] (-6,-1.5)--(-6,1.6);
+  \draw[pianoFisico,line width=1.5pt] plot coordinates {\GcurveA};
+  \node[gsmall,text=pianoFisico] at (-3.3,1.25) {solo A};
+  \visible<2->{\draw[pianoTeorico,dashed,line width=1.6pt] plot coordinates {\GcurveA};
+    \node[gsmall,text=pianoTeorico] at (0,1.25) {solo B: stesso profilo};}
+  \visible<3->{\draw[pianoCodice,line width=1.8pt] plot coordinates {\GcurveClassical};
+    \node[gsmall,text=pianoCodice] at (3.6,1.25) {somma};}
+  \node[gsmall,rotate=90] at (-6.6,0) {intensità relativa};
+  \node[gsmall] at (0,-1.87) {posizione sullo schermo};
+  \Gcaption{Modello illustrativo di aperture identiche in campo lontano; uguali condizioni di illuminazione.}
+ \end{Gwide}}
+\renewcommand{\VUnaVsDue}{%
+ \ifGcompact
+ \begin{Gmini}
+  \foreach \y/\v/\lab/\c in {.4/0/{una apertura}/pianoFisico,-1/1/{due aperture}/corsoRosso}{
+   \draw[corsoTesto!50] (-2.7,\y)--(2.7,\y);
+   \draw[\c,line width=1.15pt,domain=-3:3,samples=121] plot ({.83*\x},{\y+.40*genvelope(\x)*(1+\v*cos(360*\x))});
+   \node[gsmall,anchor=west,text=\c] at (-2.7,\y+.92) {\lab};}
+ \end{Gmini}
+ \else
+ \begin{Gwide}
+  \foreach \off/\v/\lab/\c in {-3.5/0/{Una apertura}/pianoFisico,3.5/1/{Due aperture coerenti}/corsoRosso}{
+   \node[ghead,text=\c] at (\off,1.95) {\lab};
+   \draw[gaxis] (\off-2.7,-1.30)--(\off+2.7,-1.30);
+   \draw[\c,line width=1.5pt,domain=-3:3,samples=181] plot ({\off+.83*\x},{-1.30+1.15*genvelope(\x)*(1+\v*cos(360*\x))});}
+  \Gcaption{Profili teorici. La scala è normalizzata separatamente per confrontare la forma delle distribuzioni.}
+ \end{Gwide}\fi}
+\renewcommand{\VRivelatoreCammino}{%
+ \begin{Gwide}
+  \only<1>{\def\gv{1}}\only<2->{\def\gv{0}}
+  \Gpanelhead{-3.7}{Apparato}\Gpanelhead{4.5}{Profilo locale}
+  \Gslits{-5.4}
+  \draw[camminoA] (-5.4,.6)--(-.2,.6);\draw[camminoB,dashed] (-5.4,-.6)--(-.2,-.6);
+  \draw[corsoTesto,line width=1.7pt] (0,-1.35)--(0,1.35);
+  \visible<2->{
+   \filldraw[fill=corsoOcraChiaro!55,draw=pianoCodice] (-3.4,-1.1) rectangle (-1.7,1.1);
+   \draw[camminoA] (-3.4,.6)--(-1.7,.6);\draw[camminoB,dashed] (-3.4,-.6)--(-1.7,-.6);
+   \node[gsmall,text=pianoCodice] at (-2.55,-1.6) {interazione\\di cammino};
+   \node[gsmall,text=pianoCodice] at (-2.55,1.52) {tracce distinguibili};}
+  \draw[gaxis] (1.7,-1.30)--(6.9,-1.30);\draw[gaxis] (1.7,-1.30)--(1.7,1.30);
+  \draw[corsoRosso,line width=1.6pt,domain=-3:3,samples=181] plot ({4.3+.80*\x},{-1.30+1.12*genvelope(\x)*(1+\gv*cos(360*\x))});
+  \node[gsmall] at (4.3,-1.70) {posizione sullo schermo};
+  \Gcaption{Modello ideale: stessa geometria e stessa scala. L'interazione registra il cammino lasciando proseguire il sistema.}
+ \end{Gwide}}
+\newcommand{\GAmplitudeSum}[1]{% relative angle; head-to-tail construction and translated resultant
+ \coordinate (O) at (-1.05,-.05);
+ \coordinate (A) at (.05,-.05);
+ \coordinate (S) at ({.05+1.1*cos(#1)},{-.05+1.1*sin(#1)});
+ \draw[fA,line width=1.6pt] (O)--(A);
+ \draw[fB,line width=1.6pt,dashed] (A)--(S);
+ \node[gsmall,text=pianoFisico,anchor=north] at (-.50,-.12) {A};
+ \node[gsmall,text=pianoTeorico,anchor=south] at ({.05+.60*cos(#1)},{.03+.60*sin(#1)}) {B};
+ \coordinate (R) at (-1.05,-1.15);
+ \coordinate (T) at ({.05+1.1*cos(#1)},{-1.15+1.1*sin(#1)});
+ \draw[corsoTesto!25,densely dotted] (O)--(R);
+ \draw[corsoTesto!25,densely dotted] (S)--(T);
+ \pgfmathsetmacro\gnorm{abs(1+cos(#1))+abs(sin(#1))}
+ \ifdim\gnorm pt<.001pt
+  \draw[corsoRosso,line width=1.4pt] (R) circle (.12);
+  \node[gsmall,text=corsoRosso,anchor=west] at (-.75,-1.15) {somma zero};
+ \else
+  \draw[fR,line width=1.9pt] (R)--(T);
+ \fi}
+
+\renewcommand{\VFrecceAmpiezza}{%
+ \begin{Gwide}
+  \only<1>{\def\ga{0}\def\gw{1}\def\glabel{in fase}}
+  \only<2>{\def\ga{180}\def\gw{0}\def\glabel{in opposizione}}
+  \only<3->{\def\ga{90}\def\gw{.5}\def\glabel{fase intermedia}}
+  \Gpanelhead{-4.70}{Due contributi}\Gpanelhead{0}{Somma vettoriale}\Gpanelhead{5.0}{Intensità relativa}
+  \begin{scope}[shift={(-4.7,0)}]
+   \draw[fA,line width=1.8pt] (-1.15,.7)--(.05,.7);
+   \draw[fB,line width=1.8pt] (-1.15,-.6)--++({1.2*cos(\ga)},{1.2*sin(\ga)});
+   \node[gsmall,anchor=west,text=pianoFisico] at (.45,.7) {A};
+   \node[gsmall,anchor=west,text=pianoTeorico] at (.45,-.6) {B};
+   \node[gsmall] at (0,-1.6) {\glabel};
+  \end{scope}
+  \GAmplitudeSum{\ga}
+  \draw[gtime] (2.15,.0)--(2.9,.0);
+  \draw[corsoTesto!40] (4.25,-.75) rectangle (5.85,.85);
+  \pgfmathsetmacro\gside{1.6*sqrt(\gw)}
+  \fill[corsoRosso!65] (4.25,-.75) rectangle ({4.25+\gside},{-.75+\gside});
+  \pgfmathtruncatemacro\gpercent{100*\gw}
+  \node[gtext,text=corsoRosso] at (5.05,1.15) {\gpercent\% del massimo};
+  \node[gsmall] at (5.05,-1.42) {area proporzionale\\al quadrato del modulo};
+  \Gcaption{Contributi di uguale modulo. Il peso è normalizzato al massimo costruttivo; schema della somma di ampiezze.}
+ \end{Gwide}}
+\newcommand{\GPosizioneAmpiezza}{%
+ \begin{Gwide}
+  \only<1>{\def\gx{0}\def\ga{0}\def\gw{1}}
+  \only<2>{\def\gx{.25}\def\ga{90}\def\gw{.5}}
+  \only<3->{\def\gx{.5}\def\ga{180}\def\gw{0}}
+  \Gpanelhead{-4.55}{Regione selezionata}\Gpanelhead{.1}{Ampiezze in quella regione}\Gpanelhead{5.2}{Contributo all'istogramma}
+  \draw[gaxis] (-6.65,-1.25)--(-2.45,-1.25);
+  \draw[corsoRosso,line width=1.25pt,domain=-1:1,samples=121] plot ({-4.55+1.9*\x},{-1.25+.95*(1+cos(360*\x))});
+  \draw[pianoCodice,line width=1.2pt,dashed] ({-4.55+1.9*\gx},-1.25)--({-4.55+1.9*\gx},1.05);
+  \fill[pianoCodice] ({-4.55+1.9*\gx},{-1.25+1.90*\gw}) circle (.075);
+  \node[gsmall] at (-4.55,-1.70) {porzione centrale dello schermo};
+  \GAmplitudeSum{\ga}
+  \draw[gaxis] (4.3,-1.25)--(6.3,-1.25);\draw[corsoGrigio,dashed] (4.3,.70)--(6.3,.70);
+  \fill[corsoRosso!65] (4.95,-1.25) rectangle (5.60,{-1.25+1.95*\gw});
+  \node[gsmall] at (5.30,-1.70) {peso relativo};
+  \Gcaption{Modello locale a contributi uguali; inviluppo considerato costante nella porzione mostrata.}
+ \end{Gwide}}
+\renewcommand{\VTreAllineamenti}{%
+ \begin{Gwide}
+  \foreach \off/\a/\lab in {-4.75/0/{in fase},0/90/{fase intermedia},4.75/180/{in opposizione}}{
+   \node[ghead] at (\off,1.80) {\lab};
+   \begin{scope}[shift={(\off,.1)}]\GAmplitudeSum{\a}\end{scope}}
+  \Gcaption{Lunghezze uguali in tutti i pannelli. La fase relativa determina il modulo della risultante.}
+ \end{Gwide}}
+
+% =====================================================================
+% V. GEOMETRIA DEL QUBIT E STATISTICHE DI MISURA
+% =====================================================================
+\newcommand{\gbr}{\\}
+\newcommand{\GBlochLettura}[5]{% theta, phi, name, p(A), caption
+ \begin{Gwide}
+  \Gpanelhead{-3.65}{Stato preparato}\Gpanelhead{4.0}{Misura nella base A/B}
+  \Gsphere{(-3.65,.0)}{#1}{#2}{1.55}
+  \node[gsmall,text=pianoFisico,anchor=west] at (-3.40,1.55) {A};
+  \node[gsmall,text=pianoTeorico,anchor=west] at (-3.40,-1.55) {B};
+  \node[gtext] at (-3.65,-1.96) {#3};
+  \draw[gtime] (-1.50,0)--(1.45,0);
+  \node[gsmall] at (-.05,.42) {stessa base};
+  \Gbars{(3.05,-1.12)}{#4}{2.0}
+  \Gcaption{#5}
+ \end{Gwide}}
+\renewcommand{\VBlochMappaStati}{%
+ \only<1>{\GBlochLettura{0}{0}{stato A}{1}{Il polo A produce un esito certo nella lettura A/B.}}
+ \only<2>{\GBlochLettura{180}{0}{stato B}{0}{Il polo B produce un esito certo nella lettura A/B.}}
+ \only<3>{\GBlochLettura{90}{0}{stato +}{.5}{Un punto sull'equatore produce probabilità uguali nella base A/B.}}
+ \only<4->{\GBlochLettura{90}{180}{stato -}{.5}{Un altro punto dell'equatore: le probabilità nella base A/B restano uguali.}}
+}
+\renewcommand{\VBlochPoliAB}{%
+ \begin{Gwide}
+  \foreach \off/\theta/\pa/\lab in {-3.7/0/1/{stato A},3.5/180/0/{stato B}}{
+   \node[ghead] at (\off,2.10) {\lab};
+   \Gsphere{(\off-1.05,.15)}{\theta}{0}{1.05}
+   \begin{scope}[shift={(\off+.30,-.65)},scale=.70]\Gbars{(0,0)}{\pa}{2.1}\end{scope}
+   \node[gsmall] at (\off,-1.63) {esito certo nella base A/B};}
+  \Gcaption{I due stati di riferimento sono rappresentati dai poli opposti. Haroche--Raimond, sezione 2.1.1.}
+ \end{Gwide}}
+\renewcommand{\VBlochTraPoliProb}{%
+ \begin{Gwide}
+  \foreach \off/\theta/\pa/\lab in {-4.7/60/.75/{prevalenza di A},0/90/.5/{pesi uguali},4.7/120/.25/{prevalenza di B}}{
+   \node[ghead] at (\off,1.96) {\lab};
+   \Gsphere{(\off-1.08,.1)}{\theta}{0}{.91}
+   \begin{scope}[shift={(\off+.18,-.69)},scale=.72]\Gbars{(0,0)}{\pa}{2.0}\end{scope}
+   \node[gsmall] at (\off,-1.58) {misura A/B};}
+  \Gcaption{Tre preparazioni descritte dalle ampiezze. La coordinata lungo l'asse A/B determina le probabilità mostrate.}
+ \end{Gwide}}
+\renewcommand{\VBlochEquatoreCinquanta}{%
+ \begin{Gwide}
+  \foreach \off/\phi/\lab in {-4.7/0/{preparazione 1},0/90/{preparazione 2},4.7/180/{preparazione 3}}{
+   \node[ghead] at (\off,1.96) {\lab};
+   \Gsphere{(\off-1.08,.1)}{90}{\phi}{.91}
+   \begin{scope}[shift={(\off+.18,-.69)},scale=.72]\Gbars{(0,0)}{.5}{2.0}\end{scope}
+   \node[gsmall] at (\off,-1.58) {misura A/B};}
+  \Gcaption{Tre punti dell'equatore, tre fasi relative. Le probabilità nella base A/B sono uguali.}
+ \end{Gwide}}
+\renewcommand{\VBlochStessiCinquanta}{%
+ \begin{Gwide}
+  \foreach \off/\phi/\lab in {-3.7/0/{stato +},3.5/180/{stato -}}{
+   \node[ghead] at (\off,2.1) {\lab};
+   \Gsphere{(\off-1.05,.15)}{90}{\phi}{1.05}
+   \begin{scope}[shift={(\off+.30,-.65)},scale=.70]\Gbars{(0,0)}{.5}{2.1}\end{scope}
+   \node[gsmall] at (\off,-1.63) {stessa distribuzione nella base A/B};}
+  \Gcaption{Punti opposti sull'equatore. Una trasformazione successiva permette di distinguerne la fase relativa.}
+ \end{Gwide}}
+\renewcommand{\VBlochFaseRelativaIntuitiva}{%
+ \only<1>{\GBlochLettura{90}{0}{fase di riferimento}{.5}{La fase relativa varia lungo l'equatore; le probabilità nella base A/B restano uguali.}}
+ \only<2>{\GBlochLettura{90}{90}{un quarto di giro}{.5}{La fase relativa varia lungo l'equatore; le probabilità nella base A/B restano uguali.}}
+ \only<3->{\GBlochLettura{90}{180}{mezzo giro}{.5}{La fase relativa varia lungo l'equatore; le probabilità nella base A/B restano uguali.}}
+}
+\renewcommand{\VBlochMini}[4]{%
+ \begin{scope}[shift={#1}]
+  \Gsphere{(0,0)}{90-#2}{0}{.92}
+  \node[gsmall] at (0,1.16) {A};\node[gsmall] at (0,-1.16) {B};
+  \node[gtext] at (0,-1.60) {#3};\node[gsmall] at (0,-2.00) {#4};
+ \end{scope}}
+\renewcommand{\VBlochMiniBare}[2]{\Gsphere{#1}{90-#2}{0}{.82}}
+\renewcommand{\VBlochEsempiStati}{%
+ \begin{Gwide}
+  \foreach \off/\theta/\phi/\lab/\prob in {-5.25/0/0/{stato A}/{A certo},-1.75/180/0/{stato B}/{B certo},1.75/90/0/{stato +}/{50/50},5.25/90/180/{stato -}/{50/50}}{
+   \node[ghead] at (\off,1.95) {\lab};\Gsphere{(\off,.15)}{\theta}{\phi}{.98}
+   \node[gsmall] at (\off,-1.28) {\prob};}
+  \Gcaption{Esiti riferiti alla misura A/B. La sfera rappresenta stati del qubit.}
+ \end{Gwide}}
+\renewcommand{\VBlochTrasformazioneBase}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.75}{Stato iniziale}\Gpanelhead{0}{Porta}\Gpanelhead{4.75}{Stato finale}
+  \Gsphere{(-4.75,.1)}{0}{0}{1.20}\Gsphere{(4.75,.1)}{90}{0}{1.20}
+  \node[gbox,minimum width=1.10cm,minimum height=1.10cm] (gh) at (0,.1) {\Large H};
+  \draw[gtime] (-3.10,.1)--(gh.west);\draw[gtime] (gh.east)--(3.10,.1);
+  \node[gtext] at (-4.75,-1.58) {A};\node[gtext] at (4.75,-1.58) {+};
+  \node[gsmall] at (0,-.92) {Hadamard};
+  \Gcaption{Trasformazione ideale e reversibile. Le sfere mostrano lo stato prima della misura.}
+ \end{Gwide}}
+\renewcommand{\VPortaComeMossa}{\VBlochTrasformazioneBase}
+\renewcommand{\VBlochComposizioneBase}{%
+ \begin{Gwide}
+  \foreach \off/\theta/\lab in {-5/0/A,0/90/+,5/0/A}{
+   \Gsphere{(\off,0)}{\theta}{0}{1.1}\node[gtext] at (\off,-1.55) {\lab};}
+  \foreach \off in {-2.5,2.5}{
+   \node[gbox,minimum width=.8cm,minimum height=.8cm] (h) at (\off,0) {H};
+   \draw[gtime] (\off-1.22,0)--(h.west);\draw[gtime] (h.east)--(\off+1.22,0);}
+  \Gpanelhead{-5}{Preparazione}\Gpanelhead{0}{Dopo la prima H}\Gpanelhead{5}{Dopo la seconda H}
+  \Gcaption{Due applicazioni della stessa Hadamard ripristinano lo stato iniziale.}
+ \end{Gwide}}
+\renewcommand{\VBlochComposizioneDistingue}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.85}{Preparazioni}\Gpanelhead{-.9}{Stessa porta H}\Gpanelhead{4.55}{Misura A/B}
+  \foreach \yy/\phi/\lab/\pa in {.80/0/+ /1,-1.13/180/- /0}{
+   \Gsphere{(-5.0,\yy)}{90}{\phi}{.63}
+   \node[gsmall,anchor=west] at (-4.13,\yy+.15) {stato \lab};
+   \node[gsmall,anchor=west] at (-4.13,\yy-.23) {50/50 in A/B};
+   \node[gbox,minimum width=.80cm,minimum height=.80cm] (h) at (-.9,\yy) {H};
+   \draw[gtime] (-2.55,\yy)--(h.west);\draw[gtime] (h.east)--(1.65,\yy);
+   \node[gsmall] at (.95,\yy+.30) {misura};
+   \begin{scope}[shift={(3.65,\yy-.45)},scale=.80]\Gbars{(0,0)}{\pa}{1.1}\end{scope}}
+  \Gcaption{Stesse probabilità iniziali e fasi relative differenti: dopo H gli esiti sono distinguibili.}
+ \end{Gwide}}
+\renewcommand{\VDatiStatoQubit}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.2}{Dati del simulatore}\Gpanelhead{3.7}{Previsioni}
+  \draw[gpanel] (-6.4,-1.55) rectangle (-2,1.55);
+  \node[gsmall,anchor=west] at (-6.0,.95) {ampiezza di A};
+  \node[gsmall,anchor=west] at (-6.0,-.30) {ampiezza di B};
+  \draw[fA,line width=1.8pt] (-4.4,.52)--(-2.9,.52);
+  \draw[fB,line width=1.8pt] (-4.4,-.90)--(-3.32,.18);
+  \draw[gtime] (-1.55,0)--(.55,0);
+  \node[gbox,minimum width=4.5cm,minimum height=1.0cm] at (3.65,.9) {probabilità nella base scelta};
+  \node[gbox,minimum width=4.5cm,minimum height=1.0cm] at (3.65,-.9) {risposte alle porte successive};
+  \Gcaption{Le probabilità sommano al 100\%. Le orientazioni delle frecce conservano la fase relativa.}
+ \end{Gwide}}
+\renewcommand{\VMappaQubit}{%
+ \begin{Gwide}
+  \foreach \off/\ang/\lab in {-3.6/0/{fase comune di riferimento},3.6/90/{fase comune ruotata}}{
+   \node[ghead] at (\off,2.1) {\lab};
+   \foreach \yy/\c/\label in {.35/pianoFisico/A,-1.0/pianoTeorico/B}{
+    \draw[\c,line width=1.6pt,-{Latex[length=2.3mm]}] (\off-1.35,\yy)--++({1.15*cos(\ang)},{1.15*sin(\ang)});
+    \node[gsmall,text=\c,anchor=west] at (\off+.35,\yy) {\label};}
+   \node[gsmall] at (\off,-1.76) {fase relativa invariata};}
+  \Gcaption{Le due coppie di ampiezze descrivono lo stesso stato fisico e producono le stesse probabilità di misura.}
+ \end{Gwide}}
+
+% =====================================================================
+% VI. APPARATO, CIRCUITO E STATI INTERMEDI
+% =====================================================================
+\newcommand{\Gmeasure}[1]{%
+ \begin{scope}[shift={#1}]
+  \filldraw[fill=white,draw=corsoTesto,line width=.8pt] (-.38,-.32) rectangle (.38,.32);
+  \draw[corsoTesto,line width=.8pt] (-.24,-.13) arc (180:0:.24 and .23);
+  \draw[corsoTesto,line width=.85pt,-{Latex[length=1.4mm]}] (0,-.12)--(.20,.18);
+ \end{scope}}
+\renewcommand{\VInterferometroCircuito}{%
+ \begin{Gwide}
+  \node[gsmall,anchor=east] at (-5.40,1.38) {apparato};
+  \draw[camminoA] (-5.15,1.72)--(5.10,1.72);
+  \draw[camminoB,dashed] (-4.6,1.05)--(5.10,1.05);
+  \foreach \x in {-4.5,2.5}{
+   \filldraw[fill=white,draw=pianoFisico,line width=1pt] (\x-.25,.85) rectangle (\x+.25,1.95);
+   \draw[pianoFisico,line width=1pt] (\x-.14,1.08)--(\x+.14,1.72);}
+  \filldraw[fill=corsoOcraChiaro,draw=pianoCodice,line width=.8pt] (-1.45,.83) rectangle (-.75,1.25);
+  \node[gsmall,text=pianoCodice] at (-1.10,1.55) {fase};
+  \node[gsmall] at (5.55,1.72) {A};\node[gsmall] at (5.55,1.05) {B};
+  \foreach \y in {1.05,1.72}{\draw[corsoTesto,line width=1.2pt] (5.05,\y-.18)--(5.05,\y+.18);}
+  \visible<2->{
+   \node[gsmall,anchor=east] at (-5.4,-.08) {circuito};
+   \draw[corsoTesto,line width=.95pt] (-5.15,-.08)--(5.75,-.08);
+   \foreach \x/\lab/\c in {-4.5/H/pianoFisico,-1.1/fase/pianoCodice,2.5/H/pianoTeorico}{
+    \node[gbox,draw=\c,fill=white,minimum width=.95cm,minimum height=.72cm] at (\x,-.08) {\lab};}
+   \Gmeasure{(5.15,-.08)}}
+  \visible<3->{
+   \node[gsmall,anchor=east] at (-5.4,-1.48) {stati calcolati};
+   \foreach \x/\phi/\theta/\lab in {-3.0/0/90/+,.45/180/90/-,4.4/0/180/B}{
+    \Gsphere{(\x,-1.36)}{\theta}{\phi}{.48}\node[gsmall] at (\x,-2.02) {\lab};}
+   \foreach \x in {-4.5,-1.1,2.5,5.15}{\draw[corsoTesto!25,densely dotted] (\x,.70)--(\x,.37);}}
+  \Gcaption{Corrispondenza fra apparato e circuito. Nell’esempio inferiore cambia la fase della componente B.}
+ \end{Gwide}}
+\newcommand{\GCircuitoEsecuzione}[1]{% 0=identity, 1=relative pi
+ \begin{Gwide}
+  \only<1>{\def\gs{1}\def\ghx{-4.6}}
+  \only<2>{\def\gs{2}\def\ghx{-1.35}}
+  \only<3>{\def\gs{3}\def\ghx{1.95}}
+  \only<4->{\def\gs{4}\def\ghx{5.35}}
+  \fill[corsoRosa!60,rounded corners=1.3mm] (\ghx-1.18,-1.80) rectangle (\ghx+1.18,1.45);
+  \draw[corsoTesto,line width=1.1pt] (-6.55,.73)--(6.40,.73);
+  \node[gsmall,anchor=east] at (-6.6,.73) {A};
+  \node[gbox,fill=white,minimum width=.85cm,minimum height=.85cm] at (-4.6,.73) {H};
+  \ifnum#1=0\def\gphaselabel{identità}\def\gphi{0}\def\gtheta{0}\def\gout{A}\else
+   \def\gphaselabel{fase opposta}\def\gphi{180}\def\gtheta{180}\def\gout{B}\fi
+  \node[gbox,fill=white,draw=pianoCodice,minimum width=1.85cm,minimum height=.85cm] at (-1.35,.73) {\gphaselabel};
+  \node[gbox,fill=white,minimum width=.85cm,minimum height=.85cm] at (1.95,.73) {H};
+  \Gmeasure{(5.35,.73)}
+  \foreach \x/\lab in {-4.6/{preparazione},-1.35/{operazione},1.95/{ricombinazione},5.35/{misura}}{
+   \node[ghead] at (\x,1.90) {\lab};}
+  \visible<1->{\Gsphere{(-4.6,-.65)}{90}{0}{.64}\node[gsmall] at (-4.6,-1.52) {+};}
+  \visible<2->{\Gsphere{(-1.35,-.65)}{90}{\gphi}{.64}\node[gsmall] at (-1.35,-1.52) {fase aggiornata};}
+  \visible<3->{\Gsphere{(1.95,-.65)}{\gtheta}{0}{.64}\node[gsmall] at (1.95,-1.52) {stato \gout};}
+  \visible<4->{\node[draw=corsoRosso,fill=white,line width=1.15pt,minimum width=1cm,minimum height=1cm,font=\Large,text=corsoRosso] at (5.35,-.65) {\gout};
+    \node[gsmall] at (5.35,-1.52) {esito certo};}
+  \Gcaption{Modello ideale. Le sfere rappresentano dati intermedi del simulatore; il rivelatore restituisce un esito.}
+ \end{Gwide}}
+\renewcommand{\VRinforzaCancella}{%
+ \ifGcompact
+ \begin{Gmini}
+  \node[ghead] at (0,1.5) {Somma delle ampiezze};
+  \draw[fA,line width=2pt] (-2.5,.60)--(-1.45,.60);\draw[fB,line width=1.3pt] (-1.45,.60)--(-.4,.60);
+  \draw[fR,line width=1.8pt] (-2.5,.05)--(-.4,.05);
+  \draw[fA,line width=2.4pt] (.65,.60)--(2.10,.60);\draw[fB,line width=1.25pt,dashed] (2.10,.60)--(.65,.60);
+  \draw[corsoRosso,line width=1.2pt] (.65,.05) circle (.12);
+  \node[gsmall] at (-1.5,-.90) {rinforzo};\node[gsmall] at (1.45,-.90) {cancellazione};
+ \end{Gmini}
+ \else
+ \begin{Gwide}
+  \Gpanelhead{-3.7}{Rinforzo}\Gpanelhead{3.7}{Cancellazione}
+  \begin{scope}[shift={(-3.7,.25)}]\GAmplitudeSum{0}\end{scope}
+  \begin{scope}[shift={(3.7,.25)}]\GAmplitudeSum{180}\end{scope}
+  \Gcaption{Contributi di uguale modulo. La risultante rossa è riportata su una riga separata per facilitarne la lettura.}
+ \end{Gwide}\fi}
+\renewcommand{\VQuattroPassi}{\GCircuitoEsecuzione{1}}
+\renewcommand{\VUnSoloEsito}{%
+ \ifGcompact
+ \begin{Gmini}
+  \node[gbox] (s) at (-1.8,.65) {stato};\Gmeasure{(.1,.65)}
+  \draw[gtime] (s.east)--(-.30,.65);\draw[gtime] (.50,.65)--(1.55,.65);
+  \node[gbox,draw=corsoRosso,text=corsoRosso] at (2.05,.65) {A};
+  \node[gsmall] at (0,-.55) {nuova preparazione a ogni ripetizione};
+  \node[gtext,text=pianoFisico] at (0,-1.20) {A\quad B\quad A\quad A\quad B};
+ \end{Gmini}
+ \else
+ \begin{Gwide}
+  \Gpanelhead{-4.8}{Preparazione}\Gpanelhead{0}{Misura}\Gpanelhead{4.8}{Esito}
+  \Gsphere{(-4.8,.2)}{90}{0}{1.0}\Gmeasure{(0,.2)}
+  \draw[gtime] (-3.35,.2)--(-.4,.2);\draw[gtime] (.4,.2)--(3.55,.2);
+  \node[gbox,draw=corsoRosso,text=corsoRosso,minimum width=1.2cm,minimum height=1.0cm] at (4.8,.2) {A};
+  \Gcaption{Ogni esecuzione fornisce un campione. Nuove copie preparate allo stesso modo permettono di stimare le frequenze.}
+ \end{Gwide}\fi}
+
+% =====================================================================
+% VII. TABELLE CONGIUNTE, MARGINALI E STATI DELLA COPPIA
+% =====================================================================
+\newcommand{\GJointTable}[6]{% shift, AA, AB, BA, BB, suffix
+ \begin{scope}[shift={#1}]
+  \node[gsmall,text=pianoTeorico] at (0,1.70) {qubit 2};
+  \node[gsmall,text=pianoFisico,rotate=90] at (-2.17,0) {qubit 1};
+  \foreach \x/\lab in {-.68/A,.68/B}{\node[ghead,text=pianoTeorico] at (\x,1.19) {\lab};}
+  \foreach \y/\lab in {.49/A,-.49/B}{\node[ghead,anchor=east] at (-1.47,\y) {\lab};}
+  \foreach \x/\y/\val in {-.68/.49/#2,.68/.49/#3,-.68/-.49/#4,.68/-.49/#5}{
+   \pgfmathsetmacro\gshade{min(45,8+\val*.65)}
+   \filldraw[draw=corsoTesto!40,line width=.55pt,fill=corsoRosso!\gshade] (\x-.65,\y-.46) rectangle (\x+.65,\y+.46);
+   \node[gtext] at (\x,\y) {\val#6};}
+  \pgfmathtruncatemacro\gra{#2+#3}\pgfmathtruncatemacro\grb{#4+#5}
+  \pgfmathtruncatemacro\gca{#2+#4}\pgfmathtruncatemacro\gcb{#3+#5}
+  \pgfmathtruncatemacro\gtt{#2+#3+#4+#5}
+  \node[gsmall,text=pianoFisico] at (1.86,.49) {\gra#6};
+  \node[gsmall,text=pianoFisico] at (1.86,-.49) {\grb#6};
+  \node[gsmall,text=pianoTeorico] at (-.68,-1.26) {\gca#6};
+  \node[gsmall,text=pianoTeorico] at (.68,-1.26) {\gcb#6};
+  \node[gnote,text=corsoTesto!70] at (1.86,-1.26) {\gtt#6};
+ \end{scope}}
+\newcommand{\GConteggiCongiunti}{%
+ \begin{Gwide}
+  \only<1>{\def\gn{1}\def\gaa{1}\def\gbb{0}}
+  \only<2>{\def\gn{4}\def\gaa{2}\def\gbb{2}}
+  \only<3->{\def\gn{8}\def\gaa{4}\def\gbb{4}}
+  \Gpanelhead{-4.4}{Registro degli esiti}\Gpanelhead{3.8}{Conteggi nella base A/B}
+  \node[gsmall,text=pianoFisico] at (-4.55,1.56) {qubit 1};\node[gsmall,text=pianoTeorico] at (-3.15,1.56) {qubit 2};
+  \foreach \i/\a/\b in {1/A/A,2/B/B,3/A/A,4/B/B,5/B/B,6/A/A,7/A/A,8/B/B}{
+   \pgfmathsetmacro\yy{1.10-.38*(\i-1)}
+   \ifnum\i>\gn\def\gc{corsoGrigio}\else\def\gc{corsoTesto}\fi
+   \node[gsmall,text=\gc,anchor=east] at (-5.45,\yy) {\i};
+   \ifnum\i>\gn
+    \node[gsmall,text=corsoGrigio] at (-4.55,\yy) {--};\node[gsmall,text=corsoGrigio] at (-3.15,\yy) {--};
+   \else
+    \node[gtext,text=pianoFisico] at (-4.55,\yy) {\a};\node[gtext,text=pianoTeorico] at (-3.15,\yy) {\b};
+    \draw[corsoGrigio] (-4.1,\yy)--(-3.6,\yy);
+   \fi}
+  \draw[gtime] (-1.6,.1)--(.80,.1);
+  \GJointTable{(3.60,.1)}{\gaa}{0}{0}{\gbb}{}
+  \node[gsmall] at (3.6,-1.76) {\gn\ \ifnum\gn=1 ripetizione registrata\else ripetizioni registrate\fi};
+  \Gcaption{Registro numerico illustrativo. Ogni riga aggiorna una casella; i totali contano i risultati di ciascun qubit.}
+ \end{Gwide}}
+\renewcommand{\VIIRipetizioniAB}{\GConteggiCongiunti}
+\renewcommand{\VIIQuattroEsitiAB}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.7}{Coppia preparata}\Gpanelhead{3.6}{Quattro esiti possibili}
+  \node[gbox,minimum width=1.85cm] (q1) at (-5.1,.72) {qubit 1};
+  \node[gbox,draw=pianoTeorico,fill=corsoVerdeChiaro,minimum width=1.85cm] (q2) at (-5.1,-.72) {qubit 2};
+  \draw[corsoTesto,line width=.95pt] (q1.east)--(-2.3,.72);\Gmeasure{(-2.3,.72)}
+  \draw[corsoTesto,line width=.95pt] (q2.east)--(-2.3,-.72);\Gmeasure{(-2.3,-.72)}
+  \draw[gtime] (-1.4,0)--(.55,0);
+  \foreach \x/\y/\lab in {2.4/.60/AA,4.5/.60/AB,2.4/-.72/BA,4.5/-.72/BB}{
+   \node[gbox,draw=corsoRosso,fill=corsoRosa!65,minimum width=1.75cm,minimum height=1.0cm] at (\x,\y) {\lab};}
+  \node[gsmall] at (3.5,-1.70) {una coppia di risultati per esecuzione};
+  \Gcaption{La prima lettera identifica il risultato del qubit 1; la seconda quello del qubit 2. Base di misura dichiarata.}
+ \end{Gwide}}
+\newcommand{\GTabellaCongiunta}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.80}{Distribuzione congiunta}\Gpanelhead{4.25}{Marginali}
+  \GJointTable{(-3.5,.0)}{50}{0}{0}{50}{\%}
+  \draw[gtime] (-.8,.15)--(.8,.15);
+  \begin{scope}[shift={(2.0,-.65)},scale=.84]\Gbars{(0,0)}{.5}{1.75}\end{scope}
+  \begin{scope}[shift={(4.85,-.65)},scale=.84]\Gbars{(0,0)}{.5}{1.75}\end{scope}
+  \node[gsmall,text=pianoFisico] at (2.75,1.45) {qubit 1};\node[gsmall,text=pianoTeorico] at (5.6,1.45) {qubit 2};
+  \node[gsmall] at (4.15,-1.62) {stessa probabilità per A e B};
+  \Gcaption{Distribuzione teorica nella base scelta. Le somme per righe e colonne determinano le marginali.}
+ \end{Gwide}}
+\newcommand{\GMarginale}[1]{%
+ \begin{Gwide}
+  \Gpanelhead{-3.55}{Conteggi congiunti}\Gpanelhead{4.10}{Marginale del qubit #1}
+  \GJointTable{(-3.55,.0)}{4}{0}{0}{4}{}
+  \ifnum#1=1
+   \draw[pianoFisico,line width=1.30pt,rounded corners=1mm] (-2.00,-.88) rectangle (-1.34,.90);
+   \node[gsmall,text=pianoFisico] at (-3.55,-1.87) {somma per righe};
+  \else
+   \draw[pianoTeorico,line width=1.30pt,rounded corners=1mm] (-4.62,-1.55) rectangle (-2.52,-1.00);
+   \node[gsmall,text=pianoTeorico] at (-3.55,-1.87) {somma per colonne};
+  \fi
+  \draw[gtime] (-.75,.15)--(1.20,.15);
+  \Gbars{(3.25,-1.1)}{.5}{2.0}
+  \Gcaption{Otto righe del registro illustrativo. La marginale aggrega i risultati del qubit che viene osservato.}
+ \end{Gwide}}
+\renewcommand{\VIILocalePrimoAB}{\GMarginale{1}}
+\renewcommand{\VIILocaleSecondoAB}{\GMarginale{2}}
+\renewcommand{\VIIOrdineLocaleGlobaleAB}{\GTabellaCongiunta}
+\newcommand{\GCoppieTabella}[1]{%
+ \begin{Gwide}
+  \Gpanelhead{-4.4}{Coppie di esiti}\Gpanelhead{3.5}{Distribuzione nella base scelta}
+  \foreach \i/\a in {1/A,2/B,3/A,4/B,5/B,6/A}{
+   \pgfmathsetmacro\yy{1.12-.43*(\i-1)}
+   \ifnum#1=0\edef\b{\a}\else\if A\a\def\b{B}\else\def\b{A}\fi\fi
+   \node[gtext,text=pianoFisico] at (-5.05,\yy) {\a};
+   \node[gtext,text=pianoTeorico] at (-3.35,\yy) {\b};
+   \draw[corsoGrigio,line width=.7pt] (-4.7,\yy)--(-3.7,\yy);}
+  \draw[gtime] (-1.65,.0)--(.55,.0);
+  \ifnum#1=0\GJointTable{(3.5,.0)}{50}{0}{0}{50}{\%}
+  \else\GJointTable{(3.5,.0)}{0}{50}{50}{0}{\%}\fi
+  \Gcaption{Le percentuali indicano la distribuzione teorica del modello; le coppie a sinistra illustrano gli esiti ammessi.}
+ \end{Gwide}}
+\renewcommand{\VIICoppieUgualiAB}{\GCoppieTabella{0}}
+\renewcommand{\VIICoppieOpposteAB}{\GCoppieTabella{1}}
+\renewcommand{\VIIDiversiStatiCongiunti}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.75}{Indipendenti}\Gpanelhead{0}{Sempre uguali}\Gpanelhead{4.75}{Sempre opposti}
+  \begin{scope}[shift={(-4.75,.0)},scale=.82]\GJointTable{(0,0)}{25}{25}{25}{25}{\%}\end{scope}
+  \begin{scope}[scale=.82]\GJointTable{(0,0)}{50}{0}{0}{50}{\%}\end{scope}
+  \begin{scope}[shift={(4.75,.0)},scale=.82]\GJointTable{(0,0)}{0}{50}{50}{0}{\%}\end{scope}
+  \node[gsmall] at (0,-1.83) {in tutti i casi: marginali 50/50 per entrambi i qubit};
+  \Gcaption{Tre distribuzioni teoriche nella stessa base di misura. Le marginali sono compatibili con correlazioni differenti.}
+ \end{Gwide}}
+\newcommand{\GAmplitudeGrid}[2]{% shift, product=0 or Sovrapposizione=1
+ \begin{scope}[shift={#1}]
+  \foreach \x/\y/\lab/\diag in {-.80/.58/AA/1,.80/.58/AB/0,-.80/-.58/BA/0,.80/-.58/BB/1}{
+   \draw[gpanel] (\x-.73,\y-.53) rectangle (\x+.73,\y+.53);
+   \node[gnote,anchor=north west] at (\x-.64,\y+.46) {\lab};
+   \ifnum#2=0
+    \draw[fR,line width=1.5pt] (\x-.39,\y-.11)--(\x+.29,\y-.11);
+   \else
+    \ifnum\diag=1\draw[fR,line width=1.5pt] (\x-.48,\y-.11)--(\x+.48,\y-.11);
+    \else\node[gsmall] at (\x,\y-.11) {0};\fi
+   \fi}
+ \end{scope}}
+\renewcommand{\VIINonDueSfereSemplice}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.75}{Preparazioni indipendenti}\Gpanelhead{3.75}{Preparazione congiunta}
+  \GAmplitudeGrid{(-3.75,.15)}{0}\GAmplitudeGrid{(3.75,.15)}{1}
+  \node[gsmall] at (-3.75,-1.52) {due stati individuali determinano\gbr le quattro ampiezze};
+  \node[gsmall] at (3.75,-1.52) {lo stato della coppia richiede\gbr la descrizione congiunta};
+  \Gcaption{Ogni casella contiene un'ampiezza con modulo e fase. Le griglie delle ampiezze e le tabelle di probabilità sono distinte.}
+ \end{Gwide}}
+\renewcommand{\VIIEntanglementNome}{\VIINonDueSfereSemplice}
+\renewcommand{\VIIStatoCoppiaNuovo}{\VIINonDueSfereSemplice}
+\renewcommand{\VIIDueQubitSfere}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.8}{Qubit 1}\Gpanelhead{0}{Qubit 2}\Gpanelhead{4.85}{Stato prodotto}
+  \Gsphere{(-4.8,.15)}{90}{0}{1.0}\Gsphere{(0,.15)}{90}{0}{1.0}
+  \draw[gtime] (1.5,.15)--(2.5,.15);\GAmplitudeGrid{(4.8,.15)}{0}
+  \Gcaption{Due preparazioni + indipendenti: quattro ampiezze uguali e in fase.}
+ \end{Gwide}}
+\newcommand{\GCnotPrep}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.8}{Preparazione}\Gpanelhead{-.50}{Porta congiunta}\Gpanelhead{4.75}{Ampiezze finali}
+  \draw[corsoTesto,line width=1pt] (-6.0,.67)--(1.25,.67);
+  \draw[corsoTesto,line width=1pt] (-6.0,-.67)--(1.25,-.67);
+  \node[gsmall,anchor=east] at (-6.15,.67) {A};\node[gsmall,anchor=east] at (-6.15,-.67) {A};
+  \node[gbox,fill=white,minimum width=.8cm,minimum height=.8cm] at (-4.80,.67) {H};
+  \fill[corsoTesto] (-.55,.67) circle (.09);
+  \draw[corsoTesto,line width=1pt] (-.55,.67)--(-.55,-.67);
+  \draw[corsoTesto,line width=1pt,fill=white] (-.55,-.67) circle (.24);
+  \draw[corsoTesto,line width=1pt] (-.79,-.67)--(-.31,-.67);
+  \node[gsmall] at (-.55,-1.32) {CNOT};
+  \draw[gtime] (1.60,0)--(2.50,0);\GAmplitudeGrid{(4.75,.15)}{1}
+  \Gcaption{CNOT cambia il bersaglio quando il controllo è B. Con questa preparazione produce la sovrapposizione AA/BB a fasi uguali.}
+ \end{Gwide}}
+\renewcommand{\VIIInterazioneSemplice}{\GCnotPrep}
+\renewcommand{\VIICambiaLettura}{%
+ \begin{Gwide}
+  \foreach \y/\lab/\gate/\out in {.85/{lotto 1}/I/{tabella 1},-1.1/{lotto 2}/H/{tabella 2}}{
+   \node[gbox,minimum width=2.5cm] (prep) at (-5.05,\y) {\lab\gbr stessa preparazione};
+   \draw[corsoTesto,line width=.85pt] (-3.5,\y+.39)--(1.8,\y+.39);
+   \draw[corsoTesto,line width=.85pt] (-3.5,\y-.39)--(1.8,\y-.39);
+   \foreach \dy in {-.39,.39}{\node[gbox,fill=white,inner sep=.7mm,minimum width=.6cm,minimum height=.40cm] at (-1.8,\y+\dy) {\gate};\Gmeasure{(1.4,\y+\dy)}}
+   \draw[gtime] (2.3,\y)--(3.3,\y);
+   \node[gbox,draw=corsoRosso,fill=corsoRosa!50,minimum width=2cm] at (4.8,\y) {\out};}
+  \Gpanelhead{0}{Basi di misura diverse su copie nuove}
+  \Gcaption{I indica l'identità. Nel secondo lotto, H viene applicata a entrambi i qubit prima della misura A/B.}
+ \end{Gwide}}
+\newcommand{\GConfrontoBasi}{%
+ \begin{Gwide}
+  \only<1>{\def\gbase{Misura diretta nella base A/B}\def\gmode{0}}
+  \only<2->{\def\gbase{H su entrambi, poi misura A/B}\def\gmode{1}}
+  \node[gsmall,text=pianoCodice] at (0,-1.95) {\gbase};
+  \node[ghead] at (-3.65,2.12) {Miscela di AA e BB con pesi uguali};
+  \node[ghead] at (3.65,2.12) {Sovrapposizione AA/BB a fasi uguali};
+  \ifnum\gmode=0\GJointTable{(-3.65,-.12)}{50}{0}{0}{50}{\%}
+  \else\GJointTable{(-3.65,-.12)}{25}{25}{25}{25}{\%}\fi
+  \GJointTable{(3.65,-.12)}{50}{0}{0}{50}{\%}
+  \Gcaption{Previsioni teoriche su nuove copie. Il cambio di base distingue queste due preparazioni.}
+ \end{Gwide}}
+
+\renewcommand{\VIIRegoleCorrelazioni}{\GConfrontoBasi}
+
+% =====================================================================
+% VIII. MARCATURA AMBIENTALE E DESCRIZIONE RIDOTTA
+% =====================================================================
+\newcommand{\GEnvironmentState}[1]{% Bloch angle between conditional env pure states
+ \begin{scope}
+  \fill[corsoOcraChiaro!45] (0,0) circle (1.07);
+  \draw[corsoTesto!50,line width=.6pt] (0,0) circle (1.07);
+  \draw[corsoTesto!30,dashed] (1.07,0) arc (0:180:1.07 and .30);
+  \draw[corsoTesto!60] (-1.07,0) arc (180:360:1.07 and .30);
+  \draw[pianoFisico,line width=3pt,-{Latex[length=2.5mm]}] (0,0)--(0,1.0272);
+  \draw[pianoTeorico,line width=1.4pt,dashed,-{Latex[length=2.2mm]}] (0,0)--({1.07*sin(#1)},{1.0272*cos(#1)});
+  \fill[pianoFisico] (0,1.0272) circle (.055);
+  \fill[pianoTeorico] ({1.07*sin(#1)},{1.0272*cos(#1)}) circle (.045);
+ \end{scope}}
+\newcommand{\GVisibilityPlot}[2]{% shift, visibility
+ \begin{scope}[shift={#1}]
+  \draw[gaxis] (-1.60,-1.08)--(1.63,-1.08);\draw[gaxis] (-1.60,-1.08)--(-1.60,1.23);
+  \draw[corsoTesto!20,dashed] (-1.6,-.06)--(1.5,-.06);
+  \draw[corsoRosso,line width=1.45pt,domain=-1.5:1.5,samples=121] plot (\x,{-.06+1.02*#2*cos(360*\x)});
+  \node[gnote,anchor=east] at (-1.67,-1.08) {0};\node[gnote,anchor=east] at (-1.67,.96) {1};
+  \node[gsmall] at (0,-1.47) {regolazione di fase};
+ \end{scope}}
+\newcommand{\GEnvironmentCompare}[3]{% angle,visibility,description
+ \begin{Gwide}
+  \Gpanelhead{-5.15}{Alternative del sistema}\Gpanelhead{-.75}{Stati dell'ambiente}\Gpanelhead{4.65}{Esito A dopo ricombinazione}
+  \node[gbox,minimum width=1.25cm] (a) at (-5.6,.7) {A};
+  \node[gbox,draw=pianoTeorico,fill=corsoVerdeChiaro,minimum width=1.25cm] (b) at (-5.6,-.7) {B};
+  \draw[pianoFisico,line width=1.3pt] (a.east)--(-3.10,.70);\draw[pianoTeorico,line width=1.3pt,dashed] (b.east)--(-3.10,-.70);
+  \begin{scope}[shift={(-.75,.10)}]\GEnvironmentState{#1}\end{scope}
+  \node[gsmall] at (-.75,-1.65) {#3};
+  \node[gnote,text=pianoFisico] at (-1.40,1.49) {associato ad A};
+  \node[gnote,text=pianoTeorico] at (.05,1.15) {associato a B};
+  \draw[gtime] (1.00,.0)--(2.17,.0);
+  \GVisibilityPlot{(4.72,.10)}{#2}
+  \pgfmathtruncatemacro\gvis{100*#2}\node[gsmall,text=corsoRosso] at (4.72,1.62) {visibilità \gvis\%};
+  \Gcaption{Pesi dei cammini A/B costanti prima della ricombinazione. Un secondo qubit rappresenta l'ambiente.}
+ \end{Gwide}}
+\renewcommand{\VIIITracciaNessuna}{\GEnvironmentCompare{0}{1}{stesso stato ambientale}}
+\renewcommand{\VIIITracciaParziale}{\GEnvironmentCompare{120}{.5}{stati parzialmente distinguibili}}
+\renewcommand{\VIIITracciaForte}{\GEnvironmentCompare{180}{0}{tracce distinguibili}}
+\renewcommand{\VIIIFrangeTreStadi}{%
+ \begin{Gwide}
+  \foreach \off/\v/\lab in {-4.70/1/{visibilità 100\%},0/.5/{visibilità 50\%},4.70/0/{visibilità 0\%}}{
+   \node[ghead] at (\off,1.95) {\lab};\GVisibilityPlot{(\off,.15)}{\v}}
+  \Gcaption{Stessa scala verticale da 0 a 1. Probabilità di A dopo ricombinazione; modello bilanciato di marcatura ambientale.}
+ \end{Gwide}}
+\newcommand{\GGlobalPair}[2]{% shift, local flag
+ \begin{scope}[shift={#1}]
+  \ifnum#2=1\def\gec{corsoTesto!35}\def\gfill{corsoGrigioChiaro}\else\def\gec{pianoCodice}\def\gfill{corsoOcraChiaro}\fi
+  \foreach \y/\s/\e/\c in {.62/A/{stato associato ad A}/pianoFisico,-.62/B/{stato associato a B}/pianoTeorico}{
+   \node[gbox,draw=\c,fill=\c!10,minimum width=.86cm] (s) at (-1.6,\y) {\s};
+   \node[gbox,draw=\gec,fill=\gfill,text=\gec,minimum width=2.42cm,font=\fontsize{9}{10}\selectfont] (e) at (1.15,\y) {\e};
+   \draw[\gec,line width=1.3pt] (s.east)--(e.west);}
+  \ifnum#2=0
+   \draw[corsoRosso,line width=1pt,<->] (-.45,-.49)--(-.45,.49);
+   \node[gsmall,text=corsoRosso] at (0,-1.42) {relazioni di fase fra i due contributi};
+  \else
+   \draw[corsoRosso,line width=1.25pt,rounded corners=1.5mm] (-2.24,-1.10) rectangle (-.98,1.10);
+   \node[gsmall,text=corsoRosso] at (0,-1.42) {misure sul solo sistema};
+  \fi
+ \end{scope}}
+\renewcommand{\VIIIDescrizioneLocale}{%
+ \ifGcompact
+ \begin{Gmini}
+  \node[ghead] at (0,1.50) {Stesso stato congiunto};
+  \node[gbox] (q) at (-1.7,.25) {qubit};\node[gbox,draw=pianoCodice,fill=corsoOcraChiaro] (e) at (1.65,.25) {ambiente};
+  \draw[gcor] (q.east)--(e.west);
+  \draw[corsoRosso,line width=1.2pt,rounded corners=1.5mm] (-2.45,-.48) rectangle (-.93,.98);
+  \node[gsmall] at (0,-1.20) {contorno: misure sul qubit};
+ \end{Gmini}
+ \else
+ \begin{Gwide}
+  \Gpanelhead{-3.7}{Descrizione globale}\Gpanelhead{3.7}{Descrizione locale}
+  \GGlobalPair{(-3.7,.10)}{0}\GGlobalPair{(3.7,.10)}{1}
+  \draw[corsoGrigio,dashed] (0,-1.78)--(0,1.65);
+  \Gcaption{Due descrizioni dello stesso stato dopo l'interazione. Gli elementi attenuati restano fisicamente presenti.}
+ \end{Gwide}\fi}
+\renewcommand{\VIIIInfoNelleRelazioni}{\VIIIDescrizioneLocale}
+\renewcommand{\VIIIMiscelaApparente}{\VIIIDescrizioneLocale}
+\renewcommand{\VIIINomeDecoerenza}{\GEnvironmentCompare{180}{0}{statistiche locali prive di frange}}
+\renewcommand{\VIIITracciaNonLetta}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.6}{Marcatura fisica}\Gpanelhead{.45}{Ambiente non misurato}\Gpanelhead{4.85}{Misure sul qubit}
+  \node[gbox,minimum width=1.8cm] (q) at (-4.7,.1) {qubit};
+  \node[gbox,draw=pianoCodice,fill=corsoOcraChiaro,minimum width=2.65cm,minimum height=1.75cm] (e) at (.20,.1) {stati ambientali\gbr distinguibili};
+  \draw[gcor] (q.east)--(e.west);
+  \GVisibilityPlot{(4.95,.1)}{0}
+  \node[gsmall] at (-4.6,-1.38) {interazione già avvenuta};
+  \Gcaption{L'assenza di una lettura dell'ambiente lascia invariata la distribuzione locale prevista dal modello.}
+ \end{Gwide}}
+\renewcommand{\VIIINonDissipazione}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.7}{Probabilità di A e B}\Gpanelhead{3.7}{Visibilità}
+  \foreach \off in {-3.7,3.7}{
+   \draw[gaxis] (\off-2.35,-1.22)--(\off+2.35,-1.22);\draw[gaxis] (\off-2.35,-1.22)--(\off-2.35,1.45);
+   \node[gsmall] at (\off,-1.69) {tempo};
+   \node[gnote,anchor=east] at (\off-2.40,-1.22) {0};\node[gnote,anchor=east] at (\off-2.4,1.10) {1};}
+  \draw[pianoFisico,line width=2pt] (-5.93,-.06)--(-1.45,-.06);
+  \draw[pianoTeorico,dashed,line width=1.0pt] (-5.93,-.06)--(-1.45,-.06);
+  \node[gsmall] at (-3.7,.45) {A e B: 50\%};
+  \draw[corsoRosso,line width=1.6pt,domain=0:4.5,samples=100] plot ({1.46+\x},{-1.22+2.32*exp(-\x)});
+  \Gcaption{Esempio ideale: energia media e probabilità A/B costanti, contrasto in diminuzione. Curve illustrative.}
+ \end{Gwide}}
+\renewcommand{\VIIINonRumore}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.65}{Fasi casuali fra ripetizioni}\Gpanelhead{3.65}{Entanglement con l'ambiente}
+  \foreach \x/\phi in {-5.5/0,-3.65/110,-1.8/210}{
+   \draw[corsoTesto!40] (\x,.20) circle (.58);
+   \draw[gstate] (\x,.20)--++({.58*cos(\phi)},{.58*sin(\phi)});}
+  \node[gsmall] at (-3.65,-1.10) {media su evoluzioni differenti};
+  \GGlobalPair{(3.65,.15)}{0}
+  \Gcaption{Due modelli possono produrre la stessa perdita di contrasto locale. La descrizione congiunta e il recupero differiscono.}
+ \end{Gwide}}
+\renewcommand{\VIIINonMisura}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.6}{Descrizione statistica}\Gpanelhead{.0}{Misura}\Gpanelhead{4.5}{Singola esecuzione}
+  \Gbars{(-5.45,-1.1)}{.5}{2.0}\Gmeasure{(0,.1)}
+  \draw[gtime] (-2.7,.1)--(-.5,.1);\draw[gtime] (.5,.1)--(2.85,.1);
+  \node[gbox,draw=corsoRosso,fill=corsoRosa!55,minimum width=2.45cm,minimum height=1.5cm] at (4.55,.1) {un esito:\gbr A oppure B};
+  \Gcaption{La distribuzione degli esiti e il risultato individuale sono distinti. La decoerenza descrive la perdita di interferenza locale.}
+ \end{Gwide}}
+\renewcommand{\VIIIRecupero}{%
+ \begin{Gwide}
+  \Gpanelhead{-5}{Preparazione}\Gpanelhead{-1.8}{Marcatura}\Gpanelhead{1.6}{Inversione}\Gpanelhead{5.1}{Lettura}
+  \draw[corsoTesto,line width=1.0pt] (-6.35,.64)--(6.3,.64);
+  \draw[pianoCodice,line width=1.0pt] (-6.35,-.66)--(3.5,-.66);
+  \node[gsmall,anchor=east] at (-6.42,.64) {+};\node[gsmall,anchor=east,text=pianoCodice] at (-6.42,-.66) {A};
+  \foreach \x/\lab in {-1.8/{porta congiunta},1.6/{porta inversa}}{
+   \node[gbox,draw=pianoCodice,fill=corsoOcraChiaro,minimum width=2.45cm,minimum height=2.1cm] at (\x,-.01) {\lab};}
+  \node[gbox,fill=white,minimum width=.6cm,minimum height=.7cm] at (4.5,.64) {H};\Gmeasure{(5.7,.64)}
+  \node[gsmall,text=corsoRosso] at (5.45,-.42) {A certo};
+  \node[gsmall,text=pianoCodice] at (3.65,-1.23) {ambiente ripristinato};
+  \node[gsmall] at (-5,-1.50) {sistema e ambiente\gbr inizialmente separati};
+  \Gcaption{Esempio a due qubit: marcatura CNOT e sua inversa. Entrambe le operazioni agiscono sul sistema congiunto.}
+ \end{Gwide}}
+\newcommand{\GNetwork}[1]{% boundary selector: 0=no boundary,1=system,2=system+first env,3=all
+ \begin{Gwide}
+  \foreach \x/\y/\name in {-5/0/S,-1.6/1.1/E1,-1.6/-1.1/E2,1.7/1.5/E3,1.7/0/E4,1.7/-1.5/E5,5/1.4/E6,5/0/E7,5/-1.4/E8}{
+   \node[circle,draw=pianoCodice,fill=corsoOcraChiaro!55,minimum size=.75cm,inner sep=0,font=\fontsize{10}{11}\selectfont] (\name) at (\x,\y) {\name};}
+  \node[circle,draw=pianoFisico,fill=corsoAzzurroChiaro,minimum size=.9cm,inner sep=0,font=\fontsize{11}{12}\selectfont] (S) at (-5,0) {S};
+  \foreach \a/\b in {S/E1,S/E2,E1/E3,E1/E4,E2/E4,E2/E5,E3/E6,E4/E6,E4/E7,E5/E7,E5/E8}{\draw[gcor] (\a)--(\b);}
+  \ifnum#1=1\draw[corsoRosso,line width=1.25pt,rounded corners=3mm] (-5.9,-1.85) rectangle (-4.10,1.85);\fi
+  \ifnum#1=2\draw[corsoRosso,line width=1.25pt,rounded corners=3mm] (-5.9,-1.85) rectangle (-.8,1.85);\fi
+  \ifnum#1=3\draw[corsoRosso,line width=1.25pt,rounded corners=3mm] (-5.9,-2.03) rectangle (5.8,2.03);\fi
+  \Gcaption{S = sistema; E1--E8 = parti dell'ambiente. I segmenti rappresentano interazioni.}
+ \end{Gwide}}
+\renewcommand{\VIIIRecuperoDifficile}{\GNetwork{0}}
+\renewcommand{\VIIIMondoMacroscopico}{\GNetwork{0}}
+\renewcommand{\VIIIAmbienteEmblema}{\GNetwork{1}}
+\renewcommand{\VIIIAmbienteVicino}{\GNetwork{1}}
+\renewcommand{\VIIISchemaSistemaAmbiente}{\GNetwork{0}}
+\renewcommand{\VIIIConfineSimulazione}{%
+ \only<1>{\GNetwork{1}}\only<2>{\GNetwork{2}}\only<3->{\GNetwork{3}}}
+\renewcommand{\VIIIIsolamentoScala}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.7}{Interazione più debole}\Gpanelhead{3.7}{Interazione più intensa}
+  \foreach \off/\rate in {-3.7/.22,3.7/.85}{
+   \draw[gaxis] (\off-2.3,-1.2)--(\off+2.3,-1.2);\draw[gaxis] (\off-2.3,-1.2)--(\off-2.3,1.40);
+   \draw[corsoRosso,line width=1.6pt,domain=0:4.4,samples=100] plot ({\off-2.2+\x},{-1.2+2.4*exp(-\rate*\x)});
+   \node[gsmall] at (\off,-1.65) {stesso intervallo di tempo};
+   \node[gnote] at (\off,1.62) {visibilità, scala da 0 a 1};}
+  \Gcaption{Esempio di decadimento esponenziale con due tassi. L'andamento dipende dal modello dell'interazione.}
+ \end{Gwide}}
+
+% =====================================================================
+% IX. RIDUZIONI, RISORSE E RIEPILOGO DELLE RAPPRESENTAZIONI
+% Fonti: Halliday--Resnick--Walker, cap. 20; Haroche--Raimond, §§2.4--2.5.
+% =====================================================================
+\newcommand{\GCoarsePanel}[2]{% shift, 0=positions or 1=counts; same sample
+ \begin{scope}[shift={#1}]
+  \draw[gpanel] (-2.4,-1.25) rectangle (2.4,1.25);
+  \foreach \x in {-1.2,0,1.2}{\draw[corsoGrigio,line width=.6pt] (\x,-1.25)--(\x,1.25);}
+  \foreach \y in {-.416667,.416667}{\draw[corsoGrigio,line width=.6pt] (-2.4,\y)--(2.4,\y);}
+  \ifnum#2=0\GcoarsePoints\else\GcoarseCounts\fi
+ \end{scope}}
+\renewcommand{\VGranaGrossa}{%
+ \ifGcompact
+ \begin{Gmini}
+  \node[ghead] at (0,1.45) {Conteggio per cella};
+  \begin{scope}[scale=.76]\GCoarsePanel{(0,-.05)}{1}\end{scope}
+  \node[gsmall] at (0,-1.45) {somma dei conteggi: 16 particelle};
+ \end{Gmini}
+ \else
+ \begin{Gwide}
+  \Gpanelhead{-3.8}{Posizioni microscopiche}\Gpanelhead{3.8}{Conteggi per cella}
+  \GCoarsePanel{(-3.8,.0)}{0}\GCoarsePanel{(3.8,.0)}{1}
+  \draw[gtime] (-1.0,0)--(1.0,0);
+  \node[gsmall] at (-3.8,-1.67) {posizione individuale entro ogni cella};
+  \node[gsmall] at (3.8,-1.67) {occupazione della stessa griglia};
+  \Gcaption{Stesse 16 particelle. Ogni numero a destra è calcolato dalle posizioni a sinistra; velocità escluse da questa vista.}
+ \end{Gwide}\fi}
+\renewcommand{\VScatola}{%
+ \begin{Gwide}
+  \only<1>{\def\gdat{GgasInitial}\def\gtimepoint{preparazione iniziale}}
+  \only<2>{\def\gdat{GgasHalf}\def\gtimepoint{istante intermedio}}
+  \only<3->{\def\gdat{GgasExpanded}\def\gtimepoint{istante successivo}}
+  \Gpanelhead{0}{\gtimepoint}
+  \begin{scope}[shift={(-5.2,-1.50)},xscale=1.33333,yscale=1.05]
+   \draw[gpanel] (0,0) rectangle (7.8,2.8);
+   \only<1>{\draw[corsoTesto,line width=1.5pt] (3.9,0)--(3.9,2.8);}
+   \only<2->{\draw[corsoTesto!30,dashed] (3.9,0)--(3.9,2.8);}
+   \begin{scope}\clip (0,0) rectangle (7.8,2.8);\csname\gdat\endcsname\end{scope}
+  \end{scope}
+  \Gcaption{16 particelle indipendenti, riflessioni elastiche alle pareti. Campioni della stessa evoluzione dopo la rimozione della paratia.}
+ \end{Gwide}}
+\renewcommand{\VREVGas}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.85}{Microstato}\Gpanelhead{3.75}{Variabili macroscopiche}
+  \begin{scope}[shift={(-6.5,-.9)},scale=.69]
+   \draw[gpanel] (0,0) rectangle (7.8,2.8);
+   \begin{scope}\clip (0,0) rectangle (7.8,2.8);\GgasExpanded\end{scope}
+  \end{scope}
+  \draw[gtime] (-.8,0)--(.7,0);
+  \node[gbox,minimum width=3.9cm,minimum height=.85cm] at (3.75,.80) {pressione};
+  \node[gbox,draw=pianoTeorico,fill=corsoVerdeChiaro,minimum width=3.9cm,minimum height=.85cm] at (3.75,-.45) {temperatura};
+  \node[gsmall] at (-3.85,-1.70) {posizioni e velocità individuali};
+  \node[gsmall] at (3.75,-1.70) {medie su molte particelle};
+  \Gcaption{Schema dei livelli di descrizione. Le grandezze macroscopiche richiedono medie statistiche e condizioni di misura definite.}
+ \end{Gwide}}
+\renewcommand{\VREVRiduzioniDiverse}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.75}{Gas: aggregazione spaziale}\Gpanelhead{3.75}{Qubit: restrizione delle osservazioni}
+  \begin{scope}[shift={(-3.75,.55)},scale=.68]\GCoarsePanel{(0,0)}{0}\end{scope}
+  \draw[gtime] (-3.75,-.48)--(-3.75,-.88);
+  \node[gbox,minimum width=3.6cm,minimum height=.7cm] at (-3.75,-1.36) {conteggi e variabili collettive};
+  \GGlobalPair{(3.4,.55)}{1}
+  \node[gsmall] at (3.75,-1.55) {statistiche del solo sistema};
+  \Gcaption{Le due riduzioni conservano osservazioni differenti. Aggregare posizioni e restringere le misure a un sottosistema sono operazioni differenti.}
+ \end{Gwide}}
+\newcommand{\GEntropiaLocale}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.75}{Preparazione isolata}\Gpanelhead{3.75}{Dopo la marcatura ambientale}
+  \Gsphere{(-4.4,.0)}{90}{0}{1.06}
+  \node[gsmall] at (-4.4,-1.40) {preparazione iniziale sulla superficie};
+  \begin{scope}[shift={(3.6,0)}]
+   \fill[corsoAzzurroChiaro!25] (0,0) circle (1.06);
+   \draw[corsoTesto!55,line width=.7pt] (0,0) circle (1.06);
+   \draw[corsoTesto!35,dashed] (1.06,0) arc (0:180:1.06 and .297);
+   \draw[corsoTesto!65] (-1.06,0) arc (180:360:1.06 and .297);
+   \fill[corsoRosso] (0,0) circle (.09);
+   \node[gsmall,anchor=west] at (1.3,0) {stato ridotto\gbr al centro};
+  \end{scope}
+  \node[gsmall] at (3.75,-1.40) {A e B ugualmente probabili in ogni lettura};
+  \draw[gtime] (-2.65,.0)--(1.9,.0);
+  \node[gsmall,text=pianoCodice] at (-.35,.52) {entanglement con l'ambiente};
+  \Gcaption{Esempio con tracce completamente distinguibili: la descrizione congiunta conserva le correlazioni.}
+ \end{Gwide}}
+\renewcommand{\VREVIndietro}{\GInversionePerturbata}
+\renewcommand{\VREVIrreversibilitaPratica}{%
+ \begin{Gwide}
+  \foreach \x/\head/\lone/\ltwo in {-4.7/{Rappresentazione}/{variabili memorizzate}/{precisione dei valori},0/{Calcolo}/{passi dell'algoritmo}/{tempo e memoria},4.7/{Controllo fisico}/{operazioni disponibili}/{accuratezza della preparazione}}{
+   \node[ghead] at (\x,2.1) {\head};
+   \node[gbox,minimum width=3.7cm,minimum height=.95cm] at (\x,.78) {\lone};
+   \node[gbox,draw=pianoCodice,fill=corsoOcraChiaro!65,minimum width=3.7cm,minimum height=.95cm] at (\x,-.55) {\ltwo};}
+  \Gcaption{Il costo numerico della simulazione e le risorse di controllo dell'esperimento appartengono a livelli differenti.}
+ \end{Gwide}}
+\renewcommand{\VPiuQubitAlternative}{%
+ \begin{Gwide}
+  \foreach \off/\n/\count in {-5.25/1/2,-1.75/2/4,1.75/3/8,5.25/4/16}{
+   \node[ghead] at (\off,2.1) {\n\ qubit};
+   \foreach \k in {1,...,\count}{
+    \pgfmathtruncatemacro\col{mod(\k-1,4)}\pgfmathtruncatemacro\row{floor((\k-1)/4)}
+    \draw[gpanel,fill=corsoAzzurroChiaro!45] (\off-1.12+.59*\col,.83-.50*\row) rectangle ++(.48,.38);
+    \draw[corsoRosso,line width=.9pt,-{Latex[length=1.0mm]}] (\off-1.04+.59*\col,1.02-.50*\row)--++(.28,0);}
+   \node[gtext,text=corsoRosso] at (\off,-1.52) {\count\ ampiezze};}
+  \Gcaption{Rappresentazione esplicita di uno stato rappresentato per ampiezze. Ogni casella corrisponde a una configurazione della riferimento delle configurazioni.}
+ \end{Gwide}}
+\renewcommand{\VREVFrecciaTempo}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.6}{Stati dettagliati}\Gpanelhead{3.65}{Descrizione ridotta}
+  \foreach \y/\bits in {1.08/{1/1,2/1,3/1,4/1,5/0,6/0,7/0,8/0},.0/{1/1,2/1,3/0,4/0,5/1,6/1,7/0,8/0},-1.08/{1/1,2/0,3/1,4/0,5/1,6/0,7/1,8/0}}{
+   \begin{scope}[shift={(-3.8,\y)},scale=.73]\Gbitrow{(-2.15,-.25)}{\bits}{.54}\end{scope}
+   \draw[gtime] (-1.08,\y)--(1.6,0);}
+  \node[gbox,minimum width=3.2cm,minimum height=1.2cm] at (3.7,0) {4 particelle a sinistra};
+  \node[gsmall] at (3.7,-1.42) {più preparazioni compatibili};
+  \Gcaption{Esempio di mappa molti-a-uno. Il conteggio finale determina una classe di stringhe, con ambiguità nella ricostruzione.}
+ \end{Gwide}}
+\renewcommand{\VREVCondizioniIniziali}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.3}{Preparazione selezionata}\Gpanelhead{4.3}{Ripartizioni più numerose}
+  \begin{scope}[shift={(-6.65,-.75)},scale=.60]\draw[gpanel] (0,0) rectangle (7.8,2.8);\GgasInitial\end{scope}
+  \draw[gtime] (-1.40,.15)--(1.00,.15);
+  \foreach \k/\h in {0/1,1/8,2/28,3/56,4/70,5/56,6/28,7/8,8/1}{
+   \fill[pianoFisico!65] ({1.55+.56*\k},-.8) rectangle ++(.42,{.030*\h});}
+  \node[gsmall] at (-4.25,-1.42) {confinamento su un lato};
+  \node[gsmall] at (4.0,-1.42) {molteplicità nel modello a otto bit};
+  \Gcaption{Preparazione lontana dall'equilibrio e conteggio degli stati: due ingredienti distinti dell'interpretazione statistica.}
+ \end{Gwide}}
+\renewcommand{\VDoveInformazione}{\GTabellaCongiunta}
+\newcommand{\GSintesiClassica}{%
+ \begin{Gwide}
+  \foreach \x/\title/\state/\out in {-5.2/Particella/{posizione e velocità}/{traiettoria},-1.75/Insieme/{insieme di stati}/{distribuzione},1.75/Gas/{variabili collettive}/{conteggi e medie},5.2/Onda/{spostamento e velocità}/{intensità}}{
+   \node[ghead] at (\x,2.10) {\title};
+   \node[gbox,text width=2.65cm,minimum height=.95cm] at (\x,-.20) {\state};
+   \draw[gtime] (\x,-.82)--(\x,-1.18);
+   \node[gsmall,text width=2.9cm] at (\x,-1.58) {\out};}
+  \fill[corsoRosso] (-5.75,1.12) circle (.10);\draw[fA] (-5.75,1.12)--(-4.6,1.12);
+  \foreach \i in {0,...,8}{\fill[pianoFisico!65] ({-2.35+.30*mod(\i,3)},{.83+.26*floor(\i/3)}) circle (.065);}
+  \foreach \x/\h in {.90/.20,1.3/.5,1.7/.8,2.1/.5,2.5/.2}{\fill[pianoFisico!65] (\x,.73) rectangle ++(.27,\h);}
+  \draw[pianoFisico,line width=1.3pt,domain=4.10:6.30,samples=55] plot (\x,{1.05+.35*sin(300*(\x-4.1))});
+  \Gcaption{Ogni modello conserva variabili adeguate alle osservazioni previste e alla precisione richiesta.}
+ \end{Gwide}}
+\newcommand{\GSintesiQuantistica}{%
+ \begin{Gwide}
+  \foreach \x/\title/\state/\out in {-5.2/Interferenza/{ampiezze dei cammini}/{impatti},-1.75/Qubit/{due ampiezze}/{esito A/B},1.75/Registro/{stato congiunto}/{coppie di esiti},5.2/{Sistema aperto}/{descrizione locale}/{statistiche locali}}{
+   \node[ghead] at (\x,2.10) {\title};
+   \node[gbox,text width=2.65cm,minimum height=.95cm] at (\x,-.20) {\state};
+   \draw[gtime] (\x,-.82)--(\x,-1.18);\node[gsmall,text width=2.9cm] at (\x,-1.58) {\out};}
+  \draw[fA,line width=1.3pt] (-6.05,.96)--(-5.05,.96);\draw[fB,line width=1.3pt] (-5.05,.96)--(-4.40,1.43);
+  \Gsphere{(-1.75,1.10)}{65}{0}{.55}
+  \foreach \x/\y in {1.23/.85,1.85/.85,1.23/1.35,1.85/1.35}{\draw[gpanel] (\x,\y) rectangle ++(.45,.32);}
+  \filldraw[fill=corsoAzzurroChiaro,draw=pianoFisico] (4.65,1.1) circle (.23);
+  \foreach \x/\y in {5.55/.8,5.9/1.4,6.1/.9}{\draw[gcor] (4.90,1.1)--(\x,\y);\fill[pianoCodice] (\x,\y) circle (.09);}
+  \Gcaption{Per le misure sul solo sistema, la descrizione locale tiene conto degli effetti dell'ambiente.}
+ \end{Gwide}}
+\renewcommand{\VREVChiudereCerchio}{\GSintesiQuantistica}
+\renewcommand{\VFinalLadder}{\GSintesiClassica}
+
+% =====================================================================
+% VERSIONI COMPATTE DELLE FIGURE USATE NELLE COLONNE DI TESTO
+% =====================================================================
+\let\GfullLegge\VLeggeNotaPartenzaIgnota
+\renewcommand{\VLeggeNotaPartenzaIgnota}{%
+ \ifGcompact\begin{Gmini}
+  \node[ghead] at (0,1.47) {Propagazione dell'incertezza};
+  \foreach \dy in {-.3,-.15,0,.15,.3}{\draw[pianoFisico,line width=.9pt] (-2.45,\dy)--(2.45,{3.1*\dy});}
+  \draw[pianoCodice,line width=1.1pt] (-2.45,-.45)--(-2.45,.45);
+  \node[gsmall] at (0,-1.43) {stessa legge, dati iniziali differenti};
+ \end{Gmini}\else\GfullLegge\fi}
+\let\GfullMoneta\VMoneta
+\renewcommand{\VMoneta}{%
+ \ifGcompact\begin{Gmini}
+  \node[ghead] at (0,1.47) {Distribuzione degli esiti};
+  \foreach \x/\lab/\col in {-1.55/T/pianoFisico,1.55/C/pianoTeorico}{
+   \draw[\col,line width=1.1pt,fill=\col!10] (\x,.2) circle (.66);
+   \node[gtext,text=\col] at (\x,.2) {\lab};\node[gsmall] at (\x,-.95) {50\%};}
+  \node[gnote] at (0,-1.47) {ipotesi di moneta equilibrata};
+ \end{Gmini}\else\GfullMoneta\fi}
+\let\GfullPocheMolte\VPocheMolte
+\renewcommand{\VPocheMolte}{%
+ \ifGcompact\begin{Gmini}
+  \foreach \off/\n/\lab in {-1.55/4/pochi,1.55/32/molti}{
+   \draw[gpanel] (\off-1.30,-1.0) rectangle (\off+1.30,1.0);
+   \foreach \k in {0,...,\n}{\pgfmathsetmacro\x{\off-1.06+.29*mod(\k,8)}\pgfmathsetmacro\y{-.70+.43*floor(\k/8)}\fill[pianoFisico] (\x,\y) circle (.045);}
+   \node[gsmall] at (\off,-1.38) {\lab\ corpi};}
+ \end{Gmini}\else\GfullPocheMolte\fi}
+\let\GfullFreccia\VFrecciaTempo
+\renewcommand{\VFrecciaTempo}{\ifGcompact\VgUnUrtoLaScatola\else\GfullFreccia\fi}
+\let\GfullPanettiere\VPanettiere
+\renewcommand{\VPanettiere}{%
+ \ifGcompact\begin{Gmini}
+  \node[ghead] at (0,1.47) {Mescolamento a risoluzione finita};
+  \foreach \off/\n in {-1.8/2,1.3/10}{
+   \draw[gpanel] (\off-.95,-.78) rectangle (\off+.95,.82);
+   \foreach \k in {1,...,\n}{\pgfmathsetmacro\h{1.60/\n}\pgfmathtruncatemacro\parity{mod(\k,2)}
+    \ifnum\parity=0\def\gc{pianoFisico}\else\def\gc{pianoTeorico}\fi
+    \fill[\gc!65] (\off-.95,{-.78+(\k-1)*\h}) rectangle ++(1.9,\h);}}
+  \draw[gtime] (-.70,0)--(.20,0);\node[gsmall] at (0,-1.38) {strutture progressivamente più fini};
+ \end{Gmini}\else\GfullPanettiere\fi}
+\let\GfullPuntoNascosto\VPuntoNascosto
+\renewcommand{\VPuntoNascosto}{%
+ \ifGcompact\begin{Gmini}
+  \node[ghead] at (0,1.47) {Insieme e stato individuale};
+  \foreach \i in {0,...,24}{\fill[pianoCodice!65] ({-2.5+.28*mod(\i,5)},{-.70+.32*floor(\i/5)}) circle (.055);}
+  \draw[gtime] (-.65,0)--(.60,0);\fill[corsoRosso] (1.25,0) circle (.11);\draw[fA] (1.25,0)--(2.4,.62);
+  \node[gsmall] at (0,-1.43) {distribuzione dei possibili stati};
+ \end{Gmini}\else\GfullPuntoNascosto\fi}
+\let\GfullProfilo\VProfiloFrange
+\renewcommand{\VProfiloFrange}{%
+ \ifGcompact\begin{Gmini}
+  \node[ghead] at (0,1.47) {Profilo dell'intensità};
+  \draw[gaxis] (-2.7,-.85)--(2.70,-.85);
+  \draw[corsoRosso,line width=1.25pt,domain=-3:3,samples=151] plot ({.84*\x},{-.85+.84*genvelope(\x)*(1+cos(360*\x))});
+  \node[gsmall] at (0,-1.37) {posizione sullo schermo};
+ \end{Gmini}\else\GfullProfilo\fi}
+\let\GfullProbDue\VProbabilitaDueSensi
+\renewcommand{\VProbabilitaDueSensi}{%
+ \ifGcompact\begin{Gmini}
+  \node[ghead] at (0,1.50) {Dati conservati};
+  \node[gbox,minimum width=5.0cm] at (0,.58) {distribuzione di stati classici};
+  \node[gbox,draw=corsoRosso,fill=corsoRosa!60,minimum width=5.0cm] at (0,-.58) {ampiezze e fasi relative};
+  \node[gsmall] at (0,-1.43) {regole di composizione differenti};
+ \end{Gmini}\else\GfullProbDue\fi}
+\let\GfullProteggere\VProteggere
+\renewcommand{\VProteggere}{%
+ \ifGcompact\begin{Gmini}
+  \node[ghead] at (0,1.45) {Controllo del sistema};
+  \Gsphere{(0,.0)}{70}{20}{.77}
+  \draw[pianoFisico,line width=1pt,rounded corners=2mm] (-1.08,-1.08) rectangle (1.08,1.08);
+  \draw[pianoCodice,dashed,-{Latex[length=1.8mm]}] (-2.7,.45)--(-1.2,.45);
+  \draw[pianoTeorico,-{Latex[length=1.8mm]}] (2.7,-.45)--(1.2,-.45);
+  \node[gnote] at (-2.0,.84) {ambiente};\node[gnote] at (2.0,-.88) {comandi};
+  \node[gsmall] at (0,-1.50) {isolamento e operazioni controllate};
+ \end{Gmini}\else\GfullProteggere\fi}
+
+% =====================================================================
+% Interferometro a due porte; registri locali e confronto classico.
+% =====================================================================
+\renewcommand{\VDividiRicombina}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.15}{Separazione}
+  \node[gsmall] at (-5.9,1.35) {sorgente};
+  \fill[corsoRosso] (-6.2,.68) circle (.12);
+  \draw[gtime] (-6.05,.68)--(-4.8,.68);
+  \draw[corsoGrigio,line width=.8pt] (-5.6,-.68)--(-4.8,-.68);
+  \node[gnote,text width=2cm] at (-5.85,-1.33) {un solo ingresso\gbr alimentato};
+  \draw[gpanel,fill=corsoAzzurroChiaro!60] (-4.8,-1.05) rectangle (-3.7,1.05);
+  \draw[pianoFisico,line width=.8pt] (-4.8,.68)--(-3.7,.68) (-4.8,-.68)--(-3.7,-.68);
+  \draw[pianoFisico,line width=.8pt] (-4.8,.68)--(-3.7,-.68) (-4.8,-.68)--(-3.7,.68);
+
+  \begin{scope}[visible on=<2->]
+   \draw[pianoFisico,line width=1.5pt] (-3.7,.68)--(2.65,.68);
+   \draw[pianoTeorico,line width=1.5pt] (-3.7,-.68)--(2.65,-.68);
+   \node[gsmall,text=pianoFisico] at (-2.05,1.05) {cammino A};
+   \node[gsmall,text=pianoTeorico] at (-2.05,-1.05) {cammino B};
+  \end{scope}
+  \begin{scope}[visible on=<3->]
+   \Gpanelhead{.35}{Fase relativa}
+   \fill[pianoCodice!16,draw=pianoCodice,line width=1pt] (.02,-1.08) rectangle (.72,-.28);
+   \node[gsmall,text=pianoCodice,text width=2.7cm] at (.35,-1.65) {sfasamento\gbr sul cammino B};
+  \end{scope}
+  \begin{scope}[visible on=<4->]
+   \Gpanelhead{3.2}{Ricombinazione}
+   \draw[gpanel,fill=pianoTeorico!10] (2.65,-1.05) rectangle (3.75,1.05);
+   \draw[pianoTeorico,line width=.8pt] (2.65,.68)--(3.75,.68) (2.65,-.68)--(3.75,-.68);
+   \draw[pianoTeorico,line width=.8pt] (2.65,.68)--(3.75,-.68) (2.65,-.68)--(3.75,.68);
+   \draw[gtime] (3.75,.68)--(5.3,.68);
+   \draw[gtime] (3.75,-.68)--(5.3,-.68);
+   \draw[corsoRosso,fill=corsoRosa,line width=.9pt] (5.33,.37) rectangle (5.92,.99);
+   \draw[corsoRosso,fill=corsoRosa,line width=.9pt] (5.33,-.99) rectangle (5.92,-.37);
+   \node[gsmall,anchor=west] at (6.04,.68) {uscita A};
+   \node[gsmall,anchor=west] at (6.04,-.68) {uscita B};
+
+  \end{scope}
+  \Gcaption{Schema ideale: il primo elemento divide il fascio in parti uguali. La fase regola le intensità alle uscite.}
+ \end{Gwide}}
+\renewcommand{\VCoppieSeparabiliEsempi}{\VIIDueQubitSfere}
+\newcommand{\GRegistriLocali}{%
+ \begin{Gwide}
+  \node[gbox,minimum width=3.2cm,minimum height=.65cm] (src) at (0,1.65) {preparazione congiunta};
+  \node[gbox,minimum width=2.5cm,minimum height=.65cm] (a) at (-4.35,.38) {misura nella sede 1};
+  \node[gbox,draw=pianoTeorico,fill=pianoTeorico!8,minimum width=2.5cm,minimum height=.65cm] (b) at (4.35,.38) {misura nella sede 2};
+  \draw[gtime] (src.west)-|(a.north);
+  \draw[gtime] (src.east)-|(b.north);
+  \node[gsmall] at (-4.35,-.45) {registro: A, B, A, B, B, A};
+  \node[gsmall] at (4.35,-.45) {registro: A, B, A, B, B, A};
+  \node[gnote] at (-4.35,-.93) {frequenze locali A/B: 50/50};
+  \node[gnote] at (4.35,-.93) {frequenze locali A/B: 50/50};
+  \node[gbox,draw=pianoCodice,fill=pianoCodice!8,minimum width=3.5cm] (join) at (0,-1.55) {associazione delle prove};
+  \draw[gtime,dashed] (-4.35,-1.18)|-(join.west);
+  \draw[gtime,dashed] (4.35,-1.18)|-(join.east);
+  \node[gnote,text=pianoCodice,text width=2.5cm] at (0,-.25) {trasmissione classica\gbr dei registri};
+  \Gcaption{Esempio illustrativo: coppie correlate nella base scelta. Ogni risultato individuale resta aleatorio.}
+ \end{Gwide}}
+\renewcommand{\VIINoSceltaRisultato}{\GRegistriLocali}
+\renewcommand{\VIINoSegnaliAB}{\GRegistriLocali}
+\renewcommand{\VgCaffe}{%
+ \begin{Gmini}
+  \node[ghead] at (0,1.42) {Preparazione e rilassamento};
+  \foreach \xc/\n in {-2.05/3,2.05/0}{%
+   \draw[corsoTesto,line width=.9pt] (\xc-.40,-.7)--(\xc-.34,.25)--(\xc+.34,.25)--(\xc+.4,-.7)--cycle;
+   \fill[pianoCodice!35] (\xc-.34,-.63) rectangle (\xc+.34,.08);
+   \ifnum\n>0\foreach\k in {0,1,2}{\pgfmathsetmacro\xx{\xc-.22+.22*\k}
+    \draw[corsoRosso,line width=.8pt] (\xx,.4)..controls (\xx+.09,.56) and (\xx-.09,.7)..(\xx,.85);}\fi}
+  \draw[gtime] (-1.42,-.04)--(1.42,-.04);
+  \node[gsmall,text width=2.7cm] at (0,.59) {raffreddamento\gbr spontaneo};
+  \node[gnote,text width=2cm] at (-2.05,-1.15) {temperatura\gbr iniziale elevata};
+  \node[gnote,text width=2cm] at (2.05,-1.15) {equilibrio\gbr con l'ambiente};
+ \end{Gmini}}

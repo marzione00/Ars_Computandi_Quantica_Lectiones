@@ -1,0 +1,507 @@
+% =====================================================================
+% Q0.00 -- Simulare il mondo: laboratorio di simulazione per studenti di informatica
+% Versione estesa, settembre 2026.
+%
+% La numerazione in basso conta i frame logici. Gli overlay Beamer
+% possono produrre più pagine PDF per lo stesso frame.
+% =====================================================================
+\documentclass[12pt,t,aspectratio=169]{beamer}
+\input{common/preambolo_slide}
+\input{preambolo_Q0}
+\input{q000_visual100_iter3_tikz}
+\input{q000_grafica_2026}
+\input{q000_laboratorio}
+\input{q000_continuita}
+\input{q000_accessibile}
+\input{q000_intro_rifatta}
+\input{q000_raccordi}
+\input{q000_copertine}
+\input{q000_navigazione}
+\input{q000_polarizzazione}
+\input{q000_polarizzazione_bloch}
+\input{q000_hardware}
+\input{q000_storia}
+\input{q000_frontespizio}
+
+\renewcommand{\siglamodulo}{Q0.00}
+\renewcommand{\capitolocorrente}{Modulo Q0.00 \textbullet\ Simulare il mondo}
+\title[Q0.00 -- Simulare il mondo]{Simulare il mondo: fisica e calcolo}
+\author[De Corato, Bruschi]{\texorpdfstring{\corsoautori}{Marzio De Corato, Danilo Bruschi}}
+\institute[UniMi]{\corsoaffiliazione}
+\date{}
+\pgfmathsetseed{20260912}
+
+\begin{document}
+
+
+\FrontespizioQuantum
+
+\IndiceNavigabile
+
+% Apertura per problemi: sei slide.
+\IntroSlideObiettivo
+\IntroSlideRichiesta
+\IntroSlideConfronto
+\IntroSlideScenari
+\IntroSlideScostamento
+\IntroSlidePallina
+
+% ================================================================
+\section{Parte I -- La simulazione classica}
+
+\CopertinaSezione{1}{PARTE I}{La simulazione\\classica}{\CopClassica}
+
+\LabScenario{01}
+
+\Vf{Una posizione iniziale non determina il moto}{%
+Si vuole calcolare la posizione di una pallina negli istanti successivi. Il punto occupato sul tavolo non determina da solo il seguito: stati con la stessa posizione e velocità differenti producono traiettorie differenti.}{\VTavolo}
+
+\LabVerifica{01}
+
+\Vprosaf{Lo stato classico della particella}{%
+Una fotografia individua la posizione della pallina in un istante. La
+stessa immagine può corrispondere a una pallina ferma oppure in movimento,
+con velocità e direzioni diverse. Queste situazioni conducono a posizioni
+future differenti.}{%
+La posizione fornisce una descrizione parziale del moto. Per aggiornare i dati occorre conoscere anche la velocità, che specifica la rapidità e la direzione dello spostamento.
+
+Due palline nello stesso punto possono avere evoluzioni diverse. Se il programma conserva soltanto la posizione, assegna gli stessi dati a situazioni che dovrebbe distinguere.
+
+La misura della velocità richiede un confronto fra istanti diversi. Una seconda osservazione della pallina permette di stimare l'informazione necessaria a completare lo stato iniziale.}{\VgFotografia}
+
+\Vf{Stima della velocità da osservazioni successive}{%
+Due fotografie, separate da un intervallo di tempo noto, mostrano lo spostamento della pallina. Il rapporto fra spostamento e intervallo fornisce una velocità media, utile per stimare quella iniziale quando l'intervallo è abbastanza breve.}{\VDueFoto}
+
+\Vprosaf{Dallo stato fisico alla struttura dati}{%
+Nel modello della particella puntiforme, posizione e velocità costituiscono lo stato usato per calcolare il passo successivo. Le forze specificano la dinamica.}{%
+Nel programma, ciascuna grandezza occupa un campo della struttura dati. Per più corpi, lo stato raccoglie i dati di ogni particella e i parametri delle interazioni.
+
+La definizione dello stato è relativa al modello e alle osservazioni considerate. La cronologia delle posizioni serve per archiviare la traiettoria; l'aggiornamento numerico usa i valori correnti.
+
+Una descrizione più dettagliata può includere rotazione, deformazioni o interazioni trascurate nel modello puntiforme. La loro inclusione dipende dalla precisione richiesta.}{\VgStato}
+
+\LabEsegui{01}{1-3}{Aggiornamento dello stato e archivio della traiettoria}{Il programma conserva posizione, velocità e istante correnti. Ogni aggiornamento produce un nuovo stato; l'archivio raccoglie le posizioni per l'analisi della traiettoria.}{\GClassicalStep}{1}
+
+\LabDiscussione{01}
+
+\Vdue{Integrazione numerica della dinamica}{%
+Il programma aggiorna lo stato a intervalli di tempo successivi. A ogni passo usa le forze per calcolare la variazione del moto. Le posizioni ottenute approssimano la traiettoria continua prevista dal modello.
+
+La scelta dell'intervallo e del metodo numerico determina l'accuratezza del calcolo. Riducendo il passo possiamo verificare se la previsione si stabilizza alla precisione richiesta.}{\VTraiettoriaPiena}
+
+\Gframe{1}{Risoluzione temporale della traiettoria}{Campioniamo la stessa curva a intervalli differenti. La figura confronta la risoluzione dei campioni; la verifica di un integratore numerico richiede anche il confronto con una soluzione di riferimento.}{\GConvergenza}
+
+\Raccordo{Ripetere il calcolo, ripetere l'esperimento}{%
+Abbiamo ottenuto una traiettoria a partire da posizione, velocità e legge del moto. Possiamo ora ripetere il calcolo con gli stessi dati. In laboratorio, invece, preparare di nuovo la pallina significa riprodurre posizione e velocità entro la precisione degli strumenti. Confrontiamo le due situazioni per capire quali differenze debba rappresentare il programma.}
+
+\Vduerov{La riproducibilità del calcolo}{%
+Un programma deterministico, eseguito nelle stesse condizioni numeriche e con gli stessi dati, riproduce la stessa sequenza di stati. La proprietà permette di ripetere e confrontare le simulazioni.
+
+Nell'esperimento, la preparazione ha una precisione finita e il sistema interagisce con l'esterno. Per confrontare il calcolo con le misure occorre rappresentare anche queste condizioni.}{\VStessaPartenza}
+
+\Vprosaf{Determinismo e limiti pratici della previsione}{%
+All'inizio dell'Ottocento Pierre-Simon de Laplace immaginò un'intelligenza
+capace di conoscere lo stato di tutte le particelle dell'universo e di
+calcolarne l'evoluzione. Per un'intelligenza dotata di queste capacità,
+passato e futuro sarebbero interamente ricostruibili a partire dal
+presente.}{La previsione immaginata da Laplace richiede dati esatti e capacità di calcolo illimitata.
+
+Una simulazione usa misure con precisione finita e numeri con un numero limitato di cifre. Ogni calcolo occupa memoria e richiede tempo.
+
+Per valutare una previsione dobbiamo quindi specificare quanto avanti nel tempo vogliamo seguirla e quale errore possiamo accettare.}{\VgOrologio}
+
+\Vf{La sensibilità ai dati iniziali}{Eseguiamo due simulazioni con dati iniziali quasi identici. La piccola differenza può crescere e produrre traiettorie nettamente separate. Quando questa sensibilità è una proprietà della dinamica, si parla di comportamento caotico. La figura permette di seguire la separazione delle previsioni.}{\VDivergenza}
+
+\Vprosa{Precisione numerica e orizzonte predittivo}{%
+Nel calcolatore, posizione e velocità hanno una rappresentazione finita. Le cifre conservate limitano la precisione dei dati e ogni aggiornamento può introdurre errori numerici.
+
+Nei sistemi caotici, piccole differenze iniziali possono crescere rapidamente. Una maggiore precisione prolunga il tempo di previsione, con un costo che può diventare molto elevato rispetto al guadagno ottenuto.
+
+Occorre distinguere l'incertezza delle misure dall'approssimazione del calcolo. Variare il passo temporale e la precisione numerica aiuta a riconoscere gli effetti del metodo usato. L'adeguatezza del modello richiede anche il confronto con l'esperimento.
+
+\begin{giaincontrato}
+Due simulazioni con dati leggermente diversi possono divergere pur usando lo stesso programma corretto. Il confronto va riferito alla precisione e al tempo di previsione richiesti.
+\end{giaincontrato}}
+
+\Raccordo{Quando la preparazione ammette più traiettorie}{%
+Una traiettoria calcolata con molte cifre può essere poco utile se la posizione e la velocità iniziali sono note soltanto entro un intervallo. Manteniamo la stessa legge del moto e consideriamo più condizioni compatibili con le misure. La simulazione dovrà ora descrivere come si distribuiscono le previsioni.}
+
+\Vduerov{Propagazione dell'incertezza iniziale}{%
+Le misure individuano lo stato iniziale entro un margine di precisione. Un unico insieme di valori inserito nel programma rappresenta quindi soltanto una delle condizioni compatibili con i dati.
+
+Per valutare questa incertezza possiamo eseguire più simulazioni, variando lo stato iniziale entro gli intervalli ammessi. Il confronto fra le traiettorie mostra quanto dipenda dalla preparazione il risultato previsto.}{\VLeggeNotaPartenzaIgnota}
+
+\Vf{Insieme di condizioni iniziali}{%
+Ogni punto della nube rappresenta uno stato iniziale compatibile con le misure. Seguendone l'evoluzione otteniamo un insieme di traiettorie, dal quale stimare la distribuzione dei risultati.}{\VPuntoDiventaNube}
+
+\Vprosaf{Distribuzione classica degli stati iniziali}{%
+Le traiettorie dell'insieme seguono le stesse leggi del moto. I pesi assegnati alle condizioni iniziali rappresentano le informazioni disponibili sulla preparazione. La nube può deformarsi e occupare regioni diverse durante l'evoluzione.}{%
+Una simulazione può propagare una distribuzione di probabilità oppure seguire un campione di stati iniziali. I pesi assegnati devono rappresentare la procedura di preparazione e l'incertezza delle misure.
+
+Nel modello classico, ogni esecuzione segue una traiettoria definita. La distribuzione descrive l'insieme delle condizioni compatibili con i dati disponibili.
+
+Il campionamento stima proprietà dell'insieme con un numero finito di traiettorie. La precisione statistica dipende dal numero dei campioni e dalla procedura usata per generarli.}{\VgDaDoveProb}
+
+\section{Parte II -- La simulazione statistica}
+\CopertinaSezione{2}{PARTE II}{La simulazione\\statistica}{\CopStatistica}
+\RaccordoStatistiche
+
+\Vdue{Dal moto della moneta al modello probabilistico}{%
+Per ricostruire il moto di una moneta servono dati sulla spinta iniziale e sulle interazioni con aria e tavolo. Nel modello classico il risultato dipende da queste condizioni.
+
+Se interessano soltanto le frequenze delle due facce, possiamo usare un modello probabilistico del lancio. Le probabilità assegnate devono corrispondere alle condizioni dell'esperimento.}{\VMoneta}
+
+\Vprosa{Ripetere una sequenza di eventi simulati}{Per simulare una moneta equilibrata, il programma sceglie ciascun esito con probabilità del 50\%. Ripetendo la scelta ottiene una sequenza di lanci.
+
+Il generatore pseudocasuale realizza queste scelte con un algoritmo. Un numero iniziale, chiamato seme, permette di ripetere la stessa sequenza usando lo stesso generatore.
+
+Conservando il seme possiamo confrontare due versioni del programma sugli stessi campioni.
+
+Le probabilità vengono dal modello della moneta. Il generatore le usa per produrre i lanci simulati.}
+
+\Raccordo{Dalla moneta a un gas}{%
+Per la moneta ci siamo limitati a due esiti e alle loro frequenze. Un gas pone un problema diverso: ogni particella ha una posizione e una velocità, ma le misure descrivono spesso il comportamento dell'insieme. Per progettare la simulazione dobbiamo capire quali dettagli servano a prevedere queste grandezze collettive.}
+
+\Vduerov{Costo della descrizione molecolare}{%
+Per simulare poche particelle conserviamo posizione e velocità di ciascuna. A precisione fissata, la memoria dello stato cresce con il loro numero. Il costo degli aggiornamenti dipende anche dalle interazioni.
+
+Un gas macroscopico contiene un numero enorme di molecole. Acquisire e controllare tutti i dati iniziali diventa impraticabile. Le grandezze collettive offrono una descrizione accessibile alle misure.}{\VPocheMolte}
+
+\Vprosaf{Livello di descrizione e grandezze osservate}{%
+Per studiare la pressione di un gas interessa l'effetto collettivo degli urti sulle pareti. Una simulazione deve conservare il dettaglio necessario a prevedere questa grandezza con la precisione richiesta.}{Pressione, temperatura e volume descrivono il gas nel suo insieme. Molte disposizioni delle particelle possono corrispondere agli stessi valori.
+
+Possiamo ricavare queste grandezze seguendo le traiettorie delle particelle oppure usare un modello che aggiorni direttamente i dati collettivi. In questo secondo caso dobbiamo specificare le regole del loro cambiamento.
+
+La domanda rivolta alla simulazione orienta così la scelta dei dettagli da conservare.}{\VgCambiareDomanda}
+
+\Vf{Preparazione di un gas lontano dall'equilibrio}{%
+La paratia confina inizialmente il gas nella metà sinistra. Dopo la rimozione, seguiamo il moto delle particelle e registriamo quante occupano ciascuna metà. Il conteggio descrive l'espansione a una risoluzione scelta.}{\VScatola}
+
+\Vprosaf{Dinamica reversibile ed espansione del gas}{%
+Dopo la rimozione della paratia, il gas occupa tutta la scatola. Su tempi
+ordinari, una ricomposizione spontanea nella sola metà iniziale è
+estremamente improbabile. Il comportamento collettivo presenta così
+una direzione riconoscibile.}{%
+Le leggi degli urti elastici ammettono l'evoluzione inversa. Nel modello ideale, invertire tutte le velocità permette di ripercorrere il moto precedente.
+
+Una simulazione molecolare può mostrare l'espansione del gas a partire da leggi reversibili. Per interpretare il risultato occorre considerare anche la preparazione iniziale, con tutte le particelle confinate su un lato.
+
+Il comportamento macroscopico va valutato su un insieme di condizioni iniziali. Il confronto fra esecuzioni permette di distinguere le evoluzioni frequenti dalle configurazioni eccezionali.}{\VgUnUrtoLaScatola}
+
+\Vdue{Microstato e macrostato in un modello binario}{Registriamo il lato occupato da ogni particella mediante una stringa di bit. In questo modello semplificato la stringa descrive un microstato.
+
+Contiamo poi quante particelle si trovano a sinistra. Questo solo numero descrive il macrostato.
+
+Stringhe differenti possono dare lo stesso conteggio. La sequenza seguente mostra il passaggio dalle particelle ai bit e infine al numero totale.}{\VMicroMacroNuovo}
+
+\LabEsegui{02}{1-3}{Dalle particelle alla stringa binaria}{Associamo un identificatore a ciascuna particella. Il bit registra il lato occupato: zero a sinistra, uno a destra. Il conteggio delle caselle con zero determina il macrostato.}{\GBinario}{1}
+
+\LabVerifica{02}
+
+\Vprosa{Molteplicità dei macrostati}{%
+Consideriamo otto particelle e registriamo soltanto il lato occupato da ciascuna. Gli otto bit ammettono 256 stringhe. Una sola corrisponde a tutte le particelle a sinistra, mentre 70 ne collocano quattro per lato.
+
+Il conteggio delle particelle a sinistra assume nove valori, da zero a otto. Da questo solo numero possiamo risalire a un insieme di stringhe compatibili, ciascuna con diverse assegnazioni individuali.
+
+Per un numero elevato di particelle, le assegnazioni quasi equilibrate sono enormemente più numerose di quelle concentrate su un lato. Nel modello di equilibrio con metà equivalenti e assegnazioni equiprobabili, questa numerosità determina le probabilità dei conteggi.
+
+\begin{giaincontrato}
+Il conteggio riunisce stringhe diverse nello stesso valore. Ricostruire la stringa iniziale richiederebbe ulteriori informazioni.
+\end{giaincontrato}}
+
+\Vf{Distribuzione della molteplicità}{Per otto particelle, le nove colonne contano esattamente le stringhe associate alle diverse ripartizioni. Le 70 assegnazioni con quattro particelle per lato costituiscono la colonna più alta.}{\VConteggio}
+
+\LabDiscussione{02}
+
+\Vprosaf{Aggiornamento casuale dei conteggi}{%
+Campionando assegnazioni equiprobabili dei lati, i conteggi si concentrano vicino al centro. La distribuzione riflette il numero di stringhe compatibili con ogni ripartizione. Il moto reale richiede anche una legge di evoluzione.}{%
+Nel modello più semplice, scegliamo a ogni passo una particella con uguale probabilità e cambiamo il lato che occupa. È una descrizione schematica degli scambi fra le due metà, con una regola dichiarata esplicitamente.
+
+Ripetendo l'operazione a partire da tutte le particelle a sinistra, il conteggio si avvicina alla zona centrale e continua a fluttuare. A ogni passo cambia di uno, perché spostiamo una sola particella.
+
+Il conteggio rende visibile il ruolo della numerosità delle configurazioni. Per descrivere quantitativamente un gas reale, la regola degli scambi deve rispecchiare la dinamica e le condizioni fisiche considerate.}{\VgMaggioranza}
+
+\Gframe{1}{Un passo del modello con scelte casuali}{Scegliamo una particella e aggiorniamo il lato occupato. Una sola casella della stringa cambia; il conteggio viene ricalcolato dallo stato aggiornato.}{\GScambioBit}
+
+\Vfrase{Equilibrio e configurazioni tipiche}{%
+La preparazione iniziale e la dinamica degli scambi spiegano l'avvicinamento del gas all'equilibrio. Le configurazioni quasi uniformi sono le più numerose.}
+
+\Vduerov{Fluttuazioni e tempi di ritorno}{%
+Nel modello degli scambi, anche una configurazione con tutte le particelle da un lato rimane accessibile. Aumentando il numero delle particelle, un simile evento diventa estremamente raro.
+
+Un'osservazione finita può quindi mostrare un gas stabilmente vicino all'equilibrio pur descrivendo un sistema che ammette ritorni. La durata dell'osservazione va confrontata con i tempi caratteristici del modello.}{\VFrecciaTempo}
+
+\Vprosaf{Entropia ed equilibrio}{Il caffè caldo si raffredda quando viene lasciato nella stanza. Anche il gas inizialmente raccolto su un lato cambia in una direzione riconoscibile: si distribuisce nel contenitore.}{Nel modello del gas, le distribuzioni vicine all'equilibrio corrispondono a moltissime disposizioni delle particelle. Gli stati concentrati su un lato sono molto più rari.
+
+L'entropia assegna un valore a questa numerosità: cresce passando a macrostati compatibili con più configurazioni.
+
+Per spiegare la direzione osservata occorrono anche le leggi del moto e la preparazione iniziale. Nel nostro esempio, la paratia raccoglie inizialmente tutte le particelle da una parte.}{\VgCaffe}
+
+\Vf{Inversione delle velocità nel modello ideale}{%
+Dopo l'espansione invertiamo simultaneamente tutte le velocità e lasciamo proseguire il moto. Nel modello ideale il gas ripercorre la traiettoria precedente. Il ritorno numerico richiede un metodo che conservi la reversibilità.}{\VLoschmidt}
+
+\Gframe{1}{Precisione dell'inversione delle velocità}{Due simulazioni partono dallo stesso stato espanso. La prima inverte esattamente le velocità; la seconda introduce perturbazioni controllate. Il confronto mostra la sensibilità della ricostruzione.}{\GInversionePerturbata}
+
+\Vprosaf{Le condizioni necessarie al ritorno}{La simulazione ideale torna alla configurazione iniziale quando invertiamo tutte le velocità. Il ritorno richiede una preparazione precisa delle particelle.}{Il programma dispone delle posizioni e delle velocità che ha calcolato. Può quindi costruire la sequenza inversa del modello.
+
+Nel gas reale, un intervento simile richiederebbe di modificare il moto di ogni particella con grande precisione. Le misure collettive, come pressione e temperatura, lasciano ignoti molti dettagli necessari.
+
+Il confronto fra inversione esatta e perturbata mostra l'effetto di un controllo incompleto sulle condizioni del ritorno.}{\VgLoschmidtVig}
+
+\Vduerov{Mescolamento e risoluzione finita}{La figura stira e ripiega una macchia colorata. A ogni passaggio si formano strisce più sottili.
+
+Un'osservazione sufficientemente dettagliata distingue ancora i colori. Una griglia a celle grandi restituisce una tinta quasi uniforme.
+
+Il simulatore conserva soltanto i dettagli che la sua rappresentazione riesce a risolvere. Confrontare griglie diverse permette di riconoscere questa perdita di dettaglio.}{\VPanettiere}
+
+\Vfp{1}{Ritorno spontaneo e durata della simulazione}{Il disegno colloca un eventuale ritorno spontaneo su una scala di tempi molto lunga. Per un gas macroscopico, una ricomposizione spontanea è estremamente rara. La simulazione segue un intervallo limitato. Il ritorno preparato invertendo le velocità costituisce una prova diversa.}{\VRitornoPoincare}
+
+\Vdue{Descrivere il gas con una griglia}{Dividiamo il contenitore in celle e conserviamo il numero di particelle in ciascuna. Celle più grandi riducono il dettaglio spaziale e la quantità di dati.
+
+Per seguire i conteggi nel tempo servono regole sugli scambi fra celle.
+
+Confrontiamo le previsioni ottenute con griglie diverse e con le misure. Questo confronto aiuta a scegliere il dettaglio adatto alla domanda.}{\VGranaGrossa}
+
+\Vduerov{Microstato, insieme e distribuzione}{%
+Una singola esecuzione della simulazione molecolare segue una configurazione definita. L'insieme delle esecuzioni rappresenta l'incertezza sui dati iniziali.
+
+La distribuzione di probabilità assegna pesi alle configurazioni compatibili con la preparazione. Una tabella completa può richiedere molti dati. Il campionamento permette di stimarne alcune proprietà usando un insieme finito di traiettorie.}{\VPuntoNascosto}
+
+\Vprosaf{Valori definiti e incertezza classica}{%
+Nella descrizione classica, un gas ha una configurazione definita anche
+quando ne conosciamo soltanto pressione e temperatura. Una moneta
+coperta presenta già una faccia, prima che venga osservata.}{Nella descrizione classica assegniamo valori alle proprietà delle particelle. Le probabilità rappresentano l'incertezza su quei valori e sulla preparazione.
+
+Per stabilire se una rappresentazione è adeguata, la usiamo in diverse condizioni sperimentali e confrontiamo le previsioni con i risultati.}{\VgValoreSotto}
+
+\section{Parte III -- Onde e interferenza}
+\CopertinaSezione{3}{PARTE III}{Onde e\\interferenza}{\CopOnde}
+\RaccordoOnde
+
+\Vprosa{Lo stato di un'onda}{%
+Un'onda d'acqua coinvolge molti punti della superficie. Nel modello meccanico, a ogni punto della griglia associamo lo spostamento e la velocità con cui sta cambiando.
+
+Per calcolare l'evoluzione occorrono anche la legge di propagazione e le condizioni ai bordi. Una sola fotografia della superficie non fornisce tutti questi dati.
+
+Nel modello considerato, piccole oscillazioni contribuiscono allo stesso punto sommando i loro valori. Contributi di segno opposto possono ridursi o annullarsi.
+
+Cominciamo da onde periodiche di forma semplice: potremo descriverle attraverso l'ampiezza e la posizione nel ciclo di oscillazione.}
+
+\Vdue{Ampiezza e fase di un'onda}{%
+Un'onda periodica attraversa ripetutamente le fasi di un'oscillazione. L'ampiezza misura il massimo scostamento dall'equilibrio. La fase indica la posizione nel ciclo, per esempio il passaggio per un massimo.
+
+Nella simulazione, queste informazioni permettono di ricostruire il valore della perturbazione. La sola intensità lascia esclusa la fase, necessaria a prevedere la sovrapposizione.}{\VOndaSola}
+
+\Gframe{1}{Discretizzazione spaziale del campo}{Il profilo dell'onda a un dato istante viene rappresentato da valori su una griglia. Ogni valore corrisponde a una posizione dichiarata; la risoluzione determina quali variazioni spaziali possono essere rappresentate.}{\GCampioniOnda}
+
+\LabVerifica{03}
+
+\Vprosa{La fase come variabile dello stato ondulatorio}{%
+Due onde della stessa frequenza possono raggiungere il massimo insieme oppure con un ritardo reciproco. La differenza di fase esprime questo sfasamento rispetto alla durata di un ciclo.
+
+Una simulazione che conserva soltanto l'intensità di ciascuna onda assegna gli stessi dati a situazioni con fasi diverse. Dopo la sovrapposizione, queste situazioni possono dare risultati differenti.
+
+Occorre quindi conservare anche la relazione di fase. Un cambiamento del ritardo permette di passare dal rinforzo alla cancellazione dei contributi, pur mantenendo uguali le singole intensità.
+
+Il problema riguarda la scelta dello stato da rappresentare: i dati devono consentire di prevedere gli effetti delle operazioni successive.}
+
+\LabEsegui{03}{1-3}{Sovrapposizione di due onde}{%
+Sovrapponiamo due onde con la stessa ampiezza e frequenza.
+Il risultato cambia al variare della differenza di fase.}{\VSommaOnde}{1}
+
+\Vprosa{Interferenza costruttiva e distruttiva}{%
+Quando le creste delle due onde coincidono, i contributi si rafforzano. Con ampiezze uguali, l'oscillazione risultante ha ampiezza doppia. Si parla di interferenza costruttiva.
+
+Quando una cresta coincide con una valle di uguale ampiezza, i contributi si compensano. L'oscillazione risultante si annulla nel punto considerato. È il caso dell'interferenza distruttiva.
+
+Il calcolo somma i valori delle perturbazioni prima di ricavare l'intensità. La loro relazione di fase determina la distribuzione osservata nello spazio.
+
+Fra rinforzo massimo e cancellazione completa esistono tutti i casi intermedi, che la simulazione deve riprodurre al variare dello sfasamento.
+
+\begin{giaincontrato}
+Nell'elaborazione audio, due segnali uguali e di segno opposto si cancellano campione per campione. Un ritardo modifica il risultato della somma.
+\end{giaincontrato}}
+
+\Raccordo{Dal rinforzo alla cancellazione}{%
+Abbiamo confrontato due casi: creste che arrivano insieme e creste che coincidono con valli. Fra questi estremi possiamo variare il ritardo in modo continuo. Seguendo l'intensità risultante vedremo come una modifica della fase cambia ciò che misuriamo, anche quando le due onde mantengono la stessa ampiezza.}
+
+\Vf{Controllo della fase relativa}{%
+Variamo il ritardo fra due onde della stessa ampiezza e frequenza. Il grafico mostra l'intensità risultante in un punto: massima in fase, nulla in opposizione di fase.}{\GIntensitaFase}
+
+\LabDiscussione{03}
+
+\Vprosa{Fase relativa e distribuzione dell'intensità}{%
+In una simulazione possiamo variare la fase relativa e calcolare l'intensità risultante. Il parametro corrisponde a interventi fisici, come una variazione della lunghezza di un cammino.
+
+Il confronto va ripetuto per più valori del parametro. Riprodurre una sola figura potrebbe nascondere una descrizione incompleta del fenomeno. La variazione controllata verifica la relazione prevista fra fase e intensità.
+
+Le intensità dei contributi separati possono restare costanti mentre cambia il risultato dopo la ricombinazione. Questo comportamento permette di riconoscere il ruolo della fase nei dati del modello.
+
+Negli esperimenti quantistici, lo stesso controllo modificherà le probabilità degli esiti e fornirà un'operazione elementare di calcolo.}
+
+\Vf{Interferenza di Young}{%
+Un'onda d'acqua incontra una barriera. Osserviamo prima la
+propagazione attraverso una sola apertura, poi attraverso due.}{\VFenditureAcqua}
+
+\Vduerov{Massimi e minimi della figura di interferenza}{%
+Le aperture si comportano come sorgenti con una relazione di fase stabile. I contributi percorrono distanze diverse prima di raggiungere il punto di osservazione.
+
+Il modello calcola la fase accumulata su ciascun percorso e somma i contributi. Onde in fase si rafforzano. Uno sfasamento di mezzo ciclo produce una compensazione, completa quando le ampiezze sono uguali.}{\VProfiloFrange}
+
+\Vprosa{Dal campo ondulatorio all'intensità}{%
+La simulazione calcola l'oscillazione risultante nei punti di osservazione. L'intensità presenta massimi e minimi che formano la figura di interferenza. Le bande visibili prendono il nome di frange.
+
+La posizione delle frange dipende dalla geometria dell'apparato, dalla lunghezza d'onda e dalla fase relativa. Questi parametri collegano il calcolo alle condizioni sperimentali.
+
+Se la fase varia durante l'acquisizione, il risultato osservato comprende la media di figure differenti. Le fluttuazioni possono ridurre il contrasto anche quando ogni singola figura presenta frange definite.
+
+Il modello deve quindi rappresentare le condizioni della misura e il tempo su cui raccogliamo i dati. Le intensità misurate separatamente lasciano indeterminata la relazione fra i due contributi.}
+
+\Vfi{Il profilo prodotto da una sola apertura}{Chiudendo una delle aperture scompaiono le frange dovute ai due cammini. Rimane un profilo allargato, prodotto dal passaggio attraverso la singola apertura.}{\VUnaFenditura}{L'apertura modifica il profilo dell'onda anche quando è presente da sola.}
+
+\Vf{Interferometro a due cammini}{Un primo elemento divide il fascio in due parti uguali, che percorrono cammini diversi. Una lastra modifica la fase lungo uno dei cammini. Quando le due parti si ricombinano, l'intensità alle uscite dipende dalla fase relativa.}{\VDividiRicombina}
+
+\Vprosa{Simulazione dell'interferometro}{%
+L'interferometro consente di associare ogni elemento dell'apparato a una trasformazione dei dati che descrivono l'onda.
+
+Il separatore prepara due contributi con una relazione di fase definita. Il programma conserva le loro ampiezze e segue la propagazione lungo i due cammini.
+
+Una variazione della lunghezza o del materiale attraversato modifica la fase accumulata. Nel modello aggiorniamo il contributo corrispondente al cammino interessato.
+
+Alla ricombinazione sommiamo i contributi e calcoliamo le intensità alle uscite. La sequenza collega così le operazioni del simulatore agli interventi fisici sull'apparato.}
+
+\section{Parte IV -- L'interferenza di particelle singole}
+\CopertinaSezione{4}{PARTE IV}{L'interferenza\\di particelle\\singole}{\CopImpatti}
+\RaccordoParticelle
+
+\Vprosa{Eventi localizzati e distribuzione statistica}{Riduciamo molto l'intensità della luce. Un rivelatore sensibile registra segnali separati, ciascuno in una posizione dello schermo. Accumulandoli ritroviamo la figura a frange.
+
+Anche con particelle di materia inviate una alla volta si osservano impatti localizzati e una distribuzione a frange.
+
+Confrontiamo le frequenze degli impatti nelle diverse regioni dello schermo, mantenendo lo stesso flusso incidente e tempi di acquisizione confrontabili. I punti delle figure successive sono campioni simulati.}
+
+\Vf{Apparato a due fenditure con emissione singola}{%
+La sorgente emette particelle singole verso una barriera con due
+fenditure. Lo schermo registra la posizione di ciascun impatto.}{\VApparato}
+
+\Vprosa{Ipotesi dei cammini indipendenti}{%
+Il programma sceglie una fenditura e genera un impatto secondo la distribuzione associata a quel cammino. I pesi dei due cammini riflettono le condizioni di emissione.
+
+Assumiamo che ciascun contributo rimanga invariato quando apriamo l'altra fenditura. La distribuzione complessiva si ottiene allora sommando i conteggi previsti per i due gruppi di particelle.
+
+Verifichiamo la previsione misurando prima con una fenditura, poi con l'altra e infine con entrambe. Le distribuzioni vanno confrontate usando flussi incidenti e tempi di acquisizione coerenti.
+
+Il profilo schematico rappresenta la somma dei contributi separati. Un eventuale scostamento sistematico dai dati richiederebbe di rivedere le ipotesi fisiche del modello.}
+
+\Vfi{Predizione del modello classico dei cammini}{%
+Misuriamo la distribuzione degli impatti con ciascuna fenditura
+aperta separatamente. Il modello dei cammini indipendenti prevede,
+con entrambe aperte, la somma dei due contributi.}{\VSommaClassica}{La previsione esclude minimi prodotti dalla cancellazione fra i due cammini.}
+
+\LabEsegui{04}{1-4}{Accumulo degli eventi sullo schermo}{La sequenza mostra impatti campionati dal modello quantistico. Ogni passaggio conserva gli eventi precedenti; l'istogramma è calcolato dagli stessi punti visualizzati sullo schermo.}{\VAccumulo}{1}
+
+\Vprosa{Dagli eventi alla distribuzione}{%
+I primi impatti appaiono dispersi. Accumulando eventi, alcune regioni si popolano più di altre e la distribuzione assume una struttura a frange.
+
+Una simulazione deve riprodurre questa distribuzione entro l'incertezza dovuta al numero finito di campioni. Il confronto riguarda le frequenze degli impatti nelle diverse regioni dello schermo.
+
+Ogni evento è localizzato. La struttura a frange appartiene all'insieme delle ripetizioni e persiste quando la presenza simultanea di più particelle nell'apparato è trascurabile.
+
+Il modello dei cammini indipendenti produce eventi localizzati, con una distribuzione priva dei minimi osservati. La scelta delle probabilità richiede quindi una diversa descrizione fisica.}
+
+\Raccordo{Che cosa cambia aprendo la seconda fenditura?}{%
+L'accumulo degli impatti ha mostrato una distribuzione a frange. Per capire quali ipotesi rivedere nel modello, confrontiamo ora lo stesso apparato con una sola apertura e con entrambe. Il punto da chiarire è se il contributo di un cammino rimanga invariato quando rendiamo disponibile anche l'altro.}
+
+\Vduerov{Il confronto fra una e due fenditure}{%
+Con una sola fenditura aperta osserviamo la distribuzione propria
+di quell'apertura, con un allargamento del profilo.
+
+Aprendo anche la seconda compaiono le frange dovute all'interferenza
+fra i due cammini. Il confronto permette di isolare l'effetto della
+loro presenza simultanea.}{\VUnaVsDue}
+
+\Vfi{Confronto fra modelli di interferenza}{Le curve illustrano le previsioni di due modelli a parità di illuminazione incidente: cammini indipendenti e cammini coerenti. Sono profili teorici; il confronto sperimentale è discusso da Haroche e Raimond, sezione 2.2.}{\VPrevisioneControDato}{In alcune regioni, a parità di emissione incidente, l'apertura della seconda fenditura riduce il numero di impatti.}
+
+\LabVerifica{04}
+
+\Vprosa{Test dell'ipotesi dei cammini indipendenti}{%
+Nei minimi della figura, le due aperture producono insieme meno impatti di una sola, a parità di emissione incidente. Il calcolo basato sulla somma dei contributi separati manca questo risultato.
+
+La difficoltà riguarda le ipotesi del modello. Abbiamo assunto che ciascun cammino conservi la distribuzione misurata con l'altra apertura chiusa. Gli esperimenti mostrano che questa indipendenza è insufficiente.
+
+La regola di addizione delle probabilità per eventi che si escludono resta valida. Occorre rivedere le distribuzioni assegnate e la descrizione dell'apparato che le determina.
+
+\begin{giaincontrato}
+Sommando due istogrammi di conteggi positivi, nessuna colonna può diventare più bassa di entrambe le colonne iniziali.
+\end{giaincontrato}
+
+Più campioni migliorano la stima della distribuzione prevista. Uno scostamento sistematico dai dati richiede di riesaminare le ipotesi.}
+
+\Vfrase{L'apparato determina la distribuzione}{La distribuzione dipende dalla presenza delle due aperture. Esaminiamo anche l'effetto di un rivelatore che registra il cammino, prima di costruire la rappresentazione mediante ampiezze.}
+
+\Vf{Rivelazione del cammino}{%
+Aggiungiamo un rivelatore capace di distinguere la fenditura attraversata e lasciamo proseguire la particella. La simulazione deve includere l'interazione con questo nuovo elemento dell'apparato.}{\VRivelatoreCammino}
+
+\Vprosa{Distinguibilità del cammino e visibilità}{%
+Un rivelatore che distingue completamente i cammini associa a ciascuna alternativa una traccia riconoscibile. Questa interazione modifica la distribuzione degli impatti, dalla quale scompaiono le frange.
+
+Nel modello ideale, che conserva i contributi dei singoli cammini, la distribuzione risultante coincide con la loro somma. Una distinzione parziale può lasciare frange di contrasto ridotto, secondo la coerenza residua.
+
+Il simulatore deve quindi rappresentare anche gli stati del rivelatore e il loro legame con il cammino. La sola posizione finale della particella fornisce una descrizione incompleta dell'esperimento.
+
+L'effetto riguarda un'interazione fisica e si osserva anche quando lo scambio di energia è trascurabile. La lettura successiva della registrazione rende accessibile una traccia già prodotta nell'apparato.}
+
+\Vsnodo{3}{Dalla probabilità alle ampiezze}{%
+Contributi coerenti e cammini indistinguibili producono frange. Una registrazione completa del cammino elimina questa interferenza.}{%
+Le ampiezze descrivono contributi capaci di rafforzarsi o compensarsi. Per includere il rivelatore occorre rappresentarne la correlazione con i cammini.}{\VPrevisioneControDato}
+
+\Vfp{1}{Le ampiezze rappresentate con frecce}{Associamo a ciascuna alternativa una freccia. La lunghezza rappresenta il modulo dell'ampiezza; l'orientazione rappresenta la fase rispetto a un riferimento. Quando le alternative possono interferire, combiniamo le frecce prima di ricavare le probabilità.}{\VFrecceAmpiezza}
+
+\Vprosa{Ampiezze quantistiche nello stato simulato}{%
+A ciascuna alternativa indistinguibile il modello assegna un'ampiezza quantistica, rappresentata da una freccia. La lunghezza esprime il modulo; la direzione esprime la fase relativa a un riferimento.
+
+Nel programma, la freccia può essere memorizzata mediante due componenti numeriche. La somma delle ampiezze corrisponde alla somma delle componenti.
+
+Ampiezze allineate si rinforzano; ampiezze opposte si cancellano. La probabilità assegnata a un esito deriva dalla freccia risultante, dopo la ricombinazione delle alternative.
+
+La rappresentazione riproduce massimi e minimi della figura di interferenza e ne descrive lo spostamento quando varia la fase.}
+
+\Vf{Rinforzo e cancellazione delle ampiezze}{%
+Ampiezze allineate producono una risultante maggiore. Ampiezze
+quasi opposte possono compensarsi: la probabilità dell'impatto
+nella regione considerata si riduce.}{\VFrecceAmpiezza}
+
+\Gframe{1-3}{Calcolo della probabilità in una regione dello schermo}{Selezioniamo una posizione e ricombiniamo le ampiezze dei due cammini. Variando la posizione cambia la fase relativa e quindi il peso assegnato a quella regione.}{\GPosizioneAmpiezza}
+
+\LabDiscussione{04}
+
+\Vprosa{Dalle frecce alle probabilità degli impatti}{Nel modello suddividiamo lo schermo in piccole regioni. A ciascuna associamo le frecce dei cammini che vi conducono. Quando i cammini possono interferire, sommiamo le frecce conservandone le orientazioni.
+
+Il peso della regione è il quadrato della lunghezza della freccia risultante. Una risultante nulla assegna peso zero; una risultante più lunga assegna un peso maggiore.
+
+Dividiamo ogni peso per la somma dei pesi delle regioni considerate. Otteniamo così le probabilità, che complessivamente valgono il 100\%.
+
+Il programma estrae le posizioni secondo queste probabilità. Ripetendo l'estrazione costruisce la distribuzione degli impatti simulati.}
+
+\Vduerov{Distribuzioni classiche e ampiezze quantistiche}{%
+Una distribuzione classica assegna pesi alle alternative e descrive l'incertezza su un valore definito nel modello. La sua evoluzione combina probabilità positive.
+
+Un esperimento interferometrico richiede anche la fase relativa. La descrizione mediante ampiezze conserva questa informazione e produce previsioni diverse dopo la ricombinazione.}{\VProbabilitaDueSensi}
+
+\Vprosa{Validazione della rappresentazione mediante ampiezze}{%
+La descrizione mediante ampiezze riproduce le frange e permette di calcolarne lo spostamento quando cambia la fase relativa. Il controllo riguarda così più condizioni dello stesso apparato.
+
+Il campionamento delle probabilità risultanti produce eventi localizzati. Aumentando il numero delle ripetizioni, l'istogramma rende sempre più riconoscibile la distribuzione prevista.
+
+Il programma calcola le previsioni del modello quantistico usando un computer classico.}
+
+\Vfrase{Cammini distinguibili: addizione delle probabilità}{%
+Quando il cammino è registrato in modo completo,
+l'interferenza scompare dalla distribuzione sullo schermo.
+I contributi dei due cammini si sommano allora come probabilità.}
+
+
+
+\input{q000_percorso_bloch}
+
+\end{document}

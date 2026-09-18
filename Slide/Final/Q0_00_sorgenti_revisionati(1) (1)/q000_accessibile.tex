@@ -1,0 +1,318 @@
+% =====================================================================
+% Q0.00 -- Revisione accessibile dei tecnicismi, settembre 2026
+% Lessico divulgativo: fenomeno prima del nome, nessun formalismo di gate.
+% =====================================================================
+
+\newcommand{\AEsitoBars}[3]{% shift, pA, label
+ \begin{scope}[shift={#1}]
+  \node[gsmall] at (.85,1.58) {#3};
+  \Gbars{(0,0)}{#2}{1.20}
+ \end{scope}}
+
+\newcommand{\APreparazioniSemplici}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.55}{Preparazione}\Gpanelhead{0}{Lettura A/B}\Gpanelhead{4.55}{Informazione conservata}
+  \foreach \y/\lab/\pa/\nota in {1.05/{preparazione A}/1/{A sempre},0/{preparazione intermedia}/.5/{A e B possibili},-1.05/{preparazione B}/0/{B sempre}}{
+   \node[gbox,minimum width=2.75cm] at (-4.55,\y) {\lab};
+   \begin{scope}[shift={(-.70,\y-.38)},scale=.65]\Gbars{(0,0)}{\pa}{1.05}\end{scope}
+   \node[gsmall,text width=3.4cm] at (4.55,\y) {\nota};}
+  \Gcaption{La stessa lettura restituisce soltanto frequenze di A e B. Preparazioni diverse possono richiedere altri dati per prevedere trasformazioni successive.}
+ \end{Gwide}}
+
+\newcommand{\AFaseSenzaSfera}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.75}{Stesse frequenze iniziali}\Gpanelhead{3.75}{Differenza da conservare}
+  \foreach \y/\lab/\ang in {.75/{preparazione 1}/20,-.75/{preparazione 2}/160}{
+    \node[gbox,minimum width=2.45cm] at (-5.35,\y) {\lab};
+    \begin{scope}[shift={(-3.85,\y-.42)},scale=.70]\Gbars{(0,0)}{.5}{1.15}\end{scope}
+    \draw[corsoRosso,line width=1.5pt,-{Latex[length=2.2mm]}] (1.55,\y)--++({1.25*cos(\ang)},{1.25*sin(\ang)});
+    \draw[pianoFisico,line width=1.5pt,-{Latex[length=2.2mm]}] (3.10,\y)--++({1.25*cos(0)},{1.25*sin(0)});
+  }
+  \node[gsmall,text width=5.7cm] at (-4.60,-1.95) {la lettura A/B dà 50\% e 50\% in entrambi i casi};
+  \node[gsmall,text width=5.9cm] at (3.40,-1.95) {la relazione fra i contributi è diversa e può cambiare il risultato dopo una trasformazione};
+  \Gcaption{Il simulatore non può fermarsi alle frequenze iniziali: deve conservare anche la relazione fra i due contributi.}
+ \end{Gwide}}
+
+\newcommand{\ATrasformazioneDistingue}{%
+ \begin{Gwide}
+  \Gpanelhead{-5.05}{Preparazione}\Gpanelhead{-.35}{Stessa trasformazione}\Gpanelhead{3.85}{Lettura finale}
+  \foreach \y/\lab/\out/\pa in {.82/{prima}/A/1,-.82/{seconda}/B/0}{
+    \node[gsmall,anchor=east,text width=1.6cm,align=right] at (-4.42,\y) {\lab};
+    \begin{scope}[shift={(-3.95,\y-.38)},scale=.56]\Gbars{(0,0)}{.5}{1.05}\end{scope}
+    \draw[gtime] (-2.75,\y)--(-1.55,\y);
+    \node[gbox,draw=pianoCodice,fill=corsoOcraChiaro,minimum width=2.55cm] at (-.35,\y) {trasformazione};
+    \draw[gtime] (1.00,\y)--(2.20,\y);
+    \begin{scope}[shift={(2.80,\y-.48)},scale=.65]\Gbars{(0,0)}{\pa}{1.15}\end{scope}
+    \node[gsmall,text=corsoRosso] at (5.40,\y) {esito \out};
+  }
+  \Gcaption{Due preparazioni indistinguibili nella prima lettura diventano distinguibili dopo la stessa trasformazione.}
+ \end{Gwide}}
+
+\newcommand{\AProceduraQuattroPassi}{%
+ \begin{Gwide}
+  \foreach \x/\tit/\txt in {-5.35/Preparazione/{due ampiezze},-1.80/Trasformazione/{fase relativa},1.80/Ricombinazione/{somma delle ampiezze},5.35/Misura/{A oppure B}}{%
+    \node[ghead] at (\x,.55) {\tit};
+    \node[gtext,text width=2.8cm] at (\x,-.35) {\txt};}
+  \foreach \xa/\xb in {-4.05/-3.10,-.50/.50,3.10/4.05}{\draw[gtime] (\xa,.05)--(\xb,.05);}
+  \Gcaption{L'ordine delle trasformazioni determina le probabilità della misura finale.}
+ \end{Gwide}}
+
+\newcommand{\AProtocolloCaso}[1]{%
+ \begin{Gwide}
+  \Gpanelhead{-4.95}{Preparazione}\Gpanelhead{-1.7}{Operazione intermedia}\Gpanelhead{1.75}{Ricombinazione}\Gpanelhead{5.25}{Risultato}
+  \node[gbox,minimum width=2.25cm] at (-5.0,.55) {due ampiezze};
+  \draw[corsoRosso,line width=1.6pt,-{Latex[length=2.3mm]}] (-5.45,-.25)--(-4.65,-.25);
+  \draw[pianoFisico,line width=1.6pt,-{Latex[length=2.3mm]}] (-5.45,-.75)--(-4.65,-.75);
+  \draw[gtime] (-3.75,.05)--(-2.95,.05);
+  \ifnum#1=0
+    \node[gbox,draw=pianoCodice,fill=corsoOcraChiaro,minimum width=2.65cm] at (-1.65,.05) {fase invariata};
+    \def\lab{A certo}\def\pa{1}
+  \else
+    \node[gbox,draw=pianoCodice,fill=corsoOcraChiaro,minimum width=2.65cm] at (-1.65,.05) {fase invertita};
+    \def\lab{B certo}\def\pa{0}
+  \fi
+  \draw[gtime] (-.25,.05)--(.75,.05);
+  \node[gbox,minimum width=2.35cm] at (1.75,.05) {somma dei\gbr contributi};
+  \draw[gtime] (3.10,.05)--(3.90,.05);
+  \begin{scope}[shift={(4.40,-.55)},scale=.78]\Gbars{(0,0)}{\pa}{1.35}\end{scope}
+  \node[gsmall,text=corsoRosso] at (5.25,1.47) {\lab};
+  \Gcaption{La ricombinazione converte la differenza di fase in probabilità diverse per la misura finale.}
+ \end{Gwide}}
+
+\newcommand{\AInterazioneCoppia}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.95}{Due sistemi separati}\Gpanelhead{0}{Interazione}\Gpanelhead{4.95}{Coppia dopo l'interazione}
+  \node[gbox] at (-5.55,.65) {A};\node[gbox] at (-4.35,-.65) {A};
+  \draw[gtime] (-3.55,.05)--(-1.65,.05);
+  \node[gbox,draw=pianoCodice,fill=corsoOcraChiaro,minimum width=2.9cm,minimum height=1.3cm] at (0,.05) {i due sistemi\gbr interagiscono};
+  \draw[gtime] (1.65,.05)--(3.25,.05);
+  \draw[gpanel,fill=corsoAzzurroChiaro!20] (3.65,-1.30) rectangle (6.22,1.55);
+  \node[gsmall,anchor=west] at (3.90,.95) {AA possibile};
+  \node[gsmall,anchor=west] at (3.90,.35) {BB possibile};
+  \draw[corsoRosso,line width=1.4pt,-{Latex[length=2.2mm]}] (4.05,-.55)--(5.60,-.55);
+  \node[gsmall,text width=3.2cm] at (4.95,-1.0) {relazione fra i due esiti};
+  \Gcaption{L'interazione può creare una relazione che riguarda la coppia, non i due sistemi presi separatamente.}
+ \end{Gwide}}
+
+\newcommand{\AEntanglementSemplice}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.85}{Preparazione separata}\Gpanelhead{3.85}{Preparazione della coppia}
+  \foreach \x/\lab in {-5.0/{sistema 1},-2.7/{sistema 2}}{\node[gbox,minimum width=1.95cm] at (\x,.45) {\lab};}
+  \draw[gtime] (-3.85,-.05)--(-3.85,-.85);
+  \node[gsmall,text width=4.7cm] at (-3.85,-1.42) {descrizioni indipendenti};
+  \draw[gpanel,fill=corsoAzzurroChiaro!20] (1.35,-1.32) rectangle (6.35,1.42);
+  \node[gbox,minimum width=1.20cm] at (2.15,.58) {AA};
+  \node[gbox,minimum width=1.20cm] at (5.55,.58) {BB};
+  \draw[corsoRosso,line width=1.4pt,<->] (2.80,.58)--(4.90,.58);
+  \node[gsmall,text width=4.2cm] at (3.85,-.72) {una descrizione unica\gbr per la coppia};
+  \Gcaption{Quando le previsioni non si ottengono assegnando una descrizione indipendente a ciascun sistema, parliamo di entanglement.}
+ \end{Gwide}}
+
+\newcommand{\ALettureDiverseCoppia}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.75}{Prima modalità di lettura}\Gpanelhead{3.75}{Seconda modalità di lettura}
+  \GJointTable{(-3.75,.08)}{4}{0}{0}{4}{}
+  \GJointTable{(3.75,.08)}{2}{2}{2}{2}{}
+  \node[gsmall,text width=5.6cm] at (-3.75,-1.84) {mostra soltanto coppie concordi};
+  \node[gsmall,text width=5.6cm] at (3.75,-1.84) {la seconda misura può distinguere le preparazioni};
+  \Gcaption{Ogni scelta di misura usa nuove coppie preparate nello stesso modo.}
+ \end{Gwide}}
+
+\renewcommand{\RMarginaliProgressive}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.65}{Otto coppie registrate}\Gpanelhead{4.10}{Frequenze individuali}
+  \GJointTable{(-3.5,0)}{4}{0}{0}{4}{}
+  \only<1,3>{\draw[pianoFisico,line width=1.15pt,rounded corners=1mm] (-1.95,-.88) rectangle (-1.29,.90);}
+  \only<2-3>{\draw[pianoTeorico,line width=1.15pt,rounded corners=1mm] (-4.57,-1.55) rectangle (-2.47,-1.00);}
+  \draw[gtime] (-.65,.05)--(.75,.05);
+  \begin{scope}[shift={(1.85,-.66)},scale=.83]\Gbars{(0,0)}{.5}{1.75}\end{scope}
+  \node[gsmall,text=pianoFisico] at (2.62,1.32) {sistema 1};
+  \node[gnote,text=pianoFisico] at (2.62,-1.36) {totali per riga};
+  \visible<2->{%
+   \begin{scope}[shift={(4.85,-.66)},scale=.83]\Gbars{(0,0)}{.5}{1.75}\end{scope}
+   \node[gsmall,text=pianoTeorico] at (5.62,1.32) {sistema 2};
+   \node[gnote,text=pianoTeorico] at (5.62,-1.36) {totali per colonna};}
+  \only<1>{\Gcaption{Quattro esiti A e quattro B per il primo sistema: ogni riga riunisce i possibili risultati del secondo.}}
+  \only<2>{\Gcaption{Quattro esiti A e quattro B anche per il secondo sistema: ogni colonna riunisce i risultati del primo.}}
+  \only<3>{\Gcaption{Le frequenze individuali si ricavano dalle stesse otto prove. I soli totali lasciano fuori le associazioni fra gli esiti.}}
+ \end{Gwide}}
+
+\newcommand{\ASoloSistema}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.75}{Descrizione completa}\Gpanelhead{3.75}{Guardiamo soltanto il sistema}
+  \begin{scope}[shift={(-3.75,.10)}]\GGlobalPair{(0,0)}{0}\end{scope}
+  \begin{scope}[shift={(3.75,.10)}]
+   \node[gbox,minimum width=1.15cm] at (-1.2,.65) {A};
+   \node[gbox,draw=pianoTeorico,fill=corsoVerdeChiaro,minimum width=1.15cm] at (-1.2,-.65) {B};
+   \draw[corsoRosso,line width=1.25pt,rounded corners=1.5mm] (-1.95,-1.08) rectangle (-.45,1.08);
+   \node[gsmall,text width=4.9cm] at (1.65,.05) {previsioni sulle sole letture del sistema};
+  \end{scope}
+  \Gcaption{La descrizione completa conserva anche le relazioni con l'ambiente. Le osservazioni sul solo sistema non le mostrano tutte.}
+ \end{Gwide}}
+
+\renewcommand{\VIIIDescrizioneLocale}{\ASoloSistema}
+\renewcommand{\VIIIInfoNelleRelazioni}{\ASoloSistema}
+\renewcommand{\VIIINomeDecoerenza}{\GEnvironmentCompare{180}{0}{frange assenti sul solo sistema}}
+\renewcommand{\VIIITracciaNessuna}{\GEnvironmentCompare{0}{1}{tracce uguali}}
+\renewcommand{\VIIITracciaParziale}{\GEnvironmentCompare{120}{.5}{tracce in parte diverse}}
+\renewcommand{\VIIITracciaForte}{\GEnvironmentCompare{180}{0}{tracce diverse}}
+\renewcommand{\VIIIFrangeTreStadi}{%
+ \begin{Gwide}
+  \foreach \off/\v/\lab in {-4.70/1/{contrasto 100\%},0/.5/{contrasto 50\%},4.70/0/{contrasto 0\%}}{
+   \node[ghead] at (\off,1.95) {\lab};\GVisibilityPlot{(\off,.15)}{\v}}
+  \Gcaption{Stessa scala verticale da 0 a 1. Probabilità di A dopo la ricombinazione; le tracce ambientali riducono il contrasto.}
+ \end{Gwide}}
+\renewcommand{\VIIITracciaNonLetta}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.6}{Traccia fisica}\Gpanelhead{.45}{Ambiente non letto}\Gpanelhead{4.85}{Letture sul sistema}
+  \node[gbox,minimum width=1.8cm] (q) at (-4.7,.1) {sistema};
+  \node[gbox,draw=pianoCodice,fill=corsoOcraChiaro,minimum width=2.65cm,minimum height=1.75cm] (e) at (.20,.1) {tracce\gbr distinguibili};
+  \draw[gcor] (q.east)--(e.west);
+  \GVisibilityPlot{(4.95,.1)}{0}
+  \node[gsmall] at (-4.6,-1.38) {interazione già avvenuta};
+  \Gcaption{Non leggere l'ambiente non cambia la distribuzione prevista per le letture sul solo sistema.}
+ \end{Gwide}}
+\renewcommand{\VIIINonRumore}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.65}{Fasi variabili fra ripetizioni}\Gpanelhead{3.65}{Tracce nell'ambiente}
+  \foreach \x/\phi in {-5.5/0,-3.65/110,-1.8/210}{
+   \draw[corsoTesto!40] (\x,.20) circle (.58);
+   \draw[gstate] (\x,.20)--++({.58*cos(\phi)},{.58*sin(\phi)});}
+  \node[gsmall] at (-3.65,-1.10) {media su evoluzioni differenti};
+  \GGlobalPair{(3.65,.15)}{0}
+  \Gcaption{Due cause possono ridurre il contrasto locale. Per distinguerle bisogna conoscere l'interazione fisica.}
+ \end{Gwide}}
+\renewcommand{\VIIIRecupero}{%
+ \begin{Gwide}
+  \Gpanelhead{-5}{Preparazione}\Gpanelhead{-1.8}{Traccia}\Gpanelhead{1.6}{Intervento inverso}\Gpanelhead{5.1}{Lettura}
+  \draw[corsoTesto,line width=1.0pt] (-6.35,.64)--(6.3,.64);
+  \draw[pianoCodice,line width=1.0pt] (-6.35,-.66)--(3.5,-.66);
+  \node[gsmall,anchor=east] at (-6.42,.64) {sistema};\node[gsmall,anchor=east,text=pianoCodice] at (-6.42,-.66) {ambiente};
+  \foreach \x/\lab in {-1.8/{interazione},1.6/{operazione inversa}}{
+   \node[gbox,draw=pianoCodice,fill=corsoOcraChiaro,minimum width=2.45cm,minimum height=2.1cm] at (\x,-.01) {\lab};}
+  \Gmeasure{(5.7,.64)}
+  \node[gsmall,text=corsoRosso] at (5.25,-.42) {frange recuperate};
+  \node[gsmall,text=pianoCodice] at (3.65,-1.23) {ambiente riportato allo stato iniziale};
+  \node[gsmall] at (-5,-1.50) {sistema e ambiente\gbr inizialmente separati};
+  \Gcaption{Esempio ideale: se l'ambiente è piccolo e controllabile, invertire l'interazione può far ricomparire l'interferenza.}
+ \end{Gwide}}
+
+% Ulteriori sostituzioni testuali nelle figure attive.
+\renewcommand{\GEnvironmentCompare}[3]{%
+ \begin{Gwide}
+  \Gpanelhead{-5.15}{Alternative del sistema}\Gpanelhead{-.75}{Tracce nell'ambiente}\Gpanelhead{4.65}{Esito A dopo ricombinazione}
+  \node[gbox,minimum width=1.25cm] (a) at (-5.6,.7) {A};
+  \node[gbox,draw=pianoTeorico,fill=corsoVerdeChiaro,minimum width=1.25cm] (b) at (-5.6,-.7) {B};
+  \draw[pianoFisico,line width=1.3pt] (a.east)--(-3.10,.70);\draw[pianoTeorico,line width=1.3pt,dashed] (b.east)--(-3.10,-.70);
+  \begin{scope}[shift={(-.75,.10)}]\GEnvironmentState{#1}\end{scope}
+  \node[gsmall] at (-.75,-1.65) {#3};
+  \node[gnote,text=pianoFisico] at (-1.40,1.49) {legata ad A};
+  \node[gnote,text=pianoTeorico] at (.05,1.15) {legata a B};
+  \draw[gtime] (1.00,.0)--(2.17,.0);
+  \GVisibilityPlot{(4.72,.10)}{#2}
+  \pgfmathtruncatemacro\gvis{100*#2}\node[gsmall,text=corsoRosso] at (4.72,1.62) {contrasto \gvis\%};
+  \Gcaption{Pesi dei cammini A/B costanti prima della ricombinazione. L'ambiente conserva tracce delle alternative.}
+ \end{Gwide}}
+
+\renewcommand{\GGlobalPair}[2]{% shift, local flag
+ \begin{scope}[shift={#1}]
+  \ifnum#2=1\def\gec{corsoTesto!35}\def\gfill{corsoGrigioChiaro}\else\def\gec{pianoCodice}\def\gfill{corsoOcraChiaro}\fi
+  \foreach \y/\s/\e/\c in {.62/A/{traccia legata ad A}/pianoFisico,-.62/B/{traccia legata a B}/pianoTeorico}{
+   \node[gbox,draw=\c,fill=\c!10,minimum width=.86cm] (s) at (-1.6,\y) {\s};
+   \node[gbox,draw=\gec,fill=\gfill,text=\gec,minimum width=2.65cm,font=\fontsize{9}{10}\selectfont] (e) at (1.15,\y) {\e};
+   \draw[\gec,line width=1.3pt] (s.east)--(e.west);}
+  \ifnum#2=0
+   \draw[corsoRosso,line width=1pt,<->] (-.45,-.49)--(-.45,.49);
+   \node[gsmall,text=corsoRosso] at (0,-1.42) {relazione fra i due contributi};
+  \else
+   \draw[corsoRosso,line width=1.25pt,rounded corners=1.5mm] (-2.24,-1.10) rectangle (-.98,1.10);
+   \node[gsmall,text=corsoRosso] at (0,-1.42) {letture sul solo sistema};
+  \fi
+ \end{scope}}
+
+\renewcommand{\VIIQuattroEsitiAB}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.7}{Coppia preparata}\Gpanelhead{3.6}{Quattro esiti possibili}
+  \node[gbox,minimum width=1.85cm] (q1) at (-5.1,.72) {sistema 1};
+  \node[gbox,draw=pianoTeorico,fill=corsoVerdeChiaro,minimum width=1.85cm] (q2) at (-5.1,-.72) {sistema 2};
+  \draw[corsoTesto,line width=.95pt] (q1.east)--(-2.3,.72);\Gmeasure{(-2.3,.72)}
+  \draw[corsoTesto,line width=.95pt] (q2.east)--(-2.3,-.72);\Gmeasure{(-2.3,-.72)}
+  \draw[gtime] (-1.4,0)--(.55,0);
+  \foreach \x/\y/\lab in {2.4/.60/AA,4.5/.60/AB,2.4/-.72/BA,4.5/-.72/BB}{
+   \node[gbox,draw=corsoRosso,fill=corsoRosa!65,minimum width=1.75cm,minimum height=1.0cm] at (\x,\y) {\lab};}
+  \node[gsmall] at (3.5,-1.70) {una coppia di risultati per esecuzione};
+  \Gcaption{La prima lettera identifica il risultato del sistema 1; la seconda quello del sistema 2. Misura di entrambi i qubit nella base A/B.}
+ \end{Gwide}}
+
+\renewcommand{\VIIRipetizioniAB}{%
+ \begin{Gwide}
+  \only<1>{\def\gn{1}\def\gaa{1}\def\gbb{0}}
+  \only<2>{\def\gn{4}\def\gaa{2}\def\gbb{2}}
+  \only<3->{\def\gn{8}\def\gaa{4}\def\gbb{4}}
+  \Gpanelhead{-4.4}{Registro degli esiti}\Gpanelhead{3.8}{Conteggi nella lettura A/B}
+  \node[gsmall,text=pianoFisico] at (-4.55,1.56) {sistema 1};\node[gsmall,text=pianoTeorico] at (-3.15,1.56) {sistema 2};
+  \foreach \i/\a/\b in {1/A/A,2/B/B,3/A/A,4/B/B,5/B/B,6/A/A,7/A/A,8/B/B}{
+   \pgfmathsetmacro\yy{1.10-.38*(\i-1)}
+   \ifnum\i>\gn\def\gc{corsoGrigio}\else\def\gc{corsoTesto}\fi
+   \node[gsmall,text=\gc,anchor=east] at (-5.45,\yy) {\i};
+   \ifnum\i>\gn
+    \node[gsmall,text=corsoGrigio] at (-4.55,\yy) {--};\node[gsmall,text=corsoGrigio] at (-3.15,\yy) {--};
+   \else
+    \node[gtext,text=pianoFisico] at (-4.55,\yy) {\a};\node[gtext,text=pianoTeorico] at (-3.15,\yy) {\b};
+    \draw[corsoGrigio] (-4.1,\yy)--(-3.6,\yy);
+   \fi}
+  \draw[gtime] (-1.6,.1)--(.80,.1);
+  \GJointTable{(3.60,.1)}{\gaa}{0}{0}{\gbb}{}
+  \node[gsmall] at (3.6,-1.76) {\gn\ \ifnum\gn=1 ripetizione registrata\else ripetizioni registrate\fi};
+  \Gcaption{Registro numerico illustrativo. Ogni riga aggiorna una casella; i totali contano i risultati di ciascun sistema.}
+ \end{Gwide}}
+
+\newcommand{\ATabellaCongiuntaAccessibile}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.80}{Tabella delle coppie}\Gpanelhead{4.25}{Conteggi individuali}
+  \GJointTable{(-3.5,.0)}{50}{0}{0}{50}{\%}
+  \draw[gtime] (-.8,.15)--(.8,.15);
+  \begin{scope}[shift={(2.0,-.65)},scale=.84]\Gbars{(0,0)}{.5}{1.75}\end{scope}
+  \begin{scope}[shift={(4.85,-.65)},scale=.84]\Gbars{(0,0)}{.5}{1.75}\end{scope}
+  \node[gsmall,text=pianoFisico] at (2.75,1.45) {sistema 1};\node[gsmall,text=pianoTeorico] at (5.6,1.45) {sistema 2};
+  \node[gsmall] at (4.15,-1.62) {stessa probabilità per A e B};
+  \Gcaption{Le somme per righe e colonne danno i conteggi individuali; la tabella conserva anche le associazioni fra gli esiti.}
+ \end{Gwide}}
+\renewcommand{\VIIOrdineLocaleGlobaleAB}{\ATabellaCongiuntaAccessibile}
+
+\renewcommand{\VIICoppieUgualiAB}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.4}{Coppie di esiti}\Gpanelhead{3.5}{Tabella nella lettura scelta}
+  \foreach \i/\a in {1/A,2/B,3/A,4/B,5/B,6/A}{
+   \pgfmathsetmacro\yy{1.12-.43*(\i-1)}
+   \edef\b{\a}
+   \node[gtext,text=pianoFisico] at (-5.05,\yy) {\a};
+   \node[gtext,text=pianoTeorico] at (-3.35,\yy) {\b};
+   \draw[corsoGrigio,line width=.7pt] (-4.7,\yy)--(-3.7,\yy);}
+  \draw[gtime] (-1.65,.0)--(.55,.0);
+  \GJointTable{(3.5,.0)}{50}{0}{0}{50}{\%}
+  \Gcaption{Le coppie a sinistra illustrano gli esiti ammessi; la tabella indica la distribuzione prevista in questa lettura.}
+ \end{Gwide}}
+\renewcommand{\VIICoppieOpposteAB}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.4}{Coppie di esiti}\Gpanelhead{3.5}{Tabella nella lettura scelta}
+  \foreach \i/\a in {1/A,2/B,3/A,4/B,5/B,6/A}{
+   \pgfmathsetmacro\yy{1.12-.43*(\i-1)}
+   \if A\a\def\b{B}\else\def\b{A}\fi
+   \node[gtext,text=pianoFisico] at (-5.05,\yy) {\a};
+   \node[gtext,text=pianoTeorico] at (-3.35,\yy) {\b};
+   \draw[corsoGrigio,line width=.7pt] (-4.7,\yy)--(-3.7,\yy);}
+  \draw[gtime] (-1.65,.0)--(.55,.0);
+  \GJointTable{(3.5,.0)}{0}{50}{50}{0}{\%}
+  \Gcaption{Le coppie a sinistra illustrano gli esiti ammessi; la tabella indica la distribuzione prevista in questa lettura.}
+ \end{Gwide}}
+
+\renewcommand{\VIIDiversiStatiCongiunti}{%
+ \begin{Gwide}
+  \Gpanelhead{-4.75}{Indipendenti}\Gpanelhead{0}{Sempre uguali}\Gpanelhead{4.75}{Sempre opposti}
+  \begin{scope}[shift={(-4.75,.0)},scale=.82]\GJointTable{(0,0)}{25}{25}{25}{25}{\%}\end{scope}
+  \begin{scope}[scale=.82]\GJointTable{(0,0)}{50}{0}{0}{50}{\%}\end{scope}
+  \begin{scope}[shift={(4.75,.0)},scale=.82]\GJointTable{(0,0)}{0}{50}{50}{0}{\%}\end{scope}
+  \node[gsmall] at (0,-1.83) {in tutti i casi: conteggi individuali 50/50 per entrambi i sistemi};
+  \Gcaption{Tre distribuzioni teoriche nella stessa lettura A/B. Gli stessi conteggi individuali sono compatibili con relazioni differenti.}
+ \end{Gwide}}

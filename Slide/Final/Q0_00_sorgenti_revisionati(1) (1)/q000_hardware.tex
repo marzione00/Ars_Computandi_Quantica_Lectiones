@@ -1,0 +1,373 @@
+% Parte X: 15 frame, inclusa la copertina. Schemi originali, non in scala.
+% A/B designano due stati scelti della piattaforma. Nessuna notazione di Dirac.
+\newcommand{\FonteIoni}{\href{https://arxiv.org/abs/1904.04178}{Bruzewicz et al., Appl. Phys. Rev. (2019)}.}
+\newcommand{\FonteCircuiti}{\href{https://arxiv.org/abs/1905.13641}{Kjaergaard et al., Annu. Rev. Condens. Matter Phys. (2020)}.}
+\newcommand{\FonteAtomi}{\href{https://www.nature.com/articles/s41586-023-06927-3}{Bluvstein et al., Nature (online 2023; volume 2024)}.}
+\newcommand{\FonteSpin}{\href{https://arxiv.org/abs/2112.08863}{Burkard et al., Rev. Mod. Phys. (2023)}.}
+\newcommand{\FonteOttica}{\href{https://www.nature.com/articles/35051009}{Knill, Laflamme e Milburn, Nature (2001)}.}
+\newcommand{\FonteQEC}{\href{https://arxiv.org/abs/quant-ph/9601029}{Steane, Proc. R. Soc. A (1996)}.}
+\newcommand{\FonteWillow}{\href{https://www.nature.com/articles/s41586-024-08449-y}{Google Quantum AI, Nature (online 2024; volume 2025)}.}
+\newcommand{\FonteControllo}{\href{https://www.nist.gov/quantum-information-science/quantum-computing-explained}{NIST, Quantum Computing Explained}.}
+\newcommand{\FonteMonroe}{\href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.75.4714}{Monroe et al., Phys. Rev. Lett. (1995)}.}
+\newcommand{\FonteCirac}{\href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.74.4091}{Cirac e Zoller, Phys. Rev. Lett. (1995)}.}
+
+% Elementi fisici ricorrenti: computer, chip, atomo localizzato e impulso.
+\newcommand{\DHComputer}[2]{%
+ \begin{scope}[shift={#1}]
+  \draw[pianoFisico,fill=corsoAzzurroChiaro!30,rounded corners=1mm,line width=1pt] (-.8,-.42) rectangle (.8,.62);
+  \draw[pianoFisico,line width=.9pt] (-.8,-.42)--(-1.02,-.67)--(1.02,-.67)--(.8,-.42);
+  \node[poltesto,text width=1.45cm] at (0,.12) {#2};
+ \end{scope}}
+\newcommand{\DHChip}[1]{%
+ \begin{scope}[shift={#1}]
+  \draw[pianoFisico,fill=corsoAzzurroChiaro!30,line width=1pt] (-.70,-.65) rectangle (.70,.65);
+  \foreach \p in {-.4,0,.4}{
+   \draw[pianoFisico] (\p,-.65)--(\p,-.92) (\p,.65)--(\p,.92);
+   \draw[pianoFisico] (-.70,\p)--(-.98,\p) (.70,\p)--(.98,\p);}
+  \foreach \x in {-.28,.28}\foreach \y in {-.25,.25}
+   \fill[pianoFisico] (\x,\y) circle (.07);
+  \draw[corsoRosso,line width=1pt] (-.28,-.25)--(.28,-.25)--(.28,.25)--(-.28,.25)--cycle;
+ \end{scope}}
+\newcommand{\DHAtomo}[3]{% centro, raggio, etichetta
+ \begin{scope}[shift={#1}]
+  \fill[corsoAzzurroChiaro!30] (0,0) circle (#2);
+  \draw[pianoFisico!70,line width=.8pt] (0,0) circle (#2);
+  \if\relax\detokenize{#3}\relax\else\node[poltesto] at (0,0) {#3};\fi
+ \end{scope}}
+\newcommand{\DHImpulso}[3]{% centro, larghezza, colore
+ \begin{scope}[shift={#1}]
+  \draw[#3,line width=1.1pt,domain=-1:1,samples=70,variable=\t]
+   plot ({#2*\t/2},{.29*exp(-3*\t*\t)*sin(1080*\t)});
+ \end{scope}}
+\newcommand{\DHLivelli}[2]{% centro, evidenzia A=0 o B=1
+ \begin{scope}[shift={#1}]
+  \draw[pianoFisico,line width=1.2pt] (-.7,-.6)--(.7,-.6);
+  \draw[pianoTeorico,line width=1.2pt] (-.7,.6)--(.7,.6);
+  \node[poltesto,anchor=west,text=pianoFisico] at (.85,-.6) {A};
+  \node[poltesto,anchor=west,text=pianoTeorico] at (.85,.6) {B};
+  \ifnum#2=0\fill[corsoRosso] (0,-.6) circle (.08);\else\fill[corsoRosso] (0,.6) circle (.08);\fi
+ \end{scope}}
+
+\newcommand{\CopHardware}{%
+ \begin{CopDisegno}
+  \fill[corsoAzzurroChiaro!30] (0,0) circle (2.6);
+  \DHChip{(0,-.7)}
+  \foreach \x in {-1.2,0,1.2}{
+   \draw[pianoCodice!45,line width=5pt] (\x,1.25)--(\x,2.15);
+   \DHAtomo{(\x,1.55)}{.19}{}
+   \draw[pianoFisico!55] (\x,1.05)--(\x,.35);}
+  \DHImpulso{(-1.95,-.65)}{1.10}{corsoRosso}
+  \draw[pianoFisico,coparrow] (1.05,-.65)--(2.65,-.65);
+  \draw[pianoFisico,fill=white] (2.32,-.95) rectangle (2.65,-.35);
+  \draw[pianoFisico,copline] (-1.5,-2.15)--(1.5,-2.15);
+  \foreach \x/\y in {-1.2/.45,-.6/.8,0/.35,.6/.65,1.2/.45}
+   \draw[corsoRosso,copline] (\x,-2.15)--++(0,\y);
+ \end{CopDisegno}}
+
+\newcommand{\DHApparato}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-5.35,1.95) {Computer di controllo};
+  \DHComputer{(-5.35,.55)}{comandi}
+  \draw[polasse] (-4.08,.55)--(-2.95,.55);
+  \DHImpulso{(-1.7,.55)}{2.0}{corsoRosso}
+  \node[poltitolo] at (-1.7,1.95) {Segnali fisici};
+  \node[polpiccolo] at (-1.7,-.25) {luce o microonde};
+  \draw[polasse] (-.48,.55)--(.45,.55);
+  \DHChip{(1.75,.55)}
+  \node[poltitolo] at (1.75,1.95) {Qubit};
+  \draw[polasse] (2.9,.55)--(4,.55);
+  \draw[pianoTeorico,fill=corsoVerdeChiaro!40,line width=1pt] (4.3,.03) rectangle (6.3,1.08);
+  \node[poltesto] at (5.3,.55) {misura};
+  \node[poltitolo] at (5.3,1.95) {Risultati};
+  \draw[pianoTeorico,polfreccia] (5.3,-.15)--(5.3,-1.3)--(-5.35,-1.3)--(-5.35,-.45);
+  \node[polpiccolo,fill=white] at (0,-1.3) {dati registrati dal computer};
+  \PolNota{Il programma stabilisce la sequenza; l'apparato applica le trasformazioni e registra le misure.}
+ \end{PolFigura}}
+
+\newcommand{\DHProprieta}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-4.9,1.95) {Polarizzazione della luce};
+  \PolFronte{(-5.85,.25)}{.7}{0}{pianoFisico}
+  \PolFronte{(-3.95,.25)}{.7}{90}{pianoTeorico}
+  \node[poltesto] at (-5.85,-.8) {H};\node[poltesto] at (-3.95,-.8) {V};
+  \Gsphere{(0,.25)}{65}{0}{1.02}
+  \node[poltitolo] at (0,1.95) {Stato del qubit};
+  \node[polpiccolo] at (0,-1.18) {stessa rappresentazione};
+  \node[poltitolo] at (4.7,1.95) {Stati interni di un atomo};
+  \DHLivelli{(4.4,.25)}{0}
+  \draw[corsoTesto!35,densely dotted] (-2.8,.25)--(-1.35,.25) (1.35,.25)--(3.35,.25);
+  \PolNota{Scegliamo due stati di riferimento e impariamo a controllarne anche le sovrapposizioni.}
+ \end{PolFigura}}
+
+\newcommand{\DHAtomoStati}{%
+ \begin{PolFigura}
+  \foreach \x/\st/\lab in {-4.75/0/{Preparazione A},4.75/1/{Preparazione B}}{
+   \node[poltitolo] at (\x,1.97) {\lab};
+   \DHAtomo{(\x,.65)}{.38}{}
+   \DHLivelli{(\x,-.73)}{\st}
+  }
+  \draw[corsoRosso,polfreccia] (-3.9,.65)--(3.9,.65);
+  \DHImpulso{(0,.65)}{2.8}{corsoRosso}
+  \node[poltesto] at (0,1.55) {impulso controllato};
+  \visible<2->{\Gsphere{(0,-.83)}{180}{0}{.63}}
+  \PolNota{I livelli indicano energie interne. L'atomo resta nella stessa regione dell'apparato.}
+ \end{PolFigura}}
+
+\newcommand{\DHTrappola}{%
+ \begin{PolFigura}
+  \draw[corsoTesto!35,dashed,rounded corners=4mm] (-5.8,-1.65) rectangle (2.2,1.65);
+  \foreach \yy in {-1.1,1.1}{
+   \draw[pianoCodice,fill=corsoOcraChiaro!55,rounded corners=1mm,line width=.9pt] (-4.8,\yy-.17) rectangle (1.15,\yy+.17);}
+  \DHAtomo{(-1.85,0)}{.35}{+}
+  \draw[pianoFisico!45,dashed] (-4.7,0)--(1.1,0);
+  \node[polpiccolo] at (-1.85,-1.80) {camera da vuoto};
+  \node[poltesto] at (-1.85,.65) {ione};
+  \node[poltitolo] at (4.6,1.95) {Elettrodi alimentati};
+  \draw[pianoCodice,line width=1pt] (1.15,1.1)--(3.3,1.1)--(3.3,.30);
+  \DHImpulso{(4.5,.3)}{2.1}{pianoCodice}
+  \node[poltesto,text width=3.7cm] at (4.55,-.75) {campi elettrici variabili\\confinano il moto};
+  \PolNota{Lo ione è un atomo con carica elettrica. Le dimensioni e gli elettrodi sono schematici.}
+ \end{PolFigura}}
+
+\newcommand{\DHControlloIone}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-3.7,2.0) {Trasformare lo stato};
+  \DHAtomo{(-3.7,.68)}{.3}{+}
+  \DHImpulso{(-5.3,.68)}{1.8}{corsoRosso}
+  \draw[corsoRosso,polfreccia] (-4.35,.68)--(-4.05,.68);
+  \Gsphere{(-3.7,-.75)}{65}{0}{.72}
+  \node[polpiccolo] at (-3.7,-1.72) {durata e fase dell'impulso};
+  \draw[corsoGrigio] (0,-1.85)--(0,1.7);
+  \node[poltitolo] at (3.65,2.0) {Leggere lo stato};
+  \foreach \yy/\lab in {.7/A,-.8/B}{
+   \DHAtomo{(1.4,\yy)}{.22}{+}
+   \node[poltesto,anchor=east] at (.95,\yy) {\lab};
+   \draw[pianoFisico,fill=corsoAzzurroChiaro!30] (5.3,\yy-.27) rectangle (5.6,\yy+.27);
+  }
+  \foreach \ang in {-22,0,22}{
+   \draw[pianoCodice,polfreccia] (1.8,.7)--(4.95,{.7+.9*sin(\ang)});}
+  \node[polpiccolo] at (3.75,1.28) {luce raccolta};
+  \node[polpiccolo] at (3.75,-.8) {assenza di luce};
+  \PolNota{Nell'esempio ideale, l'illuminazione di lettura fa emettere luce ad A e lascia B scuro.}
+ \end{PolFigura}}
+
+\newcommand{\DHDueIoni}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (0,2.04) {Due stati interni collegati attraverso il moto};
+  \draw[pianoCodice!65,line width=5pt] (-5.8,1.10)--(5.8,1.10) (-5.8,-1.10)--(5.8,-1.10);
+  \draw[corsoTesto!25,dashed] (-6.1,0)--(6.1,0);
+  \DHAtomo{(-2.4,0)}{.38}{+}\DHAtomo{(2.4,0)}{.38}{+}
+  \foreach \xx in {-2.4,2.4}{
+   \draw[pianoFisico,{Latex}-{Latex},line width=1pt] (\xx-.6,-.67)--(\xx+.6,-.67);
+  }
+  \DHImpulso{(-4.65,.6)}{1.5}{corsoRosso}
+  \DHImpulso{(4.65,.6)}{1.5}{corsoRosso}
+  \draw[corsoRosso,polfreccia] (-3.82,.50)--(-2.88,.14);
+  \draw[corsoRosso,polfreccia] (3.82,.50)--(2.88,.14);
+  \draw[pianoTeorico,line width=1.15pt,domain=-1.7:1.7,samples=80] plot (\x,{.13*sin(360*\x)});
+  \node[polpiccolo] at (0,-1.60) {la repulsione elettrica rende il moto dei due ioni interdipendente};
+  \PolNota{Gli impulsi usano questo moto comune per produrre una trasformazione congiunta dei qubit.}
+ \end{PolFigura}}
+
+\newcommand{\DHNeutri}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-3.6,2.0) {Una trappola di luce per ogni atomo};
+  \foreach \xx in {-5.1,-3.6,-2.1}\foreach \yy in {-.95,.05,1.05}{
+   \fill[corsoRosa!65] (\xx-.34,\yy-.38)--(\xx+.09,\yy)--(\xx-.34,\yy+.38)--(\xx+.34,\yy+.38)--(\xx-.09,\yy)--(\xx+.34,\yy-.38)--cycle;
+   \DHAtomo{(\xx,\yy)}{.13}{}
+  }
+  \draw[corsoTesto!35,polfreccia] (-.8,.05)--(.7,.05);
+  \node[poltitolo] at (3.8,2.0) {Attivare un'interazione};
+  \foreach \xx in {2.4,5.1}{
+   \draw[pianoCodice!35,line width=1pt,dashed] (\xx,.15) circle (.9);
+   \DHAtomo{(\xx,.15)}{.17}{}
+   \DHImpulso{(\xx,1.45)}{1.2}{corsoRosso}
+   \draw[corsoRosso,polfreccia] (\xx,1.12)--(\xx,.45);}
+  \draw[pianoCodice,{Latex}-{Latex},line width=1.2pt] (3.4,.15)--(4.1,.15);
+  \node[polpiccolo,text width=5.4cm] at (3.8,-1.38) {uno stato temporaneo, molto eccitato,\\rende forte l'interazione fra atomi};
+  \PolNota{Gli atomi sono raffreddati e mantenuti nel vuoto. I cerchi tratteggiati sono simbolici.}
+ \end{PolFigura}}
+
+\newcommand{\DHSuperconduttore}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-3.8,2.02) {Circuito sul chip};
+  \fill[corsoAzzurroChiaro!28] (-6.3,-1.55) rectangle (-1.3,1.4);
+  \draw[pianoFisico,fill=pianoFisico!25,line width=1pt] (-5.8,-.75) rectangle (-4.05,.80);
+  \draw[pianoFisico,fill=pianoFisico!25,line width=1pt] (-3.55,-.75) rectangle (-1.8,.80);
+  \draw[pianoFisico,line width=1.3pt] (-4.05,.05)--(-3.55,.05);
+  \draw[corsoRosso,line width=2pt] (-3.84,-.12)--(-3.84,.22);
+  \draw[corsoRosso,line width=2pt] (-3.76,-.12)--(-3.76,.22);
+  \node[polpiccolo] at (-3.8,-1.13) {giunzione Josephson};
+  \draw[corsoTesto!40,polfreccia] (-.9,.05)--(.4,.05);
+  \node[poltitolo] at (3.8,2.02) {Energie del circuito};
+  \draw[polasse] (1.5,-1.55)--(1.5,1.48);
+  \node[polpiccolo,rotate=90] at (1.12,0) {energia};
+  \foreach \yy/\col/\lab in {-1/pianoFisico/A,.10/pianoTeorico/B,1.03/corsoTesto!30/{altro livello}}{
+   \draw[\col,line width=1.2pt] (2.2,\yy)--(4.65,\yy);
+   \node[poltesto,anchor=west,text=\col] at (4.85,\yy) {\lab};}
+  \draw[corsoRosso,{Latex}-{Latex},line width=1pt] (3.4,-.9)--(3.4,0);
+  \PolNota{Usiamo i due livelli più bassi. La giunzione permette di distinguerne la transizione dalle altre.}
+ \end{PolFigura}}
+
+\newcommand{\DHMicroonde}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-4.95,2) {Impulso di controllo};
+  \DHImpulso{(-4.95,.58)}{3.0}{corsoRosso}
+  \node[polpiccolo] at (-4.95,-.1) {durata, ampiezza e fase};
+  \draw[polasse] (-3.15,.58)--(-1.2,.58);
+  \DHChip{(0,.58)}
+  \Gsphere{(0,-1.18)}{55}{0}{.61}
+  \draw[polasse] (1.25,.58)--(2.8,.58);
+  \node[poltitolo] at (4.65,2) {Segnale di lettura};
+  \foreach \yy/\pha/\col/\lab in {.85/0/pianoFisico/A,-.2/65/pianoTeorico/B}{
+   \draw[corsoTesto!25] (3,\yy)--(6.5,\yy);
+   \draw[\col,line width=1.1pt,domain=3:6.5,samples=70]
+    plot (\x,{\yy+.23*sin(250*(\x-3)+\pha)});
+   \node[polpiccolo,text=\col,anchor=east] at (2.88,\yy) {\lab};}
+  \node[polpiccolo,text width=4.1cm] at (4.7,-1.34) {un circuito di lettura risponde\\in modo diverso ai due stati};
+  \PolNota{Le due tracce illustrano una diversa fase del segnale. La misura reale richiede calibrazione.}
+ \end{PolFigura}}
+
+\newcommand{\DHSpin}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-3.9,2) {Confinare un elettrone};
+  \fill[corsoAzzurroChiaro!45] (-6.2,-.85) rectangle (-1.7,.05);
+  \foreach \xx in {-5.5,-4.0,-2.5}
+   \draw[pianoCodice,fill=corsoOcraChiaro,line width=.8pt] (\xx-.4,.35) rectangle (\xx+.4,.75);
+  \fill[pianoFisico!18] (-4,-.37) ellipse (.54 and .28);
+  \node[poltesto] at (-4,-.37) {$e^-$};
+  \node[polpiccolo] at (-3.95,-1.3) {elettrodi sopra il semiconduttore};
+  \node[poltitolo] at (3.85,2) {Due stati magnetici};
+  \DHLivelli{(2.4,.10)}{0}
+  \Gsphere{(5.35,.1)}{65}{20}{.8}
+  \foreach \xx in {1.3,2.0,2.7,3.4}{
+   \draw[pianoCodice!50,polasse] (\xx,-1.65)--(\xx,-1.06);}
+  \node[polpiccolo,anchor=west] at (3.75,-1.42) {campo magnetico};
+  \PolNota{Lo spin è una proprietà quantistica. La lettura può convertirne lo stato in un segnale di carica.}
+ \end{PolFigura}}
+
+\newcommand{\DHFotonica}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-5.8,2) {Sorgente};
+  \draw[pianoFisico,fill=corsoAzzurroChiaro!30] (-6.45,-.38) rectangle (-5.15,.38);
+  \draw[pianoFisico,line width=1.4pt] (-5.15,0)--(-3.6,0);
+  \fill[corsoAzzurroChiaro!20,rounded corners=2mm] (-3.85,-1.35) rectangle (3.65,1.35);
+  \node[poltitolo] at (0,2) {Circuito ottico};
+  \draw[pianoFisico,line width=1.6pt] (-3.6,0)..controls(-2.7,0)and(-2.7,.75)..(-2,.75)--(1.8,.75)..controls(2.55,.75)and(2.55,0)..(3.4,0);
+  \draw[pianoTeorico,line width=1.6pt] (-3.6,0)..controls(-2.7,0)and(-2.7,-.75)..(-2,-.75)--(1.8,-.75)..controls(2.55,-.75)and(2.55,0)..(3.4,0);
+  \draw[corsoRosso,line width=3pt] (-.65,.75)--(.65,.75);
+  \node[polpiccolo] at (0,.1) {fase controllata};
+  \draw[pianoFisico,line width=1.3pt] (3.4,0)--(4.1,0)--(5.6,.75);
+  \draw[pianoTeorico,line width=1.3pt] (4.1,0)--(5.6,-.75);
+  \foreach \yy/\lab in {.75/A,-.75/B}{
+   \draw[pianoFisico,fill=corsoAzzurroChiaro!40] (5.6,\yy-.23) rectangle (5.9,\yy+.23);
+   \node[poltesto,anchor=west] at (6.1,\yy) {\lab};}
+  \node[poltitolo] at (5.7,2) {Rivelatori};
+  \node[polpiccolo] at (0,-1.75) {le guide conducono la luce lungo percorsi predisposti sul chip};
+  \PolNota{Le linee indicano i percorsi disponibili. Un singolo pacchetto produce un solo evento ideale.}
+ \end{PolFigura}}
+
+\newcommand{\DHAmbienti}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-4.8,2) {Ioni e atomi};
+  \draw[pianoFisico!60,rounded corners=2mm] (-6.1,-.95) rectangle (-3.5,1.15);
+  \foreach \xx in {-5.5,-4.8,-4.1}{\DHAtomo{(\xx,.05)}{.15}{}}
+  \DHImpulso{(-4.8,.85)}{1.9}{corsoRosso}
+  \node[polpiccolo,text width=3.8cm] at (-4.8,-1.65) {vuoto, controllo ottico\\e raffreddamento del moto};
+  \node[poltitolo] at (0,2) {Circuiti e spin};
+  \draw[pianoFisico!45,rounded corners=3mm] (-1.4,-1.1) rectangle (1.4,1.35);
+  \foreach \yy/\w in {1.0/1.05,.45/.8,-.15/.55}{
+   \draw[pianoCodice,line width=2pt] (-\w,\yy)--(\w,\yy);}
+  \draw[pianoCodice!70] (-.4,1)--(-.4,-.72) (.4,1)--(.4,-.72);
+  \fill[pianoFisico] (-.22,-.85) rectangle (.22,-.45);
+  \node[polpiccolo,text width=3.9cm] at (0,-1.65) {apparato criogenico\\e segnali elettrici};
+  \node[poltitolo] at (4.8,2) {Luce};
+  \draw[pianoFisico,line width=1.4pt] (3.5,.05)--(6.1,.05);
+  \foreach \xx in {4,4.8,5.6}\draw[pianoTeorico,line width=1.3pt] (\xx,-.45)--(\xx,.55);
+  \node[polpiccolo,text width=3.8cm] at (4.8,-1.65) {stabilità dei percorsi;\\alcuni rivelatori sono raffreddati};
+  \PolNota{Le condizioni richieste dipendono dalla piattaforma e dai suoi componenti.}
+ \end{PolFigura}}
+
+\newcommand{\DHEsecuzione}{%
+ \begin{PolFigura}
+  \foreach \xx/\lab in {-5.0/{Prepara A},-1.8/{Applica gli impulsi},1.5/{Misura},5.0/{Registra}}{
+   \node[poltitolo,text width=3.1cm] at (\xx,2.0) {\lab};}
+  \DHAtomo{(-5.0,.65)}{.28}{+}
+  \Gsphere{(-5,-.87)}{0}{0}{.63}
+  \DHImpulso{(-1.8,.65)}{2.0}{corsoRosso}
+  \Gsphere{(-1.8,-.87)}{90}{0}{.63}
+  \DHAtomo{(1.15,.65)}{.20}{+}
+  \draw[pianoCodice,polfreccia] (1.5,.65)--(2.05,.65);
+  \draw[pianoFisico,fill=corsoAzzurroChiaro!30] (2.1,.25) rectangle (2.38,1.05);
+  \node[poltesto] at (1.5,-.85) {A oppure B};
+  \DHComputer{(5,.65)}{esito A}
+  \node[poltesto] at (5,-.85) {A\quad B\quad A\quad A\quad B};
+  \foreach \xx in {-3.5,-.3,3.15}\draw[polasse] (\xx-.35,.65)--(\xx+.35,.65);
+  \draw[pianoTeorico,polfreccia] (5,-1.45)--(5,-1.83)--(-5,-1.83)--(-5,-1.57);
+  \PolNota{Ogni ripetizione ricomincia dalla preparazione. La lista degli esiti è illustrativa.}
+ \end{PolFigura}}
+
+\newcommand{\DHLogico}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-3.55,2.0) {Informazione distribuita nel gruppo};
+  \foreach \xx in {-5.2,-3.6,-2.0}\foreach \yy in {-1.05,.15,1.35}{
+   \draw[pianoFisico!20] (\xx,\yy)--(-3.6,.15);
+   \fill[pianoFisico] (\xx,\yy) circle (.12);}
+  \draw[pianoFisico!60,rounded corners=3mm] (-5.65,-1.4) rectangle (-1.55,1.65);
+  \draw[corsoRosso,line width=1.1pt] (-2,1.35) circle (.28);
+  \node[polpiccolo] at (-3.6,-1.80) {un qubit logico; schema senza un codice specifico};
+  \draw[polasse] (-1.15,.15)--(.4,.15);
+  \node[poltitolo] at (3.9,2) {Controlli collettivi};
+  \draw[pianoTeorico,fill=corsoVerdeChiaro!30,line width=.8pt] (1.2,-.55) rectangle (6.35,.85);
+  \node[poltesto,text width=4.7cm] at (3.78,.15) {indizi sugli errori\\senza leggere il valore del qubit logico};
+  \draw[pianoTeorico,polfreccia] (3.8,-.75)--(3.8,-1.45)--(.3,-1.45);
+  \node[polpiccolo] at (2.2,-1.8) {aggiornare la correzione};
+  \PolNota{I qubit aggiuntivi proteggono uno stato congiunto; non sono copie indipendenti dello stato iniziale.}
+ \end{PolFigura}}
+
+\newcommand{\SezioneHardware}{%
+\section{Parte X -- Come si costruisce un computer quantistico}
+\CopertinaSezione{11}{PARTE X}{Come si costruisce\\un computer\\quantistico}{\CopHardware}
+
+\PolSlide{1}{Dal programma all'apparato}{%
+Nel simulatore abbiamo aggiornato i dati dello stato. In laboratorio il computer di controllo invia segnali a un sistema fisico. Questi segnali preparano e trasformano i qubit; gli strumenti di misura restituiscono dati che il programma può registrare.}{\DHApparato}{Schemi illustrativi, non in scala. \FonteControllo}
+
+\PolSlide{1}{Quale proprietà fisica rappresenta il qubit?}{%
+Con la luce abbiamo scelto due polarizzazioni. In un atomo possiamo scegliere due stati interni; in un circuito, due stati con energie diverse. Il qubit descrive la proprietà che controlliamo, mentre il resto dell'apparato permette di prepararla, trasformarla e misurarla.}{\DHProprieta}{Mermin, Quantum Computer Science, capitolo 1.}
+
+\PolSlide{1-2}{Due stati interni dello stesso atomo}{%
+Consideriamo due stati dell'atomo con energie diverse, che chiamiamo A e B. Un impulso opportuno può trasferire la preparazione da A a B. Variando l'impulso possiamo anche preparare i punti intermedi della sfera di Bloch.}{\DHAtomoStati}{L'energia riguarda lo stato interno, distinto dal moto dell'atomo. \FonteMonroe}
+
+\PolSlide{1}{Trattenere uno ione}{%
+Un atomo che ha perso un elettrone possiede carica positiva: è uno ione. Elettrodi alimentati producono campi elettrici che ne confinano il moto. Il vuoto riduce gli urti con il gas circostante e permette di controllare lo stesso ione durante l'esperimento.}{\DHTrappola}{\FonteIoni}
+
+\PolSlide{1}{Controllare lo ione e leggere il risultato}{%
+Gli impulsi laser cambiano lo stato interno dello ione. Per la lettura usiamo un'illuminazione diversa: nello stato A lo ione emette luce, nello stato B resta scuro. Contando la luce raccolta distinguiamo i due esiti, entro gli errori dell'apparato.}{\DHControlloIone}{Esempio di lettura mediante fluorescenza; i dettagli dipendono dai livelli scelti. \FonteIoni}
+
+\PolSlide{1}{Far interagire due qubit a ioni}{%
+Due ioni si respingono elettricamente e condividono modi di oscillazione nella trappola. Gli impulsi laser collegano gli stati interni a questo moto comune. Possiamo così applicare una trasformazione congiunta e creare le correlazioni già incontrate fra due qubit.}{\DHDueIoni}{\FonteCirac}
+
+\PolSlide{1}{Atomi neutri in trappole di luce}{%
+Un atomo neutro può essere trattenuto da un fascio laser molto concentrato. Molti fasci formano una disposizione di atomi controllabili. Altri impulsi li portano temporaneamente in stati molto eccitati, chiamati stati di Rydberg, nei quali l'interazione fra atomi diventa intensa.}{\DHNeutri}{\FonteAtomi}
+
+\PolSlide{1}{Un qubit costruito su un circuito}{%
+Possiamo fabbricare un circuito che possiede energie discrete e usarne i due livelli più bassi come A e B. Un elemento chiamato giunzione Josephson rende possibile controllare selettivamente questa coppia di livelli. Il circuito funziona a temperature molto basse.}{\DHSuperconduttore}{Esempio di qubit superconduttore di tipo transmon. \FonteCircuiti}
+
+\PolSlide{1}{Impulsi a microonde e segnali di lettura}{%
+Un impulso a microonde modifica lo stato del circuito, come il laser modifica quello dello ione. Per leggere il qubit lo colleghiamo a un circuito di misura: la risposta al segnale di lettura dipende dallo stato A o B.}{\DHMicroonde}{\FonteCircuiti}
+
+\PolSlide{1}{Lo spin di un elettrone nel semiconduttore}{%
+Gli elettrodi possono confinare un elettrone in una piccola regione di un semiconduttore. In un campo magnetico scegliamo due stati del suo spin, una proprietà quantistica legata al magnetismo. Segnali di controllo ne cambiano lo stato; un sensore elettrico permette la lettura.}{\DHSpin}{\FonteSpin}
+
+\PolSlide{1}{Pacchetti di luce in un circuito ottico}{%
+La polarizzazione già studiata è una possibilità. Possiamo anche usare due percorsi ottici come stati di riferimento. Guide, divisori e dispositivi che regolano la fase trasformano le ampiezze; i rivelatori registrano gli esiti. Le operazioni fra più qubit richiedono risorse aggiuntive.}{\DHFotonica}{È rappresentato un solo qubit di percorso. \FonteOttica}
+
+\PolSlide{1}{L'apparato che circonda i qubit}{%
+Il controllo richiede condizioni fisiche stabili. Ioni e atomi vengono isolati nel vuoto; circuiti e spin richiedono apparati criogenici. Nella fotonica contano la stabilità dei percorsi e l'efficienza dei rivelatori. Ogni piattaforma affronta in modo diverso il rapporto con l'ambiente.}{\DHAmbienti}{Riferimenti: \href{https://arxiv.org/abs/1904.04178}{Bruzewicz et al., 2019}; \href{https://arxiv.org/abs/1905.13641}{Kjaergaard et al., 2020}; \href{https://www.nature.com/articles/35051009}{Knill et al., 2001}.}
+
+\PolSlide{1}{Un'esecuzione completa}{%
+Torniamo allo ione. Il programma prepara A, invia una sequenza di impulsi e registra la misura finale. Ripetendo la procedura raccogliamo gli esiti e stimiamo le probabilità. Il computer classico organizza l'esperimento e analizza i dati prodotti dal dispositivo quantistico.}{\DHEsecuzione}{\FonteControllo}
+
+\PolSlide{1}{Qubit fisici e informazione protetta}{%
+Un qubit fisico può subire errori. Per proteggere l'informazione la distribuiamo nello stato congiunto di più qubit e controlliamo relazioni fra di essi. Questo insieme realizza un qubit logico. La protezione funziona se le operazioni fisiche sono sufficientemente accurate.}{\DHLogico}{\FonteQEC\quad\FonteWillow}
+}

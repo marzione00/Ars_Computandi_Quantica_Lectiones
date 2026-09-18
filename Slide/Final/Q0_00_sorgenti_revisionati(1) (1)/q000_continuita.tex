@@ -1,0 +1,90 @@
+% Revisione della progressione, settembre 2026.
+% Figure ricomposte da primitive della versione grafica; preamboli invariati.
+\renewcommand{\VStorySpine}{%
+ \begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (-.65,-.95) rectangle (13.85,.95);
+  \foreach \x/\lab/\col in {0/moto/pianoFisico,2.2/{più stati}/pianoCodice,4.4/onde/pianoTeorico,6.6/impatti/corsoRosso,8.8/ampiezze/pianoFisico,11/{due esiti}/pianoTeorico,13.2/ambiente/pianoCodice}{
+   \fill[\col!18] (\x,0) circle (.38);
+   \fill[\col] (\x,0) circle (.13);
+   \node[gsmall] at (\x,-.72) {\lab};
+  }
+  \foreach \x in {0,2.2,4.4,6.6,8.8,11}{\draw[corsoRosso,line width=.8pt,-{Latex[length=1.6mm]}] (\x+.65,.42)--(\x+1.50,.42);}
+ \end{tikzpicture}}
+
+\newcommand{\RQuattroConfigurazioni}{%
+ \begin{Gwide}
+  \foreach \x/\label/\bin in {-5.10/AA/00,-1.70/AB/01,1.70/BA/10,5.10/BB/11}{
+   \draw[gpanel,fill=corsoAzzurroChiaro!25] (\x-1.46,-1.45) rectangle (\x+1.46,1.65);
+   \node[ghead,font=\fontsize{13}{15}\selectfont\bfseries] at (\x,1.12) {\label};
+   \node[gsmall] at (\x,.52) {\bin};
+   \draw[corsoGrigio] (\x-1.25,.10)--(\x+1.25,.10);
+   \node[gtext,text width=2.45cm] at (\x,-.66) {ampiezza\gbr di \label};
+  }
+  \Gcaption{Le caselle identificano le quattro alternative. Il valore di ciascuna ampiezza dipende dalla preparazione.}
+ \end{Gwide}}
+
+\newcommand{\RMarginaliProgressive}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.65}{Otto coppie registrate}
+  \only<1-2>{\Gpanelhead{4.10}{Frequenze individuali}}
+  \only<3>{\Gpanelhead{4.10}{Distribuzioni marginali}}
+  \GJointTable{(-3.5,0)}{4}{0}{0}{4}{}
+  \only<1,3>{\draw[pianoFisico,line width=1.15pt,rounded corners=1mm] (-1.95,-.88) rectangle (-1.29,.90);}
+  \only<2-3>{\draw[pianoTeorico,line width=1.15pt,rounded corners=1mm] (-4.57,-1.55) rectangle (-2.47,-1.00);}
+  \draw[gtime] (-.65,.05)--(.75,.05);
+  \begin{scope}[shift={(1.85,-.66)},scale=.83]\Gbars{(0,0)}{.5}{1.75}\end{scope}
+  \node[gsmall,text=pianoFisico] at (2.62,1.32) {qubit 1};
+  \node[gnote,text=pianoFisico] at (2.62,-1.36) {totali per riga};
+  \visible<2->{%
+   \begin{scope}[shift={(4.85,-.66)},scale=.83]\Gbars{(0,0)}{.5}{1.75}\end{scope}
+   \node[gsmall,text=pianoTeorico] at (5.62,1.32) {qubit 2};
+   \node[gnote,text=pianoTeorico] at (5.62,-1.36) {totali per colonna};
+  }
+  \only<1>{\Gcaption{Quattro esiti A e quattro B per il primo qubit: ogni riga riunisce i possibili risultati del secondo.}}
+  \only<2>{\Gcaption{Quattro esiti A e quattro B anche per il secondo qubit: ogni colonna riunisce i risultati del primo.}}
+  \only<3>{\Gcaption{Le due distribuzioni si ricavano dalle stesse otto prove. I soli totali lasciano fuori le associazioni fra gli esiti.}}
+ \end{Gwide}}
+
+\newcommand{\RPreparazioniConfronto}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.72}{Scelta casuale}\Gpanelhead{3.72}{Sovrapposizione}
+  \node[gbox,minimum width=1.55cm] at (-4.5,.75) {AA};
+  \node[gbox,minimum width=1.55cm] at (-4.5,-.55) {BB};
+  \node[gtext] at (-2.55,.75) {50\%};\node[gtext] at (-2.55,-.55) {50\%};
+  \GAmplitudeGrid{(3.72,.10)}{1}
+  \node[gsmall,text width=5.6cm] at (-3.72,-1.70) {due preparazioni\gbr con i rispettivi pesi};
+  \node[gsmall,text width=5.6cm] at (3.72,-1.70) {ampiezze della coppia\gbr con una fase relativa definita};
+  \Gcaption{Dati delle due sorgenti confrontate. A sinistra pesi di preparazioni; a destra ampiezze riferite alla stessa preparazione.}
+ \end{Gwide}}
+
+\newcommand{\RArchivioControllo}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.65}{Simulatore classico}\Gpanelhead{3.65}{Apparato fisico}
+  \foreach \y/\lab in {1.10/{stato e condizioni salvati},-.02/{ricaricare gli stessi dati},-1.14/{ripetere il calcolo}}{
+   \node[gbox,minimum width=5.55cm,minimum height=.73cm] at (-3.65,\y) {\lab};}
+  \draw[gtime] (-3.65,.70)--(-3.65,.40);\draw[gtime] (-3.65,-.42)--(-3.65,-.72);
+  \only<1>{%
+   \node[gtext,text width=5.60cm] at (3.65,.05) {Quali comandi servono\gbr per realizzare il ritorno?};
+   \Gcaption{Riproducibilità del programma: stessi dati, condizioni numeriche e procedura di calcolo.}
+  }
+  \only<2>{%
+   \foreach \y/\lab in {1.10/{accesso alle parti coinvolte},-.02/{preparare i comandi inversi},-1.14/{misurare il risultato del ritorno}}{
+    \node[gbox,draw=pianoCodice,fill=corsoOcraChiaro,minimum width=5.55cm,minimum height=.73cm] at (3.65,\y) {\lab};}
+   \draw[gtime] (3.65,.70)--(3.65,.40);\draw[gtime] (3.65,-.42)--(3.65,-.72);
+   \Gcaption{Gas: controllo delle velocità. Sistema--ambiente: operazioni congiunte. Schema delle procedure già esaminate.}
+  }
+ \end{Gwide}}
+
+\newcommand{\RMeccanismiDistinti}{%
+ \begin{Gwide}
+  \Gpanelhead{-3.65}{Gas}\Gpanelhead{3.65}{Qubit e ambiente}
+  \begin{scope}[shift={(-5.46,.14)},scale=.46]
+   \draw[gpanel] (0,0) rectangle (7.8,2.8);
+   \draw[corsoTesto,line width=1pt] (3.9,0)--(3.9,2.8);
+   \begin{scope}\clip (0,0) rectangle (7.8,2.8);\GgasInitial\end{scope}
+  \end{scope}
+  \begin{scope}[shift={(3.6,.69)},scale=.84]\GGlobalPair{(0,0)}{0}\end{scope}
+  \node[gtext,text width=5.85cm] at (-3.65,-1.23) {Preparazione iniziale, moto e\gbr numerosità delle configurazioni\gbr vicine all'equilibrio.};
+  \node[gtext,text width=5.85cm] at (3.65,-1.37) {Interazione, tracce delle alternative\gbr e perdita dell'interferenza nelle\gbr osservazioni sul solo qubit.};
+  \Gcaption{Richiamo alle spiegazioni delle Parti II e VIII. I limiti della ricostruzione vengono discussi separatamente dai meccanismi fisici.}
+ \end{Gwide}}

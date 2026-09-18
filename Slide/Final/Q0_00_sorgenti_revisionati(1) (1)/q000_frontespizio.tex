@@ -1,0 +1,122 @@
+% Frontespizio originale in TikZ, settembre 2026.
+% Composizione emblematica: sfera degli stati, circuito e lettura.
+% Non è lo schema di un esperimento o di un processore particolare.
+% Il disegno non usa numeri casuali e non modifica i campioni delle slide.
+
+\newcommand{\FrontSfera}{%
+ \begin{scope}[shift={(11.62,5.40)}]
+  % La proiezione segue la convenzione geometrica delle sfere del corso.
+  \def\frontR{1.86}
+  \shade[inner color=white,outer color=corsoAzzurroChiaro!90]
+    (0,0) circle (\frontR);
+  \draw[pianoFisico!42,line width=.70pt] (0,0) circle (\frontR);
+  % Meridiani sottili, senza introdurre notazione di stato o etichette.
+  \begin{scope}
+   \clip (0,0) circle (\frontR);
+   \draw[pianoFisico!25,line width=.45pt,rotate=27]
+     (0,0) ellipse ({.43*\frontR} and \frontR);
+   \draw[pianoFisico!25,line width=.45pt,rotate=-27]
+     (0,0) ellipse ({.43*\frontR} and \frontR);
+   \foreach \frontLat in {-32,32}{
+    \pgfmathsetmacro{\frontRad}{\frontR*cos(\frontLat)}
+    \pgfmathsetmacro{\frontY}{.96*\frontR*sin(\frontLat)}
+    \draw[pianoFisico!25,line width=.45pt]
+      (-\frontRad,\frontY) arc (180:360:{\frontRad} and {.28*\frontRad});
+    \draw[pianoFisico!18,line width=.4pt,dash pattern=on 1.2pt off 2.4pt]
+      (\frontRad,\frontY) arc (0:180:{\frontRad} and {.28*\frontRad});
+   }
+  \end{scope}
+  \draw[pianoFisico!28,line width=.55pt,dash pattern=on 2.2pt off 2.6pt]
+    (\frontR,0) arc (0:180:{\frontR} and {.28*\frontR});
+  \draw[pianoFisico!65,line width=.8pt]
+    (-\frontR,0) arc (180:360:{\frontR} and {.28*\frontR});
+  \draw[pianoFisico!25,line width=.5pt]
+    (0,{-.96*\frontR})--(0,{.96*\frontR});
+  \fill[pianoFisico] (0,{.96*\frontR}) circle (.041);
+  \fill[pianoTeorico] (0,{-.96*\frontR}) circle (.041);
+  \coordinate (frontEtat) at
+    ({\frontR*sin(58)*cos(-28)},
+     {\frontR*(.28*sin(58)*sin(-28)+.96*cos(58))});
+  \draw[corsoRosso!27,line width=.8pt,dash pattern=on 1.7pt off 2.4pt,
+    domain=128:-28,samples=65,variable=\frontPhi]
+    plot ({\frontR*sin(58)*cos(\frontPhi)},
+          {\frontR*(.28*sin(58)*sin(\frontPhi)+.96*cos(58))});
+  \fill[white] (0,0) circle (.045);
+  \draw[corsoRosso,line width=1.5pt,line cap=round,
+    -{Latex[length=3.4mm,width=2.3mm]}] (0,0)--(frontEtat);
+  \fill[white] (frontEtat) circle (.10);
+  \fill[corsoRosso] (frontEtat) circle (.063);
+ \end{scope}}
+
+\newcommand{\FrontCircuito}{%
+ \begin{scope}[shift={(8.65,2.60)}]
+  % Tre linee di circuito, due collegamenti controllati e letture finali.
+  \foreach \frontY in {.68,0,-.68}{
+   \draw[pianoFisico!67,line width=.85pt] (-.30,\frontY)--(4.78,\frontY);
+   \fill[pianoFisico!45] (-.30,\frontY) circle (.028);
+  }
+  \foreach \frontX/\frontY in {.62/.68,2.76/0,.62/-.68}{
+   \draw[pianoFisico!72,fill=white,line width=.85pt,rounded corners=.4mm]
+     (\frontX-.22,\frontY-.22) rectangle (\frontX+.22,\frontY+.22);
+  }
+  \foreach \frontX/\frontYa/\frontYb in {1.72/.68/0,3.88/0/-.68}{
+   \draw[corsoRosso,line width=1pt] (\frontX,\frontYa)--(\frontX,\frontYb);
+   \fill[corsoRosso] (\frontX,\frontYa) circle (.065);
+   \draw[corsoRosso,fill=white,line width=1pt]
+     (\frontX,\frontYb) circle (.145);
+   \draw[corsoRosso,line width=.9pt]
+     (\frontX-.105,\frontYb)--(\frontX+.105,\frontYb)
+     (\frontX,\frontYb-.105)--(\frontX,\frontYb+.105);
+  }
+  \foreach \frontY in {.68,0,-.68}{
+   \draw[pianoFisico!65,fill=white,line width=.8pt,rounded corners=.4mm]
+      (4.78,\frontY-.24) rectangle (5.35,\frontY+.24);
+   \draw[pianoFisico!85,line width=.75pt]
+      (4.88,\frontY-.085) arc (180:0:.185 and .18);
+   \draw[pianoFisico!85,line width=.75pt,-{Latex[length=1.4mm,width=1mm]}]
+      (5.065,\frontY-.10)--(5.20,\frontY+.12);
+   \draw[pianoTeorico!68,line width=.6pt]
+      (5.35,\frontY-.032)--(5.90,\frontY-.032)
+      (5.35,\frontY+.032)--(5.90,\frontY+.032);
+  }
+ \end{scope}}
+
+\newcommand{\FrontespizioQuantum}{%
+\begin{frame}<1>[plain,label=q0frontespizio]
+ \begin{tikzpicture}[remember picture,overlay]
+  \begin{scope}[shift={(current page.south west)},x=1cm,y=1cm]
+   \fill[white] (0,0) rectangle (16,9);
+   \fill[corsoAzzurroChiaro!24] (11.70,4.55) circle (3.40);
+   \fill[corsoRosso] (0,8.84) rectangle (16,9);
+   \node[anchor=north west,inner sep=0,text=corsoTesto!72,
+     font=\fontsize{9}{11}\selectfont]
+     at (1.03,8.26) {Quantum e Post-Quantum Computing};
+   \node[anchor=north west,inner sep=0,text=corsoRosso,
+     font=\fontsize{10.5}{13}\selectfont]
+     at (1.03,7.12) {Modulo Q0.00};
+   \node[anchor=north west,inner sep=0,text=corsoRosso,text width=6.5cm,
+     align=left,font=\fontsize{34}{39}\selectfont\bfseries,
+     execute at begin node={\raggedright\hyphenpenalty=10000}]
+     at (1.00,6.57) {Simulare\\il mondo};
+   \node[anchor=north west,inner sep=0,text=corsoTesto,
+     font=\fontsize{18}{22}\selectfont]
+     at (1.04,3.96) {Fisica e calcolo};
+   \draw[corsoRosso,line width=1.1pt] (1.04,3.33)--(2.10,3.33);
+   \node[anchor=north west,inner sep=0,text=corsoTesto,
+     font=\fontsize{10.5}{13}\selectfont]
+     at (1.04,2.35) {\corsoautori};
+   \node[anchor=north west,inner sep=0,text=corsoTesto!78,
+     align=left,font=\fontsize{8.7}{11.2}\selectfont]
+     at (1.04,1.88) {\corsoaffiliazione};
+   \FrontSfera
+   \FrontCircuito
+   \node[anchor=south east,inner sep=0,text=pianoFisico,
+     font=\fontsize{9}{11}\selectfont]
+     at (14.82,.91) {\hyperlink{q0:indice}{Il percorso\enspace$\rightarrow$}};
+   \node[anchor=south east,inner sep=0,text=corsoTesto!55,
+     font=\fontsize{5.6}{7}\selectfont]
+     at (14.82,.49) {Materiale distribuito con licenza CC BY-NC-SA 4.0};
+  \end{scope}
+  \NavSuCopertina
+ \end{tikzpicture}
+\end{frame}}

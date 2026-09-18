@@ -1,0 +1,181 @@
+% =====================================================================
+% Scenari scientifici: problema, confronto, interpretazione e sintesi.
+% Diagrammi e contenuti restano modificabili nei sorgenti LaTeX/TikZ.
+% =====================================================================
+\input{q000_scenari_contenuti}
+\newcommand{\LabData}[2]{\csname lab@#1@#2\endcsname}
+\newcommand{\LabTarget}[1]{\hypertarget{#1}{}}
+\newcommand{\LabBase}{\fontsize{11}{13.5}\selectfont\setlength{\parskip}{.45em}\setlength{\parindent}{0pt}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+\newcommand{\LabSource}[1]{\par{\fontsize{7.8}{9.2}\selectfont\color{corsoTesto!70}Riferimento: \LabData{#1}{source}\par}}
+
+% Due onde prima della sovrapposizione. Riprende gli assi e i profili
+% della figura VSommaOnde, lasciando aperta la domanda sul risultato.
+\newcommand{\LabOndeIniziali}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\lab/\col in {.85/{prima onda}/pianoFisico,-.85/{seconda onda}/pianoTeorico}{%
+ \draw[corsoTesto!40] (-4.9,\y)--(5.3,\y);
+ \node[ghead,text=\col,anchor=east] at (-5.1,\y) {\lab};
+ \draw[\col,line width=1.5pt,domain=-4.8:5.2,samples=120] plot (\x,{\y+.43*sin(85*(\x+4.8))});}
+\node[gsmall] at (.1,-1.72) {due profili osservati separatamente};
+\end{tikzpicture}}
+
+\newcommand{\LabScenario}[1]{%
+\begin{frame}<\LabData{#1}{stage}>\frametitle{\LabData{#1}{title}}
+\LabBase\LabTarget{lab:#1:inizio}
+\LabData{#1}{opening}\par
+\vfill
+{\centering\begingroup
+ \renewcommand{\Gcaption}[1]{}%
+ \renewenvironment{Gwide}{\begin{tikzpicture}[x=1cm,y=1cm]}{\end{tikzpicture}}%
+ \ifnum#1=1\relax\scalebox{.66}{\LabData{#1}{figure}}\else\scalebox{.76}{\LabData{#1}{figure}}\fi
+\endgroup\par}
+\vfill
+{\color{corsoRosso}\bfseries\fontsize{13}{16}\selectfont\LabData{#1}{openingquestion}\par}
+\medskip
+{\fontsize{9}{11}\selectfont\color{corsoTesto!78}\LabData{#1}{assumptions}\par}
+\end{frame}}
+
+\newcommand{\LabEsegui}[6]{%
+\begin{frame}<#2>\frametitle{#3}
+\LabBase\ifnum#6>0\relax\only<#6>{\LabTarget{lab:#1:esecuzione}}\fi
+#4\par
+\vfill{\centering\scalebox{.86}{#5}\par}\vfill
+\end{frame}}
+
+\newcommand{\LabVerifica}[1]{%
+\begin{frame}<1>\frametitle{\LabData{#1}{checktitle}}
+\LabBase\LabTarget{lab:#1:verifica}
+{\fontsize{12.5}{15.5}\selectfont\LabData{#1}{question}\par}
+\vfill
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+{\color{pianoFisico}\bfseries\LabData{#1}{candidate1title}\par}
+\smallskip{\color{pianoFisico!50}\rule{\linewidth}{.45pt}}\par\smallskip
+\LabData{#1}{candidate1}\par
+\end{column}
+\begin{column}{.47\textwidth}
+{\color{pianoTeorico}\bfseries\LabData{#1}{candidate2title}\par}
+\smallskip{\color{pianoTeorico!50}\rule{\linewidth}{.45pt}}\par\smallskip
+\LabData{#1}{candidate2}\par
+\end{column}
+\end{columns}
+\vfill
+{\fontsize{10.5}{13}\selectfont\color{corsoTesto!80}\LabData{#1}{task}\par}
+\end{frame}}
+
+\newcommand{\LabDiscussione}[1]{%
+\begin{frame}<1>\frametitle{\LabData{#1}{answertitle}}
+\LabBase\LabTarget{lab:#1:discussione}
+\vfill
+{\color{pianoFisico}\fontsize{12}{15}\selectfont\LabData{#1}{evidence}\par}
+\vfill
+\LabData{#1}{revision}\par
+\vfill
+{\fontsize{10}{12.5}\selectfont\textbf{Ipotesi e limiti.} \LabData{#1}{limit}\par}
+\medskip\LabSource{#1}
+\end{frame}}
+
+\newcommand{\LabRapporto}[1]{%
+\begin{frame}<1>\frametitle{Sintesi: \LabData{#1}{short}}
+\LabBase\LabTarget{lab:#1:rapporto}
+{\fontsize{10.8}{13.2}\selectfont\LabData{#1}{state}\par}
+\vfill
+{\fontsize{10}{12}\selectfont\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.30cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.20cm}@{}}
+\textcolor{pianoFisico}{\textbf{Situazione}} & \textcolor{pianoFisico}{\textbf{Previsione}} & \textcolor{pianoFisico}{\textbf{Ipotesi}}\\[.12cm]\toprule
+\LabData{#1}{test1} & \LabData{#1}{result1} & \LabData{#1}{assumption1}\\[.22cm]\midrule
+\LabData{#1}{test2} & \LabData{#1}{result2} & \LabData{#1}{assumption2}\\[.22cm]\midrule
+\LabData{#1}{test3} & \LabData{#1}{result3} & \LabData{#1}{assumption3}\\[.12cm]\bottomrule
+\end{tabularx}\par}
+\vfill\LabSource{#1}
+\end{frame}}
+
+\newcommand{\LabCopertina}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \path[use as bounding box] (-2.7,-2.0) rectangle (2.7,2.0);
+ \foreach \y/\title/\desc/\col in {1.35/Sistema/{preparazione e osservazioni}/pianoFisico,0/Modello/{stato e trasformazioni}/pianoTeorico,-1.35/Simulazione/{esecuzione e confronto}/pianoCodice}{
+  \draw[\col,line width=.8pt,rounded corners=1mm,fill=\col!6] (-2.6,\y-.49) rectangle (2.6,\y+.49);
+  \node[font=\fontsize{12}{14}\selectfont\bfseries,text=\col] at (0,\y+.16) {\title};
+  \node[font=\fontsize{9}{10}\selectfont,text=corsoTesto] at (0,\y-.22) {\desc};
+ }
+ \draw[gtime] (0,.84)--(0,.53);\draw[gtime] (0,-.52)--(0,-.82);
+\end{tikzpicture}}
+
+
+\newcommand{\LabRisorse}{%
+\begin{frame}<1>\frametitle{Quante ampiezze servono per descrivere un registro?}
+\LabBase
+Uno stato puro di due qubit ha quattro ampiezze, una per configurazione di riferimento. Ogni qubit aggiunto ne raddoppia il numero.
+\vfill
+{\centering\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}c@{\hspace{2.1cm}}c@{}}
+\textbf{Numero di qubit} & \textbf{Ampiezze nella descrizione completa}\\[.14cm]\toprule
+1 & 2\\
+2 & 4\\
+3 & 8\\
+4 & 16\\[.06cm]\bottomrule
+\end{tabular}\par}
+\vfill
+Per uno stato puro generale di $n$ qubit servono $2^n$ ampiezze. Gli stati di qubit preparati indipendentemente ammettono descrizioni più compatte.\par
+\medskip{\fontsize{7.8}{9.2}\selectfont Riferimento: Mermin, §1.5.\par}
+\end{frame}}
+
+\newcommand{\LabDueEsecuzioni}{%
+\begin{frame}<1>\frametitle{Simulatore classico e dispositivo quantistico}
+\LabBase
+Il modo di rappresentare lo stato determina quali dati possiamo conservare e quali risultati possiamo ottenere.
+\vfill
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+{\color{pianoFisico}\bfseries Simulatore classico\par}\medskip
+Il programma memorizza le ampiezze del modello e le aggiorna secondo le trasformazioni previste.\par\medskip
+Può ispezionare e salvare questi valori. Memoria e tempo di calcolo dipendono dalla rappresentazione scelta.
+\end{column}
+\begin{column}{.47\textwidth}
+{\color{pianoTeorico}\bfseries Dispositivo quantistico\par}\medskip
+Prepariamo un registro fisico, applichiamo le trasformazioni e misuriamo i qubit.\par\medskip
+Ogni prova restituisce un risultato. Per stimare le probabilità ripetiamo la preparazione e la misura.
+\end{column}
+\end{columns}
+\vfill
+{\fontsize{10}{12.5}\selectfont La crescita del numero di ampiezze indica un costo della simulazione classica. Il vantaggio di un algoritmo quantistico richiede un confronto delle risorse per lo stesso problema.\par}
+\medskip{\fontsize{7.8}{9.2}\selectfont Riferimenti: Mermin, §§1.5 e 1.8; Haroche--Raimond, §2.6.\par}
+\end{frame}}
+
+\newcommand{\LabProgettoFinale}{%
+\begin{frame}<1>\frametitle{Progetto conclusivo: distinguere due preparazioni}
+\LabBase\LabTarget{lab:finale}
+Confrontiamo due sorgenti di coppie di qubit. La prima sceglie casualmente AA oppure BB, con uguale probabilità. La seconda prepara una sovrapposizione di AA e BB con ampiezze uguali e fase relativa nulla.
+\vfill
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+{\color{pianoFisico}\bfseries Modello delle sorgenti\par}\medskip
+Quali dati descrivono ciascuna preparazione?\par\medskip
+Come calcoliamo le probabilità delle coppie dopo una trasformazione?
+\end{column}
+\begin{column}{.47\textwidth}
+{\color{pianoTeorico}\bfseries Confronto delle misure\par}\medskip
+Quale misura distingue le due sorgenti?\par\medskip
+Che cosa perdiamo conservando soltanto i conteggi individuali?
+\end{column}
+\end{columns}
+\vfill
+{\fontsize{10.5}{13}\selectfont Il progetto comprende il modello, le distribuzioni previste e i conteggi simulati. Ogni scelta della misura usa nuove coppie preparate nello stesso modo.\par}
+\end{frame}}
+
+\newcommand{\LabProgettoAnalisi}{%
+\begin{frame}<1>\frametitle{Confronto delle due sorgenti}
+\LabBase\LabTarget{lab:finale:analisi}
+Confrontiamo la misura diretta A/B con una misura preceduta dalla stessa ricombinazione bilanciata su ciascun qubit. La sovrapposizione considerata ha ampiezze AA e BB uguali e fase relativa nulla.
+\vfill
+{\fontsize{10}{12}\selectfont\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\textbf{Misura} & \textbf{Scelta casuale AA/BB} & \textbf{Sovrapposizione AA/BB}\\[.12cm]\toprule
+Diretta A/B & 50\% AA, 50\% BB & 50\% AA, 50\% BB\\[.22cm]\midrule
+Dopo ricombinazione & 25\% per ciascuna coppia & 50\% AA, 50\% BB\\[.22cm]\midrule
+Solo esiti individuali, nelle due misure & 50\% A, 50\% B per ciascun qubit & 50\% A, 50\% B per ciascun qubit\\[.12cm]\bottomrule
+\end{tabularx}\par}
+\vfill
+{\fontsize{10.5}{13}\selectfont La seconda misura distingue le sorgenti attraverso le correlazioni. I conteggi individuali restano uguali. I valori indicati sono probabilità teoriche del modello ideale.\par}
+\medskip{\fontsize{7.8}{9.2}\selectfont Riferimenti: Haroche--Raimond, §2.4; Mermin, §6.1.\par}
+\end{frame}}

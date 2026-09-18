@@ -1,0 +1,317 @@
+% Nove slide: onde trasversali, polarizzazione, pacchetti di luce e qubit.
+% Disegni originali TikZ. H e V indicano sempre gli stessi riferimenti.
+% Le figure del campo elettrico nelle prime sei slide descrivono fasci
+% classici. Le slide successive mostrano preparazioni ed eventi discreti.
+\input{dati/polarizzazione_eventi}
+\tikzset{
+ poltesto/.style={font=\fontsize{10}{12}\selectfont,text=corsoTesto,align=center},
+ polpiccolo/.style={font=\fontsize{8.7}{10.5}\selectfont,text=corsoTesto!80,align=center},
+ poltitolo/.style={font=\fontsize{10.5}{12}\selectfont\bfseries,text=pianoFisico,align=center},
+ polfreccia/.style={line width=1.1pt,-{Latex[length=2.1mm]}},
+ polasse/.style={draw=corsoTesto!45,line width=.65pt,-{Latex[length=1.6mm]}}
+}
+\newenvironment{PolFigura}{\begin{tikzpicture}[x=1cm,y=1cm]
+ \path[use as bounding box] (-7.05,-2.48) rectangle (7.05,2.42);
+}{\end{tikzpicture}}
+\newcommand{\PolNota}[1]{\node[polpiccolo,text width=13.8cm] at (0,-2.25) {#1};}
+\newcommand{\PolFonteOnde}{Riferimento: Halliday--Resnick, capitoli 15--17.}
+\newcommand{\PolFonteLuce}{Riferimento: \href{https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization}{OpenStax, \emph{University Physics}, vol. 3, \S1.7}.}
+\newcommand{\PolSlide}[5]{%
+ \begin{frame}<#1>\frametitle{#2}
+ \LabBase #3\par\setlength{\parskip}{0pt}\vspace{.08cm}
+ \vfill
+ {\centering\scalebox{.90}{#4}\par}
+ \vfill\vspace{.08cm}
+ {\fontsize{7.6}{9.2}\selectfont\color{corsoTesto!70}#5\par}
+ \end{frame}}
+
+% Onda in prospettiva: x = propagazione, y = H, z = V.
+% L'angolo fisico della polarizzazione è misurato da H verso V.
+\newcommand{\PolOnda}[7]{% origine, lunghezza, angolo, fase, ampiezza, colore, frecce E
+ \begin{scope}[shift={#1},x={(1cm,0cm)},y={(-.35cm,-.42cm)},z={(0cm,1cm)}]
+  \fill[#6!7] (0,{-1.2*#5*cos(#3)},{-1.2*#5*sin(#3)}) --
+   (#2,{-1.2*#5*cos(#3)},{-1.2*#5*sin(#3)}) --
+   (#2,{1.2*#5*cos(#3)},{1.2*#5*sin(#3)}) --
+   (0,{1.2*#5*cos(#3)},{1.2*#5*sin(#3)}) -- cycle;
+  \draw[polasse] (-.15,0,0)--({#2+.4},0,0);
+  \draw[#6,line width=1.35pt,domain=0:#2,samples=100,variable=\t]
+    plot (\t,{#5*cos(#3)*sin(180*\t-#4)},{#5*sin(#3)*sin(180*\t-#4)});
+  \ifnum#7=1
+   \foreach \t in {.25,.75,1.25,1.75,2.25,2.75,3.25,3.75,4.25,4.75,5.25,5.75}{
+    \ifdim\t pt<#2pt\relax
+    \draw[#6,line width=.6pt,-{Latex[length=1.2mm]}] (\t,0,0)--
+     (\t,{#5*cos(#3)*sin(180*\t-#4)},{#5*sin(#3)*sin(180*\t-#4)});
+    \fi}
+  \fi
+ \end{scope}}
+
+\newcommand{\PolFronte}[4]{% centro, raggio, angolo, colore
+ \begin{scope}[shift={#1}]
+  \fill[corsoAzzurroChiaro!20] (0,0) circle (#2);
+  \draw[corsoTesto!28] (0,0) circle (#2);
+  \draw[corsoTesto!22,dashed] (-#2,0)--(#2,0);
+  \draw[corsoTesto!22,dashed] (0,-#2)--(0,#2);
+  \draw[#4,line width=1.6pt,{Latex[length=1.4mm]}-{Latex[length=1.4mm]}]
+   ({-.80*#2*cos(#3)},{-.80*#2*sin(#3)})--({.80*#2*cos(#3)},{.80*#2*sin(#3)});
+ \end{scope}}
+
+\newcommand{\PolCorda}{%
+ \begin{PolFigura}
+  \only<1>{\def\pphase{0}\def\ptime{primo istante}}
+  \only<2>{\def\pphase{60}\def\ptime{poco dopo}}
+  \only<3>{\def\pphase{120}\def\ptime{ancora dopo}}
+  \draw[corsoTesto!25] (-6.4,0)--(6.4,0);
+  \draw[corsoRosso!30,dashed] (1.8,-1.45)--(1.8,1.45);
+  \draw[pianoFisico,line width=2pt,domain=-6:6,samples=150]
+   plot (\x,{1.15*sin(50*(\x+6)-\pphase)});
+  \pgfmathsetmacro{\pcrest}{-4.2+\pphase/50}
+  \draw[pianoCodice!50,dashed] (\pcrest,1.2)--(\pcrest,1.7);
+  \fill[pianoCodice] (\pcrest,1.15) circle (.075);
+  \draw[pianoCodice,polfreccia] (-4.7,1.78)--(-1.15,1.78);
+  \node[polpiccolo,text=pianoCodice] at (-2.9,2.16) {la cresta avanza};
+  \fill[white] (1.8,{1.15*sin(390-\pphase)}) circle (.14);
+  \fill[corsoRosso] (1.8,{1.15*sin(390-\pphase)}) circle (.095);
+  \draw[corsoRosso,{Latex[length=1.6mm]}-{Latex[length=1.6mm]},line width=1pt]
+   (2.2,-1.15)--(2.2,1.15);
+  \node[poltesto,text=corsoRosso,text width=3.8cm] at (4.6,1.57)
+   {lo stesso punto\\della corda};
+  \node[polpiccolo] at (-5.35,-1.55) {\ptime};
+  \PolNota{Il punto rosso oscilla attorno alla stessa posizione mentre la perturbazione avanza.}
+ \end{PolFigura}}
+
+\newcommand{\PolOrientazioni}{%
+ \begin{PolFigura}
+  \foreach \offset/\ang/\col/\lab/\appear in
+   {-6.35/90/pianoTeorico/verticale/1,-1.65/0/pianoFisico/orizzontale/2,3.05/45/corsoRosso/inclinata/3}{
+   \visible<\appear->{
+    \node[poltitolo,text=\col] at (\offset+1.55,2.04) {\lab};
+    \PolOnda{(\offset,.62)}{3.0}{\ang}{0}{.72}{\col}{0}
+    \PolFronte{(\offset+1.55,-1.15)}{.62}{\ang}{\col}
+   }}
+  \PolNota{In basso, le oscillazioni viste lungo la direzione di propagazione.}
+ \end{PolFigura}}
+
+\newcommand{\PolCampoElettrico}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-3.45,2.02) {L'onda in propagazione};
+  \PolOnda{(-6.55,.28)}{6.0}{45}{0}{1.15}{corsoRosso}{1}
+  \node[poltesto,text=corsoRosso] at (-3.9,-1.1) {campo elettrico};
+  \draw[pianoFisico,polfreccia] (-5.55,-1.55)--(-2.6,-1.55);
+  \node[polpiccolo,anchor=west] at (-2.38,-1.55) {propagazione};
+  \visible<2->{
+   \node[poltitolo] at (4.3,2.02) {Vista frontale};
+   \PolFronte{(4.3,.15)}{1.15}{45}{corsoRosso}
+   \node[poltesto,text=pianoFisico] at (5.8,.15) {H};
+   \node[poltesto,text=pianoTeorico] at (4.3,1.57) {V};
+   \node[polpiccolo] at (4.3,-1.48) {orientazione a $45^\circ$};
+   \draw[corsoTesto!35,polfreccia] (.95,.15)--(2.5,.15);
+  }
+  \PolNota{La direzione dell'oscillazione resta fissa: questa è una polarizzazione lineare.}
+ \end{PolFigura}}
+
+% Filtro visto in prospettiva. La linea colorata ne indica l'asse di
+% trasmissione, non una fenditura materiale.
+\newcommand{\PolFiltro}[3]{% centro, angolo, colore
+ \begin{scope}[shift={#1},x={(0cm,0cm)},y={(-.35cm,-.42cm)},z={(0cm,1cm)}]
+  \fill[corsoAzzurroChiaro!45,opacity=.8]
+    (0,-1.2,-1.2)--(0,1.2,-1.2)--(0,1.2,1.2)--(0,-1.2,1.2)--cycle;
+  \draw[pianoFisico!50,line width=.8pt]
+    (0,-1.2,-1.2)--(0,1.2,-1.2)--(0,1.2,1.2)--(0,-1.2,1.2)--cycle;
+  \draw[#3,line width=2pt] (0,{-1.05*cos(#2)},{-1.05*sin(#2)})--
+    (0,{1.05*cos(#2)},{1.05*sin(#2)});
+ \end{scope}}
+
+\newcommand{\PolPreparazione}{%
+ \begin{PolFigura}
+  \only<1>{\def\pang{90}\def\pcol{pianoTeorico}\def\plab{V}}
+  \only<2>{\def\pang{0}\def\pcol{pianoFisico}\def\plab{H}}
+  \node[poltitolo] at (-5.2,2.03) {Luce della sorgente};
+  \draw[corsoTesto!35,polfreccia] (-5.15,.2)--(-1.68,.2);
+  \foreach \a/\alpha in {0/20,30/35,60/50,90/65,120/40,150/25}{
+   \draw[pianoFisico!\alpha,line width=1pt]
+    ({-5.2-.65*cos(\a)},{.2-.65*sin(\a)})--
+    ({-5.2+.65*cos(\a)},{.2+.65*sin(\a)});}
+  \node[polpiccolo,text width=2.75cm] at (-5.2,-1.17)
+    {orientazioni variabili};
+  \PolFiltro{(-.65,.2)}{\pang}{\pcol}
+  \node[poltitolo] at (-.65,2.03) {Polarizzatore};
+  \node[polpiccolo,text width=2.2cm] at (-.65,-1.77) {asse \plab};
+  \PolOnda{(.65,.2)}{4.4}{\pang}{0}{.75}{\pcol}{1}
+  \node[poltitolo,text=\pcol] at (3.2,2.03) {Luce trasmessa: \plab};
+  \PolNota{L'orientazione del polarizzatore stabilisce quella della luce trasmessa.}
+ \end{PolFigura}}
+
+\newcommand{\PolDueFiltri}{%
+ \begin{PolFigura}
+  \only<1>{\def\pang{90}\def\pamp{1}\def\ppct{100}\def\prel{paralleli}}
+  \only<2>{\def\pang{45}\def\pamp{.70710678}\def\ppct{50}\def\prel{a $45^\circ$}}
+  \only<3>{\def\pang{0}\def\pamp{0}\def\ppct{0}\def\prel{perpendicolari}}
+  \PolFiltro{(-5.35,.20)}{90}{pianoTeorico}
+  \PolOnda{(-4.4,.2)}{3.05}{90}{0}{.80}{pianoTeorico}{0}
+  \PolFiltro{(-.45,.20)}{\pang}{corsoRosso}
+  \ifdim\pamp pt>0pt\relax
+   \PolOnda{(.55,.2)}{3.1}{\pang}{0}{.80*\pamp}{corsoRosso}{0}
+  \else\draw[polasse] (.4,.2)--(4.05,.2);\fi
+  \node[poltitolo] at (-5.35,2.03) {Primo filtro};
+  \node[polpiccolo] at (-5.35,-1.78) {fisso, verticale};
+  \node[poltitolo] at (-.45,2.03) {Secondo filtro};
+  \node[polpiccolo] at (-.45,-1.78) {assi \prel};
+  \node[poltitolo] at (5.65,2.03) {Intensità};
+  \draw[corsoTesto!30] (5.1,-1.0) rectangle (6.20,1.05);
+  \fill[corsoRosso!65] (5.1,-1.0) rectangle (6.20,{-1+2.05*\ppct/100});
+  \node[poltesto,text=corsoRosso] at (5.65,-1.45) {\ppct\%};
+  \PolNota{Intensità riferita alla luce che arriva sul secondo filtro. Polarizzatori ideali.}
+ \end{PolFigura}}
+
+% Stesso separatore nelle slide sul fascio continuo e sui singoli eventi.
+\newcommand{\PolSeparatore}[3]{% angolo preparazione, intensità H (-1 = eventi), evento 0/1/2
+ \PolFronte{(-5.25,.1)}{.58}{#1}{corsoRosso}
+ \draw[corsoTesto!45,polfreccia] (-4.45,.1)--(-1.72,.1);
+ \fill[corsoAzzurroChiaro!55] (-1.7,-.40) rectangle (-.70,.60);
+ \draw[pianoFisico!65,line width=.9pt] (-1.7,-.40) rectangle (-.70,.60);
+ \draw[pianoFisico!65,line width=.9pt] (-1.7,-.40)--(-.70,.60);
+ \draw[corsoTesto!20,line width=.7pt] (-.70,.1)--(2.40,.1);
+ \draw[corsoTesto!20,line width=.7pt] (-1.2,.6)--(-1.2,1.7);
+ \ifdim#2pt<0pt\relax\else
+  \ifdim#2pt>0pt\relax
+   \draw[pianoFisico,line width=2.4pt,opacity={.35+.65*#2}] (-.70,.1)--(2.4,.1);
+  \fi
+  \ifdim#2pt<1pt\relax
+   \draw[pianoTeorico,line width=2.4pt,opacity={1-.65*#2}] (-1.2,.6)--(-1.2,1.7);
+  \fi
+ \fi
+ \draw[pianoFisico,line width=.9pt,fill=corsoAzzurroChiaro!30]
+   (2.4,-.25) rectangle (2.75,.45);
+ \draw[pianoTeorico,line width=.9pt,fill=corsoVerdeChiaro!50]
+   (-1.55,1.70) rectangle (-.85,2.05);
+ \node[poltitolo,text=pianoFisico,anchor=west] at (2.95,.1) {H};
+ \node[poltitolo,text=pianoTeorico,anchor=west] at (-.57,1.87) {V};
+ \node[polpiccolo] at (-1.2,-.84) {separatore};
+ \ifnum#3=1
+  \fill[corsoRosso] (2.57,.10) circle (.10);
+  \draw[corsoRosso,line width=.9pt] (2.57,.10) circle (.27);
+ \fi
+ \ifnum#3=2
+  \fill[corsoRosso] (-1.2,1.87) circle (.10);
+  \draw[corsoRosso,line width=.9pt] (-1.2,1.87) circle (.27);
+ \fi}
+
+\newcommand{\PolBarre}[3]{% quota H, etichetta H, etichetta V
+ \draw[corsoTesto!40] (4.10,-1.13)--(6.70,-1.13);
+ \draw[corsoTesto!22,dashed] (4.10,.12)--(6.70,.12);
+ \fill[pianoFisico!75] (4.40,-1.13) rectangle (5.10,{-1.13+2.5*#1});
+ \fill[pianoTeorico!75] (5.70,-1.13) rectangle (6.40,{-1.13+2.5*(1-#1)});
+ \node[poltesto,text=pianoFisico] at (4.75,-1.50) {H};
+ \node[poltesto,text=pianoTeorico] at (6.05,-1.50) {V};
+ \node[polpiccolo,anchor=south] at (4.75,{-1.03+2.5*#1}) {#2};
+ \node[polpiccolo,anchor=south] at (6.05,{-1.03+2.5*(1-#1)}) {#3};}
+
+\newcommand{\PolDueUscite}{%
+ \begin{PolFigura}
+  \only<1>{\def\pang{0}\def\ph{1}\def\plab{H}\def\plh{100\%}\def\plv{0\%}}
+  \only<2>{\def\pang{90}\def\ph{0}\def\plab{V}\def\plh{0\%}\def\plv{100\%}}
+  \only<3>{\def\pang{45}\def\ph{.5}\def\plab{$45^\circ$}\def\plh{50\%}\def\plv{50\%}}
+  \node[poltitolo,text width=3.2cm] at (-5.25,1.76) {Preparazione \plab};
+  \PolSeparatore{\pang}{\ph}{0}
+  \node[polpiccolo] at (-5.25,-.95) {fascio continuo};
+  \node[poltitolo] at (5.4,2.03) {Intensità nelle uscite};
+  \PolBarre{\ph}{\plh}{\plv}
+  \PolNota{Raccogliamo entrambi i canali. La somma delle intensità conserva quella incidente nel modello ideale.}
+ \end{PolFigura}}
+
+\newcommand{\PolPacchetto}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-4.65,2.02) {Sorgente preparata};
+  \node[poltitolo] at (4.65,2.02) {Rivelatore};
+  \draw[pianoFisico,line width=1pt,fill=corsoAzzurroChiaro!35,rounded corners=1mm]
+   (-5.4,.35) rectangle (-3.9,1.45);
+  \draw[corsoTesto!40,polfreccia] (-3.55,.9)--(3.6,.9);
+  \node[polpiccolo] at (0,1.29) {collegamento ottico};
+  \draw[pianoFisico,line width=1pt,fill=corsoAzzurroChiaro!35]
+   (3.9,.35) rectangle (5.4,1.45);
+  \only<1>{\draw[corsoRosso,line width=1.8pt] (-5.4,.35) rectangle (-3.9,1.45);}
+  \only<2>{
+   \fill[corsoRosso] (4.65,.9) circle (.12);
+   \draw[corsoRosso,line width=1pt] (4.65,.9) circle (.34);
+  }
+  \draw[polasse] (-6.1,-.5)--(6.1,-.5);
+  \node[polpiccolo,anchor=west] at (6.2,-.5) {tempo};
+  \draw[corsoRosso,line width=1.4pt] (-4.65,-.68)--(-4.65,-.30);
+  \node[polpiccolo,text width=3.0cm] at (-4.65,-1.04) {invio di una sola unità};
+  \visible<2->{
+   \draw[corsoRosso,line width=1.4pt] (4.65,-.68)--(4.65,-.30);
+   \node[polpiccolo,text width=3.0cm] at (4.65,-1.04) {un evento registrato};
+   \node[poltesto,text=corsoRosso] at (0,-1.91)
+    {Questa singola unità di luce si chiama \textbf{fotone}.};
+  }
+ \end{PolFigura}}
+
+\newcommand{\PolConteggi}{%
+ \begin{PolFigura}
+  \only<1>{\def\pnum{1}\def\pquota{0}\def\petichettaH{0\%}\def\petichettaV{100\%}\def\pevent{2}\def\pvis{1}\def\pnh{0}\def\pnv{1}}
+  \only<2>{\def\pnum{20}\def\pquota{.45}\def\petichettaH{45\%}\def\petichettaV{55\%}\def\pevent{0}\def\pvis{20}\def\pnh{9}\def\pnv{11}}
+  \only<3>{\def\pnum{1000}\def\pquota{.488}\def\petichettaH{48,8\%}\def\petichettaV{51,2\%}\def\pevent{0}\def\pvis{20}\def\pnh{488}\def\pnv{512}}
+  \node[poltitolo,text width=3.0cm] at (-5.25,1.77) {Preparazione a $45^\circ$};
+  \PolSeparatore{45}{-1}{\pevent}
+  \node[polpiccolo] at (-5.25,-.91) {un pacchetto per prova};
+  \node[poltitolo] at (5.4,2.05) {Frequenze: \pnum\ \ifnum\pnum=1 prova\else prove\fi};
+  \PolBarre{\pquota}{\petichettaH}{\petichettaV}
+  \node[polpiccolo] at (5.4,-1.93) {H: \pnh\qquad V: \pnv};
+  \foreach \i/\esito in \PolPrimiEventi{
+   \ifnum\i>\pvis\else
+    \pgfmathtruncatemacro{\pcol}{mod(\i-1,10)}
+    \pgfmathtruncatemacro{\prow}{floor((\i-1)/10)}
+    \ifnum\esito=0\def\pcolor{pianoFisico}\def\plettera{H}\else
+     \def\pcolor{pianoTeorico}\def\plettera{V}\fi
+    \node[font=\fontsize{8.5}{10}\selectfont,text=\pcolor]
+     at ({-6.25+.46*\pcol},{-1.38-.38*\prow}) {\plettera};
+   \fi}
+  \node[polpiccolo,anchor=west] at (-1.65,-1.56)
+   {\only<1>{prima prova}\only<2->{prime 20 prove}};
+  \PolNota{Sequenza simulata con probabilità H/V uguali. Le frequenze variano da un campione all'altro.}
+ \end{PolFigura}}
+
+\newcommand{\PolMoltePreparazioni}{%
+ \begin{PolFigura}
+  \foreach \x/\a/\lab/\col/\ha/\vb in
+   {-5.25/0/H/pianoFisico/{100\%}/{0\%},-1.75/90/V/pianoTeorico/{0\%}/{100\%},1.75/45/{$+45^\circ$}/corsoRosso/{50\%}/{50\%},5.25/-45/{$-45^\circ$}/pianoCodice/{50\%}/{50\%}}{
+   \node[poltitolo,text=\col] at (\x,2.0) {\lab};
+   \PolFronte{(\x,.77)}{.73}{\a}{\col}
+   \node[poltesto,text=pianoFisico] at (\x,-.47) {A: \ha};
+   \node[poltesto,text=pianoTeorico] at (\x,-.98) {B: \vb};
+  }
+  \draw[corsoRosso!65,decorate,decoration={brace,mirror,amplitude=4pt}]
+   (.50,-1.45)--(6.50,-1.45);
+  \node[polpiccolo,text=corsoRosso] at (3.5,-1.9) {stesse probabilità nella misura H/V};
+  \node[polpiccolo,text width=5.5cm] at (-3.5,-1.95)
+   {Nel seguito chiamiamo A l'esito H e B l'esito V.};
+ \end{PolFigura}}
+
+\newcommand{\PercorsoPolarizzazione}{%
+\PolSlide{1-3}{Un'onda avanza, la corda oscilla}{%
+Una perturbazione si propaga lungo una corda tesa. Seguendo un punto della corda vediamo che si muove trasversalmente, mentre la cresta raggiunge punti successivi. Distinguiamo così la direzione di propagazione da quella di oscillazione.}{\PolCorda}{\PolFonteOnde}
+
+\PolSlide{1-3}{La stessa propagazione, oscillazioni diverse}{%
+Possiamo far oscillare la corda in un piano verticale, orizzontale oppure inclinato. La perturbazione avanza sempre lungo la corda. Nei tre disegni manteniamo uguali ampiezza e lunghezza d'onda e cambiamo soltanto il piano dell'oscillazione.}{\PolOrientazioni}{\PolFonteOnde}
+
+\PolSlide{1-2}{Che cosa oscilla nella luce?}{%
+Per descrivere la luce rappresentiamo l'oscillazione del campo elettrico. Nelle onde considerate il campo oscilla perpendicolarmente alla propagazione. Se la sua direzione resta fissa, la luce è polarizzata linearmente. La vista frontale rende riconoscibile questa orientazione.}{\PolCampoElettrico}{Mostriamo il campo elettrico, sufficiente a descrivere la polarizzazione. \PolFonteLuce}
+
+\PolSlide{1-2}{Preparare una polarizzazione}{%
+La luce della sorgente può avere orientazioni variabili. Un polarizzatore trasmette la componente del campo lungo il proprio asse. Ruotando il dispositivo scegliamo l'orientazione della luce che prosegue: verticale, indicata con V, oppure orizzontale, indicata con H.}{\PolPreparazione}{La linea sul filtro indica l'asse di trasmissione. \PolFonteLuce}
+
+\PolSlide{1-3}{Ruotare un secondo polarizzatore}{%
+Il primo filtro prepara luce verticale. Inseriamo un secondo polarizzatore e lo ruotiamo, mantenendo fissa la preparazione. L'intensità trasmessa cambia con l'angolo fra i due assi. La luce che passa oscilla lungo l'asse del secondo filtro.}{\PolDueFiltri}{Valori della legge di Malus per assi paralleli, a $45^\circ$ e perpendicolari. \PolFonteLuce}
+
+\PolSlide{1-3}{Raccogliere la luce in due uscite}{%
+Usiamo ora un separatore che invia le componenti H e V verso due uscite distinte. Con un fascio continuo misuriamo l'intensità in ciascun canale. Le preparazioni H e V illuminano una sola uscita. A $45^\circ$ le due intensità sono uguali.}{\PolDueUscite}{Schema di un separatore polarizzante ideale. Riferimento: Gerry--Knight, capitoli 5--6.}
+
+\PolSlide{1-2}{Un pacchetto di luce alla volta}{%
+Per ogni prova la sorgente prepara una singola unità di luce. La chiameremo pacchetto di luce. Quando il rivelatore la assorbe, registra un evento. Seguiamo l'invio e la rivelazione della stessa prova.}{\PolPacchetto}{Una semplice attenuazione non garantisce un solo pacchetto per prova. Consideriamo una sorgente dedicata e una rivelazione ideali. Esempio sperimentale: \href{https://arxiv.org/abs/1605.03774}{Higginbottom et al., 2016}.}
+
+\PolSlide{1-3}{Dove viene rivelato il pacchetto?}{%
+Prepariamo ogni pacchetto a $45^\circ$ e manteniamo fisso il separatore H/V. Ogni prova ideale produce un evento in uno dei due canali. Ripetendo l'esperimento stimiamo le probabilità dai conteggi. Per questa preparazione i due esiti hanno probabilità uguali.}{\PolConteggi}{Campione simulato, seme 20260917. La linea tratteggiata nelle barre indica il 50\%.}
+
+\PolSlide{1}{Due esiti, molte preparazioni}{%
+Le preparazioni a $+45^\circ$ e $-45^\circ$ sono diverse, ma danno le stesse probabilità nella misura H/V. Il qubit descrive questo sistema quantistico con due stati di riferimento e le loro sovrapposizioni. Per simularlo dobbiamo conservare anche le differenze che questa misura lascia indistinte.}{\PolMoltePreparazioni}{Probabilità del modello ideale. Riferimento: Mermin, capitolo 1.}
+}

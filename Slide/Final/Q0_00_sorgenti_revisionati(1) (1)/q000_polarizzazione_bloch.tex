@@ -1,0 +1,215 @@
+% Collegamento fra polarizzazione fisica e sfera di Bloch.
+% Convenzione: H=+Z, V=-Z, +45 gradi=+X, -45 gradi=-X.
+% Le lamine sono ideali, alla lunghezza d'onda di progetto.
+% Le componenti del campo sono illustrate per un fascio classico;
+% per i pacchetti le stesse ampiezze determinano le probabilita'.
+\newcommand{\PBFonte}{Riferimento: \href{https://ocw.mit.edu/courses/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/resources/half-wave-plate/}{MIT OpenCourseWare, \emph{Half-wave Plate}}. Lamine e rivelatori ideali.}
+
+\newcommand{\PBLamina}[2]{% centro, orientazione dell'asse principale
+ \begin{scope}[shift={#1}]
+  \fill[corsoOcraChiaro!65] (-.26,-.51)--(.14,-.41)--(.26,.51)--(-.14,.41)--cycle;
+  \draw[pianoCodice,line width=.9pt] (-.26,-.51)--(.14,-.41)--(.26,.51)--(-.14,.41)--cycle;
+  \draw[pianoCodice,line width=1.3pt] ({-.25*cos(#2)},{-.25*sin(#2)})--({.25*cos(#2)},{.25*sin(#2)});
+ \end{scope}}
+
+\newcommand{\PBTracce}[3]{% origine, lunghezza, fase V in gradi
+ \begin{scope}[shift={#1}]
+  \foreach \yy/\col/\lab/\fase in {.35/pianoFisico/H/0,-.35/pianoTeorico/V/#3}{
+   \draw[polasse] (0,\yy)--({#2+.15},\yy);
+   \node[polpiccolo,text=\col,anchor=east] at (-.08,\yy) {\lab};
+   \draw[\col,line width=1.2pt,domain=0:#2,samples=80,variable=\t]
+    plot (\t,{\yy+.23*sin(720*\t/#2-\fase)});
+  }
+ \end{scope}}
+
+\newcommand{\PBCorrispondenze}{%
+ \begin{PolFigura}
+  \foreach \x/\a/\th/\ph/\lab/\pos/\col in
+   {-5.25/0/0/0/H/{polo $+Z$}/pianoFisico,-1.75/90/180/0/V/{polo $-Z$}/pianoTeorico,1.75/45/90/0/{$+45^\circ$}/{equatore: $+X$}/corsoRosso,5.25/-45/90/180/{$-45^\circ$}/{equatore: $-X$}/pianoCodice}{
+   \node[poltitolo,text=\col] at (\x,2.04) {\lab};
+   \PolFronte{(\x,1.04)}{.58}{\a}{\col}
+   \draw[corsoTesto!25,densely dotted] (\x,.31)--(\x,-.03);
+   \Gsphere{(\x,-.82)}{\th}{\ph}{.67}
+   \node[poltesto] at (\x,-1.77) {\pos};
+  }
+  \PolNota{In alto, l'orientazione delle oscillazioni; in basso, il punto che rappresenta lo stesso stato.}
+ \end{PolFigura}}
+
+\newcommand{\PBScomposizione}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-4.9,2.05) {Il campo a un istante};
+  \node[poltitolo] at (-.25,2.05) {Le componenti nel tempo};
+  \node[poltitolo] at (4.65,2.05) {Lo stesso stato};
+  \begin{scope}[shift={(-5.45,-.48)}]
+   \draw[polasse] (-.4,0)--(2.10,0) node[right,polpiccolo] {H};
+   \draw[polasse] (0,-.4)--(0,2.10);
+   \node[polpiccolo,anchor=east] at (-.1,1.99) {V};
+   \draw[corsoRosso,polfreccia,line width=1.7pt] (0,0)--(1.45,1.45);
+   \node[polpiccolo,text=corsoRosso] at (.5,1.45) {$+45^\circ$};
+   \visible<2->{
+    \draw[corsoTesto!35,dashed] (1.45,0)--(1.45,1.45)--(0,1.45);
+    \draw[pianoFisico,polfreccia] (0,0)--(1.45,0);
+    \draw[pianoTeorico,polfreccia] (0,0)--(0,1.45);
+   }
+  \end{scope}
+  \visible<2->{
+   \PBTracce{(-1.65,.30)}{2.9}{0}
+   \node[polpiccolo] at (-.20,-.73) {ampiezze uguali, in fase};
+   \node[polpiccolo,anchor=west] at (1.50,-.05) {tempo};
+  }
+  \Gsphere{(4.65,.25)}{90}{0}{1.05}
+  \node[poltesto] at (4.65,-1.18) {$+X$};
+  \visible<2->{\node[polpiccolo] at (-4.7,-1.39) {due proiezioni dello stesso campo};}
+  \PolNota{La scomposizione descrive la preparazione: il punto sulla sfera resta fermo.}
+ \end{PolFigura}}
+
+\newcommand{\PBMisura}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-5.05,2.04) {Ingresso a $+45^\circ$};
+  \PolFronte{(-5.05,.93)}{.55}{45}{corsoRosso}
+  \Gsphere{(-5.05,-.95)}{90}{0}{.65}
+  \node[polpiccolo] at (-5.05,-1.82) {stato in ingresso: $+X$};
+  \draw[corsoTesto!40,polfreccia] (-4.3,.93)--(-1.65,.93);
+  \fill[corsoAzzurroChiaro!55] (-1.65,.48) rectangle (-.75,1.38);
+  \draw[pianoFisico,line width=.8pt] (-1.65,.48) rectangle (-.75,1.38);
+  \draw[pianoFisico] (-1.65,.48)--(-.75,1.38);
+  \draw[corsoTesto!35,polfreccia] (-.75,.93)--(4.1,.93);
+  \draw[corsoTesto!35,polfreccia] (-1.2,1.38)--(-1.2,1.9)--(4.1,1.9);
+  \only<1>{
+   \draw[pianoFisico,line width=2pt] (-.75,.93)--(4.1,.93);
+   \draw[pianoTeorico,line width=2pt] (-1.2,1.38)--(-1.2,1.9)--(4.1,1.9);
+  }
+  \foreach \yy/\col/\lab in {.93/pianoFisico/{H = A},1.9/pianoTeorico/{V = B}}{
+   \draw[\col,fill=\col!10,line width=.9pt] (4.1,\yy-.18) rectangle (4.4,\yy+.18);
+   \node[poltitolo,text=\col,anchor=west] at (4.6,\yy) {\lab};
+  }
+  \node[polpiccolo] at (-1.2,.06) {separatore H/V};
+  \only<1>{
+   \node[poltesto,text width=7.5cm] at (2.20,-.85) {Fascio continuo: metà dell'intensità\\in ciascuna uscita.};
+  }
+  \only<2>{
+   \fill[corsoRosso] (4.25,.93) circle (.095);
+   \draw[corsoRosso,line width=1pt] (4.25,.93) circle (.29);
+   \node[poltesto,text width=7.5cm] at (2.20,-.74) {Singoli pacchetti: un evento per prova.\\Probabilità: 50\% in A, 50\% in B.};
+   \node[polpiccolo] at (2.20,-1.57) {È illustrata una prova con esito A.};
+  }
+  \PolNota{Le uscite indicano dove misuriamo; la sfera descrive la preparazione prima del separatore.}
+ \end{PolFigura}}
+
+\newcommand{\PBFase}{%
+ \begin{PolFigura}
+  \node[poltitolo] at (-3.95,2.06) {Prima: $+45^\circ$};
+  \node[poltitolo] at (3.95,2.06) {Dopo: $-45^\circ$};
+  \PolFronte{(-5.3,.78)}{.60}{45}{corsoRosso}
+  \Gsphere{(-2.65,.78)}{90}{0}{.66}
+  \PolFronte{(2.65,.78)}{.60}{-45}{pianoCodice}
+  \Gsphere{(5.3,.78)}{90}{180}{.66}
+  \node[polpiccolo] at (-2.65,-.08) {$+X$};
+  \node[polpiccolo] at (5.3,-.08) {$-X$};
+  \draw[corsoTesto!50,polfreccia] (-1.68,.78)--(-.40,.78);
+  \PBLamina{(0,.78)}{0}
+  \draw[corsoTesto!50,polfreccia] (.40,.78)--(1.68,.78);
+  \node[polpiccolo,text width=2.2cm] at (0,1.81) {lamina a\\mezz'onda};
+  \node[polpiccolo,text width=2.2cm] at (0,-.18) {assi H/V};
+  \PBTracce{(-6.12,-1.0)}{4.10}{0}
+  \PBTracce{(2.05,-1.0)}{4.10}{180}
+  \node[polpiccolo] at (-4.05,-1.85) {componenti in fase};
+  \node[polpiccolo] at (4.10,-1.85) {componenti in opposizione di fase};
+  \PolNota{Mostriamo lo stato prima e dopo la lamina. La misura H/V darebbe ancora 50\% e 50\%.}
+ \end{PolFigura}}
+
+\newcommand{\PBTrasformazione}[1]{% 0=+45 to H, 1=-45 to V
+ \ifnum#1=0\def\pbin{45}\def\pbphi{0}\def\pbout{0}\def\pbtheta{0}\def\pbpol{H}\def\pbaxis{+X}\def\pbpole{+Z}\def\pbresult{A}\else
+  \def\pbin{-45}\def\pbphi{180}\def\pbout{90}\def\pbtheta{180}\def\pbpol{V}\def\pbaxis{-X}\def\pbpole{-Z}\def\pbresult{B}\fi
+ \begin{PolFigura}
+  \node[poltitolo] at (-4.8,2.07) {Ingresso a $\pbin^\circ$};
+  \node[poltitolo] at (4.8,2.07) {Uscita \pbpol};
+  \PolFronte{(-4.8,.83)}{.66}{\pbin}{corsoRosso}
+  \PolFronte{(4.8,.83)}{.66}{\pbout}{corsoRosso}
+  \draw[corsoTesto!45,polfreccia] (-3.90,.83)--(-.45,.83);
+  \PBLamina{(0,.83)}{22.5}
+  \draw[corsoTesto!45,polfreccia] (.45,.83)--(3.90,.83);
+  \node[poltitolo] at (0,2.07) {Lamina a mezz'onda};
+  \node[polpiccolo] at (0,-.02) {asse a $22{,}5^\circ$ rispetto a H};
+  \Gsphere{(-4.8,-1.02)}{90}{\pbphi}{.65}
+  \Gsphere{(4.8,-1.02)}{\pbtheta}{0}{.65}
+  \node[polpiccolo] at (-4.8,-1.89) {$\pbaxis$};
+  \node[polpiccolo] at (4.8,-1.89) {polo $\pbpole$};
+  \draw[corsoTesto!45,polfreccia] (-3.85,-1.02)--(3.85,-1.02);
+  \node[poltesto,fill=white,inner sep=4pt] at (0,-1.02) {dall'equatore al polo \pbpol};
+  \PolNota{Una successiva misura H/V darà \pbresult\ con certezza.}
+ \end{PolFigura}}
+
+\newcommand{\PBSequenza}[1]{% 0=fase invariata, 1=sfasamento pi
+ \ifnum#1=0\def\pbang{45}\def\pbphi{0}\def\pbtheta{0}\def\pbfinalang{0}\def\pbpol{H}\def\pbpole{+Z}\def\pbmid{+X}\def\pbresult{A}\else
+ \def\pbang{-45}\def\pbphi{180}\def\pbtheta{180}\def\pbfinalang{90}\def\pbpol{V}\def\pbpole{-Z}\def\pbmid{-X}\def\pbresult{B}\fi
+ \begin{PolFigura}
+  \foreach \x/\ang/\th/\ph/\lab/\point in
+   {-5.75/0/0/0/H/{+Z},-2.75/45/90/0/{$+45^\circ$}/{+X},.25/\pbang/90/\pbphi/{$\pbang^\circ$}/{\pbmid},3.25/\pbfinalang/\pbtheta/0/\pbpol/{\pbpole}}{
+   \node[poltitolo] at (\x,2.10) {\lab};
+   \PolFronte{(\x,.78)}{.43}{\ang}{corsoRosso}
+   \Gsphere{(\x,-.97)}{\th}{\ph}{.59}
+   \node[polpiccolo] at (\x,-1.79) {$\point$};
+   \draw[corsoTesto!23,densely dotted] (\x,.17)--(\x,-.22);
+  }
+  \foreach \x in {-4.25,-1.25,1.75}{
+   \draw[corsoTesto!45,polfreccia] (\x-1.0,.78)--(\x-.33,.78);
+   \draw[corsoTesto!45,polfreccia] (\x+.33,.78)--(\x+1.0,.78);
+  }
+  \PBLamina{(-4.25,.78)}{22.5}\PBLamina{(1.75,.78)}{22.5}
+  \node[polpiccolo,text width=1.6cm] at (-4.25,1.69) {prepara};
+  \node[polpiccolo,text width=1.6cm] at (1.75,1.69) {ricombina};
+  \ifnum#1=0
+   \draw[pianoCodice,dashed,rounded corners=.6mm] (-1.51,.27) rectangle (-.99,1.29);
+   \node[polpiccolo,text width=1.7cm] at (-1.25,1.79) {fase\\invariata};
+  \else
+   \PBLamina{(-1.25,.78)}{0}
+   \node[polpiccolo,text width=1.7cm] at (-1.25,1.79) {mezzo\\ciclo};
+  \fi
+  \draw[corsoTesto!45,polfreccia] (3.88,.78)--(4.72,.78);
+  \fill[corsoAzzurroChiaro!55] (4.72,.52) rectangle (5.24,1.04);
+  \draw[pianoFisico] (4.72,.52) rectangle (5.24,1.04);
+  \draw[pianoFisico] (4.72,.52)--(5.24,1.04);
+  \draw[corsoTesto!45] (5.24,.78)--(6.50,.78);
+  \draw[corsoTesto!45] (4.98,1.04)--(4.98,1.75)--(6.50,1.75);
+  \foreach \yy/\col/\lab in {.78/pianoFisico/A,1.75/pianoTeorico/B}{
+   \draw[\col,fill=\col!10] (6.38,\yy-.17) rectangle (6.64,\yy+.17);
+   \node[polpiccolo,anchor=west] at (6.70,\yy) {\lab};
+  }
+  \ifnum#1=0\def\pby{.78}\else\def\pby{1.75}\fi
+  \fill[corsoRosso] (6.51,\pby) circle (.08);
+  \draw[corsoRosso,line width=.9pt] (6.51,\pby) circle (.25);
+  \node[poltitolo,text=corsoRosso] at (5.65,-.72) {\pbresult\ certo};
+  \node[polpiccolo] at (5.65,-1.24) {misura H/V};
+  \PolNota{Le sfere descrivono gli stati lungo il percorso. La rivelazione avviene soltanto alla fine.}
+ \end{PolFigura}}
+
+\newcommand{\PBPrimaParte}{%
+\PolSlide{1}{Le polarizzazioni sulla sfera di Bloch}{%
+Ritroviamo sulla sfera le quattro polarizzazioni già incontrate. H e V occupano i poli; $+45^\circ$ e $-45^\circ$ sono due punti opposti dell'equatore, che chiamiamo $+X$ e $-X$. Questi assi appartengono alla rappresentazione dello stato: l'orizzontale del campo corrisponde al polo H.}{\PBCorrispondenze}{Convenzione usata nel seguito: H dà A, V dà B nella misura H/V.}
+
+\PolSlide{1-2}{Una polarizzazione, due componenti}{%
+Un campo polarizzato a $+45^\circ$ ha due componenti H e V di uguale ampiezza, che oscillano in fase. Sono due componenti della stessa onda. Per il pacchetto preparato con questa polarizzazione, le ampiezze H e V conservano la medesima relazione e lo stato è il punto $+X$.}{\PBScomposizione}{Il disegno del campo e le curve temporali si riferiscono al fascio classico.}
+
+\PolSlide{1-2}{Dal punto sulla sfera agli esiti H e V}{%
+Inseriamo ora il separatore H/V. Per la preparazione a $+45^\circ$, le componenti hanno lo stesso peso. Con un fascio continuo osserviamo due intensità uguali; inviando un pacchetto alla volta otteniamo un solo evento per prova, con uguale probabilità nelle due uscite.}{\PBMisura}{Modello ideale, senza perdite. Ogni rivelazione conclude la prova.}
+
+\PolSlide{1}{Mezzo ciclo cambia la polarizzazione}{%
+Ripartiamo da una nuova preparazione a $+45^\circ$. Prima di misurare, inseriamo una lamina a mezz'onda con assi H/V: le componenti acquistano uno sfasamento relativo di mezzo ciclo. La polarizzazione diventa $-45^\circ$ e il punto passa da $+X$ a $-X$.}{\PBFase}{Le curve mostrano le componenti di un fascio classico prima e dopo la lamina. \PBFonte}
+}
+
+\newcommand{\PBSecondaParte}{%
+\PolSlide{1}{Da $+45^\circ$ alla polarizzazione H}{%
+Per distinguere le due preparazioni scegliamo una lamina a mezz'onda con l'asse a $22{,}5^\circ$ rispetto a H. Con un ingresso a $+45^\circ$, la luce in uscita è polarizzata H. Sulla sfera, la trasformazione porta $+X$ al polo superiore.}{\PBTrasformazione{0}}{La lamina trasforma la polarizzazione; il separatore H/V verrà usato per misurarla. \PBFonte}
+
+\PolSlide{1}{La stessa lamina porta $-45^\circ$ in V}{%
+Lasciamo la lamina nella stessa posizione e prepariamo l'ingresso a $-45^\circ$. Questa volta la luce in uscita è polarizzata V: il punto $-X$ raggiunge il polo inferiore. La differenza di fase, invisibile alla misura H/V iniziale, determina ora due esiti distinguibili.}{\PBTrasformazione{1}}{Stesso dispositivo e stessa orientazione della slide precedente. \PBFonte}
+}
+
+\newcommand{\PBSequenzeComplete}{%
+\PolSlide{1}{La sequenza completa: fase invariata}{%
+Partiamo da H. La prima lamina prepara $+45^\circ$; l'operazione intermedia lascia invariata la fase relativa. Una seconda lamina, orientata come la prima, riporta la polarizzazione in H. Il rivelatore A registra l'esito finale.}{\PBSequenza{0}}{Le lamine di preparazione e ricombinazione hanno l'asse a $22{,}5^\circ$ rispetto a H. \PBFonte}
+
+\PolSlide{1}{La sequenza completa: mezzo ciclo in più}{%
+Partiamo ancora da H e cambiamo soltanto l'operazione intermedia: lo sfasamento di mezzo ciclo porta $+45^\circ$ in $-45^\circ$. La stessa lamina finale produce V e il rivelatore B registra l'esito. La misura distingue così le due operazioni.}{\PBSequenza{1}}{La lamina intermedia ha gli assi lungo H e V. Confronto fra due operazioni ideali. \PBFonte}
+}

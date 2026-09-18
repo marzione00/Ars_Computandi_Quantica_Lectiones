@@ -1,0 +1,3428 @@
+\input{q000_visual100_tikz}
+
+% =====================================================================
+% Q0.00 -- libreria visuale, iterazione 4
+%
+% Grammatica cromatica, stabile per tutta la lezione:
+%   pianoFisico  (blu)   alternativa A, primo cammino
+%   pianoTeorico (verde) alternativa B, secondo cammino, ricombinazione
+%   corsoRosso   (rosso) intensità osservata: impatti, esiti, risultante
+%   pianoCodice  (ocra)  informazione: ignoranza classica, tracce ambientali
+%
+% Grammatica degli oggetti:
+%   pallina piena       evento singolo o stato definito
+%   nube di puntini     insieme di possibilità
+%   freccia spessa      evoluzione nel tempo
+%   onda                contributo dotato di fase
+%   due linee parallele due alternative ancora coerenti
+%   barra verticale     schermo, luogo in cui si osservano gli esiti
+%   puntino ocra        traccia lasciata nell'ambiente
+%
+% Le figure sono disegnate su un riquadro utile di circa 13 x 5.6 cm.
+% =====================================================================
+
+\tikzset{
+  invisible/.style={opacity=0},
+  visible on/.style={alt={#1{}{invisible}}},
+  alt/.code args={<#1>#2#3}{\alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}},
+  camminoA/.style={draw=pianoFisico,line width=1.5pt},
+  camminoB/.style={draw=pianoTeorico,line width=1.5pt},
+  osservato/.style={draw=corsoRosso,line width=1.5pt},
+  fA/.style={-{Latex[length=2.6mm]},draw=pianoFisico,line width=1.2pt},
+  fB/.style={-{Latex[length=2.6mm]},draw=pianoTeorico,line width=1.2pt},
+  fR/.style={-{Latex[length=2.6mm]},draw=corsoRosso,line width=1.2pt},
+  fO/.style={-{Latex[length=2.6mm]},draw=pianoCodice,line width=1.2pt},
+  evento/.style={circle,fill=corsoRosso,draw=corsoRossoScuro,minimum size=3.4mm,inner sep=0pt},
+  traccia/.style={circle,fill=pianoCodice!78,draw=pianoCodice,minimum size=2.6mm,inner sep=0pt},
+  eti/.style={font=\footnotesize,text=corsoTesto},
+  etiA/.style={font=\footnotesize,text=pianoFisico},
+  etiB/.style={font=\footnotesize,text=pianoTeorico},
+  etiR/.style={font=\footnotesize,text=corsoRossoScuro},
+  etiO/.style={font=\footnotesize,text=pianoCodice},
+  sussurro/.style={font=\scriptsize,text=corsoGrigio!62!black},
+  cartA/.style={draw=pianoFisico,line width=1pt,rounded corners=2mm,fill=corsoAzzurroChiaro,align=center,inner sep=2.2mm,font=\footnotesize},
+  cartB/.style={draw=pianoTeorico,line width=1pt,rounded corners=2mm,fill=corsoVerdeChiaro,align=center,inner sep=2.2mm,font=\footnotesize},
+  cartR/.style={draw=corsoRosso,line width=1pt,rounded corners=2mm,fill=corsoRosa,align=center,inner sep=2.2mm,font=\footnotesize},
+  cartO/.style={draw=pianoCodice,line width=1pt,rounded corners=2mm,fill=corsoOcraChiaro,align=center,inner sep=2.2mm,font=\footnotesize},
+}
+
+\newcommand{\Vschermo}[1]{\draw[osservato,line width=2.2pt] (#1,-2.5)--(#1,2.5);}
+\newcommand{\Vbarriera}[1]{%
+  \draw[line width=3pt,corsoTesto] (#1,-2.6)--(#1,-1.0) (#1,-0.55)--(#1,0.55) (#1,1.0)--(#1,2.6);}
+\newcommand{\VbarrieraUna}[1]{%
+  \draw[line width=3pt,corsoTesto] (#1,-2.6)--(#1,-0.4) (#1,0.4)--(#1,2.6);}
+
+% =====================================================================
+% APERTURA
+% =====================================================================
+
+\renewcommand{\VStorySpine}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio,line width=7pt,line cap=round] (-6.1,0)--(6.1,0);
+  \foreach \x/\lab/\col in {-5.6/{moto}/pianoFisico,-3.75/{insieme}/pianoCodice,%
+      -1.9/{onda}/pianoTeorico,0/{impatti}/corsoRosso,1.9/{ampiezze}/pianoFisico,%
+      3.75/{qubit}/pianoTeorico,5.6/{ambiente}/pianoCodice}{%
+    \fill[\col!20] (\x,0) circle (.46);
+    \fill[\col] (\x,0) circle (4.6pt);
+    \node[eti,align=center] at (\x,-.95) {\lab};}
+  \foreach \xa/\xb in {-4.95/-4.4,-3.1/-2.55,-1.25/-.7,.65/1.2,2.55/3.1,4.4/4.95}{%
+    \draw[fR,line width=1.3pt] (\xa,.62)--(\xb,.62);}
+\end{tikzpicture}}
+
+\newcommand{\VSpinaEvidenza}[1]{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio,line width=7pt,line cap=round] (-6.1,0)--(6.1,0);
+  \foreach \i/\x/\lab/\col in {1/-5.6/{moto}/pianoFisico,2/-3.75/{insieme}/pianoCodice,%
+      3/-1.9/{onda}/pianoTeorico,4/0/{impatti}/corsoRosso,5/1.9/{ampiezze}/pianoFisico,%
+      6/3.75/{qubit}/pianoTeorico,7/5.6/{ambiente}/pianoCodice}{%
+    \ifnum\i=#1
+      \fill[\col!28] (\x,0) circle (.62);
+      \fill[\col] (\x,0) circle (6.5pt);
+      \node[font=\small,text=\col,align=center] at (\x,-1.15) {\lab};
+    \else
+      \fill[corsoGrigio!45] (\x,0) circle (.34);
+      \node[sussurro,align=center] at (\x,-.95) {\lab};
+    \fi}
+\end{tikzpicture}}
+
+\newcommand{\VGrammatica}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{2211}
+  \foreach \x/\col/\lab in {-4.9/pianoFisico/{alternativa A},%
+      -1.65/pianoTeorico/{alternativa B},1.65/corsoRosso/{stato o risultato evidenziato},%
+      4.9/pianoCodice/{informazione nell'ambiente}}{%
+    \draw[\col,line width=2.6pt] (\x-1.1,1.55)--(\x+1.1,1.55);
+    \node[font=\footnotesize,align=center,text=\col,text width=3.0cm] at (\x,.75) {\lab};}
+  \node[evento,minimum size=5mm] at (-4.9,-.75) {};
+  \node[sussurro,align=center] at (-4.9,-1.75) {punto:\\evento singolo};
+  \foreach \i in {1,...,46}{\pgfmathsetmacro\dx{-2.55+1.8*rnd}\pgfmathsetmacro\dy{-1.15+.75*rnd}
+    \fill[pianoCodice!70] (\dx,\dy) circle (1.6pt);}
+  \node[sussurro,align=center] at (-1.65,-1.75) {nube:\\molte possibilità};
+  \draw[pianoFisico,line width=1.5pt,domain=0.45:2.85,samples=90]
+    plot (\x,{-.75+.42*sin(300*(\x-.45))});
+  \node[sussurro,align=center] at (1.65,-1.75) {onda:\\contributo con fase};
+  \foreach \x in {4.1,4.5,4.9,5.3,5.7}{\node[traccia,scale=.9] at (\x,-.75) {};}
+  \node[sussurro,align=center] at (4.9,-1.75) {punti ocra:\\tracce ambientali};
+\end{tikzpicture}}
+
+\newcommand{\VMetodoLezione}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\lab/\col in {-4.8/{fenomeno e\\misure}/pianoFisico,%
+      -1.6/{costruzione del\\modello}/pianoCodice,1.6/{calcolo e\\confronto}/pianoTeorico,%
+      4.8/{revisione delle\\ipotesi}/corsoRosso}{%
+    \node[draw=\col,line width=1pt,rounded corners=3mm,fill=white,minimum width=2.8cm,%
+      minimum height=1.6cm,align=center,font=\footnotesize] at (\x,.45) {\lab};}
+  \foreach \xa/\xb in {-3.35/-3.05,-.15/.15,3.05/3.35}{\draw[fR,line width=1.3pt] (\xa,.45)--(\xb,.45);}
+  \draw[corsoGrigio!70,line width=1pt,-{Latex[length=2.4mm]}]
+    (4.8,-.45) .. controls (4.0,-1.75) and (-4.0,-1.75) .. (-4.8,-.45);
+  \node[sussurro] at (0,-1.6) {confronto e revisione del modello};
+\end{tikzpicture}}
+
+
+
+% REVISIONE ACCADEMICA: distinzione fra sistema, modello e implementazione
+\newcommand{\VTreLivelli}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,text width=3.25cm,minimum height=1.75cm] (fis) at (-4.35,.55)
+    {\textbf{Sistema fisico}\\[.25em]preparazione\\apparato e interazioni};
+  \node[cartB,text width=3.25cm,minimum height=1.75cm] (mod) at (0,.55)
+    {\textbf{Modello}\\[.25em]dati, aggiornamento\\risultati};
+  \node[cartO,text width=3.25cm,minimum height=1.75cm] (imp) at (4.35,.55)
+    {\textbf{Implementazione}\\[.25em]strutture dati\\algoritmi e precisione};
+  \draw[fR] (fis.east)--(mod.west);
+  \draw[fR] (mod.east)--(imp.west);
+  \draw[corsoRosso,line width=1pt,-{Latex[length=2.4mm]}]
+    (imp.south) .. controls (3.2,-1.55) and (-3.2,-1.55) .. (fis.south);
+  \node[sussurro,align=center] at (0,-1.45) {confronto con le misure e revisione del livello pertinente};
+\end{tikzpicture}}
+
+% =====================================================================
+% ATTO I -- IL MONDO-OROLOGIO
+% =====================================================================
+
+\newcommand{\VTavolo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!85,line width=1.4pt] (-6.2,-1.4)--(6.2,-1.4);
+  \foreach \x in {-5,-3,-1,1,3,5}{\draw[corsoGrigio!50] (\x,-1.55)--(\x,-1.25);}
+  \node[evento,minimum size=6mm] at (-3.4,-1.4) {};
+  \node[visible on=<2->,etiA] at (-3.4,-.75) {posizione attuale};
+  \begin{scope}[visible on=<3->]
+    \foreach \a in {12,42,78,112,148}{%
+      \draw[corsoGrigio!85,dashed,line width=1pt,-{Latex[length=2.2mm]}] (-3.4,-1.4)--++({2.7*cos(\a)},{2.7*sin(\a)});}
+    \node[sussurro,align=center] at (2.2,1.3) {una posizione è compatibile\\con velocità diverse};
+  \end{scope}
+\end{tikzpicture}}
+
+\newcommand{\VDueFoto}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!85,line width=1.4pt] (-6.2,-1.4)--(6.2,-1.4);
+  \fill[pianoFisico!30] (-4.5,-1.4) circle (3.2mm);
+  \node[evento,minimum size=6mm] at (-3.2,-1.4) {};
+  \draw[pianoFisico!70,line width=1pt,dashed] (-4.5,-1.4)--(-3.2,-1.4);
+  \node[sussurro] at (-4.5,-1.95) {un istante fa};
+  \node[sussurro] at (-3.0,-2.4) {adesso};
+  \draw[visible on=<2->,fA,line width=2.2pt] (-2.9,-1.4)--(-.2,-1.4);
+  \node[visible on=<2->,etiA] at (-1.5,-.85) {velocità};
+  \draw[visible on=<3->,camminoA,-{Latex[length=2.8mm]}]
+    plot[smooth] coordinates {(-.2,-1.4)(1.4,-.55)(3.0,.35)(4.6,.15)(6.0,.95)};
+  \node[visible on=<3->,etiB,align=center] at (3.9,1.55) {la legge del moto\\determina il seguito};
+\end{tikzpicture}}
+
+\newcommand{\VTraiettoriaPiena}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=3pt] (-6.3,-2.3) rectangle (6.3,2.3);
+  \draw[corsoGrigio!60] (-5.8,-1.9)--(5.8,-1.9);
+  \draw[camminoA,-{Latex[length=3mm]},line width=2pt]
+    plot[smooth] coordinates {(-5.6,-1.7)(-4.0,-.6)(-2.2,.75)(-.4,.05)(1.6,1.05)(3.6,1.5)(5.6,.55)};
+  \foreach \x/\y in {-5.6/-1.7,-2.2/.75,1.6/1.05,5.6/.55}{\node[evento] at (\x,\y) {};}
+  \node[cartA,align=center] at (-4.4,1.65) {stato\\iniziale};
+  \node[cartB,align=center] at (3.4,-1.35) {stato a\\un tempo qualunque};
+  \node[sussurro] at (-.2,2.05) {evoluzione determinata dallo stato iniziale};
+\end{tikzpicture}}
+
+\newcommand{\VStessaPartenza}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \y/\lab/\col in {1.5/{prova 1}/pianoFisico,0/{prova 2}/pianoTeorico,-1.5/{prova 3}/corsoRosso}{%
+    \fill[\col] (-4.4,\y) circle (3.4pt);
+    \draw[\col,line width=1.6pt] plot[smooth] coordinates
+      {(-4.4,\y)(-2.8,\y+.42)(-1.0,\y-.18)(1.0,\y+.5)(3.0,\y+.12)(5.1,\y+.42)};
+    \node[eti,anchor=east] at (-4.7,\y) {\lab};}
+  \node[sussurro,align=center] at (.5,-2.5) {nel modello deterministico, stati iniziali identici producono la stessa evoluzione};
+\end{tikzpicture}}
+
+\newcommand{\VDivergenza}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=3pt] (-6.3,-2.25) rectangle (6.3,2.25);
+  \fill[pianoFisico] (-5.7,.07) circle (3.4pt);
+  \fill[pianoTeorico] (-5.7,-.07) circle (3.4pt);
+  \draw[camminoA,-{Latex[length=2.6mm]}] plot[smooth] coordinates
+    {(-5.7,.07)(-4.0,.14)(-2.2,.3)(-.4,.62)(1.4,1.05)(3.2,1.5)(5.2,1.8)};
+  \draw[camminoB,-{Latex[length=2.6mm]}] plot[smooth] coordinates
+    {(-5.7,-.07)(-4.0,-.14)(-2.2,-.3)(-.4,-.62)(1.4,-1.05)(3.2,-1.5)(5.2,-1.8)};
+  \draw[visible on=<2->,corsoGrigio!75,line width=1pt] (-5.7,0) circle (.45);
+  \node[visible on=<2->,sussurro,align=center] at (-4.5,-1.5) {differenza\\impercettibile};
+  \draw[visible on=<3->,<->,corsoRosso,line width=1.2pt] (5.6,-1.8)--(5.6,1.8);
+  \node[visible on=<3->,etiR,align=center] at (3.3,.0) {distanza\\ormai visibile};
+\end{tikzpicture}}
+
+\newcommand{\VLeggeNotaPartenzaIgnota}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % la regola: una curva netta su una griglia
+  \draw[corsoGrigio!30,line width=.6pt] (-6.0,-1.5) grid[step=.5] (-3.2,1.5);
+  \draw[pianoTeorico,line width=2pt] plot[smooth,domain=-6.0:-3.2,samples=60]
+    (\x,{1.1-0.32*(\x+4.6)*(\x+4.6)});
+  \node[sussurro,anchor=north,align=center] at (-4.6,-1.7) {legge deterministica};
+  % la partenza: una nube
+  \pgfmathsetseed{646}
+  \foreach \i in {1,...,90}{\pgfmathsetmacro\x{-2.2+.95*rnd}\pgfmathsetmacro\y{-.55+1.1*rnd}
+    \fill[pianoCodice!75] (\x,\y) circle (1.5pt);}
+  \node[sussurro,anchor=north,align=center] at (-1.7,-1.7) {stato iniziale incerto};
+  % i futuri compatibili
+  \foreach \a in {-30,-18,-6,6,18,30}{%
+    \draw[pianoFisico!75,line width=1pt,-{Latex[length=2mm]}] (-1.0,{.008*\a})--++(3.6,{.072*\a});}
+  \node[etiA,align=center,anchor=west] at (2.9,1.8) {molti futuri\\compatibili};
+  \node[sussurro,align=center] at (.3,-2.6)
+    {una distribuzione rappresenta l'incertezza sullo stato iniziale};
+\end{tikzpicture}}
+\newcommand{\VPuntoDiventaNube}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=3pt] (-6.3,-2.3) rectangle (6.3,2.3);
+  \node[evento,minimum size=6mm] at (-5.2,0) {};
+  \node[sussurro,align=center] at (-5.2,-1.6) {un punto};
+  \begin{scope}[visible on=<2->]
+    \pgfmathsetseed{4411}
+    \foreach \i in {1,...,110}{\pgfmathsetmacro\x{-3.4+1.1*rnd}\pgfmathsetmacro\y{-.62+1.24*rnd}
+      \fill[pianoCodice!75] (\x,\y) circle (1.6pt);}
+    \node[sussurro,align=center] at (-2.85,-1.6) {molte partenze\\plausibili};
+  \end{scope}
+  \begin{scope}[visible on=<3->]
+    \foreach \a/\c in {-26/pianoFisico,-13/pianoTeorico,0/pianoCodice,13/pianoFisico,26/pianoTeorico}{%
+      \draw[\c!80,line width=1pt,-{Latex[length=2mm]}]
+        (-2.2,{.012*\a}) .. controls (0,{.03*\a}) and (1.6,{.05*\a}) .. (3.3,{.07*\a});}
+    \pgfmathsetseed{991}
+    \foreach \i in {1,...,120}{\pgfmathsetmacro\x{3.7+1.2*rnd}\pgfmathsetmacro\y{-1.85+3.7*rnd}
+      \fill[pianoCodice!75] (\x,\y) circle (1.6pt);}
+    \node[sussurro,align=center] at (4.3,-2.05) {nube trasformata};
+  \end{scope}
+\end{tikzpicture}}
+
+\newcommand{\VCheckpointUno}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=3.2cm,minimum height=1.4cm] (a) at (-4.4,1.1) {stato iniziale\\noto};
+  \node[cartB,minimum width=3.2cm,minimum height=1.4cm] (b) at (0,1.1) {regola\\del moto};
+  \node[cartR,minimum width=3.2cm,minimum height=1.4cm] (c) at (4.4,1.1) {unica evoluzione\\nel modello};
+  \draw[fA,line width=1.4pt] (a)--(b); \draw[fB,line width=1.4pt] (b)--(c);
+  \draw[camminoA,line width=1.8pt,-{Latex[length=2.6mm]}] plot[smooth] coordinates
+    {(-5.4,-1.35)(-3.2,-1.95)(-1.0,-.85)(1.2,-1.75)(3.4,-.9)(5.4,-1.45)};
+  \foreach \x/\y in {-5.4/-1.35,-1.0/-.85,5.4/-1.45}{\node[evento,minimum size=3mm] at (\x,\y) {};}
+\end{tikzpicture}}
+
+% =====================================================================
+% ATTO II -- QUANDO NON SAPPIAMO TUTTO
+% =====================================================================
+
+\newcommand{\VMoneta}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!85,line width=1.4pt] (-6.2,-2.0)--(6.2,-2.0);
+  \foreach \x in {-5,-3,-1,1,3,5}{\draw[corsoGrigio!45] (\x,-2.15)--(\x,-1.85);}
+  % la spinta
+  \draw[fR,line width=2.4pt] (-5.4,-1.9)--(-5.0,-.7);
+  \node[sussurro,anchor=north,align=center] at (-5.3,-2.1) {una spinta};
+  % la traiettoria, con la moneta che ruota
+  \draw[corsoGrigio!60,line width=1pt,dashed,domain=-4.9:2.6,samples=80]
+    plot (\x,{1.75-0.13*(\x+1.15)*(\x+1.15)});
+  \foreach \k in {0,...,6}{
+    \pgfmathsetmacro\xx{-4.9+1.25*\k}
+    \pgfmathsetmacro\yy{1.75-0.13*(\xx+1.15)*(\xx+1.15)}
+    \pgfmathsetmacro\aa{34*\k}
+    \begin{scope}[shift={(\xx,\yy)},rotate=\aa]
+      \fill[corsoOcraChiaro,draw=pianoCodice,line width=.9pt] (0,0) ellipse (.34 and .1);
+    \end{scope}}
+  % l'aria
+  \foreach \x/\y in {-3.4/2.2,-1.0/2.6,1.0/2.2}{
+    \draw[pianoCodice!70,line width=.8pt] (\x,\y) .. controls (\x+.25,\y+.2) and (\x+.5,\y-.2) .. (\x+.75,\y);}
+  \node[sussurro,anchor=west] at (1.9,2.5) {l'aria};
+  % il rimbalzo
+  \draw[corsoGrigio!70,line width=1pt,dashed] (2.6,-1.35) .. controls (3.1,-.35) and (3.6,-.6) .. (4.0,-1.9);
+  \node[sussurro,anchor=north] at (3.3,-2.1) {il tavolo};
+  % l'esito
+  \fill[corsoOcraChiaro,draw=pianoCodice,line width=1.2pt] (3.9,-1.78) ellipse (.62 and .2);
+  \node[etiO] at (3.9,-1.3) {?};
+  % la seconda prova, quasi identica
+  \draw[pianoFisico!55,line width=.9pt,dashed,domain=-4.9:2.9,samples=80]
+    plot (\x,{1.55-0.115*(\x+1.35)*(\x+1.35)});
+  \fill[corsoOcraChiaro,draw=pianoFisico,line width=1pt] (5.5,-1.78) ellipse (.62 and .2);
+  \draw[pianoFisico,line width=1.1pt] (5.26,-1.88)--(5.74,-1.68);
+  \node[etiA] at (5.5,-1.3) {?};
+  \node[etiA,anchor=west,align=left,text width=3.2cm] at (-6.2,3.0)
+    {una piccola variazione della spinta può cambiare l'esito};
+\end{tikzpicture}}
+\newcommand{\VPocheMolte}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoTesto,line width=1.2pt,rounded corners=2pt] (-6.2,-1.9) rectangle (-.6,1.9);
+  \foreach \x/\y/\dx/\dy in {-5.4/1.0/.8/.35,-4.2/-.85/.6/.75,-2.6/.35/.75/-.5,-1.5/-.35/-.65/.5}{%
+    \node[evento] at (\x,\y) {}; \draw[fA] (\x,\y)--++(\dx,\dy);}
+  \node[eti] at (-3.4,-2.4) {poche particelle: traiettorie individuali};
+  \draw[corsoTesto,line width=1.2pt,rounded corners=2pt] (.6,-1.9) rectangle (6.2,1.9);
+  \pgfmathsetseed{7717}
+  \foreach \i in {1,...,180}{\pgfmathsetmacro\x{.85+5.1*rnd}\pgfmathsetmacro\y{-1.65+3.3*rnd}
+    \fill[corsoRosso!70] (\x,\y) circle (1.3pt);}
+  \node[eti] at (3.4,-2.4) {molte particelle: proprietà collettive};
+\end{tikzpicture}}
+
+\newcommand{\VScatola}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoTesto,line width=1.3pt,rounded corners=2pt] (-6.0,-2.1) rectangle (6.0,2.1);
+  \only<1>{\pgfmathsetseed{2029}
+    \draw[corsoTesto,line width=2.4pt] (0,-2.1)--(0,2.1);
+    \foreach \i in {1,...,70}{\pgfmathsetmacro\x{-5.7+5.4*rnd}\pgfmathsetmacro\y{-1.8+3.6*rnd}
+      \fill[corsoRosso!80] (\x,\y) circle (1.8pt);}
+    \node[etiO] at (3.0,0) {vuoto};
+    \node[sussurro] at (0,-2.55) {paratia chiusa};}
+  \only<2>{\pgfmathsetseed{2029}
+    \draw[corsoGrigio!70,line width=1.6pt,dashed] (0,-2.1)--(0,2.1);
+    \foreach \i in {1,...,70}{\pgfmathsetmacro\x{-5.7+6.2*rnd}\pgfmathsetmacro\y{-1.8+3.6*rnd}
+      \fill[corsoRosso!80] (\x,\y) circle (1.8pt);}
+    \draw[fR,line width=1.5pt] (-.6,1.6)--(1.8,1.6);
+    \node[sussurro] at (0,-2.55) {appena aperta};}
+  \only<3->{\pgfmathsetseed{2029}
+    \draw[corsoGrigio!45,line width=1.2pt,dashed] (0,-2.1)--(0,2.1);
+    \foreach \i in {1,...,70}{\pgfmathsetmacro\x{-5.7+11.4*rnd}\pgfmathsetmacro\y{-1.8+3.6*rnd}
+      \fill[corsoRosso!80] (\x,\y) circle (1.8pt);}
+    \node[sussurro] at (0,-2.55) {distribuzione prossima all'equilibrio};}
+\end{tikzpicture}}
+
+\newcommand{\VMicroMacroNuovo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{331}
+  \foreach \off in {1.55,0,-1.55}{%
+    \draw[corsoTesto,line width=.9pt,rounded corners=2pt] (-6.1,\off-.62) rectangle (-2.1,\off+.62);
+    \draw[corsoGrigio!70] (-4.1,\off-.62)--(-4.1,\off+.62);
+    \foreach \i in {1,...,7}{\pgfmathsetmacro\x{-5.9+1.7*rnd}\pgfmathsetmacro\y{\off-.45+.9*rnd}
+      \fill[corsoRosso!80] (\x,\y) circle (1.9pt);}
+    \foreach \i in {1,...,7}{\pgfmathsetmacro\x{-3.9+1.7*rnd}\pgfmathsetmacro\y{\off-.45+.9*rnd}
+      \fill[corsoRosso!80] (\x,\y) circle (1.9pt);}
+    \draw[fA] (-1.9,\off)--(.2,{.3*\off});}
+  \draw[corsoGrigio!70,line width=1.1pt,rounded corners=2pt] (.6,-1.1) rectangle (5.9,1.1);
+  \foreach \x in {1.65,2.7,3.75,4.85}{\draw[corsoGrigio!45] (\x,-1.1)--(\x,1.1);}
+  \draw[corsoGrigio!45] (.6,0)--(5.9,0);
+  \foreach \i in {1,...,42}{\pgfmathsetmacro\x{.75+5.0*rnd}\pgfmathsetmacro\y{-.95+1.9*rnd}
+    \fill[corsoRosso!55] (\x,\y) circle (1.7pt);}
+  \node[etiA,align=center] at (3.25,1.75) {stesso aspetto macroscopico};
+  \node[sussurro,align=center] at (-4.1,-2.6) {configurazioni diverse nel dettaglio};
+\end{tikzpicture}}
+
+\newcommand{\VConteggio}{%
+\begin{tikzpicture}[x=.98cm,y=.30cm]
+  \foreach \x/\h/\op in {-5.5/1/28,-4.4/2.1/36,-3.3/4.0/46,-2.2/6.4/58,-1.1/8.4/72,%
+      0/9.4/90,1.1/8.4/72,2.2/6.4/58,3.3/4.0/46,4.4/2.1/36,5.5/1/28}{%
+    \fill[pianoFisico!\op,draw=pianoFisico,line width=.9pt] (\x-.42,0) rectangle (\x+.42,\h);}
+  \draw[corsoTesto,line width=1pt] (-6.2,0)--(6.2,0);
+  \node[eti,align=center] at (-5.2,-1.7) {tutte\\a sinistra};
+  \node[eti,align=center] at (0,-1.7) {circa\\metà per lato};
+  \node[eti,align=center] at (5.2,-1.7) {tutte\\a destra};
+  \draw[decorate,decoration={brace,amplitude=6pt},corsoRosso,line width=1pt] (-1.65,10.0)--(1.65,10.0);
+  \node[etiR] at (0,11.4) {le configurazioni quasi equilibrate sono le più numerose};
+  \draw[corsoGrigio!80,line width=.9pt] (-5.5,1.4)--(-4.6,6.2);
+  \node[sussurro,align=center] at (-4.0,7.6) {configurazioni ammesse\\e molto rare};
+\end{tikzpicture}}
+
+\newcommand{\VFrecciaTempo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{5150}
+  \begin{scope}[xshift=-4.2cm]
+    \draw[corsoTesto,line width=1.1pt,rounded corners=2pt] (-1.7,-1.5) rectangle (1.7,1.5);
+    \foreach \i in {1,...,44}{\pgfmathsetmacro\x{-1.55+1.45*rnd}\pgfmathsetmacro\y{-1.3+2.6*rnd}
+      \fill[corsoRosso!80] (\x,\y) circle (1.7pt);}
+    \node[eti] at (0,-2.05) {configurazione iniziale};
+  \end{scope}
+  \draw[fR,line width=1.9pt] (-2.1,.6)--(1.7,.6);
+  \node[etiR] at (-.2,1.05) {evoluzione tipica};
+  \draw[corsoGrigio!70,line width=1.5pt,dashed,{Latex[length=2.6mm]}-] (-2.1,-.6)--(1.7,-.6);
+  \node[sussurro] at (-.2,-1.1) {ritorno estremamente improbabile};
+  \begin{scope}[xshift=4.2cm]
+    \draw[corsoTesto,line width=1.1pt,rounded corners=2pt] (-1.7,-1.5) rectangle (1.7,1.5);
+    \foreach \i in {1,...,44}{\pgfmathsetmacro\x{-1.55+3.1*rnd}\pgfmathsetmacro\y{-1.3+2.6*rnd}
+      \fill[corsoRosso!80] (\x,\y) circle (1.7pt);}
+    \node[eti] at (0,-2.05) {configurazione tipica};
+  \end{scope}
+\end{tikzpicture}}
+
+\newcommand{\VGranaGrossa}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{8080}
+  \draw[corsoTesto,line width=1.1pt,rounded corners=2pt] (-6.1,-1.85) rectangle (-1.3,1.85);
+  \foreach \i in {1,...,90}{\pgfmathsetmacro\x{-5.9+4.4*rnd}\pgfmathsetmacro\y{-1.65+3.3*rnd}
+    \fill[corsoRosso!75] (\x,\y) circle (1.6pt);}
+  \node[eti] at (-3.7,-2.35) {posizioni delle singole particelle};
+  \draw[fR,line width=1.6pt] (-.9,0)--(.6,0);
+  \node[sussurro,align=center] at (-.15,.8) {descrizione\\collettiva};
+  \draw[corsoTesto,line width=1.1pt,rounded corners=2pt] (1.3,-1.85) rectangle (6.1,1.85);
+  \foreach \x in {2.5,3.7,4.9}{\draw[corsoGrigio!75] (\x,-1.85)--(\x,1.85);}
+  \foreach \y in {-.62,.62}{\draw[corsoGrigio!75] (1.3,\y)--(6.1,\y);}
+  \foreach \x/\y/\n in {1.9/1.25/7,3.1/1.25/8,4.3/1.25/6,5.5/1.25/7,%
+      1.9/0/8,3.1/0/7,4.3/0/9,5.5/0/6,1.9/-1.25/7,3.1/-1.25/8,4.3/-1.25/6,5.5/-1.25/7}{%
+    \node[font=\small,text=corsoRossoScuro] at (\x,\y) {\n};}
+  \node[eti] at (3.7,-2.35) {numero di particelle per cella};
+\end{tikzpicture}}
+
+\newcommand{\VPuntoNascosto}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{1212}
+  \draw[corsoGrigio!55,rounded corners=3pt] (-6.2,-1.95) rectangle (-.6,1.95);
+  \foreach \i in {1,...,100}{\pgfmathsetmacro\x{-5.9+5.0*rnd}\pgfmathsetmacro\y{-1.7+3.4*rnd}
+    \fill[pianoCodice!70] (\x,\y) circle (1.7pt);}
+  \node[eti] at (-3.4,-2.4) {informazione disponibile};
+  \draw[fR,line width=1.5pt,dashed] (-.2,0)--(1.1,0);
+  \draw[corsoGrigio!55,rounded corners=3pt] (1.5,-1.95) rectangle (6.2,1.95);
+  \node[evento,minimum size=7mm] at (3.4,.45) {};
+  \draw[camminoA,-{Latex[length=2.4mm]}] (3.4,.45)--(4.8,1.25);
+  \node[eti] at (3.85,-2.4) {stato assunto dal modello};
+  \node[sussurro,align=center] at (3.85,-1.2) {nel modello classico, lo stato\\è definito anche se ignoto};
+\end{tikzpicture}}
+
+\newcommand{\VCheckpointDue}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=3.2cm,minimum height=1.4cm] (a) at (-4.5,0) {una\\traiettoria};
+  \node[cartO,minimum width=3.2cm,minimum height=1.4cm] (b) at (0,0) {una nube di\\traiettorie};
+  \node[cartB,minimum width=3.2cm,minimum height=1.4cm] (c) at (4.5,0) {proprietà\\collettive};
+  \draw[fA,line width=1.4pt] (a)--(b); \draw[fB,line width=1.4pt] (b)--(c);
+  \node[sussurro,align=center] at (0,-1.75) {tre descrizioni dello stesso sistema nel modello classico};
+\end{tikzpicture}}
+
+% =====================================================================
+% ATTO III -- LE ONDE
+% =====================================================================
+
+\newcommand{\VOndaSola}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!70,line width=1pt] (-6.2,0)--(6.2,0);
+  \draw[pianoFisico,line width=2pt,domain=-5.9:5.9,samples=200] plot (\x,{1.35*sin(72*\x)});
+  \foreach \x in {-3.75,1.25}{\fill[corsoRosso] (\x,1.35) circle (3.4pt);}
+  \foreach \x in {-1.25,3.75}{\fill[pianoTeorico] (\x,-1.35) circle (3.4pt);}
+  \node[etiR] at (-3.75,1.95) {cresta};
+  \node[etiB] at (3.75,-1.95) {valle};
+  \draw[<->,corsoGrigio!75,line width=1pt] (-3.75,1.7)--(1.25,1.7);
+  \node[sussurro] at (-1.25,2.1) {una lunghezza d'onda};
+  \node[sussurro,align=center] at (0,-2.5) {la fase indica la posizione nel ciclo di oscillazione};
+\end{tikzpicture}}
+
+\newcommand{\VSommaOnde}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[pianoFisico,line width=1.6pt,domain=-5.6:5.6,samples=200] plot (\x,{.55*sin(72*\x)+1.85});
+  \node[etiA,anchor=west] at (-6.3,1.85) {A};
+  \only<1>{\draw[pianoTeorico,line width=1.6pt,domain=-5.6:5.6,samples=200] plot (\x,{.55*sin(72*\x)+.35});}
+  \only<2>{\draw[pianoTeorico,line width=1.6pt,domain=-5.6:5.6,samples=200] plot (\x,{.55*sin(72*\x+180)+.35});}
+  \only<3->{\draw[pianoTeorico,line width=1.6pt,domain=-5.6:5.6,samples=200] plot (\x,{.55*sin(72*\x+95)+.35});}
+  \node[etiB,anchor=west] at (-6.3,.35) {B};
+  \draw[corsoGrigio!60,line width=1pt] (-5.9,-.5)--(5.9,-.5);
+  \node[etiR,anchor=west] at (-6.3,-1.7) {A+B};
+  \only<1>{\draw[corsoRosso,line width=2.4pt,domain=-5.6:5.6,samples=200] plot (\x,{1.1*sin(72*\x)-1.7});
+    \node[etiR,anchor=east] at (6.3,-3.05) {ampiezza risultante maggiore};}
+  \only<2>{\draw[corsoRosso,line width=2.4pt] (-5.6,-1.7)--(5.6,-1.7);
+    \node[etiR,anchor=east] at (6.3,-3.05) {risultante nulla};}
+  \only<3->{\draw[corsoRosso,line width=2.4pt,domain=-5.6:5.6,samples=200]
+      plot (\x,{(.55*sin(72*\x)+.55*sin(72*\x+95))-1.7});
+    \node[etiR,anchor=east] at (6.3,-3.05) {somma intermedia};}
+\end{tikzpicture}}
+
+\newcommand{\VManopolaFase}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=4pt] (-6.2,-2.2) rectangle (-1.6,2.2);
+  \draw[corsoGrigio!70,line width=1pt] (-3.9,.5) circle (1.15);
+  \only<1>{\draw[fR,line width=2pt] (-3.9,.5)--++(90:1.05);}
+  \only<2>{\draw[fR,line width=2pt] (-3.9,.5)--++(20:1.05);}
+  \only<3->{\draw[fR,line width=2pt] (-3.9,.5)--++(-70:1.05);}
+  \node[eti,align=center] at (-3.9,-1.3) {controllo\\della fase};
+  \draw[fR,line width=1.6pt] (-1.2,0)--(.2,0);
+  \draw[corsoGrigio!50,rounded corners=4pt] (.6,-2.2) rectangle (6.2,2.2);
+  \draw[corsoGrigio!60,line width=1pt] (.9,-1.2)--(5.9,-1.2);
+  \only<1>{\draw[corsoRosso,line width=2.2pt,domain=0.9:5.9,samples=160]
+      plot (\x,{-1.2+2.3*sin(120*(\x-.9))*sin(120*(\x-.9))});
+    \node[etiR,align=center] at (3.4,1.8) {massimo al centro};}
+  \only<2>{\draw[corsoRosso,line width=2.2pt,domain=0.9:5.9,samples=160]
+      plot (\x,{-1.2+2.3*sin(120*(\x-.9)+40)*sin(120*(\x-.9)+40)});
+    \node[etiR,align=center] at (3.4,1.8) {le frange si spostano};}
+  \only<3->{\draw[corsoRosso,line width=2.2pt,domain=0.9:5.9,samples=160]
+      plot (\x,{-1.2+2.3*sin(120*(\x-.9)+90)*sin(120*(\x-.9)+90)});
+    \node[etiR,align=center] at (3.4,1.8) {il massimo è sostituito da un minimo};}
+  \node[eti] at (3.4,-1.75) {intensità osservata};
+\end{tikzpicture}}
+
+\newcommand{\VFenditureAcqua}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (-6.3,-2.95) rectangle (6.3,2.6);
+  \begin{scope}
+    \clip (-6.3,-2.45) rectangle (6.3,2.45);
+    \foreach \x in {-6.0,-5.45,-4.9,-4.35,-3.8}{\draw[pianoFisico!45,line width=1pt] (\x,-2.45)--(\x,2.45);}
+    \only<1>{%
+      \foreach \r in {.7,1.4,2.1,2.8,3.5,4.2,4.9,5.6,6.3}{%
+        \draw[pianoFisico!65,line width=1pt] (-2.2,0) ++(0:\r) arc (0:75:\r);
+        \draw[pianoFisico!65,line width=1pt] (-2.2,0) ++(0:\r) arc (0:-75:\r);}}
+    \only<2->{%
+      \foreach \y/\col in {.78/pianoFisico,-.78/pianoTeorico}{%
+        \foreach \r in {.7,1.4,2.1,2.8,3.5,4.2,4.9,5.6,6.3}{%
+          \draw[\col!65,line width=1pt] (-2.2,\y) ++(0:\r) arc (0:75:\r);
+          \draw[\col!65,line width=1pt] (-2.2,\y) ++(0:\r) arc (0:-75:\r);}}}
+  \end{scope}
+  \only<1>{\VbarrieraUna{-2.2}}
+  \only<2->{\Vbarriera{-2.2}}
+  \Vschermo{4.3}
+  \node[eti,rotate=90] at (4.75,0) {schermo};
+  \only<1>{\node[sussurro] at (-1.0,-2.85) {una fenditura: propagazione e diffrazione};}
+  \only<2->{%
+    \foreach \y in {-2.0,-1.0,0,1.0,2.0}{\draw[corsoRosso,line width=2.4pt] (5.1,\y)--(6.0,\y);}
+    \node[sussurro] at (-1.0,-2.85) {due fenditure: sovrapposizione dei contributi};}
+  \node[sussurro] at (-4.9,2.75) {onda in arrivo};
+\end{tikzpicture}}
+
+\newcommand{\VUnaFenditura}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (-6.3,-2.95) rectangle (6.3,2.6);
+  \begin{scope}
+    \clip (-6.3,-2.45) rectangle (6.3,2.45);
+    \foreach \x in {-6.0,-5.45,-4.9,-4.35,-3.8}{\draw[pianoFisico!45,line width=1pt] (\x,-2.45)--(\x,2.45);}
+    \foreach \r in {.7,1.4,2.1,2.8,3.5,4.2,4.9,5.6,6.3}{%
+      \draw[pianoFisico!65,line width=1pt] (-2.2,0) ++(0:\r) arc (0:75:\r);
+      \draw[pianoFisico!65,line width=1pt] (-2.2,0) ++(0:\r) arc (0:-75:\r);}
+  \end{scope}
+  \VbarrieraUna{-2.2}
+  \Vschermo{4.3}
+  \node[eti,rotate=90] at (4.75,0) {schermo};
+  \draw[corsoRosso,line width=2.4pt,domain=-2.2:2.2,samples=120]
+    plot ({5.2+1.0*exp(-\x*\x/2.4)},\x);
+  \node[sussurro] at (-1.0,-2.85) {distribuzione da una fenditura, senza frange fra due cammini};
+  \node[sussurro] at (-4.9,2.75) {onda in arrivo};
+\end{tikzpicture}}
+
+\newcommand{\VProfiloFrange}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!60,line width=1pt] (-5.6,-1.9)--(5.6,-1.9);
+  \draw[corsoRosso,line width=2.4pt,domain=-5.4:5.4,samples=300]
+    plot (\x,{-1.9+3.3*exp(-\x*\x/22)*cos(60*\x)*cos(60*\x)});
+  \foreach \x in {-4.5,-1.5,1.5,4.5}{\draw[pianoTeorico!55,dashed,line width=.9pt] (\x,-1.9)--(\x,1.2);}
+  \node[etiR] at (0,2.0) {contributi in fase};
+  \node[etiB,align=center] at (-4.0,1.6) {contributi in opposizione di fase};
+  \node[sussurro] at (0,-2.5) {alternanza di massimi e minimi di interferenza};
+\end{tikzpicture}}
+
+\newcommand{\VDividiRicombina}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (-6.3,-2.6) rectangle (6.3,2.5);
+  \draw[corsoTesto,line width=1.4pt] (-6.0,0)--(-4.6,0);
+  % separatore: una lamina inclinata
+  \draw[pianoFisico,line width=2.4pt] (-5.0,-.7)--(-4.2,.7);
+  \node[sussurro,anchor=north] at (-4.6,-.9) {separa};
+  \begin{scope}[visible on=<2->]
+    \draw[camminoA] (-4.6,0)--(-2.6,1.35)--(1.0,1.35);
+    \draw[camminoB] (-4.6,0)--(-2.6,-1.35)--(1.0,-1.35);
+  \end{scope}
+  % sfasatore: una lastra di vetro su un solo cammino
+  \begin{scope}[visible on=<3->]
+    \fill[pianoCodice!30,draw=pianoCodice,line width=1pt] (-.9,-1.75)--(-.3,-1.75)--(.1,-.95)--(-.5,-.95)--cycle;
+    \node[sussurro,anchor=north,align=center] at (-.4,-1.95) {una lastra sottile\\su un cammino solo};
+  \end{scope}
+  \begin{scope}[visible on=<4->]
+    \draw[pianoTeorico,line width=2.4pt] (2.6,-.7)--(3.4,.7);
+    \draw[camminoA] (1.0,1.35)--(3.0,1.35)--(3.0,0);
+    \draw[camminoB] (1.0,-1.35)--(3.0,-1.35)--(3.0,0);
+    \node[sussurro,anchor=north] at (3.4,-1.0) {ricombina};
+    \draw[corsoTesto,line width=1.4pt] (3.0,0)--(4.7,0);
+    \draw[corsoTesto,line width=2.2pt] (5.0,-1.5)--(5.0,1.5);
+    \foreach \y/\op in {1.15/20,.7/85,.25/25,-.2/90,-.65/25,-1.1/80}{
+      \fill[corsoRosso!\op] (5.1,\y-.2) rectangle (5.9,\y+.2);}
+  \end{scope}
+\end{tikzpicture}}
+% =====================================================================
+% ATTO IV -- UNA PARTICELLA ALLA VOLTA
+% =====================================================================
+
+\newcommand{\VApparato}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[corsoRosa,draw=corsoRosso,line width=1.2pt] (-6.1,-.55)--(-5.1,-.3)--(-5.1,.3)--(-6.1,.55)--cycle;
+  \foreach \y in {-.22,0,.22}{\draw[corsoRosso,line width=1pt] (-5.05,\y)--(-4.75,\y);}
+  \node[sussurro,anchor=north] at (-5.6,-.7) {sorgente};
+  \draw[visible on=<2->,fR,line width=1.5pt] (-4.5,0)--(-2.7,0);
+  \begin{scope}[visible on=<3->]\Vbarriera{-2.2}\end{scope}
+  \node[visible on=<3->,etiA,anchor=east] at (-2.4,1.75) {A};
+  \node[visible on=<3->,etiB,anchor=east] at (-2.4,-1.75) {B};
+  \begin{scope}[visible on=<4->]\Vschermo{4.6}\end{scope}
+  \node[visible on=<4->,eti,rotate=90] at (5.15,0) {schermo};
+  \draw[visible on=<5->,camminoA] (-2.2,.78)--(4.6,1.1);
+  \draw[visible on=<5->,camminoB] (-2.2,-.78)--(4.6,1.1);
+  \node[visible on=<5->,evento] at (4.6,1.1) {};
+  \node[visible on=<5->,sussurro,align=center] at (.8,-2.3) {ogni particella produce un impatto localizzato};
+\end{tikzpicture}}
+
+\newcommand{\VAccumulo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=3pt] (-6.2,-2.75) rectangle (6.2,2.75);
+  \draw[corsoTesto,line width=2.6pt] (-1.0,-2.6)--(-1.0,2.6);
+  \node[eti,rotate=90] at (-1.95,0) {schermo};
+  \only<1>{\node[evento,minimum size=4.6mm] at (-1.0,.92) {};
+    \node[etiR,anchor=west] at (-.4,.92) {1 evento};
+    \node[sussurro,anchor=west] at (1.6,-1.9) {singolo impatto};}
+  \only<2>{%
+    \foreach \y in {-2.05,-1.42,-.88,-.25,.18,.62,1.05,1.62,2.05,-.55,1.32,-1.75}{%
+      \fill[corsoRosso] (-1.0,\y) circle (2.5pt);}
+    \node[etiR,anchor=west] at (-.4,2.35) {12 eventi};
+    \node[sussurro,anchor=west] at (1.6,-1.9) {distribuzione iniziale degli impatti};}
+  \only<3>{\pgfmathsetseed{707}
+    \foreach \band/\n in {-2.05/3,-1.35/7,-.68/11,0/14,.68/11,1.35/7,2.05/3}{%
+      \foreach \i in {1,...,\n}{\pgfmathsetmacro\y{\band-.28+.56*rnd}
+        \fill[corsoRosso!85] (-1.0,\y) circle (2.2pt);}}
+    \node[etiR,anchor=west] at (-.4,2.35) {56 eventi};
+    \node[sussurro,anchor=west,align=left] at (1.6,-1.9) {emergono differenze\\fra le regioni};}
+  \only<4->{\pgfmathsetseed{9090}
+    \foreach \band/\n in {-2.28/9,-1.52/26,-.76/48,0/62,.76/48,1.52/26,2.28/9}{%
+      \foreach \i in {1,...,\n}{\pgfmathsetmacro\y{\band-.3+.6*rnd}\pgfmathsetmacro\x{-1.18+.36*rnd}
+        \fill[corsoRosso!88] (\x,\y) circle (1.8pt);}}
+    \node[etiR,anchor=west] at (-.4,2.35) {200+ eventi};
+    \draw[corsoRosso,line width=2pt,domain=-2.55:2.55,samples=240]
+      plot ({1.6+2.8*exp(-\x*\x/5.5)*cos(118*\x)*cos(118*\x)},\x);
+    \node[sussurro,anchor=west] at (4.7,-1.9) {frange};}
+\end{tikzpicture}}
+
+\newcommand{\VUnaVsDue}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \begin{scope}[xshift=-3.4cm]
+    \VbarrieraUna{-1.6}
+    \draw[corsoTesto,line width=2.2pt] (1.5,-2.5)--(1.5,2.5);
+    \pgfmathsetseed{4242}
+    \foreach \i in {1,...,90}{\pgfmathsetmacro\u{rnd}\pgfmathsetmacro\v{rnd}
+      \pgfmathsetmacro\y{2.0*(\u+\v-1)}\pgfmathsetmacro\x{1.34+.32*rnd}
+      \fill[pianoFisico!85] (\x,\y) circle (1.8pt);}
+    \draw[pianoFisico,line width=1.8pt,domain=-2.3:2.3,samples=140]
+      plot ({2.0+1.2*exp(-\x*\x/2.6)},\x);
+    \node[eti] at (0,-3.0) {una fenditura};
+  \end{scope}
+  \begin{scope}[xshift=3.4cm]
+    \Vbarriera{-1.6}
+    \draw[corsoTesto,line width=2.2pt] (1.5,-2.5)--(1.5,2.5);
+    \pgfmathsetseed{8484}
+    \foreach \band/\n in {-2.0/4,-1.33/12,-.66/20,0/26,.66/20,1.33/12,2.0/4}{%
+      \foreach \i in {1,...,\n}{\pgfmathsetmacro\y{\band-.26+.52*rnd}\pgfmathsetmacro\x{1.34+.32*rnd}
+        \fill[corsoRosso!88] (\x,\y) circle (1.8pt);}}
+    \draw[corsoRosso,line width=1.8pt,domain=-2.3:2.3,samples=240]
+      plot ({2.0+1.3*exp(-\x*\x/4.4)*cos(135*\x)*cos(135*\x)},\x);
+    \node[eti] at (0,-3.0) {due fenditure};
+  \end{scope}
+\end{tikzpicture}}
+
+\newcommand{\VSommaClassica}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!60,line width=1pt] (-6.0,-1.9)--(6.0,-1.9);
+  \draw[pianoFisico,line width=1.6pt,dashed,domain=-5.8:5.8,samples=180]
+    plot (\x,{-1.9+1.5*exp(-(\x-1.15)*(\x-1.15)/5.5)});
+  \node[etiA,anchor=west] at (2.9,-.15) {solo A};
+  \draw[visible on=<2->,pianoTeorico,line width=1.6pt,dashed,domain=-5.8:5.8,samples=180]
+    plot (\x,{-1.9+1.5*exp(-(\x+1.15)*(\x+1.15)/5.5)});
+  \node[visible on=<2->,etiB,anchor=east] at (-2.9,-.15) {solo B};
+  \draw[visible on=<3->,pianoCodice,line width=2.4pt,domain=-5.8:5.8,samples=180]
+    plot (\x,{-1.9+1.5*exp(-(\x-1.15)*(\x-1.15)/5.5)+1.5*exp(-(\x+1.15)*(\x+1.15)/5.5)});
+  \node[visible on=<3->,etiO] at (0,1.6) {somma dei contributi separati};
+  \node[sussurro] at (0,-2.45) {profilo senza frange fra i due cammini};
+\end{tikzpicture}}
+
+\newcommand{\VPrevisioneControDato}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!60,line width=1pt] (-6.0,-1.9)--(6.0,-1.9);
+  \draw[pianoCodice,line width=2pt,dashed,domain=-5.8:5.8,samples=180]
+    plot (\x,{-1.9+1.5*exp(-(\x-1.15)*(\x-1.15)/5.5)+1.5*exp(-(\x+1.15)*(\x+1.15)/5.5)});
+  \node[etiO,anchor=west] at (2.9,1.15) {modello dei cammini indipendenti};
+  \draw[visible on=<2->,corsoRosso,line width=2.4pt,domain=-5.8:5.8,samples=300]
+    plot (\x,{-1.9+3.0*exp(-\x*\x/16)*cos(56*\x)*cos(56*\x)});
+  \node[visible on=<2->,etiR,anchor=east] at (-2.9,1.55) {dato sperimentale};
+  \begin{scope}[visible on=<3->]
+    \foreach \x in {-4.8,-1.6,1.6,4.8}{\fill[corsoRosso!22] (\x-.3,-1.9) rectangle (\x+.3,-.5);
+      \draw[corsoRosso!70,line width=1pt] (\x,-1.9)--(\x,-.5);}
+    \node[etiR,align=center] at (0,-2.6) {a parità di emissione, in queste regioni due fenditure producono meno impatti di una};
+  \end{scope}
+\end{tikzpicture}}
+
+\newcommand{\VRivelatoreCammino}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \Vbarriera{-3.0}
+  \draw[corsoTesto,line width=2.4pt] (3.4,-2.5)--(3.4,2.5);
+  \only<1>{%
+    \draw[camminoA] (-3.0,.78)--(3.4,.4); \draw[camminoB] (-3.0,-.78)--(3.4,.4);
+    \pgfmathsetseed{6161}
+    \foreach \band/\n in {-2.0/4,-1.33/12,-.66/20,0/26,.66/20,1.33/12,2.0/4}{%
+      \foreach \i in {1,...,\n}{\pgfmathsetmacro\y{\band-.26+.52*rnd}\pgfmathsetmacro\x{3.24+.32*rnd}
+        \fill[corsoRosso!88] (\x,\y) circle (1.8pt);}}
+    \node[etiR,anchor=west] at (4.0,1.7) {frange nette};
+    \node[sussurro] at (0,-2.9) {cammini indistinguibili};}
+  \only<2->{%
+    \node[cartO,minimum width=1.9cm] at (-1.2,1.85) {rivelatore A};
+    \node[cartO,minimum width=1.9cm] at (-1.2,-1.85) {rivelatore B};
+    \draw[camminoA] (-3.0,.78)--(-2.1,1.55); \draw[camminoB] (-3.0,-.78)--(-2.1,-1.55);
+    \draw[fO] (-.3,1.85)--(.9,1.85); \draw[fO] (-.3,-1.85)--(.9,-1.85);
+    \node[etiO,anchor=west] at (1.0,1.85) {esito A};
+    \node[etiO,anchor=west] at (1.0,-1.85) {esito B};
+    \pgfmathsetseed{2323}
+    \foreach \i in {1,...,100}{\pgfmathsetmacro\u{rnd}\pgfmathsetmacro\v{rnd}
+      \pgfmathsetmacro\y{2.3*(\u+\v-1)}\pgfmathsetmacro\x{3.24+.32*rnd}
+      \fill[pianoCodice!85] (\x,\y) circle (1.8pt);}
+    \node[etiO,anchor=west] at (4.0,.0) {frange soppresse};
+    \node[sussurro] at (-.4,-2.9) {stessa sorgente, stessa barriera, stesso schermo};}
+\end{tikzpicture}}
+
+\newcommand{\VFrecceAmpiezza}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=4pt] (-6.2,-2.2) rectangle (6.2,2.2);
+  \coordinate (O) at (-3.6,-.6);
+  \fill[corsoTesto] (O) circle (2.6pt);
+  \draw[fA,line width=2.4pt] (O)--++(3.0,0);
+  \node[etiA,anchor=north] at (-2.1,-.9) {contributo A};
+  \only<1>{%
+    \draw[fB,line width=2.4pt] (O)--++(2.75,1.2);
+    \draw[fR,line width=3pt] (O)--++(5.75,1.2);
+    \node[etiR,anchor=west] at (2.4,1.15) {risultante grande};
+    \node[sussurro,anchor=west] at (-6.0,-1.95) {ampiezze quasi allineate: alta probabilità locale};}
+  \only<2>{%
+    \draw[fB,line width=2.4pt] (O)--++(-2.75,.55);
+    \draw[fR,line width=3pt] (O)--++(.25,.55);
+    \node[etiR,anchor=west] at (-3.2,.75) {risultante piccola};
+    \node[sussurro,anchor=west] at (-6.0,-1.95) {ampiezze quasi opposte: probabilità locale ridotta};}
+  \only<3->{%
+    \draw[fB,line width=2.4pt] (O)--++(.4,2.0);
+    \draw[fR,line width=3pt] (O)--++(3.4,2.0);
+    \node[etiR,anchor=west] at (.7,1.6) {risultante intermedia};
+    \node[sussurro,anchor=west] at (-6.0,-1.95) {la risultante dipende dalle lunghezze e dalla fase relativa};}
+\end{tikzpicture}}
+
+\newcommand{\VProbabilitaDueSensi}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{515}
+  \draw[corsoGrigio!55,rounded corners=4pt] (-6.2,-2.2) rectangle (-.3,2.2);
+  \node[etiO] at (-3.25,1.8) {probabilità classica};
+  \foreach \i in {1,...,70}{\pgfmathsetmacro\x{-5.6+2.2*rnd}\pgfmathsetmacro\y{-1.2+1.9*rnd}
+    \fill[pianoCodice!70] (\x,\y) circle (1.7pt);}
+  \node[evento,minimum size=5mm] at (-1.5,-.25) {};
+  \draw[fO] (-3.1,-.25)--(-2.0,-.25);
+  \node[sussurro,align=center] at (-3.25,-1.85) {il modello assume\\uno stato già definito};
+  \draw[corsoGrigio!55,rounded corners=4pt] (.3,-2.2) rectangle (6.2,2.2);
+  \node[etiR] at (3.25,1.8) {probabilità quantistica};
+  \draw[fA,line width=2.2pt] (1.3,-.7)--++(2.4,0);
+  \draw[fB,line width=2.2pt] (1.3,-.7)--++(2.2,1.0);
+  \draw[fR,line width=2.6pt] (1.3,-.7)--++(4.6,1.0);
+  \node[sussurro,align=center] at (3.25,-1.85) {le ampiezze coerenti\\possono compensarsi};
+\end{tikzpicture}}
+
+% =====================================================================
+% ATTO V -- DAL FENOMENO AL QUBIT
+% =====================================================================
+
+\newcommand{\VTreAllineamenti}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\ang/\lab/\col in {-4.2/14/{quasi allineate}/pianoTeorico,%
+      0/88/{sfasate}/pianoCodice,4.2/168/{quasi opposte}/corsoRosso}{%
+    \draw[corsoGrigio!45,rounded corners=3pt] (\x-1.85,-1.3) rectangle (\x+1.85,1.9);
+    \coordinate (P) at (\x-.9,-.75);
+    \draw[fA,line width=1.9pt] (P)--++(1.15,0);
+    \draw[fB,line width=1.9pt] (P)--++({1.15*cos(\ang)},{1.15*sin(\ang)});
+    \draw[fR,line width=2.5pt] (P)--++({1.15+1.15*cos(\ang)},{1.15*sin(\ang)});
+    \node[eti,align=center,text=\col] at (\x,-1.75) {\lab};}
+  \node[sussurro] at (0,-2.4) {stessi pesi di A e B, diversa interferenza};
+\end{tikzpicture}}
+
+\newcommand{\VDueAlternativeAstratte}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a sinistra: due cammini nello spazio
+  \draw[corsoTesto,line width=1.2pt] (-6.1,0)--(-5.2,0);
+  \draw[camminoA] (-5.2,0)--(-4.3,.85)--(-2.9,.85);
+  \draw[camminoB] (-5.2,0)--(-4.3,-.85)--(-2.9,-.85);
+  \node[sussurro,anchor=north,align=center] at (-4.5,-1.4) {due cammini\\nello spazio};
+  \draw[fR,line width=1.6pt] (-2.4,0)--(-1.5,0);
+  % a destra: tre sistemi reali a due alternative
+  \begin{scope}[shift={(-.2,0)}]
+    \draw[pianoFisico,line width=1.6pt] (-.55,.6)--(.55,.6);
+    \draw[pianoFisico,line width=1.6pt] (-.55,-.5)--(.55,-.5);
+    \fill[corsoRosso] (0,-.5) circle (2.8pt);
+    \draw[fR,line width=1pt] (0,-.35)--(0,.45);
+    \node[sussurro,anchor=north,align=center] at (0,-1.0) {due livelli\\di un atomo};
+  \end{scope}
+  \begin{scope}[shift={(2.6,.05)}]
+    \draw[<->,pianoFisico,line width=1.6pt] (0,-.6)--(0,.6);
+    \draw[<->,pianoTeorico,line width=1.6pt] (-.6,0)--(.6,0);
+    \node[sussurro,anchor=north,align=center] at (0,-1.05) {due polarizzazioni\\della luce};
+  \end{scope}
+  \begin{scope}[shift={(5.3,.05)}]
+    \draw[corsoTesto,line width=1.4pt] (0,0) circle (.6);
+    \draw[pianoFisico,line width=2.4pt,-{Latex[length=2.4mm]}] (.6,0) arc (0:110:.6);
+    \draw[pianoTeorico,line width=2.4pt,-{Latex[length=2.4mm]}] (-.6,0) arc (180:290:.6);
+    \node[sussurro,anchor=north,align=center] at (0,-1.05) {due versi\\di una corrente};
+  \end{scope}
+  \node[sussurro,align=center] at (1.9,-2.2)
+    {diverse realizzazioni fisiche di due stati e delle loro sovrapposizioni};
+\end{tikzpicture}}
+
+
+
+% Due preparazioni: stesse probabilità nella misura A/B, orientamento relativo diverso.
+\newcommand{\VTrePreparazioniAB}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\ang/\lab/\desc in {-2.7/0/{caso 1}/{allineate},2.7/180/{caso 2}/{opposte}}{%
+    \draw[corsoGrigio!45,rounded corners=3pt] (\x-2.05,-1.65) rectangle (\x+2.05,1.95);
+    \node[eti] at (\x,1.55) {\lab};
+    \node[cartA,minimum width=1.20cm] at (\x-.75,.75) {A};
+    \node[cartB,minimum width=1.20cm] at (\x+.75,.75) {B};
+    \node[sussurro] at (\x,0.10) {$P(A)=P(B)=1/2$};
+    \coordinate (P) at (\x-.55,-.80);
+    \draw[fA,line width=1.9pt] (P)--++(1.1,0);
+    \draw[fB,line width=1.9pt] (P)--++({1.1*cos(\ang)},{1.1*sin(\ang)});
+    \node[sussurro] at (\x,-1.25) {componenti \desc};
+  }
+  \node[sussurro,align=center] at (0,-2.25)
+    {la misura diretta A/B vede lo stesso 50/50; cambia la relazione fra le ampiezze};
+\end{tikzpicture}}
+
+
+
+% Stesso 50/50, ma la stessa ricombinazione produce esiti opposti.
+\newcommand{\VProbabilitaNonBastano}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\ang/\lab/\hA/\hB/\desc in {-3.0/0/{caso 1}/.90/.06/{allineate},3.0/180/{caso 2}/.06/.90/{opposte}}{%
+    \draw[corsoGrigio!42,rounded corners=3pt] (\x-2.20,-2.22) rectangle (\x+2.20,2.02);
+    \node[etiR] at (\x,1.68) {\lab};
+
+    \node[sussurro] at (\x,1.18) {prima: stesso 50/50};
+    \node[cartA,minimum width=.68cm,minimum height=.40cm] at (\x-.55,.76) {A};
+    \node[cartB,minimum width=.68cm,minimum height=.40cm] at (\x+.55,.76) {B};
+    \draw[pianoFisico!70,line width=4.4pt] (\x-.55,.13)--(\x-.55,.49);
+    \draw[pianoTeorico!70,line width=4.4pt] (\x+.55,.13)--(\x+.55,.49);
+
+    \coordinate (P) at (\x-.52,-.33);
+    \draw[fA,line width=1.8pt] (P)--++(1.04,0);
+    \draw[fB,line width=1.8pt] (P)--++({1.04*cos(\ang)},{1.04*sin(\ang)});
+    \node[sussurro] at (\x,-.64) {componenti \desc};
+
+    \draw[fR,line width=1.35pt] (\x,-.82)--(\x,-1.08);
+    \node[sussurro] at (\x,-1.30) {dopo};
+    \draw[pianoFisico!72,line width=5.2pt] (\x-.42,-2.05)--(\x-.42,{ -2.05 + \hA });
+    \draw[pianoTeorico!72,line width=5.2pt] (\x+.42,-2.05)--(\x+.42,{ -2.05 + \hB });
+    \node[sussurro] at (\x-.42,-2.25) {A};
+    \node[sussurro] at (\x+.42,-2.25) {B};
+  }
+  \node[sussurro,align=center] at (0,-2.72)
+    {le stesse probabilità iniziali non garantiscono lo stesso risultato dopo una trasformazione};
+\end{tikzpicture}}
+
+
+% Che cosa mancava alla descrizione 50/50.
+\newcommand{\VFaseRelativaManca}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=3.7cm,minimum height=.75cm,align=center] at (-3.25,1.05)
+    {probabilità\\quanto pesa A/B};
+  \node[cartR,minimum width=3.7cm,minimum height=.75cm,align=center] at (3.25,1.05)
+    {fase relativa\\come sono orientate};
+
+  \draw[pianoFisico!70,line width=5pt] (-4.0,-.25)--(-4.0,.35);
+  \draw[pianoTeorico!70,line width=5pt] (-2.55,-.25)--(-2.55,.35);
+  \node[sussurro] at (-3.25,-.65) {$50\%\quad50\%$};
+
+  \coordinate (Q) at (2.65,-.22);
+  \draw[fA,line width=2.0pt] (Q)--++(1.10,0);
+  \draw[fB,line width=2.0pt] (Q)--++(.38,.62);
+  \node[sussurro] at (3.25,-.83) {relazione fra ampiezze};
+
+  \draw[fR,line width=1.2pt] (-1.25,.95)--(1.25,.95);
+  \node[sussurro,align=center] at (0,-1.55)
+    {per prevedere una ricombinazione servono entrambe le informazioni};
+\end{tikzpicture}}
+
+% Confronto prima del battesimo del qubit: moneta contro due componenti coerenti.
+\newcommand{\VMonetaVsCoerente}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=4pt] (-6.2,-2.2) rectangle (-.3,2.2);
+  \node[etiO] at (-3.25,1.8) {moneta coperta};
+  \fill[corsoOcraChiaro,draw=pianoCodice,line width=1.2pt] (-3.25,.35) circle (.85);
+  \node[etiO] at (-3.25,.35) {?};
+  \node[sussurro,align=center] at (-3.25,-1.45)
+    {il 50/50 descrive\\la nostra incertezza};
+  \draw[corsoGrigio!55,rounded corners=4pt] (.3,-2.2) rectangle (6.2,2.2);
+  \node[etiR] at (3.25,1.8) {due componenti coerenti};
+  \draw[camminoA] (1.25,.8)--(5.0,.8);
+  \draw[camminoB] (1.25,-.3)--(5.0,-.3);
+  \draw[<->,corsoRosso,line width=1.2pt] (5.3,-.3)--(5.3,.8);
+  \node[etiR,anchor=west] at (5.5,.25) {fase};
+  \node[sussurro,align=center] at (3.25,-1.45)
+    {il 50/50 non specifica\\come le componenti ricombineranno};
+\end{tikzpicture}}
+
+% Quali dati deve conservare il simulatore?
+\newcommand{\VDatiStatoQubit}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartO,minimum width=3.0cm] (p) at (-4.5,.9) {solo $P(A),P(B)$};
+  \node[cartR,minimum width=3.0cm] (no) at (-4.5,-1.0) {informazione insufficiente};
+  \draw[fR,line width=1.5pt] (p)--(no);
+  \node[etiR] at (-4.5,-2.0) {perde la fase};
+  \draw[fR,line width=1.6pt] (-2.5,.05)--(-.8,.05);
+  \node[cartA,minimum width=3.0cm] (a) at (1.25,1.25) {ampiezza di A};
+  \node[cartB,minimum width=3.0cm] (b) at (1.25,-.15) {ampiezza di B};
+  \node[cartR,minimum width=3.3cm] (rel) at (4.75,.55) {fase relativa};
+  \draw[corsoGrigio!70,line width=1pt] (a.east)--(rel.west);
+  \draw[corsoGrigio!70,line width=1pt] (b.east)--(rel.west);
+  \node[sussurro,align=center] at (2.7,-1.55)
+    {le lunghezze fissano i pesi;\\la relazione angolare conserva l'interferenza};
+  \node[etiR] at (2.7,-2.35) {questi dati permettono di prevedere le trasformazioni successive};
+\end{tikzpicture}}
+
+% Due coordinate fisicamente significative per uno stato descritto dalle ampiezze normalizzato.
+\newcommand{\VDueCoordinateQubit}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=4pt] (-6.0,-2.1) rectangle (-.45,2.1);
+  \node[etiA] at (-3.25,1.65) {peso relativo A/B};
+  \draw[corsoGrigio!55,line width=7pt] (-4.7,-.7)--(-1.8,-.7);
+  \draw[pianoFisico,line width=7pt] (-4.7,-.7)--(-3.55,-.7);
+  \draw[pianoTeorico,line width=7pt] (-3.55,-.7)--(-1.8,-.7);
+  \node[cartA,minimum width=1.1cm] at (-4.7,.25) {A};
+  \node[cartB,minimum width=1.1cm] at (-1.8,.25) {B};
+  \node[sussurro,align=center] at (-3.25,-1.45)
+    {normalizzazione: i due pesi\\non sono indipendenti};
+  \draw[corsoGrigio!55,rounded corners=4pt] (.45,-2.1) rectangle (6.0,2.1);
+  \node[etiR] at (3.25,1.65) {fase relativa};
+  \draw[corsoGrigio!70,line width=1.1pt] (3.25,-.15) circle (1.05);
+  \draw[fR,line width=2.2pt] (3.25,-.15)--++(35:1.0);
+  \draw[corsoRosso!55,line width=1.2pt,-{Latex[length=2mm]}] (4.0,-.15) arc (0:35:.75);
+  \node[sussurro,align=center] at (3.25,-1.45)
+    {una fase comune non cambia\\le previsioni fisiche};
+  \node[etiR] at (0,-2.65) {uno stato descritto dalle ampiezze richiede due parametri fisicamente significativi};
+\end{tikzpicture}}
+\newcommand{\VMonetaVsQubit}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=4pt] (-6.2,-2.2) rectangle (-.3,2.2);
+  \node[etiO] at (-3.25,1.8) {moneta coperta};
+  \fill[corsoOcraChiaro,draw=pianoCodice,line width=1.2pt] (-3.25,.3) circle (.85);
+  \node[etiO] at (-3.25,.3) {?};
+  \node[sussurro,align=center] at (-3.25,-1.5) {una faccia è già presente:\\la misura la rivela};
+  \draw[corsoGrigio!55,rounded corners=4pt] (.3,-2.2) rectangle (6.2,2.2);
+  \node[etiR] at (3.25,1.8) {qubit};
+  \draw[camminoA] (1.3,.85)--(5.0,.85);
+  \draw[camminoB] (1.3,-.25)--(5.0,-.25);
+  \draw[<->,corsoRosso,line width=1.2pt] (5.3,-.25)--(5.3,.85);
+  \node[etiR,anchor=west,align=left] at (5.5,.3) {relazione};
+  \node[sussurro,align=center] at (3.25,-1.5) {due componenti coerenti\\con fase relativa definita};
+\end{tikzpicture}}
+
+\newcommand{\VMappaQubit}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \shade[ball color=corsoAzzurroChiaro,opacity=.42] (0,0) circle (2.0);
+  \draw[corsoGrigio!75,line width=1.1pt] (0,0) circle (2.0);
+  \draw[corsoGrigio!60,line width=1pt] (-2.0,0) arc (180:360:2.0 and .58);
+  \draw[corsoGrigio!40,dashed,line width=1pt] (2.0,0) arc (0:180:2.0 and .58);
+  \draw[corsoGrigio!55] (0,-2.0)--(0,2.0);
+  \node[cartA,minimum width=1.4cm] at (0,2.5) {A};
+  \node[cartB,minimum width=1.4cm] at (0,-2.5) {B};
+  \only<1>{%
+    \draw[fR,line width=2.2pt] (0,0)--(0,1.85);
+    \node[etiR,anchor=west] at (.45,1.2) {$P(A)=1$};
+    \node[sussurro,anchor=west,align=left] at (2.9,.6) {il polo nord\\rappresenta A};}
+  \only<2>{%
+    \draw[fR,line width=2.2pt] (0,0)--(0,-1.85);
+    \node[etiR,anchor=west] at (.45,-1.2) {$P(B)=1$};
+    \node[sussurro,anchor=west,align=left] at (2.9,.6) {il polo sud\\rappresenta B};}
+  \only<3>{%
+    \draw[corsoRosso!45,line width=1.6pt] (-2.0,0) arc (180:360:2.0 and .58);
+    \draw[fR,line width=2.2pt] (0,0)--(1.85,-.12);
+    \node[etiR,anchor=west] at (2.15,-.15) {$P(A)=P(B)=1/2$};
+    \node[sussurro,anchor=west,align=left] at (2.9,.8) {l'equatore raccoglie\\tutti gli stati 50/50};}
+  \only<4>{%
+    \draw[corsoRosso!45,line width=1.6pt] (-2.0,0) arc (180:360:2.0 and .58);
+    \draw[fR,line width=2.2pt] (0,0)--(-1.45,-.42);
+    \draw[fA,line width=1.5pt] (0,0)--(1.65,-.28);
+    \node[etiR,anchor=east,align=right] at (-2.35,-1.15) {stessi pesi,\\fase diversa};
+    \node[sussurro,anchor=west,align=left] at (2.9,.8) {muoversi attorno\\all'equatore cambia la fase};}
+  \only<5->{%
+    \draw[corsoGrigio!55,dashed,line width=1pt] (-1.65,.72) arc (156:384:1.8 and .52);
+    \draw[fR,line width=2.2pt] (0,0)--(1.25,1.0);
+    \node[etiA,anchor=west] at (1.55,1.25) {rapporto A/B};
+    \node[etiR,anchor=west] at (2.2,.1) {fase relativa};
+    \node[sussurro,anchor=west,align=left] at (2.9,-1.0)
+      {altezza: rapporto dei pesi\\giro attorno all'asse: fase};}
+\end{tikzpicture}}
+
+
+
+
+% ---------------------------------------------------------------------
+% Iterazione nuova Parte V: preambolo divulgativo alla mappa degli stati.
+% La sfera viene presentata come linguaggio degli stati prima del nome qubit.
+% ---------------------------------------------------------------------
+
+\newcommand{\VPreparazioneNuovaDescrizione}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=2.25cm,minimum height=.8cm] (p) at (-4.2,.85) {pallina};
+  \node[cartB,minimum width=2.25cm,minimum height=.8cm] (o) at (0,.85) {onda};
+  \node[cartR,minimum width=2.65cm,minimum height=.8cm] (q) at (4.2,.85) {due alternative};
+  \node[sussurro,align=center] at (-4.2,-.05) {$x,v$};
+  \node[sussurro,align=center] at (0,-.05) {ampiezza\\e fase};
+  \node[sussurro,align=center] at (4.2,-.05) {stati su\\una mappa};
+  \draw[fR,line width=1.4pt] (p)--(o);
+  \draw[fR,line width=1.4pt] (o)--(q);
+  \node[etiR,align=center] at (0,-1.35) {cambia il fenomeno, cambia la rappresentazione dello stato};
+\end{tikzpicture}}
+
+\newcommand{\VRiepilogoStatiSimulati}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=4pt] (-6.1,-2.15) rectangle (-2.1,2.15);
+  \draw[corsoGrigio!50,rounded corners=4pt] (-1.85,-2.15) rectangle (2.15,2.15);
+  \draw[corsoGrigio!50,rounded corners=4pt] (2.4,-2.15) rectangle (6.1,2.15);
+  \node[etiA] at (-4.1,1.65) {pallina};
+  \draw[corsoGrigio!70,line width=1pt] (-5.55,-.35)--(-2.65,-.35);
+  \node[evento,minimum size=5.5mm] at (-4.65,-.35) {};
+  \draw[fA,line width=1.6pt] (-4.45,-.35)--(-3.35,.35);
+  \node[sussurro,align=center] at (-4.1,-1.25) {stato: posizione\\e velocità};
+
+  \node[etiB] at (.15,1.65) {onda};
+  \draw[pianoFisico,line width=1.6pt,domain=-1.35:1.65,samples=130] plot (\x,{.55*sin(130*\x)-.1});
+  \node[sussurro,align=center] at (.15,-1.25) {stato: ampiezza\\e fase};
+
+  \node[etiR] at (4.25,1.65) {adesso};
+  \node[cartR,minimum width=1.1cm] at (3.45,-.12) {A};
+  \node[cartB,minimum width=1.1cm] at (5.05,-.12) {B};
+  \node[sussurro,align=center] at (4.25,-1.25) {quale stato\\conservare?};
+\end{tikzpicture}}
+
+\newcommand{\VRappresentazioneSceltaPrevisione}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=3.0cm,minimum height=.9cm] (fen) at (-4.4,1.2) {fenomeno};
+  \node[cartB,minimum width=3.0cm,minimum height=.9cm] (dom) at (0,1.2) {previsione};
+  \node[cartR,minimum width=3.0cm,minimum height=.9cm] (sta) at (4.4,1.2) {stato};
+  \draw[fR,line width=1.4pt] (fen)--(dom);
+  \draw[fR,line width=1.4pt] (dom)--(sta);
+  \node[sussurro,align=center] at (-4.4,-.15) {che cosa fa\\il sistema?};
+  \node[sussurro,align=center] at (0,-.15) {che cosa vogliamo\\calcolare?};
+  \node[sussurro,align=center] at (4.4,-.15) {quali dati bastano\\per aggiornarlo?};
+  \draw[corsoRosso!70,line width=1.1pt,rounded corners=3pt] (-5.9,-1.5) rectangle (5.9,-2.25);
+  \node[etiR] at (0,-1.88) {Le previsioni richieste orientano la rappresentazione dello stato.};
+\end{tikzpicture}}
+
+\newcommand{\VEventiEFrangeSemplici}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=4pt] (-5.9,-2.15) rectangle (-.45,2.15);
+  \draw[corsoGrigio!55,rounded corners=4pt] (.45,-2.15) rectangle (5.9,2.15);
+  \node[etiR] at (-3.2,1.7) {singolo evento};
+  \draw[corsoTesto,line width=1.5pt] (-3.2,-1.15)--(-3.2,1.05);
+  \draw[camminoA,-{Latex[length=2mm]}] (-5.3,.9)--(-3.35,.25);
+  \fill[corsoRosso!88] (-3.2,.25) circle (3pt);
+  \node[sussurro,align=center] at (-3.2,-1.55) {un'esecuzione produce\\un esito localizzato};
+  \node[etiA] at (3.15,1.7) {molte ripetizioni};
+  \draw[corsoTesto,line width=1.4pt] (1.15,-1.25)--(1.15,1.25);
+  \foreach \y/\n in {-1.0/3,-.55/9,0/15,.55/9,1.0/3}{%
+    \foreach \i in {1,...,\n}{\pgfmathsetmacro\yy{\y-.12+.24*rnd}\pgfmathsetmacro\xx{1.02+.27*rnd}\fill[corsoRosso!86] (\xx,\yy) circle (1.35pt);}}
+  \draw[corsoRosso,line width=1.8pt,domain=-1.25:1.25,samples=140] plot ({3.05+1.8*exp(-\x*\x/1.9)*cos(190*\x)*cos(190*\x)},\x);
+  \node[sussurro,align=center] at (3.3,-1.55) {la distribuzione conserva\\traccia dell'interferenza};
+\end{tikzpicture}}
+
+\newcommand{\VPolarizzazioneHV}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[fA,line width=1.7pt] (-6.1,0)--(-4.2,0);
+  \draw[pianoFisico,line width=1.2pt,domain=-6.0:-4.2,samples=80] plot (\x,{.35*sin(260*\x)});
+  \draw[corsoGrigio!80,line width=1.1pt,rounded corners=2pt] (-3.8,-1.25) rectangle (-2.45,1.25);
+  \node[sussurro,rotate=90] at (-3.12,0) {preparatore};
+  \draw[fA,line width=1.8pt] (-2.25,0)--(-.25,0);
+  \begin{scope}[shift={(.85,0)}]
+    \draw[corsoGrigio!75,line width=1pt] (0,0) circle (.92);
+    \draw[pianoFisico,line width=2pt] (-.62,0)--(.62,0);
+    \node[etiA] at (0,-1.35) {H};
+  \end{scope}
+  \begin{scope}[shift={(3.2,0)}]
+    \draw[corsoGrigio!75,line width=1pt] (0,0) circle (.92);
+    \draw[pianoTeorico,line width=2pt] (0,-.62)--(0,.62);
+    \node[etiB] at (0,-1.35) {V};
+  \end{scope}
+  \node[etiR,align=center] at (1.95,1.6) {due riferimenti\\perpendicolari};
+  \node[sussurro,align=center] at (1.95,-2.05) {scegliamo una coppia di risultati di riferimento: H oppure V};
+\end{tikzpicture}}
+
+\newcommand{\VPolarizzazioneAngoli}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\ang/\lab/\col in {-4.8/0/{H}/pianoFisico,-1.6/45/{$45^\circ$}/corsoRosso,1.6/90/{V}/pianoTeorico,4.8/-45/{$-45^\circ$}/pianoCodice}{%
+    \begin{scope}[shift={(\x,.25)}]
+      \draw[corsoGrigio!75,line width=1pt] (0,0) circle (.9);
+      \draw[\col,line width=2.2pt] ({-.65*cos(\ang)},{-.65*sin(\ang)})--({.65*cos(\ang)},{.65*sin(\ang)});
+      \node[eti,align=center] at (0,-1.35) {\lab};
+    \end{scope}}
+  \draw[corsoGrigio!55,line width=1.2pt] (-5.8,-1.55)--(5.8,-1.55);
+  \node[sussurro,align=center] at (0,-2.15) {due riferimenti fissano il linguaggio, non esauriscono le preparazioni possibili};
+\end{tikzpicture}}
+
+\newcommand{\VPolarizzazioneMisura}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\ang/\lab/\pa/\pb in {-4.3/0/{preparata H}/{A certo}/{B assente},0/45/{preparata a $45^\circ$}/{A possibile}/{B possibile},4.3/90/{preparata V}/{A assente}/{B certo}}{%
+    \draw[corsoGrigio!45,rounded corners=4pt] (\x-1.75,-2.05) rectangle (\x+1.75,2.05);
+    \begin{scope}[shift={(\x,1.0)}]
+      \draw[corsoGrigio!75,line width=1pt] (0,0) circle (.72);
+      \draw[corsoRosso,line width=2pt] ({-.5*cos(\ang)},{-.5*sin(\ang)})--({.5*cos(\ang)},{.5*sin(\ang)});
+    \end{scope}
+    \node[etiR,align=center] at (\x,.1) {\lab};
+    \node[cartA,minimum width=1.25cm] at (\x-.55,-.9) {A};
+    \node[cartB,minimum width=1.25cm] at (\x+.85,-.9) {B};
+    \node[sussurro,align=center] at (\x,-1.55) {\pa\\\pb};}
+\end{tikzpicture}}
+
+\newcommand{\VMappaComeCatalogo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=2.0cm] at (-5.0,1.15) {preparazione};
+  \node[cartB,minimum width=2.0cm] at (-5.0,-1.15) {misura};
+  \draw[fR,line width=1.4pt] (-3.9,1.15)--(-1.65,.55);
+  \draw[fR,line width=1.4pt] (-3.9,-1.15)--(-1.65,-.55);
+  \draw[corsoGrigio!60,rounded corners=4pt] (-1.35,-2.15) rectangle (5.6,2.15);
+  \foreach \x/\y/\c in {-0.4/1.1/pianoFisico,.8/.55/corsoRosso,1.9/1.25/pianoTeorico,3.1/.3/pianoCodice,4.4/1.0/pianoFisico,0.1/-.9/corsoRosso,1.5/-1.25/pianoTeorico,3.3/-.85/pianoCodice,4.8/-.55/corsoRosso}{%
+    \fill[\c!78] (\x,\y) circle (3pt);}
+  \node[etiR] at (2.15,1.8) {mappa degli stati};
+  \node[sussurro,align=center] at (2.15,-1.75) {ogni punto rappresenta una preparazione possibile};
+\end{tikzpicture}}
+
+\newcommand{\VBlochPoliAB}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \shade[ball color=corsoAzzurroChiaro,opacity=.42] (0,0) circle (2.0);
+  \draw[corsoGrigio!75,line width=1.1pt] (0,0) circle (2.0);
+  \draw[corsoGrigio!60,line width=1pt] (-2.0,0) arc (180:360:2.0 and .58);
+  \draw[corsoGrigio!40,dashed,line width=1pt] (2.0,0) arc (0:180:2.0 and .58);
+  \draw[corsoGrigio!55] (0,-2.0)--(0,2.0);
+  \fill[pianoFisico] (0,1.9) circle (4pt);
+  \fill[pianoTeorico] (0,-1.9) circle (4pt);
+  \node[cartA,minimum width=1.5cm] at (0,2.55) {A certo};
+  \node[cartB,minimum width=1.5cm] at (0,-2.55) {B certo};
+  \draw[fA,line width=1.5pt] (2.4,1.7)--(.3,1.9);
+  \draw[fB,line width=1.5pt] (2.4,-1.7)--(.3,-1.9);
+  \node[sussurro,anchor=west,align=left] at (2.55,1.7) {misura A/B:\\esce A con probabilità 1};
+  \node[sussurro,anchor=west,align=left] at (2.55,-1.7) {misura A/B:\\esce B con probabilità 1};
+\end{tikzpicture}}
+
+\newcommand{\VBlochTraPoliProb}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \shade[ball color=corsoAzzurroChiaro,opacity=.40] (-3.0,0) circle (1.75);
+  \draw[corsoGrigio!75,line width=1pt] (-3.0,0) circle (1.75);
+  \draw[corsoGrigio!55] (-3.0,-1.75)--(-3.0,1.75);
+  \draw[corsoGrigio!60,line width=.9pt] (-4.75,0) arc (180:360:1.75 and .5);
+  \draw[corsoGrigio!40,dashed,line width=.9pt] (-1.25,0) arc (0:180:1.75 and .5);
+  \foreach \ang/\lab in {70/{più A},25/{intermedio},-35/{più B}}{%
+    \draw[fR,line width=1.7pt] (-3,0)--({-3+1.45*cos(\ang)},{1.45*sin(\ang)});
+    \fill[corsoRosso] ({-3+1.45*cos(\ang)},{1.45*sin(\ang)}) circle (2.5pt);}
+  \draw[corsoGrigio!55,line width=7pt] (1.0,-1.25)--(1.0,1.25);
+  \draw[pianoFisico,line width=7pt] (1.0,-1.25)--(1.0,.85);
+  \draw[pianoTeorico,line width=7pt] (2.0,-1.25)--(2.0,1.25);
+  \draw[pianoFisico,line width=7pt] (3.2,-1.25)--(3.2,.05);
+  \draw[pianoTeorico,line width=7pt] (4.2,-1.25)--(4.2,1.25);
+  \draw[pianoFisico,line width=7pt] (5.4,-1.25)--(5.4,-.55);
+  \node[sussurro,align=center] at (1.5,-1.75) {vicino ad A};
+  \node[sussurro,align=center] at (3.7,-1.75) {equilibrato};
+  \node[sussurro,align=center] at (5.0,-1.75) {vicino a B};
+  \node[etiR,align=center] at (3.2,1.95) {l'altezza sulla sfera controlla il rapporto fra i pesi};
+\end{tikzpicture}}
+
+\newcommand{\VBlochEquatoreCinquanta}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \shade[ball color=corsoAzzurroChiaro,opacity=.42] (0,0) circle (2.0);
+  \draw[corsoGrigio!75,line width=1.1pt] (0,0) circle (2.0);
+  \draw[corsoRosso!55,line width=2pt] (-2.0,0) arc (180:360:2.0 and .58);
+  \draw[corsoRosso!28,dashed,line width=2pt] (2.0,0) arc (0:180:2.0 and .58);
+  \draw[corsoGrigio!55] (0,-2.0)--(0,2.0);
+  \foreach \ang in {0,60,120,180,240,300}{\fill[corsoRosso!85] ({2*cos(\ang)},{.58*sin(\ang)}) circle (3pt);}
+  \node[cartA,minimum width=1.25cm] at (4.0,.55) {A};
+  \node[cartB,minimum width=1.25cm] at (5.35,.55) {B};
+  \draw[pianoFisico!72,line width=7pt] (4.0,-1.35)--(4.0,-.35);
+  \draw[pianoTeorico!72,line width=7pt] (5.35,-1.35)--(5.35,-.35);
+  \node[etiR,align=center] at (4.7,-2.0) {$P(A)=P(B)=1/2$};
+  \node[sussurro,align=center] at (0,-2.55) {tutti questi punti danno 50/50 nella misura immediata A/B};
+\end{tikzpicture}}
+
+\newcommand{\VBlochFaseRelativaIntuitiva}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \shade[ball color=corsoAzzurroChiaro,opacity=.38] (-3.6,0) circle (1.65);
+  \draw[corsoGrigio!75,line width=1pt] (-3.6,0) circle (1.65);
+  \draw[corsoRosso!55,line width=1.8pt] (-5.25,0) arc (180:360:1.65 and .48);
+  \draw[corsoRosso!30,dashed,line width=1.8pt] (-1.95,0) arc (0:180:1.65 and .48);
+  \draw[corsoGrigio!55] (-3.6,-1.65)--(-3.6,1.65);
+  \draw[fR,line width=2pt] (-3.6,0)--(-2.05,0);
+  \draw[fA,line width=2pt] (-3.6,0)--(-5.15,0);
+  \node[etiR] at (-2.0,-.45) {stato 1};
+  \node[etiA] at (-5.2,-.45) {stato 2};
+  \draw[corsoRosso,line width=1.2pt,-{Latex[length=2mm]}] (-.35,.1) arc (10:170:.95 and .35);
+  \node[etiR,align=center] at (-.35,.82) {giro attorno\\all'asse};
+  \draw[corsoGrigio!55,rounded corners=4pt] (1.15,-1.55) rectangle (5.95,1.55);
+  \draw[pianoFisico,line width=2.1pt] (2.0,.35)--(3.05,.35);
+  \draw[pianoTeorico,line width=2.1pt] (2.0,-.35)--(3.05,-.35);
+  \draw[<->,corsoRosso,line width=1.2pt] (3.35,-.35)--(3.35,.35);
+  \node[etiR,anchor=west,align=left] at (3.65,0) {fase relativa:\\relazione fra\\le componenti};
+  \node[sussurro,align=center] at (3.55,-2.05) {non è una fase assoluta di A o di B};
+\end{tikzpicture}}
+
+\newcommand{\VBlochTrasformazioneBase}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \shade[ball color=corsoAzzurroChiaro,opacity=.38] (0,0) circle (2.0);
+  \draw[corsoGrigio!75,line width=1.1pt] (0,0) circle (2.0);
+  \draw[corsoGrigio!60,line width=1pt] (-2.0,0) arc (180:360:2.0 and .58);
+  \draw[corsoGrigio!40,dashed,line width=1pt] (2.0,0) arc (0:180:2.0 and .58);
+  \draw[corsoGrigio!55] (0,-2.0)--(0,2.0);
+  \coordinate (s) at ({1.55*cos(20)},{1.55*sin(20)});
+  \coordinate (t) at ({1.55*cos(95)},{1.55*sin(95)});
+  \draw[fA,line width=2pt] (0,0)--(s);
+  \fill[pianoFisico] (s) circle (3pt);
+  \draw[corsoRosso,line width=1.5pt,-{Latex[length=2.4mm]}] (s) to[bend left=30] (t);
+  \draw[fR,line width=2pt] (0,0)--(t);
+  \fill[corsoRosso] (t) circle (3pt);
+  \node[etiA] at (2.0,.72) {stato iniziale};
+  \node[etiR] at (.55,2.15) {stato finale};
+  \node[cartO,minimum width=2.4cm] at (4.25,.2) {trasformazione};
+  \draw[fR,line width=1.35pt] (2.35,.2)--(3.0,.2);
+  \node[sussurro,align=center] at (4.25,-.75) {sposta il punto\\senza misurarlo};
+\end{tikzpicture}}
+
+\newcommand{\VBlochComposizioneBase}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \shade[ball color=corsoAzzurroChiaro,opacity=.35] (-4.15,0) circle (1.35);
+  \shade[ball color=corsoAzzurroChiaro,opacity=.35] (0,0) circle (1.35);
+  \shade[ball color=corsoAzzurroChiaro,opacity=.35] (4.15,0) circle (1.35);
+  \foreach \x/\ang/\lab in {-4.15/10/{iniziale},0/65/{dopo 1},4.15/125/{dopo 2}}{%
+    \draw[corsoGrigio!75,line width=.9pt] (\x,0) circle (1.35);
+    \draw[corsoGrigio!60,line width=.8pt] (\x-1.35,0) arc (180:360:1.35 and .39);
+    \draw[corsoGrigio!38,dashed,line width=.8pt] (\x+1.35,0) arc (0:180:1.35 and .39);
+    \draw[corsoGrigio!50] (\x,-1.35)--(\x,1.35);
+    \draw[fR,line width=1.8pt] (\x,0)--({\x+1.1*cos(\ang)},{1.1*sin(\ang)});
+    \node[sussurro] at (\x,-1.75) {\lab};}
+  \node[cartO,minimum width=1.4cm] at (-2.05,.85) {$U_1$};
+  \node[cartO,minimum width=1.4cm] at (2.05,.85) {$U_2$};
+  \draw[fR,line width=1.3pt] (-2.95,.25)--(-1.25,.25);
+  \draw[fR,line width=1.3pt] (1.25,.25)--(2.95,.25);
+  \node[etiR] at (0,-2.35) {il risultato di un passaggio diventa l'ingresso del successivo};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+% Reorganizzazione Parte V: la sfera viene introdotta come mappa degli stati
+% prima del battesimo del qubit.
+% ---------------------------------------------------------------------
+
+\newcommand{\VBlochMini}[4]{%
+\begin{scope}[shift={#1}]
+  \shade[ball color=corsoAzzurroChiaro,opacity=.35] (0,0) circle (.92);
+  \draw[corsoGrigio!75,line width=.85pt] (0,0) circle (.92);
+  \draw[corsoGrigio!60,line width=.75pt] (-.92,0) arc (180:360:.92 and .26);
+  \draw[corsoGrigio!38,dashed,line width=.75pt] (.92,0) arc (0:180:.92 and .26);
+  \draw[corsoGrigio!50,line width=.7pt] (0,-.92)--(0,.92);
+  \node[sussurro] at (0,1.16) {A};
+  \node[sussurro] at (0,-1.16) {B};
+  \draw[fR,line width=1.8pt] (0,0)--({.78*cos(#2)},{.78*sin(#2)});
+  \node[etiR,align=center] at (0,-1.62) {#3};
+  \node[sussurro,align=center] at (0,-2.02) {#4};
+\end{scope}}
+
+\newcommand{\VBlochMappaStati}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \shade[ball color=corsoAzzurroChiaro,opacity=.42] (0,0) circle (2.0);
+  \draw[corsoGrigio!75,line width=1.1pt] (0,0) circle (2.0);
+  \draw[corsoGrigio!60,line width=1pt] (-2.0,0) arc (180:360:2.0 and .58);
+  \draw[corsoGrigio!40,dashed,line width=1pt] (2.0,0) arc (0:180:2.0 and .58);
+  \draw[corsoGrigio!55] (0,-2.0)--(0,2.0);
+  \node[cartA,minimum width=1.4cm] at (0,2.5) {A};
+  \node[cartB,minimum width=1.4cm] at (0,-2.5) {B};
+  \only<1>{%
+    \draw[fR,line width=2.2pt] (0,0)--(0,1.85);
+    \node[etiR,anchor=west] at (.45,1.2) {stato A};
+    \node[sussurro,anchor=west,align=left] at (2.85,.75) {in una misura A/B\\ esce certamente A};}
+  \only<2>{%
+    \draw[fR,line width=2.2pt] (0,0)--(0,-1.85);
+    \node[etiR,anchor=west] at (.45,-1.2) {stato B};
+    \node[sussurro,anchor=west,align=left] at (2.85,.75) {in una misura A/B\\ esce certamente B};}
+  \only<3>{%
+    \draw[corsoRosso!45,line width=1.6pt] (-2.0,0) arc (180:360:2.0 and .58);
+    \draw[fR,line width=2.2pt] (0,0)--(1.85,-.12);
+    \node[etiR,anchor=west] at (2.15,-.15) {stato 50/50};
+    \node[sussurro,anchor=west,align=left] at (2.85,.9) {sull'equatore\\ $P(A)=P(B)=1/2$};}
+  \only<4->{%
+    \draw[corsoRosso!45,line width=1.6pt] (-2.0,0) arc (180:360:2.0 and .58);
+    \draw[fR,line width=2.2pt] (0,0)--(1.65,-.22);
+    \draw[fA,line width=1.9pt] (0,0)--(-1.65,-.22);
+    \node[etiR,anchor=west] at (2.0,-.25) {uno stato 50/50};
+    \node[etiA,anchor=east] at (-2.0,-.25) {un altro stato 50/50};
+    \node[sussurro,anchor=west,align=left] at (2.85,.9) {stesse probabilità immediate,\\ punti diversi della mappa};}
+\end{tikzpicture}}
+
+\newcommand{\VBlochEsempiStati}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \VBlochMini{(-4.8,.65)}{90}{stato A}{A certo}
+  \VBlochMini{(-1.6,.65)}{-90}{stato B}{B certo}
+  \VBlochMini{(1.6,.65)}{0}{stato +}{50/50}
+  \VBlochMini{(4.8,.65)}{180}{stato -}{50/50}
+  \node[sussurro,align=center] at (0,-2.30)
+    {questi punti non sono posizioni nello spazio: sono stati del sistema a due alternative};
+\end{tikzpicture}}
+
+\newcommand{\VBlochStessiCinquanta}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-5.85,-2.25) rectangle (-.35,2.25);
+  \draw[corsoGrigio!45,rounded corners=4pt] (.35,-2.25) rectangle (5.85,2.25);
+  \VBlochMini{(-3.1,.70)}{0}{stato +}{punto destro dell'equatore}
+  \VBlochMini{(3.1,.70)}{180}{stato -}{punto opposto dell'equatore}
+  \node[cartA,minimum width=1.1cm] at (-4.2,-1.55) {A};
+  \node[cartB,minimum width=1.1cm] at (-2.0,-1.55) {B};
+  \node[sussurro] at (-3.1,-2.05) {$P(A)=P(B)=1/2$};
+  \node[cartA,minimum width=1.1cm] at (2.0,-1.55) {A};
+  \node[cartB,minimum width=1.1cm] at (4.2,-1.55) {B};
+  \node[sussurro] at (3.1,-2.05) {$P(A)=P(B)=1/2$};
+  \node[etiR] at (0,2.55) {la misura immediata A/B vede lo stesso 50/50};
+\end{tikzpicture}}
+
+
+\newcommand{\VBlochMiniBare}[2]{%
+\begin{scope}[shift={#1}]
+  \shade[ball color=corsoAzzurroChiaro,opacity=.35] (0,0) circle (.82);
+  \draw[corsoGrigio!75,line width=.8pt] (0,0) circle (.82);
+  \draw[corsoGrigio!60,line width=.7pt] (-.82,0) arc (180:360:.82 and .23);
+  \draw[corsoGrigio!38,dashed,line width=.7pt] (.82,0) arc (0:180:.82 and .23);
+  \draw[corsoGrigio!50,line width=.65pt] (0,-.82)--(0,.82);
+  \draw[fR,line width=1.8pt] (0,0)--({.68*cos(#2)},{.68*sin(#2)});
+\end{scope}}
+
+\newcommand{\VBlochComposizioneDistingue}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % prima riga: stato + -> A
+  \VBlochMiniBare{(-4.4,1.10)}{0}
+  \node[etiR] at (-4.4,.05) {stato +};
+  \node[sussurro] at (-4.4,-.28) {$P(A)=P(B)=1/2$};
+  \node[cartO,minimum width=2.45cm,minimum height=.62cm] at (0,1.10) {stessa composizione};
+  \draw[fR,line width=1.35pt] (-2.95,1.10)--(-1.35,1.10);
+  \draw[fR,line width=1.35pt] (1.35,1.10)--(2.95,1.10);
+  \VBlochMiniBare{(4.4,1.10)}{90}
+  \node[etiR] at (4.4,.05) {esito A};
+  \node[sussurro] at (4.4,-.28) {dopo la misura};
+
+  % seconda riga: stato - -> B
+  \VBlochMiniBare{(-4.4,-1.25)}{180}
+  \node[etiR] at (-4.4,-2.25) {stato -};
+  \node[sussurro] at (-4.4,-2.58) {$P(A)=P(B)=1/2$};
+  \node[cartO,minimum width=2.45cm,minimum height=.62cm] at (0,-1.25) {stessa composizione};
+  \draw[fR,line width=1.35pt] (-2.95,-1.25)--(-1.35,-1.25);
+  \draw[fR,line width=1.35pt] (1.35,-1.25)--(2.95,-1.25);
+  \VBlochMiniBare{(4.4,-1.25)}{-90}
+  \node[etiR] at (4.4,-2.25) {esito B};
+  \node[sussurro] at (4.4,-2.58) {dopo la misura};
+
+  \node[sussurro,align=center] at (0,-3.00)
+    {la composizione agisce sullo stato completo, incluse le fasi relative};
+\end{tikzpicture}}
+
+\newcommand{\VPortaComeMossa}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!75,line width=1.1pt] (-3.4,0) circle (1.85);
+  \draw[corsoGrigio!55] (-5.25,0) arc (180:360:1.85 and .54);
+  \draw[fR,line width=2pt] (-3.4,0)--(-3.4,1.7);
+  \node[sussurro] at (-3.4,-2.35) {prima};
+  \draw[fR,line width=1.8pt] (-1.1,.4)--(.7,.4);
+  \node[cartO,minimum width=1.9cm] at (-.2,1.3) {porta};
+  \draw[corsoGrigio!75,line width=1.1pt] (3.4,0) circle (1.85);
+  \draw[corsoGrigio!55] (1.55,0) arc (180:360:1.85 and .54);
+  \draw[corsoGrigio!40,dashed,line width=1.4pt] (3.4,0)--(3.4,1.7);
+  \draw[fR,line width=2pt] (3.4,0)--(5.0,-.35);
+  \draw[corsoRosso!55,line width=1.2pt,-{Latex[length=2mm]}] (3.4,1.35) arc (90:-10:1.35);
+  \node[sussurro] at (3.4,-2.35) {dopo};
+  \node[sussurro,align=center] at (0,-1.4) {una porta trasforma lo stato\\conservando la coerenza ideale};
+\end{tikzpicture}}
+
+% =====================================================================
+% ATTO VI -- CALCOLARE CON L'INTERFERENZA
+% =====================================================================
+
+\newcommand{\VInterferometroCircuito}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % --- sopra: l'apparato disegnato
+  \draw[corsoTesto,line width=1.3pt] (-5.9,1.6)--(-4.6,1.6);
+  \draw[pianoFisico,line width=2.2pt] (-4.9,1.0)--(-4.3,2.2);
+  \draw[camminoA] (-4.6,1.6)--(-3.4,2.3)--(1.8,2.3)--(3.0,1.6);
+  \draw[camminoB] (-4.6,1.6)--(-3.4,.9)--(1.8,.9)--(3.0,1.6);
+  \fill[pianoCodice!30,draw=pianoCodice,line width=.9pt] (-.9,.6)--(-.35,.6)--(-.05,1.2)--(-.6,1.2)--cycle;
+  \draw[pianoTeorico,line width=2.2pt] (2.7,1.0)--(3.3,2.2);
+  \draw[corsoTesto,line width=1.3pt] (3.0,1.6)--(4.3,1.6);
+  \draw[corsoTesto,line width=1.8pt] (4.6,.9)--(4.6,2.3);
+  \node[sussurro,anchor=west] at (-6.2,2.8) {l'apparato};
+  % --- sotto: circuito
+  \begin{scope}[visible on=<2->]
+    \draw[corsoGrigio!75,line width=1.3pt] (-5.9,-1.6)--(5.0,-1.6);
+    \foreach \x/\col in {-4.6/pianoFisico,-.45/pianoCodice,3.0/pianoTeorico}{
+      \node[draw=\col,line width=1.2pt,fill=white,minimum width=1.1cm,minimum height=.9cm,
+        rounded corners=2pt] at (\x,-1.6) {};}
+    \draw[corsoTesto,line width=1.4pt] (4.6,-2.1)--(4.6,-1.1);
+    \draw[corsoTesto,line width=1.4pt] (4.6,-1.1) arc (90:-90:.5);
+    \node[sussurro,anchor=west] at (-6.2,-.6) {circuito};
+  \end{scope}
+  \begin{scope}[visible on=<3->]
+    \foreach \x in {-4.6,-.45,3.0,4.6}{\draw[corsoRosso!55,dashed,line width=1pt] (\x,.35)--(\x,-1.05);}
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\VQuattroPassi}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=2.5cm,minimum height=1.5cm] (a) at (-5.1,.2) {preparazione\\dello stato};
+  \node[cartO,minimum width=2.5cm,minimum height=1.5cm] (b) at (-1.7,.2) {codifica del\\problema\\nelle fasi};
+  \node[cartB,minimum width=2.5cm,minimum height=1.5cm] (c) at (1.7,.2) {interferenza\\controllata};
+  \node[cartR,minimum width=2.5cm,minimum height=1.5cm] (d) at (5.1,.2) {misura di\\un esito};
+  \draw[visible on=<2->,fA,line width=1.4pt] (a)--(b);
+  \draw[visible on=<3->,fO,line width=1.4pt] (b)--(c);
+  \draw[visible on=<4->,fB,line width=1.4pt] (c)--(d);
+  \begin{scope}[visible on=<2->]
+    \foreach \y in {-.7,-.35,0,.35,.7}{\draw[pianoFisico!55,line width=.9pt] (-3.85,.2)--(-3.2,{.2+\y});}
+  \end{scope}
+  \begin{scope}[visible on=<4->]
+    \foreach \y in {-.7,-.35,0,.35,.7}{\draw[pianoTeorico!60,line width=.9pt] (2.95,{.2+\y})--(3.6,.2);}
+  \end{scope}
+  \node[visible on=<4->,sussurro] at (0,-1.85) {la sequenza prepara una distribuzione utile per la misura};
+\end{tikzpicture}}
+
+\newcommand{\VRinforzaCancella}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-6.2,-2.5) rectangle (-.3,2.5);
+  \draw[corsoGrigio!45,rounded corners=4pt] (.3,-2.5) rectangle (6.2,2.5);
+  % a sinistra: sei frecce quasi allineate, e la risultante sotto
+  \draw[pianoTeorico,line width=1.6pt,-{Latex[length=2.2mm]}] (-5.50,-0.55)--(-4.72,-0.38);
+  \draw[pianoTeorico,line width=1.6pt,-{Latex[length=2.2mm]}] (-4.72,-0.38)--(-4.00,-0.02);
+  \draw[pianoTeorico,line width=1.6pt,-{Latex[length=2.2mm]}] (-4.00,-0.02)--(-3.24,0.20);
+  \draw[pianoTeorico,line width=1.6pt,-{Latex[length=2.2mm]}] (-3.24,0.20)--(-2.54,0.60);
+  \draw[pianoTeorico,line width=1.6pt,-{Latex[length=2.2mm]}] (-2.54,0.60)--(-1.77,0.79);
+  \draw[pianoTeorico,line width=1.6pt,-{Latex[length=2.2mm]}] (-1.77,0.79)--(-1.04,1.13);
+  \draw[corsoGrigio!60,line width=.8pt,dashed] (-5.50,-0.55)--(-5.50,-1.60);
+  \draw[corsoGrigio!60,line width=.8pt,dashed] (-1.04,1.13)--(-1.04,0.08);
+  \draw[fR,line width=3pt] (-5.50,-1.60)--(-1.04,0.08);
+  \node[etiB,anchor=south] at (-2.4,1.15) {sei ampiezze quasi allineate};
+  \node[etiR,anchor=north] at (-2.4,-2.0) {la risultante è lunga};
+  % a destra: nove frecce in tutte le direzioni, si richiudono su se stesse
+  \draw[corsoRosso!70,line width=1.3pt,-{Latex[length=1.9mm]}] (3.27,-0.85)--(3.85,-0.63);
+  \draw[corsoRosso!70,line width=1.3pt,-{Latex[length=1.9mm]}] (3.85,-0.63)--(4.14,-0.09);
+  \draw[corsoRosso!70,line width=1.3pt,-{Latex[length=1.9mm]}] (4.14,-0.09)--(3.99,0.52);
+  \draw[corsoRosso!70,line width=1.3pt,-{Latex[length=1.9mm]}] (3.99,0.52)--(3.48,0.86);
+  \draw[corsoRosso!70,line width=1.3pt,-{Latex[length=1.9mm]}] (3.48,0.86)--(2.86,0.78);
+  \draw[corsoRosso!70,line width=1.3pt,-{Latex[length=1.9mm]}] (2.86,0.78)--(2.47,0.30);
+  \draw[corsoRosso!70,line width=1.3pt,-{Latex[length=1.9mm]}] (2.47,0.30)--(2.49,-0.32);
+  \draw[corsoRosso!70,line width=1.3pt,-{Latex[length=1.9mm]}] (2.49,-0.32)--(2.92,-0.76);
+  \draw[corsoRosso!70,line width=1.3pt,-{Latex[length=1.9mm]}] (2.92,-0.76)--(3.54,-0.81);
+  \fill[corsoTesto] (3.27,-0.85) circle (2.6pt);
+  \node[etiR,anchor=south,align=center] at (3.3,1.9) {risultante nulla};
+  \node[sussurro,anchor=north,align=center] at (3.25,-1.9)
+    {nell'esempio, questi contributi si compensano};
+\end{tikzpicture}}
+\newcommand{\VUnSoloEsito}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[eti,anchor=west] at (-6.2,2.5) {moltissime alternative};
+  \pgfmathsetseed{1717}
+  \foreach \k in {1,...,14}{
+    \pgfmathsetmacro\ya{-2.0+4.0*rnd}
+    \pgfmathsetmacro\c{int(3*rnd)}
+    \draw[pianoFisico!55,line width=1pt] (-6.0,\ya) .. controls (-4.2,{.55*\ya}) and (-3.4,{.2*\ya}) .. (-2.6,0);}
+  % l'interferenza disegnata: le frecce si sommano
+  \coordinate (O) at (-2.2,-.9);
+  \foreach \k/\a in {0/10,1/-4,2/14,3/0,4/8}{
+    \pgfmathsetmacro\xa{-2.2+0.62*\k}\pgfmathsetmacro\ya{-.9+0.11*\k}
+    \draw[fB,line width=1.3pt] (\xa,\ya)--++({\a+20}:.68);}
+  \draw[fR,line width=2.6pt] (O)--(1.1,.2);
+  \node[sussurro,anchor=north,align=center] at (-.6,-1.3) {i contributi si sommano};
+  \draw[fR,line width=1.5pt] (1.5,.2)--(2.6,.2);
+  \draw[corsoTesto,line width=2.2pt] (3.1,-1.9)--(3.1,1.9);
+  \node[evento,minimum size=5mm] at (3.1,.55) {};
+  \node[eti,anchor=west] at (3.7,.55) {un esito solo};
+  \node[sussurro,anchor=north,align=center] at (0,-2.3)
+    {la misura restituisce un esito secondo la distribuzione preparata};
+\end{tikzpicture}}
+\newcommand{\VVantaggioONo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=3pt] (-6.2,-2.4) rectangle (-.4,2.4);
+  \node[etiB,align=center] at (-3.3,2.05) {struttura utilizzabile dal circuito};
+  \foreach \i in {0,1,2}{\foreach \j in {0,1}{%
+    \fill[pianoTeorico!75] ({-5.3+.7*\i},{.75+.5*\j}) circle (2.2pt);}}
+  \foreach \k in {0,...,4}{%
+    \pgfmathsetmacro\xa{-2.9+.5*\k}\pgfmathsetmacro\ya{.6+.19*\k}
+    \draw[pianoTeorico,line width=1.3pt,-{Latex[length=1.8mm]}] (\xa,\ya)--++(21:.52);}
+  \draw[fR,line width=2.4pt] (-4.9,-1.2)--(-1.3,-.35);
+  \node[sussurro,anchor=north,align=center] at (-3.3,-1.6) {aumenta la probabilità degli esiti utili};
+  \draw[corsoGrigio!55,rounded corners=3pt] (.4,-2.4) rectangle (6.2,2.4);
+  \node[etiR,align=center] at (3.3,2.05) {struttura utilizzabile non individuata};
+  \pgfmathsetseed{2121}
+  \foreach \i in {1,...,8}{\pgfmathsetmacro\x{.9+1.6*rnd}\pgfmathsetmacro\y{.6+1.0*rnd}
+    \fill[corsoRosso!70] (\x,\y) circle (2.2pt);}
+  \foreach \k in {0,...,5}{%
+    \pgfmathsetmacro\a{62*\k+15}
+    \draw[corsoRosso!70,line width=1.3pt,-{Latex[length=1.8mm]}] (4.3,1.05)--++(\a:.55);}
+  \fill[corsoTesto] (3.3,-.8) circle (2.8pt);
+  \node[sussurro,anchor=north,align=center] at (3.3,-1.6) {vantaggio da dimostrare};
+\end{tikzpicture}}
+\newcommand{\VCoerenzaRisorsa}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[camminoA] (-5.8,1.0)--(2.6,1.0);
+  \draw[camminoB] (-5.8,-1.0)--(2.6,-1.0);
+  \foreach \x in {-5.0,-3.6,-2.2,-.8,.6,2.0}{%
+    \draw[<->,corsoGrigio!70,line width=.9pt] (\x,-.85)--(\x,.85);}
+  \node[sussurro,align=center] at (-1.6,-1.9) {una relazione di fase stabile permette di controllare l'interferenza};
+  \draw[camminoA] (2.6,1.0)--(4.6,1.7);
+  \draw[camminoB] (2.6,-1.0)--(4.6,-1.7);
+  \draw[corsoRosso,line width=2pt] (3.1,.5)--(3.9,-.5);
+  \draw[corsoRosso,line width=2pt] (3.1,-.5)--(3.9,.5);
+  \node[cartR,minimum width=2.4cm,minimum height=1.3cm,anchor=west] at (4.3,0) {coerenza\\ridotta};
+\end{tikzpicture}}
+
+% =====================================================================
+% ATTO VII -- DUE SISTEMI, UNA STORIA SOLA
+% =====================================================================
+
+\newcommand{\VPreparazioneComune}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % la sorgente: un lampo
+  \foreach \a in {0,30,...,330}{
+    \draw[corsoRosso,line width=1.1pt] (-5.0,0)--++(\a:{.42+.22*mod(\a,60)/60});}
+  \fill[corsoRosso!25] (-5.0,0) circle (.28);
+  \node[sussurro,anchor=north,align=center] at (-5.0,-.9) {interazione\\di preparazione};
+  % i due sistemi che si separano
+  \draw[visible on=<2->,camminoA] (-4.4,.25)--(2.8,1.85);
+  \draw[visible on=<2->,camminoB] (-4.4,-.25)--(2.8,-1.85);
+  \fill[visible on=<2->,pianoFisico] (2.8,1.85) circle (4pt);
+  \fill[visible on=<2->,pianoTeorico] (2.8,-1.85) circle (4pt);
+  \node[visible on=<2->,etiA,anchor=south east] at (.0,1.35) {sistema 1};
+  \node[visible on=<2->,etiB,anchor=north east] at (.0,-1.35) {sistema 2};
+  % i due rivelatori, disegnati come quadranti con un ago
+  \begin{scope}[visible on=<3->]
+    \foreach \y/\col/\ang in {1.85/pianoFisico/58,-1.85/pianoTeorico/-58}{
+      \begin{scope}[shift={(4.3,\y)}]
+        \draw[corsoTesto,line width=1.1pt] (0,0) circle (.62);
+        \draw[corsoGrigio!60,line width=.8pt] (-.62,0)--(.62,0);
+        \draw[corsoRosso,line width=1.6pt] (0,0)--(\ang:.5);
+        \fill[corsoTesto] (0,0) circle (1.6pt);
+      \end{scope}
+      \draw[\col,line width=1.3pt] (2.95,\y)--(3.6,\y);}
+    \draw[<->,corsoGrigio!70,line width=1pt] (5.55,1.85)--(5.55,-1.85);
+    \node[sussurro,rotate=90,anchor=south] at (5.8,0) {anche molto lontani};
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\VEsitiSingoli}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[etiA] at (-3.2,2.5) {sistema 1};
+  \node[etiB] at (3.2,2.5) {sistema 2};
+  \foreach \i/\su in {1/1,2/0,3/0,4/1,5/1,6/0}{
+    \pgfmathsetmacro\y{1.7-.72*(\i-1)}
+    \foreach \x/\col/\segno in {-3.2/pianoFisico/1,3.2/pianoTeorico/-1}{
+      \pgfmathsetmacro\v{(\su*2-1)*\segno}
+      \draw[corsoGrigio!45,line width=.8pt] (\x-1.0,\y)--(\x+1.0,\y);
+      \draw[-{Latex[length=3mm]},\col,line width=2pt] (\x,{\y-.26*\v})--(\x,{\y+.26*\v});}}
+  \only<1>{\node[sussurro,align=center] at (0,0) {ogni sequenza\\ha due esiti\\con uguale\\probabilità};}
+  \only<2->{
+    \foreach \i in {1,...,6}{
+      \pgfmathsetmacro\y{1.7-.72*(\i-1)}
+      \draw[corsoRosso,line width=1.2pt] (-2.0,\y)--(2.0,\y);}
+    \node[etiR,align=center] at (0,-2.6) {nel caso ideale e per la misura scelta, gli esiti della coppia sono opposti};}
+\end{tikzpicture}}
+\newcommand{\VNonSeparabile}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{4040}
+  \draw[corsoGrigio!55,rounded corners=4pt] (-6.2,-2.1) rectangle (-.4,2.1);
+  \node[etiA] at (-3.3,1.65) {un sistema per volta};
+  \foreach \i in {1,...,60}{\pgfmathsetmacro\x{-5.5+4.4*rnd}\pgfmathsetmacro\y{-1.1+1.9*rnd}
+    \fill[pianoCodice!65] (\x,\y) circle (1.7pt);}
+  \node[sussurro,align=center] at (-3.3,-1.65) {esiti individuali casuali};
+  \draw[corsoGrigio!55,rounded corners=4pt] (.4,-2.1) rectangle (6.2,2.1);
+  \node[etiR] at (3.3,1.65) {la coppia};
+  \foreach \y in {-.9,-.3,.3,.9}{%
+    \draw[camminoA] (1.1,\y)--(3.15,\y);
+    \draw[camminoB] (3.45,\y)--(5.5,\y);
+    \fill[corsoRosso] (3.3,\y) circle (2.8pt);}
+  \node[sussurro,align=center] at (3.3,-1.65) {correlazione definita};
+\end{tikzpicture}}
+
+
+% =====================================================================
+% Revisione Parte VII -- versione fenomenologica e divulgativa
+% Stati congiunti senza formalismo avanzato
+% =====================================================================
+
+\newcommand{\VIIDueQubitSfere}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-5.9,-2.05) rectangle (-.35,2.2);
+  \draw[corsoGrigio!45,rounded corners=4pt] (.35,-2.05) rectangle (5.9,2.2);
+  \node[etiA] at (-3.12,1.75) {qubit 1};
+  \node[etiB] at (3.12,1.75) {qubit 2};
+  \VBlochMiniBare{(-3.12,.30)}{35}
+  \VBlochMiniBare{(3.12,.30)}{135}
+  \node[sussurro,align=center] at (-3.12,-1.25) {uno stato\\sulla sua sfera};
+  \node[sussurro,align=center] at (3.12,-1.25) {uno stato\\sulla sua sfera};
+  \node[cartR,minimum width=2.35cm,align=center] at (0,-1.65) {finora:\\descrizione separata};
+\end{tikzpicture}}
+
+\newcommand{\VIIInterazioneSemplice}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=2.1cm,minimum height=.85cm] (q1) at (-4.4,.75) {qubit 1};
+  \node[cartB,minimum width=2.1cm,minimum height=.85cm] (q2) at (-4.4,-.75) {qubit 2};
+  \draw[fR,line width=1.4pt] (-3.15,.55)--(-1.45,.2);
+  \draw[fR,line width=1.4pt] (-3.15,-.55)--(-1.45,-.2);
+  \node[cartR,minimum width=2.25cm,minimum height=1.05cm,align=center] (int) at (0,0) {interazione\\controllata};
+  \draw[fR,line width=1.4pt] (1.3,.20)--(3.05,.65);
+  \draw[fR,line width=1.4pt] (1.3,-.20)--(3.05,-.65);
+  \node[cartO,minimum width=2.5cm,minimum height=.85cm,align=center] at (4.55,.65) {stato della\\coppia};
+  \node[cartO,minimum width=2.5cm,minimum height=.85cm,align=center] at (4.55,-.65) {non sempre\\due stati separati};
+  \node[sussurro,align=center] at (0,-2.0) {l'interazione non è spiegata qui nei dettagli: osserviamo quali stati può preparare};
+\end{tikzpicture}}
+
+\newcommand{\VIIStatoCoppiaNuovo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=5pt] (-5.8,-2.1) rectangle (5.8,2.15);
+  \node[etiR] at (0,1.72) {stato congiunto};
+  \node[cartA,minimum width=2.1cm] at (-4.1,.45) {qubit 1};
+  \node[cartB,minimum width=2.1cm] at (4.1,.45) {qubit 2};
+  \foreach \y in {-1.0,-.45,.10,.65}{%
+    \draw[camminoA] (-3.0,\y)--(-.35,\y);
+    \draw[camminoB] (.35,\y)--(3.0,\y);
+    \fill[corsoRosso] (0,\y) circle (2.7pt);}
+  \node[cartR,minimum width=3.5cm,align=center] at (0,-1.65) {alcune proprietà\\appartengono alla coppia};
+\end{tikzpicture}}
+
+\newcommand{\VIIQuattroEsitiAB}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=2.0cm] at (-5.1,1.1) {qubit 1};
+  \node[cartB,minimum width=2.0cm] at (-5.1,-1.1) {qubit 2};
+  \node[sussurro] at (-3.55,1.1) {A oppure B};
+  \node[sussurro] at (-3.55,-1.1) {A oppure B};
+  \draw[fR,line width=1.4pt] (-1.35,0)--(.25,0);
+  \node[cartO,minimum width=2.2cm,align=center] at (1.35,0) {misura\\congiunta};
+  \draw[fR,line width=1.4pt] (2.55,0)--(3.35,0);
+  \foreach \s/\x/\y in {AA/4.15/1.05,AB/5.55/1.05,BA/4.15/-.85,BB/5.55/-.85}{%
+    \node[draw=corsoRosso,line width=1.0pt,rounded corners=1.4mm,minimum width=.98cm,minimum height=.62cm,font=\large\bfseries,text=corsoRossoScuro] at (\x,\y) {\s};}
+  \node[sussurro,align=center] at (4.86,-1.75) {ogni riga dell'esperimento\\produce una coppia di risultati};
+\end{tikzpicture}}
+
+\newcommand{\VIIRipetizioniAB}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=4pt] (-5.4,-2.35) rectangle (5.4,2.35);
+  \node[etiR] at (0,1.95) {stessa preparazione, molte ripetizioni};
+  \foreach \i/\a/\b in {1/A/A,2/B/B,3/A/A,4/B/B,5/B/B,6/A/A}{%
+    \pgfmathsetmacro\y{1.22-.56*(\i-1)}
+    \node[sussurro,anchor=east] at (-3.25,\y) {rip. \i};
+    \node[draw=pianoFisico,line width=.8pt,rounded corners=1mm,minimum width=.58cm,minimum height=.36cm,font=\footnotesize\bfseries,text=pianoFisico] at (-1.15,\y) {\a};
+    \node[draw=pianoTeorico,line width=.8pt,rounded corners=1mm,minimum width=.58cm,minimum height=.36cm,font=\footnotesize\bfseries,text=pianoTeorico] at (1.15,\y) {\b};
+    \draw[corsoRosso!70,line width=.8pt] (-.75,\y)--(.75,\y);}
+  \node[etiA] at (-1.15,1.60) {qubit 1};
+  \node[etiB] at (1.15,1.60) {qubit 2};
+  \node[sussurro,align=center] at (0,-2.03) {la singola riga è un evento; l'insieme delle righe mostra la proprietà dello stato};
+\end{tikzpicture}}
+
+\newcommand{\VIILocalePrimoAB}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=4pt] (-4.8,-2.1) rectangle (4.8,2.2);
+  \node[etiA] at (0,1.75) {guardiamo soltanto il primo qubit};
+  \foreach \i/\v in {1/A,2/B,3/A,4/B,5/B,6/A,7/A,8/B}{%
+    \pgfmathsetmacro\x{-3.1+.9*(\i-1)}
+    \node[draw=pianoFisico,line width=.85pt,rounded corners=1mm,minimum width=.5cm,minimum height=.4cm,font=\footnotesize\bfseries,text=pianoFisico] at (\x,.45) {\v};}
+  \draw[pianoFisico,line width=2.3pt] (-1.0,-1.35)--(-1.0,-.05);
+  \draw[pianoFisico!55,line width=2.3pt] (1.0,-1.35)--(1.0,-.05);
+  \node[sussurro] at (-1.0,-1.72) {A};
+  \node[sussurro] at (1.0,-1.72) {B};
+  \node[cartO,minimum width=2.25cm] at (0,-.5) {circa 50/50};
+\end{tikzpicture}}
+
+\newcommand{\VIILocaleSecondoAB}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=4pt] (-4.8,-2.1) rectangle (4.8,2.2);
+  \node[etiB] at (0,1.75) {guardiamo soltanto il secondo qubit};
+  \foreach \i/\v in {1/A,2/B,3/A,4/B,5/B,6/A,7/A,8/B}{%
+    \pgfmathsetmacro\x{-3.1+.9*(\i-1)}
+    \node[draw=pianoTeorico,line width=.85pt,rounded corners=1mm,minimum width=.5cm,minimum height=.4cm,font=\footnotesize\bfseries,text=pianoTeorico] at (\x,.45) {\v};}
+  \draw[pianoTeorico,line width=2.3pt] (-1.0,-1.35)--(-1.0,-.05);
+  \draw[pianoTeorico!55,line width=2.3pt] (1.0,-1.35)--(1.0,-.05);
+  \node[sussurro] at (-1.0,-1.72) {A};
+  \node[sussurro] at (1.0,-1.72) {B};
+  \node[cartO,minimum width=2.25cm] at (0,-.5) {circa 50/50};
+\end{tikzpicture}}
+
+\newcommand{\VIICoppieUgualiAB}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i/\a/\b in {1/A/A,2/B/B,3/A/A,4/B/B,5/B/B,6/A/A}{%
+    \pgfmathsetmacro\y{1.55-.58*(\i-1)}
+    \draw[corsoRosso!75,line width=1.05pt] (-2.5,\y)--(2.5,\y);
+    \node[draw=pianoFisico,line width=.85pt,rounded corners=1mm,minimum width=.65cm,minimum height=.42cm,font=\footnotesize\bfseries,text=pianoFisico] at (-1.1,\y) {\a};
+    \node[draw=pianoTeorico,line width=.85pt,rounded corners=1mm,minimum width=.65cm,minimum height=.42cm,font=\footnotesize\bfseries,text=pianoTeorico] at (1.1,\y) {\b};}
+  \node[etiA] at (-1.1,2.08) {qubit 1};
+  \node[etiB] at (1.1,2.08) {qubit 2};
+  \node[cartR,minimum width=3.6cm,align=center] at (0,-2.25) {in questa misura:\\risultati sempre uguali};
+  \node[sussurro,align=center] at (0,-2.9) {A con A, oppure B con B};
+\end{tikzpicture}}
+
+\newcommand{\VIICoppieOpposteAB}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i/\a/\b in {1/A/B,2/B/A,3/A/B,4/B/A,5/B/A,6/A/B}{%
+    \pgfmathsetmacro\y{1.55-.58*(\i-1)}
+    \draw[corsoRosso!75,line width=1.05pt] (-2.5,\y)--(2.5,\y);
+    \node[draw=pianoFisico,line width=.85pt,rounded corners=1mm,minimum width=.65cm,minimum height=.42cm,font=\footnotesize\bfseries,text=pianoFisico] at (-1.1,\y) {\a};
+    \node[draw=pianoTeorico,line width=.85pt,rounded corners=1mm,minimum width=.65cm,minimum height=.42cm,font=\footnotesize\bfseries,text=pianoTeorico] at (1.1,\y) {\b};}
+  \node[etiA] at (-1.1,2.08) {qubit 1};
+  \node[etiB] at (1.1,2.08) {qubit 2};
+  \node[cartR,minimum width=3.6cm,align=center] at (0,-2.25) {in questa misura:\\risultati sempre opposti};
+  \node[sussurro,align=center] at (0,-2.9) {A con B, oppure B con A};
+\end{tikzpicture}}
+
+\newcommand{\VIIOrdineLocaleGlobaleAB}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=4pt] (-5.9,-2.1) rectangle (-.45,2.2);
+  \node[etiA] at (-3.18,1.75) {uno alla volta};
+  \draw[pianoFisico,line width=2.1pt] (-4.3,-1.15)--(-4.3,.6);
+  \draw[pianoFisico!55,line width=2.1pt] (-3.4,-1.15)--(-3.4,.6);
+  \draw[pianoTeorico,line width=2.1pt] (-2.45,-1.15)--(-2.45,.6);
+  \draw[pianoTeorico!55,line width=2.1pt] (-1.55,-1.15)--(-1.55,.6);
+  \node[sussurro,align=center] at (-3.18,1.05) {nessuna preferenza\\fra A e B};
+  \node[sussurro] at (-3.85,-1.55) {50/50};
+  \draw[corsoGrigio!50,rounded corners=4pt] (.45,-2.1) rectangle (5.9,2.2);
+  \node[etiR] at (3.18,1.75) {insieme};
+  \foreach \i/\a/\b in {1/A/A,2/B/B,3/A/A,4/B/B}{%
+    \pgfmathsetmacro\y{.82-.45*(\i-1)}
+    \node[font=\footnotesize\bfseries,text=pianoFisico] at (2.55,\y) {\a};
+    \node[font=\footnotesize\bfseries,text=pianoTeorico] at (3.8,\y) {\b};
+    \draw[corsoRosso,line width=.85pt] (2.8,\y)--(3.55,\y);}
+  \node[sussurro,align=center] at (3.18,-1.45) {relazione stabile\\fra le due colonne};
+\end{tikzpicture}}
+
+\newcommand{\VIIDiversiStatiCongiunti}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-5.9,-2.2) rectangle (-.35,2.25);
+  \draw[corsoGrigio!45,rounded corners=4pt] (.35,-2.2) rectangle (5.9,2.25);
+  \node[etiR] at (-3.12,1.80) {stato congiunto 1};
+  \node[etiO] at (3.12,1.80) {stato congiunto 2};
+  \foreach \i/\a/\b in {1/A/A,2/B/B,3/A/A,4/B/B}{%
+    \pgfmathsetmacro\y{.85-.48*(\i-1)}
+    \node[font=\footnotesize\bfseries,text=pianoFisico] at (-3.75,\y) {\a};
+    \node[font=\footnotesize\bfseries,text=pianoTeorico] at (-2.5,\y) {\b};
+    \draw[corsoRosso,line width=.8pt] (-3.5,\y)--(-2.75,\y);}
+  \foreach \i/\a/\b in {1/A/B,2/B/A,3/A/B,4/B/A}{%
+    \pgfmathsetmacro\y{.85-.48*(\i-1)}
+    \node[font=\footnotesize\bfseries,text=pianoFisico] at (2.5,\y) {\a};
+    \node[font=\footnotesize\bfseries,text=pianoTeorico] at (3.75,\y) {\b};
+    \draw[corsoRosso,line width=.8pt] (2.75,\y)--(3.5,\y);}
+  \node[sussurro,align=center] at (-3.12,-1.45) {uguali};
+  \node[sussurro,align=center] at (3.12,-1.45) {opposti};
+\end{tikzpicture}}
+
+\newcommand{\VIICambiaLettura}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartR,minimum width=2.35cm,minimum height=1.0cm,align=center] (c) at (0,0) {stessa\\coppia preparata};
+  \draw[fA,line width=1.4pt] (-1.2,.18)--(-3.45,1.25);
+  \draw[fB,line width=1.4pt] (1.2,.18)--(3.45,1.25);
+  \foreach \x/\tit/\col/\ang in {-4.55/{lettura 1}/pianoFisico/35,4.55/{lettura 2}/pianoTeorico/145}{%
+    \node[eti,text=\col] at (\x,2.1) {\tit};
+    \VBlochMiniBare{(\x,.55)}{\ang}
+    \node[sussurro,align=center] at (\x,-1.25) {ruotiamo\\prima di misurare};}
+  \node[sussurro,align=center] at (0,-2.1) {cambiare lettura significa interrogare la stessa preparazione in un modo diverso};
+\end{tikzpicture}}
+
+\newcommand{\VIIRegoleCorrelazioni}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-5.8,-2.05) rectangle (5.8,2.25);
+  \node[etiR] at (0,1.80) {la coppia come oggetto unico};
+  \foreach \x/\lab in {-3.8/{lettura A/B},0/{lettura ruotata},3.8/{altra lettura}}{%
+    \draw[corsoRosso!65,line width=1.0pt,rounded corners=2mm] (\x-1.15,-.45) rectangle (\x+1.15,.8);
+    \node[font=\footnotesize\bfseries,text=corsoRossoScuro,align=center] at (\x,.42) {\lab};
+    \node[sussurro,align=center] at (\x,-.10) {schema\\di coppie};}
+  \node[cartO,minimum width=5.1cm,align=center] at (0,-1.35) {la statistica di un qubit isolato è insufficiente:\\serve la regola complessiva della preparazione};
+\end{tikzpicture}}
+
+\newcommand{\VIINonDueSfereSemplice}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-6.0,-2.25) rectangle (-.35,2.25);
+  \node[etiA] at (-3.18,1.8) {due stati separati};
+  \begin{scope}[opacity=.45]
+    \VBlochMiniBare{(-4.25,.45)}{40}
+    \VBlochMiniBare{(-2.15,.45)}{135}
+  \end{scope}
+  \draw[corsoRosso,line width=1.4pt] (-4.95,-.95)--(-1.45,.95);
+  \draw[corsoRosso,line width=1.4pt] (-4.95,.95)--(-1.45,-.95);
+  \node[sussurro,align=center] at (-3.18,-1.35) {non sempre\\bastano};
+  \draw[corsoGrigio!45,rounded corners=4pt] (.35,-2.25) rectangle (6.0,2.25);
+  \node[etiR] at (3.18,1.8) {stato della coppia};
+  \foreach \s/\x/\y in {AA/2.4/.65,AB/3.95/.65,BA/2.4/-.65,BB/3.95/-.65}{%
+    \node[draw=corsoRosso!70,line width=.9pt,rounded corners=1.2mm,minimum width=.88cm,minimum height=.55cm,font=\footnotesize\bfseries,text=corsoRossoScuro] at (\x,\y) {\s};}
+  \node[sussurro,align=center] at (3.18,-1.45) {le previsioni riguardano\\le alternative congiunte};
+\end{tikzpicture}}
+
+\newcommand{\VIIEntanglementNome}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartR,minimum width=3.0cm,minimum height=1.0cm,align=center] at (-3.7,.45) {stato\\della coppia};
+  \draw[fR,line width=1.5pt] (-2.05,.45)--(-.35,.45);
+  \node[font=\fontsize{22}{24}\selectfont\bfseries,text=corsoRossoScuro] at (1.75,.45) {entanglement};
+  \node[sussurro,align=center] at (0,-1.25) {il nome etichetta una proprietà:\\serve descrivere la coppia};
+\end{tikzpicture}}
+
+\newcommand{\VIINoSceltaRisultato}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=4pt] (-5.6,-2.0) rectangle (5.6,2.1);
+  \node[etiR] at (0,1.65) {misura di un qubit};
+  \node[cartA,minimum width=2.0cm] at (-3.2,.25) {A};
+  \node[cartB,minimum width=2.0cm] at (3.2,.25) {B};
+  \draw[fR,line width=1.6pt] (-1.9,.25)--(-.85,.25);
+  \draw[fR,line width=1.6pt] (.85,.25)--(1.9,.25);
+  \node[cartO,minimum width=2.25cm,align=center] at (0,.25) {risultato\\non scelto};
+  \node[sussurro,align=center] at (0,-1.25) {lo stato stabilisce le probabilità e le relazioni;\\non permette di comandare il singolo esito};
+\end{tikzpicture}}
+
+\newcommand{\VIIUsoRisorsa}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-5.8,-2.2) rectangle (-.35,2.2);
+  \node[etiR] at (-3.1,1.75) {preparato e controllato};
+  \node[cartA,minimum width=1.7cm] (q1) at (-4.45,.45) {qubit};
+  \node[cartB,minimum width=1.7cm] (q2) at (-1.75,.45) {qubit};
+  \draw[<->,corsoRosso,line width=1.2pt] (q1)--(q2);
+  \node[sussurro,align=center] at (-3.1,-1.0) {può essere una risorsa\\nei protocolli quantistici};
+  \draw[corsoGrigio!45,rounded corners=4pt] (.35,-2.2) rectangle (5.8,2.2);
+  \node[etiO] at (3.1,1.75) {non controllato};
+  \node[cartA,minimum width=1.7cm] (qs) at (1.65,.45) {qubit};
+  \node[cartO,minimum width=2.1cm] (am) at (4.6,.45) {ambiente};
+  \draw[<->,pianoCodice,line width=1.2pt] (qs)--(am);
+  \node[sussurro,align=center] at (3.1,-1.0) {può sottrarre informazione\\al qubit osservato};
+\end{tikzpicture}}
+
+% =====================================================================
+% ATTO VIII -- L'AMBIENTE ASCOLTA
+% =====================================================================
+
+\newcommand{\VAmbienteTocca}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[camminoA] (-6.0,1.2)--(6.0,1.2);
+  \draw[camminoB] (-6.0,-1.2)--(6.0,-1.2);
+  \node[etiA,anchor=west] at (-6.1,1.75) {cammino A};
+  \node[etiB,anchor=west] at (-6.1,-1.75) {cammino B};
+  \begin{scope}[visible on=<2->]
+    \node[cartO,minimum width=2.4cm] (ph) at (-1.6,0) {luce\\di passaggio};
+    \draw[fO] (-1.6,.55)--(-1.6,1.05);
+    \draw[fO] (-1.6,-.55)--(-1.6,-1.05);
+  \end{scope}
+  \begin{scope}[visible on=<3->]
+    \foreach \x in {.4,1.2,2.0,2.8,3.6}{\node[traccia] at (\x,1.6) {};}
+    \node[traccia] at (1.2,2.05) {};
+    \node[traccia] at (2.8,2.05) {};
+    \foreach \x in {.4,1.2,2.0,2.8,3.6}{\node[traccia] at (\x,-1.6) {};}
+    \node[etiO,anchor=west] at (4.2,1.75) {traccia A};
+    \node[etiO,anchor=west] at (4.2,-1.75) {traccia B};
+  \end{scope}
+  \node[visible on=<3->,sussurro,align=center] at (0,-2.5) {l'ambiente conserva una traccia diversa per ciascun cammino};
+\end{tikzpicture}}
+
+\newcommand{\VFrangeSbiadite}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoTesto,line width=1.2pt,rounded corners=2pt] (-6.0,-1.85) rectangle (6.0,1.85);
+  \only<1>{%
+    \foreach \x/\op in {-5.5/12,-4.4/45,-3.3/88,-2.2/22,-1.1/70,0/100,1.1/70,2.2/22,3.3/88,4.4/45,5.5/12}{%
+      \fill[corsoRosso!\op] (\x-.52,-1.7) rectangle (\x+.52,1.7);}
+    \node[etiR] at (0,-2.35) {tracce indistinguibili: frange nette};}
+  \only<2>{%
+    \foreach \x/\op in {-5.5/40,-4.4/52,-3.3/68,-2.2/45,-1.1/62,0/72,1.1/62,2.2/45,3.3/68,4.4/52,5.5/40}{%
+      \fill[corsoRosso!\op] (\x-.52,-1.7) rectangle (\x+.52,1.7);}
+    \node[etiR] at (0,-2.35) {tracce parzialmente distinguibili: contrasto ridotto};}
+  \only<3->{%
+    \fill[corsoRosso!45] (-5.9,-1.7) rectangle (5.9,1.7);
+    \node[etiR] at (0,-2.35) {tracce distinguibili: frange soppresse};}
+  \node[eti,anchor=west] at (-6.1,2.3) {ciò che si vede sullo schermo};
+\end{tikzpicture}}
+
+\newcommand{\VIgnoranzaVsCoerenza}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=4pt] (-6.2,-2.1) rectangle (-.4,2.1);
+  \node[etiO] at (-3.3,1.65) {moneta coperta};
+  \fill[corsoOcraChiaro,draw=pianoCodice,line width=1.2pt] (-3.3,.25) circle (.75);
+  \node[etiO] at (-3.3,.25) {?};
+  \node[sussurro,align=center] at (-3.3,-1.45) {esito definito:\\conoscenza incompleta};
+  \draw[corsoGrigio!55,rounded corners=4pt] (.4,-2.1) rectangle (6.2,2.1);
+  \node[etiR] at (3.3,1.65) {qubit decoerente};
+  \draw[camminoA] (1.2,.7)--(3.0,.7);
+  \draw[camminoB] (1.2,-.2)--(3.0,-.2);
+  \draw[corsoGrigio!60,line width=1.4pt,dashed] (3.5,.7)--(5.4,.7);
+  \draw[corsoGrigio!60,line width=1.4pt,dashed] (3.5,-.2)--(5.4,-.2);
+  \draw[corsoRosso,line width=1.6pt] (3.08,.85)--(3.42,-.35);
+  \node[sussurro,align=center] at (3.3,-1.45) {statistiche locali di una miscela,\\correlazioni con l'ambiente};
+\end{tikzpicture}}
+
+\newcommand{\VProteggere}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \r/\col in {2.55/corsoGrigio!45,1.95/corsoGrigio!60,1.35/corsoGrigio!80}{%
+    \draw[\col,line width=1.3pt,rounded corners=5pt] (-\r*1.35,-\r) rectangle (\r*1.35,\r);}
+  \fill[corsoAzzurroChiaro,draw=pianoFisico,line width=1.2pt,rounded corners=2pt]
+    (-.75,-.45) rectangle (.75,.45);
+  \foreach \x in {-.45,0,.45}{\draw[pianoFisico,line width=1pt] (\x,.45)--(\x,.75);}
+  \node[sussurro,anchor=north] at (0,-.65) {il qubit};
+  \node[sussurro,anchor=north] at (0,-2.75) {schermature, vuoto e controllo della temperatura, secondo la piattaforma};
+  \foreach \x in {-5.6,-5.1,-4.6}{%
+    \draw[pianoCodice,line width=1.1pt] (\x,-1.2) .. controls (\x+.2,-.85) and (\x-.2,-.55) .. (\x,-.2);}
+  \node[etiO,anchor=west] at (-6.2,.4) {vibrazioni};
+  \foreach \y in {1.0,1.45,1.9}{%
+    \draw[pianoCodice,line width=1.1pt] (-2.2,\y) .. controls (-.7,\y+.3) and (.7,\y-.3) .. (2.2,\y);}
+  \node[etiO,anchor=south] at (0,2.15) {campi};
+  \foreach \k in {0,1,2}{%
+    \pgfmathsetmacro\yy{.9-.85*\k}
+    \draw[fO,line width=1.2pt] (6.1,\yy)--(4.0,\yy);}
+  \node[etiO,anchor=west] at (4.6,1.6) {luce};
+\end{tikzpicture}}
+
+% =====================================================================
+% ATTO VIII -- DECOERENZA E AMBIENTE, versione fenomenologica lenta
+% =====================================================================
+
+\newcommand{\VIIIAmbienteEmblema}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=1.9cm] (q) at (-3.8,0) {qubit};
+  \node[cartO,minimum width=2.4cm] (e) at (3.3,0) {ambiente};
+  \draw[<->,pianoCodice,line width=1.6pt] (q)--(e);
+  \foreach \a in {30,80,135,210,275,330}{\node[traccia,scale=.85] at ({3.3+1.65*cos(\a)},{1.05*sin(\a)}) {};}
+  \node[sussurro,align=center] at (0,-1.55) {l'informazione puo' finire\\ nelle relazioni con cio' che non controlliamo};
+\end{tikzpicture}}
+
+\newcommand{\VIIIAmbienteVicino}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=1.9cm] (q) at (0,0) {qubit};
+  \foreach \a/\lab in {25/luce,95/campi,160/vibrazioni,225/materiale,310/apparato}{%
+    \pgfmathsetmacro\x{3.0*cos(\a)}\pgfmathsetmacro\y{1.8*sin(\a)}
+    \node[cartO,minimum width=1.7cm,scale=.85] (n\a) at (\x,\y) {\lab};
+    \draw[pianoCodice,line width=.9pt] (q)--(n\a);
+  }
+  \node[sussurro,align=center] at (0,-2.55) {il sistema osservato e' immerso in molte possibili interazioni};
+\end{tikzpicture}}
+
+\newcommand{\VIIISchemaSistemaAmbiente}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-6.1,-2.1) rectangle (-.3,2.1);
+  \node[etiA] at (-3.2,1.55) {prima: due sistemi controllati};
+  \node[cartA,minimum width=1.5cm] (a1) at (-4.5,.25) {qubit 1};
+  \node[cartB,minimum width=1.5cm] (a2) at (-1.9,.25) {qubit 2};
+  \draw[<->,corsoRosso,line width=1.3pt] (a1)--(a2);
+  \node[sussurro,align=center] at (-3.2,-1.2) {possiamo leggere\\ entrambi i registri};
+  \draw[corsoGrigio!45,rounded corners=4pt] (.3,-2.1) rectangle (6.1,2.1);
+  \node[etiO] at (3.2,1.55) {ora: un ambiente non controllato};
+  \node[cartA,minimum width=1.5cm] (b1) at (1.75,.25) {qubit};
+  \node[cartO,minimum width=2.0cm] (b2) at (4.65,.25) {ambiente};
+  \draw[<->,pianoCodice,line width=1.3pt] (b1)--(b2);
+  \node[sussurro,align=center] at (3.2,-1.2) {vediamo bene il qubit,\\ non tutto il resto};
+\end{tikzpicture}}
+
+\newcommand{\VIIITracciaNessuna}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[camminoA] (-5.8,1.0)--(-.8,1.0);
+  \draw[camminoB] (-5.8,-1.0)--(-.8,-1.0);
+  \node[etiA,anchor=east] at (-6,1.0) {A};
+  \node[etiB,anchor=east] at (-6,-1.0) {B};
+  \node[cartO,minimum width=2.0cm] at (-2.9,0) {ambiente};
+  \foreach \x in {-1.0,-.45,.1,.65}{\node[traccia,scale=.75] at (\x,1.55) {}; \node[traccia,scale=.75] at (\x,-1.55) {};}
+  \node[etiO] at (-.15,2.05) {stessa traccia};
+  \draw[fO,line width=1.4pt] (.9,0)--(2.0,0);
+  \draw[corsoTesto,line width=1.1pt,rounded corners=2pt] (2.4,-1.45) rectangle (5.9,1.45);
+  \foreach \x/\op in {2.65/20,3.10/70,3.55/25,4.00/95,4.45/25,4.90/70,5.35/20}{\fill[corsoRosso!\op] (\x-.17,-1.25) rectangle (\x+.17,1.25);}
+  \node[etiR] at (4.15,-1.9) {frange nette};
+  \node[sussurro,align=center] at (0,-2.5) {l'ambiente non distingue A da B};
+\end{tikzpicture}}
+
+\newcommand{\VIIITracciaParziale}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[camminoA] (-5.8,1.0)--(-.8,1.0);
+  \draw[camminoB] (-5.8,-1.0)--(-.8,-1.0);
+  \node[etiA,anchor=east] at (-6,1.0) {A};
+  \node[etiB,anchor=east] at (-6,-1.0) {B};
+  \foreach \x in {-3.9,-3.2,-2.5,-1.8}{\node[traccia,scale=.75] at (\x,1.55) {};}
+  \foreach \x in {-3.7,-2.9,-2.1,-1.3}{\node[traccia,scale=.75] at (\x,-1.55) {};}
+  \node[etiO] at (-2.8,2.05) {tracce simili, non identiche};
+  \draw[fO,line width=1.4pt] (.6,0)--(1.7,0);
+  \draw[corsoTesto,line width=1.1pt,rounded corners=2pt] (2.2,-1.45) rectangle (5.8,1.45);
+  \foreach \x/\op in {2.45/42,2.90/58,3.35/46,3.80/68,4.25/46,4.70/58,5.15/42}{\fill[corsoRosso!\op] (\x-.17,-1.25) rectangle (\x+.17,1.25);}
+  \node[etiR] at (4.0,-1.9) {contrasto ridotto};
+  \node[sussurro,align=center] at (0,-2.5) {l'ambiente distingue solo in parte le alternative};
+\end{tikzpicture}}
+
+\newcommand{\VIIITracciaForte}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[camminoA] (-5.8,1.0)--(-.8,1.0);
+  \draw[camminoB] (-5.8,-1.0)--(-.8,-1.0);
+  \node[etiA,anchor=east] at (-6,1.0) {A};
+  \node[etiB,anchor=east] at (-6,-1.0) {B};
+  \foreach \x in {-4.1,-3.5,-2.9,-2.3,-1.7}{\node[traccia,scale=.75] at (\x,1.65) {};}
+  \foreach \x in {-4.1,-3.5,-2.9,-2.3,-1.7}{\node[cartO,minimum width=.25cm,minimum height=.25cm,inner sep=0pt,scale=.4] at (\x,-1.65) {};}
+  \node[etiO] at (-2.9,2.15) {traccia A};
+  \node[etiO] at (-2.9,-2.15) {traccia B};
+  \draw[fO,line width=1.4pt] (.6,0)--(1.7,0);
+  \draw[corsoTesto,line width=1.1pt,rounded corners=2pt] (2.2,-1.45) rectangle (5.8,1.45);
+  \fill[corsoRosso!45] (2.35,-1.25) rectangle (5.65,1.25);
+  \node[etiR] at (4.0,-1.9) {frange quasi assenti};
+  \node[sussurro,align=center] at (0,-2.65) {le tracce rendono distinguibili le alternative};
+\end{tikzpicture}}
+
+\newcommand{\VIIIFrangeTreStadi}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \cx/\lab/\mode in {-4.2/{tracce uguali}/0,0/{tracce parziali}/1,4.2/{tracce diverse}/2}{%
+    \draw[corsoTesto,line width=1pt,rounded corners=2pt] (\cx-1.35,-1.1) rectangle (\cx+1.35,1.1);
+    \ifnum\mode=0
+      \foreach \x/\op in {-1.0/20,-.66/75,-.33/25,0/95,.33/25,.66/75,1.0/20}{\fill[corsoRosso!\op] (\cx+\x-.12,-.95) rectangle (\cx+\x+.12,.95);}
+    \fi
+    \ifnum\mode=1
+      \foreach \x/\op in {-1.0/42,-.66/58,-.33/46,0/68,.33/46,.66/58,1.0/42}{\fill[corsoRosso!\op] (\cx+\x-.12,-.95) rectangle (\cx+\x+.12,.95);}
+    \fi
+    \ifnum\mode=2
+      \fill[corsoRosso!45] (\cx-1.2,-.95) rectangle (\cx+1.2,.95);
+    \fi
+    \node[etiR,align=center] at (\cx,-1.6) {\lab};
+  }
+  \draw[fO,line width=1.3pt] (-2.35,0)--(-1.55,0);
+  \draw[fO,line width=1.3pt] (1.55,0)--(2.35,0);
+  \node[sussurro,align=center] at (0,-2.45) {la perdita di contrasto puo' essere graduale};
+\end{tikzpicture}}
+
+\newcommand{\VIIITracciaNonLetta}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[camminoA] (-5.7,.85)--(-.7,.85);
+  \draw[camminoB] (-5.7,-.85)--(-.7,-.85);
+  \node[etiA,anchor=east] at (-5.9,.85) {A};
+  \node[etiB,anchor=east] at (-5.9,-.85) {B};
+  \node[cartO,minimum width=2.1cm] (amb) at (1.0,0) {ambiente};
+  \foreach \a in {35,105,180,250,320}{\node[traccia,scale=.75] at ({1.0+1.45*cos(\a)},{1.1*sin(\a)}) {};}
+  \draw[corsoGrigio!70,line width=1.2pt,dashed,rounded corners=6pt] (-.9,-1.85) rectangle (3.0,1.85);
+  \node[etiO] at (1.0,-2.35) {nessun lettore};
+  \draw[fO,line width=1.4pt] (3.3,0)--(5.4,0);
+  \node[sussurro,align=center] at (0,2.45) {la traccia esiste anche se non viene misurata};
+\end{tikzpicture}}
+
+\newcommand{\VIIIInfoNelleRelazioni}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=1.7cm] (q) at (-4.3,0) {qubit};
+  \node[cartO,minimum width=2.1cm] (a) at (1.0,1.0) {ambiente A};
+  \node[cartO,minimum width=2.1cm] (b) at (1.0,-1.0) {ambiente B};
+  \draw[pianoCodice,line width=1.4pt] (q)--(a);
+  \draw[pianoCodice,line width=1.4pt] (q)--(b);
+  \node[etiO,align=center] at (-1.3,1.65) {relazioni};
+  \node[sussurro,align=center] at (3.8,.85) {guardando solo il qubit\\ non vediamo tutto};
+  \draw[corsoRosso,line width=1.3pt] (3.1,.2)--(4.55,.2);
+  \draw[corsoRosso,line width=1.3pt,dashed] (3.1,-.25)--(4.55,-.25);
+  \node[sussurro,align=center] at (3.8,-1.25) {la fase utile e' distribuita\\ nella descrizione congiunta};
+\end{tikzpicture}}
+
+\newcommand{\VIIINomeDecoerenza}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=1.8cm] (s) at (-4.6,0) {sistema};
+  \node[cartO,minimum width=2.1cm] (e) at (-1.2,0) {ambiente};
+  \draw[<->,pianoCodice,line width=1.3pt] (s)--(e);
+  \draw[fO,line width=1.3pt] (.4,0)--(1.3,0);
+  \draw[corsoTesto,line width=1.1pt,rounded corners=2pt] (1.7,-1.4) rectangle (5.6,1.4);
+  \foreach \x/\op in {1.95/42,2.4/50,2.85/47,3.3/53,3.75/47,4.2/50,4.65/42,5.1/48}{\fill[corsoRosso!\op] (\x-.13,-1.2) rectangle (\x+.13,1.2);}
+  \node[etiR] at (3.65,-1.9) {interferenza locale attenuata};
+\end{tikzpicture}}
+
+\newcommand{\VIIIDescrizioneLocale}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-6.0,-2.0) rectangle (-.4,2.0);
+  \node[etiO] at (-3.2,1.55) {descrizione congiunta};
+  \node[cartA,minimum width=1.5cm] (q) at (-4.5,.3) {qubit};
+  \node[cartO,minimum width=2.0cm] (e) at (-1.9,.3) {ambiente};
+  \draw[<->,pianoCodice,line width=1.2pt] (q)--(e);
+  \node[sussurro,align=center] at (-3.2,-1.1) {probabilita' locali\\ e relazioni};
+  \draw[corsoGrigio!45,rounded corners=4pt] (.4,-2.0) rectangle (6.0,2.0);
+  \node[etiA] at (3.2,1.55) {descrizione locale};
+  \node[cartA,minimum width=1.5cm] at (3.2,.3) {qubit};
+  \node[sussurro,align=center] at (3.2,-1.1) {solo cio' che serve\\ alle misure sul qubit};
+  \draw[fO,line width=1.1pt] (-.2,.3)--(.2,.3);
+\end{tikzpicture}}
+
+\newcommand{\VIIIMiscelaApparente}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=5pt] (-5.8,-1.7) rectangle (-.8,1.7);
+  \node[etiA] at (-3.3,1.22) {osservando solo il sistema};
+  \node[cartA,minimum width=1.2cm] at (-4.2,.2) {A};
+  \node[cartB,minimum width=1.2cm] at (-2.4,.2) {B};
+  \node[sussurro] at (-3.3,-.95) {probabilità come in una miscela};
+  \draw[fO,line width=1.2pt] (-.25,0)--(.65,0);
+  \draw[corsoGrigio!50,rounded corners=5pt] (1.0,-1.7) rectangle (5.9,1.7);
+  \node[etiO] at (3.45,1.22) {descrizione più ampia};
+  \node[cartA,minimum width=1.2cm] (qa) at (2.0,.45) {A};
+  \node[cartO,minimum width=1.5cm] (ea) at (4.5,.85) {traccia A};
+  \node[cartB,minimum width=1.2cm] (qb) at (2.0,-.55) {B};
+  \node[cartO,minimum width=1.5cm] (eb) at (4.5,-.85) {traccia B};
+  \draw[pianoCodice,line width=1.0pt] (qa)--(ea);
+  \draw[pianoCodice,line width=1.0pt] (qb)--(eb);
+\end{tikzpicture}}
+
+\newcommand{\VIIINonDissipazione}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-6,-1.7) rectangle (-.5,1.7);
+  \node[etiR] at (-3.25,1.1) {dissipazione};
+  \draw[fO,line width=1.5pt] (-4.8,.1)--(-2.0,.1);
+  \node[sussurro] at (-3.4,-.8) {scambio di energia};
+  \draw[corsoGrigio!45,rounded corners=4pt] (.5,-1.7) rectangle (6,1.7);
+  \node[etiO] at (3.25,1.1) {decoerenza};
+  \node[cartA,minimum width=1.3cm] (q) at (1.8,.1) {qubit};
+  \node[cartO,minimum width=1.7cm] (e) at (4.7,.1) {ambiente};
+  \draw[<->,pianoCodice,line width=1.2pt] (q)--(e);
+  \node[sussurro] at (3.25,-.8) {relazioni di fase non locali};
+\end{tikzpicture}}
+
+\newcommand{\VIIINonRumore}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=1.5cm] (q) at (-4.4,0) {qubit};
+  \foreach \x in {-2.5,-2.0,-1.5}{\draw[pianoCodice,line width=1.0pt] (\x,-1.1)..controls(\x+.3,-.5) and (\x-.3,.5)..(\x,1.1);}
+  \node[etiO] at (-2.0,1.55) {disturbo esterno};
+  \draw[fO,line width=1.3pt] (-.3,0)--(.6,0);
+  \node[cartA,minimum width=1.5cm] (s) at (2.0,.55) {sistema};
+  \node[cartO,minimum width=1.7cm] (e) at (4.7,-.55) {ambiente};
+  \draw[<->,pianoCodice,line width=1.2pt] (s)--(e);
+  \node[sussurro,align=center] at (3.35,-1.75) {il modello descrive\\ una correlazione fisica};
+\end{tikzpicture}}
+
+\newcommand{\VIIINonMisura}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoTesto,line width=1.0pt,rounded corners=3pt] (-5.8,-1.5) rectangle (-.9,1.5);
+  \foreach \x/\op in {-5.4/45,-4.8/50,-4.2/48,-3.6/52,-3.0/48,-2.4/50,-1.8/45,-1.2/48}{\fill[corsoRosso!\op] (\x-.13,-1.25) rectangle (\x+.13,1.25);}
+  \node[etiR] at (-3.35,-1.95) {interferenze locali spente};
+  \draw[fO,line width=1.3pt] (-.25,0)--(.65,0);
+  \node[cartA,minimum width=1.4cm] at (2.0,.55) {A};
+  \node[cartB,minimum width=1.4cm] at (2.0,-.55) {B};
+  \node[sussurro,align=center] at (4.15,0) {una singola misura\\ darà un solo esito};
+\end{tikzpicture}}
+
+\newcommand{\VIIIRecupero}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[camminoA] (-5.7,.8)--(-1.8,.8);
+  \draw[camminoB] (-5.7,-.8)--(-1.8,-.8);
+  \node[cartO,minimum width=1.7cm] (e) at (-.4,0) {traccia};
+  \draw[pianoCodice,line width=1.0pt] (-1.8,.8)--(e);
+  \draw[pianoCodice,line width=1.0pt] (-1.8,-.8)--(e);
+  \node[cartR,minimum width=2.1cm] at (2.0,0) {inversione\\ controllata};
+  \draw[fR,line width=1.4pt] (.6,0)--(1.05,0);
+  \draw[fO,line width=1.4pt] (3.05,0)--(4.1,0);
+  \draw[corsoTesto,line width=1.0pt,rounded corners=2pt] (4.35,-1.15) rectangle (5.95,1.15);
+  \foreach \x/\op in {4.55/30,4.8/80,5.05/30,5.3/95,5.55/30,5.8/75}{\fill[corsoRosso!\op] (\x-.08,-.95) rectangle (\x+.08,.95);}
+  \node[sussurro,align=center] at (0,-2.25) {se controlliamo anche l'ambiente, in alcuni casi recuperiamo l'interferenza};
+\end{tikzpicture}}
+
+\newcommand{\VIIIRecuperoDifficile}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=1.6cm] (q) at (-4.7,0) {qubit};
+  \pgfmathsetseed{8282}
+  \foreach \i in {1,...,75}{%
+    \pgfmathsetmacro\x{-1.6+6.6*rnd}
+    \pgfmathsetmacro\y{-2.0+4.0*rnd}
+    \node[traccia,scale=.6] at (\x,\y) {};
+  }
+  \foreach \a in {-35,0,35}{\draw[pianoCodice,line width=.9pt] (q)--({-1.3+2.0*cos(\a)},{1.2*sin(\a)});}
+  \node[etiO] at (1.8,2.35) {molte tracce diffuse};
+  \node[sussurro,align=center] at (1.8,-2.55) {invertirle tutte richiederebbe un controllo irrealistico};
+\end{tikzpicture}}
+
+\newcommand{\VIIIMondoMacroscopico}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartR,minimum width=2.4cm,minimum height=1.0cm] (obj) at (-3.9,0) {oggetto\\ macroscopico};
+  \foreach \a in {-55,-25,10,40,75}{\draw[fO,line width=1.0pt] (-2.5,{.05+1.1*sin(\a)})--({1.0+2.4*cos(\a)},{1.4*sin(\a)});}
+  \foreach \i in {1,...,60}{\pgfmathsetmacro\x{.4+5.0*rnd}\pgfmathsetmacro\y{-1.8+3.6*rnd}\node[traccia,scale=.55] at (\x,\y) {};}
+  \node[etiO] at (2.9,2.25) {tracce ambientali continue};
+  \node[sussurro,align=center] at (0,-2.55) {configurazioni diverse lasciano tracce diverse};
+\end{tikzpicture}}
+
+\newcommand{\VIIIIsolamentoScala}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-6.0,-2.0) rectangle (-.4,2.0);
+  \node[etiA] at (-3.2,1.45) {ben isolato};
+  \node[cartA,minimum width=2.0cm] at (-3.2,.35) {sistema};
+  \draw[corsoGrigio!70,line width=1.0pt,rounded corners=5pt] (-5.0,-.8) rectangle (-1.4,1.2);
+  \foreach \x/\op in {-4.8/25,-4.25/85,-3.7/25,-3.15/95,-2.6/25,-2.05/75,-1.5/25}{\fill[corsoRosso!\op] (\x-.15,-1.65) rectangle (\x+.15,-1.1);}
+  \node[sussurro] at (-3.2,-2.45) {coerenza piu' visibile};
+  \draw[corsoGrigio!45,rounded corners=4pt] (.4,-2.0) rectangle (6.0,2.0);
+  \node[etiR] at (3.2,1.45) {molto accoppiato};
+  \node[cartR,minimum width=2.0cm] at (3.2,.35) {sistema};
+  \foreach \a in {20,70,130,210,280,330}{\node[traccia,scale=.75] at ({3.2+1.65*cos(\a)},{.35+1.0*sin(\a)}) {};}
+  \fill[corsoRosso!45] (1.4,-1.65) rectangle (5.0,-1.1);
+  \node[sussurro] at (3.2,-2.45) {coerenza fragile};
+\end{tikzpicture}}
+
+\newcommand{\VIIIConfineSimulazione}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=1.6cm] (q) at (-2.7,0) {qubit};
+  \node[cartO,minimum width=1.6cm] (e1) at (.1,.95) {amb. 1};
+  \node[cartO,minimum width=1.6cm] (e2) at (.2,-.95) {amb. 2};
+  \node[cartO,minimum width=1.6cm] (e3) at (3.0,.0) {amb. 3};
+  \draw[pianoCodice,line width=1.0pt] (q)--(e1);
+  \draw[pianoCodice,line width=1.0pt] (q)--(e2);
+  \draw[pianoCodice,line width=1.0pt] (e1)--(e3);
+  \draw[pianoCodice,line width=1.0pt] (e2)--(e3);
+  \draw[corsoRosso,line width=1.2pt,rounded corners=10pt] (-3.8,-1.55) rectangle (.95,1.55);
+  \node[etiR] at (-1.4,2.05) {confine scelto nel modello};
+  \node[sussurro,align=center] at (2.95,-1.45) {cio' che resta fuori\\ viene riassunto};
+\end{tikzpicture}}
+
+% =====================================================================
+% SINTESI
+% =====================================================================
+
+\renewcommand{\VFinalLadder}{%
+\begin{tikzpicture}[x=1cm,y=.70cm]
+  \foreach \y/\lab/\dom/\col in {%
+      3.3/{traiettoria}/{stato iniziale noto}/pianoFisico,%
+      1.9/{distribuzione}/{incertezza sulla preparazione}/pianoCodice,%
+      .5/{onda}/{sovrapposizione e fase relativa}/pianoTeorico,%
+      -.9/{ampiezza}/{probabilità dalla somma delle ampiezze}/corsoRosso,%
+      -2.3/{qubit}/{sovrapposizioni controllabili}/pianoFisico,%
+      -3.7/{ambiente}/{correlazioni e perdita locale di interferenza}/pianoCodice}{%
+    \node[draw=\col,line width=1.1pt,fill=white,rounded corners=3pt,minimum width=3.2cm,%
+      minimum height=.9cm,font=\footnotesize,anchor=east] at (-1.6,\y) {\lab};
+    \node[sussurro,anchor=west] at (-1.3,\y) {\dom};}
+  \foreach \ya/\yb/\col in {2.85/2.35/pianoFisico,1.45/.95/pianoCodice,.05/-.45/pianoTeorico,%
+      -1.35/-1.85/corsoRosso,-2.75/-3.25/pianoFisico}{%
+    \draw[\col,line width=1.2pt,-{Latex[length=2mm]}] (-3.2,\ya)--(-3.2,\yb);}
+\end{tikzpicture}}
+
+\newcommand{\VQuattroPrevisioni}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\tit/\sub/\col in {-4.8/{traiettorie}/{posizioni e velocità}/pianoFisico,%
+      -1.6/{probabilità}/{pesi degli stati}/pianoCodice,%
+      1.6/{ampiezze}/{modulo e fase}/pianoTeorico,%
+      4.8/{correlazioni}/{descrizione congiunta}/corsoRosso}{%
+    \node[draw=\col,line width=1.2pt,fill=white,rounded corners=3mm,minimum width=2.8cm,%
+      minimum height=1.9cm,align=center,font=\small,text=\col] at (\x,.5) {\tit};
+    \node[sussurro,align=center,text width=3.0cm] at (\x,-1.3) {\sub};}
+  \foreach \xa/\xb in {-3.35/-3.05,-.15/.15,3.05/3.35}{\draw[fR,line width=1.3pt] (\xa,.5)--(\xb,.5);}
+  \node[eti] at (0,2.1) {i dati dei modelli};
+\end{tikzpicture}}
+
+% =====================================================================
+% Iterazione 4b -- figure aggiunte per togliere le ripetizioni
+% =====================================================================
+
+% Anatomia della freccia: lunghezza e direzione ricevono il loro nome.
+\newcommand{\VAnatomiaFreccia}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=4pt] (-6.2,-2.3) rectangle (6.2,2.3);
+  \coordinate (O) at (-1.3,-1.55);
+  \draw[corsoGrigio!75,line width=1.1pt,dashed] (O)--++(4.6,0);
+  \fill[corsoTesto] (O) circle (3.4pt);
+  \draw[fR,line width=4pt] (O)--++(3.64,2.1);
+  \draw[corsoRosso!55,line width=1.4pt] (O)++(2.2,0) arc (0:30:2.2);
+  \node[etiR] at (1.35,-1.15) {fase};
+  \node[cartO,minimum width=3.9cm,align=left,anchor=east] at (-1.9,.55)
+    {la direzione\\rappresenta\\la fase};
+  \draw[fO,line width=1.1pt] (-1.85,.55)--(-.2,-.55);
+  \node[cartR,minimum width=3.6cm,align=left,anchor=west] at (3.9,1.5)
+    {la lunghezza\\esprime il valore\\assoluto};
+  \draw[fR,line width=1.1pt] (3.85,1.5)--(2.5,.6);
+  \node[sussurro] at (0,-2.0) {ampiezza: freccia completa; fase: direzione rispetto a un riferimento};
+\end{tikzpicture}}
+
+% Il battesimo del qubit: due componenti e la relazione che le tiene insieme.
+\newcommand{\VQubitBattesimo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[camminoA] (-3.2,1.0)--(2.6,1.0);
+  \draw[camminoB] (-3.2,-1.0)--(2.6,-1.0);
+  \node[etiA,anchor=east] at (-3.4,1.0) {prima alternativa};
+  \node[etiB,anchor=east] at (-3.4,-1.0) {seconda alternativa};
+  \foreach \x in {-2.4,-1.2,0,1.2}{\draw[<->,corsoGrigio!70,line width=.9pt] (\x,-.85)--(\x,.85);}
+  \node[sussurro] at (-.6,0) {relazione di fase definita};
+  \draw[decorate,decoration={brace,amplitude=7pt},corsoRosso,line width=1.1pt] (3.0,-1.15)--(3.0,1.15);
+  \node[cartR,minimum width=2.0cm,anchor=west] at (3.6,0) {qubit};
+\end{tikzpicture}}
+
+% Più qubit, molte più alternative da far interferire.
+\newcommand{\VPiuQubitAlternative}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \n/\x/\k in {1/-4.6/2,2/-.6/4,3/3.6/8}{%
+    \node[eti] at (\x,2.25) {\n\ qubit};
+    \node[etiR] at (\x,-2.3) {\k\ alternative};}
+  \draw[camminoA] (-5.6,0)--(-4.9,0);
+  \foreach \y in {-1.0,1.0}{\draw[camminoB] (-4.9,0)--(-4.0,\y); \fill[corsoRosso] (-4.0,\y) circle (2.6pt);}
+  \draw[camminoA] (-1.9,0)--(-1.4,0);
+  \foreach \y in {-1.2,1.2}{\draw[camminoB] (-1.4,0)--(-.8,\y);
+    \foreach \d in {-.55,.55}{\draw[camminoB] (-.8,\y)--(0,\y+\d); \fill[corsoRosso] (0,\y+\d) circle (2.4pt);}}
+  \draw[camminoA] (2.1,0)--(2.5,0);
+  \foreach \y in {-1.25,1.25}{\draw[camminoB] (2.5,0)--(3.0,\y);
+    \foreach \d in {-.6,.6}{\draw[camminoB] (3.0,\y)--(3.7,\y+\d);
+      \foreach \e in {-.32,.32}{\draw[camminoB] (3.7,\y+\d)--(4.5,\y+\d+\e);
+        \fill[corsoRosso] (4.5,\y+\d+\e) circle (2.2pt);}}}
+  \node[sussurro] at (0,-2.8) {ogni qubit aggiunge un fattore due al numero degli stati di riferimento};
+\end{tikzpicture}}
+
+% Schermo con le frange già formate, senza costruzione a passi.
+\newcommand{\VFrangeDaEventi}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{9090}
+  \draw[corsoTesto,line width=2.6pt] (-1.0,-2.6)--(-1.0,2.6);
+  \node[eti,rotate=90] at (-1.95,0) {schermo};
+  \foreach \band/\n in {-2.28/9,-1.52/26,-.76/48,0/62,.76/48,1.52/26,2.28/9}{%
+    \foreach \i in {1,...,\n}{\pgfmathsetmacro\y{\band-.3+.6*rnd}\pgfmathsetmacro\x{-1.18+.36*rnd}
+      \fill[corsoRosso!88] (\x,\y) circle (1.8pt);}}
+  \draw[corsoRosso,line width=2pt,domain=-2.55:2.55,samples=240]
+    plot ({1.6+2.8*exp(-\x*\x/5.5)*cos(118*\x)*cos(118*\x)},\x);
+  \node[sussurro,anchor=west] at (4.7,-1.9) {frange};
+\end{tikzpicture}}
+
+% Frange spente: versione ferma, per l'emblema della parte sulla decoerenza.
+\newcommand{\VFrangeVia}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoTesto,line width=1.2pt,rounded corners=2pt] (-6.0,-1.85) rectangle (-.4,1.85);
+  \foreach \x/\op in {-5.4/20,-4.5/70,-3.6/25,-2.7/95,-1.8/30,-.95/65}{%
+    \fill[corsoRosso!\op] (\x-.42,-1.7) rectangle (\x+.42,1.7);}
+  \node[etiR] at (-3.2,-2.35) {ambiente che non distingue};
+  \draw[fO,line width=1.6pt] (-.1,0)--(.7,0);
+  \draw[corsoTesto,line width=1.2pt,rounded corners=2pt] (1.1,-1.85) rectangle (6.0,1.85);
+  \fill[corsoRosso!45] (1.2,-1.7) rectangle (5.9,1.7);
+  \node[etiR] at (3.55,-2.35) {ambiente che distingue};
+\end{tikzpicture}}
+
+% Il confine classico-quantistico dipende dall'isolamento, non dalla taglia.
+\newcommand{\VConfineScala}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=4pt] (-6.2,-2.3) rectangle (-.4,2.3);
+  \node[etiA] at (-3.3,1.85) {sistema grande, ben isolato};
+  \draw[corsoGrigio!70,line width=1.2pt,rounded corners=5pt] (-5.2,-.9) rectangle (-1.4,1.1);
+  \node[cartA,minimum width=1.9cm] at (-3.3,.1) {molecola};
+  \foreach \x/\op in {-5.0/25,-4.3/85,-3.6/30,-2.9/85,-2.2/30,-1.6/70}{%
+    \fill[corsoRosso!\op] (\x-.3,-2.0) rectangle (\x+.3,-1.25);}
+  \node[sussurro] at (-3.3,-2.6) {interferenza ancora visibile};
+  \draw[corsoGrigio!55,rounded corners=4pt] (.4,-2.3) rectangle (6.2,2.3);
+  \node[etiR] at (3.3,1.85) {sistema piccolo, molto accoppiato};
+  \node[cartR,minimum width=1.9cm] at (3.3,.1) {qubit};
+  \foreach \a in {30,100,170,240,310}{\node[traccia,scale=.8] at ({3.3+1.55*cos(\a)},{.1+.85*sin(\a)}) {};}
+  \fill[corsoRosso!42] (1.1,-2.0) rectangle (5.5,-1.25);
+  \node[sussurro] at (3.3,-2.6) {interferenza già persa};
+\end{tikzpicture}}
+
+% Blocco sperimentale avanzato delle iterazioni precedenti rimosso dalla versione destratificata.
+
+% =====================================================================
+% Iterazione 6 -- il parallelo fra le due irreversibilita'
+% =====================================================================
+
+% La stessa ossatura nei due casi: leggi reversibili, informazione che si
+% disperde, comportamento irreversibile, ritorno permesso ma inaccessibile.
+\newcommand{\VDueIrreversibilita}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[font=\footnotesize,text=pianoFisico,align=center] at (-2.7,3.15) {il gas\\della Parte II};
+  \node[font=\footnotesize,text=corsoRosso,align=center] at (3.1,3.15) {il qubit\\della Parte VIII};
+  \draw[corsoGrigio!50,line width=.8pt] (.2,2.5)--(.2,-3.0);
+  \foreach \y in {1.42,.02,-1.38}{\draw[corsoGrigio!35,line width=.6pt] (-5.4,\y)--(5.6,\y);}
+  \foreach \y/\lab in {2.0/{le leggi},.6/{l'informazione},-.8/{si osserva},-2.2/{il ritorno}}{%
+    \node[sussurro,anchor=east] at (-5.5,\y) {\lab};}
+  % le leggi: la stessa striscia di fotogrammi, percorribile nei due versi
+  \foreach \xc in {-2.7,3.1}{%
+    \foreach \k in {0,1,2}{%
+      \pgfmathsetmacro\xx{\xc-1.35+1.35*\k}
+      \draw[corsoGrigio!70,line width=.7pt] (\xx-.36,1.78) rectangle (\xx+.36,2.42);
+      \fill[corsoTesto] ({\xx-.16+.16*\k},{1.95+.2*\k}) circle (1.9pt);}
+    \draw[<->,corsoTesto,line width=1.1pt] (\xc-1.8,1.6)--(\xc+1.8,1.6);}
+  % l'informazione: a sinistra si assottiglia, a destra se ne va
+  \foreach \k/\n in {0/1,1/2,2/4}{%
+    \pgfmathsetmacro\xx{-4.05+1.35*\k}
+    \draw[corsoGrigio!70,line width=.7pt] (\xx-.36,.2) rectangle (\xx+.36,1.0);
+    \pgfmathsetmacro\hh{0.8/(2*\n)}
+    \foreach \j in {1,...,\n}{%
+      \pgfmathsetmacro\yy{.2+.8*(\j-.75)/\n}
+      \fill[pianoFisico!75] (\xx-.32,\yy) rectangle (\xx+.32,\yy+\hh);}}
+  \draw[camminoA] (1.5,.85)--(4.7,.85);
+  \draw[camminoB] (1.5,.35)--(4.7,.35);
+  \foreach \x in {1.9,2.6,3.3,4.0}{%
+    \node[traccia,scale=.5] at (\x,1.2) {};
+    \node[traccia,scale=.5] at (\x,.0) {};}
+  % si osserva: il gas si sparge, le frange si spengono
+  \foreach \k/\fr in {0/.34,1/1}{%
+    \pgfmathsetmacro\xx{-3.85+1.9*\k}
+    \draw[corsoGrigio!70,line width=.7pt] (\xx-.75,-1.28) rectangle (\xx+.75,-.32);
+    \pgfmathsetseed{771}
+    \foreach \i in {1,...,20}{%
+      \pgfmathsetmacro\px{\xx-.69+1.38*\fr*rnd}\pgfmathsetmacro\py{-1.2+.8*rnd}
+      \fill[corsoRosso!80] (\px,\py) circle (.85pt);}}
+  \draw[fR,line width=1pt] (-2.75,-.8)--(-2.35,-.8);
+  \foreach \x/\op in {1.55/15,1.95/80,2.35/20,2.75/85,3.15/18}{%
+    \fill[corsoRosso!\op] (\x-.19,-1.28) rectangle (\x+.19,-.32);}
+  \draw[fR,line width=1pt] (3.6,-.8)--(4.0,-.8);
+  \fill[corsoRosso!45] (4.25,-1.28) rectangle (5.0,-.32);
+  % il ritorno: fuori scala a sinistra, contabile a destra
+  \draw[asse,line width=.9pt] (-4.9,-2.15)--(-.6,-2.15);
+  \draw[corsoRosso,line width=1.3pt,-{Latex[length=2.4mm]}] (-1.15,-1.82)--(-.5,-1.82);
+  \node[sussurro,anchor=north,align=center] at (-2.7,-2.35) {tempi di ritorno inaccessibili};
+  \draw[asse,line width=.9pt] (1.0,-2.15)--(5.3,-2.15);
+  \foreach \x in {1.7,2.6,3.5,4.4}{\fill[corsoRosso] (\x,-2.15) circle (2.4pt);}
+  \node[sussurro,anchor=north] at (3.1,-2.35) {ritorni possibili in sistemi controllati};
+\end{tikzpicture}}
+
+% =====================================================================
+% Iterazione 7 -- motivi visivi condivisi fra Parte II e Parte VIII
+%
+% =====================================================================
+
+\newcommand{\Vscatolina}[3]{% #1 x  #2 y  #3 frazione occupata (0..1)
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[corsoTesto,line width=.8pt,rounded corners=1pt] (-.95,-.42) rectangle (.95,.42);
+    \pgfmathsetseed{771}
+    \foreach \i in {1,...,26}{%
+      \pgfmathsetmacro\xx{-.88+1.76*#3*rnd}\pgfmathsetmacro\yy{-.33+.66*rnd}
+      \fill[corsoRosso!80] (\xx,\yy) circle (.8pt);}
+  \end{scope}}
+
+\newcommand{\VLoschmidt}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[asse,line width=.9pt] (-6.0,-1.6)--(6.2,-1.6);
+  \draw[asse,line width=.9pt] (-6.0,-1.6)--(-6.0,1.9);
+  \node[sussurro,rotate=90,anchor=south] at (-6.5,.1) {quante stanno a sinistra};
+  \node[sussurro,anchor=west] at (6.35,-1.6) {tempo};
+  \draw[corsoGrigio!65,line width=.9pt,dashed] (-6.0,-.7)--(6.0,-.7);
+  \node[sussurro,anchor=west] at (2.6,-1.05) {metà per lato};
+  \draw[corsoRosso,line width=1.8pt,domain=-5.6:-.2,samples=120]
+    plot (\x,{-.7+2.2*exp(-(\x+5.6)/1.5)});
+  \begin{scope}[visible on=<2->]
+    \draw[pianoTeorico,line width=2.6pt] (-.2,-1.75)--(-.2,1.9);
+    \node[etiB,align=center,anchor=south] at (-.2,1.95) {si invertono\\tutte le velocità};
+  \end{scope}
+  \draw[visible on=<3->,corsoRosso,line width=1.8pt,domain=-.2:5.2,samples=120]
+    plot (\x,{-.7+2.2*exp(-(5.2-\x)/1.5)});
+  \Vscatolina{-4.6}{1.35}{.34}
+  \begin{scope}[visible on=<2->]\Vscatolina{-1.9}{1.35}{1}\end{scope}
+  \begin{scope}[visible on=<3->]\Vscatolina{4.4}{1.35}{.34}\end{scope}
+\end{tikzpicture}}
+
+% La trasformazione del panettiere: la macchia non si perde, si assottiglia.
+\newcommand{\VPanettiere}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i/\x/\n in {0/-4.9/1,1/-1.65/2,2/1.6/4,3/4.85/8}{%
+    \draw[corsoTesto,line width=1pt,rounded corners=1.5pt] (\x-1.35,-1.35) rectangle (\x+1.35,1.35);
+    \pgfmathsetmacro\hh{2.6/(2*\n)}
+    \foreach \k in {1,...,\n}{%
+      \pgfmathsetmacro\yy{-1.3+2.6*(\k-.75)/\n}
+      \fill[pianoFisico!75] (\x-1.3,\yy) rectangle (\x+1.3,\yy+\hh);}
+    \node[sussurro] at (\x,-1.75) {passo \i};}
+  \foreach \x in {-3.28,-.03,3.22}{\draw[fR,line width=1.3pt] (\x-.24,0)--(\x+.24,0);}
+  \node[sussurro,align=center] at (0,-2.35)
+    {stiramento e ripiegamento conservano l'area e producono dettagli più fini};
+\end{tikzpicture}}
+
+% Due tempi di ritorno che non stanno sulla stessa scala.
+\newcommand{\VRitornoPoincare}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[asse,line width=1pt] (-5.4,1.1)--(5.6,1.1);
+  \node[eti,anchor=east] at (-5.6,1.1) {un gas};
+  \fill[corsoRosso] (5.0,1.1) circle (3pt);
+  \node[etiR,align=center,anchor=south] at (4.4,1.35) {ritorno};
+  \node[sussurro,anchor=north,align=center] at (0,.85)
+    {tempi di ricorrenza tipicamente inaccessibili\\per un gas macroscopico};
+  \begin{scope}[visible on=<2->]
+    \draw[asse,line width=1pt] (-5.4,-1.4)--(5.6,-1.4);
+    \node[eti,anchor=east] at (-5.6,-1.4) {sistema quantistico controllato};
+    \foreach \x in {-3.6,-1.4,.8,3.0}{\fill[corsoRosso] (\x,-1.4) circle (3pt);}
+    \node[sussurro,anchor=north,align=center] at (0,-1.65)
+      {ritorni osservabili con un ambiente piccolo e controllabile};
+  \end{scope}
+\end{tikzpicture}}
+
+% Quanti gradi di libertà entrano in gioco nei quattro casi.
+\newcommand{\VGradiDiLiberta}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{1313}
+  \foreach \x/\lab/\n/\col in {-4.9/{una pallina}/2/pianoFisico,%
+      -1.65/{un gas}/300/corsoRosso,1.6/{un qubit}/2/pianoTeorico,%
+      4.85/{l'ambiente di un qubit}/300/pianoCodice}{%
+    \draw[corsoGrigio!55,rounded corners=2pt] (\x-1.4,-1.2) rectangle (\x+1.4,1.2);
+    \ifnum\n=2
+      \fill[\col] (\x-.35,0) circle (3.6pt);
+      \fill[\col] (\x+.35,0) circle (3.6pt);
+    \else
+      \foreach \i in {1,...,\n}{\pgfmathsetmacro\xx{\x-1.3+2.6*rnd}\pgfmathsetmacro\yy{-1.1+2.2*rnd}
+        \fill[\col!80] (\xx,\yy) circle (.9pt);}
+    \fi
+    \node[eti,align=center,text width=2.9cm] at (\x,-1.65) {\lab};}
+  \node[sussurro,align=center] at (0,-2.45)
+    {poche variabili osservate, molti dettagli e correlazioni da controllare};
+\end{tikzpicture}}
+
+% L'ambiente come moltissimi piccoli registratori, ciascuno con un frammento.
+\newcommand{\VAmbienteTestimoni}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[camminoA] (-5.8,.75)--(.6,.75);
+  \draw[camminoB] (-5.8,-.75)--(.6,-.75);
+  \node[etiA,anchor=east] at (-6.0,.75) {A};
+  \node[etiB,anchor=east] at (-6.0,-.75) {B};
+  \pgfmathsetseed{2626}
+  \begin{scope}[visible on=<2->]
+    \foreach \i in {1,...,90}{%
+      \pgfmathsetmacro\xx{-5.2+5.4*rnd}\pgfmathsetmacro\yy{-2.4+4.8*rnd}
+      \pgfmathsetmacro\ok{abs(\yy)>1.15 ? 1 : 0}
+      \ifdim\ok pt>0.5pt \node[traccia,scale=.7] at (\xx,\yy) {};\fi}
+  \end{scope}
+  \begin{scope}[visible on=<3->]
+    % una traccia sola, ingrandita: non dice niente
+    \draw[corsoGrigio!70,line width=1pt] (1.6,1.5) circle (.85);
+    \node[traccia,scale=1.1] at (1.6,1.5) {};
+    \node[etiO,anchor=west] at (2.6,1.5) {?};
+    \draw[corsoGrigio!60,line width=.8pt] (1.05,2.0)--(-1.2,2.35);
+    % tutte insieme: convergono su un cammino solo
+    \foreach \a in {150,175,200,225,250}{
+      \draw[fO,line width=1pt] ({1.6+1.5*cos(\a)},{-1.5+1.0*sin(\a)})--(2.5,-1.5);}
+    \draw[camminoA,line width=2.4pt] (2.8,-1.5)--(4.6,-1.5);
+    \node[etiA,anchor=west] at (4.8,-1.5) {A};
+  \end{scope}
+  \node[visible on=<3->,sussurro,align=center] at (-2.4,-2.9)
+    {tracce parziali possono rendere il cammino distinguibile nel loro insieme};
+\end{tikzpicture}}
+% Lo stesso accoppiamento, due conseguenze con tempi diversissimi.
+\newcommand{\VAttritoEDecoerenza}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[asse,line width=.9pt] (-5.6,-1.9)--(5.8,-1.9);
+  \draw[asse,line width=.9pt] (-5.6,-1.9)--(-5.6,1.9);
+  \node[sussurro,anchor=west] at (5.9,-1.9) {tempo};
+  \node[cartO,minimum width=4.6cm,anchor=north] at (0,2.6)
+    {un solo accoppiamento con l'ambiente};
+  \draw[corsoRosso,line width=2pt,domain=-5.4:-4.3,samples=60]
+    plot (\x,{-1.9+3.4*exp(-(\x+5.4)*9)});
+  \node[etiR,anchor=west,align=left] at (-4.1,1.25) {la coerenza si attenua};
+  \draw[pianoFisico,line width=2pt,domain=-5.4:5.4,samples=200]
+    plot (\x,{-1.9+3.4*exp(-(\x+5.4)/3.6)});
+  \node[etiA,anchor=west,align=left] at (1.9,-.45) {il moto si smorza};
+  \draw[<->,corsoGrigio!75,line width=1pt] (-5.4,-2.25)--(-4.3,-2.25);
+  \node[sussurro,anchor=west] at (-4.1,-2.25) {nel modello, i due tempi possono differire di molti ordini di grandezza};
+\end{tikzpicture}}
+
+% La scala dei tempi di decoerenza al crescere dell'oggetto.
+\newcommand{\VScalaTempi}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[asse,line width=1pt] (-5.6,0)--(5.8,0);
+  \node[sussurro,anchor=west,align=left] at (5.9,0) {oggetto\\più grande};
+  \foreach \x/\lab/\h in {-4.4/{elettrone}/1.6,-1.5/{molecola grande}/1.1,%
+      1.4/{granello di polvere}/.6,4.3/{oggetto quotidiano}/.25}{%
+    \draw[corsoRosso,line width=2.4pt] (\x,0)--(\x,\h);
+    \fill[corsoRosso] (\x,\h) circle (2.8pt);
+    \node[eti,align=center,text width=2.7cm,anchor=north] at (\x,-.25) {\lab};}
+  \node[sussurro,rotate=90,anchor=south] at (-6.1,.85) {durata indicativa della coerenza};
+  \draw[corsoGrigio!70,line width=1pt,-{Latex[length=2.4mm]}]
+    (-4.4,2.0) .. controls (-1.5,2.0) and (1.4,1.4) .. (4.3,.7);
+  \node[sussurro,align=center] at (-.5,2.4)
+    {confronto qualitativo: contano anche separazione, temperatura e isolamento};
+\end{tikzpicture}}
+
+% =====================================================================
+% Iterazione 8 -- figure per la Ripresa: i parallelismi fra i due testi
+% =====================================================================
+
+% I due paradossi hanno la stessa struttura e la stessa via d'uscita.
+\newcommand{\VDueParadossi}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[font=\footnotesize,text=pianoFisico] at (-3.2,2.95) {Newton};
+  \node[font=\footnotesize,text=corsoRosso] at (3.2,2.95) {Schrödinger};
+  \draw[corsoGrigio!50,line width=.8pt] (0,2.6)--(0,-1.2);
+  % le equazioni: due icone, entrambe percorribili nei due versi
+  \fill[pianoFisico] (-4.3,2.1) circle (4pt); \fill[pianoFisico] (-2.1,2.1) circle (4pt);
+  \draw[pianoFisico,line width=1pt] (-4.0,2.1)--(-2.4,2.1);
+  \draw[corsoRosso,line width=1.4pt,domain=1.6:4.8,samples=90]
+    plot (\x,{2.1+.42*sin(300*(\x-1.6))});
+  \foreach \xc in {-3.2,3.2}{\draw[<->,corsoTesto,line width=1.1pt] (\xc-1.7,1.5)--(\xc+1.7,1.5);}
+  \node[sussurro,anchor=east] at (-5.2,1.8) {reversibili};
+  % cio' che si osserva
+  \pgfmathsetseed{771}
+  \foreach \k/\fr in {0/.34,1/1}{%
+    \pgfmathsetmacro\xx{-4.3+2.2*\k}
+    \draw[corsoGrigio!70,line width=.7pt] (\xx-.85,-.75) rectangle (\xx+.85,.35);
+    \foreach \i in {1,...,22}{\pgfmathsetmacro\px{\xx-.78+1.56*\fr*rnd}\pgfmathsetmacro\py{-.67+.94*rnd}
+      \fill[corsoRosso!80] (\px,\py) circle (.9pt);}}
+  \draw[fR,line width=1pt] (-3.0,-.2)--(-2.6,-.2);
+  \foreach \x/\op in {1.7/15,2.1/80,2.5/20,2.9/85,3.3/18}{%
+    \fill[corsoRosso!\op] (\x-.19,-.75) rectangle (\x+.19,.35);}
+  \draw[fR,line width=1pt] (3.75,-.2)--(4.15,-.2);
+  \draw[corsoTesto,line width=1.6pt] (4.6,-.75)--(4.6,.35);
+  \node[evento,minimum size=3.2mm] at (4.6,-.05) {};
+  \node[sussurro,anchor=east] at (-5.2,-.2) {si osserva};
+  % la via d'uscita comune
+  \foreach \xc in {-3.2,3.2}{\draw[corsoGrigio!75,line width=1.2pt,-{Latex[length=2.4mm]}] (\xc,-1.05)--(\xc,-1.55);}
+  \node[cartO,minimum width=9.6cm,minimum height=.9cm] at (0,-1.95)
+    {il ruolo della descrizione statistica e delle correlazioni};
+  \node[sussurro,align=center] at (0,-2.85)
+    {Prigogine propone di includere l'irreversibilità nella formulazione delle leggi};
+\end{tikzpicture}}
+% La descrizione individuale e quella statistica smettono di equivalersi.
+\newcommand{\VDueLivelli}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[sussurro] at (-3.3,2.75) {descrizione classica usuale};
+  \node[sussurro] at (3.3,2.75) {proposta di Prigogine};
+  \pgfmathsetseed{818}
+  \foreach \xc/\st in {-3.3/1,3.3/2}{%
+    \draw[corsoGrigio!55,rounded corners=3pt] (\xc-2.7,-2.5) rectangle (\xc+2.7,2.35);
+    % descrizione individuale: una traiettoria
+    \draw[camminoA,line width=1.6pt] plot[smooth] coordinates
+      {(\xc-2.2,1.5)(\xc-1.1,1.9)(\xc,1.35)(\xc+1.1,1.8)(\xc+2.2,1.5)};
+    \fill[pianoFisico] (\xc-2.2,1.5) circle (2.6pt);
+    \node[sussurro,anchor=south] at (\xc,2.0) {una traiettoria sola};
+    % descrizione statistica: una nube
+    \ifnum\st=1
+      \foreach \i in {1,...,70}{\pgfmathsetmacro\x{\xc-2.0+4.0*rnd}\pgfmathsetmacro\y{-2.1+.95*rnd}
+        \fill[pianoCodice!70] (\x,\y) circle (1.3pt);}
+    \else
+      \foreach \i in {1,...,70}{\pgfmathsetmacro\u{rnd}\pgfmathsetmacro\x{\xc-2.0+4.0*\u}
+        \pgfmathsetmacro\y{-2.1+.95*(0.5+0.5*sin(1400*\u))*rnd}
+        \fill[pianoCodice!70] (\x,\y) circle (1.3pt);}
+    \fi
+    \node[sussurro,anchor=north] at (\xc,-2.2) {una nube di traiettorie};
+    \ifnum\st=1
+      \draw[<->,pianoTeorico,line width=1.8pt] (\xc,.95)--(\xc,-.65);
+      \node[etiB,anchor=west] at (\xc+.3,.15) {collegate};
+    \else
+      \draw[<->,corsoGrigio!45,line width=1.8pt] (\xc,.95)--(\xc,-.65);
+      \draw[corsoRosso,line width=2.4pt] (\xc-.45,.5)--(\xc+.45,-.2);
+      \draw[corsoRosso,line width=2.4pt] (\xc-.45,-.2)--(\xc+.45,.5);
+      \node[etiR,anchor=west,align=left,text width=1.9cm] at (\xc+.6,.15) {ruolo statistico};
+    \fi}
+\end{tikzpicture}}
+% La dinamica come storia di correlazioni: la rete che cresce.
+\newcommand{\VStoriaCorrelazioni}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{404}
+  \foreach \i/\x/\lab/\n in {1/-4.4/{all'inizio}/0,2/0/{dopo qualche urto}/5,3/4.4/{molto dopo}/16}{%
+    \draw[corsoGrigio!55,rounded corners=3pt] (\x-1.85,-1.7) rectangle (\x+1.85,1.7);
+    \foreach \k/\a in {1/20,2/70,3/125,4/180,5/235,6/290,7/340,8/0}{%
+      \coordinate (P\i\k) at ({\x+1.35*cos(\a)},{1.35*sin(\a)});}
+    \ifnum\n>0
+      \foreach \p in {1,...,\n}{%
+        \pgfmathtruncatemacro\a{1+int(8*rnd)}\pgfmathtruncatemacro\b{1+int(8*rnd)}
+        \ifnum\a=\b\else\draw[pianoCodice!70,line width=.8pt] (P\i\a)--(P\i\b);\fi}
+    \fi
+    \foreach \k in {1,...,8}{\fill[corsoRosso] (P\i\k) circle (2.6pt);}
+    \node[eti] at (\x,-2.1) {\lab};}
+  \foreach \x in {-2.25,2.15}{\draw[fR,line width=1.3pt] (\x,0)--(\x+.4,0);}
+  \node[sussurro,align=center] at (0,-2.75)
+    {gli urti distribuiscono l'informazione in correlazioni fra più particelle};
+\end{tikzpicture}}
+
+% Disperdere è in discesa, ricomporre è in salita.
+\newcommand{\VPassivoAttivo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=3pt] (-6.2,.15) rectangle (6.2,2.5);
+  \node[sussurro,anchor=west] at (-6.0,2.2) {espansione del gas e formazione di correlazioni ambientali};
+  \fill[pianoFisico] (-5.0,1.15) circle (4pt);
+  \draw[fR,line width=3.4pt] (-4.5,1.15)--(4.6,1.15);
+  \node[etiR,anchor=south] at (0,1.35) {dispersione durante l'evoluzione};
+  \draw[corsoGrigio!55,rounded corners=3pt] (-6.2,-2.9) rectangle (6.2,-.25);
+  \node[sussurro,anchor=west] at (-6.0,-.6) {ricostruzione del gas e recupero controllato dell'interferenza};
+  \fill[corsoRosso] (5.0,-1.7) circle (4pt);
+  \foreach \k in {0,...,8}{%
+    \pgfmathsetmacro\xa{4.5-\k*0.95}
+    \draw[fA,line width=1.1pt] (\xa,-1.7)--(\xa-.72,-1.7);
+    \draw[pianoFisico!60,line width=.8pt] (\xa-.36,-1.95)--(\xa-.36,-1.45);}
+  \node[etiA,anchor=north,align=center] at (0,-2.15)
+    {recupero mediante controllo delle correlazioni rilevanti};
+\end{tikzpicture}}
+
+% Quali variabili sopravvivono al contatto, e chi le sceglie.
+\newcommand{\VVariabiliRobuste}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=3pt] (-6.2,-2.4) rectangle (-.4,2.4);
+  \node[etiA] at (-3.3,2.0) {termodinamica};
+  \pgfmathsetseed{3131}
+  \draw[corsoTesto,line width=1pt,rounded corners=2pt] (-5.9,-.5) rectangle (-3.5,1.3);
+  \foreach \i in {1,...,34}{\pgfmathsetmacro\x{-5.8+2.2*rnd}\pgfmathsetmacro\y{-.4+1.6*rnd}
+    \fill[corsoRosso!75] (\x,\y) circle (1.1pt);}
+  % manometro
+  \draw[corsoTesto,line width=1pt] (-2.4,.9) circle (.5);
+  \draw[corsoRosso,line width=1.3pt] (-2.4,.9)--++(52:.38);
+  % termometro
+  \draw[corsoTesto,line width=1pt,rounded corners=1pt] (-1.35,.2) rectangle (-1.05,1.3);
+  \fill[corsoRosso] (-1.2,.25) circle (.2);
+  \fill[corsoRosso] (-1.32,.25) rectangle (-1.08,.95);
+  % volume
+  \draw[<->,corsoTesto,line width=1pt] (-5.9,-.85)--(-3.5,-.85);
+  \node[sussurro,align=center] at (-3.3,-1.85) {grandezze collettive\\con regolarità osservabili};
+  \draw[corsoGrigio!55,rounded corners=3pt] (.4,-2.4) rectangle (6.2,2.4);
+  \node[etiR] at (3.3,2.0) {decoerenza};
+  \foreach \xx/\ang/\op in {1.5/90/100,3.3/270/100,5.1/0/22}{%
+    \shade[ball color=corsoAzzurroChiaro,opacity=.35] (\xx,.6) circle (.72);
+    \draw[corsoGrigio!70,line width=.8pt] (\xx,.6) circle (.72);
+    \draw[corsoRosso!\op,line width=1.6pt,-{Latex[length=2mm]}] (\xx,.6)--++(\ang:.62);}
+  \draw[corsoRosso,line width=1.8pt] (4.45,1.25)--(5.75,-.05);
+  \draw[corsoRosso,line width=1.8pt] (4.45,-.05)--(5.75,1.25);
+  \node[sussurro,align=center] at (3.3,-1.85) {stati puntatore robusti,\\interferenza fragile fra le componenti};
+\end{tikzpicture}}
+% L'irreversibilità ha bisogno di una precondizione.
+\newcommand{\VPrecondizione}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=3pt] (-6.2,-2.1) rectangle (-.4,2.1);
+  \node[etiA] at (-3.3,1.7) {sistema stabile};
+  \foreach \d in {.12,-.12}{%
+    \draw[pianoFisico,line width=1.4pt] plot[smooth] coordinates
+      {(-5.6,\d)(-4.4,{.5+\d})(-3.0,{-.3+\d})(-1.6,{.4+\d})(-.8,\d)};}
+  \node[sussurro,align=center] at (-3.3,-1.5) {traiettorie vicine:\\separazione contenuta};
+  \draw[corsoGrigio!55,rounded corners=3pt] (.4,-2.1) rectangle (6.2,2.1);
+  \node[etiR] at (3.3,1.7) {sistema instabile};
+  \draw[pianoFisico,line width=1.4pt] plot[smooth] coordinates
+    {(1.0,.1)(2.2,.35)(3.4,.8)(4.6,1.15)(5.8,1.3)};
+  \draw[pianoTeorico,line width=1.4pt] plot[smooth] coordinates
+    {(1.0,-.1)(2.2,-.35)(3.4,-.8)(4.6,-1.15)(5.8,-1.3)};
+  \node[sussurro,align=center] at (3.3,-1.75) {traiettorie divergenti:\\sensibilità alla preparazione};
+\end{tikzpicture}}
+
+% Un calcolatore quantistico come struttura tenuta in piedi da un flusso.
+\newcommand{\VStrutturaDissipativa}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoTesto,line width=1.2pt] (-5.9,-.9) rectangle (-1.3,1.5);
+  \foreach \xc/\da in {-4.75/0,-3.6/180,-2.45/0}{%
+    \draw[pianoFisico,line width=1.4pt,-{Latex[length=2.2mm]}]
+      (\xc,.3) ++(\da:.52) arc (\da:\da+300:.52);}
+  \foreach \x in {-5.4,-4.8,-4.2,-3.6,-3.0,-2.4,-1.8}{%
+    \draw[corsoRosso,line width=1.1pt] (\x,-1.5) .. controls (\x+.16,-1.25) and (\x-.16,-1.15) .. (\x,-.95);}
+  \node[sussurro,anchor=north,align=center] at (-3.6,-1.75) {una cella di convezione};
+  \foreach \k/\w in {0/2.2,1/1.75,2/1.3,3/.85}{%
+    \pgfmathsetmacro\yy{1.5-.75*\k}
+    \draw[corsoTesto,line width=1.2pt] (3.6-\w,\yy) rectangle (3.6+\w,\yy-.16);
+    \ifnum\k<3 \draw[corsoGrigio!70,line width=.9pt] (3.6,\yy-.16)--(3.6,\yy-.75);\fi}
+  \fill[pianoTeorico!35,draw=pianoTeorico,line width=1pt] (3.25,-1.35) rectangle (3.95,-.95);
+  \node[sussurro,anchor=north,align=center] at (3.6,-1.75) {un criostato};
+  \draw[fA,line width=1.8pt] (-6.2,2.15)--(-4.3,2.15);
+  \node[etiA,anchor=west] at (-4.1,2.15) {energia che entra};
+  \draw[fR,line width=1.8pt] (4.4,2.15)--(6.2,2.15);
+  \node[etiR,anchor=east] at (4.2,2.15) {calore che esce};
+  \node[sussurro,align=center] at (0,-2.5)
+    {confronto fra sistemi che richiedono un sostegno energetico continuo};
+\end{tikzpicture}}
+
+% =====================================================================
+% VIGNETTE -- una per ogni slide di prosa.
+% Riquadro di progetto 6,4 x 2,9 cm, cioe' da -3.2 a 3.2 in x e da -1.45
+% a 1.45 in y. La proporzione conta: nella colonna destra la vignetta ha
+% 5,7 cm di larghezza e non piu' di 2,6 cm di altezza, altrimenti spinge
+% il testo fuori pagina.
+% =====================================================================
+
+% --- Parte I ---------------------------------------------------------
+\newcommand{\VgFotografia}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoTesto,line width=1.1pt,rounded corners=2pt] (-3.2,-1.1) rectangle (3.2,1.1);
+  \draw[corsoGrigio!75,line width=1pt] (-2.9,-.7)--(2.9,-.7);
+  \node[evento,minimum size=4.4mm] at (-1.9,-.7) {};
+  \foreach \a in {12,42,75,108,138}{%
+    \draw[corsoGrigio!90,dashed,line width=.9pt,-{Latex[length=1.9mm]}] (-1.9,-.7)--++(\a:1.65);}
+  \node[etiR,anchor=west] at (1.6,.55) {?};
+\end{tikzpicture}}
+
+\newcommand{\VgStato}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!75,line width=1pt] (-3.1,.6)--(1.0,.6);
+  \node[evento,minimum size=4mm] at (-1.4,.6) {};
+  \node[sussurro,anchor=south] at (-1.4,.8) {posizione};
+  \draw[fA,line width=2.2pt] (-2.2,-.75)--(.6,-.75);
+  \node[sussurro,anchor=north] at (-.8,-.95) {velocità};
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt},corsoRosso,line width=1pt] (1.35,-.95)--(1.35,.85);
+  \node[etiR,anchor=west,align=left] at (1.75,-.05) {lo\\stato};
+\end{tikzpicture}}
+
+\newcommand{\VgOrologio}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoTesto,line width=1.2pt] (0,.1) circle (.92);
+  \foreach \a in {0,45,...,315}{\draw[corsoGrigio!70,line width=.9pt] (0,.1)++(\a:.92)--++(\a:.16);}
+  \draw[corsoRosso,line width=1.4pt] (0,.1)--++(62:.68);
+  \draw[pianoFisico,line width=1.2pt] (0,.1)--++(190:.48);
+  \foreach \x in {-2.9,-2.4,-1.9,-1.4}{\fill[corsoGrigio!55] (\x,.1) circle (2pt);}
+  \foreach \x in {1.4,1.9,2.4,2.9}{\fill[corsoGrigio!55] (\x,.1) circle (2pt);}
+  \draw[<->,corsoTesto,line width=1pt] (-3.2,-1.1)--(3.2,-1.1);
+  \node[sussurro,anchor=north] at (-2.2,-1.2) {passato};
+  \node[sussurro,anchor=north] at (2.2,-1.2) {futuro};
+\end{tikzpicture}}
+
+\newcommand{\VgOrizzonte}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[asse,line width=1pt] (-3.1,-1.2)--(3.2,-1.2);
+  \fill[pianoFisico!22] (-2.9,-1.2) -- plot[domain=-2.9:2.6,samples=50] (\x,{0.052*(\x+2.9)*(\x+2.9)-1.2})
+     -- plot[domain=2.6:-2.9,samples=50] (\x,{-0.052*(\x+2.9)*(\x+2.9)-1.2}) -- cycle;
+  \draw[pianoFisico,line width=1.1pt,domain=-2.9:2.6,samples=60] plot (\x,{0.052*(\x+2.9)*(\x+2.9)-1.2});
+  \draw[pianoFisico,line width=1.1pt,domain=-2.9:2.6,samples=60] plot (\x,{-0.052*(\x+2.9)*(\x+2.9)-1.2});
+  \fill[corsoRosso] (-2.9,-1.2) circle (2.6pt);
+  \draw[corsoRosso,line width=1.4pt,dashed] (1.1,-1.2)--(1.1,.95);
+  \node[etiR,anchor=south] at (1.1,.95) {orizzonte};
+\end{tikzpicture}}
+
+\newcommand{\VgDaDoveProb}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{3030}
+  \node[cartB,minimum width=2.2cm,minimum height=.75cm] at (-1.9,.55) {le leggi};
+  \draw[corsoRosso,line width=1.5pt] (-2.6,-.35)--(-1.2,-1.05);
+  \draw[corsoRosso,line width=1.5pt] (-2.6,-1.05)--(-1.2,-.35);
+  \node[cartO,minimum width=2.2cm,minimum height=.75cm] at (1.6,.55) {dati iniziali};
+  \foreach \i in {1,...,42}{\pgfmathsetmacro\x{.5+2.2*rnd}\pgfmathsetmacro\y{-1.15+.75*rnd}
+    \fill[pianoCodice!75] (\x,\y) circle (1.3pt);}
+  \draw[fO,line width=1.2pt] (1.6,.15)--(1.6,-.3);
+\end{tikzpicture}}
+
+% --- Parte II --------------------------------------------------------
+\newcommand{\VgLente}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[corsoOcraChiaro,draw=pianoCodice,line width=1.1pt] (-2.2,0) circle (.72);
+  \node[etiO] at (-2.2,0) {T/C};
+  \draw[corsoTesto,line width=1.5pt] (.9,.25) circle (1.0);
+  \draw[corsoTesto,line width=2.2pt] (1.62,-.46)--(2.3,-1.1);
+  \foreach \a/\r in {35/.55,115/.62,205/.5,300/.58,160/.32}{%
+    \draw[fA,line width=.85pt] (.9,.25)--++(\a:\r);}
+\end{tikzpicture}}
+
+\newcommand{\VgCambiareDomanda}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{515}
+  \draw[corsoGrigio!60,rounded corners=2pt] (-3.1,-.2) rectangle (-1.2,1.15);
+  \foreach \i in {1,...,26}{\pgfmathsetmacro\x{-3.0+1.7*rnd}\pgfmathsetmacro\y{-.1+1.15*rnd}
+    \fill[corsoRosso!70] (\x,\y) circle (1.1pt);}
+  \draw[corsoRosso,line width=1.8pt] (-2.5,-.55)--(-1.8,-1.15);
+  \draw[corsoRosso,line width=1.8pt] (-2.5,-1.15)--(-1.8,-.55);
+  \draw[fR,line width=1.4pt] (-.85,.3)--(-.1,.3);
+  \draw[corsoGrigio!60,rounded corners=2pt] (.5,-.2) rectangle (2.9,1.15);
+  \draw[corsoTesto,line width=.9pt] (1.15,.5) circle (.36);
+  \draw[corsoRosso,line width=1pt] (1.15,.5)--++(55:.26);
+  \draw[corsoTesto,line width=.9pt,rounded corners=1pt] (2.0,.1) rectangle (2.18,.95);
+  \fill[corsoRosso] (2.09,.2) circle (.13);
+  \draw[pianoTeorico,line width=2pt] (1.4,-.75)--(1.8,-1.1)--(2.5,-.45);
+\end{tikzpicture}}
+
+\newcommand{\VgUnUrtoLaScatola}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[sussurro,anchor=east] at (-1.9,.85) {un urto};
+  \fill[corsoRosso] (-1.5,.85) circle (2.4pt); \fill[corsoRosso] (-.1,.85) circle (2.4pt);
+  \draw[<->,corsoTesto,line width=1.2pt] (-1.25,.85)--(-.35,.85);
+  \node[etiB,anchor=west] at (.3,.85) {reversibile};
+  \draw[corsoGrigio!45] (-3.2,.3)--(3.2,.3);
+  \node[sussurro,anchor=east] at (-1.9,-.6) {la scatola};
+  \pgfmathsetseed{717}
+  \draw[corsoTesto,line width=.85pt,rounded corners=1pt] (-1.65,-1.2) rectangle (-.15,0);
+  \foreach \i in {1,...,16}{\pgfmathsetmacro\x{-1.6+1.4*rnd}\pgfmathsetmacro\y{-1.15+1.1*rnd}
+    \fill[corsoRosso!75] (\x,\y) circle (1.05pt);}
+  \draw[fR,line width=1.4pt] (.15,-.4)--(.95,-.4);
+  \draw[corsoGrigio!60,line width=1.2pt,dashed,{Latex[length=1.9mm]}-] (.15,-.95)--(.95,-.95);
+  \draw[corsoRosso,line width=1.4pt] (1.35,-.45)--(1.95,-.95);
+  \draw[corsoRosso,line width=1.4pt] (1.35,-.95)--(1.95,-.45);
+\end{tikzpicture}}
+
+\newcommand{\VgMolteUnaSola}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{404}
+  \foreach \k in {0,1,2}{%
+    \pgfmathsetmacro\yy{.85-.85*\k}
+    \draw[corsoTesto,line width=.75pt,rounded corners=1pt] (-3.1,\yy-.28) rectangle (-1.6,\yy+.28);
+    \foreach \i in {1,...,6}{\pgfmathsetmacro\x{-3.05+1.4*rnd}\pgfmathsetmacro\y{\yy-.23+.46*rnd}
+      \fill[corsoRosso!80] (\x,\y) circle (1.1pt);}
+    \draw[fA,line width=.85pt] (-1.45,\yy)--(-.35,0);}
+  \draw[corsoGrigio!70,line width=1pt,rounded corners=2pt] (.1,-.85) rectangle (3.1,.85);
+  \foreach \i in {1,...,24}{\pgfmathsetmacro\x{.2+2.8*rnd}\pgfmathsetmacro\y{-.78+1.55*rnd}
+    \fill[corsoRosso!55] (\x,\y) circle (1.1pt);}
+  \node[sussurro,anchor=north] at (1.6,-.95) {una sola immagine};
+\end{tikzpicture}}
+
+\newcommand{\VgMaggioranza}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[pianoFisico!35,draw=pianoFisico,line width=1.1pt] (-3.1,-.55) rectangle (2.72,.55);
+  \fill[corsoRosso!45,draw=corsoRosso,line width=1.1pt] (2.72,-.55) rectangle (3.1,.55);
+  \node[etiA] at (-.2,0) {configurazioni tipiche};
+  \draw[corsoRosso,line width=.85pt] (2.9,.62)--(2.9,1.05);
+  \node[etiR,anchor=south east,align=right] at (3.1,1.05) {configurazioni rare};
+\end{tikzpicture}}
+
+\newcommand{\VgCaffe}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \xc/\n in {-2.1/3,2.1/0}{%
+    \draw[corsoTesto,line width=1.1pt] (\xc-.48,-.85)--(\xc-.4,.25)--(\xc+.4,.25)--(\xc+.48,-.85)--cycle;
+    \fill[pianoCodice!45] (\xc-.44,-.8) rectangle (\xc+.44,.05);
+    \ifnum\n>0
+      \foreach \k in {0,1,2}{%
+        \pgfmathsetmacro\xx{\xc-.26+.26*\k}
+        \draw[corsoRosso,line width=.9pt] (\xx,.35) .. controls (\xx+.13,.55) and (\xx-.13,.72) .. (\xx,.95);}
+    \fi}
+  \draw[fR,line width=1.6pt] (-1.2,.0)--(1.2,.0);
+  \draw[corsoGrigio!60,line width=1.2pt,dashed,{Latex[length=1.9mm]}-] (-1.2,-.6)--(1.2,-.6);
+  \draw[corsoRosso,line width=1.5pt] (-.35,-.3)--(.35,-.9);
+  \draw[corsoRosso,line width=1.5pt] (-.35,-.9)--(.35,-.3);
+\end{tikzpicture}}
+
+\newcommand{\VgLoschmidtVig}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \xc/\vs in {-2.0/0,2.0/180}{%
+    \draw[corsoTesto,line width=.95pt,rounded corners=1pt] (\xc-1.0,-.95) rectangle (\xc+1.0,.95);
+    \pgfmathsetseed{808}
+    \foreach \i in {1,...,7}{%
+      \pgfmathsetmacro\x{\xc-.85+1.7*rnd}\pgfmathsetmacro\y{-.8+1.6*rnd}\pgfmathsetmacro\a{360*rnd}
+      \fill[corsoRosso!80] (\x,\y) circle (1.3pt);
+      \draw[corsoRosso!70,line width=.85pt,-{Latex[length=1.5mm]}] (\x,\y)--++({\a+\vs}:.36);}}
+  \draw[pianoTeorico,line width=2pt,-{Latex[length=2.4mm]}] (-.65,0)--(.65,0);
+  \node[etiB,anchor=south] at (0,.25) {inversione};
+\end{tikzpicture}}
+
+\newcommand{\VgValoreSotto}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{1212}
+  \draw[corsoGrigio!60,rounded corners=2pt] (-3.1,.05) rectangle (.9,1.25);
+  \foreach \i in {1,...,45}{\pgfmathsetmacro\x{-3.0+3.8*rnd}\pgfmathsetmacro\y{.15+1.0*rnd}
+    \fill[pianoCodice!75] (\x,\y) circle (1.2pt);}
+  \node[sussurro,anchor=north west] at (-3.1,-.05) {informazione disponibile};
+  \draw[fO,line width=1.2pt] (1.25,.65)--(1.9,.65);
+  \node[evento,minimum size=5mm] at (2.45,.65) {};
+  \node[sussurro,anchor=north,align=center] at (1.9,-.15) {stato assunto\\già definito};
+\end{tikzpicture}}
+
+% =====================================================================
+% Figure non utilizzate delle iterazioni precedenti rimosse dalla versione destratificata.
+
+
+\newcommand{\VCoppieSeparabiliEsempi}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-5.9,-2.15) rectangle (5.9,2.2);
+  \node[etiA] at (-3.35,1.75) {qubit 1};
+  \node[etiB] at (3.35,1.75) {qubit 2};
+  \VBlochMiniBare{(-3.35,.35)}{35}
+  \VBlochMiniBare{(3.35,.35)}{125}
+  \node[sussurro,align=center] at (-3.35,-1.25) {uno stato\\specifico};
+  \node[sussurro,align=center] at (3.35,-1.25) {uno stato\\specifico};
+  \node[cartR,minimum width=3.45cm,align=center] at (0,-1.75) {descrizione della coppia:\\due stati individuali};
+  \draw[fR,line width=1.2pt] (-1.55,-1.75)--(-.65,-1.75);
+  \draw[fR,line width=1.2pt] (.65,-1.75)--(1.55,-1.75);
+\end{tikzpicture}}
+
+\newcommand{\VDoveInformazione}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!45,rounded corners=4pt] (-5.9,-2.1) rectangle (-.35,2.2);
+  \node[etiA] at (-3.15,1.75) {dati locali};
+  \node[cartA,minimum width=2.2cm] at (-4.2,.55) {qubit 1:\\50/50};
+  \node[cartB,minimum width=2.2cm] at (-2.1,.55) {qubit 2:\\50/50};
+  \node[sussurro,align=center] at (-3.15,-1.1) {manca l'informazione\\sulle coppie};
+  \draw[corsoGrigio!45,rounded corners=4pt] (.35,-2.1) rectangle (5.9,2.2);
+  \node[etiR] at (3.15,1.75) {dati congiunti};
+  \node[cartR,minimum width=3.2cm,align=center] at (3.15,.55) {50/50 locali\\+\\relazione fra le coppie};
+  \node[sussurro,align=center] at (3.15,-1.1) {la relazione è un dato\\della preparazione comune};
+  \draw[fR,line width=1.2pt] (-.15,.55)--(.15,.55);
+\end{tikzpicture}}
+
+\newcommand{\VIINoSegnaliAB}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!50,rounded corners=4pt] (-6.2,-2.45) rectangle (-1.2,2.45);
+  \draw[corsoGrigio!50,rounded corners=4pt] (1.2,-2.45) rectangle (6.2,2.45);
+  \node[etiA] at (-3.7,2.05) {dati locali};
+  \node[etiB] at (3.7,2.05) {dati locali};
+  \foreach \x/\lab/\col in {-3.7/{sede 1}/pianoFisico,3.7/{sede 2}/pianoTeorico}{%
+    \draw[\col,line width=1.8pt] (\x-1.0,-1.55)--(\x-1.0,.65);
+    \draw[\col!60,line width=1.8pt] (\x+.3,-1.55)--(\x+.3,.65);
+    \node[sussurro] at (\x-1.0,-1.9) {A};
+    \node[sussurro] at (\x+.3,-1.9) {B};
+    \node[font=\scriptsize,text=\col,align=center] at (\x,1.25) {\lab:\\50/50};}
+  \draw[<->,corsoRosso,line width=1.2pt] (-1.0,0)--(1.0,0);
+  \node[cartR,minimum width=2.35cm,align=center] at (0,1.1) {confronto\\dei registri};
+  \node[sussurro,align=center] at (0,-1.1) {la struttura emerge\\solo associando le coppie};
+\end{tikzpicture}}
+
+
+% =====================================================================
+% Iterazione 9 -- Ripresa: reversibilita' e irreversibilita'
+% =====================================================================
+
+\newcommand{\VREVEmblema}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartB,minimum width=3.4cm,minimum height=.9cm] at (-4.2,1.2) {gas};
+  \node[cartR,minimum width=3.4cm,minimum height=.9cm] at (0,1.2) {qubit};
+  \node[cartO,minimum width=3.4cm,minimum height=.9cm] at (4.2,1.2) {ambiente};
+  \draw[fR,line width=1.2pt] (-2.45,1.2)--(-1.75,1.2);
+  \draw[fR,line width=1.2pt] (1.75,1.2)--(2.45,1.2);
+  \node[sussurro,align=center,text width=3.4cm] at (-4.2,-.35) {molti dettagli\\una descrizione ridotta};
+  \node[sussurro,align=center,text width=3.4cm] at (0,-.35) {coerenza locale\\correlazioni esterne};
+  \node[sussurro,align=center,text width=3.4cm] at (4.2,-.35) {gradi di libertà\\non controllati};
+  \draw[corsoGrigio!65,line width=1pt] (-5.8,-1.5)--(5.8,-1.5);
+  \draw[corsoRosso,line width=2.2pt,-{Latex[length=3mm]}] (-4.9,-1.5)--(4.9,-1.5);
+  \node[etiR,anchor=north] at (0,-1.7) {che cosa resta accessibile?};
+\end{tikzpicture}}
+
+\newcommand{\VREVIsolato}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=2.3cm,minimum height=1.0cm] (S0) at (-4.4,0) {stato iniziale};
+  \node[cartB,minimum width=2.3cm,minimum height=1.0cm] (S1) at (0,0) {stato finale};
+  \node[cartA,minimum width=2.3cm,minimum height=1.0cm] (S2) at (4.4,0) {stato iniziale};
+  \draw[fR,line width=1.4pt] (S0)--node[eti,above]{operazione} (S1);
+  \draw[fB,line width=1.4pt] (S1)--node[eti,above]{inversa} (S2);
+  \draw[corsoGrigio!55,rounded corners=4pt] (-5.7,-1.6) rectangle (5.7,1.65);
+  \node[sussurro,align=center] at (0,-2.25) {il sistema rimane dentro la parte controllata della descrizione};
+\end{tikzpicture}}
+
+\newcommand{\VREVIndietro}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartR,minimum width=2.9cm] at (-4.0,1.4) {conoscere};
+  \node[cartO,minimum width=2.9cm] at (0,1.4) {controllare};
+  \node[cartB,minimum width=2.9cm] at (4.0,1.4) {invertire};
+  \draw[fR,line width=1.3pt] (-2.45,1.4)--(-1.55,1.4);
+  \draw[fR,line width=1.3pt] (1.55,1.4)--(2.45,1.4);
+  \foreach \x/\lab in {-4.0/{quali parti hanno interagito},0/{quali operazioni sono disponibili},4.0/{con quale precisione}}{%
+    \node[sussurro,align=center,text width=3.4cm] at (\x,-.1) {\lab};}
+  \draw[corsoGrigio!70,line width=1pt] (-5.5,-1.35)--(5.5,-1.35);
+  \node[etiR,align=center] at (0,-2.0) {l'inverso richiede una preparazione fisica oltre alla specifica logica};
+\end{tikzpicture}}
+
+\newcommand{\VREVDueQubitControllati}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=4pt] (-5.6,-1.8) rectangle (5.6,1.8);
+  \node[cartB,minimum width=2.2cm] at (-3.4,1.15) {qubit 1};
+  \node[cartB,minimum width=2.2cm] at (3.4,1.15) {qubit 2};
+  \fill[pianoTeorico] (-3.4,0) circle (9pt);
+  \fill[pianoTeorico] (3.4,0) circle (9pt);
+  \draw[corsoRosso,line width=1.8pt] (-3.1,0) .. controls (-1.2,.8) and (1.2,.8) .. (3.1,0);
+  \draw[corsoRosso,line width=1.8pt] (-3.1,0) .. controls (-1.2,-.8) and (1.2,-.8) .. (3.1,0);
+  \node[cartO,minimum width=3.3cm] at (0,-1.05) {operazione congiunta};
+  \node[sussurro,align=center] at (0,-2.55) {la coppia è parte del registro: possiamo progettare trasformazioni su entrambi};
+\end{tikzpicture}}
+
+\newcommand{\VREVAmbienteNonControllato}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{9090}
+  \fill[pianoTeorico] (0,0) circle (10pt);
+  \node[etiB,anchor=south] at (0,.35) {qubit};
+  \foreach \i in {1,...,95}{%
+    \pgfmathsetmacro\a{360*rnd}\pgfmathsetmacro\r{1.0+2.75*rnd}
+    \fill[pianoCodice!65] ({\r*cos(\a)},{\r*sin(\a)}) circle (1.15pt);}
+  \foreach \a in {25,70,125,210,280,330}{\draw[pianoCodice!45,line width=.7pt] (0,0)--({2.45*cos(\a)},{2.45*sin(\a)});}
+  \node[cartO,minimum width=3.3cm] at (0,-1.9) {molti sistemi non indirizzabili};
+\end{tikzpicture}}
+
+\newcommand{\VREVOperazioniDisponibili}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=3pt] (-5.6,-1.8) rectangle (-.3,1.8);
+  \draw[corsoGrigio!55,rounded corners=3pt] (.3,-1.8) rectangle (5.6,1.8);
+  \node[etiR] at (-2.95,1.35) {registro};
+  \node[etiO] at (2.95,1.35) {ambiente};
+  \foreach \x in {-4.5,-3.6,-2.7,-1.8}{%
+    \draw[pianoTeorico,line width=1pt] (\x,-.3)--(\x,.8);
+    \fill[corsoRosso] (\x,.35) circle (3.2pt);}
+  \node[sussurro,align=center,text width=4.5cm] at (-2.95,-1.05) {pochi comandi\\progettati dal simulatore};
+  \pgfmathsetseed{7071}
+  \foreach \i in {1,...,120}{\pgfmathsetmacro\x{.6+4.8*rnd}\pgfmathsetmacro\y{-1.25+2.3*rnd}\fill[pianoCodice!65] (\x,\y) circle (.9pt);}
+  \node[sussurro,align=center,text width=4.5cm] at (2.95,-1.05) {molte relazioni\\non controllate singolarmente};
+\end{tikzpicture}}
+
+\newcommand{\VREVGlobaleLocale}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=5pt] (-5.2,-1.15) rectangle (5.2,1.55);
+  \node[sussurro,anchor=south] at (0,1.62) {descrizione globale};
+  \draw[corsoRosso,line width=1.2pt,rounded corners=4pt] (-1.0,-.75) rectangle (1.0,.75);
+  \fill[pianoTeorico] (0,0) circle (8pt);
+  \node[etiR,anchor=north] at (0,-.82) {sistema};
+  \pgfmathsetseed{3434}
+  \foreach \i in {1,...,65}{\pgfmathsetmacro\a{360*rnd}\pgfmathsetmacro\r{1.15+2.15*rnd}\fill[pianoCodice!65] ({\r*cos(\a)},{\r*sin(\a)}) circle (1.0pt);}
+  \node[sussurro,align=center,text width=3.2cm] at (-3.35,-.65) {descrizione locale:\\misure sul sistema};
+  \node[sussurro,align=center,text width=3.2cm] at (3.35,-.65) {fuori restano\\relazioni ambientali};
+  \draw[corsoRosso,line width=1.3pt,-{Latex[length=2.4mm]}] (-2.0,-.65)--(-1.15,-.55);
+  \draw[corsoRosso,line width=1.3pt,-{Latex[length=2.4mm]}] (1.15,-.55)--(2.0,-.65);
+\end{tikzpicture}}
+
+\newcommand{\VREVGas}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{5050}
+  \draw[corsoGrigio!65,rounded corners=2pt] (-5.4,-1.2) rectangle (-1.1,1.2);
+  \foreach \i in {1,...,90}{\pgfmathsetmacro\x{-5.2+4*rnd}\pgfmathsetmacro\y{-1.0+2*rnd}\fill[corsoRosso!75] (\x,\y) circle (.9pt);}
+  \node[etiR] at (-3.25,1.55) {microstato};
+  \draw[fR,line width=1.2pt] (-.7,0)--(.7,0);
+  \draw[corsoGrigio!65,rounded corners=2pt] (1.1,-1.2) rectangle (5.4,1.2);
+  \node[cartB,minimum width=2.7cm] at (3.25,.35) {pressione};
+  \node[cartB,minimum width=2.7cm] at (3.25,-.55) {temperatura};
+  \node[etiB] at (3.25,1.55) {descrizione macroscopica};
+  \node[sussurro,align=center] at (0,-2.05) {molti microstati diversi possono dare gli stessi valori collettivi};
+\end{tikzpicture}}
+
+\newcommand{\VREVRiduzioniDiverse}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=4pt] (-5.7,-2.0) rectangle (-.25,2.0);
+  \draw[corsoGrigio!55,rounded corners=4pt] (.25,-2.0) rectangle (5.7,2.0);
+  \node[etiB] at (-3.0,1.45) {gas};
+  \node[etiR] at (3.0,1.45) {sistema quantistico};
+  \node[cartB,minimum width=3.2cm] at (-3.0,.45) {dettagli microscopici};
+  \draw[fR,line width=1.2pt] (-3.0,.0)--(-3.0,-.55);
+  \node[sussurro,align=center,text width=4.6cm] at (-3.0,-1.15) {conservo solo alcune\\variabili collettive};
+  \node[cartR,minimum width=3.2cm] at (3.0,.45) {sistema + ambiente};
+  \draw[fR,line width=1.2pt] (3.0,.0)--(3.0,-.55);
+  \node[sussurro,align=center,text width=4.6cm] at (3.0,-1.15) {osservo solo il sistema,\\ma ignoro parti correlate};
+\end{tikzpicture}}
+
+\newcommand{\VREVPiccoloRecupero}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartB,minimum width=2.2cm] (S) at (-3.5,.55) {sistema};
+  \node[cartO,minimum width=2.2cm] (E) at (0,.55) {ambiente piccolo};
+  \node[cartB,minimum width=2.2cm] (R) at (3.5,.55) {recupero};
+  \draw[corsoRosso,line width=1.5pt] (S)--(E);
+  \draw[fB,line width=1.5pt] (E)--node[eti,above]{inversa} (R);
+  \node[traccia,scale=1.2] at (-1.8,-.9) {};
+  \node[traccia,scale=1.2] at (.3,-.9) {};
+  \draw[pianoTeorico,line width=1pt] (-1.8,-.9)--(.3,-.9);
+  \node[sussurro,align=center] at (0,-2.0) {poche tracce, tutte accessibili: il ritorno può essere progettato};
+\end{tikzpicture}}
+
+\newcommand{\VREVGrandeRecupero}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{8686}
+  \fill[pianoTeorico] (-4.5,0) circle (7pt);
+  \node[etiB,anchor=north] at (-4.5,-.35) {sistema};
+  \foreach \i in {1,...,140}{\pgfmathsetmacro\x{-2.4+7.2*rnd}\pgfmathsetmacro\y{-1.8+3.6*rnd}\coordinate (P\i) at (\x,\y);\fill[pianoCodice!70] (P\i) circle (.8pt);}
+  \foreach \i in {1,...,45}{\pgfmathtruncatemacro\a{1+int(140*rnd)}\pgfmathtruncatemacro\b{1+int(140*rnd)}\draw[pianoCodice!35,line width=.4pt] (P\a)--(P\b);}
+  \draw[corsoRosso,line width=1.2pt,-{Latex[length=2.5mm]}] (-4.2,0)--(-2.6,.2);
+  \node[sussurro,align=center,text width=5.5cm] at (1.6,-2.35) {molte relazioni sparse: ricostruire l'inverso richiede un controllo fuori portata};
+\end{tikzpicture}}
+
+\newcommand{\VREVRitorni}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[asse,line width=1pt] (-5.6,1.0)--(5.6,1.0);
+  \draw[asse,line width=1pt] (-5.6,-1.0)--(5.6,-1.0);
+  \node[etiB,anchor=east] at (-5.8,1.0) {gas macroscopico};
+  \node[etiR,anchor=east] at (-5.8,-1.0) {pochi sistemi controllati};
+  \draw[corsoRosso,line width=1.3pt,dashed] (-4.8,1.0)--(4.9,1.0);
+  \node[sussurro,anchor=north,align=center] at (0,.75) {ritorni ideali su tempi inaccessibili};
+  \foreach \x in {-3.8,-1.2,1.4,3.9}{\fill[corsoRosso] (\x,-1.0) circle (3pt);}
+  \node[sussurro,anchor=north,align=center] at (0,-1.25) {ritorni osservabili in condizioni controllate};
+\end{tikzpicture}}
+
+\newcommand{\VREVIrreversibilitaPratica}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartB,minimum width=2.8cm] at (-4.3,1.2) {informazioni};
+  \node[cartO,minimum width=2.8cm] at (0,1.2) {precisione};
+  \node[cartR,minimum width=2.8cm] at (4.3,1.2) {controllo};
+  \foreach \x in {-2.15,2.15}{\draw[fR,line width=1.3pt] (\x,1.2)--(\x+.9,1.2);}
+  \foreach \x/\h in {-4.3/.5,0/1.0,4.3/1.55}{\draw[corsoRosso,line width=2pt] (\x-1.1,-1.2)--(\x+1.1,-1.2)--(\x+1.1,-1.2+\h)--(\x-1.1,-1.2+\h)--cycle;}
+  \node[sussurro,align=center] at (0,-2.25) {quando uno di questi requisiti diventa fuori portata, il ritorno diventa solo formale};
+\end{tikzpicture}}
+
+\newcommand{\VREVNonTuttoUguale}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\tit/\sub/\col in {-4.2/{gas}/{grana grossa}/pianoFisico,0/{qubit}/{coerenza locale}/corsoRosso,4.2/{ambiente}/{correlazioni}/pianoCodice}{%
+    \draw[corsoGrigio!55,rounded corners=4pt] (\x-1.55,-1.2) rectangle (\x+1.55,1.2);
+    \node[font=\bfseries\small,text=\col] at (\x,.55) {\tit};
+    \node[sussurro,align=center,text width=2.6cm] at (\x,-.45) {\sub};}
+  \node[etiR,align=center] at (0,-2.05) {stessa struttura descrittiva; meccanismi diversi};
+\end{tikzpicture}}
+
+\newcommand{\VREVCondizioniIniziali}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{6363}
+  \foreach \x/\lab/\spread in {-3.6/{preparazione speciale}/.35,3.6/{stati tipici}/1.0}{%
+    \draw[corsoGrigio!65,rounded corners=2pt] (\x-1.8,-1.2) rectangle (\x+1.8,1.2);
+    \foreach \i in {1,...,70}{\pgfmathsetmacro\px{\x-1.55+3.1*\spread*rnd}\pgfmathsetmacro\py{-1.0+2.0*rnd}\fill[corsoRosso!75] (\px,\py) circle (.9pt);}
+    \node[eti,align=center] at (\x,-1.65) {\lab};}
+  \draw[fR,line width=1.4pt] (-1.4,0)--(1.4,0);
+  \node[sussurro,align=center] at (0,-2.35) {il verso osservato dipende anche da come il sistema è preparato};
+\end{tikzpicture}}
+
+\newcommand{\VREVFrecciaTempo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoRosso,line width=2.4pt,-{Latex[length=3.2mm]}] (-5.2,0)--(5.2,0);
+  \node[etiR,anchor=north] at (5.2,-.25) {tempo osservato};
+  \draw[pianoCodice!55,line width=1pt,fill=pianoCodice!8] (-4.7,.25) -- (3.9,1.75) -- (3.9,-1.75) -- cycle;
+  \node[sussurro,align=center,text width=3.2cm] at (-3.5,1.55) {preparazione ordinata};
+  \node[sussurro,align=center,text width=3.2cm] at (2.7,2.1) {molti dettagli\\non seguiti};
+  \foreach \x in {-3.8,-2.5,-1.2,.2,1.6,3.0}{\fill[corsoRosso] (\x,{.25+.2*(\x+4)}) circle (1.8pt);}
+\end{tikzpicture}}
+
+\newcommand{\VREVSimulatore}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=5pt] (-5.7,-1.7) rectangle (-.25,1.7);
+  \draw[corsoGrigio!55,rounded corners=5pt] (.25,-1.7) rectangle (5.7,1.7);
+  \node[etiB] at (-3,1.25) {modello esteso};
+  \node[etiR] at (3,1.25) {modello ridotto};
+  \node[cartB,minimum width=3.5cm] at (-3,.25) {sistema + ambiente};
+  \node[cartR,minimum width=3.5cm] at (3,.25) {sistema osservato};
+  \node[sussurro,align=center,text width=4.3cm] at (-3,-.9) {più variabili e dettagli da gestire};
+  \node[sussurro,align=center,text width=4.3cm] at (3,-.9) {meno dati, leggi efficaci};
+  \draw[<->,corsoRosso,line width=1.4pt] (-.15,0)--(.15,0);
+\end{tikzpicture}}
+
+\newcommand{\VREVTreLivelli}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \y/\tit/\txt/\col in {1.25/{dinamica globale}/{come evolve l'insieme}/pianoTeorico,0/{descrizione ridotta}/{quali dati conserviamo}/pianoCodice,-1.25/{osservazione}/{quali esiti registriamo}/corsoRosso}{%
+    \node[draw=\col!70,fill=\col!10,rounded corners=3pt,minimum width=8.4cm,minimum height=.75cm,align=center] at (0,\y) {\textbf{\tit}\quad \txt};}
+  \draw[corsoGrigio!65,line width=1pt] (-4.8,.65)--(4.8,.65);
+  \draw[corsoGrigio!65,line width=1pt] (-4.8,-.65)--(4.8,-.65);
+  \node[sussurro,align=center] at (0,-2.35) {il modello deve dichiarare a quale livello appartiene ogni affermazione};
+\end{tikzpicture}}
+
+\newcommand{\VREVChiudereCerchio}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i/\x/\tit/\sub/\col in {1/-4.8/{pallina}/{pochi dati}/pianoFisico,2/-1.6/{gas}/{micro e macro}/pianoCodice,3/1.6/{qubit}/{stati e fasi}/pianoTeorico,4/4.8/{ambiente}/{correlazioni}/corsoRosso}{%
+    \node[draw=\col!70,fill=\col!10,rounded corners=4pt,minimum width=2.4cm,minimum height=1.1cm,align=center] (N\i) at (\x,.2) {\textbf{\tit}\\{\small \sub}};}
+  \draw[fR,line width=1.1pt] (N1)--(N2);
+  \draw[fR,line width=1.1pt] (N2)--(N3);
+  \draw[fR,line width=1.1pt] (N3)--(N4);
+  \node[etiR,align=center] at (0,-1.75) {la domanda rimane sempre: quali dati servono alla previsione?};
+\end{tikzpicture}}
+
+\newcommand{\VREVSintesiRipresa}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartB,minimum width=3.9cm] at (-3.2,1.0) {evoluzione dell'insieme};
+  \node[cartR,minimum width=3.9cm] at (3.2,1.0) {descrizione accessibile};
+  \draw[<->,corsoRosso,line width=1.5pt] (-1.0,1.0)--(1.0,1.0);
+  \draw[corsoGrigio!65,line width=1pt] (-5.2,-.15)--(5.2,-.15);
+  \node[sussurro,align=center,text width=4.7cm] at (-3.2,-1.05) {può essere reversibile nel modello più ampio};
+  \node[sussurro,align=center,text width=4.7cm] at (3.2,-1.05) {può perdere accesso alle informazioni necessarie al ritorno};
+  \node[etiR,align=center] at (0,-2.2) {dichiarare il livello di descrizione e i dati conservati};
+\end{tikzpicture}}
+
+
+% =====================================================================
+% Iterazione 10 -- Reversibilita' vista da informatici
+% =====================================================================
+
+\newcommand{\VINFRegistroIdeale}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=5pt] (-5.4,-1.65) rectangle (5.4,1.65);
+  \node[etiR] at (0,1.25) {modello ideale};
+  \foreach \x/\lab in {-3.2/{$q_1$},-1.6/{$q_2$},0/{$q_3$},1.6/{$q_4$},3.2/{$q_5$}}{%
+    \draw[pianoTeorico,line width=1.0pt] (\x,-.6)--(\x,.6);
+    \fill[corsoRosso] (\x,0) circle (3.2pt);
+    \node[sussurro] at (\x,-1.05) {\lab};}
+  \node[cartB,minimum width=3.1cm] at (0,-2.25) {solo registro + porte};
+\end{tikzpicture}}
+
+\newcommand{\VINFStatoRegistro}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=3.1cm] at (-3.7,1.1) {un qubit};
+  \node[cartB,minimum width=3.1cm] at (3.7,1.1) {registro};
+  \draw[pianoFisico,line width=1.2pt] (-4.35,-.25) circle (.85);
+  \draw[fR,line width=1.2pt] (-4.35,-.25)--(-3.75,.35);
+  \node[sussurro,align=center,text width=3.2cm] at (-3.7,-1.35) {una direzione\\sulla sfera};
+  \draw[corsoGrigio!60,rounded corners=3pt] (1.4,-1.0) rectangle (6.0,.55);
+  \foreach \x in {1.9,2.7,3.5,4.3,5.1}{\draw[pianoTeorico,line width=1pt] (\x,-.75)--(\x,.25);}
+  \draw[corsoRosso,line width=1.4pt] (2.0,-.15).. controls (3.1,.65) and (4.7,-.95) .. (5.4,.1);
+  \node[sussurro,align=center,text width=3.8cm] at (3.7,-1.35) {uno stato congiunto\\non una lista di valori};
+\end{tikzpicture}}
+
+\newcommand{\VINFProgrammaPassi}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartB,minimum width=2.1cm] (S0) at (-5,0) {stato};
+  \foreach \i/\x/\lab in {1/-2.8/{porta 1},2/-.6/{porta 2},3/1.6/{porta 3},4/3.8/{misura}}{%
+    \node[cartO,minimum width=1.7cm,minimum height=.85cm] (P\i) at (\x,0) {\lab};}
+  \draw[fR,line width=1.2pt] (S0)--(P1);
+  \draw[fR,line width=1.2pt] (P1)--(P2);
+  \draw[fR,line width=1.2pt] (P2)--(P3);
+  \draw[fR,line width=1.2pt] (P3)--(P4);
+  \node[sussurro,align=center] at (0,-1.55) {ogni passo trasforma lo stato del registro};
+\end{tikzpicture}}
+
+\newcommand{\VINFInversaProgramma}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=2.4cm] (A) at (-4.3,.55) {stato A};
+  \node[cartB,minimum width=2.4cm] (B) at (0,.55) {stato B};
+  \node[cartA,minimum width=2.4cm] (A2) at (4.3,.55) {stato A};
+  \draw[fR,line width=1.4pt] (A)--node[eti,above]{operazione} (B);
+  \draw[fB,line width=1.4pt] (B)--node[eti,above]{inversa} (A2);
+  \node[sussurro,align=center] at (0,-1.2) {non è il film al contrario: è una nuova operazione fisica};
+\end{tikzpicture}}
+
+\newcommand{\VINFRegistroChiuso}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoRosso,line width=1.2pt,rounded corners=5pt] (-5.2,-1.35) rectangle (5.2,1.35);
+  \node[etiR] at (0,1.8) {tutto ciò che conta è dentro il registro};
+  \node[cartB,minimum width=2.8cm] at (-3.2,.35) {stato};
+  \node[cartO,minimum width=2.8cm] at (0,.35) {porte note};
+  \node[cartB,minimum width=2.8cm] at (3.2,.35) {inversa};
+  \draw[fR,line width=1.2pt] (-1.85,.35)--(-1.35,.35);
+  \draw[fR,line width=1.2pt] (1.35,.35)--(1.85,.35);
+  \node[sussurro,align=center] at (0,-.85) {la domanda è difficile, ma resta controllabile in linea di principio};
+\end{tikzpicture}}
+
+\newcommand{\VINFComputerReale}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoRosso,line width=1.2pt,rounded corners=4pt] (-2.0,-.9) rectangle (2.0,.9);
+  \node[etiR] at (0,0) {registro};
+  \pgfmathsetseed{9191}
+  \foreach \i in {1,...,115}{\pgfmathsetmacro\a{360*rnd}\pgfmathsetmacro\r{1.4+2.7*rnd}\fill[pianoCodice!65] ({\r*cos(\a)},{\r*sin(\a)}) circle (1.0pt);}
+  \node[cartO,minimum width=3.1cm] at (0,-2.05) {ambiente fisico};
+  \node[sussurro,align=center] at (0,1.8) {materiali, controlli, vibrazioni, radiazione};
+\end{tikzpicture}}
+
+\newcommand{\VINFInterazioneAmbiente}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartB,minimum width=2.5cm] (R1) at (-4.0,.8) {registro};
+  \node[cartO,minimum width=2.5cm] (E1) at (-4.0,-.8) {ambiente};
+  \node[cartB,minimum width=2.5cm] (R2) at (3.5,.8) {registro};
+  \node[cartO,minimum width=2.5cm] (E2) at (3.5,-.8) {ambiente};
+  \draw[fR,line width=1.4pt] (-2.25,0)--(1.8,0);
+  \draw[corsoRosso,line width=1.4pt] (R2.south) .. controls (2.4,0) and (2.4,0) .. (E2.north);
+  \draw[corsoRosso,line width=1.4pt] (R2.south east) .. controls (4.55,0) and (4.55,0) .. (E2.north east);
+  \node[sussurro,align=center] at (0,-2.15) {l'interazione crea una relazione fra due parti della descrizione};
+\end{tikzpicture}}
+
+\newcommand{\VINFTracceAlternative}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartA,minimum width=1.8cm] (A) at (-4.6,1.0) {alternativa A};
+  \node[cartB,minimum width=1.8cm] (B) at (-4.6,-1.0) {alternativa B};
+  \node[cartO,minimum width=2.6cm] (EA) at (2.2,1.0) {ambiente a};
+  \node[cartO,minimum width=2.6cm] (EB) at (2.2,-1.0) {ambiente b};
+  \draw[fR,line width=1.3pt] (A)--(EA);
+  \draw[fR,line width=1.3pt] (B)--(EB);
+  \node[sussurro,align=center,text width=3.3cm] at (5.0,0) {se a e b sono distinguibili, l'ambiente porta una traccia};
+\end{tikzpicture}}
+
+\newcommand{\VINFTracciaNonCopia}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartR,minimum width=3.5cm] at (-3.4,.8) {non: copia leggibile};
+  \node[cartB,minimum width=3.5cm] at (3.4,.8) {sì: correlazione fisica};
+  \draw[corsoGrigio!65,line width=1pt] (0,-1.4)--(0,1.7);
+  \node[sussurro,align=center,text width=4cm] at (-3.4,-.55) {come un file\\scritto in chiaro};
+  \node[sussurro,align=center,text width=4cm] at (3.4,-.55) {come una relazione\\fra stati fisici};
+  \draw[corsoRosso,line width=1.4pt] (2.3,-1.15).. controls (3.4,-1.75) and (4.5,-1.15).. (4.5,-1.15);
+  \draw[corsoRosso,line width=1.4pt] (2.3,-1.15).. controls (3.4,-.55) and (4.5,-1.15).. (4.5,-1.15);
+\end{tikzpicture}}
+
+\newcommand{\VINFRegistroPiuAmbiente}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=5pt] (-5.4,-1.55) rectangle (5.4,1.55);
+  \node[etiR] at (0,1.95) {stato congiunto};
+  \node[cartB,minimum width=2.8cm] at (-2.7,0) {registro};
+  \node[cartO,minimum width=2.8cm] at (2.7,0) {ambiente};
+  \draw[corsoRosso,line width=1.6pt] (-1.25,.45).. controls (0,.95) and (1.25,.95).. (1.25,.45);
+  \draw[corsoRosso,line width=1.6pt] (-1.25,-.45).. controls (0,-.95) and (1.25,-.95).. (1.25,-.45);
+  \node[sussurro,align=center] at (0,-2.25) {alcune informazioni sono nelle relazioni fra le due parti};
+\end{tikzpicture}}
+
+\newcommand{\VINFProgrammatoreLocale}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoRosso,line width=1.1pt,rounded corners=4pt] (-5.1,-1.4) rectangle (-.4,1.4);
+  \draw[pianoCodice!50,line width=1.0pt,rounded corners=4pt,dashed] (.4,-1.4) rectangle (5.1,1.4);
+  \node[cartB,minimum width=2.6cm] at (-2.75,.35) {registro};
+  \node[cartO,minimum width=2.6cm] at (2.75,.35) {ambiente};
+  \node[sussurro,align=center] at (-2.75,-.75) {porte e misure\\disponibili};
+  \node[sussurro,align=center] at (2.75,-.75) {non indirizzabile\\come il registro};
+  \draw[fR,line width=1.2pt] (-.2,0)--(.25,0);
+  \node[etiR,align=center] at (0,-2.05) {il punto di vista operativo è locale};
+\end{tikzpicture}}
+
+\newcommand{\VINFDecoInformatica}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartB,minimum width=3.2cm] at (-4.0,.9) {relazioni nel registro};
+  \node[cartO,minimum width=3.2cm] at (0,.9) {correlazioni esterne};
+  \node[cartR,minimum width=3.2cm] at (4.0,.9) {coerenza locale ridotta};
+  \draw[fR,line width=1.2pt] (-2.25,.9)--(-1.65,.9);
+  \draw[fR,line width=1.2pt] (1.65,.9)--(2.25,.9);
+  \node[sussurro,align=center,text width=3.2cm] at (-4.0,-.7) {ciò che serve\\al calcolo};
+  \node[sussurro,align=center,text width=3.2cm] at (0,-.7) {si lega a parti\\non controllate};
+  \node[sussurro,align=center,text width=3.2cm] at (4.0,-.7) {il registro da solo\\perde interferenza};
+\end{tikzpicture}}
+
+\newcommand{\VINFLogClassico}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!60,rounded corners=4pt] (-4.2,-1.45) rectangle (4.2,1.45);
+  \node[etiR] at (0,1.05) {log};
+  \foreach \y/\txt in {.45/{porta 12 applicata},-.15/{controllo inviato},-.75/{errore rilevato}}{%
+    \node[anchor=west,font=\footnotesize,text=corsoTesto] at (-3.55,\y) {-- \txt};}
+  \node[sussurro,align=center] at (0,-2.05) {utile per sapere che cosa è accaduto, non per ricostruire ogni stato fisico};
+\end{tikzpicture}}
+
+\newcommand{\VINFLogNonBasta}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartR,minimum width=3.1cm] at (-3.4,.75) {sapere};
+  \node[cartB,minimum width=3.1cm] at (3.4,.75) {controllare};
+  \draw[corsoGrigio!60,line width=1pt] (0,-1.5)--(0,1.6);
+  \node[sussurro,align=center,text width=4.2cm] at (-3.4,-.45) {``è avvenuta\\un'interazione''};
+  \node[sussurro,align=center,text width=4.2cm] at (3.4,-.45) {agire sullo\\stato congiunto};
+  \node[etiR,align=center] at (0,-2.1) {per invertire serve il secondo lato};
+\end{tikzpicture}}
+
+\newcommand{\VINFServirebbe}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\tit/\sub/\col in {-4.0/{dinamica}/{che cosa ha agito}/pianoFisico,0/{accesso}/{quali parti coinvolte}/pianoCodice,4.0/{inversa}/{operazione congiunta}/pianoTeorico}{%
+    \node[draw=\col!75,fill=\col!10,rounded corners=4pt,minimum width=3.2cm,minimum height=1.05cm,align=center] at (\x,.35) {\textbf{\tit}\\{\small \sub}};}
+  \draw[fR,line width=1.2pt] (-2.2,.35)--(-1.75,.35);
+  \draw[fR,line width=1.2pt] (1.75,.35)--(2.2,.35);
+  \node[sussurro,align=center] at (0,-1.55) {il ritorno quantistico richiede informazione fisica e controllo, oltre alla cronologia};
+\end{tikzpicture}}
+
+\newcommand{\VINFRollbackConfronto}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=4pt] (-5.6,-1.7) rectangle (-.3,1.7);
+  \draw[corsoGrigio!55,rounded corners=4pt] (.3,-1.7) rectangle (5.6,1.7);
+  \node[etiB] at (-2.95,1.22) {ripristino classico};
+  \node[etiR] at (2.95,1.22) {inversione quantistica aperta};
+  \node[cartB,minimum width=2.8cm] at (-2.95,.3) {stato + log};
+  \draw[fR,line width=1.2pt] (-2.95,-.15)--(-2.95,-.65);
+  \node[sussurro,align=center] at (-2.95,-1.05) {ripristino\\dati memorizzati};
+  \node[cartR,minimum width=2.8cm] at (2.95,.3) {registro + ambiente};
+  \draw[fR,line width=1.2pt] (2.95,-.15)--(2.95,-.65);
+  \node[sussurro,align=center] at (2.95,-1.05) {controllo dello\\stato congiunto};
+\end{tikzpicture}}
+
+\newcommand{\VINFAmbientePiccolo}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartB,minimum width=2.4cm] (R) at (-3.2,.45) {registro};
+  \node[cartO,minimum width=2.4cm] (E) at (1.2,.45) {ambiente piccolo};
+  \draw[corsoRosso,line width=1.4pt] (R)--(E);
+  \node[traccia,scale=1.2] at (-1.0,-.75) {};
+  \node[sussurro,align=center] at (0,-1.7) {una sola traccia esterna: posso provare a includerla nel modello};
+\end{tikzpicture}}
+
+\newcommand{\VINFAmbientePiccoloInversa}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartB,minimum width=2.3cm] (RE) at (-3.6,.45) {registro + E};
+  \node[cartO,minimum width=2.3cm] (INT) at (0,.45) {interazione};
+  \node[cartB,minimum width=2.3cm] (REC) at (3.6,.45) {recupero};
+  \draw[fR,line width=1.3pt] (RE)--(INT);
+  \draw[fB,line width=1.3pt] (INT)--node[eti,above]{inversa su tutto} (REC);
+  \node[sussurro,align=center] at (0,-1.45) {il ritorno richiede di trattare insieme registro e ambiente coinvolto};
+\end{tikzpicture}}
+
+\newcommand{\VINFAmbienteDue}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartB,minimum width=2.2cm] at (-3.8,0) {registro};
+  \node[cartO,minimum width=2.1cm] at (.6,.8) {$E_1$};
+  \node[cartO,minimum width=2.1cm] at (.6,-.8) {$E_2$};
+  \draw[corsoRosso,line width=1.3pt] (-2.65,.1)--(-.55,.8);
+  \draw[corsoRosso,line width=1.3pt] (-2.65,-.1)--(-.55,-.8);
+  \node[sussurro,align=center] at (2.9,0) {il numero di relazioni\\da controllare aumenta};
+\end{tikzpicture}}
+
+\newcommand{\VINFAmbienteMolti}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{7474}
+  \node[cartB,minimum width=1.9cm] at (-4.7,0) {registro};
+  \foreach \i in {1,...,110}{%
+    \pgfmathsetmacro\x{-2.3+6.7*rnd}\pgfmathsetmacro\y{-1.65+3.3*rnd}
+    \coordinate (Q\i) at (\x,\y);
+    \fill[pianoCodice!65] (Q\i) circle (.9pt);}
+  \foreach \i in {1,...,30}{\pgfmathtruncatemacro\a{1+int(110*rnd)}\draw[pianoCodice!35,line width=.45pt] (-3.75,0)--(Q\a);}
+  \node[sussurro,align=center,text width=5.2cm] at (1.2,-2.25) {l'informazione utile al ritorno è distribuita in molte correlazioni};
+\end{tikzpicture}}
+
+\newcommand{\VINFComandiDiversi}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[corsoGrigio!55,rounded corners=4pt] (-5.6,-1.8) rectangle (-.35,1.8);
+  \draw[corsoGrigio!55,rounded corners=4pt] (.35,-1.8) rectangle (5.6,1.8);
+  \node[etiB] at (-3.0,1.35) {registro};
+  \node[etiO] at (3.0,1.35) {ambiente};
+  \foreach \x/\lab in {-4.4/{H},-3.45/{X},-2.5/{C},-1.55/{M}}{\node[cartB,minimum width=.75cm] at (\x,.15) {\lab};}
+  \node[sussurro,align=center,text width=4.2cm] at (-3.0,-1.0) {oggetti indirizzabili\\con comandi progettati};
+  \pgfmathsetseed{6161}
+  \foreach \i in {1,...,100}{\pgfmathsetmacro\x{.7+4.8*rnd}\pgfmathsetmacro\y{-1.15+2.2*rnd}\fill[pianoCodice!65] (\x,\y) circle (.8pt);}
+  \node[sussurro,align=center,text width=4.2cm] at (3.0,-1.0) {molte parti senza\\interfaccia di controllo};
+\end{tikzpicture}}
+
+
+\newcommand{\VINFSegnaleRitorno}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[cartR,minimum width=3.2cm] at (-3.9,.8) {perdita apparente};
+  \node[cartO,minimum width=3.2cm] at (0,.8) {informazione diffusa};
+  \node[cartB,minimum width=3.2cm] at (3.9,.8) {ritorno difficile};
+  \draw[fR,line width=1.2pt] (-2.2,.8)--(-1.65,.8);
+  \draw[fR,line width=1.2pt] (1.65,.8)--(2.2,.8);
+  \node[sussurro,align=center] at (0,-.85) {distinguere informazione presente, accessibile e controllabile};
+\end{tikzpicture}}
+
