@@ -1,0 +1,149 @@
+% !TeX root = ../Modulo_03_Circuiti_quantistici.tex
+% Cornice e palette della lezione Simulare il mondo; contenuti matematici.
+\usefonttheme{professionalfonts}
+\usepackage{microtype}
+\usepackage{type1cm}
+\usepackage{adjustbox}
+\setbeamersize{text margin left=.9cm,text margin right=.9cm}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\braket}[2]{\left\langle#1\middle|#2\right\rangle}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\renewcommand{\siglamodulo}{Q0}
+\renewcommand{\capitolocorrente}{Circuiti quantistici}
+\hypersetup{pdftitle={Circuiti quantistici},pdfauthor={Marzio De Corato; Danilo Bruschi},pdflang={it-IT},bookmarksopen=true,bookmarksopenlevel=1,pdfstartview=Fit}
+
+% ============================================================================
+% Contesto e barra di navigazione
+% ============================================================================
+\def\ParteCorrente{1}
+\def\NavPrevSection{0}
+\def\NavNextSection{1}
+\def\NavCoverTarget{frontespizio}
+\newcommand{\NavContesto}[3]{\def\NavPrevSection{#1}\def\NavNextSection{#2}\def\NavCoverTarget{#3}}
+\newcommand{\NavBarra}{\leavevmode\hbox{%
+\begin{beamercolorbox}[wd=.25\paperwidth,ht=.22cm,dp=.09cm,center]{author in head/foot}\fontsize{6}{7}\selectfont De Corato, Bruschi (UniMi)\end{beamercolorbox}%
+\begin{beamercolorbox}[wd=.55\paperwidth,ht=.22cm,dp=.09cm,center]{title in head/foot}\fontsize{6.4}{7.2}\selectfont
+\ifnum\NavPrevSection>0\hyperlink{sezione\NavPrevSection}{$\langle$\ Sezione}\else{\color{gray}$\langle$\ Sezione}\fi\hspace{.23cm}
+\hyperlink{indice}{Indice}\hspace{.23cm}\hyperlink{indiceparte\ParteCorrente}{Parte}\hspace{.23cm}
+\hyperlink{\NavCoverTarget}{Copertina}\hspace{.23cm}
+\ifnum\NavNextSection>0\hyperlink{sezione\NavNextSection}{Sezione\ $\rangle$}\else{\color{gray}Sezione\ $\rangle$}\fi
+\end{beamercolorbox}%
+\begin{beamercolorbox}[wd=.20\paperwidth,ht=.22cm,dp=.09cm,center]{date in head/foot}\fontsize{6.4}{7.2}\selectfont
+\hyperlinkslideprev{\makebox[.55cm]{$\langle$}}\makebox[1.1cm]{\insertframenumber/\inserttotalframenumber}\hyperlinkslidenext{\makebox[.55cm]{$\rangle$}}\end{beamercolorbox}}}
+\setbeamertemplate{footline}{\NavBarra}
+
+% ============================================================================
+% Slide con testo a sinistra, diagramma a destra e didascalia
+% ============================================================================
+\newcommand{\Lezione}[5]{%
+\begin{frame}[label=#1]\frametitle{#2}
+\vspace{.18cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.55\textwidth}\fontsize{11.2}{14}\selectfont\framecompatto #3\end{column}
+\begin{column}{.41\textwidth}\centering\vspace{.08cm}\resizebox{\linewidth}{!}{#4}\end{column}
+\end{columns}
+\vfill
+\if\relax\detokenize{#5}\relax\else
+{\color{corsoGrigio}\rule{\textwidth}{.5pt}}\par\vspace{.06cm}
+{\fontsize{10.1}{12.4}\selectfont\color{pianoFisico}\raggedright #5\par}\fi
+\vspace{.12cm}
+\end{frame}}
+
+% ============================================================================
+% Voci degli indici ipertestuali
+% ============================================================================
+\newcommand{\IndiceVoce}[2]{\par\vspace{.08cm}\noindent\makebox[.48cm][l]{\color{corsoRosso}\small #1}\parbox[t]{5.9cm}{\fontsize{11}{13.8}\selectfont\raggedright\hyperlink{sezione#1}{#2}}\par\vspace{.04cm}{\color{corsoGrigio}\rule{6.25cm}{.4pt}}}
+
+% ============================================================================
+% Copertine illustrate delle sezioni e delle parti
+% ============================================================================
+\newcommand{\CopertinaSezione}[4]{%
+\begin{frame}[plain,label=sezione#1]\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[corsoRosso] (current page.north west) rectangle ([yshift=-.14cm]current page.north east);
+\node[anchor=north west,text=corsoRosso,font=\fontsize{10}{12}\selectfont] at ([xshift=1cm,yshift=-1.1cm]current page.north west) {SEZIONE #1};
+\node[anchor=north west,text=corsoRosso,text width=7.5cm,align=left,font=\fontsize{24}{28}\selectfont,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}] (titolosezione) at ([xshift=1cm,yshift=-2cm]current page.north west) {#2};
+\node[anchor=north west,text=corsoTesto!85,text width=7.1cm,align=left,font=\fontsize{13}{17}\selectfont,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}] at ([yshift=-.55cm]titolosezione.south west) {#3};
+\node at ([xshift=4.1cm,yshift=-.1cm]current page.center) {\resizebox{6.4cm}{!}{#4}};
+\node[anchor=south west,inner sep=0] at (current page.south west) {\NavBarra};
+\end{tikzpicture}\end{frame}}
+\newcommand{\CopertinaParte}[4]{%
+\begin{frame}[plain,label=parte#1]\begin{tikzpicture}[remember picture,overlay]
+\fill[corsoGrigioChiaro] (current page.south west) rectangle (current page.north east);
+\fill[corsoRosso] (current page.north west) rectangle ([yshift=-.14cm]current page.north east);
+\node[anchor=north west,text=corsoRosso,text width=7.5cm,align=left,font=\fontsize{25}{30}\selectfont,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}] (titoloparte) at ([xshift=1cm,yshift=-1.5cm]current page.north west) {#2};
+\node[anchor=north west,text=corsoTesto!85,text width=7.1cm,align=left,font=\fontsize{13}{17}\selectfont,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}] at ([yshift=-.7cm]titoloparte.south west) {#3};
+\node at ([xshift=4.1cm]current page.center) {\resizebox{6.4cm}{!}{#4}};
+\node[anchor=south west,inner sep=0] at (current page.south west) {\NavBarra};
+\end{tikzpicture}\end{frame}}
+
+% ============================================================================
+% Copertina generale: disegno TikZ e metadati del corso
+% ============================================================================
+\newcommand{\CopertinaGenerale}{\begin{frame}[plain,label=frontespizio]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[corsoRosso] (current page.north west) rectangle ([yshift=-.14cm]current page.north east);
+\node[anchor=north west,text=corsoTesto!70,font=\fontsize{10}{12}\selectfont] at ([xshift=1cm,yshift=-.75cm]current page.north west) {Quantum e Post-Quantum Computing};
+\node[anchor=north west,text=corsoRosso,text width=7.5cm,align=left,font=\fontsize{32}{37}\selectfont\bfseries] at ([xshift=1cm,yshift=-1.9cm]current page.north west) {Circuiti\\quantistici};
+\node[anchor=north west,text=corsoTesto,text width=7cm,align=left,font=\fontsize{18}{23}\selectfont] at ([xshift=1cm,yshift=-4.6cm]current page.north west) {Operazioni, interferenza\\e primi algoritmi};
+\node[anchor=south west,text=corsoTesto,align=left,font=\fontsize{10}{13}\selectfont] at ([xshift=1cm,yshift=1cm]current page.south west) {Marzio De Corato\quad Danilo Bruschi\\Università degli Studi di Milano};
+\begin{scope}[shift={([xshift=4cm]current page.center)}]
+\shade[inner color=white,outer color=corsoAzzurroChiaro!75] (0,.9) circle (1.85);
+\draw[pianoFisico!60] (0,.9) circle (1.85);
+\draw[pianoFisico!35,dashed] (1.85,.9) arc (0:180:1.85 and .55);
+\draw[pianoFisico!70] (-1.85,.9) arc (180:360:1.85 and .55);
+\draw[pianoFisico!35,->] (0,-1.1)--(0,3.1);
+\draw[corsoRosso,line width=1.8pt,-{Latex[length=3mm]}] (0,.9)--(1.05,2.34);
+\draw[pianoTeorico,dashed] (1.05,2.34)--(1.05,.9);
+\fill[corsoRosso] (1.05,2.34) circle (3pt);
+
+\draw[pianoFisico!80,line width=.8pt] (-2.1,-1.8)--(2.0,-1.8);
+\draw[pianoFisico!80,line width=.8pt] (-2.1,-2.8)--(2.0,-2.8);
+\node[draw=pianoFisico,fill=corsoAzzurroChiaro,minimum size=.58cm,text=pianoFisico] at (-1.2,-1.8) {$H$};
+\draw[corsoRosso,line width=1pt] (0,-1.8)--(0,-2.8);
+\fill[corsoRosso] (0,-1.8) circle (2.5pt);
+\draw[corsoRosso,fill=white,line width=1pt] (0,-2.8) circle (.15);
+\draw[corsoRosso,line width=1pt] (0,-2.95)--(0,-2.65);
+\draw[corsoRosso,line width=1pt] (-.15,-2.8)--(.15,-2.8);
+\node[draw=pianoTeorico,fill=white,minimum size=.58cm,text=pianoTeorico] at (1.2,-1.8) {$P$};
+\node[text=corsoTesto!65,font=\fontsize{9}{11}\selectfont] at (0,-3.35) {Dallo stato al programma};
+\draw[corsoRosso,->,line width=.9pt] (0,-1.05)--(0,-1.4);
+\end{scope}
+\node[anchor=south east,text=corsoTesto!60,font=\fontsize{6}{7}\selectfont] at ([xshift=-.8cm,yshift=.5cm]current page.south east) {Materiale distribuito con licenza CC BY-NC-SA 4.0};
+\node[anchor=south west,inner sep=0] at (current page.south west) {\NavBarra};
+\end{tikzpicture}\end{frame}}
+
+
+% ============================================================================
+% Slide con diagramma disposto su tutta la larghezza
+% ============================================================================
+\newcommand{\Panorama}[5]{\begin{frame}[label=#1]\frametitle{#2}\vspace{.15cm}{\fontsize{11.2}{14}\selectfont\framecompatto #3}\par\vspace{.12cm}\begin{center}\adjustbox{max width=.92\textwidth,max height=3.5cm}{#4}\end{center}\vfill{\fontsize{10.1}{12.4}\selectfont\color{pianoFisico}#5}\vspace{.12cm}\end{frame}}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\I}{\mathbb I}
+\newcommand{\CNOT}{\mathrm{CNOT}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\CZ}{\mathrm{CZ}}
+
+\errorcontextlines=50
+
+
+% ============================================================================
+% Caratteri greci nel testo UTF-8
+% ============================================================================
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}

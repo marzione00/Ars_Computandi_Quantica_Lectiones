@@ -1,0 +1,542 @@
+% !TeX root = ../Modulo_03_Circuiti_quantistici.tex
+% Sezione 10: Costruire operazioni più complesse
+% Ogni slide contiene, in ordine: chiave, titolo, testo, figura, didascalia.
+% La chiave conserva i collegamenti interni. Le figure sono in figure/sezione_XX/.
+
+\NavContesto{9}{11}{sezione10}
+\section{Costruire operazioni più complesse}
+% -----------------------------------------------------------------------------
+% Copertina della sezione 10
+\CopertinaSezione{10}%
+{Costruire operazioni più complesse}%
+{%
+Le decomposizioni permettono di esprimere una trasformazione assegnata mediante porte più semplici, conservandone l’azione e le fasi necessarie.%
+}%
+{\input{figure/sezione_10/copertina}}
+
+% -----------------------------------------------------------------------------
+% Slide c188: La trasformazione generale di un qubit
+\Lezione{c188}%
+{La trasformazione generale di un qubit}%
+{%
+Usiamo il teorema di decomposizione di Eulero: ogni unitaria a un qubit può essere scritta come
+\[U=e^{i\gamma}R_z(\alpha)R_y(\beta)R_z(\delta).\]
+La fase globale aggiunge un parametro ai tre della rotazione. Nel circuito l'ordine è $R_z(\delta)$, $R_y(\beta)$, $R_z(\alpha)$.
+
+Assumiamo il risultato generale e svolgiamo il prodotto, la scelta degli angoli per H e la verifica della porta ottenuta.%
+}%
+{\input{figure/sezione_10/c188}}%
+{%
+La dimostrazione generale del teorema è un approfondimento; le sue applicazioni qui usate vengono calcolate esplicitamente.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c189: Il prodotto delle prime due rotazioni
+\Lezione{c189}%
+{Il prodotto delle prime due rotazioni}%
+{%
+Poniamo $c=\cos(\beta/2)$, $s=\sin(\beta/2)$. Allora
+\[R_y(\beta)R_z(\delta)=\begin{pmatrix}c&-s\\s&c\end{pmatrix}\begin{pmatrix}e^{-i\delta/2}&0\\0&e^{i\delta/2}\end{pmatrix}\]
+\[=\begin{pmatrix}ce^{-i\delta/2}&-se^{i\delta/2}\\se^{-i\delta/2}&ce^{i\delta/2}\end{pmatrix}.\]
+La moltiplicazione a destra assegna una fase a ciascuna colonna.%
+}%
+{\input{figure/sezione_10/c189}}%
+{%
+La figura illustra la rotazione centrale. Il prodotto matriciale conserva anche le fasi delle colonne.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c190: Il prodotto completo di Eulero
+\Lezione{c190}%
+{Il prodotto completo di Eulero}%
+{%
+Moltiplicando a sinistra per $R_z(\alpha)$ otteniamo
+\[\begin{pmatrix}
+ce^{-i(\alpha+\delta)/2}&-se^{-i(\alpha-\delta)/2}\\
+se^{i(\alpha-\delta)/2}&ce^{i(\alpha+\delta)/2}
+\end{pmatrix}.\]
+La prima riga acquisisce $e^{-i\alpha/2}$, la seconda $e^{i\alpha/2}$. Il fattore $e^{i\gamma}$ moltiplica poi tutti gli elementi.%
+}%
+{\input{figure/sezione_10/c190}}%
+{%
+Confrontando questa matrice con U si ricavano modulo e fasi dei coefficienti.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c191: Scegliere gli angoli per la Hadamard
+\Lezione{c191}%
+{Scegliere gli angoli per la Hadamard}%
+{%
+Tutti gli elementi di H hanno modulo $1/\sqrt2$: scegliamo quindi $\cos(\beta/2)=\sin(\beta/2)=1/\sqrt2$, ossia $\beta=\pi/2$.
+
+Possiamo porre $\alpha=0$ e chiedere che il rapporto fra gli elementi della prima riga sia 1:
+\[\frac{-e^{i\delta/2}}{e^{-i\delta/2}}=-e^{i\delta}=1.\]
+Una scelta è $\delta=\pi$. L'elemento in alto a sinistra diventa $-i/\sqrt2$; per ottenere $1/\sqrt2$ scegliamo $e^{i\gamma}=i$.%
+}%
+{\input{figure/sezione_10/c191}}%
+{%
+La successiva moltiplicazione verifica anche gli altri elementi, senza dedurli dal solo confronto dei moduli.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c192: Esempio: la decomposizione di H
+\Lezione{c192}%
+{Esempio: la decomposizione di H}%
+{%
+Con $\beta=\pi/2$, $\delta=\pi$ e $\alpha=0$:
+\[R_y(\pi/2)R_z(\pi)
+=\frac{-i}{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}\]
+\[=\frac{-i}{\sqrt2}\begin{pmatrix}1\cdot1+(-1)\cdot0&1\cdot0+(-1)(-1)\\1\cdot1+1\cdot0&1\cdot0+1\cdot(-1)\end{pmatrix}\]
+\[=\frac{-i}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=-iH.\]
+Il fattore $e^{i\pi/2}=i$ restituisce esattamente H.%
+}%
+{\input{figure/sezione_10/c192}}%
+{%
+La sequenza di rotazioni e la rotazione attorno all’asse intermedio descrivono la stessa porta a meno della fase indicata.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c193: Quando una fase globale diventa relativa
+\Lezione{c193}%
+{Quando una fase globale diventa relativa}%
+{%
+Sul solo bersaglio, U e $e^{i\gamma}U$ producono lo stesso stato fisico.
+
+Le versioni controllate sono però
+\[CU=\diag(\I,U),\]
+\[C(e^{i\gamma}U)=\diag(\I,e^{i\gamma}U).\]
+Il secondo blocco ha una fase diversa dal primo: sul registro questa fase è relativa.%
+}%
+{\input{figure/sezione_10/c193}}%
+{%
+La decomposizione di una porta controllata deve conservare anche la fase globale della porta di partenza.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c194: Esempio: controllare il segno meno
+\Lezione{c194}%
+{Esempio: controllare il segno meno}%
+{%
+La matrice controllata è $C(-\I)=\diag(1,1,-1,-1)=Z\otimes\I$. Agendo su $\ket+\ket0$:
+\[\frac{\ket{00}+\ket{10}}{\sqrt2}\longmapsto
+\frac{\ket{00}-\ket{10}}{\sqrt2}=\ket-\ket0.\]
+Per leggere X applichiamo H al controllo:
+\[H\ket-=\frac12\binom{1-1}{1+1}=\ket1.\]
+Senza la porta controllata, $H\ket+=\ket0$. La misura distingue i due circuiti con certezza.%
+}%
+{\input{figure/sezione_10/c194}}%
+{%
+L’esempio spiega perché una fase eliminata troppo presto può cambiare il circuito composto.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c195: Le condizioni da imporre ai due rami
+\Lezione{c195}%
+{Le condizioni da imporre ai due rami}%
+{%
+Cerchiamo un circuito che applichi C, una X controllata, B, una seconda X controllata e infine A.
+
+Se il controllo vale 0, le due X non agiscono e il bersaglio deve ricevere $ABC=\I$.
+
+Se il controllo vale 1, la sequenza deve dare $AXBXC=e^{-i\gamma}U$. Una porta $P(\gamma)$ sul controllo completerà il fattore di fase. Le due condizioni guidano la scelta dei tre fattori.%
+}%
+{\input{figure/sezione_10/c195}}%
+{%
+Prima fissiamo l’azione richiesta su ciascun settore del controllo; poi costruiamo i fattori.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c196: Tre fattori per una porta controllata
+\Lezione{c196}%
+{Tre fattori per una porta controllata}%
+{%
+Scriviamo $U=e^{i\gamma}R_z(\alpha)R_y(\beta)R_z(\delta)$ e definiamo
+\[A=R_z(\alpha)R_y(\beta/2),\]
+\[B=R_y(-\beta/2)R_z(-(\alpha+\delta)/2),\]
+\[C=R_z((\delta-\alpha)/2).\]
+Mostreremo che $ABC=\I$ e $AXBXC=e^{-i\gamma}U$.%
+}%
+{\input{figure/sezione_10/c196}}%
+{%
+I nomi A, B e C indicano porte a un qubit. Il loro ordine nel circuito è inverso a quello nel prodotto.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c197: La verifica di ABC
+\Lezione{c197}%
+{La verifica di ABC}%
+{%
+Nel prodotto le due rotazioni adiacenti attorno a Y si cancellano:
+\[ABC=R_z(\alpha)R_z(-(\alpha+\delta)/2)R_z((\delta-\alpha)/2).\]
+L'angolo totale vale
+\[\alpha-\frac{\alpha+\delta}{2}+\frac{\delta-\alpha}{2}=0.\]
+Pertanto $ABC=R_z(0)=\I$.%
+}%
+{\input{figure/sezione_10/c197}}%
+{%
+Questo è il comportamento richiesto quando il controllo vale zero.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c198: Verificare XYX e XZX
+\Lezione{c198}%
+{Verificare XYX e XZX}%
+{%
+La moltiplicazione a sinistra per X scambia le righe:
+\[XY=\begin{pmatrix}i&0\\0&-i\end{pmatrix},\qquad XZ=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.\]
+Moltiplicando a destra si scambiano le colonne:
+\[XYX=\begin{pmatrix}0&i\\-i&0\end{pmatrix}=-Y,\]
+\[XZX=\begin{pmatrix}-1&0\\0&1\end{pmatrix}=-Z.\]
+Le due operazioni invertono il verso degli assi Y e Z.%
+}%
+{\input{figure/sezione_10/c198}}%
+{%
+La verifica matriciale stabilisce il segno da usare nelle rotazioni coniugate.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c199: Il cambio di segno degli angoli
+\Lezione{c199}%
+{Il cambio di segno degli angoli}%
+{%
+Per $\sigma=Y$ oppure Z, abbiamo $X\sigma X=-\sigma$. Nella forma chiusa della rotazione:
+\[XR_\sigma(t)X=X\left(\cos\frac t2\I-i\sin\frac t2\sigma\right)X\]
+\[=\cos\frac t2\I+i\sin\frac t2\sigma=R_\sigma(-t).\]
+L'ultima uguaglianza usa $\cos(-t/2)=\cos(t/2)$ e $\sin(-t/2)=-\sin(t/2)$.%
+}%
+{\input{figure/sezione_10/c199}}%
+{%
+Queste relazioni permettono di far attraversare una X alle rotazioni mantenendo il controllo delle fasi.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c200: La verifica di AXBXC
+\Lezione{c200}%
+{La verifica di AXBXC}%
+{%
+Poniamo $q=(\alpha+\delta)/2$. Inserendo $X^2=\I$ fra i due fattori di B:
+\[XBX=(XR_y(-\beta/2)X)(XR_z(-q)X)\]
+\[=R_y(\beta/2)R_z(q).\]
+Moltiplicando per A e C:
+\[AXBXC=R_z(\alpha)R_y(\beta/2)R_y(\beta/2)\]
+\[\hspace{6mm}R_z(q)R_z((\delta-\alpha)/2).\]
+Gli angoli si sommano a $\beta$ e a $q+(\delta-\alpha)/2=\delta$, dando $e^{-i\gamma}U$.%
+}%
+{\input{figure/sezione_10/c200}}%
+{%
+Gli angoli delle due coppie adiacenti si sommano rispettivamente a β e δ.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c201: Il circuito della U controllata
+\Lezione{c201}%
+{Il circuito della U controllata}%
+{%
+Sul bersaglio applichiamo C, CNOT, B, CNOT, A. Sul controllo inseriamo $P(\gamma)$.
+
+Con controllo 0 il bersaglio riceve $ABC=\I$. Con controllo 1 riceve $AXBXC=e^{-i\gamma}U$ e la fase sul controllo completa il fattore mancante.%
+}%
+{\input{figure/sezione_10/c201}}%
+{%
+Il circuito realizza CU su ogni ingresso grazie alla linearità.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c202: La fase corretta su un controllo sovrapposto
+\Lezione{c202}%
+{La fase corretta su un controllo sovrapposto}%
+{%
+Per un controllo $u\ket0+v\ket1$ e un bersaglio $\ket\psi$, le porte sul bersaglio danno
+\[u\ket0\ket\psi+ve^{-i\gamma}\ket1U\ket\psi.\]
+La porta $P(\gamma)$ moltiplica il secondo termine per $e^{i\gamma}$:
+\[u\ket0\ket\psi+ve^{i\gamma}e^{-i\gamma}\ket1U\ket\psi\]
+\[=u\ket0\ket\psi+v\ket1U\ket\psi.\]
+Si ottiene l'azione di CU anche quando il controllo è in sovrapposizione.%
+}%
+{\input{figure/sezione_10/c202}}%
+{%
+La verifica tiene conto della fase relativa fra i due valori del controllo.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c203: Esempio: costruire una rotazione controllata
+\Lezione{c203}%
+{Esempio: costruire una rotazione controllata}%
+{%
+Scegliamo $U=R_y(\pi/2)$, dunque $\alpha=\delta=\gamma=0$ e $\beta=\pi/2$. I fattori diventano
+\[A=R_y(\pi/4),\quad B=R_y(-\pi/4),\quad C=\I.\]
+Con controllo 0:
+\[AB=R_y(\pi/4-\pi/4)=\I.\]
+Con controllo 1, usando $XR_y(-\pi/4)X=R_y(\pi/4)$:
+\[AXBX=R_y(\pi/4)R_y(\pi/4)=R_y(\pi/2).\]%
+}%
+{\input{figure/sezione_10/c203}}%
+{%
+In questo esempio la fase γ è nulla, quindi non occorre una porta di fase sul controllo.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c204: Esempio: la rotazione controllata su +0
+\Lezione{c204}%
+{Esempio: la rotazione controllata su +0}%
+{%
+Il ramo con controllo 0 lascia il bersaglio in 0. Nel ramo con controllo 1:
+\[R_y(\pi/2)\ket0=\frac1{\sqrt2}\binom11=\ket+.\]
+Applicando la linearità all'ingresso $\ket+\ket0$:
+\[CU\ket+\ket0=\frac{\ket{00}}{\sqrt2}
++\frac{\ket{10}+\ket{11}}2.\]
+Le quattro probabilità sono $1/2,0,1/4,1/4$, la cui somma vale uno.%
+}%
+{\input{figure/sezione_10/c204}}%
+{%
+Il medesimo circuito conserva il primo ramo e ruota il bersaglio nel secondo.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c205: La porta Toffoli
+\Lezione{c205}%
+{La porta Toffoli}%
+{%
+La Toffoli ha due controlli e un bersaglio:
+\[\ket{a,b,c}\longmapsto\ket{a,b,c\oplus ab}.\]
+Il bersaglio viene invertito quando entrambi i controlli valgono 1. Gli stati 110 e 111 si scambiano, mentre gli altri sei rimangono invariati.%
+}%
+{\input{figure/sezione_10/c205}}%
+{%
+Con c = 0 il bersaglio contiene AND(a,b), mentre i due ingressi vengono conservati.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c206: Una radice quadrata di X
+\Lezione{c206}%
+{Una radice quadrata di X}%
+{%
+Poniamo $V=HSH$. Il primo prodotto è
+\[SH=\frac1{\sqrt2}\begin{pmatrix}1&1\\i&-i\end{pmatrix}.\]
+Moltiplicando per H a sinistra:
+\[V=\frac12\begin{pmatrix}1\cdot1+1\cdot i&1\cdot1+1\cdot(-i)\\1\cdot1-1\cdot i&1\cdot1-1\cdot(-i)\end{pmatrix}\]
+\[=\frac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}.\]%
+}%
+{\input{figure/sezione_10/c206}}%
+{%
+Esattamente, $V=e^{i\pi/4}R_x(\pi/2)$. %
+}
+
+% -----------------------------------------------------------------------------
+% Slide c207: Verificare il quadrato e la fase di V
+\Lezione{c207}%
+{Verificare il quadrato e la fase di V}%
+{%
+Usando $H^2=\I$ e $S^2=Z$:
+\[V^2=HS(HH)SH=HS^2H=HZH=X.\]
+Per riconoscere il movimento geometrico:
+\[e^{i\pi/4}R_x(\pi/2)
+=\frac{1+i}{2}\begin{pmatrix}1&-i\\-i&1\end{pmatrix}\]
+\[=\frac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}=V.\]
+Il quarto di giro attorno a X è accompagnato dalla fase globale indicata, che va conservata nella versione controllata.%
+}%
+{\input{figure/sezione_10/c207}}%
+{%
+La verifica collega la matrice, il suo quadrato e il punto finale sulla sfera.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c208: Costruire Toffoli con V controllata
+\Lezione{c208}%
+{Costruire Toffoli con V controllata}%
+{%
+Applichiamo sul bersaglio V controllata da b, poi $V^\dagger$ controllata da $a\oplus b$, infine V controllata da a.
+
+Due CNOT fra i controlli producono temporaneamente $a\oplus b$ e ripristinano b. Il bersaglio riceve
+\[V^{\,b-(a\oplus b)+a}.\]%
+}%
+{\input{figure/sezione_10/c208}}%
+{%
+Le porte sul bersaglio sono potenze della stessa V e i loro esponenti si sommano.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c209: Verificare i quattro valori dei controlli
+\Lezione{c209}%
+{Verificare i quattro valori dei controlli}%
+{%
+Calcoliamo l'esponente $E=b-(a\oplus b)+a$ in tutti i casi:
+\[\begin{array}{cc|c|c}a&b&a\oplus b&E\\\hline
+0&0&0&0-0+0=0\\0&1&1&1-1+0=0\\
+1&0&1&0-1+1=0\\1&1&0&1-0+1=2
+\end{array}\]
+Quindi $E=2ab$ e il bersaglio riceve $V^0=\I$ nei primi tre casi, $V^2=X$ nell'ultimo. I due controlli sono stati ripristinati.%
+}%
+{\input{figure/sezione_10/c209}}%
+{%
+Sostituendo ciascuna V controllata con due CNOT si ottiene una prima decomposizione con otto CNOT.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide toffoli: Una decomposizione con sei CNOT
+\Panorama{toffoli}%
+{Una decomposizione con sei CNOT}%
+{%
+Una costruzione più breve usa sei CNOT, sette porte T o $T^\dagger$ e due Hadamard. Verifichiamo prima la parte diagonale compresa fra le Hadamard, seguendo le fasi sui valori della base.%
+}%
+{\input{figure/sezione_10/toffoli}}%
+{%
+I pedici numerano i sette contributi di fase; non modificano il tipo di porta T oppure T inversa.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c211: Le fasi accumulate sul bersaglio
+\Lezione{c211}%
+{Le fasi accumulate sul bersaglio}%
+{%
+Fra le due H, chiamiamo c il valore del bersaglio nella base. Le prime quattro CNOT lo trasformano in
+\[c\oplus b,\quad c\oplus b\oplus a,\quad c\oplus a,\quad c.\]
+Una T applicata al valore z aggiunge $+z\pi/4$ alla fase; una $T^\dagger$ aggiunge $-z\pi/4$. Le porte 1--4 danno quindi, in unità di $\pi/4$,
+\[\underbrace{-(c\oplus b)}_1+\underbrace{(c\oplus b\oplus a)}_2
+\underbrace{-(c\oplus a)}_3+\underbrace{c}_4.\]%
+}%
+{\input{figure/sezione_10/c211}}%
+{%
+Dopo queste quattro CNOT il valore del bersaglio è tornato a c.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c212: Le fasi accumulate sui controlli
+\Lezione{c212}%
+{Le fasi accumulate sui controlli}%
+{%
+La porta 5 aggiunge b. La CNOT fra i controlli porta il secondo in $a\oplus b$; le porte 6 e 7 aggiungono rispettivamente a e $-(a\oplus b)$. L'ultima CNOT ripristina b.
+
+Sommando i contributi delle sette porte:
+\[\begin{aligned}E={}&\underbrace{a}_6+\underbrace{b}_5+\underbrace{c}_4
+-\underbrace{(a\oplus b)}_7\\
+&-\underbrace{(a\oplus c)}_3-\underbrace{(b\oplus c)}_1
++\underbrace{(a\oplus b\oplus c)}_2.
+\end{aligned}\]
+I valori della base sono ripristinati; resta il fattore $e^{i\pi E/4}$.%
+}%
+{\input{figure/sezione_10/c212}}%
+{%
+Tutti e tre i valori della base sono ripristinati; rimane soltanto la fase.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c213: Dallo XOR di due bit allo XOR di tre
+\Lezione{c213}%
+{Dallo XOR di due bit allo XOR di tre}%
+{%
+Per bit a e b, l'identità $a\oplus b=a+b-2ab$ si verifica sui quattro ingressi: dà 0,1,1,0 nell'ordine 00,01,10,11.
+
+Poniamo $d=a\oplus b$. Allora
+\[d\oplus c=d+c-2dc\]
+\[=(a+b-2ab)+c-2(a+b-2ab)c\]
+\[=a+b+c-2ab-2ac-2bc+4abc.\]
+Abbiamo così espresso anche lo XOR triplo mediante somme e prodotti ordinari dei bit.%
+}%
+{\input{figure/sezione_10/c213}}%
+{%
+Le operazioni a destra sono aritmetiche ordinarie; gli ingressi restano limitati a 0 e 1.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c214: La fase complessiva è quella di CCZ
+\Lezione{c214}%
+{La fase complessiva è quella di CCZ}%
+{%
+Abbreviamo $s=a+b+c$ e $q=ab+ac+bc$. La somma degli XOR a coppie è $2s-2q$, mentre lo XOR triplo è $s-2q+4abc$. Sostituendo:
+\[E=s-(2s-2q)+(s-2q+4abc)\]
+\[=(1-2+1)s+(2-2)q+4abc=4abc.\]
+La fase vale $e^{i\pi E/4}=e^{i\pi abc}$: è $+1$ se $abc=0$ e $-1$ se $abc=1$. Questa è la porta CCZ.%
+}%
+{\input{figure/sezione_10/c214}}%
+{%
+La parte fra le due Hadamard è una Z controllata da entrambi i qubit.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c215: Le due H completano la Toffoli
+\Lezione{c215}%
+{Le due H completano la Toffoli}%
+{%
+Se $ab=0$, la parte centrale è l'identità sul bersaglio e le due H danno $H^2=\I$.
+
+Se $ab=1$, la parte centrale è Z e si ha $HZH=X$.
+
+Il circuito coincide quindi esattamente con la Toffoli, senza una fase residua dipendente dall'ingresso.%
+}%
+{\input{figure/sezione_10/c215}}%
+{%
+La verifica simbolica spiega il circuito oltre al confronto numerico delle matrici.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c216: Universalità esatta
+\Lezione{c216}%
+{Universalità esatta}%
+{%
+Le porte arbitrarie a un qubit, insieme alla CNOT, consentono di realizzare ogni unitaria su un registro finito.
+
+Il risultato è un teorema di decomposizione. La famiglia disponibile è continua, perché gli angoli delle porte a un qubit possono variare.
+
+Le costruzioni precedenti ne illustrano alcuni casi concreti.%
+}%
+{\input{figure/sezione_10/c216}}%
+{%
+Teorema assunto: \href{https://arxiv.org/abs/quant-ph/9503016}{Barenco et al., Elementary gates for quantum computation (1995)}. L’esistenza non garantisce una decomposizione breve.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c217: Universalità con un insieme finito
+\Lezione{c217}%
+{Universalità con un insieme finito}%
+{%
+Assumiamo un secondo risultato di universalità: con $\{H,T,\CNOT\}$ si può approssimare ogni trasformazione del registro, a meno della fase globale complessiva, con precisione assegnata.
+
+La dimostrazione dell'approssimazione richiede un argomento ulteriore. Il fatto che le sequenze finite di un alfabeto finito siano numerabili spiega soltanto perché non possano rappresentare esattamente tutte le unitarie della famiglia continua.%
+}%
+{\input{figure/sezione_10/c217}}%
+{%
+Teorema assunto: \href{https://arxiv.org/abs/quant-ph/9906054}{Boykin et al., On Universal and Fault-Tolerant Quantum Computing (1999)}.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c218: Le risorse da contare
+\Lezione{c218}%
+{Le risorse da contare}%
+{%
+Il numero di porte conta le operazioni. La \emph{profondità} conta invece i livelli successivi, raggruppando nello stesso livello le porte che possono essere eseguite contemporaneamente su qubit distinti.
+
+Nell'esempio, H e S iniziali occupano il primo livello; la CNOT il secondo; la H finale il terzo. Abbiamo quattro porte e profondità tre, assumendo che ogni porta occupi un livello.%
+}%
+{\input{figure/sezione_10/c218}}%
+{%
+Il confronto richiede di dichiarare le porte disponibili, la possibilità di operazioni simultanee e il modello dei tempi.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c219: Quando il tipo di porta modifica il costo
+\Lezione{c219}%
+{Quando il tipo di porta modifica il costo}%
+{%
+Due circuiti con lo stesso numero di porte possono richiedere risorse diverse, perché il dispositivo realizza direttamente soltanto alcune operazioni e le altre devono essere scomposte.
+
+Anche le procedure di protezione dagli errori possono assegnare costi diversi ai vari tipi di porta. Perciò un confronto riporta separatamente numero di qubit, operazioni a uno e più qubit, profondità e ripetizioni della misura.%
+}%
+{\input{figure/sezione_10/c219}}%
+{%
+Le risorse si valutano rispetto a un modello di macchina e a una precisione richiesti.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c220: La simulazione dipende anche dalla struttura
+\Lezione{c220}%
+{La simulazione dipende anche dalla struttura}%
+{%
+Il vettore di stato generale contiene $2^n$ ampiezze. Un teorema di simulazione stabilisce però che i circuiti di H, S e CNOT, con ingresso $\ket0^{\otimes n}$ e misure di Pauli, ammettono una descrizione classica più compatta.
+
+In questo risultato, \emph{efficiente} significa che il costo cresce al più come un polinomio nel numero di qubit e di operazioni. Assumiamo il teorema senza sviluppare qui l'algoritmo che lo dimostra; il circuito di Bell appartiene a questa famiglia.%
+}%
+{\input{figure/sezione_10/c220}}%
+{%
+Risultato assunto: \href{https://arxiv.org/abs/quant-ph/9807006}{Gottesman, The Heisenberg Representation of Quantum Computers (1998)}. L’entanglement da solo non determina il costo.%
+}

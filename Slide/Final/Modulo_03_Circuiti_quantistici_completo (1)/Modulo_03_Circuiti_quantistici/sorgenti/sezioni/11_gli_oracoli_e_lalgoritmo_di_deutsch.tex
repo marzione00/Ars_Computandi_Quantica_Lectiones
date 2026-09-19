@@ -1,0 +1,361 @@
+% !TeX root = ../Modulo_03_Circuiti_quantistici.tex
+% Sezione 11: Gli oracoli e l’algoritmo di Deutsch
+% Ogni slide contiene, in ordine: chiave, titolo, testo, figura, didascalia.
+% La chiave conserva i collegamenti interni. Le figure sono in figure/sezione_XX/.
+
+\NavContesto{10}{12}{sezione11}
+\section{Gli oracoli e l’algoritmo di Deutsch}
+% -----------------------------------------------------------------------------
+% Copertina della sezione 11
+\CopertinaSezione{11}%
+{Gli oracoli e l’algoritmo di Deutsch}%
+{%
+Una funzione reversibile può scrivere una proprietà dei propri valori nelle fasi. La ricombinazione permette di leggerla con una sola interrogazione.%
+}%
+{\input{figure/sezione_11/copertina}}
+
+% -----------------------------------------------------------------------------
+% Slide c222: La domanda di Deutsch
+\Lezione{c222}%
+{La domanda di Deutsch}%
+{%
+Una funzione $f:\{0,1\}\to\{0,1\}$ può assumere quattro forme:
+\[\begin{array}{c|cc}f&f(0)&f(1)\\\hline 0&0&0\\1&1&1\\x&0&1\\1-x&1&0\end{array}\]
+Vogliamo stabilire se i due valori coincidano. La risposta è il bit $f(0)\oplus f(1)$.%
+}%
+{\input{figure/sezione_11/c222}}%
+{%
+Per un solo bit, le funzioni non costanti assumono 0 e 1 su metà degli ingressi e si chiamano bilanciate.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c223: Perché una lettura classica non basta
+\Lezione{c223}%
+{Perché una lettura classica non basta}%
+{%
+Supponiamo di interrogare f sull'ingresso 0 e di ottenere 0. Rimangono compatibili sia $f(x)=0$ sia $f(x)=x$.
+
+La prima è costante, la seconda bilanciata. Qualunque singola interrogazione lascia questa ambiguità. Per una risposta sempre corretta servono entrambi i valori.%
+}%
+{\input{figure/sezione_11/c223}}%
+{%
+Il costo considerato è il numero di interrogazioni a una funzione accessibile come scatola chiusa.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c224: L’accesso quantistico alla funzione
+\Lezione{c224}%
+{L’accesso quantistico alla funzione}%
+{%
+Assumiamo disponibile la trasformazione coerente
+\[U_f\ket x\ket y=\ket x\ket{y\oplus f(x)}.\]
+È l'estensione unitaria della funzione reversibile già introdotta. La stessa U opera sulle combinazioni lineari degli ingressi della base.%
+}%
+{\input{figure/sezione_11/c224}}%
+{%
+Il modello di costo assume questo accesso a Uf. La costruzione fisica dell’oracolo costituisce un problema distinto.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c225: Gli oracoli delle due funzioni costanti
+\Lezione{c225}%
+{Gli oracoli delle due funzioni costanti}%
+{%
+Per $f(x)=0$ il bersaglio resta invariato:
+\[U_0=\I\otimes\I.\]
+Per $f(x)=1$ viene sempre negato:
+\[U_1=\I\otimes X.\]
+Entrambe le operazioni sono indipendenti dal valore del primo qubit.%
+}%
+{\input{figure/sezione_11/c225}}%
+{%
+Le quattro funzioni servono a verificare il procedimento, mentre chi interroga l’oracolo non conosce quale sia stata scelta.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c226: Gli oracoli delle due funzioni bilanciate
+\Lezione{c226}%
+{Gli oracoli delle due funzioni bilanciate}%
+{%
+Per $f(x)=x$:
+\[U_x=\CNOT.\]
+Per $f(x)=1-x=1\oplus x$:
+\[U_{1-x}=(\I\otimes X)\CNOT.\]
+La seconda porta aggiunge la negazione incondizionata al valore già scritto dalla CNOT.%
+}%
+{\input{figure/sezione_11/c226}}%
+{%
+Le matrici sono permutazioni della stessa base ordinata.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c227: Preparare il bersaglio in zero
+\Lezione{c227}%
+{Preparare il bersaglio in zero}%
+{%
+Con ingresso $\ket+\ket0$, la linearità dà
+\[U_f\ket+\ket0=\frac{\ket0\ket{f(0)}+\ket1\ket{f(1)}}{\sqrt2}.\]
+Misurando entrambi i registri si legge una delle due coppie. Una singola esecuzione non fornisce i due valori della funzione.%
+}%
+{\input{figure/sezione_11/c227}}%
+{%
+Una sovrapposizione delle possibilità non equivale a un elenco di valori tutti accessibili con una lettura.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c228: Una preparazione utile del bersaglio
+\Lezione{c228}%
+{Una preparazione utile del bersaglio}%
+{%
+Scegliamo invece
+\[\ket-=\frac{\ket0-\ket1}{\sqrt2}.\]
+La negazione agisce come
+\[X\ket-=\frac{\ket1-\ket0}{\sqrt2}=-\ket-.\]
+Identità e X lasciano quindi lo stesso stato fisico del bersaglio, con fattori di fase diversi.%
+}%
+{\input{figure/sezione_11/c228}}%
+{%
+La fase acquistata dipenderà dall’ingresso del primo registro.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c229: Il ritorno di fase: f(x) = 0
+\Lezione{c229}%
+{Il ritorno di fase: f(x) = 0}%
+{%
+Se $f(x)=0$, l'oracolo non modifica il bersaglio:
+\[U_f\ket x\ket-=\ket x\ket-.\]
+Il fattore moltiplicativo è $+1=(-1)^0$. Il secondo registro rimane fattorizzato dallo stato del primo.%
+}%
+{\input{figure/sezione_11/c229}}%
+{%
+Il valore di x è qui fissato a uno degli ingressi della base.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c230: Il ritorno di fase: f(x) = 1
+\Lezione{c230}%
+{Il ritorno di fase: f(x) = 1}%
+{%
+Se $f(x)=1$, l'oracolo applica X al bersaglio:
+\[U_f\ket x\ket-=\ket xX\ket-=-\ket x\ket-.\]
+Il fattore è $-1=(-1)^1$. Riunendo i due casi:
+\[U_f\ket x\ket-=(-1)^{f(x)}\ket x\ket-.\]%
+}%
+{\input{figure/sezione_11/c230}}%
+{%
+Un segno comune sul singolo termine diventerà relativo quando si considereranno ingressi diversi in sovrapposizione.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c231: Il ritorno di fase su una sovrapposizione
+\Lezione{c231}%
+{Il ritorno di fase su una sovrapposizione}%
+{%
+Con il primo qubit in $\ket+$:
+\[U_f\ket+\ket-=\frac{(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1}{\sqrt2}\otimes\ket-.\]
+Il bersaglio è lo stesso nei due termini e si raccoglie. La funzione ha modificato le fasi delle ampiezze del primo registro.%
+}%
+{\input{figure/sezione_11/c231}}%
+{%
+In questa esecuzione dell’algoritmo i due registri rimangono fattorizzati dopo l’oracolo.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c232: Ricavare il segno relativo dei due valori
+\Lezione{c232}%
+{Ricavare il segno relativo dei due valori}%
+{%
+Poniamo $a=f(0)$ e $b=f(1)$. Raccogliendo il primo segno, il coefficiente relativo è
+\[\frac{(-1)^b}{(-1)^a}=(-1)^{b-a}.\]
+Gli esponenti $b-a$ e $a+b$ differiscono per $2a$, perciò danno lo stesso segno. Inoltre $a\oplus b=a+b-2ab$ differisce da $a+b$ per un numero pari. Ne segue
+\[(-1)^{b-a}=(-1)^{a+b}=(-1)^{a\oplus b}.\]
+Il segno relativo dipende soltanto dal fatto che i due valori coincidano oppure differiscano.%
+}%
+{\input{figure/sezione_11/c232}}%
+{%
+La fase globale raccolta dipende da f(0); la fase relativa contiene la risposta cercata.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c233: Due classi di stati del primo registro
+\Lezione{c233}%
+{Due classi di stati del primo registro}%
+{%
+Raccogliamo il segno $(-1)^{f(0)}$:
+\[\frac{(-1)^{f(0)}}{\sqrt2}\bigl(\ket0+(-1)^{f(0)\oplus f(1)}\ket1\bigr).\]
+Se i valori coincidono, il primo qubit è $\ket+$. Se differiscono, è $\ket-$, in entrambi i casi a meno di un segno globale.%
+}%
+{\input{figure/sezione_11/c233}}%
+{%
+I due stati possibili sono ortogonali e possono essere identificati senza errore nel modello ideale.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c234: Il circuito completo
+\Lezione{c234}%
+{Il circuito completo}%
+{%
+Il primo qubit parte da 0, il secondo da 1. Le due H preparano $\ket+\ket-$. Dopo una sola U, una H sul primo qubit converte le alternative $\ket+$ e $\ket-$ in 0 e 1.
+
+La misura finale legge il bit richiesto dal problema.%
+}%
+{\input{figure/sezione_11/c234}}%
+{%
+La preparazione del secondo ingresso in 1 può essere ottenuta con X a partire da 0.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c235: La preparazione in quattro componenti
+\Lezione{c235}%
+{La preparazione in quattro componenti}%
+{%
+Lo stato iniziale è $\ket{01}=(0,1,0,0)^T$.
+\[H\ket0=\frac{\ket0+\ket1}{\sqrt2},\quad H\ket1=\frac{\ket0-\ket1}{\sqrt2}.\]
+Espandendo il prodotto:
+\[\ket+\ket-=\frac12(\ket{00}-\ket{01}+\ket{10}-\ket{11}).\]%
+}%
+{\input{figure/sezione_11/c235}}%
+{%
+L’ordine delle componenti è quello adottato in tutto il modulo.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c236: Calcolo per la funzione costante zero
+\Lezione{c236}%
+{Calcolo per la funzione costante zero}%
+{%
+L'oracolo è l'identità. La H finale combina, a due a due, le componenti con lo stesso secondo bit:
+\[\frac1{2\sqrt2}\begin{pmatrix}1+1\\-1-1\\1-1\\-1+1\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\-1\\0\\0\end{pmatrix}.\]
+Il primo qubit è 0 con probabilità uno.%
+}%
+{\input{figure/sezione_11/c236}}%
+{%
+Le marginali sono $p_A(0)=1/2+1/2=1$ e $p_A(1)=0+0=0$. Il secondo qubit resta nello stato −.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c237: Calcolo per la funzione costante uno
+\Lezione{c237}%
+{Calcolo per la funzione costante uno}%
+{%
+X sul bersaglio scambia le componenti di ogni coppia:
+\[\tfrac12(1,-1,1,-1)^T\mapsto\tfrac12(-1,1,-1,1)^T.\]
+Le quattro righe della H finale danno
+\[\frac1{2\sqrt2}\begin{pmatrix}-1-1\\1+1\\-1-(-1)\\1-1\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}-1\\1\\0\\0\end{pmatrix}.\]
+Le marginali sono $p_A(0)=1/2+1/2=1$ e $p_A(1)=0$.%
+}%
+{\input{figure/sezione_11/c237}}%
+{%
+Il risultato differisce dal caso precedente per un segno globale, che questa esecuzione non distingue.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c238: Calcolo per la funzione identità
+\Lezione{c238}%
+{Calcolo per la funzione identità}%
+{%
+La CNOT scambia le ultime due componenti:
+\[\tfrac12(1,-1,1,-1)^T\mapsto\tfrac12(1,-1,-1,1)^T.\]
+La H sul primo qubit dà
+\[\frac1{2\sqrt2}\begin{pmatrix}1-1\\-1+1\\1-(-1)\\-1-1\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}0\\0\\1\\-1\end{pmatrix}.\]
+Le marginali sono $p_A(0)=0$ e $p_A(1)=1/2+1/2=1$.%
+}%
+{\input{figure/sezione_11/c238}}%
+{%
+Le ampiezze sono concentrate sulle componenti il cui primo bit è 1.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c239: Funzione negazione: i due passaggi dell’oracolo
+\Lezione{c239}%
+{Funzione negazione: i due passaggi dell’oracolo}%
+{%
+L'oracolo di $f(x)=1-x$ contiene prima CNOT e poi X sul bersaglio. Partendo dalla preparazione comune:
+\[\tfrac12(1,-1,1,-1)^T\xrightarrow{\CNOT}\tfrac12(1,-1,-1,1)^T.\]
+La X scambia la prima componente con la seconda e la terza con la quarta:
+\[\tfrac12(1,-1,-1,1)^T\xrightarrow{\I\otimes X}\tfrac12(-1,1,1,-1)^T.\]
+Questo è l'ingresso della H conclusiva.%
+}%
+{\input{figure/sezione_11/c239}}%
+{%
+I due scambi sono eseguiti in successione, mantenendo l’ordine delle quattro componenti.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c240: Calcolo per la funzione negazione
+\Lezione{c240}%
+{Calcolo per la funzione negazione}%
+{%
+Le quattro righe della H sul primo qubit agiscono sul vettore appena ottenuto:
+\[\frac1{2\sqrt2}\begin{pmatrix}-1+1\\1-1\\-1-1\\1-(-1)\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}0\\0\\-1\\1\end{pmatrix}.\]
+Quindi $p_A(0)=0+0=0$ e $p_A(1)=1/2+1/2=1$.
+
+La lettura identifica la classe bilanciata anche per questa funzione.%
+}%
+{\input{figure/sezione_11/c240}}%
+{%
+Le due funzioni bilanciate producono lo stesso stato fisico finale in questo circuito.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c241: Leggere la risposta
+\Lezione{c241}%
+{Leggere la risposta}%
+{%
+I quattro calcoli danno
+\[\begin{array}{c|c|c}f&\text{classe}&\text{esito}\\\hline0&\text{costante}&0\\1&\text{costante}&0\\x&\text{bilanciata}&1\\1-x&\text{bilanciata}&1\end{array}\]
+Il bit misurato coincide sempre con $f(0)\oplus f(1)$.%
+}%
+{\input{figure/sezione_11/c241}}%
+{%
+Le due barre si riferiscono a classi diverse di oracoli e non costituiscono un’unica distribuzione.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c242: La lettura geometrica dell’algoritmo
+\Lezione{c242}%
+{La lettura geometrica dell’algoritmo}%
+{%
+Dopo la prima H, il punto del primo qubit è $+X$. L'oracolo lo lascia in $+X$ per le funzioni costanti e lo porta in $-X$ per le bilanciate.
+
+La H finale manda $+X$ al polo nord e $-X$ al polo sud. La misura di Z separa così le due classi.%
+}%
+{\input{figure/sezione_11/c242}}%
+{%
+La sfera è utilizzabile perché il primo qubit rimane in uno stato puro separato dal bersaglio.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c243: Il costo e l’informazione ottenuta
+\Lezione{c243}%
+{Il costo e l’informazione ottenuta}%
+{%
+Il circuito usa due qubit, tre Hadamard e una interrogazione, oltre alla preparazione iniziale.
+
+La risposta ideale stabilisce con certezza se $f(0)$ e $f(1)$ coincidano. All'interno di ciascuna classe, la lettura non identifica quale delle due funzioni sia presente: i loro valori rimangono sconosciuti a chi esegue il circuito.
+
+Nel modello classico, una risposta sempre corretta richiede invece due interrogazioni.%
+}%
+{\input{figure/sezione_11/c243}}%
+{%
+Il vantaggio dimostrato riguarda le interrogazioni nel modello di accesso dichiarato, non ogni costo di realizzazione.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c244: Il problema successivo
+\Lezione{c244}%
+{Il problema successivo}%
+{%
+Con n bit in ingresso si può porre il problema di Deutsch--Jozsa, promettendo che f sia costante oppure bilanciata su metà degli ingressi.
+
+Occorrerà studiare H su un intero registro e le somme di ampiezze che produce. Il confronto dei costi distinguerà algoritmi esatti e algoritmi che ammettono una probabilità di errore.%
+}%
+{\input{figure/sezione_11/c244}}%
+{%
+La promessa sulla funzione appartiene alla definizione del problema e deve essere dichiarata prima del confronto.%
+}

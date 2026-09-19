@@ -1,0 +1,238 @@
+% !TeX root = ../Modulo_03_Circuiti_quantistici.tex
+% Sezione 01: Descrivere un programma quantistico
+% Ogni slide contiene, in ordine: chiave, titolo, testo, figura, didascalia.
+% La chiave conserva i collegamenti interni. Le figure sono in figure/sezione_XX/.
+
+\NavContesto{0}{2}{sezione1}
+\section{Descrivere un programma quantistico}
+% -----------------------------------------------------------------------------
+% Copertina della sezione 1
+\CopertinaSezione{1}%
+{Descrivere un programma quantistico}%
+{%
+Le operazioni studiate nel modulo precedente diventano istruzioni ordinate, che un simulatore può eseguire sullo stato.%
+}%
+{\input{figure/sezione_01/copertina}}
+
+% -----------------------------------------------------------------------------
+% Slide c002: Il problema che riprendiamo
+\Lezione{c002}%
+{Il problema che riprendiamo}%
+{%
+Conosciamo uno stato iniziale e sappiamo prevedere gli esiti di una misura. Vogliamo ora inserire fra preparazione e lettura una sequenza di operazioni.
+
+Il simulatore deve aggiornare le ampiezze dopo ciascuna istruzione, affinché le probabilità finali conservino gli effetti delle fasi.%
+}%
+{\input{figure/sezione_01/c002}}%
+{%
+Ogni prova parte dalla stessa preparazione. La misura restituisce un esito della distribuzione calcolata.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide stato-ricorrente: Uno stato già incontrato
+\Lezione{stato-ricorrente}%
+{Uno stato già incontrato}%
+{%
+Riprendiamo dal secondo modulo
+\[\ket\psi=\frac{2\ket0+i\ket1}{\sqrt5}.\]
+Le probabilità nella base computazionale sono
+\[p_0=\frac45,\qquad p_1=\frac15.\]
+Le coordinate di Bloch sono $r=(0,4/5,3/5)$. La seconda ampiezza ha fase $\pi/2$ rispetto alla prima.%
+}%
+{\input{figure/sezione_01/stato-ricorrente}}%
+{%
+Richiamo: \href{../riferimenti/Modulo_02_Fondamenti_matematici.pdf}{Modulo 2, pp. 169--172}. Le coordinate si ricavano dalle ampiezze.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide coordinate-base: Ampiezze e coordinate dello stato ricorrente
+\Lezione{coordinate-base}%
+{Ampiezze e coordinate dello stato ricorrente}%
+{%
+Per $c_0=2/\sqrt5$ e $c_1=i/\sqrt5$:
+\[c_0^*c_1=\frac2{\sqrt5}\frac i{\sqrt5}=\frac{2i}5.\]
+Le coordinate del secondo modulo danno
+\[r_x=2\Re(c_0^*c_1)=0,\quad r_y=2\Im(c_0^*c_1)=\frac45,\]
+\[r_z=|c_0|^2-|c_1|^2=\frac45-\frac15=\frac35.\]
+Dalla quota: $p_0=(1+r_z)/2=4/5$ e $p_1=(1-r_z)/2=1/5$.%
+}%
+{\input{figure/sezione_01/coordinate-base}}%
+{%
+Queste formule accompagneranno gli esempi, affinché ogni punto rappresentato possa essere verificato.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c005: I dati conservati dal simulatore
+\Lezione{c005}%
+{I dati conservati dal simulatore}%
+{%
+Per un qubit il simulatore conserva una coppia ordinata di numeri complessi:
+\[c=\begin{pmatrix}c_0\\c_1\end{pmatrix}.\]
+L'istruzione $U$ aggiorna la coppia secondo
+\[c'=Uc.\]
+Le probabilità si ricavano dallo stato aggiornato, usando la base della misura scelta.%
+}%
+{\input{figure/sezione_01/c005}}%
+{%
+Conservare soltanto i moduli quadri impedirebbe di prevedere le ricombinazioni successive.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c006: Il circuito come sequenza di istruzioni
+\Lezione{c006}%
+{Il circuito come sequenza di istruzioni}%
+{%
+Un filo rappresenta il qubit. I riquadri indicano le trasformazioni, mentre il simbolo finale indica la misura.
+
+Il tempo procede da sinistra a destra. Nel circuito a fianco si applica prima $S$, poi $H$, quindi si misura nella base $\{\ket0,\ket1\}$.%
+}%
+{\input{figure/sezione_01/c006}}%
+{%
+La linea descrive l’ordine delle operazioni; non rappresenta la traiettoria spaziale di una particella.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c007: L’ordine del prodotto
+\Lezione{c007}%
+{L’ordine del prodotto}%
+{%
+Seguendo il circuito da sinistra a destra:
+\[\ket\psi\longmapsto U_1\ket\psi
+\longmapsto U_2(U_1\ket\psi).\]
+La matrice complessiva è pertanto
+\[U=U_2U_1.\]
+Il fattore più vicino al ket agisce per primo.%
+}%
+{\input{figure/sezione_01/c007}}%
+{%
+La lettura del circuito e la scrittura del prodotto usano ordini opposti.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c008: Esempio: prima X, poi H
+\Lezione{c008}%
+{Esempio: prima X, poi H}%
+{%
+Partiamo da $\ket0=(1,0)^T$. Ogni riga della matrice produce una nuova componente:
+\[X\ket0=\binom{0\cdot1+1\cdot0}{1\cdot1+0\cdot0}=\binom01.\]
+La seconda istruzione agisce sul vettore appena ottenuto:
+\[H\ket1=\frac1{\sqrt2}\binom{1\cdot0+1\cdot1}{1\cdot0-1\cdot1}
+=\frac1{\sqrt2}\binom1{-1}.\]
+Il risultato è lo stato $\ket-$.%
+}%
+{\input{figure/sezione_01/c008}}%
+{%
+Il simulatore aggiorna lo stesso vettore due volte, seguendo la sequenza assegnata.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c009: La stessa sequenza sulla sfera
+\Lezione{c009}%
+{La stessa sequenza sulla sfera}%
+{%
+Il primo passaggio porta il polo nord nel polo sud:
+\[\ket0\xrightarrow{X}\ket1.\]
+La Hadamard porta poi $\ket1$ in $\ket-$:
+\[\ket1\xrightarrow{H}\ket-.\]
+Il punto finale è sul semiasse $-X$.%
+}%
+{\input{figure/sezione_01/c009}}%
+{%
+La figura confronta ingresso e uscita. Ricaveremo nella sezione sulle porte anche l’asse della rotazione.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c010: La matrice della sequenza
+\Lezione{c010}%
+{La matrice della sequenza}%
+{%
+Costruiamo la matrice che esegue le due istruzioni in un solo prodotto:
+\[HX=\frac1{\sqrt2}
+\begin{pmatrix}1\cdot0+1\cdot1&1\cdot1+1\cdot0\\
+1\cdot0-1\cdot1&1\cdot1-1\cdot0\end{pmatrix}\]
+\[=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}.\]
+La prima colonna dà $HX\ket0=(1,-1)^T/\sqrt2$, come nel calcolo delle due istruzioni separate.%
+}%
+{\input{figure/sezione_01/c010}}%
+{%
+Moltiplicare a destra per X scambia le colonne della matrice H.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c011: Esiti e ripetizioni
+\Lezione{c011}%
+{Esiti e ripetizioni}%
+{%
+Per lo stato finale $\ket-=(\ket0-\ket1)/\sqrt2$:
+\[p_0=\left|\frac1{\sqrt2}\right|^2=\frac12,\]
+\[p_1=\left|\frac{-1}{\sqrt2}\right|^2=\frac{(-1)^2}{2}=\frac12.\]
+Ogni esecuzione registra uno dei due esiti. Ripetendo la preparazione e il circuito, le frequenze possono essere confrontate con questa distribuzione.%
+}%
+{\input{figure/sezione_01/c011}}%
+{%
+La distribuzione prevista riguarda molte preparazioni identiche, mentre ogni prova registra un solo esito.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c012: Una base diversa per leggere il risultato
+\Lezione{c012}%
+{Una base diversa per leggere il risultato}%
+{%
+Gli stati $\ket+$ e $\ket-$ danno entrambi probabilità $1/2,1/2$ nella base computazionale.
+
+Per distinguerli applichiamo H prima della lettura:
+\[H\ket+=\ket0,\qquad H\ket-=\ket1.\]
+La misura risultante corrisponde alla base di X dello stato iniziale.%
+}%
+{\input{figure/sezione_01/c012}}%
+{%
+La lettura 0 dopo H viene etichettata +, la lettura 1 viene etichettata −. Le etichette descrivono la misura di X sull’ingresso.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide misura-convenzioni: Gli esiti e lo stato lasciato dalla lettura
+\Lezione{misura-convenzioni}%
+{Gli esiti e lo stato lasciato dalla lettura}%
+{%
+Il simbolo di misura del circuito indica una lettura nella base $\ket0,\ket1$. Quando la precede H, interpretiamo il bit 0 come esito $+1$ di X e il bit 1 come esito $-1$.
+
+Dopo la lettura, il qubit rimasto disponibile si trova in $\ket0$ oppure $\ket1$. Se vogliamo lasciarlo nell'autostato di X corrispondente, applichiamo ancora H:
+\[\ket0\longmapsto\ket+,\qquad\ket1\longmapsto\ket-.\]%
+}%
+{\input{figure/sezione_01/misura-convenzioni}}%
+{%
+Il cambio di etichetta dell’esito e la trasformazione fisica dello stato sono operazioni distinte.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c014: Il modello ideale del modulo
+\Lezione{c014}%
+{Il modello ideale del modulo}%
+{%
+Descriviamo le trasformazioni controllate mediante matrici unitarie:
+\[U^\dagger U=\I.\]
+La misura ha una regola distinta, che assegna probabilità agli esiti e aggiorna lo stato condizionatamente al risultato.
+
+Gli effetti dell'ambiente richiedono una descrizione più generale.%
+}%
+{\input{figure/sezione_01/c014}}%
+{%
+L’invertibilità riguarda la parte unitaria del circuito. Non viene attribuita alla misura o all’azzeramento.%
+}
+
+% -----------------------------------------------------------------------------
+% Slide c015: Quali operazioni conservano gli ingressi
+\Lezione{c015}%
+{Quali operazioni conservano gli ingressi}%
+{%
+Una trasformazione unitaria conserva i prodotti interni:
+\[\braket{U\psi}{U\phi}
+=\bra\psi U^\dagger U\ket\phi=\braket\psi\phi.\]
+In particolare, due stati ortogonali rimangono ortogonali e quindi distinguibili con certezza mediante una misura appropriata.
+
+Nel calcolo classico ritroviamo una condizione più elementare: una funzione invertibile deve assegnare uscite diverse a ingressi diversi.%
+}%
+{\input{figure/sezione_01/c015}}%
+{%
+Il caso classico permette di isolare il ruolo dell’informazione prima di introdurre nuove porte.%
+}
