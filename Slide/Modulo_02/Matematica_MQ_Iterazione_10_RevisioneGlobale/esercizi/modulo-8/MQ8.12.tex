@@ -1,0 +1,109 @@
+% MQ8.12
+\ExerciseStart{MQ8.12}{Proiettori spettrali di $\mathbf n\cdot\boldsymbol\sigma$}{Approfondimento}
+
+\BookHeading{Problema, dati e richiesta}
+Sia
+\[
+\mathbf n=(\sin\theta,0,\cos\theta),
+\qquad
+A=\mathbf n\cdot\boldsymbol\sigma
+=\sin\theta\,\sigma_x+\cos\theta\,\sigma_z.
+\]
+Mostrare che $A^2=I$, costruire i proiettori spettrali $P_\pm$ e calcolare le probabilita' dei risultati $\pm1$ nello stato $\ket0$.
+
+\ExObjective{Costruire lo spettro di un osservabile di spin lungo una direzione arbitraria senza risolvere esplicitamente un'equazione caratteristica.}
+\ExPrerequisites{Algebra delle Pauli, proiettori spettrali, regola di Born.}
+\ExTheory{Se un operatore hermitiano soddisfa $A^2=I$, i suoi autovalori appartengono a $\{+1,-1\}$ e i proiettori sono
+\[
+P_\pm=\frac{I\pm A}{2}.
+\]}
+\ExStrategy{Usiamo l'anticommutazione delle matrici di Pauli per calcolare $A^2$. Poi applichiamo direttamente i proiettori allo stato $\ket0$.}
+
+\begin{ExTasks}
+ \item Verificare $A^2=I$.
+ \item Costruire $P_+$ e $P_-$.
+ \item Verificare $P_++P_-=I$ e $P_+P_-=0$.
+ \item Calcolare $p_+$ e $p_-$ nello stato $\ket0$.
+ \item Calcolare $\langle A\rangle$ e confrontarlo con $p_+-p_-$. 
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Calcolare $A^2$}
+Poniamo $s=\sin\theta$ e $c=\cos\theta$. Allora
+\[
+A^2=s^2\sigma_x^2+c^2\sigma_z^2+sc(\sigma_x\sigma_z+\sigma_z\sigma_x).
+\]
+Poiche'
+\[
+\sigma_x^2=\sigma_z^2=I,
+\qquad
+\{\sigma_x,\sigma_z\}=0,
+\]
+segue
+\[
+A^2=(s^2+c^2)I=I.
+\]
+
+\ExStep{Costruire i proiettori}
+Quindi
+\[
+\boxed{P_\pm=\frac12(I\pm A)}.
+\]
+In forma matriciale,
+\[
+A=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix},
+\]
+percio'
+\[
+P_+=\frac12\begin{pmatrix}1+\cos\theta&\sin\theta\\\sin\theta&1-\cos\theta\end{pmatrix},
+\]
+\[
+P_-=\frac12\begin{pmatrix}1-\cos\theta&-\sin\theta\\-\sin\theta&1+\cos\theta\end{pmatrix}.
+\]
+
+\ExStep{Verificare le proprieta' dei proiettori}
+La somma e' immediata:
+\[
+P_++P_-=I.
+\]
+Il prodotto vale
+\[
+P_+P_-=\frac14(I+A)(I-A)=\frac14(I-A^2)=0.
+\]
+
+\ExStep{Calcolare le probabilita' nello stato $\ket0$}
+La probabilita' del risultato $+1$ e'
+\[
+p_+=\bra0P_+\ket0=\frac{1+\cos\theta}{2}.
+\]
+Usando $1+\cos\theta=2\cos^2(\theta/2)$,
+\[
+\boxed{p_+=\cos^2\frac\theta2}.
+\]
+Analogamente
+\[
+\boxed{p_-=\sin^2\frac\theta2}.
+\]
+
+\ExStep{Calcolare il valore medio}
+\[
+\langle A\rangle=p_+-p_-
+=\cos^2\frac\theta2-\sin^2\frac\theta2
+=\boxed{\cos\theta}.
+\]
+Lo stesso risultato segue da $\bra0A\ket0=\cos\theta$.
+
+\ExGeometry{La probabilita' dipende dall'angolo fra la direzione dello stato $\ket0$ (asse $z$) e la direzione $\mathbf n$ dell'osservabile. Il mezzo angolo compare naturalmente nelle ampiezze di un qubit.}
+\ExFigure{%
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+ \draw[mqaxis] (0,-2.0)--(0,2.25) node[above,mqlabel] {$z$};
+ \draw[mqaxis] (-2.1,0)--(2.2,0) node[right,mqlabel] {$x$};
+ \draw[mqvecsecondary] (0,0)--(0,1.7) node[left,mqlabelsecondary] {$\ket0$};
+ \draw[mqvec] (0,0)--(1.25,1.25) node[above right,mqlabelaccent] {$\mathbf n$};
+ \draw[mqarc] (0,.8) arc[start angle=90,end angle=45,radius=.8];
+ \node[mqlabel] at (.35,.93) {$\theta$};
+\end{tikzpicture}}{La misura di $\mathbf n\cdot\boldsymbol\sigma$ confronta la direzione di Bloch dello stato con la direzione $\mathbf n$.}
+
+\ExCheck{Per $\theta=0$, $A=\sigma_z$ e $p_+=1$. Per $\theta=\pi$, $A=-\sigma_z$ e $p_+=0$.}
+\ExMistake{I proiettori sono $(I\pm A)/2$ soltanto per uno spettro $\pm1$. Non e' una formula universale per qualunque operatore.}
+\ExQM{Questa costruzione descrive una misura di spin lungo una direzione arbitraria ed evita di diagonalizzare ogni volta una nuova matrice $2\times2$.}

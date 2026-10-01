@@ -1,0 +1,117 @@
+% MQ4.09
+\ExerciseStart{MQ4.09}{Decomposizione spettrale e proiettori}{Collegamento}
+
+\BookHeading{Problema, dati e richiesta}
+Per
+\[
+A=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+\]
+usare gli autovettori normalizzati per costruire i proiettori spettrali e ricostruire $A$ nella forma
+\[
+A=\lambda_+P_++\lambda_-P_-.
+\]
+
+\ExObjective{Passare dalla lista di autovalori/autovettori alla decomposizione spettrale dell'operatore.}
+\ExPrerequisites{Prodotto colonna-riga, matrici di proiezione, risultati di MQ4.02.}
+\ExTheory{Se $u_n$ e' un autovettore normalizzato, il proiettore sulla sua direzione e' $P_n=u_nu_n^\dagger$. Per una base ortonormale completa, $\sum_nP_n=I$ e $A=\sum_n\lambda_nP_n$.}
+\ExStrategy{Riprendiamo gli autovettori di MQ4.02, costruiamo i prodotti esterni come matrici, verifichiamo le proprieta' dei proiettori e infine ricostruiamo $A$.}
+
+\begin{ExTasks}
+ \item Scrivere $u_+$ e $u_-$ e i relativi autovalori.
+ \item Calcolare $P_+=u_+u_+^T$ e $P_-=u_-u_-^T$.
+ \item Verificare $P_++P_-=I$ e $P_+P_-=0$.
+ \item Ricostruire $A$ mediante la decomposizione spettrale.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Richiamare i dati spettrali}
+Dall'esercizio MQ4.02,
+\[
+\lambda_+=3,
+\qquad
+u_+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\]
+e
+\[
+\lambda_-=1,
+\qquad
+u_-\equiv u_-=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+
+\ExStep{Costruire i proiettori}
+Per il primo autovettore,
+\[
+P_+=u_+u_+^T
+=\frac12
+\begin{pmatrix}1\\1\end{pmatrix}
+\begin{pmatrix}1&1\end{pmatrix}
+=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+Per il secondo,
+\[
+P_-=u_-u_-^T
+=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Quindi
+\[
+\boxed{P_+=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},\quad
+P_-=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}}.
+\]
+
+\ExStep{Verificare completezza e ortogonalita'}
+Sommiamo:
+\[
+P_++P_-
+=\frac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=I.
+\]
+Inoltre
+\[
+P_+P_-=0,
+\]
+perche' i due sottospazi sono ortogonali. Si verifica anche
+\[
+P_+^2=P_+,
+\qquad
+P_-^2=P_-.
+\]
+
+\ExStep{Ricostruire la matrice}
+La decomposizione spettrale e'
+\[
+A=3P_++1P_-.
+\]
+Sostituendo,
+\[
+A=\frac32\begin{pmatrix}1&1\\1&1\end{pmatrix}
++\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Sommiamo elemento per elemento:
+\[
+A=\frac12\begin{pmatrix}4&2\\2&4\end{pmatrix}
+=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\]
+Quindi
+\[
+\boxed{A=3P_++P_-}.
+\]
+
+\ExGeometry{I proiettori separano qualsiasi vettore nelle sue componenti lungo le due direzioni proprie. La matrice $A$ agisce poi moltiplicando ciascuna componente per il proprio autovalore.}
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=10mm and 11mm]
+ \node[mqbox,text width=25mm] (v) {$v$};
+ \node[mqbox,text width=28mm,right=of v,yshift=9mm] (pp) {$P_+v$\\componente $+$};
+ \node[mqbox,text width=28mm,right=of v,yshift=-9mm] (pm) {$P_-v$\\componente $-$};
+ \node[mqbox,text width=27mm,right=of pp] (sp) {$3P_+v$};
+ \node[mqbox,text width=27mm,right=of pm] (sm) {$1P_-v$};
+ \node[mqbox,text width=27mm,right=18mm of v,xshift=58mm] (sum) {$Av$};
+ \draw[->,Accent,line width=1pt] (v)--(pp);
+ \draw[->,Secondary,line width=1pt] (v)--(pm);
+ \draw[->,Accent,line width=1pt] (pp)--(sp);
+ \draw[->,Secondary,line width=1pt] (pm)--(sm);
+ \draw[->,Ink!65,line width=1pt] (sp)--(sum);
+ \draw[->,Ink!65,line width=1pt] (sm)--(sum);
+\end{tikzpicture}}{La decomposizione spettrale: prima si separano le componenti, poi ciascuna viene pesata dal proprio autovalore.}
+
+\ExCheck{Applicando $A=3P_++P_-$ a $u_+$, il termine $P_-u_+$ scompare e resta $3u_+$. Analogamente, su $u_-$ resta soltanto $u_-$.}
+\ExMistake{Il proiettore non e' il solo autovettore $u$: e' una matrice costruita come $uu^\dagger$. Un vettore e un operatore hanno ruoli e dimensioni algebriche differenti.}
+\ExQM{La decomposizione spettrale e' il ponte diretto verso il formalismo delle osservabili: ogni valore spettrale viene associato a un proiettore sul sottospazio corrispondente.}

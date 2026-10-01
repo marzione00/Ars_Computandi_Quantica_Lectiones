@@ -1,0 +1,41 @@
+# QA matematico indipendente - Iterazione 9
+
+- PASS: MQ8.01 hermitiano
+- PASS: MQ8.01 azione
+- PASS: MQ8.01 media
+- PASS: MQ8.02 sigma_z
+- PASS: MQ8.02 sigma_x
+- PASS: MQ8.03 A|+>
+- PASS: MQ8.03 A|->
+- PASS: MQ8.03 decomposizione
+- PASS: MQ8.04 norma
+- PASS: MQ8.04 media
+- PASS: MQ8.05 <sz>
+- PASS: MQ8.06 <sx>
+- PASS: MQ8.06 <sy>
+- PASS: MQ8.06 Bloch norm
+- PASS: MQ8.07 commutatore
+- PASS: MQ8.07 RHS
+- PASS: MQ8.08 p+
+- PASS: MQ8.08 p0|+
+- PASS: MQ8.09 matrice base x
+- PASS: MQ8.10 identita operatore
+- PASS: MQ8.10 media +
+- PASS: MQ8.11 ZI
+- PASS: MQ8.11 IZ
+- PASS: MQ8.11 ZZ
+- PASS: MQ8.11 XX
+- PASS: MQ8.12 A^2
+- PASS: MQ8.12 p+
+- PASS: MQ8.12 p-
+- PASS: MQ8.13 stato
+- PASS: MQ8.13 <sz>
+- PASS: MQ8.14 [A,B]
+- PASS: MQ8.14 [A,C]
+- PASS: MQ8.14 [B,C]
+- PASS: MQ8.15 <sx>
+- PASS: MQ8.15 <sy>
+- PASS: MQ8.15 <sz>
+- PASS: MQ8.15 p+
+
+Controlli superati: 37/37.

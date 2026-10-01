@@ -1,0 +1,139 @@
+% MQ6.06
+\ExerciseStart{MQ6.06}{Completezza e ricostruzione dello stato}{Consolidamento}
+
+\BookHeading{Problema, dati e richiesta}
+Nella base ortonormale $\{\ket0,\ket1\}$ consideriamo
+\[
+\ket\psi=\frac1{\sqrt5}\left(2\ket0+i\ket1\right).
+\]
+Verificare la relazione di completezza
+\[
+\ketbra00+\ketbra11=I,
+\]
+usarla per ricostruire $\ket\psi$ e controllare la relazione
+\[
+|\braket0\psi|^2+|\braket1\psi|^2=1.
+\]
+
+\ExObjective{Capire che una base ortonormale non serve solo a descrivere i vettori: la somma dei suoi proiettori ricostruisce l'identita'.}
+\ExPrerequisites{Prodotti esterni, base ortonormale e coefficienti di espansione.}
+\ExTheory{Per una base ortonormale completa $\{\ket{e_n}\}$,
+\[
+\boxed{I=\sum_n\ketbra{e_n}{e_n}}.
+\]
+Applicando l'identita' a uno stato,
+\[
+\ket\psi=I\ket\psi
+=\sum_n\ket{e_n}\braket{e_n}\psi.
+\]}
+\ExStrategy{Dimostriamo prima la completezza in forma matriciale. Poi inseriamo l'identita' davanti allo stato e lasciamo che i bra della base estraggano le componenti.}
+
+\begin{ExTasks}
+ \item Calcolare $\ketbra00$ e $\ketbra11$.
+ \item Sommarli e ottenere $I$.
+ \item Calcolare $\braket0\psi$ e $\braket1\psi$.
+ \item Ricostruire lo stato usando la completezza.
+ \item Verificare la somma dei moduli quadrati.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Calcolare $\ketbra00$}
+In rappresentazione matriciale,
+\[
+\ket0=\colv{1\\0},
+\qquad
+\bra0=\begin{pmatrix}1&0\end{pmatrix}.
+\]
+Quindi
+\[
+\ketbra00
+=\begin{pmatrix}1\\0\end{pmatrix}
+\begin{pmatrix}1&0\end{pmatrix}
+=\boxed{\begin{pmatrix}1&0\\0&0\end{pmatrix}}.
+\]
+
+\ExStep{Calcolare $\ketbra11$}
+Analogamente,
+\[
+\ket1=\colv{0\\1},
+\qquad
+\bra1=\begin{pmatrix}0&1\end{pmatrix},
+\]
+percio'
+\[
+\ketbra11
+=\boxed{\begin{pmatrix}0&0\\0&1\end{pmatrix}}.
+\]
+
+\ExStep{Verificare la completezza}
+Sommiamo:
+\[
+\ketbra00+\ketbra11
+=\begin{pmatrix}1&0\\0&0\end{pmatrix}
++\begin{pmatrix}0&0\\0&1\end{pmatrix}
+=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+Quindi
+\[
+\boxed{\ketbra00+\ketbra11=I}.
+\]
+
+\ExStep{Estrarre le componenti dello stato}
+Abbiamo
+\[
+\braket0\psi=\frac2{\sqrt5},
+\qquad
+\braket1\psi=\frac{i}{\sqrt5}.
+\]
+
+\ExStep{Ricostruire $\ket\psi$}
+Inseriamo l'identita':
+\[
+\ket\psi=I\ket\psi
+=(\ketbra00+\ketbra11)\ket\psi.
+\]
+Associando i prodotti,
+\[
+\ket\psi
+=\ket0\braket0\psi+\ket1\braket1\psi.
+\]
+Sostituendo le ampiezze,
+\[
+\ket\psi
+=\frac2{\sqrt5}\ket0+\frac{i}{\sqrt5}\ket1.
+\]
+Dunque
+\[
+\boxed{
+\ket\psi=\sum_{n=0}^{1}\ket n\braket n\psi}.
+\]
+
+\ExStep{Verificare la norma tramite le componenti}
+Calcoliamo
+\[
+|\braket0\psi|^2=\frac45,
+\qquad
+|\braket1\psi|^2=\frac15.
+\]
+La somma vale
+\[
+\boxed{\frac45+\frac15=1}.
+\]
+
+\ExGeometry{La relazione di completezza scompone lo stato nelle sue ``ombre'' sulle direzioni della base e poi le ricombina. La somma dei proiettori non altera alcun vettore: proprio per questo coincide con l'identita'.}
+\ExFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=10mm and 13mm]
+ \node[mqbox,text width=27mm] (psi) {$\ket\psi$};
+ \node[mqbox,text width=34mm,right=of psi,yshift=12mm] (p0) {$\ket0\braket0\psi$};
+ \node[mqbox,text width=34mm,right=of psi,yshift=-12mm] (p1) {$\ket1\braket1\psi$};
+ \node[mqbox,text width=35mm,right=20mm of p0,yshift=-12mm] (sum) {$\ket\psi$\\ricostruito};
+ \draw[->,Accent,line width=1pt] (psi)--(p0);
+ \draw[->,Secondary,line width=1pt] (psi)--(p1);
+ \draw[->,Accent,line width=1pt] (p0)--(sum);
+ \draw[->,Secondary,line width=1pt] (p1)--(sum);
+ \node[mqlabel,above=1mm of sum] {$P_0+P_1=I$};
+\end{tikzpicture}}{Completezza: scomporre lungo tutte le direzioni di base e sommare restituisce esattamente lo stato iniziale.}
+
+\ExCheck{Applicando la matrice identita' alla rappresentazione $\frac1{\sqrt5}(2,i)^T$ si ottiene ovviamente lo stesso vettore. La forma bra-ket mostra pero' come l'identita' sia costruita dalla base.}
+\ExMistake{La completezza richiede una base completa e ortonormale. Una singola direzione $\ketbra00$ non e' l'identita': e' soltanto un proiettore.}
+\ExQM{L'inserimento dell'identita' $I=\sum_n\ketbra{e_n}{e_n}$ e' una delle tecniche piu' usate nei calcoli quantistici: permette di cambiare base, inserire stati intermedi e riscrivere operatori.}

@@ -1,0 +1,119 @@
+% MQ5.08
+\ExerciseStart{MQ5.08}{Hamiltoniana di accoppiamento e oscillazioni}{Ponte verso la MQ}
+
+\BookHeading{Problema, dati e richiesta}
+Consideriamo l'Hamiltoniana a due livelli
+\[
+H=V\sigma_x,
+\qquad V\in\mathbb R,
+\]
+e lo stato iniziale
+\[
+\ket{\psi(0)}=\ket0=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+Calcolare $U(t)=e^{-iHt/\hbar}$, determinare $\ket{\psi(t)}$ e le probabilita' di trovare il sistema nei due stati della base canonica.
+
+\ExObjective{Trasformare l'esponenziale di una matrice di Pauli in una vera evoluzione temporale con oscillazioni di popolazione.}
+\ExPrerequisites{Esponenziale di $\sigma_x$, norma di uno stato, modulo quadrato di un'ampiezza complessa.}
+\ExTheory{L'evoluzione temporale generata da un'Hamiltoniana indipendente dal tempo e'
+\[
+\ket{\psi(t)}=U(t)\ket{\psi(0)},
+\qquad
+U(t)=e^{-iHt/\hbar}.
+\]}
+\ExStrategy{Poniamo $\Omega=V/\hbar$ e usiamo direttamente la formula per l'esponenziale di $\sigma_x$. Poi leggiamo le due componenti dello stato evoluto.}
+
+\begin{ExTasks}
+ \item Calcolare $U(t)$.
+ \item Applicare $U(t)$ a $\ket0$.
+ \item Calcolare $P_0(t)$ e $P_1(t)$.
+ \item Verificare $P_0(t)+P_1(t)=1$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Costruire l'operatore di evoluzione}
+Abbiamo
+\[
+U(t)=e^{-i(Vt/\hbar)\sigma_x}.
+\]
+Definiamo
+\[
+\Omega=\frac{V}{\hbar}.
+\]
+Dalla formula ottenuta in precedenza,
+\[
+\boxed{U(t)=I\cos(\Omega t)-i\sigma_x\sin(\Omega t)}.
+\]
+Esplicitamente,
+\[
+\boxed{U(t)=
+\begin{pmatrix}
+\cos(\Omega t)&-i\sin(\Omega t)\\
+-i\sin(\Omega t)&\cos(\Omega t)
+\end{pmatrix}}.
+\]
+
+\ExStep{Evolvere lo stato iniziale}
+Moltiplichiamo per $\ket0$:
+\[
+\ket{\psi(t)}
+=U(t)\begin{pmatrix}1\\0\end{pmatrix}
+=
+\begin{pmatrix}
+\cos(\Omega t)\\
+-i\sin(\Omega t)
+\end{pmatrix}.
+\]
+Quindi
+\[
+\boxed{\ket{\psi(t)}=\cos(\Omega t)\ket0-i\sin(\Omega t)\ket1}.
+\]
+
+\ExStep{Calcolare le probabilita'}
+L'ampiezza dello stato $\ket0$ e'
+\[
+c_0(t)=\cos(\Omega t),
+\]
+quindi
+\[
+\boxed{P_0(t)=|c_0(t)|^2=\cos^2(\Omega t)}.
+\]
+Per $\ket1$,
+\[
+c_1(t)=-i\sin(\Omega t),
+\]
+e dunque
+\[
+\boxed{P_1(t)=|c_1(t)|^2=\sin^2(\Omega t)}.
+\]
+
+\ExStep{Verificare la normalizzazione}
+La somma e'
+\[
+P_0(t)+P_1(t)=\cos^2(\Omega t)+\sin^2(\Omega t)=1.
+\]
+Quindi
+\[
+\boxed{P_0(t)+P_1(t)=1}.
+\]
+La norma resta costante, come deve accadere per un'evoluzione unitaria.
+
+\ExGeometry{L'accoppiamento $V\sigma_x$ trasferisce periodicamente ampiezza fra le due componenti. Invece di crescere o decadere esponenzialmente, le popolazioni oscillano perche' gli autovalori dell'evoluzione sono fasi di modulo unitario.}
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,x=1.0cm,y=2.4cm]
+ \draw[exaxis] (0,0)--(6.8,0) node[right] {$\Omega t$};
+ \draw[exaxis] (0,0)--(0,1.25) node[above] {$P$};
+ \draw[Accent,line width=1.2pt,samples=120,domain=0:6.3,smooth] plot (\x,{(cos(\x r))^2});
+ \draw[Secondary,line width=1.2pt,samples=120,domain=0:6.3,smooth] plot (\x,{(sin(\x r))^2});
+ \node[mqlabelaccent] at (1.0,1.08) {$P_0=\cos^2(\Omega t)$};
+ \node[mqlabelsecondary] at (2.1,.72) {$P_1=\sin^2(\Omega t)$};
+ \draw[Ink!40] (1.5708,0)--(1.5708,-.035) node[below,exlabel] {$\pi/2$};
+ \draw[Ink!40] (3.1416,0)--(3.1416,-.035) node[below,exlabel] {$\pi$};
+ \draw[Ink!40] (4.7124,0)--(4.7124,-.035) node[below,exlabel] {$3\pi/2$};
+ \draw[Ink!40] (6.2832,0)--(6.2832,-.035) node[below,exlabel] {$2\pi$};
+ \draw[Ink!35,dashed] (0,1)--(6.3,1);
+\end{tikzpicture}}{Le probabilita' oscillano complementariamente, mantenendo sempre somma unitaria.}
+
+\ExCheck{A $t=0$ si ha $P_0=1$. Per $\Omega t=\pi/2$ si ottiene $P_1=1$: il sistema e' completamente trasferito nello stato $\ket1$.}
+\ExMistake{L'ampiezza di $\ket1$ e' $-i\sin(\Omega t)$, ma la probabilita' non contiene il fattore $-i$: $|-i|^2=1$.}
+\ExQM{Questo e' il modello elementare delle oscillazioni coerenti fra due livelli. La dinamica quantistica nasce direttamente dall'esponenziale della Hamiltoniana e dall'unitarieta' dell'evoluzione.}

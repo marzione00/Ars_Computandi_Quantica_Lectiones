@@ -1,0 +1,149 @@
+% MQ4.14
+\ExerciseStart{MQ4.14}{Espansione di uno stato nella base degli autovettori}{Ponte verso la MQ}
+
+\BookHeading{Problema, dati e richiesta}
+Consideriamo
+\[
+A=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+\qquad
+\psi=\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}.
+\]
+Usare la base ortonormale di autovettori di $A$ per espandere $\psi$, ricostruirlo, calcolare $A\psi$ per via spettrale e determinare il numero $\psi^\dagger A\psi$.
+
+\ExObjective{Imparare a usare concretamente una base di autovettori per analizzare e trasformare un vettore complesso.}
+\ExPrerequisites{Prodotto hermitiano, base ortonormale, autovettori di MQ4.02, decomposizione spettrale.}
+\ExTheory{Per una base ortonormale $\{u_n\}$, ogni vettore si scrive
+\[
+\psi=\sum_n c_nu_n,
+\qquad
+c_n=u_n^\dagger\psi.
+\]
+Se $Au_n=\lambda_nu_n$, allora $A\psi=\sum_n\lambda_nc_nu_n$.}
+\ExStrategy{Calcoliamo le coordinate di $\psi$ nella base propria, controlliamo la ricostruzione e poi sfruttiamo la diagonalità dell'azione in quella base.}
+
+\begin{ExTasks}
+ \item Calcolare i coefficienti $c_+$ e $c_-$.
+ \item Verificare $|c_+|^2+|c_-|^2=1$ e ricostruire $\psi$.
+ \item Calcolare $A\psi$ usando gli autovalori.
+ \item Calcolare $\psi^\dagger A\psi$ e riscriverlo come media pesata degli autovalori.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Richiamare la base propria}
+Per $A$ abbiamo
+\[
+u_+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad \lambda_+=3,
+\]
+e
+\[
+u_-=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix},
+\qquad \lambda_-=1.
+\]
+
+\ExStep{Calcolare i coefficienti}
+\[
+c_+=u_+^\dagger\psi
+=\frac12(1+i).
+\]
+Analogamente,
+\[
+c_-=u_-^\dagger\psi
+=\frac12(1-i).
+\]
+Quindi
+\[
+\boxed{c_+=\frac{1+i}{2},
+\qquad
+c_-=\frac{1-i}{2}}.
+\]
+
+\ExStep{Controllare la normalizzazione e ricostruire il vettore}
+\[
+|c_+|^2=\frac{|1+i|^2}{4}=\frac{2}{4}=\frac12,
+\]
+e analogamente
+\[
+|c_-|^2=\frac12.
+\]
+Quindi
+\[
+|c_+|^2+|c_-|^2=1.
+\]
+Ricostruiamo:
+\[
+c_+u_++c_-u_-
+=\frac1{\sqrt2}\begin{pmatrix}c_++c_-\\c_+-c_-\end{pmatrix}.
+\]
+Ora
+\[
+c_++c_-=1,
+\qquad
+c_+-c_-=i.
+\]
+Pertanto
+\[
+\boxed{c_+u_++c_-u_-=\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}=\psi}.
+\]
+
+\ExStep{Calcolare $A\psi$ nella base propria}
+Poiché $Au_+=3u_+$ e $Au_-=u_-$,
+\[
+A\psi=3c_+u_++c_-u_-.
+\]
+Espandendo,
+\[
+A\psi
+=\frac1{\sqrt2}
+\begin{pmatrix}3c_++c_-\\3c_+-c_-\end{pmatrix}.
+\]
+Calcoliamo
+\[
+3c_++c_-=\frac{3(1+i)+(1-i)}2=2+i,
+\]
+e
+\[
+3c_+-c_-=\frac{3(1+i)-(1-i)}2=1+2i.
+\]
+Quindi
+\[
+\boxed{A\psi=\frac1{\sqrt2}\begin{pmatrix}2+i\\1+2i\end{pmatrix}}.
+\]
+
+\ExStep{Calcolare $\psi^\dagger A\psi$}
+Usando la base propria,
+\[
+\psi^\dagger A\psi
+=\lambda_+|c_+|^2+\lambda_-|c_-|^2.
+\]
+Quindi
+\[
+\psi^\dagger A\psi
+=3\cdot\frac12+1\cdot\frac12=2.
+\]
+Pertanto
+\[
+\boxed{\psi^\dagger A\psi=2}.
+\]
+
+\ExGeometry{La base propria scompone il vettore in due componenti ortogonali. L'operatore moltiplica la prima per $3$ e la seconda per $1$; il numero $\psi^\dagger A\psi$ combina i due autovalori con pesi dati dai moduli quadrati delle componenti.}
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=9mm and 10mm]
+ \node[mqbox,text width=27mm] (psi) {$\psi$};
+ \node[mqbox,text width=31mm,right=of psi,yshift=9mm] (cp) {$c_+u_+$\\$|c_+|^2=1/2$};
+ \node[mqbox,text width=31mm,right=of psi,yshift=-9mm] (cm) {$c_-u_-$\\$|c_-|^2=1/2$};
+ \node[mqbox,text width=29mm,right=of cp] (ap) {$3c_+u_+$};
+ \node[mqbox,text width=29mm,right=of cm] (am) {$1c_-u_-$};
+ \draw[->,Accent,line width=1pt] (psi)--(cp);
+ \draw[->,Secondary,line width=1pt] (psi)--(cm);
+ \draw[->,Accent,line width=1pt] (cp)--(ap);
+ \draw[->,Secondary,line width=1pt] (cm)--(am);
+\end{tikzpicture}}{Espansione nella base propria: coefficienti, pesi e azione diagonale dell'operatore.}
+
+\ExCheck{Il prodotto diretto
+\[
+A\psi=\frac1{\sqrt2}\begin{pmatrix}2+i\\1+2i\end{pmatrix}
+\]
+conferma il risultato spettrale. Inoltre $\psi^\dagger A\psi=2$ è reale, come deve essere per una matrice hermitiana.}
+\ExMistake{I coefficienti $c_n$ possono essere complessi; i pesi $|c_n|^2$ sono invece reali e non negativi. Non bisogna sostituire $c_n^2$ a $|c_n|^2$.}
+\ExQM{Nel formalismo quantistico, quando la base usata è quella propria di un'osservabile, i moduli quadrati delle componenti diventeranno le probabilità associate ai diversi risultati di misura.}

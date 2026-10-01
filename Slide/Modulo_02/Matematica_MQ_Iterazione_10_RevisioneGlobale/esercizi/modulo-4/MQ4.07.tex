@@ -1,0 +1,148 @@
+% MQ4.07
+\ExerciseStart{MQ4.07}{Spettro di una matrice hermitiana complessa}{Consolidamento}
+
+\BookHeading{Problema, dati e richiesta}
+Consideriamo
+\[
+H=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}.
+\]
+Determinare lo spettro, una base ortonormale di autovettori e verificare esplicitamente l'ortogonalita'.
+
+\ExObjective{Affrontare una matrice hermitiana complessa non riconducibile immediatamente a una singola matrice di Pauli.}
+\ExPrerequisites{Determinanti complessi, aggiunta hermitiana, normalizzazione.}
+\ExTheory{Per una matrice hermitiana $H$, il polinomio caratteristico ha radici reali e gli autospazi associati ad autovalori distinti sono ortogonali rispetto al prodotto hermitiano.}
+\ExStrategy{Verifichiamo l'hermitianita', calcoliamo il polinomio caratteristico e poi scegliamo autovettori con componenti semplici prima di normalizzare.}
+
+\begin{ExTasks}
+ \item Verificare che $H$ sia hermitiana.
+ \item Calcolare gli autovalori.
+ \item Determinare e normalizzare gli autovettori.
+ \item Verificare l'ortogonalita'.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Verificare $H^\dagger=H$}
+Gli elementi diagonali sono reali. Inoltre
+\[
+(1-i)^*=1+i.
+\]
+Pertanto l'elemento $(2,1)$ e' il complesso coniugato dell'elemento $(1,2)$, e quindi
+\[
+\boxed{H^\dagger=H}.
+\]
+
+\ExStep{Calcolare il polinomio caratteristico}
+\[
+\det(H-\lambda I)
+=\det\begin{pmatrix}2-\lambda&1-i\\1+i&3-\lambda\end{pmatrix}.
+\]
+Otteniamo
+\[
+(2-\lambda)(3-\lambda)-(1-i)(1+i).
+\]
+Poiche'
+\[
+(1-i)(1+i)=1-i^2=2,
+\]
+segue
+\[
+(2-\lambda)(3-\lambda)-2=0.
+\]
+Sviluppando,
+\[
+6-5\lambda+\lambda^2-2=0,
+\]
+cioe'
+\[
+\lambda^2-5\lambda+4=0.
+\]
+Fattorizzando,
+\[
+(\lambda-1)(\lambda-4)=0.
+\]
+Quindi
+\[
+\boxed{\lambda_1=1,\qquad\lambda_2=4}.
+\]
+
+\ExStep{Autovettore per $\lambda_2=4$}
+\[
+(H-4I)v=0
+\quad\Longrightarrow\quad
+-2x+(1-i)y=0.
+\]
+Scegliendo $y=2$ otteniamo
+\[
+x=1-i.
+\]
+Quindi
+\[
+v_4=\begin{pmatrix}1-i\\2\end{pmatrix}.
+\]
+La norma quadrata e'
+\[
+|1-i|^2+|2|^2=2+4=6,
+\]
+percio'
+\[
+\boxed{u_4=\frac1{\sqrt6}\begin{pmatrix}1-i\\2\end{pmatrix}}.
+\]
+
+\ExStep{Autovettore per $\lambda_1=1$}
+Il sistema
+\[
+(H-I)v=0
+\]
+contiene
+\[
+x+(1-i)y=0.
+\]
+Ponendo $y=1$,
+\[
+x=-1+i.
+\]
+Quindi
+\[
+v_1=\begin{pmatrix}-1+i\\1\end{pmatrix},
+\qquad
+\|v_1\|^2=2+1=3.
+\]
+Pertanto
+\[
+\boxed{u_1=\frac1{\sqrt3}\begin{pmatrix}-1+i\\1\end{pmatrix}}.
+\]
+
+\ExStep{Verificare l'ortogonalita'}
+Usiamo i vettori non normalizzati, perche' un fattore reale non cambia il fatto che il prodotto sia nullo:
+\[
+v_1^\dagger v_4
+=(-1-i)(1-i)+2.
+\]
+Sviluppando,
+\[
+(-1-i)(1-i)=-2.
+\]
+Quindi
+\[
+v_1^\dagger v_4=-2+2=0.
+\]
+Pertanto anche
+\[
+\boxed{u_1^\dagger u_4=0}.
+\]
+
+\ExGeometry{In $\mathbb C^2$ non possiamo disegnare fedelmente le direzioni degli autovettori. Possiamo pero' visualizzare la struttura: una matrice hermitiana complessa viene risolta in due canali ortogonali, ciascuno associato a un autovalore reale.}
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=10mm and 11mm]
+ \node[mqbox,text width=26mm] (H) {$H$\\complessa hermitiana};
+ \node[mqbox,text width=25mm,right=of H] (char) {$\det(H-\lambda I)=0$};
+ \node[mqbox,text width=24mm,right=of char] (spec) {$\lambda=1,4$};
+ \node[mqbox,text width=30mm,below=of spec] (u) {$u_1^\dagger u_4=0$\\base ortonormale};
+ \draw[->,Accent,line width=1pt] (H)--(char);
+ \draw[->,Accent,line width=1pt] (char)--(spec);
+ \draw[->,Secondary,line width=1pt] (spec)--(u);
+\end{tikzpicture}}{La struttura spettrale rimane ordinata anche quando i coefficienti della matrice sono complessi.}
+
+\ExCheck{La somma $1+4=5$ coincide con $\operatorname{tr}H$; il prodotto $1\cdot4=4$ coincide con $\det H=6-2=4$.}
+\ExMistake{Nel determinante il prodotto $(1-i)(1+i)$ vale $2$, non $0$: sono numeri complessi coniugati e il loro prodotto e' il modulo quadrato.}
+\ExQM{Gli Hamiltoniani finito-dimensionali possono avere elementi complessi pur rappresentando energie osservabili reali. L'hermitianita' e' la struttura che garantisce questa compatibilita'.}

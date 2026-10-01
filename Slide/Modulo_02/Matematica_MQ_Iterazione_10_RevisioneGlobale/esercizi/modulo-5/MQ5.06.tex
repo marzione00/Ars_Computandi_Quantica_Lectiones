@@ -1,0 +1,141 @@
+% MQ5.06
+\ExerciseStart{MQ5.06}{Calcolo di $e^{tA}$ mediante diagonalizzazione}{Consolidamento}
+
+\BookHeading{Problema, dati e richiesta}
+Consideriamo
+\[
+A=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\]
+Calcolare $e^{tA}$ diagonalizzando $A$ e verificare che
+\[
+\left.\frac{d}{dt}e^{tA}\right|_{t=0}=A.
+\]
+
+\ExObjective{Usare la diagonalizzazione come algoritmo generale per calcolare una funzione non polinomiale di una matrice.}
+\ExPrerequisites{Autovalori e autovettori, diagonalizzazione ortogonale, esponenziale scalare.}
+\ExTheory{Se $A=UDU^{-1}$, allora
+\[
+e^{tA}=Ue^{tD}U^{-1},
+\qquad
+e^{tD}=\operatorname{diag}(e^{t\lambda_1},e^{t\lambda_2}).
+\]}
+\ExStrategy{Riutilizziamo gli autovettori naturali $(1,1)^T$ e $(1,-1)^T$, costruiamo $U$ e applichiamo l'esponenziale soltanto agli autovalori.}
+
+\begin{ExTasks}
+ \item Determinare autovalori e autovettori normalizzati di $A$.
+ \item Costruire $A=UDU^T$.
+ \item Calcolare $e^{tD}$ e quindi $e^{tA}$.
+ \item Verificare $e^{0A}=I$ e la derivata in $t=0$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Determinare lo spettro}
+L'equazione caratteristica e'
+\[
+\det(A-\lambda I)
+=(2-\lambda)^2-1=0.
+\]
+Quindi
+\[
+(2-\lambda)^2=1,
+\]
+da cui
+\[
+\boxed{\lambda_+=3,
+\qquad
+\lambda_-=1}.
+\]
+Gli autovettori normalizzati corrispondenti sono
+\[
+u_+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+u_-=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+
+\ExStep{Costruire la diagonalizzazione}
+Mettiamo gli autovettori come colonne:
+\[
+U=\frac1{\sqrt2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Poiche' $U^TU=I$,
+\[
+A=UDU^T,
+\qquad
+D=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+\]
+
+\ExStep{Applicare l'esponenziale alla matrice diagonale}
+Abbiamo
+\[
+e^{tD}=\begin{pmatrix}e^{3t}&0\\0&e^t\end{pmatrix}.
+\]
+Pertanto
+\[
+e^{tA}=Ue^{tD}U^T.
+\]
+Eseguiamo i prodotti:
+\[
+e^{tA}
+=\frac12
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}e^{3t}&0\\0&e^t\end{pmatrix}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Il risultato e'
+\[
+\boxed{
+e^{tA}=\frac12
+\begin{pmatrix}
+e^{3t}+e^t&e^{3t}-e^t\\
+e^{3t}-e^t&e^{3t}+e^t
+\end{pmatrix}}.
+\]
+Raccogliendo $e^{2t}$,
+\[
+\boxed{
+e^{tA}=e^{2t}
+\begin{pmatrix}
+\cosh t&\sinh t\\
+\sinh t&\cosh t
+\end{pmatrix}}.
+\]
+
+\ExStep{Controllare il valore iniziale}
+Per $t=0$,
+\[
+e^{0A}=\frac12
+\begin{pmatrix}2&0\\0&2\end{pmatrix}=I.
+\]
+
+\ExStep{Controllare la derivata}
+Deriviamo la forma spettrale:
+\[
+\frac{d}{dt}e^{tA}
+=U\begin{pmatrix}3e^{3t}&0\\0&e^t\end{pmatrix}U^T.
+\]
+A $t=0$,
+\[
+\left.\frac{d}{dt}e^{tA}\right|_{t=0}
+=U\begin{pmatrix}3&0\\0&1\end{pmatrix}U^T=A.
+\]
+Quindi
+\[
+\boxed{\left.\frac{d}{dt}e^{tA}\right|_{t=0}=A}.
+\]
+
+\ExGeometry{Nella base propria, l'esponenziale non mescola le coordinate: la componente lungo $u_+$ viene moltiplicata per $e^{3t}$ e quella lungo $u_-$ per $e^t$. La trasformazione appare complicata nella base canonica solo perche' osserviamo contemporaneamente due direzioni proprie diverse.}
+\ExFigure{%
+\begin{tikzpicture}[scale=.95,>=Stealth]
+ \draw[exaxis] (-4.2,0)--(4.2,0);
+ \draw[exaxis] (0,-3.7)--(0,3.7);
+ \draw[dashed,Ink!45] (-3,-3)--(3,3) node[right,exlabel] {$u_+$};
+ \draw[dashed,Ink!45] (-3,3)--(3,-3) node[right,exlabel] {$u_-$};
+ \draw[exvec] (0,0)--(1.1,1.1) node[near end,left] {$u_+$};
+ \draw[exother] (0,0)--(2.9,2.9) node[near end,left] {$e^{3t}u_+$};
+ \draw[Accent!65,line width=1pt,->] (0,0)--(1.6,-1.6) node[near end,right] {$e^tu_-$};
+\end{tikzpicture}}{Nella base propria, $e^{tA}$ riscalata separatamente le due direzioni invarianti.}
+
+\ExCheck{La formula soddisfa $e^{tA}e^{sA}=e^{(t+s)A}$, immediatamente visibile nella base diagonale. Il determinante vale $e^{4t}$, coerente con $e^{t\operatorname{tr}A}=e^{4t}$.}
+\ExMistake{Dalla diagonalizzazione $A=UDU^T$ non segue $e^{tA}=e^{tU}e^{tD}e^{tU^T}$. La formula corretta e' $e^{tA}=Ue^{tD}U^T$.}
+\ExQM{Per una Hamiltoniana hermitiana il procedimento e' identico, con la differenza cruciale che compare il fattore $-i/\hbar$: gli esponenziali reali degli autovalori diventano fasi di modulo unitario.}

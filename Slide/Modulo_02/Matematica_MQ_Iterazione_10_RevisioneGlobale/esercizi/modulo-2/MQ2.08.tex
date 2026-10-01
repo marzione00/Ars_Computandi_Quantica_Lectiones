@@ -1,0 +1,155 @@
+% Esercizio — collegamento.
+\ExerciseStart{MQ2.08}{Procedimento di Gram--Schmidt}{Collegamento}
+
+\BookHeading{Problema, dati e richiesta}
+Partendo dai vettori indipendenti
+\[
+v_1=\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+v_2=\begin{pmatrix}1\\0\end{pmatrix},
+\]
+costruire una base ortonormale mediante il procedimento di Gram--Schmidt.
+
+\ExObjective{Trasformare una base qualsiasi in una base ortonormale senza cambiare lo spazio generato.}
+
+\ExPrerequisites{Occorre saper normalizzare un vettore e calcolare la proiezione su un vettore unitario.}
+
+\ExTheory{Per due vettori indipendenti, Gram--Schmidt procede così:
+\[
+e_1=\frac{v_1}{\|v_1\|},
+\]
+\[
+u_2=v_2-e_1(e_1^\dagger v_2),
+\]
+\[
+e_2=\frac{u_2}{\|u_2\|}.
+\]
+Il vettore $u_2$ è ciò che resta di $v_2$ dopo aver eliminato la componente parallela a $e_1$.}
+
+\ExStrategy{Normalizziamo prima $v_1$. Poi proiettiamo $v_2$ su $e_1$, sottraiamo la proiezione e normalizziamo il residuo. Infine controlliamo $e_1^\dagger e_2=0$.}
+
+\begin{ExTasks}
+ \item Costruire $e_1$.
+ \item Calcolare $e_1^\dagger v_2$ e la proiezione di $v_2$ su $e_1$.
+ \item Costruire $u_2$.
+ \item Normalizzare $u_2$ ottenendo $e_2$.
+ \item Verificare ortonormalità e uguaglianza degli span.
+\end{ExTasks}
+
+\ExSolution
+
+\ExStep{Normalizzare il primo vettore}
+Calcoliamo la norma di $v_1$:
+\[
+\|v_1\|=\sqrt{1^2+1^2}=\sqrt2.
+\]
+Quindi
+\[
+e_1=\frac{v_1}{\|v_1\|}
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+Pertanto
+\[
+\boxed{e_1=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}}.
+\]
+
+\ExStep{Calcolare la proiezione di $v_2$ su $e_1$}
+Il coefficiente di proiezione è
+\[
+e_1^\dagger v_2
+=\frac1{\sqrt2}\begin{pmatrix}1&1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\frac1{\sqrt2}.
+\]
+La proiezione vettoriale vale quindi
+\[
+e_1(e_1^\dagger v_2)
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}\frac1{\sqrt2}
+=\frac12\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+
+\ExStep{Eliminare la componente parallela}
+Sottraiamo la proiezione:
+\[
+u_2=v_2-e_1(e_1^\dagger v_2).
+\]
+Quindi
+\[
+u_2=
+\begin{pmatrix}1\\0\end{pmatrix}
+-
+\begin{pmatrix}1/2\\1/2\end{pmatrix}
+=
+\begin{pmatrix}1/2\\-1/2\end{pmatrix}.
+\]
+Pertanto
+\[
+\boxed{u_2=\frac12\begin{pmatrix}1\\-1\end{pmatrix}}.
+\]
+
+\ExGeometry{Il procedimento sottrae da $v_2$ la sua ``ombra'' lungo $e_1$. Il residuo $u_2$ è per costruzione perpendicolare a $e_1$. La figura rende visibile il triangolo rettangolo $v_2=\operatorname{proj}_{e_1}v_2+u_2$.}
+
+\ExWideFigure{%
+\begin{tikzpicture}[x=2.0cm,y=2.0cm,>=Stealth]
+  \draw[mqaxis] (-.3,0)--(1.45,0) node[right,mqlabel] {$x$};
+  \draw[mqaxis] (0,-.75)--(0,1.2) node[above,mqlabel] {$y$};
+  \coordinate (O) at (0,0);
+  \coordinate (V) at (1,0);
+  \coordinate (P) at (.5,.5);
+  \draw[mqhelper] (-.15,-.15)--(1.15,1.15);
+  \draw[mqvec] (O)--(V) node[pos=.72,below,mqlabelaccent] {$v_2$};
+  \draw[->,Accent!55,line width=1.1pt] (O)--(P) node[midway,above left,mqlabelaccent] {$\mathrm{proj}_{e_1}v_2$};
+  \draw[mqvecsecondary] (P)--(V) node[midway,above right,mqlabelsecondary] {$u_2$};
+  \draw[Ink!55,line width=.6pt] ($(P)+(.08,-.08)$)--($(P)+(.16,0)$)--($(P)+(.08,.08)$);
+  \node[mqlabel] at (.92,.92) {direzione $e_1$};
+\end{tikzpicture}}{Gram--Schmidt come sottrazione della proiezione parallela.}
+
+\ExStep{Normalizzare il secondo vettore}
+Calcoliamo la norma di $u_2$:
+\[
+\|u_2\|^2=\left(\frac12\right)^2+\left(-\frac12\right)^2
+=\frac14+\frac14=\frac12.
+\]
+Quindi
+\[
+\|u_2\|=\frac1{\sqrt2}.
+\]
+Pertanto
+\[
+e_2=\frac{u_2}{\|u_2\|}
+=\frac{\frac12(1,-1)^T}{1/\sqrt2}
+=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+Dunque
+\[
+\boxed{e_2=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}}.
+\]
+
+\ExStep{Verificare l'ortonormalità}
+Le norme valgono 1 per costruzione. Il prodotto scalare è
+\[
+e_1^\dagger e_2
+=\frac12(1-1)=0.
+\]
+Quindi $e_1,e_2$ sono ortonormali.
+Inoltre $e_1$ è multiplo di $v_1$ ed $e_2$ è combinazione di $v_1,v_2$; viceversa $v_1,v_2$ si ricostruiscono dalla nuova base. Lo span non è cambiato:
+\[
+\boxed{\operatorname{span}\{v_1,v_2\}=\operatorname{span}\{e_1,e_2\}=\mathbb R^2}.
+\]
+
+\ExCheck{Possiamo controllare direttamente che
+\[
+v_2=\frac1{\sqrt2}e_1+\frac1{\sqrt2}e_2.
+\]
+Infatti il membro destro è
+\[
+\frac12\begin{pmatrix}1\\1\end{pmatrix}
++
+\frac12\begin{pmatrix}1\\-1\end{pmatrix}
+=
+\begin{pmatrix}1\\0\end{pmatrix}=v_2.
+\]}
+
+\ExMistake{Nel secondo passo non si sottrae soltanto il coefficiente $e_1^\dagger v_2$: quel numero va moltiplicato per $e_1$. Il termine da rimuovere deve essere un vettore, non uno scalare.}
+
+\ExQM{Gram--Schmidt permette di costruire basi ortonormali a partire da insiemi indipendenti. In MQ l'ortonormalità è cruciale perché rende semplici proiezioni, coefficienti di espansione e rappresentazioni matriciali degli operatori.}

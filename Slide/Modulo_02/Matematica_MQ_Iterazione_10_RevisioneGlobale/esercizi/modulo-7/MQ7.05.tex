@@ -1,0 +1,115 @@
+% MQ7.05
+\ExerciseStart{MQ7.05}{Operatori locali sui due sottosistemi}{Consolidamento}
+
+\BookHeading{Problema, dati e richiesta}
+Calcolare le matrici
+\[
+X_A=\sigma_x\otimes I,
+\qquad
+X_B=I\otimes\sigma_x,
+\]
+e determinarne l'azione sui quattro vettori della base computazionale.
+
+\ExObjective{Rendere automatica l'interpretazione di $A\otimes I$ e $I\otimes B$ come operatori che agiscono localmente su uno solo dei due fattori.}
+\ExPrerequisites{Base computazionale, prodotto tensoriale di matrici, matrice $\sigma_x$.}
+\ExTheory{$\sigma_x$ scambia $\ket0$ e $\ket1$:
+\[
+\sigma_x\ket0=\ket1,
+\qquad
+\sigma_x\ket1=\ket0.
+\]
+Quindi $\sigma_x\otimes I$ scambia il primo indice, mentre $I\otimes\sigma_x$ scambia il secondo.}
+\ExStrategy{Costruiamo le matrici, poi usiamo direttamente l'azione fattorizzata per compilare una tabella completa delle trasformazioni della base.}
+
+\begin{ExTasks}
+ \item Calcolare $X_A$ e $X_B$ come matrici $4\times4$.
+ \item Applicare $X_A$ ai quattro ket di base.
+ \item Applicare $X_B$ ai quattro ket di base.
+ \item Verificare $X_A^2=X_B^2=I_4$ e $[X_A,X_B]=0$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Costruire $X_A=\sigma_x\otimes I$}
+Poiche'
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\]
+abbiamo
+\[
+X_A=
+\begin{pmatrix}0&I\\I&0\end{pmatrix}
+=\boxed{
+\begin{pmatrix}
+0&0&1&0\\
+0&0&0&1\\
+1&0&0&0\\
+0&1&0&0
+\end{pmatrix}}.
+\]
+
+\ExStep{Costruire $X_B=I\otimes\sigma_x$}
+In questo caso
+\[
+X_B=
+\begin{pmatrix}\sigma_x&0\\0&\sigma_x\end{pmatrix}
+=\boxed{
+\begin{pmatrix}
+0&1&0&0\\
+1&0&0&0\\
+0&0&0&1\\
+0&0&1&0
+\end{pmatrix}}.
+\]
+
+\ExStep{Azione di $X_A$}
+Usando $(\sigma_x\otimes I)\ket{ab}=(\sigma_x\ket a)\otimes\ket b$,
+\[
+\boxed{
+\begin{aligned}
+X_A\ket{00}&=\ket{10},&
+X_A\ket{01}&=\ket{11},\\
+X_A\ket{10}&=\ket{00},&
+X_A\ket{11}&=\ket{01}.
+\end{aligned}}
+\]
+Viene scambiato soltanto il primo indice.
+
+\ExStep{Azione di $X_B$}
+Analogamente,
+\[
+\boxed{
+\begin{aligned}
+X_B\ket{00}&=\ket{01},&
+X_B\ket{01}&=\ket{00},\\
+X_B\ket{10}&=\ket{11},&
+X_B\ket{11}&=\ket{10}.
+\end{aligned}}
+\]
+Viene scambiato soltanto il secondo indice.
+
+\ExStep{Quadrati e commutatore}
+Poiche' $\sigma_x^2=I$,
+\[
+X_A^2=\sigma_x^2\otimes I^2=I\otimes I=I_4,
+\]
+e analogamente $X_B^2=I_4$. Inoltre, dall'esercizio precedente,
+\[
+\boxed{[X_A,X_B]=0}.
+\]
+
+\ExGeometry{La base computazionale forma i quattro vertici logici di un quadrato. $X_A$ connette i vertici cambiando il primo bit, mentre $X_B$ cambia il secondo. Le due famiglie di archi sono indipendenti.}
+\ExFigure{%
+\begin{tikzpicture}[>=Stealth,scale=1]
+ \node[mqbox,text width=20mm] (00) at (0,2) {$\ket{00}$};
+ \node[mqbox,text width=20mm] (01) at (4,2) {$\ket{01}$};
+ \node[mqbox,text width=20mm] (10) at (0,-1) {$\ket{10}$};
+ \node[mqbox,text width=20mm] (11) at (4,-1) {$\ket{11}$};
+ \draw[<->,Accent,line width=1.2pt] (00)--node[left,mqlabelaccent] {$X_A$}(10);
+ \draw[<->,Accent,line width=1.2pt] (01)--node[right,mqlabelaccent] {$X_A$}(11);
+ \draw[<->,Secondary,line width=1.2pt] (00)--node[above,mqlabelsecondary] {$X_B$}(01);
+ \draw[<->,Secondary,line width=1.2pt] (10)--node[below,mqlabelsecondary] {$X_B$}(11);
+\end{tikzpicture}}{I due operatori locali percorrono direzioni indipendenti nel quadrato della base computazionale.}
+
+\ExCheck{Ogni matrice ha esattamente un elemento $1$ per riga e per colonna: entrambe sono permutazioni unitarie della base.}
+\ExMistake{In $\ket{01}$ il primo indice appartiene al primo fattore e il secondo al secondo. Con l'ordine di base scelto, $X_A$ non scambia $\ket{00}$ con $\ket{01}$: quello e' il compito di $X_B$.}
+\ExQM{Gli operatori locali modellano trasformazioni o osservabili applicate a un solo sottosistema senza agire direttamente sull'altro. Questa notazione verra' usata continuamente per sistemi multipartiti.}

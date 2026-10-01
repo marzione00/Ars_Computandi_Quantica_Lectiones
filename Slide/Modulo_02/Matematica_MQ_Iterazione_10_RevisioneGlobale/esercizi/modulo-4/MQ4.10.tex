@@ -1,0 +1,110 @@
+% MQ4.10
+\ExerciseStart{MQ4.10}{Cambio di base e matrice diagonale}{Ponte verso la MQ}
+
+\BookHeading{Problema, dati e richiesta}
+Consideriamo
+\[
+A=\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad
+U=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Verificare che $U$ diagonalizza $A$. Poi, per
+\[
+v=\frac1{\sqrt5}\begin{pmatrix}2\\i\end{pmatrix},
+\]
+calcolare le coordinate di $v$ nella base degli autovettori e usare la matrice diagonale per ricavare $Av$.
+
+\ExObjective{Capire operativamente che diagonalizzare significa cambiare coordinate, non cambiare l'operatore fisico o geometrico.}
+\ExPrerequisites{Matrici unitarie, cambio di base, autovettori di $\sigma_x$.}
+\ExTheory{Se le colonne di $U$ sono autovettori ortonormali di $A$, allora $U^\dagger AU=D$. Le coordinate di $v$ nella nuova base sono $c=U^\dagger v$, mentre $v=Uc$.}
+\ExStrategy{Verifichiamo l'unitarieta' di $U$ e la diagonalizzazione. Poi trasformiamo il vettore, applichiamo $D$ alle nuove coordinate e torniamo alla base originale.}
+
+\begin{ExTasks}
+ \item Verificare $U^\dagger U=I$.
+ \item Calcolare $D=U^\dagger A U$.
+ \item Calcolare $c=U^\dagger v$.
+ \item Calcolare $Av$ passando attraverso $Dc$ e confrontare con il prodotto diretto.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Verificare l'unitarieta'}
+La matrice e' reale e simmetrica, quindi $U^\dagger=U^T=U$. Calcoliamo
+\[
+U^TU
+=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=I.
+\]
+Quindi
+\[
+\boxed{U\text{ e' unitaria}}.
+\]
+
+\ExStep{Diagonalizzare $A$}
+Le colonne di $U$ sono proprio gli autovettori normalizzati di $\sigma_x$ con autovalori $+1$ e $-1$. Pertanto
+\[
+\boxed{D=U^\dagger A U=\begin{pmatrix}1&0\\0&-1\end{pmatrix}}.
+\]
+
+\ExStep{Calcolare le nuove coordinate}
+\[
+c=U^\dagger v
+=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\frac1{\sqrt5}\begin{pmatrix}2\\i\end{pmatrix}.
+\]
+Quindi
+\[
+\boxed{c=\frac1{\sqrt{10}}\begin{pmatrix}2+i\\2-i\end{pmatrix}}.
+\]
+Le due componenti sono le ampiezze del vettore lungo le due direzioni proprie.
+
+\ExStep{Applicare la matrice diagonale}
+Nella base propria l'azione e' immediata:
+\[
+Dc=\frac1{\sqrt{10}}
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\begin{pmatrix}2+i\\2-i\end{pmatrix}
+=\frac1{\sqrt{10}}\begin{pmatrix}2+i\\-2+i\end{pmatrix}.
+\]
+
+\ExStep{Tornare alla base originale}
+\[
+Av=U(Dc).
+\]
+Quindi
+\[
+Av=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\frac1{\sqrt{10}}\begin{pmatrix}2+i\\-2+i\end{pmatrix}.
+\]
+La prima componente e'
+\[
+\frac{(2+i)+(-2+i)}{\sqrt{20}}=\frac{2i}{\sqrt{20}}=\frac{i}{\sqrt5},
+\]
+la seconda e'
+\[
+\frac{(2+i)-(-2+i)}{\sqrt{20}}=\frac4{\sqrt{20}}=\frac2{\sqrt5}.
+\]
+Dunque
+\[
+\boxed{Av=\frac1{\sqrt5}\begin{pmatrix}i\\2\end{pmatrix}}.
+\]
+
+\ExGeometry{Il vettore non cambia quando cambiamo base: cambiano soltanto le sue coordinate. Nella base degli autovettori l'operatore diventa diagonale e agisce moltiplicando indipendentemente le due componenti.}
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=9mm and 10mm]
+ \node[mqbox,text width=25mm] (v) {$v$\\base standard};
+ \node[mqbox,text width=27mm,right=of v] (c) {$c=U^\dagger v$\\base propria};
+ \node[mqbox,text width=26mm,right=of c] (Dc) {$Dc$\\azione diagonale};
+ \node[mqbox,text width=26mm,right=of Dc] (Av) {$Av=UDc$\\base standard};
+ \draw[->,Accent,line width=1pt] (v)--node[above,exlabel] {$U^\dagger$} (c);
+ \draw[->,Secondary,line width=1pt] (c)--node[above,exlabel] {$D$} (Dc);
+ \draw[->,Accent,line width=1pt] (Dc)--node[above,exlabel] {$U$} (Av);
+\end{tikzpicture}}{Diagonalizzare significa rendere semplice l'azione dell'operatore passando alla sua base propria.}
+
+\ExCheck{Il prodotto diretto da'
+\[
+\sigma_xv=\frac1{\sqrt5}\begin{pmatrix}i\\2\end{pmatrix},
+\]
+esattamente come il percorso attraverso la base diagonale.}
+\ExMistake{Le coordinate nuove sono $U^\dagger v$, non $Uv$ in generale. In questo esercizio $U=U^\dagger$, ma questa coincidenza dipende dalla particolare matrice scelta.}
+\ExQM{In MQ si cambia continuamente base per passare dalla rappresentazione di uno stato alla base propria di un osservabile. La diagonalizzazione rende immediatamente leggibili le componenti associate ai diversi autovalori.}

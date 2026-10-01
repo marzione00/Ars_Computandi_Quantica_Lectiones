@@ -1,0 +1,113 @@
+% MQ5.02
+\ExerciseStart{MQ5.02}{Esponenziale di una matrice nilpotente}{Guida esplicita}
+
+\BookHeading{Problema, dati e richiesta}
+Sia
+\[
+N=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+Calcolare $N^2$, quindi determinare esattamente
+\[
+e^{tN}=I+tN+\frac{t^2N^2}{2!}+\frac{t^3N^3}{3!}+\cdots.
+\]
+Studiare infine l'azione di $e^{tN}$ su un vettore $(x,y)^T$.
+
+\ExObjective{Imparare a usare la serie di Taylor quando una relazione algebrica semplice tronca automaticamente tutti i termini superiori.}
+\ExPrerequisites{Potenze di matrici, serie dell'esponenziale, trasformazioni lineari nel piano.}
+\ExTheory{Una matrice $N$ e' nilpotente se esiste $m$ tale che $N^m=0$. In tal caso ogni serie di potenze in $N$ diventa un polinomio finito.}
+\ExStrategy{Verifichiamo subito la nilpotenza. Se $N^2=0$, tutti i termini della serie contenenti $N^2,N^3,\ldots$ scompaiono.}
+
+\begin{ExTasks}
+ \item Calcolare $N^2$ e $N^k$ per $k\ge2$.
+ \item Sommare la serie di $e^{tN}$.
+ \item Applicare $e^{tN}$ a $v=(x,y)^T$.
+ \item Verificare la proprieta' $e^{sN}e^{tN}=e^{(s+t)N}$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Calcolare $N^2$}
+Moltiplichiamo:
+\[
+N^2=
+\begin{pmatrix}0&1\\0&0\end{pmatrix}
+\begin{pmatrix}0&1\\0&0\end{pmatrix}
+=
+\begin{pmatrix}0&0\\0&0\end{pmatrix}.
+\]
+Quindi
+\[
+\boxed{N^2=0}.
+\]
+Di conseguenza, per ogni $k\ge2$,
+\[
+N^k=0.
+\]
+
+\ExStep{Sommare la serie esponenziale}
+Partiamo da
+\[
+e^{tN}=I+tN+\frac{t^2N^2}{2!}+\frac{t^3N^3}{3!}+\cdots.
+\]
+Tutti i termini dal secondo ordine in poi sono nulli. Rimane
+\[
+\boxed{e^{tN}=I+tN}.
+\]
+Esplicitamente,
+\[
+e^{tN}
+=
+\begin{pmatrix}1&0\\0&1\end{pmatrix}
++t\begin{pmatrix}0&1\\0&0\end{pmatrix}
+=
+\boxed{\begin{pmatrix}1&t\\0&1\end{pmatrix}}.
+\]
+
+\ExStep{Applicare la trasformazione a un vettore}
+Per
+\[
+v=\begin{pmatrix}x\\y\end{pmatrix}
+\]
+abbiamo
+\[
+e^{tN}v=
+\begin{pmatrix}1&t\\0&1\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
+=
+\boxed{\begin{pmatrix}x+ty\\y\end{pmatrix}}.
+\]
+La coordinata $y$ resta invariata; la coordinata $x$ riceve un contributo proporzionale a $ty$.
+
+\ExStep{Verificare la legge di composizione}
+Calcoliamo
+\[
+e^{sN}e^{tN}=(I+sN)(I+tN).
+\]
+Sviluppando,
+\[
+(I+sN)(I+tN)=I+(s+t)N+stN^2.
+\]
+Poiche' $N^2=0$,
+\[
+e^{sN}e^{tN}=I+(s+t)N=e^{(s+t)N}.
+\]
+Quindi
+\[
+\boxed{e^{sN}e^{tN}=e^{(s+t)N}}.
+\]
+
+\ExGeometry{La trasformazione $(x,y)\mapsto(x+ty,y)$ e' uno shear orizzontale: le rette orizzontali restano orizzontali, mentre un punto a quota $y$ viene traslato lungo $x$ di una quantita' $ty$. L'esponenziale trasforma dunque il generatore infinitesimo $N$ in una famiglia continua di trasformazioni.}
+\ExFigure{%
+\begin{tikzpicture}[scale=.95,>=Stealth]
+ \draw[exaxis] (-.5,0)--(5.8,0) node[right] {$x$};
+ \draw[exaxis] (0,-.4)--(0,4.8) node[above] {$y$};
+ \draw[Ink!35] (1,1)--(3.5,1)--(3.5,3.5)--(1,3.5)--cycle;
+ \draw[Secondary,line width=1.1pt] (1.8,1)--(4.3,1)--(5.8,3.5)--(3.3,3.5)--cycle;
+ \draw[exvec] (0,0)--(1,3.5) node[near end,left] {$v$};
+ \draw[exother] (0,0)--(3.3,3.5) node[near end,above] {$e^{tN}v$};
+ \draw[dashed,Ink!45] (1,3.5)--(3.3,3.5);
+ \node[exlabel] at (2.15,3.72) {$ty$};
+\end{tikzpicture}}{L'esponenziale di una matrice nilpotente genera uno shear.}
+
+\ExCheck{Il determinante di $e^{tN}$ e' $1$, coerente con $\det(e^{tN})=e^{t\operatorname{tr}N}=1$. Inoltre $e^{0N}=I$.}
+\ExMistake{Dal fatto che $N^2=0$ non segue che $e^{N}=0$. L'esponenziale contiene sempre il termine costante $I$, quindi qui $e^N=I+N$.}
+\ExQM{Questo esempio mostra il principio generale: una relazione algebrica soddisfatta dall'operatore puo' rendere semplicissimo il suo esponenziale. Con le matrici di Pauli useremo lo stesso metodo, ma con $\sigma_i^2=I$ invece di $N^2=0$.}

@@ -1,0 +1,112 @@
+% MQ5.05
+\ExerciseStart{MQ5.05}{Esponenziale di una direzione di Pauli}{Consolidamento}
+
+\BookHeading{Problema, dati e richiesta}
+Sia
+\[
+M=\sin\alpha\,\sigma_x+\cos\alpha\,\sigma_z,
+\]
+con $\alpha\in\mathbb R$. Dimostrare che $M^2=I$ e ricavare
+\[
+R(\phi)=e^{-i\phi M/2}.
+\]
+Determinare inoltre i proiettori sugli autospazi di $M$.
+
+\ExObjective{Generalizzare la formula dell'esponenziale da una singola matrice di Pauli a una combinazione normalizzata di Pauli.}
+\ExPrerequisites{Anticommutatori di Pauli, esponenziale di $\sigma_x$, decomposizione spettrale.}
+\ExTheory{Le matrici di Pauli soddisfano
+\[
+\sigma_x^2=\sigma_z^2=I,
+\qquad
+\{\sigma_x,\sigma_z\}=0.
+\]
+Se un operatore $M$ soddisfa $M^2=I$, le sue potenze hanno la stessa struttura pari/dispari delle matrici di Pauli.}
+\ExStrategy{Calcoliamo $M^2$ usando l'anticommutatore. Poi applichiamo direttamente la separazione pari/dispari della serie esponenziale. Infine sfruttiamo lo spettro $\pm1$ per costruire $P_\pm$.}
+
+\begin{ExTasks}
+ \item Verificare $M^2=I$.
+ \item Calcolare $R(\phi)=e^{-i\phi M/2}$.
+ \item Scrivere $R(\phi)$ in forma matriciale.
+ \item Determinare $P_+$ e $P_-$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Calcolare $M^2$}
+Sviluppiamo:
+\[
+M^2=\sin^2\alpha\,\sigma_x^2+\cos^2\alpha\,\sigma_z^2
++\sin\alpha\cos\alpha(\sigma_x\sigma_z+\sigma_z\sigma_x).
+\]
+Usando $\sigma_x^2=\sigma_z^2=I$ e $\{\sigma_x,\sigma_z\}=0$,
+\[
+M^2=(\sin^2\alpha+\cos^2\alpha)I=I.
+\]
+Quindi
+\[
+\boxed{M^2=I}.
+\]
+
+\ExStep{Sommarne l'esponenziale}
+Poiche' le potenze pari di $M$ valgono $I$ e le dispari valgono $M$,
+\[
+e^{-i\phi M/2}
+=I\cos\frac\phi2-iM\sin\frac\phi2.
+\]
+Pertanto
+\[
+\boxed{R(\phi)=I\cos\frac\phi2-iM\sin\frac\phi2}.
+\]
+
+\ExStep{Scrivere la matrice esplicita}
+Poiche'
+\[
+M=\begin{pmatrix}
+\cos\alpha&\sin\alpha\\
+\sin\alpha&-\cos\alpha
+\end{pmatrix},
+\]
+ponendo $c=\cos(\phi/2)$ e $s=\sin(\phi/2)$ otteniamo
+\[
+\boxed{R(\phi)=
+\begin{pmatrix}
+c-i s\cos\alpha&-i s\sin\alpha\\
+-i s\sin\alpha&c+i s\cos\alpha
+\end{pmatrix}}.
+\]
+
+\ExStep{Costruire i proiettori spettrali}
+Dato che $M^2=I$, i suoi autovalori sono $\pm1$. I proiettori sono
+\[
+\boxed{P_\pm=\frac12(I\pm M)}.
+\]
+Infatti
+\[
+MP_\pm=\frac12(M\pm M^2)=\frac12(M\pm I)=\pm P_\pm.
+\]
+Inoltre
+\[
+P_++P_-=I,
+\qquad
+P_+P_-=0.
+\]
+Possiamo quindi riscrivere l'esponenziale come
+\[
+\boxed{R(\phi)=e^{-i\phi/2}P_++e^{i\phi/2}P_-}.
+\]
+
+\ExGeometry{Il parametro $\alpha$ seleziona una direzione nel piano $xz$ dei coefficienti di Pauli. L'esponenziale assegna fasi opposte ai due autospazi di $M$: $e^{-i\phi/2}$ allo spazio $+$ ed $e^{i\phi/2}$ allo spazio $-$.}
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+ \draw[exaxis] (-.3,0)--(4.2,0) node[right] {$x$};
+ \draw[exaxis] (0,-.3)--(0,4.0) node[above] {$z$};
+ \draw[exvec] (0,0)--(2.6,2.9) node[near end,right] {$\mathbf n$};
+ \draw[Ink!55,line width=.7pt] (0,.9) arc[start angle=90,end angle=48,radius=.9];
+ \node[exlabel] at (.42,1.08) {$\alpha$};
+ \node[mqbox,text width=31mm] at (6.1,2.9) {$P_+$\\fase $e^{-i\phi/2}$};
+ \node[mqbox,text width=31mm] at (6.1,.9) {$P_-$\\fase $e^{+i\phi/2}$};
+ \draw[<->,Secondary,line width=1pt] (4.9,1.35)--(4.9,2.45);
+\end{tikzpicture}}{Una direzione di Pauli determina due sottospazi propri ai quali l'esponenziale assegna fasi con segno opposto.}
+
+\ExCheck{Per $\phi=0$, $R(0)=I$. Inoltre $R^\dagger R=I$ perche' $M=M^\dagger$. Dalla forma spettrale, il modulo di entrambi gli autovalori di $R$ e' $1$.}
+\ExMistake{Il fattore $1/2$ nell'esponente e' essenziale: la formula contiene $\cos(\phi/2)$ e $\sin(\phi/2)$, non $\cos\phi$ e $\sin\phi$.}
+\ExQM{Questa e' la forma standard dell'evoluzione o della rotazione di un sistema a due livelli. Le direzioni di Pauli diventeranno assi naturali per descrivere Hamiltoniane, spin e qubit.}

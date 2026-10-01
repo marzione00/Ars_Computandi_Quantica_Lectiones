@@ -1,0 +1,118 @@
+% MQ7.03
+\ExerciseStart{MQ7.03}{Prodotto tensoriale di matrici}{Guida esplicita}
+
+\BookHeading{Problema, dati e richiesta}
+Date
+\[
+A=\begin{pmatrix}1&2\\0&-1\end{pmatrix},
+\qquad
+B=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\]
+calcolare $A\otimes B$ e applicarlo al vettore $\ket{01}$.
+
+\ExObjective{Imparare la costruzione a blocchi del prodotto tensoriale di matrici e collegarla all'azione sui prodotti di vettori.}
+\ExPrerequisites{Prodotto matriciale, matrici a blocchi, base $\ket{00},\ket{01},\ket{10},\ket{11}$.}
+\ExTheory{Se $A=(a_{ij})$, allora
+\[
+A\otimes B=
+\begin{pmatrix}
+a_{11}B&a_{12}B\\
+a_{21}B&a_{22}B
+\end{pmatrix}.
+\]
+Inoltre $(A\otimes B)(u\otimes v)=Au\otimes Bv$.}
+\ExStrategy{Costruiamo prima i quattro blocchi $a_{ij}B$; poi controlliamo l'azione su $\ket{01}$ sia con la matrice $4\times4$ sia separando l'azione sui due fattori.}
+
+\begin{ExTasks}
+ \item Costruire i quattro blocchi di $A\otimes B$.
+ \item Scrivere la matrice $4\times4$ completa.
+ \item Calcolare $(A\otimes B)\ket{01}$ direttamente.
+ \item Verificare lo stesso risultato come $(A\ket0)\otimes(B\ket1)$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Costruire i blocchi}
+Poiche'
+\[
+A=\begin{pmatrix}1&2\\0&-1\end{pmatrix},
+\]
+abbiamo
+\[
+A\otimes B=
+\begin{pmatrix}
+1B&2B\\
+0B&-B
+\end{pmatrix}.
+\]
+I singoli blocchi sono
+\[
+B=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\quad
+2B=\begin{pmatrix}0&2\\2&0\end{pmatrix},
+\quad
+-B=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}.
+\]
+
+\ExStep{Assemblare la matrice $4\times4$}
+Inserendo i blocchi,
+\[
+\boxed{
+A\otimes B=
+\begin{pmatrix}
+0&1&0&2\\
+1&0&2&0\\
+0&0&0&-1\\
+0&0&-1&0
+\end{pmatrix}}.
+\]
+
+\ExStep{Applicare la matrice a $\ket{01}$}
+Nella base fissata,
+\[
+\ket{01}=\colv{0\\1\\0\\0}.
+\]
+Quindi
+\[
+(A\otimes B)\ket{01}
+=
+\begin{pmatrix}
+0&1&0&2\\1&0&2&0\\0&0&0&-1\\0&0&-1&0
+\end{pmatrix}
+\colv{0\\1\\0\\0}
+=\boxed{\colv{1\\0\\0\\0}}
+=\boxed{\ket{00}}.
+\]
+
+\ExStep{Verificare fattore per fattore}
+Poiche'
+\[
+A\ket0=\begin{pmatrix}1&2\\0&-1\end{pmatrix}\colv{1\\0}=\ket0,
+\]
+e
+\[
+B\ket1=\begin{pmatrix}0&1\\1&0\end{pmatrix}\colv{0\\1}=\ket0,
+\]
+segue
+\[
+(A\ket0)\otimes(B\ket1)=\ket0\otimes\ket0=\ket{00},
+\]
+in perfetto accordo con il calcolo $4\times4$.
+
+\ExGeometry{La matrice $A\otimes B$ e' naturalmente una matrice a blocchi: la struttura di $A$ decide come vengono pesate le copie di $B$. Questa organizzazione conserva visibilmente l'informazione sui due sottosistemi.}
+\ExFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=6mm]
+ \node[mqbox,text width=20mm] (a11) at (0,1) {$1B$};
+ \node[mqbox,text width=20mm] (a12) at (2.8,1) {$2B$};
+ \node[mqbox,text width=20mm] (a21) at (0,-1) {$0B$};
+ \node[mqbox,text width=20mm] (a22) at (2.8,-1) {$-B$};
+ \draw[Secondary!55,rounded corners=2pt] (-1.25,-1.65) rectangle (4.05,1.65);
+ \node[mqlabelaccent] at (1.4,2.15) {$A\otimes B$};
+ \node[mqbox,text width=25mm] (ket) at (6.3,0) {$\ket{01}$};
+ \node[mqbox,text width=25mm] (out) at (9.1,0) {$\ket{00}$};
+ \draw[->,Accent,line width=1pt] (4.1,0)--(ket);
+ \draw[->,Secondary,line width=1pt] (ket)--(out);
+\end{tikzpicture}}{La costruzione a blocchi rende esplicita la gerarchia fra matrice del primo fattore e matrice del secondo.}
+
+\ExCheck{La matrice ottenuta ha dimensione $(2\cdot2)\times(2\cdot2)=4\times4$, come deve essere.}
+\ExMistake{Non moltiplicare semplicemente $A$ e $B$: il prodotto $AB$ resta $2\times2$, mentre $A\otimes B$ e' $4\times4$ e agisce sullo spazio composto.}
+\ExQM{Gli operatori su sistemi composti vengono costruiti con questa regola. Un Hamiltoniano o un'osservabile con struttura fattorizzata si rappresenta precisamente mediante prodotti tensoriali di matrici.}

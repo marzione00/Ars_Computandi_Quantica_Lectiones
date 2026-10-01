@@ -1,0 +1,146 @@
+% MQ3.02
+\ExerciseStart{MQ3.02}{Prodotto di matrici e ordine delle trasformazioni}{Guida esplicita}
+
+\BookHeading{Problema, dati e richiesta}
+Siano
+\[
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+B=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Calcolare $AB$ e $BA$, verificare che non coincidono e interpretare la differenza applicando le due composizioni a $e_1=(1,0)^T$.
+
+\ExObjective{Capire che il prodotto di matrici rappresenta composizione di trasformazioni e che l'ordine, in generale, è essenziale.}
+\ExPrerequisites{Prodotto matrice-vettore e prodotto riga per colonna.}
+\ExTheory{Nel prodotto $AB$ la matrice più a destra agisce per prima:
+\[
+(AB)v=A(Bv).
+\]
+In generale $AB\neq BA$.}
+\ExStrategy{Calcoliamo i due prodotti elemento per elemento. Poi applichiamoli allo stesso vettore $e_1$: la differenza geometrica renderà evidente la non commutatività.}
+
+\begin{ExTasks}
+ \item Calcolare $AB$.
+ \item Calcolare $BA$.
+ \item Confrontare $(AB)e_1$ e $(BA)e_1$.
+ \item Interpretare $A$ come shear e $B$ come rotazione di $90^\circ$.
+\end{ExTasks}
+
+\ExSolution
+
+\ExStep{Calcolare $AB$}
+Scriviamo il prodotto:
+\[
+AB=
+\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Calcoliamo le quattro entrate:
+\[
+(AB)_{11}=1\cdot0+1\cdot1=1,
+\]
+\[
+(AB)_{12}=1\cdot(-1)+1\cdot0=-1,
+\]
+\[
+(AB)_{21}=0\cdot0+1\cdot1=1,
+\]
+\[
+(AB)_{22}=0\cdot(-1)+1\cdot0=0.
+\]
+Quindi
+\[
+\boxed{AB=\begin{pmatrix}1&-1\\1&0\end{pmatrix}}.
+\]
+
+\ExStep{Calcolare $BA$}
+Invertiamo l'ordine:
+\[
+BA=
+\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Le entrate sono
+\[
+(BA)_{11}=0\cdot1+(-1)\cdot0=0,
+\]
+\[
+(BA)_{12}=0\cdot1+(-1)\cdot1=-1,
+\]
+\[
+(BA)_{21}=1\cdot1+0\cdot0=1,
+\]
+\[
+(BA)_{22}=1\cdot1+0\cdot1=1.
+\]
+Pertanto
+\[
+\boxed{BA=\begin{pmatrix}0&-1\\1&1\end{pmatrix}}.
+\]
+Poiché i due risultati sono diversi,
+\[
+\boxed{AB\neq BA}.
+\]
+
+\ExStep{Applicare le due composizioni a $e_1$}
+Per prima cosa,
+\[
+(AB)e_1=
+\begin{pmatrix}1&-1\\1&0\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=
+\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+Invece
+\[
+(BA)e_1=
+\begin{pmatrix}0&-1\\1&1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=
+\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Dunque
+\[
+\boxed{(AB)e_1=(1,1)^T,\qquad (BA)e_1=(0,1)^T}.
+\]
+
+\ExStep{Leggere correttamente l'ordine}
+Nel prodotto $AB$, $B$ agisce per prima. Siccome
+\[
+Be_1=e_2=\begin{pmatrix}0\\1\end{pmatrix},
+\]
+applichiamo poi $A$:
+\[
+Ae_2=\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+Nel prodotto $BA$, invece, $A$ agisce per prima:
+\[
+Ae_1=e_1,
+\]
+e poi
+\[
+Be_1=e_2.
+\]
+I percorsi intermedi sono diversi, quindi anche il risultato finale può esserlo.
+
+\ExGeometry{La matrice $B$ ruota il piano di $90^\circ$ in senso antiorario, mentre $A$ effettua uno shear orizzontale: $(x,y)\mapsto(x+y,y)$. Ruotare e poi deformare non equivale a deformare e poi ruotare.}
+
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=13mm and 14mm]
+ \node[mqbox,text width=22mm] (e) {$e_1=(1,0)^T$};
+ \node[mqbox,text width=23mm,right=of e,yshift=11mm] (Be) {$Be_1=e_2$};
+ \node[mqbox,text width=25mm,right=of Be] (ABe) {$A(Be_1)=(1,1)^T$};
+ \node[mqbox,text width=23mm,right=of e,yshift=-11mm] (Ae) {$Ae_1=e_1$};
+ \node[mqbox,text width=25mm,right=of Ae] (BAe) {$B(Ae_1)=e_2$};
+ \draw[->,Accent,line width=1pt] (e)--node[above,mqlabelaccent] {$B$}(Be);
+ \draw[->,Accent,line width=1pt] (Be)--node[above,mqlabelaccent] {$A$}(ABe);
+ \draw[->,Secondary,line width=1pt] (e)--node[below,mqlabelsecondary] {$A$}(Ae);
+ \draw[->,Secondary,line width=1pt] (Ae)--node[below,mqlabelsecondary] {$B$}(BAe);
+\end{tikzpicture}}{Due ordini diversi di composizione producono due percorsi e due risultati diversi.}
+
+\ExCheck{Possiamo verificare direttamente che
+\[
+A(Be_1)=A\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}1\\1\end{pmatrix}=(AB)e_1,
+\]
+come richiesto dall'associatività del prodotto.}
+\ExMistake{Leggere $AB$ come ``prima $A$, poi $B$'' è un errore molto comune. Quando il prodotto agisce su un vettore, l'ordine operativo procede da destra verso sinistra.}
+\ExQM{La non commutatività è una caratteristica strutturale della teoria quantistica. Più avanti, il commutatore $[A,B]=AB-BA$ misurerà proprio la differenza tra i due ordini di composizione.}

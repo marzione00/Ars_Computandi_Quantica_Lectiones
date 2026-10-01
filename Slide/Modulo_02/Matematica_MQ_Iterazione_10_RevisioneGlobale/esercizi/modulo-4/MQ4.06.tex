@@ -1,0 +1,130 @@
+% MQ4.06
+\ExerciseStart{MQ4.06}{Diagonalizzazione di una matrice simmetrica}{Consolidamento}
+
+\BookHeading{Problema, dati e richiesta}
+Consideriamo
+\[
+A=\begin{pmatrix}4&2\\2&1\end{pmatrix}.
+\]
+Determinare una matrice ortogonale $U$ e una matrice diagonale $D$ tali che
+\[
+U^T A U=D.
+\]
+
+\ExObjective{Eseguire dall'inizio alla fine una diagonalizzazione ortogonale e collegarla alla scelta della base degli autovettori.}
+\ExPrerequisites{Autovalori, autovettori, normalizzazione, prodotto fra matrici.}
+\ExTheory{Se una matrice reale simmetrica possiede una base ortonormale di autovettori $u_1,u_2$, la matrice $U=(u_1\ u_2)$ e' ortogonale e soddisfa $U^TAU=D$, con gli autovalori sulla diagonale di $D$.}
+\ExStrategy{Troviamo gli autovalori, costruiamo una base ortonormale di autovettori e usiamo tali vettori come colonne di $U$.}
+
+\begin{ExTasks}
+ \item Calcolare gli autovalori.
+ \item Determinare autovettori normalizzati.
+ \item Costruire $U$ e verificare $U^TU=I$.
+ \item Calcolare $U^TAU$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Calcolare lo spettro}
+\[
+\det(A-\lambda I)
+=\det\begin{pmatrix}4-\lambda&2\\2&1-\lambda\end{pmatrix}.
+\]
+Quindi
+\[
+(4-\lambda)(1-\lambda)-4=0.
+\]
+Sviluppando,
+\[
+4-5\lambda+\lambda^2-4=\lambda^2-5\lambda.
+\]
+Pertanto
+\[
+\lambda(\lambda-5)=0,
+\]
+cioe'
+\[
+\boxed{\lambda_1=5,\qquad\lambda_2=0}.
+\]
+
+\ExStep{Autovettore per $\lambda_1=5$}
+\[
+(A-5I)v=0
+\quad\Longrightarrow\quad
+\begin{pmatrix}-1&2\\2&-4\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}=0.
+\]
+La prima equazione e'
+\[
+-x+2y=0\quad\Longrightarrow\quad x=2y.
+\]
+Scegliendo $y=1$,
+\[
+v_1=\begin{pmatrix}2\\1\end{pmatrix},
+\qquad
+\|v_1\|=\sqrt5.
+\]
+Dunque
+\[
+\boxed{u_1=\frac1{\sqrt5}\begin{pmatrix}2\\1\end{pmatrix}}.
+\]
+
+\ExStep{Autovettore per $\lambda_2=0$}
+L'equazione $Av=0$ da'
+\[
+4x+2y=0\quad\Longrightarrow\quad y=-2x.
+\]
+Scegliendo $x=1$,
+\[
+\boxed{u_2=\frac1{\sqrt5}\begin{pmatrix}1\\-2\end{pmatrix}}.
+\]
+I due vettori sono ortogonali:
+\[
+u_1^Tu_2=\frac15(2-2)=0.
+\]
+
+\ExStep{Costruire la matrice $U$}
+Usiamo gli autovettori come colonne:
+\[
+U=\frac1{\sqrt5}\begin{pmatrix}2&1\\1&-2\end{pmatrix}.
+\]
+Poiche' le colonne sono ortonormali,
+\[
+\boxed{U^TU=I}.
+\]
+
+\ExStep{Calcolare la matrice nella nuova base}
+Poiche'
+\[
+Au_1=5u_1,
+\qquad
+Au_2=0u_2,
+\]
+si ha
+\[
+AU=U\begin{pmatrix}5&0\\0&0\end{pmatrix}.
+\]
+Moltiplicando a sinistra per $U^T$,
+\[
+U^TAU=\begin{pmatrix}5&0\\0&0\end{pmatrix}.
+\]
+Quindi
+\[
+\boxed{D=\operatorname{diag}(5,0)}.
+\]
+
+\ExGeometry{La trasformazione ha due assi naturali: lungo $u_1$ dilata di un fattore $5$; lungo $u_2$ collassa tutto a zero. La diagonalizzazione non modifica la trasformazione: la descrive in coordinate allineate con questi assi.}
+\ExFigure{%
+\begin{tikzpicture}[scale=.95,>=Stealth]
+ \draw[exaxis] (-3.4,0)--(3.4,0) node[right] {$x$};
+ \draw[exaxis] (0,-3.0)--(0,3.0) node[above] {$y$};
+ \draw[Ink!35,dashed] (-2.8,-1.4)--(2.8,1.4);
+ \draw[Ink!35,dashed] (-1.25,2.5)--(1.25,-2.5);
+ \draw[exvec] (0,0)--(1.6,.8) node[above] {$u_1$};
+ \draw[exother] (0,0)--(3.0,1.5) node[near end,above] {$5u_1$};
+ \draw[exvec] (0,0)--(.7,-1.4) node[right] {$u_2$};
+ \node[exlabel,Secondary] at (1.25,-1.7) {$Au_2=0$};
+\end{tikzpicture}}{Gli autovettori definiscono gli assi principali della trasformazione.}
+
+\ExCheck{$\operatorname{tr}A=5$ coincide con $5+0$ e $\det A=0$ coincide con $5\cdot0$. Inoltre $A$ e' singolare proprio per la presenza dell'autovalore nullo.}
+\ExMistake{Nella diagonalizzazione $A=UDU^{-1}$ le colonne di $U$ devono essere ordinate nello stesso ordine degli autovalori posti in $D$. Cambiare l'ordine e' lecito, ma va fatto simultaneamente.}
+\ExQM{Per un operatore hermitiano il cambio di base agli autovettori e' unitario. In quella base le diverse componenti dello stato vengono trattate indipendentemente dall'operatore.}

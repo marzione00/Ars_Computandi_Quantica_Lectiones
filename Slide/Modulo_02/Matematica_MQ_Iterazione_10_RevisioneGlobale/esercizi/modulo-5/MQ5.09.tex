@@ -1,0 +1,138 @@
+% MQ5.09
+\ExerciseStart{MQ5.09}{Hamiltoniana diagonale e fase relativa}{Ponte verso la MQ}
+
+\BookHeading{Problema, dati e richiesta}
+Sia
+\[
+H=\begin{pmatrix}E_1&0\\0&E_2\end{pmatrix},
+\qquad
+\ket{\psi(0)}=\frac1{\sqrt2}(\ket0+\ket1).
+\]
+Determinare $\ket{\psi(t)}$, separare fase globale e fase relativa, calcolare le probabilita' nella base $\{\ket0,\ket1\}$ e nella base
+\[
+\ket\pm=\frac{\ket0\pm\ket1}{\sqrt2}.
+\]
+
+\ExObjective{Capire che un'Hamiltoniana diagonale non cambia le popolazioni nella propria base, ma genera una fase relativa osservabile in un'altra base.}
+\ExPrerequisites{Esponenziale di matrice diagonale, numeri complessi, cambio di base.}
+\ExTheory{Per una matrice diagonale,
+\[
+e^{-iHt/\hbar}=\operatorname{diag}\left(e^{-iE_1t/\hbar},e^{-iE_2t/\hbar}\right).
+\]
+Una fase globale comune a tutte le componenti non modifica i moduli quadrati delle ampiezze.}
+\ExStrategy{Evolviamo separatamente le due componenti energetiche, poi raccogliamo l'energia media e identifichiamo la differenza $\Delta E=E_2-E_1$. Infine proiettiamo sugli stati $\ket\pm$.}
+
+\begin{ExTasks}
+ \item Calcolare $U(t)$ e $\ket{\psi(t)}$.
+ \item Separare la fase globale dalla fase relativa.
+ \item Calcolare $P_0$ e $P_1$.
+ \item Calcolare $P_+(t)$ e $P_-(t)$.
+ \item Ricavare $\langle\sigma_x\rangle_t$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Calcolare l'evoluzione}
+L'operatore e'
+\[
+U(t)=
+\begin{pmatrix}
+e^{-iE_1t/\hbar}&0\\
+0&e^{-iE_2t/\hbar}
+\end{pmatrix}.
+\]
+Applicandolo allo stato iniziale,
+\[
+\boxed{
+\ket{\psi(t)}=\frac1{\sqrt2}
+\left(e^{-iE_1t/\hbar}\ket0+e^{-iE_2t/\hbar}\ket1\right)}.
+\]
+
+\ExStep{Separare fase globale e fase relativa}
+Definiamo
+\[
+\bar E=\frac{E_1+E_2}{2},
+\qquad
+\Delta E=E_2-E_1.
+\]
+Allora
+\[
+E_1=\bar E-\frac{\Delta E}{2},
+\qquad
+E_2=\bar E+\frac{\Delta E}{2}.
+\]
+Quindi
+\[
+\ket{\psi(t)}=
+\frac{e^{-i\bar Et/\hbar}}{\sqrt2}
+\left(
+e^{i\Delta Et/(2\hbar)}\ket0
++e^{-i\Delta Et/(2\hbar)}\ket1
+\right).
+\]
+Il fattore
+\[
+e^{-i\bar Et/\hbar}
+\]
+e' una fase globale; la quantita'
+\[
+\boxed{\phi(t)=\frac{\Delta E\,t}{\hbar}}
+\]
+e' invece la fase relativa fra le due componenti.
+
+\ExStep{Probabilita' nella base energetica}
+I moduli delle due ampiezze sono entrambi $1/\sqrt2$. Pertanto
+\[
+\boxed{P_0(t)=P_1(t)=\frac12}.
+\]
+Le popolazioni energetiche non cambiano nel tempo.
+
+\ExStep{Probabilita' nella base $\ket\pm$}
+Calcoliamo
+\[
+\langle+|\psi(t)\rangle
+=\frac12\left(e^{-iE_1t/\hbar}+e^{-iE_2t/\hbar}\right).
+\]
+Raccogliendo la fase globale,
+\[
+\langle+|\psi(t)\rangle
+=e^{-i\bar Et/\hbar}\cos\left(\frac{\Delta Et}{2\hbar}\right).
+\]
+Quindi
+\[
+\boxed{P_+(t)=\cos^2\left(\frac{\Delta Et}{2\hbar}\right)}.
+\]
+Analogamente,
+\[
+\boxed{P_-(t)=\sin^2\left(\frac{\Delta Et}{2\hbar}\right)}.
+\]
+
+\ExStep{Calcolare $\langle\sigma_x\rangle_t$}
+Poiche' $\sigma_x$ ha autovalori $+1$ e $-1$ sugli stati $\ket+$ e $\ket-$,
+\[
+\langle\sigma_x\rangle_t=P_+(t)-P_-(t).
+\]
+Usando $\cos^2x-\sin^2x=\cos2x$,
+\[
+\boxed{\langle\sigma_x\rangle_t
+=\cos\left(\frac{\Delta Et}{\hbar}\right)}.
+\]
+
+\ExGeometry{Le due componenti energetiche ruotano nel piano complesso con velocita' angolari diverse. Una rotazione comune e' la fase globale; cio' che cambia l'interferenza e' l'angolo relativo fra i due fasori.}
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+ \begin{scope}[xshift=0cm]
+  \draw[exaxis] (-1.8,0)--(1.8,0) node[right] {$\Re$};
+  \draw[exaxis] (0,-1.6)--(0,1.6) node[above] {$\Im$};
+  \draw[Ink!30] (0,0) circle (1.15);
+  \draw[exvec] (0,0)--({1.15*cos(35)},{1.15*sin(35)}) node[near end,above] {$e^{-iE_1t/\hbar}$};
+  \draw[exother] (0,0)--({1.15*cos(-25)},{1.15*sin(-25)}) node[near end,below] {$e^{-iE_2t/\hbar}$};
+  \draw[Ink!55] (.65,.46) arc[start angle=35,end angle=-25,radius=.8];
+  \node[exlabel] at (.93,.05) {$\phi$};
+ \end{scope}
+ \node[mqbox,text width=44mm] at (5.0,.7) {fase globale:\\rotazione comune};
+ \node[mqbox,text width=44mm] at (5.0,-.8) {fase relativa:\\angolo fra i fasori};
+\end{tikzpicture}}{La fase relativa cresce con $\Delta E t/\hbar$ e diventa osservabile quando si confrontano le componenti in una base diversa.}
+
+\ExCheck{$P_++P_-=1$ per ogni $t$. Se $E_1=E_2$, allora $\Delta E=0$ e lo stato cambia solo per una fase globale: $P_+=1$ per sempre.}
+\ExMistake{Una fase relativa non puo' essere eliminata moltiplicando l'intero stato per un unico fattore di fase. Solo la parte comune alle due componenti e' globale.}
+\ExQM{La distinzione fra fase globale e relativa e' centrale per interferenza, oscillazioni e coerenza quantistica. Due stati che differiscono solo per una fase globale descrivono le stesse probabilita', mentre una fase relativa modifica le misure in basi diverse.}

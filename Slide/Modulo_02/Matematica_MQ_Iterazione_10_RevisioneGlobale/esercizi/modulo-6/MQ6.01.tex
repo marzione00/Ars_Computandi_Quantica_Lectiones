@@ -1,0 +1,109 @@
+% MQ6.01
+\ExerciseStart{MQ6.01}{Dal vettore al ket e dal ket al bra}{Guida esplicita}
+
+\BookHeading{Problema, dati e richiesta}
+Sia
+\[
+\ket{\psi}=\frac{1}{\sqrt6}
+\begin{pmatrix}
+1+i\\
+2
+\end{pmatrix}.
+\]
+Scrivere il bra associato $\bra{\psi}$, calcolare $\braket{\psi}{\psi}$ e verificare che lo stato e' normalizzato.
+
+\ExObjective{Rendere automatica la trasformazione da ket a bra, ricordando che l'aggiunto hermitiano richiede sia trasposizione sia coniugazione complessa.}
+\ExPrerequisites{Vettori complessi, complesso coniugato, aggiunto hermitiano e norma.}
+\ExTheory{Se
+\[
+\ket{\psi}=\colv{c_1\\c_2},
+\]
+allora
+\[
+\bra{\psi}=\ket{\psi}^{\dagger}=\begin{pmatrix}c_1^*&c_2^*\end{pmatrix}.
+\]
+Il prodotto $\braket{\psi}{\psi}$ coincide con la norma al quadrato dello stato.}
+\ExStrategy{Prima coniughiamo ogni componente, poi trasformiamo il vettore colonna in vettore riga. Infine moltiplichiamo bra e ket.}
+
+\begin{ExTasks}
+ \item Identificare le componenti del ket.
+ \item Calcolare i loro complessi coniugati.
+ \item Scrivere il bra associato.
+ \item Calcolare $\braket{\psi}{\psi}$.
+ \item Interpretare il risultato.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Identificare le componenti}
+Abbiamo
+\[
+c_1=\frac{1+i}{\sqrt6},
+\qquad
+c_2=\frac{2}{\sqrt6}.
+\]
+
+\ExStep{Coniugare le componenti}
+Il coniugato di $1+i$ e' $1-i$, mentre $2$ e' reale. Quindi
+\[
+c_1^*=\frac{1-i}{\sqrt6},
+\qquad
+c_2^*=\frac{2}{\sqrt6}.
+\]
+
+\ExStep{Costruire il bra}
+Trasponendo e coniugando,
+\[
+\boxed{
+\bra{\psi}=\frac{1}{\sqrt6}
+\begin{pmatrix}
+1-i&2
+\end{pmatrix}}.
+\]
+Il passaggio da ket a bra non e' una semplice trasposizione: la componente immaginaria cambia segno.
+
+\ExStep{Calcolare il prodotto interno con se stesso}
+Moltiplichiamo il vettore riga per il vettore colonna:
+\[
+\braket{\psi}{\psi}
+=\frac1{6}
+\begin{pmatrix}1-i&2\end{pmatrix}
+\begin{pmatrix}1+i\\2\end{pmatrix}.
+\]
+Otteniamo
+\[
+\braket{\psi}{\psi}
+=\frac1{6}\left[(1-i)(1+i)+4\right].
+\]
+Il primo prodotto vale
+\[
+(1-i)(1+i)=1-i^2=2.
+\]
+Pertanto
+\[
+\braket{\psi}{\psi}=\frac{2+4}{6}=1.
+\]
+Quindi
+\[
+\boxed{\braket{\psi}{\psi}=1}.
+\]
+
+\ExStep{Interpretare il risultato}
+Il ket ha norma unitaria. Possiamo quindi interpretarlo direttamente come stato normalizzato di un sistema a due livelli.
+
+\ExGeometry{Il ket contiene le coordinate dello stato rispetto alla base scelta. Il bra associato non e' una seconda freccia geometrica indipendente: e' il funzionale duale che, agendo su un ket, produce un numero complesso. Il diagramma separa quindi spazio dei ket e spazio duale dei bra.}
+\ExFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=13mm and 18mm]
+ \node[mqbox,text width=34mm] (ket) {$\ket{\psi}$\\vettore nello spazio};
+ \node[mqbox,text width=38mm,right=of ket] (bra) {$\bra{\psi}=\ket{\psi}^{\dagger}$\\funzionale duale};
+ \node[mqbox,text width=32mm,below=of bra] (scalar) {$\braket{\psi}{\psi}=1$\\scalare};
+ \draw[->,Accent,line width=1pt] (ket)--node[above,mqlabelaccent]{aggiunto}(bra);
+ \draw[->,Secondary,line width=1pt] (ket) to[bend right=18] (scalar);
+ \draw[->,Secondary,line width=1pt] (bra)--(scalar);
+\end{tikzpicture}}{Ket, bra e prodotto interno appartengono a categorie matematiche diverse: vettore, funzionale e scalare.}
+
+\ExCheck{La somma dei moduli quadrati delle componenti conferma il risultato:
+\[
+\frac{|1+i|^2}{6}+\frac{|2|^2}{6}=\frac{2+4}{6}=1.
+\]}
+\ExMistake{Scrivere $\bra{\psi}=\frac1{\sqrt6}(1+i,2)$ e' errato: manca la coniugazione complessa della prima componente.}
+\ExQM{In Meccanica Quantistica ogni ampiezza e' complessa. La trasformazione ket $\to$ bra e' quindi indispensabile per costruire norme, ampiezze di transizione e valori medi.}

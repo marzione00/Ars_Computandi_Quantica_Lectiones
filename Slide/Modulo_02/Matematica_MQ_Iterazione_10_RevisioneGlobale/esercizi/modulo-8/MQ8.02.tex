@@ -1,0 +1,104 @@
+% MQ8.02
+\ExerciseStart{MQ8.02}{Operatori come somme di prodotti esterni}{Guida esplicita}
+
+\BookHeading{Problema, dati e richiesta}
+Usando la base computazionale $\{\ket0,\ket1\}$, ricostruire in notazione bra-ket le matrici di Pauli $\sigma_x$ e $\sigma_z$. Verificare poi la loro azione su $\ket0$ e $\ket1$.
+
+\ExObjective{Imparare a leggere una matrice come somma di operatori elementari $\ketbra mn$.}
+\ExPrerequisites{Prodotto esterno, base ortonormale, matrici di Pauli.}
+\ExTheory{In una base ortonormale vale
+\[
+A=\sum_{m,n}A_{mn}\ketbra mn,
+\qquad A_{mn}=\bra mA\ket n.
+\]
+In particolare $\ketbra mn$ prende la componente lungo $\ket n$ e la restituisce lungo $\ket m$.}
+\ExStrategy{Scriviamo esplicitamente i quattro prodotti esterni della base e confrontiamoli con le entrate delle matrici.}
+
+\begin{ExTasks}
+ \item Calcolare $\ketbra00$, $\ketbra01$, $\ketbra10$, $\ketbra11$.
+ \item Ricostruire $\sigma_z$.
+ \item Ricostruire $\sigma_x$.
+ \item Verificare l'azione sui vettori di base.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Costruire i prodotti esterni elementari}
+Con
+\[
+\ket0=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\ket1=\begin{pmatrix}0\\1\end{pmatrix},
+\]
+si ha
+\[
+\ketbra00=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+\ketbra01=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+\]
+\[
+\ketbra10=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad
+\ketbra11=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+
+\ExStep{Ricostruire $\sigma_z$}
+Poiche'
+\[
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\]
+segue direttamente
+\[
+\boxed{\sigma_z=\ketbra00-\ketbra11}.
+\]
+
+\ExStep{Ricostruire $\sigma_x$}
+Poiche'
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\]
+le sole entrate non nulle sono quelle fuori diagonale:
+\[
+\boxed{\sigma_x=\ketbra01+\ketbra10}.
+\]
+
+\ExStep{Verificare l'azione sui vettori di base}
+Per $\sigma_z$:
+\[
+\sigma_z\ket0=(\ketbra00-\ketbra11)\ket0
+=\ket0\braket00-\ket1\braket10=\ket0,
+\]
+\[
+\sigma_z\ket1=\ket0\braket01-\ket1\braket11=-\ket1.
+\]
+Per $\sigma_x$:
+\[
+\sigma_x\ket0
+=\ket0\braket10+\ket1\braket00=\ket1,
+\]
+\[
+\sigma_x\ket1
+=\ket0\braket11+\ket1\braket01=\ket0.
+\]
+Dunque
+\[
+\boxed{\sigma_z:\ket0\mapsto\ket0,\ \ket1\mapsto-\ket1},
+\]
+\[
+\boxed{\sigma_x:\ket0\leftrightarrow\ket1}.
+\]
+
+\ExGeometry{I proiettori diagonali $\ketbra00$ e $\ketbra11$ mantengono le direzioni di base; i termini fuori diagonale $\ketbra01$ e $\ketbra10$ trasferiscono ampiezza da una direzione all'altra.}
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=12mm and 22mm]
+ \node[mqbox,text width=25mm] (z0) {$\ket0$};
+ \node[mqbox,text width=25mm,below=of z0] (z1) {$\ket1$};
+ \node[mqbox,text width=34mm,right=of z0] (sz0) {$+\ket0$};
+ \node[mqbox,text width=34mm,right=of z1] (sz1) {$-\ket1$};
+ \draw[->,Accent,line width=1pt] (z0)--node[above,mqlabelaccent] {$\sigma_z$}(sz0);
+ \draw[->,Accent,line width=1pt] (z1)--node[below,mqlabelaccent] {$\sigma_z$}(sz1);
+ \node[mqbox,text width=25mm,right=28mm of sz0] (x0) {$\ket0$};
+ \node[mqbox,text width=25mm,below=of x0] (x1) {$\ket1$};
+ \draw[->,Secondary,line width=1pt,bend left=18] (x0) to node[right,mqlabelsecondary] {$\sigma_x$} (x1);
+ \draw[->,Secondary,line width=1pt,bend left=18] (x1) to node[left,mqlabelsecondary] {$\sigma_x$} (x0);
+\end{tikzpicture}}{$\sigma_z$ assegna segni alle direzioni proprie; $\sigma_x$ scambia le due direzioni della base computazionale.}
+
+\ExCheck{Le espressioni in bra-ket ricostruiscono esattamente le matrici $2\times2$ note.}
+\ExMistake{L'ordine in $\ketbra mn$ conta: $\ketbra01$ non e' uguale a $\ketbra10$.}
+\ExQM{Questa forma e' il linguaggio naturale per scrivere operatori indipendentemente dalla rappresentazione matriciale scelta.}

@@ -1,0 +1,99 @@
+% MQ8.10
+\ExerciseStart{MQ8.10}{Evoluzione di un operatore nel quadro di Heisenberg}{Ponte verso la MQ}
+
+\BookHeading{Problema, dati e richiesta}
+Sia
+\[
+H=\frac{\hbar\omega}{2}\sigma_z,
+\qquad
+U(t)=e^{-iHt/\hbar}.
+\]
+Calcolare
+\[
+\sigma_x^{(H)}(t)=U^\dagger(t)\sigma_xU(t)
+\]
+e il suo valore medio nello stato fisso $\ket+=\frac{\ket0+\ket1}{\sqrt2}$.
+
+\ExObjective{Mostrare che la stessa dinamica puo' essere attribuita allo stato oppure all'operatore.}
+\ExPrerequisites{Esponenziale di $\sigma_z$, aggiunto di una matrice unitaria, prodotti di Pauli.}
+\ExTheory{Nel quadro di Heisenberg lo stato resta fisso e un operatore senza dipendenza temporale esplicita evolve come
+\[
+A_H(t)=U^\dagger(t)A\,U(t).
+\]}
+\ExStrategy{Scriviamo $U(t)$ in forma diagonale e calcoliamo direttamente il prodotto. Poi riconosciamo la combinazione lineare di $\sigma_x$ e $\sigma_y$.}
+
+\begin{ExTasks}
+ \item Calcolare $U(t)$ e $U^\dagger(t)$.
+ \item Calcolare $U^\dagger\sigma_xU$.
+ \item Riscrivere il risultato usando $\sigma_x,\sigma_y$.
+ \item Calcolare $\bra+\sigma_x^{(H)}(t)\ket+$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Scrivere l'operatore di evoluzione}
+Poniamo $a=\omega t/2$. Poiche' $\sigma_z$ e' diagonale,
+\[
+U(t)=\begin{pmatrix}e^{-ia}&0\\0&e^{ia}\end{pmatrix},
+\qquad
+U^\dagger(t)=\begin{pmatrix}e^{ia}&0\\0&e^{-ia}\end{pmatrix}.
+\]
+
+\ExStep{Calcolare il prodotto}
+Prima
+\[
+\sigma_xU
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}e^{-ia}&0\\0&e^{ia}\end{pmatrix}
+=\begin{pmatrix}0&e^{ia}\\e^{-ia}&0\end{pmatrix}.
+\]
+Poi
+\[
+U^\dagger\sigma_xU
+=\begin{pmatrix}0&e^{2ia}\\e^{-2ia}&0\end{pmatrix}.
+\]
+Poiche' $2a=\omega t$,
+\[
+\sigma_x^{(H)}(t)=
+\begin{pmatrix}
+0&e^{i\omega t}\\e^{-i\omega t}&0
+\end{pmatrix}.
+\]
+
+\ExStep{Riconoscere la combinazione di Pauli}
+Usando
+\[
+\cos\alpha\,\sigma_x-\sin\alpha\,\sigma_y
+=\begin{pmatrix}0&\cos\alpha+i\sin\alpha\\
+\cos\alpha-i\sin\alpha&0\end{pmatrix},
+\]
+otteniamo
+\[
+\boxed{\sigma_x^{(H)}(t)=\cos(\omega t)\sigma_x-\sin(\omega t)\sigma_y}.
+\]
+
+\ExStep{Calcolare il valore medio nello stato $\ket+$}
+Nello stato $\ket+$,
+\[
+\bra+\sigma_x\ket+=1,
+\qquad
+\bra+\sigma_y\ket+=0.
+\]
+Quindi
+\[
+\boxed{\bra+\sigma_x^{(H)}(t)\ket+=\cos(\omega t)}.
+\]
+
+\ExGeometry{L'operatore $\sigma_x$ ruota nel piano $xy$ attorno all'asse $z$ con frequenza $\omega$. Il segno davanti a $\sigma_y$ fissa il verso della rotazione per la convenzione scelta in $U(t)$.}
+\ExFigure{%
+\begin{tikzpicture}[>=Stealth,scale=1.05]
+ \draw[mqaxis] (-2.2,0)--(2.3,0) node[right,mqlabel] {$\sigma_x$};
+ \draw[mqaxis] (0,-2.1)--(0,2.2) node[above,mqlabel] {$\sigma_y$};
+ \draw[mqvecsecondary] (0,0)--(1.7,0) node[below right,mqlabelsecondary] {$t=0$};
+ \draw[mqvec] (0,0)--({1.7*cos(-38)},{1.7*sin(-38)}) node[right,mqlabelaccent] {$\sigma_x^{(H)}(t)$};
+ \draw[mqarc] (.85,0) arc[start angle=0,end angle=-38,radius=.85];
+ \node[mqlabel] at (1.0,-.35) {$\omega t$};
+\end{tikzpicture}}{Nel quadro di Heisenberg e' l'operatore a ruotare, mentre lo stato viene mantenuto fisso.}
+
+\ExCheck{A $t=0$ si recupera $\sigma_x^{(H)}(0)=\sigma_x$. Inoltre $(\sigma_x^{(H)})^2=I$, quindi lo spettro resta $\pm1$.}
+\ExMistake{L'ordine e' $U^\dagger A U$, non $UAU^\dagger$, per la convenzione del quadro di Heisenberg usata qui.}
+\ExQM{I quadri di Schroedinger e Heisenberg distribuiscono diversamente la dipendenza temporale, ma producono gli stessi valori medi osservabili.}

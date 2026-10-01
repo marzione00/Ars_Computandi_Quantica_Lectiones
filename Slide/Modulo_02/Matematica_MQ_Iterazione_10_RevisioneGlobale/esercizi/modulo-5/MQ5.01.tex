@@ -1,0 +1,121 @@
+% MQ5.01
+\ExerciseStart{MQ5.01}{Potenze e polinomi di una matrice diagonale}{Guida esplicita}
+
+\BookHeading{Problema, dati e richiesta}
+Sia
+\[
+A=\begin{pmatrix}1&0\\0&2\end{pmatrix}.
+\]
+Calcolare $A^2$, $A^3$, $A^n$ e, per il polinomio
+\[
+p(x)=x^3-2x+1,
+\]
+determinare $p(A)$.
+
+\ExObjective{Capire che una funzione polinomiale di una matrice diagonale si ottiene applicando lo stesso polinomio a ciascun elemento diagonale.}
+\ExPrerequisites{Prodotto fra matrici, potenze e polinomi.}
+\ExTheory{Se $D=\operatorname{diag}(d_1,d_2)$, allora
+\[
+D^n=\operatorname{diag}(d_1^n,d_2^n).
+\]
+Per un polinomio $p(x)=\sum_k c_kx^k$ si definisce
+\[
+p(D)=\sum_k c_kD^k.
+\]}
+\ExStrategy{Calcoliamo prima alcune potenze esplicitamente, riconosciamo la legge generale e poi sostituiamo la matrice nel polinomio esattamente come faremmo con uno scalare.}
+
+\begin{ExTasks}
+ \item Calcolare $A^2$ e $A^3$.
+ \item Dedurre $A^n$.
+ \item Calcolare $p(A)=A^3-2A+I$.
+ \item Confrontare gli elementi diagonali di $p(A)$ con $p(1)$ e $p(2)$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Calcolare $A^2$}
+Poiche' $A$ e' diagonale,
+\[
+A^2=A A=
+\begin{pmatrix}1&0\\0&2\end{pmatrix}
+\begin{pmatrix}1&0\\0&2\end{pmatrix}
+=
+\begin{pmatrix}1&0\\0&4\end{pmatrix}.
+\]
+Quindi
+\[
+\boxed{A^2=\operatorname{diag}(1,4)}.
+\]
+
+\ExStep{Calcolare $A^3$}
+Moltiplichiamo ancora per $A$:
+\[
+A^3=A^2A=
+\begin{pmatrix}1&0\\0&4\end{pmatrix}
+\begin{pmatrix}1&0\\0&2\end{pmatrix}
+=
+\begin{pmatrix}1&0\\0&8\end{pmatrix}.
+\]
+Pertanto
+\[
+\boxed{A^3=\operatorname{diag}(1,8)}.
+\]
+
+\ExStep{Riconoscere la potenza generale}
+A ogni moltiplicazione gli elementi diagonali vengono elevati di una potenza ulteriore. Per ogni intero $n\geq0$,
+\[
+\boxed{A^n=\begin{pmatrix}1^n&0\\0&2^n\end{pmatrix}
+=\begin{pmatrix}1&0\\0&2^n\end{pmatrix}}.
+\]
+Per $n=0$ recuperiamo correttamente $A^0=I$.
+
+\ExStep{Calcolare il polinomio della matrice}
+Per definizione,
+\[
+p(A)=A^3-2A+I.
+\]
+Sostituiamo i tre termini:
+\[
+p(A)=
+\begin{pmatrix}1&0\\0&8\end{pmatrix}
+-2\begin{pmatrix}1&0\\0&2\end{pmatrix}
++\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+Sommiamo elemento per elemento:
+\[
+p(A)=
+\begin{pmatrix}
+1-2+1&0\\
+0&8-4+1
+\end{pmatrix}
+=
+\boxed{\begin{pmatrix}0&0\\0&5\end{pmatrix}}.
+\]
+
+\ExStep{Confrontare con la funzione scalare}
+Calcoliamo
+\[
+p(1)=1-2+1=0,
+\qquad
+p(2)=8-4+1=5.
+\]
+Dunque
+\[
+\boxed{p(A)=\operatorname{diag}(p(1),p(2))}.
+\]
+Questa osservazione e' il prototipo di tutte le funzioni di matrici diagonali.
+
+\ExGeometry{Le due direzioni coordinate sono autovettori di $A$. La funzione $p(A)$ lascia invariate le stesse direzioni, ma sostituisce i fattori di scala $1$ e $2$ con $p(1)=0$ e $p(2)=5$. La prima direzione viene annullata, la seconda amplificata di un fattore $5$.}
+\ExFigure{%
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+ \draw[exaxis] (-.4,0)--(5.2,0) node[right] {$e_1$};
+ \draw[exaxis] (0,-.4)--(0,5.2) node[above] {$e_2$};
+ \draw[exvec] (0,0)--(1.0,0) node[midway,below] {$Ae_1=e_1$};
+ \draw[exother] (0,0)--(0,2.0) node[near end,left] {$Ae_2=2e_2$};
+ \fill[Accent] (0,0) circle (2pt);
+ \draw[Secondary,line width=1.3pt,->] (0,0)--(0,4.6) node[near end,right] {$p(A)e_2=5e_2$};
+ \node[exlabel,anchor=north west] at (.12,-.12) {$p(A)e_1=0$};
+\end{tikzpicture}}{Una funzione della matrice modifica gli autovalori, non le direzioni proprie.}
+
+\ExCheck{La matrice $p(A)$ ha autovalori $0$ e $5$, esattamente $p(1)$ e $p(2)$. Inoltre, essendo diagonale, commuta con $A$: $Ap(A)=p(A)A$.}
+\ExMistake{Scrivere $p(A)=p(a_{ij})$ elemento per elemento non e' corretto per una matrice generica. Questa scorciatoia funziona qui solo perche' $A$ e' diagonale.}
+\ExQM{Le funzioni di operatori si costruiscono a partire dalla stessa idea. In particolare, nella base degli autostati di un'Hamiltoniana, $e^{-iHt/\hbar}$ si ottiene applicando l'esponenziale ai singoli autovalori energetici.}

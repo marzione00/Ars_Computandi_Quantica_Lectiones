@@ -1,0 +1,157 @@
+% MQ7.12
+\ExerciseStart{MQ7.12}{Generare entanglement con Hadamard e CNOT}{Problema integrato}
+
+\BookHeading{Problema, dati e richiesta}
+Partendo da $\ket{00}$, applicare prima
+\[
+H\otimes I,
+\qquad
+H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\]
+e poi l'operatore controllato
+\[
+\mathrm{CNOT}=
+\begin{pmatrix}
+1&0&0&0\\
+0&1&0&0\\
+0&0&0&1\\
+0&0&1&0
+\end{pmatrix}.
+\]
+Determinare lo stato finale, verificarne la normalizzazione e dimostrarne la non separabilita'.
+
+\ExObjective{Integrare prodotto tensoriale, operatori locali, matrici $4\times4$ e criterio di separabilita' mostrando come una trasformazione congiunta possa creare entanglement.}
+\ExPrerequisites{Matrice di Hadamard, operatori locali, base computazionale, CNOT come matrice, criterio del determinante.}
+\ExTheory{L'Hadamard soddisfa
+\[
+H\ket0=\frac{\ket0+\ket1}{\sqrt2}=\ket+.
+\]
+La CNOT lascia invariati $\ket{00},\ket{01}$ e scambia $\ket{10}\leftrightarrow\ket{11}$: il primo indice controlla il ribaltamento del secondo.}
+\ExStrategy{Seguiamo lo stato passo per passo. Prima creiamo una sovrapposizione sul primo sottosistema con $H\otimes I$; poi applichiamo CNOT e infine analizziamo la matrice dei coefficienti dello stato ottenuto.}
+
+\begin{ExTasks}
+ \item Calcolare $(H\otimes I)\ket{00}$.
+ \item Applicare CNOT allo stato intermedio.
+ \item Identificare lo stato finale.
+ \item Verificarne la normalizzazione.
+ \item Dimostrarne la non separabilita'.
+ \item Verificare che CNOT sia unitaria usando $\mathrm{CNOT}^2=I_4$ e la sua realta'/simmetria.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Applicare $H\otimes I$ allo stato iniziale}
+Usiamo la proprieta' fattorizzata:
+\[
+(H\otimes I)\ket{00}
+=(H\ket0)\otimes(I\ket0).
+\]
+Poiche'
+\[
+H\ket0=\frac{\ket0+\ket1}{\sqrt2},
+\qquad I\ket0=\ket0,
+\]
+segue
+\[
+(H\otimes I)\ket{00}
+=\frac1{\sqrt2}(\ket0+\ket1)\otimes\ket0.
+\]
+Espandendo,
+\[
+\boxed{\ket{\psi_1}=\frac{\ket{00}+\ket{10}}{\sqrt2}}.
+\]
+Questo stato e' ancora separabile:
+\[
+\ket{\psi_1}=\ket+\otimes\ket0.
+\]
+
+\ExStep{Applicare CNOT}
+Per definizione,
+\[
+\mathrm{CNOT}\ket{00}=\ket{00},
+\qquad
+\mathrm{CNOT}\ket{10}=\ket{11}.
+\]
+Per linearita',
+\[
+\mathrm{CNOT}\ket{\psi_1}
+=\frac1{\sqrt2}\left(\ket{00}+\ket{11}\right).
+\]
+Quindi
+\[
+\boxed{\ket{\psi_2}=\ket{\Phi^+}}.
+\]
+
+\ExStep{Verificare la normalizzazione}
+Poiche' $\ket{00}$ e $\ket{11}$ sono ortonormali,
+\[
+\braket{\psi_2}{\psi_2}
+=\frac12(1+1)=1.
+\]
+La normalizzazione e' preservata, come deve accadere per operatori unitari.
+
+\ExStep{Dimostrare la non separabilita'}
+La matrice dei coefficienti e'
+\[
+C_{\psi_2}=\frac1{\sqrt2}
+\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+Pertanto
+\[
+\det C_{\psi_2}=\frac12\neq0.
+\]
+Dunque
+\[
+\boxed{\ket{\psi_2}\text{ e' entangled}}.
+\]
+La trasformazione locale $H\otimes I$ non aveva creato entanglement; la CNOT, che agisce congiuntamente sui due indici, lo ha creato.
+
+\ExStep{Verificare l'unitarieta' di CNOT}
+La CNOT e' una matrice reale e simmetrica, quindi
+\[
+\mathrm{CNOT}^\dagger=\mathrm{CNOT}.
+\]
+Applicandola due volte, il secondo bit viene ribaltato due volte quando il primo vale $1$, percio'
+\[
+\mathrm{CNOT}^2=I_4.
+\]
+Segue
+\[
+\mathrm{CNOT}^\dagger\mathrm{CNOT}
+=\mathrm{CNOT}^2=I_4,
+\]
+quindi
+\[
+\boxed{\mathrm{CNOT}\text{ e' unitaria}}.
+\]
+
+\ExStep{Riassumere la catena completa}
+Il percorso e'
+\[
+\boxed{
+\ket{00}
+\xrightarrow{H\otimes I}
+\frac{\ket{00}+\ket{10}}{\sqrt2}
+\xrightarrow{\mathrm{CNOT}}
+\frac{\ket{00}+\ket{11}}{\sqrt2}}
+\]
+cioe'
+\[
+\boxed{\ket{00}\longrightarrow\ket+\otimes\ket0\longrightarrow\ket{\Phi^+}}.
+\]
+
+\ExGeometry{Il primo passaggio crea una sovrapposizione lungo il solo primo indice. La CNOT correla poi il secondo indice con il primo: il ramo $\ket{00}$ resta invariato, mentre il ramo $\ket{10}$ viene portato in $\ket{11}$. I due rami finali non sono piu' fattorizzabili in un unico prodotto.}
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=12mm and 16mm]
+ \node[mqbox,text width=27mm] (s0) {$\ket{00}$\\separabile};
+ \node[mqbox,text width=42mm,right=of s0] (s1) {$\dfrac{\ket{00}+\ket{10}}{\sqrt2}$\\$=\ket+\otimes\ket0$};
+ \node[mqbox,text width=42mm,right=of s1] (s2) {$\dfrac{\ket{00}+\ket{11}}{\sqrt2}$\\$=\ket{\Phi^+}$};
+ \draw[->,Accent,line width=1.2pt] (s0)--node[above,mqlabelaccent] {$H\otimes I$}(s1);
+ \draw[->,Secondary,line width=1.2pt] (s1)--node[above,mqlabelsecondary] {CNOT}(s2);
+ \node[mqlabel] at (0,-1.45) {$\det C=0$};
+ \node[mqlabel] at (4.7,-1.45) {$\det C=0$};
+ \node[mqlabelaccent] at (9.4,-1.45) {$\det C=1/2$};
+\end{tikzpicture}}{Una trasformazione locale mantiene la separabilita'; la CNOT puo' trasformare una sovrapposizione prodotto in uno stato entangled.}
+
+\ExCheck{Entrambi gli operatori sono unitari, quindi la norma resta uno in ogni passaggio. Inoltre lo stato finale coincide con $\Phi^+$, gia' riconosciuto come non separabile negli esercizi precedenti.}
+\ExMistake{L'Hadamard da solo non crea entanglement quando agisce localmente su uno stato prodotto. La sovrapposizione non e' sinonimo di entanglement: serve una struttura non fattorizzabile fra i sottosistemi.}
+\ExQM{Questa e' una delle costruzioni elementari piu' importanti dell'informazione quantistica: una porta locale crea la sovrapposizione e una porta a due sistemi converte quella sovrapposizione in correlazione entangled. Matematicamente, tutto discende dal prodotto tensoriale e dall'unitarieta'.}

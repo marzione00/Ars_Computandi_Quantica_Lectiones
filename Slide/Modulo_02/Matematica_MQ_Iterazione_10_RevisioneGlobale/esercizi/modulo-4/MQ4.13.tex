@@ -1,0 +1,141 @@
+% MQ4.13
+\ExerciseStart{MQ4.13}{Spettro di $aI+\mathbf b\cdot\boldsymbol\sigma$}{Approfondimento}
+
+\BookHeading{Problema, dati e richiesta}
+Siano $a\in\mathbb R$ e $\mathbf b=(b_x,b_y,b_z)\in\mathbb R^3$, con $\mathbf b\neq0$. Consideriamo
+\[
+H=aI+\mathbf b\cdot\boldsymbol\sigma
+=aI+b_x\sigma_x+b_y\sigma_y+b_z\sigma_z.
+\]
+Determinare gli autovalori senza calcolare direttamente il determinante e costruire i proiettori spettrali $P_\pm$.
+
+\ExObjective{Usare l'algebra delle matrici di Pauli per risolvere in modo strutturale un'intera famiglia di matrici hermitiane $2\times2$.}
+\ExPrerequisites{Prodotti e anticommutatori di Pauli, proiettori, autovalori.}
+\ExTheory{Le matrici di Pauli soddisfano
+\[
+\{\sigma_i,\sigma_j\}=2\delta_{ij}I.
+\]
+Questa identità implica $(\mathbf b\cdot\boldsymbol\sigma)^2=|\mathbf b|^2I$.}
+\ExStrategy{Separiamo la parte scalare $aI$ dalla parte $B=\mathbf b\cdot\boldsymbol\sigma$. Troviamo prima lo spettro di $B$ dalla sua equazione quadratica e poi trasliamo gli autovalori di $a$.}
+
+\begin{ExTasks}
+ \item Scrivere esplicitamente la matrice $B=\mathbf b\cdot\boldsymbol\sigma$.
+ \item Dimostrare $B^2=|\mathbf b|^2I$.
+ \item Dedurre gli autovalori di $H$.
+ \item Costruire e verificare i proiettori $P_\pm$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Scrivere la matrice $B$}
+Usando le tre matrici di Pauli,
+\[
+B=b_x\sigma_x+b_y\sigma_y+b_z\sigma_z.
+\]
+Quindi
+\[
+\boxed{
+B=\begin{pmatrix}
+b_z&b_x-i b_y\\
+b_x+i b_y&-b_z
+\end{pmatrix}}.
+\]
+Poiché $b_x,b_y,b_z$ sono reali, $B$ è hermitiana.
+
+\ExStep{Calcolare $B^2$ con l'algebra di Pauli}
+Scriviamo
+\[
+B^2=\sum_{i,j}b_i b_j\sigma_i\sigma_j.
+\]
+Separiamo la parte simmetrica usando l'anticommutatore:
+\[
+B^2=\frac12\sum_{i,j}b_i b_j\{\sigma_i,\sigma_j\},
+\]
+perché il contributo del commutatore, antisimmetrico in $i,j$, si annulla contro i coefficienti simmetrici $b_ib_j$. Ora
+\[
+\{\sigma_i,\sigma_j\}=2\delta_{ij}I,
+\]
+quindi
+\[
+B^2=\sum_i b_i^2 I.
+\]
+Pertanto
+\[
+\boxed{B^2=|\mathbf b|^2I}.
+\]
+
+\ExStep{Dedurre lo spettro di $B$ e di $H$}
+Se
+\[
+Bv=\beta v,
+\]
+allora
+\[
+B^2v=\beta^2v.
+\]
+Ma $B^2=|\mathbf b|^2I$, dunque
+\[
+\beta^2=|\mathbf b|^2.
+\]
+Quindi
+\[
+\beta_\pm=\pm|\mathbf b|.
+\]
+Poiché $H=aI+B$, sugli stessi autovettori
+\[
+Hv=(a+\beta)v.
+\]
+Pertanto
+\[
+\boxed{\lambda_\pm=a\pm|\mathbf b|}.
+\]
+
+\ExStep{Costruire i proiettori spettrali}
+Definiamo il versore
+\[
+\widehat{\mathbf b}=\frac{\mathbf b}{|\mathbf b|}
+\]
+e
+\[
+N=\widehat{\mathbf b}\cdot\boldsymbol\sigma.
+\]
+Allora $N^2=I$. Poniamo
+\[
+\boxed{P_\pm=\frac12(I\pm N)}.
+\]
+Verifichiamo l'idempotenza:
+\[
+P_\pm^2
+=\frac14(I\pm2N+N^2)
+=\frac14(2I\pm2N)
+=P_\pm.
+\]
+Inoltre
+\[
+P_++P_-=I
+\]
+e
+\[
+P_+P_-=\frac14(I-N^2)=0.
+\]
+Infine
+\[
+H=(a+|\mathbf b|)P_++(a-|\mathbf b|)P_-.
+\]
+
+\ExGeometry{Il vettore reale $\mathbf b$ seleziona una direzione nell'algebra di Pauli. Il modulo $|\mathbf b|$ fissa metà della separazione spettrale; la direzione $\widehat{\mathbf b}$ fissa invece i due sottospazi propri attraverso $P_\pm$.}
+\ExWideFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=10mm and 11mm]
+ \node[mqbox,text width=31mm] (b) {$\mathbf b$\\modulo e direzione};
+ \node[mqbox,text width=31mm,right=of b] (B) {$B=\mathbf b\cdot\boldsymbol\sigma$\\$B^2=|\mathbf b|^2I$};
+ \node[mqbox,text width=27mm,right=of B] (spec) {$\pm|\mathbf b|$};
+ \node[mqbox,text width=31mm,below=of spec] (P) {$P_\pm=\frac12(I\pm\widehat{\mathbf b}\cdot\boldsymbol\sigma)$};
+ \node[mqbox,text width=30mm,right=of P] (H) {$\lambda_\pm=a\pm|\mathbf b|$};
+ \draw[->,Accent,line width=1pt] (b)--(B);
+ \draw[->,Accent,line width=1pt] (B)--(spec);
+ \draw[->,Secondary,line width=1pt] (spec)--(P);
+ \draw[->,Secondary,line width=1pt] (P)--(H);
+\end{tikzpicture}}{Modulo e direzione di $\mathbf b$ controllano rispettivamente separazione spettrale e proiettori.}
+
+\ExCheck{La traccia di $H$ è $2a$, uguale a $(a+|\mathbf b|)+(a-|\mathbf b|)$. Il determinante è $(a+|\mathbf b|)(a-|\mathbf b|)=a^2-|\mathbf b|^2$.}
+\ExMistake{L'identità $B^2=|\mathbf b|^2I$ usa in modo essenziale l'anticommutazione delle matrici di Pauli. Non si può trattare $\sigma_x,\sigma_y,\sigma_z$ come numeri commutativi.}
+\ExQM{Questa formula descrive qualunque Hamiltoniana hermitiana $2\times2$ a meno di una parte proporzionale all'identità. È quindi uno dei risultati più riutilizzabili per spin e sistemi quantistici a due livelli.}

@@ -1,0 +1,116 @@
+% MQ5.04
+\ExerciseStart{MQ5.04}{Esponenziale di una matrice di Pauli}{Guida esplicita}
+
+\BookHeading{Problema, dati e richiesta}
+Sia
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Derivare dalla serie di Taylor la formula
+\[
+e^{i\theta\sigma_x}=I\cos\theta+i\sigma_x\sin\theta,
+\]
+scriverla in forma matriciale e verificarne l'unitarieta'.
+
+\ExObjective{Imparare a sommare un esponenziale matriciale separando potenze pari e dispari.}
+\ExPrerequisites{Serie di Taylor di seno, coseno ed esponenziale; matrici di Pauli.}
+\ExTheory{Poiche' $\sigma_x^2=I$, le potenze pari di $\sigma_x$ valgono $I$ e le potenze dispari valgono $\sigma_x$.}
+\ExStrategy{Espandiamo $e^{i\theta\sigma_x}$, separiamo i termini con potenze pari e dispari e riconosciamo le serie di coseno e seno.}
+
+\begin{ExTasks}
+ \item Determinare $\sigma_x^n$ per $n$ pari e dispari.
+ \item Separare la serie dell'esponenziale in termini pari e dispari.
+ \item Scrivere la matrice esplicita.
+ \item Verificare $U^\dagger U=I$ per $U=e^{i\theta\sigma_x}$.
+\end{ExTasks}
+
+\ExSolution
+\ExStep{Classificare le potenze}
+Abbiamo
+\[
+\sigma_x^2=I.
+\]
+Quindi
+\[
+\sigma_x^{2m}=I,
+\qquad
+\sigma_x^{2m+1}=\sigma_x.
+\]
+
+\ExStep{Espandere la serie}
+Per definizione,
+\[
+e^{i\theta\sigma_x}
+=I+i\theta\sigma_x+\frac{(i\theta)^2}{2!}I
++\frac{(i\theta)^3}{3!}\sigma_x+\cdots.
+\]
+Raggruppiamo i termini pari:
+\[
+I\left(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\right)=I\cos\theta,
+\]
+e quelli dispari:
+\[
+i\sigma_x\left(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots\right)
+=i\sigma_x\sin\theta.
+\]
+Pertanto
+\[
+\boxed{e^{i\theta\sigma_x}=I\cos\theta+i\sigma_x\sin\theta}.
+\]
+
+\ExStep{Scrivere la matrice esplicita}
+Sostituendo $I$ e $\sigma_x$,
+\[
+e^{i\theta\sigma_x}
+=
+\begin{pmatrix}
+\cos\theta&i\sin\theta\\
+i\sin\theta&\cos\theta
+\end{pmatrix}.
+\]
+Quindi
+\[
+\boxed{U(\theta)=
+\begin{pmatrix}
+\cos\theta&i\sin\theta\\
+i\sin\theta&\cos\theta
+\end{pmatrix}}.
+\]
+
+\ExStep{Verificare l'unitarieta'}
+Poiche' $\sigma_x^\dagger=\sigma_x$,
+\[
+U^\dagger=I\cos\theta-i\sigma_x\sin\theta.
+\]
+Allora
+\[
+U^\dagger U
+=(I c-i\sigma_x s)(I c+i\sigma_x s),
+\]
+dove $c=\cos\theta$ e $s=\sin\theta$. I termini incrociati si cancellano:
+\[
+U^\dagger U=c^2I+s^2\sigma_x^2.
+\]
+Usando $\sigma_x^2=I$,
+\[
+U^\dagger U=(c^2+s^2)I=I.
+\]
+Quindi
+\[
+\boxed{U^\dagger U=I}.
+\]
+
+\ExGeometry{L'operatore $e^{i\theta\sigma_x}$ mescola le due componenti conservando la norma. La sua unitarieta' e' l'analogo complesso della conservazione delle lunghezze in una rotazione reale.}
+\ExFigure{%
+\begin{tikzpicture}[>=Stealth,node distance=12mm and 14mm]
+ \node[mqbox,text width=30mm] (v) {$\binom{a}{b}$};
+ \node[mqbox,text width=36mm,right=of v] (U) {$e^{i\theta\sigma_x}$\\unitario};
+ \node[mqbox,text width=42mm,right=of U] (out) {$\binom{a\cos\theta+ib\sin\theta}{ia\sin\theta+b\cos\theta}$};
+ \draw[->,Accent,line width=1pt] (v)--(U);
+ \draw[->,Secondary,line width=1pt] (U)--(out);
+ \node[mqlabelsecondary,below=3mm of U] {$\|Uv\|=\|v\|$};
+\end{tikzpicture}}{L'esponenziale di $i$ per una matrice hermitiana produce una trasformazione unitaria.}
+
+\ExCheck{Per $\theta=0$ si ottiene $U=I$. Per $\theta=\pi/2$ si ottiene $U=i\sigma_x$, ancora unitario.}
+\ExMistake{Non bisogna sostituire $e^{i\theta\sigma_x}$ con una matrice ottenuta esponenziando separatamente gli elementi di $\sigma_x$. La definizione corretta passa dalla serie di potenze o dalla decomposizione spettrale.}
+\ExQM{Le Hamiltoniane di sistemi a due livelli sono combinazioni di matrici di Pauli. Questa identita' permettera' di scrivere in forma chiusa l'operatore di evoluzione senza calcolare infinite potenze una per una.}
