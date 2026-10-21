@@ -1,0 +1,56 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[a4paper,margin=20mm,top=19mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{blu}{HTML}{173A51}
+\definecolor{verde}{HTML}{127C82}
+\definecolor{grigio}{HTML}{4E6370}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\sezione}[1]{\par\Needspace{5\baselineskip}\section*{#1}}
+\titleformat{\section}{\large\sffamily\bfseries\color{blu}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{verde}}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{grigio}CALCOLO QUANTISTICO / SOLUZIONI DOCENTE}
+\fancyhead[R]{\scriptsize\sffamily\color{grigio}QK01--QK10}
+\fancyfoot[L]{\scriptsize\sffamily\color{grigio}Calcoli teorici, verifiche ed interpretazione}
+\fancyfoot[R]{\scriptsize\sffamily\color{grigio}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+{\sffamily\bfseries\color{verde} SOLUZIONE L07 -- USO DOCENTE}\par
+{\sffamily\bfseries\Large\color{blu} Deutsch–Jozsa: funzione lineare e non lineare}\par
+\vspace{1mm}\noindent\textcolor{verde}{\rule{\linewidth}{1pt}}
+\textbf{Corrispondenza alla traccia:} soluzione completa dei passaggi teorici, delle tabelle richieste, delle previsioni per le misure e delle domande di discussione. Il notebook omonimo contiene invece il codice commentato, i dati simulati e le verifiche automatiche.\par
+
+\section{Verifica delle tabelle di verità}
+Consideriamo $f_L(x_2,x_1,x_0)=x_2\oplus x_1\oplus x_0$ e $f_N(x_2,x_1,x_0)=x_0\oplus(x_2x_1)$. 
+\begin{center}\begin{tabular}{ccc|ccc|ccc}\toprule $x$&$f_L(x)$&$f_N(x)$&$x$&$f_L(x)$&$f_N(x)$&$x$&$f_L(x)$&$f_N(x)$\\\midrule
+000&0&0&001&1&1&010&1&0\\
+011&0&1&100&1&0&101&0&1\\
+110&0&1&111&1&0& & & \\\bottomrule\end{tabular}\end{center}
+Ogni funzione assume quattro volte il valore 0 e quattro volte il valore 1: entrambe sono bilanciate. Per $f_N$, fissati $x_2,x_1$, cambiare $x_0$ scambia 0 con 1.
+\section{Oracoli e somme di interferenza}
+Si prepara il bersaglio $q_0$ in $\ket-$ e i tre ingressi $q_3q_2q_1$ in $\ket{+++}$. L'oracolo di $f_L$ usa CNOT da ognuno dei tre ingressi; per $f_N$ usa una CNOT da $q_1$ e la Toffoli \texttt{ccx(3,2,0)}. L'ampiezza della parola d'ingresso $y$ dopo le Hadamard finali è
+\[A(y)=\frac18\sum_{x\in\{0,1\}^3}(-1)^{f(x)+x\cdot y}.\]
+Per $f_L$, $f_L=x\cdot111$, dunque $A(111)=1$ e tutte le altre ampiezze si annullano. Per $f_N=x_0\oplus x_2x_1$ la somma su $x_0$ annulla i casi $y_0=0$; per $y_0=1$ resta
+\[A(y_2y_1 1)=\tfrac14\sum_{x_2,x_1}(-1)^{x_2x_1+x_2y_2+x_1y_1}.\]
+Le quattro somme valgono $+2,+2,+2,-2$ per $y_2y_1=00,01,10,11$; le ampiezze corrispondenti sono $+1/2,+1/2,+1/2,-1/2$.
+\section{Distribuzioni attese e confronto}
+\begin{center}\begin{tabular}{ccc}\toprule Funzione&parole osservabili&probabilità\\\midrule $f_L$&111&1\\$f_N$&001, 011, 101, 111&$1/4$ ciascuna\\\bottomrule\end{tabular}\end{center}
+Per 256 shot si attendono rispettivamente 256 occorrenze di $111$, oppure in media 64 per ciascuna delle quattro parole. Entrambe danno $P(000)=0$ e quindi vengono classificate correttamente come bilanciate, ma \emph{un'uscita non nulla non identifica una parola universale}.
+\section{Discussione}
+Deutsch--Jozsa decide un attributo globale della funzione e non ne ricostruisce la tabella. La funzione non lineare mostra che un esito diverso da $000$ può distribuirsi su più parole pur soddisfacendo la promessa dell'algoritmo.
+
+\end{document}

@@ -1,0 +1,52 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[a4paper,margin=20mm,top=19mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{blu}{HTML}{173A51}
+\definecolor{verde}{HTML}{127C82}
+\definecolor{grigio}{HTML}{4E6370}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\sezione}[1]{\par\Needspace{5\baselineskip}\section*{#1}}
+\titleformat{\section}{\large\sffamily\bfseries\color{blu}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{verde}}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{grigio}CALCOLO QUANTISTICO / SOLUZIONI DOCENTE}
+\fancyhead[R]{\scriptsize\sffamily\color{grigio}QK01--QK10}
+\fancyfoot[L]{\scriptsize\sffamily\color{grigio}Calcoli teorici, verifiche ed interpretazione}
+\fancyfoot[R]{\scriptsize\sffamily\color{grigio}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+{\sffamily\bfseries\color{verde} SOLUZIONE L09 -- USO DOCENTE}\par
+{\sffamily\bfseries\Large\color{blu} Simon a due bit: periodi e campioni}\par
+\vspace{1mm}\noindent\textcolor{verde}{\rule{\linewidth}{1pt}}
+\textbf{Corrispondenza alla traccia:} soluzione completa dei passaggi teorici, delle tabelle richieste, delle previsioni per le misure e delle domande di discussione. Il notebook omonimo contiene invece il codice commentato, i dati simulati e le verifiche automatiche.\par
+
+\section{Due oracoli con periodi differenti}
+Sia $f_A(x_1x_0)=0x_0$ e $f_B(x_1x_0)=x_10$. Le tavole sono
+\begin{center}\begin{tabular}{ccc}\toprule Ingresso $x$&$f_A(x)$&$f_B(x)$\\\midrule 00&00&00\\01&01&00\\10&00&10\\11&01&10\\\bottomrule\end{tabular}\end{center}
+Per $f_A$ le collisioni sono $(00,10)$ e $(01,11)$: $s_A=10$. Per $f_B$ sono $(00,01)$ e $(10,11)$: $s_B=01$. Ogni uscita ha esattamente due preimmagini, quindi entrambe rispettano la promessa di Simon.
+\section{Misura del registro e parole consentite}
+Simon prepara $A=q_3q_2$ in sovrapposizione, applica l'oracolo reversibile su $B=q_1q_0$ e Hadamard finali su $A$; viene misurato \emph{solo A}. La condizione è
+\[y\cdot s=y_1s_1\oplus y_0s_0=0.\]
+Di conseguenza:
+\begin{center}\begin{tabular}{ccc}\toprule periodo&$y$ ammessi&probabilità individuale\\\midrule $10$&$00,01$&$1/2$\\$01$&$00,10$&$1/2$\\\bottomrule\end{tabular}\end{center}
+In $128$ shot ci si attendono mediamente 64 risultati per ciascuna parola ammessa. Nel notebook sono stampate anche le parole mai osservabili e gli effettivi conteggi prodotti dal campionatore.
+\section{Candidati ricavati dai vincoli}
+All'inizio $s\in\{01,10,11\}$. Un esito $y=00$ produce $0=0$ e lascia tutti e tre i candidati. Per $f_A$, una parola $y=01$ impone $s_0=0$ e lascia solo $10$. Per $f_B$, un esito $y=10$ impone $s_1=0$ e lascia solo $01$. Una singola \emph{misura non nulla} basta quindi a determinare il periodo in questo specifico caso a due bit; una singola misura nulla è invece insufficiente.
+\section{Discussione}
+La funzione 2-a-1 promette collisioni con una differenza XOR fissa. Una misura del registro A non restituisce necessariamente il periodo: restituisce un vettore ortogonale al periodo su $GF(2)$. Le ripetizioni della parola $00$ non aumentano l'informazione e non eliminano alcun candidato.
+
+\end{document}

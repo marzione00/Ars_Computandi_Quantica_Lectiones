@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[a4paper,margin=20mm,top=19mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{blu}{HTML}{173A51}
+\definecolor{verde}{HTML}{127C82}
+\definecolor{grigio}{HTML}{4E6370}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\sezione}[1]{\par\Needspace{5\baselineskip}\section*{#1}}
+\titleformat{\section}{\large\sffamily\bfseries\color{blu}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{verde}}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{grigio}CALCOLO QUANTISTICO / SOLUZIONI DOCENTE}
+\fancyhead[R]{\scriptsize\sffamily\color{grigio}QK01--QK10}
+\fancyfoot[L]{\scriptsize\sffamily\color{grigio}Calcoli teorici, verifiche ed interpretazione}
+\fancyfoot[R]{\scriptsize\sffamily\color{grigio}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+{\sffamily\bfseries\color{verde} SOLUZIONE L06 -- USO DOCENTE}\par
+{\sffamily\bfseries\Large\color{blu} Deutsch: catalogo dei quattro oracoli}\par
+\vspace{1mm}\noindent\textcolor{verde}{\rule{\linewidth}{1pt}}
+\textbf{Corrispondenza alla traccia:} soluzione completa dei passaggi teorici, delle tabelle richieste, delle previsioni per le misure e delle domande di discussione. Il notebook omonimo contiene invece il codice commentato, i dati simulati e le verifiche automatiche.\par
+
+\section{Tabelle delle quattro funzioni}
+\begin{center}\begin{tabular}{lcccc}\toprule $f(x)$&$f(0)$&$f(1)$&$f(0)\oplus f(1)$&classe\\\midrule
+$f_0=0$&0&0&0&costante\\$f_1=1$&1&1&0&costante\\$f_2=x$&0&1&1&bilanciata\\$f_3=1\oplus x$&1&0&1&bilanciata\\\bottomrule\end{tabular}\end{center}
+Le porte dell'oracolo rispettivamente sono: identità, $X$ sul bersaglio, CNOT dall'ingresso al bersaglio, $X$ sul bersaglio seguita da CNOT (ordine intercambiabile in questo esempio).
+\section{Phase kickback e calcolo dell'uscita}
+Il target viene preparato in $\ket-=(\ket0-\ket1)/\sqrt2$, tale che $X\ket-=-\ket-$. Subito dopo l'oracolo l'ingresso è
+\[\ket{\psi_f}=\tfrac1{\sqrt2}\big[(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1\big]\otimes\ket-.\]
+Il coefficiente finale di $\ket0$ dopo la Hadamard è
+\[\alpha_0=\tfrac{(-1)^{f(0)}+(-1)^{f(1)}}2,\]
+e quello di $\ket1$ è
+\[\alpha_1=\tfrac{(-1)^{f(0)}-(-1)^{f(1)}}2.\]
+Se i valori di $f$ coincidono, si legge con certezza $0$; altrimenti $1$. Per le due costanti i vettori differiscono di fase globale $-1$, come per le due bilanciate.
+\section{Tabella delle misure ideali}
+\begin{center}\begin{tabular}{lccc}\toprule Funzione&classe&ingresso misurato&conteggio su 128 shot\\\midrule
+$0$&costante&0&$\{0:128\}$\\$1$&costante&0&$\{0:128\}$\\$x$&bilanciata&1&$\{1:128\}$\\$1\oplus x$&bilanciata&1&$\{1:128\}$\\\bottomrule\end{tabular}\end{center}
+\section{Discussione}
+L'algoritmo non legge la tabella completa durante l'esecuzione: sotto la promessa decide se è costante oppure bilanciata. La fase globale non altera le misure; la fase \emph{relativa} dei due rami del registro d'ingresso determina invece l'interferenza dopo la Hadamard finale. Senza $\ket-$ l'oracolo XOR non si traduce nello stesso semplice segno $(-1)^{f(x)}$.
+
+\end{document}

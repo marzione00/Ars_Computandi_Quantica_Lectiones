@@ -1,0 +1,54 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[a4paper,margin=20mm,top=19mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{blu}{HTML}{173A51}
+\definecolor{verde}{HTML}{127C82}
+\definecolor{grigio}{HTML}{4E6370}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\sezione}[1]{\par\Needspace{5\baselineskip}\section*{#1}}
+\titleformat{\section}{\large\sffamily\bfseries\color{blu}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{verde}}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{grigio}CALCOLO QUANTISTICO / SOLUZIONI DOCENTE}
+\fancyhead[R]{\scriptsize\sffamily\color{grigio}QK01--QK10}
+\fancyfoot[L]{\scriptsize\sffamily\color{grigio}Calcoli teorici, verifiche ed interpretazione}
+\fancyfoot[R]{\scriptsize\sffamily\color{grigio}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+{\sffamily\bfseries\color{verde} SOLUZIONE L05 -- USO DOCENTE}\par
+{\sffamily\bfseries\Large\color{blu} Compilazione: costo e correttezza}\par
+\vspace{1mm}\noindent\textcolor{verde}{\rule{\linewidth}{1pt}}
+\textbf{Corrispondenza alla traccia:} soluzione completa dei passaggi teorici, delle tabelle richieste, delle previsioni per le misure e delle domande di discussione. Il notebook omonimo contiene invece il codice commentato, i dati simulati e le verifiche automatiche.\par
+
+\section{Circuito logico e stato di riferimento}
+Sul registro $\ket{q_2q_1q_0}$ l'ordine è $H(q_2)$, $CX(q_2,q_0)$, $CX(q_0,q_1)$. Da $\ket{000}$:
+\[
+\ket{000}\xrightarrow{H_2}\tfrac{\ket{000}+\ket{100}}{\sqrt2}
+\xrightarrow{CX_{2,0}}\tfrac{\ket{000}+\ket{101}}{\sqrt2}
+\xrightarrow{CX_{0,1}}\boxed{\tfrac{\ket{000}+\ket{111}}{\sqrt2}}.
+\]
+La previsione per la misura in base $Z$ è $P(000)=P(111)=1/2$ e probabilità nulle per le altre sei parole. A $256$ shot sono attesi in media $128$ risultati per ciascuna delle due parole consentite.
+\section{Compilazione per una topologia lineare}
+La base richiesta è $\{u,cx\}$, con collegamenti fra $0\leftrightarrow1\leftrightarrow2$. La CNOT fra $q_2$ e $q_0$ non è direttamente locale e deve essere instradata, ad esempio tramite modifiche di layout, CNOT aggiuntive o SWAP decomposti. Uno SWAP può essere decomposto in tre CNOT, ma \textbf{non si può dedurre dalla traccia un numero universale di SWAP o una profondità finale}: dipendono dal transpiler e dal livello di ottimizzazione.
+\section{Quali dati raccogliere nel notebook}
+Per il circuito originale e le versioni ai livelli $0$ e $3$ si riportano: diagramma, \texttt{count\_ops()}, \texttt{depth()}, layout iniziale e finale (se definiti), ed eventuali porte di routing nel circuito compilato. La presenza di SWAP \emph{espliciti} non è garantita perché possono essere decomposti in $u,cx$; è preferibile analizzare le mappature oltre ai nomi delle porte.
+\section{Controllo dell'equivalenza unitaria}
+Indichiamo l'unitaria logica con $U$ e quella compilata ricondotta all'ordine \emph{logico} con $U_{\mathrm{comp}}$. Il controllo corretto è $U_{\mathrm{comp}}\simeq U$, dove $\simeq$ ammette una fase globale. In Qiskit: \texttt{Operator(qc).equiv(Operator.from\_circuit(compilato))}; il metodo \texttt{from\_circuit} prende in considerazione i layout registrati. Un confronto ingenuo di colonne fisiche e logiche può risultare falso pur in presenza di compilazione corretta.
+\section{Una misura non dimostra un'equivalenza di operatori}
+Il notebook campiona $\ket{000}$ sia in versione originale sia in versione compilata, ricondotta alla base logica: deve emergere la stessa distribuzione $(P(000),P(111))=(1/2,1/2)$. Anche se le misure coincidono, \emph{non} segue $U=V$ su tutti gli ingressi. Questo richiede il confronto delle intere matrici/unitarie, non un singolo vettore e non una singola base di misura.
+
+\end{document}

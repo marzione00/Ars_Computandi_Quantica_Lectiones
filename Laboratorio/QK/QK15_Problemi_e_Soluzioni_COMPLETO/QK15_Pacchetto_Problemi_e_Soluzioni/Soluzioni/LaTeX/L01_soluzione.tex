@@ -1,0 +1,58 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[a4paper,margin=20mm,top=19mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{blu}{HTML}{173A51}
+\definecolor{verde}{HTML}{127C82}
+\definecolor{grigio}{HTML}{4E6370}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\sezione}[1]{\par\Needspace{5\baselineskip}\section*{#1}}
+\titleformat{\section}{\large\sffamily\bfseries\color{blu}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{verde}}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{grigio}CALCOLO QUANTISTICO / SOLUZIONI DOCENTE}
+\fancyhead[R]{\scriptsize\sffamily\color{grigio}QK01--QK10}
+\fancyfoot[L]{\scriptsize\sffamily\color{grigio}Calcoli teorici, verifiche ed interpretazione}
+\fancyfoot[R]{\scriptsize\sffamily\color{grigio}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+{\sffamily\bfseries\color{verde} SOLUZIONE L01 -- USO DOCENTE}\par
+{\sffamily\bfseries\Large\color{blu} Ordine delle porte: un test di interferenza}\par
+\vspace{1mm}\noindent\textcolor{verde}{\rule{\linewidth}{1pt}}
+\textbf{Corrispondenza alla traccia:} soluzione completa dei passaggi teorici, delle tabelle richieste, delle previsioni per le misure e delle domande di discussione. Il notebook omonimo contiene invece il codice commentato, i dati simulati e le verifiche automatiche.\par
+
+\section{Ipotesi e calcolo matriciale}
+L'ordine del codice Qiskit è temporale, quindi \texttt{x(0); h(0)} corrisponde a $HX\ket0$, mentre \texttt{h(0); x(0)} corrisponde a $XH\ket0$:
+\[
+ HX\ket0=H\ket1=\frac{\ket0-\ket1}{\sqrt2}=\ket-,\qquad
+ XH\ket0=X\ket+=\ket+.
+\]
+I vettori sono distinti ma i due circuiti danno $P(0)=P(1)=1/2$.
+\section{Aggiunta della Hadamard finale}
+\[
+ HHX\ket0=\ket1,\qquad HXH\ket0=\ket0.
+\]
+La tabella completa è
+\begin{center}\begin{tabular}{lcccc}\toprule Porte nell'ordine di esecuzione&$\alpha$&$\beta$&$P(0)$&$P(1)$\\\midrule
+$X,H$&$1/\sqrt2$&$-1/\sqrt2$&$1/2$&$1/2$\\
+$H,X$&$1/\sqrt2$&$1/\sqrt2$&$1/2$&$1/2$\\
+$X,H,H$&$0$&$1$&$0$&$1$\\
+$H,X,H$&$1$&$0$&$1$&$0$\\\bottomrule\end{tabular}\end{center}
+Con $64$ shot i due primi casi hanno atteso $(32,32)$, con $512$ shot $(256,256)$; i casi finali sono deterministici. Nel notebook i conteggi \emph{osservati} provengono dal campionatore e sono confrontati con questi valori attesi.
+\section{Controllo e interpretazione}
+Il prodotto matriciale di NumPy verifica tutte e quattro le colonne di ampiezze della tabella. L'ultima Hadamard trasforma la fase relativa in una differenza misurabile. \textbf{Risposta alla domanda}: i due ordini di porte non producono lo stesso stato, anche se inizialmente non si distinguono misurando soltanto in base computazionale.
+
+\end{document}

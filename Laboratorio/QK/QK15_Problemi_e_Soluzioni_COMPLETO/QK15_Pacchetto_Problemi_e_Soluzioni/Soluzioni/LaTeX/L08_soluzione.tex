@@ -1,0 +1,50 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[a4paper,margin=20mm,top=19mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{blu}{HTML}{173A51}
+\definecolor{verde}{HTML}{127C82}
+\definecolor{grigio}{HTML}{4E6370}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\sezione}[1]{\par\Needspace{5\baselineskip}\section*{#1}}
+\titleformat{\section}{\large\sffamily\bfseries\color{blu}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{verde}}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{grigio}CALCOLO QUANTISTICO / SOLUZIONI DOCENTE}
+\fancyhead[R]{\scriptsize\sffamily\color{grigio}QK01--QK10}
+\fancyfoot[L]{\scriptsize\sffamily\color{grigio}Calcoli teorici, verifiche ed interpretazione}
+\fancyfoot[R]{\scriptsize\sffamily\color{grigio}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+{\sffamily\bfseries\color{verde} SOLUZIONE L08 -- USO DOCENTE}\par
+{\sffamily\bfseries\Large\color{blu} Bernstein–Vazirani: tutte le stringhe}\par
+\vspace{1mm}\noindent\textcolor{verde}{\rule{\linewidth}{1pt}}
+\textbf{Corrispondenza alla traccia:} soluzione completa dei passaggi teorici, delle tabelle richieste, delle previsioni per le misure e delle domande di discussione. Il notebook omonimo contiene invece il codice commentato, i dati simulati e le verifiche automatiche.\par
+
+\section{Modello teorico}
+La stringa $s=s_2s_1s_0$ definisce $f_s(x)=s\cdot x\bmod2=s_2x_2\oplus s_1x_1\oplus s_0x_0$. L'oracolo a quattro qubit esegue $U_s\ket{x,b}=\ket{x,b\oplus f_s(x)}$. Il bersaglio $q_0$ viene posto in $\ket-$, per cui il registro d'ingresso acquista il fattore $(-1)^{s\cdot x}$.
+\section{Calcolo delle ampiezze finali}
+Dopo la Hadamard su tutti e tre gli ingressi,
+\[A_s(y)=\frac18\sum_{x\in\{0,1\}^3}(-1)^{s\cdot x+x\cdot y}
+=\frac18\sum_x(-1)^{(s\oplus y)\cdot x}=\begin{cases}1&y=s,\\0&y\ne s.\end{cases}\]
+Infatti se $s\oplus y$ non è nullo, i termini della somma si cancellano a coppie. La distribuzione ideale è quindi deterministica e restituisce sempre $s$.
+\section{Otto casi da verificare}
+\begin{center}\begin{tabular}{lcccccccc}\toprule Stringa segreta&000&001&010&011&100&101&110&111\\\midrule Parola ricostruita&000&001&010&011&100&101&110&111\\\bottomrule\end{tabular}\end{center}
+Con 1 shot ideale si misura una sola volta $s$; con 128 shot si misurano 128 volte $s$. Il notebook costruisce otto \emph{oracoli distinti}, ma la funzione \texttt{interroga(oracle)} riceve soltanto il circuito-oracolo e non legge la stringa $s$: in questo modo il recupero non è banale accesso alla variabile segreta.
+\section{Ordine dei bit e domande finali}
+Nel registro $A=q_3q_2q_1$, il carattere più a sinistra di $s$ corrisponde al controllo $q_3$, quello centrale a $q_2$ e quello destro a $q_1$. Per $s=000$ l'oracolo è l'identità ma la Hadamard finale restituisce correttamente $000$. Preparare il bersaglio in $\ket-$ serve al phase kickback: senza questa scelta la funzione XOR non trasforma direttamente la fase relativa degli ingressi e lo schema con le Hadamard finali non recupera $s$ nello stesso modo.
+
+\end{document}

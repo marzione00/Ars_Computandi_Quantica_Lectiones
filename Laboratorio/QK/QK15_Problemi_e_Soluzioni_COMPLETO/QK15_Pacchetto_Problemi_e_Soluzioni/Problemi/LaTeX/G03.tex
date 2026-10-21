@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage[a4paper,margin=21mm,top=20mm,bottom=20mm,headheight=14pt]{geometry}
+\usepackage{xcolor,enumitem,tabularx,fancyhdr,titlesec,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\definecolor{navy}{HTML}{19344C}
+\definecolor{teal}{HTML}{22687D}
+\definecolor{muted}{HTML}{536575}
+\definecolor{line}{HTML}{DCE5E9}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{4em}
+\setlist[enumerate]{leftmargin=7mm,label=\textbf{\arabic*.},itemsep=6pt,topsep=5pt}
+\setlist[itemize]{leftmargin=6mm,itemsep=3pt,topsep=2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{muted}CALCOLO QUANTISTICO / QISKIT}
+\fancyhead[R]{\sffamily\scriptsize\color{muted}TRACCE PER GLI STUDENTI}
+\fancyfoot[L]{\sffamily\scriptsize\color{muted}Calcoli, esperimento, interpretazione}
+\fancyfoot[R]{\sffamily\scriptsize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sectionline}[1]{\par\Needspace{3\baselineskip}\vspace{6pt}{\sffamily\bfseries\large\color{navy}#1}\par\vspace{-2pt}}
+\newcommand{\smalllabel}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}\quad}
+\begin{document}
+{\sffamily\bfseries\color{teal}\small ESERCIZIO GUIDATO G03 \hfill QUADERNI QK04, QK05 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Calcolo reversibile e ripristino}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Comprendere l’uso di un qubit ausiliario e verificare che il ripristino cancelli il dato temporaneo ma non la fase.\par
+\smalllabel{DA RIPRENDERE}QK04: Toffoli e compute-phase-uncompute. QK05: verifica degli operatori.\par
+\sectionline{Domanda di partenza}
+È possibile utilizzare un qubit come memoria temporanea e riportarlo a zero lasciando un effetto sui controlli?\par
+\sectionline{Traccia di svolgimento}
+\begin{enumerate}
+\item Prepara tre qubit \(q_2=a,q_1=b,q_0=t\). Compila la tavola \((a,b,t)\mapsto(a,b,t\oplus ab)\) della porta \texttt{ccx(2,1,0)} per \(t=0\).
+\item Inizia in \(|000\rangle\); applica \texttt{h([2,1])}. Elenca i quattro stati di base presenti, ciascuno con ampiezza \(1/2\).
+\item Applica nell’ordine \texttt{ccx(2,1,0)}, \texttt{z(0)}, \texttt{ccx(2,1,0)}. Calcola a mano il cambiamento di segno nel ramo \(a=b=1\).
+\item Simula il circuito e verifica che il qubit \texttt{q0} torni sicuramente a \(|0\rangle\). Confronta il vettore finale con quello ottenuto applicando una fase controllata a \(q_2,q_1\).
+\item Ripeti l’esperimento senza la seconda \texttt{ccx}. Confronta la probabilità di trovare \(q_0=1\) prima e dopo il ripristino.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Vettori prima e dopo ogni operazione; circuito con e senza uncompute; confronto numerico degli stati.
+\item Spiegazione di che cosa rimane nel registro principale dopo il ripristino.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Perché \texttt{z(0)} da sola non cambia i conteggi immediati del qubit ausiliario?
+\item Quale controllo distingue uguaglianza di operatori da uguaglianza di una sola uscita?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{ccx(2,1,0)}, \texttt{z(0)}, \texttt{cp(np.pi,2,1)}, \texttt{Statevector}.\par
+\smalllabel{CONVENZIONI}Ordine dei ket su tre qubit: \(|q_2q_1q_0\rangle\).\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+\end{document}

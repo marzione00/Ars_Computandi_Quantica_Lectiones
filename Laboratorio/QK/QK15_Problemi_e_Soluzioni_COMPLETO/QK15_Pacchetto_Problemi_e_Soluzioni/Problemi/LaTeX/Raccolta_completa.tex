@@ -1,0 +1,519 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage[a4paper,margin=21mm,top=20mm,bottom=20mm,headheight=14pt]{geometry}
+\usepackage{xcolor,enumitem,tabularx,fancyhdr,titlesec,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\definecolor{navy}{HTML}{19344C}
+\definecolor{teal}{HTML}{22687D}
+\definecolor{muted}{HTML}{536575}
+\definecolor{line}{HTML}{DCE5E9}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{4em}
+\setlist[enumerate]{leftmargin=7mm,label=\textbf{\arabic*.},itemsep=6pt,topsep=5pt}
+\setlist[itemize]{leftmargin=6mm,itemsep=3pt,topsep=2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{muted}CALCOLO QUANTISTICO / QISKIT}
+\fancyhead[R]{\sffamily\scriptsize\color{muted}TRACCE PER GLI STUDENTI}
+\fancyfoot[L]{\sffamily\scriptsize\color{muted}Calcoli, esperimento, interpretazione}
+\fancyfoot[R]{\sffamily\scriptsize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sectionline}[1]{\par\Needspace{3\baselineskip}\vspace{6pt}{\sffamily\bfseries\large\color{navy}#1}\par\vspace{-2pt}}
+\newcommand{\smalllabel}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}\quad}
+\begin{document}
+{\sffamily\bfseries\Huge\color{navy} Esercizi e laboratori Qiskit}\par\vspace{5pt}
+{\color{teal}\sffamily\large 5 esercizi guidati + 10 esperimenti / QK01--QK10}\par\vspace{8pt}
+Quaderno di lavoro per gli studenti. Le attivita sono proposte senza attribuzione di punti.
+\sectionline{ESERCIZI GUIDATI}
+\begin{itemize}
+\item G01 -- Dalle porte alle probabilità (QK01, QK02)
+\item G02 -- Tabella della CNOT e stato di Bell (QK03)
+\item G03 -- Calcolo reversibile e ripristino (QK04, QK05)
+\item G04 -- Dal problema di Deutsch a Deutsch–Jozsa (QK06, QK07)
+\item G05 -- Stringa nascosta e vincoli su GF(2) (QK08, QK09, QK10)
+\end{itemize}
+\sectionline{ESPERIMENTI DI LABORATORIO}
+\begin{itemize}
+\item L01 -- Ordine delle porte: un test di interferenza (QK01)
+\item L02 -- Interferometro a fase variabile (QK02)
+\item L03 -- Direzione della CNOT e correlazioni (QK03)
+\item L04 -- Laboratorio di uncompute e fase (QK04)
+\item L05 -- Compilazione: costo e correttezza (QK05)
+\item L06 -- Deutsch: catalogo dei quattro oracoli (QK06)
+\item L07 -- Deutsch–Jozsa: funzione lineare e non lineare (QK07)
+\item L08 -- Bernstein–Vazirani: tutte le stringhe (QK08)
+\item L09 -- Simon a due bit: periodi e campioni (QK09)
+\item L10 -- Simon a tre bit: rango e recupero del periodo (QK10)
+\end{itemize}
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESERCIZIO GUIDATO G01 \hfill QUADERNI QK01, QK02 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Dalle porte alle probabilità}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Calcolare lo stato di un qubit dopo una sequenza di porte, distinguendo ampiezze, fase relativa e risultati di misura.\par
+\smalllabel{DA RIPRENDERE}QK01: X poi H. QK02: H-Z-H e fase relativa.\par
+\sectionline{Domanda di partenza}
+Due circuiti possono dare le stesse frequenze di 0 e 1 pur avendo vettori di stato diversi?\par
+\sectionline{Traccia di svolgimento}
+\begin{enumerate}
+\item Scrivi \(|0\rangle=(1,0)^T\), le matrici \(H\) e \(Z\). Calcola a mano \(H|0\rangle\) e \(ZH|0\rangle\). Quale coefficiente cambia segno?
+\item Calcola le due coppie di probabilita \(P(0),P(1)\). Verifica che in entrambi i casi valgano \(1/2,1/2\), nonostante il diverso vettore.
+\item Moltiplica entrambi i vettori per \(H\): confronta \(HH|0\rangle\) e \(HZH|0\rangle\). Verifica con NumPy e \texttt{np.allclose}.
+\item Costruisci quattro circuiti Qiskit: \texttt{H}, \texttt{H-Z}, \texttt{H-H} e \texttt{H-Z-H}. Calcola i vettori di stato; esegui 32 e 256 misure per ciascuno.
+\item Compila una tabella con sequenza, ampiezze, probabilità e conteggi. Spiega perché le misure iniziali non distinguono i due stati, mentre la Hadamard finale sì.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Calcoli matriciali leggibili; codice commentato; tabella teoria/misura per due numeri di shot.
+\item Una breve spiegazione della differenza fra fase relativa e probabilità.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Quali dati consentono di distinguere due stati con le stesse probabilità nella base computazionale?
+\item Perché eseguire due volte \texttt{h(0)} non significa effettuare due misure?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{np.array}, \texttt{@}, \texttt{QuantumCircuit(1)}, \texttt{Statevector.from\_instruction}, \texttt{campiona}.\par
+\smalllabel{CONVENZIONI}Un solo qubit; base ordinata \(|0\rangle,|1\rangle\).\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESERCIZIO GUIDATO G02 \hfill QUADERNI QK03 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Tabella della CNOT e stato di Bell}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Collegare la matrice della CNOT alla sua tavola di verità e alle correlazioni fra due qubit.\par
+\smalllabel{DA RIPRENDERE}QK03: tavola completa della CNOT, stato di Bell e distribuzione congiunta.\par
+\sectionline{Domanda di partenza}
+Come si passa da quattro stati di base a uno stato con due risultati correlati?\par
+\sectionline{Traccia di svolgimento}
+\begin{enumerate}
+\item Fissa la convenzione \(|q_1q_0\rangle=|ab\rangle\): \texttt{a=q1} è il controllo e \texttt{b=q0} il bersaglio. Scrivi \(b’=b\oplus a\).
+\item Completa le quattro righe della CNOT e ricava le quattro colonne della matrice \(C\) nell’ordine \(|00\rangle,|01\rangle,|10\rangle,|11\rangle\).
+\item Calcola \(C^2\) e verifica con NumPy. Prepara separatamente tutti gli ingressi con \texttt{x(1)} e \texttt{x(0)}, quindi usa \texttt{cx(1,0)}.
+\item Prepara \(|00\rangle\), applica \texttt{h(1)} e poi \texttt{cx(1,0)}. Scrivi il vettore dopo ogni porta e ricava \(P(00),P(01),P(10),P(11)\).
+\item Ripeti 256 misure, calcola \(P(q_0=0\mid q_1=0)\) dalla distribuzione e aggiungi \texttt{x(0)} per studiare il caso anticorrelato.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Tabella della CNOT, matrice, derivazione dello stato di Bell e grafico dei conteggi.
+\item Confronto scritto fra correlazione e anticorrelazione, con probabilità condizionate.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Perché una CNOT da sola, applicata a \(|00\rangle\), non prepara uno stato di Bell?
+\item I soli conteggi della base computazionale sono sufficienti a dimostrare l’entanglement?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{np.eye(4)}, \texttt{np.kron}, \texttt{cx(1,0)}, \texttt{probabilities\_dict}, \texttt{campiona}.\par
+\smalllabel{CONVENZIONI}Le stringhe lette nelle misure sono in ordine \(q_1q_0\).\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESERCIZIO GUIDATO G03 \hfill QUADERNI QK04, QK05 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Calcolo reversibile e ripristino}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Comprendere l’uso di un qubit ausiliario e verificare che il ripristino cancelli il dato temporaneo ma non la fase.\par
+\smalllabel{DA RIPRENDERE}QK04: Toffoli e compute-phase-uncompute. QK05: verifica degli operatori.\par
+\sectionline{Domanda di partenza}
+È possibile utilizzare un qubit come memoria temporanea e riportarlo a zero lasciando un effetto sui controlli?\par
+\sectionline{Traccia di svolgimento}
+\begin{enumerate}
+\item Prepara tre qubit \(q_2=a,q_1=b,q_0=t\). Compila la tavola \((a,b,t)\mapsto(a,b,t\oplus ab)\) della porta \texttt{ccx(2,1,0)} per \(t=0\).
+\item Inizia in \(|000\rangle\); applica \texttt{h([2,1])}. Elenca i quattro stati di base presenti, ciascuno con ampiezza \(1/2\).
+\item Applica nell’ordine \texttt{ccx(2,1,0)}, \texttt{z(0)}, \texttt{ccx(2,1,0)}. Calcola a mano il cambiamento di segno nel ramo \(a=b=1\).
+\item Simula il circuito e verifica che il qubit \texttt{q0} torni sicuramente a \(|0\rangle\). Confronta il vettore finale con quello ottenuto applicando una fase controllata a \(q_2,q_1\).
+\item Ripeti l’esperimento senza la seconda \texttt{ccx}. Confronta la probabilità di trovare \(q_0=1\) prima e dopo il ripristino.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Vettori prima e dopo ogni operazione; circuito con e senza uncompute; confronto numerico degli stati.
+\item Spiegazione di che cosa rimane nel registro principale dopo il ripristino.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Perché \texttt{z(0)} da sola non cambia i conteggi immediati del qubit ausiliario?
+\item Quale controllo distingue uguaglianza di operatori da uguaglianza di una sola uscita?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{ccx(2,1,0)}, \texttt{z(0)}, \texttt{cp(np.pi,2,1)}, \texttt{Statevector}.\par
+\smalllabel{CONVENZIONI}Ordine dei ket su tre qubit: \(|q_2q_1q_0\rangle\).\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESERCIZIO GUIDATO G04 \hfill QUADERNI QK06, QK07 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Dal problema di Deutsch a Deutsch–Jozsa}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Costruire un oracolo reversibile e interpretare il risultato dell’interferenza per funzioni costanti e bilanciate.\par
+\smalllabel{DA RIPRENDERE}QK06: quattro oracoli Deutsch. QK07: contributi dei segni e XOR.\par
+\sectionline{Domanda di partenza}
+Come si decide una proprietà globale della funzione con una sola interrogazione quantistica?\par
+\sectionline{Traccia di svolgimento}
+\begin{enumerate}
+\item Per Deutsch, scrivi le tabelle di \(f(x)=0\) e \(f(x)=x\); definisci l’oracolo \(U_f|x,y\rangle=|x,y\oplus f(x)\rangle\).
+\item Prepara il bersaglio in \(|-\rangle\) con \texttt{x(0); h(0)} e l’ingresso in \(|+\rangle\) con \texttt{h(1)}. Applica il rispettivo oracolo e poi \texttt{h(1)}.
+\item Determina a mano quale bit ci si aspetta misurando soltanto \texttt{q1}; confronta con 128 shot.
+\item Estendi a due bit d’ingresso: confronta la funzione costante zero con \(f(a,b)=a\oplus b\). Usa un bersaglio ausiliario \(q_0\) e due CNOT, dai controlli \(q_2\) e \(q_1\).
+\item Compila una tabella contenente: tabella di verità, classe della funzione, parola misurata sugli ingressi e decisione costante/bilanciata.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Tabelle di verità, circuiti Deutsch e Deutsch–Jozsa, risultati delle misure e derivazione dei segni.
+\item Una spiegazione del ruolo del bersaglio preparato in \(|-\rangle\).
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Il bersaglio serve a leggere direttamente la risposta?
+\item Per Deutsch–Jozsa qualsiasi parola diversa da zero identifica una funzione specifica?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{h}, \texttt{x}, \texttt{cx}, \texttt{campiona(qc, [1])}, \texttt{campiona(qc, [1,2])}.\par
+\smalllabel{CONVENZIONI}Misurare solo il registro di ingresso, non il bersaglio ausiliario.\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESERCIZIO GUIDATO G05 \hfill QUADERNI QK08, QK09, QK10 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Stringa nascosta e vincoli su GF(2)}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Distinguere l’identificazione diretta di Bernstein–Vazirani dai vincoli lineari ottenuti nell’algoritmo di Simon.\par
+\smalllabel{DA RIPRENDERE}QK08: stringhe 10 e 101. QK09: Simon a due bit. QK10: eliminazione modulo 2.\par
+\sectionline{Domanda di partenza}
+Quando una misura rivela l’intera stringa e quando fornisce soltanto un’equazione?\par
+\sectionline{Traccia di svolgimento}
+\begin{enumerate}
+\item Per \(s=101\) scrivi \(f_s(x)=s\cdot x\bmod2\) e calcola la tabella degli otto ingressi. Indica quale XOR esegue l’oracolo di Bernstein–Vazirani.
+\item Prepara in Qiskit tre qubit d’ingresso e un bersaglio in \(|-\rangle\). Applica l’oracolo con CNOT dai bit di \(s\) che valgono 1, quindi le Hadamard finali. Leggi solo gli ingressi.
+\item Per Simon a due bit, prendi \(f(x_1x_0)=0x_0\): trova le coppie di collisioni e il periodo \(s\).
+\item Realizza il circuito Simon a quattro qubit e raccogli 128 misure del registro A. Per ogni parola \(y\) non nulla scrivi il vincolo \(y\cdot s=0\) su GF(2).
+\item Elenca tutti i candidati \(s\ne0\), filtra con i vincoli raccolti e descrivi che cosa accade se compare solo \(y=00\).
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Tabella di Bernstein–Vazirani, circuito e misura della stringa.
+\item Tabella di collisioni di Simon, vincoli binari e insieme dei candidati.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Perché il risultato di Bernstein–Vazirani è deterministico nel simulatore ideale?
+\item Perché in Simon la parola \(00\) non elimina nessun candidato?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{cx}, \texttt{h}, \texttt{campiona(qc, [1,2,3])}, \texttt{campiona(qc, [2,3])}, \texttt{\textasciicircum{}}.\par
+\smalllabel{CONVENZIONI}Per Simon il periodo \(s\) è diverso dalla parola misurata \(y\).\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESPERIMENTO DI LABORATORIO L01 \hfill QUADERNI QK01 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Ordine delle porte: un test di interferenza}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Usare i circuiti come esperimenti per distinguere stati che danno conteggi uguali nella base computazionale.\par
+\smalllabel{DA RIPRENDERE}QK01: X, H, stato meno e conteggi.\par
+\sectionline{Domanda di partenza}
+Le sequenze \texttt{x(0); h(0)} e \texttt{h(0); x(0)} producono lo stesso stato?\par
+\smalllabel{IPOTESI INIZIALE}Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\par
+\sectionline{Protocollo di laboratorio}
+\begin{enumerate}
+\item Formula un’ipotesi sui vettori di stato e sulle probabilità dei due circuiti.
+\item Costruisci entrambi i circuiti. Stampa i vettori di stato e confronta le probabilità usando 64 e 512 shot.
+\item Aggiungi una Hadamard finale a ciascuna sequenza. Ripeti le misure e individua ora una differenza osservabile.
+\item Costruisci una tabella delle quattro sequenze e dei rispettivi risultati; controlla gli stati con NumPy.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Quattro circuiti e tabella degli stati prima/dopo l’ultima Hadamard.
+\item Discussione: interferenza, fase relativa, limiti delle misure in una sola base.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Quali due stati hanno le stesse probabilità ma fasi relative diverse?
+\item Come cambia la risposta passando da 64 a 512 shot?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{QuantumCircuit}, \texttt{x}, \texttt{h}, \texttt{Statevector}, \texttt{campiona}.\par
+\smalllabel{CONVENZIONI}Confrontare sempre i vettori, non solo i dizionari dei conteggi.\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESPERIMENTO DI LABORATORIO L02 \hfill QUADERNI QK02 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Interferometro a fase variabile}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Osservare come una fase relativa diventa una variazione delle probabilità dopo una seconda Hadamard.\par
+\smalllabel{DA RIPRENDERE}QK02: H-Z-H, fase P e famiglia di rotazioni.\par
+\sectionline{Domanda di partenza}
+Nel circuito \(H-P(\varphi)-H\), come dipende \(P(1)\) dall’angolo \(\varphi\)?\par
+\smalllabel{IPOTESI INIZIALE}Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\par
+\sectionline{Protocollo di laboratorio}
+\begin{enumerate}
+\item Ricava l’ampiezza di \(|1\rangle\) usando la matrice \(P(\varphi)=\operatorname{diag}(1,e^{i\varphi})\).
+\item Scegli \(\varphi=0,\pi/3,\pi/2,\pi\); costruisci i quattro circuiti con \texttt{p(phi,0)}.
+\item Per ogni angolo raccogli 256 e 1024 shot, confrontando il dato con la probabilità teorica.
+\item Rappresenta graficamente teoria e frequenza misurata; interpreta le variazioni.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Una tabella con angolo, probabilità teorica e frequenze.
+\item Un grafico etichettato e conclusioni sul ruolo dell’interferenza.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Perché la sola porta di fase su \(|+\rangle\) non cambia immediatamente i moduli quadri?
+\item Per quali angoli l’esito è deterministico?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{qc.p(phi,0)}, \texttt{np.exp(1j*phi)}, \texttt{plt.plot}, \texttt{campiona}.\par
+\smalllabel{CONVENZIONI}L’angolo è espresso in radianti.\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESPERIMENTO DI LABORATORIO L03 \hfill QUADERNI QK03 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Direzione della CNOT e correlazioni}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Sperimentare l’effetto di scambiare controllo e bersaglio e confrontare due distribuzioni congiunte.\par
+\smalllabel{DA RIPRENDERE}QK03: CNOT, Bell, distribuzione congiunta.\par
+\sectionline{Domanda di partenza}
+Cambiando la direzione di una CNOT rimane invariata la sua tavola di verità?\par
+\smalllabel{IPOTESI INIZIALE}Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\par
+\sectionline{Protocollo di laboratorio}
+\begin{enumerate}
+\item Prepara i quattro ingressi di base e applica sia \texttt{cx(1,0)} sia \texttt{cx(0,1)}. Raccogli entrambe le tabelle.
+\item Usa \texttt{h(1); cx(1,0)} per ottenere una distribuzione correlata. Aggiungi \texttt{x(0)} per ottenere quella anticorrelata.
+\item Campiona ciascuno stato 256 volte e calcola le probabilità marginali e le condizionate \(P(q_0=0\mid q_1=0)\).
+\item Spiega perché il campionamento nella base computazionale non basta, da solo, per certificare l’entanglement.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Due tavole di verità e due tabelle delle distribuzioni.
+\item Confronto fra frequenze, marginali e condizionate.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Qual è la differenza fra \(|10\rangle\) sotto le due CNOT?
+\item In che senso correlazione e entanglement sono concetti distinti?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{cx(1,0)}, \texttt{cx(0,1)}, \texttt{probabilities\_dict}, \texttt{campiona}.\par
+\smalllabel{CONVENZIONI}Usare sempre l’ordine delle parole \(q_1q_0\).\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESPERIMENTO DI LABORATORIO L04 \hfill QUADERNI QK04 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Laboratorio di uncompute e fase}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Misurare l’effetto concreto del ripristino di un ausiliario nella costruzione di una fase condizionata.\par
+\smalllabel{DA RIPRENDERE}QK04: Toffoli e calcolo-fase-ripristino.\par
+\sectionline{Domanda di partenza}
+Quale informazione rimane dopo \texttt{ccx; z; ccx}, e quale viene cancellata?\par
+\smalllabel{IPOTESI INIZIALE}Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\par
+\sectionline{Protocollo di laboratorio}
+\begin{enumerate}
+\item Prepara \texttt{h([2,1])} con il bersaglio \(q_0\) in zero. Formula l’ipotesi per la probabilità di \(q_0=1\) dopo la prima \texttt{ccx}.
+\item Costruisci la variante con \texttt{ccx; z} e quella con \texttt{ccx; z; ccx}; confronta stato completo e marginale di \(q_0\).
+\item Costruisci un circuito di riferimento con \texttt{cp(np.pi,2,1)} sui controlli.
+\item Verifica la coincidenza dei vettori di stato della versione ripristinata e del riferimento; commenta le ampiezze con segno meno.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Tre diagrammi di circuito, due marginali, confronto dei vettori.
+\item Breve discussione sul ripristino come parte della reversibilità.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item L’assenza di misure del bersaglio implica che il qubit sia sempre in zero?
+\item Quale test numerico ti dà una garanzia più forte del confronto di soli conteggi?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{ccx(2,1,0)}, \texttt{z(0)}, \texttt{cp}, \texttt{Statevector}.\par
+\smalllabel{CONVENZIONI}Non misurare il circuito prima di aver calcolato il vettore di stato.\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESPERIMENTO DI LABORATORIO L05 \hfill QUADERNI QK05 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Compilazione: costo e correttezza}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Confrontare le rappresentazioni di un circuito prima e dopo la compilazione, senza confondere numero di porte ed equivalenza funzionale.\par
+\smalllabel{DA RIPRENDERE}QK05: transpile, operatori e coupling map lineare.\par
+\sectionline{Domanda di partenza}
+Due circuiti con disegni e profondità differenti possono implementare lo stesso operatore?\par
+\smalllabel{IPOTESI INIZIALE}Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\par
+\sectionline{Protocollo di laboratorio}
+\begin{enumerate}
+\item Costruisci un circuito a tre qubit con \texttt{h(2)}, \texttt{cx(2,0)}, \texttt{cx(0,1)}.
+\item Compila per la base \texttt{u,cx} con \texttt{coupling\_map} lineare fra qubit 0,1,2, e confronta \texttt{count\_ops} e \texttt{depth}.
+\item Ripeti con \texttt{optimization\_level=0} e \texttt{optimization\_level=3}. Indica eventuali SWAP e cambiamenti del layout.
+\item Verifica l’equivalenza dell’operatore tenendo conto del layout finale tramite \texttt{Operator.from\_circuit} e \texttt{equiv}.
+\item Confronta il risultato di misura sull’ingresso \(|000\rangle\). Distingui questo controllo dall’equivalenza unitaria.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Tabella con livello, porte e profondità; circuiti compilati.
+\item Test di equivalenza operatoriale e interpretazione dei risultati.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Perché testare un solo vettore in ingresso è meno rigoroso di confrontare gli operatori?
+\item Un circuito compilato è necessariamente più corto?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{transpile}, \texttt{count\_ops}, \texttt{depth}, \texttt{Operator.equiv}, \texttt{Operator.from\_circuit}.\par
+\smalllabel{CONVENZIONI}Specificare i parametri del compilatore e il seed, senza imporre una diminuzione della profondità.\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESPERIMENTO DI LABORATORIO L06 \hfill QUADERNI QK06 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Deutsch: catalogo dei quattro oracoli}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Trattare le quattro funzioni booleane su un bit come un confronto controllato con lo stesso protocollo di misura.\par
+\smalllabel{DA RIPRENDERE}QK06: costante zero/uno, identità e complemento.\par
+\sectionline{Domanda di partenza}
+Come distinguere le funzioni costanti dalle bilanciate senza ricostruire l’intera tabella nell’algoritmo?\par
+\smalllabel{IPOTESI INIZIALE}Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\par
+\sectionline{Protocollo di laboratorio}
+\begin{enumerate}
+\item Costruisci le tavole di \(f_0(x)=0\), \(f_1(x)=1\), \(f_2(x)=x\), \(f_3(x)=1\oplus x\).
+\item Implementa ogni oracolo con nessuna porta, \texttt{x(0)}, \texttt{cx(1,0)} oppure entrambe.
+\item Inserisci ogni oracolo tra preparazione \(|+\rangle| - \rangle\) e Hadamard finale sull’ingresso; campiona 128 shot di \texttt{q1}.
+\item Riporta per ogni funzione il valore di \(f(0)\oplus f(1)\) e la parola misurata; spiega il segno introdotto dal bersaglio.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Quattro tabelle di verità; quattro circuiti; tabella comune di esiti.
+\item Argomentazione sul ruolo della fase globale per le due funzioni costanti.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Le due funzioni costanti devono produrre lo stesso esito sul registro d’ingresso?
+\item Che cosa distingue le due funzioni bilanciate nello stato completo?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{x}, \texttt{h}, \texttt{cx}, \texttt{campiona(qc,[1])}.\par
+\smalllabel{CONVENZIONI}Per lo schema standard il risultato 0 significa costante, 1 significa bilanciata.\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESPERIMENTO DI LABORATORIO L07 \hfill QUADERNI QK07 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Deutsch–Jozsa: funzione lineare e non lineare}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Confrontare funzioni bilanciate che possono produrre distribuzioni di misura diverse pur fornendo la stessa decisione.\par
+\smalllabel{DA RIPRENDERE}QK07: somma dei contributi e funzione bilanciata a tre bit.\par
+\sectionline{Domanda di partenza}
+Un’uscita non nulla di Deutsch–Jozsa identifica sempre la stessa parola?\par
+\smalllabel{IPOTESI INIZIALE}Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\par
+\sectionline{Protocollo di laboratorio}
+\begin{enumerate}
+\item Studia due funzioni di tre bit: \(f_L(x_2,x_1,x_0)=x_2\oplus x_1\oplus x_0\) e \(f_N(x_2,x_1,x_0)=x_0\oplus(x_2x_1)\).
+\item Verifica mediante tabella che entrambe sono bilanciate.
+\item Costruisci due oracoli reversibili con tre ingressi e un bersaglio: per la funzione non lineare usa \texttt{ccx(3,2,0)}.
+\item Prepara \(|-\rangle\) sul bersaglio e applica Hadamard iniziali/finali sugli ingressi. Raccogli 256 shot del solo registro A.
+\item Confronta il numero di parole osservabili e spiega come entrambe rispettino la promessa dell’algoritmo.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Due tavole di verità e due istogrammi.
+\item Una spiegazione del perché la decisione costante/bilanciata non equivale alla ricostruzione di tutta la funzione.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Quale distribuzione appare per \(f_L\) e quale per \(f_N\)?
+\item Quale proprietà di tutte le distribuzioni bilanciate garantisce la correttezza di Deutsch–Jozsa?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{cx}, \texttt{ccx}, \texttt{campiona(qc,[1,2,3])}.\par
+\smalllabel{CONVENZIONI}Bersaglio \(q_0\), ingressi ordinati come \(q_3q_2q_1\).\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESPERIMENTO DI LABORATORIO L08 \hfill QUADERNI QK08 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Bernstein–Vazirani: tutte le stringhe}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Verificare sistematicamente il recupero della stringa nascosta su tre bit e diagnosticare errori nell’ordine del registro.\par
+\smalllabel{DA RIPRENDERE}QK08: s=10, s=101 e verifica sulle otto stringhe.\par
+\sectionline{Domanda di partenza}
+Un’unica interrogazione ideale restituisce correttamente ognuna delle otto stringhe?\par
+\smalllabel{IPOTESI INIZIALE}Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\par
+\sectionline{Protocollo di laboratorio}
+\begin{enumerate}
+\item Costruisci una funzione che riceva una stringa \texttt{s} di tre bit e costruisca il suo oracolo XOR reversibile.
+\item Costruisci una seconda funzione che riceva l’oracolo e applichi il protocollo di Bernstein–Vazirani senza leggere \texttt{s}.
+\item Ripeti per \texttt{000}, \texttt{001}, fino a \texttt{111}; misura il registro d’ingresso con un solo shot e ripeti con 128 shot.
+\item Verifica automaticamente la ricostruzione e spiega a quale qubit corrisponde il carattere più a sinistra.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Tabella delle otto stringhe nascoste e ricostruite.
+\item Una verifica automatica e un commento sugli errori possibili di ordinamento.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Perché lo schema riesce anche per \texttt{000}?
+\item Perché nel circuito si preparano anche il bersaglio e le sue Hadamard?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{compose}, \texttt{cx}, \texttt{h}, \texttt{range}, \texttt{format(numero,"03b")}.\par
+\smalllabel{CONVENZIONI}Nel codice l’ordine dei qubit di A è \(q_3q_2q_1\).\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESPERIMENTO DI LABORATORIO L09 \hfill QUADERNI QK09 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Simon a due bit: periodi e campioni}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Capire sperimentalmente quali vincoli produce Simon e quando un campione non consente di dedurre un unico periodo.\par
+\smalllabel{DA RIPRENDERE}QK09: collisioni, marginale di A, deduzione del periodo.\par
+\sectionline{Domanda di partenza}
+Che cosa cambia nella distribuzione delle misure passando dal periodo \texttt{10} al periodo \texttt{01}?\par
+\smalllabel{IPOTESI INIZIALE}Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\par
+\sectionline{Protocollo di laboratorio}
+\begin{enumerate}
+\item Realizza due funzioni a due bit: \(f_A(x_1x_0)=0x_0\) e \(f_B(x_1x_0)=x_1 0\). Verifica per ognuna le collisioni.
+\item Prepara il protocollo Simon sui registri \(A=q_3q_2\) e \(B=q_1q_0\). Misura soltanto A per 128 shot.
+\item Determina le parole teoricamente ammesse e controlla che le misure soddisfino \(y\cdot s=0\).
+\item Risolvi i vincoli per enumerazione dei candidati \texttt{01}, \texttt{10}, \texttt{11}. Ripeti l’inferenza usando un solo esito per simulare un campione insufficiente.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Tabelle di collisioni, istogrammi e insiemi di periodi candidati.
+\item Commento su righe informative e non informative.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Perché l’osservazione \texttt{00} non elimina alcun candidato?
+\item Un singolo esito non nullo può essere sufficiente nel caso a due bit?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{cx}, \texttt{h}, \texttt{campiona(qc,[2,3])}, \texttt{\textasciicircum{}}.\par
+\smalllabel{CONVENZIONI}I due esempi rispettano la promessa 2-a-1 di Simon.\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\clearpage
+{\sffamily\bfseries\color{teal}\small ESPERIMENTO DI LABORATORIO L10 \hfill QUADERNI QK10 }\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{navy} Simon a tre bit: rango e recupero del periodo}\par
+\vspace{6pt}\noindent\color{line}\rule{\linewidth}{1.0pt}\color{black}\par
+\smalllabel{OBIETTIVO}Risolvere un sistema di vincoli binari ricavato da misure, distinguendo candidato, soluzione unica e informazione insufficiente.\par
+\smalllabel{DA RIPRENDERE}QK10: quattro coppie, vincoli, eliminazione binaria.\par
+\sectionline{Domanda di partenza}
+Quanti vincoli indipendenti servono per individuare un periodo non nullo a tre bit?\par
+\smalllabel{IPOTESI INIZIALE}Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\par
+\sectionline{Protocollo di laboratorio}
+\begin{enumerate}
+\item Costruisci due oracoli a tre bit, con periodi \texttt{101} e \texttt{110}, a partire da funzioni lineari 2-a-1.
+\item Per ciascun oracolo verifica le quattro coppie di ingressi con stessa uscita.
+\item Esegui Simon con tre qubit d’ingresso e tre di uscita; misura il registro A per 256 shot e compila la tabella delle parole \texttt{y}.
+\item Costruisci la matrice dei vincoli su GF(2), esegui l’eliminazione con XOR oppure enumera i sette periodi non nulli.
+\item Mostra che cosa resta conoscibile usando soltanto la prima misura non nulla e confronta con l’insieme di tutte le misure informative.
+\end{enumerate}
+\sectionline{Materiale da consegnare}
+\begin{itemize}
+\item Due tabelle di collisioni, distribuzioni delle misure e riduzioni del sistema.
+\item Commento finale sul rango e sulle condizioni di unicità del periodo.
+\end{itemize}
+\sectionline{Domande per la discussione}
+\begin{itemize}
+\item Perché misure ripetute della stessa parola non aumentano il rango?
+\item La parola \texttt{000} è compatibile con ogni periodo: perché?
+\end{itemize}
+\vspace{4pt}\smalllabel{COMANDI UTILI}\texttt{cx}, \texttt{campiona(qc,[3,4,5])}, XOR in Python, \texttt{np.array}.\par
+\smalllabel{CONVENZIONI}Il periodo si ricostruisce dai vincoli su GF(2), non leggendolo direttamente dalla misura.\par
+\vspace{4pt}{\small\color{muted}\textbf{Indicazione pratica.} Documenta anche i tentativi, gli output ottenuti e gli errori corretti. Non sostituire la spiegazione con un solo screenshot.}\par
+
+\end{document}

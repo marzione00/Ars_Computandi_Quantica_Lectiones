@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[a4paper,margin=20mm,top=19mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{blu}{HTML}{173A51}
+\definecolor{verde}{HTML}{127C82}
+\definecolor{grigio}{HTML}{4E6370}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\sezione}[1]{\par\Needspace{5\baselineskip}\section*{#1}}
+\titleformat{\section}{\large\sffamily\bfseries\color{blu}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{verde}}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{grigio}CALCOLO QUANTISTICO / SOLUZIONI DOCENTE}
+\fancyhead[R]{\scriptsize\sffamily\color{grigio}QK01--QK10}
+\fancyfoot[L]{\scriptsize\sffamily\color{grigio}Calcoli teorici, verifiche ed interpretazione}
+\fancyfoot[R]{\scriptsize\sffamily\color{grigio}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+\setlength{\parskip}{2pt}\renewcommand{\arraystretch}{1.08}\linespread{0.97}\selectfont
+{\sffamily\bfseries\color{verde} SOLUZIONE L10 -- USO DOCENTE}\par
+{\sffamily\bfseries\Large\color{blu} Simon a tre bit: rango e recupero del periodo}\par
+\vspace{1mm}\noindent\textcolor{verde}{\rule{\linewidth}{1pt}}
+\textbf{Corrispondenza alla traccia:} soluzione completa dei passaggi teorici, delle tabelle richieste, delle previsioni per le misure e delle domande di discussione. Il notebook omonimo contiene invece il codice commentato, i dati simulati e le verifiche automatiche.\par
+
+\section{Funzioni e quattro coppie di collisioni}
+Definiamo
+\[f_{101}(x_2x_1x_0)=(x_2\oplus x_0,\;x_1,\;0),\quad
+ f_{110}(x_2x_1x_0)=(x_2\oplus x_1,\;x_0,\;0).\]
+Le tabelle sono
+\begin{center}\begin{tabular}{ccc}\toprule $x$&$f_{101}(x)$&$f_{110}(x)$\\\midrule
+000&000&000\\001&100&010\\010&010&100\\011&110&110\\100&100&100\\101&000&110\\110&110&000\\111&010&010\\\bottomrule\end{tabular}\end{center}
+Per $s=101$ le coppie sono $(000,101)$, $(001,100)$, $(010,111)$, $(011,110)$. Per $s=110$ sono $(000,110)$, $(001,111)$, $(010,100)$, $(011,101)$. In ogni coppia $x\oplus x'=s$, e le quattro uscite sono distinte: gli oracoli rispettano la promessa 2-a-1.
+\section{Vincoli sulle misure}
+Con tre qubit in A e tre in B, le Hadamard finali su A producono $y$ tali che $y\cdot s=0\pmod2$. Quindi
+\[
+\begin{array}{ll}
+ s=101:&y_2\oplus y_0=0,\quad y\in\{000,010,101,111\},\\
+ s=110:&y_2\oplus y_1=0,\quad y\in\{000,001,110,111\}.
+\end{array}
+\]
+Ogni parola ammessa ha probabilità $1/4$. In $256$ shot si attendono mediamente 64 occorrenze per parola; gli effettivi conteggi sono sperimentali e vanno letti nel notebook.
+\section{Eliminazione di Gauss con XOR su $GF(2)$}
+Per $s=101$ possiamo scegliere due righe informative indipendenti, ad esempio $y^{(1)}=010$ e $y^{(2)}=101$:
+\[
+\begin{pmatrix}0&1&0\\1&0&1\end{pmatrix}
+\begin{pmatrix}s_2\\s_1\\s_0\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}
+\pmod2\quad\Longrightarrow\quad s_1=0,\ s_2\oplus s_0=0.
+\]
+Fra le soluzioni $000$ e $101$ resta il periodo \emph{non nullo} $101$. Per $s=110$ scegliamo $y^{(1)}=001$ e $y^{(2)}=110$:
+\[
+\begin{pmatrix}0&0&1\\1&1&0\end{pmatrix}
+\begin{pmatrix}s_2\\s_1\\s_0\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}
+\pmod2\quad\Longrightarrow\quad s_0=0,\ s_2\oplus s_1=0.
+\]
+Fra $000$ e $110$ si seleziona $110$. L'eliminazione consiste in scambi di righe e somme riga a riga con XOR; il notebook mostra queste operazioni e verifica il rango.
+\section{Informazione disponibile con pochi campioni}
+Una sola riga non nulla in tre incognite ha rango 1, lascia un nucleo di dimensione 2 e quindi $2^2-1=3$ periodi non nulli candidati. Due righe indipendenti hanno rango 2 e lasciano $2^{3-2}-1=1$ candidato. La riga $000$ e le ripetizioni di righe precedenti non aumentano il rango: non permettono perciò di concludere l'unicità.
+\section{Discussione}
+La dimensione del sottospazio soluzione è $3-r$ per rango $r$; per identificare il periodo serve $r=2$. Ripetere la stessa parola non cambia lo spazio delle soluzioni perché non aggiunge un'equazione indipendente. La parola $000$ soddisfa $000\cdot s=0$ per ogni $s$, dunque è sempre compatibile e non informativa.
+
+\end{document}

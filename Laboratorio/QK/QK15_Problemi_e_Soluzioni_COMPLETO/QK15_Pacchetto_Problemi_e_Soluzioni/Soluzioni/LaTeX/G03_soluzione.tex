@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[a4paper,margin=20mm,top=19mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,needspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{blu}{HTML}{173A51}
+\definecolor{verde}{HTML}{127C82}
+\definecolor{grigio}{HTML}{4E6370}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\sezione}[1]{\par\Needspace{5\baselineskip}\section*{#1}}
+\titleformat{\section}{\large\sffamily\bfseries\color{blu}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{verde}}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{grigio}CALCOLO QUANTISTICO / SOLUZIONI DOCENTE}
+\fancyhead[R]{\scriptsize\sffamily\color{grigio}QK01--QK10}
+\fancyfoot[L]{\scriptsize\sffamily\color{grigio}Calcoli teorici, verifiche ed interpretazione}
+\fancyfoot[R]{\scriptsize\sffamily\color{grigio}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+{\sffamily\bfseries\color{verde} SOLUZIONE G03 -- USO DOCENTE}\par
+{\sffamily\bfseries\Large\color{blu} Calcolo reversibile e ripristino}\par
+\vspace{1mm}\noindent\textcolor{verde}{\rule{\linewidth}{1pt}}
+\textbf{Corrispondenza alla traccia:} soluzione completa dei passaggi teorici, delle tabelle richieste, delle previsioni per le misure e delle domande di discussione. Il notebook omonimo contiene invece il codice commentato, i dati simulati e le verifiche automatiche.\par
+
+\section{Calcolo reversibile su tre qubit}
+Indichiamo i qubit come $\ket{q_2q_1q_0}=\ket{abt}$, con $t$ ausiliario. La Toffoli esegue $t'=t\oplus ab$. Per $t=0$:
+\begin{center}\begin{tabular}{cccc}\toprule $a$&$b$&prima&dopo $\mathrm{CCX}$\\\midrule
+0&0&$\ket{000}$&$\ket{000}$\\0&1&$\ket{010}$&$\ket{010}$\\1&0&$\ket{100}$&$\ket{100}$\\1&1&$\ket{110}$&$\ket{111}$\\\bottomrule\end{tabular}\end{center}
+\section{Stati intermedi e segni}
+Dopo $H$ sui controlli si ottiene
+\[\ket{\psi_0}=\frac{\ket{000}+\ket{010}+\ket{100}+\ket{110}}2.\]
+La prima \texttt{ccx(2,1,0)} trasforma solo $\ket{110}$ in $\ket{111}$:
+\[\ket{\psi_1}=\tfrac12(\ket{000}+\ket{010}+\ket{100}+\ket{111}).\]
+Applicare $Z$ a $q_0$ cambia il segno precisamente del ramo con $t=1$:
+\[\ket{\psi_2}=\tfrac12(\ket{000}+\ket{010}+\ket{100}-\ket{111}).\]
+La seconda Toffoli ripristina il bersaglio senza annullare la fase:
+\[\boxed{\ket{\psi_3}=\tfrac12(\ket{000}+\ket{010}+\ket{100}-\ket{110}).}\]
+\section{Misure e confronto con una fase controllata}
+Senza la seconda Toffoli $P(q_0=1)=|{-1/2}|^2=1/4$; dopo il ripristino $P(q_0=1)=0$. Gli stati finali di \texttt{ccx; z; ccx} e \texttt{cp(pi,2,1)} coincidono \emph{per l'ingresso iniziale con $t=0$}, poiché entrambi introducono $(-1)^{ab}$ sui controlli. Non bisogna confondere uguaglianza su un ingresso con uguaglianza di operatori su tutto lo spazio a otto dimensioni: su un ingresso con $t=1$ la sequenza completa aggiunge anche un segno dipendente da $t$.
+\section{Discussione}
+$Z$ cambia la fase del ramo $t=1$, quindi non cambia immediatamente $P(t)$ (moduli quadri invariati). Per dimostrare l'equivalenza di \emph{operatori} è necessario confrontare tutte le colonne della matrice, ad esempio \texttt{Operator(...).equiv(...)}; il confronto di un singolo stato verifica solo una particolare uscita.
+
+\end{document}
