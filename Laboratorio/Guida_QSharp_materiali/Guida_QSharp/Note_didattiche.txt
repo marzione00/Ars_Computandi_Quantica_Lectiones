@@ -1,0 +1,394 @@
+Q# — LINGUAGGIO E ALGORITMI
+
+Pagina 1 — Q#
+Si presuppone familiarità con tipi, funzioni, scope e memoria. Le nozioni quantistiche vengono introdotte a partire dagli effetti dei programmi.
+
+Pagina 2 — Dall’algoritmo al programma
+Presentare il software come descrizione controllabile di un procedimento. Le ripetizioni servono quando il risultato cercato è statistico; non tutti gli algoritmi ideali richiedono più esecuzioni. Evitare di associare automaticamente la presenza di qubit a un vantaggio computazionale: occorre confrontare algoritmi, costi e ipotesi. Fonti: https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview
+
+Pagina 3 — Q# come linguaggio di programmazione
+Il QDK non coincide con Q#: comprende strumenti utilizzabili anche attraverso integrazioni con altri linguaggi e ambienti. Visual Studio Code è distinto da Visual Studio, usato dalle prime versioni del QDK. L'autonomia dei file .qs riguarda il percorso locale scelto per il corso, non esclude applicazioni con un host. Fonti: https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview ; https://learn.microsoft.com/en-us/azure/quantum/install-overview-qdk
+
+Pagina 4 — 2017: la prima anteprima del QDK
+La data riguarda l'annuncio pubblico dell'anteprima del QDK con Q#, non l'inizio della ricerca Microsoft sul calcolo quantistico. Il riferimento a Visual Studio e .NET è storico. Il simulatore esegue il modello su hardware classico: la simulazione resta soggetta ai limiti di memoria e di tempo del computer utilizzato. Fonti: https://azure.microsoft.com/en-us/blog/quantum/2017/12/11/announcing-microsoft-quantum-development-kit/
+
+Pagina 5 — Due generazioni del QDK
+Date esatte: anteprima il 19 settembre 2023, versione 1.0 il 12 gennaio 2024; l'indice ufficiale del Q# Blog conserva le date. Gli annunci storici possono contenere nomi di pacchetti o istruzioni superati: servono a ricostruire la storia, non a installare l'ambiente attuale. Non attribuire alla riscrittura rapporti generali di prestazione ricavati dagli esempi promozionali. Fonti: https://devblogs.microsoft.com/qsharp/category/qsharp/ ; https://quantum.microsoft.com/en-us/insights/blogs/introducing-the-microsoft-quantum-development-kit-preview ; https://quantum.microsoft.com/en-us/insights/blogs/announcing-v1-0-of-the-microsoft-quantum-development-kit
+
+Pagina 6 — Q#, QDK, Azure Quantum: tre nomi distinti
+Azure non è un passaggio obbligatorio fra sorgente e simulatore locale. Azure Quantum richiede account, sottoscrizione e workspace per l'invio di lavori; la disponibilità e i prezzi dipendono dalla destinazione. Il QDK comprende anche strumenti oltre alla sola esecuzione Q#, inclusa la stima di risorse per scenari tolleranti agli errori, basata su modelli espliciti. Fonti: https://learn.microsoft.com/en-us/azure/quantum/install-overview-qdk ; https://learn.microsoft.com/en-us/azure/quantum/how-to-submit-jobs ; https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation
+
+Pagina 7 — Dal sorgente all’esecuzione
+Distinguere il percorso locale dalla compilazione per una destinazione QIR: i passaggi interni dipendono dal simulatore e dall'ambiente. QIR è un'interfaccia comune, non esclusiva di Q#. La destinazione deve accettare formato e profilo; il controllo basato su misure intermedie può richiedere capacità non presenti su ogni dispositivo. Fonti: https://learn.microsoft.com/en-us/azure/quantum/concepts-qir ; https://learn.microsoft.com/en-us/azure/quantum/quantum-computing-target-profiles
+
+Pagina 8 — Tipi e composizione delle operazioni in Q#
+La distinzione function/operation non coincide semplicemente con classico/quantistico: un'operation può anche non agire su qubit. Le caratteristiche Adj e Ctl dichiarano il supporto ai funtori Adjoint e Controlled, soggetto a condizioni e al corpo implementato. Qiskit offre a sua volta composizione, inversione e controllo: queste possibilità non sono esclusive di Q#. Fonti: https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview
+
+Pagina 9 — Qiskit nell’ecosistema Python
+Il confronto riguarda l'interfaccia didattica principale, non una divisione assoluta dei compiti. Il QDK corrente prevede integrazioni con Qiskit, mentre Q# può essere richiamato da Python. Non ridurre Qiskit all'hardware IBM né Q# alla sola teoria. L'uso dell'uno o dell'altro non determina da solo efficienza, portabilità o accesso a specifici dispositivi. Fonti: https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview ; https://learn.microsoft.com/en-us/azure/quantum/install-overview-qdk
+
+Pagina 10 — Misura e diagnostica del simulatore
+Precisare a voce che una misura può lasciare invariato uno stato già compatibile con il risultato: modifica lo stato secondo la regola di misura, non necessariamente in ogni caso. Le ampiezze complesse sono informazioni del modello; una singola misura non le restituisce. Gli strumenti diagnostici del simulatore non costituiscono operazioni fisiche aggiuntive utilizzabili per risolvere l'algoritmo. Fonti: https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview
+
+Pagina 11 — Prerequisiti e metodo di lavoro
+Il confronto con C++ può aiutare per tipi, firme e controllo del flusso, purché non trasferisca ai qubit il modello di memoria ordinaria. I programmi degli algoritmi sono autonomi e non richiedono i file degli esercizi precedenti. Le previsioni distinguono esiti certi e distribuzioni di probabilità: per queste ultime, i conteggi possono variare fra esecuzioni. Fonti: https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview ; https://learn.microsoft.com/en-us/azure/quantum/install-overview-qdk
+
+Pagina 12 — Linguaggio e risorse
+Le tracce geometriche richiamano il passaggio dal programma alle risorse su cui opera. La figura è simbolica, senza una sequenza di porte da eseguire.
+
+Pagina 13 — Il primo qubit
+L'esempio introduce insieme i due livelli: Qubit identifica una risorsa quantistica, Result è un dato classico. MResetZ conserva l'esito precedente al ripristino. Ogni file .qs è autonomo: aprirlo in Visual Studio Code con l'estensione Microsoft QDK e scegliere Run sopra Main, nel profilo Unrestricted. Non raccogliere più Main nello stesso progetto. Run esegue una volta; Histogram ripete l'intero programma. I riquadri di terminale sono trascrizioni degli output verificati sul simulatore QDK 1.33.1, non schermate dell'editor. Il valore restituito da Main viene mostrato senza richiedere Message; DumpMachine produce invece una stampa diagnostica. L'indaco identifica porte e controllo quantistico, l'ocra misura e reset, il verde petrolio il calcolo classico e il malva la diagnostica del simulatore.
+
+Pagina 14 — La sintassi classica di Q# e C++
+Questi sono frammenti sintattici, non programmi completi né una traduzione generale fra C++ e Q#. std::int64_t è disponibile in <cstdint> quando l'implementazione offre un intero di esattamente 64 bit. Il range 1..3 visita 1, 2, 3. La guida mantiene set nelle riassegnazioni dei binding mutable, come negli esempi successivi. Fonti: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/statements/variabledeclarationsandreassignments ; https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/typesystem/ Le analogie sintattiche servono a leggere Q#, non a trasporre automaticamente le regole di C++. Int non va identificato senza precisazioni con int; Unit possiede il valore (), mentre void non è un tipo con un valore ordinario.
+
+Pagina 15 — Firme e chiamate di funzione
+Un’operation non coincide necessariamente con una porta quantistica. Quadrato è una function; Main è un’operation il cui corpo, in questo esempio, usa soltanto dati classici.
+
+Pagina 16 — Array, cicli e tuple
+Main è una operation perché costituisce il punto di ingresso, ma il suo corpo usa soltanto dati e calcolo classici. L’array contiene elementi omogenei, mentre una tupla può riunire componenti di tipi diversi. Qui entrambi sono Int. L’iterazione su dati non richiede un indice. Fonte per i cicli: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/expressions/iterations
+
+Pagina 17 — Una funzione per la parità
+La parità vale true se il numero di elementi true è dispari. Il caso dell’array vuoto restituisce false, coerentemente con la somma vuota. Questa funzione prepara il successivo uso delle somme modulo due negli algoritmi. Prova anche [true, true, true] e prevedi il risultato prima dell’esecuzione.
+
+Pagina 18 — Aggiornare un array senza alias
+La semantica degli array è per valore. L’implementazione può evitare copie fisiche inutili, ma ciò non altera il comportamento del programma. Il confronto con C++ riguarda gli effetti osservabili, non una particolare strategia di allocazione. Prova a cambiare l’indice 1 in 0. Fonte: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/expressions/copyandupdateexpressions
+
+Pagina 19 — Function e operation: regole di chiamata
+La categoria della dichiarazione e la provenienza, dalla libreria o dall'utente, sono due aspetti indipendenti. Questa è una restrizione sulle chiamate, non una classificazione universale della purezza: esistono function diagnostiche, fra cui DumpMachine. Meno sarà definita nella slide 64.
+
+Pagina 20 — Qubit: un riferimento opaco
+Qubit è un tipo primitivo che denota un handle opaco a una risorsa quantistica. L'analogia con un riferimento è solo esplicativa: Q# non possiede il modello generale di puntatori e riferimenti di C++. Due nomi possono riferirsi alla stessa risorsa, ma passare o copiare l'handle non duplica lo stato quantistico. La diagnostica del simulatore, trattata nel capitolo dedicato, accede a informazioni che il programma non può ottenere leggendo un valore Qubit: non equivale a un'operazione fisica sul sistema. Fonte: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/typesystem/quantumdatatypes
+
+Pagina 21 — Scope e rilascio delle risorse
+use lega la durata della risorsa allo scope; il parallelo con RAII riguarda questa durata e il rilascio. Il programma deve riportare il qubit in |0> prima che venga rilasciato: l'uscita dallo scope non esegue un reset implicito. Il ripristino può essere ottenuto con Reset oppure, quando la logica dell'algoritmo lo consente, annullando coerentemente la preparazione. Reset e uncomputation hanno effetti differenti sull'informazione quantistica; descrivere Reset come un distruttore C++ nasconderebbe questa differenza. Fonte: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/statements/quantummemorymanagement
+
+Pagina 22 — Misura, reset e valore restituito
+Le righe rappresentano esperimenti distinti, tutti con ingresso uno. M conserva lo stato di base selezionato dalla misura; Reset prepara zero e restituisce Unit; MResetZ restituisce l'esito precedente al ripristino. Il contratto riguarda sia il dato restituito sia lo stato lasciato al chiamante.
+
+Pagina 23 — I limiti del confronto con C++
+Unit può ricordare il ruolo pratico di void, ma ammette un valore, (), e non esclude effetti sui qubit. Il confronto fra lettura e misura riguarda invece la semantica fisica: una lettura classica può lasciare il dato immutato, mentre una misura quantistica può cambiare lo stato. Copiare un riferimento, inoltre, non duplica lo stato a cui si riferisce. Un ramo classico selezionato confrontando un Result usa informazione già misurata; Controlled agisce senza misurare il controllo e conserva la coerenza della sovrapposizione. L'esempio completo di Controlled viene introdotto più avanti. Fonti: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/typesystem/ ; https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/expressions/functorapplication
+
+Pagina 24 — Stato e misura
+La sfera richiama la rappresentazione geometrica degli stati di un qubit. Le curve e la direzione evidenziata introducono il rapporto fra stato e misura, senza rappresentare una traiettoria fisica.
+
+Pagina 25 — La base computazionale
+Zero e uno identificano i vettori della base computazionale, detta anche base Z. Nel diagramma 0 e 1 sono etichette degli esiti; nel programma gli esiti sono rappresentati dai valori Zero e One del tipo Result, già usati nel primo esempio.
+
+Pagina 26 — Ampiezze e probabilità di misura
+Alpha e beta sono coefficienti complessi normalizzati. Nel caso reale il modulo quadro coincide con il quadrato ordinario. L'esempio non rappresenta ogni possibile stato: segni e fasi sono informazioni ulteriori, che possono influenzare le trasformazioni successive senza comparire direttamente nelle probabilità in Z.
+
+Pagina 27 — Misura in Z: stato e dato classico
+M misura in Z senza ripristinare. Se viene ripetuta subito sullo stesso qubit, senza porte intermedie, restituisce lo stesso esito. MResetZ, già usata nel primo esempio, aggiunge il ripristino a zero senza cambiare il Result conservato. La descrizione con un ket riguarda qui un qubit isolato; in presenza di entanglement la misura va interpretata sul registro congiunto.
+
+Pagina 28 — La porta X
+L'azione di X sui due vettori di base determina per linearità lo scambio dei coefficienti in uno stato generale. X restituisce Unit, ma modifica lo stato quantistico. Nei circuiti il tempo scorre da sinistra a destra e ogni filo singolo identifica un qubit.
+
+Pagina 29 — Preparazione dello stato uno
+La precondizione della preparazione è garantita da use. La certezza dell'esito riguarda lo stato prima di MResetZ; il qubit viene poi riportato a zero. Una ripetizione di Main rialloca e riprepara la risorsa, anziché continuare dalla misura precedente.
+
+Pagina 30 — Hadamard e sovrapposizione
+La previsione di probabilità uguali assume ingresso zero e misura in Z. Non va attribuita a H indipendentemente dall'ingresso: applicata allo stato più, la stessa porta produce zero. Il grafico riporta probabilità teoriche, non conteggi.
+
+Pagina 31 — Hadamard come trasformazione lineare
+La base ordinata è |0>, |1>. La prima colonna è H|0>, la seconda H|1>. Se il qubit è alpha|0>+beta|1>, il risultato è alpha H|0>+beta H|1>. I coefficienti possono essere complessi. La matrice descrive la trasformazione fisica modellata dalla porta, mentre il tipo Qubit del programma rimane un handle opaco. Le colonne ortonormali garantiscono che H preservi la norma.
+
+Pagina 32 — Una singola misura
+Uno shot comprende l'intera chiamata di Main: allocazione, preparazione, misura e rilascio. Il risultato mostrato è una realizzazione possibile. Per stimare le probabilità occorre ripetere questa preparazione, non limitarsi a rimisurare il qubit già collassato.
+
+Pagina 33 — Probabilità e frequenze osservate
+I 64 shot, con seed 23, rendono riproducibile il campione mostrato. Il conteggio atteso è 32 per esito, non un requisito del campione. Aumentando gli shot diminuisce la variabilità tipica della frequenza; non è garantito un avvicinamento monotono al valore teorico. Misurare più volte lo stesso qubit senza riprepararlo costituisce un esperimento diverso.
+
+Pagine 34–35 — L04_Conteggi_in_QSharp.qs
+Il campione comprende 64 preparazioni indipendenti seguite da misura. La frequenza osservata di One si ottiene dividendo il secondo conteggio per 64. Cambiare il numero di prove richiede di aggiornare anche il totale usato nel return. Il campione di riferimento deriva da una singola esecuzione del simulatore con seed 23; altri campioni possono dare conteggi differenti.
+
+Pagina 36 — Due misure consecutive dello stesso qubit
+La casualità della prima misura non rende indipendenti tutte le letture successive. Senza trasformazioni intermedie, ripetere la misura nella stessa base riproduce il primo risultato. L’esempio chiarisce perché il ciclo di conteggio deve includere la preparazione dello stato a ogni prova.
+
+Pagina 37 — Interferenza
+Le famiglie di onde richiamano la combinazione delle ampiezze. La figura è evocativa: il calcolo dei contributi e delle probabilità viene svolto nelle pagine successive.
+
+Pagina 38 — La composizione di due Hadamard
+La prima H non seleziona casualmente zero o uno: prepara uno stato coerente. La seconda H agisce linearmente sulle due componenti. Per comporre le trasformazioni si seguono i coefficienti, mantenendo segni e fasi fino alla misura.
+
+Pagina 39 — Interferenza fra ampiezze
+H applicata a zero produce due coefficienti positivi; H applicata a uno produce un coefficiente positivo su zero e uno negativo su uno. Moltiplicando per le ampiezze iniziali, entrambi pari a uno su radice di due, si ottengono i contributi più o meno un mezzo. Si sommano i contributi e solo dopo si calcola il modulo quadro: su uno l'ampiezza si annulla.
+
+Pagina 40 — Due Hadamard consecutive
+L'identità H² = I vale per ogni ingresso; il programma ne mostra il caso con ingresso zero. MResetZ interviene solo dopo le due porte. Una misura fra le due H cambierebbe il calcolo e invaliderebbe questa semplificazione.
+
+Pagina 41 — Un reset fra due Hadamard
+La trasformazione complessiva non è H². Reset porta a zero qualunque ingresso e non conserva le ampiezze necessarie alla cancellazione coerente.
+
+Pagina 42 — Fase relativa e base di misura
+Il cambio di segno riguarda una sola componente: è una fase relativa. Moltiplicare invece l'intero ket per la stessa fase globale non cambierebbe alcuna probabilità di misura.
+
+Pagina 43 — La porta Z e la fase relativa
+Il grafico mostra ampiezze reali con segno. Z trasforma lo stato più nello stato meno; una misura in Z non distingue i due stati, perché i moduli sono gli stessi. La successiva H consentirà di osservare la differenza di fase relativa.
+
+Pagina 44 — La fase relativa nella misura finale
+La sequenza H, Z, H equivale a X su qualunque stato, ma questo programma verifica soltanto l'ingresso zero. Il percorso dello stato è zero, più, meno, uno; non si eseguono misure fra le porte. La fase relativa introdotta da Z determina il risultato finale.
+
+Pagina 45 — Distinguere più e meno in base X
+Le due H hanno ruoli diversi, pur essendo la stessa porta. La prima prepara lo stato, la seconda sceglie la base in cui leggerlo. La preparazione con negativo=true è X seguita da H, quindi produce meno. Togliendo la seconda H, ciascun esperimento diventa casuale nella base Z.
+
+Pagina 46 — Rotazioni parametrizzate con Ry
+Formula e grafico assumono ingresso zero. Ry produce coefficienti reali che dipendono dal semiangolo; la probabilità di One è il quadrato del seno del semiangolo. L'argomento è espresso in radianti. Su un ingresso diverso occorre ricalcolare l'evoluzione: la curva non è una proprietà della porta indipendente dallo stato.
+
+Pagina 47 — Una rotazione con angolo π/3
+La function PI appartiene a Std.Math; calcolare theta non modifica risorse quantistiche. Ry riceve invece il parametro classico e il riferimento al qubit. Per theta uguale a pi greco su tre, l'ampiezza di uno è un mezzo, da cui la probabilità un quarto.
+
+Pagine 48–49 — L06_Scansione_di_rotazioni.qs
+Partendo da zero, Ry(theta) produce One con probabilità sin²(theta/2). La scansione rende confrontabili i due casi deterministici e il caso intermedio. I valori del terminale dipendono dal campione soltanto quando k vale 1. Il simbolo () finale è il risultato Unit di Main.
+
+Pagina 50 — Confronto fra cinque circuiti
+Le righe condividono ingresso zero e misura finale in Z. Nella seconda, le H consecutive si annullano coerentemente. Nella terza, Reset sostituisce lo stato intermedio con zero: la H finale prepara quindi lo stato |+>, anziché invertire la prima H. La tabella confronta probabilità teoriche, non conteggi finiti.
+
+Pagina 51 — L’ordine di X e H
+La prima preparazione esegue X e poi H, quindi produce |-> da |0>. La seconda esegue H e poi X, che lascia |+> invariato. Entrambe darebbero 0 e 1 con probabilità uguali in Z. La H finale è il cambio di base che permette di distinguerle. I risultati One e Zero sono certi nel modello ideale. In generale HX e XH sono operatori diversi: cambiare l’ordine delle chiamate cambia il contratto della procedura.
+
+Pagina 52 — Due ordini, due esiti in base X
+XH e HX indicano operatori diversi: nella notazione matriciale la trasformazione più a destra agisce per prima. Il programma evita l’ambiguità scrivendo direttamente l’ordine temporale. Il test è sensibile alla fase relativa perché la misura è preceduta da H.
+
+Pagina 53 — Il contratto di un'operazione
+La dichiarazione visibile è soltanto una firma, non un programma autonomo. Il circuito applica X e poi H; nell'espressione matriciale l'operatore di destra agisce per primo. Meno prepara |-> se riceve |0>; su un ingresso generico applica la stessa sequenza, ma non garantisce quella postcondizione. Tipi, precondizione sullo stato, trasformazione e condizioni finali sono parti distinte del contratto. In particolare, restituire Unit non significa lasciare invariata la risorsa ricevuta. L'implementazione completa di Meno viene mostrata nella slide 64.
+
+Pagina 54 — Registri e correlazioni
+L’intreccio richiama una descrizione congiunta che non si riduce ai singoli qubit. Non suggerisce un legame materiale fra particelle né una comunicazione istantanea.
+
+Pagina 55 — Registri e ordine dei qubit
+La convenzione del ket è dichiarata, non imposta dagli indici: qui il simbolo a sinistra riguarda qs[0], quello a destra qs[1]. L'array dei risultati mantiene lo stesso ordine. Prima di confrontare output di strumenti diversi, verificarne la convenzione di visualizzazione.
+
+Pagina 56 — Preparare un registro da bit classici
+La stringa logica di questo esempio segue qs[0], qs[1], qs[2]. Il risultato 110 è volutamente non palindromo, per rendere evidente un’eventuale inversione dell’ordine. Un ordinamento per peso numerico richiederebbe una convenzione aggiuntiva, che qui non è necessaria.
+
+Pagina 57 — Due qubit indipendenti
+Le porte locali producono il prodotto di due stati più, con quattro ampiezze uguali a un mezzo. Le probabilità congiunte fattorizzano in quelle dei singoli qubit. In questo esempio gli esiti delle due chiamate a MResetZ sono statisticamente indipendenti.
+
+Pagina 58 — CNOT: controllo e bersaglio
+CNOT può generare entanglement, ma non lo produce per ogni ingresso. Sui quattro stati della base agisce come la tabella; su una sovrapposizione conserva le relazioni di fase.
+
+Pagina 59 — Preparazione di uno stato di Bell
+Dopo H sul primo qubit e CNOT, lo stato contiene soltanto |00> e |11> con uguale ampiezza. Questo stato puro non fattorizza in due stati individuali. Ciascun risultato locale resta casuale, mentre la distribuzione congiunta impone la concordanza degli esiti in Z.
+
+Pagina 60 — Misure locali su uno stato di Bell
+La prima misura condiziona lo stato dell'altro qubit. Il reset del qubit già misurato non modifica l'esito classico conservato, né altera questa previsione sulla seconda misura.
+
+Pagina 61 — Probabilità congiunte e correlazioni
+Le marginali uniformi non determinano la distribuzione congiunta. Neppure la sola correlazione perfetta in Z prova la presenza di entanglement: la stessa griglia si ottiene da una miscela classica di zero zero e uno uno. La slide 78 confronta le statistiche in X per distinguere le due preparazioni.
+
+Pagina 62 — Contare gli esiti concordi nello stato di Bell
+Questo test controlla la correlazione in Z. Da solo non distingue lo stato di Bell dalla miscela classica di 00 e 11. La distinzione richiede anche una misura in un’altra base, come mostrato più avanti nella sezione dedicata al controllo coerente. Il campione è coerente con la concordanza prevista dal modello ideale; il singolo esito resta casuale.
+
+Pagina 63 — Operazioni composte
+Le superfici speculari richiamano il rapporto fra una sequenza unitaria e la sua inversa. Nella sezione questa simmetria diventa una regola precisa di composizione.
+
+Pagina 64 — Un’operazione definita nel programma
+La precondizione zero appartiene al contratto della preparazione, non è espressa dal tipo Qubit. Passare q non trasferisce una copia dello stato né alloca un altro qubit.
+
+Pagina 65 — Il tipo di un'operazione
+Meno, senza parentesi di chiamata, è un valore chiamabile. Per la dichiarazione introdotta fin qui il suo tipo è Qubit => Unit. L’espressione Meno(q) esegue il corpo e produce (), l’unico valore Unit. Il passaggio del riferimento non copia lo stato. La distinzione fra valore chiamabile e risultato rende possibile passare un’operazione a un’altra procedura. Il confronto con le callback classiche riguarda questa possibilità, mentre Q# mantiene nella firma la distinzione fra function e operation. Fonte: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/typesystem/operationsandfunctions
+
+Pagina 66 — L’inversa di una sequenza unitaria
+Per un operatore unitario, l'operatore aggiunto coincide con l'inverso. Se il programma applica prima A e poi B, l'inverso applica prima l'inversa di B e poi quella di A. L'identità vale per ogni ingresso, mentre un reset porta ingressi diversi nello stesso stato zero e non li permette di ricostruire.
+
+Pagina 67 — Adjoint e rotazione inversa
+Adjoint è un funtore del linguaggio e richiede la caratteristica Adj. Non genera l'inversa di una misura o di un reset. Nelle definizioni proprie il supporto va dichiarato e implementato o generato ove consentito.
+
+Pagina 68 — Controlled e controllo coerente
+Controlled richiede la caratteristica Ctl e aggiunge un array di controlli agli argomenti originari. Con più controlli, la trasformazione agisce nella componente in cui tutti sono uno.
+
+Pagina 69 — CNOT e Controlled X
+Il primo argomento di Controlled X è un array con il solo controllo; qs[1] resta l'argomento originario di X, cioè il bersaglio. Nessuna misura governa la porta. L'equivalenza con CNOT riguarda la trasformazione coerente, non soltanto la distribuzione degli esiti mostrata.
+
+Pagina 70 — Le caratteristiche Adj e Ctl
+La versione di Meno usata da qui in avanti dichiara is Adj + Ctl. X e H supportano i due funtori, perciò questa sequenza consente la generazione automatica. La sola annotazione non rende invertibile un corpo arbitrario: il compilatore controlla se può generare le specializzazioni richieste. Adj indica la disponibilità della variante aggiunta, Ctl quella della variante controllata. Il tipo completo dell'operazione è Qubit => Unit is Adj + Ctl. Il simbolo + unisce le caratteristiche dichiarate. Fonte: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/typesystem/operationsandfunctions ; https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/expressions/functorapplication
+
+Pagina 71 — Adjoint applicato a Meno
+Meno applica X e poi H, dunque il suo operatore è HX. L’operatore aggiunto è XH: nell’ordine temporale si esegue prima H, poi X. La composizione (XH)(HX) è l’identità su qualunque ingresso, non soltanto sullo zero allocato dal programma. La misura finale verifica l’esito previsto per questo ingresso; l’identità generale deriva dalla composizione degli operatori. MResetZ prepara infine il rilascio. Fonte: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/expressions/functorapplication
+
+Pagina 72 — La variante controllata di Meno
+Il primo qubit viene preparato in uno, quindi la variante controllata applica Meno al bersaglio inizialmente in zero. Il bersaglio diventa meno e la H successiva lo porta in uno. Le due misure con reset danno [One, One] con certezza nel modello ideale. Il controllo usato qui è uno stato di base, scelto per isolare il contratto della chiamata. Controlled non misura il controllo e rimane definito anche su una sovrapposizione, come negli esempi precedenti. Il primo argomento è un array di controlli, il secondo è l’argomento originario di Meno. Fonte: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/expressions/functorapplication
+
+Pagina 73 — Controlled con due controlli
+Con due controlli, Controlled X realizza una porta di Toffoli. Le quattro preparazioni di base permettono di verificarne l’azione classica reversibile. La linearità ne estende l’azione agli stati in sovrapposizione. Main chiama Prova per ciascuna coppia booleana. Il listato mostra Prova. Il confronto fra le quattro preparazioni compare nella pagina seguente.
+
+Pagina 74 — Le quattro preparazioni dei controlli
+Con due controlli, Controlled X realizza una porta di Toffoli. Le quattro preparazioni di base permettono di verificarne l’azione classica reversibile. La linearità ne estende l’azione agli stati in sovrapposizione. Main chiama Prova per ciascuna coppia booleana. Il terminale mostra le quattro chiamate a Prova eseguite da Main: soltanto la preparazione true, true produce One.
+
+Pagina 75 — Un’operazione come argomento
+Il parametro op ha tipo Qubit => Unit: è un valore chiamabile che accetta un riferimento a un qubit e restituisce Unit. Main passa X, non X(q), perché il secondo produrrebbe il risultato della chiamata. DueVolte non conosce quale operazione riceverà. La proprietà X² = I giustifica il risultato di questo esempio, ma due applicazioni di un’operazione arbitraria non si annullano. Il tipo del parametro non richiede Adj o Ctl: il corpo si limita a invocare op. In C++ questo uso ricorda una callback; la firma Q# precisa inoltre che il valore passato è un’operation. Fonte: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/typesystem/operationsandfunctions
+
+Pagina 76 — Una prova parametrica dell’inversa
+La funzione di prova classica equivalente potrebbe ricevere una callback. In Q# il tipo esplicita anche la disponibilità della variante aggiunta. Il programma controlla due operazioni sullo stato più. Non costituisce da solo una verifica su tutti gli ingressi, mentre la composizione matematica U†U = I giustifica il contratto generale.
+
+Pagina 77 — Stato di Bell e miscela classica
+La miscela assegna probabilità 1/2 a ciascuna preparazione, |00> e |11>, senza coerenza fra i due stati. Non la si rappresenta sommando semplicemente i due ket. La misura in Z dà in entrambi i casi soltanto 00 e 11 con probabilità 1/2. Applicare H a entrambi i qubit prima della misura in Z distingue i casi: per Bell restano coppie concordanti, per la miscela si ottengono le quattro coppie con probabilità 1/4. Questo confronto riguarda l’aggregazione di tutte le prove, senza selezionare un particolare esito intermedio.
+
+Pagina 78 — Controllo coerente e misura intermedia
+La sequenza H seguita da misura in Z equivale qui a una misura in X. Nel ramo con misura intermedia il confronto aggrega tutti gli esiti, senza post-selezione sul Result ottenuto.
+
+Pagina 79 — Correzione condizionata all'esito
+M lascia il qubit nello stato di base selezionato. Il confronto r == One produce il Bool che governa if: X serve soltanto nel ramo One. La correzione porta entrambi i rami a zero, ma non ricostruisce la coerenza precedente alla misura. Il primo esito è casuale; l'ultimo è deterministico.
+
+Pagina 80 — Un qubit ausiliario
+Sui vettori della base, CNOT realizza la trasformazione da |x,0> a |x,x>. Per linearità, applicata a |+0> produce lo stato di Bell. La copia riguarda il valore del bit in uno stato di base, non uno stato quantistico arbitrario. I due qubit appartengono ora a uno stato congiunto entangled, che non si può descrivere come prodotto dei loro stati individuali.
+
+Pagina 81 — Una fase sul registro congiunto
+La Z sul secondo qubit lascia invariata la componente |00> e moltiplica |11> per -1. In questa fase entrambi i qubit sono ancora entangled. Non è corretto assegnare al dato un ket individuale |-> prima dell’ultima CNOT. La descrizione deve rimanere congiunta finché lo stato dei due qubit non torna fattorizzabile.
+
+Pagina 82 — Il ripristino coerente dell’ausiliario
+CNOT è la propria inversa. Il suo secondo impiego trasforma |00> in |00> e |11> in |10>, perciò lo stato finale si fattorizza come |-> del dato per |0> dell’ausiliario. Un reset dell’ausiliario al posto di questa CNOT distruggerebbe la coerenza utile del dato. Un reset dopo la separazione, invece, agirebbe su un ausiliario già in zero e non cambierebbe lo stato. Il ripristino dell'ausiliario va verificato prima di applicargli Reset.
+
+Pagina 83 — Il circuito di within e apply
+Il circuito esegue CNOT in within, Z in apply e poi CNOT inversa. Prima dell'inversa, l'ausiliario è ancora entangled con il dato: sostituire quella CNOT con Reset eliminerebbe la coerenza del dato. Dopo la CNOT inversa, invece, l'ausiliario è già separato e in zero; un reset in quel punto non cambia lo stato. Il ripristino va dimostrato per l'intero calcolo: non discende dalla sola presenza di within/apply.
+
+Pagina 84 — Calcolo e inversione con within e apply
+L'ordine temporale è U, V, U inversa; il prodotto che agisce sul ket si scrive invece U inversa per V per U. All'uscita dal costrutto, il registro è meno zero: la H successiva sul dato produce uno zero. Il codice dentro within deve supportare l'inversione. Il costrutto non è un reset automatico.
+
+Pagina 85 — La stessa sequenza scritta porta per porta
+L'esercizio confronta un costrutto del linguaggio con la sua espansione in porte. La soluzione, inclusa la variante senza Z, si trova nella slide 86.
+
+Pagina 86 — Derivazione e variante senza Z
+Con Z sull'ausiliario, la componente uno uno cambia segno. La CNOT inversa trasforma il registro nel prodotto di meno e zero; H sul dato produce quindi uno zero. Senza Z, le due CNOT consecutive si annullano, come le due H rimaste sul primo qubit: il risultato è zero zero. Questa derivazione riguarda lo stato prima delle misure finali.
+
+Pagina 87 — Diagnostica e verifica
+La lente richiama l’ispezione del calcolo e la verifica delle proprietà attese. L’accesso allo stato del simulatore viene distinto dalle misure fisiche.
+
+Pagina 88 — DumpMachine: lo stato simulato
+La tabella delle ampiezze è l'output diagnostico di DumpMachine; () è invece il valore Unit restituito da Main. La diagnostica accede allo stato interno del simulatore senza eseguire una misura fisica. DumpMachine è una function che produce un effetto osservabile nel terminale: la categoria function non implica, dunque, assenza di ogni effetto osservabile.
+
+Pagina 89 — CheckZero: verificare prima del reset
+CheckZero è un'operation diagnostica che restituisce Bool; non una misura che produce Result. Come le altre primitive diagnostiche, dipende dall'accesso allo stato interno del simulatore. Il controllo deve precedere Reset: una postcondizione verificata dopo un'azione che la forza a essere vera non prova la correttezza della trasformazione precedente.
+
+Pagina 90 — Le function non possono chiamare operation
+Il compilatore segnala Qdk.Qsc.CallableLimits.OpCall perché X compare nel corpo di una function. Avere un parametro Qubit non autorizza una function a invocare operazioni. Il programma di destra cambia soltanto la categoria di Inverti: Main può quindi eseguirla e ripristinare il qubit. Il valore Unit visualizzato come () appartiene soltanto all’esecuzione corretta. Il terminale di sinistra riporta un estratto della diagnostica QDK 1.33.1, senza i riferimenti di posizione.
+
+Pagina 91 — Il rilascio di un qubit ancora in uno
+Il primo programma supera il controllo statico: l’errore emerge quando il runtime tenta di rilasciare il qubit ancora in uno. La diagnostica completa identifica Qdk.Qsc.Eval.ReleasedQubitNotZero. Nel programma corretto Reset prepara zero prima dell’uscita dallo scope. In questo esempio isolato non dobbiamo preservare coerenza o correlazioni. Durante un algoritmo, invece, occorre scegliere fra reset e uncomputation secondo il contratto del calcolo. I riquadri mostrano un estratto dell’errore reale e il valore restituito dalla variante corretta.
+
+Pagina 92 — Il reset può nascondere un errore
+Il programma restituisce una coppia di Bool. La specifica usata nel test è che il calcolo, prima della pulizia, lasci il qubit in zero. X viola questa proprietà. CheckZero lo rileva prima del reset, mentre il secondo controllo passa perché Reset ha preparato lo stato richiesto. Nel test della trasformazione, prima costituisce l'esito della verifica; il reset serve soltanto a consentire il rilascio. Se invece si corregge il calcolo rimuovendo X, entrambi i valori diventano true. La coppia evita di confondere le due interpretazioni.
+
+Pagina 93 — Un test sensibile alla fase
+La specifica della preparazione è lo stato più, che si ottiene applicando H a zero. Il listato include deliberatamente Z: la preparazione effettiva produce meno. Entrambi gli stati hanno probabilità un mezzo per ciascun esito in Z. Per distinguerli, il test applica H, inversa della preparazione prevista, e verifica lo stato zero sul simulatore. Il Bool false rivela il difetto di fase. La correzione del calcolo consiste nell’eliminare Z. Questa è una verifica di una specifica preparazione, non una dimostrazione dell’identità fra due operazioni su ogni possibile ingresso.
+
+Pagina 94 — L’effetto di una misura intermedia
+Questo errore non impedisce la compilazione o il rilascio. Cambia la distribuzione del risultato rispetto alla specifica H seguita da H. La prima misura seleziona zero o uno, e la seconda H produce in entrambi i casi probabilità uguali in Z. Non usare la variabile r non ricostruisce la coerenza perduta. La correzione consiste nell’eliminare l’intera istruzione let r = M(q), lasciando la misura soltanto al termine del calcolo. Il campione osservato contiene 31 Zero e 33 One su 64 esecuzioni, con seed 23.
+
+Pagina 95 — La verifica del programma
+Nella notazione |q_dato q_aux> il dato precede l'ausiliario, indipendentemente dalle convenzioni little-endian di visualizzazione. Nel circuito analizzato lo stato prima della misura è |10>, il risultato logico è [One, Zero] e dopo MResetZ/Reset i qubit sono in |00>. La verifica distingue precondizioni, ordine dei qubit, stato degli ausiliari prima del rilascio e distribuzioni attese. Un controllo eseguito soltanto dopo il reset non dimostra che l'uncomputation abbia funzionato; analogamente, un istogramma nella sola base computazionale non certifica le fasi. Una singola esecuzione non basta a verificare una proprietà probabilistica, né un solo ingresso dimostra un'identità fra operatori. DumpMachine e CheckZero permettono controlli sullo stato simulato, non letture fisiche dello stato, e non sostituiscono la derivazione del circuito. Fonti: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/typesystem/operationsandfunctions ; https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/statements/quantummemorymanagement ; https://learn.microsoft.com/en-us/azure/quantum/testing-debugging
+
+Pagina 96 — Una precondizione prima del calcolo
+I controlli su lunghezze e parametri appartengono al calcolo classico. La precondizione evita di interpretare dati non conformi al contratto. Per vedere il ramo di errore, togli un elemento al secondo array in Main. Il programma deve fallire prima di eseguire il ciclo. Questa funzione sarà utile per esprimere i vincoli di Simon.
+
+Pagine 97–98 — L14_Test_su_piu_ingressi.qs
+CheckZero è riservato alla diagnostica del simulatore. Il programma separa preparazione, trasformazione sotto test, inversione della preparazione e controllo finale. Eliminando una Z, l’ingresso più diventa meno, e la H di lettura lo porta a uno. I casi zero e uno non rilevano quell’errore perché una fase globale non modifica lo stato fisico. Fonte per la diagnostica: https://learn.microsoft.com/en-us/azure/quantum/testing-debugging
+
+Pagina 99 — Oracoli reversibili
+I fasci collegano due schiere di punti mediante una permutazione. Ogni ingresso conserva una propria uscita: l’intreccio evoca la reversibilità, senza rappresentare un circuito specifico.
+
+Pagina 100 — Il modello delle interrogazioni all’oracolo
+Un vantaggio nel modello delle interrogazioni non implica automaticamente un vantaggio di tempo su un dispositivo concreto. Occorre includere costruzione, compilazione e costo dell’oracolo. Il tempo impiegato dal simulatore classico non coincide con il numero di interrogazioni e non misura il tempo di esecuzione su hardware quantistico. Fonti: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/introduction
+
+Pagina 101 — Il contratto di un oracolo reversibile
+Il simbolo XOR indica una somma modulo due. La conservazione dell’ingresso rende invertibile l’intera mappa. https://learn.microsoft.com/en-us/azure/quantum/concepts-oracles
+
+Pagine 102–103 — D01_Contratto_oracolo.qs
+Per f(x)=x il contratto reversibile è U_f|x,y>=|x,y XOR x>. Verificare soltanto y=0 lascerebbe non controllata metà della tabella. Queste quattro prove verificano l’azione sui vettori di base ma, considerate soltanto come misure, non escludono fasi relative spurie. La definizione CNOT giustifica anche l’azione coerente. Fonte: https://learn.microsoft.com/en-us/azure/quantum/concepts-oracles
+
+Pagina 104 — Una parità calcolata nell’ausiliario
+Il blocco within calcola nell’ausiliario la parità dei due dati: su ciascun ingresso di base a passa da zero a x[0] XOR x[1]. La porta Z imprime il segno (-1)^(x[0] XOR x[1]). L’inversione del calcolo ausiliario conserva la fase impressa da apply e riporta a in zero. Poiché il segno si fattorizza in (-1)^x[0] per (-1)^x[1], i dati inizialmente nello stato più-più diventano meno-meno. Le due H finali producono uno-uno. La misura completa restituisce [One, One, Zero]. Questa costruzione estende il precedente esempio a un bit e anticipa la parità lineare usata da Bernstein–Vazirani. Non copia uno stato quantistico arbitrario: il calcolo della parità correla temporaneamente i registri. Questo esempio usa un’ancilla di lavoro inizialmente zero. Nel circuito di Deutsch useremo invece un bersaglio preparato in meno, che rimane separabile dopo l’oracolo. Fonte: https://learn.microsoft.com/en-us/azure/quantum/concepts-oracles
+
+Pagina 105 — Deutsch
+Due famiglie di curve richiamano il confronto fra contributi con segno concorde o opposto. L’illustrazione introduce la distinzione fra funzioni costanti e bilanciate, sviluppata nelle pagine successive.
+
+Pagina 106 — La promessa definisce il problema
+La promessa è una precondizione del problema, non una verifica effettuata dal simulatore o dal compilatore. AND su due bit non è né costante né bilanciata: il caso viene discusso nel confronto su Deutsch–Jozsa per mostrare che, fuori dalla promessa, il risultato del circuito non autorizza la classificazione. Nel percorso Q# AND compare nella spiegazione, mentre il programma allegato esegue Costante e Parita; il laboratorio Qiskit esegue anche AND. Fonti: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm ; https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagina 107 — Il problema di Deutsch
+Per un solo bit di ingresso non occorre una promessa aggiuntiva: tutte le funzioni possibili appartengono a una delle due categorie. https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagina 108 — La risposta dell’oracolo diventa una fase
+Poiché X|meno>=-|meno>, il valore f(x) determina il segno di ciascun ramo. La fase comune ai due rami è globale e non cambia le statistiche. Conta il loro segno relativo. https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagine 109–111 — D03_Deutsch_quattro_funzioni.qs
+Per una funzione da un bit a un bit, le possibilità sono quattro: due costanti e due bilanciate. Il risultato misura f(0) XOR f(1), non l’intera tabella di verità. Nel modello delle interrogazioni, Deutsch richiede una chiamata a U_f, contro due valutazioni classiche per una risposta deterministica certa. Il costo di costruire o sintetizzare l’oracolo è una questione separata. Gli oracoli espliciti nel file sono casi di prova, non informazioni lette dal risolutore. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagine 112–113 — D04_Deutsch_bersaglio_errato.qs
+X|meno>=-|meno>, mentre X|più>=|più>. Nel secondo caso l’oracolo non lascia alcun segno dipendente da x. Le due H applicate al registro di ingresso si annullano e producono Zero. Il codice compila e rispetta le regole di rilascio dei qubit, ma non risolve il problema: è un errore nella preparazione dello stato. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagina 114 — Deutsch–Jozsa e la promessa sul problema
+La probabilità della stringa tutta zero è il quadrato della media dei segni. Vale uno per una funzione costante e zero per una bilanciata. La promessa è parte del contratto matematico del problema. https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagine 115–116 — D05_Deutsch_Jozsa_due_bit.qs
+Il file è specializzato a due ingressi e non pretende di classificare funzioni arbitrarie. La funzione AND, per esempio, non è né costante né bilanciata sui quattro ingressi: l’esito zero può comparire senza che AND sia costante. Per la parità dei due bit il risultato è deterministico [One, One], ma una funzione bilanciata generica non deve necessariamente produrre questa stessa stringa. Nel problema promesso basta distinguere la stringa tutta zero dalle altre. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagina 117 — Bernstein–Vazirani
+Il reticolo geometrico alterna due colori secondo la parità degli indici. Un percorso dorato richiama l’informazione recuperata dall’algoritmo. La figura è simbolica e non rappresenta una traiettoria di calcolo.
+
+Pagina 118 — Il problema di Bernstein–Vazirani
+La promessa richiede che la funzione sia lineare su GF(2). La stringa s identifica i coefficienti della parità. La ricostruzione classica può interrogare separatamente i vettori con un solo bit uguale a uno. L’algoritmo quantistico recupera tutti i coefficienti con una interrogazione. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagina 119 — La parità di una selezione di bit
+Questo laboratorio classico fissa la specifica f_s(x) = x·s modulo 2 prima di costruire il circuito. Gli operatori su Int hanno una definizione bit a bit, che sui valori zero e uno produce il risultato desiderato. In C++ gli operatori corrispondenti sono & e ^. La tabella è un riferimento per i test successivi. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagina 120 — Un oracolo per la stringa 101
+Il circuito realizza il contratto reversibile U_f|x,y> = |x,y XOR f(x)> con f(x) = x[0] XOR x[2]. L’annotazione Adj + Ctl è lecita per questa composizione di CNOT. Il test usa un ingresso di base per rendere leggibile l’effetto di ciascuna porta. Non è ancora l’algoritmo di Bernstein–Vazirani.
+
+Pagina 121 — Il contratto dell’oracolo su sedici ingressi
+Il banco di prova controlla la tabella classica della trasformazione, con y inizialmente sia zero sia uno. Un test di base con misura finale non rivela tutte le fasi: l’esatta realizzazione unitaria segue qui anche dalla conoscenza delle CNOT usate. I test interferometrici del risolutore completano il controllo funzionale.
+
+Pagina 122 — Le fasi codificano i bit del segreto
+Per una parità lineare, il segno (-1)^(s·x) si fattorizza sui singoli bit. Ogni qubit di ingresso diventa quindi più se s_i = 0, meno se s_i = 1. La seconda H converte questi stati rispettivamente in zero e uno. La promessa sul tipo di funzione è essenziale. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagina 123 — Il risolutore riceve lunghezza e oracolo
+Per una parità lineare, il segno (-1)^(s·x) si fattorizza sui singoli bit. Ogni qubit di ingresso diventa quindi più se s_i = 0, meno se s_i = 1. La seconda H converte questi stati rispettivamente in zero e uno. La promessa sul tipo di funzione è essenziale. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagine 124–125 — B05_Famiglia_di_oracoli.qs
+Il file verifica tutte le otto stringhe di tre bit, compresa 000. L’ordine di stampa è sempre s[0], s[1], s[2]. Il risolutore usa una interrogazione quantistica per istanza, mentre un algoritmo classico deterministico esatto richiede n interrogazioni nel caso peggiore. Questo confronto riguarda l’accesso a un oracolo: non dimostra che costruire e simulare il circuito richieda tempo costante. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm
+
+Pagina 126 — Simon
+Coppie di punti condividono lo stesso spostamento, mentre un reticolo richiama il sottospazio dei vincoli. La figura evoca la simmetria XOR dell’oracolo senza identificare gli spostamenti euclidei con l’operazione sui bit.
+
+Pagina 127 — Il lavoro classico dopo le misure
+Il corso considera la promessa di periodo non nullo. Occorrono n−1 vincoli indipendenti. Il numero di campioni è casuale e un limite finito non garantisce sempre il raggiungimento del rango richiesto. Fonti: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagina 128 — La promessa del problema di Simon
+Promessa del laboratorio: esiste un periodo non nullo s e le collisioni sono esattamente le coppie x,x XOR s. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagine 129–130 — S01_Algebra_binaria.qs
+Le funzioni elaborano valori classici. XOR realizza la somma in GF(2), AND il prodotto componente per componente. Parita completa il prodotto scalare. Tutti i vettori si leggono nell’ordine dei bit 0, 1, 2. Fonte Q#: https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/statements/variabledeclarationsandreassignments
+
+Pagina 131 — Indipendenza delle righe
+L’esempio insegna l’algebra prima del campionamento. L’inserimento mantiene una forma a scala, non necessariamente ridotta. Periodo ricostruisce una soluzione del sistema omogeneo con sostituzione all’indietro. Con una sola variabile libera la soluzione non nulla è unica. Il limite n<=30 del laboratorio evita problemi di codifica Int. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagina 132 — Inserimento di un nuovo pivot
+L’esempio insegna l’algebra prima del campionamento. L’inserimento mantiene una forma a scala, non necessariamente ridotta. Periodo ricostruisce una soluzione del sistema omogeneo con sostituzione all’indietro. Con una sola variabile libera la soluzione non nulla è unica. Il limite n<=30 del laboratorio evita problemi di codifica Int. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagina 133 — Ricostruzione del periodo
+L’esempio insegna l’algebra prima del campionamento. L’inserimento mantiene una forma a scala, non necessariamente ridotta. Periodo ricostruisce una soluzione del sistema omogeneo con sostituzione all’indietro. Con una sola variabile libera la soluzione non nulla è unica. Il limite n<=30 del laboratorio evita problemi di codifica Int. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagina 134 — Le quattro coppie dell’oracolo
+Per questo f, due ingressi hanno la stessa immagine se e solo se sono uguali oppure differiscono per 101. Il circuito unitario conserva x, anche se f non è iniettiva. La verifica della tabella appartiene al banco di prova. Il risolutore delle prossime pagine non riceve né la tabella né il periodo. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagina 135 — L’oracolo in tre CNOT
+Per questo f, due ingressi hanno la stessa immagine se e solo se sono uguali oppure differiscono per 101. Il circuito unitario conserva x, anche se f non è iniettiva. La verifica della tabella appartiene al banco di prova. Il risolutore delle prossime pagine non riceve né la tabella né il periodo. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagina 136 — Il circuito di campionamento
+Per l’oracolo del laboratorio, il simulatore ideale può produrre 000, 010, 101 o 111, ciascuno con probabilità un quarto. Il campione 000 è ammesso e non impone alcun vincolo aggiuntivo. L’ordine grafico è x0,x1,x2. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagina 137 — Il campionatore Q#
+Per l’oracolo del laboratorio, il simulatore ideale può produrre 000, 010, 101 o 111, ciascuno con probabilità un quarto. Il campione 000 è ammesso e non impone alcun vincolo aggiuntivo. L’ordine grafico è x0,x1,x2. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagina 138 — Interferenza e ortogonalità: y·s = 0
+Per l’oracolo del laboratorio, il simulatore ideale può produrre 000, 010, 101 o 111, ciascuno con probabilità un quarto. Il campione 000 è ammesso e non impone alcun vincolo aggiuntivo. L’ordine grafico è x0,x1,x2. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagine 139–140 — S05_Simon_completo.qs
+Il programma è completo e autonomo. L’oracolo a tre bit è un caso di prova sostituibile, mentre Risolvi accetta un oracolo con la stessa firma. Si assume esplicitamente un periodo non nullo. Per il problema generale che ammette s=0, la regola di arresto a n-1 va modificata. L’eliminazione di Gauss e le stampe usano soltanto dati classici. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm La traccia proiettata proviene da un’esecuzione del simulatore con seme 5.
+
+Pagina 141 — Gestione dei vincoli insufficienti
+Questo test controlla il contratto di fallimento. Il programma deve distinguere risultato valido e dati insufficienti. Con n=3 anche un limite di un tentativo è sempre insufficiente, perché una riga può aumentare il rango al massimo di uno. Nei controlli interni di validazione il risolutore è stato provato con 40 inizializzazioni del generatore casuale e un limite di 16 tentativi. Il periodo è stato controllato soltanto quando il flag segnalava successo. Questi controlli non fanno parte del file didattico S06. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
+
+Pagina 142 — Validità e arresto del risolutore
+Questo test controlla il contratto di fallimento. Il programma deve distinguere risultato valido e dati insufficienti. Con n=3 anche un limite di un tentativo è sempre insufficiente, perché una riga può aumentare il rango al massimo di uno. Nei controlli interni di validazione il risolutore è stato provato con 40 inizializzazioni del generatore casuale e un limite di 16 tentativi. Il periodo è stato controllato soltanto quando il flag segnalava successo. Questi controlli non fanno parte del file didattico S06. Fonte: https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm
