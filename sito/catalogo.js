@@ -4124,6 +4124,528 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice dei quattro capitoli",
       "ultimaVoce": "Riferimenti e indicazioni di lettura"
+    },
+    {
+      "numero": 8,
+      "titolo": "Rumore e correzione degli errori",
+      "pdf": "Slide/Modulo_08/Modulo_08.pdf",
+      "pagine": 68,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M8.01",
+          "titolo": "Dal vettore alla matrice densità",
+          "da": 1,
+          "a": 5,
+          "letture": [
+            "rho",
+            "mix"
+          ],
+          "approfondimenti": [
+            "grho"
+          ]
+        },
+        {
+          "id": "M8.02",
+          "titolo": "I canali di rumore",
+          "da": 6,
+          "a": 7,
+          "letture": [
+            "env",
+            "flip"
+          ],
+          "approfondimenti": [
+            "damp"
+          ]
+        },
+        {
+          "id": "M8.03",
+          "titolo": "Decoerenza e visibilità",
+          "da": 8,
+          "a": 9,
+          "letture": [
+            "phase",
+            "gdec"
+          ],
+          "approfondimenti": [
+            "coh"
+          ]
+        },
+        {
+          "id": "M8.04",
+          "titolo": "La codifica e le due parità",
+          "da": 10,
+          "a": 11,
+          "letture": [
+            "three",
+            "mthree"
+          ],
+          "approfondimenti": [
+            "msyn"
+          ]
+        },
+        {
+          "id": "M8.05",
+          "titolo": "Il vantaggio della correzione",
+          "da": 12,
+          "a": 13,
+          "letture": [
+            "three",
+            "prob"
+          ],
+          "approfondimenti": [
+            "mthree"
+          ]
+        },
+        {
+          "id": "M8.06",
+          "titolo": "Soglia e costo della concatenazione",
+          "da": 14,
+          "a": 15,
+          "letture": [
+            "fault",
+            "mseven"
+          ],
+          "approfondimenti": [
+            "mse"
+          ]
+        },
+        {
+          "id": "M8.07",
+          "titolo": "Fedeltà e purezza",
+          "da": 16,
+          "a": 18,
+          "letture": [
+            "rho",
+            "flip"
+          ],
+          "approfondimenti": [
+            "gdec"
+          ]
+        },
+        {
+          "id": "M8.08",
+          "titolo": "La dimensione del blocco",
+          "da": 19,
+          "a": 20,
+          "letture": [
+            "three",
+            "prob"
+          ],
+          "approfondimenti": [
+            "mthree"
+          ]
+        },
+        {
+          "id": "M8.09",
+          "titolo": "Il numero di livelli",
+          "da": 21,
+          "a": 22,
+          "letture": [
+            "fault",
+            "mse"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M8.10",
+          "titolo": "Rumore e profondità utile",
+          "da": 23,
+          "a": 24,
+          "letture": [
+            "env",
+            "flip"
+          ],
+          "approfondimenti": [
+            "gdec"
+          ]
+        },
+        {
+          "id": "M8.11",
+          "titolo": "Errori correlati",
+          "da": 25,
+          "a": 26,
+          "letture": [
+            "three",
+            "prob"
+          ],
+          "approfondimenti": [
+            "fault"
+          ]
+        },
+        {
+          "id": "M8.12",
+          "titolo": "Memoria e traiettorie del simulatore",
+          "da": 27,
+          "a": 28,
+          "letture": [
+            "rho",
+            "tensor"
+          ],
+          "approfondimenti": [
+            "env"
+          ]
+        },
+        {
+          "id": "M8.13",
+          "titolo": "Dalla previsione al campione",
+          "da": 29,
+          "a": 31,
+          "letture": [
+            "meas",
+            "prob"
+          ],
+          "approfondimenti": [
+            "env"
+          ]
+        },
+        {
+          "id": "M8.14",
+          "titolo": "Il circuito di sindrome",
+          "da": 32,
+          "a": 33,
+          "letture": [
+            "msyn",
+            "three"
+          ],
+          "approfondimenti": [
+            "ctrl"
+          ]
+        },
+        {
+          "id": "M8.15",
+          "titolo": "Il costo della correzione in porte",
+          "da": 34,
+          "a": 35,
+          "letture": [
+            "fault",
+            "ctrl"
+          ],
+          "approfondimenti": [
+            "msyn"
+          ]
+        },
+        {
+          "id": "M8.16",
+          "titolo": "La stessa misura in tre notazioni",
+          "da": 36,
+          "a": 37,
+          "letture": [
+            "proj",
+            "msyn"
+          ],
+          "approfondimenti": [
+            "sm"
+          ]
+        },
+        {
+          "id": "M8.17",
+          "titolo": "Le risorse di una memoria logica",
+          "da": 38,
+          "a": 39,
+          "letture": [
+            "three",
+            "ctrl"
+          ],
+          "approfondimenti": [
+            "fault"
+          ]
+        },
+        {
+          "id": "M8.18",
+          "titolo": "Il resoconto di una simulazione",
+          "da": 40,
+          "a": 41,
+          "letture": [
+            "prob",
+            "meas"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M8.19",
+          "titolo": "Il ramo di controllo",
+          "da": 42,
+          "a": 44,
+          "letture": [
+            "prob",
+            "three"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M8.20",
+          "titolo": "Quando il codice protegge dal rumore sbagliato",
+          "da": 45,
+          "a": 46,
+          "letture": [
+            "zflip",
+            "three"
+          ],
+          "approfondimenti": [
+            "merr"
+          ]
+        },
+        {
+          "id": "M8.21",
+          "titolo": "Una sindrome che rivela il dato",
+          "da": 47,
+          "a": 48,
+          "letture": [
+            "red",
+            "msyn"
+          ],
+          "approfondimenti": [
+            "proj"
+          ]
+        },
+        {
+          "id": "M8.22",
+          "titolo": "La normalizzazione di un canale",
+          "da": 49,
+          "a": 50,
+          "letture": [
+            "env",
+            "adj"
+          ],
+          "approfondimenti": [
+            "povm"
+          ]
+        },
+        {
+          "id": "M8.23",
+          "titolo": "Il significato della soglia",
+          "da": 51,
+          "a": 52,
+          "letture": [
+            "fault",
+            "three"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M8.24",
+          "titolo": "Decoerenza e ambiente",
+          "da": 53,
+          "a": 54,
+          "letture": [
+            "red",
+            "env"
+          ],
+          "approfondimenti": [
+            "gdec"
+          ]
+        },
+        {
+          "id": "M8.25",
+          "titolo": "Il codice di Shor a nove qubit",
+          "da": 55,
+          "a": 57,
+          "letture": [
+            "nine",
+            "mn"
+          ],
+          "approfondimenti": [
+            "sm"
+          ]
+        },
+        {
+          "id": "M8.26",
+          "titolo": "Misure del tempo di coerenza",
+          "da": 58,
+          "a": 59,
+          "letture": [
+            "gdec",
+            "coh"
+          ],
+          "approfondimenti": [
+            "prob"
+          ]
+        },
+        {
+          "id": "M8.27",
+          "titolo": "Dieci cicli di misura",
+          "da": 60,
+          "a": 61,
+          "letture": [
+            "ctrl",
+            "msyn"
+          ],
+          "approfondimenti": [
+            "fault"
+          ]
+        },
+        {
+          "id": "M8.28",
+          "titolo": "Il collaudo del simulatore",
+          "da": 62,
+          "a": 63,
+          "letture": [
+            "env",
+            "rho"
+          ],
+          "approfondimenti": [
+            "basis"
+          ]
+        },
+        {
+          "id": "M8.29",
+          "titolo": "Calcolo, simulazione e misura",
+          "da": 64,
+          "a": 65,
+          "letture": [
+            "prob",
+            "meas"
+          ],
+          "approfondimenti": [
+            "three"
+          ]
+        },
+        {
+          "id": "M8.30",
+          "titolo": "La relazione conclusiva",
+          "da": 66,
+          "a": 68,
+          "letture": [
+            "three",
+            "fault"
+          ],
+          "approfondimenti": [
+            "prob"
+          ]
+        }
+      ],
+      "titoli": [
+        "Rumore e correzione degli errori",
+        "Indice della dispensa",
+        "Stati e canali di rumore",
+        "Una matrice per lo stato del qubit",
+        "Una misura che distingue le preparazioni",
+        "Operatori di Kraus e conservazione della traccia",
+        "Quattro modelli di rumore",
+        "Dalla fase alla probabilità di lettura",
+        "Visibilità e segno del contrasto",
+        "La codifica a tre qubit",
+        "Due parità per localizzare un’inversione",
+        "La probabilità di errore logico",
+        "Quando conviene codificare",
+        "Un modello di concatenazione",
+        "Quanti qubit richiedono i livelli",
+        "Dimensione e profondità",
+        "Fedeltà rispetto a uno stato puro",
+        "Uno stato puro può essere ortogonale al bersaglio",
+        "La maggioranza su un blocco dispari",
+        "Lo stesso rumore su blocchi diversi",
+        "La distanza dalla soglia",
+        "Il primo livello che raggiunge l’obiettivo",
+        "Il rumore accumulato con la profondità",
+        "Una profondità utile per la memoria",
+        "Un guasto che coinvolge il vicino",
+        "La stessa probabilità per filo",
+        "La memoria del simulatore",
+        "La media su traiettorie casuali",
+        "Circuiti e misure",
+        "Quante volte agisce il canale",
+        "Dal valore atteso ai conteggi",
+        "Il circuito di estrazione della sindrome",
+        "La coerenza dopo la lettura delle parità",
+        "Il costo di un ciclo di misura",
+        "Quanto rumore può introdurre il recupero",
+        "Tre rappresentazioni della stessa parità",
+        "Un test comune per le tre implementazioni",
+        "Il bilancio di una memoria a tre qubit",
+        "Il riuso di una sola ancilla",
+        "Un protocollo riproducibile",
+        "Come leggere un confronto numerico",
+        "Verifica dei modelli",
+        "La scelta del termine di confronto",
+        "Una prova di controllo con numeri noti",
+        "Un errore di fase invisibile alle parità",
+        "Cambiare base per proteggere la fase",
+        "Una misura che rivela il dato",
+        "Quale stato si controlla dopo la misura",
+        "Un canale che perde probabilità",
+        "Un singolo esito può avere traccia minore di uno",
+        "Da quali ipotesi dipende la soglia",
+        "Il punto di incrocio della curva esatta",
+        "L’ambiente conserva informazione sul qubit",
+        "La visibilità misura una sovrapposizione",
+        "Memoria e caratterizzazione",
+        "Il codice di Shor a nove qubit",
+        "Due controlli per i segni dei blocchi",
+        "Stimare il tempo di coerenza",
+        "Quante prove per stimare una probabilità",
+        "Il costo di dieci letture della sindrome",
+        "Il tempo di una lettura ripetuta",
+        "Controlli sul simulatore di canali",
+        "Una trasformazione che lascia invariato il canale",
+        "Che cosa dimostra il calcolo",
+        "Due modelli con lo stesso errore locale",
+        "Come documentare una misura di memoria",
+        "Un risultato e i suoi limiti",
+        "Riferimenti e percorsi di lettura"
+      ],
+      "capitoli": [
+        {
+          "inizio": 3,
+          "titolo": "Stati e canali di rumore",
+          "codice": "01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Dimensione e profondità",
+          "codice": "02"
+        },
+        {
+          "inizio": 29,
+          "titolo": "Circuiti e misure",
+          "codice": "03"
+        },
+        {
+          "inizio": 42,
+          "titolo": "Verifica dei modelli",
+          "codice": "04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Memoria e caratterizzazione",
+          "codice": "05"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Stati e canali di rumore",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Dimensione e profondità",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 29,
+          "titolo": "Circuiti e misure",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 42,
+          "titolo": "Verifica dei modelli",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Memoria e caratterizzazione",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        }
+      ],
+      "titoloIndice": "Indice dei cinque capitoli",
+      "ultimaVoce": "Riferimenti e percorsi di lettura"
     }
   ],
   "libri": {

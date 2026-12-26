@@ -5,7 +5,7 @@ La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScr
 ## Dati e navigazione
 
 - [catalogo.js](catalogo.js) contiene moduli, lezioni, letture, guide ed esercizi. L’assegnazione a `window.CORSO` racchiude un oggetto JSON. Conservare le virgolette doppie e omettere le virgole finali.
-- [verifiche.js](verifiche.js) contiene le domande con soluzione dei moduli 01, 02, 03, 04, 06 e 07. La chiave stabile della lezione collega una domanda alla sua soluzione.
+- [verifiche.js](verifiche.js) contiene le domande con soluzione dei moduli 01, 02, 03, 04, 06, 07 e 08. La chiave stabile della lezione collega una domanda alla sua soluzione.
 - [corso.js](corso.js) compone gli indici, la ricerca e le pagine di studio. Gli indirizzi interni usano frammenti, per esempio `#modulo/1`, `#lezione/M1.08`, `#lezione/M2.29`, `#lezione/M3.09`, `#lezione/M4.14` e `#libri/G`.
 - [stile.css](stile.css) definisce l’aspetto del sito. Le licenze dei caratteri sono nella cartella [fonts](../Slide/Modulo_01/fonts/).
 
@@ -32,13 +32,18 @@ Nel Modulo 07 i 18 argomenti da M7.01 a M7.18 coprono 100 pagine. Le quattro ape
 - In `#lezione/M7.08` e M7.09 verificare che la scelta di ciascuno dei quattro messaggi produca gli stessi due bit in uscita. Alice applica prima la porta X se il secondo bit vale 1, poi Z se il primo vale 1.
 - In `#lezione/M7.10` e M7.16 provare le otto combinazioni delle tre inversioni. Il recupero ripristina la parola iniziale per zero o un’inversione. Due o tre inversioni producono lo scambio delle due parole logiche. Confrontare il risultato con le pagine 64 e 67.
 
+Nel Modulo 08 gli argomenti M8.01–M8.30 seguono la numerazione dei notebook L8. I capitoli cominciano alle pagine 3, 16, 29, 42 e 55. La ricerca `8:32` apre il circuito di sindrome.
+
+- In `#lezione/M8.03` portare la fase a zero e confrontare p = 25% con p = 75%. La probabilità di zero passa dal 75% al 25% e la visibilità resta al 50%.
+- In `#lezione/M8.11` mantenere p = 10%. Con r = 0%, 50% e 100% il tasso a tre fili deve assumere i valori 2,8%, 6,4% e 10%. Gli argomenti M8.05 e M8.08 aprono lo stesso confronto con errori indipendenti.
+
 ## Revisione di un modulo
 
 1. Conservare il numero di modulo e gli identificativi delle lezioni ancora valide, così i segnalibri continuano a funzionare. Per un argomento nuovo assegnare una chiave univoca.
 2. Aggiornare il percorso del PDF, la lunghezza, gli intervalli contigui delle lezioni e i riferimenti bibliografici. Quando disponibili, aggiungere le parti e l’elenco dei titoli pagina per pagina.
 3. Inserire in `verifiche.js` una coppia di stringhe con domanda e soluzione per ogni nuova verifica. Il sito le mostra automaticamente.
 4. Controllare rimandi, impaginazione, formule e fonti. Aggiornare lo stato dell’edizione nel catalogo e nei due indici Markdown.
-5. Eseguire `python3 strumenti/controlla.py` dalla radice. Con PyMuPDF installato il controllo comprende le pagine dei PDF e i rimandi interni dei moduli 01, 02, 03, 04, 06 e 07.
+5. Eseguire `python3 strumenti/controlla.py` dalla radice. Con PyMuPDF installato il controllo comprende le pagine dei PDF e i rimandi interni dei moduli 01, 02, 03, 04, 06, 07 e 08.
 6. Aprire il sito da una copia pulita, cercare un termine, provare le letture e le verifiche, seguire un collegamento al PDF e tornare alla lezione. Ripetere su uno schermo stretto.
 
 Per una prova locale via HTTP si può usare `python3 -m http.server 8000 --bind 127.0.0.1` nella radice e aprire [il corso in locale](http://127.0.0.1:8000/). Il segnalibro resta nel browser. Nessun dato di studio viene inviato a un server dal codice del sito.

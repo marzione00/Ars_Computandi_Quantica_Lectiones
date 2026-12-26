@@ -563,5 +563,125 @@ window.VERIFICHE = {
   "M7.18": [
     "Quanti qubit fisici per parola e quanti controlli usa ciascuno dei quattro codici studiati?",
     "Il codice di ripetizione usa 3 qubit e 2 controlli. Il codice a cinque qubit ne usa 5 e 4, quello di Steane 7 e 6, quello a nove qubit 9 e 8. Il primo corregge una sola inversione di bit. Gli altri tre correggono un errore arbitrario su un qubit. Gli ausiliari si contano a parte."
+  ],
+  "M8.01": [
+    "Due sorgenti danno zero nel 50% delle letture in base Z. Quale prova separa lo stato |+⟩ dalla miscela I/2?",
+    "Applica H prima della lettura. Su |+⟩ ottieni sempre zero. La miscela I/2 resta invariata e dà zero con probabilità 1/2."
+  ],
+  "M8.02": [
+    "Con depolarizzazione di parametro 0,2, quanto vale la probabilità di leggere uno partendo da zero?",
+    "La parte I/2 pesa 0,2 e dà uno nella metà dei casi. La probabilità è 0,1. Con inversioni X di probabilità 0,2 avresti invece 0,2."
+  ],
+  "M8.03": [
+    "Un canale di fase ha p = 0,75. A quale fase si trova il massimo della frangia?",
+    "Il coefficiente 1 − 2p vale −0,5. Il massimo si trova a π e vale 0,75. Il minimo è 0,25 e la visibilità è 0,5."
+  ],
+  "M8.04": [
+    "Quali parità danno 100 e 011 se leggi i fili nell’ordine 0, 1, 2?",
+    "In entrambe le parole i primi due bit differiscono e gli ultimi due coincidono. La sindrome è 10. Se si ammette una sola inversione, il recupero agisce sul filo 0."
+  ],
+  "M8.05": [
+    "Quanto vale il tasso logico a tre qubit con inversioni indipendenti al 5% e recupero ideale?",
+    "I casi sfavorevoli hanno due o tre errori. La somma 3 × 0,05² × 0,95 + 0,05³ dà 0,00725, ossia lo 0,725%."
+  ],
+  "M8.06": [
+    "Con c = 100 e p iniziale pari a 0,001, quale errore prevede il secondo livello?",
+    "Il primo livello dà 100 × 0,001² = 0,0001. Il secondo dà 0,000001. Se un blocco contiene sette qubit per livello, il dato occupa 49 qubit."
+  ],
+  "M8.07": [
+    "Un’inversione Z certa agisce su |+⟩. Quali sono la purezza e la fedeltà con l’ingresso?",
+    "L’uscita è lo stato puro |−⟩. La purezza vale uno e la fedeltà con |+⟩ vale zero perché i due vettori sono ortogonali."
+  ],
+  "M8.08": [
+    "Quante configurazioni con il minimo numero di guasti fanno fallire la maggioranza su sette fili?",
+    "Servono quattro guasti. Si possono scegliere quattro fili fra sette in 35 modi. Il contributo delle sole configurazioni minime è 35p⁴(1 − p)³."
+  ],
+  "M8.09": [
+    "Se l’errore normalizzato iniziale vale 0,5, quanto vale dopo tre livelli quadratici?",
+    "Ogni passo raddoppia l’esponente. Dopo tre passi si ottiene 0,5⁸ = 1/256. Per tornare alla probabilità si divide per c."
+  ],
+  "M8.10": [
+    "Con parametro 0,01, quanti passi di depolarizzazione sono compatibili con una fedeltà di almeno 0,90?",
+    "Il contrasto deve restare almeno 0,80. La potenza 0,99²² supera 0,80 e quella di esponente 23 è inferiore a 0,80. Sono ammessi al massimo 22 passi."
+  ],
+  "M8.11": [
+    "Con p = 0,1 su ogni filo, metà delle prove usa un unico errore comune. Qual è il tasso logico?",
+    "Nei due rami le probabilità sono 0,1 e 0,028. La media è 0,064. Le probabilità locali sono uguali nei due rami."
+  ],
+  "M8.12": [
+    "Quanto spazio richiede una matrice densità piena di 12 qubit a 16 byte per elemento?",
+    "Ha 4¹² elementi. Moltiplicando per 16 si ottengono 2²⁸ byte, ossia 256 MiB, prima delle copie di lavoro."
+  ],
+  "M8.13": [
+    "Il circuito conserva cinque coppie XX e due Hadamard, tutte soggette al canale. Quanti passi entrano nella previsione?",
+    "Sono 12 passi. Il controllo si esegue sul circuito compilato, perché due X consecutive possono essere eliminate. Con p = 0,01 la previsione per 12 passi è circa 0,9432."
+  ],
+  "M8.14": [
+    "Perché la lettura delle ancille conserva la fase tra 010 e 101?",
+    "Le due componenti hanno la stessa sindrome 11. Lo stato delle ancille è un fattore comune e la misura non distingue i pesi delle parole."
+  ],
+  "M8.15": [
+    "Quante CNOT occorrono per estrarre le due parità e qual è la profondità minima con due ancille?",
+    "Ogni parità richiede due CNOT. Servono quattro porte in tutto. Il filo centrale partecipa a due porte, quindi servono almeno due strati. Con connettività adeguata bastano due."
+  ],
+  "M8.16": [
+    "Quale esito di parità corrisponde all’autovalore −1 di ZᵢZⱼ?",
+    "L’autovalore è (−1)ˢ. Quindi s = 1 e i due bit sono diversi. La verifica deve controllare anche la coerenza del registro dopo la misura."
+  ],
+  "M8.17": [
+    "Qual è il risparmio di qubit se si riusa una sola ancilla?",
+    "Si passa da cinque qubit simultanei a quattro. Restano quattro CNOT di estrazione, ora tutte sulla stessa ancilla. Tra le letture occorre riportarla a zero."
+  ],
+  "M8.18": [
+    "Su 200 000 prove con tasso previsto 0,028 si osservano 5 680 errori. Quanto dista il conteggio dall’attesa?",
+    "L’attesa è 5 600 e lo scarto tipo binomiale è circa 73,8. Lo scarto di 80 equivale a circa 1,08 deviazioni standard."
+  ],
+  "M8.19": [
+    "Perché scegliere p = 0,5 può nascondere una maggioranza applicata per errore al controllo?",
+    "In quel punto la probabilità di errore di un filo e quella della maggioranza coincidono. A p = 0,2 i valori attesi sono invece 0,2 e 0,104."
+  ],
+  "M8.20": [
+    "Qual è la probabilità di un errore logico di fase se p = 0,1 sul codice che corregge X?",
+    "Una o tre inversioni di fase hanno effetto logico. La probabilità è 3 × 0,1 × 0,9² + 0,1³ = 0,244. Cambiando base si può proteggere la fase."
+  ],
+  "M8.21": [
+    "Dopo la lettura di un bit di |+⟩ logico, ogni ramo è puro. Basta a concludere che la fase è conservata?",
+    "No. Ogni ramo contiene una sola parola logica, con fedeltà 1/2 rispetto al bersaglio. La misura delle parità conserva invece entrambe le componenti."
+  ],
+  "M8.22": [
+    "Che cosa accade se si usa pX al posto di √p X per p = 0,2?",
+    "La somma dei prodotti K†K è 0,84 I. La traccia diventa 0,84. Rinormalizzare modificherebbe il peso dell’inversione."
+  ],
+  "M8.23": [
+    "A quale valore interno si incontrano il tasso di errore esatto a tre fili e quello di un solo filo?",
+    "La differenza si fattorizza in p(1 − p)(1 − 2p), quindi l’incrocio interno è a 1/2. Il valore 1/3 proviene dal troncamento al secondo ordine."
+  ],
+  "M8.24": [
+    "Se gli stati dell’ambiente hanno sovrapposizione di modulo 0,6, quale purezza resta a un qubit inizialmente bilanciato?",
+    "Con popolazioni invariate la purezza è (1 + 0,6²)/2 = 0,68. La visibilità ideale è 0,6."
+  ],
+  "M8.25": [
+    "Quali controlli di segno cambiano dopo una Z sul blocco centrale?",
+    "Entrambi i prodotti B₁B₂ e B₂B₃ contengono B₂. I due autovalori diventano −1. I controlli interni di tipo ZZ restano invariati."
+  ],
+  "M8.26": [
+    "Una visibilità esponenziale senza fondo si dimezza in 40 microsecondi. Quanto vale il tempo di coerenza?",
+    "Dalla relazione exp(−40/T₂) = 1/2 si ricava T₂ = 40/ln 2, circa 57,7 microsecondi. Più tempi di attesa permettono di controllare il modello."
+  ],
+  "M8.27": [
+    "Quanti bit classici e quante CNOT richiedono dieci cicli con codifica iniziale e conservazione di tutti gli esiti?",
+    "Due bit per ciclo danno 20 bit. Alle 40 CNOT delle estrazioni si aggiungono le due della codifica iniziale. Il totale è 42."
+  ],
+  "M8.28": [
+    "Moltiplicando un operatore di Kraus per i si modifica il canale?",
+    "Il fattore i compare con il suo coniugato −i nel prodotto con l’aggiunto. Il loro prodotto vale uno. Il canale resta invariato."
+  ],
+  "M8.29": [
+    "Quale dato separa due modelli con lo stesso tasso di errore su ciascun filo?",
+    "Conta quante volte i primi due fili sbagliano nella stessa prova. Con p = 0,1 il modello indipendente prevede 0,01 e quello con errore comune nel 50% delle prove prevede 0,055."
+  ],
+  "M8.30": [
+    "Un blocco corretto ha il 2,8% di errori e il controllo il 10%. Quanto vale il vantaggio assoluto?",
+    "La differenza è 7,2 punti percentuali. Per interpretarla servono il modello di rumore, la durata, il recupero e, se si tratta di frequenze, il numero di prove per ramo."
   ]
 };

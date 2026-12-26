@@ -2,13 +2,13 @@
 
 **Marzio De Corato e Danilo Bruschi** · Università degli Studi di Milano
 
-[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti e compilazione](Slide/README.md)
+[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti e compilazione](Slide/README.md)
 
 ## Aprire il corso
 
 1. [Scarica la repository in formato ZIP](https://github.com/marzione00/QuantumComputing_CORSO/archive/refs/heads/main.zip) ed estrai la cartella.
 2. Apri **index.html** con il browser. Su GitHub questo file viene mostrato come codice sorgente.
-3. Scegli un modulo, poi un argomento. La pagina di studio raccoglie le slide e le letture associate. Nei moduli 01, 02, 03, 04, 06 e 07 ogni argomento include una verifica con soluzione.
+3. Scegli un modulo, poi un argomento. La pagina di studio raccoglie le slide e le letture associate. Nei moduli 01, 02, 03, 04, 06, 07 e 08 ogni argomento include una verifica con soluzione.
 
 Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina corrispondente nelle dispense indicizzate. La ricerca `2:321` seleziona la pagina 321 del secondo modulo. Il segnalibro permette di riprendere una lezione dallo stesso browser.
 
@@ -23,6 +23,7 @@ Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina cor
 | 05 | [Shor e richiami matematici](Slide/Modulo_05/Lezione_Shor.pdf) | 9 | 208 | Edizione corrente · formato originale |
 | 06 | [Ricerca di Grover](Slide/Modulo_06/Modulo_06.pdf) | 14 | 253 | Ars Computandi Quantica |
 | 07 | [Protocolli e correzione degli errori](Slide/Modulo_07/Modulo_07.pdf) | 18 | 100 | Ars Computandi Quantica |
+| 08 | [Rumore e correzione degli errori](Slide/Modulo_08/Modulo_08.pdf) | 30 | 68 | Ars Computandi Quantica |
 
 ### Fenomeni e simulazione
 
@@ -47,6 +48,10 @@ Nel [percorso del Modulo 06](Slide/Modulo_06/README.md) l’esempio con otto can
 ### Protocolli e correzione degli errori
 
 Il [percorso del Modulo 07](Slide/Modulo_07/README.md) collega il confronto delle basi in BB84 alla misura di Bell e alla misura delle sindromi. In **Codifica due bit** scegli un messaggio e segui le operazioni sui due qubit. In **Misura la sindrome** confronta un’inversione del qubit 0 con due inversioni sui qubit 2 e 1. Le [pagine 64–67](Slide/Modulo_07/Modulo_07.pdf#page=64) spiegano perché la stessa sindrome può dare esiti diversi.
+
+### Rumore e correzione degli errori
+
+Il [percorso del Modulo 08](Slide/Modulo_08/README.md) segue i 30 argomenti della serie L8. In **Visibilità e fase** confronta due frange con la stessa visibilità e massimi in posizioni diverse. In **Confronta le maggioranze** mantieni fisso il tasso di errore di un filo e varia la frequenza degli errori comuni. Le [pagine 25–26](Slide/Modulo_08/Modulo_08.pdf#page=25) spiegano come isolare il contributo delle correlazioni.
 
 ## Bibliografia
 

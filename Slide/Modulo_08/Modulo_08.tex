@@ -1,0 +1,1587 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\input{../grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{01}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULO \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{slide2}{Indice}\qquad\hyperlink{\Precedente}{Cap. prec.}\qquad\hyperlink{\Successivo}{Cap. succ.}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{slide68}{M\NumeroModulo\quad Fonti}}}
+
+\definecolor{menta}{HTML}{6FD7BF}
+\newcommand{\Precedente}{slide1}
+\newcommand{\Successivo}{slide2}
+\renewcommand{\NumeroModulo}{08}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\definecolor{corallo}{HTML}{FA8478}
+% Corpo centrale e richiamo. Il limite verticale è calcolato sul testo del richiamo.
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newsavebox{\CorpoACQ}
+\newsavebox{\NotaACQ}
+\newlength{\FineTesto}
+\newlength{\FineNota}
+\newlength{\LimiteCorpo}
+\newcommand{\Testata}[2]{%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}
+ \end{PaginaACQ}}
+\newcommand{\StileCorpo}{%
+  \sffamily\color{testo}\fontsize{12}{15.1}\selectfont\raggedright
+  \setlength{\arraycolsep}{3.6pt}\setlength{\jot}{2pt}%
+  \setlength{\parskip}{0pt}\emergencystretch=1.35em\hbadness=5200}
+\newcommand{\Lezione}[2]{%
+ \sbox{\CorpoACQ}{\begin{minipage}{18.35cm}\StileCorpo #1\par\end{minipage}}%
+ \sbox{\NotaACQ}{\begin{minipage}{1150\ACQu}\sffamily\color{testo}\Corpo{23.3}\raggedright #2\par\end{minipage}}%
+ \setlength{\FineNota}{618\ACQu}%
+ \setlength{\FineTesto}{\dimexpr\FineNota-20\ACQu-\ht\NotaACQ-\dp\NotaACQ\relax}%
+ \setlength{\LimiteCorpo}{\dimexpr\FineTesto-165\ACQu\relax}%
+ \typeout{CORPOACQ|\insertframenumber|\the\dimexpr\ht\CorpoACQ+\dp\CorpoACQ\relax|\the\LimiteCorpo}%
+ \begin{PaginaACQ}
+ \node[anchor=center] at (640,\dimexpr-\FineTesto/2-165\ACQu/2\relax)
+    {\adjustbox{width=1178\ACQu,max totalheight=\LimiteCorpo}{\usebox{\CorpoACQ}}};
+ \draw[ambra,line width=4\ACQu] (53,-\FineNota) -- ++(0pt,\dimexpr\ht\NotaACQ+\dp\NotaACQ\relax);
+ \node[anchor=south west] at (74,-\FineNota) {\usebox{\NotaACQ}};
+ \end{PaginaACQ}}
+\newcommand{\Stacco}{\par\vspace{.68em}\noindent\ignorespaces}
+\newcommand{\Colonne}[4]{%
+ \par\noindent\begin{minipage}[c]{#1\linewidth}\raggedright #2\par\end{minipage}\hfill
+ \begin{minipage}[c]{#3\linewidth}\raggedright #4\par\end{minipage}\par}
+\newcommand{\Calcolo}[1]{%
+ \par\noindent\makebox[\linewidth][c]{\color{menta}\fontsize{14}{17}\selectfont
+ \adjustbox{max width=.993\linewidth}{\(\displaystyle #1\)}}\par}
+\newcommand{\Didascalia}[1]{\par\smallskip{\fontsize{10.7}{13.1}\selectfont\color{secondario}\raggedright #1\par}}
+\newcommand{\Rimando}[2]{\textcolor{azzurro}{\hyperlink{#1}{#2}}}
+\newcommand{\Voce}[6]{%
+ \Scrivi{51}{#1}{22}{azzurro}{\ttfamily\hyperlink{#2}{#3}}
+ \Scrivi{114}{#1}{26}{chiaro}{\RubricheACQ\hyperlink{#2}{\adjustbox{max width=400\ACQu}{#4}}}
+ \Scrivi{544}{#1}{22.3}{secondario}{\hyperlink{#2}{\adjustbox{max width=552\ACQu}{#5}}}
+ \Scrivi[east]{1227}{#1}{20.5}{azzurro}{\ttfamily\hyperlink{#2}{#6}}
+ \Linea[griglia]{51}{#1+30}{1227}{#1+30}{1.2}}
+\newcommand{\TitoloParte}[4]{%
+ \IntestazioneACQ{#1}
+ \Scrivi{51}{164}{22}{azzurro}{\ttfamily CAPITOLO #2}
+ \Scrivi{48}{271}{51}{chiaro}{\TitoliACQ #3}
+ \Scrivi{51}{406}{26}{testo}{#4}}
+\newcommand{\QuadroParte}[2]{%
+ \node[anchor=center] at (927,341) {\adjustbox{width=535\ACQu,max totalheight=367\ACQu}{\Grafico{#1}}};
+ \Scrivi[center]{927}{551}{20.5}{secondario}{\adjustbox{max width=556\ACQu}{#2}}}
+\newcommand{\PaginaParte}[4]{%
+ \Scrivi{51}{#1}{20}{azzurro}{\ttfamily\hyperlink{#2}{p.\,#3}}
+ \Scrivi{151}{#1}{21.5}{chiaro}{\hyperlink{#2}{\adjustbox{max width=465\ACQu}{#4}}}}
+
+\title{Rumore e correzione degli errori}
+\subtitle{Canali, sindromi e memoria quantistica}
+\author{Marzio De Corato e Danilo Bruschi}
+\institute{Dipartimento di Informatica «Giovanni Degli Antoni», Università degli Studi di Milano}
+\date{}
+\hypersetup{pdftitle={Modulo 08. Rumore e correzione degli errori},
+ pdfsubject={Quantum e post-quantum computing. CC BY-NC-SA 4.0},
+ pdfauthor={Marzio De Corato e Danilo Bruschi},pdflang={it-IT},pdfstartview=Fit}
+
+\newcommand{\Schema}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{width=.99\linewidth,max totalheight=3.72cm}{\Grafico{#1}}}\par}
+\newcommand{\InColonna}[2]{%
+ \par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2cm}{\Grafico{#1}}}\par}
+\newcommand{\Tabella}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\renewcommand{\arraystretch}{1.16}\arrayrulecolor{bordo}#1}}\par\smallskip}
+\begin{document}
+
+\renewcommand{\Precedente}{slide68}
+\renewcommand{\Successivo}{slide2}
+% SLIDE [slide1] — Rumore e correzione degli errori
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[0]{Rumore e correzione degli errori}{cover}
+\begin{frame}[label=slide1]{Rumore e correzione degli errori}
+\begin{PaginaACQ}
+  \Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULO 08\quad/\quad INFORMAZIONE QUANTISTICA}
+  \Linea[griglia]{54}{105}{1226}{105}{2}
+  \Marchio{862}{181}{345}
+  \Scrivi{51}{278.5}{64}{chiaro}{\TitoliACQ Rumore e\\\TitoliACQ \textcolor{azzurro}{correzione degli errori}}
+  \Scrivi{55}{440}{27}{testo}{Canali, sindromi e memoria quantistica}
+  \Scrivi{55}{495.73}{23.33}{secondario}{Quantum e post-quantum computing}
+  \Linea[griglia]{54}{613}{1226}{613}{2}
+  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+  \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+\renewcommand{\Precedente}{slide1}
+\renewcommand{\Successivo}{slide3}
+% SLIDE [slide2] — Indice della dispensa
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[0]{Indice della dispensa}{m08.slide2}
+\begin{frame}[label=slide2]{Indice della dispensa}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\Scrivi{51}{125}{46}{chiaro}{\TitoliACQ Indice della dispensa}
+\Voce{196}{slide3}{01}{Stati e canali di rumore}{Coerenza, parità e probabilità di errore}{3–15}
+\Voce{261}{slide16}{02}{Dimensione e profondità}{Fedeltà, concatenazione e correlazioni}{16–28}
+\Voce{326}{slide29}{03}{Circuiti e misure}{Dalle porte ai conteggi sperimentali}{29–41}
+\Voce{391}{slide42}{04}{Verifica dei modelli}{Controlli, errori di fase e decoerenza}{42–54}
+\Voce{456}{slide55}{05}{Memoria e caratterizzazione}{Codici, tempi di coerenza e dati sperimentali}{55–67}
+\Voce{521}{slide68}{R}{Riferimenti}{Dispense, notebook e letture}{68}
+\Scrivi{51}{599}{20.5}{secondario}{Prerequisiti\quad Matrici, probabilità, porte di Pauli e misure}
+\Scrivi[east]{1227}{599}{21}{azzurro}{\hyperlink{slide11}{Tabella delle sindromi, p. 11}}
+\end{PaginaACQ}
+\end{frame}
+
+% CAPITOLO 01 — Stati e canali di rumore
+\renewcommand{\Precedente}{slide2}
+\renewcommand{\Successivo}{slide16}
+% SLIDE [slide3] — Stati e canali di rumore
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[0]{Stati e canali di rumore}{cap1}
+\begin{frame}[label=slide3]{Stati e canali di rumore}
+\begin{PaginaACQ}
+\TitoloParte{3}{01}{Stati e canali\\\TitoliACQ di rumore}{Coerenza, parità e\\probabilità di errore}
+\QuadroParte{m08:008:dalla-fase-alla-probabilita-di-lettura}{L’effetto del rumore di fase sulle frange}
+\PaginaParte{533}{slide6}{6}{Operatori di Kraus e conservazione della traccia}
+\PaginaParte{581}{slide11}{11}{Due parità per localizzare un’inversione}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide4] — Una matrice per lo stato del qubit
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{Una matrice per lo stato del qubit}{m08.slide4}
+\begin{frame}[label=slide4]{Una matrice per lo stato del qubit}
+\Testata{4}{\insertframetitle}
+\Lezione{%
+Un qubit preparato in $\ket{+}$ e una miscela in parti uguali di $\ket0$ e $\ket1$ danno le stesse frequenze se misuriamo $Z$. Le due matrici densità hanno la stessa diagonale.
+\Stacco
+\Calcolo{\rho_+=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad \rho_m=\tfrac12\begin{pmatrix}1&0\\0&1\end{pmatrix}}
+\Stacco
+Gli elementi fuori diagonale descrivono la coerenza nella base scelta. Qui permettono di prevedere l’esito di una misura di $X$.%
+}{%
+Per uno stato puro $\rho=\ket\psi\bra\psi$. Per un insieme di preparazioni si fa la media dei proiettori con le rispettive probabilità.%
+}
+\note{L8-01. Una matrice per lo stato del qubit.}
+\end{frame}
+
+% SLIDE [slide5] — Una misura che distingue le preparazioni
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{Una misura che distingue le preparazioni}{m08.slide5}
+\begin{frame}[label=slide5]{Una misura che distingue le preparazioni}
+\Testata{5}{\insertframetitle}
+\Lezione{%
+Applichiamo $H$ subito prima della lettura in base $Z$. Questa sequenza misura $X$ sullo stato iniziale. Dato che $H\ket+=\ket0$, nel primo caso otteniamo sempre zero.
+\Stacco
+\Calcolo{P(0)=\bra+\rho\ket+,\qquad P_{\rm puro}(0)=1,\quad P_{\rm miscela}(0)=\tfrac12}
+\Stacco
+La purezza $P=\mathrm{Tr}(\rho^2)$ vale $1$ per il proiettore e $1/2$ per $I/2$. Per un qubit, gli autovalori della matrice densità sono $\lambda$ e $1-\lambda$.%
+}{%
+Il minimo di $\lambda^2+(1-\lambda)^2$ si raggiunge per $\lambda=1/2$. La purezza vale uno solo agli estremi.%
+}
+\note{L8-01. Una misura che distingue le preparazioni.}
+\end{frame}
+
+% SLIDE [slide6] — Operatori di Kraus e conservazione della traccia
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{Operatori di Kraus e conservazione della traccia}{m08.slide6}
+\begin{frame}[label=slide6]{Operatori di Kraus e conservazione della traccia}
+\Testata{6}{\insertframetitle}
+\Lezione{%
+Un canale trasforma la matrice densità. La rappresentazione di Kraus somma i contributi dei diversi esiti quando ignoriamo quale esito si sia verificato.
+\Stacco
+\Calcolo{\mathcal E(\rho)=\sum_j K_j\rho K_j^\dagger,\qquad \sum_j K_j^\dagger K_j=I}
+\Stacco
+Per un’inversione di bit con probabilità $p$ scegliamo $K_0=\sqrt{1-p}\,I$ e $K_1=\sqrt p\,X$. Applicando il canale a $\ket0$ si legge uno con probabilità $p$.%
+}{%
+La proprietà ciclica della traccia dà $\mathrm{Tr}\,\mathcal E(\rho)=\mathrm{Tr}(\rho\sum_j K_j^\dagger K_j)$. La seconda uguaglianza garantisce la normalizzazione.%
+}
+\note{L8-02. Operatori di Kraus e conservazione della traccia.}
+\end{frame}
+
+% SLIDE [slide7] — Quattro modelli di rumore
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{Quattro modelli di rumore}{m08.slide7}
+\begin{frame}[label=slide7]{Quattro modelli di rumore}
+\Testata{7}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+L’inversione di bit scambia le popolazioni. L’inversione di fase cambia il segno delle coerenze. Per la depolarizzazione adottiamo la convenzione seguente, con $0\le p\le1$.
+\Stacco
+\Calcolo{\mathcal D_p(\rho)=(1-p)\rho+p\,I/2}
+\Stacco
+Nello smorzamento di ampiezza, un qubit eccitato decade con probabilità $\gamma$. Lo stato fondamentale resta invariato.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Canale & $P(1\mid 0)$ & $P(0\mid 1)$\\\midrule
+Bit $X$ & $p$ & $p$\\
+Fase $Z$ & $0$ & $0$\\
+Depol. & $p/2$ & $p/2$\\
+Smorzamento & $0$ & $\gamma$\\
+\bottomrule\end{tabular}}
+\Didascalia{Probabilità di transizione nella base di calcolo.}%
+}%
+}{%
+Con questa convenzione la probabilità complessiva di applicare una Pauli diversa da $I$ nella depolarizzazione è $3p/4$.%
+}
+\note{L8-02. Quattro modelli di rumore.}
+\end{frame}
+
+% SLIDE [slide8] — Dalla fase alla probabilità di lettura
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{Dalla fase alla probabilità di lettura}{m08.slide8}
+\begin{frame}[label=slide8]{Dalla fase alla probabilità di lettura}
+\Testata{8}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Prepariamo $\ket+$, applichiamo $R_z(\varphi)$ e inseriamo un’inversione $Z$ con probabilità $p$. Una seconda Hadamard converte la fase relativa in uno sbilanciamento fra gli esiti.
+\Stacco
+\Calcolo{P(0\mid\varphi)=\frac{1+(1-2p)\cos\varphi}{2}}
+\Stacco
+Senza inversione il termine in coseno è positivo a $\varphi=0$. Se si verifica $Z$, il segno cambia. La media pesata dei due casi dà la curva osservata.%
+}{.411}{%
+\InColonna{m08:008:dalla-fase-alla-probabilita-di-lettura}{5.8}%
+}%
+}{%
+A $p=1/2$ ogni fase produce la stessa probabilità di lettura. La frangia scompare.%
+}
+\note{L8-03. Dalla fase alla probabilità di lettura.}
+\end{frame}
+
+% SLIDE [slide9] — Visibilità e segno del contrasto
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{Visibilità e segno del contrasto}{m08.slide9}
+\begin{frame}[label=slide9]{Visibilità e segno del contrasto}
+\Testata{9}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Siano $M$ e $m$ il massimo e il minimo di $P(0\mid\varphi)$ durante una scansione completa. In questo modello $M+m=1$.
+\Stacco
+\Calcolo{V=\frac{M-m}{M+m}=\lvert1-2p\rvert}
+\Stacco
+Per $p=0{,}2$ e $p=0{,}8$ si ha $V=0{,}6$. Il massimo passa però da $\varphi=0$ a $\varphi=\pi$.%
+}{.411}{%
+\InColonna{m08:009:visibilita-e-segno-del-contrasto}{5.8}
+\Didascalia{La visibilità assume lo stesso valore nei due punti evidenziati.}%
+}%
+}{%
+Una misura a fase fissata distingue i due casi. A $\varphi=0$ le probabilità di zero sono rispettivamente $0{,}8$ e $0{,}2$.%
+}
+\note{L8-03. Visibilità e segno del contrasto.}
+\end{frame}
+
+% SLIDE [slide10] — La codifica a tre qubit
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{La codifica a tre qubit}{m08.slide10}
+\begin{frame}[label=slide10]{La codifica a tre qubit}
+\Testata{10}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Due CNOT con lo stesso controllo agiscono sul qubit iniziale e su due qubit preparati in $\ket0$. La linearità del circuito determina l’uscita per ogni coppia di ampiezze.
+\Stacco
+\Calcolo{(\alpha\ket0+\beta\ket1)\ket{00}\longmapsto\alpha\ket{000}+\beta\ket{111}}
+\Stacco
+Se $\alpha\beta\ne0$, il prodotto $\ket\psi^{\otimes3}$ conterrebbe anche $\ket{001}$ con ampiezza $\alpha^2\beta$. Il circuito assegna ampiezza nulla a questa parola.%
+}{.411}{%
+\InColonna{m08:010:la-codifica-a-tre-qubit}{5.8}
+\Didascalia{La prima CNOT agisce sui fili 0 e 1, la seconda sui fili 0 e 2.}%
+}%
+}{%
+Le ampiezze relative si conservano nel registro completo. Ogni singolo qubit ha matrice ridotta diagonale.%
+}
+\note{L8-04. La codifica a tre qubit.}
+\end{frame}
+
+% SLIDE [slide11] — Due parità per localizzare un’inversione
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{Due parità per localizzare un’inversione}{m08.slide11}
+\begin{frame}[label=slide11]{Due parità per localizzare un’inversione}
+\Testata{11}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Numeriamo i fili da sinistra a destra, $q_0,q_1,q_2$. La sindrome riporta nell’ordine le parità delle coppie adiacenti.
+\Stacco
+\Calcolo{s=(q_0\oplus q_1,\ q_1\oplus q_2)}
+\Stacco
+L’errore centrale cambia entrambe le parità. Le parole $010$ e $101$ danno quindi lo stesso esito $11$.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lccc@{}}\toprule\rowcolor{fondoA}Errore & $s_{01}$ & $s_{12}$ & Recupero\\\midrule
+$I$ & 0 & 0 & $I$\\
+$X_0$ & 1 & 0 & $X_0$\\
+$X_1$ & 1 & 1 & $X_1$\\
+$X_2$ & 0 & 1 & $X_2$\\
+\bottomrule\end{tabular}}
+\Didascalia{La diagnosi presuppone al massimo una sola inversione.}%
+}%
+}{%
+A pagina 64 del Modulo 07 la sindrome è scritta come $(s_{21},s_{10})$. Qui usiamo $(s_{01},s_{12})$. Per lo stesso filo si scambiano i due bit.%
+}
+\note{L8-04. Due parità per localizzare un’inversione.}
+\end{frame}
+
+% SLIDE [slide12] — La probabilità di errore logico
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{La probabilità di errore logico}{m08.slide12}
+\begin{frame}[label=slide12]{La probabilità di errore logico}
+\Testata{12}{\insertframetitle}
+\Lezione{%
+Ogni qubit subisce un’inversione $X$ con probabilità $p$, indipendentemente dagli altri. La correzione ideale fallisce se il blocco contiene due o tre inversioni.
+\Stacco
+\Calcolo{f_3(p)=\binom32p^2(1-p)+p^3=3p^2-2p^3}
+\Stacco
+Due inversioni sui fili esterni producono la stessa sindrome di un’inversione centrale. Il recupero applica $X$ al filo centrale e completa lo scambio delle due parole logiche.%
+}{%
+Per $p=0{,}1$ i due contributi valgono $0{,}027$ e $0{,}001$. Il tasso di errore logico è il $2{,}8\%$.%
+}
+\note{L8-05. La probabilità di errore logico.}
+\end{frame}
+
+% SLIDE [slide13] — Quando conviene codificare
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{Quando conviene codificare}{m08.slide13}
+\begin{frame}[label=slide13]{Quando conviene codificare}
+\Testata{13}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Confrontiamo il blocco corretto con un solo qubit esposto allo stesso rumore per lo stesso intervallo. Il vantaggio è la differenza fra i due tassi di errore.
+\Stacco
+\Calcolo{p-f_3(p)=p(1-p)(1-2p)}
+\Stacco
+Il guadagno è positivo per $0<p<1/2$. A $p=1/2$ le due strategie sbagliano con la stessa probabilità.%
+}{.411}{%
+\InColonna{m08:013:quando-conviene-codificare}{5.8}%
+}%
+}{%
+Per $p>1/2$ la maggioranza ordinaria peggiora il risultato, salvo l’uguaglianza a $p=1$. Qui il recupero è fissato in anticipo.%
+}
+\note{L8-05. Quando conviene codificare.}
+\end{frame}
+
+% SLIDE [slide14] — Un modello di concatenazione
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{Un modello di concatenazione}{m08.slide14}
+\begin{frame}[label=slide14]{Un modello di concatenazione}
+\Testata{14}{\insertframetitle}
+\Lezione{%
+Chiamiamo $p_\ell$ la probabilità di errore al livello $\ell$. Se un guasto isolato si corregge, il primo contributo al fallimento può provenire da coppie di guasti.
+\Stacco
+\Calcolo{p_{\ell+1}=c\,p_\ell^2,\qquad c>0}
+\Stacco
+Per $p_\ell>0$ il rapporto fra due livelli consecutivi è $c\,p_\ell$. Il punto fisso positivo vale $1/c$. Con $c=100$ si ottiene $0{,}01$.%
+}{%
+La ricorrenza approssima un regime di errori rari. Appena il termine quadratico supera uno perde anche il significato di probabilità.%
+}
+\note{L8-06. Un modello di concatenazione.}
+\end{frame}
+
+% SLIDE [slide15] — Quanti qubit richiedono i livelli
+\renewcommand{\ParteCorrente}{STATI E CANALI}
+\pdfbookmark[1]{Quanti qubit richiedono i livelli}{m08.slide15}
+\begin{frame}[label=slide15]{Quanti qubit richiedono i livelli}
+\Testata{15}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Supponiamo che ciascun qubit venga sostituito da un blocco di sette. In questo conteggio entrano soltanto i qubit che conservano il dato. Poniamo $p_0=10^{-3}$ e $c=100$.
+\Stacco
+\Calcolo{Q_\ell=7^\ell,\qquad p_\ell=(c\,p_0)^{2^\ell}/c}
+\Stacco
+A tre livelli il modello richiede 343 qubit per il dato. A quattro ne richiede 2\,401. Il salto dipende dal livello intero scelto.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Livello & Qubit & Errore\\\midrule
+0 & 1 & $10^{-3}$\\
+1 & 7 & $10^{-4}$\\
+2 & 49 & $10^{-6}$\\
+3 & 343 & $10^{-10}$\\
+4 & 2\,401 & $10^{-18}$\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+Per dimensionare una memoria occorre specificare il tasso obiettivo. Vanno poi contati a parte i qubit necessari alle misure.%
+}
+\note{L8-06. Quanti qubit richiedono i livelli.}
+\end{frame}
+
+% CAPITOLO 02 — Dimensione e profondità
+\renewcommand{\Precedente}{slide3}
+\renewcommand{\Successivo}{slide29}
+% SLIDE [slide16] — Dimensione e profondità
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[0]{Dimensione e profondità}{cap2}
+\begin{frame}[label=slide16]{Dimensione e profondità}
+\begin{PaginaACQ}
+\TitoloParte{16}{02}{Dimensione e\\\TitoliACQ profondità}{Fedeltà, concatenazione\\e correlazioni}
+\QuadroParte{m08:023:il-rumore-accumulato-con-la-profondita}{Decadimento della fedeltà con la profondità}
+\PaginaParte{533}{slide20}{20}{Lo stesso rumore su blocchi diversi}
+\PaginaParte{581}{slide26}{26}{La stessa probabilità per filo}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide17] — Fedeltà rispetto a uno stato puro
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{Fedeltà rispetto a uno stato puro}{m08.slide17}
+\begin{frame}[label=slide17]{Fedeltà rispetto a uno stato puro}
+\Testata{17}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Vogliamo conservare $\ket+$. La fedeltà misura la probabilità di ritrovare quel preciso stato con una misura nella base che lo contiene. Usiamo la convenzione quadratica.
+\Stacco
+\Calcolo{F=\bra+\rho\ket+}
+\Stacco
+Un’inversione $X$ lascia $\ket+$ invariato. Un’inversione $Z$ lo trasforma in $\ket-$, ortogonale allo stato iniziale. I due canali danno quindi curve diverse al variare di $p$.%
+}{.411}{%
+\InColonna{m08:017:fedelta-rispetto-a-uno-stato-puro}{5.8}%
+}%
+}{%
+Per caratterizzare un canale serve più di una preparazione. Con il solo ingresso $\ket+$ un errore $X$ passa inosservato.%
+}
+\note{L8-07. Fedeltà rispetto a uno stato puro.}
+\end{frame}
+
+% SLIDE [slide18] — Uno stato puro può essere ortogonale al bersaglio
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{Uno stato puro può essere ortogonale al bersaglio}{m08.slide18}
+\begin{frame}[label=slide18]{Uno stato puro può essere ortogonale al bersaglio}
+\Testata{18}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Dopo un’inversione di fase casuale lo stato è una miscela di $\ket+$ e $\ket-$ con pesi $1-p$ e $p$. La purezza dipende dallo spettro della miscela.
+\Stacco
+\Calcolo{P=(1-p)^2+p^2,\qquad F=1-p}
+\Stacco
+Per $p=1$ lo stato finale è sempre $\ket-$. La purezza ritorna a uno, mentre la fedeltà scende a zero.%
+}{.411}{%
+\InColonna{m08:018:uno-stato-puro-puo-essere-ortogonale-al-bersag}{5.8}%
+}%
+}{%
+A $p=1/2$ sia $P$ sia $F$ valgono $1/2$. L’uguaglianza in quel punto non rende intercambiabili le due grandezze.%
+}
+\note{L8-07. Uno stato puro può essere ortogonale al bersaglio.}
+\end{frame}
+
+% SLIDE [slide19] — La maggioranza su un blocco dispari
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{La maggioranza su un blocco dispari}{m08.slide19}
+\begin{frame}[label=slide19]{La maggioranza su un blocco dispari}
+\Testata{19}{\insertframetitle}
+\Lezione{%
+Un blocco di $n=2t+1$ qubit tollera fino a $t$ inversioni. Con errori indipendenti di uguale probabilità $p$, il numero $K$ di inversioni ha distribuzione binomiale.
+\Stacco
+\Calcolo{f_n(p)=\Pr(K\ge t+1)=\sum_{k=t+1}^{n}\binom nk p^k(1-p)^{n-k}}
+\Stacco
+Per cinque qubit il primo evento sfavorevole ha tre errori. Le dieci terne di fili danno il termine $10p^3(1-p)^2$. Si sommano poi le cinque quaterne e il caso con cinque errori.%
+}{%
+Per $p$ piccolo il primo termine dell’espansione è $\binom{2t+1}{t+1}p^{t+1}$. Il coefficiente conta le configurazioni minime che superano la capacità del codice.%
+}
+\note{L8-08. La maggioranza su un blocco dispari.}
+\end{frame}
+
+% SLIDE [slide20] — Lo stesso rumore su blocchi diversi
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{Lo stesso rumore su blocchi diversi}{m08.slide20}
+\begin{frame}[label=slide20]{Lo stesso rumore su blocchi diversi}
+\Testata{20}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Fissiamo $p=0{,}1$ e consideriamo una sola finestra di memoria. La lettura delle parità e il recupero sono ideali.
+\Stacco
+\Calcolo{f_5(p)=10p^3-15p^4+6p^5}
+\Stacco
+Passando da tre a cinque qubit il tasso scende da $0{,}028$ a $0{,}00856$. Nel modello considerato si risparmiano circa 19 errori ogni mille blocchi.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Fili & Errori tollerati & $f_n(0{,}1)$\\\midrule
+1 & 0 & 0,100000\\
+3 & 1 & 0,028000\\
+5 & 2 & 0,008560\\
+7 & 3 & 0,002728\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+Il confronto mantiene fissa la probabilità per filo. Se aumentano il tempo di attesa o gli errori delle porte, il calcolo va rivisto.%
+}
+\note{L8-08. Lo stesso rumore su blocchi diversi.}
+\end{frame}
+
+% SLIDE [slide21] — La distanza dalla soglia
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{La distanza dalla soglia}{m08.slide21}
+\begin{frame}[label=slide21]{La distanza dalla soglia}
+\Testata{21}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+La variabile $u_\ell=c\,p_\ell$ trasforma la ricorrenza quadratica in una successione di quadrati. A ogni livello raddoppia l’esponente del dato iniziale.
+\Stacco
+\Calcolo{u_{\ell+1}=u_\ell^2,\qquad u_\ell=u_0^{2^\ell}}
+\Stacco
+Con $u_0=0{,}95$ dopo quattro livelli resta circa $0{,}440$. Partendo da $0{,}5$ si scende invece a circa $0{,}0000153$.%
+}{.411}{%
+\InColonna{m08:021:la-distanza-dalla-soglia}{5.8}
+\Didascalia{I livelli ammessi sono interi.}%
+}%
+}{%
+Le due successioni convergono a zero con velocità molto diverse. La distanza iniziale dalla soglia incide sul numero di livelli richiesti.%
+}
+\note{L8-09. La distanza dalla soglia.}
+\end{frame}
+
+% SLIDE [slide22] — Il primo livello che raggiunge l’obiettivo
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{Il primo livello che raggiunge l’obiettivo}{m08.slide22}
+\begin{frame}[label=slide22]{Il primo livello che raggiunge l’obiettivo}
+\Testata{22}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Fissiamo $c=100$ e chiediamo $p_\ell\le10^{-15}$. Per $0<u_0<1$ la condizione equivale a un limite inferiore per $2^\ell$.
+\Stacco
+\Calcolo{u_0^{2^\ell}\le10^{-13}\quad\Longleftrightarrow\quad 2^\ell\ge\frac{\ln(10^{-13})}{\ln u_0}}
+\Stacco
+Per $u_0=0{,}1$ occorrono quattro livelli. Per $u_0=0{,}95$ ne occorrono dieci. In entrambi i casi si verifica il risultato anche al livello precedente.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}$u_0$ & $2^\ell$ minimo ammesso & Livello\\\midrule
+0,10 & 16 & 4\\
+0,50 & 64 & 6\\
+0,90 & 512 & 9\\
+0,95 & 1\,024 & 10\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+Se $u_0\ge1$ il modello non riduce l’errore. Una ricerca del livello minimo deve distinguere questo caso da un limite di iterazioni troppo basso.%
+}
+\note{L8-09. Il primo livello che raggiunge l’obiettivo.}
+\end{frame}
+
+% SLIDE [slide23] — Il rumore accumulato con la profondità
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{Il rumore accumulato con la profondità}{m08.slide23}
+\begin{frame}[label=slide23]{Il rumore accumulato con la profondità}
+\Testata{23}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Tra due letture ideali applichiamo $d$ volte il canale depolarizzante di \Rimando{slide7}{pagina 7}. A ogni passo la differenza tra $\rho$ e $I/2$ si riduce di un fattore $1-p$.
+\Stacco
+\Calcolo{\rho_d-I/2=(1-p)^d(\rho_0-I/2)}
+\Stacco
+Per un ingresso puro la fedeltà vale $F_d=[1+(1-p)^d]/2$. La componente che decade fino a zero per $p>0$ è il contrasto $2F_d-1$.%
+}{.411}{%
+\InColonna{m08:023:il-rumore-accumulato-con-la-profondita}{5.8}%
+}%
+}{%
+Quando lo stato si avvicina a $I/2$, la probabilità di ritrovare il bersaglio tende a $1/2$.%
+}
+\note{L8-10. Il rumore accumulato con la profondità.}
+\end{frame}
+
+% SLIDE [slide24] — Una profondità utile per la memoria
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{Una profondità utile per la memoria}{m08.slide24}
+\begin{frame}[label=slide24]{Una profondità utile per la memoria}
+\Testata{24}{\insertframetitle}
+\Lezione{%
+Fissiamo la fedeltà minima a $0{,}90$ e il parametro del canale a $0{,}01$. La memoria è accettabile finché il contrasto resta almeno $0{,}80$.
+\Stacco
+\Calcolo{0{,}99^d\ge0{,}80\quad\Longrightarrow\quad d\le\frac{\ln 0{,}80}{\ln 0{,}99}\simeq22{,}20}
+\Stacco
+Dopo 22 passi si ha $F_{22}\simeq0{,}9008$. Dopo 23 passi si scende a $F_{23}\simeq0{,}8968$.%
+}{%
+Qui un passo corrisponde a un’applicazione del canale. Per tradurre il risultato in tempo occorre conoscere la durata di ciascun passo.%
+}
+\note{L8-10. Una profondità utile per la memoria.}
+\end{frame}
+
+% SLIDE [slide25] — Un guasto che coinvolge il vicino
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{Un guasto che coinvolge il vicino}{m08.slide25}
+\begin{frame}[label=slide25]{Un guasto che coinvolge il vicino}
+\Testata{25}{\insertframetitle}
+\Lezione{%
+Tre fili formano un anello. Gli inneschi sui tre fili sono indipendenti, ciascuno con probabilità $p$. Ogni innesco inverte anche il filo successivo con probabilità condizionata $r$.
+\Stacco
+\Calcolo{p_{\rm filo}=p(1-pr)+(1-p)pr}
+\Stacco
+Un filo cambia se riceve una sola inversione fra quella propria e quella del vicino. Due inversioni sullo stesso filo si annullano perché $X^2=I$.%
+}{%
+Con $p=0{,}1$ e $r=0{,}5$ la probabilità marginale per filo sale a $0{,}14$. Per isolare l’effetto delle correlazioni occorre confrontare marginali uguali.%
+}
+\note{L8-11. Un guasto che coinvolge il vicino.}
+\end{frame}
+
+% SLIDE [slide26] — La stessa probabilità per filo
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{La stessa probabilità per filo}{m08.slide26}
+\begin{frame}[label=slide26]{La stessa probabilità per filo}
+\Testata{26}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Consideriamo un secondo modello. Con probabilità $r$ si estrae un solo bit di errore per tutti i fili. Negli altri casi si estraggono tre bit indipendenti. Ogni estrazione vale uno con probabilità $p$.
+\Stacco
+\Calcolo{P_{\rm L}=r\,p+(1-r)f_3(p)}
+\Stacco
+Se $p=0{,}1$ e $r=0{,}5$, la probabilità logica sale da $0{,}028$ a $0{,}064$ pur mantenendo $p$ su ciascun filo.%
+}{.411}{%
+\InColonna{m08:026:la-stessa-probabilita-per-filo}{5.8}
+\Didascalia{La quota di prove con errore comune varia da zero a uno.}%
+}%
+}{%
+Un’inversione comune scambia le parole logiche e lascia invariate entrambe le parità. La sindrome resta $00$.%
+}
+\note{L8-11. La stessa probabilità per filo.}
+\end{frame}
+
+% SLIDE [slide27] — La memoria del simulatore
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{La memoria del simulatore}{m08.slide27}
+\begin{frame}[label=slide27]{La memoria del simulatore}
+\Testata{27}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Un registro di $n$ qubit richiede $2^n$ ampiezze complesse. Una matrice densità memorizzata per intero contiene il quadrato di quel numero di elementi.
+\Stacco
+\Calcolo{B_{\psi}=16\cdot2^n,\qquad B_\rho=16\cdot4^n}
+\Stacco
+Le formule danno i byte occupati dai soli dati usando 16 byte per numero complesso. Un qubit in più raddoppia il vettore e quadruplica la matrice.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Qubit & Vettore & Matrice\\\midrule
+10 & 16 KiB & 16 MiB\\
+12 & 64 KiB & 256 MiB\\
+14 & 256 KiB & 4 GiB\\
+15 & 512 KiB & 16 GiB\\
+\bottomrule\end{tabular}}
+\Didascalia{$1\,\mathrm{GiB}=2^{30}$ byte.}%
+}%
+}{%
+Con 8 GiB a disposizione il solo vettore arriva a 29 qubit, la matrice a 14. Nel calcolo reale servono anche spazio di lavoro e memoria per il programma.%
+}
+\note{L8-12. La memoria del simulatore.}
+\end{frame}
+
+% SLIDE [slide28] — La media su traiettorie casuali
+\renewcommand{\ParteCorrente}{DIMENSIONE E PROFONDITÀ}
+\pdfbookmark[1]{La media su traiettorie casuali}{m08.slide28}
+\begin{frame}[label=slide28]{La media su traiettorie casuali}
+\Testata{28}{\insertframetitle}
+\Lezione{%
+Per simulare il canale di fase possiamo estrarre a ogni passo una delle due porte, $I$ oppure $Z$. Ogni esecuzione conserva un vettore di stato. Per stimare un’osservabile $A$ si mediano le attese finali.
+\Stacco
+\Calcolo{\widehat a=\frac1N\sum_{j=1}^N\bra{\psi_j}A\ket{\psi_j}}
+\Stacco
+Se partiamo da $\ket+$ e applichiamo il canale una volta, ogni traiettoria dà per $X$ il valore $+1$ oppure $-1$. La media attesa è $1-2p$.%
+}{%
+Con traiettorie indipendenti lo scarto tipo della media è $2\sqrt{p(1-p)/N}$. Una simulazione in sequenza usa meno memoria a costo di un’incertezza statistica.%
+}
+\note{L8-12. La media su traiettorie casuali.}
+\end{frame}
+
+% CAPITOLO 03 — Circuiti e misure
+\renewcommand{\Precedente}{slide16}
+\renewcommand{\Successivo}{slide42}
+% SLIDE [slide29] — Circuiti e misure
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[0]{Circuiti e misure}{cap3}
+\begin{frame}[label=slide29]{Circuiti e misure}
+\begin{PaginaACQ}
+\TitoloParte{29}{03}{Circuiti e\\\TitoliACQ misure}{Dalle porte ai\\conteggi sperimentali}
+\QuadroParte{m08:032:il-circuito-di-estrazione-della-sindrome}{Due ancille per leggere le parità}
+\PaginaParte{533}{slide30}{30}{Quante volte agisce il canale}
+\PaginaParte{581}{slide38}{38}{Il bilancio di una memoria a tre qubit}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide30] — Quante volte agisce il canale
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Quante volte agisce il canale}{m08.slide30}
+\begin{frame}[label=slide30]{Quante volte agisce il canale}
+\Testata{30}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Il circuito prepara $\ket+$ con $H$, esegue $d$ coppie $XX$ e chiude con $H$. Nel circuito ideale ogni coppia si annulla. Il modello di rumore assegna un canale a ciascuna porta $X$ e $H$ eseguita.
+\Stacco
+\Calcolo{P(0)=\frac{1+(1-p)^m}{2}}
+\Stacco
+Se tutte le porte restano nel circuito, $m=2d+2$. Per $d=5$ e $p=0{,}01$ si prevede $P(0)\simeq0{,}9432$. Usando solo le dieci $X$ si avrebbe invece $0{,}9522$.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Coppie $d$ & Porte $m$ & $P(0)$\\\midrule
+0 & 2 & 0,99005\\
+5 & 12 & 0,9432\\
+25 & 52 & 0,7965\\
+50 & 102 & 0,6794\\
+\bottomrule\end{tabular}}
+\Didascalia{Il conteggio include tutte le porte.}%
+}%
+}{%
+Nel confronto con Qiskit Aer contare le istruzioni dopo la compilazione. L’ottimizzazione può eliminare coppie di porte e cambiare il numero di applicazioni del canale.%
+}
+\note{L8-13. Quante volte agisce il canale.}
+\end{frame}
+
+% SLIDE [slide31] — Dal valore atteso ai conteggi
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Dal valore atteso ai conteggi}{m08.slide31}
+\begin{frame}[label=slide31]{Dal valore atteso ai conteggi}
+\Testata{31}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Se $k$ delle $N$ esecuzioni indipendenti danno zero, la frequenza osservata è $\hat F=k/N$. La sua dispersione dipende dalla probabilità teorica $F$ e dal numero di prove.
+\Stacco
+\Calcolo{\sigma_{\hat F}=\sqrt{\frac{F(1-F)}N}}
+\Stacco
+Con $F\simeq0{,}9432$ e $N=8192$ lo scarto tipo è circa $0{,}00256$. Uno scarto di $0{,}009$ supera tre volte questo valore.%
+}{.411}{%
+\InColonna{m08:031:dal-valore-atteso-ai-conteggi}{5.8}
+\Didascalia{Quadruplicare il campione dimezza lo scarto tipo.}%
+}%
+}{%
+Prima di aumentare il campione, confrontare circuito eseguito, porte rumorose e parametro del canale. Più prove riducono le fluttuazioni casuali.%
+}
+\note{L8-13. Dal valore atteso ai conteggi.}
+\end{frame}
+
+% SLIDE [slide32] — Il circuito di estrazione della sindrome
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Il circuito di estrazione della sindrome}{m08.slide32}
+\begin{frame}[label=slide32]{Il circuito di estrazione della sindrome}
+\Testata{32}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Prepariamo due ancille in $\ket0$. La prima riceve due CNOT controllate da $q_0$ e $q_1$. La seconda riceve i controlli da $q_1$ e $q_2$.
+\Stacco
+\Calcolo{\ket{q_0q_1q_2}\ket{00}\longmapsto\ket{q_0q_1q_2}\ket{s_{01}s_{12}}}
+\Stacco
+Misuriamo le sole ancille. Per un’inversione sul filo centrale entrambe restituiscono uno.%
+}{.411}{%
+\InColonna{m08:032:il-circuito-di-estrazione-della-sindrome}{5.8}%
+}%
+}{%
+Nella stringa di uscita verificare quale bit classico compare a sinistra. Un test con errore sul filo 0 permette di individuare uno scambio.%
+}
+\note{L8-14. Il circuito di estrazione della sindrome.}
+\end{frame}
+
+% SLIDE [slide33] — La coerenza dopo la lettura delle parità
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{La coerenza dopo la lettura delle parità}{m08.slide33}
+\begin{frame}[label=slide33]{La coerenza dopo la lettura delle parità}
+\Testata{33}{\insertframetitle}
+\Lezione{%
+Un’inversione sul filo centrale trasforma le due parole logiche in $010$ e $101$. Le ancille assumono lo stesso stato per entrambe le componenti.
+\Stacco
+\Calcolo{\alpha\ket{010}\ket{11}+\beta\ket{101}\ket{11}=(\alpha\ket{010}+\beta\ket{101})\ket{11}}
+\Stacco
+La misura restituisce $11$ con certezza. Applicando $X_1$ al registro si ritrova la sovrapposizione iniziale, compresa la fase relativa fra $\alpha$ e $\beta$.%
+}{%
+Per verificare la fase preparare anche $\ket{-_{\rm L}}=(\ket{000}-\ket{111})/\sqrt2$. Dopo il recupero il prodotto $X_0X_1X_2$ deve avere valore atteso $-1$.%
+}
+\note{L8-14. La coerenza dopo la lettura delle parità.}
+\end{frame}
+
+% SLIDE [slide34] — Il costo di un ciclo di misura
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Il costo di un ciclo di misura}{m08.slide34}
+\begin{frame}[label=slide34]{Il costo di un ciclo di misura}
+\Testata{34}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Per estrarre due parità servono quattro CNOT. In condizioni ideali, porte che agiscono su coppie disgiunte possono occupare lo stesso intervallo di tempo.
+\Stacco
+\Calcolo{D_{\rm CX}\ge2}
+\Stacco
+Il filo centrale partecipa a due porte. La tabella mostra come raggiungere il limite se tutte le coppie richieste sono connesse e le operazioni disgiunte possono procedere insieme.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Strato & Ancilla $a$ & Ancilla $b$\\\midrule
+1 & $q_0\to a$ & $q_1\to b$\\
+2 & $q_1\to a$ & $q_2\to b$\\
+\bottomrule\end{tabular}}
+\Didascalia{La freccia va dal controllo al bersaglio di ciascuna CNOT.}%
+}%
+}{%
+Il conteggio riguarda la sola estrazione. Preparazione, lettura, azzeramento e recupero contribuiscono separatamente alla durata del ciclo.%
+}
+\note{L8-15. Il costo di un ciclo di misura.}
+\end{frame}
+
+% SLIDE [slide35] — Quanto rumore può introdurre il recupero
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Quanto rumore può introdurre il recupero}{m08.slide35}
+\begin{frame}[label=slide35]{Quanto rumore può introdurre il recupero}
+\Testata{35}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Supponiamo che ciascuna CNOT abbia probabilità di guasto $g$ e che gli altri passi siano ideali. La probabilità di almeno un guasto nelle quattro porte è al più $4g$.
+\Stacco
+\Calcolo{P_{\rm fallimento}\le f_3(p)+4g}
+\Stacco
+Con $p=0{,}01$ si ha $f_3=0{,}000298$. Il limite è inferiore a $p$ se $g<0{,}0024255$. In questo intervallo il confronto garantisce un vantaggio.%
+}{.411}{%
+\InColonna{m08:035:quanto-rumore-puo-introdurre-il-recupero}{5.8}%
+}%
+}{%
+È una condizione sufficiente. Sopra il limite occorre studiare quali guasti si propagano fino al dato logico.%
+}
+\note{L8-15. Quanto rumore può introdurre il recupero.}
+\end{frame}
+
+% SLIDE [slide36] — Tre rappresentazioni della stessa parità
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Tre rappresentazioni della stessa parità}{m08.slide36}
+\begin{frame}[label=slide36]{Tre rappresentazioni della stessa parità}
+\Testata{36}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+In una simulazione matriciale la parità fra due fili corrisponde all’osservabile $Z_iZ_j$. Il suo autovalore è $+1$ per bit uguali e $-1$ per bit diversi.
+\Stacco
+\Calcolo{\Pi_s=\frac{I+(-1)^s Z_iZ_j}{2},\qquad s\in\{0,1\}}
+\Stacco
+Un circuito può trasferire la parità a un’ancilla. Una descrizione ad alto livello può esprimere direttamente la misura congiunta.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lc@{}}\toprule\rowcolor{fondoA}Ambiente & Parità\\\midrule
+C++ & Prodotti di matrici\\
+Qiskit & CNOT e lettura\\
+Q\# & Misura di $ZZ$\\
+\bottomrule\end{tabular}}
+\Didascalia{Tre scelte di rappresentazione per lo stesso esperimento.}%
+}%
+}{%
+Per un confronto fra implementazioni vanno specificati sia il bit restituito sia lo stato del dato condizionato all’esito.%
+}
+\note{L8-16. Tre rappresentazioni della stessa parità.}
+\end{frame}
+
+% SLIDE [slide37] — Un test comune per le tre implementazioni
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Un test comune per le tre implementazioni}{m08.slide37}
+\begin{frame}[label=slide37]{Un test comune per le tre implementazioni}
+\Testata{37}{\insertframetitle}
+\Lezione{%
+Prepariamo $\ket{\psi_{\rm L}}=(\ket{000}+i\ket{111})/\sqrt2$ e applichiamo $X_0$. Con l’ordine scelto a \Rimando{slide11}{pagina 11} la sindrome prevista è $10$.
+\Stacco
+\Calcolo{\ket{\psi_{\rm err}}=\frac{\ket{100}+i\ket{011}}{\sqrt2}}
+\Stacco
+Dopo il recupero invertiamo la codifica. Sul primo qubit applichiamo $S^\dagger$ e poi $H$, con $S=\mathrm{diag}(1,i)$. La lettura deve restituire zero con certezza.%
+}{%
+Se la fase è andata perduta e resta una miscela equiprobabile, lo stesso test dà zero solo nella metà delle prove.%
+}
+\note{L8-16. Un test comune per le tre implementazioni.}
+\end{frame}
+
+% SLIDE [slide38] — Il bilancio di una memoria a tre qubit
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Il bilancio di una memoria a tre qubit}{m08.slide38}
+\begin{frame}[label=slide38]{Il bilancio di una memoria a tre qubit}
+\Testata{38}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Una memoria conserva un qubit logico e legge le parità una volta. Con due ancille distinte il registro raggiunge cinque qubit simultanei.
+\Stacco
+\Calcolo{Q_{\rm picco}=3+2=5}
+\Stacco
+La codifica richiede due CNOT. L’estrazione ne richiede altre quattro. Usiamo due bit classici per registrare l’esito e al più una correzione $X$.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Operazione & CNOT & Letture\\\midrule
+Codifica & 2 & 0\\
+Sindrome & 4 & 2\\
+Recupero & 0 & 0\\
+Totale & 6 & 2\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+Il numero di qubit simultanei e il numero di operazioni rispondono a domande diverse. Per il primo conta la durata di utilizzo di ciascun filo.%
+}
+\note{L8-17. Esempio autonomo di memoria quantistica.}
+\end{frame}
+
+% SLIDE [slide39] — Il riuso di una sola ancilla
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Il riuso di una sola ancilla}{m08.slide39}
+\begin{frame}[label=slide39]{Il riuso di una sola ancilla}
+\Testata{39}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Leggiamo la prima parità, memorizziamo l’esito e riportiamo l’ancilla in $\ket0$. Lo stesso filo può ora raccogliere la seconda parità.
+\Stacco
+\Calcolo{Q_{\rm picco}=3+1=4}
+\Stacco
+Le quattro CNOT condividono l’ancilla e devono svolgersi in successione. Nel frattempo i tre fili del dato rimangono esposti al rumore.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Risorsa & Due ancille & Una\\\midrule
+Qubit di picco & 5 & 4\\
+CNOT & 4 & 4\\
+Strati di CNOT & 2 & 4\\
+Letture in serie & 1 & 2\\
+\bottomrule\end{tabular}}
+\Didascalia{Si considera una sola estrazione.}%
+}%
+}{%
+Per scegliere tra le due soluzioni occorre misurare anche il tempo della lettura intermedia e dell’azzeramento.%
+}
+\note{L8-17. Esempio autonomo di memoria quantistica.}
+\end{frame}
+
+% SLIDE [slide40] — Un protocollo riproducibile
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Un protocollo riproducibile}{m08.slide40}
+\begin{frame}[label=slide40]{Un protocollo riproducibile}
+\Testata{40}{\insertframetitle}
+\Lezione{%
+Prepariamo $\ket{0_{\rm L}}$ e simuliamo inversioni indipendenti con $p=0{,}1$. Per ciascuna delle 200\,000 prove registriamo se la maggioranza restituisce uno. Il riferimento analitico è $f_3(p)=0{,}028$.
+\Stacco
+\Calcolo{\mathbb E[K]=N f_3(p)=5\,600,\qquad \sigma_K=\sqrt{N f_3(p)(1-f_3(p))}\simeq73{,}8}
+\Stacco
+Il numero 5\,600 è il conteggio atteso. Nel resoconto della simulazione vanno riportati il conteggio ottenuto, il generatore, il seme, le versioni e la regola di decisione.%
+}{%
+Una seconda serie con seme diverso verifica la stabilità del risultato. Conservare i conteggi grezzi permette di ricalcolare le frequenze.%
+}
+\note{L8-18. Un protocollo riproducibile.}
+\end{frame}
+
+% SLIDE [slide41] — Come leggere un confronto numerico
+\renewcommand{\ParteCorrente}{CIRCUITI E MISURE}
+\pdfbookmark[1]{Come leggere un confronto numerico}{m08.slide41}
+\begin{frame}[label=slide41]{Come leggere un confronto numerico}
+\Testata{41}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Per uno stesso esperimento distinguiamo la previsione esatta dalla stima ricavata da un campione. Usiamo come esempio didattico un conteggio ipotetico di 5\,680 errori.
+\Stacco
+\Calcolo{\hat f=\frac{5680}{200\,000}=0{,}0284}
+\Stacco
+Rispetto alla previsione di \Rimando{slide40}{pagina 40} lo scarto è di 80 errori, circa $1{,}08$ deviazioni standard. Il dato è compatibile con le fluttuazioni attese.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lc@{}}\toprule\rowcolor{fondoA}Quantità & Valore\\\midrule
+Prove & 200\,000\\
+Errori attesi & 5\,600\\
+Esempio & 5\,680\\
+Scarto & 80\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+La compatibilità riguarda il modello e il campione descritti. Una misura su un dispositivo richiede anche il circuito eseguito e le condizioni di acquisizione.%
+}
+\note{L8-18. Come leggere un confronto numerico.}
+\end{frame}
+
+% CAPITOLO 04 — Verifica dei modelli
+\renewcommand{\Precedente}{slide29}
+\renewcommand{\Successivo}{slide55}
+% SLIDE [slide42] — Verifica dei modelli
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[0]{Verifica dei modelli}{cap4}
+\begin{frame}[label=slide42]{Verifica dei modelli}
+\begin{PaginaACQ}
+\TitoloParte{42}{04}{Verifica dei\\\TitoliACQ modelli}{Controlli, errori di\\fase e decoerenza}
+\QuadroParte{m08:045:un-errore-di-fase-invisibile-alle-parita}{La base del codice cambia il tasso di errore}
+\PaginaParte{533}{slide43}{43}{La scelta del termine di confronto}
+\PaginaParte{581}{slide53}{53}{L’ambiente conserva informazione sul qubit}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide43] — La scelta del termine di confronto
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{La scelta del termine di confronto}{m08.slide43}
+\begin{frame}[label=slide43]{La scelta del termine di confronto}
+\Testata{43}{\insertframetitle}
+\Lezione{%
+Una simulazione dichiara di confrontare un qubit con un blocco corretto. In entrambi i rami genera tre bit rumorosi e restituisce il voto di maggioranza.
+\Stacco
+\Calcolo{P_{\rm A}=P_{\rm B}=f_3(p)}
+\Stacco
+La statistica calcolata sui due rami coincide per costruzione. Una differenza fra i campioni riflette soltanto le fluttuazioni delle prove.%
+}{%
+Per misurare il vantaggio della codifica, il ramo di controllo deve conservare e leggere un solo qubit per lo stesso intervallo.%
+}
+\note{L8-19. La scelta del termine di confronto.}
+\end{frame}
+
+% SLIDE [slide44] — Una prova di controllo con numeri noti
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{Una prova di controllo con numeri noti}{m08.slide44}
+\begin{frame}[label=slide44]{Una prova di controllo con numeri noti}
+\Testata{44}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Scegliamo $p=0{,}2$. Per ogni prova generiamo un’inversione nel ramo con un solo qubit e tre inversioni indipendenti nel ramo codificato.
+\Stacco
+\Calcolo{f_3(0{,}2)=0{,}104}
+\Stacco
+Su mille prove ci aspettiamo 200 errori nel controllo e 104 nel blocco. Se entrambi danno circa 104, conviene ispezionare la regola di lettura del controllo.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Ramo & $P_{\rm err}$ & Attesi su mille\\\midrule
+Un filo & 0,200 & 200\\
+Tre fili & 0,104 & 104\\
+Differenza & 0,096 & 96\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+A $p=1/2$ i due rami danno lo stesso tasso anche se il programma è corretto. Un test sensibile al difetto richiede un valore interno diverso da $1/2$.%
+}
+\note{L8-19. Una prova di controllo con numeri noti.}
+\end{frame}
+
+% SLIDE [slide45] — Un errore di fase invisibile alle parità
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{Un errore di fase invisibile alle parità}{m08.slide45}
+\begin{frame}[label=slide45]{Un errore di fase invisibile alle parità}
+\Testata{45}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Un’inversione $Z$ su qualunque filo lascia invariata $\ket{000}$ e cambia il segno di $\ket{111}$. Le due parità restano pari. L’effetto logico dipende dal numero di inversioni di fase.
+\Stacco
+\Calcolo{P_{Z,{\rm L}}=3p(1-p)^2+p^3=3p-6p^2+4p^3}
+\Stacco
+Con errori indipendenti il segno cambia se gli eventi sono uno o tre. Per $p=0{,}1$ la probabilità è $0{,}244$.%
+}{.411}{%
+\InColonna{m08:045:un-errore-di-fase-invisibile-alle-parita}{5.8}%
+}%
+}{%
+Il fattore tre vale al primo ordine per $p$ piccolo. A rumore finito le inversioni in numero pari si compensano.%
+}
+\note{L8-20. Un errore di fase invisibile alle parità.}
+\end{frame}
+
+% SLIDE [slide46] — Cambiare base per proteggere la fase
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{Cambiare base per proteggere la fase}{m08.slide46}
+\begin{frame}[label=slide46]{Cambiare base per proteggere la fase}
+\Testata{46}{\insertframetitle}
+\Lezione{%
+Applichiamo $H$ a ciascun filo dopo la codifica. Le due parole diventano $\ket{+++}$ e $\ket{---}$. Su questa base $Z$ scambia i simboli $+$ e $-$.
+\Stacco
+\Calcolo{HZH=X,\qquad HXH=Z}
+\Stacco
+Prima di leggere le parità possiamo tornare alla base di calcolo. Una singola inversione di fase appare allora come un’inversione di bit che il codice corregge.%
+}{%
+Per solo rumore di fase indipendente con $p=0{,}1$ il tasso logico scende a $0{,}028$. Le Hadamard aggiunte si assumono ideali.%
+}
+\note{L8-20. Cambiare base per proteggere la fase.}
+\end{frame}
+
+% SLIDE [slide47] — Una misura che rivela il dato
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{Una misura che rivela il dato}{m08.slide47}
+\begin{frame}[label=slide47]{Una misura che rivela il dato}
+\Testata{47}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Prepariamo $\ket{+_{\rm L}}$. Se una CNOT copia il primo bit del registro su un’ancilla inizialmente a zero, le due componenti logiche lasciano tracce distinte.
+\Stacco
+\Calcolo{\ket{\Psi}=\frac{\ket{000}\ket0+\ket{111}\ket1}{\sqrt2}}
+\Stacco
+Dimenticando il risultato della lettura si ottiene una miscela delle due parole logiche. Gli elementi fuori diagonale si annullano perché $\langle0|1\rangle=0$.%
+}{.411}{%
+\InColonna{m08:047:una-misura-che-rivela-il-dato}{5.8}
+\Didascalia{Matrice ridotta nella base logica $\ket{000},\ket{111}$ prima e dopo l’interazione con l’ancilla.}%
+}%
+}{%
+Anche senza leggere l’ancilla, ignorarla produce la stessa matrice ridotta. Per recuperare la coerenza prima della lettura si può invertire la CNOT.%
+}
+\note{L8-21. Una misura che rivela il dato.}
+\end{frame}
+
+% SLIDE [slide48] — Quale stato si controlla dopo la misura
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{Quale stato si controlla dopo la misura}{m08.slide48}
+\begin{frame}[label=slide48]{Quale stato si controlla dopo la misura}
+\Testata{48}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Una lettura del primo bit lascia, condizionatamente all’esito, lo stato puro $\ket{000}$ oppure $\ket{111}$. Entrambi hanno sovrapposizione quadratica $1/2$ con il bersaglio $\ket{+_{\rm L}}$.
+\Stacco
+\Calcolo{F=\bra{+_{\rm L}}\rho\ket{+_{\rm L}}}
+\Stacco
+Una misura della parità restituisce invece zero per entrambe le componenti. Il registro conserva l’intera sovrapposizione.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Stato & Purezza & Fedeltà\\\midrule
+Parità misurata & 1 & 1\\
+Primo bit noto & 1 & $1/2$\\
+Esito ignorato & $1/2$ & $1/2$\\
+\bottomrule\end{tabular}}
+\Didascalia{Il bersaglio è la sovrapposizione iniziale.}%
+}%
+}{%
+Il controllo della sola purezza di ogni ramo accetterebbe anche una lettura che distrugge la fase. Verificare la fedeltà con il bersaglio.%
+}
+\note{L8-21. Quale stato si controlla dopo la misura.}
+\end{frame}
+
+% SLIDE [slide49] — Un canale che perde probabilità
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{Un canale che perde probabilità}{m08.slide49}
+\begin{frame}[label=slide49]{Un canale che perde probabilità}
+\Testata{49}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Nel canale di bit sostituiamo per errore $\sqrt p\,X$ con $pX$. Il coefficiente entra due volte nel prodotto che determina la traccia.
+\Stacco
+\Calcolo{K_0^\dagger K_0+K_1^\dagger K_1=(1-p+p^2)I}
+\Stacco
+A $p=0{,}1$ qualunque stato normalizzato esce con traccia $0{,}91$. Se si rinormalizza senza esaminare la causa, il peso effettivo dell’inversione diventa $0{,}01/0{,}91$.%
+}{.411}{%
+\InColonna{m08:049:un-canale-che-perde-probabilita}{5.8}%
+}%
+}{%
+Un insieme completo di operatori per un canale deterministico deve preservare la traccia per ogni ingresso. Il controllo si esegue prima della simulazione.%
+}
+\note{L8-22. Un canale che perde probabilità.}
+\end{frame}
+
+% SLIDE [slide50] — Un singolo esito può avere traccia minore di uno
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{Un singolo esito può avere traccia minore di uno}{m08.slide50}
+\begin{frame}[label=slide50]{Un singolo esito può avere traccia minore di uno}
+\Testata{50}{\insertframetitle}
+\Lezione{%
+La misura proiettiva in base di calcolo ha due operatori $P_b=\ket b\bra b$. Se conserviamo soltanto l’esito zero, otteniamo uno stato ancora da normalizzare.
+\Stacco
+\Calcolo{\tilde\rho_0=P_0\rho P_0,\qquad p_0=\mathrm{Tr}(\tilde\rho_0)}
+\Stacco
+Per $\rho=\ket+\bra+$ la traccia è $1/2$. Condizionando sullo zero, lo stato è $\tilde\rho_0/p_0=\ket0\bra0$. La somma dei due rami ha traccia uno.%
+}{%
+La divisione ha senso solo per $p_0>0$. Un ramo con probabilità nulla va escluso dal campionamento.%
+}
+\note{L8-22. Un singolo esito può avere traccia minore di uno.}
+\end{frame}
+
+% SLIDE [slide51] — Da quali ipotesi dipende la soglia
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{Da quali ipotesi dipende la soglia}{m08.slide51}
+\begin{frame}[label=slide51]{Da quali ipotesi dipende la soglia}
+\Testata{51}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Nel modello quadratico il parametro $c$ riassume il contributo delle coppie di guasti che provocano un errore logico. Cambiando circuito o distribuzione degli errori può cambiare anche $c$.
+\Stacco
+\Calcolo{p_{\rm soglia}=1/c}
+\Stacco
+Per $p_0=0{,}008$ il caso $c=100$ riduce l’errore al primo livello. Il caso $c=200$ lo aumenta.%
+}{.411}{%
+\InColonna{m08:051:da-quali-ipotesi-dipende-la-soglia}{5.8}%
+}%
+}{%
+Per interpretare una soglia bisogna indicare codice, procedura di recupero, modello di rumore e grandezza usata per definire il fallimento.%
+}
+\note{L8-23. Da quali ipotesi dipende la soglia.}
+\end{frame}
+
+% SLIDE [slide52] — Il punto di incrocio della curva esatta
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{Il punto di incrocio della curva esatta}{m08.slide52}
+\begin{frame}[label=slide52]{Il punto di incrocio della curva esatta}
+\Testata{52}{\insertframetitle}
+\Lezione{%
+Per la ripetizione ideale su tre fili la funzione esatta è $f_3(p)=3p^2-2p^3$. Tenendo solo il termine dominante si potrebbe stimare l’incrocio con la retta $y=p$ a $p=1/3$.
+\Stacco
+\Calcolo{3p^2-2p^3=p\ \Longleftrightarrow\ p(1-p)(1-2p)=0}
+\Stacco
+Nell’intervallo aperto $(0,1)$ la curva esatta incrocia la retta a $1/2$. A $p=1/3$ vale ancora $7/27$, inferiore a $1/3$.%
+}{%
+L’approssimazione per errori rari perde precisione proprio nella regione in cui si cerca l’incrocio.%
+}
+\note{L8-23. Il punto di incrocio della curva esatta.}
+\end{frame}
+
+% SLIDE [slide53] — L’ambiente conserva informazione sul qubit
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{L’ambiente conserva informazione sul qubit}{m08.slide53}
+\begin{frame}[label=slide53]{L’ambiente conserva informazione sul qubit}
+\Testata{53}{\insertframetitle}
+\Lezione{%
+Un’interazione lega gli stati di base del qubit a due stati normalizzati dell’ambiente. Supponiamo che l’interazione lasci invariate le popolazioni.
+\Stacco
+\Calcolo{\ket{\Psi}=\alpha\ket0\ket{e_0}+\beta\ket1\ket{e_1}}
+\Stacco
+Dopo la traccia parziale sull’ambiente, l’elemento $\rho_{01}$ vale $\alpha\beta^*\langle e_1|e_0\rangle$. Se gli stati ambientali sono ortogonali, la coerenza locale si annulla.%
+}{%
+Lo stato complessivo può rimanere puro mentre la purezza del solo qubit diminuisce. L’effetto deriva dalle correlazioni con l’ambiente.%
+}
+\note{L8-24. L’ambiente conserva informazione sul qubit.}
+\end{frame}
+
+% SLIDE [slide54] — La visibilità misura una sovrapposizione
+\renewcommand{\ParteCorrente}{VERIFICA DEI MODELLI}
+\pdfbookmark[1]{La visibilità misura una sovrapposizione}{m08.slide54}
+\begin{frame}[label=slide54]{La visibilità misura una sovrapposizione}
+\Testata{54}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Prepariamo il qubit con ampiezze di uguale modulo. Nell’esperimento di interferenza il modulo di $\eta=\langle e_1|e_0\rangle$ fissa la visibilità. La fase di $\eta$ sposta la frangia.
+\Stacco
+\Calcolo{V=|\eta|,\qquad P=\frac{1+|\eta|^2}{2}}
+\Stacco
+Se $\ket{e_0}=\ket0$ e $\ket{e_1}=\cos\theta\ket0+\sin\theta\ket1$, per $\theta=\pi/3$ si ha $V=1/2$ e $P=5/8$.%
+}{.411}{%
+\InColonna{m08:054:la-visibilita-misura-una-sovrapposizione}{5.8}%
+}%
+}{%
+Queste relazioni assumono popolazioni bilanciate, lettura ideale e sola perdita di coerenza. Uno sbilanciamento iniziale modifica la visibilità.%
+}
+\note{L8-24. La visibilità misura una sovrapposizione.}
+\end{frame}
+
+% CAPITOLO 05 — Memoria e caratterizzazione
+\renewcommand{\Precedente}{slide42}
+\renewcommand{\Successivo}{slide68}
+% SLIDE [slide55] — Memoria e caratterizzazione
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[0]{Memoria e caratterizzazione}{cap5}
+\begin{frame}[label=slide55]{Memoria e caratterizzazione}
+\begin{PaginaACQ}
+\TitoloParte{55}{05}{Memoria e\\\TitoliACQ caratterizzazione}{Codici, tempi di coerenza\\e dati sperimentali}
+\QuadroParte{m08:058:stimare-il-tempo-di-coerenza}{Un modello esponenziale per la visibilità}
+\PaginaParte{533}{slide56}{56}{Il codice di Shor a nove qubit}
+\PaginaParte{581}{slide66}{66}{Come documentare una misura di memoria}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide56] — Il codice di Shor a nove qubit
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Il codice di Shor a nove qubit}{m08.slide56}
+\begin{frame}[label=slide56]{Il codice di Shor a nove qubit}
+\Testata{56}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Raggruppiamo i nove fili in tre blocchi. Indichiamo con $\ket{G_\pm}$ le due sovrapposizioni di tre qubit che differiscono per il segno relativo.
+\Stacco
+\Calcolo{\ket{G_\pm}=\frac{\ket{000}\pm\ket{111}}{\sqrt2}}
+\Stacco
+Le parole logiche sono $\ket{0_{\rm L}}=\ket{G_+}^{\otimes3}$ e $\ket{1_{\rm L}}=\ket{G_-}^{\otimes3}$. Sei controlli di tipo $ZZ$ rilevano le inversioni di bit entro i blocchi.%
+}{.411}{%
+\InColonna{m08:056:il-codice-di-shor-a-nove-qubit}{5.8}
+\Didascalia{I fili sono numerati da 0 a 8. Ogni blocco contiene due coppie adiacenti.}%
+}%
+}{%
+Gli altri due controlli confrontano i segni fra blocchi adiacenti. In totale si misurano otto generatori indipendenti.%
+}
+\note{L8-25. Il codice di Shor a nove qubit.}
+\end{frame}
+
+% SLIDE [slide57] — Due controlli per i segni dei blocchi
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Due controlli per i segni dei blocchi}{m08.slide57}
+\begin{frame}[label=slide57]{Due controlli per i segni dei blocchi}
+\Testata{57}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Sia $B_j$ il prodotto delle tre $X$ sul blocco $j$. Gli stati $\ket{G_+}$ e $\ket{G_-}$ hanno autovalori opposti per $B_j$. Usiamo i tre indici $j=1,2,3$.
+\Stacco
+\Calcolo{S_1=B_1B_2,\qquad S_2=B_2B_3}
+\Stacco
+Una $Z$ sul secondo blocco cambia entrambi gli esiti da $+1$ a $-1$. Qualunque $Z$ in quel blocco ripristina il segno. Per una $Y$ si correggono sia il bit sia la fase, a meno di una fase globale.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Blocco con $Z$ & $S_1$ & $S_2$\\\midrule
+Nessuno & $+1$ & $+1$\\
+Primo & $-1$ & $+1$\\
+Secondo & $-1$ & $-1$\\
+Terzo & $+1$ & $-1$\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+La composizione $f_3(f_3(p))$ descrive due maggioranze classiche annidate. Per il codice di Shor servono anche il tipo e la posizione degli errori.%
+}
+\note{L8-25. Due controlli per i segni dei blocchi.}
+\end{frame}
+
+% SLIDE [slide58] — Stimare il tempo di coerenza
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Stimare il tempo di coerenza}{m08.slide58}
+\begin{frame}[label=slide58]{Stimare il tempo di coerenza}
+\Testata{58}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Ripetiamo la scansione di fase a diversi tempi di attesa. Assumiamo una visibilità esponenziale $V(t)=V_0 e^{-t/T_2}$ con valore iniziale $V_0$ e fondo nullo.
+\Stacco
+\Calcolo{T_2=\frac{t_2-t_1}{\ln[V(t_1)/V(t_2)]}}
+\Stacco
+Con i dati sintetici $V(0)=0{,}90$ e $V(40\,\mu\mathrm{s})=0{,}45$ ricaviamo $T_2=40/\ln2\simeq57{,}7\,\mu\mathrm{s}$.%
+}{.411}{%
+\InColonna{m08:058:stimare-il-tempo-di-coerenza}{5.8}
+\Didascalia{Tempo in $\mu\mathrm{s}$. I due punti sono valori ipotetici.}%
+}%
+}{%
+Con più tempi si può verificare l’andamento esponenziale e stimare l’incertezza del parametro. La sequenza di impulsi determina quale tempo di coerenza si misura.%
+}
+\note{L8-26. Stimare il tempo di coerenza.}
+\end{frame}
+
+% SLIDE [slide59] — Quante prove per stimare una probabilità
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Quante prove per stimare una probabilità}{m08.slide59}
+\begin{frame}[label=slide59]{Quante prove per stimare una probabilità}
+\Testata{59}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Per una frequenza binomiale su prove indipendenti vale $\sigma_{\hat p}\le1/(2\sqrt N)$. Imponiamo che tre scarti tipo rientrino in una tolleranza assoluta $\delta$.
+\Stacco
+\Calcolo{N\ge\left\lceil\frac{9}{4\delta^2}\right\rceil}
+\Stacco
+Per $\delta=0{,}01$ servono 22\,500 prove secondo il criterio prudenziale. Per distinguere rumore di bit e di fase si ripete la misura sugli ingressi $\ket0$ e $\ket+$ nelle rispettive basi.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lc@{}}\toprule\rowcolor{fondoA}Tolleranza $\delta$ & Prove\\\midrule
+0,050 & 900\\
+0,010 & 22\,500\\
+0,005 & 90\,000\\
+0,001 & 2\,250\,000\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+Il criterio riguarda una sola frequenza. Per confrontare due stime indipendenti si sommano le varianze. Per $T_2$ occorre propagare l’incertezza della curva.%
+}
+\note{L8-26. Quante prove per stimare una probabilità.}
+\end{frame}
+
+% SLIDE [slide60] — Il costo di dieci letture della sindrome
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Il costo di dieci letture della sindrome}{m08.slide60}
+\begin{frame}[label=slide60]{Il costo di dieci letture della sindrome}
+\Testata{60}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Una memoria usa i tre fili del dato e due ancille riutilizzabili. Ogni ciclo misura le due parità e registra entrambi i bit. Eseguiamo dieci cicli dopo una sola codifica.
+\Stacco
+\Calcolo{N_{\rm CX}=2+4\cdot10=42}
+\Stacco
+Se conserviamo l’intera sequenza di esiti servono 20 bit classici. Le due ancille vanno azzerate prima del ciclo successivo.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Cicli & CNOT & Bit salvati\\\midrule
+1 & 6 & 2\\
+2 & 10 & 4\\
+5 & 22 & 10\\
+10 & 42 & 20\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+I cinque qubit di picco restano gli stessi per tutta la prova. Nel conteggio delle CNOT sono escluse la decodifica finale e le operazioni di instradamento.%
+}
+\note{L8-27. Esempio autonomo di memoria quantistica.}
+\end{frame}
+
+% SLIDE [slide61] — Il tempo di una lettura ripetuta
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Il tempo di una lettura ripetuta}{m08.slide61}
+\begin{frame}[label=slide61]{Il tempo di una lettura ripetuta}
+\Testata{61}{\insertframetitle}
+\Lezione{%
+Consideriamo un esempio numerico con due strati di CNOT da $0{,}3\,\mu\mathrm{s}$, lettura parallela da $1\,\mu\mathrm{s}$ e azzeramento da $0{,}4\,\mu\mathrm{s}$. Le tre fasi si svolgono in sequenza.
+\Stacco
+\Calcolo{T_{\rm ciclo}=2\cdot0{,}3+1+0{,}4=2\,\mu\mathrm{s}}
+\Stacco
+Dieci cicli richiedono $20\,\mu\mathrm{s}$ se azzeriamo anche dopo l’ultima lettura. Omettendo l’ultimo azzeramento si scende a $19{,}6\,\mu\mathrm{s}$.%
+}{%
+Sono durate ipotetiche. Il calcolo esclude preparazione, decodifica e latenza della decisione classica.%
+}
+\note{L8-27. Esempio autonomo di memoria quantistica.}
+\end{frame}
+
+% SLIDE [slide62] — Controlli sul simulatore di canali
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Controlli sul simulatore di canali}{m08.slide62}
+\begin{frame}[label=slide62]{Controlli sul simulatore di canali}
+\Testata{62}{\insertframetitle}
+\Lezione{%
+Per un canale deterministico controlliamo la completezza degli operatori. Su ingressi noti verifichiamo poi traccia unitaria, simmetria hermitiana e autovalori non negativi entro la tolleranza numerica.
+\Stacco
+\Calcolo{\left\lVert\sum_j K_j^\dagger K_j-I\right\rVert\le\varepsilon}
+\Stacco
+Ai bordi $p=0$ e $p=1$ il canale di bit produce rispettivamente l’identità e una $X$. Aggiungiamo un valore intermedio per intercettare il coefficiente errato di \Rimando{slide49}{pagina 49}.%
+}{%
+Il canale di fase lascia invariato $\ket0$. Per rivelarne l’azione bisogna includere fra gli ingressi almeno una sovrapposizione.%
+}
+\note{L8-28. Controlli sul simulatore di canali.}
+\end{frame}
+
+% SLIDE [slide63] — Una trasformazione che lascia invariato il canale
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Una trasformazione che lascia invariato il canale}{m08.slide63}
+\begin{frame}[label=slide63]{Una trasformazione che lascia invariato il canale}
+\Testata{63}{\insertframetitle}
+\Lezione{%
+Moltiplichiamo ogni operatore $K_j$ per un fattore $e^{i\theta_j}$ di modulo uno. Nel prodotto con l’aggiunto i due fattori di fase si cancellano.
+\Stacco
+\Calcolo{(e^{i\theta_j}K_j)\rho(e^{i\theta_j}K_j)^\dagger=K_j\rho K_j^\dagger}
+\Stacco
+Un test che confronta gli elementi delle due liste può segnalare una differenza anche se tutte le uscite coincidono. Confrontiamo le azioni sulle matrici densità.%
+}{%
+Per un qubit, i proiettori su $\ket0,\ket1,\ket+$ e $(\ket0+i\ket1)/\sqrt2$ generano lo spazio reale delle matrici hermitiane. Bastano per confrontare due mappe lineari su tutti gli stati.%
+}
+\note{L8-28. Una trasformazione che lascia invariato il canale.}
+\end{frame}
+
+% SLIDE [slide64] — Che cosa dimostra il calcolo
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Che cosa dimostra il calcolo}{m08.slide64}
+\begin{frame}[label=slide64]{Che cosa dimostra il calcolo}
+\Testata{64}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Nel modello con tre inversioni indipendenti il tasso logico è $3p^2-2p^3$. La derivazione somma le probabilità di eventi disgiunti e vale per ogni $p$ nell’intervallo ammesso.
+\Stacco
+\Calcolo{f_3(0{,}1)=0{,}028}
+\Stacco
+La simulazione può controllare se un’implementazione riproduce quel valore. Una misura su un circuito fisico introduce ulteriori ipotesi sulla preparazione, sul rumore e sulla lettura.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lc@{}}\toprule\rowcolor{fondoA}Fonte & Che cosa si controlla\\\midrule
+Calcolo & Ipotesi e passaggi\\
+Simulazione & Implementazione\\
+Misura & Comportamento fisico\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+Per trasferire la previsione a una memoria reale occorre verificare l’indipendenza degli errori e stimare i guasti del recupero.%
+}
+\note{L8-29. Che cosa dimostra il calcolo.}
+\end{frame}
+
+% SLIDE [slide65] — Due modelli con lo stesso errore locale
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Due modelli con lo stesso errore locale}{m08.slide65}
+\begin{frame}[label=slide65]{Due modelli con lo stesso errore locale}
+\Testata{65}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Misuriamo un tasso di inversione del $10\%$ su ciascun filo. Il modello indipendente e il modello con errore comune di \Rimando{slide26}{pagina 26} riproducono entrambi quel dato locale.
+\Stacco
+\Calcolo{\Pr(E_0=1,E_1=1)=r\,p+(1-r)p^2}
+\Stacco
+Per $r=1/2$ la frequenza attesa di due errori simultanei sui primi fili è $0{,}055$. Nel modello indipendente vale $0{,}01$.%
+}{.411}{%
+\InColonna{m08:065:due-modelli-con-lo-stesso-errore-locale}{5.8}
+\Didascalia{La probabilità di errore di ciascun filo resta al 10\%.}%
+}%
+}{%
+Per controllare questa previsione si prepara una parola nota e si registrano i tre esiti nella stessa prova. Tre istogrammi separati perdono l’informazione congiunta.%
+}
+\note{L8-29. Due modelli con lo stesso errore locale.}
+\end{frame}
+
+% SLIDE [slide66] — Come documentare una misura di memoria
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Come documentare una misura di memoria}{m08.slide66}
+\begin{frame}[label=slide66]{Come documentare una misura di memoria}
+\Testata{66}{\insertframetitle}
+\Lezione{%
+La relazione deve precisare quale stato si conserva, per quanto tempo e come si riconosce un errore. Un confronto riproducibile descrive separatamente il controllo e il blocco codificato.
+\Stacco
+\Calcolo{\widehat\Delta=\frac{K_{\rm controllo}}{N_{\rm controllo}}-\frac{K_{\rm blocco}}{N_{\rm blocco}}}
+\Stacco
+Per ogni ramo riportare il numero di errori $K$ e il numero di prove $N$. Un valore positivo di $\widehat\Delta$ indica un vantaggio del blocco nel campione. Allegare circuito compilato, parametri del canale e dati grezzi.%
+}{%
+Indicare per ogni numero se deriva da un calcolo, da una simulazione o da una misura. Esplicitare quali tempi e quali operazioni rientrano nel costo.%
+}
+\note{L8-30. Come documentare una misura di memoria.}
+\end{frame}
+
+% SLIDE [slide67] — Un risultato e i suoi limiti
+\renewcommand{\ParteCorrente}{MEMORIA E CARATTERIZZAZIONE}
+\pdfbookmark[1]{Un risultato e i suoi limiti}{m08.slide67}
+\begin{frame}[label=slide67]{Un risultato e i suoi limiti}
+\Testata{67}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Con errori $X$ indipendenti al $10\%$ e recupero ideale, la maggioranza su tre fili riduce il tasso di errore al $2{,}8\%$. Nel modello con errore comune per metà delle prove il tasso sale al $6{,}4\%$.
+\Stacco
+\Calcolo{\Delta_{\rm ind}=0{,}072,\qquad\Delta_{\rm comune}=0{,}036}
+\Stacco
+Il vantaggio rispetto al qubit singolo si dimezza a parità di rumore locale. Un confronto sperimentale può misurare le coincidenze fra fili e il tasso di errore dopo il recupero.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Modello & Errore & Guadagno\\\midrule
+Un filo & 10\% & ---\\
+Indipendente & 2,8\% & 7,2 punti\\
+Comune al 50\% & 6,4\% & 3,6 punti\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+Una prova in base $Z$ controlla le inversioni di bit. Per valutare la conservazione di un qubit arbitrario servono anche prove sensibili alla fase.%
+}
+\note{L8-30. Un risultato e i suoi limiti.}
+\end{frame}
+
+\renewcommand{\Precedente}{slide55}
+\renewcommand{\Successivo}{slide1}
+% SLIDE [slide68] — Riferimenti e percorsi di lettura
+\renewcommand{\ParteCorrente}{RIFERIMENTI}
+\pdfbookmark[0]{Riferimenti e percorsi di lettura}{m08.slide68}
+\begin{frame}[label=slide68]{Riferimenti e percorsi di lettura}
+\Testata{68}{\insertframetitle}
+\Lezione{%
+\textbf{Dispense del corso.} Il Modulo 07 introduce il codice a tre qubit, le parità e il recupero. Le pagine 64–67 permettono di confrontare le convenzioni per la sindrome.
+\Stacco
+\textbf{Notebook L8.} Le cinque parti seguono nell’ordine i gruppi 01–06, 07–12, 13–18, 19–24 e 25–30. Le stime dei costi riguardano la memoria a tre qubit.\Stacco \textbf{Letture.} M. A. Nielsen e I. L. Chuang, \emph{Quantum Computation and Quantum Information}, capp. 8–10. D. N. Mermin, \emph{Quantum Computer Science}, cap. 5.%
+}{%
+\Rimando{slide2}{Indice}\qquad\Rimando{slide8}{Interferenza}\qquad\Rimando{slide32}{Circuito di sindrome}\qquad\Rimando{slide58}{Tempo di coerenza}\qquad\Rimando{slide66}{Relazione}%
+}
+\note{Riferimenti del Modulo 08.}
+\end{frame}
+
+\end{document}
