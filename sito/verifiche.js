@@ -435,5 +435,61 @@ window.VERIFICHE = {
   "M4.15": [
     "Nella coppia normalizzata 001, 100, quale ampiezza ha l’esito 101 dopo le tre Hadamard?",
     "I prodotti binari 001 · 101 e 100 · 101 valgono entrambi uno. Ogni contributo vale −1/4. L’ampiezza totale è −1/2 e la probabilità condizionata alla coppia è 1/4."
+  ],
+  "M6.01": [
+    "Fra otto candidati uno solo è valido. Qual è la probabilità di trovarlo con due estrazioni uniformi? Considera i casi con e senza reinserimento.",
+    "Con reinserimento, la probabilità di due insuccessi è (7/8)². Il successo vale quindi 1 − 49/64 = 15/64. Senza reinserimento, dopo il primo insuccesso restano sette candidati, di cui sei non validi. Si ottiene 1 − (7/8)(6/7) = 1/4."
+  ],
+  "M6.02": [
+    "Le ampiezze di |0⟩ e |1⟩ sono −3/5 e 4/5. Lo stato è normalizzato? Che cosa cambia se si inverte il primo segno?",
+    "Le probabilità sono 9/25 e 16/25, con somma 1. Il cambio di segno conserva le probabilità nella base di calcolo. Dopo una Hadamard, però, la probabilità di 0 passa da (−3 + 4)²/50 = 1/50 a (3 + 4)²/50 = 49/50."
+  ],
+  "M6.03": [
+    "L’oracolo XOR riceve una stringa x con f(x) = 1. Quale effetto ha su un bersaglio preparato in |−⟩? Che cosa accade con |+⟩?",
+    "Lo XOR con 1 scambia |0⟩ e |1⟩. Lo scambio inverte il segno di |−⟩ e lascia invariato |+⟩. Con |−⟩, in una sovrapposizione di ingressi, il segno distingue le componenti valide dalle altre."
+  ],
+  "M6.04": [
+    "Fra quattro candidati è valido soltanto 11. Quali sono le ampiezze dopo la prima diffusione?",
+    "Dopo la marcatura le ampiezze sono 1/2, 1/2, 1/2, −1/2. La media è 1/4. Sottraendo ogni ampiezza dal doppio della media si ottengono 0, 0, 0, 1. La misura restituisce 11 con certezza."
+  ],
+  "M6.05": [
+    "Fra otto candidati è valido soltanto 101. Dopo due iterazioni la sua ampiezza è 11/(8√2), dopo tre è 13/(16√2). Conviene eseguire la terza iterazione?",
+    "I quadrati dei moduli valgono 121/128 e 169/512. A denominatore comune si confrontano 484/512 e 169/512. La terza iterazione riduce la probabilità di successo di 315/512."
+  ],
+  "M6.06": [
+    "P è un proiettore ortogonale. Perché due applicazioni di R = 2P − I restituiscono lo stato iniziale?",
+    "Espandendo il prodotto si trova R² = 4P² − 4P + I. Poiché P² = P, i primi due termini si cancellano. La componente ortogonale all’immagine di P cambia segno due volte."
+  ],
+  "M6.07": [
+    "L’angolo iniziale è θ e ogni iterazione aggiunge 2θ. Come si individua il primo massimo della probabilità di successo?",
+    "Dopo k iterazioni l’angolo è (2k + 1)θ. La prima direzione di successo certo si trova a π/2. Per 0 < θ < π/2 il valore continuo di k è π/(4θ) − 1/2. Si confrontano i due interi adiacenti. Per una soluzione su otto il valore continuo è circa 1,67 e si sceglie 2."
+  ],
+  "M6.08": [
+    "La sequenza H X MCZ X H, con H e X applicate a tutti i fili, realizza D oppure −D?",
+    "La porta MCZ cambia il segno della stringa di tutti 1. Le X spostano il cambio di segno sulla stringa di tutti 0. Le Hadamard danno I − 2|s⟩⟨s| = −D. Il segno è globale se il blocco agisce su tutto lo stato. In un circuito controllato può diventare relativo."
+  ],
+  "M6.09": [
+    "Quali stringhe soddisfano (x₂ ⊕ x₁) ∧ x₀? Perché si inverte il calcolo sugli ausiliari dopo la marcatura?",
+    "Occorrono x₀ = 1 e due bit superiori diversi. Le stringhe sono 011 e 101. Il calcolo inverso riporta gli ausiliari allo stesso stato per tutti gli ingressi. Restano così le fasi relative necessarie all’interferenza nel registro dei candidati."
+  ],
+  "M6.10": [
+    "Sei candidati su otto sono validi. Come cambia la probabilità di successo dopo la prima iterazione?",
+    "La probabilità iniziale è 6/8 = 3/4. Scrivendo c = 1/√8, dopo la marcatura la media è (2c − 6c)/8 = −c/2. La diffusione assegna a ciascuna soluzione l’ampiezza −c − (−c) = 0. Il successo scende a zero."
+  ],
+  "M6.11": [
+    "Per una soluzione su otto si sceglie k uniformemente fra 0, 1, 2 e 3. Qual è la probabilità di successo di un tentativo?",
+    "La media è (1/8 + 25/32 + 121/128 + 169/512)/4 = (64 + 400 + 484 + 169)/2048 = 1117/2048. Anche in presenza di una soluzione è possibile fallire. Un singolo insuccesso lascia aperta la questione dell’esistenza di soluzioni."
+  ],
+  "M6.12": [
+    "Una preparazione assegna alle due soluzioni pesi 1/20 e 3/20. Quanto vale la probabilità iniziale di successo? Come si ripartiscono gli esiti se il tentativo riesce?",
+    "Il peso totale è 4/20 = 1/5. Dividendo i due pesi per 1/5 si ottengono 1/4 e 3/4. L’amplificazione ideale conserva la direzione della componente valida e quindi queste proporzioni quando la probabilità di successo è positiva."
+  ],
+  "M6.13": [
+    "Un tentativo usa due interrogazioni per la ricerca e una per la verifica. Se riesce con probabilità 121/128, quante interrogazioni occorrono in media fino al primo successo?",
+    "Con riavvii indipendenti il numero medio di tentativi è il reciproco della probabilità di successo, ossia 128/121. Il costo medio è quindi 3 × 128/121 = 384/121 interrogazioni, circa 3,17."
+  ],
+  "M6.14": [
+    "Il calcolo del predicato costa 120 porte e la sua inversione altrettante. La marcatura costa una porta, la diffusione 40 e la preparazione iniziale 10. Quanto costano tre iterazioni?",
+    "Ogni oracolo richiede 120 + 1 + 120 = 241 porte. Aggiungendo la diffusione si ottengono 281 porte per iterazione. La preparazione si esegue una sola volta, quindi il totale è 10 + 3 × 281 = 853 porte."
   ]
 };

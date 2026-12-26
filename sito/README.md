@@ -5,7 +5,7 @@ La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScr
 ## Dati e navigazione
 
 - [catalogo.js](catalogo.js) contiene moduli, lezioni, letture, guide ed esercizi. L’assegnazione a `window.CORSO` racchiude un oggetto JSON. Conservare le virgolette doppie e omettere le virgole finali.
-- [verifiche.js](verifiche.js) contiene le domande con soluzione dei moduli 01, 02, 03 e 04. La chiave stabile della lezione collega una domanda alla sua soluzione.
+- [verifiche.js](verifiche.js) contiene le domande con soluzione dei moduli 01, 02, 03, 04 e 06. La chiave stabile della lezione collega una domanda alla sua soluzione.
 - [corso.js](corso.js) compone gli indici, la ricerca e le pagine di studio. Gli indirizzi interni usano frammenti, per esempio `#modulo/1`, `#lezione/M1.08`, `#lezione/M2.29`, `#lezione/M3.09`, `#lezione/M4.14` e `#libri/G`.
 - [stile.css](stile.css) definisce l’aspetto del sito. Le licenze dei caratteri sono nella cartella [fonts](../Slide/Modulo_01/fonts/).
 
@@ -23,13 +23,17 @@ Nel Modulo 04 i 15 argomenti conservano gli identificativi da M4.01 a M4.15. Il 
 
 Per ogni colonna la somma delle probabilità deve essere uno. Per 101, Simon ammette 000, 010, 101 e 111. Per 111 ammette 000, 011, 101 e 110. In entrambi i casi gli esiti ammessi hanno probabilità 1/4.
 
+Nel Modulo 06 i 14 argomenti da M6.01 a M6.14 coprono le 253 pagine del PDF. Le voci di `capitoli` corrispondono alle 12 aperture della dispensa. Il campo `parti` le raggruppa in sei sezioni per la navigazione. Con la ricerca `6:86` si apre il calcolo della probabilità alla seconda iterazione.
+
+Il grafico di `#lezione/M6.05` è disponibile anche in M6.04, M6.07 e M6.10. Le barre rappresentano le probabilità ideali per k da 0 a 8. Il calcolo usa ampiezze espresse in unità di 1/√N. A ogni passo si cambia il segno delle ampiezze valide e si riflettono tutte le ampiezze rispetto alla nuova media. I valori esatti si confrontano con la [tabella del modulo](../Slide/Modulo_06/Probabilita_Grover.csv). Per una soluzione su otto i primi quattro valori sono 1/8, 25/32, 121/128 e 169/512. Per zero soluzioni tutte le probabilità valgono zero, per otto su otto valgono uno.
+
 ## Revisione di un modulo
 
 1. Conservare il numero di modulo e gli identificativi delle lezioni ancora valide, così i segnalibri continuano a funzionare. Per un argomento nuovo assegnare una chiave univoca.
 2. Aggiornare il percorso del PDF, la lunghezza, gli intervalli contigui delle lezioni e i riferimenti bibliografici. Quando disponibili, aggiungere le parti e l’elenco dei titoli pagina per pagina.
 3. Inserire in `verifiche.js` una coppia di stringhe con domanda e soluzione per ogni nuova verifica. Il sito le mostra automaticamente.
 4. Controllare rimandi, impaginazione, formule e fonti. Aggiornare lo stato dell’edizione nel catalogo e nei due indici Markdown.
-5. Eseguire `python3 strumenti/controlla.py` dalla radice. Con PyMuPDF installato il controllo comprende le pagine dei PDF e i rimandi interni dei moduli 01, 02, 03 e 04.
+5. Eseguire `python3 strumenti/controlla.py` dalla radice. Con PyMuPDF installato il controllo comprende le pagine dei PDF e i rimandi interni dei moduli 01, 02, 03, 04 e 06.
 6. Aprire il sito da una copia pulita, cercare un termine, provare le letture e le verifiche, seguire un collegamento al PDF e tornare alla lezione. Ripetere su uno schermo stretto.
 
 Per una prova locale via HTTP si può usare `python3 -m http.server 8000 --bind 127.0.0.1` nella radice e aprire [il corso in locale](http://127.0.0.1:8000/). Il segnalibro resta nel browser. Nessun dato di studio viene inviato a un server dal codice del sito.

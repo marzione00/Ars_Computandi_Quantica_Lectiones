@@ -243,6 +243,74 @@
   }
 
 
+  function grover(id) {
+    const initial = {'M6.04':'4,1','M6.10':'8,6'}[id] || '8,1';
+    const cases = ['4,1','8,1','8,2','8,4','8,6','16,3','8,0','8,8'];
+    const options = cases.map(pair=>{
+      const [n,m] = pair.split(',');
+      return '<option value="'+pair+'"'+(pair===initial?' selected':'')+'>'+m+(m==='1'?' soluzione':' soluzioni')+' su '+n+'</option>';
+    });
+    return `<figure class="wave grover">
+      <div class="stat"><span class="blue">M06 / ITERAZIONI</span>
+      <button id="reset-grover" type="button">Ripristina esempio ↺</button></div>
+      <h2>Probabilità di successo</h2>
+      <label for="soluzioni">Candidati validi
+        <select id="soluzioni">${options.join('')}</select>
+      </label>
+      <div class="istogramma"><div class="scala" aria-hidden="true"><span>1</span><span>½</span><span>0</span></div>
+        <div id="barre-grover" role="group" aria-label="Probabilità per numero di iterazioni"></div>
+      </div>
+      <label for="iterazioni">Iterazioni <output id="conta-k" for="iterazioni"></output></label>
+      <input id="iterazioni" type="range" min="0" max="8" value="${initial==='8,1'?2:1}">
+      <p class="risposta" role="status" id="esito-grover"></p>
+      <figcaption>Ogni barra mostra la probabilità teorica di misurare una soluzione dopo <i>k</i> iterazioni. A <i>k</i> = 0 il registro è uniforme. Seleziona una barra per confrontare i valori.</figcaption>
+    </figure>`;
+  }
+  function bindGrover() {
+    const input=$('#soluzioni'), slider=$('#iterazioni'), plot=$('#barre-grover');
+    const initial=input.value, start=slider.value;
+    const percent=p=>(p*100).toLocaleString('it-IT',{maximumFractionDigits:4})+'%';
+    const fraction=p=>{
+      // Per questi esempi con N potenza di due i valori sono frazioni diadiche esatte.
+      let d=1;
+      while(!Number.isInteger(p*d)) d*=2;
+      return d===1?String(p):(p*d)+'/'+d;
+    };
+    let values;
+    function select() {
+      const k=Number(slider.value), p=values[k];
+      $('#conta-k').textContent='k = '+k;
+      for(const b of plot.children) b.setAttribute('aria-pressed',String(Number(b.value)===k));
+      const delta=k?p-values[k-1]:0;
+      const note=k===0?'La probabilità iniziale è la frazione di candidati validi.':
+        delta===0?'La probabilità è invariata.':(delta>0?'Sale':'Scende')+' rispetto all’iterazione precedente ('+percent(values[k-1])+').';
+      $('#esito-grover').innerHTML=`<strong>P<sub>${k}</sub> = ${fraction(p)}</strong> · ${percent(p)}<br>${note}`;
+    }
+    function compute() {
+      const [n,m]=input.value.split(',').map(Number);
+      // Ampiezze in unità di 1/√N. L’oracolo inverte il segno delle m componenti valide.
+      let good=1, bad=1;
+      values=[];
+      for(let k=0;k<=8;k++) {
+        values.push(m*good*good/n);
+        const mean=((n-m)*bad-m*good)/n;
+        good=2*mean+good;
+        bad=2*mean-bad;
+      }
+      plot.innerHTML=values.map((p,k)=>`<button value="${k}" type="button" aria-label="${k} iterazioni, ${percent(p)}" title="P(${k}) = ${fraction(p)}"><span style="height:${100*p}%"></span><b>${k}</b></button>`).join('');
+      select();
+    }
+    plot.onclick=e=>{
+      const button=e.target.closest('button');
+      if(button) {slider.value=button.value;select();}
+    };
+    input.onchange=compute;
+    slider.oninput=select;
+    $('#reset-grover').onclick=()=>{input.value=initial;slider.value=start;compute();};
+    compute();
+  }
+
+
   function home() {
     return `<div class="hero"><div><p class="kicker">Università degli Studi di Milano</p>
       <h1>Quantum e<br><span>post-quantum</span><br>computing</h1>
@@ -256,7 +324,7 @@
   }
   function syllabus() {
     return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">I moduli 01, 02, 03 e 04 includono slide Ars Computandi Quantica e verifiche con soluzione. Il Modulo 05 è in uso nel formato originale. I moduli 06 e 07 conservano le dispense dell’edizione precedente.</p></div>
+      <p class="lead">I moduli 01, 02, 03, 04 e 06 includono slide Ars Computandi Quantica e verifiche con soluzione. Il Modulo 05 è in uso nel formato originale. Il Modulo 07 conserva la dispensa dell’edizione precedente.</p></div>
       ${moduli.map(row).join('')}`;
   }
   function modulePage(m) {
@@ -269,10 +337,10 @@
     return `${crumb('<a href="#moduli">Moduli</a>','<b>'+pad(n)+'</b>')}
       <div class="intro"><p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>
       <h1>${m.titolo}</h1>
-      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
+      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
       <a href="${lesson(m.lezioni[0])}">Primo argomento →</a>
-      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':''}</div>
+      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':n===6?'<a href="#lezione/M6.05">Confronta le iterazioni →</a>':''}</div>
       ${m.capitoli?`<details class="indice-pdf"><summary>${m.titoloIndice || ('Indice dei '+m.capitoli.length+' capitoli della dispensa')}</summary>
       ${m.capitoli.map((c,i)=>`<a class="topic" href="${pdf(m,c.inizio)}" target="_blank" rel="noopener"><span class="num">${c.codice || pad(i+1)}</span><strong>${c.titolo}</strong><small>p. ${c.inizio}</small>${arrow}</a>`).join('')}
       <p>${link(pdf(m,m.pagine),(m.ultimaVoce || 'Collegamenti fra fenomeni, calcoli e misure')+' · p. '+m.pagine)}</p></details>`:''}</div>
@@ -307,6 +375,7 @@
       ${['M2.23','M2.24','M2.27','M2.29','M2.31'].includes(l.id) ? born():''}
       ${['M3.09','M3.10','M3.13'].includes(l.id) ? deutsch():''}
       ${['M4.08','M4.09','M4.10','M4.14'].includes(l.id) ? confronto(l.id):''}
+      ${['M6.04','M6.05','M6.07','M6.10'].includes(l.id) ? grover(l.id):''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
       </div><aside><section><h2>Letture</h2>
@@ -339,7 +408,7 @@
   }
   function practice() {
     return `${crumb('<b>Esercizi</b>')}<div class="intro"><p class="kicker">Materiali del corso</p>
-      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Negli argomenti dei moduli <a href="#modulo/1">01</a>, <a href="#modulo/2">02</a>, <a href="#modulo/3">03</a> e <a href="#modulo/4">04</a> trovi anche verifiche con soluzione.</p>
+      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Negli argomenti dei moduli <a href="#modulo/1">01</a>, <a href="#modulo/2">02</a>, <a href="#modulo/3">03</a>, <a href="#modulo/4">04</a> e <a href="#modulo/6">06</a> trovi anche verifiche con soluzione.</p>
       <div class="actions">${guide.map(q=>link(path(q.pdf),q.titolo,'btn ghost')).join('')}</div></div>
       ${section('Problemi',esercizi.length+' esercizi')}
       ${esercizi.map(e=>`<div id="es-${e.id}" class="row exercise"><span class="num">${e.id}</span>
@@ -405,6 +474,7 @@
     if($('#pop')) bindBorn();
     if($('#funzione')) bindDeutsch();
     if($('#stringa')) bindConfronto();
+    if($('#soluzioni')) bindGrover();
     if($('#segnalibro')) bookmark(ref.l);
     if(location.hash) main.focus({preventScroll:true});
     if(jump) document.getElementById(jump)?.scrollIntoView();
