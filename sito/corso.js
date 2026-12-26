@@ -22,7 +22,7 @@
   const crumb = (...pieces) => `<div class="crumb"><a href="#corso">Corso</a> / ${pieces.join(' / ')}</div>`;
   const row = m => `<a class="row" href="${href(m)}">
       <span class="num">${pad(m.numero)}</span><strong>${m.titolo}</strong>
-      <span class="stamp ${m.edizione==='Ars Computandi Quantica'?'live':''}">${m.edizione}</span>
+      <span class="stamp ${m.edizione==='Edizione precedente'?'':'live'}">${m.edizione}</span>
       <span class="count">${m.lezioni.length} argomenti</span>${arrow}</a>`;
   const topics = moduli.flatMap(m => m.lezioni.map(l => ({m,l})));
   const findLesson = id => topics.find(r => r.l.id===id);
@@ -256,7 +256,7 @@
   }
   function syllabus() {
     return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">I moduli 01, 02, 03 e 04 includono slide Ars Computandi Quantica e verifiche con soluzione. Per i moduli dal 05 al 07 sono disponibili le dispense dell’edizione precedente.</p></div>
+      <p class="lead">I moduli 01, 02, 03 e 04 includono slide Ars Computandi Quantica e verifiche con soluzione. Il Modulo 05 è in uso nel formato originale. I moduli 06 e 07 conservano le dispense dell’edizione precedente.</p></div>
       ${moduli.map(row).join('')}`;
   }
   function modulePage(m) {

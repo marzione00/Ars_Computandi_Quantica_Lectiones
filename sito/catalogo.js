@@ -3118,7 +3118,7 @@ window.CORSO = {
       "titolo": "Shor e richiami matematici",
       "pdf": "Slide/Modulo_05/Lezione_Shor.pdf",
       "pagine": 208,
-      "edizione": "Edizione precedente",
+      "edizione": "Edizione corrente · formato originale",
       "lezioni": [
         {
           "id": "M5.01",

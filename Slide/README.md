@@ -8,7 +8,7 @@
 | 02 | [Fondamenti matematici](Modulo_02/Modulo_02.pdf) | 37 | 514 | Ars Computandi Quantica |
 | 03 | [Circuiti quantistici](Modulo_03/Modulo_03.pdf) | 15 | 177 | Ars Computandi Quantica |
 | 04 | [Bernstein–Vazirani e Simon](Modulo_04/Modulo_04.pdf) | 15 | 179 | Ars Computandi Quantica |
-| 05 | [Shor e richiami matematici](Modulo_05/Lezione_Shor.pdf) | 9 | 208 | Edizione precedente |
+| 05 | [Shor e richiami matematici](Modulo_05/Lezione_Shor.pdf) | 9 | 208 | Edizione corrente · formato originale |
 | 06 | [Ricerca di Grover](Modulo_06/Lezione_Grover.pdf) | 14 | 253 | Edizione precedente |
 | 07 | [Protocolli e correzione degli errori](Modulo_07/Protocolli_quantistici_revisione_integrale.pdf) | 18 | 100 | Edizione precedente |
 
