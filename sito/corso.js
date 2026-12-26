@@ -311,6 +311,76 @@
   }
 
 
+  function ripetizione(id) {
+    const start=id==='M7.10'?2:6;
+    return `<figure class="wave codice" data-inizio="${start}">
+      <div class="stat"><span class="blue">M07 / CODICE A TRE QUBIT</span>
+      <button id="reset-codice" type="button">Ripristina esempio ↺</button></div>
+      <h2>Le due parità</h2>
+      <p>Seleziona i qubit su cui applicare una porta X. Il circuito di recupero presume al massimo un’inversione.</p>
+      <div class="errori" role="group" aria-label="Inversioni di bit">${[2,1,0].map(i=>`<button type="button" value="${i}" aria-pressed="false">X<sub>${i}</sub><span></span></button>`).join('')}</div>
+      <div class="stati" id="stati"></div>
+      <div id="parita" class="parita"></div>
+      <p class="risposta" role="status" id="diagnosi"></p>
+      <figcaption>L’ordine dei fili è 2, 1, 0. Le parità confrontano i bit adiacenti. Sono uguali nei due termini dello stato, quindi la lettura della sindrome conserva le ampiezze α e β.</figcaption>
+    </figure>`;
+  }
+  function bindRipetizione() {
+    const start=Number($('.codice').dataset.inizio);
+    const bits=x=>x.toString(2).padStart(3,'0');
+    let mask=start;
+    function update() {
+      const [x,y,z]=Array.from(bits(mask),Number);
+      const a=x^y, b=y^z, s=String(a)+b;
+      const correction={'00':0,'01':1,'11':2,'10':4}[s];
+      const result=mask^correction;
+      const order=['₀','₁','₂'];
+      const recovery=correction?'X'+order[Math.log2(correction)]:'I';
+      const line=(name,v)=>`<div><span>${name}</span><b>α|${bits(v)}⟩ + β|${bits(7^v)}⟩</b></div>`;
+      for(const button of document.querySelectorAll('.errori button')) {
+        const on=!!(mask & (1<<Number(button.value)));
+        button.setAttribute('aria-pressed',String(on));
+        button.querySelector('span').textContent=on?'attiva':'inattiva';
+      }
+      $('#stati').innerHTML=line('Ingresso',0)+line('Dopo gli errori',mask)+line('Dopo '+recovery,result);
+      $('#parita').innerHTML=`<span>s₂₁ = ${x} ⊕ ${y} = ${a}</span><span>s₁₀ = ${y} ⊕ ${z} = ${b}</span>`;
+      const comment=mask===0?'La parola iniziale è intatta.':result===0?
+        'La seconda inversione sullo stesso qubit ripristina la parola iniziale.':mask===7?
+        'Le tre inversioni scambiano le parole logiche. Le due parità restano nulle.':
+        'Due inversioni danno la stessa sindrome di una sola sul qubit rimanente. Il recupero scambia le parole logiche.';
+      $('#diagnosi').innerHTML=`<strong>Sindrome ${s} · recupero ${recovery}</strong><br>${comment}`;
+    }
+    for(const button of document.querySelectorAll('.errori button')) {
+      button.onclick=()=>{mask^=1<<Number(button.value);update();};
+    }
+    $('#reset-codice').onclick=()=>{mask=start;update();};
+    update();
+  }
+  function messaggi() {
+    return `<figure class="wave bell">
+      <div class="stat"><span class="blue">M07 / CODIFICA SUPERDENSA</span></div>
+      <h2>Due bit e una coppia di Bell</h2>
+      <div class="messaggi" role="group" aria-label="Messaggio da inviare">${['00','01','10','11'].map(xy=>`<button type="button" value="${xy}" aria-pressed="false">${xy}</button>`).join('')}</div>
+      <div class="stati" id="passaggi-bell" role="status"></div>
+      <figcaption>Il primo bit determina il segno relativo. Il secondo determina la parità. Dopo l’invio di <i>a</i>, Bob applica la CNOT da <i>a</i> a <i>b</i> e poi Hadamard su <i>a</i>. Le misure leggono i bit nell’ordine <i>a</i>, <i>b</i>.</figcaption>
+    </figure>`;
+  }
+  function bindMessaggi() {
+    const controls=document.querySelectorAll('.messaggi button');
+    function update(xy) {
+      const [x,y]=Array.from(xy,Number);
+      for(const b of controls) b.setAttribute('aria-pressed',String(b.value===xy));
+      const op=['I','Xₐ','Zₐ','Zₐ Xₐ'][2*x+y];
+      const line=(title,v)=>`<div><span>${title}</span><b>${v}</b></div>`;
+      $('#passaggi-bell').innerHTML=line('Coppia iniziale','(|00⟩ + |11⟩)/√2')+
+        line('Alice · '+op,`(|0${y}⟩ ${x?'−':'+'} |1${1-y}⟩)/√2`)+
+        line('Bob · CNOT',`|${x?'−':'+'}⟩ |${y}⟩`)+line('Bob · Hₐ',`|${xy}⟩`);
+    }
+    for(const b of controls) b.onclick=()=>update(b.value);
+    update('11');
+  }
+
+
   function home() {
     return `<div class="hero"><div><p class="kicker">Università degli Studi di Milano</p>
       <h1>Quantum e<br><span>post-quantum</span><br>computing</h1>
@@ -324,7 +394,7 @@
   }
   function syllabus() {
     return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">I moduli 01, 02, 03, 04 e 06 includono slide Ars Computandi Quantica e verifiche con soluzione. Il Modulo 05 è in uso nel formato originale. Il Modulo 07 conserva la dispensa dell’edizione precedente.</p></div>
+      <p class="lead">I moduli 01, 02, 03, 04, 06 e 07 includono slide Ars Computandi Quantica e verifiche con soluzione. Il Modulo 05 è in uso nel formato originale.</p></div>
       ${moduli.map(row).join('')}`;
   }
   function modulePage(m) {
@@ -337,10 +407,10 @@
     return `${crumb('<a href="#moduli">Moduli</a>','<b>'+pad(n)+'</b>')}
       <div class="intro"><p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>
       <h1>${m.titolo}</h1>
-      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
+      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
       <a href="${lesson(m.lezioni[0])}">Primo argomento →</a>
-      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':n===6?'<a href="#lezione/M6.05">Confronta le iterazioni →</a>':''}</div>
+      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':n===6?'<a href="#lezione/M6.05">Confronta le iterazioni →</a>':n===7?'<a href="#lezione/M7.08">Codifica due bit →</a><a href="#lezione/M7.10">Misura la sindrome →</a>':''}</div>
       ${m.capitoli?`<details class="indice-pdf"><summary>${m.titoloIndice || ('Indice dei '+m.capitoli.length+' capitoli della dispensa')}</summary>
       ${m.capitoli.map((c,i)=>`<a class="topic" href="${pdf(m,c.inizio)}" target="_blank" rel="noopener"><span class="num">${c.codice || pad(i+1)}</span><strong>${c.titolo}</strong><small>p. ${c.inizio}</small>${arrow}</a>`).join('')}
       <p>${link(pdf(m,m.pagine),(m.ultimaVoce || 'Collegamenti fra fenomeni, calcoli e misure')+' · p. '+m.pagine)}</p></details>`:''}</div>
@@ -376,6 +446,8 @@
       ${['M3.09','M3.10','M3.13'].includes(l.id) ? deutsch():''}
       ${['M4.08','M4.09','M4.10','M4.14'].includes(l.id) ? confronto(l.id):''}
       ${['M6.04','M6.05','M6.07','M6.10'].includes(l.id) ? grover(l.id):''}
+      ${['M7.08','M7.09'].includes(l.id) ? messaggi():''}
+      ${['M7.10','M7.16'].includes(l.id) ? ripetizione(l.id):''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
       </div><aside><section><h2>Letture</h2>
@@ -408,7 +480,7 @@
   }
   function practice() {
     return `${crumb('<b>Esercizi</b>')}<div class="intro"><p class="kicker">Materiali del corso</p>
-      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Negli argomenti dei moduli <a href="#modulo/1">01</a>, <a href="#modulo/2">02</a>, <a href="#modulo/3">03</a>, <a href="#modulo/4">04</a> e <a href="#modulo/6">06</a> trovi anche verifiche con soluzione.</p>
+      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Negli argomenti dei moduli <a href="#modulo/1">01</a>, <a href="#modulo/2">02</a>, <a href="#modulo/3">03</a>, <a href="#modulo/4">04</a>, <a href="#modulo/6">06</a> e <a href="#modulo/7">07</a> trovi anche verifiche con soluzione.</p>
       <div class="actions">${guide.map(q=>link(path(q.pdf),q.titolo,'btn ghost')).join('')}</div></div>
       ${section('Problemi',esercizi.length+' esercizi')}
       ${esercizi.map(e=>`<div id="es-${e.id}" class="row exercise"><span class="num">${e.id}</span>
@@ -475,6 +547,8 @@
     if($('#funzione')) bindDeutsch();
     if($('#stringa')) bindConfronto();
     if($('#soluzioni')) bindGrover();
+    if($('#reset-codice')) bindRipetizione();
+    if($('#passaggi-bell')) bindMessaggi();
     if($('#segnalibro')) bookmark(ref.l);
     if(location.hash) main.focus({preventScroll:true});
     if(jump) document.getElementById(jump)?.scrollIntoView();

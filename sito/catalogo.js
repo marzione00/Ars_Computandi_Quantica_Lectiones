@@ -3738,9 +3738,9 @@ window.CORSO = {
     {
       "numero": 7,
       "titolo": "Protocolli e correzione degli errori",
-      "pdf": "Slide/Modulo_07/Protocolli_quantistici_revisione_integrale.pdf",
+      "pdf": "Slide/Modulo_07/Modulo_07.pdf",
       "pagine": 100,
-      "edizione": "Edizione precedente",
+      "edizione": "Ars Computandi Quantica",
       "lezioni": [
         {
           "id": "M7.01",
@@ -3959,7 +3959,171 @@ window.CORSO = {
             "mn"
           ]
         }
-      ]
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Registri, porte e misure",
+          "codice": "00",
+          "etichetta": "PREREQUISITI"
+        },
+        {
+          "inizio": 10,
+          "titolo": "BB84 e distribuzione delle chiavi",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 29,
+          "titolo": "La QKD nelle reti",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 46,
+          "titolo": "Codifica superdensa",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 57,
+          "titolo": "Parità, rumore e sindromi",
+          "codice": "04A",
+          "etichetta": "CAPITOLO 04 · PRIMA PARTE"
+        },
+        {
+          "inizio": 77,
+          "titolo": "Codici e operazioni logiche",
+          "codice": "04B",
+          "etichetta": "CAPITOLO 04 · SECONDA PARTE"
+        }
+      ],
+      "titoli": [
+        "Protocolli quantistici",
+        "Indice della dispensa",
+        "Stati, registri e ordine delle operazioni",
+        "Ampiezze e probabilità di misura",
+        "Le due basi usate da BB84",
+        "Inversione di bit e cambio di fase",
+        "La CNOT e le correlazioni fra due qubit",
+        "La preparazione di una coppia di Bell",
+        "Quattro stati di Bell, quattro esiti",
+        "BB84 e distribuzione delle chiavi",
+        "Una chiave casuale condivisa",
+        "Cifratura e decifratura di otto bit",
+        "Una chiave indipendente per ogni messaggio",
+        "Le quattro preparazioni di Alice",
+        "La scelta di misura di Bob",
+        "Il risultato della misura con basi uguali",
+        "Due esiti equiprobabili con basi diverse",
+        "La selezione delle posizioni con basi uguali",
+        "Nove trasmissioni e quattro bit selezionati",
+        "Il campione di controllo",
+        "Il disturbo nei dati selezionati",
+        "Un tasso di errore del 25 per cento",
+        "Il tasso di errore di due gruppi di segnali",
+        "La dimensione del campione di controllo",
+        "Il segnale e lo stato dell’ambiente",
+        "La conservazione dei prodotti scalari",
+        "La versione con coppie entangled",
+        "Dai dati selezionati alla chiave",
+        "La QKD nelle comunicazioni protette",
+        "Le proprietà di una comunicazione protetta",
+        "La durata della riservatezza",
+        "PQC, QKD e chiavi precondivise",
+        "L’identità degli interlocutori",
+        "La fiducia iniziale e la crescita della rete",
+        "La chiave distribuita e i dati cifrati",
+        "Generazione casuale e gestione dei segreti",
+        "Le perdite nel collegamento ottico",
+        "La fiducia nei nodi intermedi",
+        "Ripetitori e collegamenti satellitari",
+        "Apparati specializzati e integrazione",
+        "Il modello fisico e gli apparati reali",
+        "Standardizzazione e interoperabilità",
+        "La disponibilità del collegamento",
+        "Autenticazione e alternative alla QKD",
+        "La valutazione della NATO sulla QKD",
+        "Codifica superdensa",
+        "Due bit per qubit trasmesso",
+        "Il costo di distribuire una coppia di Bell",
+        "Le quattro operazioni di Alice",
+        "La decodifica dei due bit",
+        "La matrice densità e il qubit di Bob",
+        "L’entropia di uno stato quantistico",
+        "Entropia della coppia e dei singoli qubit",
+        "L’entropia condizionata negativa",
+        "La capacità del canale con una coppia condivisa",
+        "L’informazione accessibile e il limite di Holevo",
+        "Correzione degli errori quantistici",
+        "La ridondanza nel caso classico",
+        "Codificare un qubit mediante linearità",
+        "Il circuito di codifica a tre qubit",
+        "Le tre possibili inversioni di bit",
+        "Misura di un qubit e misura di parità",
+        "Registrare le parità su due ausiliari",
+        "La tabella delle sindromi",
+        "Il recupero dopo un errore sul qubit centrale",
+        "La conservazione delle ampiezze logiche",
+        "Due inversioni e una diagnosi ambigua",
+        "Un errore di fase con sindrome nulla",
+        "Un errore combinato di bit e fase",
+        "L’interazione del qubit con l’ambiente",
+        "Un errore continuo e una sindrome discreta",
+        "Le parità come osservabili",
+        "Il circuito per misurare un’osservabile",
+        "La misura come proiezione su due sottospazi",
+        "Più controlli compatibili",
+        "La dimensione dello spazio degli errori",
+        "I quattro controlli del codice a cinque qubit",
+        "La commutazione dei controlli",
+        "Le due parole logiche del codice",
+        "Sedici sindromi per sedici casi",
+        "Un errore combinato sul qubit 2",
+        "Preparare una parola logica a cinque qubit",
+        "I sei controlli del codice di Steane",
+        "Costruire gli stati logici di Steane",
+        "Le componenti delle due parole logiche",
+        "La posizione dell’errore in tre bit",
+        "Distinguere errori di bit, fase e combinati",
+        "La sindrome 110 nel codice di Steane",
+        "Il circuito di codifica a sette qubit",
+        "L’azione del circuito sulle due parole logiche",
+        "Le porte logiche X e Z",
+        "Hadamard su tutti i sette qubit",
+        "La CNOT fra due parole logiche",
+        "La propagazione degli errori attraverso CNOT",
+        "Il ripristino degli ausiliari",
+        "I tre blocchi del codice di Shor",
+        "Otto controlli e un esempio di degenerazione",
+        "Confrontare i codici studiati",
+        "Le informazioni ricavate dalla misura",
+        "Riferimenti e indicazioni di lettura"
+      ],
+      "capitoli": [
+        {
+          "inizio": 10,
+          "titolo": "BB84 e distribuzione delle chiavi",
+          "codice": "01"
+        },
+        {
+          "inizio": 29,
+          "titolo": "La QKD nelle comunicazioni protette",
+          "codice": "02"
+        },
+        {
+          "inizio": 46,
+          "titolo": "Codifica superdensa",
+          "codice": "03"
+        },
+        {
+          "inizio": 57,
+          "titolo": "Correzione degli errori quantistici",
+          "codice": "04"
+        }
+      ],
+      "titoloIndice": "Indice dei quattro capitoli",
+      "ultimaVoce": "Riferimenti e indicazioni di lettura"
     }
   ],
   "libri": {

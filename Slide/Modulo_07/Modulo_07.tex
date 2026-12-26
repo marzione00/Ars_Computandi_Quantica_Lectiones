@@ -1,0 +1,1995 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\input{../grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{01}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULO \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{slide2}{Indice}\qquad\hyperlink{\Precedente}{Cap. prec.}\qquad\hyperlink{\Successivo}{Cap. succ.}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\href{\Dispensa\#page=#1}{M\NumeroModulo\quad p. \DueCifre{#1}}}}
+
+\definecolor{menta}{HTML}{6FD7BF}
+\newcommand{\Precedente}{slide1}
+\newcommand{\Successivo}{slide2}
+\renewcommand{\NumeroModulo}{07}
+\renewcommand{\Dispensa}{https://github.com/marzione00/QuantumComputing_CORSO/blob/31b3b6e0907ce1af394486ba48781a21a1286ed0/Slide/Modulo_07/Protocolli_quantistici_revisione_integrale.pdf}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\definecolor{corallo}{HTML}{FA8478}
+% Corpo centrale e richiamo. Il limite verticale è calcolato sul testo del richiamo.
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newsavebox{\CorpoACQ}
+\newsavebox{\NotaACQ}
+\newlength{\FineTesto}
+\newlength{\FineNota}
+\newlength{\LimiteCorpo}
+\newcommand{\Testata}[2]{%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}
+ \end{PaginaACQ}}
+\newcommand{\StileCorpo}{%
+  \sffamily\color{testo}\fontsize{12}{15.1}\selectfont\raggedright
+  \setlength{\arraycolsep}{3.6pt}\setlength{\jot}{2pt}%
+  \setlength{\parskip}{0pt}\emergencystretch=1.35em\hbadness=5200}
+\newcommand{\Lezione}[2]{%
+ \sbox{\CorpoACQ}{\begin{minipage}{18.35cm}\StileCorpo #1\par\end{minipage}}%
+ \sbox{\NotaACQ}{\begin{minipage}{1150\ACQu}\sffamily\color{testo}\Corpo{23.3}\raggedright #2\par\end{minipage}}%
+ \setlength{\FineNota}{618\ACQu}%
+ \setlength{\FineTesto}{\dimexpr\FineNota-20\ACQu-\ht\NotaACQ-\dp\NotaACQ\relax}%
+ \setlength{\LimiteCorpo}{\dimexpr\FineTesto-165\ACQu\relax}%
+ \typeout{CORPOACQ|\insertframenumber|\the\dimexpr\ht\CorpoACQ+\dp\CorpoACQ\relax|\the\LimiteCorpo}%
+ \begin{PaginaACQ}
+ \node[anchor=center] at (640,\dimexpr-\FineTesto/2-165\ACQu/2\relax)
+    {\adjustbox{width=1178\ACQu,max totalheight=\LimiteCorpo}{\usebox{\CorpoACQ}}};
+ \draw[ambra,line width=4\ACQu] (53,-\FineNota) -- ++(0pt,\dimexpr\ht\NotaACQ+\dp\NotaACQ\relax);
+ \node[anchor=south west] at (74,-\FineNota) {\usebox{\NotaACQ}};
+ \end{PaginaACQ}}
+\newcommand{\Stacco}{\par\vspace{.68em}\noindent\ignorespaces}
+\newcommand{\Colonne}[4]{%
+ \par\noindent\begin{minipage}[c]{#1\linewidth}\raggedright #2\par\end{minipage}\hfill
+ \begin{minipage}[c]{#3\linewidth}\raggedright #4\par\end{minipage}\par}
+\newcommand{\Calcolo}[1]{%
+ \par\noindent\makebox[\linewidth][c]{\color{menta}\fontsize{14}{17}\selectfont
+ \adjustbox{max width=.993\linewidth}{\(\displaystyle #1\)}}\par}
+\newcommand{\Didascalia}[1]{\par\smallskip{\fontsize{10.7}{13.1}\selectfont\color{secondario}\raggedright #1\par}}
+\newcommand{\Rimando}[2]{\textcolor{azzurro}{\hyperlink{#1}{#2}}}
+\newcommand{\Voce}[6]{%
+ \Scrivi{51}{#1}{22}{azzurro}{\ttfamily\hyperlink{#2}{#3}}
+ \Scrivi{114}{#1}{26}{chiaro}{\RubricheACQ\hyperlink{#2}{\adjustbox{max width=400\ACQu}{#4}}}
+ \Scrivi{544}{#1}{22.3}{secondario}{\hyperlink{#2}{\adjustbox{max width=552\ACQu}{#5}}}
+ \Scrivi[east]{1227}{#1}{20.5}{azzurro}{\ttfamily\hyperlink{#2}{#6}}
+ \Linea[griglia]{51}{#1+30}{1227}{#1+30}{1.2}}
+\newcommand{\TitoloParte}[4]{%
+ \IntestazioneACQ{#1}
+ \Scrivi{51}{164}{22}{azzurro}{\ttfamily CAPITOLO #2}
+ \Scrivi{48}{271}{51}{chiaro}{\TitoliACQ #3}
+ \Scrivi{51}{406}{26}{testo}{#4}}
+\newcommand{\QuadroParte}[2]{%
+ \node[anchor=center] at (927,341) {\adjustbox{width=535\ACQu,max totalheight=367\ACQu}{\Grafico{#1}}};
+ \Scrivi[center]{927}{551}{20.5}{secondario}{\adjustbox{max width=556\ACQu}{#2}}}
+\newcommand{\PaginaParte}[4]{%
+ \Scrivi{51}{#1}{20}{azzurro}{\ttfamily\hyperlink{#2}{p.\,#3}}
+ \Scrivi{151}{#1}{21.5}{chiaro}{\hyperlink{#2}{\adjustbox{max width=465\ACQu}{#4}}}}
+
+\title{Protocolli quantistici}
+\subtitle{Comunicazione e correzione degli errori}
+\author{Marzio De Corato e Danilo Bruschi}
+\institute{Dipartimento di Informatica «Giovanni Degli Antoni», Università degli Studi di Milano}
+\date{}
+\hypersetup{pdftitle={Modulo 07. Protocolli quantistici},
+ pdfsubject={Quantum e post-quantum computing. CC BY-NC-SA 4.0},
+ pdfauthor={Marzio De Corato e Danilo Bruschi},pdflang={it-IT},pdfstartview=Fit}
+
+\newcommand{\Schema}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{width=.99\linewidth,max totalheight=3.72cm}{\Grafico{#1}}}\par}
+\newcommand{\InColonna}[2]{%
+ \par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2cm}{\Grafico{#1}}}\par}
+\newcommand{\Tabella}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\renewcommand{\arraystretch}{1.16}\arrayrulecolor{bordo}#1}}\par\smallskip}
+\begin{document}
+
+\renewcommand{\Precedente}{slide100}
+\renewcommand{\Successivo}{slide2}
+% SLIDE [slide1] — Protocolli quantistici
+\renewcommand{\ParteCorrente}{STATI E MISURE}
+\pdfbookmark[0]{Protocolli quantistici}{cover}
+\begin{frame}[label=slide1]{Protocolli quantistici}
+\begin{PaginaACQ}
+  \Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULO 07\quad/\quad INFORMAZIONE QUANTISTICA}
+  \Linea[griglia]{54}{105}{1226}{105}{2}
+  \Marchio{862}{181}{345}
+  \Scrivi{51}{278.5}{81}{chiaro}{\TitoliACQ Protocolli\\\TitoliACQ \textcolor{azzurro}{quantistici}}
+  \Scrivi{55}{440}{27}{testo}{Comunicazione e correzione degli errori}
+  \Scrivi{55}{495.73}{23.33}{secondario}{Quantum e post-quantum computing}
+  \Linea[griglia]{54}{613}{1226}{613}{2}
+  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+  \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+\renewcommand{\Precedente}{slide1}
+\renewcommand{\Successivo}{slide10}
+% SLIDE [slide2] — Indice della dispensa
+\renewcommand{\ParteCorrente}{STATI E MISURE}
+\pdfbookmark[0]{Indice della dispensa}{m07.slide2}
+\begin{frame}[label=slide2]{Indice della dispensa}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\Scrivi{51}{125}{46}{chiaro}{\TitoliACQ Indice della dispensa}
+\Voce{196}{slide3}{00}{Stati e porte}{Basi di misura, CNOT e stati di Bell}{3–9}
+\Voce{261}{slide10}{01}{BB84}{Dalle preparazioni al campione di controllo}{10–28}
+\Voce{326}{slide29}{02}{QKD nelle reti}{Autenticazione, apparati e vincoli della rete}{29–45}
+\Voce{391}{slide46}{03}{Codifica superdensa}{Due bit per qubit e una coppia condivisa}{46–56}
+\Voce{456}{slide57}{04}{Correzione degli errori}{Sindrome, recupero e operazioni logiche}{57–98}
+\Voce{521}{slide99}{R}{Sintesi e riferimenti}{Confronto fra i protocolli e indicazioni di lettura}{99–100}
+\Scrivi{51}{599}{20.5}{secondario}{Prerequisiti\quad Vettori, matrici, prodotto scalare e probabilità elementari}
+\Scrivi[east]{1227}{599}{21}{azzurro}{\hyperlink{slide98}{Confronto dei codici, p. 98}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide3] — Stati, registri e ordine delle operazioni
+\renewcommand{\ParteCorrente}{STATI E MISURE}
+\pdfbookmark[1]{Stati, registri e ordine delle operazioni}{m07.slide3}
+\begin{frame}[label=slide3]{Stati, registri e ordine delle operazioni}
+\Testata{3}{\insertframetitle}
+\Lezione{%
+Un \textbf{registro} di $n$ qubit ha stati di base $\ket{x_{n-1}\cdots x_0}$. Il qubit 0 è a destra. Due registri negli stati $\ket{x}$ e $\ket{y}$ hanno stato prodotto $\ket{x}\otimes\ket{y}$, che abbreviamo in $\ket{x}\ket{y}$.
+\Stacco
+Gli indici di $C_{ij}$ indicano il controllo $i$ e il bersaglio $j$ della CNOT. In $UV\ket\psi$ agisce prima $V$ e poi $U$. Il circuito rappresenta la stessa sequenza da sinistra a destra.
+\Schema{m07:003:stati-registri-e-ordine-delle-operazioni}%
+}{%
+$\ket\psi$ indica lo stato, $\langle\phi|\psi\rangle$ il prodotto scalare, $I$ l’identità e $\oplus$ la somma modulo 2.%
+}
+\note{Mermin, §§1.2, 1.7 e 5.2.}
+\end{frame}
+
+% SLIDE [slide4] — Ampiezze e probabilità di misura
+\renewcommand{\ParteCorrente}{STATI E MISURE}
+\pdfbookmark[1]{Ampiezze e probabilità di misura}{m07.slide4}
+\begin{frame}[label=slide4]{Ampiezze e probabilità di misura}
+\Testata{4}{\insertframetitle}
+\Lezione{%
+Nello stato $\ket\psi=\alpha\ket0+\beta\ket1$, le ampiezze complesse soddisfano $\lvert\alpha\rvert^2+\lvert\beta\rvert^2=1$. Per una misura nella base computazionale, la regola di Born dà
+\par\smallskip\Calcolo{P(0)=|\alpha|^2,\qquad P(1)=|\beta|^2}\smallskip
+Con $\alpha=3/5$ e $\beta=4/5$ si ottengono $9/25$ e $16/25$. Le due probabilità sommano a 1. Dopo la misura lo stato è $\ket0$ per l’esito 0 e $\ket1$ per l’esito 1.
+\Schema{m07:004:ampiezze-e-probabilita-di-misura}%
+}{%
+La regola di Born associa a ogni esito il modulo quadro della sua ampiezza.%
+}
+\note{Mermin, §§1.5 e 1.8 · esempio svolto.}
+\end{frame}
+
+% SLIDE [slide5] — Le due basi usate da BB84
+\renewcommand{\ParteCorrente}{STATI E MISURE}
+\pdfbookmark[1]{Le due basi usate da BB84}{m07.slide5}
+\begin{frame}[label=slide5]{Le due basi usate da BB84}
+\Testata{5}{\insertframetitle}
+\Lezione{%
+Le due basi di BB84 sono la base computazionale $1$ e la base $H$. Applicando Hadamard ai vettori della prima si ottengono quelli della seconda.
+\par\smallskip\Calcolo{\ket+=\frac{\ket0+\ket1}{\sqrt2},\qquad \ket-=\frac{\ket0-\ket1}{\sqrt2}}\smallskip
+Per misurare nella base $H$ si applica Hadamard prima della misura ordinaria, dato che $H\ket+=\ket0$ e $H\ket-=\ket1$.
+\Schema{m07:005:le-due-basi-usate-da-bb84}%
+}{%
+La base $1$ è $\{\ket0,\ket1\}$. La base $H$ è $\{\ket+,\ket-\}$. In entrambi i casi i due stati sono ortogonali.%
+}
+\note{Mermin, §1.4, p. 14 · §6.2, pp. 139--140.}
+\end{frame}
+
+% SLIDE [slide6] — Inversione di bit e cambio di fase
+\renewcommand{\ParteCorrente}{STATI E MISURE}
+\pdfbookmark[1]{Inversione di bit e cambio di fase}{m07.slide6}
+\begin{frame}[label=slide6]{Inversione di bit e cambio di fase}
+\Testata{6}{\insertframetitle}
+\Lezione{%
+La porta $X$ scambia le ampiezze di $\ket0$ e $\ket1$. La porta $Z$ cambia il segno dell’ampiezza di $\ket1$. Sullo stato $\alpha\ket0+\beta\ket1$ le due azioni sono
+\par\smallskip\Calcolo{X(\alpha\ket0+\beta\ket1)=\beta\ket0+\alpha\ket1,\qquad Z(\alpha\ket0+\beta\ket1)=\alpha\ket0-\beta\ket1}\smallskip
+Il cambio di base scambia le due porte, poiché $HXH=Z$ e $HZH=X$. In seguito useremo $X$ e $Z$ per codificare messaggi e descrivere errori.
+\Schema{m07:006:inversione-di-bit-e-cambio-di-fase}%
+}{%
+Una fase relativa distingue, per esempio, $\ket{+}$ da $\ket{-}$. Dopo Hadamard si leggono rispettivamente 0 e 1.%
+}
+\note{Mermin, §1.4, pp. 13--16.}
+\end{frame}
+
+% SLIDE [slide7] — La CNOT e le correlazioni fra due qubit
+\renewcommand{\ParteCorrente}{STATI E MISURE}
+\pdfbookmark[1]{La CNOT e le correlazioni fra due qubit}{m07.slide7}
+\begin{frame}[label=slide7]{La CNOT e le correlazioni fra due qubit}
+\Testata{7}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+La CNOT conserva il bit di controllo $x$ e lo somma modulo 2 al bersaglio $y$. Il bersaglio cambia valore solo per $x=1$.
+\par\smallskip\Calcolo{C_{ab}\ket{x}_a\ket{y}_b=\ket{x}_a\ket{y\oplus x}_b}\smallskip
+Su una sovrapposizione applichiamo la stessa regola a ciascun termine, conservandone l’ampiezza. Due CNOT consecutive con gli stessi ruoli si annullano perché $(y\oplus x)\oplus x=y$.%
+}{.411}{%
+\InColonna{m07:007:la-cnot-e-le-correlazioni-fra-due-qubit}{2.1}
+\Tabella{\begin{tabular}{lc}\toprule\rowcolor{fondoA}
+Ingresso & Uscita\\\midrule
+$00$ & $00$\\
+$01$ & $01$\\
+$10$ & $11$\\
+$11$ & $10$\\
+\bottomrule\end{tabular}}
+\Didascalia{Il punto pieno indica il controllo. Il cerchio con il segno più indica il bersaglio.}%
+}%
+}{%
+$C_{ab}$ ha controllo sul filo $a$ e bersaglio sul filo $b$. $C_{ab}^{\,2}=I$.%
+}
+\note{Mermin, §1.3, pp. 9--10.}
+\end{frame}
+
+% SLIDE [slide8] — La preparazione di una coppia di Bell
+\renewcommand{\ParteCorrente}{STATI E MISURE}
+\pdfbookmark[1]{La preparazione di una coppia di Bell}{m07.slide8}
+\begin{frame}[label=slide8]{La preparazione di una coppia di Bell}
+\Testata{8}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Partiamo da $\ket{00}$. La porta $H_a$ prepara sul primo qubit una sovrapposizione con ampiezze uguali. La CNOT inverte il secondo qubit nel termine con $a=1$.
+\par\smallskip\Calcolo{\ket{00}\xrightarrow{H_a}\frac{\ket{00}+\ket{10}}{\sqrt2}\xrightarrow{C_{ab}}\frac{\ket{00}+\ket{11}}{\sqrt2}=\ket{\psi_{00}}}\smallskip
+Una misura nella base computazionale dà $00$ o $11$, ciascuno con probabilità $1/2$. Il singolo esito è casuale. I due bit coincidono sempre.%
+}{.411}{%
+\InColonna{m07:008:la-preparazione-di-una-coppia-di-bell}{2.1}
+\InColonna{m07:008:la-preparazione-di-una-coppia-di-bell-2}{3.2}
+\Didascalia{La coppia si prepara applicando prima Hadamard e poi CNOT.}%
+}%
+}{%
+Uno stato puro è entangled quando non si può scrivere come prodotto degli stati dei singoli qubit.%
+}
+\note{Mermin, §6.1, p. 136, eq. (6.1)--(6.3).}
+\end{frame}
+
+% SLIDE [slide9] — Quattro stati di Bell, quattro esiti
+\renewcommand{\ParteCorrente}{STATI E MISURE}
+\pdfbookmark[1]{Quattro stati di Bell, quattro esiti}{m07.slide9}
+\begin{frame}[label=slide9]{Quattro stati di Bell, quattro esiti}
+\Testata{9}{\insertframetitle}
+\Lezione{%
+Applicando $C_{ab}H_a$ ai quattro stati $\ket{xy}$ si ottengono i quattro stati di Bell. Il circuito è unitario, quindi conserva i prodotti scalari e trasforma la base computazionale in un’altra base ortonormale.
+\Stacco
+Il circuito inverso $H_a C_{ab}$ riporta ogni stato di Bell nel corrispondente $\ket{xy}$. Due misure nella base computazionale leggono le etichette $x$ e $y$ e realizzano così una misura nella base di Bell.
+\Schema{m07:009:quattro-stati-di-bell-quattro-esiti}%
+}{%
+Una trasformazione unitaria conserva ortogonalità e normalizzazione.%
+}
+\note{Mermin, §6.1, pp. 136--137 · §6.4, p. 147.}
+\end{frame}
+
+% CAPITOLO 01 — BB84 e distribuzione delle chiavi
+\renewcommand{\Precedente}{slide2}
+\renewcommand{\Successivo}{slide29}
+% SLIDE [slide10] — BB84 e distribuzione delle chiavi
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[0]{BB84 e distribuzione delle chiavi}{cap1}
+\begin{frame}[label=slide10]{BB84 e distribuzione delle chiavi}
+\begin{PaginaACQ}
+\TitoloParte{10}{01}{BB84 e distribuzione\\\TitoliACQ delle chiavi}{Preparazione, misura e\\selezione delle basi}
+\QuadroParte{m07:015:la-scelta-di-misura-di-bob}{La scelta delle basi di Alice e Bob}
+\PaginaParte{533}{slide19}{19}{Nove trasmissioni e quattro bit selezionati}
+\PaginaParte{581}{slide24}{24}{La dimensione del campione di controllo}
+\end{PaginaACQ}
+\note{Mermin, §6.2, pp. 137--143}
+\end{frame}
+
+% SLIDE [slide11] — Una chiave casuale condivisa
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Una chiave casuale condivisa}{m07.slide11}
+\begin{frame}[label=slide11]{Una chiave casuale condivisa}
+\Testata{11}{\insertframetitle}
+\Lezione{%
+Alice e Bob condividono una stringa segreta $K$, uniforme, indipendente dal messaggio $M$ e della stessa lunghezza. Nel \emph{one-time pad} Alice usa $K$ una sola volta e trasmette $C=M\oplus K$. Bob applica di nuovo lo XOR con $K$.
+\par\smallskip\Calcolo{C\oplus K=M\oplus K\oplus K=M}\smallskip
+Per ogni nuovo messaggio serve una nuova chiave. BB84 affronta il problema di distribuire bit segreti attraverso la preparazione e la misura di qubit.
+\Schema{m07:011:una-chiave-casuale-condivisa}%
+}{%
+Lo XOR agisce sui singoli bit secondo le regole $0\oplus0=1\oplus1=0$ e $0\oplus1=1\oplus0=1$.%
+}
+\note{Mermin, §6.2, pp. 138--139.}
+\end{frame}
+
+% SLIDE [slide12] — Cifratura e decifratura di otto bit
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Cifratura e decifratura di otto bit}{m07.slide12}
+\begin{frame}[label=slide12]{Cifratura e decifratura di otto bit}
+\Testata{12}{\insertframetitle}
+\Lezione{%
+A ogni posizione, il bit 0 della chiave lascia invariato il bit del messaggio e il bit 1 lo inverte. Per un messaggio di otto bit il calcolo è il seguente.
+\par\smallskip\Calcolo{\begin{array}{r@{\;}l}
+M=&10110010\\
+K=&01101001\\\hline
+C=M\oplus K=&11011011\\
+C\oplus K=&10110010
+\end{array}}\smallskip
+Bob ripete le stesse inversioni e recupera $M$. Fissato $C$, a ogni possibile messaggio corrisponde una sola chiave. Poiché tutte le chiavi sono equiprobabili e indipendenti dal messaggio, conoscere $C$ lascia invariate le probabilità dei diversi messaggi.%
+}{%
+Una chiave uniforme di otto bit ammette $2^8$ valori equiprobabili.%
+}
+\note{Mermin, §6.2, p. 138 · esempio svolto.}
+\end{frame}
+
+% SLIDE [slide13] — Una chiave indipendente per ogni messaggio
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Una chiave indipendente per ogni messaggio}{m07.slide13}
+\begin{frame}[label=slide13]{Una chiave indipendente per ogni messaggio}
+\Testata{13}{\insertframetitle}
+\Lezione{%
+Per un messaggio di $n$ bit fissiamo un possibile valore $m$ e un testo cifrato $c$. La chiave $k=m\oplus c$ è l’unica che trasforma $m$ in $c$. Se $K$ è uniforme e indipendente da $M$,
+\par\smallskip\Calcolo{P(C=c\mid M=m)=P(K=m\oplus c)=2^{-n}}\smallskip
+La probabilità è identica per ogni $m$ con probabilità positiva. Anche $P(C=c)$ vale $2^{-n}$, quindi $P(M=m\mid C=c)=P(M=m)$.
+\Stacco
+Per applicare la stessa dimostrazione a due messaggi si scelgono due chiavi indipendenti. Due messaggi di otto bit richiedono sedici bit segreti nuovi.%
+}{%
+La segretezza perfetta richiede una chiave uniforme, indipendente dal messaggio, segreta e usata una sola volta.%
+}
+\note{Mermin, §6.2, pp. 138--139.}
+\end{frame}
+
+% SLIDE [slide14] — Le quattro preparazioni di Alice
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Le quattro preparazioni di Alice}{m07.slide14}
+\begin{frame}[label=slide14]{Le quattro preparazioni di Alice}
+\Testata{14}{\insertframetitle}
+\Lezione{%
+Per ogni trasmissione Alice sceglie in modo indipendente il bit $x$ e la base. Entrambe le scelte sono equiprobabili. La base seleziona una coppia di stati e il bit sceglie uno dei due vettori.
+\Stacco
+Ciascuno degli stati $\ket0,\ket1,\ket+,\ket-$ ha quindi probabilità $1/2\cdot1/2=1/4$. Alice registra le due scelte. Durante il confronto pubblico annuncerà la base mantenendo riservato il bit.
+\Schema{m07:014:le-quattro-preparazioni-di-alice}%
+}{%
+BB84 prende il nome da Bennett e Brassard e dall’anno 1984.%
+}
+\note{Mermin, §6.2, p. 139.}
+\end{frame}
+
+% SLIDE [slide15] — La scelta di misura di Bob
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{La scelta di misura di Bob}{m07.slide15}
+\begin{frame}[label=slide15]{La scelta di misura di Bob}
+\Testata{15}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Bob sceglie casualmente la base prima di conoscere quella di Alice. Nella base $1$ misura direttamente. Nella base $H$ applica prima Hadamard.
+\Stacco
+Indichiamo con $a$ e $b$ le scelte di Alice e Bob. Il valore 0 indica la base $1$ e il valore 1 la base $H$. Prima della misura lo stato è
+\par\smallskip\Calcolo{H^bH^a\ket{x}=H^{a\oplus b}\ket{x}}\smallskip
+Per $a=b$ resta $\ket x$. Per $a\ne b$ resta $H\ket x$ e i due esiti $y$ sono equiprobabili.%
+}{.411}{%
+\InColonna{m07:015:la-scelta-di-misura-di-bob}{5.35}
+\Didascalia{$M$ indica la misura nella base computazionale. I bit $a$ e $b$ sono scelte classiche.}%
+}%
+}{%
+$H^0=I$, $H^1=H$ e $H^2=I$.%
+}
+\note{Mermin, §6.2, pp. 139--140.}
+\end{frame}
+
+% SLIDE [slide16] — Il risultato della misura con basi uguali
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Il risultato della misura con basi uguali}{m07.slide16}
+\begin{frame}[label=slide16]{Il risultato della misura con basi uguali}
+\Testata{16}{\insertframetitle}
+\Lezione{%
+Se le basi coincidono, la trasformazione di Bob inverte quella di Alice. Nella base computazionale entrambi applicano l’identità. Nella base $H$ usano $H^2=I$.
+\par\smallskip\Calcolo{H(H\ket0)=\ket0,\qquad H(H\ket1)=\ket1}\smallskip
+Per esempio, per inviare il bit 1 nella base $H$, Alice prepara $\ket-$. Bob lo trasforma in $\ket1$ e legge 1 con certezza. Sul canale ideale $P(y=x\mid a=b)=1$.
+\Schema{m07:016:il-risultato-della-misura-con-basi-uguali}%
+}{%
+Con basi uguali, $H^bH^a=I$. La misura nella base computazionale restituisce il bit preparato.%
+}
+\note{Mermin, §6.2, p. 140.}
+\end{frame}
+
+% SLIDE [slide17] — Due esiti equiprobabili con basi diverse
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Due esiti equiprobabili con basi diverse}{m07.slide17}
+\begin{frame}[label=slide17]{Due esiti equiprobabili con basi diverse}
+\Testata{17}{\insertframetitle}
+\Lezione{%
+Alice prepara $\ket+$ e Bob misura nella base computazionale. Entrambe le ampiezze hanno modulo $1/\sqrt2$. La regola di Born dà
+\par\smallskip\Calcolo{P(y=0\mid a\ne b)=P(y=1\mid a\ne b)=\frac12}\smallskip
+Il calcolo vale per ciascuna delle quattro preparazioni lette nell’altra base. In questi casi l’esito è indipendente dal bit di Alice. Le posizioni corrispondenti verranno scartate.
+\Schema{m07:017:due-esiti-equiprobabili-con-basi-diverse}%
+}{%
+Le probabilità dipendono dai moduli quadrati. $|1/\sqrt2|^2=|-1/\sqrt2|^2=1/2$.%
+}
+\note{Mermin, §6.2, pp. 139--140.}
+\end{frame}
+
+% SLIDE [slide18] — La selezione delle posizioni con basi uguali
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{La selezione delle posizioni con basi uguali}{m07.slide18}
+\begin{frame}[label=slide18]{La selezione delle posizioni con basi uguali}
+\Testata{18}{\insertframetitle}
+\Lezione{%
+Dopo la misura Alice e Bob confrontano le basi sul canale classico autenticato. Conservano le posizioni in cui le scelte coincidono. Questa selezione è detta \emph{sifting}.
+\par\smallskip\Calcolo{P(a=b)=\frac12,\qquad \mathbb E[n_{\mathrm{sel}}]=\frac{N_{\mathrm{ricevuti}}}{2}}\smallskip
+Il valore atteso presuppone basi indipendenti ed equiprobabili anche tra i segnali ricevuti. Si rendono pubbliche le basi, tenendo riservati i bit selezionati.
+\Schema{m07:018:la-selezione-delle-posizioni-con-basi-uguali}%
+}{%
+$N_{\mathrm{ricevuti}}$ conta i qubit rilevati da Bob. $n_{\mathrm{sel}}$ conta le basi coincidenti. $E[n_{\mathrm{sel}}]$ è la media su molte esecuzioni.%
+}
+\note{Mermin, §6.2, p. 140 · NATO, §3.}
+\end{frame}
+
+% SLIDE [slide19] — Nove trasmissioni e quattro bit selezionati
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Nove trasmissioni e quattro bit selezionati}{m07.slide19}
+\begin{frame}[label=slide19]{Nove trasmissioni e quattro bit selezionati}
+\Testata{19}{\insertframetitle}
+\Lezione{%
+Nelle nove trasmissioni riportate in tabella, ogni colonna raccoglie le scelte di Alice e Bob e il risultato della misura. Si confrontano le due righe delle basi.
+\Tabella{\begin{tabular}{lccccccccc}\toprule\rowcolor{fondoA}
+Posizione & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\\midrule
+Base di Alice & $1$ & $H$ & $H$ & $H$ & $1$ & $1$ & $H$ & $1$ & $H$\\
+Bit di Alice & 0 & 1 & 0 & 1 & 1 & 0 & 1 & 0 & 0\\
+Base di Bob & $H$ & $H$ & $H$ & $1$ & $1$ & $H$ & $1$ & $1$ & $1$\\
+Esito di Bob & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 0\\
+Selezione & -- & sì & sì & -- & sì & -- & -- & sì & --\\
+\bottomrule\end{tabular}}
+\Stacco
+Le basi coincidono nelle posizioni 2, 3, 5 e 8. Entrambi leggono $1010$. Alla posizione 9 i bit coincidono per caso e vengono scartati perché le basi sono diverse.%
+}{%
+Una media probabilistica descrive molte esecuzioni. Il numero effettivo varia da una sequenza all’altra.%
+}
+\note{Mermin, §6.2, p. 140, fig. 6.3.}
+\end{frame}
+
+% SLIDE [slide20] — Il campione di controllo
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Il campione di controllo}{m07.slide20}
+\begin{frame}[label=slide20]{Il campione di controllo}
+\Testata{20}{\insertframetitle}
+\Lezione{%
+Alice e Bob scelgono un campione casuale dei bit selezionati. Ne confrontano i valori in pubblico e calcolano la frazione di disaccordi.
+\par\smallskip\Calcolo{q_{\mathrm{oss}}=\frac{\text{disaccordi nel campione}}{\text{bit confrontati}}}\medskip
+A \Rimando{slide19}{pagina 19} le posizioni 3 e 8 danno entrambe 0. Eliminando i bit pubblicati restano le posizioni 2 e 5, cioè $11$.
+\Schema{m07:020:il-campione-di-controllo}%
+}{%
+Il campione dà $q_{\mathrm{oss}}=0/2=0$. Due confronti illustrano la procedura. La precisione della stima dipende dalla dimensione del campione.%
+}
+\note{Mermin, §6.2, p. 141 · esempio svolto.}
+\end{frame}
+
+% SLIDE [slide21] — Il disturbo nei dati selezionati
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Il disturbo nei dati selezionati}{m07.slide21}
+\begin{frame}[label=slide21]{Il disturbo nei dati selezionati}
+\Testata{21}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Un segnale preparato in $\ket0$ arriva al ricevitore. Se il canale conserva lo stato, la misura nella stessa base restituisce 0. Per descrivere un disturbo consideriamo anche un segnale che arriva nello stato misto $I_2/2$.
+\Stacco
+Con lo stato misto entrambi gli esiti hanno probabilità $1/2$. Un disaccordo è quindi possibile anche se Alice e Bob hanno scelto la stessa base. Il confronto del campione misura l’effetto del disturbo sui dati.%
+}{.411}{%
+\InColonna{m07:021:il-disturbo-nei-dati-selezionati}{5.35}%
+}%
+}{%
+Il tasso di errore descrive la frequenza dei disaccordi. Per identificarne la causa servono altre informazioni.%
+}
+\note{Mermin, §6.2, pp. 140--141.}
+\end{frame}
+
+% SLIDE [slide22] — Un tasso di errore del 25 per cento
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Un tasso di errore del 25 per cento}{m07.slide22}
+\begin{frame}[label=slide22]{Un tasso di errore del 25 per cento}
+\Testata{22}{\insertframetitle}
+\Lezione{%
+Consideriamo soltanto le posizioni in cui le basi coincidono. Per metà dei segnali la misura restituisce il bit preparato. Per l’altra metà i due esiti sono equiprobabili.
+\Stacco
+La probabilità di errore è la somma delle probabilità condizionate, pesate con le frequenze dei due casi.
+\par\smallskip\Calcolo{q=\frac12\cdot0+\frac12\cdot\frac12=\frac14=25\%}\smallskip
+\Schema{m07:022:un-tasso-di-errore-del-25-per-cento}%
+}{%
+Il valore del 25 per cento dipende dalle ipotesi dell’esempio. La soglia di accettazione richiede un’analisi distinta.%
+}
+\note{Mermin, §6.2, p. 141 · derivazione esplicita.}
+\end{frame}
+
+% SLIDE [slide23] — Il tasso di errore di due gruppi di segnali
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Il tasso di errore di due gruppi di segnali}{m07.slide23}
+\begin{frame}[label=slide23]{Il tasso di errore di due gruppi di segnali}
+\Testata{23}{\insertframetitle}
+\Lezione{%
+Confrontiamo due gruppi di dati selezionati. Nel primo il tasso di errore è $1/4$, nel secondo è zero. Se il primo gruppo rappresenta la frazione $f$ del totale, la media pesata vale
+\par\smallskip\Calcolo{q=f\cdot\frac14+(1-f)\cdot0=\frac f4}\smallskip
+Per $f=0{,}40$ il tasso medio è $0{,}10$. Su 100 bit ci si attendono 10 disaccordi. Il numero osservato può variare da un campione all’altro.
+\Schema{m07:023:il-tasso-di-errore-di-due-gruppi-di-segnali}%
+}{%
+Il valore atteso del numero di disaccordi su $m$ confronti è $mq$.%
+}
+\note{Mermin, §6.2, p. 141 · esempio derivato dal modello.}
+\end{frame}
+
+% SLIDE [slide24] — La dimensione del campione di controllo
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{La dimensione del campione di controllo}{m07.slide24}
+\begin{frame}[label=slide24]{La dimensione del campione di controllo}
+\Testata{24}{\insertframetitle}
+\Lezione{%
+In un modello di errori indipendenti con probabilità $q=1/4$, ogni confronto dà accordo con probabilità $3/4$. Per $m$ confronti la probabilità di osservare zero disaccordi vale
+\par\smallskip\Calcolo{P(D=0)=(3/4)^m,\qquad P(D\ge1)=1-(3/4)^m}\smallskip
+Con 10 confronti la probabilità di zero disaccordi è circa $5{,}63\%$. Con 40 scende a circa $0{,}00101\%$. Un campione senza errori lascia dunque un’incertezza sul canale.
+\Schema{m07:024:la-dimensione-del-campione-di-controllo}%
+}{%
+$D$ conta i disaccordi. L’espressione $(1-q)^m$ presuppone prove indipendenti con lo stesso valore di $q$.%
+}
+\note{Mermin, §6.2, p. 141 · calcolo nel modello indipendente.}
+\end{frame}
+
+% SLIDE [slide25] — Il segnale e lo stato dell’ambiente
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Il segnale e lo stato dell’ambiente}{m07.slide25}
+\begin{frame}[label=slide25]{Il segnale e lo stato dell’ambiente}
+\Testata{25}{\insertframetitle}
+\Lezione{%
+Consideriamo un segnale in uno degli stati $\ket{\phi_\nu}$ di BB84 e un ambiente preparato in $\ket e$. Supponiamo che l’interazione unitaria conservi esattamente ogni stato del segnale.
+\par\smallskip\Calcolo{U(\ket{\phi_\nu}\ket e)=\ket{\phi_\nu}\ket{E_\nu}}\smallskip
+Per due ingressi, l’unitarietà impone $\langle\phi_\nu|\phi_\mu\rangle=\langle\phi_\nu|\phi_\mu\rangle\langle E_\nu|E_\mu\rangle$. Se gli ingressi hanno prodotto scalare diverso da zero, i due stati finali dell’ambiente devono coincidere.
+\Schema{m07:025:il-segnale-e-lo-stato-dellambiente}%
+}{%
+Un operatore unitario soddisfa $\langle Uv|Uw\rangle=\langle v|w\rangle$.%
+}
+\note{Mermin, §6.2, pp. 141--142, eq. (6.6).}
+\end{frame}
+
+% SLIDE [slide26] — La conservazione dei prodotti scalari
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{La conservazione dei prodotti scalari}{m07.slide26}
+\begin{frame}[label=slide26]{La conservazione dei prodotti scalari}
+\Testata{26}{\insertframetitle}
+\Lezione{%
+Le preparazioni $\ket0$ e $\ket+$ hanno prodotto scalare $1/\sqrt2$. Sostituendolo nell’identità precedente si ottiene
+\par\smallskip\Calcolo{\frac1{\sqrt2}=\frac1{\sqrt2}\langle E_0|E_+\rangle\quad\Longrightarrow\quad\langle E_0|E_+\rangle=1}\smallskip
+Due vettori normalizzati con prodotto scalare 1 coincidono. Nel diagramma ogni segmento unisce stati non ortogonali. Seguendo i segmenti si conclude che tutti e quattro gli stati finali dell’ambiente sono uguali.
+\Schema{m07:026:la-conservazione-dei-prodotti-scalari}%
+}{%
+La catena di prodotti scalari diversi da zero collega i quattro stati. L’ipotesi è che ciascuno sia conservato esattamente.%
+}
+\note{Mermin, §6.2, p. 142, eq. (6.7)--(6.9).}
+\end{frame}
+
+% SLIDE [slide27] — La versione con coppie entangled
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{La versione con coppie entangled}{m07.slide27}
+\begin{frame}[label=slide27]{La versione con coppie entangled}
+\Testata{27}{\insertframetitle}
+\Lezione{%
+Alice e Bob ricevono ciascuno un qubit della coppia $\ket{\psi_{00}}$ e scelgono indipendentemente la base $1$ oppure $H$. Quando entrambi scelgono $H$, vale
+\par\smallskip\Calcolo{(H\otimes H)\ket{\psi_{00}}=\ket{\psi_{00}}}\smallskip
+Come nella base computazionale, gli esiti coincidono. Se Alice misura per prima, il suo esito prepara sul qubit di Bob uno dei quattro stati di BB84. Il confronto delle basi e il controllo del campione procedono come prima.
+\Schema{m07:027:la-versione-con-coppie-entangled}%
+}{%
+$\ket{\psi_{00}}=(\ket{00}+\ket{11})/\sqrt2$ dà correlazioni uguali nelle basi $1$ e $H$.%
+}
+\note{Mermin, §6.2, pp. 142--143.}
+\end{frame}
+
+% SLIDE [slide28] — Dai dati selezionati alla chiave
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Dai dati selezionati alla chiave}{m07.slide28}
+\begin{frame}[label=slide28]{Dai dati selezionati alla chiave}
+\Testata{28}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+La selezione delle basi produce una sequenza candidata. Il confronto di un campione stima il tasso di errore. I bit pubblicati vengono eliminati.
+\Stacco
+Sul canale ideale le sequenze residue coincidono. Su un canale rumoroso, per stabilire quanti bit segreti si possano ottenere servono limiti statistici, riconciliazione dei dati e amplificazione della riservatezza.
+\Stacco
+Il servizio che usa la chiave deve anche autenticare gli interlocutori, custodire i segreti e proteggere i messaggi.%
+}{.411}{%
+\InColonna{m07:028:dai-dati-selezionati-alla-chiave}{5.35}%
+}%
+}{%
+Il controllo del campione è una delle condizioni necessarie alla sicurezza del protocollo.%
+}
+\note{Mermin, §6.2 · NATO, §§3 e 5.}
+\end{frame}
+
+% CAPITOLO 02 — La QKD nelle comunicazioni protette
+\renewcommand{\Precedente}{slide10}
+\renewcommand{\Successivo}{slide46}
+% SLIDE [slide29] — La QKD nelle comunicazioni protette
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[0]{La QKD nelle comunicazioni protette}{cap2}
+\begin{frame}[label=slide29]{La QKD nelle comunicazioni protette}
+\begin{PaginaACQ}
+\TitoloParte{29}{02}{La QKD nelle\\\TitoliACQ comunicazioni protette}{Autenticazione, reti e\\disponibilità del servizio}
+\QuadroParte{m07:034:la-fiducia-iniziale-e-la-crescita-della-rete}{Le relazioni di fiducia tra quattro sedi}
+\PaginaParte{533}{slide35}{35}{La chiave distribuita e i dati cifrati}
+\PaginaParte{581}{slide45}{45}{La valutazione della NATO sulla QKD}
+\end{PaginaACQ}
+\note{NATO, AC/322-D(2026)0037, 11 agosto 2026, allegato 1.}
+\end{frame}
+
+% SLIDE [slide30] — Le proprietà di una comunicazione protetta
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{Le proprietà di una comunicazione protetta}{m07.slide30}
+\begin{frame}[label=slide30]{Le proprietà di una comunicazione protetta}
+\Testata{30}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+La \textbf{riservatezza} limita la lettura dei dati ai destinatari autorizzati. L’\textbf{integrità} permette di rilevare le modifiche e l’\textbf{autenticità} di verificare chi ha inviato i messaggi. La \textbf{disponibilità} riguarda l’accesso al servizio quando occorre.
+\Stacco
+La QKD fornisce materiale segreto agli apparati di cifratura. Per valutare l’intero servizio si esaminano anche i generatori casuali, l’autenticazione, la custodia delle chiavi e la continuità del collegamento.%
+}{.411}{%
+\InColonna{m07:030:le-proprieta-di-una-comunicazione-protetta}{6.3}%
+}%
+}{%
+Il criterio di valutazione comprende riservatezza, integrità, autenticità e disponibilità.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §§3--5.}
+\end{frame}
+
+% SLIDE [slide31] — La durata della riservatezza
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{La durata della riservatezza}{m07.slide31}
+\begin{frame}[label=slide31]{La durata della riservatezza}
+\Testata{31}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+La sigla CRQC (\emph{Cryptographically Relevant Quantum Computer}) indica un calcolatore quantistico capace di compromettere i sistemi crittografici considerati.
+\Stacco
+Se i dati di oggi devono rimanere riservati per molti anni, la protezione scelta deve coprire tutto l’intervallo. Lo scenario \emph{store now, decrypt later} riguarda la riservatezza futura dei dati cifrati già conservati.
+\Stacco
+La durata del segreto e il tempo necessario ad aggiornare i sistemi determinano quando avviare la migrazione.%
+}{.411}{%
+\InColonna{m07:031:la-durata-della-riservatezza}{6.3}%
+}%
+}{%
+La riservatezza richiesta nel tempo lega la scelta della protezione alle capacità future dell’avversario.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §2.}
+\end{frame}
+
+% SLIDE [slide32] — PQC, QKD e chiavi precondivise
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{PQC, QKD e chiavi precondivise}{m07.slide32}
+\begin{frame}[label=slide32]{PQC, QKD e chiavi precondivise}
+\Testata{32}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+La \textbf{crittografia post-quantistica} (PQC) si basa su problemi ritenuti difficili anche per un calcolatore quantistico. L’incapsulamento stabilisce un segreto condiviso. Le firme autenticano messaggi e certificati.
+\Stacco
+La \textbf{distribuzione quantistica di chiavi} (QKD) richiede un canale quantistico e messaggi classici autenticati. Le garanzie dipendono dalle ipotesi fisiche del protocollo.
+\Stacco
+Con la \textbf{precondivisione}, un mezzo sicuro consegna la chiave simmetrica agli interlocutori prima della comunicazione.%
+}{.411}{%
+\InColonna{m07:032:pqc-qkd-e-chiavi-precondivise}{6.3}%
+}%
+}{%
+La scelta comprende il metodo di formazione della chiave e il modo in cui si verificano le identità.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §3.}
+\end{frame}
+
+% SLIDE [slide33] — L’identità degli interlocutori
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{L’identità degli interlocutori}{m07.slide33}
+\begin{frame}[label=slide33]{L’identità degli interlocutori}
+\Testata{33}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Alice e Bob rendono pubblici i nomi delle basi e i bit del campione di controllo. Prima di usare questi dati, ciascuno deve verificarne l’origine e l’integrità.
+\Stacco
+L’autenticazione del canale classico associa le risposte all’interlocutore atteso. In sua assenza, la sola concordanza dei bit non certifica l’identità di chi partecipa allo scambio.
+\Stacco
+La verifica richiede una relazione di fiducia preesistente, fondata per esempio su un segreto condiviso o su certificati verificabili.%
+}{.411}{%
+\InColonna{m07:033:lidentita-degli-interlocutori}{6.3}%
+}%
+}{%
+L’autenticazione permette di verificare origine e integrità dei messaggi pubblici.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §§3 e 5.}
+\end{frame}
+
+% SLIDE [slide34] — La fiducia iniziale e la crescita della rete
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{La fiducia iniziale e la crescita della rete}{m07.slide34}
+\begin{frame}[label=slide34]{La fiducia iniziale e la crescita della rete}
+\Testata{34}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Se ogni coppia di sedi usa un segreto distinto per autenticarsi, $n$ sedi richiedono $n(n-1)/2$ segreti. Ogni sede ne custodisce $n-1$. Con quattro sedi si hanno $4\cdot3/2=6$ coppie.
+\Stacco
+Un certificato lega invece un’identità a una chiave pubblica mediante la firma di un’autorità fidata. Le sedi condividono la struttura di verifica. In una migrazione post-quantistica si considerano anche le firme dei certificati.%
+}{.411}{%
+\InColonna{m07:034:la-fiducia-iniziale-e-la-crescita-della-rete}{6.3}%
+}%
+}{%
+La scalabilità riguarda anche la distribuzione iniziale, la conservazione e l’aggiornamento dei segreti.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §5 · esempio di rete.}
+\end{frame}
+
+% SLIDE [slide35] — La chiave distribuita e i dati cifrati
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{La chiave distribuita e i dati cifrati}{m07.slide35}
+\begin{frame}[label=slide35]{La chiave distribuita e i dati cifrati}
+\Testata{35}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Una garanzia \textbf{informazionale} vale anche con risorse di calcolo illimitate. Una garanzia \textbf{computazionale} dipende dalla difficoltà del calcolo richiesto.
+\Stacco
+Il cifrario impiegato dopo la QKD determina la protezione dei dati. Il \emph{one-time pad} richiede $n$ nuovi bit segreti per $n$ bit di messaggio.
+\Stacco
+Per i volumi considerati nel documento NATO del 2026, questo consumo limita l’impiego del cifrario monouso. Occorre confrontare il flusso di dati con quello dei bit segreti disponibili.%
+}{.411}{%
+\InColonna{m07:035:la-chiave-distribuita-e-i-dati-cifrati}{6.3}%
+}%
+}{%
+La sicurezza dello scambio della chiave e quella dell’algoritmo di cifratura devono essere valutate separatamente.%
+}
+\note{NATO, All. 1, §5 · Mermin, §6.2, pp. 138--139.}
+\end{frame}
+
+% SLIDE [slide36] — Generazione casuale e gestione dei segreti
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{Generazione casuale e gestione dei segreti}{m07.slide36}
+\begin{frame}[label=slide36]{Generazione casuale e gestione dei segreti}
+\Testata{36}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+BB84 presuppone che i bit e le basi siano scelti con la distribuzione e l’indipendenza previste dal protocollo. I generatori casuali dei terminali devono soddisfare queste ipotesi.
+\Stacco
+Dopo lo scambio, gli apparati trasferiscono la chiave al sistema di cifratura. La gestione dei segreti comprende la protezione di questo passaggio, la custodia e il controllo degli accessi durante l’uso.
+\Stacco
+La verifica copre quindi l’intero percorso della chiave, dalla sorgente al suo utilizzo.%
+}{.411}{%
+\InColonna{m07:036:generazione-casuale-e-gestione-dei-segreti}{6.3}%
+}%
+}{%
+La gestione delle chiavi comprende generazione, consegna agli apparati, custodia e uso controllato.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §5.}
+\end{frame}
+
+% SLIDE [slide37] — Le perdite nel collegamento ottico
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{Le perdite nel collegamento ottico}{m07.slide37}
+\begin{frame}[label=slide37]{Le perdite nel collegamento ottico}
+\Testata{37}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Le perdite in fibra riducono il numero di segnali che raggiungono Bob. A parità di segnali inviati, con l’aumentare della distanza diminuiscono gli eventi disponibili per la selezione e il controllo.
+\Stacco
+Nel documento dell’11 agosto 2026 la NATO stima una portata diretta dell’ordine di alcune centinaia di chilometri per i sistemi considerati.
+\Stacco
+Per collegare sedi più lontane si valutano nodi fidati, ripetitori quantistici o tratte satellitari. Cambiano le condizioni di fiducia e di disponibilità.%
+}{.411}{%
+\InColonna{m07:037:le-perdite-nel-collegamento-ottico}{6.3}%
+}%
+}{%
+Limite tecnologico e operativo. I segnali nel diagramma rappresentano schematicamente le perdite, senza una scala quantitativa.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §6 · 11 agosto 2026.}
+\end{frame}
+
+% SLIDE [slide38] — La fiducia nei nodi intermedi
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{La fiducia nei nodi intermedi}{m07.slide38}
+\begin{frame}[label=slide38]{La fiducia nei nodi intermedi}
+\Testata{38}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Un nodo fidato $T$ collega due tratte. Alice e il nodo condividono la chiave $K_{AT}$. Il nodo e Bob condividono $K_{TB}$. La distanza complessiva può così superare quella di una singola tratta.
+\Stacco
+Il nodo gestisce i segreti delle due tratte. La riservatezza della comunicazione fra Alice e Bob dipende quindi anche dalla protezione del sito intermedio.
+\Stacco
+In una rete più estesa occorre includere nella valutazione tutti i siti che trattano le chiavi.%
+}{.411}{%
+\InColonna{m07:038:la-fiducia-nei-nodi-intermedi}{6.3}%
+}%
+}{%
+L’estensione mediante nodi fidati introduce dipendenze dai siti intermedi nella sicurezza end-to-end.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §6.}
+\end{frame}
+
+% SLIDE [slide39] — Ripetitori e collegamenti satellitari
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{Ripetitori e collegamenti satellitari}{m07.slide39}
+\begin{frame}[label=slide39]{Ripetitori e collegamenti satellitari}
+\Testata{39}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Un ripetitore quantistico dovrebbe prolungare il collegamento operando sugli stati quantistici. Nella valutazione NATO dell’11 agosto 2026 rimane incerta la possibilità di impiegarlo nelle reti considerate.
+\Stacco
+In un collegamento satellitare il segnale ottico attraversa una tratta in spazio libero. La disponibilità dipende dalle finestre di collegamento e dalle condizioni meteorologiche.
+\Stacco
+Per entrambe le soluzioni occorre specificare la distanza e gli intervalli in cui il servizio è disponibile.%
+}{.411}{%
+\InColonna{m07:039:ripetitori-e-collegamenti-satellitari}{6.3}%
+}%
+}{%
+La valutazione di ripetitori e satelliti si riferisce ai sistemi considerati nel documento NATO dell’11 agosto 2026.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §§4 e 6.}
+\end{frame}
+
+% SLIDE [slide40] — Apparati specializzati e integrazione
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{Apparati specializzati e integrazione}{m07.slide40}
+\begin{frame}[label=slide40]{Apparati specializzati e integrazione}
+\Testata{40}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Un collegamento QKD ottico richiede sorgenti e rivelatori adatti agli stati preparati. Ai terminali si sincronizzano gli eventi di misura con i messaggi classici di controllo.
+\Stacco
+Il costo comprende apparati, installazione, manutenzione e integrazione con i sistemi che usano le chiavi.
+\Stacco
+Gli algoritmi post-quantistici possono essere eseguiti su hardware ordinario. La loro introduzione richiede comunque di aggiornare software, protocolli e procedure di gestione.%
+}{.411}{%
+\InColonna{m07:040:apparati-specializzati-e-integrazione}{6.3}%
+}%
+}{%
+Il costo della soluzione include gli apparati specializzati e la loro integrazione nella rete.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §6.}
+\end{frame}
+
+% SLIDE [slide41] — Il modello fisico e gli apparati reali
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{Il modello fisico e gli apparati reali}{m07.slide41}
+\begin{frame}[label=slide41]{Il modello fisico e gli apparati reali}
+\Testata{41}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Una dimostrazione di sicurezza di BB84 presuppone un modello delle preparazioni e delle misure. Il comportamento di sorgenti e rivelatori reali va confrontato con quel modello.
+\Stacco
+La verifica deve specificare le condizioni di funzionamento e documentare quali ipotesi sono soddisfatte dagli apparati.
+\Stacco
+Per le comunicazioni classificate, la valutazione NATO del 2026 richiama l’incertezza sulle garanzie offerte dalle implementazioni fisiche e la necessità di esaminarle separatamente.%
+}{.411}{%
+\InColonna{m07:041:il-modello-fisico-e-gli-apparati-reali}{6.3}%
+}%
+}{%
+La verifica riguarda il legame fra le ipotesi del protocollo e il comportamento dell’apparato.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §6 e rif. [A].}
+\end{frame}
+
+% SLIDE [slide42] — Standardizzazione e interoperabilità
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{Standardizzazione e interoperabilità}{m07.slide42}
+\begin{frame}[label=slide42]{Standardizzazione e interoperabilità}
+\Testata{42}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Una specifica stabilisce quali stati preparare, quali messaggi scambiare e quali controlli eseguire. Rende esplicite le condizioni su cui si basa l’analisi di sicurezza.
+\Stacco
+Con regole comuni, produttori diversi possono verificare che i rispettivi terminali interpretino nello stesso modo segnali e messaggi.
+\Stacco
+Per valutare una rete occorrono sia prove di compatibilità tra gli apparati sia una verifica delle ipotesi del protocollo implementato.%
+}{.411}{%
+\InColonna{m07:042:standardizzazione-e-interoperabilita}{6.3}%
+}%
+}{%
+Standardizzazione significa rendere comuni e verificabili le specifiche su cui si fondano le implementazioni.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §6.}
+\end{frame}
+
+% SLIDE [slide43] — La disponibilità del collegamento
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{La disponibilità del collegamento}{m07.slide43}
+\begin{frame}[label=slide43]{La disponibilità del collegamento}
+\Testata{43}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+La \textbf{disponibilità} misura la possibilità di usare il servizio quando serve. Un’interruzione del canale quantistico può arrestare la produzione di nuove chiavi. Una negazione del servizio ha lo stesso effetto sulla continuità della distribuzione.
+\Stacco
+L’interruzione del rifornimento e la riservatezza delle chiavi già custodite sono proprietà distinte.
+\Stacco
+La valutazione di una rete governativa o militare considera anche per quanto tempo il servizio possa operare durante un’interruzione.%
+}{.411}{%
+\InColonna{m07:043:la-disponibilita-del-collegamento}{6.3}%
+}%
+}{%
+Gli attacchi di negazione del servizio colpiscono la disponibilità della soluzione di sicurezza.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §§5--6.}
+\end{frame}
+
+% SLIDE [slide44] — Autenticazione e alternative alla QKD
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{Autenticazione e alternative alla QKD}{m07.slide44}
+\begin{frame}[label=slide44]{Autenticazione e alternative alla QKD}
+\Testata{44}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Per autenticare i messaggi classici di BB84 gli interlocutori devono disporre di credenziali iniziali, come segreti precondivisi o certificati con firme post-quantistiche.
+\Stacco
+Con la PQC le firme possono affiancare un meccanismo di incapsulamento (KEM). La distribuzione preventiva può fornire direttamente chiavi simmetriche.
+\Stacco
+Nel confronto con queste alternative si valuta quale funzione aggiunga la QKD e quali apparati, siti fidati e condizioni di continuità richieda.%
+}{.411}{%
+\InColonna{m07:044:autenticazione-e-alternative-alla-qkd}{6.3}%
+}%
+}{%
+La valutazione riguarda il contributo della QKD all’architettura completa, comprese le alternative per autenticazione e chiavi.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §§5--7.}
+\end{frame}
+
+% SLIDE [slide45] — La valutazione della NATO sulla QKD
+\renewcommand{\ParteCorrente}{QKD E RETI}
+\pdfbookmark[1]{La valutazione della NATO sulla QKD}{m07.slide45}
+\begin{frame}[label=slide45]{La valutazione della NATO sulla QKD}
+\Testata{45}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+La NATO distingue i requisiti che accompagnano ogni scambio di chiavi, come l’autenticazione, dai vincoli tecnologici di portata, apparati e disponibilità. Il progresso tecnico può modificare questi ultimi.
+\Stacco
+Nel documento dell’11 agosto 2026 il Digital Policy Committee indica la PQC come priorità per la migrazione delle comunicazioni NATO.
+\Stacco
+Nello stesso documento sconsiglia la QKD per le comunicazioni governative e militari, in particolare per la trasmissione di informazioni classificate NATO.%
+}{.411}{%
+\InColonna{m07:045:la-valutazione-della-nato-sulla-qkd}{6.3}%
+}%
+}{%
+La \Rimando{slide100}{fonte} è il documento del Digital Policy Committee dell’11 agosto 2026, allegato 1, §7.%
+}
+\note{NATO, AC/322-D(2026)0037, All. 1, §§1 e 4--7.}
+\end{frame}
+
+% CAPITOLO 03 — Codifica superdensa
+\renewcommand{\Precedente}{slide29}
+\renewcommand{\Successivo}{slide57}
+% SLIDE [slide46] — Codifica superdensa
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[0]{Codifica superdensa}{cap3}
+\begin{frame}[label=slide46]{Codifica superdensa}
+\begin{PaginaACQ}
+\TitoloParte{46}{03}{Codifica\\\TitoliACQ superdensa}{Dalla coppia di Bell\\alla capacità del canale}
+\QuadroParte{m07:008:la-preparazione-di-una-coppia-di-bell-2}{Alice e Bob condividono una coppia di Bell}
+\PaginaParte{533}{slide50}{50}{La decodifica dei due bit}
+\PaginaParte{581}{slide54}{54}{L’entropia condizionata negativa}
+\end{PaginaACQ}
+\note{Mermin, §6.4. Cerf e Adami (1997). Bowen (2001).}
+\end{frame}
+
+% SLIDE [slide47] — Due bit per qubit trasmesso
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[1]{Due bit per qubit trasmesso}{m07.slide47}
+\begin{frame}[label=slide47]{Due bit per qubit trasmesso}
+\Testata{47}{\insertframetitle}
+\Lezione{%
+Alice deve trasmettere uno fra quattro messaggi, $00$, $01$, $10$ e $11$. Un singolo qubit ammette al più due stati ortogonali. Per distinguere con certezza quattro alternative servono due invii se i partecipanti non condividono altre risorse.
+\Stacco
+Con una coppia di Bell già distribuita, Alice può preparare quattro stati ortogonali agendo sul solo qubit $a$. Lo invia a Bob, che misura la coppia e legge i due bit.
+\Schema{m07:047:due-bit-per-qubit-trasmesso}%
+}{%
+Una coppia di Bell condivisa fornisce un ebit di entanglement. Ogni esecuzione consuma una coppia.%
+}
+\note{Mermin, §6.4, pp. 146--149 · bilancio delle risorse.}
+\end{frame}
+
+% SLIDE [slide48] — Il costo di distribuire una coppia di Bell
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[1]{Il costo di distribuire una coppia di Bell}{m07.slide48}
+\begin{frame}[label=slide48]{Il costo di distribuire una coppia di Bell}
+\Testata{48}{\insertframetitle}
+\Lezione{%
+Prima di scegliere il messaggio, Alice prepara una coppia di Bell, conserva $a$ e invia $b$ a Bob. Scelto $xy$, codifica i due bit su $a$ e invia anche questo qubit.
+\Stacco
+Gli invii complessivi sono due. Solo il secondo avviene dopo la scelta del messaggio. Con 1000 coppie già distribuite, 1000 invii in questa fase trasmettono 2000 bit. Senza entanglement gli stessi invii ne trasmettono 1000.
+\Schema{m07:048:il-costo-di-distribuire-una-coppia-di-bell}%
+}{%
+Il conteggio degli invii successivi alla scelta del messaggio presuppone che le coppie siano già state distribuite e conservate.%
+}
+\note{Mermin, §6.4, pp. 146 e 149 · esempio di conteggio.}
+\end{frame}
+
+% SLIDE [slide49] — Le quattro operazioni di Alice
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[1]{Le quattro operazioni di Alice}{m07.slide49}
+\begin{frame}[label=slide49]{Le quattro operazioni di Alice}
+\Testata{49}{\insertframetitle}
+\Lezione{%
+Alice e Bob condividono $\ket{\psi_{00}}=(\ket{00}+\ket{11})/\sqrt2$. Alice applica $X_a$ se $y=1$ e poi $Z_a$ se $x=1$. L’ordine delle porte corrisponde al prodotto $Z_a^x X_a^y$.
+\Stacco
+L’operazione sul qubit $a$ prepara lo stato di Bell $\ket{\psi_{xy}}$. Il bit $y$ determina la parità delle due etichette e il bit $x$ il segno relativo delle componenti.
+\Schema{m07:049:le-quattro-operazioni-di-alice}%
+}{%
+Per $y=0$ le etichette sono $00,11$. Per $y=1$ sono $01,10$. Il bit $x$ determina il segno relativo.%
+}
+\note{Mermin, §§6.1 e 6.4, eq. (6.16).}
+\end{frame}
+
+% SLIDE [slide50] — La decodifica dei due bit
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[1]{La decodifica dei due bit}{m07.slide50}
+\begin{frame}[label=slide50]{La decodifica dei due bit}
+\Testata{50}{\insertframetitle}
+\Lezione{%
+Ricevuto $a$, Bob applica $C_{ab}$. Sul secondo qubit compare la parità $y$ e sul primo rimane $H\ket x$. Applicando $H_a$ si recupera anche $x$.
+\par\smallskip\Calcolo{\ket{\psi_{xy}}\ \xrightarrow{\ C_{ab}\ }\ H\ket{x}_a\ket{y}_b
+\ \xrightarrow{\ H_a\ }\ \ket{x}_a\ket{y}_b}\smallskip
+Per $xy=11$, Alice applica prima $X_a$ e poi $Z_a$. Il circuito di Bob agisce sullo stato risultante nel modo seguente.
+\par\smallskip\Calcolo{\frac{\ket{01}-\ket{10}}{\sqrt2}\ \xrightarrow{\ C_{ab}\ }\ \ket-\ket1
+\ \xrightarrow{\ H_a\ }\ \ket{11}}\smallskip
+\Schema{m07:050:la-decodifica-dei-due-bit}%
+}{%
+$C_{ab}\ket{01}=\ket{01}$ e $C_{ab}\ket{10}=\ket{11}$. Per il messaggio 11 si ottiene $(\ket0-\ket1)\ket1/\sqrt2=\ket-\ket1$.%
+}
+\note{Mermin, §6.4, eq. (6.16)--(6.18) · circuito ridisegnato.}
+\end{frame}
+
+% SLIDE [slide51] — La matrice densità e il qubit di Bob
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[1]{La matrice densità e il qubit di Bob}{m07.slide51}
+\begin{frame}[label=slide51]{La matrice densità e il qubit di Bob}
+\Testata{51}{\insertframetitle}
+\Lezione{%
+Per lo stato puro $\ket\phi=\alpha\ket0+\beta\ket1$, il prodotto del vettore colonna per il suo aggiunto dà la \textbf{matrice densità}
+\par\smallskip\Calcolo{\rho_\phi=\ket\phi\bra\phi=\begin{pmatrix}|\alpha|^2&\alpha\beta^*\\\alpha^*\beta&|\beta|^2\end{pmatrix}}\smallskip
+La diagonale riporta le probabilità nella base computazionale. I termini fuori diagonale descrivono la coerenza. Per il qubit di Bob in una coppia di Bell si trova
+\par\smallskip\Calcolo{\rho_B=\tfrac12\ket0\bra0+\tfrac12\ket1\bra1=\begin{pmatrix}1/2&0\\0&1/2\end{pmatrix}=I_2/2}\smallskip
+Questo stato misto dà le stesse statistiche locali per tutti i messaggi. Bob distingue i quattro casi quando riceve $a$ e misura la coppia.%
+}{%
+$\beta^*$ è il complesso coniugato di $\beta$. $I_2$ è l’identità $2\times2$. $A$ e $B$ indicano i sistemi associati ai qubit $a$ e $b$.%
+}
+\note{Mermin, §§1.5, 1.9 e 6.4 · approfondimento: Bowen (2001).}
+\end{frame}
+
+% SLIDE [slide52] — L’entropia di uno stato quantistico
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[1]{L’entropia di uno stato quantistico}{m07.slide52}
+\begin{frame}[label=slide52]{L’entropia di uno stato quantistico}
+\Testata{52}{\insertframetitle}
+\Lezione{%
+Gli autovalori $\lambda_j$ della matrice densità sono non negativi e sommano a 1. Nella base degli autovettori rappresentano i pesi dei diversi stati ortogonali. L’\textbf{entropia di von Neumann}, in bit, è
+\par\smallskip\Calcolo{S(\rho)=-\sum_j\lambda_j\log_2\lambda_j,\qquad 0\log_2 0:=0}\smallskip
+Nella base computazionale sia $\ket+$ sia $I_2/2$ danno esiti equiprobabili. Nella base $H$, lo stato $\ket+$ dà 0 con certezza e $I_2/2$ conserva le due probabilità uguali. La distribuzione degli esiti dipende anche dalla base di misura.
+\Schema{m07:052:lentropia-di-uno-stato-quantistico}%
+}{%
+Un autovettore $\ket v$ soddisfa $\rho\ket v=\lambda\ket v$. I logaritmi in base 2 esprimono $S$ in bit. Uno stato puro ha autovalori $1,0,\ldots,0$.%
+}
+\note{Approfondimento: Cerf e Adami, PRL 79, 5194 (1997).}
+\end{frame}
+
+% SLIDE [slide53] — Entropia della coppia e dei singoli qubit
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[1]{Entropia della coppia e dei singoli qubit}{m07.slide53}
+\begin{frame}[label=slide53]{Entropia della coppia e dei singoli qubit}
+\Testata{53}{\insertframetitle}
+\Lezione{%
+Per la coppia $\ket{\psi_{00}}=(\ket{00}+\ket{11})/\sqrt2$ il prodotto esterno dà
+\par\smallskip\Calcolo{\rho_{AB}=\tfrac12\bigl(\ket{00}\bra{00}+\ket{00}\bra{11}+\ket{11}\bra{00}+\ket{11}\bra{11}\bigr)}\smallskip
+La \textbf{traccia parziale} su $A$ somma i contributi associati ai due valori di $A$. I termini incrociati si annullano perché $\langle0|1\rangle=0$. Restano $\rho_B=(\ket0\bra0+\ket1\bra1)/2$ e, per simmetria, $\rho_A=I_2/2$.
+\Stacco
+La coppia ha autovalori $1,0,0,0$ ed entropia zero. Ciascun qubit ha autovalori $1/2,1/2$ ed entropia un bit.
+\Schema{m07:053:entropia-della-coppia-e-dei-singoli-qubit}%
+}{%
+Si scrive $\rho_B=\operatorname{Tr}_A\rho_{AB}$. La traccia parziale conserva le probabilità di tutte le misure sul sottosistema $B$.%
+}
+\note{Approfondimento: Cerf e Adami (1997), fig. 1 · calcolo esplicito.}
+\end{frame}
+
+% SLIDE [slide54] — L’entropia condizionata negativa
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[1]{L’entropia condizionata negativa}{m07.slide54}
+\begin{frame}[label=slide54]{L’entropia condizionata negativa}
+\Testata{54}{\insertframetitle}
+\Lezione{%
+Se due bit classici coincidono sempre, conoscere il secondo determina il primo. La loro entropia condizionata è zero. Per due sistemi quantistici si definisce
+\par\smallskip\Calcolo{S(A|B)=S(AB)-S(B)}\smallskip
+\Tabella{\begin{tabular}{p{9.1cm}ccc}\toprule\rowcolor{fondoA}
+Preparazione della coppia & $S(AB)$ & $S(B)$ & $S(A|B)$\\\midrule
+$00$ oppure $11$, scelti a caso & 1 & 1 & 0\\
+$(\ket{00}+\ket{11})/\sqrt2$ & 0 & 1 & $-1$\\\bottomrule
+\end{tabular}}
+\Stacco
+Per una coppia di Bell, $B$ è una memoria quantistica e la differenza vale $-1$ bit. Misurando entrambi i qubit nella base computazionale si ottengono due bit classici uguali. Le statistiche dei risultati sono allora quelle della prima riga.%
+}{%
+Per la coppia di Bell si ha $S(A)=S(B)=1$ e $S(AB)=0$. L’entropia condizionata è $S(A\mid B)=0-1=-1$ bit.%
+}
+\note{Approfondimento: Cerf e Adami (1997), eq. (3)--(4), fig. 1.}
+\end{frame}
+
+% SLIDE [slide55] — La capacità del canale con una coppia condivisa
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[1]{La capacità del canale con una coppia condivisa}{m07.slide55}
+\begin{frame}[label=slide55]{La capacità del canale con una coppia condivisa}
+\Testata{55}{\insertframetitle}
+\Lezione{%
+Consideriamo molte coppie indipendenti preparate nello stesso stato $\rho_{AB}$. Alice applica operazioni unitarie al proprio qubit e lo trasmette su un canale ideale. La capacità in bit classici per invio è
+\par\smallskip\Calcolo{C_U=1+S(B)-S(AB)=1-S(A|B)}\smallskip
+Rispetto a un bit per invio, l’incremento è $-S(A\mid B)$. Per una coppia di Bell si ha $C_U=1-(-1)=2$. I quattro messaggi sono ortogonali e una sola misura congiunta permette già di distinguerli.
+\Schema{m07:055:la-capacita-del-canale-con-una-coppia-condiv}%
+}{%
+Il pedice $U$ indica che Alice è vincolata a codifiche unitarie. Per la derivazione si veda \Rimando{slide100}{Bowen (2001)}.%
+}
+\note{Approfondimento: Bowen, PRA 63, 022302 (2001), eq. (19)--(23).}
+\end{frame}
+
+% SLIDE [slide56] — L’informazione accessibile e il limite di Holevo
+\renewcommand{\ParteCorrente}{CODIFICA SUPERDENSA}
+\pdfbookmark[1]{L’informazione accessibile e il limite di Holevo}{m07.slide56}
+\begin{frame}[label=slide56]{L’informazione accessibile e il limite di Holevo}
+\Testata{56}{\insertframetitle}
+\Lezione{%
+Ogni messaggio $xy$ seleziona uno stato puro $\rho_{xy}=\ket{\psi_{xy}}\bra{\psi_{xy}}$. Se i quattro messaggi sono equiprobabili, la matrice media è $I_4/4$. I suoi quattro autovalori $1/4$ danno entropia $\log_2 4=2$ bit.
+\Stacco
+La \textbf{quantità di Holevo} limita l’informazione classica estraibile con una misura.
+\par\smallskip\Calcolo{\chi=S(\rho_{\mathrm{media}})-\frac14\sum_{x,y}S(\rho_{xy})=2-0=2\ \text{bit}}\smallskip
+La misura di Bell raggiunge il limite perché distingue i quattro stati ortogonali.
+\Schema{m07:056:linformazione-accessibile-e-il-limite-di-hol}%
+}{%
+$I_4$ è l’identità nello spazio dei due qubit. Una coppia condivisa e un qubit trasmesso permettono di recuperare due bit.%
+}
+\note{Mermin, §6.4 · approfondimento: Bowen (2001), eq. (1)--(2).}
+\end{frame}
+
+% CAPITOLO 04 — Correzione degli errori quantistici
+\renewcommand{\Precedente}{slide46}
+\renewcommand{\Successivo}{slide100}
+% SLIDE [slide57] — Correzione degli errori quantistici
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[0]{Correzione degli errori quantistici}{cap4}
+\begin{frame}[label=slide57]{Correzione degli errori quantistici}
+\begin{PaginaACQ}
+\TitoloParte{57}{04}{Correzione degli\\\TitoliACQ errori quantistici}{Dalle parità ai codici a\\cinque, sette e nove qubit}
+\QuadroParte{m07:063:registrare-le-parita-su-due-ausiliari}{Le due parità del codice a tre qubit}
+\PaginaParte{533}{slide65}{65}{Il recupero dopo un errore sul qubit centrale}
+\PaginaParte{581}{slide88}{88}{La sindrome 110 nel codice di Steane}
+\end{PaginaACQ}
+\note{Mermin, cap. 5 e appendice N.}
+\end{frame}
+
+% SLIDE [slide58] — La ridondanza nel caso classico
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{La ridondanza nel caso classico}{m07.slide58}
+\begin{frame}[label=slide58]{La ridondanza nel caso classico}
+\Testata{58}{\insertframetitle}
+\Lezione{%
+Un codice classico a ripetizione rappresenta $0$ con $000$ e $1$ con $111$. Dopo una sola inversione, due delle tre posizioni conservano il bit iniziale. Il voto di maggioranza permette di ricostruirlo.
+\Stacco
+Per esempio, $101$ si corregge in $111$. Per un qubit, oltre a individuare l’inversione, occorre conservare le ampiezze complesse e la loro fase relativa durante la diagnosi.
+\Schema{m07:058:la-ridondanza-nel-caso-classico}%
+}{%
+Un codice associa a ciascun valore logico una parola composta da più bit o qubit fisici.%
+}
+\note{Mermin, §§5.1--5.2, pp. 99--101.}
+\end{frame}
+
+% SLIDE [slide59] — Codificare un qubit mediante linearità
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Codificare un qubit mediante linearità}{m07.slide59}
+\begin{frame}[label=slide59]{Codificare un qubit mediante linearità}
+\Testata{59}{\insertframetitle}
+\Lezione{%
+La codifica associa $\ket0$ a $\ket{0_L}=\ket{000}$ e $\ket1$ a $\ket{1_L}=\ket{111}$. Queste due parole sono la base del \textbf{qubit logico} memorizzato su tre qubit fisici. Per linearità,
+\par\smallskip\Calcolo{\alpha\ket0+\beta\ket1\longmapsto\alpha\ket{000}+\beta\ket{111}}\smallskip
+Le due ampiezze iniziali accompagnano le parole del codice. Il prodotto di tre copie dello stato iniziale avrebbe otto termini, con coefficienti come $\alpha^3$ e $\alpha^2\beta$.
+\Schema{m07:059:codificare-un-qubit-mediante-linearita}%
+}{%
+La codifica è un’operazione lineare applicata al qubit iniziale e a due ausiliari preparati in $\ket0$.%
+}
+\note{Mermin, §5.2, p. 101 · §2.1, pp. 39--40.}
+\end{frame}
+
+% SLIDE [slide60] — Il circuito di codifica a tre qubit
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Il circuito di codifica a tre qubit}{m07.slide60}
+\begin{frame}[label=slide60]{Il circuito di codifica a tre qubit}
+\Testata{60}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Sul filo 2 si trova il qubit da codificare. I fili 1 e 0 partono da $\ket0$. Usiamo il filo 2 come controllo di due CNOT, una per ciascun bersaglio.
+\par\smallskip\Calcolo{C_{21}C_{20}(\alpha\ket0+\beta\ket1)\ket{00}
+=\alpha\ket{000}+\beta\ket{111}}\smallskip
+Il circuito lascia invariato $\ket{000}$ e manda $\ket{100}$ in $\ket{111}$. La linearità estende queste due trasformazioni a ogni scelta di $\alpha$ e $\beta$.%
+}{.411}{%
+\InColonna{m07:060:il-circuito-di-codifica-a-tre-qubit}{5.35}
+\Didascalia{Le due CNOT hanno lo stesso controllo e bersagli diversi. Il loro ordine è intercambiabile.}%
+}%
+}{%
+Il filo 2 è quello più in alto. Le stringhe sono scritte nell’ordine $x_2x_1x_0$.%
+}
+\note{Mermin, §5.2, p. 101, fig. 5.1.}
+\end{frame}
+
+% SLIDE [slide61] — Le tre possibili inversioni di bit
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Le tre possibili inversioni di bit}{m07.slide61}
+\begin{frame}[label=slide61]{Le tre possibili inversioni di bit}
+\Testata{61}{\insertframetitle}
+\Lezione{%
+Tra due controlli ammettiamo al più un’inversione di bit. Le possibilità sono $I,X_0,X_1,X_2$. Ciascun operatore trasforma $\ket{000}$ e $\ket{111}$ in una coppia distinta di stati di base.
+\Stacco
+Le quattro coppie generano quattro sottospazi ortogonali di dimensione 2. La diagnosi individua il sottospazio occupato dallo stato e conserva al suo interno la combinazione con coefficienti $\alpha$ e $\beta$.
+\Schema{m07:061:le-tre-possibili-inversioni-di-bit}%
+}{%
+Le parità $s_{21}=x_2\oplus x_1$ e $s_{10}=x_1\oplus x_0$ formano la sindrome che distingue i quattro casi del diagramma.%
+}
+\note{Mermin, §5.2, pp. 102--103, eq. (5.3)--(5.4).}
+\end{frame}
+
+% SLIDE [slide62] — Misura di un qubit e misura di parità
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Misura di un qubit e misura di parità}{m07.slide62}
+\begin{frame}[label=slide62]{Misura di un qubit e misura di parità}
+\Testata{62}{\insertframetitle}
+\Lezione{%
+Misurare un singolo qubit dei dati nella base computazionale distinguerebbe $\ket{000}$ da $\ket{111}$. Per individuare l’errore misuriamo invece le parità di due coppie di posizioni adiacenti.
+\par\smallskip\Calcolo{s_{21}=x_2\oplus x_1,\qquad s_{10}=x_1\oplus x_0}\smallskip
+Dopo lo stesso errore, le due componenti logiche hanno parità identiche. Le misure individuano quindi il loro sottospazio comune e conservano la sovrapposizione.
+\Schema{m07:062:misura-di-un-qubit-e-misura-di-parita}%
+}{%
+Le $x_i$ sono le etichette di ciascun termine della sovrapposizione. La parità vale 0 per etichette uguali e 1 per etichette diverse.%
+}
+\note{Mermin, §5.2, pp. 102--105.}
+\end{frame}
+
+% SLIDE [slide63] — Registrare le parità su due ausiliari
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Registrare le parità su due ausiliari}{m07.slide63}
+\begin{frame}[label=slide63]{Registrare le parità su due ausiliari}
+\Testata{63}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Prepariamo due ausiliari in $\ket{00}$. Due CNOT sommano modulo 2 sul primo ausiliario i bit 2 e 1. Altre due sommano sul secondo i bit 1 e 0.
+\Stacco
+I dati agiscono da controlli. Nell’ordine dati–ausiliari l’azione su una parola di base è
+\par\smallskip\Calcolo{\ket{x_2x_1x_0}\ket{00}
+\longmapsto
+\ket{x_2x_1x_0}\ket{s_{21}s_{10}}}\smallskip
+Misuriamo soltanto gli ausiliari. La coppia di risultati $s_{21}s_{10}$ è la \textbf{sindrome} dell’errore.%
+}{.411}{%
+\InColonna{m07:063:registrare-le-parita-su-due-ausiliari}{5.35}
+\Didascalia{Le misure dei due fili superiori danno la sindrome. Le ampiezze restano sui tre fili dei dati.}%
+}%
+}{%
+Per ciascun termine, due CNOT sul bersaglio inizializzato a zero calcolano lo XOR. Nella formula i dati precedono gli ausiliari.%
+}
+\note{Mermin, §5.2, pp. 103--104, fig. 5.3.}
+\end{frame}
+
+% SLIDE [slide64] — La tabella delle sindromi
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{La tabella delle sindromi}{m07.slide64}
+\begin{frame}[label=slide64]{La tabella delle sindromi}
+\Testata{64}{\insertframetitle}
+\Lezione{%
+Per ogni errore calcoliamo le due parità. Nella stessa riga, entrambe le etichette della sovrapposizione producono la medesima sindrome.
+\Tabella{\begin{tabular}{lccc}\toprule\rowcolor{fondoA}
+Errore & Etichette coinvolte & $s_{21}s_{10}$ & Recupero\\\midrule
+$I$ & $000,111$ & $00$ & $I$\\
+$X_0$ & $001,110$ & $01$ & $X_0$\\
+$X_1$ & $010,101$ & $11$ & $X_1$\\
+$X_2$ & $100,011$ & $10$ & $X_2$\\
+\bottomrule\end{tabular}}
+\Stacco
+Per $X_i$ il recupero applica di nuovo $X_i$. Poiché $X_i^2=I$, entrambe le componenti tornano alle etichette iniziali con le loro ampiezze.%
+}{%
+La tabella assume un errore di tipo $X$ su al massimo un qubit della parola.%
+}
+\note{Mermin, §5.2, pp. 104--105.}
+\end{frame}
+
+% SLIDE [slide65] — Il recupero dopo un errore sul qubit centrale
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Il recupero dopo un errore sul qubit centrale}{m07.slide65}
+\begin{frame}[label=slide65]{Il recupero dopo un errore sul qubit centrale}
+\Testata{65}{\insertframetitle}
+\Lezione{%
+Consideriamo $\ket{\psi_L}=(3/5)\ket{000}+(4i/5)\ket{111}$. Un errore $X_1$ trasforma le etichette in $010$ e $101$. In entrambi i casi i bit adiacenti sono diversi, quindi la \Rimando{slide64}{sindrome} è $11$.
+\par\smallskip\Calcolo{\left(\frac35\ket{010}+\frac{4i}{5}\ket{101}\right)\ket{11}_s}\smallskip
+La lettura $11$ individua il qubit centrale. La seconda applicazione di $X_1$ riporta i dati nello stato iniziale, compresa la fase relativa $i$.
+\Schema{m07:065:il-recupero-dopo-un-errore-sul-qubit-central}%
+}{%
+$|3/5|^2+|4i/5|^2=1$. Il recupero deve conservare ampiezze complesse arbitrarie.%
+}
+\note{Mermin, §5.2 · esempio svolto.}
+\end{frame}
+
+% SLIDE [slide66] — La conservazione delle ampiezze logiche
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{La conservazione delle ampiezze logiche}{m07.slide66}
+\begin{frame}[label=slide66]{La conservazione delle ampiezze logiche}
+\Testata{66}{\insertframetitle}
+\Lezione{%
+Sia $E\in\{I,X_0,X_1,X_2\}$. Le componenti $E\ket{0_L}$ ed $E\ket{1_L}$ producono la stessa sindrome $s(E)$. Dopo l’estrazione si raccoglie il fattore comune
+\par\smallskip\Calcolo{\bigl(\alpha E\ket{0_L}+\beta E\ket{1_L}\bigr)\ket{s(E)}}\smallskip
+La misura agisce sul secondo registro. I coefficienti $\alpha$ e $\beta$ restano nei dati e $E^{-1}$ riporta le due componenti nello spazio del codice.
+\Stacco
+Se il qubit logico appartiene allo stato $\alpha\ket{0_L}\ket A+\beta\ket{1_L}\ket B$, lo stesso fattore di sindrome accompagna entrambi i termini. Il recupero conserva quindi anche le correlazioni con il registro esterno.%
+}{%
+Il recupero conserva anche uno stato del tipo $\alpha\ket{0_L}\ket A+\beta\ket{1_L}\ket B$.%
+}
+\note{Mermin, §5.2, pp. 105--106, eq. (5.6).}
+\end{frame}
+
+% SLIDE [slide67] — Due inversioni e una diagnosi ambigua
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Due inversioni e una diagnosi ambigua}{m07.slide67}
+\begin{frame}[label=slide67]{Due inversioni e una diagnosi ambigua}
+\Testata{67}{\insertframetitle}
+\Lezione{%
+Due inversioni $X_2X_1$ mandano $\ket{000}$ in $\ket{110}$. Le parità danno $01$, la stessa sindrome di una sola inversione $X_0$ sul qubit di destra.
+\Stacco
+Il recupero previsto per $01$ applica $X_0$ e dà $\ket{111}$. Su uno stato generico l’uscita è $\alpha\ket{111}+\beta\ket{000}$. Il qubit logico subisce un’inversione. Il modello richiede che gli errori multipli fra due controlli siano rari.
+\Schema{m07:067:due-inversioni-e-una-diagnosi-ambigua}%
+}{%
+Il recupero interpreta la sindrome attraverso il modello di errore per cui il codice è stato costruito.%
+}
+\note{Mermin, §§5.1--5.2 · esempio sul limite del modello.}
+\end{frame}
+
+% SLIDE [slide68] — Un errore di fase con sindrome nulla
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Un errore di fase con sindrome nulla}{m07.slide68}
+\begin{frame}[label=slide68]{Un errore di fase con sindrome nulla}
+\Testata{68}{\insertframetitle}
+\Lezione{%
+La porta $Z_0$ cambia il segno della componente in cui il qubit di destra vale 1.
+\par\smallskip\Calcolo{Z_0\ket{\psi_L}=\alpha\ket{000}-\beta\ket{111}}\smallskip
+Entrambe le etichette mantengono le parità iniziali e la sindrome resta $00$. La fase relativa è cambiata e può modificare i risultati di una successiva misura di interferenza. Per proteggere un qubit arbitrario servono anche controlli di fase.
+\Schema{m07:068:un-errore-di-fase-con-sindrome-nulla}%
+}{%
+$Z$ modifica una fase relativa. $HXH=Z$ collega errori di bit ed errori di fase.%
+}
+\note{Mermin, §§5.2--5.3, pp. 108--112.}
+\end{frame}
+
+% SLIDE [slide69] — Un errore combinato di bit e fase
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Un errore combinato di bit e fase}{m07.slide69}
+\begin{frame}[label=slide69]{Un errore combinato di bit e fase}
+\Testata{69}{\insertframetitle}
+\Lezione{%
+In questo modulo indichiamo con $Y=ZX$ la composizione di un’inversione di bit e di un cambio di fase. Agisce prima $X$ e poi $Z$.
+\par\smallskip\Calcolo{Y=ZX=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad Y\ket0=-\ket1,\qquad Y\ket1=\ket0}\smallskip
+Con questa convenzione $Y=i\sigma_y$, dove $\sigma_y$ è la matrice di Pauli usuale. Il fattore $i$ è una fase globale per un’applicazione incondizionata della porta. Per recuperare esattamente lo stato usiamo l’inversa.
+\par\smallskip\Calcolo{Y^2=-I,\qquad Y^\dagger=XZ=-Y,\qquad Y^\dagger Y=I}\smallskip
+Dopo $Y_i$ applichiamo quindi $X_i Z_i$.%
+}{%
+$Y=ZX$ è la convenzione usata qui. Il simbolo $\dagger$ indica la trasposta coniugata. Per una porta unitaria coincide con l’inversa.%
+}
+\note{Mermin, §5.3, p. 112 · §5.5, p. 119.}
+\end{frame}
+
+% SLIDE [slide70] — L’interazione del qubit con l’ambiente
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{L’interazione del qubit con l’ambiente}{m07.slide70}
+\begin{frame}[label=slide70]{L’interazione del qubit con l’ambiente}
+\Testata{70}{\insertframetitle}
+\Lezione{%
+Il qubit può interagire con altri sistemi, raccolti nel termine \textbf{ambiente}. Gli operatori $I,X,Y,Z$ formano una base delle matrici complesse $2\times2$. Per un ambiente inizialmente in $\ket e$ l’interazione si può scrivere come
+\par\smallskip\Calcolo{U(\ket\psi\ket e)=\ket\psi\ket d+X\ket\psi\ket a+Y\ket\psi\ket b+Z\ket\psi\ket c}\smallskip
+I vettori ambientali incorporano i coefficienti dello sviluppo. Se il codice distingue i contributi e in ciascun ramo conserva le ampiezze logiche, il recupero corregge anche la loro sovrapposizione coerente.
+\Schema{m07:070:linterazione-del-qubit-con-lambiente}%
+}{%
+I vettori ambientali possono essere non ortogonali e non normalizzati. I loro coefficienti fanno già parte dello stato congiunto.%
+}
+\note{Mermin, §5.3, pp. 111--113, eq. (5.7)--(5.18).}
+\end{frame}
+
+% SLIDE [slide71] — Un errore continuo e una sindrome discreta
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Un errore continuo e una sindrome discreta}{m07.slide71}
+\begin{frame}[label=slide71]{Un errore continuo e una sindrome discreta}
+\Testata{71}{\insertframetitle}
+\Lezione{%
+Sul qubit centrale applichiamo una rotazione con parametro reale $\varepsilon$. Poiché $X_1^2=I$, lo sviluppo dell’esponenziale dà
+\par\smallskip\Calcolo{e^{i\varepsilon X_1}=\cos\varepsilon\,I+i\sin\varepsilon\,X_1}\smallskip
+Dopo l’estrazione lo stato è $\cos\varepsilon\ket{\psi_L}\ket{00}_s+i\sin\varepsilon X_1\ket{\psi_L}\ket{11}_s$. Le letture $00$ e $11$ hanno probabilità $\cos^2\varepsilon$ e $\sin^2\varepsilon$. Le correzioni $I$ e $X_1$ restituiscono lo stesso stato logico a meno di una fase globale.
+\Schema{m07:071:un-errore-continuo-e-una-sindrome-discreta}%
+}{%
+Una misura della sindrome seleziona un sottospazio d’errore. Il recupero riporta quel sottospazio nel codice.%
+}
+\note{Mermin, §§5.3--5.4 · esempio di errore coerente.}
+\end{frame}
+
+% SLIDE [slide72] — Le parità come osservabili
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Le parità come osservabili}{m07.slide72}
+\begin{frame}[label=slide72]{Le parità come osservabili}
+\Testata{72}{\insertframetitle}
+\Lezione{%
+Un’\textbf{osservabile} è rappresentata da un operatore hermitiano. Il prodotto $Z_iZ_j$ ha autovalore $+1$ per bit uguali e $-1$ per bit diversi.
+\par\smallskip\Calcolo{Z_iZ_j\ket{x_i x_j}=(-1)^{x_i\oplus x_j}\ket{x_i x_j}}\smallskip
+Nel codice a tre qubit, $S_1=Z_2Z_1$ e $S_2=Z_1Z_0$ hanno entrambi autovalore $+1$ sul codice. Registriamo $+1$ come bit 0 e $-1$ come bit 1.
+\Stacco
+Se $E$ anticommuta con $S$, allora $SE=-ES$. Dalla relazione $S\ket{\psi_L}=\ket{\psi_L}$ segue $SE\ket{\psi_L}=-E\ket{\psi_L}$. Il controllo cambia segno.%
+}{%
+Se $S\ket{\psi_L}=\ket{\psi_L}$ e $SE=-ES$, allora $SE\ket{\psi_L}=-E\ket{\psi_L}$.%
+}
+\note{Mermin, §5.2, pp. 106--107, tab. 5.1.}
+\end{frame}
+
+% SLIDE [slide73] — Il circuito per misurare un’osservabile
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Il circuito per misurare un’osservabile}{m07.slide73}
+\begin{frame}[label=slide73]{Il circuito per misurare un’osservabile}
+\Testata{73}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Un’osservabile $S$ con $S^\dagger=S$ e $S^2=I$ ha autovalori in $\{+1,-1\}$. Prepariamo l’ausiliario in $\ket+$ e i dati in un autostato $S\ket\Psi=\lambda\ket\Psi$. La porta controllata produce
+\par\smallskip\Calcolo{\frac{\ket0\ket\Psi+\ket1 S\ket\Psi}{\sqrt2}=\frac{\ket0+\lambda\ket1}{\sqrt2}\ket\Psi}\smallskip
+L’ausiliario si trova in $\ket+$ per $\lambda=+1$ e in $\ket-$ per $\lambda=-1$. La seconda Hadamard trasforma i due stati in $\ket0$ e $\ket1$. La misura restituisce il bit della sindrome.%
+}{.411}{%
+\InColonna{m07:073:il-circuito-per-misurare-unosservabile}{5.35}
+\par\smallskip\Calcolo{\lambda=(-1)^s}\smallskip \Didascalia{Il filo inferiore può rappresentare un intero registro di dati. $S$ agisce su quel registro.}%
+}%
+}{%
+La misurazione di $S$ è realizzata da una misura ordinaria su un qubit ausiliario.%
+}
+\note{Mermin, §5.4, pp. 114--115, fig. 5.6.}
+\end{frame}
+
+% SLIDE [slide74] — La misura come proiezione su due sottospazi
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{La misura come proiezione su due sottospazi}{m07.slide74}
+\begin{frame}[label=slide74]{La misura come proiezione su due sottospazi}
+\Testata{74}{\insertframetitle}
+\Lezione{%
+Per uno stato qualunque $\ket\Psi$ introduciamo $P_+=(I+S)/2$ e $P_-=(I-S)/2$. Questi proiettori estraggono le componenti nei due autospazi di $S$. Il circuito di \Rimando{slide73}{pagina 73} produce
+\par\smallskip\Calcolo{\ket0P_+\ket\Psi+\ket1P_-\ket\Psi}\smallskip
+La probabilità dell’esito 0 è $p_+=\lVert P_+\ket\Psi\rVert^2$. Se $p_+>0$, lo stato condizionato dei dati è $P_+\ket\Psi/\sqrt{p_+}$. Per l’esito 1 si sostituiscono $P_-$ e $p_-$ alle quantità corrispondenti. Il denominatore ripristina la norma unitaria.
+\Schema{m07:074:la-misura-come-proiezione-su-due-sottospazi}%
+}{%
+$P_++P_-=I$, $P_+P_-=0$ e $P_\pm^2=P_\pm$. Si normalizza soltanto un ramo con probabilità positiva.%
+}
+\note{Mermin, §5.4, pp. 114--115, eq. (5.22)--(5.23).}
+\end{frame}
+
+% SLIDE [slide75] — Più controlli compatibili
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Più controlli compatibili}{m07.slide75}
+\begin{frame}[label=slide75]{Più controlli compatibili}
+\Testata{75}{\insertframetitle}
+\Lezione{%
+Misuriamo $r$ osservabili hermitiane $S_1,\ldots,S_r$ con $S_j^2=I$. La commutazione a coppie $S_iS_j=S_jS_i$ permette di scomporre lo spazio in autospazi comuni.
+\Stacco
+Alla sindrome $s=(s_1,\ldots,s_r)$ corrisponde il proiettore
+\par\smallskip\Calcolo{P_s=\prod_{j=1}^{r}\frac{I+(-1)^{s_j}S_j}{2}}\smallskip
+Gli operatori che fissano ogni parola del codice sono detti \textbf{stabilizzatori}. Sul codice tutti i controlli danno $+1$. Per un errore di Pauli, il bit $s_j$ vale 0 se l’errore commuta con $S_j$ e 1 se anticommuta. Le sindromi distinte identificano i recuperi.%
+}{%
+La commutazione rende compatibili le misure dei diversi controlli.%
+}
+\note{Mermin, §5.4, pp. 115--116 · terminologia degli stabilizzatori.}
+\end{frame}
+
+% SLIDE [slide76] — La dimensione dello spazio degli errori
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{La dimensione dello spazio degli errori}{m07.slide76}
+\begin{frame}[label=slide76]{La dimensione dello spazio degli errori}
+\Testata{76}{\insertframetitle}
+\Lezione{%
+Il qubit logico occupa due dimensioni. Se ogni errore singolo $X_i,Y_i,Z_i$ e l’identità devono avere sottospazi mutuamente ortogonali, per $n$ qubit fisici occorre
+\par\smallskip\Calcolo{2(1+3n)\le2^n}\smallskip
+Con quattro qubit occorrono 26 dimensioni e se ne hanno 16. Con cinque vale $2(1+15)=32=2^5$. È il primo valore compatibile con il conteggio. Le quattro osservabili successive realizzano questa scomposizione.
+\Schema{m07:076:la-dimensione-dello-spazio-degli-errori}%
+}{%
+Il conteggio riguarda codici non degeneri con sottospazi ortogonali per tutti gli errori singoli.%
+}
+\note{Mermin, §5.4, pp. 116--117, eq. (5.28).}
+\end{frame}
+
+% SLIDE [slide77] — I quattro controlli del codice a cinque qubit
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{I quattro controlli del codice a cinque qubit}{m07.slide77}
+\begin{frame}[label=slide77]{I quattro controlli del codice a cinque qubit}
+\Testata{77}{\insertframetitle}
+\Lezione{%
+Ogni riga rappresenta un prodotto di operatori locali. Ogni colonna individua un qubit fisico. I quattro controlli fissano tutte le parole logiche del codice.
+\par\smallskip\Calcolo{M_j\ket{\psi_L}=\ket{\psi_L},\qquad j=0,1,2,3}\smallskip
+Leggiamo i bit nell’ordine $M_0,M_1,M_2,M_3$. Le sedici combinazioni distinguono lo spazio del codice e i quindici sottospazi dei singoli errori.
+\Schema{m07:077:i-quattro-controlli-del-codice-a-cinque-qubi}%
+}{%
+La griglia elenca i qubit per indice crescente. Le stringhe restano ordinate $x_4\cdots x_0$. Un segno $+1$ dà il bit 0, un segno $-1$ dà il bit 1.%
+}
+\note{Mermin, §5.5, p. 117, eq. (5.29).}
+\end{frame}
+
+% SLIDE [slide78] — La commutazione dei controlli
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{La commutazione dei controlli}{m07.slide78}
+\begin{frame}[label=slide78]{La commutazione dei controlli}
+\Testata{78}{\insertframetitle}
+\Lezione{%
+Per scambiare l’ordine di $M_0$ e $M_1$ dobbiamo invertire due coppie di fattori che anticommutano, sui qubit 2 e 4. Il fattore complessivo è $(-1)^2=1$. Ogni altra coppia di controlli dà lo stesso risultato.
+\Stacco
+Il quinto operatore della sequenza ciclica, $M_4=Z_0X_1X_2Z_3$, dipende dai primi quattro.
+\par\smallskip\Calcolo{M_0M_1M_2M_3M_4=I,\qquad M_4=M_0M_1M_2M_3}\smallskip
+\Schema{m07:078:la-commutazione-dei-controlli}%
+}{%
+Operatori su qubit diversi commutano. Sullo stesso qubit vale $XZ=-ZX$.%
+}
+\note{Mermin, §5.5, pp. 117--118, eq. (5.29)--(5.32).}
+\end{frame}
+
+% SLIDE [slide79] — Le due parole logiche del codice
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Le due parole logiche del codice}{m07.slide79}
+\begin{frame}[label=slide79]{Le due parole logiche del codice}
+\Testata{79}{\insertframetitle}
+\Lezione{%
+Selezioniamo l’autovalore positivo dei quattro controlli partendo da $\ket{00000}$ e da $\ket{11111}$. Le parole normalizzate sono
+\par\smallskip\Calcolo{\begin{aligned}
+\ket{0_L}&=\frac14(I+M_0)(I+M_1)(I+M_2)(I+M_3)\ket{00000},\\
+\ket{1_L}&=\frac14(I+M_0)(I+M_1)(I+M_2)(I+M_3)\ket{11111}.
+\end{aligned}}\smallskip
+Prima del fattore $1/4$, ciascuno sviluppo contiene sedici etichette distinte con coefficienti $\pm1$. La norma al quadrato è 16 e la norma è 4.
+\Stacco
+Ogni $M_j$ inverte due qubit. Le etichette di $\ket{0_L}$ hanno peso pari e quelle di $\ket{1_L}$ peso dispari. Le due parole sono ortogonali. Tutti i controlli conservano ogni loro combinazione lineare.%
+}{%
+$M_j(I+M_j)=I+M_j$. Ogni fattore seleziona l’autovalore $+1$.%
+}
+\note{Mermin, §5.5, p. 118, eq. (5.33)--(5.37).}
+\end{frame}
+
+% SLIDE [slide80] — Sedici sindromi per sedici casi
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Sedici sindromi per sedici casi}{m07.slide80}
+\begin{frame}[label=slide80]{Sedici sindromi per sedici casi}
+\Testata{80}{\insertframetitle}
+\Lezione{%
+Per ogni errore il bit 0 indica commutazione con il controllo e il bit 1 anticommutazione. Le sedici sindromi sono distinte.
+\Tabella{\begin{tabular}{cccc}\toprule\rowcolor{fondoA}
+Errore & $s_0s_1s_2s_3$ & Errore & $s_0s_1s_2s_3$\\\midrule
+$I$ & 0000 & $Y_2$ & 1101\\
+$X_0$ & 0100 & $Z_2$ & 1000\\
+$Y_0$ & 0111 & $X_3$ & 0010\\
+$Z_0$ & 0011 & $Y_3$ & 1110\\
+$X_1$ & 1010 & $Z_3$ & 1100\\
+$Y_1$ & 1011 & $X_4$ & 1001\\
+$Z_1$ & 0001 & $Y_4$ & 1111\\
+$X_2$ & 0101 & $Z_4$ & 0110\\
+\bottomrule\end{tabular}}
+\Stacco
+Il recupero è l’inverso dell’operatore individuato, ossia $I$, $X_i$, $Z_i$ o $Y_i^\dagger$.%
+}{%
+La sindrome è ordinata come $M_0,M_1,M_2,M_3$. Questa convenzione va mantenuta nel recupero.%
+}
+\note{Mermin, §5.5, p. 119, tab. 5.2 · conversione in bit.}
+\end{frame}
+
+% SLIDE [slide81] — Un errore combinato sul qubit 2
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Un errore combinato sul qubit 2}{m07.slide81}
+\begin{frame}[label=slide81]{Un errore combinato sul qubit 2}
+\Testata{81}{\insertframetitle}
+\Lezione{%
+L’errore $Y_2=Z_2X_2$ anticommuta con $M_0,M_1,M_3$ e commuta con $M_2$. Nell’ordine dei quattro controlli la \Rimando{slide80}{sindrome} è $1101$.
+\Stacco
+Il recupero applica $Y_2^\dagger=X_2Z_2$. Le due $Z_2$ si cancellano e altrettanto fanno le due $X_2$.
+\par\smallskip\Calcolo{(X_2Z_2)(Z_2X_2)\ket{\psi_L}=\ket{\psi_L}}\smallskip
+Il risultato vale per ogni scelta delle ampiezze logiche.
+\Schema{m07:081:un-errore-combinato-sul-qubit-2}%
+}{%
+Con $Y=ZX$, il recupero è $Y^{-1}=Y^\dagger=XZ$. Nel circuito si applica prima $Z$ e poi $X$.%
+}
+\note{Mermin, §5.5, p. 119 · esempio svolto.}
+\end{frame}
+
+% SLIDE [slide82] — Preparare una parola logica a cinque qubit
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Preparare una parola logica a cinque qubit}{m07.slide82}
+\begin{frame}[label=slide82]{Preparare una parola logica a cinque qubit}
+\Testata{82}{\insertframetitle}
+\Lezione{%
+I controlli $M_0,\ldots,M_3$ individuano un sottospazio di sindrome. Dopo il recupero, l’osservabile logica $\overline Z=Z_0Z_1Z_2Z_3Z_4$ distingue $\ket{0_L}$ da $\ket{1_L}$ grazie agli autovalori $+1$ e $-1$.
+\Stacco
+Per preparare $\ket{0_L}$ misuriamo i controlli, eseguiamo il recupero della tabella e misuriamo $\overline Z$. Per $+1$ abbiamo già $\ket{0_L}$. Per $-1$ usiamo
+\par\smallskip\Calcolo{\overline X=X_0X_1X_2X_3X_4,\qquad\overline X\ket{1_L}=\ket{0_L}}\smallskip
+Questa procedura prepara una parola fissata. Codificare uno stato arbitrario richiede un circuito unitario che preservi entrambe le ampiezze.%
+}{%
+Preparare una parola logica fissata e codificare un qubit arbitrario sono operazioni distinte. La seconda deve preservare le ampiezze dell’ingresso.%
+}
+\note{Mermin, §5.5, pp. 119--120 · §5.9, pp. 128--135.}
+\end{frame}
+
+% SLIDE [slide83] — I sei controlli del codice di Steane
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{I sei controlli del codice di Steane}{m07.slide83}
+\begin{frame}[label=slide83]{I sei controlli del codice di Steane}
+\Testata{83}{\insertframetitle}
+\Lezione{%
+Nel codice di Steane un qubit logico occupa sette qubit fisici. I controlli $M_0,M_1,M_2$ sono prodotti di $X$, gli $N_0,N_1,N_2$ prodotti di $Z$. Per esempio, $M_0=X_0 X_4 X_5 X_6$ e $N_0=Z_0 Z_4 Z_5 Z_6$.
+\Stacco
+Ogni coppia $M_i,N_j$ ha due o quattro posizioni in comune. Le anticommutazioni locali danno segno complessivo positivo. I sei controlli commutano e hanno autovalore $+1$ su tutto il codice.
+\Schema{m07:083:i-sei-controlli-del-codice-di-steane}%
+}{%
+Nelle righe $M$ si moltiplicano le $X$ indicate. Nelle righe $N$ si moltiplicano le $Z$. $I$ lascia invariato il qubit della colonna.%
+}
+\note{Mermin, §5.6, p. 121, eq. (5.42).}
+\end{frame}
+
+% SLIDE [slide84] — Costruire gli stati logici di Steane
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Costruire gli stati logici di Steane}{m07.slide84}
+\begin{frame}[label=slide84]{Costruire gli stati logici di Steane}
+\Testata{84}{\insertframetitle}
+\Lezione{%
+I fattori $I+M_j$ sommano allo stato il risultato dell’azione di $M_j$. Sulla stringa nulla i tre fattori producono $2^3=8$ etichette distinte con la stessa ampiezza.
+\par\smallskip\Calcolo{\ket{0_L}=\frac1{\sqrt8}(I+M_0)(I+M_1)(I+M_2)\ket{0000000}}\smallskip
+Invertendo tutti i qubit si ottiene la seconda parola.
+\par\smallskip\Calcolo{\ket{1_L}=\overline X\ket{0_L},\qquad
+\overline X=X_0X_1X_2X_3X_4X_5X_6}\smallskip
+Il peso di un’etichetta è il numero di bit uguali a 1. Le etichette di $\ket{0_L}$ hanno peso pari. Le complementari hanno peso dispari e formano $\ket{1_L}$. Le due parole sono ortogonali.%
+}{%
+Le otto componenti di ciascuna parola logica hanno ampiezza $1/\sqrt8$.%
+}
+\note{Mermin, §5.6, p. 122, eq. (5.43)--(5.46).}
+\end{frame}
+
+% SLIDE [slide85] — Le componenti delle due parole logiche
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Le componenti delle due parole logiche}{m07.slide85}
+\begin{frame}[label=slide85]{Le componenti delle due parole logiche}
+\Testata{85}{\insertframetitle}
+\Lezione{%
+Le stringhe sono ordinate come $x_6x_5\cdots x_0$. Ogni etichetta compare nella rispettiva parola logica con ampiezza $1/\sqrt8$.
+\Tabella{\begin{tabular}{lccc}\toprule\rowcolor{fondoA}
+In $\ket{0_L}$ & Peso & In $\ket{1_L}$ & Peso\\\midrule
+$0000000$ & 0 & $1111111$ & 7\\
+$0011011$ & 4 & $1100100$ & 3\\
+$0101101$ & 4 & $1010010$ & 3\\
+$0110110$ & 4 & $1001001$ & 3\\
+$1000111$ & 4 & $0111000$ & 3\\
+$1011100$ & 4 & $0100011$ & 3\\
+$1101010$ & 4 & $0010101$ & 3\\
+$1110001$ & 4 & $0001110$ & 3\\
+\bottomrule\end{tabular}}
+\Stacco
+Per ciascuna parola la somma delle probabilità vale $8\cdot(1/8)=1$.%
+}{%
+Il complemento di una stringa si ottiene applicando $X$ a tutte le sue posizioni.%
+}
+\note{Mermin, §5.6, p. 122 · sviluppo dell’eq. (5.43).}
+\end{frame}
+
+% SLIDE [slide86] — La posizione dell’errore in tre bit
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{La posizione dell’errore in tre bit}{m07.slide86}
+\begin{frame}[label=slide86]{La posizione dell’errore in tre bit}
+\Testata{86}{\insertframetitle}
+\Lezione{%
+La colonna $h_j$ descrive i controlli che includono il qubit $j$. Il suo bit $i$ vale 1 se la posizione $j$ compare nel controllo $i$. Le sette colonne sono tutte diverse e non nulle.
+\Stacco
+Un errore $X_j$ produce $h_j$ nei controlli $N_i$, un errore $Z_j$ nei controlli $M_i$. Il qubit 5 compare nei controlli 0 e 1. Nell’ordine $0,1,2$ la sua colonna è $h_5=110$.
+\Schema{m07:086:la-posizione-dellerrore-in-tre-bit}%
+}{%
+La colonna $h_j$ riporta le appartenenze del qubit $j$ ai controlli nell’ordine 0, 1, 2. Il gruppo di controlli identifica il tipo di errore.%
+}
+\note{Mermin, §5.6, p. 123, tab. 5.3.}
+\end{frame}
+
+% SLIDE [slide87] — Distinguere errori di bit, fase e combinati
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Distinguere errori di bit, fase e combinati}{m07.slide87}
+\begin{frame}[label=slide87]{Distinguere errori di bit, fase e combinati}
+\Testata{87}{\insertframetitle}
+\Lezione{%
+Dividiamo i sei bit della sindrome in $s_M$ e $s_N$. I controlli $M_i$ di tipo $X$ rivelano i cambi di fase. Gli $N_i$ di tipo $Z$ rivelano le inversioni di bit.
+\Stacco
+Nel modello di errore singolo, se entrambi i gruppi riportano $h_j$ si è verificato $Y_j=Z_jX_j$. Il recupero è $X_jZ_j$. La coppia $000,000$ identifica lo spazio del codice.
+\Schema{m07:087:distinguere-errori-di-bit-fase-e-combinati}%
+}{%
+La tabella copre i $1+3\cdot7=22$ casi che corrispondono all’identità e a tutti gli errori singoli di base.%
+}
+\note{Mermin, §5.6, pp. 122--123.}
+\end{frame}
+
+% SLIDE [slide88] — La sindrome 110 nel codice di Steane
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{La sindrome 110 nel codice di Steane}{m07.slide88}
+\begin{frame}[label=slide88]{La sindrome 110 nel codice di Steane}
+\Testata{88}{\insertframetitle}
+\Lezione{%
+Le letture $s_M=110$ e $s_N=110$ coincidono con la \Rimando{slide86}{colonna $h_5$}. Nel modello di errore singolo, entrambi i gruppi rilevano un’alterazione sul qubit 5. Si tratta di $Y_5$.
+\Stacco
+Per ripristinare lo stato si applica $X_5 Z_5$, l’inversa di $Z_5 X_5$. Se le letture fossero $000$ e $110$, si avrebbe soltanto un’inversione di bit e basterebbe $X_5$.
+\Schema{m07:088:la-sindrome-110-nel-codice-di-steane}%
+}{%
+Per il qubit 5, i controlli con indice 0 e 1 contengono l’operatore locale. Quelli con indice 2 lo omettono.%
+}
+\note{Mermin, §5.6, p. 123 · esempio svolto.}
+\end{frame}
+
+% SLIDE [slide89] — Il circuito di codifica a sette qubit
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Il circuito di codifica a sette qubit}{m07.slide89}
+\begin{frame}[label=slide89]{Il circuito di codifica a sette qubit}
+\Testata{89}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Il qubit di ingresso occupa il filo 3. Gli altri sei iniziano in $\ket0$. Le Hadamard sui fili 0, 1 e 2 preparano i controlli delle tre combinazioni $I+M_j$.
+\Stacco
+Il filo 3 controlla due inversioni sui fili 4 e 5. Seguono tre gruppi di CNOT con controlli 2, 1 e 0.
+\Stacco
+Il circuito trasferisce le ampiezze di $\alpha\ket0+\beta\ket1$ alle parole del codice e produce $\alpha\ket{0_L}+\beta\ket{1_L}$.%
+}{.411}{%
+\InColonna{m07:089:il-circuito-di-codifica-a-sette-qubit}{5.35}
+\Didascalia{Un controllo collegato a più bersagli rappresenta più CNOT con lo stesso controllo.}%
+}%
+}{%
+I fili sono ordinati dall’alto verso il basso come $6,5,4,3,2,1,0$.%
+}
+\note{Mermin, §5.8, pp. 127--128, fig. 5.10.}
+\end{frame}
+
+% SLIDE [slide90] — L’azione del circuito sulle due parole logiche
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{L’azione del circuito sulle due parole logiche}{m07.slide90}
+\begin{frame}[label=slide90]{L’azione del circuito sulle due parole logiche}
+\Testata{90}{\insertframetitle}
+\Lezione{%
+Per l’ingresso $\ket0$ sul filo 3, la Hadamard sul filo 2 e le CNOT da esso controllate creano i due termini di $(I+M_2)\ket{0000000}/\sqrt2$. Nel secondo termine sono invertiti i qubit $2,3,4,6$.
+\Stacco
+I gruppi con controllo 1 e 0 aggiungono i fattori $(I+M_1)/\sqrt2$ e $(I+M_0)/\sqrt2$. Si ottiene $\ket{0_L}$ come a \Rimando{slide84}{pagina 84}.
+\Stacco
+Per l’ingresso $\ket1$, le prime CNOT portano a 1 anche i fili 4 e 5. L’uscita differisce per $X_3X_4X_5$. Vale l’identità
+\par\smallskip\Calcolo{X_3X_4X_5=\overline X M_0M_1M_2,}\smallskip
+Poiché gli stabilizzatori fissano $\ket{0_L}$, l’uscita è $\overline X\ket{0_L}=\ket{1_L}$. La linearità estende il risultato a ogni ingresso.%
+}{%
+Per verificare una codifica lineare di un qubit basta verificarne l’azione su $\ket0$ e $\ket1$.%
+}
+\note{Mermin, §5.8, pp. 127--128, eq. (5.66)--(5.67).}
+\end{frame}
+
+% SLIDE [slide91] — Le porte logiche X e Z
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Le porte logiche X e Z}{m07.slide91}
+\begin{frame}[label=slide91]{Le porte logiche X e Z}
+\Testata{91}{\insertframetitle}
+\Lezione{%
+Le porte logiche $\overline X$ e $\overline Z$ applicano la stessa operazione a tutti i sette qubit del codice di Steane.
+\par\smallskip\Calcolo{\overline X=X^{\otimes7},\qquad \overline Z=Z^{\otimes7}}\smallskip
+La prima scambia $\ket{0_L}$ e $\ket{1_L}$. La seconda moltiplica ogni etichetta di peso $w$ per $(-1)^w$. Conserva quindi $\ket{0_L}$ e cambia il segno di $\ket{1_L}$.
+\Schema{m07:091:le-porte-logiche-x-e-z}%
+}{%
+Una porta logica conserva lo spazio del codice e modifica lo stato all’interno di quello spazio.%
+}
+\note{Mermin, §5.7, p. 124, eq. (5.52)--(5.53).}
+\end{frame}
+
+% SLIDE [slide92] — Hadamard su tutti i sette qubit
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Hadamard su tutti i sette qubit}{m07.slide92}
+\begin{frame}[label=slide92]{Hadamard su tutti i sette qubit}
+\Testata{92}{\insertframetitle}
+\Lezione{%
+Applicare $H$ a ciascun qubit scambia i controlli $M_i$ e $N_i$, preservando lo spazio del codice. La trasformazione scambia anche $\overline X$ e $\overline Z$ e agisce sulle parole logiche come segue.
+\par\smallskip\Calcolo{H^{\otimes7}\ket{0_L}=\frac{\ket{0_L}+\ket{1_L}}{\sqrt2},\qquad
+H^{\otimes7}\ket{1_L}=\frac{\ket{0_L}-\ket{1_L}}{\sqrt2}}\smallskip
+Sul qubit codificato le ampiezze cambiano secondo la consueta regola $(\alpha,\beta)\mapsto(\alpha+\beta,\alpha-\beta)/\sqrt2$.
+\Schema{m07:092:hadamard-su-tutti-i-sette-qubit}%
+}{%
+$HXH=Z$ e $HZH=X$. Applicare $H$ a ogni qubit scambia i controlli $M_i$ e $N_i$ e realizza la Hadamard nella base $\ket{0_L},\ket{1_L}$.%
+}
+\note{Mermin, §5.7, pp. 125--126, eq. (5.54)--(5.64).}
+\end{frame}
+
+% SLIDE [slide93] — La CNOT fra due parole logiche
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{La CNOT fra due parole logiche}{m07.slide93}
+\begin{frame}[label=slide93]{La CNOT fra due parole logiche}
+\Testata{93}{\insertframetitle}
+\Lezione{%
+Colleghiamo i due blocchi con sette CNOT fra posizioni corrispondenti. Il blocco $a$ controlla il blocco $b$.
+\par\smallskip\Calcolo{\overline C=\prod_{j=0}^{6}C_{a_jb_j},\qquad\overline C\ket{x_L}\ket{y_L}=\ket{x_L}\ket{(x\oplus y)_L}}\smallskip
+Le etichette di $\ket{0_L}$ inducono sul bersaglio prodotti di stabilizzatori e lo lasciano invariato. Le etichette di $\ket{1_L}$ aggiungono $\overline X$. Per linearità la regola si estende alle sovrapposizioni.
+\Schema{m07:093:la-cnot-fra-due-parole-logiche}%
+}{%
+Le sette CNOT agiscono su coppie fisiche disgiunte. Questa realizzazione è detta trasversale.%
+}
+\note{Mermin, §5.7, p. 126.}
+\end{frame}
+
+% SLIDE [slide94] — La propagazione degli errori attraverso CNOT
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{La propagazione degli errori attraverso CNOT}{m07.slide94}
+\begin{frame}[label=slide94]{La propagazione degli errori attraverso CNOT}
+\Testata{94}{\insertframetitle}
+\Lezione{%
+Attraverso una CNOT, un errore $X_a$ sul controllo si propaga al bersaglio e un errore $Z_b$ sul bersaglio si propaga al controllo. Invece $X_b$ e $Z_a$ commutano con la porta.
+\Stacco
+Nella CNOT trasversale ogni coppia fisica appartiene a due blocchi diversi. Un guasto limitato a una coppia può quindi alterare al massimo un qubit per blocco, entro la capacità di correzione di ciascun codice.
+\Schema{m07:094:la-propagazione-degli-errori-attraverso-cnot}%
+}{%
+La coniugazione $CEC^\dagger$ trasporta l’errore $E$ da prima a dopo la porta $C$.%
+}
+\note{Mermin, §§5.7--5.9, pp. 126--130, fig. 5.12.}
+\end{frame}
+
+% SLIDE [slide95] — Il ripristino degli ausiliari
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Il ripristino degli ausiliari}{m07.slide95}
+\begin{frame}[label=slide95]{Il ripristino degli ausiliari}
+\Testata{95}{\insertframetitle}
+\Lezione{%
+La sindrome può essere misurata o controllare direttamente le porte di recupero. Per un errore di base $E$ il recupero lascia i dati separati dagli ausiliari, nello stato $\ket{\psi_L}\ket{s(E)}$.
+\Stacco
+Per riutilizzare gli ausiliari li misuriamo e applichiamo $X$ alle posizioni con esito 1. Per la sindrome $01$ si inverte soltanto il secondo ausiliario. Il registro torna in $\ket{00}$ e i dati restano in $\ket{\psi_L}$.
+\Schema{m07:095:il-ripristino-degli-ausiliari}%
+}{%
+Gli ausiliari registrano l’errore. Dopo il recupero sono separati dalle ampiezze del qubit logico e possono essere misurati e ripreparati.%
+}
+\note{Mermin, §5.2, pp. 105--106, fig. 5.4.}
+\end{frame}
+
+% SLIDE [slide96] — I tre blocchi del codice di Shor
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{I tre blocchi del codice di Shor}{m07.slide96}
+\begin{frame}[label=slide96]{I tre blocchi del codice di Shor}
+\Testata{96}{\insertframetitle}
+\Lezione{%
+Il codice di Shor raggruppa nove qubit in tre blocchi. In ciascun blocco si usano le sovrapposizioni
+\par\smallskip\Calcolo{\ket{G_\pm}=\frac{\ket{000}\pm\ket{111}}{\sqrt2},\qquad\ket{0_L}=\ket{G_+}^{\otimes3},\quad\ket{1_L}=\ket{G_-}^{\otimes3}}\smallskip
+Le parità interne localizzano le inversioni di bit. Una $Z$ su qualunque qubit del blocco scambia $\ket{G_+}$ e $\ket{G_-}$. I controlli fra blocchi rilevano il cambio di segno. I due livelli insieme correggono un errore arbitrario su un qubit.
+\Schema{m07:096:i-tre-blocchi-del-codice-di-shor}%
+}{%
+Le due parole di Shor sono ortogonali e normalizzate. Ciascuna contiene otto etichette di base.%
+}
+\note{Mermin, app. N, p. 207, eq. (N.1).}
+\end{frame}
+
+% SLIDE [slide97] — Otto controlli e un esempio di degenerazione
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Otto controlli e un esempio di degenerazione}{m07.slide97}
+\begin{frame}[label=slide97]{Otto controlli e un esempio di degenerazione}
+\Testata{97}{\insertframetitle}
+\Lezione{%
+Sei controlli $ZZ$ confrontano qubit dello stesso blocco. Due controlli $X^{\otimes6}$ confrontano blocchi adiacenti. Tutti danno $+1$ sul codice.
+\Stacco
+Poiché $Z_0 Z_1$ e $Z_1 Z_2$ fissano ogni parola logica, vale $Z_0\ket{\psi_L}=Z_1\ket{\psi_L}=Z_2\ket{\psi_L}$. La correzione di fase può agire su qualunque qubit del blocco individuato. Questa equivalenza fra errori fisici è detta \textbf{degenerazione}.
+\Schema{m07:097:otto-controlli-e-un-esempio-di-degenerazione}%
+}{%
+Le sindromi distinte sono $1+9+9+3=22$ contando l’identità, nove $X$, nove $Y$ e una $Z$ per ciascuno dei tre blocchi.%
+}
+\note{Mermin, app. N, pp. 207--209, eq. (N.2)--(N.4).}
+\end{frame}
+
+% SLIDE [slide98] — Confrontare i codici studiati
+\renewcommand{\ParteCorrente}{CORREZIONE DEGLI ERRORI}
+\pdfbookmark[1]{Confrontare i codici studiati}{m07.slide98}
+\begin{frame}[label=slide98]{Confrontare i codici studiati}
+\Testata{98}{\insertframetitle}
+\Lezione{%
+Ogni codice della tabella protegge un qubit logico. Il numero di qubit fisici conta le posizioni della parola codificata. Gli ausiliari di misura si contano a parte.
+\Tabella{\begin{tabular}{ccll}\toprule\rowcolor{fondoA}
+Qubit fisici & Controlli & Errori corretti & Caratteristica\\\midrule
+3 & 2 & Un errore $X$ & Parità fra coppie\\
+5 & 4 & Un errore arbitrario & 16 sindromi distinte\\
+7 & 6 & Un errore arbitrario & Porte logiche trasversali\\
+9 & 8 & Un errore arbitrario & Tre blocchi e degenerazione\\
+\bottomrule\end{tabular}}
+\Stacco
+La scelta dipende dal modello di rumore e dalle operazioni da eseguire sui dati. Per esempio, il codice a sette qubit permette di realizzare $X$, $Z$, $H$ e CNOT in modo trasversale.%
+}{%
+Un ciclo comprende estrazione della sindrome, misura, recupero e preparazione degli ausiliari per il ciclo seguente.%
+}
+\note{Mermin, cap. 5 e app. N.}
+\end{frame}
+
+% SLIDE [slide99] — Le informazioni ricavate dalla misura
+\renewcommand{\ParteCorrente}{SINTESI E FONTI}
+\pdfbookmark[1]{Le informazioni ricavate dalla misura}{m07.slide99}
+\begin{frame}[label=slide99]{Le informazioni ricavate dalla misura}
+\Testata{99}{\insertframetitle}
+\Lezione{%
+In BB84 il confronto di un campione di bit permette di stimare il disturbo. Per usare la chiave occorrono anche autenticazione, custodia dei segreti, cifratura e disponibilità del collegamento.
+\Stacco
+Nella codifica superdensa la misura di Bell distingue quattro messaggi. Con una coppia già distribuita si trasmettono due bit per qubit inviato e l’incremento è $-S(A\mid B)=1$.
+\Stacco
+Nei codici di correzione la sindrome individua un sottospazio e conserva al suo interno le ampiezze del qubit logico.
+\Schema{m07:099:le-informazioni-ricavate-dalla-misura}%
+}{%
+Le tre misure riguardano il disaccordo fra bit, lo stato di Bell e il sottospazio di errore.%
+}
+\note{Mermin, capp. 5--6 · NATO, All. 1 · Bowen (2001).}
+\end{frame}
+
+\renewcommand{\Precedente}{slide57}
+\renewcommand{\Successivo}{slide1}
+% SLIDE [slide100] — Riferimenti e indicazioni di lettura
+\renewcommand{\ParteCorrente}{SINTESI E FONTI}
+\pdfbookmark[0]{Riferimenti e indicazioni di lettura}{m07.slide100}
+\begin{frame}[label=slide100]{Riferimenti e indicazioni di lettura}
+\Testata{100}{\insertframetitle}
+\Lezione{%
+\textbf{N. David Mermin}, \emph{Quantum Computer Science: An Introduction}, Cambridge University Press, 2007. Stati, porte e misure nel cap. 1, stati di Bell e BB84 nei §§6.1--6.2, codifica superdensa nel §6.4 e correzione degli errori nel cap. 5 e nell’appendice N.
+\Stacco
+\textbf{NATO, Digital Policy Committee}, \href{https://www.kyberturvallisuuskeskus.fi/files/media/publication/NATO_Position-QKD.pdf}{\textcolor{azzurro}{Position Paper on Quantum Key Distribution}}, AC/322-D(2026)0037, 11 agosto 2026. L’allegato 1 descrive le tecnologie nei §§1--3 e ne valuta l’impiego nei §§4--7.
+\Stacco
+\textbf{N. J. Cerf e C. Adami}, \emph{Negative Entropy and Information in Quantum Mechanics}, Physical Review Letters \textbf{79}, 5194--5197 (1997). Entropia condizionata e correlazioni. \href{https://doi.org/10.1103/PhysRevLett.79.5194}{\textcolor{azzurro}{doi:10.1103/PhysRevLett.79.5194}}.
+\Stacco
+\textbf{G. Bowen}, \emph{Classical Information Capacity of Superdense Coding}, Physical Review A \textbf{63}, 022302 (2001). Capacità della codifica superdensa. \href{https://doi.org/10.1103/PhysRevA.63.022302}{\textcolor{azzurro}{doi:10.1103/PhysRevA.63.022302}}.%
+}{%
+Le indicazioni sulla QKD si riferiscono alla valutazione NATO dell’11 agosto 2026. Le due pubblicazioni sulla teoria dell’informazione sono accessibili dai DOI.%
+}
+\note{Fonti di base e approfondimenti di teoria dell’informazione.}
+\end{frame}
+
+\end{document}

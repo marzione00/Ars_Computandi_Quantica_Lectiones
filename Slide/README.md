@@ -1,6 +1,6 @@
 # Dispense del corso
 
-[Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
+[Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | Argomenti | Pagine | Edizione |
 | --- | --- | ---: | ---: | --- |
@@ -10,11 +10,11 @@
 | 04 | [Bernstein–Vazirani e Simon](Modulo_04/Modulo_04.pdf) | 15 | 179 | Ars Computandi Quantica |
 | 05 | [Shor e richiami matematici](Modulo_05/Lezione_Shor.pdf) | 9 | 208 | Edizione corrente · formato originale |
 | 06 | [Ricerca di Grover](Modulo_06/Modulo_06.pdf) | 14 | 253 | Ars Computandi Quantica |
-| 07 | [Protocolli e correzione degli errori](Modulo_07/Protocolli_quantistici_revisione_integrale.pdf) | 18 | 100 | Edizione precedente |
+| 07 | [Protocolli e correzione degli errori](Modulo_07/Modulo_07.pdf) | 18 | 100 | Ars Computandi Quantica |
 
-## Compilare i moduli 01, 02, 03, 04 e 06
+## Compilare i moduli 01, 02, 03, 04, 06 e 07
 
-I sorgenti del [Modulo 01](Modulo_01/Modulo_01.tex), del [Modulo 02](Modulo_02/Modulo_02.tex), del [Modulo 03](Modulo_03/Modulo_03.tex), del [Modulo 04](Modulo_04/Modulo_04.tex) e del [Modulo 06](Modulo_06/Modulo_06.tex) sono in LaTeX Beamer. Servono XeLaTeX, Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox e i pacchetti per le tabelle. I caratteri del corso e il marchio sono inclusi nella cartella del modulo. I disegni sono definiti in [grafici.tex](grafici.tex).
+I sorgenti del [Modulo 01](Modulo_01/Modulo_01.tex), del [Modulo 02](Modulo_02/Modulo_02.tex), del [Modulo 03](Modulo_03/Modulo_03.tex), del [Modulo 04](Modulo_04/Modulo_04.tex), del [Modulo 06](Modulo_06/Modulo_06.tex) e del [Modulo 07](Modulo_07/Modulo_07.tex) sono in LaTeX Beamer. Servono XeLaTeX, Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox e i pacchetti per le tabelle. I caratteri del corso e il marchio sono inclusi nella cartella del modulo. I disegni sono definiti in [grafici.tex](grafici.tex).
 
 Dalla radice della repository, con Python 3.9 o successivo e XeLaTeX nel percorso degli eseguibili, si può compilare in una cartella temporanea. Al termine il programma sostituisce il PDF verificato.
 
@@ -24,10 +24,11 @@ python3 strumenti/compila.py --modulo 2
 python3 strumenti/compila.py --modulo 3
 python3 strumenti/compila.py --modulo 4
 python3 strumenti/compila.py --modulo 6
+python3 strumenti/compila.py --modulo 7
 python3 strumenti/controlla.py
 ```
 
-Per compilare a mano, eseguire tre passate. L’esempio usa il secondo modulo. Per gli altri moduli sostituire `02` con `01`, `03`, `04` o `06` nella cartella e nel nome del sorgente. La prima costruisce gli indici e registra le coordinate, le successive stabilizzano i rimandi e la posizione delle figure.
+Per compilare a mano, eseguire tre passate. L’esempio usa il secondo modulo. Per gli altri moduli sostituire `02` con `01`, `03`, `04`, `06` o `07` nella cartella e nel nome del sorgente. La prima costruisce gli indici e registra le coordinate, le successive stabilizzano i rimandi e la posizione delle figure.
 
 ```sh
 cd Slide/Modulo_02
@@ -48,6 +49,8 @@ Il quarto modulo contiene 179 pagine statiche. L’indice a pagina 2 collega 13 
 
 Il sesto modulo contiene 253 pagine statiche. L’indice alle pagine 2 e 3 collega i dodici capitoli. I richiami in fondo alle pagine di contenuto riportano definizioni e formule. Gli otto esercizi hanno rimandi reciproci tra testo e soluzione. Le figure sono identificate dal prefisso `m06:` in `grafici.tex`.
 
-I moduli 05 e 07 conservano i sorgenti, gli strumenti di compilazione e i nomi originali. I precedenti documenti di verifica e le specifiche del tema Seminario sono descritti nell’[archivio](../archivio/README.md).
+Il settimo modulo contiene 100 pagine statiche. L’indice a pagina 2 collega i prerequisiti, quattro capitoli e la sintesi finale. I 77 disegni hanno chiavi con prefisso `m07:`. Il [programma di verifica](Modulo_07/verifica_matematica.py) controlla gli esempi e confronta le tabelle delle sindromi e delle parole logiche con i controlli illustrati.
+
+Il Modulo 05 conserva i sorgenti, gli strumenti di compilazione e i nomi originali. I precedenti documenti di verifica e le specifiche del tema Seminario sono descritti nell’[archivio](../archivio/README.md).
 
 [Indicazioni editoriali](AGENTS.md) · [Procedura di aggiornamento del sito](../sito/README.md)

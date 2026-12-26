@@ -491,5 +491,77 @@ window.VERIFICHE = {
   "M6.14": [
     "Il calcolo del predicato costa 120 porte e la sua inversione altrettante. La marcatura costa una porta, la diffusione 40 e la preparazione iniziale 10. Quanto costano tre iterazioni?",
     "Ogni oracolo richiede 120 + 1 + 120 = 241 porte. Aggiungendo la diffusione si ottengono 281 porte per iterazione. La preparazione si esegue una sola volta, quindi il totale è 10 + 3 × 281 = 853 porte."
+  ],
+  "M7.01": [
+    "Il circuito applica H al primo qubit e poi una CNOT dal primo al secondo. Quale stato di Bell si ottiene partendo da 10?",
+    "La Hadamard trasforma |10⟩ in (|00⟩ − |10⟩)/√2. La CNOT lascia invariato il primo termine e manda |10⟩ in |11⟩. Lo stato finale è (|00⟩ − |11⟩)/√2. Con il circuito inverso si legge di nuovo 10."
+  ],
+  "M7.02": [
+    "Due messaggi di otto bit e uno di dodici vengono cifrati con un one-time pad. Quanti bit di chiave servono?",
+    "Ogni bit di messaggio consuma un bit di chiave nuovo e uniforme. Servono 8 + 8 + 12 = 28 bit segreti, indipendenti dai messaggi e tra loro. Il conteggio riguarda la sola cifratura."
+  ],
+  "M7.03": [
+    "Nella tabella di pagina 19, quali bit rimangono dopo il confronto pubblico delle posizioni 3 e 8?",
+    "Le basi coincidono alle posizioni 2, 3, 5 e 8 e danno 1010. Eliminando i bit pubblicati delle posizioni 3 e 8 restano i due 1 delle posizioni 2 e 5. È una sequenza candidata che richiede ancora la valutazione di sicurezza."
+  ],
+  "M7.04": [
+    "In un modello con errori indipendenti e probabilità di disaccordo 1/4, qual è la probabilità di osservare almeno un disaccordo in dieci confronti?",
+    "La probabilità di dieci accordi è (3/4)¹⁰ ≈ 0,05631. Il complemento vale circa 0,94369, ossia il 94,37%. Il risultato dipende dal modello e dalla dimensione del campione."
+  ],
+  "M7.05": [
+    "Alice e Bob condividono (|00⟩ + |11⟩)/√2 e misurano entrambi nella base H. Quali sono le probabilità dei quattro esiti?",
+    "La trasformazione H ⊗ H lascia invariata la coppia. Le ampiezze di 00 e 11 sono 1/√2, quelle di 01 e 10 sono nulle. Si ottiene quindi 1/2, 0, 0, 1/2 nell’ordine 00, 01, 10, 11."
+  ],
+  "M7.06": [
+    "Una rete usa un segreto distinto per ogni coppia di sedi. Quanti segreti richiedono sei sedi? Che cosa cambia se se ne aggiunge una?",
+    "Con sei sedi ogni sede ha cinque interlocutori. Dividendo per due per contare ogni coppia una sola volta si ottiene 6 × 5/2 = 15. La settima sede introduce altre sei coppie e il totale passa a 21."
+  ],
+  "M7.07": [
+    "Una rete collega A a B mediante due tratte e un nodo fidato T. La verifica dei soli terminali A e B basta a valutare la riservatezza dell’intero percorso?",
+    "Anche T gestisce le chiavi delle tratte A–T e T–B. La valutazione deve quindi comprendere la custodia delle chiavi e il controllo degli accessi nel sito intermedio. La disponibilità delle tratte richiede una verifica separata."
+  ],
+  "M7.08": [
+    "Alice vuole trasmettere 01 usando la coppia di pagina 49. Quale operazione esegue e che cosa misura Bob?",
+    "Il secondo bit vale 1 e il primo vale 0. Alice applica soltanto X al qubit a. La coppia diventa (|01⟩ + |10⟩)/√2. La CNOT di Bob produce |+⟩|1⟩ e la Hadamard sul primo qubit restituisce |01⟩."
+  ],
+  "M7.09": [
+    "Due bit classici uguali ed equiprobabili e una coppia di Bell hanno la stessa entropia locale. Quanto vale l’entropia condizionata nei due casi?",
+    "In entrambi i casi S(B) = 1 bit. La miscela classica ha entropia congiunta 1 bit e quindi S(A|B) = 0. La coppia di Bell è pura, ha entropia congiunta 0 e quindi S(A|B) = −1 bit."
+  ],
+  "M7.10": [
+    "La sindrome è 11. Quale correzione si applica nel codice a tre qubit, assumendo al massimo un’inversione?",
+    "Le due coppie adiacenti hanno parità dispari. Il qubit 1 è l’unico comune ai due controlli. La porta X₁ riporta 010 in 000 e 101 in 111 conservando i coefficienti delle due componenti."
+  ],
+  "M7.11": [
+    "Per la rotazione della pagina 71, con ε = π/6, quali sindromi si osservano e con quali probabilità?",
+    "Il ramo identità ha peso cos²(π/6) = 3/4 e produce 00. Il ramo X₁ ha peso sin²(π/6) = 1/4 e produce 11. La somma è 1. Nel secondo ramo si applica X₁."
+  ],
+  "M7.12": [
+    "Un controllo S soddisfa S² = I e S|ψ⟩ = −|ψ⟩. Quali sono le probabilità dei due risultati della misura?",
+    "Applicando (I + S)/2 si ottiene il vettore nullo. Con (I − S)/2 si ritrova |ψ⟩. I risultati 0 e 1 hanno probabilità rispettivamente 0 e 1. Si normalizza soltanto il ramo con probabilità positiva."
+  ],
+  "M7.13": [
+    "Nel codice a cinque qubit, Y₂ anticommuta con M₀, M₁ e M₃. Qual è la sindrome? Quale porta ripristina esattamente lo stato?",
+    "Nell’ordine M₀, M₁, M₂, M₃ si legge 1101. La convenzione del modulo è Y = ZX, perciò l’inversa è XZ. Il prodotto (X₂Z₂)(Z₂X₂) vale I."
+  ],
+  "M7.14": [
+    "Nel codice di Steane si leggono sM = 110 e sN = 000. Quale errore singolo è compatibile con queste letture?",
+    "La colonna 110 identifica il qubit 5. Si attivano soltanto i controlli di tipo X, che rivelano il cambio di fase Z₅. Applicare Z₅ una seconda volta ripristina lo stato."
+  ],
+  "M7.15": [
+    "Come agisce Z applicata a ciascuno dei sette qubit del codice di Steane sullo stato α|0L⟩ + β|1L⟩?",
+    "Un’etichetta di peso w riceve il fattore (−1)ʷ. Le etichette della prima parola hanno peso pari e quelle della seconda peso dispari. Si ottiene α|0L⟩ − β|1L⟩."
+  ],
+  "M7.16": [
+    "Una CNOT ha controllo a e bersaglio b. Se prima della porta si applica Z a b, quale operazione equivalente si trova dopo la porta?",
+    "Sul vettore |x,y⟩ il fattore iniziale è (−1)ʸ. Dopo la porta i bit sono x e x ⊕ y. Applicando Z a entrambi si ottiene lo stesso segno, perché x ⊕ (x ⊕ y) = y. L’operazione equivalente è ZₐZᵦ."
+  ],
+  "M7.17": [
+    "Perché un errore Z₁ nel primo blocco del codice a nove qubit può essere corretto anche con Z₀?",
+    "Il prodotto Z₀Z₁ è uno stabilizzatore del codice. Su ogni parola logica vale quindi Z₀Z₁|ψL⟩ = |ψL⟩. Le due inversioni di fase sullo stesso blocco hanno azione equivalente sullo spazio del codice."
+  ],
+  "M7.18": [
+    "Quanti qubit fisici per parola e quanti controlli usa ciascuno dei quattro codici studiati?",
+    "Il codice di ripetizione usa 3 qubit e 2 controlli. Il codice a cinque qubit ne usa 5 e 4, quello di Steane 7 e 6, quello a nove qubit 9 e 8. Il primo corregge una sola inversione di bit. Gli altri tre correggono un errore arbitrario su un qubit. Gli ausiliari si contano a parte."
   ]
 };
