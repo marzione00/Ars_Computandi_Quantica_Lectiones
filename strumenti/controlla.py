@@ -62,7 +62,7 @@ def check_module(m, ids, readings, tests):
         page = l["a"] + 1
         for ref in l["letture"] + l["approfondimenti"]:
             check(ref in readings, f"riferimento {ref} di {key}")
-        if n in (1, 2):
+        if n in (1, 2, 3):
             check(key in tests and len(tests[key]) == 2 and all(tests[key]), f"verifica di {key}")
     check(page == m["pagine"] + 1, m["titolo"])
     path = local(m["pdf"])
@@ -72,11 +72,15 @@ def check_module(m, ids, readings, tests):
         check(c["inizio"] in [l["da"] for l in m["lezioni"]], c["titolo"])
     if n == 2:
         check(len(m.get("capitoli", [])) == 31, "31 capitoli del Modulo 02")
+    if n == 3:
+        check(len(m.get("capitoli", [])) == 12, "9 capitoli e 3 appendici del Modulo 03")
+    starts = [c["inizio"] for c in m.get("capitoli", [])]
+    check(starts == sorted(set(starts)), f"ordine dei capitoli M{n}")
     for chapter in m.get("capitoli", []):
         start = chapter["inizio"]
-        check(1 <= start <= m["pagine"] and m["titoli"][start-1] == chapter["titolo"],
+        check(1 <= start <= m["pagine"] and chapter["titolo"] and (n == 3 or m["titoli"][start-1] == chapter["titolo"]),
               f"indice dei capitoli M{n}, p. {start}")
-    if n in (1, 2):
+    if n in (1, 2, 3):
         src = path.with_suffix(".tex").read_text(encoding="utf-8")
         check(src.count(r"\begin{frame}") == m["pagine"], "numero di frame")
         check(not re.search(r"\\(?:pause|only|uncover|onslide|visible|alt)\b", src), "overlay")
@@ -84,10 +88,13 @@ def check_module(m, ids, readings, tests):
     if fitz:
         with fitz.open(path) as doc:
             check(len(doc) == m["pagine"], f"pagine PDF di M{n}")
-            if n in (1, 2):
+            if n in (1, 2, 3):
                 check(not doc.get_ocgs(), "livelli opzionali nel PDF")
                 check([x[2] for x in doc.get_toc()] == list(range(1, len(doc)+1)), "segnalibri PDF")
                 check([x[1] for x in doc.get_toc()] == m["titoli"], "titoli da aggiornare nel sito")
+                if n == 3:
+                    openings = [pg for level, _, pg in doc.get_toc() if level == 1]
+                    check(openings == [1, 2, *starts, len(doc)], "aperture e appendici del Modulo 03")
                 for i, p in enumerate(doc, 1):
                     text = p.get_text()
                     links = p.get_links()

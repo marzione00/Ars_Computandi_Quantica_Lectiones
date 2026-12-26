@@ -125,6 +125,87 @@
     $('#ripristina').onclick = () => { pop.value=20; phase.value=90; update(); };
     update();
   }
+  function deutsch() {
+    return `<figure class="wave deutsch">
+      <div class="stat"><span class="blue">M03 / CIRCUITO DI DEUTSCH</span>
+      <button id="reset-deutsch" type="button">Ripristina esempio ↺</button></div>
+      <h2>Una chiamata all’oracolo</h2>
+      <div class="scelte">
+        <label>Funzione f(x)
+          <select id="funzione">
+            <option value="00">0 · costante</option>
+            <option value="01" selected>x · identità</option>
+            <option value="10">1 − x · complemento</option>
+            <option value="11">1 · costante</option>
+          </select>
+        </label>
+        <label>Ausiliario prima di U<sub>f</sub>
+          <select id="bersaglio">
+            <option value="1">|−⟩ da H|1⟩</option>
+            <option value="0">|+⟩ da H|0⟩</option>
+          </select>
+        </label>
+      </div>
+      <svg viewBox="0 0 414 130" role="img" aria-labelledby="titolo-circuito">
+        <title id="titolo-circuito">Due porte Hadamard, oracolo, Hadamard sul primo filo e misura del primo qubit</title>
+        <path d="M56 37H397M56 94H397" stroke="#a9bac5" stroke-width="1.6"/>
+        <g fill="#e4ebf0" font-size="17" text-anchor="middle">
+          <text x="26" y="43">A  |0⟩</text><text x="26" id="ket-b" y="100"></text>
+          <g id="stadio-1"><rect x="98" y="19" width="36" height="36"/><rect x="98" y="76" width="36" height="36"/>
+            <text x="116" y="43">H</text><text x="116" y="100">H</text></g>
+          <g id="stadio-2"><rect x="185" y="19" width="49" height="93"/>
+            <text x="209" y="70">U<tspan font-size="13" dy="4">f</tspan></text></g>
+          <g id="stadio-3"><rect x="285" y="19" width="36" height="36"/><text x="303" y="43">H</text></g>
+          <rect x="363" y="19" width="42" height="36"/><text x="384" y="43">M<tspan font-size="12" dy="4">Z</tspan></text>
+        </g>
+        <path id="taglio" d="M0 8V121" stroke="#ffbf4a" stroke-dasharray="5 4" stroke-width="2"/>
+      </svg>
+      <label for="passo">Passo <output id="stato-circuito" for="passo"></output></label>
+      <input id="passo" type="range" min="0" max="3" value="3" step="1">
+      <p class="hint">Ampiezze reali alla linea tratteggiata</p>
+      <div class="vettore">${['00','01','10','11'].map((bits,i)=>`<div><span>|${bits}⟩</span><strong id="amp-${i}"></strong></div>`).join('')}</div>
+      <p class="risposta" role="status" id="esito"></p>
+      <figcaption>La misura di A avviene dopo l’ultima H. Confronta le quattro funzioni, poi cambia l’ausiliario e ripeti. Le probabilità sono calcolate dalle ampiezze dello stato ideale.</figcaption>
+    </figure>`;
+  }
+  function bindDeutsch() {
+    const fn=$('#funzione'), target=$('#bersaglio'), step=$('#passo');
+    const names=['Ingresso','Preparazione','Oracolo','Ultima H'];
+    function hadamard(input,mask) {
+      // Nell’ordine 00, 01, 10, 11 il bit più significativo rappresenta A.
+      return input.map((_,i)=>(input[i & ~mask]+((i & mask) ? -1 : 1)*input[i | mask])/Math.SQRT2);
+    }
+    function update() {
+      const t=Number(step.value), b=Number(target.value);
+      let v=[0,0,0,0];
+      v[b]=1;
+      if(t>=1) v=hadamard(hadamard(v,2),1);
+      if(t>=2) v=v.map((_,i)=>v[i ^ Number(fn.value[i>>1])]);
+      if(t>=3) v=hadamard(v,2);
+      $('#ket-b').textContent='B  |'+b+'⟩';
+      $('#taglio').setAttribute('transform','translate('+[72,159,260,342][t]+' 0)');
+      for(let j=1;j<=3;j++) $('#stadio-'+j).classList.toggle('corrente',j===t);
+      $('#stato-circuito').value=t+' · '+names[t];
+      step.setAttribute('aria-valuetext',names[t]);
+      v.forEach((value,i)=>{
+        const el=$('#amp-'+i);
+        const abs=Math.abs(value);
+        el.textContent=(value < -1e-8 ? '−' : '')+(abs<1e-8?'0':abs<0.6?'1/2':abs<0.8?'1/√2':'1');
+        el.className=abs<1e-8?'zero':value<0?'gold':'live';
+      });
+      const p1=Math.round(100*(v[2]**2+v[3]**2));
+      const info=[
+        'Il primo filo parte da |0⟩. Il secondo parte da |'+b+'⟩.',
+        'Entrambe le H sono state applicate. Il bersaglio è '+(b?'|−⟩. Le ampiezze di ogni coppia hanno segno opposto.':'|+⟩. Le quattro ampiezze sono uguali.'),
+        'f(0) = '+fn.value[0]+', f(1) = '+fn.value[1]+'. '+(b?'Ogni valore 1 inverte il segno delle ampiezze del ramo corrispondente.':'Lo scambio di due ampiezze uguali lascia invariato il ramo.'),
+        'P(A = 0) = '+(100-p1)+'% · P(A = 1) = '+p1+'%. '+(b?(p1?'Funzione bilanciata.':'Funzione costante.'):'Con |+⟩ il risultato è 0 per tutte le funzioni. La misura non distingue le classi.')
+      ];
+      $('#esito').textContent=info[t];
+    }
+    fn.onchange=target.onchange=step.oninput=update;
+    $('#reset-deutsch').onclick=()=>{fn.value='01'; target.value='1'; step.value='3'; update();};
+    update();
+  }
   function home() {
     return `<div class="hero"><div><p class="kicker">Università degli Studi di Milano</p>
       <h1>Quantum e<br><span>post-quantum</span><br>computing</h1>
@@ -138,26 +219,26 @@
   }
   function syllabus() {
     return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">I moduli 01 e 02 includono slide Ars Computandi Quantica e verifiche con soluzione. Per i moduli dal 03 al 07 sono disponibili le dispense dell’edizione precedente.</p></div>
+      <p class="lead">I moduli 01, 02 e 03 includono slide Ars Computandi Quantica e verifiche con soluzione. Per i moduli dal 04 al 07 sono disponibili le dispense dell’edizione precedente.</p></div>
       ${moduli.map(row).join('')}`;
   }
   function modulePage(m) {
     const n = m.numero;
     const chapters = m.parti ? `<div class="tabs">${m.parti.map((c,i) =>
-      `<a href="#modulo/${n}/${i}" title="${c.titolo}" aria-label="${c.titolo}">${i?pad(i):'Intro'}</a>`).join('')}</div>` +
-      m.parti.map((c,i) => `<section id="parte-${i}" class="chapter"><h3><small>${i?(n===2?'PARTE ':'CAPITOLO ')+pad(i):'APERTURA'}</small>${c.titolo}</h3>
+      `<a href="#modulo/${n}/${i}" title="${c.titolo}" aria-label="${c.titolo}">${c.codice || (i?pad(i):'Intro')}</a>`).join('')}</div>` +
+      m.parti.map((c,i) => `<section id="parte-${i}" class="chapter"><h3><small>${c.etichetta || (i?(n===2?'PARTE ':'CAPITOLO ')+pad(i):'APERTURA')}</small>${c.titolo}</h3>
         <div>${m.lezioni.filter(l=>l.da>=c.inizio && l.da<(m.parti[i+1]?.inizio || Infinity)).map(l=>topic(l)).join('')}</div></section>`).join('')
       : m.lezioni.map(l=>topic(l)).join('');
     return `${crumb('<a href="#moduli">Moduli</a>','<b>'+pad(n)+'</b>')}
       <div class="intro"><p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>
       <h1>${m.titolo}</h1>
-      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
+      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
       <a href="${lesson(m.lezioni[0])}">Primo argomento →</a>
-      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':''}</div>
-      ${m.capitoli?`<details class="indice-pdf"><summary>Indice dei ${m.capitoli.length} capitoli della dispensa</summary>
-      ${m.capitoli.map((c,i)=>`<a class="topic" href="${pdf(m,c.inizio)}" target="_blank" rel="noopener"><span class="num">${pad(i+1)}</span><strong>${c.titolo}</strong><small>p. ${c.inizio}</small>${arrow}</a>`).join('')}
-      <p>${link(pdf(m,m.pagine),'Collegamenti fra fenomeni, calcoli e misure · p. '+m.pagine)}</p></details>`:''}</div>
+      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':''}</div>
+      ${m.capitoli?`<details class="indice-pdf"><summary>${m.titoloIndice || ('Indice dei '+m.capitoli.length+' capitoli della dispensa')}</summary>
+      ${m.capitoli.map((c,i)=>`<a class="topic" href="${pdf(m,c.inizio)}" target="_blank" rel="noopener"><span class="num">${c.codice || pad(i+1)}</span><strong>${c.titolo}</strong><small>p. ${c.inizio}</small>${arrow}</a>`).join('')}
+      <p>${link(pdf(m,m.pagine),(m.ultimaVoce || 'Collegamenti fra fenomeni, calcoli e misure')+' · p. '+m.pagine)}</p></details>`:''}</div>
       ${section('Indice',duration(m))}${chapters}
       ${foot(n>1 ? [href(moduli[n-2]),moduli[n-2].titolo]:['#corso','Corso'],
       n<moduli.length?[href(moduli[n]),moduli[n].titolo]:['#esercizi','Esercizi'])}`;
@@ -187,6 +268,7 @@
       ${exercise ? `<section><h2>Verifica</h2><p>${exercise[0]}</p><details><summary>Soluzione ragionata</summary><p>${exercise[1]}</p></details></section>`:''}
       ${l.id==='M1.08' ? waves():''}
       ${['M2.23','M2.24','M2.27','M2.29','M2.31'].includes(l.id) ? born():''}
+      ${['M3.09','M3.10','M3.13'].includes(l.id) ? deutsch():''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
       </div><aside><section><h2>Letture</h2>
@@ -219,7 +301,7 @@
   }
   function practice() {
     return `${crumb('<b>Esercizi</b>')}<div class="intro"><p class="kicker">Materiali del corso</p>
-      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Ogni argomento del <a href="#modulo/1">Modulo 01</a> e del <a href="#modulo/2">Modulo 02</a> include una verifica con soluzione.</p>
+      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Negli argomenti dei moduli <a href="#modulo/1">01</a>, <a href="#modulo/2">02</a> e <a href="#modulo/3">03</a> trovi anche verifiche con soluzione.</p>
       <div class="actions">${guide.map(q=>link(path(q.pdf),q.titolo,'btn ghost')).join('')}</div></div>
       ${section('Problemi',esercizi.length+' esercizi')}
       ${esercizi.map(e=>`<div id="es-${e.id}" class="row exercise"><span class="num">${e.id}</span>
@@ -283,6 +365,7 @@
     document.title=(route==='corso'?course:main.querySelector('h1').textContent)+' · Ars Computandi Quantica';
     if($('#fase')) {$('#fase').oninput=draw; draw();}
     if($('#pop')) bindBorn();
+    if($('#funzione')) bindDeutsch();
     if($('#segnalibro')) bookmark(ref.l);
     if(location.hash) main.focus({preventScroll:true});
     if(jump) document.getElementById(jump)?.scrollIntoView();

@@ -75,6 +75,6 @@ Le preparazioni H/V e la fase relativa introducono le convenzioni del modulo.
 
 ## Materiali collegati
 
-[Modulo 01 · Fenomeni e simulazione](../Modulo_01/README.md) · [Raccolta di esercizi](Matematica_MQ_Iterazione_10_RevisioneGlobale/MQ_Modulo2_Esercizi_Iterazione12.pdf) · [Modulo 03 · Circuiti quantistici](../Modulo_03/Modulo_03_Circuiti_revisionato.pdf)
+[Modulo 01 · Fenomeni e simulazione](../Modulo_01/README.md) · [Raccolta di esercizi](Matematica_MQ_Iterazione_10_RevisioneGlobale/MQ_Modulo2_Esercizi_Iterazione12.pdf) · [Modulo 03 · Circuiti quantistici](../Modulo_03/Modulo_03.pdf)
 
 Marzio De Corato e Danilo Bruschi · Università degli Studi di Milano · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it)

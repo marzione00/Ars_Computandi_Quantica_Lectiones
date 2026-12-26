@@ -2,15 +2,15 @@
 
 **Marzio De Corato e Danilo Bruschi** · Università degli Studi di Milano
 
-[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti e compilazione](Slide/README.md)
+[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti e compilazione](Slide/README.md)
 
 ## Aprire il corso
 
 1. [Scarica la repository in formato ZIP](https://github.com/marzione00/QuantumComputing_CORSO/archive/refs/heads/main.zip) ed estrai la cartella.
 2. Apri **index.html** con il browser. Su GitHub questo file viene mostrato come codice sorgente.
-3. Scegli un modulo, poi un argomento. La pagina di studio raccoglie le slide e le letture associate. Nei moduli 01 e 02 ogni argomento include una verifica con soluzione.
+3. Scegli un modulo, poi un argomento. La pagina di studio raccoglie le slide e le letture associate. Nei moduli 01, 02 e 03 ogni argomento include una verifica con soluzione.
 
-Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina corrispondente in entrambe le dispense indicizzate. La ricerca `2:321` seleziona la pagina 321 del secondo modulo. Il segnalibro permette di riprendere una lezione dallo stesso browser.
+Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina corrispondente nelle dispense indicizzate. La ricerca `2:321` seleziona la pagina 321 del secondo modulo. Il segnalibro permette di riprendere una lezione dallo stesso browser.
 
 ## Programma
 
@@ -18,7 +18,7 @@ Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina cor
 | --- | --- | ---: | ---: | --- |
 | 01 | [Fenomeni e simulazione](Slide/Modulo_01/Modulo_01.pdf) | 42 | 519 | Ars Computandi Quantica |
 | 02 | [Fondamenti matematici](Slide/Modulo_02/Modulo_02.pdf) | 37 | 514 | Ars Computandi Quantica |
-| 03 | [Circuiti quantistici](Slide/Modulo_03/Modulo_03_Circuiti_revisionato.pdf) | 15 | 177 | Edizione precedente |
+| 03 | [Circuiti quantistici](Slide/Modulo_03/Modulo_03.pdf) | 15 | 177 | Ars Computandi Quantica |
 | 04 | [Bernstein–Vazirani e Simon](Slide/Modulo_04/Modulo_04_Bernstein_Vazirani_Simon.pdf) | 15 | 179 | Edizione precedente |
 | 05 | [Shor e richiami matematici](Slide/Modulo_05/Lezione_Shor.pdf) | 9 | 208 | Edizione precedente |
 | 06 | [Ricerca di Grover](Slide/Modulo_06/Lezione_Grover.pdf) | 14 | 253 | Edizione precedente |
@@ -31,6 +31,10 @@ Il primo modulo segue il passaggio dalla previsione di una traiettoria alle misu
 ### Fondamenti matematici
 
 Il [percorso del Modulo 02](Slide/Modulo_02/README.md) comprende algebra lineare, probabilità e misura quantistica. I 31 capitoli della dispensa sono organizzati in 37 argomenti sul sito. In **Regola di Born** si possono variare il peso della seconda ampiezza e la fase relativa, e confrontare le probabilità di tre misure di Pauli su copie dello stesso stato.
+
+### Circuiti quantistici
+
+Il [percorso del Modulo 03](Slide/Modulo_03/README.md) introduce le porte, la preparazione di Bell, la logica reversibile e gli algoritmi di Deutsch e Deutsch–Jozsa. Nella pagina **Problema di Deutsch e oracolo** puoi scegliere la funzione e la preparazione del bersaglio. Spostando il cursore osservi le quattro ampiezze dello stato e l’effetto dell’ultima Hadamard.
 
 ## Bibliografia
 

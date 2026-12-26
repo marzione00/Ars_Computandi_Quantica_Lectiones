@@ -13,7 +13,7 @@ SLIDE = ROOT / "Slide"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--modulo", type=int, choices=(1, 2), default=1,
+    parser.add_argument("--modulo", type=int, choices=(1, 2, 3), default=1,
                         help="Numero del modulo da compilare (predefinito 1)")
     args = parser.parse_args()
     nome = f"Modulo_{args.modulo:02d}"

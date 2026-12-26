@@ -315,5 +315,65 @@ window.VERIFICHE = {
   "M2.37": [
     "Un circuito prepara |0⟩ e applica H, poi S = diag(1, i). Quale prodotto descrive la sequenza? Quale esito è certo se si misura Y?",
     "L’operazione più vicina al ket agisce per prima. Si calcola SH|0⟩ = (|0⟩ + i|1⟩)/√2, autostato di Y con autovalore +1. La misura dà +1 con certezza."
+  ],
+  "M3.01": [
+    "Il circuito prepara |0⟩, applica X e poi H. Quale matrice agisce sul ket iniziale? Con quali probabilità si misurano 0 e 1?",
+    "Il prodotto è HX. La porta X trasforma |0⟩ in |1⟩. La seconda colonna di H dà (|0⟩ − |1⟩)/√2. Entrambi i coefficienti hanno modulo quadro 1/2."
+  ],
+  "M3.02": [
+    "Applica H allo stato (2|0⟩ + i|1⟩)/√5. Come si verifica che le probabilità dei due esiti sono uguali?",
+    "Le due righe di H danno (2 + i)/√10 e (2 − i)/√10. I numeratori sono coniugati e il loro modulo quadro vale 4 + 1 = 5. Ogni esito ha quindi probabilità 5/10."
+  ],
+  "M3.03": [
+    "Un circuito applica H, poi Z, poi X. In quale ordine devi applicare le porte per annullarlo?",
+    "Il circuito ha matrice XZH. La sua inversa è H†Z†X† = HZX. Si applicano X, Z e infine H. Il prodotto complessivo HZXXZH si riduce a HZZH e quindi all’identità."
+  ],
+  "M3.04": [
+    "Per lo stato (|0⟩ + exp(iφ)|1⟩)/√2, calcola la probabilità di 0 dopo H quando φ = 2π/3. Che cosa cambia se moltiplichi lo stato iniziale per i?",
+    "L’ampiezza di 0 è (1 + exp(iφ))/2. Il modulo quadro è (1 + cos φ)/2 = (1 − 1/2)/2 = 1/4. Il fattore globale i si conserva su entrambe le uscite e non modifica i pesi."
+  ],
+  "M3.05": [
+    "Nella base 00, 01, 10, 11, applica H ⊗ I allo stato |01⟩. Quali posizioni della colonna diventano non nulle?",
+    "Il primo qubit passa da |0⟩ a |+⟩. Il secondo resta |1⟩. Il risultato è (|01⟩ + |11⟩)/√2, con colonna (0, 1, 0, 1)ᵀ/√2. Gli indici a partire da zero sono 1 e 3."
+  ],
+  "M3.06": [
+    "Dopo H sul primo filo e CNOT dal primo al secondo, con ingresso |00⟩, calcola P(11), P(primo = 1) e P(secondo = 1 dato primo = 1).",
+    "Dopo H si ha (|00⟩ + |10⟩)/√2. La CNOT manda |10⟩ in |11⟩. I due esiti 00 e 11 hanno probabilità 1/2. Le prime due probabilità richieste valgono 1/2. Il rapporto (1/2)/(1/2) dà probabilità condizionata 1."
+  ],
+  "M3.07": [
+    "Confronta l’azione di Toffoli su |110⟩ e |111⟩. Dove compare AND quando il bersaglio parte da 1?",
+    "Con entrambi i controlli a 1, il bersaglio cambia valore. Le due stringhe vengono scambiate. Per t = 1, l’uscita del terzo filo è 1 ⊕ ab, il complemento di AND."
+  ],
+  "M3.08": [
+    "Applica Toffoli a (3|010⟩ + 4i|110⟩)/5. Qual è la probabilità di misurare 1 sul terzo filo? Qual è lo stato condizionato?",
+    "Il risultato è (3|010⟩ + 4i|111⟩)/5. Il peso di 1 è 16/25. La proiezione ha norma 4/5. Dividendo per questa norma si ottiene i|111⟩, equivalente a |111⟩ a meno della fase globale."
+  ],
+  "M3.09": [
+    "Nell’algoritmo di Deutsch scegli f(0) = 1 e f(1) = 0. Quali sono le ampiezze del primo qubit prima e dopo l’ultima H, con l’ausiliario in |−⟩?",
+    "I segni sono −1 e +1. Il primo qubit è (−|0⟩ + |1⟩)/√2 = −|−⟩. L’ultima H dà −|1⟩, quindi la misura restituisce 1 con certezza e la funzione è bilanciata."
+  ],
+  "M3.10": [
+    "Ripeti Deutsch per f(x) = x preparando il bersaglio in |+⟩ prima dell’oracolo. La misura del primo filo distingue ancora le due classi?",
+    "X|+⟩ = |+⟩. Entrambi i rami conservano lo stesso fattore, quindi il primo filo resta in |+⟩. La H finale dà |0⟩ anche per la funzione identità. Il risultato è lo stesso per tutte le funzioni."
+  ],
+  "M3.11": [
+    "La funzione f(x₁,x₂,x₃) = x₁ ⊕ (x₂x₃) è bilanciata? Qual è la probabilità di misurare 000 in Deutsch–Jozsa?",
+    "A ogni coppia fissata (x₂,x₃) corrispondono due valori opposti di f, ottenuti cambiando x₁. Quattro ingressi danno 0 e quattro danno 1. L’ampiezza di 000 è (4 − 4)/8 = 0, quindi anche la probabilità è zero."
+  ],
+  "M3.12": [
+    "Come può essere reversibile l’oracolo U_f se la funzione f è costante?",
+    "L’oracolo conserva l’argomento x e aggiorna il bersaglio y con y ⊕ f(x). Ripetendo l’operazione, y ⊕ f(x) ⊕ f(x) = y. Ogni vettore di base ritorna al punto di partenza e per linearità lo stesso vale per ogni stato."
+  ],
+  "M3.13": [
+    "Il controllo è (2|0⟩ + i|1⟩)/√5. Come cambia dopo una CNOT se il bersaglio è |+⟩ oppure |−⟩?",
+    "Nel primo caso X ha autovalore +1 sul bersaglio e il controllo resta invariato. Nel secondo l’autovalore è −1 e il controllo diventa (2|0⟩ − i|1⟩)/√5. In entrambi i casi i pesi nella base di calcolo sono 4/5 e 1/5."
+  ],
+  "M3.14": [
+    "Esegui Toffoli, Z sul terzo qubit e ancora Toffoli sull’ingresso (3|010⟩ + 4|110⟩)/5. Quale fase rimane sui dati?",
+    "Il termine |010⟩ resta invariato. Il termine |110⟩ passa a |111⟩, acquista il fattore −1 e ritorna a −|110⟩. Il risultato è [(3|01⟩ − 4|11⟩)/5] ⊗ |0⟩. L’ausiliario è separato dai dati."
+  ],
+  "M3.15": [
+    "Nella convenzione del modulo il filo superiore è il primo bit. Qual è l’indice di |101⟩ nella base a tre qubit? Come si legge la stessa stringa all’uscita del registro A di Deutsch–Jozsa?",
+    "L’indice a partire da zero è 1 × 4 + 0 × 2 + 1 = 5. L’OR dei tre bit vale 1. Sotto la promessa del problema, una stringa diversa da 000 identifica la classe bilanciata."
   ]
 };
