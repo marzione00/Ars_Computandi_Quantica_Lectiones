@@ -2,13 +2,13 @@
 
 **Marzio De Corato e Danilo Bruschi** · Università degli Studi di Milano
 
-[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti e compilazione](Slide/README.md)
+[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 05](Slide/Modulo_05/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti e compilazione](Slide/README.md)
 
 ## Aprire il corso
 
 1. [Scarica la repository in formato ZIP](https://github.com/marzione00/QuantumComputing_CORSO/archive/refs/heads/main.zip) ed estrai la cartella.
 2. Apri **index.html** con il browser. Su GitHub questo file viene mostrato come codice sorgente.
-3. Scegli un modulo, poi un argomento. La pagina di studio raccoglie le slide e le letture associate. Nei moduli 01, 02, 03, 04, 06, 07 e 08 ogni argomento include una verifica con soluzione.
+3. Scegli un modulo, poi un argomento. La pagina di studio raccoglie le slide e le letture associate. Ogni argomento include una verifica con soluzione.
 
 Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina corrispondente nelle dispense indicizzate. La ricerca `2:321` seleziona la pagina 321 del secondo modulo. Il segnalibro permette di riprendere una lezione dallo stesso browser.
 
@@ -20,7 +20,7 @@ Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina cor
 | 02 | [Fondamenti matematici](Slide/Modulo_02/Modulo_02.pdf) | 37 | 514 | Ars Computandi Quantica |
 | 03 | [Circuiti quantistici](Slide/Modulo_03/Modulo_03.pdf) | 15 | 177 | Ars Computandi Quantica |
 | 04 | [Bernstein–Vazirani e Simon](Slide/Modulo_04/Modulo_04.pdf) | 15 | 179 | Ars Computandi Quantica |
-| 05 | [Shor e richiami matematici](Slide/Modulo_05/Lezione_Shor.pdf) | 9 | 208 | Edizione corrente · formato originale |
+| 05 | [Shor e richiami matematici](Slide/Modulo_05/Modulo_05.pdf) | 9 | 208 | Ars Computandi Quantica |
 | 06 | [Ricerca di Grover](Slide/Modulo_06/Modulo_06.pdf) | 14 | 253 | Ars Computandi Quantica |
 | 07 | [Protocolli e correzione degli errori](Slide/Modulo_07/Modulo_07.pdf) | 18 | 100 | Ars Computandi Quantica |
 | 08 | [Rumore e correzione degli errori](Slide/Modulo_08/Modulo_08.pdf) | 30 | 68 | Ars Computandi Quantica |
@@ -40,6 +40,10 @@ Il [percorso del Modulo 03](Slide/Modulo_03/README.md) introduce le porte, la pr
 ### Bernstein–Vazirani e Simon
 
 Il [percorso del Modulo 04](Slide/Modulo_04/README.md) segue i due circuiti dalla preparazione alla misura. In **Confronto fra i due procedimenti** scegli una stringa di due o tre bit e confronta le probabilità degli esiti. Le tabelle della dispensa rimandano alle somme delle ampiezze in appendice.
+
+### Shor e richiami matematici
+
+Il [percorso del Modulo 05](Slide/Modulo_05/README.md) parte dalle divisioni con resto e arriva al circuito che trova il periodo di una potenza modulare. L’esempio principale usa la chiave pubblica N = 55, e = 3 e il cifrato 13. Le [pagine 116–127](Slide/Modulo_05/Modulo_05.pdf#page=116) mostrano come il periodo 20 permetta di recuperare il messaggio 7.
 
 ### Ricerca di Grover
 
@@ -69,7 +73,7 @@ I collegamenti alle sezioni e alle pagine dell’edizione a stampa sono disponib
 - [Verifica automatica del catalogo](strumenti/controlla.py)
 - [Materiali storici e percorsi precedenti](archivio/README.md)
 
-Il Modulo 05 mantiene la dispensa nel formato originale. Le edizioni precedenti degli altri moduli sono accessibili dalla cronologia Git.
+Le edizioni precedenti dei moduli sono accessibili dalla cronologia Git.
 
 ## Licenze
 

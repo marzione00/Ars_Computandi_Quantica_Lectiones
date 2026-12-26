@@ -436,6 +436,42 @@ window.VERIFICHE = {
     "Nella coppia normalizzata 001, 100, quale ampiezza ha l’esito 101 dopo le tre Hadamard?",
     "I prodotti binari 001 · 101 e 100 · 101 valgono entrambi uno. Ogni contributo vale −1/4. L’ampiezza totale è −1/2 e la probabilità condizionata alla coppia è 1/4."
   ],
+  "M5.01": [
+    "Una funzione sugli interi assume in ordine i valori A, B, C, A, B, C e prosegue nello stesso modo. Uno spostamento di sei unità conserva tutti i valori. Sei è il periodo minimo?",
+    "Anche uno spostamento di tre unità conserva i valori. Gli spostamenti di una e di due unità li modificano. Il periodo minimo è quindi 3 e 6 ne è un multiplo."
+  ],
+  "M5.02": [
+    "Trova l’inverso di 7 modulo 40 con le divisioni di Euclide e controlla il risultato.",
+    "Si ha 40 = 5 · 7 + 5, 7 = 5 + 2 e 5 = 2 · 2 + 1. Risalendo le divisioni si ottiene 1 = 3 · 40 − 17 · 7. Il resto di −17 modulo 40 è 23. Il controllo dà 7 · 23 = 161 = 4 · 40 + 1."
+  ],
+  "M5.03": [
+    "Determina l’ordine di 2 modulo 21 e usalo per calcolare 2¹³ modulo 21.",
+    "Le potenze successive danno i resti 2, 4, 8, 16, 11 e 1. L’ordine è 6. Poiché 13 = 2 · 6 + 1, il resto di 2¹³ coincide con quello di 2¹ e vale 2."
+  ],
+  "M5.04": [
+    "Con la chiave pubblica N = 55, e = 3 cifra il messaggio 8. Verifica che d = 27 lo restituisce.",
+    "Da 8³ = 512 = 9 · 55 + 17 si ottiene il cifrato 17. La potenza 17²⁷ ha resto 3 modulo 5 e resto 8 modulo 11. Fra 0 e 54 soltanto 8 soddisfa entrambe le condizioni."
+  ],
+  "M5.05": [
+    "Il cifrato 13 ha periodo 20 modulo 55 e l’esponente pubblico è 3. Quale esponente permette di decifrarlo senza conoscere i fattori di 55?",
+    "Serve l’inverso di 3 modulo 20. Vale 7, perché 3 · 7 = 21 = 20 + 1. Si calcola quindi 13⁷ modulo 55 e si ottiene il messaggio 7."
+  ],
+  "M5.06": [
+    "Una successione di 32 campioni ha un impulso ogni quattro posizioni, a partire da 0. Quali coefficienti della trasformata discreta sono diversi da zero? Che cosa cambia se gli impulsi partono da 1?",
+    "La distanza fra le frequenze è 32/4 = 8. I coefficienti non nulli hanno indici 0, 8, 16 e 24. La traslazione modifica le fasi dei coefficienti e conserva i loro moduli."
+  ],
+  "M5.07": [
+    "Con Q = 4096 e N = 55 si misura y = 614. Quale periodo suggerisce la frazione y/Q? Come si controlla per la base 13?",
+    "Tra le frazioni con denominatore minore di 55, 3/20 dista da 614/4096 meno di 1/(2Q). Il candidato è 20. Si verifica che 13²⁰ ha resto 1 modulo 55. I resti di 13¹⁰ e 13⁴ sono 34 e 16, quindi nessun divisore proprio di 20 è un periodo."
+  ],
+  "M5.08": [
+    "Il circuito calcola 13ˣ modulo 55 a partire dal registro dei resti in |1⟩. Quali moltiplicazioni controllate agiscono per x = 5?",
+    "In binario 5 = 101. Agiscono i controlli dei bit di peso 1 e 4, associati alle costanti 13 e 13⁴ ≡ 16. Il prodotto 13 · 16 = 208 ha resto 43 modulo 55."
+  ],
+  "M5.09": [
+    "La base 12 ha ordine 4 modulo 55. Ricava i fattori di 55 dal resto a metà del periodo.",
+    "Il resto di 12² = 144 è 34. I massimi comuni divisori di 33 e 35 con 55 valgono 11 e 5. Il loro prodotto è 55."
+  ],
   "M6.01": [
     "Fra otto candidati uno solo è valido. Qual è la probabilità di trovarlo con due estrazioni uniformi? Considera i casi con e senza reinserimento.",
     "Con reinserimento, la probabilità di due insuccessi è (7/8)². Il successo vale quindi 1 − 49/64 = 15/64. Senza reinserimento, dopo il primo insuccesso restano sette candidati, di cui sei non validi. Si ottiene 1 − (7/8)(6/7) = 1/4."

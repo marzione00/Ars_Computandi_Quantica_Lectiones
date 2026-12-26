@@ -62,7 +62,7 @@ def check_module(m, ids, readings, tests):
         page = l["a"] + 1
         for ref in l["letture"] + l["approfondimenti"]:
             check(ref in readings, f"riferimento {ref} di {key}")
-        if n in (1, 2, 3, 4, 6, 7, 8):
+        if n in (1, 2, 3, 4, 5, 6, 7, 8):
             check(key in tests and len(tests[key]) == 2 and all(tests[key]), f"verifica di {key}")
     check(page == m["pagine"] + 1, m["titolo"])
     path = local(m["pdf"])
@@ -76,6 +76,8 @@ def check_module(m, ids, readings, tests):
         check(len(m.get("capitoli", [])) == 12, "9 capitoli e 3 appendici del Modulo 03")
     if n == 4:
         check(len(m.get("capitoli", [])) == 14, "13 sezioni e appendice del Modulo 04")
+    if n == 5:
+        check(len(m.get("capitoli", [])) == 12, "11 capitoli e appendice del Modulo 05")
     if n == 6:
         check(len(m.get("capitoli", [])) == 12, "12 capitoli del Modulo 06")
     if n == 7:
@@ -90,7 +92,7 @@ def check_module(m, ids, readings, tests):
         start = chapter["inizio"]
         check(1 <= start <= m["pagine"] and chapter["titolo"] and (n in (3, 4) or m["titoli"][start-1] == chapter["titolo"]),
               f"indice dei capitoli M{n}, p. {start}")
-    if n in (1, 2, 3, 4, 6, 7, 8):
+    if n in (1, 2, 3, 4, 5, 6, 7, 8):
         src = path.with_suffix(".tex").read_text(encoding="utf-8")
         check(src.count(r"\begin{frame}") == m["pagine"], "numero di frame")
         check(not re.search(r"\\(?:pause|only|uncover|onslide|visible|alt)\b", src), "overlay")
@@ -98,13 +100,13 @@ def check_module(m, ids, readings, tests):
     if fitz:
         with fitz.open(path) as doc:
             check(len(doc) == m["pagine"], f"pagine PDF di M{n}")
-            if n in (1, 2, 3, 4, 6, 7, 8):
+            if n in (1, 2, 3, 4, 5, 6, 7, 8):
                 check(not doc.get_ocgs(), "livelli opzionali nel PDF")
                 check([x[2] for x in doc.get_toc()] == list(range(1, len(doc)+1)), "segnalibri PDF")
                 check([x[1] for x in doc.get_toc()] == m["titoli"], "titoli da aggiornare nel sito")
-                if n in (3, 4, 6, 7, 8):
+                if n in (3, 4, 5, 6, 7, 8):
                     openings = [pg for level, _, pg in doc.get_toc() if level == 1]
-                    expected = ([1, 2, 3] if n == 6 else [1, 2]) + starts + ([len(doc)] if n in (3, 7, 8) else [])
+                    expected = ([1, 2, 3] if n in (5, 6) else [1, 2]) + starts + ([len(doc)] if n in (3, 7, 8) else [207] if n == 5 else [])
                     check(openings == expected, f"aperture e appendici del Modulo {n:02}")
                 for i, p in enumerate(doc, 1):
                     text = p.get_text()

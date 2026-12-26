@@ -5,7 +5,7 @@ La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScr
 ## Dati e navigazione
 
 - [catalogo.js](catalogo.js) contiene moduli, lezioni, letture, guide ed esercizi. L’assegnazione a `window.CORSO` racchiude un oggetto JSON. Conservare le virgolette doppie e omettere le virgole finali.
-- [verifiche.js](verifiche.js) contiene le domande con soluzione dei moduli 01, 02, 03, 04, 06, 07 e 08. La chiave stabile della lezione collega una domanda alla sua soluzione.
+- [verifiche.js](verifiche.js) contiene le domande con soluzione di tutti i moduli. La chiave stabile della lezione collega una domanda alla sua soluzione.
 - [corso.js](corso.js) compone gli indici, la ricerca e le pagine di studio. Gli indirizzi interni usano frammenti, per esempio `#modulo/1`, `#lezione/M1.08`, `#lezione/M2.29`, `#lezione/M3.09`, `#lezione/M4.14` e `#libri/G`.
 - [stile.css](stile.css) definisce l’aspetto del sito. Le licenze dei caratteri sono nella cartella [fonts](../Slide/Modulo_01/fonts/).
 
@@ -22,6 +22,8 @@ Per il controllo del circuito provare le quattro funzioni a un bit. Con il bersa
 Nel Modulo 04 i 15 argomenti conservano gli identificativi da M4.01 a M4.15. Il campo `capitoli` elenca le 13 sezioni e l’appendice. La ricerca `4:157` apre la pagina di confronto. Il grafico di `#lezione/M4.14` riporta le probabilità ideali dei due algoritmi per le stringhe 10, 11, 101 e 111. È disponibile anche in M4.08, M4.09 e M4.10.
 
 Per ogni colonna la somma delle probabilità deve essere uno. Per 101, Simon ammette 000, 010, 101 e 111. Per 111 ammette 000, 011, 101 e 110. In entrambi i casi gli esiti ammessi hanno probabilità 1/4.
+
+Nel Modulo 05 i 9 argomenti da M5.01 a M5.09 coprono le 208 pagine del PDF. Le voci di `capitoli` corrispondono agli undici capitoli e all’appendice, che si apre a pagina 201. Il campo `parti` le raggruppa in cinque sezioni per la navigazione. Con la ricerca `5:174` si apre la lettura della misura 614.
 
 Nel Modulo 06 i 14 argomenti da M6.01 a M6.14 coprono le 253 pagine del PDF. Le voci di `capitoli` corrispondono alle 12 aperture della dispensa. Il campo `parti` le raggruppa in sei sezioni per la navigazione. Con la ricerca `6:86` si apre il calcolo della probabilità alla seconda iterazione.
 
@@ -43,7 +45,7 @@ Nel Modulo 08 gli argomenti M8.01–M8.30 seguono la numerazione dei notebook L8
 2. Aggiornare il percorso del PDF, la lunghezza, gli intervalli contigui delle lezioni e i riferimenti bibliografici. Quando disponibili, aggiungere le parti e l’elenco dei titoli pagina per pagina.
 3. Inserire in `verifiche.js` una coppia di stringhe con domanda e soluzione per ogni nuova verifica. Il sito le mostra automaticamente.
 4. Controllare rimandi, impaginazione, formule e fonti. Aggiornare lo stato dell’edizione nel catalogo e nei due indici Markdown.
-5. Eseguire `python3 strumenti/controlla.py` dalla radice. Con PyMuPDF installato il controllo comprende le pagine dei PDF e i rimandi interni dei moduli 01, 02, 03, 04, 06, 07 e 08.
+5. Eseguire `python3 strumenti/controlla.py` dalla radice. Con PyMuPDF installato il controllo comprende le pagine dei PDF e i rimandi interni di tutti i moduli.
 6. Aprire il sito da una copia pulita, cercare un termine, provare le letture e le verifiche, seguire un collegamento al PDF e tornare alla lezione. Ripetere su uno schermo stretto.
 
 Per una prova locale via HTTP si può usare `python3 -m http.server 8000 --bind 127.0.0.1` nella radice e aprire [il corso in locale](http://127.0.0.1:8000/). Il segnalibro resta nel browser. Nessun dato di studio viene inviato a un server dal codice del sito.
