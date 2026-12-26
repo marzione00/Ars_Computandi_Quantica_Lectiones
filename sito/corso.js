@@ -206,6 +206,43 @@
     $('#reset-deutsch').onclick=()=>{fn.value='01'; target.value='1'; step.value='3'; update();};
     update();
   }
+  function confronto(id) {
+    const initial = {'M4.08':'10', 'M4.09':'11', 'M4.10':'111'}[id] || '101';
+    return `<figure class="wave confronto">
+      <div class="stat"><span class="blue">M04 / PROBABILITÀ</span>
+      <button id="reset-confronto" type="button">Ripristina esempio ↺</button></div>
+      <h2>Gli esiti di una misura</h2>
+      <label for="stringa">Stringa nascosta <i>s</i>
+        <select id="stringa">${['10','11','101','111'].map(s=>'<option'+(s===initial?' selected':'')+'>'+s+'</option>').join('')}</select>
+      </label>
+      <table><thead><tr><th scope="col">Esito <i>y</i></th>
+        <th scope="col">Bernstein–<wbr>Vazirani</th><th scope="col">Simon</th></tr></thead>
+        <tbody id="probabilita"></tbody></table>
+      <p class="risposta" role="status" id="commento"></p>
+      <figcaption>Probabilità teoriche del registro A dopo una sola esecuzione. La barra intera vale 1. In Simon sono ammessi solo gli esiti con prodotto binario <i>y</i> · <i>s</i> = 0.</figcaption>
+    </figure>`;
+  }
+  function bindConfronto() {
+    const input=$('#stringa'), initial=input.value;
+    const cell=(value,label)=>`<td><div><span aria-hidden="true" style="--p:${100*value}%"></span>${label}</div></td>`;
+    function update() {
+      const s=input.value, n=s.length, count=2**(n-1), allowed=[];
+      const lines=[];
+      for(let i=0;i<2**n;i++){
+        const y=i.toString(2).padStart(n,'0');
+        const dot=[...s].reduce((r,b,j)=>r ^ (Number(b) & Number(y[j])),0);
+        if(dot===0) allowed.push(y);
+        lines.push(`<tr><th scope="row">${y}</th>${cell(+(y===s),y===s?'1':'0')}${cell(dot?0:1/count,dot?'0':'1/'+count)}</tr>`);
+      }
+      $('#probabilita').innerHTML=lines.join('');
+      $('#commento').textContent='Bernstein–Vazirani restituisce '+s+' con certezza. In Simon gli esiti '+allowed.slice(0,-1).join(', ')+' e '+allowed.at(-1)+' hanno probabilità 1/'+count+' ciascuno. '+(allowed.includes(s)?'La stringa cercata è uno degli esiti possibili.':'La probabilità di misurare '+s+' è zero.');
+    }
+    input.onchange=update;
+    $('#reset-confronto').onclick=()=>{input.value=initial;update();};
+    update();
+  }
+
+
   function home() {
     return `<div class="hero"><div><p class="kicker">Università degli Studi di Milano</p>
       <h1>Quantum e<br><span>post-quantum</span><br>computing</h1>
@@ -219,7 +256,7 @@
   }
   function syllabus() {
     return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">I moduli 01, 02 e 03 includono slide Ars Computandi Quantica e verifiche con soluzione. Per i moduli dal 04 al 07 sono disponibili le dispense dell’edizione precedente.</p></div>
+      <p class="lead">I moduli 01, 02, 03 e 04 includono slide Ars Computandi Quantica e verifiche con soluzione. Per i moduli dal 05 al 07 sono disponibili le dispense dell’edizione precedente.</p></div>
       ${moduli.map(row).join('')}`;
   }
   function modulePage(m) {
@@ -232,10 +269,10 @@
     return `${crumb('<a href="#moduli">Moduli</a>','<b>'+pad(n)+'</b>')}
       <div class="intro"><p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>
       <h1>${m.titolo}</h1>
-      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
+      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
       <a href="${lesson(m.lezioni[0])}">Primo argomento →</a>
-      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':''}</div>
+      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':''}</div>
       ${m.capitoli?`<details class="indice-pdf"><summary>${m.titoloIndice || ('Indice dei '+m.capitoli.length+' capitoli della dispensa')}</summary>
       ${m.capitoli.map((c,i)=>`<a class="topic" href="${pdf(m,c.inizio)}" target="_blank" rel="noopener"><span class="num">${c.codice || pad(i+1)}</span><strong>${c.titolo}</strong><small>p. ${c.inizio}</small>${arrow}</a>`).join('')}
       <p>${link(pdf(m,m.pagine),(m.ultimaVoce || 'Collegamenti fra fenomeni, calcoli e misure')+' · p. '+m.pagine)}</p></details>`:''}</div>
@@ -269,6 +306,7 @@
       ${l.id==='M1.08' ? waves():''}
       ${['M2.23','M2.24','M2.27','M2.29','M2.31'].includes(l.id) ? born():''}
       ${['M3.09','M3.10','M3.13'].includes(l.id) ? deutsch():''}
+      ${['M4.08','M4.09','M4.10','M4.14'].includes(l.id) ? confronto(l.id):''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
       </div><aside><section><h2>Letture</h2>
@@ -301,7 +339,7 @@
   }
   function practice() {
     return `${crumb('<b>Esercizi</b>')}<div class="intro"><p class="kicker">Materiali del corso</p>
-      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Negli argomenti dei moduli <a href="#modulo/1">01</a>, <a href="#modulo/2">02</a> e <a href="#modulo/3">03</a> trovi anche verifiche con soluzione.</p>
+      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Negli argomenti dei moduli <a href="#modulo/1">01</a>, <a href="#modulo/2">02</a>, <a href="#modulo/3">03</a> e <a href="#modulo/4">04</a> trovi anche verifiche con soluzione.</p>
       <div class="actions">${guide.map(q=>link(path(q.pdf),q.titolo,'btn ghost')).join('')}</div></div>
       ${section('Problemi',esercizi.length+' esercizi')}
       ${esercizi.map(e=>`<div id="es-${e.id}" class="row exercise"><span class="num">${e.id}</span>
@@ -366,6 +404,7 @@
     if($('#fase')) {$('#fase').oninput=draw; draw();}
     if($('#pop')) bindBorn();
     if($('#funzione')) bindDeutsch();
+    if($('#stringa')) bindConfronto();
     if($('#segnalibro')) bookmark(ref.l);
     if(location.hash) main.focus({preventScroll:true});
     if(jump) document.getElementById(jump)?.scrollIntoView();

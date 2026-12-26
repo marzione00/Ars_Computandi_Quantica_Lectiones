@@ -58,6 +58,6 @@ La [pagina 101](Modulo_03.pdf#page=101) presenta il circuito. Le [pagine 161–1
 
 ## Materiali collegati
 
-[Modulo 02 · Fondamenti matematici](../Modulo_02/README.md) · [Modulo 04 · Bernstein–Vazirani e Simon](../Modulo_04/Modulo_04_Bernstein_Vazirani_Simon.pdf)
+[Modulo 02 · Fondamenti matematici](../Modulo_02/README.md) · [Modulo 04 · Bernstein–Vazirani e Simon](../Modulo_04/README.md)
 
 Marzio De Corato e Danilo Bruschi · Università degli Studi di Milano · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it)

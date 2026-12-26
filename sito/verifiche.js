@@ -375,5 +375,65 @@ window.VERIFICHE = {
   "M3.15": [
     "Nella convenzione del modulo il filo superiore è il primo bit. Qual è l’indice di |101⟩ nella base a tre qubit? Come si legge la stessa stringa all’uscita del registro A di Deutsch–Jozsa?",
     "L’indice a partire da zero è 1 × 4 + 0 × 2 + 1 = 5. L’OR dei tre bit vale 1. Sotto la promessa del problema, una stringa diversa da 000 identifica la classe bilanciata."
+  ],
+  "M4.01": [
+    "Per una parità su due bit, f(10) = 1 e f(01) = 0. Quale valore assume f(11)?",
+    "I due ingressi isolano s₁ = 1 e s₀ = 0. Quindi s = 10 e f(11) = 1 ⊕ 0 = 1."
+  ],
+  "M4.02": [
+    "Con s = 11, quali segni compaiono dopo l’oracolo nell’ordine 00, 01, 10, 11? Quale esito si misura dopo le Hadamard?",
+    "La parità vale 0, 1, 1, 0. I segni sono +, −, −, +. Coincidono con quelli della riga 11 di H ⊗ H. Gli altri prodotti scalari si annullano e la misura dà 11."
+  ],
+  "M4.03": [
+    "Per s = 101, come cambia il segno dell’ampiezza passando da 001 a 011? E da 001 a 101?",
+    "Il bit centrale ha coefficiente zero. Sia 001 sia 011 hanno segno negativo. In 101 i bit esterni valgono entrambi uno, quindi la parità è zero e il segno è positivo."
+  ],
+  "M4.04": [
+    "Una CNOT ha controllo sul qubit di sinistra. Qual è l’uscita su 01 se si applica H a entrambi i qubit prima e dopo la CNOT?",
+    "La coniugazione scambia controllo e bersaglio. Il qubit di destra vale uno, quindi inverte quello di sinistra. L’uscita è 11."
+  ],
+  "M4.05": [
+    "Con s = 011, come si distingue b = 1 da b = 0 nella famiglia affine?",
+    "Nel circuito di Bernstein–Vazirani le ampiezze finali di 011 sono −1 e +1. Entrambi i moduli quadri valgono uno. Un’interrogazione su 000 con il bersaglio a zero restituisce b."
+  ],
+  "M4.06": [
+    "Quante interrogazioni classiche esatte servono per una parità di cinque bit? Quante Hadamard esterne usa il circuito quantistico?",
+    "Le 32 stringhe possibili richiedono almeno cinque risposte binarie. Interrogare i cinque vettori di base basta. Il circuito usa una chiamata e 5 + 1 + 5 = 11 Hadamard."
+  ],
+  "M4.07": [
+    "Nel problema di Simon su due bit, f(01) = f(11). Quanto vale s? Qual è il compagno di 00?",
+    "Poiché gli ingressi sono distinti, s = 01 ⊕ 11 = 10. Il compagno di 00 è 00 ⊕ 10 = 10."
+  ],
+  "M4.08": [
+    "Per s = 10, l’esito B = 0 seleziona 00 e 10. Quali probabilità si ottengono su A dopo le Hadamard?",
+    "La coppia normalizzata è (|00⟩ + |10⟩)/√2. Le ampiezze di 10 e 11 si cancellano. Restano 00 e 01, entrambi con probabilità 1/2."
+  ],
+  "M4.09": [
+    "Per s = 11, omettere la misura di B modifica la probabilità di leggere 11 in A?",
+    "La probabilità resta 1/2. I due valori di B individuano stati ortogonali. Per A = 11 si sommano i moduli quadri 1/4 + 1/4."
+  ],
+  "M4.10": [
+    "Le misure sono 000, 010, 010 e 111. Quali righe sono indipendenti e quale stringa determinano?",
+    "Le righe 010 e 111 impongono s₁ = 0 e s₂ ⊕ s₁ ⊕ s₀ = 0. Rimangono 000 e 101. La promessa esclude 000 e determina s = 101."
+  ],
+  "M4.11": [
+    "Perché sostituire le etichette 00, 01, 10 e 11 con quattro stringhe distinte di tre bit lascia invariata la distribuzione di A?",
+    "La codifica conserva le coppie. Per ogni coppia le Hadamard agiscono sugli stessi ingressi. I quattro stati di B rimangono ortogonali, quindi le probabilità si sommano come prima."
+  ],
+  "M4.12": [
+    "Per s = 101, qual è la probabilità di raggiungere rango due entro tre prove indipendenti?",
+    "Fra le 64 sequenze equiprobabili, una contiene solo 000 e 3 × 7 contengono un unico tipo di esito non nullo. Le altre 42 hanno rango due. La probabilità è 42/64 = 21/32."
+  ],
+  "M4.13": [
+    "Fra otto ingressi si estraggono tre valori distinti a caso. Qual è la probabilità di completare almeno una coppia di Simon?",
+    "Per evitare una coppia, la seconda estrazione ha sei scelte su sette e la terza quattro su sei. La probabilità di evitare la coppia è 4/7. Il complemento vale 3/7."
+  ],
+  "M4.14": [
+    "Qual è la probabilità di leggere direttamente 101 nei due circuiti quando s = 101? Che cosa cambia per s = 111?",
+    "Bernstein–Vazirani restituisce s con probabilità uno in entrambi i casi. Per Simon, 101 · 101 = 0 modulo due e la probabilità di 101 è 1/4. Invece 111 · 111 = 1 modulo due, quindi la probabilità di 111 è zero."
+  ],
+  "M4.15": [
+    "Nella coppia normalizzata 001, 100, quale ampiezza ha l’esito 101 dopo le tre Hadamard?",
+    "I prodotti binari 001 · 101 e 100 · 101 valgono entrambi uno. Ogni contributo vale −1/4. L’ampiezza totale è −1/2 e la probabilità condizionata alla coppia è 1/4."
   ]
 };

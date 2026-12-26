@@ -13701,6 +13701,234 @@ width=5.5cm]at(3,-1.2){Ogni blocco ha un'azione definita sulle ampiezze.};\end{t
 }
 
 % ----------------------------------------------------------------------
+% GRAFICO m04:bvs:CircuitTrack
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:CircuitTrack\endcsname#1#2#3#4#5#6{%
+%
+\begin{tikzpicture}[x=.88cm,y=.88cm,font=\fontsize{11.5}{13}\selectfont,>=Latex]
+\path(-1.32,-2.12)rectangle(7.55,.85);
+\def\ctarget{\ket{0^{#4}}}\def\cbv{0}
+\ifstrequal{#1}{BV}{\def\cbv{1}\def\ctarget{\ket1}}{}
+\ifstrequal{#1}{BVplus}{\def\cbv{2}\def\ctarget{\ket1}}{}
+\ifstrequal{#1}{BVequiv}{\def\cbv{3}\def\ctarget{\ket1}}{}
+\node[anchor=east]at(-.06,0){$A:\ket{0^{#3}}$};
+\node[anchor=east]at(-.06,-1.1){$B:\ctarget$};
+\draw[menta,line width=.75pt](0,0)--(7.1,0);
+\draw[menta,line width=.75pt](0,-1.1)--(7.1,-1.1);
+\def\cc{menta}\ifnum#2=1\def\cc{azzurro}\fi
+\ifnum\cbv<3
+\node[draw=\cc,fill=sfondo,minimum width=.72cm,minimum height=.5cm,line width=.85pt]at(.85,0){$H^{\otimes #3}$};
+\ifnum\cbv>0\node[draw=\cc,fill=sfondo,minimum width=.5cm,minimum height=.5cm]at(.85,-1.1){$H$};\fi
+\def\cc{menta}\ifnum#2=2\def\cc{azzurro}\fi
+\node[draw=\cc,fill=sfondo,minimum width=.75cm,minimum height=1.6cm,line width=.85pt]at(2.65,-.55){$U_f$};
+\def\cc{menta}\ifnum#2=3\def\cc{azzurro}\fi
+\node[draw=\cc,fill=sfondo,minimum width=.72cm,minimum height=.5cm,line width=.85pt]at(4.95,0){$H^{\otimes #3}$};
+\ifnum\cbv=2\node[draw=\cc,fill=sfondo,minimum width=.5cm,minimum height=.5cm]at(4.95,-1.1){$H$};\fi
+\else
+\node[draw=azzurro,fill=sfondo,minimum width=3.4cm,minimum height=.5cm]at(2.7,0){$X$ su $A_2,A_0$ se $B=1$};
+\draw[azzurro](2.7,-.3)--(2.7,-1.1);\fill[azzurro](2.7,-1.1)circle(1.6pt);
+\fi
+\def\cc{menta}\ifnum#2=4\def\cc{azzurro}\fi
+\node[draw=\cc,fill=sfondo,minimum width=.55cm,minimum height=.5cm,line width=.85pt]at(6.35,0){$M_A$};
+\node[anchor=west]at(6.78,.37){$y$};
+\ifstrequal{#5}{-}{}{%
+\def\cc{menta}\ifnum#2=6\def\cc{azzurro}\fi
+\node[draw=\cc,fill=sfondo,minimum width=.55cm,minimum height=.5cm]at(3.8,-1.1){$M_B$};
+\ifstrequal{#5}{*}{\def\risB{c}}{\def\risB{#5}}\node[above,text=secondario]at(3.8,-.81){$\risB$};}
+\ifcase#2\def\cx{.18}\def\ctitle{Ingresso}\or
+\def\cx{1.6}\def\ctitle{Dopo le prime Hadamard}\or
+\def\cx{3.22}\def\ctitle{Dopo l’oracolo}\or
+\def\cx{5.62}\def\ctitle{Dopo le Hadamard finali}\or
+\def\cx{7.53}\def\ctitle{Esito $y$ della misura di $A$}\or
+\def\cx{7.53}\def\ctitle{Vincoli sulla stringa $s$}\or
+\def\cx{4.34}\def\ctitle{Coppia selezionata da $B$}\fi
+\draw[ambra,dashed,line width=1pt](\cx,.58)--(\cx,-1.45);
+\ifnum#2=5
+\draw[->,secondario,line width=.65pt](7.1,-.12)--(7.1,-1.55)--(5.8,-1.55);
+\fi
+\ifstrempty{#6}{}{\def\ctitle{#6}}
+\node[text=secondario,align=center,text width=7.6cm,font=\fontsize{11.5}{13}\selectfont]at(3,-1.96){\ctitle};
+\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:CnotTrack
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:CnotTrack\endcsname{%
+%
+\begin{tikzpicture}[x=.88cm,y=.88cm,font=\fontsize{11.5}{13}\selectfont]
+\path(-1.32,-2.12)rectangle(7.55,.85);
+\foreach\yy/\label in {0/A,-1.1/B}{\draw[menta](0,\yy)--(7.1,\yy);\node[left]at(0,\yy){$\label$};
+\node[draw=menta,fill=sfondo]at(1,\yy){$H$};\node[draw=azzurro,fill=sfondo]at(5.1,\yy){$H$};}
+\draw[menta](3,0)--(3,-1.1);\fill[menta](3,0)circle(2pt);\node[draw=menta,circle,fill=sfondo,inner sep=2pt]at(3,-1.1){$+$};
+\draw[ambra,dashed,line width=1pt](6,.58)--(6,-1.45);
+\node[text=secondario,align=center,text width=7.6cm]at(3,-1.96){CNOT con controllo su $B$};
+\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:ConstantTrack
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:ConstantTrack\endcsname{%
+%
+\begin{tikzpicture}[x=.88cm,y=.88cm,font=\fontsize{11.5}{13}\selectfont]
+\path(-1.32,-2.12)rectangle(7.55,.85);
+\node[anchor=east]at(-.06,0){$A:\ket{000}$};
+\node[anchor=east]at(-.06,-1.1){$B:\ket0$};
+\draw[menta,line width=.75pt](0,0)--(7.1,0);
+\draw[menta,line width=.75pt](0,-1.1)--(7.1,-1.1);
+\node[draw=menta,fill=sfondo,minimum width=.75cm,minimum height=1.6cm]at(2.65,-.55){$U_f$};
+\node[draw=azzurro,fill=sfondo,minimum width=.55cm,minimum height=.5cm]at(6.35,-1.1){$M_B$};
+\node[anchor=west]at(6.78,-.70){$b$};
+\draw[ambra,dashed,line width=1pt](7.53,.58)--(7.53,-1.45);
+\node[text=secondario,align=center,text width=7.6cm]at(3,-1.96){Misura del termine costante};
+\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:Bars
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:Bars\endcsname#1#2{%
+\begin{tikzpicture}[x=.72cm,y=1.5cm,font=\fontsize{14}{17}\selectfont]
+\draw[secondario,->](-.5,0)--(8.2,0);\draw[secondario,->](-.45,-1.2)--(-.45,1.3);
+\node[left]at(-.45,0){$0$};\node[left]at(-.45,1){$1$};\node[left]at(-.45,-1){$-1$};
+\foreach \lab/\val [count=\i from 0] in {#1}{\pgfmathsetmacro{\xx}{\i+.05}\ifdim\val pt<0pt\def\bc{azzurro}\else\def\bc{menta}\fi
+\fill[\bc!85!sfondo](\xx,0)rectangle(\xx+.53,\val);\node[rotate=45,anchor=north east]at(\xx+.45,-1.27){\lab};}
+\node[align=center,text width=6.3cm]at(3.6,1.65){#2};\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:Pairs
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:Pairs\endcsname#1{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{15}{18}\selectfont,>=Latex]
+\node at(1, .7){ingressi};\node at(4.6,.7){uscita};
+\foreach \a/\b/\c [count=\i from 0] in {#1}{
+\node[text=menta]at(0,-\i*1.05){$\a$};\node[text=menta]at(1.6,-\i*1.05){$\b$};
+\draw[azzurro,thick](.4,-\i*1.05)--(1.2,-\i*1.05);
+\draw[->,secondario](2.1,-\i*1.05)--(3.6,-\i*1.05);\node at(4.6,-\i*1.05){$\c$};}
+\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:Candidates
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:Candidates\endcsname#1{%
+\begin{tikzpicture}[font=\fontsize{15}{18}\selectfont]
+\foreach \lab/\yes [count=\i from 0]in{#1}{\pgfmathtruncatemacro{\cc}{mod(\i,3)}\pgfmathtruncatemacro{\rr}{floor(\i/3)}
+\ifnum\yes=1\def\fc{menta!18!sfondo}\def\tc{testo}\else\def\fc{sfondo}\def\tc{grigio}\fi
+\node[draw=\tc,fill=\fc,text=\tc,minimum width=1.3cm,minimum height=.8cm]at(1.7*\cc,-1.1*\rr){$\lab$};}
+\node[anchor=north west,align=left,text width=5cm]at(-.6,-3.4){Le stringhe evidenziate soddisfano i vincoli acquisiti.};\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:Relation
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:Relation\endcsname#1#2#3{%
+\begin{tikzpicture}[font=\fontsize{15}{18}\selectfont,>=Latex]
+\node[align=center,text width=6.4cm,text=menta](a)at(0,0){#1};
+\node[align=center,text width=6.4cm,below=.65cm of a](b){#2};
+\node[align=center,text width=6.4cm,text=azzurro,below=.65cm of b](c){#3};
+\draw[->,secondario,thick](a.south)--(b.north);\draw[->,secondario,thick](b.south)--(c.north);\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:ConcreteBV
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:ConcreteBV\endcsname#1#2{%
+\begin{tikzpicture}[x=1cm,y=.75cm,font=\fontsize{14}{17}\selectfont]
+\foreach \i in {1,...,#1}{\pgfmathtruncatemacro{\j}{#1-\i}\draw[menta](0,-\i)--(5,-\i);\node[left]at(0,-\i){$x_{\j}$};}
+\draw[menta](0,-#1-1)--(5,-#1-1);\node[left]at(0,-#1-1){$t$};
+\foreach \j [count=\k] in {#2}{\pgfmathsetmacro{\yy}{-(#1-\j)}\draw[azzurro,thick](\k*1.3,\yy)--(\k*1.3,-#1-1);\fill[azzurro](\k*1.3,\yy)circle(2pt);\node[draw,circle,inner sep=2pt,fill=sfondo]at(\k*1.3,-#1-1){$+$};}
+\node[below,align=center,text width=5.3cm]at(2.4,-#1-1.5){Realizzazione dell’istanza scelta.\par L’algoritmo riceve $U_f$ come operazione disponibile.};\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:ReverseCNOT
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:ReverseCNOT\endcsname{%
+\begin{tikzpicture}[x=.85cm,y=1cm,font=\fontsize{14}{17}\selectfont]
+\foreach\y in{0,-1}{\draw[menta](0,\y)--(3,\y);\node[draw,fill=sfondo]at(.5,\y){$H$};\node[draw,fill=sfondo]at(2.5,\y){$H$};\draw[menta](4.4,\y)--(6.2,\y);}
+\draw[azzurro](1.5,0)--(1.5,-1);\fill[azzurro](1.5,0)circle(2pt);\node[draw,circle,inner sep=2pt]at(1.5,-1){$+$};
+\node at(3.7,-.5){$=$};\draw[azzurro](5.3,0)--(5.3,-1);\fill[azzurro](5.3,-1)circle(2pt);\node[draw,circle,inner sep=2pt]at(5.3,0){$+$};
+\node[anchor=north,align=center,text width=6cm]at(3,-1.7){La coniugazione con $H\otimes H$ scambia controllo e bersaglio.};\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:PairDetail
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:PairDetail\endcsname#1#2#3{%
+\begin{tikzpicture}[font=\fontsize{15}{18}\selectfont,>=Latex]
+\node[draw=menta,fill=menta!14!sfondo,rounded corners,minimum width=1.4cm,minimum height=.7cm](u)at(0,0){$#1$};
+\node[draw=menta,fill=menta!14!sfondo,rounded corners,minimum width=1.4cm,minimum height=.7cm](v)at(0,-1.4){$#2$};
+\node[draw=azzurro,fill=azzurro!14!sfondo,minimum width=1.2cm,minimum height=.7cm](c)at(2.6,-.7){$#3$};
+\draw[->,menta,thick](u)--(c);\draw[->,menta,thick](v)--(c);
+\node[above]at(0,.5){ingressi};\node[above]at(2.6,.5){esito B};
+\node[anchor=north,align=center,text width=4.3cm]at(1.2,-2.0){L’esito di B seleziona\par la coppia di ingressi.};
+\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:ProbBars
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:ProbBars\endcsname#1#2{%
+\begin{tikzpicture}[x=.8cm,y=2.1cm,font=\fontsize{14}{17}\selectfont]
+\def\PBMax{0}\foreach\lab/\val[count=\i]in{#1}{\xdef\PBCount{\i}\pgfmathparse{max(\PBMax,\val)}\xdef\PBMax{\pgfmathresult}}
+\pgfmathsetmacro{\PBCenter}{(\PBCount-1)/2+.3}\pgfmathsetmacro{\PBRight}{\PBCount+.1}
+\ifdim\PBMax pt<.6pt\def\PBScale{2}\else\def\PBScale{1}\fi
+\draw[secondario,->](-.5,0)--(\PBRight,0);\draw[secondario,->](-.45,0)--(-.45,1.22);
+\node[left]at(-.45,0){$0$};
+\ifnum\PBScale=2\node[left]at(-.45,.5){$1/4$};\node[left]at(-.45,1){$1/2$};\else\node[left]at(-.45,1){$1$};\fi
+\foreach\lab/\val[count=\i from 0]in{#1}{\pgfmathsetmacro{\hh}{\PBScale*\val}\fill[menta!85!sfondo](\i+.05,0)rectangle(\i+.58,\hh);\node[rotate=45,anchor=north east]at(\i+.45,-.08){$\lab$};
+\ifdim\val pt=0pt\node[above,font=\fontsize{11}{13}\selectfont]at(\i+.3,0){$0$};\fi}
+\node[align=center,text width=6.5cm]at(\PBCenter,1.65){#2};
+\node[below]at(\PBCenter,-.63){Risultato della misura in A};\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:Contribution
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:Contribution\endcsname#1#2#3#4{%
+\begin{tikzpicture}[x=.7cm,y=.9cm,font=\fontsize{14}{17}\selectfont,>=Latex]
+\node[anchor=west]at(0,1){Uscita $y=#1$: contributi $\pm1/#3$};
+\draw[bordo](-.2,0)--(8,0);
+\foreach\v[count=\i from 0]in{#2}{\ifnum\v=1\def\cl{menta}\else\def\cl{azzurro}\fi\draw[->,very thick,\cl](\i,0)--(\i,.6*\v);}
+\node[anchor=west]at(0,-1.2){Somma delle ampiezze: $#4$};\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:Alternatives
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:Alternatives\endcsname{%
+\begin{tikzpicture}[font=\fontsize{14}{17}\selectfont,>=Latex]
+\node[draw,fill=menta!14!sfondo](p)at(0,0){$\ket{\phi_{B=0}}$};
+\node[draw](m)at(3,1){$M_A$};\node[draw](h)at(2,-1){$H^{\otimes2}$};\node[draw](n)at(4.5,-1){$M_A$};
+\draw[->](p)--(m);\draw[->](p)--(h);\draw[->](h)--(n);
+\node[above]at(2.3,1.5){Confronto ipotetico};\node[below]at(3,-1.6){Procedimento con interferenza};\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:FourWires
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:FourWires\endcsname#1{%
+\begin{tikzpicture}[x=.9cm,y=.85cm,font=\fontsize{14}{17}\selectfont]
+\foreach\i/\lab in{0/x_2,1/x_1,2/x_0,3/B}{\draw[menta](0,-\i)--(6,-\i);\node[left]at(0,-\i){$\lab$};}
+\ifnum#1=0
+\foreach\i in{0,1,2,3}{\node[draw,fill=sfondo]at(.7,-\i){$H$};\node[draw,fill=sfondo]at(5.2,-\i){$H$};}
+\foreach\x/\y in{2/0,3.6/-2}{\draw[azzurro](\x,\y)--(\x,-3);\fill[azzurro](\x,\y)circle(2pt);\node[draw,circle,fill=sfondo,inner sep=2pt]at(\x,-3){$+$};}
+\node[below,align=center,text width=6.5cm]at(3,-3.7){Circuito con H finale aggiunta su B.\par Le H iniziali e finali formano $K=H^{\otimes4}$.};
+\else
+\foreach\x/\y in{2/0,3.6/-2}{\draw[azzurro](\x,\y)--(\x,-3);\fill[azzurro](\x,-3)circle(2pt);\node[draw,circle,fill=sfondo,inner sep=2pt]at(\x,\y){$+$};}
+\node[below,align=center,text width=6.5cm]at(3,-3.7){B resta $1$: $000\to100\to101$.\par Controlli e bersagli sono scambiati.};\fi\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:SimonOracle
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:SimonOracle\endcsname{%
+\begin{tikzpicture}[x=1cm,y=.8cm,font=\fontsize{14}{17}\selectfont]
+\foreach\i/\lab in{0/x_2,1/x_1,2/x_0,3/b_1,4/b_0}{\draw[menta](0,-\i)--(5.8,-\i);\node[left]at(0,-\i){$\lab$};}
+\foreach\x/\a/\b in{1.3/-1/-3,2.9/0/-4,4.5/-2/-4}{\draw[azzurro](\x,\a)--(\x,\b);\fill[azzurro](\x,\a)circle(2pt);\node[draw,circle,fill=sfondo,inner sep=2pt]at(\x,\b){$+$};}
+\node[below,align=center,text width=6cm]at(2.7,-4.6){$B\leftarrow B\oplus(x_1,x_2\oplus x_0)$\par A conserva tutti i suoi bit.};\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:SumGrid
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:SumGrid\endcsname{%
+\begin{tikzpicture}[x=1.3cm,y=.8cm,font=\fontsize{14}{17}\selectfont]
+\foreach\y[count=\j from 0]in{00,01,10,11}{\node at(\j,1){$\y$};}
+\foreach\x[count=\i from 0]in{00,01,10,11}{\node[left]at(-.5,-\i){$x=\x$};\foreach\j in{0,1,2,3}{\draw[bordo](\j-.4,-\i-.35)rectangle(\j+.4,-\i+.35);\node at(\j,-\i){$\pm$};}}
+\draw[azzurro,very thick](1.55,.45)rectangle(2.45,-3.45);\node[anchor=north,align=center,text width=5.7cm]at(1.4,-3.8){Una colonna raccoglie tutti gli ingressi\par che contribuiscono allo stesso y.};\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:DualProbability
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:DualProbability\endcsname{%
+\begin{tikzpicture}[x=.72cm,y=1.05cm,font=\fontsize{12}{15}\selectfont]
+\foreach\r/\title in{0/Bernstein--Vazirani,1/Simon}{\begin{scope}[shift={(0,-2.5*\r)}]
+\draw[->,secondario](-.4,0)--(8,0);\draw[->,secondario](-.4,0)--(-.4,1.2);\node[left]at(-.4,1){1};\node[left]at(-.4,0){0};
+\node at(3.4,1.6){\title: $p(y)$};
+\foreach\lab[count=\i from 0]in{000,001,010,011,100,101,110,111}{\draw[secondario](\i+.3,0)--(\i+.3,-.06);\ifnum\r=1\node[rotate=45,anchor=north east]at(\i+.5,-.1){\lab};\fi}
+\ifnum\r=0\fill[menta](5.05,0)rectangle(5.58,1);\else\foreach\i in{0,2,5,7}{\fill[azzurro](\i+.05,0)rectangle(\i+.58,.25);}\fi
+\end{scope}}\end{tikzpicture}
+}
+
+% GRAFICO m04:bvs:InterfCircle
+\expandafter\long\expandafter\def\csname grafico@m04:bvs:InterfCircle\endcsname#1#2{%
+\tikz[baseline=(interfterm.base)]{
+\node[ellipse,draw=#1,line width=.8pt,inner xsep=3pt,inner ysep=1.3pt,outer sep=.5pt,text=testo](interfterm){$\mathstrut #2$};}
+}
+
+% ----------------------------------------------------------------------
 % GRAFICO m04:00:f001
 \expandafter\long\expandafter\def\csname grafico@m04:00:f001\endcsname{%
 \begin{tikzpicture}[>=Latex,font=\fontsize{10}{12}\selectfont,]

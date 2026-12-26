@@ -14,5 +14,6 @@ Le cartelle storiche conservano i percorsi originali. I collegamenti delle lezio
 | [Modulo 01 prima della revisione](https://github.com/marzione00/QuantumComputing_CORSO/tree/9080c996dc94c0fc3b6721eb965c2c6f8ac85514/Slide/Modulo_01) | Edizione a cui rimandano i numeri di pagina della nuova dispensa |
 | [Modulo 02 prima della revisione](https://github.com/marzione00/QuantumComputing_CORSO/tree/79065b1ef8cca05ffde3e5a95aa2a215fd08353c/Slide/Modulo_02) | Dispensa di 514 pagine con le destinazioni originali |
 | [Modulo 03 prima della revisione](https://github.com/marzione00/QuantumComputing_CORSO/tree/2ecc080092496daf7b4a9ef6da57dab250367583/Slide/Modulo_03) | Sorgente, grafici locali e dispensa di 177 pagine dell’edizione precedente |
+| [Modulo 04 prima della revisione](https://github.com/marzione00/QuantumComputing_CORSO/tree/352b6ab9e913c52af2d3f0b998d7db0af8725757/Slide/Modulo_04) | Sorgente, grafici locali e dispensa di 179 pagine prima del passaggio a Beamer |
 
 Per recuperare un’edizione precisa aprire la relativa revisione nella cronologia Git.
