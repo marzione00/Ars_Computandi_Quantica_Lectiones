@@ -2,7 +2,7 @@
 
 **Marzio De Corato e Danilo Bruschi** · Università degli Studi di Milano
 
-[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 05](Slide/Modulo_05/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti e compilazione](Slide/README.md)
+[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 05](Slide/Modulo_05/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti TeX e compilazione](Sorgenti/README.md)
 
 ## Aprire il corso
 
@@ -57,6 +57,10 @@ Il [percorso del Modulo 07](Slide/Modulo_07/README.md) collega il confronto dell
 
 Il [percorso del Modulo 08](Slide/Modulo_08/README.md) segue i 30 argomenti della serie L8. In **Visibilità e fase** confronta due frange con la stessa visibilità e massimi in posizioni diverse. In **Confronta le maggioranze** mantieni fisso il tasso di errore di un filo e varia la frequenza degli errori comuni. Le [pagine 25–26](Slide/Modulo_08/Modulo_08.pdf#page=25) spiegano come isolare il contributo delle correlazioni.
 
+## Sorgenti TeX
+
+La cartella [Sorgenti](Sorgenti/) contiene un file per ciascun modulo e una sottocartella `comune` con disegni, caratteri e marchio. Con TeX Live o MiKTeX, dalla cartella `Sorgenti` il comando `latexmk Modulo_05.tex` produce il PDF del quinto modulo. La [guida](Sorgenti/README.md) descrive anche l’uso con Overleaf. Nel sito la stessa cartella è accessibile dalla voce **Sorgenti**.
+
 ## Bibliografia
 
 I collegamenti alle sezioni e alle pagine dell’edizione a stampa sono disponibili sia nelle lezioni sia nell’indice per volume.
@@ -68,6 +72,7 @@ I collegamenti alle sezioni e alle pagine dell’edizione a stampa sono disponib
 
 ## Aggiornamento del corso
 
+- [Sorgenti TeX e compilazione](Sorgenti/README.md)
 - [Presentazioni e standard grafico](Slide/README.md)
 - [Struttura del sito e procedura di revisione](sito/README.md)
 - [Verifica automatica del catalogo](strumenti/controlla.py)

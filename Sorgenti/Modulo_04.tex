@@ -6,7 +6,7 @@
 \usepackage{booktabs,tabularx,ragged2e,adjustbox}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
-\input{../grafici.tex}
+\input{comune/grafici.tex}
 
 % TEMA — Ars Computandi Quantica
 \usefonttheme{professionalfonts}
@@ -16,10 +16,10 @@
 \usetikzlibrary{arrows.meta,plotmarks,fpu}
 
 % I caratteri sono distribuiti con il progetto.
-\setsansfont{ibm-plex-sans-400.ttf}[Path=fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
-\setmonofont{ibm-plex-mono-500.ttf}[Path=fonts/]
-\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=fonts/]
-\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=fonts/]
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
 \setmathfont{Latin Modern Math}
 \definecolor{sfondo}{HTML}{090B0D}
 \definecolor{testo}{HTML}{E4EBF0}
@@ -79,7 +79,7 @@
   \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
 % Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
 \newcommand{\Marchio}[3]{%
-  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{marchio.pdf}};}
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
 \newcommand{\IntestazioneACQ}[1]{%
   \Marchio{46}{16}{44}
   \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
@@ -159,6 +159,11 @@
 \hypersetup{pdftitle={Modulo 04. Bernstein–Vazirani e Simon},
  pdfsubject={Quantum e post-quantum computing. CC BY-NC-SA 4.0},
  pdfauthor={Marzio De Corato e Danilo Bruschi},pdflang={it-IT},pdfstartview=Fit}
+% Sillabazione italiana (gli schemi sono inclusi in TeX Live, MiKTeX e Overleaf).
+\makeatletter
+\AtBeginDocument{\ifcsname l@italian\endcsname
+ \language=\csname l@italian\endcsname \lefthyphenmin=2 \righthyphenmin=2 \lccode"2019="2019 \fi}
+\makeatother
 \begin{document}
 
 \renewcommand{\Precedente}{M4.169}
@@ -455,10 +460,12 @@ Il vettore dei segni è $\symbf{\sigma}=(1,1,-1,-1)$. Il simbolo $\odot$ indica 
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{00}&=(1,1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{00}&=(1,1,-1,-1),\\[3pt]A_{00}&=\frac{1+1-1-1}{4}=0.\\[3pt]\mathbf r_{01}&=(1,-1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{01}&=(1,-1,-1,1),\\[3pt]A_{01}&=\frac{1-1-1+1}{4}=0.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{00}{1,1,-1,-1}{4}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{01}{1,-1,-1,1}{4}{0}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{00}&=(1,1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{00}&=(1,1,-1,-1),\\[3pt]A_{00}&=\frac{1+1-1-1}{4}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{00}{1,1,-1,-1}{4}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{01}&=(1,-1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{01}&=(1,-1,-1,1),\\[3pt]A_{01}&=\frac{1-1-1+1}{4}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{01}{1,-1,-1,1}{4}{0}}\par%
 }%
 }{%
 Il fattore $1/4$ deriva dai due fattori $1/2$ della preparazione e della trasformazione finale. In entrambe le righe i contributi si cancellano.%
@@ -480,10 +487,12 @@ La riga $10$ ha gli stessi segni di $\symbf{\sigma}=(1,1,-1,-1)$. La riga $11$ n
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{10}&=(1,1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{10}&=(1,1,1,1),\\[3pt]A_{10}&=\frac{1+1+1+1}{4}=1.\\[3pt]\mathbf r_{11}&=(1,-1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{11}&=(1,-1,1,-1),\\[3pt]A_{11}&=\frac{1-1+1-1}{4}=0.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{10}{1,1,1,1}{4}{1}\\[10pt]\Grafico{m04:bvs:Contribution}{11}{1,-1,1,-1}{4}{0}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{10}&=(1,1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{10}&=(1,1,1,1),\\[3pt]A_{10}&=\frac{1+1+1+1}{4}=1.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{10}{1,1,1,1}{4}{1}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{11}&=(1,-1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{11}&=(1,-1,1,-1),\\[3pt]A_{11}&=\frac{1-1+1-1}{4}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{11}{1,-1,1,-1}{4}{0}}\par%
 }%
 }{%
 I quattro contributi a $10$ valgono $1/4$ ciascuno. Nell’ordine $00,01,10,11$ il vettore delle ampiezze è $(0,0,1,0)$.%
@@ -594,10 +603,12 @@ Per $y=00$ i quattro contributi mantengono i segni di $\symbf{\sigma}=(1,-1,-1,1
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{00}&=(1,1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{00}&=(1,-1,-1,1),\\[3pt]A_{00}&=\frac{1-1-1+1}{4}=0.\\[3pt]\mathbf r_{01}&=(1,-1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{01}&=(1,1,-1,-1),\\[3pt]A_{01}&=\frac{1+1-1-1}{4}=0.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{00}{1,-1,-1,1}{4}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{01}{1,1,-1,-1}{4}{0}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{00}&=(1,1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{00}&=(1,-1,-1,1),\\[3pt]A_{00}&=\frac{1-1-1+1}{4}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{00}{1,-1,-1,1}{4}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{01}&=(1,-1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{01}&=(1,1,-1,-1),\\[3pt]A_{01}&=\frac{1+1-1-1}{4}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{01}{1,1,-1,-1}{4}{0}}\par%
 }%
 }{%
 In ciascuna somma due termini positivi compensano due termini negativi. Entrambe le ampiezze sono nulle.%
@@ -619,10 +630,12 @@ Il prodotto di $\symbf{\sigma}=(1,-1,-1,1)$ con la riga $11$ dà quattro segni p
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{10}&=(1,1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{10}&=(1,-1,1,-1),\\[3pt]A_{10}&=\frac{1-1+1-1}{4}=0.\\[3pt]\mathbf r_{11}&=(1,-1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{11}&=(1,1,1,1),\\[3pt]A_{11}&=\frac{1+1+1+1}{4}=1.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{10}{1,-1,1,-1}{4}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{11}{1,1,1,1}{4}{1}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{10}&=(1,1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{10}&=(1,-1,1,-1),\\[3pt]A_{10}&=\frac{1-1+1-1}{4}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{10}{1,-1,1,-1}{4}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{11}&=(1,-1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{11}&=(1,1,1,1),\\[3pt]A_{11}&=\frac{1+1+1+1}{4}=1.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{11}{1,1,1,1}{4}{1}}\par%
 }%
 }{%
 La somma vale zero per $y=10$ e uno per $y=11$. Lo stato finale di $A$ è $\ket{11}$.%
@@ -784,10 +797,12 @@ Il vettore $\symbf{\sigma}=(1,-1,1,-1,-1,1,-1,1)$ raccoglie i segni dopo l’ora
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{000}&=(1,1,1,1,1,1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{000}&=(1,-1,1,-1,-1,1,-1,1),\\[3pt]A_{000}&=\frac{1-1+1-1-1+1-1+1}{8}=0.\\[3pt]\mathbf r_{001}&=(1,-1,1,-1,1,-1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{001}&=(1,1,1,1,-1,-1,-1,-1),\\[3pt]A_{001}&=\frac{1+1+1+1-1-1-1-1}{8}=0.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{000}{1,-1,1,-1,-1,1,-1,1}{8}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{001}{1,1,1,1,-1,-1,-1,-1}{8}{0}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{000}&=(1,1,1,1,1,1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{000}&=(1,-1,1,-1,-1,1,-1,1),\\[3pt]A_{000}&=\frac{1-1+1-1-1+1-1+1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{000}{1,-1,1,-1,-1,1,-1,1}{8}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{001}&=(1,-1,1,-1,1,-1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{001}&=(1,1,1,1,-1,-1,-1,-1),\\[3pt]A_{001}&=\frac{1+1+1+1-1-1-1-1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{001}{1,1,1,1,-1,-1,-1,-1}{8}{0}}\par%
 }%
 }{%
 Per $000$ e $001$ le due metà di ciascun prodotto hanno segni opposti. La loro somma vale zero.%
@@ -809,10 +824,12 @@ Nelle righe $010$ e $011$ il bit centrale di $y$ vale uno. A parità degli altri
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{010}&=(1,1,-1,-1,1,1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{010}&=(1,-1,-1,1,-1,1,1,-1),\\[3pt]A_{010}&=\frac{1-1-1+1-1+1+1-1}{8}=0.\\[3pt]\mathbf r_{011}&=(1,-1,-1,1,1,-1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{011}&=(1,1,-1,-1,-1,-1,1,1),\\[3pt]A_{011}&=\frac{1+1-1-1-1-1+1+1}{8}=0.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{010}{1,-1,-1,1,-1,1,1,-1}{8}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{011}{1,1,-1,-1,-1,-1,1,1}{8}{0}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{010}&=(1,1,-1,-1,1,1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{010}&=(1,-1,-1,1,-1,1,1,-1),\\[3pt]A_{010}&=\frac{1-1-1+1-1+1+1-1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{010}{1,-1,-1,1,-1,1,1,-1}{8}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{011}&=(1,-1,-1,1,1,-1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{011}&=(1,1,-1,-1,-1,-1,1,1),\\[3pt]A_{011}&=\frac{1+1-1-1-1-1+1+1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{011}{1,1,-1,-1,-1,-1,1,1}{8}{0}}\par%
 }%
 }{%
 I contributi degli ingressi che differiscono solo nel bit centrale si cancellano a coppie.%
@@ -834,10 +851,12 @@ La riga $101$ coincide con il vettore dei segni dell’oracolo. Nella riga $100$
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{100}&=(1,1,1,1,-1,-1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{100}&=(1,-1,1,-1,1,-1,1,-1),\\[3pt]A_{100}&=\frac{1-1+1-1+1-1+1-1}{8}=0.\\[3pt]\mathbf r_{101}&=(1,-1,1,-1,-1,1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{101}&=(1,1,1,1,1,1,1,1),\\[3pt]A_{101}&=\frac{1+1+1+1+1+1+1+1}{8}=1.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{100}{1,-1,1,-1,1,-1,1,-1}{8}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{101}{1,1,1,1,1,1,1,1}{8}{1}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{100}&=(1,1,1,1,-1,-1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{100}&=(1,-1,1,-1,1,-1,1,-1),\\[3pt]A_{100}&=\frac{1-1+1-1+1-1+1-1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{100}{1,-1,1,-1,1,-1,1,-1}{8}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{101}&=(1,-1,1,-1,-1,1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{101}&=(1,1,1,1,1,1,1,1),\\[3pt]A_{101}&=\frac{1+1+1+1+1+1+1+1}{8}=1.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{101}{1,1,1,1,1,1,1,1}{8}{1}}\par%
 }%
 }{%
 L’ampiezza di $100$ è nulla. Per $101$ gli otto contributi sono tutti positivi e la loro somma vale $8/8=1$.%
@@ -859,10 +878,12 @@ Anche le ultime due righe hanno $y_1=1$. Ciascun prodotto comprende quattro term
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{110}&=(1,1,-1,-1,-1,-1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{110}&=(1,-1,-1,1,1,-1,-1,1),\\[3pt]A_{110}&=\frac{1-1-1+1+1-1-1+1}{8}=0.\\[3pt]\mathbf r_{111}&=(1,-1,-1,1,-1,1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{111}&=(1,1,-1,-1,1,1,-1,-1),\\[3pt]A_{111}&=\frac{1+1-1-1+1+1-1-1}{8}=0.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{110}{1,-1,-1,1,1,-1,-1,1}{8}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{111}{1,1,-1,-1,1,1,-1,-1}{8}{0}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{110}&=(1,1,-1,-1,-1,-1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{110}&=(1,-1,-1,1,1,-1,-1,1),\\[3pt]A_{110}&=\frac{1-1-1+1+1-1-1+1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{110}{1,-1,-1,1,1,-1,-1,1}{8}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{111}&=(1,-1,-1,1,-1,1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{111}&=(1,1,-1,-1,1,1,-1,-1),\\[3pt]A_{111}&=\frac{1+1-1-1+1+1-1-1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{111}{1,1,-1,-1,1,1,-1,-1}{8}{0}}\par%
 }%
 }{%
 L’unica ampiezza diversa da zero è quella di $\ket{101}$. Il suo modulo quadro è uno.%
@@ -1342,10 +1363,12 @@ Per $s=011$ e $b=1$ il vettore dei segni è $\symbf{\sigma}=(-1,1,1,-1,-1,1,1,-1
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{000}&=(1,1,1,1,1,1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{000}&=(-1,1,1,-1,-1,1,1,-1),\\[3pt]A_{000}&=\frac{-1+1+1-1-1+1+1-1}{8}=0.\\[3pt]\mathbf r_{001}&=(1,-1,1,-1,1,-1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{001}&=(-1,-1,1,1,-1,-1,1,1),\\[3pt]A_{001}&=\frac{-1-1+1+1-1-1+1+1}{8}=0.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{000}{-1,1,1,-1,-1,1,1,-1}{8}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{001}{-1,-1,1,1,-1,-1,1,1}{8}{0}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{000}&=(1,1,1,1,1,1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{000}&=(-1,1,1,-1,-1,1,1,-1),\\[3pt]A_{000}&=\frac{-1+1+1-1-1+1+1-1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{000}{-1,1,1,-1,-1,1,1,-1}{8}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{001}&=(1,-1,1,-1,1,-1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{001}&=(-1,-1,1,1,-1,-1,1,1),\\[3pt]A_{001}&=\frac{-1-1+1+1-1-1+1+1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{001}{-1,-1,1,1,-1,-1,1,1}{8}{0}}\par%
 }%
 }{%
 Cambiare il segno di tutti gli addendi conserva le somme nulle. Gli esiti $000$ e $001$ restano esclusi.%
@@ -1367,10 +1390,12 @@ La riga $011$ ha segni opposti rispetto al vettore prodotto dall’oracolo. Cias
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{010}&=(1,1,-1,-1,1,1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{010}&=(-1,1,-1,1,-1,1,-1,1),\\[3pt]A_{010}&=\frac{-1+1-1+1-1+1-1+1}{8}=0.\\[3pt]\mathbf r_{011}&=(1,-1,-1,1,1,-1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{011}&=(-1,-1,-1,-1,-1,-1,-1,-1),\\[3pt]A_{011}&=\frac{-1-1-1-1-1-1-1-1}{8}=-1.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{010}{-1,1,-1,1,-1,1,-1,1}{8}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{011}{-1,-1,-1,-1,-1,-1,-1,-1}{8}{-1}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{010}&=(1,1,-1,-1,1,1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{010}&=(-1,1,-1,1,-1,1,-1,1),\\[3pt]A_{010}&=\frac{-1+1-1+1-1+1-1+1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{010}{-1,1,-1,1,-1,1,-1,1}{8}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{011}&=(1,-1,-1,1,1,-1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{011}&=(-1,-1,-1,-1,-1,-1,-1,-1),\\[3pt]A_{011}&=\frac{-1-1-1-1-1-1-1-1}{8}=-1.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{011}{-1,-1,-1,-1,-1,-1,-1,-1}{8}{-1}}\par%
 }%
 }{%
 La somma vale zero per $010$ e $-1$ per $011$. La probabilità associata all’ampiezza $-1$ è uno.%
@@ -1392,10 +1417,12 @@ La funzione affine è indipendente da $x_2$. Nelle righe $100$ e $101$ il bit $y
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{100}&=(1,1,1,1,-1,-1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{100}&=(-1,1,1,-1,1,-1,-1,1),\\[3pt]A_{100}&=\frac{-1+1+1-1+1-1-1+1}{8}=0.\\[3pt]\mathbf r_{101}&=(1,-1,1,-1,-1,1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{101}&=(-1,-1,1,1,1,1,-1,-1),\\[3pt]A_{101}&=\frac{-1-1+1+1+1+1-1-1}{8}=0.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{100}{-1,1,1,-1,1,-1,-1,1}{8}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{101}{-1,-1,1,1,1,1,-1,-1}{8}{0}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{100}&=(1,1,1,1,-1,-1,-1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{100}&=(-1,1,1,-1,1,-1,-1,1),\\[3pt]A_{100}&=\frac{-1+1+1-1+1-1-1+1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{100}{-1,1,1,-1,1,-1,-1,1}{8}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{101}&=(1,-1,1,-1,-1,1,-1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{101}&=(-1,-1,1,1,1,1,-1,-1),\\[3pt]A_{101}&=\frac{-1-1+1+1+1+1-1-1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{101}{-1,-1,1,1,1,1,-1,-1}{8}{0}}\par%
 }%
 }{%
 Le prime quattro componenti di ciascun prodotto si cancellano con le ultime quattro.%
@@ -1417,10 +1444,12 @@ Nelle righe $110$ e $111$ i contributi degli ingressi che differiscono solo per 
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
 \par\medskip
-\Affianca{.662}{%
-\Calcolo{\begin{aligned}\mathbf r_{110}&=(1,1,-1,-1,-1,-1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{110}&=(-1,1,-1,1,1,-1,1,-1),\\[3pt]A_{110}&=\frac{-1+1-1+1+1-1+1-1}{8}=0.\\[3pt]\mathbf r_{111}&=(1,-1,-1,1,-1,1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{111}&=(-1,-1,-1,-1,1,1,1,1),\\[3pt]A_{111}&=\frac{-1-1-1-1+1+1+1+1}{8}=0.\end{aligned}}%
-}{.314}{%
-\Schema{\begin{tabular}{c}\Grafico{m04:bvs:Contribution}{110}{-1,1,-1,1,1,-1,1,-1}{8}{0}\\[10pt]\Grafico{m04:bvs:Contribution}{111}{-1,-1,-1,-1,1,1,1,1}{8}{0}\end{tabular}}%
+\Affianca{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{110}&=(1,1,-1,-1,-1,-1,1,1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{110}&=(-1,1,-1,1,1,-1,1,-1),\\[3pt]A_{110}&=\frac{-1+1-1+1+1-1+1-1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{110}{-1,1,-1,1,1,-1,1,-1}{8}{0}}\par%
+}{.49}{%
+\Calcolo{\begin{aligned}\mathbf r_{111}&=(1,-1,-1,1,-1,1,1,-1),\\[3pt]\symbf{\sigma}\odot\mathbf r_{111}&=(-1,-1,-1,-1,1,1,1,1),\\[3pt]A_{111}&=\frac{-1-1-1-1+1+1+1+1}{8}=0.\end{aligned}}%
+\smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{111}{-1,-1,-1,-1,1,1,1,1}{8}{0}}\par%
 }%
 }{%
 Le ultime due ampiezze valgono zero. Il registro $A$ si trova nello stato $-\ket{011}$.%
@@ -3749,7 +3778,7 @@ Con $n=10$ occorrono nove righe indipendenti. Per scegliere in anticipo il numer
 }
 \par\medskip
 {\renewcommand{\arraystretch}{1.2}
-\Tavola{\begin{tabular}{ccc}\toprule Prove aggiuntive t & Prove totali r & Limite all’insuccesso\\\midrule 3 & $9+3=12$ & $1/8=0.125$\\[3pt]7 & $9+7=16$ & $1/128\simeq0.0078$\\[3pt]21 & $9+21=30$ & $1/2097152<10^{-6}$\\\bottomrule\end{tabular}}
+\Tavola{\begin{tabular}{ccc}\toprule Prove aggiuntive t & Prove totali r & Limite all’insuccesso\\\midrule 3 & $9+3=12$ & $1/8=0{,}125$\\[3pt]7 & $9+7=16$ & $1/128\simeq0{,}0078$\\[3pt]21 & $9+21=30$ & $1/2097152<10^{-6}$\\\bottomrule\end{tabular}}
 }
 \Calcolo{\begin{aligned}n\text{ qualsiasi}:\quad r&=(n-1)+21=n+20\quad\Longrightarrow\quad1-Q_r<10^{-6}.\end{aligned}}%
 }{%
@@ -3859,7 +3888,7 @@ $\exp(z)=e^z$ e $\ln$ è il logaritmo naturale. Il grafico di $e^{-u}$ sta sopra
 \Lezione{%
 Per $N=1024$ e soglia di insuccesso $\delta=1/8$ i due limiti forniscono numeri sufficienti di interrogazioni.
 \par\medskip
-\Calcolo{\begin{aligned}\text{Simon:}\quad r&=(10-1)+3=12,\qquad1-Q_{12}<2^{-3}=\frac18,\\[7pt]\text{Ricerca casuale:}\quad2N\ln(1/\delta)&=2048\ln8\simeq4258.70,\\[4pt]q=66:\quad q(q-1)&=66\cdot65=4290\ge4258.70,\\[3pt]&\hspace{9mm}P_0(66)\le1/8.\end{aligned}}%
+\Calcolo{\begin{aligned}\text{Simon:}\quad r&=(10-1)+3=12,\qquad1-Q_{12}<2^{-3}=\frac18,\\[7pt]\text{Ricerca casuale:}\quad2N\ln(1/\delta)&=2048\ln8\simeq4258{,}70,\\[4pt]q=66:\quad q(q-1)&=66\cdot65=4290\ge4258{,}70,\\[3pt]&\hspace{9mm}P_0(66)\le1/8.\end{aligned}}%
 }{%
 Le stime danno 12 prove di Simon e 66 estrazioni classiche senza reinserimento. Il confronto riguarda questa strategia casuale con la sola promessa sulle coppie.%
 }

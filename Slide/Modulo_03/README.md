@@ -1,6 +1,6 @@
 # Modulo 03 · Circuiti quantistici
 
-[Corso](../../README.md) · [Dispensa completa](Modulo_03.pdf) · [LaTeX Beamer](Modulo_03.tex) · [Compilazione](../README.md)
+[Corso](../../README.md) · [Dispensa completa](Modulo_03.pdf) · [LaTeX Beamer](../../Sorgenti/Modulo_03.tex) · [Compilazione](../../Sorgenti/README.md)
 
 Nel primo circuito il qubit attraversa X e poi H. La matrice del programma è HX. Lo stesso ordine di lettura permette di seguire la preparazione di una coppia di Bell, il calcolo reversibile di AND e le interrogazioni di un oracolo.
 

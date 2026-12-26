@@ -6,10 +6,12 @@ La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScr
 
 - [catalogo.js](catalogo.js) contiene moduli, lezioni, letture, guide ed esercizi. L’assegnazione a `window.CORSO` racchiude un oggetto JSON. Conservare le virgolette doppie e omettere le virgole finali.
 - [verifiche.js](verifiche.js) contiene le domande con soluzione di tutti i moduli. La chiave stabile della lezione collega una domanda alla sua soluzione.
-- [corso.js](corso.js) compone gli indici, la ricerca e le pagine di studio. Gli indirizzi interni usano frammenti, per esempio `#modulo/1`, `#lezione/M1.08`, `#lezione/M2.29`, `#lezione/M3.09`, `#lezione/M4.14` e `#libri/G`.
-- [stile.css](stile.css) definisce l’aspetto del sito. Le licenze dei caratteri sono nella cartella [fonts](../Slide/Modulo_01/fonts/).
+- [corso.js](corso.js) compone gli indici, la ricerca e le pagine di studio. Gli indirizzi interni usano frammenti, per esempio `#modulo/1`, `#lezione/M1.08`, `#lezione/M2.29`, `#lezione/M3.09`, `#lezione/M4.14`, `#sorgenti` e `#libri/G`.
+- [stile.css](stile.css) definisce l’aspetto del sito. Le licenze dei caratteri sono nella cartella [fonts](../Sorgenti/comune/fonts/).
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
+
+La pagina `#sorgenti` collega gli otto file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `parti` raggruppa le lezioni nel sito. Nel Modulo 02 il campo `capitoli` elenca le 31 aperture del PDF. Ogni voce in `titoli` corrisponde a un segnalibro del PDF. La ricerca per numero di pagina accetta sia `321` per tutte le dispense indicizzate, sia `2:321` per il singolo modulo.
 

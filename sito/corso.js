@@ -17,6 +17,7 @@
     return (localModule && file !== moduli[localModule-1].pdf ? repoURL : '') + encodeURI(file);
   }
   function pdf(m,n=1) { return path(m.pdf)+'#page='+n; }
+  const tex = m => path('Sorgenti/Modulo_'+pad(m.numero)+'.tex');
   const link = (url,text,cls='') => `<a class="${cls}" target="_blank" rel="noopener" href="${url}">${text} →</a>`;
   const section = (title,extra='') => `<div class="section"><h2>${title}</h2><span class="count">${extra}</span></div>`;
   const crumb = (...pieces) => `<div class="crumb"><a href="#corso">Corso</a> / ${pieces.join(' / ')}</div>`;
@@ -468,6 +469,7 @@
       <h1>${m.titolo}</h1>
       <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
+      ${link(tex(m),'Sorgente TeX','btn ghost')}
       <a href="${lesson(m.lezioni[0])}">Primo argomento →</a>
       ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':n===6?'<a href="#lezione/M6.05">Confronta le iterazioni →</a>':n===7?'<a href="#lezione/M7.08">Codifica due bit →</a><a href="#lezione/M7.10">Misura la sindrome →</a>':n===8?'<a href="#lezione/M8.03">Visibilità e fase →</a><a href="#lezione/M8.11">Confronta le maggioranze →</a>':''}</div>
       ${m.capitoli?`<details class="indice-pdf"><summary>${m.titoloIndice || ('Indice dei '+m.capitoli.length+' capitoli della dispensa')}</summary>
@@ -547,6 +549,26 @@
         <strong>${e.titolo}</strong><div class="links">${link(path(e.testo),'Testo')}${link(path(e.soluzione),'Soluzione')}</div></div>`).join('')}`;
   }
 
+  function sources() {
+    return `${crumb('<b>Sorgenti</b>')}<div class="intro"><p class="kicker">LaTeX Beamer</p>
+      <h1>Sorgenti delle dispense</h1>
+      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene gli otto file e una sottocartella comune con disegni, caratteri e marchio.</p>
+      <div class="actions">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti','Apri la cartella','btn')}
+      ${link(repoURL+'Sorgenti/README.md','Guida alla compilazione','btn ghost')}</div></div>
+      ${section('File dei moduli',moduli.length+' file')}
+      ${moduli.map(m=>`<div class="row exercise"><span class="num">${pad(m.numero)}</span>
+        <strong>${m.titolo}</strong><div class="links">${link(tex(m),'TeX')}${link(pdf(m),'PDF')}</div></div>`).join('')}
+      ${section('File comuni','cartella comune')}
+      <div class="row exercise"><span class="num">TikZ</span><strong>Disegni di tutti i moduli</strong><div class="links">${link(path('Sorgenti/comune/grafici.tex'),'grafici.tex')}</div></div>
+      <div class="row exercise"><span class="num">PDF</span><strong>Marchio del corso</strong><div class="links">${link(path('Sorgenti/comune/marchio.pdf'),'marchio.pdf')}</div></div>
+      <div class="row exercise"><span class="num">TTF</span><strong>IBM Plex e Chakra Petch</strong><div class="links">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti/comune/fonts','fonts')}</div></div>
+      ${section('Compilare')}
+      <p>Servono XeLaTeX e latexmk, inclusi in TeX Live, MacTeX e MiKTeX. Dalla cartella Sorgenti si compila un modulo con il primo comando e l’intero corso con il secondo.</p>
+      <pre class="comandi"><code>latexmk Modulo_08.tex
+latexmk</code></pre>
+      <p>Per Overleaf si carica uno ZIP con il file del modulo e la cartella comune, poi si sceglie XeLaTeX come compilatore. Senza latexmk occorrono tre passate di XeLaTeX.</p>`;
+  }
+
   // Ricerca nei metadati locali. Nessuna richiesta a servizi esterni.
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ');
   const index = [
@@ -555,6 +577,7 @@
     ...Object.entries(libri).map(([k,b])=>[b.titolo,b.autori,'#libri/'+k]),
     ...esercizi.map(e=>[e.titolo,'Esercizio '+e.id,'#esercizi/'+e.id]),
     ...guide.map(g=>[g.titolo,'Guida o raccolta','#esercizi']),
+    ['Sorgenti TeX delle dispense','LaTeX Beamer · compilazione','#sorgenti'],
     ...moduli.flatMap(m=>(m.titoli || []).map((s,i)=>[s,'Modulo '+pad(m.numero)+' · pagina '+(i+1),pdf(m,i+1)]))
   ].map(([title,desc,url])=>({title,desc,url,key:norm(title+' '+desc)}));
   function results() {
@@ -591,6 +614,7 @@
       if (m.parti && m.parti.some((_,i)=>String(i)===part)) jump='parte-'+part;
     } else if(route==='lezione' && ref) html=lessonPage(ref);
     else if(route==='libri') html=Object.hasOwn(libri,id) ? book(id) : bibliography();
+    else if(route==='sorgenti') html=sources();
     else if(route==='esercizi') {
       html=practice();
       if(esercizi.some(e=>e.id===id)) jump='es-'+id;

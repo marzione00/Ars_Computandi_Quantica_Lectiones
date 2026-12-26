@@ -1,6 +1,6 @@
 # Modulo 08 · Rumore e correzione degli errori
 
-[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_08.pdf) · [Sorgente Beamer](Modulo_08.tex)
+[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_08.pdf) · [Sorgente Beamer](../../Sorgenti/Modulo_08.tex)
 
 Marzio De Corato e Danilo Bruschi · Università degli Studi di Milano · Ars Computandi Quantica
 
@@ -58,7 +58,7 @@ Gli identificativi indicano la corrispondenza tematica. Ogni argomento del sito 
 - [Pagina 11](Modulo_08.pdf#page=11) usa la coppia di parità 01, 12. Nella [tabella del Modulo 07](../Modulo_07/Modulo_07.pdf#page=64) si legge prima la coppia 21 e poi la 10. Per confrontare lo stesso errore si scambiano i due bit della sindrome.
 - [Pagina 26](Modulo_08.pdf#page=26) aggiunge un modello di errore comune con probabilità marginali fisse. Serve a isolare l’effetto delle correlazioni rispetto al modello di propagazione al vicino.
 - [Pagine 30–31](Modulo_08.pdf#page=30) distinguono fra coppie di porte richieste e porte rumorose effettivamente eseguite. Le frequenze esemplificative e le durate ipotetiche sono indicate nel testo.
-- Per L8-17 e L8-27 il bilancio è un esercizio autonomo su una memoria a tre qubit. Le [pagine 38–39](Modulo_08.pdf#page=38) confrontano il numero di ancille e le [pagine 60–61](Modulo_08.pdf#page=60) calcolano il costo di dieci cicli.
+- Per L8-17 e L8-27 il bilancio è un esercizio autonomo su una memoria a tre qubit. Le [pagine 38–39](Modulo_08.pdf#page=38) confrontano il numero di ausiliari e le [pagine 60–61](Modulo_08.pdf#page=60) calcolano il costo di dieci cicli.
 - Le [pagine 56–57](Modulo_08.pdf#page=56) distinguono i controlli di bit e di fase del codice a nove qubit. Gli ultimi due argomenti riguardano il confronto fra dati e previsioni e la relazione sulla memoria.
 
 ## Esempi interattivi
@@ -70,7 +70,7 @@ Aprire `index.html` dalla radice del corso e scegliere il Modulo 08.
 
 ## Compilazione e verifiche
 
-Il sorgente usa XeLaTeX e Beamer in formato 16∶9, caratteri locali, il [marchio](marchio.pdf) e i disegni TikZ con prefisso `m08:` nell’[archivio comune](../grafici.tex). I comandi si eseguono dalla radice del corso.
+Il sorgente usa XeLaTeX e Beamer in formato 16∶9, caratteri del corso, il [marchio](../../Sorgenti/comune/marchio.pdf) e i disegni TikZ con prefisso `m08:` nell’[archivio comune](../../Sorgenti/comune/grafici.tex). I comandi si eseguono dalla radice del corso.
 
 ```sh
 python3 strumenti/compila.py --modulo 8

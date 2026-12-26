@@ -93,7 +93,8 @@ def check_module(m, ids, readings, tests):
         check(1 <= start <= m["pagine"] and chapter["titolo"] and (n in (3, 4) or m["titoli"][start-1] == chapter["titolo"]),
               f"indice dei capitoli M{n}, p. {start}")
     if n in (1, 2, 3, 4, 5, 6, 7, 8):
-        src = path.with_suffix(".tex").read_text(encoding="utf-8")
+        src = local(f"Sorgenti/{path.stem}.tex").read_text(encoding="utf-8")
+        check(r"\input{comune/grafici.tex}" in src, f"percorso dei disegni nel sorgente M{n}")
         check(src.count(r"\begin{frame}") == m["pagine"], "numero di frame")
         check(not re.search(r"\\(?:pause|only|uncover|onslide|visible|alt)\b", src), "overlay")
         check(not re.search(r"quantum\s*lab|\\qrcode", src, re.I), "rimando nelle slide")
@@ -131,6 +132,8 @@ def main():
             local(x)
     for x in re.findall(r"url\(([^)]+)\)", local("sito/stile.css").read_text(encoding="utf-8")):
         local("sito/" + x.strip("'\""))
+    for name in ("README.md", "latexmkrc", "comune/grafici.tex", "comune/marchio.pdf"):
+        local("Sorgenti/" + name)
     for ref, r in data["letture"].items():
         a, b = r["stampa"]
         check(r["libro"] in data["libri"] and 0 < a <= b, ref)

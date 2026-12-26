@@ -1,6 +1,6 @@
 # Modulo 01 · Fenomeni e simulazione
 
-[Corso](../../README.md) · [Dispensa completa](Modulo_01.pdf) · [LaTeX Beamer](Modulo_01.tex) · [Compilazione](../README.md)
+[Corso](../../README.md) · [Dispensa completa](Modulo_01.pdf) · [LaTeX Beamer](../../Sorgenti/Modulo_01.tex) · [Compilazione](../../Sorgenti/README.md)
 
 Il punto di partenza è la previsione del moto di una pallina. Segui prima l’evoluzione di un singolo stato e poi quella di un insieme di preparazioni. Il confronto con le onde introduce le ampiezze complesse e prepara lo studio della misura di uno o due qubit. Il progetto di simulazione e le piattaforme fisiche applicano questi concetti.
 

@@ -8,8 +8,9 @@ from math import sqrt
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TEX = (HERE / "Modulo_07.tex").read_text(encoding="utf-8")
-GRAFICI = (HERE.parent / "grafici.tex").read_text(encoding="utf-8")
+SORGENTI = HERE.parents[1] / "Sorgenti"
+TEX = (SORGENTI / "Modulo_07.tex").read_text(encoding="utf-8")
+GRAFICI = (SORGENTI / "comune" / "grafici.tex").read_text(encoding="utf-8")
 totali = Counter()
 
 

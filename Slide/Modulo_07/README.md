@@ -1,6 +1,6 @@
 # Modulo 07 · Protocolli e correzione degli errori
 
-[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_07.pdf) · [Sorgente Beamer](Modulo_07.tex)
+[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_07.pdf) · [Sorgente Beamer](../../Sorgenti/Modulo_07.tex)
 
 Marzio De Corato e Danilo Bruschi · Università degli Studi di Milano · Ars Computandi Quantica
 
@@ -46,7 +46,7 @@ La revisione conserva la numerazione delle 100 pagine. A pagina 13 la segretezza
 
 ## Compilazione e verifiche
 
-Il [sorgente](Modulo_07.tex) usa Beamer in formato 16∶9, il [marchio](marchio.pdf), i caratteri locali e il file comune [grafici.tex](../grafici.tex). I diagrammi del modulo hanno chiavi che iniziano con `m07:`. Dalla radice del corso si eseguono i seguenti comandi.
+Il [sorgente](../../Sorgenti/Modulo_07.tex) usa Beamer in formato 16∶9, il [marchio](../../Sorgenti/comune/marchio.pdf), i caratteri del corso e il file comune [grafici.tex](../../Sorgenti/comune/grafici.tex). I diagrammi del modulo hanno chiavi che iniziano con `m07:`. Dalla radice del corso si eseguono i seguenti comandi.
 
 ```sh
 python3 strumenti/compila.py --modulo 7
@@ -54,7 +54,7 @@ python3 Slide/Modulo_07/verifica_matematica.py
 python3 strumenti/controlla.py
 ```
 
-Per la compilazione diretta si eseguono tre passaggi di XeLaTeX nella cartella del modulo, come indicato nella [guida alle dispense](../README.md).
+Per la compilazione diretta si usa `latexmk` nella cartella `Sorgenti`, come indicato nella [guida ai sorgenti](../../Sorgenti/README.md).
 
 Il [programma di verifica](verifica_matematica.py) usa la libreria standard di Python e ricava dai sorgenti le griglie dei controlli e le tabelle delle pagine 80 e 85. Riproduce inoltre esempi di campionamento, decodifica, misura e recupero. Il [rapporto dei 389 controlli](Rapporto_matematico.json) distingue i gruppi di prove. Il [registro delle 100 pagine](Controllo_slide_per_slide.csv) riepiloga i controlli del PDF.
 

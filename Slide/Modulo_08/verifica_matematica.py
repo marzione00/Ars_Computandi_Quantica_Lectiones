@@ -7,8 +7,9 @@ import json
 import re
 
 HERE = Path(__file__).resolve().parent
-TEX = (HERE / 'Modulo_08.tex').read_text(encoding='utf-8')
-ART = (HERE.parent / 'grafici.tex').read_text(encoding='utf-8')
+SORGENTI = HERE.parents[1] / 'Sorgenti'
+TEX = (SORGENTI / 'Modulo_08.tex').read_text(encoding='utf-8')
+ART = (SORGENTI / 'comune' / 'grafici.tex').read_text(encoding='utf-8')
 counts = Counter()
 
 

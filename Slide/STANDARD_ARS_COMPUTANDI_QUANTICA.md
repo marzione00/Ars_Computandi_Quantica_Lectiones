@@ -1,6 +1,6 @@
 # Ars Computandi Quantica
 
-Lo standard delle presentazioni del corso è definito dal [preambolo Beamer del Modulo 01](Modulo_01/Modulo_01.tex). Il primo modulo costituisce il riferimento per le revisioni successive. I moduli precedenti mantengono il proprio impianto finché si lavora sul loro contenuto.
+Lo standard delle presentazioni del corso è definito dal [preambolo Beamer del Modulo 01](../Sorgenti/Modulo_01.tex). Il primo modulo costituisce il riferimento per le revisioni successive. I moduli precedenti mantengono il proprio impianto finché si lavora sul loro contenuto.
 
 ## Impaginazione
 
@@ -14,7 +14,7 @@ Lo standard delle presentazioni del corso è definito dal [preambolo Beamer del 
 
 Ogni titolo indica il fenomeno, l’operazione o il risultato da studiare. Esporre le ipotesi e le grandezze in uso. Per ogni esempio esplicitare dati, formula, sostituzione numerica con unità e interpretazione del risultato. Distinguere le misure sperimentali dalle simulazioni. Conservare attribuzioni e riferimenti puntuali. Eliminare anticipazioni generiche, slogan e domande retoriche.
 
-Usare il file del modulo come sorgente del testo. Le definizioni grafiche riutilizzabili risiedono in [grafici.tex](grafici.tex). Le macro di impaginazione sono nel preambolo del modulo.
+Usare il file del modulo come sorgente del testo. Le definizioni grafiche riutilizzabili risiedono in [grafici.tex](../Sorgenti/comune/grafici.tex). Le macro di impaginazione sono nel preambolo del modulo.
 
 | Comando | Uso |
 | --- | --- |
@@ -31,4 +31,4 @@ Usare il file del modulo come sorgente del testo. Le definizioni grafiche riutil
 4. Aggiornare le lezioni, le verifiche e le letture nel [catalogo del sito](../sito/README.md). Verificare anche la resa su telefono.
 5. Conservare una sola versione corrente. La cronologia Git documenta le modifiche.
 
-Le licenze dei caratteri sono incluse nella cartella [fonts](Modulo_01/fonts).
+Le licenze dei caratteri sono incluse nella cartella [fonts](../Sorgenti/comune/fonts).

@@ -1,6 +1,6 @@
 # Modulo 05 · L’algoritmo di Shor
 
-[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_05.pdf) · [Sorgente Beamer](Modulo_05.tex)
+[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_05.pdf) · [Sorgente Beamer](../../Sorgenti/Modulo_05.tex)
 
 Marzio De Corato e Danilo Bruschi · Università degli Studi di Milano · Ars Computandi Quantica
 
@@ -32,7 +32,7 @@ Il caso con Q = 32 e periodo 4 precede quello con Q = 4096 e periodo 20, nel qua
 
 ## Compilazione e verifiche
 
-Il [sorgente](Modulo_05.tex) usa Beamer in formato 16∶9, il [marchio](marchio.pdf), i caratteri locali e il file comune [grafici.tex](../grafici.tex). Le chiavi dei disegni di questo modulo iniziano con `m05:`. Dalla radice del corso si eseguono i seguenti comandi.
+Il [sorgente](../../Sorgenti/Modulo_05.tex) usa Beamer in formato 16∶9, il [marchio](../../Sorgenti/comune/marchio.pdf), i caratteri del corso e il file comune [grafici.tex](../../Sorgenti/comune/grafici.tex). Le chiavi dei disegni di questo modulo iniziano con `m05:`. Dalla radice del corso si eseguono i seguenti comandi.
 
 ```sh
 python3 strumenti/compila.py --modulo 5
@@ -41,7 +41,7 @@ python3 Slide/Modulo_05/verifica_circuito.py
 python3 strumenti/controlla.py
 ```
 
-Per la compilazione diretta si eseguono tre passaggi di XeLaTeX nella cartella del modulo, come indicato nella [guida alle dispense](../README.md). I due programmi di verifica richiedono Python 3 e NumPy.
+Per la compilazione diretta si usa `latexmk` nella cartella `Sorgenti`, come indicato nella [guida ai sorgenti](../../Sorgenti/README.md). I due programmi di verifica richiedono Python 3 e NumPy.
 
 ## Riferimenti
 

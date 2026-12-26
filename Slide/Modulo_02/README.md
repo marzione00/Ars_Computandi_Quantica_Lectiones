@@ -1,6 +1,6 @@
 # Modulo 02 · Fondamenti matematici
 
-[Corso](../../README.md) · [Dispensa completa](Modulo_02.pdf) · [LaTeX Beamer](Modulo_02.tex) · [Compilazione](../README.md)
+[Corso](../../README.md) · [Dispensa completa](Modulo_02.pdf) · [LaTeX Beamer](../../Sorgenti/Modulo_02.tex) · [Compilazione](../../Sorgenti/README.md)
 
 Due preparazioni possono dare le stesse frequenze nella base orizzontale e verticale e risultati diversi nella base diagonale. Le prime pagine introducono la fase relativa attraverso questo esempio. I capitoli successivi sviluppano il calcolo delle ampiezze, le statistiche degli esiti e la descrizione dello stato dopo la misura.
 

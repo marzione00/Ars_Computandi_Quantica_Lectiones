@@ -653,11 +653,11 @@ window.VERIFICHE = {
     "Sono 12 passi. Il controllo si esegue sul circuito compilato, perché due X consecutive possono essere eliminate. Con p = 0,01 la previsione per 12 passi è circa 0,9432."
   ],
   "M8.14": [
-    "Perché la lettura delle ancille conserva la fase tra 010 e 101?",
-    "Le due componenti hanno la stessa sindrome 11. Lo stato delle ancille è un fattore comune e la misura non distingue i pesi delle parole."
+    "Perché la lettura degli ausiliari conserva la fase tra 010 e 101?",
+    "Le due componenti hanno la stessa sindrome 11. Lo stato degli ausiliari è un fattore comune e la misura non distingue i pesi delle parole."
   ],
   "M8.15": [
-    "Quante CNOT occorrono per estrarre le due parità e qual è la profondità minima con due ancille?",
+    "Quante CNOT occorrono per estrarre le due parità e qual è la profondità minima con due ausiliari?",
     "Ogni parità richiede due CNOT. Servono quattro porte in tutto. Il filo centrale partecipa a due porte, quindi servono almeno due strati. Con connettività adeguata bastano due."
   ],
   "M8.16": [
@@ -665,8 +665,8 @@ window.VERIFICHE = {
     "L’autovalore è (−1)ˢ. Quindi s = 1 e i due bit sono diversi. La verifica deve controllare anche la coerenza del registro dopo la misura."
   ],
   "M8.17": [
-    "Qual è il risparmio di qubit se si riusa una sola ancilla?",
-    "Si passa da cinque qubit simultanei a quattro. Restano quattro CNOT di estrazione, ora tutte sulla stessa ancilla. Tra le letture occorre riportarla a zero."
+    "Qual è il risparmio di qubit se si riusa un solo ausiliario?",
+    "Si passa da cinque qubit simultanei a quattro. Restano quattro CNOT di estrazione, ora tutte sullo stesso ausiliario. Tra le letture occorre riportarlo a zero."
   ],
   "M8.18": [
     "Su 200 000 prove con tasso previsto 0,028 si osservano 5 680 errori. Quanto dista il conteggio dall’attesa?",

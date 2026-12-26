@@ -4,8 +4,9 @@ Leggere questo file, il README e il modulo interessato prima di modificare il co
 
 ## Struttura vincolante
 
-- Un solo sorgente `.tex` per modulo: `Modulo_NN/Modulo_NN.tex`.
-- Un solo archivio TeX esterno per la grafica dell'intero corso: `grafici.tex`.
+- I sorgenti risiedono nella cartella `Sorgenti` alla radice della repository. I PDF pubblicati, i README e i programmi di verifica restano in `Slide/Modulo_NN`.
+- Un solo sorgente `.tex` per modulo: `Sorgenti/Modulo_NN.tex`.
+- Un solo archivio TeX esterno per la grafica dell'intero corso: `Sorgenti/comune/grafici.tex`. La cartella `comune` contiene anche i caratteri e il marchio, condivisi da tutti i moduli.
 - Capitoli e slide sono blocchi consecutivi all'interno del file del modulo, con commenti leggibili e identificativi stabili.
 - Preambolo e stile appartengono al file del modulo. Non introdurre cartelle `contenuti`, `supporto`, `figure`, singoli file di slide o file di revisione.
 - Modificare direttamente il testo attivo. Sono vietate nuove catene di `\patchcmd`, ridefinizioni differite o sostituzioni del contenuto basate sul numero di pagina/frame.
@@ -16,11 +17,11 @@ Leggere questo file, il README e il modulo interessato prima di modificare il co
 
 1. Leggere le conclusioni del modulo precedente, fissare prerequisiti, obiettivi, convenzioni, esempi e fonti. I moduli non coinvolti rimangono congelati.
 2. Per il modulo in lavorazione usare la convenzione di nome indicata sopra e il preambolo del Modulo 01. Aggiornare numero, titolo, metadati e navigazione. Se cambia il percorso di un documento aggiornare tutti i rinvii e il catalogo.
-3. Il nuovo modulo deve compilare direttamente con XeLaTeX, senza definizioni o opzioni per selezionare una versione. Carica esclusivamente `../grafici.tex` come dipendenza locale TeX.
+3. Il nuovo modulo deve compilare direttamente con XeLaTeX, senza definizioni o opzioni per selezionare una versione. Si compila dalla cartella `Sorgenti` e carica esclusivamente `comune/grafici.tex` come dipendenza locale TeX.
 4. Scrivere i capitoli direttamente dopo `\begin{document}`. Introdurre ogni blocco con `CAPITOLO` e ogni pagina con `SLIDE`, titolo e identificativo. Il testo deve essere reperibile cercando le parole visibili nella pagina.
 5. Usare identificativi nuovi e descrittivi, per esempio `m05:codici:esempio-bit-flip`. Per i grafici aggiungere una chiave `m05:...` nell'archivio unico. Le macro grafiche del solo modulo 1 sono isolate: i nuovi disegni usano chiavi senza collisioni e comandi riutilizzabili espliciti.
 6. Svolgere teoria ed esempi prima di disegnare le figure. Costruire i diagrammi dalle stesse quantità del calcolo. Se occorre più spazio, sviluppare il ragionamento in pagine consecutive.
-7. Integrare i rinvii ai PDF, aggiornare il compilatore facoltativo e verificare i collegamenti. Il PDF si chiama `Modulo_NN.pdf` e rimane nella cartella del modulo.
+7. Integrare i rinvii ai PDF, aggiornare il compilatore facoltativo e verificare i collegamenti. Il PDF pubblicato si chiama `Modulo_NN.pdf` e risiede in `Slide/Modulo_NN`. Il sito collega ogni modulo al proprio sorgente e raccoglie la cartella nella pagina `#sorgenti`.
 8. Compilare ogni modulo tre volte da una copia pulita. Verificare log, resa e contenuto. Se l'intervento riguarda soltanto i sorgenti, confrontare tutte le pagine con il riferimento e spiegare ogni differenza.
 9. Consegnare tre ZIP: locale con PDF pronti, sorgenti puliti, repository GitHub. Escludere ausiliari, cache, copie storiche e strumenti temporanei di migrazione. Indicare le verifiche effettive senza attribuire controlli mai svolti.
 
@@ -91,6 +92,6 @@ Per i moduli rivisti usare il preambolo Beamer del Modulo 01 e lo standard descr
 
 Le figure dichiarano lo spazio rappresentato, assi, scale e unità. Le coordinate devono coincidere con i calcoli. Per i circuiti dichiarare ordine dei registri, controlli, fasi e stato degli ausiliari. Conservare tutti i passaggi degli esempi; la compilazione riuscita non sostituisce una verifica scientifica.
 
-Controllare errori, Overfull, caratteri mancanti, riferimenti indefiniti e destinazioni duplicate. Verificare tutte le pagine modificate e gli overlay; confrontare il resto con il riferimento quando si riorganizzano i sorgenti. I `.fls` devono registrare come dipendenze TeX locali soltanto il modulo e `grafici.tex`.
+Controllare errori, Overfull, caratteri mancanti, riferimenti indefiniti e destinazioni duplicate. Verificare tutte le pagine modificate e gli overlay; confrontare il resto con il riferimento quando si riorganizzano i sorgenti. I `.fls` devono registrare come dipendenze TeX locali soltanto il modulo e `comune/grafici.tex`.
 
 Per i rinvii fra PDF verificare percorso e destinazione nominata. Non trasformarli in azioni Launch. Conservare autori, attribuzioni, fonti e licenza. Distinguere verifica automatica, ispezione visiva, controllo scientifico e prove didattiche con studenti.

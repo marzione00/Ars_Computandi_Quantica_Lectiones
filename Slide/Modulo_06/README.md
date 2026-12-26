@@ -1,6 +1,6 @@
 # Modulo 06 · L’algoritmo di Grover
 
-[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_06.pdf) · [Sorgente Beamer](Modulo_06.tex)
+[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_06.pdf) · [Sorgente Beamer](../../Sorgenti/Modulo_06.tex)
 
 Marzio De Corato e Danilo Bruschi · Università degli Studi di Milano · Ars Computandi Quantica
 
@@ -47,14 +47,14 @@ Le tracce alle pagine 75, 95, 121, 190, 208, 228, 247 e 249 rimandano allo svolg
 
 ## Compilazione
 
-Il [sorgente](Modulo_06.tex) usa Beamer in formato 16∶9, il [marchio](marchio.pdf), i caratteri locali e il file comune [grafici.tex](../grafici.tex). Le chiavi dei disegni di questo modulo iniziano con `m06:`. Dalla radice del corso si eseguono i seguenti comandi.
+Il [sorgente](../../Sorgenti/Modulo_06.tex) usa Beamer in formato 16∶9, il [marchio](../../Sorgenti/comune/marchio.pdf), i caratteri del corso e il file comune [grafici.tex](../../Sorgenti/comune/grafici.tex). Le chiavi dei disegni di questo modulo iniziano con `m06:`. Dalla radice del corso si eseguono i seguenti comandi.
 
 ```sh
 python3 strumenti/compila.py --modulo 6
 python3 strumenti/controlla.py
 ```
 
-Per la compilazione diretta si eseguono tre passaggi di XeLaTeX nella cartella del modulo, come indicato nella [guida alle dispense](../README.md).
+Per la compilazione diretta si usa `latexmk` nella cartella `Sorgenti`, come indicato nella [guida ai sorgenti](../../Sorgenti/README.md).
 
 ## Verifiche
 
