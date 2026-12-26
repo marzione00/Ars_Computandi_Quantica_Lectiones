@@ -11,9 +11,10 @@
   const arrow = '<i aria-hidden="true">→</i>';
   const duration = m => m.lezioni.length+' argomenti · '+m.pagine+' pagine';
   const repoURL = 'https://github.com/marzione00/QuantumComputing_CORSO/blob/main/';
-  // Le copie con il solo Modulo 01 rimandano a GitHub per le altre dispense.
+  // Nello ZIP di un solo modulo, le altre dispense restano disponibili su GitHub.
+  const localModule = window.MODULO_LOCALE || (window.SOLO_MODULO_01 ? 1 : 0);
   function path(file) {
-    return (window.SOLO_MODULO_01 && !file.startsWith('Slide/Modulo_01/') ? repoURL : '') + encodeURI(file);
+    return (localModule && file !== moduli[localModule-1].pdf ? repoURL : '') + encodeURI(file);
   }
   function pdf(m,n=1) { return path(m.pdf)+'#page='+n; }
   const link = (url,text,cls='') => `<a class="${cls}" target="_blank" rel="noopener" href="${url}">${text} →</a>`;
@@ -85,6 +86,45 @@
     $('#angolo').textContent = deg+'°';
     $('#fase').setAttribute('aria-valuetext',deg+' gradi');
   }
+  function born() {
+    return `<figure class="wave born">
+      <div class="stat"><span class="blue">M02 / MISURE DI PAULI</span>
+      <button id="ripristina" type="button">Ripristina esempio ↺</button></div>
+      <h2>Probabilità dell’esito +1</h2>
+      <p class="formula">|ψ⟩ = √(1 − p) |0⟩ + e<sup>iφ</sup> √p |1⟩</p>
+      <div class="pesi" role="group" aria-label="Probabilità di ottenere +1 su copie distinte dello stesso stato">
+        ${['X','Y','Z'].map(axis => `<div class="asse">
+          <strong>${axis}</strong><span class="binario" aria-hidden="true"><span id="barra-${axis}"></span></span>
+          <output aria-label="Probabilità lungo ${axis}" id="peso-${axis}" for="pop ang"></output></div>`).join('')}
+      </div>
+      <label for="pop">Peso p di |1⟩ <output id="val-pop" for="pop"></output></label>
+      <input id="pop" type="range" min="0" max="100" step="1" value="20">
+      <label for="ang">Fase relativa φ <output id="val-ang" for="ang"></output></label>
+      <input id="ang" type="range" min="0" max="360" step="1" value="90">
+      <figcaption>Ogni misura usa una copia dello stesso stato. Con p = 20% e φ = 90° si ottiene (2|0⟩ + i|1⟩)/√5. Varia solo φ e confronta le tre barre. Per Z la probabilità di +1 vale sempre 1 − p.</figcaption>
+    </figure>`;
+  }
+  function bindBorn() {
+    const pop = $('#pop'), phase = $('#ang');
+    const format = new Intl.NumberFormat('it-IT', {style:'percent',maximumFractionDigits:1});
+    function update() {
+      const p = Number(pop.value)/100, phi = Number(phase.value)*Math.PI/180;
+      const r = 2*Math.sqrt(p*(1-p));
+      const components = {X:r*Math.cos(phi), Y:r*Math.sin(phi), Z:1-2*p};
+      for (const [axis,value] of Object.entries(components)) {
+        const probability = Math.max(0, Math.min(1, (1+value)/2));
+        $('#barra-'+axis).style.width = (probability*100)+'%';
+        $('#peso-'+axis).value = format.format(probability);
+      }
+      $('#val-pop').value = format.format(p);
+      $('#val-ang').value = phase.value+'°';
+      pop.setAttribute('aria-valuetext',format.format(p));
+      phase.setAttribute('aria-valuetext',phase.value+' gradi');
+    }
+    pop.oninput = phase.oninput = update;
+    $('#ripristina').onclick = () => { pop.value=20; phase.value=90; update(); };
+    update();
+  }
   function home() {
     return `<div class="hero"><div><p class="kicker">Università degli Studi di Milano</p>
       <h1>Quantum e<br><span>post-quantum</span><br>computing</h1>
@@ -98,22 +138,26 @@
   }
   function syllabus() {
     return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">Il primo modulo segue il formato Ars Computandi Quantica. Per i moduli dal 02 al 07 sono disponibili le dispense dell’edizione precedente.</p></div>
+      <p class="lead">I moduli 01 e 02 includono slide Ars Computandi Quantica e verifiche con soluzione. Per i moduli dal 03 al 07 sono disponibili le dispense dell’edizione precedente.</p></div>
       ${moduli.map(row).join('')}`;
   }
   function modulePage(m) {
     const n = m.numero;
     const chapters = m.parti ? `<div class="tabs">${m.parti.map((c,i) =>
       `<a href="#modulo/${n}/${i}" title="${c.titolo}" aria-label="${c.titolo}">${i?pad(i):'Intro'}</a>`).join('')}</div>` +
-      m.parti.map((c,i) => `<section id="parte-${i}" class="chapter"><h3><small>${i?'CAPITOLO '+pad(i):'APERTURA'}</small>${c.titolo}</h3>
+      m.parti.map((c,i) => `<section id="parte-${i}" class="chapter"><h3><small>${i?(n===2?'PARTE ':'CAPITOLO ')+pad(i):'APERTURA'}</small>${c.titolo}</h3>
         <div>${m.lezioni.filter(l=>l.da>=c.inizio && l.da<(m.parti[i+1]?.inizio || Infinity)).map(l=>topic(l)).join('')}</div></section>`).join('')
       : m.lezioni.map(l=>topic(l)).join('');
     return `${crumb('<a href="#moduli">Moduli</a>','<b>'+pad(n)+'</b>')}
       <div class="intro"><p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>
       <h1>${m.titolo}</h1>
-      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
+      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
-      <a href="${lesson(m.lezioni[0])}">Primo argomento →</a></div></div>
+      <a href="${lesson(m.lezioni[0])}">Primo argomento →</a>
+      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':''}</div>
+      ${m.capitoli?`<details class="indice-pdf"><summary>Indice dei ${m.capitoli.length} capitoli della dispensa</summary>
+      ${m.capitoli.map((c,i)=>`<a class="topic" href="${pdf(m,c.inizio)}" target="_blank" rel="noopener"><span class="num">${pad(i+1)}</span><strong>${c.titolo}</strong><small>p. ${c.inizio}</small>${arrow}</a>`).join('')}
+      <p>${link(pdf(m,m.pagine),'Collegamenti fra fenomeni, calcoli e misure · p. '+m.pagine)}</p></details>`:''}</div>
       ${section('Indice',duration(m))}${chapters}
       ${foot(n>1 ? [href(moduli[n-2]),moduli[n-2].titolo]:['#corso','Corso'],
       n<moduli.length?[href(moduli[n]),moduli[n].titolo]:['#esercizi','Esercizi'])}`;
@@ -142,6 +186,7 @@
       <div class="split"><div>
       ${exercise ? `<section><h2>Verifica</h2><p>${exercise[0]}</p><details><summary>Soluzione ragionata</summary><p>${exercise[1]}</p></details></section>`:''}
       ${l.id==='M1.08' ? waves():''}
+      ${['M2.23','M2.24','M2.27','M2.29','M2.31'].includes(l.id) ? born():''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
       </div><aside><section><h2>Letture</h2>
@@ -174,7 +219,7 @@
   }
   function practice() {
     return `${crumb('<b>Esercizi</b>')}<div class="intro"><p class="kicker">Materiali del corso</p>
-      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Le verifiche di fisica e simulazione si trovano nei singoli argomenti del <a href="#modulo/1">Modulo 01</a>.</p>
+      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Ogni argomento del <a href="#modulo/1">Modulo 01</a> e del <a href="#modulo/2">Modulo 02</a> include una verifica con soluzione.</p>
       <div class="actions">${guide.map(q=>link(path(q.pdf),q.titolo,'btn ghost')).join('')}</div></div>
       ${section('Problemi',esercizi.length+' esercizi')}
       ${esercizi.map(e=>`<div id="es-${e.id}" class="row exercise"><span class="num">${e.id}</span>
@@ -193,7 +238,10 @@
   ].map(([title,desc,url])=>({title,desc,url,key:norm(title+' '+desc)}));
   function results() {
     const q=norm(query.value.trim()), words=q.split(/\s+/);
-    const matches = !q ? index.slice(0,moduli.length) : /^\d+$/.test(q)
+    const pageRef = q.match(/^m?0*([1-9]\d*)\s*:\s*(\d+)$/);
+    const matches = pageRef
+      ? index.filter(r=>r.desc==='Modulo '+pad(Number(pageRef[1]))+' · pagina '+Number(pageRef[2]))
+      : !q ? index.slice(0,moduli.length) : /^\d+$/.test(q)
       ? index.filter(r=>r.desc.endsWith('pagina '+Number(q)))
       : index.filter(r=>words.every(w=>r.key.includes(w)));
     $('#conteggio').textContent = !q ? 'Seleziona un modulo o scrivi per cercare.' :
@@ -234,11 +282,13 @@
     });
     document.title=(route==='corso'?course:main.querySelector('h1').textContent)+' · Ars Computandi Quantica';
     if($('#fase')) {$('#fase').oninput=draw; draw();}
+    if($('#pop')) bindBorn();
     if($('#segnalibro')) bookmark(ref.l);
     if(location.hash) main.focus({preventScroll:true});
     if(jump) document.getElementById(jump)?.scrollIntoView();
     else window.scrollTo(0,0);
   }
+  if (localModule && !location.hash) location.replace('#modulo/'+localModule);
   window.addEventListener('hashchange',render);
   render();
 })();

@@ -1,8 +1,10 @@
-"""Controlli sul catalogo, sui PDF e sul modulo Beamer. Nessun accesso di rete."""
+"""Controlli sul catalogo, sui PDF e sui moduli Beamer. Nessun accesso di rete."""
 from pathlib import Path
 import json
 import re
 import sys
+from functools import lru_cache
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 try:
@@ -27,6 +29,28 @@ def local(name):
     return p
 
 
+@lru_cache(maxsize=None)
+def pdf_index(name):
+    with fitz.open(local(name)) as doc:
+        return len(doc), set(doc.resolve_names())
+
+
+def check_target(link):
+    prefix = "https://github.com/marzione00/QuantumComputing_CORSO/blob/main/"
+    url = link.get("uri", "")
+    if not url.startswith(prefix):
+        return
+    filename, _, anchor = url[len(prefix):].partition("#")
+    filename = unquote(filename)
+    if not filename.endswith(".pdf"):
+        return
+    pages, names = pdf_index(filename)
+    if anchor.startswith("nameddest="):
+        check(unquote(anchor[10:]) in names, url)
+    elif anchor.startswith("page="):
+        check(anchor[5:].isdigit() and 1 <= int(anchor[5:]) <= pages, url)
+
+
 def check_module(m, ids, readings, tests):
     n = m["numero"]
     page = 1
@@ -38,7 +62,7 @@ def check_module(m, ids, readings, tests):
         page = l["a"] + 1
         for ref in l["letture"] + l["approfondimenti"]:
             check(ref in readings, f"riferimento {ref} di {key}")
-        if n == 1:
+        if n in (1, 2):
             check(key in tests and len(tests[key]) == 2 and all(tests[key]), f"verifica di {key}")
     check(page == m["pagine"] + 1, m["titolo"])
     path = local(m["pdf"])
@@ -46,7 +70,13 @@ def check_module(m, ids, readings, tests):
         check(len(m["titoli"]) == m["pagine"], f"indice delle pagine M{n}")
     for c in m.get("parti", []):
         check(c["inizio"] in [l["da"] for l in m["lezioni"]], c["titolo"])
-    if n == 1:
+    if n == 2:
+        check(len(m.get("capitoli", [])) == 31, "31 capitoli del Modulo 02")
+    for chapter in m.get("capitoli", []):
+        start = chapter["inizio"]
+        check(1 <= start <= m["pagine"] and m["titoli"][start-1] == chapter["titolo"],
+              f"indice dei capitoli M{n}, p. {start}")
+    if n in (1, 2):
         src = path.with_suffix(".tex").read_text(encoding="utf-8")
         check(src.count(r"\begin{frame}") == m["pagine"], "numero di frame")
         check(not re.search(r"\\(?:pause|only|uncover|onslide|visible|alt)\b", src), "overlay")
@@ -54,7 +84,7 @@ def check_module(m, ids, readings, tests):
     if fitz:
         with fitz.open(path) as doc:
             check(len(doc) == m["pagine"], f"pagine PDF di M{n}")
-            if n == 1:
+            if n in (1, 2):
                 check(not doc.get_ocgs(), "livelli opzionali nel PDF")
                 check([x[2] for x in doc.get_toc()] == list(range(1, len(doc)+1)), "segnalibri PDF")
                 check([x[1] for x in doc.get_toc()] == m["titoli"], "titoli da aggiornare nel sito")
@@ -65,6 +95,8 @@ def check_module(m, ids, readings, tests):
                     check(not re.search(r"quantum\s*lab|laboratorio|qrcode", text + str(links), re.I),
                           f"rimando a pagina {i}")
                     for link in links:
+                        check_target(link)
+                        check(link["kind"] != fitz.LINK_LAUNCH, f"avvio di un file a pagina {i}")
                         if link["kind"] in (1, 4):
                             check(0 <= link.get("page", -1) < len(doc), f"destinazione a pagina {i}")
     return len(m["lezioni"])

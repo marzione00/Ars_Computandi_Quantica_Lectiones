@@ -167,5 +167,153 @@ window.VERIFICHE = {
   "M1.42": [
     "Quali strumenti matematici del modulo successivo permettono di riscrivere il calcolo delle ampiezze in una nuova base?",
     "Rivedi vettori complessi, prodotto interno, basi ortonormali e matrici unitarie. Le nuove coordinate sono i prodotti interni con i vettori della nuova base."
+  ],
+  "M2.01": [
+    "Il vettore con ampiezze 0,6 e 0,8i è normalizzato? Qual è la probabilità del secondo esito?",
+    "I moduli al quadrato valgono 0,36 e 0,64. La somma è 1, quindi il vettore è normalizzato. La probabilità del secondo esito è 0,64."
+  ],
+  "M2.02": [
+    "Scrivi z = 1 − i√3 in forma polare e calcola z³.",
+    "Il modulo è √(1 + 3) = 2. Il punto si trova nel quarto quadrante e ha argomento −π/3. Elevando al cubo, il modulo diventa 8 e l’argomento −π. Si ottiene z³ = −8."
+  ],
+  "M2.03": [
+    "Quali coordinate ha v = (2, 1) nella base ortonormale b₊ = (1, 1)/√2, b₋ = (1, −1)/√2?",
+    "I prodotti interni con b₊ e b₋ valgono rispettivamente 3/√2 e 1/√2. Ricostruendo il vettore si ottiene (3/2, 3/2) + (1/2, −1/2) = (2, 1)."
+  ],
+  "M2.04": [
+    "Calcola ⟨v,v⟩ per v = (1, i). Da dove verrebbe il risultato errato zero?",
+    "Si coniugano le componenti del primo vettore. Si usa quindi la riga (1, −i). Si ottiene 1 + (−i)i = 2. Usando la sola trasposta si avrebbe 1 + i² = 0."
+  ],
+  "M2.05": [
+    "Una trasformazione lineare T manda e₁ in (1, 2) ed e₂ in (−1, 3). Quanto vale T(2, −1)?",
+    "Le immagini dei vettori di base formano le colonne della matrice. Si calcola 2T(e₁) − T(e₂) = (2, 4) − (−1, 3) = (3, 1)."
+  ],
+  "M2.06": [
+    "La matrice U = diag(1, i) è hermitiana? È unitaria?",
+    "L’aggiunto U† = diag(1, −i) differisce da U. Il prodotto U†U è l’identità perché (−i)i = 1. U è unitaria e non è hermitiana."
+  ],
+  "M2.07": [
+    "Trova gli autovalori della matrice con righe (3, 1+i) e (1−i, 2). Controlla la somma.",
+    "Il determinante di A − λI vale (3 − λ)(2 − λ) − 2 = (λ − 1)(λ − 4). La somma degli autovalori, 1 + 4 = 5, coincide con la traccia."
+  ],
+  "M2.08": [
+    "Sia A = 4P + Q con P e Q proiettori ortogonali fra loro e P + Q = I. Come calcoli A³ senza moltiplicare tre matrici?",
+    "I termini misti si annullano perché PQ = QP = 0. Le potenze di un proiettore coincidono con il proiettore. Quindi A³ = 64P + Q."
+  ],
+  "M2.09": [
+    "Per X che scambia e₁ ed e₂ e Z = diag(1, −1), quanto vale [X,Z]e₁?",
+    "Prima Z e poi X danno e₂. Prima X e poi Z danno −e₂. La differenza XZe₁ − ZXe₁ vale 2e₂. In particolare i due operatori non commutano."
+  ],
+  "M2.10": [
+    "Per T(x,y,z) = (x+y, 2x+2y), determina rango e dimensione del nucleo.",
+    "L’immagine è la retta generata da (1, 2). Il rango è 1. Il nucleo contiene tutti i vettori (t, −t, s) e ha dimensione 2. La somma delle dimensioni è 3."
+  ],
+  "M2.11": [
+    "Calcola (1, i) ⊗ (2, −1) nell’ordine 00, 01, 10, 11. Quale coefficiente corrisponde a 10?",
+    "Il primo blocco è 1 · (2, −1), il secondo i · (2, −1). Il risultato è (2, −1, 2i, −i). Per 10 si prende la seconda voce del primo fattore e la prima del secondo, cioè 2i."
+  ],
+  "M2.12": [
+    "Se X² = I, quale matrice si ottiene per exp(−iπX/2)?",
+    "Nella serie esponenziale le potenze pari di X danno I e quelle dispari danno X. Ne segue exp(−itX) = cos(t)I − i sin(t)X. Per t = π/2 resta −iX."
+  ],
+  "M2.13": [
+    "La matrice M ha righe (1, −2i) e (2i, 1). Verifica che (1, i) sia un autovettore e trova l’altro autovalore.",
+    "M(1, i)ᵀ = (1 + 2, 2i + i)ᵀ = 3(1, i)ᵀ. La traccia vale 2, dunque l’altro autovalore è 2 − 3 = −1."
+  ],
+  "M2.14": [
+    "Lancia un dado equo. Quanto vale la probabilità che esca un numero pari oppure maggiore di 4?",
+    "Gli eventi sono {2, 4, 6} e {5, 6}. L’unione contiene quattro esiti perché 6 appartiene a entrambi. La probabilità è 4/6 = 2/3."
+  ],
+  "M2.15": [
+    "Una variabile X vale 2 con probabilità 1/4 e 0 altrimenti. Calcola media e varianza.",
+    "La media è 2/4 = 1/2. Il secondo momento è 4/4 = 1. Sottraendo il quadrato della media si ottiene Var(X) = 1 − 1/4 = 3/4."
+  ],
+  "M2.16": [
+    "In quattro prove indipendenti la probabilità di successo è 1/3 a ogni prova. Quanto è probabile ottenere esattamente due successi?",
+    "Ci sono sei scelte per le posizioni dei due successi. Ogni sequenza ha probabilità (1/3)²(2/3)² = 4/81. Pertanto P(K = 2) = 24/81 = 8/27."
+  ],
+  "M2.17": [
+    "In 400 prove di Bernoulli indipendenti si osservano 216 successi. Calcola la frequenza e stima il suo errore standard.",
+    "La frequenza è f = 216/400 = 0,54. L’errore standard stimato è √[f(1 − f)/400] ≈ 0,025. A parità di f, per dimezzarlo occorre quadruplicare il numero di prove."
+  ],
+  "M2.18": [
+    "Una sorgente emette un segnale nel 20% delle prove. Il rivelatore scatta con probabilità 0,9 in presenza del segnale e 0,1 in sua assenza. Se scatta, quanto è probabile che il segnale ci sia?",
+    "La probabilità di segnale e scatto vale 0,2 × 0,9 = 0,18. Quella di scatto senza segnale è 0,8 × 0,1 = 0,08. Per Bayes il risultato è 0,18/0,26 = 9/13."
+  ],
+  "M2.19": [
+    "Due variabili binarie X e Y hanno probabilità congiunte 0,4 per 00, 0,1 per 01, 0,2 per 10 e 0,3 per 11. Sono indipendenti?",
+    "Sommando le celle si ottengono P(X = 1) = 0,5 e P(Y = 1) = 0,4. Il loro prodotto è 0,2, diverso da P(11) = 0,3. L’indipendenza è esclusa."
+  ],
+  "M2.20": [
+    "La funzione f(s) = cs² su [0, 1] è nulla fuori dall’intervallo. Determina c e la probabilità che s sia al più 1/2.",
+    "L’integrale di cs² fra 0 e 1 vale c/3. La normalizzazione impone c = 3. Integrando fino a 1/2 si ottiene (1/2)³ = 1/8."
+  ],
+  "M2.21": [
+    "Per due ampiezze gaussiane reali con lo stesso σ, il prodotto interno vale γ = exp[−d²/(8σ²)]. Calcola γ e il suo modulo quadro quando i centri distano 2σ.",
+    "L’esponente vale −4σ²/(8σ²) = −1/2. Quindi γ ≈ 0,607. Il modulo quadro è exp(−1) ≈ 0,368."
+  ],
+  "M2.22": [
+    "Un contatore segue una distribuzione di Poisson con media 3 per intervallo. Con quale probabilità si registra almeno un conteggio?",
+    "La probabilità di zero conteggi è exp(−3). L’evento complementare ha probabilità 1 − exp(−3) ≈ 0,950."
+  ],
+  "M2.23": [
+    "Normalizza il ket 2|0⟩ + i|1⟩. Qual è la fase relativa della seconda ampiezza rispetto alla prima?",
+    "La norma è √(4 + 1) = √5. Dividendo per √5 si ottiene (2|0⟩ + i|1⟩)/√5. Il rapporto fra la seconda e la prima ampiezza è i/2 e ha argomento π/2."
+  ],
+  "M2.24": [
+    "Per |ψ⟩ = (2|0⟩ + i|1⟩)/√5 scrivi il bra e calcola il vettore di Bloch.",
+    "Il bra è (2⟨0| − i⟨1|)/√5. Per ampiezze a e b, il prodotto a* b vale 2i/5. Il doppio della parte reale e della parte immaginaria dà x = 0 e y = 4/5. Infine z = |a|² − |b|² = 3/5."
+  ],
+  "M2.25": [
+    "P = |+⟩⟨+| con |+⟩ = (|0⟩ + |1⟩)/√2. Quanto valgono P|0⟩ e P²|0⟩?",
+    "Il prodotto ⟨+|0⟩ vale 1/√2. Si ottiene P|0⟩ = |+⟩/√2. Una seconda applicazione lascia il vettore invariato perché ⟨+|+⟩ = 1."
+  ],
+  "M2.26": [
+    "Applica H, poi Z, poi H al ket |0⟩. Qual è il risultato?",
+    "H prepara |+⟩. Z cambia il segno della componente lungo |1⟩, dando |−⟩. L’ultima H trasforma |−⟩ in |1⟩. Il prodotto HZH agisce come X."
+  ],
+  "M2.27": [
+    "Con Rₓ(θ) = exp(−iθX/2), trova Rₓ(π/2)|0⟩ e indica l’asse di Bloch risultante.",
+    "I coefficienti di I e X sono 1/√2 e −i/√2. Si ottiene (|0⟩ − i|1⟩)/√2. La fase relativa −π/2 e i pesi uguali collocano il vettore lungo −Y."
+  ],
+  "M2.28": [
+    "Y ha righe (0, −i) e (i, 0). Verifica che (1, i)ᵀ/√2 abbia autovalore +1 e scrivi il proiettore corrispondente.",
+    "La prima componente del prodotto è (−i)i/√2 = 1/√2 e la seconda è i/√2. Il prodotto esterno con il bra dà P₊ = (I + Y)/2, con righe (1, −i)/2 e (i, 1)/2."
+  ],
+  "M2.29": [
+    "Sul ket (2|0⟩ + i|1⟩)/√5 si misura, su copie distinte, X, Y oppure Z. Quanto vale la probabilità di +1 per ciascuna scelta?",
+    "Il vettore di Bloch è (0, 4/5, 3/5). Per ciascun asse la probabilità di +1 è (1 + r)/2, dove r è la componente lungo quell’asse. Si ricavano 1/2 per X, 9/10 per Y e 4/5 per Z."
+  ],
+  "M2.30": [
+    "Misuri Z sullo stato (2|0⟩ + i|1⟩)/√5 e ottieni −1. Qual è lo stato dopo la misura? È possibile ottenere subito dopo +1 misurando di nuovo Z?",
+    "La proiezione è i|1⟩/√5 e ha norma 1/√5. Lo stato condizionato è i|1⟩, equivalente a |1⟩ a meno di una fase globale. Senza evoluzione intermedia la probabilità di +1 è zero."
+  ],
+  "M2.31": [
+    "Misurando Y si osserva +1 con probabilità 9/10 e −1 con probabilità 1/10. Quanto valgono la media e la varianza?",
+    "La media vale 9/10 − 1/10 = 4/5. Poiché i due esiti hanno quadrato 1, il secondo momento vale 1. La varianza è 1 − 16/25 = 9/25."
+  ],
+  "M2.32": [
+    "Prepara |+⟩, misura Z e trascura l’esito. Con quale probabilità una misura successiva di X restituisce +1?",
+    "La misura di Z produce |0⟩ o |1⟩ con uguale probabilità. Su ciascuno dei due stati P(X = +1) = 1/2. La media pesata vale 1/2. Una misura diretta di X su |+⟩ avrebbe dato +1 con certezza."
+  ],
+  "M2.33": [
+    "Nello stato (|00⟩ + |11⟩)/√2 si misurano entrambi i qubit nella base computazionale. Quanto valgono P(primo = 0) e P(secondo = 0 dato primo = 0)?",
+    "Gli unici esiti possibili, 00 e 11, hanno peso 1/2. Il primo qubit vale 0 nella metà delle prove. Fra le prove in cui vale 0, il secondo vale sempre 0. La probabilità condizionata è 1."
+  ],
+  "M2.34": [
+    "Una sorgente prepara |0⟩ e |1⟩ con uguale probabilità. Come distingui questa miscela dallo stato puro |+⟩, se la misura di Z dà le stesse frequenze attese?",
+    "La miscela ha matrice densità I/2. La misura di X su molte copie dà +1 con frequenza attesa 1/2 per la miscela e 1 per lo stato puro |+⟩."
+  ],
+  "M2.35": [
+    "Dopo la traccia parziale si ottiene ρ con righe (1, γ)/2 e (γ, 1)/2. Per γ = 1/2, qual è la purezza?",
+    "I due elementi diagonali di ρ² valgono (1 + γ²)/4. La loro somma è Tr(ρ²) = (1 + γ²)/2 = 5/8. Il valore inferiore a 1 indica uno stato misto."
+  ],
+  "M2.36": [
+    "L’osservabile A con righe (1, 1−i) e (1+i, 0) ha autovalori 2 e −1. Sullo stato (2, i)ᵀ/√5 si trova P(2) = 13/15. Calcola media e varianza.",
+    "P(−1) = 2/15. La media è (26 − 2)/15 = 8/5. Il secondo momento vale (52 + 2)/15 = 18/5. Sottraendo (8/5)² si ottiene 26/25."
+  ],
+  "M2.37": [
+    "Un circuito prepara |0⟩ e applica H, poi S = diag(1, i). Quale prodotto descrive la sequenza? Quale esito è certo se si misura Y?",
+    "L’operazione più vicina al ket agisce per prima. Si calcola SH|0⟩ = (|0⟩ + i|1⟩)/√2, autostato di Y con autovalore +1. La misura dà +1 con certezza."
   ]
 };

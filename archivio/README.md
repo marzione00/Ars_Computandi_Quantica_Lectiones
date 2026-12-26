@@ -12,5 +12,6 @@ Le cartelle storiche conservano i percorsi originali. I collegamenti delle lezio
 | [Tema Seminario](../Slide/STANDARD_SEMINARIO.md) | Specifiche grafiche dell’edizione precedente |
 | [Controlli precedenti](../Slide/VERIFICHE.md) | Verifiche svolte prima dell’adozione del nuovo formato |
 | [Modulo 01 prima della revisione](https://github.com/marzione00/QuantumComputing_CORSO/tree/9080c996dc94c0fc3b6721eb965c2c6f8ac85514/Slide/Modulo_01) | Edizione a cui rimandano i numeri di pagina della nuova dispensa |
+| [Modulo 02 prima della revisione](https://github.com/marzione00/QuantumComputing_CORSO/tree/79065b1ef8cca05ffde3e5a95aa2a215fd08353c/Slide/Modulo_02) | Dispensa di 514 pagine con le destinazioni originali |
 
 Per recuperare un’edizione precisa aprire la relativa revisione nella cronologia Git.
