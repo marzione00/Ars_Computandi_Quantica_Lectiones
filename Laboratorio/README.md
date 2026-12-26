@@ -1,0 +1,27 @@
+# Esercizi e guide
+
+[Torna al programma del corso](../README.md)
+
+Le guide introducono gli ambienti di lavoro. Per ogni problema sono disponibili il testo e lo svolgimento separato.
+
+[Guida a Qiskit](Guida_Qiskit_materiali/Guida_Qiskit/Guida_Qiskit.pdf) · [Guida a Q#](Guida_QSharp_materiali/Guida_QSharp/Guida_QSharp.pdf) · [Tutti i problemi](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/Raccolta_completa.pdf) · [Soluzionario](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Soluzionario_completo.pdf) · [Domande di discussione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Appendice_domande.pdf)
+
+| Codice | Argomento | Materiali |
+| --- | --- | --- |
+| G01 | Porte e probabilità | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G01.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G01_soluzione.pdf) |
+| G02 | CNOT e stato di Bell | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G02.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G02_soluzione.pdf) |
+| G03 | Calcolo reversibile e ripristino | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G03.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G03_soluzione.pdf) |
+| G04 | Deutsch e Deutsch–Jozsa | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G04.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G04_soluzione.pdf) |
+| G05 | Stringhe e vincoli binari | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G05.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G05_soluzione.pdf) |
+| L01 | Ordine delle porte | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L01.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L01_soluzione.pdf) |
+| L02 | Interferometro a fase variabile | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L02.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L02_soluzione.pdf) |
+| L03 | CNOT e correlazioni | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L03.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L03_soluzione.pdf) |
+| L04 | Fase e cancellazione degli ausiliari | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L04.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L04_soluzione.pdf) |
+| L05 | Compilazione, costo ed equivalenza | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L05.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L05_soluzione.pdf) |
+| L06 | I quattro oracoli di Deutsch | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L06.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L06_soluzione.pdf) |
+| L07 | Deutsch–Jozsa, due famiglie | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L07.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L07_soluzione.pdf) |
+| L08 | Bernstein–Vazirani | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L08.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L08_soluzione.pdf) |
+| L09 | Simon a due bit | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L09.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L09_soluzione.pdf) |
+| L10 | Simon a tre bit e rango | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L10.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L10_soluzione.pdf) |
+
+[Argomenti avanzati](Argomenti_avanzati/) · [Indice dei materiali Qiskit](Argomenti_avanzati/Laboratori_Qiskit_revisionati/Laboratori_Qiskit_revisionati/INDICE.html) · [Archivio](../archivio/README.md)

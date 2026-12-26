@@ -1,1 +1,51 @@
-# QuantumComputing_CORSO-
+# Quantum e post-quantum computing
+
+**Marzio De Corato e Danilo Bruschi** · Università degli Studi di Milano
+
+[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Apri le slide](Slide/Modulo_01/Modulo_01.pdf) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti e compilazione](Slide/README.md)
+
+## Aprire il corso
+
+1. [Scarica la repository in formato ZIP](https://github.com/marzione00/QuantumComputing_CORSO/archive/refs/heads/main.zip) ed estrai la cartella.
+2. Apri **index.html** con il browser. Su GitHub questo file viene mostrato come codice sorgente.
+3. Scegli un modulo, poi un argomento. La pagina di studio raccoglie le slide e le letture associate. Nel primo modulo trovi anche una verifica con soluzione per ciascun argomento.
+
+Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero da 1 a 519 porta alla singola pagina della prima dispensa. Il segnalibro permette di riprendere una lezione dallo stesso browser.
+
+## Programma
+
+| Modulo | Dispensa | Argomenti | Pagine | Edizione |
+| --- | --- | ---: | ---: | --- |
+| 01 | [Fenomeni e simulazione](Slide/Modulo_01/Modulo_01.pdf) | 42 | 519 | Ars Computandi Quantica |
+| 02 | [Fondamenti matematici](Slide/Modulo_02/Modulo_02.pdf) | 37 | 514 | Edizione precedente |
+| 03 | [Circuiti quantistici](Slide/Modulo_03/Modulo_03_Circuiti_revisionato.pdf) | 15 | 177 | Edizione precedente |
+| 04 | [Bernstein–Vazirani e Simon](Slide/Modulo_04/Modulo_04_Bernstein_Vazirani_Simon.pdf) | 15 | 179 | Edizione precedente |
+| 05 | [Shor e richiami matematici](Slide/Modulo_05/Lezione_Shor.pdf) | 9 | 208 | Edizione precedente |
+| 06 | [Ricerca di Grover](Slide/Modulo_06/Lezione_Grover.pdf) | 14 | 253 | Edizione precedente |
+| 07 | [Protocolli e correzione degli errori](Slide/Modulo_07/Protocolli_quantistici_revisione_integrale.pdf) | 18 | 100 | Edizione precedente |
+
+### Fenomeni e simulazione
+
+Il primo modulo segue il passaggio dalla previsione di una traiettoria alle misure su sistemi quantistici. Il [percorso di studio](Slide/Modulo_01/README.md) distingue i dodici capitoli, il progetto di simulazione e gli approfondimenti sugli apparati. Per provare l’interferenza di due onde apri il sito e seleziona **Sovrapposizione e intensità**.
+
+## Bibliografia
+
+I collegamenti alle sezioni e alle pagine dell’edizione a stampa sono disponibili sia nelle lezioni sia nell’indice per volume.
+
+- Michael A. Nielsen e Isaac L. Chuang, *Quantum Computation and Quantum Information*, 10th Anniversary Edition.
+- N. David Mermin, *Quantum Computer Science*, An Introduction.
+- Serge Haroche e Jean-Michel Raimond, *Exploring the Quantum*, Atoms, Cavities and Photons.
+- Christopher Gerry e Peter Knight, *Introductory Quantum Optics*.
+
+## Aggiornamento del corso
+
+- [Presentazioni e standard grafico](Slide/README.md)
+- [Struttura del sito e procedura di revisione](sito/README.md)
+- [Verifica automatica del catalogo](strumenti/controlla.py)
+- [Materiali storici e percorsi precedenti](archivio/README.md)
+
+I moduli successivi mantengono le dispense già disponibili fino alla rispettiva revisione. La numerazione e i collegamenti esistenti sono conservati.
+
+## Licenze
+
+Le dispense riportano la licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it). Per il software si veda [LICENSE](LICENSE). Caratteri, citazioni e materiali di terzi conservano le rispettive attribuzioni e condizioni d’uso.

@@ -1,0 +1,16 @@
+# Materiali delle edizioni precedenti
+
+[Programma attuale](../README.md) · [Dispense in uso](../Slide/README.md)
+
+Le cartelle storiche conservano i percorsi originali. I collegamenti delle lezioni del sito puntano alle dispense indicate nel programma.
+
+| Raccolta | Contenuto |
+| --- | --- |
+| [Slide delle edizioni precedenti](../Slide/OLD/) | Sorgenti e presentazioni storiche |
+| [Esercitazioni precedenti](../Laboratorio/OLD/) | Materiali sostituiti o superati |
+| [Appunti e notebook](../Paccottiglia/) | Risorse complementari da esaminare per le revisioni future |
+| [Tema Seminario](../Slide/STANDARD_SEMINARIO.md) | Specifiche grafiche dell’edizione precedente |
+| [Controlli precedenti](../Slide/VERIFICHE.md) | Verifiche svolte prima dell’adozione del nuovo formato |
+| [Modulo 01 prima della revisione](https://github.com/marzione00/QuantumComputing_CORSO/tree/9080c996dc94c0fc3b6721eb965c2c6f8ac85514/Slide/Modulo_01) | Edizione a cui rimandano i numeri di pagina della nuova dispensa |
+
+Per recuperare un’edizione precisa aprire la relativa revisione nella cronologia Git.

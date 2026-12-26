@@ -1,6 +1,6 @@
 # Istruzioni per modifiche manuali e sviluppo con LLM
 
-Leggere questo file, il README e il modulo interessato prima di modificare il corso. Le istruzioni dell'autore nella conversazione corrente prevalgono. Il titolo è **Quantum e post-quantum computing**; il tema definitivo è **Seminario**.
+Leggere questo file, il README e il modulo interessato prima di modificare il corso. Le istruzioni dell'autore nella conversazione corrente prevalgono. Il titolo è **Quantum e post-quantum computing**. Il formato delle nuove presentazioni è **Ars Computandi Quantica**. I moduli precedenti conservano i loro sorgenti fino alla revisione individuale.
 
 ## Struttura vincolante
 
@@ -10,13 +10,13 @@ Leggere questo file, il README e il modulo interessato prima di modificare il co
 - Preambolo e stile appartengono al file del modulo. Non introdurre cartelle `contenuti`, `supporto`, `figure`, singoli file di slide o file di revisione.
 - Modificare direttamente il testo attivo. Sono vietate nuove catene di `\patchcmd`, ridefinizioni differite o sostituzioni del contenuto basate sul numero di pagina/frame.
 - Il corso ha una sola versione completa. Usare nomi neutri `Modulo_NN.tex` e `Modulo_NN.pdf`. Non introdurre varianti parallele, selettori di edizione o etichette legate al destinatario. Conservare tutti gli approfondimenti, i calcoli e i passaggi necessari delle sequenze.
-- Non rigenerare i sorgenti da copie storiche: i cinque file distribuiti sono i sorgenti autorevoli e devono conservare le modifiche manuali dell'autore.
+- Non rigenerare i sorgenti da copie storiche: i file attivi dei moduli sono i sorgenti autorevoli e devono conservare le modifiche manuali dell'autore.
 
 ## Procedura per un modulo futuro
 
 1. Leggere le conclusioni del modulo precedente, fissare prerequisiti, obiettivi, convenzioni, esempi e fonti. I moduli non coinvolti rimangono congelati.
-2. Creare `Modulo_05/Modulo_05.tex`, o il numero successivo, copiando il solo preambolo e le macro di composizione necessarie da un modulo esistente. Aggiornare numero, titolo, metadati e navigazione; estendere le funzioni `SemNomeModulo`, `SemTitoloModulo` e `SemSottotitoloModulo` per il nuovo numero.
-3. Il nuovo modulo deve compilare direttamente con pdfLaTeX, senza definizioni o opzioni per selezionare una versione. Carica esclusivamente `../grafici.tex` come dipendenza locale TeX.
+2. Per il modulo in lavorazione usare la convenzione di nome indicata sopra e il preambolo del Modulo 01. Aggiornare numero, titolo, metadati e navigazione. Se cambia il percorso di un documento aggiornare tutti i rinvii e il catalogo.
+3. Il nuovo modulo deve compilare direttamente con XeLaTeX, senza definizioni o opzioni per selezionare una versione. Carica esclusivamente `../grafici.tex` come dipendenza locale TeX.
 4. Scrivere i capitoli direttamente dopo `\begin{document}`. Introdurre ogni blocco con `CAPITOLO` e ogni pagina con `SLIDE`, titolo e identificativo. Il testo deve essere reperibile cercando le parole visibili nella pagina.
 5. Usare identificativi nuovi e descrittivi, per esempio `m05:codici:esempio-bit-flip`. Per i grafici aggiungere una chiave `m05:...` nell'archivio unico. Le macro grafiche del solo modulo 1 sono isolate: i nuovi disegni usano chiavi senza collisioni e comandi riutilizzabili espliciti.
 6. Svolgere teoria ed esempi prima di disegnare le figure. Costruire i diagrammi dalle stesse quantità del calcolo. Se occorre più spazio, sviluppare il ragionamento in pagine consecutive.
@@ -29,7 +29,7 @@ Leggere questo file, il README e il modulo interessato prima di modificare il co
 
 Il corso deve poter essere letto come un libro articolato in slide. Ogni pagina di contenuto presenta un passaggio riconoscibile, introduce i simboli necessari e chiarisce come la conclusione discenda dalla pagina precedente. Quando un passaggio richiede più spazio, suddividerlo in una sequenza di pagine con raccordi espliciti.
 
-Adottare italiano accademico, con periodi articolati quando aiutano a rendere chiare condizioni, cause e conseguenze. Evitare slogan, domande retoriche con risposta immediata, formule come «il punto è» e contrapposizioni automatiche del tipo «non X, ma Y». Definire i termini tecnici; mantenere stabile il lessico lungo i quattro moduli. Correggere refusi e accordi senza alterare il contenuto dell'autore.
+Adottare italiano accademico, con periodi articolati quando aiutano a rendere chiare condizioni, cause e conseguenze. Evitare slogan, domande retoriche con risposta immediata, formule come «il punto è» e contrapposizioni automatiche del tipo «non X, ma Y». Definire i termini tecnici; mantenere stabile il lessico lungo i moduli. Correggere refusi e accordi senza alterare il contenuto dell'autore.
 
 Dalla prima pagina di contenuto successiva alla copertina, sviluppare insieme l'interpretazione geometrica e la formulazione matematica. Copertine, indici, bibliografie e altre pagine strutturali mantengono la propria funzione. Una figura deve spiegare la relazione discussa; precisare quando rappresenta lo spazio fisico, il piano complesso, lo spazio degli stati o uno schema del dispositivo.
 
@@ -77,17 +77,17 @@ Per il logaritmo discreto dichiarare gruppo, generatore e ordine. In questo modu
 
 ## Template e controlli
 
-### Raccordo con Quantum Lab
+### Formato e navigazione
 
 L'apertura del modulo 1 comprende dodici slide, dalla copertina al primo scenario. Le due pagine di guida alla lettura sono raccolte alla fine del PDF, raggiungibili dall'indice. Conservare i collegamenti di ritorno quando si spostano pagine di consultazione.
 
-Il comando `\QuantumLabURL` nel preambolo del modulo 1 è l'unico indirizzo di base per QR e navigazione del laboratorio. I percorsi attuali sono `#capitolo-1/<attività>`; verificare i nomi nel programma pubblico prima di aggiungerne altri. Le attività del PDF devono corrispondere ai controlli effettivamente disponibili, comprese unità, intervalli e comportamento del ripristino. Distinguere durata fisica della previsione, passo dell'integratore e incremento temporale dell'interfaccia.
+Le slide riportano il marchio Ars Computandi Quantica. Escludere pannelli promozionali, codici QR e rimandi espliciti al laboratorio. Ogni pagina deve essere leggibile da sola. Distinguere durata fisica della previsione, passo di integrazione e incremento temporale dell’interfaccia.
 
 Un'uscita del simulatore è un dato simulato. Per verificare l'implementazione confrontarla con una soluzione analitica o un riferimento indipendente; per validare il modello fisico servono misure indipendenti. Il moto uniforme aggiornato con `x += v*h` è esatto in aritmetica esatta: usare un caso accelerato per illustrare l'errore di discretizzazione di Eulero.
 
 La slide «Un importante avvertimento iniziale» è un contenuto espressamente voluto dall'autore: conservare integralmente titolo, frase «Penso di poter affermare tranquillamente che nessuno capisce la meccanica quantistica.», intero brano della partita a scacchi e attribuzione, nella formulazione del PDF originale fornito. Una revisione grafica o didattica non autorizza a eliminarli, abbreviarli o sostituirli con una parafrasi. Modificarli soltanto su esplicita richiesta dell'autore. Il brano della partita richiama Feynman, *The Feynman Lectures on Physics*, I, §2–1; la frase sulla comprensione della meccanica quantistica appartiene a un altro contesto e va conservata distinta.
 
-Conservare Palatino per il testo, Euler per la matematica, il formato 18 × 10,125 cm, il fondo avorio, gli accenti bordeaux e oro, le dimensioni e i margini di Seminario. Il riferimento è `STANDARD_SEMINARIO.md`. Una modifica autorizzata al tema deve essere riportata coerentemente nei quattro preamboli.
+Per i moduli rivisti usare il preambolo Beamer del Modulo 01 e lo standard descritto in `STANDARD_ARS_COMPUTANDI_QUANTICA.md`. Lo standard Seminario resta documentato per i materiali precedenti. Nel Modulo 01 il testo integrale dell’avvertimento è nelle note del relatore della pagina 2.
 
 Le figure dichiarano lo spazio rappresentato, assi, scale e unità. Le coordinate devono coincidere con i calcoli. Per i circuiti dichiarare ordine dei registri, controlli, fasi e stato degli ausiliari. Conservare tutti i passaggi degli esempi; la compilazione riuscita non sostituisce una verifica scientifica.
 
