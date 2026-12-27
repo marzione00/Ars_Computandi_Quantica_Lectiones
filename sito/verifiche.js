@@ -1303,5 +1303,101 @@ window.VERIFICHE = {
   "M14.24": [
     "Con probabilità 0,05 per ciascun errore X, Y, Z, perché l’errore di messaggio differisce da quello sul primo bit?",
     "Tutte e tre le Pauli cambiano il messaggio, per un totale di 0,15. Solo Z e Y cambiano il primo bit. La loro probabilità totale è 0,10."
+  ],
+  "M15.01": [
+    "Se p vale 0,25 e l’ampiezza di uno è 0,8, con quale probabilità il segnale arriva a Eve e vale uno in base Z?",
+    "L’ampiezza al quadrato dà 0,64. Moltiplicando per il peso della perdita si trova 0,25 × 0,64 = 0,16."
+  ],
+  "M15.02": [
+    "Con p = 0,1 e lettere ortogonali uniformi, quanta informazione riceve ciascuno?",
+    "Bob ha il segnale nel 90% dei casi ed Eve nel 10%. Le informazioni sono 0,9 e 0,1 bit per uso. Il vantaggio è 0,8."
+  ],
+  "M15.03": [
+    "Con quattro usi indipendenti e p = 0,25, quanto spesso Eve vede almeno una lettera?",
+    "L’evento complementare ha peso 0,75⁴. Sottraendo da uno troviamo 0,68359375."
+  ],
+  "M15.04": [
+    "Con due usi e p = 0,25 quanto vale l’errore di Bob per la parità?",
+    "Le due lettere arrivano con probabilità 9/16. Nei 7/16 restanti Bob sbaglia metà delle volte. L’errore è 7/32."
+  ],
+  "M15.05": [
+    "Due stati equiprobabili hanno distanza di traccia 0,12. Qual è la probabilità di successo ottima?",
+    "Per Helstrom si somma uno alla distanza e si dimezza. Otteniamo 1,12/2 = 0,56."
+  ],
+  "M15.06": [
+    "Con quale probabilità q la miscela nella base X coincide con quella nella base Z usando gli stessi pesi?",
+    "Con q = 1/2 entrambe valgono I/2. Altrimenti la prima ha termini fuori diagonale diversi da zero."
+  ],
+  "M15.07": [
+    "Quante delle sedici righe di quattro bit contengono esattamente due uni?",
+    "Scegliamo due delle quattro posizioni. Le scelte sono 4 × 3 / 2 = 6, di peso complessivo 6/16."
+  ],
+  "M15.08": [
+    "Con D = 128, d = 8 e K = 256 quanto costa il solo campionamento?",
+    "Il rapporto D/(Kd) vale 1/16. La radice è 1/4 e il fattore un mezzo dà 1/8."
+  ],
+  "M15.09": [
+    "Se Bob dispone di 0,75 bit per uso, Eve di 0,25 e R = 0,46, quali tassi locali funzionano nella costruzione?",
+    "Il tasso deve superare 0,25 e restare sotto 0,75 − 0,46 = 0,29. Ad esempio 0,27 lascia margine su entrambi i lati."
+  ],
+  "M15.10": [
+    "Un alfabeto su cinque ingressi offre 1,8 bit di vantaggio. Quanto vale per uso?",
+    "Dividiamo per cinque. I suoi 0,36 bit per uso sono un limite inferiore alla capacità privata."
+  ],
+  "M15.11": [
+    "Con p = 0,2 quale quota dei segnali presenti va conservata per riprodurre Eve?",
+    "Bob riceve 0,8. Il filtro conserva 0,2/0,8 = 1/4, così il peso residuo è 0,2."
+  ],
+  "M15.12": [
+    "Con cancellazione al 40% quanti bit pubblici e privati per uso si hanno nei rispettivi compiti?",
+    "C vale 1 − 0,4 = 0,6 e P vale 1 − 0,8 = 0,2. Il secondo valore tiene conto anche dell’ambiente."
+  ],
+  "M15.13": [
+    "Una misura Z dimenticata su metà coppia di Bell supera sempre il test di Bell?",
+    "Le due componenti 00 e 11 hanno entrambe overlap quadrato 1/2 col bersaglio. La media resta 1/2."
+  ],
+  "M15.14": [
+    "Bob sostituisce un qubit perso con I/2. Se p = 0,4 qual è la fedeltà della coppia?",
+    "Il ramo intatto pesa 0,6. La sostituzione supera il test una volta su quattro. Il totale è 0,6 + 0,4/4 = 0,7."
+  ],
+  "M15.15": [
+    "Per q = 0,4 e decadimento 0,36 quali popolazioni eccitate hanno le due uscite?",
+    "Bob ha 0,4 × 0,64 = 0,256. Eve ha 0,4 × 0,36 = 0,144. La somma restituisce 0,4."
+  ],
+  "M15.16": [
+    "Quale fedeltà garantisce una distanza dal prodotto di 0,02?",
+    "Con la fedeltà al quadrato otteniamo almeno (1 − 0,02)² = 0,9604."
+  ],
+  "M15.17": [
+    "Se manca il terzo portatore, quale filo controlla le prime due porte?",
+    "Mettiamo i fili nell’ordine 4, 1, 2. Il quarto controlla le due inversioni. Il primo contiene il risultato."
+  ],
+  "M15.18": [
+    "Con p = 0,1 che peso hanno almeno due perdite su quattro?",
+    "Togliamo da uno i casi senza perdite e con una perdita. Resta 1 − 0,6561 − 0,2916 = 0,0523."
+  ],
+  "M15.19": [
+    "Se l’infedeltà è al più 0,0009, quale distanza di traccia possiamo garantire?",
+    "Prendiamo la radice dell’infedeltà. La distanza è al più 0,03."
+  ],
+  "M15.20": [
+    "Con b = 8 ed e = 2 quanto vale la purezza media di una colonna ridotta?",
+    "Calcoliamo (b + e)/(be + 1) = 10/17, circa 0,58824."
+  ],
+  "M15.21": [
+    "Perché la coda della stima parte da 291 perdite?",
+    "La soglia 1000 × (0,25 + 0,04) è 290. Il primo caso escluso è 291."
+  ],
+  "M15.22": [
+    "Perché uno sfasamento Z certo permette un qubit per uso?",
+    "Bob applica un’altra Z. Poiché Z al quadrato è l’identità, recupera esattamente lo stato."
+  ],
+  "M15.23": [
+    "Quale secondo smorzamento riproduce Eve per γ = 0,36?",
+    "Serve 1 − s = 0,36/0,64 = 0,5625. Il secondo parametro è 0,4375."
+  ],
+  "M15.24": [
+    "Con 60 usi ideali e 20 coppie già condivise quanti bit si inviano usando la codifica superdensa sulle 20 coppie?",
+    "Venti usi danno 40 bit e i quaranta restanti altri 40. In tutto sono 80 bit."
   ]
 };

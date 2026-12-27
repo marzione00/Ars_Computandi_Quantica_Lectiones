@@ -38,7 +38,8 @@ Il titolo di ogni modulo apre il relativo percorso di lettura, con l’indice de
 | 12 | [Tipicità e compressione di Schumacher](Slide/Modulo_12/README.md) | [IT](Slide/Modulo_12/Modulo_12.pdf)&nbsp;[EN](Slide/Modulo_12/Modulo_12_en.pdf) | Codici a blocchi, sottospazi tipici, teorema di Schumacher | 24 | 146 |
 | 13 | [Entanglement come risorsa](Slide/Modulo_13/README.md) | [IT](Slide/Modulo_13/Modulo_13.pdf)&nbsp;[EN](Slide/Modulo_13/Modulo_13_en.pdf) | Operazioni locali, concentrazione e diluizione dell’entanglement, conversioni fra risorse | 24 | 136 |
 | 14 | [Messaggi classici su canali quantistici](Slide/Modulo_14/README.md) | [IT](Slide/Modulo_14/Modulo_14.pdf)&nbsp;[EN](Slide/Modulo_14/Modulo_14_en.pdf) | Quantità di Holevo, teorema HSW, capacità classica, contributo dell’entanglement condiviso | 24 | 154 |
-| | **Totale** | | | **326** | **2922** |
+| 15 | [Comunicazione privata e quantistica](Slide/Modulo_15/README.md) | [IT](Slide/Modulo_15/Modulo_15.pdf)&nbsp;[EN](Slide/Modulo_15/Modulo_15_en.pdf) | Copertura, capacità privata, disaccoppiamento, recupero di un qubit e capacità quantistica | 24 | 168 |
+| | **Totale** | | | **350** | **3090** |
 
 ## Laboratorio
 

@@ -15,7 +15,7 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i quattordici file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i quindici file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -82,6 +82,12 @@ Il simulatore è nelle lezioni M13.12–M13.15, M13.17, M13.18 e M13.20. Con qua
 Le lezioni M14.01–M14.24 coprono le 154 pagine di ciascuna edizione. Gli otto capitoli iniziano alle pagine 2, 20, 39, 58, 77, 96, 115 e 134. Seguono la guida, gli esercizi e le fonti.
 
 Il simulatore è nelle lezioni M14.03, M14.05, M14.06, M14.08, M14.09, M14.14, M14.18, M14.20 e M14.22–M14.24. Con “Due lettere” si confrontano la misura di Helstrom, il codice di parità e la capacità del canale cq binario puro. Con “Cancellazioni” si distingue la probabilità di ricevere abbastanza equazioni dalla probabilità di poterle risolvere in modo univoco. Le medie si riferiscono a matrici binarie casuali, con elementi indipendenti ed equiprobabili.
+
+## Modulo 15
+
+Le lezioni M15.01–M15.24 coprono le 168 pagine di ciascuna edizione. Gli otto capitoli iniziano alle pagine 2, 22, 43, 64, 85, 106, 127 e 148. Seguono la guida, gli esercizi e le fonti.
+
+Il simulatore nelle lezioni M15.02–M15.06, M15.09, M15.11, M15.12, M15.14, M15.18, M15.21 e M15.22 confronta l’errore di Bob e il successo di Eve per un bit uniforme di parità. La lunghezza del blocco varia da 1 a 50. Il parametro p è la probabilità di cancellazione per uso. Le capacità riportate sono asintotiche e senza assistenza.
 
 ## Revisione di un modulo
 

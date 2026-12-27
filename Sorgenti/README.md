@@ -44,8 +44,8 @@ Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il
 
 ```text
 Sorgenti/
-├── Modulo_01.tex … Modulo_14.tex   un file per modulo
-├── Modulo_01_en.tex … _14_en.tex   gli stessi moduli in inglese
+├── Modulo_01.tex … Modulo_15.tex   un file per modulo
+├── Modulo_01_en.tex … _15_en.tex   gli stessi moduli in inglese
 ├── Lab_01.tex … Lab_04.tex         laboratori in italiano
 ├── Lab_01_en.tex … Lab_04_en.tex   laboratori in inglese
 ├── Guida_Qiskit.tex                guida in italiano
@@ -104,6 +104,7 @@ Sorgenti/
 | 12 | [Modulo_12.tex](Modulo_12.tex) · [en](Modulo_12_en.tex) | [Tipicità e compressione di Schumacher](../Slide/Modulo_12/Modulo_12.pdf) · [Typicality and Schumacher compression](../Slide/Modulo_12/Modulo_12_en.pdf) | 146 | `m12:` |
 | 13 | [Modulo_13.tex](Modulo_13.tex) · [en](Modulo_13_en.tex) | [Entanglement come risorsa](../Slide/Modulo_13/Modulo_13.pdf) · [Entanglement as a resource](../Slide/Modulo_13/Modulo_13_en.pdf) | 136 | `m13:` |
 | 14 | [Modulo_14.tex](Modulo_14.tex) · [en](Modulo_14_en.tex) | [Messaggi classici su canali quantistici](../Slide/Modulo_14/Modulo_14.pdf) · [Classical messages over quantum channels](../Slide/Modulo_14/Modulo_14_en.pdf) | 154 | `m14:` |
+| 15 | [Modulo_15.tex](Modulo_15.tex) · [en](Modulo_15_en.tex) | [Comunicazione privata e quantistica](../Slide/Modulo_15/Modulo_15.pdf) · [Private and quantum communication](../Slide/Modulo_15/Modulo_15_en.pdf) | 168 | `m15:` |
 
 ## Compilare
 

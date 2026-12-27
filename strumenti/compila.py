@@ -65,13 +65,13 @@ def compila(numero, lingua="it", lab=False, guida=None, qk15=None, avanzato=None
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     scelta = parser.add_mutually_exclusive_group()
-    scelta.add_argument("--modulo", type=int, choices=range(1, 15), default=1,
+    scelta.add_argument("--modulo", type=int, choices=range(1, 16), default=1,
                         help="Numero del modulo da compilare (predefinito 1)")
     scelta.add_argument("--lab", type=int, choices=(1, 2, 3, 4), help="Compila il laboratorio 01, 02, 03 o 04")
     scelta.add_argument("--guida", choices=("qiskit", "qsharp"), help="Compila la guida a Qiskit o a Q#")
     scelta.add_argument("--avanzato", type=int, choices=range(12), help="Compila un quaderno avanzato da 00 a 11")
     scelta.add_argument("--qk15", choices=("problemi", "soluzioni", "tutto"), help="Compila le tracce QK15, il soluzionario o entrambi")
-    scelta.add_argument("--tutti", action="store_true", help="Compila i quattordici moduli")
+    scelta.add_argument("--tutti", action="store_true", help="Compila i quindici moduli")
     parser.add_argument("--lingua", choices=("it", "en", "tutte"), default="it",
                         help="Edizione da compilare: italiana (predefinita), inglese o entrambe")
     args = parser.parse_args()
@@ -95,7 +95,7 @@ def main():
         for lingua in lingue:
             compila(args.lab, lingua, lab=True)
         return
-    for numero in range(1, 15) if args.tutti else (args.modulo,):
+    for numero in range(1, 16) if args.tutti else (args.modulo,):
         for lingua in lingue:
             compila(numero, lingua)
 

@@ -8416,6 +8416,595 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e convenzioni"
+    },
+    {
+      "numero": 15,
+      "titolo": "Comunicazione privata e quantistica",
+      "pdf": "Slide/Modulo_15/Modulo_15.pdf",
+      "inglese": {
+        "titolo": "Private and quantum communication",
+        "pdf": "Slide/Modulo_15/Modulo_15_en.pdf"
+      },
+      "pagine": 168,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M15.01",
+          "titolo": "Dove finisce il qubit perso",
+          "da": 1,
+          "a": 7,
+          "letture": [
+            "w13.2"
+          ],
+          "approfondimenti": [
+            "w24.7",
+            "w13.6"
+          ]
+        },
+        {
+          "id": "M15.02",
+          "titolo": "Due uscite complementari",
+          "da": 8,
+          "a": 14,
+          "letture": [
+            "w13.6"
+          ],
+          "approfondimenti": [
+            "w13.3",
+            "w24.7"
+          ]
+        },
+        {
+          "id": "M15.03",
+          "titolo": "Il limite dell’invio diretto",
+          "da": 15,
+          "a": 21,
+          "letture": [
+            "w24.7"
+          ],
+          "approfondimenti": [
+            "w13.6",
+            "w23.1"
+          ]
+        },
+        {
+          "id": "M15.04",
+          "titolo": "Il messaggio nella parità",
+          "da": 22,
+          "a": 29,
+          "letture": [
+            "w23.1"
+          ],
+          "approfondimenti": [
+            "w17.1",
+            "w24.7"
+          ]
+        },
+        {
+          "id": "M15.05",
+          "titolo": "Distanza e distinguibilità",
+          "da": 30,
+          "a": 34,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w17.1",
+            "w23.1"
+          ]
+        },
+        {
+          "id": "M15.06",
+          "titolo": "Medie di stati e messaggi rari",
+          "da": 35,
+          "a": 42,
+          "letture": [
+            "w17.1"
+          ],
+          "approfondimenti": [
+            "w9.1",
+            "w13.3"
+          ]
+        },
+        {
+          "id": "M15.07",
+          "titolo": "Campionare una riga",
+          "da": 43,
+          "a": 49,
+          "letture": [
+            "w17.2"
+          ],
+          "approfondimenti": [
+            "w17.1",
+            "w23.3"
+          ]
+        },
+        {
+          "id": "M15.08",
+          "titolo": "Il limite di copertura",
+          "da": 50,
+          "a": 56,
+          "letture": [
+            "w17.3"
+          ],
+          "approfondimenti": [
+            "w15.1",
+            "w15.2"
+          ]
+        },
+        {
+          "id": "M15.09",
+          "titolo": "Due vincoli per un codice",
+          "da": 57,
+          "a": 63,
+          "letture": [
+            "w23.3"
+          ],
+          "approfondimenti": [
+            "w16.3",
+            "w17.4"
+          ]
+        },
+        {
+          "id": "M15.10",
+          "titolo": "Regolarizzazione e converso",
+          "da": 64,
+          "a": 70,
+          "letture": [
+            "w23.2"
+          ],
+          "approfondimenti": [
+            "w23.3",
+            "w23.4"
+          ]
+        },
+        {
+          "id": "M15.11",
+          "titolo": "Degradabilità e informazione coerente",
+          "da": 71,
+          "a": 77,
+          "letture": [
+            "w13.6"
+          ],
+          "approfondimenti": [
+            "w23.5",
+            "w24.7"
+          ]
+        },
+        {
+          "id": "M15.12",
+          "titolo": "Additività e capacità privata",
+          "da": 78,
+          "a": 84,
+          "letture": [
+            "w23.5"
+          ],
+          "approfondimenti": [
+            "w13.5",
+            "w24.7"
+          ]
+        },
+        {
+          "id": "M15.13",
+          "titolo": "La prova con un riferimento",
+          "da": 85,
+          "a": 91,
+          "letture": [
+            "w24.1"
+          ],
+          "approfondimenti": [
+            "w9.2",
+            "w9.5"
+          ]
+        },
+        {
+          "id": "M15.14",
+          "titolo": "Fedeltà e bandiere",
+          "da": 92,
+          "a": 98,
+          "letture": [
+            "w13.5"
+          ],
+          "approfondimenti": [
+            "w9.2",
+            "w24.1"
+          ]
+        },
+        {
+          "id": "M15.15",
+          "titolo": "Dalla cancellazione allo smorzamento",
+          "da": 99,
+          "a": 105,
+          "letture": [
+            "w24.7"
+          ],
+          "approfondimenti": [
+            "w13.5",
+            "w13.6"
+          ]
+        },
+        {
+          "id": "M15.16",
+          "titolo": "Disaccoppiare il riferimento",
+          "da": 106,
+          "a": 112,
+          "letture": [
+            "w9.3"
+          ],
+          "approfondimenti": [
+            "w24.4",
+            "w9.2"
+          ]
+        },
+        {
+          "id": "M15.17",
+          "titolo": "Il recupero con tre porte",
+          "da": 113,
+          "a": 119,
+          "letture": [
+            "w24.6"
+          ],
+          "approfondimenti": [
+            "w24.2",
+            "w9.3"
+          ]
+        },
+        {
+          "id": "M15.18",
+          "titolo": "La probabilità dei casi correggibili",
+          "da": 120,
+          "a": 126,
+          "letture": [
+            "w24.6"
+          ],
+          "approfondimenti": [
+            "w24.7",
+            "w9.2"
+          ]
+        },
+        {
+          "id": "M15.19",
+          "titolo": "Il converso quantistico",
+          "da": 127,
+          "a": 133,
+          "letture": [
+            "w24.3"
+          ],
+          "approfondimenti": [
+            "w24.5",
+            "w13.5"
+          ]
+        },
+        {
+          "id": "M15.20",
+          "titolo": "Il calcolo con due copie",
+          "da": 134,
+          "a": 140,
+          "letture": [
+            "w24.4"
+          ],
+          "approfondimenti": [
+            "w24.3",
+            "w9.3"
+          ]
+        },
+        {
+          "id": "M15.21",
+          "titolo": "Una garanzia su mille usi",
+          "da": 141,
+          "a": 147,
+          "letture": [
+            "w24.7"
+          ],
+          "approfondimenti": [
+            "w24.4",
+            "w24.5"
+          ]
+        },
+        {
+          "id": "M15.22",
+          "titolo": "Cancellazione e sfasamento",
+          "da": 148,
+          "a": 153,
+          "letture": [
+            "w24.7"
+          ],
+          "approfondimenti": [
+            "w13.6",
+            "w24.8"
+          ]
+        },
+        {
+          "id": "M15.23",
+          "titolo": "Ottimizzare lo smorzamento",
+          "da": 154,
+          "a": 159,
+          "letture": [
+            "w24.8"
+          ],
+          "approfondimenti": [
+            "w24.7",
+            "w13.5"
+          ]
+        },
+        {
+          "id": "M15.24",
+          "titolo": "Distribuire le risorse",
+          "da": 160,
+          "a": 168,
+          "letture": [
+            "w25.1"
+          ],
+          "approfondimenti": [
+            "w24.7",
+            "w23.2"
+          ]
+        }
+      ],
+      "titoli": [
+        "Comunicazione privata e quantistica",
+        "Il segnale che manca a Bob",
+        "Indice del modulo",
+        "Tre compiti per lo stesso collegamento",
+        "Due uscite dello stesso processo",
+        "La terza direzione è un avviso",
+        "Seguire una sovrapposizione",
+        "Perché i rami si separano",
+        "La matrice che vede Bob",
+        "La matrice che vede Eve",
+        "Cambiare la domanda sull’ingresso",
+        "Tre quarti di bit per Bob",
+        "Un quarto di bit per Eve",
+        "Quando Eve è costretta a indovinare",
+        "La differenza di informazione",
+        "Se la sorgente preferisce lo zero",
+        "Se le lettere non sono ortogonali",
+        "Il vantaggio cambia segno",
+        "Due usi consecutivi",
+        "Esercizio 1. Tre segnali e due osservatori",
+        "Soluzione 1. Almeno una lettera esposta",
+        "Nascondere una relazione tra lettere",
+        "Una posizione da sola",
+        "Seguire la parola dieci",
+        "La probabilità di decodifica di Bob",
+        "Quanto impara Eve con due posizioni",
+        "Un confronto a parità di risorse",
+        "Estendere la parità a quattro usi",
+        "Perché una parità lunga non basta",
+        "Come si valuta un codice privato",
+        "Una distanza che si calcola a mano",
+        "Due messaggi vicini alla stessa media",
+        "Il test vale anche per misure congiunte",
+        "La distanza per il codice di due simboli",
+        "Due basi producono la stessa media",
+        "Il termine che si cancella",
+        "Una moneta con probabilità 0,6",
+        "Il vantaggio dovuto allo sbilanciamento",
+        "Un solo stato ideale per tutti i messaggi",
+        "Un messaggio raro può sfuggire alla media",
+        "Esercizio 2. Una parità su tre simboli",
+        "Soluzione 2. Il prezzo di una terza posizione",
+        "Una riga per ciascun messaggio",
+        "Cosa vede Eve nella seconda riga",
+        "La media da riprodurre",
+        "Quattro estrazioni con reinserimento",
+        "Un errore medio calcolato esattamente",
+        "Da quattro a cento estrazioni",
+        "Due lettere che non commutano",
+        "La varianza di una matrice",
+        "Due dimensioni nel lemma di copertura",
+        "Quante colonne bastano",
+        "Gli spazi tipici di Eve",
+        "Il costo dei due tagli",
+        "Dalle matrici tagliate agli stati fisici",
+        "Il tasso di casualità locale",
+        "Lo stesso codice deve servire a Bob",
+        "Un progetto da cento usi",
+        "Quando non resta spazio",
+        "Un’unica tabella per i due vincoli",
+        "Dalla media alla riga peggiore",
+        "Esercizio 3. Progettare le colonne",
+        "Soluzione 3. Quattordici bit locali",
+        "Quanti bit restano privati",
+        "La scelta dell’alfabeto",
+        "Il blocco diventa una lettera",
+        "Perché compare anche un limite",
+        "Dall’errore di Bob a un limite sul tasso",
+        "La continuità dell’entropia condizionata",
+        "Il converso in tre passaggi",
+        "Simulare Eve partendo da Bob",
+        "Il secondo filtro",
+        "Quando il simulatore è nelle mani di Eve",
+        "L’informazione coerente",
+        "Due modi di calcolare il vantaggio",
+        "Un alfabeto misto con la stessa media",
+        "La degradabilità implica concavità",
+        "Due canali e un ingresso correlato",
+        "Verificare il segno con due lettere uguali",
+        "Dal caso numerico all’additività",
+        "La capacità privata della cancellazione",
+        "Pubblico e privato sullo stesso canale",
+        "Esercizio 4. Il filtro e il tasso",
+        "Soluzione 4. Un intervallo di sette interi",
+        "Due collaudi per lo stesso collegamento",
+        "Un qubit con ampiezze diverse",
+        "Conservare una relazione con l’esterno",
+        "Quattro termini anziché due",
+        "Il test di Bell",
+        "La convenzione sulla fedeltà",
+        "Trasmettere metà di uno stato entangled",
+        "Una cancellazione senza codifica",
+        "La stessa cancellazione su una coppia",
+        "La distanza esatta dopo la sostituzione",
+        "Dove si trova la correlazione",
+        "Il bilancio di due bit",
+        "Un riferimento non massimamente misto",
+        "Elaborare localmente l’uscita",
+        "Quanto costa dimenticare la bandiera",
+        "Una perdita di energia senza bandiera",
+        "Distribuire mezza eccitazione",
+        "Un valore candidato per lo smorzamento",
+        "Due domande diverse per l’ambiente",
+        "Esercizio 5. Due test e un bilancio",
+        "Soluzione 5. Tenere distinti i due istanti",
+        "Il criterio di disaccoppiamento",
+        "Due purificazioni della stessa matrice",
+        "Quanto può essere imperfetto il prodotto",
+        "Un qubit protetto da quattro portatori",
+        "Codificare le ampiezze senza misurarle",
+        "Scompare il primo portatore",
+        "La verifica sui termini incrociati",
+        "Il prodotto con il riferimento",
+        "Il primo passo del decodificatore",
+        "La terza porta libera il qubit logico",
+        "La fase supera il recupero",
+        "Se manca uno degli altri qubit",
+        "Una perdita nella seconda coppia",
+        "Quando si perdono i primi due qubit",
+        "Due perdite in coppie diverse",
+        "Una probabilità esatta di recupero garantito",
+        "Contare i blocchi in una serie lunga",
+        "Se serve sempre un qubit in uscita",
+        "Il problema dei blocchi indipendenti",
+        "Esercizio 6. Un controllo sul quarto filo",
+        "Soluzione 6. Il segno resta tra le ampiezze",
+        "Il teorema di capacità quantistica",
+        "Un limite per ogni codice isometrico",
+        "Il converso con numeri finiti",
+        "Perché le perdite costano il doppio",
+        "Scegliere un sottospazio casuale",
+        "Dalla distanza alla purezza",
+        "I blocchi della matrice ridotta",
+        "Due copie di una colonna casuale",
+        "Calcolare il termine diagonale",
+        "Il contributo delle colonne diverse",
+        "Il limite di disaccoppiamento",
+        "Il costo di una cancellazione in più",
+        "Le perdite sono casuali",
+        "Un blocco di mille qubit",
+        "Sommare la coda senza fattoriali",
+        "Un codice fissato prima dell’invio",
+        "La soglia asintotica",
+        "Cosa accade oltre metà delle perdite",
+        "Perché la capacità privata domina quella quantistica",
+        "Esercizio 7. Un limite per ogni configurazione",
+        "Soluzione 7. Ogni perdita raddoppia il limite",
+        "Tre richieste per la stessa linea",
+        "Dal tasso al numero di usi",
+        "Un canale che altera il segno",
+        "I due stati dell’ambiente",
+        "Ottimizzare per simmetria",
+        "Un errore certo è reversibile",
+        "Tornare alla perdita di energia",
+        "Perché bastano gli ingressi diagonali",
+        "Una prima ricerca per tentativi",
+        "Restringere l’intervallo con la derivata",
+        "Il massimo visto da vicino",
+        "Tre canali a confronto",
+        "Usare la stessa linea per due compiti",
+        "Un’altra risorsa sul tavolo",
+        "Produrre le coppie sulla stessa linea",
+        "Un controllo prima di citare una capacità",
+        "Esercizio 8. Due richieste simultanee",
+        "Soluzione 8. Come distribuire il margine",
+        "Guida alla lettura e passaggio al Modulo 16",
+        "Esercizi e soluzioni",
+        "Fonti e convenzioni"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Il segnale che manca a Bob",
+          "codice": "01"
+        },
+        {
+          "inizio": 22,
+          "titolo": "Nascondere una relazione tra lettere",
+          "codice": "02"
+        },
+        {
+          "inizio": 43,
+          "titolo": "Una riga per ciascun messaggio",
+          "codice": "03"
+        },
+        {
+          "inizio": 64,
+          "titolo": "Quanti bit restano privati",
+          "codice": "04"
+        },
+        {
+          "inizio": 85,
+          "titolo": "Due collaudi per lo stesso collegamento",
+          "codice": "05"
+        },
+        {
+          "inizio": 106,
+          "titolo": "Il criterio di disaccoppiamento",
+          "codice": "06"
+        },
+        {
+          "inizio": 127,
+          "titolo": "Il teorema di capacità quantistica",
+          "codice": "07"
+        },
+        {
+          "inizio": 148,
+          "titolo": "Tre richieste per la stessa linea",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Bob e ambiente",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 22,
+          "titolo": "Messaggi privati",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 43,
+          "titolo": "Copertura",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 64,
+          "titolo": "Capacità privata",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 85,
+          "titolo": "Trasmissione quantistica",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 106,
+          "titolo": "Disaccoppiamento",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 127,
+          "titolo": "Capacità quantistica",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 148,
+          "titolo": "Casi di studio",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e convenzioni"
     }
   ],
   "libri": {
@@ -10481,6 +11070,158 @@ window.CORSO = {
       "stampa": [
         662,
         666
+      ]
+    },
+    "w13.2": {
+      "libro": "W",
+      "sezione": "13.2",
+      "stampa": [
+        379,
+        383
+      ]
+    },
+    "w13.6": {
+      "libro": "W",
+      "sezione": "13.6",
+      "stampa": [
+        398,
+        404
+      ]
+    },
+    "w17.1": {
+      "libro": "W",
+      "sezione": "17.1",
+      "stampa": [
+        487,
+        489
+      ]
+    },
+    "w17.2": {
+      "libro": "W",
+      "sezione": "17.2",
+      "stampa": [
+        489,
+        491
+      ]
+    },
+    "w17.3": {
+      "libro": "W",
+      "sezione": "17.3",
+      "stampa": [
+        491,
+        495
+      ]
+    },
+    "w17.4": {
+      "libro": "W",
+      "sezione": "17.4",
+      "stampa": [
+        495,
+        501
+      ]
+    },
+    "w23.1": {
+      "libro": "W",
+      "sezione": "23.1",
+      "stampa": [
+        625,
+        627
+      ]
+    },
+    "w23.2": {
+      "libro": "W",
+      "sezione": "23.2",
+      "stampa": [
+        627,
+        628
+      ]
+    },
+    "w23.3": {
+      "libro": "W",
+      "sezione": "23.3",
+      "stampa": [
+        628,
+        636
+      ]
+    },
+    "w23.4": {
+      "libro": "W",
+      "sezione": "23.4",
+      "stampa": [
+        636,
+        638
+      ]
+    },
+    "w23.5": {
+      "libro": "W",
+      "sezione": "23.5",
+      "stampa": [
+        638,
+        641
+      ]
+    },
+    "w24.1": {
+      "libro": "W",
+      "sezione": "24.1",
+      "stampa": [
+        643,
+        645
+      ]
+    },
+    "w24.2": {
+      "libro": "W",
+      "sezione": "24.2",
+      "stampa": [
+        645,
+        646
+      ]
+    },
+    "w24.3": {
+      "libro": "W",
+      "sezione": "24.3",
+      "stampa": [
+        646,
+        647
+      ]
+    },
+    "w24.4": {
+      "libro": "W",
+      "sezione": "24.4",
+      "stampa": [
+        647,
+        654
+      ]
+    },
+    "w24.5": {
+      "libro": "W",
+      "sezione": "24.5",
+      "stampa": [
+        654,
+        656
+      ]
+    },
+    "w24.6": {
+      "libro": "W",
+      "sezione": "24.6",
+      "stampa": [
+        656,
+        662
+      ]
+    },
+    "w24.8": {
+      "libro": "W",
+      "sezione": "24.8",
+      "stampa": [
+        666,
+        673
+      ]
+    },
+    "w25.1": {
+      "libro": "W",
+      "sezione": "25.1",
+      "stampa": [
+        680,
+        682
       ]
     }
   },
