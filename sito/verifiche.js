@@ -1399,5 +1399,101 @@ window.VERIFICHE = {
   "M15.24": [
     "Con 60 usi ideali e 20 coppie già condivise quanti bit si inviano usando la codifica superdensa sulle 20 coppie?",
     "Venti usi danno 40 bit e i quaranta restanti altri 40. In tutto sono 80 bit."
+  ],
+  "M16.01": [
+    "Quanti qubit locali possiede Alice se condivide quaranta coppie di Bell con Bob?",
+    "Una metà per coppia dà 40 qubit locali. Altri 40 sono in mano a Bob."
+  ],
+  "M16.02": [
+    "Qual è la probabilità di leggere 11 dopo la decodifica di −⎪11⟩?",
+    "Il modulo quadrato di −1 è 1. La fase globale non cambia la misura."
+  ],
+  "M16.03": [
+    "Come si registra il consumo di otto ebit in venti usi?",
+    "La produzione è negativa. E = −8/20 = −0,4 ebit per uso."
+  ],
+  "M16.04": [
+    "Qual è il saldo di una distribuzione seguita da una codifica superdensa?",
+    "Una coppia è generata e poi spesa. Si consumano due invii di qubit e si ottengono due bit, per un saldo (2, −2, 0)."
+  ],
+  "M16.05": [
+    "Quale vincolo esclude il vettore (2, −1, 0)?",
+    "La somma C + Q + E vale 1. Per le conversioni unitarie deve essere al più zero."
+  ],
+  "M16.06": [
+    "Con due blocchi da quattro usi che consegnano (6, 0) e (4, 2), quali sono i tassi?",
+    "Si dividono 10 bit e 2 qubit per 8 usi. I tassi sono 1,25 e 0,25."
+  ],
+  "M16.07": [
+    "Con s = 0,3 dove si incontrano le due rette?",
+    "Il tasso classico è 2s = 0,6 e quello quantistico è 1 − s = 0,7."
+  ],
+  "M16.08": [
+    "Per 100 usi, 35 qubit e 15 ebit, quanti bit si inviano al massimo?",
+    "Restano 65 usi. Quindici sono densi e cinquanta ordinari. Si ottengono 30 + 50 = 80 bit."
+  ],
+  "M16.09": [
+    "Quante posizioni servono per 33 bit con coppie illimitate?",
+    "Sedici posizioni dense portano 32 bit. Ne serve un’altra ordinaria. In tutto sono 17."
+  ],
+  "M16.10": [
+    "Con b = 1 e f = 0,4, quanto vale j?",
+    "La semidifferenza è (1 − 0,4)/2 = 0,3 bit."
+  ],
+  "M16.11": [
+    "Con parte classica 0,2 e j = 0,35, quanto può valere C + Q + E?",
+    "Per questo insieme il terzo limite è 0,2 + 0,35 = 0,55."
+  ],
+  "M16.12": [
+    "Un blocco di cinque usi produce due qubit e consuma un ebit. Quali sono Q ed E?",
+    "Dividiamo per cinque e conserviamo i segni. Q = 0,4 ed E = −0,2."
+  ],
+  "M16.13": [
+    "Con p = 0,25 e λ = 0,4, quanto vale la parte classica?",
+    "La frazione classica è 0,6. Moltiplicandola per 0,75 troviamo 0,45 bit per uso."
+  ],
+  "M16.14": [
+    "Con p = 0,25 ed E = 0, quale Q massimo accompagna C = 0,45?",
+    "Risolviamo 0,45 + 1,5Q = 0,75. Resta Q = 0,30/1,5 = 0,20."
+  ],
+  "M16.15": [
+    "Con λ = 0,76 e p = 0,25, quanti ebit consuma il punto di partenza per uso?",
+    "Il prodotto pλ vale 0,19. Il saldo è E = −0,19."
+  ],
+  "M16.16": [
+    "Con a = 0,2 qual è la probabilità di uno nella seconda lettera?",
+    "I pesi della seconda lettera sono invertiti. La probabilità è 1 − 0,2 = 0,8."
+  ],
+  "M16.17": [
+    "Con traccia uno e determinante 0,0324 quanto vale la radice minore?",
+    "Il discriminante è 1 − 4 × 0,0324 = 0,8704. La radice minore è (1 − √0,8704)/2 ≈ 0,033524."
+  ],
+  "M16.18": [
+    "Perché il guadagno si annulla ad a = 1/2?",
+    "Le due lettere coincidono. C = 0 e le due strategie raggiungono lo stesso estremo quantistico."
+  ],
+  "M16.19": [
+    "Se I(A;B) vale 1,4 e I(A;F) vale 0,6, qual è il punto father?",
+    "Si dimezzano i due valori e si indica il consumo con segno negativo. Si ottiene C = 0, Q = 0,7 ed E = −0,3."
+  ],
+  "M16.20": [
+    "Qual è l’informazione mutua di una coppia pura con entropia locale 0,6?",
+    "Le due entropie locali coincidono e quella congiunta è nulla. La somma è 1,2 bit."
+  ],
+  "M16.21": [
+    "Per GHZ quanti bit classici servono per copia se si usa il teletrasporto nel protocollo?",
+    "Servono 0,5 qubit per copia, ciascuno al costo di due bit. Il costo è un bit per copia."
+  ],
+  "M16.22": [
+    "Con peso 0,9 qual è il valore del punto B?",
+    "B consegna 80 bit e 60 qubit. Il valore è 80 + 0,9 × 60 = 134."
+  ],
+  "M16.23": [
+    "Con peso 1,8 quali moltiplicatori danno il limite migliore?",
+    "I moltiplicatori sono 0,8 e 0,2. Il limite è 0,8 × 200 + 0,2 × 140 = 188, raggiunto da B."
+  ],
+  "M16.24": [
+    "Con peso 1,5 e un minimo di 105 bit, qual è l’ottimo nel progetto iniziale?",
+    "Restano al massimo 35 qubit. Con 40 usi densi, 25 ordinari e 35 quantistici il valore è 105 + 52,5 = 157,5."
   ]
 };

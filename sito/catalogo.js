@@ -9005,6 +9005,555 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e convenzioni"
+    },
+    {
+      "numero": 16,
+      "titolo": "Scambi fra risorse di comunicazione",
+      "pdf": "Slide/Modulo_16/Modulo_16.pdf",
+      "inglese": {
+        "titolo": "Communication resource trade-offs",
+        "pdf": "Slide/Modulo_16/Modulo_16_en.pdf"
+      },
+      "pagine": 128,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M16.01",
+          "titolo": "Un contratto per cento usi",
+          "da": 1,
+          "a": 6,
+          "letture": [
+            "w25.1"
+          ],
+          "approfondimenti": [
+            "w8.1",
+            "w26.1"
+          ]
+        },
+        {
+          "id": "M16.02",
+          "titolo": "Due bit per una coppia",
+          "da": 7,
+          "a": 11,
+          "letture": [
+            "w26.1"
+          ],
+          "approfondimenti": [
+            "w8.1",
+            "w22.3"
+          ]
+        },
+        {
+          "id": "M16.03",
+          "titolo": "Tassi e segni",
+          "da": 12,
+          "a": 16,
+          "letture": [
+            "w8.1"
+          ],
+          "approfondimenti": [
+            "w25.1",
+            "w26.1"
+          ]
+        },
+        {
+          "id": "M16.04",
+          "titolo": "Comporre le operazioni",
+          "da": 17,
+          "a": 22,
+          "letture": [
+            "w8.1"
+          ],
+          "approfondimenti": [
+            "w8.2",
+            "w26.1"
+          ]
+        },
+        {
+          "id": "M16.05",
+          "titolo": "Le tre disuguaglianze",
+          "da": 23,
+          "a": 27,
+          "letture": [
+            "w8.3"
+          ],
+          "approfondimenti": [
+            "w8.1",
+            "w8.2"
+          ]
+        },
+        {
+          "id": "M16.06",
+          "titolo": "Profili intermedi",
+          "da": 28,
+          "a": 32,
+          "letture": [
+            "w8.2"
+          ],
+          "approfondimenti": [
+            "w8.3",
+            "w25.1"
+          ]
+        },
+        {
+          "id": "M16.07",
+          "titolo": "Il confine del canale ideale",
+          "da": 33,
+          "a": 37,
+          "letture": [
+            "w25.2"
+          ],
+          "approfondimenti": [
+            "w8.3",
+            "w25.1"
+          ]
+        },
+        {
+          "id": "M16.08",
+          "titolo": "Dai limiti al protocollo",
+          "da": 38,
+          "a": 42,
+          "letture": [
+            "w25.1"
+          ],
+          "approfondimenti": [
+            "w8.2",
+            "w25.2"
+          ]
+        },
+        {
+          "id": "M16.09",
+          "titolo": "Arrotondamenti e restituzioni",
+          "da": 43,
+          "a": 48,
+          "letture": [
+            "w8.3"
+          ],
+          "approfondimenti": [
+            "w25.1",
+            "w25.2"
+          ]
+        },
+        {
+          "id": "M16.10",
+          "titolo": "Lo stato con una lettera classica",
+          "da": 49,
+          "a": 53,
+          "letture": [
+            "w22.5"
+          ],
+          "approfondimenti": [
+            "w25.1",
+            "w25.2"
+          ]
+        },
+        {
+          "id": "M16.11",
+          "titolo": "Le condizioni simultanee",
+          "da": 54,
+          "a": 58,
+          "letture": [
+            "w25.2"
+          ],
+          "approfondimenti": [
+            "w25.3",
+            "w25.4"
+          ]
+        },
+        {
+          "id": "M16.12",
+          "titolo": "Blocchi e regolarizzazione",
+          "da": 59,
+          "a": 64,
+          "letture": [
+            "w25.3"
+          ],
+          "approfondimenti": [
+            "w25.2",
+            "w25.4"
+          ]
+        },
+        {
+          "id": "M16.13",
+          "titolo": "Il parametro di cancellazione",
+          "da": 65,
+          "a": 69,
+          "letture": [
+            "w25.5"
+          ],
+          "approfondimenti": [
+            "w24.7",
+            "w22.5"
+          ]
+        },
+        {
+          "id": "M16.14",
+          "titolo": "Verificare un punto",
+          "da": 70,
+          "a": 74,
+          "letture": [
+            "w25.5"
+          ],
+          "approfondimenti": [
+            "w25.2",
+            "w24.7"
+          ]
+        },
+        {
+          "id": "M16.15",
+          "titolo": "Il costo dell’assistenza",
+          "da": 75,
+          "a": 80,
+          "letture": [
+            "w25.5"
+          ],
+          "approfondimenti": [
+            "w22.1",
+            "w25.3"
+          ]
+        },
+        {
+          "id": "M16.16",
+          "titolo": "Due lettere sul canale di sfasamento",
+          "da": 81,
+          "a": 85,
+          "letture": [
+            "w24.7"
+          ],
+          "approfondimenti": [
+            "w25.5",
+            "w22.5"
+          ]
+        },
+        {
+          "id": "M16.17",
+          "titolo": "Dallo spettro ai tassi",
+          "da": 86,
+          "a": 90,
+          "letture": [
+            "w25.5"
+          ],
+          "approfondimenti": [
+            "w13.5",
+            "w22.5"
+          ]
+        },
+        {
+          "id": "M16.18",
+          "titolo": "Il guadagno della codifica congiunta",
+          "da": 91,
+          "a": 96,
+          "letture": [
+            "w25.5"
+          ],
+          "approfondimenti": [
+            "w24.7",
+            "w25.2"
+          ]
+        },
+        {
+          "id": "M16.19",
+          "titolo": "Comunicazione assistita",
+          "da": 97,
+          "a": 102,
+          "letture": [
+            "w22.1"
+          ],
+          "approfondimenti": [
+            "w22.2",
+            "w26.3"
+          ]
+        },
+        {
+          "id": "M16.20",
+          "titolo": "Coppie imperfette",
+          "da": 103,
+          "a": 106,
+          "letture": [
+            "w22.3"
+          ],
+          "approfondimenti": [
+            "w22.4",
+            "w26.2"
+          ]
+        },
+        {
+          "id": "M16.21",
+          "titolo": "Trasferire uno stato",
+          "da": 107,
+          "a": 112,
+          "letture": [
+            "w22.4"
+          ],
+          "approfondimenti": [
+            "w26.2",
+            "w26.3"
+          ]
+        },
+        {
+          "id": "M16.22",
+          "titolo": "Il progetto dei cento usi",
+          "da": 113,
+          "a": 116,
+          "letture": [
+            "w25.1"
+          ],
+          "approfondimenti": [
+            "w8.3",
+            "w25.2"
+          ]
+        },
+        {
+          "id": "M16.23",
+          "titolo": "Certificare un ottimo",
+          "da": 117,
+          "a": 120,
+          "letture": [
+            "w25.2"
+          ],
+          "approfondimenti": [
+            "w8.3",
+            "w25.5"
+          ]
+        },
+        {
+          "id": "M16.24",
+          "titolo": "Una clausola aggiuntiva",
+          "da": 121,
+          "a": 128,
+          "letture": [
+            "w25.5"
+          ],
+          "approfondimenti": [
+            "w25.4",
+            "w26.3"
+          ]
+        }
+      ],
+      "titoli": [
+        "Scambi fra risorse di comunicazione",
+        "Una richiesta per cento invii",
+        "Indice del modulo",
+        "Tre unità per tre compiti",
+        "Una coppia da distribuire",
+        "Perché la coppia da sola non invia un bit",
+        "Quattro messaggi su una coppia",
+        "Leggere la parola undici",
+        "Il teletrasporto nella direzione opposta",
+        "Quattro rami di uguale peso",
+        "La fase immaginaria nel quarto ramo",
+        "Dai singoli invii al bilancio",
+        "Quaranta coppie per la codifica superdensa",
+        "Quale canale stiamo contando",
+        "Esercizio 1. Il punto intermedio",
+        "Soluzione 1. Dieci bit ancora da spiegare",
+        "Tre operazioni elementari",
+        "Quando una risorsa si cancella",
+        "Evitare un ragionamento circolare",
+        "Un bilancio con tre coefficienti",
+        "Scrivere il sistema lineare",
+        "Isolare gli altri due coefficienti",
+        "Il cono delle conversioni",
+        "Un tasso frazionario diventa un programma",
+        "Il primo controllo di impossibilità",
+        "Il valore della comunicazione quantistica",
+        "Il terzo vincolo è indipendente",
+        "Un punto su una faccia",
+        "Dalla faccia al segmento",
+        "Dividere il tempo con pesi diversi",
+        "Esercizio 2. Risalire al protocollo",
+        "Soluzione 2. Due coppie prodotte in anticipo",
+        "Una risorsa offerta dal canale",
+        "Fissare il consumo massimo",
+        "La frontiera con quaranta coppie",
+        "Calcolare il punto di cambio",
+        "Il controllo dei 120 bit",
+        "Ricavare una costruzione dal limite",
+        "Quando le coppie avanzano",
+        "Quando le coppie mancano",
+        "Il numero minimo di ebit",
+        "Il numero minimo di usi",
+        "Un bit dispari cambia il conto",
+        "Restituire parte dell’entanglement",
+        "Chiedere di produrre coppie",
+        "Leggere la pendenza in termini operativi",
+        "Esercizio 3. Una consegna con restituzione",
+        "Soluzione 3. Due modifiche equivalenti",
+        "Perché il rumore cambia il problema",
+        "Tre registri e un ambiente",
+        "La parte classica del segnale",
+        "Quanta correlazione resta al riferimento",
+        "Il protocollo di partenza",
+        "Le tre disuguaglianze dinamiche",
+        "Provare una consegna assegnata",
+        "Dagli scarti alle operazioni",
+        "Tre massimi presi separatamente",
+        "Una falsa previsione",
+        "Preparare più ingressi insieme",
+        "Il canale ideale come controllo",
+        "Azzerare il consumo netto",
+        "Valutare un obiettivo pesato",
+        "Esercizio 4. Dal punto assistito a un altro servizio",
+        "Soluzione 4. Sessanta bit aggiuntivi",
+        "Un parametro per dividere la linea",
+        "Quanta informazione porta la lettera",
+        "Dove va la correlazione della coppia",
+        "Tutte le disuguaglianze in funzione di un numero",
+        "Cercare un intervallo comune",
+        "Una consegna con margine",
+        "La previsione impossibile di pagina 58",
+        "Eliminare il parametro senza assistenza",
+        "Una frontiera ottenuta dividendo il tempo",
+        "Quando bastano quindici ebit ogni cento usi",
+        "Spendere ancora più coppie",
+        "Come si ottengono i sei qubit in più",
+        "Il punto oltre il quale le coppie avanzano",
+        "Controllare i due estremi del rumore",
+        "Esercizio 5. Una cancellazione su cinque",
+        "Soluzione 5. Il sessanta per cento del tempo",
+        "Una prova per la divisione del tempo",
+        "Una lettera e un qubit nello stesso segnale",
+        "La purificazione rende visibile il riferimento",
+        "Le direzioni che vede l’ambiente",
+        "Calcolare la matrice ambientale",
+        "Gli autovalori senza diagonalizzazione numerica",
+        "I tassi della codifica congiunta",
+        "Un confronto a parità di bit",
+        "Che cosa significano 82 qubit",
+        "Ripetere il conto per qualunque preparazione",
+        "Tracciare la curva dei tassi",
+        "La differenza fra la curva e la retta",
+        "Confrontare cinque scelte",
+        "Un controllo al massimo sfasamento",
+        "Esercizio 6. Una nuova miscela",
+        "Soluzione 6. Un guadagno di quattro millesimi",
+        "Due strade per lo stesso risultato",
+        "Prima i bit e poi il teletrasporto",
+        "La comunicazione quantistica assistita diretta",
+        "Perché il risparmio vale proprio 150",
+        "Quanto costa rinunciare all’assistenza",
+        "Tornare ai bit con la codifica superdensa",
+        "Se la coppia disponibile è imperfetta",
+        "Il denominatore del rendimento",
+        "Una miscela di coppie di Bell",
+        "Leggere la miscela come un errore classico",
+        "Trasferire una parte di uno stato condiviso",
+        "Il trasferimento di uno stato a tre qubit",
+        "I due casi estremi del trasferimento",
+        "Sostituire il canale con il teletrasporto",
+        "Esercizio 7. Un saldo negativo",
+        "Soluzione 7. Coppie che rimangono disponibili",
+        "Il progetto finale",
+        "Il poligono dei contratti",
+        "Tre protocolli da confrontare",
+        "Se un qubit vale meno di un bit",
+        "Un qubit vale un bit e mezzo",
+        "Tutti i pesi intermedi",
+        "Quando prevale il servizio quantistico",
+        "Due prezzi con molte soluzioni",
+        "Una clausola di servizio minimo",
+        "Cosa cambia se la linea perde segnali",
+        "Come difendere un progetto",
+        "Esercizio 8. Presentare un’offerta",
+        "Soluzione 8. Il prezzo di cinque bit garantiti",
+        "Guida alla lettura e conclusione del corso",
+        "Esercizi e soluzioni",
+        "Fonti e convenzioni"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Una richiesta per cento invii",
+          "codice": "01"
+        },
+        {
+          "inizio": 17,
+          "titolo": "Tre operazioni elementari",
+          "codice": "02"
+        },
+        {
+          "inizio": 33,
+          "titolo": "Una risorsa offerta dal canale",
+          "codice": "03"
+        },
+        {
+          "inizio": 49,
+          "titolo": "Perché il rumore cambia il problema",
+          "codice": "04"
+        },
+        {
+          "inizio": 65,
+          "titolo": "Un parametro per dividere la linea",
+          "codice": "05"
+        },
+        {
+          "inizio": 81,
+          "titolo": "Una prova per la divisione del tempo",
+          "codice": "06"
+        },
+        {
+          "inizio": 97,
+          "titolo": "Due strade per lo stesso risultato",
+          "codice": "07"
+        },
+        {
+          "inizio": 113,
+          "titolo": "Il progetto finale",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Bit, qubit ed ebit",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 17,
+          "titolo": "Conversioni fra risorse",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 33,
+          "titolo": "Il canale ideale",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 49,
+          "titolo": "Capacità dinamica",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 65,
+          "titolo": "Cancellazione",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 81,
+          "titolo": "Sfasamento",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 97,
+          "titolo": "Protocolli assistiti",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 113,
+          "titolo": "Progetto finale",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e convenzioni"
     }
   ],
   "libri": {
@@ -11222,6 +11771,110 @@ window.CORSO = {
       "stampa": [
         680,
         682
+      ]
+    },
+    "w8.2": {
+      "libro": "W",
+      "sezione": "8.2",
+      "stampa": [
+        221,
+        222
+      ]
+    },
+    "w8.3": {
+      "libro": "W",
+      "sezione": "8.3",
+      "stampa": [
+        222,
+        226
+      ]
+    },
+    "w22.1": {
+      "libro": "W",
+      "sezione": "22.1",
+      "stampa": [
+        601,
+        606
+      ]
+    },
+    "w22.2": {
+      "libro": "W",
+      "sezione": "22.2",
+      "stampa": [
+        606,
+        607
+      ]
+    },
+    "w22.4": {
+      "libro": "W",
+      "sezione": "22.4",
+      "stampa": [
+        610,
+        614
+      ]
+    },
+    "w22.5": {
+      "libro": "W",
+      "sezione": "22.5",
+      "stampa": [
+        614,
+        622
+      ]
+    },
+    "w25.2": {
+      "libro": "W",
+      "sezione": "25.2",
+      "stampa": [
+        682,
+        687
+      ]
+    },
+    "w25.3": {
+      "libro": "W",
+      "sezione": "25.3",
+      "stampa": [
+        687,
+        688
+      ]
+    },
+    "w25.4": {
+      "libro": "W",
+      "sezione": "25.4",
+      "stampa": [
+        688,
+        699
+      ]
+    },
+    "w25.5": {
+      "libro": "W",
+      "sezione": "25.5",
+      "stampa": [
+        699,
+        715
+      ]
+    },
+    "w26.1": {
+      "libro": "W",
+      "sezione": "26.1",
+      "stampa": [
+        718,
+        718
+      ]
+    },
+    "w26.2": {
+      "libro": "W",
+      "sezione": "26.2",
+      "stampa": [
+        718,
+        719
+      ]
+    },
+    "w26.3": {
+      "libro": "W",
+      "sezione": "26.3",
+      "stampa": [
+        719,
+        722
       ]
     }
   },
