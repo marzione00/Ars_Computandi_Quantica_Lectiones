@@ -38,7 +38,7 @@
 
 [Avanzati 11 · Il codice di Shor a nove qubit](Avanzati_11/README.md) · [PDF italiano](Avanzati_11/Avanzati_11.pdf) · [English PDF](Avanzati_11/Avanzati_11_en.pdf) · [Notebook IT/EN](Avanzati_11/Avanzati_11_Notebook.zip)
 
-[Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Indice del Modulo 09](Modulo_09/README.md) · [Indice del Modulo 10](Modulo_10/README.md) · [Indice del Modulo 11](Modulo_11/README.md) · [Indice del Modulo 12](Modulo_12/README.md) · [Indice del Modulo 13](Modulo_13/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
+[Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Indice del Modulo 09](Modulo_09/README.md) · [Indice del Modulo 10](Modulo_10/README.md) · [Indice del Modulo 11](Modulo_11/README.md) · [Indice del Modulo 12](Modulo_12/README.md) · [Indice del Modulo 13](Modulo_13/README.md) · [Indice del Modulo 14](Modulo_14/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |
 | --- | --- | --- | ---: | ---: | --- |
@@ -55,10 +55,11 @@
 | 11 | [Entropia, correlazioni e recupero](Modulo_11/Modulo_11.pdf) | [Entropy, correlations, and recovery](Modulo_11/Modulo_11_en.pdf) | 24 | 176 | Ars Computandi Quantica |
 | 12 | [Tipicità e compressione di Schumacher](Modulo_12/Modulo_12.pdf) | [Typicality and Schumacher compression](Modulo_12/Modulo_12_en.pdf) | 24 | 146 | Ars Computandi Quantica |
 | 13 | [Entanglement come risorsa](Modulo_13/Modulo_13.pdf) | [Entanglement as a resource](Modulo_13/Modulo_13_en.pdf) | 24 | 136 | Ars Computandi Quantica |
+| 14 | [Messaggi classici su canali quantistici](Modulo_14/Modulo_14.pdf) | [Classical messages over quantum channels](Modulo_14/Modulo_14_en.pdf) | 24 | 154 | Ars Computandi Quantica |
 
 ## Compilare i moduli
 
-I sorgenti LaTeX Beamer dei tredici moduli si trovano nella cartella [Sorgenti](../Sorgenti/), insieme ai disegni, ai caratteri e al marchio. La [guida ai sorgenti](../Sorgenti/README.md) indica i pacchetti necessari e i comandi. Questa cartella contiene i PDF pubblicati e i materiali di studio di ciascun modulo.
+I sorgenti LaTeX Beamer dei quattordici moduli si trovano nella cartella [Sorgenti](../Sorgenti/), insieme ai disegni, ai caratteri e al marchio. La [guida ai sorgenti](../Sorgenti/README.md) indica i pacchetti necessari e i comandi. Questa cartella contiene i PDF pubblicati e i materiali di studio di ciascun modulo.
 
 Per aggiornare un PDF pubblicato si usa, dalla radice della repository, il programma seguente. La compilazione avviene in una cartella temporanea e il PDF viene sostituito dopo i controlli.
 

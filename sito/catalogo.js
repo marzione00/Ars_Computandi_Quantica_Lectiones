@@ -7841,6 +7841,581 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e convenzioni"
+    },
+    {
+      "numero": 14,
+      "titolo": "Messaggi classici su canali quantistici",
+      "pdf": "Slide/Modulo_14/Modulo_14.pdf",
+      "inglese": {
+        "titolo": "Classical messages over quantum channels",
+        "pdf": "Slide/Modulo_14/Modulo_14_en.pdf"
+      },
+      "pagine": 154,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M14.01",
+          "titolo": "Due segnali e un ricevitore",
+          "da": 1,
+          "a": 5,
+          "letture": [
+            "w20.1"
+          ],
+          "approfondimenti": [
+            "w9.1",
+            "w13.1"
+          ]
+        },
+        {
+          "id": "M14.02",
+          "titolo": "Dalla tabella alle informazioni",
+          "da": 6,
+          "a": 12,
+          "letture": [
+            "w13.1"
+          ],
+          "approfondimenti": [
+            "w20.1",
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M14.03",
+          "titolo": "Successo e bit per uso",
+          "da": 13,
+          "a": 19,
+          "letture": [
+            "w20.1"
+          ],
+          "approfondimenti": [
+            "w13.1",
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M14.04",
+          "titolo": "Lo spettro della media",
+          "da": 20,
+          "a": 24,
+          "letture": [
+            "w13.3"
+          ],
+          "approfondimenti": [
+            "w11.1",
+            "w20.1"
+          ]
+        },
+        {
+          "id": "M14.05",
+          "titolo": "Il limite di Holevo",
+          "da": 25,
+          "a": 31,
+          "letture": [
+            "w13.3"
+          ],
+          "approfondimenti": [
+            "w11.8",
+            "w11.9"
+          ]
+        },
+        {
+          "id": "M14.06",
+          "titolo": "Probabilità, geometria e rumore",
+          "da": 32,
+          "a": 38,
+          "letture": [
+            "w13.3"
+          ],
+          "approfondimenti": [
+            "w20.1",
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M14.07",
+          "titolo": "Ripetizione e costo per uso",
+          "da": 39,
+          "a": 44,
+          "letture": [
+            "w20.2"
+          ],
+          "approfondimenti": [
+            "w20.1",
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M14.08",
+          "titolo": "Il codice di parità e la matrice di Gram",
+          "da": 45,
+          "a": 50,
+          "letture": [
+            "w16.4"
+          ],
+          "approfondimenti": [
+            "w20.2",
+            "w13.3"
+          ]
+        },
+        {
+          "id": "M14.09",
+          "titolo": "Una misura su tre qubit",
+          "da": 51,
+          "a": 57,
+          "letture": [
+            "w16.4"
+          ],
+          "approfondimenti": [
+            "w20.1",
+            "w20.2"
+          ]
+        },
+        {
+          "id": "M14.10",
+          "titolo": "Test che condividono una direzione",
+          "da": 58,
+          "a": 64,
+          "letture": [
+            "w16.2"
+          ],
+          "approfondimenti": [
+            "w16.1",
+            "w16.4"
+          ]
+        },
+        {
+          "id": "M14.11",
+          "titolo": "Il contributo dei concorrenti",
+          "da": 65,
+          "a": 70,
+          "letture": [
+            "w16.3"
+          ],
+          "approfondimenti": [
+            "w9.4",
+            "w16.4"
+          ]
+        },
+        {
+          "id": "M14.12",
+          "titolo": "Dalla media al messaggio peggiore",
+          "da": 71,
+          "a": 76,
+          "letture": [
+            "w16.5"
+          ],
+          "approfondimenti": [
+            "w16.3",
+            "w16.4"
+          ]
+        },
+        {
+          "id": "M14.13",
+          "titolo": "I due sottospazi tipici",
+          "da": 77,
+          "a": 83,
+          "letture": [
+            "w20.3"
+          ],
+          "approfondimenti": [
+            "w15.1",
+            "w15.2"
+          ]
+        },
+        {
+          "id": "M14.14",
+          "titolo": "Un codice per mille usi",
+          "da": 84,
+          "a": 90,
+          "letture": [
+            "w20.3"
+          ],
+          "approfondimenti": [
+            "w16.3",
+            "w15.1"
+          ]
+        },
+        {
+          "id": "M14.15",
+          "titolo": "Fano e il converso",
+          "da": 91,
+          "a": 95,
+          "letture": [
+            "w20.3"
+          ],
+          "approfondimenti": [
+            "w11.9",
+            "w13.3"
+          ]
+        },
+        {
+          "id": "M14.16",
+          "titolo": "Ottimizzazione su più usi",
+          "da": 96,
+          "a": 102,
+          "letture": [
+            "w20.5"
+          ],
+          "approfondimenti": [
+            "w20.3",
+            "w13.3"
+          ]
+        },
+        {
+          "id": "M14.17",
+          "titolo": "Tre modelli di rumore",
+          "da": 103,
+          "a": 108,
+          "letture": [
+            "w20.4"
+          ],
+          "approfondimenti": [
+            "w13.3",
+            "w20.3"
+          ]
+        },
+        {
+          "id": "M14.18",
+          "titolo": "Recuperare un bit cancellato",
+          "da": 109,
+          "a": 114,
+          "letture": [
+            "w20.4"
+          ],
+          "approfondimenti": [
+            "w20.3",
+            "w21.6"
+          ]
+        },
+        {
+          "id": "M14.19",
+          "titolo": "Capacità con entanglement condiviso",
+          "da": 115,
+          "a": 119,
+          "letture": [
+            "w21.3"
+          ],
+          "approfondimenti": [
+            "w13.4",
+            "w21.2"
+          ]
+        },
+        {
+          "id": "M14.20",
+          "titolo": "Due capacità per la cancellazione",
+          "da": 120,
+          "a": 124,
+          "letture": [
+            "w21.6"
+          ],
+          "approfondimenti": [
+            "w21.3",
+            "w22.3"
+          ]
+        },
+        {
+          "id": "M14.21",
+          "titolo": "Dimostrare il tasso assistito",
+          "da": 125,
+          "a": 133,
+          "letture": [
+            "w21.4"
+          ],
+          "approfondimenti": [
+            "w21.5",
+            "w15.3"
+          ]
+        },
+        {
+          "id": "M14.22",
+          "titolo": "Il rango delle righe ricevute",
+          "da": 134,
+          "a": 139,
+          "letture": [
+            "w20.4"
+          ],
+          "approfondimenti": [
+            "w20.2",
+            "w21.6"
+          ]
+        },
+        {
+          "id": "M14.23",
+          "titolo": "Inviare 120 bit con cento coppie",
+          "da": 140,
+          "a": 142,
+          "letture": [
+            "w21.6"
+          ],
+          "approfondimenti": [
+            "w20.4",
+            "w21.3"
+          ]
+        },
+        {
+          "id": "M14.24",
+          "titolo": "Rumore di Pauli e risorse finite",
+          "da": 143,
+          "a": 154,
+          "letture": [
+            "w21.6"
+          ],
+          "approfondimenti": [
+            "w22.3",
+            "w24.7"
+          ]
+        }
+      ],
+      "titoli": [
+        "Messaggi classici su canali quantistici",
+        "Una lettera corretta nove volte su dieci",
+        "Indice del modulo",
+        "Tre registri, tre domande",
+        "Il primo ricevitore legge nella base Z",
+        "Da mille invii alle probabilità congiunte",
+        "Quando Bob legge zero",
+        "Quanti bit restano incerti?",
+        "Due modi per calcolare l’informazione",
+        "Il risultato della misura in Z",
+        "Ruotare la base del ricevitore",
+        "Quattro ampiezze e quattro probabilità",
+        "Il nuovo registro delle letture",
+        "Da novecento risposte esatte a 0,531 bit",
+        "Un ricevitore che a volte tace",
+        "Se il ricevitore dimentica il simbolo",
+        "Una sorgente sbilanciata",
+        "Esercizio 1. Duecento seconde lettere",
+        "Soluzione 1. La colonna con 260 letture",
+        "Prima di accendere il rivelatore",
+        "Le due matrici di ingresso",
+        "Mediare le quattro entrate",
+        "Due autovalori da una sola equazione",
+        "Una base che cancella la lettera",
+        "Conservare una copia classica della scelta",
+        "Separare due contributi all’entropia",
+        "La quantità di Holevo",
+        "Due numeri per lo stesso alfabeto",
+        "Perché una misura non supera il limite",
+        "Un caso in cui il limite è raggiunto",
+        "Una stessa media con messaggi diversi",
+        "Se cambia la frequenza della seconda lettera",
+        "Due sorgenti con lo stesso spettro",
+        "Quanto conta la sovrapposizione?",
+        "Due letture al variare della geometria",
+        "Un po’ di rumore prima della lettura",
+        "Esercizio 2. Il rivelatore dopo il rumore",
+        "Soluzione 2. Sommare gli errori dei due rami",
+        "La lettera diventa una parola",
+        "Il tasso dichiarato dal codice",
+        "Quale errore stiamo contando?",
+        "Ripetere una lettera tre volte",
+        "Leggere insieme i tre qubit",
+        "Pagare ogni uso del canale",
+        "Quattro parole con parità pari",
+        "Dal numero di differenze al prodotto interno",
+        "Una matrice di quattro righe per otto dimensioni",
+        "Una direzione speciale e tre ortogonali",
+        "Costruire quattro direzioni di misura",
+        "Dove si leggono le ampiezze",
+        "La prima colonna del ricevitore",
+        "Se Alice cambia messaggio",
+        "Quanti bit porta la parola di tre segnali?",
+        "Un alfabeto con lettere più vicine",
+        "Il confronto corretto tra i due codici",
+        "Esercizio 3. Controllare i casi limite",
+        "Soluzione 3. Dall’identità a un solo raggio",
+        "Quante parole possiamo separare?",
+        "Otto messaggi distinguibili con certezza",
+        "Un solo posto condiviso",
+        "Perché i proiettori non bastano",
+        "La misura normalizzata",
+        "Quando la somma ha un nucleo",
+        "Un test per ogni parola possibile",
+        "Le ipotesi del lemma di impacchettamento",
+        "Come interpretare la scala D",
+        "Estrarre un codice a caso",
+        "Separare due cause di errore",
+        "Il disturbo dovuto alla prima proiezione",
+        "Quanto pesa una parola concorrente?",
+        "Il limite sull’errore medio",
+        "Se raddoppiamo la lista",
+        "Scegliere una lista e tenerla fissa",
+        "Scartare i messaggi peggiori",
+        "Esercizio 4. Quante parole ammette il limite?",
+        "Soluzione 4. Il sedicesimo messaggio",
+        "Dal limite di lettura alla capacità",
+        "Quali sequenze deve leggere Bob?",
+        "Due entropie per dimensionare il codice",
+        "Il proiettore globale",
+        "Il proiettore della singola parola",
+        "Dalla media alle parole ammesse",
+        "Rinormalizzare la distribuzione",
+        "Dove compare il tasso di Holevo",
+        "Un esempio con uscite miste",
+        "Un blocco che possiamo calcolare interamente",
+        "Tradurre la fascia in un conteggio",
+        "La massa dei conteggi esclusi",
+        "Mettere insieme i due errori",
+        "Una garanzia per ciascun messaggio",
+        "Il converso comincia da un errore classico",
+        "Nessuna misura può superare il blocco",
+        "Sommare i contributi degli usi",
+        "Esercizio 5. Ottanta bit in cento usi",
+        "Soluzione 5. Un tetto per il numero di bit",
+        "Quando Alice sceglie anche gli stati",
+        "La libertà di cambiare alfabeto",
+        "Che cosa può essere congiunto?",
+        "Dove si interrompe la prova precedente",
+        "Trattare più usi come un solo canale",
+        "Perché compare un limite",
+        "La capacità classica senza assistenza",
+        "Perdere la fase senza perdere la lettera",
+        "Un canale che sostituisce il segnale",
+        "Confrontare due alfabeti nello stesso rumore",
+        "Il canale di cancellazione",
+        "Il registro di uscita ha tre livelli",
+        "Anche ingressi congiunti hanno un limite",
+        "La capacità della cancellazione",
+        "Recuperare un simbolo per parità",
+        "Quanto spesso la ricostruzione è certa?",
+        "Se Bob deve dare comunque una risposta",
+        "Esercizio 6. Perdere metà dei segnali",
+        "Soluzione 6. Quattro configurazioni favorevoli",
+        "Che cosa possiede Bob prima dell’invio?",
+        "Seguire la metà che viaggia",
+        "Il teorema di capacità assistita",
+        "Un qubit perfetto e due entropie locali",
+        "Perché quattro messaggi restano distinguibili",
+        "Due rami ortogonali dopo il canale",
+        "Calcolare le tre entropie",
+        "Ottimizzare su tutti gli ingressi",
+        "Due capacità della stessa fibra",
+        "Un codice esplicito per l’alfabeto assistito",
+        "Il converso assistito in un solo passo",
+        "Sommare i guadagni di Bob",
+        "Avvicinarsi al limite con uno stato assegnato",
+        "Variare la lettera senza cambiare l’entropia",
+        "Scegliere le operazioni dentro ogni tipo",
+        "Quanto resta della correlazione nella media?",
+        "Il costo del tipo scompare per uso",
+        "Esercizio 7. Una coppia non massimale",
+        "Soluzione 7. Il costo della coppia scelta",
+        "Cento invii sono sufficienti?",
+        "La parità scritta come matrice",
+        "Due arrivi che dicono la stessa cosa",
+        "Scegliere la matrice con lanci di moneta",
+        "La probabilità di rango pieno",
+        "Mediare sul numero di arrivi",
+        "Aumentare il blocco a tasso fisso",
+        "Aumentare i bit lasciando cento invii",
+        "Se ogni arrivo consegna due bit",
+        "Quando il rumore cambia il messaggio",
+        "Quattro risposte nella base di Bell",
+        "Calcolare l’entropia dei quattro errori",
+        "Perché conviene leggere i due bit insieme",
+        "Lo stesso calcolo attraverso le entropie",
+        "Contare anche le coppie disponibili",
+        "Lo stesso qubit visto dall’ambiente",
+        "Esercizio 8. Dividere un budget di venti invii",
+        "Soluzione 8. Ventotto bit su venti qubit",
+        "Guida alla lettura e passaggio al Modulo 15",
+        "Esercizi e soluzioni",
+        "Fonti e convenzioni"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Una lettera corretta nove volte su dieci",
+          "codice": "01"
+        },
+        {
+          "inizio": 20,
+          "titolo": "Prima di accendere il rivelatore",
+          "codice": "02"
+        },
+        {
+          "inizio": 39,
+          "titolo": "La lettera diventa una parola",
+          "codice": "03"
+        },
+        {
+          "inizio": 58,
+          "titolo": "Quante parole possiamo separare?",
+          "codice": "04"
+        },
+        {
+          "inizio": 77,
+          "titolo": "Dal limite di lettura alla capacità",
+          "codice": "05"
+        },
+        {
+          "inizio": 96,
+          "titolo": "Quando Alice sceglie anche gli stati",
+          "codice": "06"
+        },
+        {
+          "inizio": 115,
+          "titolo": "Che cosa possiede Bob prima dell’invio?",
+          "codice": "07"
+        },
+        {
+          "inizio": 134,
+          "titolo": "Cento invii sono sufficienti?",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Lettura individuale",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 20,
+          "titolo": "Quantità di Holevo",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 39,
+          "titolo": "Codici a blocchi",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 58,
+          "titolo": "Impacchettamento",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 77,
+          "titolo": "Teorema HSW",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 96,
+          "titolo": "Capacità classica",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 115,
+          "titolo": "Entanglement condiviso",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 134,
+          "titolo": "Casi di studio",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e convenzioni"
     }
   ],
   "libri": {
@@ -9746,6 +10321,166 @@ window.CORSO = {
       "stampa": [
         607,
         610
+      ]
+    },
+    "w13.1": {
+      "libro": "W",
+      "sezione": "13.1",
+      "stampa": [
+        372,
+        379
+      ]
+    },
+    "w13.4": {
+      "libro": "W",
+      "sezione": "13.4",
+      "stampa": [
+        389,
+        393
+      ]
+    },
+    "w15.2": {
+      "libro": "W",
+      "sezione": "15.2",
+      "stampa": [
+        454,
+        464
+      ]
+    },
+    "w16.1": {
+      "libro": "W",
+      "sezione": "16.1",
+      "stampa": [
+        468,
+        468
+      ]
+    },
+    "w16.2": {
+      "libro": "W",
+      "sezione": "16.2",
+      "stampa": [
+        468,
+        471
+      ]
+    },
+    "w16.3": {
+      "libro": "W",
+      "sezione": "16.3",
+      "stampa": [
+        471,
+        472
+      ]
+    },
+    "w16.4": {
+      "libro": "W",
+      "sezione": "16.4",
+      "stampa": [
+        472,
+        478
+      ]
+    },
+    "w16.5": {
+      "libro": "W",
+      "sezione": "16.5",
+      "stampa": [
+        478,
+        480
+      ]
+    },
+    "w20.1": {
+      "libro": "W",
+      "sezione": "20.1",
+      "stampa": [
+        543,
+        546
+      ]
+    },
+    "w20.2": {
+      "libro": "W",
+      "sezione": "20.2",
+      "stampa": [
+        546,
+        548
+      ]
+    },
+    "w20.3": {
+      "libro": "W",
+      "sezione": "20.3",
+      "stampa": [
+        548,
+        556
+      ]
+    },
+    "w20.4": {
+      "libro": "W",
+      "sezione": "20.4",
+      "stampa": [
+        556,
+        565
+      ]
+    },
+    "w20.5": {
+      "libro": "W",
+      "sezione": "20.5",
+      "stampa": [
+        565,
+        568
+      ]
+    },
+    "w21.1": {
+      "libro": "W",
+      "sezione": "21.1",
+      "stampa": [
+        573,
+        574
+      ]
+    },
+    "w21.2": {
+      "libro": "W",
+      "sezione": "21.2",
+      "stampa": [
+        574,
+        577
+      ]
+    },
+    "w21.3": {
+      "libro": "W",
+      "sezione": "21.3",
+      "stampa": [
+        577,
+        578
+      ]
+    },
+    "w21.4": {
+      "libro": "W",
+      "sezione": "21.4",
+      "stampa": [
+        578,
+        586
+      ]
+    },
+    "w21.5": {
+      "libro": "W",
+      "sezione": "21.5",
+      "stampa": [
+        586,
+        592
+      ]
+    },
+    "w21.6": {
+      "libro": "W",
+      "sezione": "21.6",
+      "stampa": [
+        592,
+        597
+      ]
+    },
+    "w24.7": {
+      "libro": "W",
+      "sezione": "24.7",
+      "stampa": [
+        662,
+        666
       ]
     }
   },

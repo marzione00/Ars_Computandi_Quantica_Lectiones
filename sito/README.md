@@ -11,7 +11,7 @@ La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScr
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i tredici file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i quattordici file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -72,6 +72,12 @@ Il simulatore compare nelle lezioni M12.03, M12.15, M12.17, M12.18, M12.20 e M12
 Le lezioni M13.01–M13.24 coprono le 136 pagine di ciascuna edizione. Gli otto capitoli iniziano alle pagine 2, 18, 35, 52, 69, 86, 103 e 120. Seguono la guida, gli esercizi e le fonti.
 
 Il simulatore è nelle lezioni M13.12–M13.15, M13.17, M13.18 e M13.20. Con quattro coppie, peso minore 0,2 e due ebit, il protocollo per tipo produce in media 0,2944 ebit per coppia in ingresso. La probabilità di ottenerne almeno due è 0,5888. Nel verso opposto due ebit consentono una fedeltà ottima di 0,7168. Il pulsante “Due copie” riprende la misura del quarto capitolo.
+
+## Modulo 14
+
+Le lezioni M14.01–M14.24 coprono le 154 pagine di ciascuna edizione. Gli otto capitoli iniziano alle pagine 2, 20, 39, 58, 77, 96, 115 e 134. Seguono la guida, gli esercizi e le fonti.
+
+Il simulatore è nelle lezioni M14.03, M14.05, M14.06, M14.08, M14.09, M14.14, M14.18, M14.20 e M14.22–M14.24. Con “Due lettere” si confrontano la misura di Helstrom, il codice di parità e la capacità del canale cq binario puro. Con “Cancellazioni” si distingue la probabilità di ricevere abbastanza equazioni dalla probabilità di poterle risolvere in modo univoco. Le medie si riferiscono a matrici binarie casuali, con elementi indipendenti ed equiprobabili.
 
 ## Revisione di un modulo
 

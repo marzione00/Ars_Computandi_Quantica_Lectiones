@@ -2,7 +2,7 @@
 
 **Marzio De Corato e Danilo Bruschi** · Università degli Studi di Milano
 
-[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 05](Slide/Modulo_05/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Studia il Modulo 09](Slide/Modulo_09/README.md) · [Studia il Modulo 10](Slide/Modulo_10/README.md) · [Studia il Modulo 11](Slide/Modulo_11/README.md) · [Studia il Modulo 12](Slide/Modulo_12/README.md) · [Studia il Modulo 13](Slide/Modulo_13/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti TeX e compilazione](Sorgenti/README.md)
+[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 05](Slide/Modulo_05/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Studia il Modulo 09](Slide/Modulo_09/README.md) · [Studia il Modulo 10](Slide/Modulo_10/README.md) · [Studia il Modulo 11](Slide/Modulo_11/README.md) · [Studia il Modulo 12](Slide/Modulo_12/README.md) · [Studia il Modulo 13](Slide/Modulo_13/README.md) · [Studia il Modulo 14](Slide/Modulo_14/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti TeX e compilazione](Sorgenti/README.md)
 
 ## Aprire il corso
 
@@ -29,6 +29,7 @@ Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina cor
 | 11 | [Entropia, correlazioni e recupero](Slide/Modulo_11/Modulo_11.pdf) | [Entropy, correlations, and recovery](Slide/Modulo_11/Modulo_11_en.pdf) | 24 | 176 | Ars Computandi Quantica |
 | 12 | [Tipicità e compressione di Schumacher](Slide/Modulo_12/Modulo_12.pdf) | [Typicality and Schumacher compression](Slide/Modulo_12/Modulo_12_en.pdf) | 24 | 146 | Ars Computandi Quantica |
 | 13 | [Entanglement come risorsa](Slide/Modulo_13/Modulo_13.pdf) | [Entanglement as a resource](Slide/Modulo_13/Modulo_13_en.pdf) | 24 | 136 | Ars Computandi Quantica |
+| 14 | [Messaggi classici su canali quantistici](Slide/Modulo_14/Modulo_14.pdf) | [Classical messages over quantum channels](Slide/Modulo_14/Modulo_14_en.pdf) | 24 | 154 | Ars Computandi Quantica |
 
 Le due edizioni hanno la stessa numerazione: la pagina 120 del testo inglese traduce la pagina 120 di quello italiano, con le stesse figure.
 

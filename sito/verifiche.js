@@ -1207,5 +1207,101 @@ window.VERIFICHE = {
   "M13.24": [
     "Con quattro invii superdensi e cancellazioni indipendenti di probabilità 1/4, qual è la probabilità di ricevere tutti gli otto bit?",
     "Servono quattro arrivi. Moltiplichiamo le probabilità e otteniamo (3/4)⁴ = 81/256 ≈ 0,31641. Il numero medio di bit letti è invece 4 × 2 × 0,75 = 6."
+  ],
+  "M14.01": [
+    "Alice invia la seconda lettera. Quanto spesso Bob legge zero nella base Z?",
+    "L’ampiezza su zero è 0,6. La probabilità è 0,6² = 0,36. Dei 500 invii della seconda lettera ci aspettiamo 180 zeri."
+  ],
+  "M14.02": [
+    "Se Bob legge zero in Z, quanto è probabile che sia partita la seconda lettera con ingresso uniforme?",
+    "Tra i 680 zeri attesi ce ne sono 180 dovuti a b. Dividiamo 180 per 680 e otteniamo 9/34, circa 0,26471."
+  ],
+  "M14.03": [
+    "Una lettura binaria simmetrica con errore 0,1 dà 0,9 bit per uso uniforme?",
+    "Il successo è 0,9. Per i bit sottraiamo l’entropia dell’errore da un bit. Il risultato è 1 − 0,46900 ≈ 0,53100 bit per uso."
+  ],
+  "M14.04": [
+    "La matrice media ha traccia uno e determinante 0,16. Quali sono gli autovalori?",
+    "Il discriminante vale 1 − 4 × 0,16 = 0,36. La radice è 0,6. Sommando e sottraendo 0,6 da uno e dividendo per due otteniamo 0,8 e 0,2."
+  ],
+  "M14.05": [
+    "Due lettere pure uniformi producono spettro medio 0,8 e 0,2. Quanto vale χ?",
+    "Le due entropie condizionate sono nulle. L’entropia della media è 0,25754 + 0,46439 ≈ 0,72193 bit. Questo è anche χ."
+  ],
+  "M14.06": [
+    "Se c = 0,8 e le due lettere pure sono equiprobabili, quanto vale la differenza tra χ e la lettura di Helstrom?",
+    "Lo spettro medio è 0,9 e 0,1, mentre l’errore vale 0,2. Sottraiamo 1 − h₂(0,2) da h₂(0,1) e otteniamo circa 0,19092 bit."
+  ],
+  "M14.07": [
+    "Con tre copie, quale errore dà la maggioranza su letture indipendenti di errore 0,1?",
+    "Due errori hanno probabilità 3 × 0,1² × 0,9 = 0,027. Tre errori aggiungono 0,001. La somma è 0,028."
+  ],
+  "M14.08": [
+    "Perché ogni entrata fuori diagonale di G vale 0,36 per le lettere del Modulo 09?",
+    "Le parole distinte differiscono in due posizioni. Il prodotto interno dei tre fattori è 1 × 0,6 × 0,6 = 0,36. La diagonale vale uno."
+  ],
+  "M14.09": [
+    "La misura di parità con c = 0,8 dà 0,85572 bit per blocco. Supera la lettura individuale di 0,27807 bit per uso?",
+    "Dividiamo per tre e otteniamo 0,28524 bit per uso. Il vantaggio rispetto alla lettura singola è circa 0,00717 bit per uso."
+  ],
+  "M14.10": [
+    "Due test diagonali accettano entrambi con certezza la direzione centrale. Come viene ripartito il peso?",
+    "La somma vale due su quell’asse. Moltiplicare a sinistra e a destra per 1/√2 lascia a ciascun test un peso pari a 1/2."
+  ],
+  "M14.11": [
+    "Se d = 4 e D = 4096, quanto valgono sette concorrenti nel limite medio di impacchettamento?",
+    "Un concorrente pesa al più 4/4096 = 1/1024 prima del fattore quattro. Il termine totale è al più 4 × 7/1024 = 0,02734375."
+  ],
+  "M14.12": [
+    "Su 256 messaggi l’errore medio è 0,03. Quanti possiamo tenere con errore al più 0,06?",
+    "Almeno 128. Se più di metà avesse errore sopra 0,06, la media supererebbe 0,03. Dimezzare la lista costa un bit per blocco."
+  ],
+  "M14.13": [
+    "Se la perdita media di ciascun test è al più 0,0001, quale massa resta imponendo perdita individuale al più 0,01 per entrambi?",
+    "Per Markov ogni test esclude al più 0,0001/0,01 = 0,01. Sommando le due quote escluse rimane almeno 1 − 0,02 = 0,98."
+  ],
+  "M14.14": [
+    "Perché i conteggi accettati sono da 150 a 250 su mille usi con margine 0,1?",
+    "La deviazione informativa è due volte la deviazione della frequenza da 0,2. Dividendo 0,1 per due troviamo l’intervallo da 0,15 a 0,25. Moltiplichiamo per mille."
+  ],
+  "M14.15": [
+    "Quanta correlazione serve per trasmettere 256 messaggi uniformi con errore medio 0,05?",
+    "Servono almeno 0,95 × 8 − h₂(0,05) ≈ 7,31360 bit. Gli otto bit iniziali derivano dal logaritmo in base due di 256."
+  ],
+  "M14.16": [
+    "Se due usi congiunti danno χ = 1,4 bit, quale tasso per uso possiamo avvicinare ripetendo i gruppi?",
+    "Applichiamo HSW alle lettere di due usi. Dividiamo 1,4 per due e otteniamo 0,7 bit per uso. Il massimo su tutti i gruppi potrebbe essere maggiore."
+  ],
+  "M14.17": [
+    "Con dephasing di probabilità 1/4, quale vantaggio dà la base Z rispetto alla base X per lettere equiprobabili?",
+    "La base Z trasmette un bit. In X otteniamo 1 − h₂(1/4) ≈ 0,18872. La differenza è circa 0,81128 bit per uso."
+  ],
+  "M14.18": [
+    "Con perdita 1/4, qual è la probabilità di recupero certo per il codice di parità di tre invii?",
+    "Bastano due arrivi. Le probabilità di due e tre arrivi sono entrambe 27/64. Sommiamo e troviamo 54/64 = 0,84375 per la matrice di parità fissata."
+  ],
+  "M14.19": [
+    "Quanto vale I(R;B) sul canale ideale per una coppia pura con pesi 0,8 e 0,2?",
+    "La coppia resta pura e le due marginali hanno entropia h₂(0,2). La somma è 2 × 0,721928 ≈ 1,44386 bit."
+  ],
+  "M14.20": [
+    "Per una perdita del 60%, quali sono i tassi limite con e senza assistenza?",
+    "La probabilità di arrivo è 1 − 0,6 = 0,4. Senza assistenza la capacità è 0,4 bit per uso. Con coppie illimitate raddoppia a 0,8 bit per uso."
+  ],
+  "M14.21": [
+    "Con due pesi di Schmidt e cento copie, quanto costa per uso il termine dovuto al tipo?",
+    "Esistono 101 conteggi. L’entropia è al più log₂ 101 ≈ 6,65821 bit. Dividendo per cento troviamo una perdita al più di circa 0,06658 bit per uso."
+  ],
+  "M14.22": [
+    "Per una matrice binaria casuale con tre righe ricevute e due colonne, quanto vale la probabilità di rango due?",
+    "La prima colonna deve evitare lo zero, con probabilità 7/8. La seconda deve evitare due vettori, con probabilità 6/8. Il prodotto è 42/64 = 0,65625."
+  ],
+  "M14.23": [
+    "Perché i due flussi di sessanta bit non richiedono il quadrato della probabilità di recupero?",
+    "Usiamo la stessa matrice e la stessa riga per i due bit di ogni qubit. Entrambi i flussi ricevono le stesse righe. Basta un unico test di rango, con probabilità media circa 0,99746."
+  ],
+  "M14.24": [
+    "Con probabilità 0,05 per ciascun errore X, Y, Z, perché l’errore di messaggio differisce da quello sul primo bit?",
+    "Tutte e tre le Pauli cambiano il messaggio, per un totale di 0,15. Solo Z e Y cambiano il primo bit. La loro probabilità totale è 0,10."
   ]
 };
