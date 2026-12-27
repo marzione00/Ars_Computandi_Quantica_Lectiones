@@ -104,7 +104,7 @@ Sorgenti/
 | 12 | [Modulo_12.tex](Modulo_12.tex) · [en](Modulo_12_en.tex) | [Tipicità e compressione di Schumacher](../Slide/Modulo_12/Modulo_12.pdf) · [Typicality and Schumacher compression](../Slide/Modulo_12/Modulo_12_en.pdf) | 146 | `m12:` |
 | 13 | [Modulo_13.tex](Modulo_13.tex) · [en](Modulo_13_en.tex) | [Entanglement come risorsa](../Slide/Modulo_13/Modulo_13.pdf) · [Entanglement as a resource](../Slide/Modulo_13/Modulo_13_en.pdf) | 136 | `m13:` |
 | 14 | [Modulo_14.tex](Modulo_14.tex) · [en](Modulo_14_en.tex) | [Messaggi classici su canali quantistici](../Slide/Modulo_14/Modulo_14.pdf) · [Classical messages over quantum channels](../Slide/Modulo_14/Modulo_14_en.pdf) | 154 | `m14:` |
-| 15 | [Modulo_15.tex](Modulo_15.tex) · [en](Modulo_15_en.tex) | [Comunicazione privata e quantistica](../Slide/Modulo_15/Modulo_15.pdf) · [Private and quantum communication](../Slide/Modulo_15/Modulo_15_en.pdf) | 168 | `m15:` |
+| 15 | [Modulo_15.tex](Modulo_15.tex) · [en](Modulo_15_en.tex) | [Comunicazione privata e quantistica](../Slide/Modulo_15/Modulo_15.pdf) · [Private and quantum communication](../Slide/Modulo_15/Modulo_15_en.pdf) | 174 | `m15:` |
 | 16 | [Modulo_16.tex](Modulo_16.tex) · [en](Modulo_16_en.tex) | [Scambi fra risorse di comunicazione](../Slide/Modulo_16/Modulo_16.pdf) · [Communication resource trade-offs](../Slide/Modulo_16/Modulo_16_en.pdf) | 128 | `m16:` |
 
 ## Compilare

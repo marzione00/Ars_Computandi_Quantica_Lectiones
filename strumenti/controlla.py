@@ -130,7 +130,7 @@ def check_module(m, ids, readings, tests):
         check(len(m["lezioni"]) == 24 and m["pagine"] == 154, "24 argomenti e 154 pagine del Modulo 14")
     if n == 15:
         check(len(m.get("capitoli", [])) == 8, "8 capitoli del Modulo 15")
-        check(len(m["lezioni"]) == 24 and m["pagine"] == 168, "24 argomenti e 168 pagine del Modulo 15")
+        check(len(m["lezioni"]) == 24 and m["pagine"] == 174, "24 argomenti e 174 pagine del Modulo 15")
     if n == 16:
         check(len(m.get("capitoli", [])) == 8, "8 capitoli del Modulo 16")
         check(len(m["lezioni"]) == 24 and m["pagine"] == 128, "24 argomenti e 128 pagine del Modulo 16")
@@ -181,7 +181,7 @@ def check_module(m, ids, readings, tests):
                     check(openings == [1, *starts, 152], "capitoli e guida del Modulo 14")
                 if n == 15:
                     openings = [pg for level, _, pg in doc.get_toc() if level == 1]
-                    check(openings == [1, *starts, 166], "capitoli e guida del Modulo 15")
+                    check(openings == [1, *starts, 172], "capitoli e guida del Modulo 15")
                 if n == 16:
                     openings = [pg for level, _, pg in doc.get_toc() if level == 1]
                     check(openings == [1, *starts, 126], "capitoli e guida del Modulo 16")

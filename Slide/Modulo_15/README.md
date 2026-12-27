@@ -16,10 +16,11 @@ Bob loses one signal in four. How much information reaches the environment? We f
 | [Disaccoppiamento](Modulo_15.pdf#page=106) | [Decoupling](Modulo_15_en.pdf#page=106) | 106–126 |
 | [Capacità quantistica](Modulo_15.pdf#page=127) | [Quantum capacity](Modulo_15_en.pdf#page=127) | 127–147 |
 | [Casi di studio](Modulo_15.pdf#page=148) | [Case studies](Modulo_15_en.pdf#page=148) | 148–165 |
+| [Approfondimenti](Modulo_15.pdf#page=166) | [Further details](Modulo_15_en.pdf#page=166) | 166–171 |
 
-La guida alla lettura si trova a pagina 166. A pagina 167 si può scegliere ciascuno degli otto esercizi o aprirne la soluzione. Le fonti si trovano a pagina 168.
+La guida alla lettura si trova a pagina 172. A pagina 173 si può scegliere ciascuno degli otto esercizi o aprirne la soluzione. Le fonti si trovano a pagina 174.
 
-The reading guide is on page 166. Page 167 links to all eight exercises and their worked solutions. Page 168 gives sources and conventions.
+The reading guide is on page 172. Page 173 links to all eight exercises and their worked solutions. Page 174 gives sources and conventions.
 
 [Verifica numerica](verifica.py) · [Corso](../../README.md)
 

@@ -69,6 +69,11 @@ def check_covering():
     assert bound(2**13)>.08>=bound(2**14)
     check(bound(2**14),.07125)
     check(1.01*h(.01/1.01),.08094,5e-6)
+    # pp. 68–70. Keep upper and lower bounds on the safe side.
+    loss = h(.01) + .01*40
+    advantage = 40 - loss - .8 - 1.01*h(.01/1.01)
+    assert .48079 < loss < .48080
+    assert 38.6382 < advantage < 38.6383
     assert [s for s in range(201) if s>60 and s+72<140]==list(range(61,68))
 
 def check_fidelity():
@@ -121,7 +126,14 @@ def check_long_blocks():
             total+=w
     check(total,tail)
     check(tail,.00178176093217777)
-    assert 1-2*(tail+2**-11)>.99545
+    fidelity = 1 - 2*(tail + 2**-11)
+    assert fidelity > .99545
+    # pp. 168–171. Phase flip counterexample and the uniform subspace bound.
+    signs = np.ones(1024)
+    signs[0] = -1
+    check(signs.mean()**2, .996097564697265625)
+    check((signs[0]+signs[1])/2, 0)
+    assert 2*sqrt(1-sqrt(fidelity)) < .09535
     assert max(l for l in range(41) if 2**(l-15)<=1/16)==11
     print('Binomial tail',tail,'F_e lower bound',1-2*(tail+2**-11))
 

@@ -8425,7 +8425,7 @@ window.CORSO = {
         "titolo": "Private and quantum communication",
         "pdf": "Slide/Modulo_15/Modulo_15_en.pdf"
       },
-      "pagine": 168,
+      "pagine": 174,
       "edizione": "Ars Computandi Quantica",
       "lezioni": [
         {
@@ -8731,13 +8731,16 @@ window.CORSO = {
           "id": "M15.24",
           "titolo": "Distribuire le risorse",
           "da": 160,
-          "a": 168,
+          "a": 174,
           "letture": [
             "w25.1"
           ],
           "approfondimenti": [
             "w24.7",
-            "w23.2"
+            "w23.2",
+            "w16.3",
+            "w24.1",
+            "w24.5"
           ]
         }
       ],
@@ -8907,6 +8910,12 @@ window.CORSO = {
         "Un controllo prima di citare una capacità",
         "Esercizio 8. Due richieste simultanee",
         "Soluzione 8. Come distribuire il margine",
+        "Una sola estrazione per Bob ed Eve",
+        "Il converso per una codifica generale",
+        "Una fase che il test vede appena",
+        "Misurare lo scarto medio sulle direzioni",
+        "Un sottospazio protetto per ogni ingresso",
+        "Da 400 qubit a una garanzia uniforme",
         "Guida alla lettura e passaggio al Modulo 16",
         "Esercizi e soluzioni",
         "Fonti e convenzioni"

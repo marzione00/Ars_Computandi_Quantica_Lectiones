@@ -68,6 +68,10 @@ for n in [10,20,50,100,200]:
 
 # 3. Fixed-length codes.
 printed(top(10,128),.79860)
+# p. 54. Subtract the unrounded masses and check by counting the added words.
+gain = top(10,256) - top(10,128)
+close(gain, 48*.8**7*.2**3 + 80*.8**6*.2**4)
+assert round(gain, 5) == .11409
 printed(top(10,256),.91268)
 assert ceil(10000*(h(.2)+.04))==7620
 dim,mass=band(100,10,30)

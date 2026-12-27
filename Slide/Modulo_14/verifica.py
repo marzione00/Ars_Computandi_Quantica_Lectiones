@@ -75,6 +75,10 @@ def readout():
     check(mutual(np.array([np.diag(U.T @ s @ U) for s in mixed]).T), .31992, .000005)
     check(3*.1**2*.9 + .1**3, .028)
     check((1-sqrt(1-.6**6))/2, .01180, .000005)
+    # pp. 53–54. The four messages are uniform, so H(Y) = 2.
+    for c, expected in ((.6, .51529), (.8, 1.14428)):
+        conditional = 2 - 3*parity_info(c)
+        assert round(conditional, 5) == expected
     check([parity_info(c) for c in [0, .6, .8, 1]], [2/3, .49490, .28524, 0], .000005)
 
 
@@ -93,6 +97,8 @@ def packing():
     noise = 2*outside + 4*sqrt(outside)
     competitors = 4*2**(600-1000*(chi-.1))
     assert noise+competitors < .033375
+    check(.99*80-H([.01,.99]), 79.119206864104, 1e-10)
+    check((15+H([.01,.99]))/.99, 15.23312437969, 1e-10)
     check((100*chi+H([.01, .99]))/.99, 73.00364, .000005)
     print("HSW · n=1000, R=0.6 · mean error bound", noise+competitors)
 

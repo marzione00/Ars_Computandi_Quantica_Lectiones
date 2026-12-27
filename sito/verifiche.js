@@ -794,7 +794,7 @@ window.VERIFICHE = {
   ],
   "M9.19": [
     "Un filtro a radice accetta con probabilità almeno 0,9975. Quanto può distare lo stato accettato da quello iniziale?",
-    "Il massimo scarto è 0,0025. La sua radice è 0,05, limite superiore per la distanza di traccia normalizzata."
+    "La probabilità di rifiuto è al più 1 − 0,9975 = 0,0025. La distanza di traccia normalizzata tra stato iniziale e stato accettato è al più √0,0025 = 0,05."
   ],
   "M9.20": [
     "Una coerenza iniziale di 0,5 attraversa due misure di intensità 0,6 con esiti dimenticati. Quanto ne resta?",
@@ -918,7 +918,7 @@ window.VERIFICHE = {
   ],
   "M10.24": [
     "Dopo due applicazioni, cosa distingue la rotazione dalla Z casuale dell’esempio?",
-    "La rotazione raddoppia l’angolo e dà (1 + 0,28)/2 = 0,64. Due errori indipendenti si compensano con probabilità 0,9² + 0,1² = 0,82."
+    "La rotazione raddoppia l’angolo e dà (1 + 0,28)/2 = 0,64. In due usi indipendenti si ritrova il segno iniziale con zero inversioni (0,9² = 0,81) oppure con due (0,1² = 0,01). La probabilità totale è 0,81 + 0,01 = 0,82."
   ],
   "M11.01": [
     "Quanto vale l’informazione di un doppio scatto per due rivelatori indipendenti con probabilità 1/4 e 1/8?",

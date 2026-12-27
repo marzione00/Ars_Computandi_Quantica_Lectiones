@@ -85,7 +85,7 @@ Il simulatore è nelle lezioni M14.03, M14.05, M14.06, M14.08, M14.09, M14.14, M
 
 ## Modulo 15
 
-Le lezioni M15.01–M15.24 coprono le 168 pagine di ciascuna edizione. Gli otto capitoli iniziano alle pagine 2, 22, 43, 64, 85, 106, 127 e 148. Seguono la guida, gli esercizi e le fonti.
+Le lezioni M15.01–M15.24 coprono le 174 pagine di ciascuna edizione. Gli otto capitoli iniziano alle pagine 2, 22, 43, 64, 85, 106, 127 e 148. Le pagine 166–171 sviluppano il campionamento comune, il converso per codifiche generali e il passaggio a una garanzia uniforme. La guida, gli esercizi e le fonti si trovano alle pagine 172–174.
 
 Il simulatore nelle lezioni M15.02–M15.06, M15.09, M15.11, M15.12, M15.14, M15.18, M15.21 e M15.22 confronta l’errore di Bob e il successo di Eve per un bit uniforme di parità. La lunghezza del blocco varia da 1 a 50. Il parametro p è la probabilità di cancellazione per uso. Le capacità riportate sono asintotiche e senza assistenza.
 

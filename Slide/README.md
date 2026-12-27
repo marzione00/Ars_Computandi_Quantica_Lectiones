@@ -56,7 +56,7 @@
 | 12 | [Tipicità e compressione di Schumacher](Modulo_12/Modulo_12.pdf) | [Typicality and Schumacher compression](Modulo_12/Modulo_12_en.pdf) | 24 | 146 | Ars Computandi Quantica |
 | 13 | [Entanglement come risorsa](Modulo_13/Modulo_13.pdf) | [Entanglement as a resource](Modulo_13/Modulo_13_en.pdf) | 24 | 136 | Ars Computandi Quantica |
 | 14 | [Messaggi classici su canali quantistici](Modulo_14/Modulo_14.pdf) | [Classical messages over quantum channels](Modulo_14/Modulo_14_en.pdf) | 24 | 154 | Ars Computandi Quantica |
-| 15 | [Comunicazione privata e quantistica](Modulo_15/Modulo_15.pdf) | [Private and quantum communication](Modulo_15/Modulo_15_en.pdf) | 24 | 168 | Ars Computandi Quantica |
+| 15 | [Comunicazione privata e quantistica](Modulo_15/Modulo_15.pdf) | [Private and quantum communication](Modulo_15/Modulo_15_en.pdf) | 24 | 174 | Ars Computandi Quantica |
 | 16 | [Scambi fra risorse di comunicazione](Modulo_16/Modulo_16.pdf) | [Communication resource trade-offs](Modulo_16/Modulo_16_en.pdf) | 24 | 128 | Ars Computandi Quantica |
 
 ## Compilare i moduli
