@@ -12,6 +12,8 @@
 
 [Q# – Linguaggio e algoritmi](Guida_QSharp/README.md) · [PDF italiano](Guida_QSharp/Guida_QSharp.pdf) · [English PDF](Guida_QSharp/Guida_QSharp_en.pdf) · [56 programmi e due errori intenzionali](Guida_QSharp/Guida_QSharp_Esempi.zip) · 10 capitoli, 144 pagine per lingua.
 
+[QK15 · 15 problemi con Qiskit](QK15/README.md) · [Testi IT](QK15/QK15_Problemi.pdf) · [Problems EN](QK15/QK15_Problemi_en.pdf) · [Soluzionario IT](QK15/QK15_Soluzioni.pdf) · [Solutions EN](QK15/QK15_Soluzioni_en.pdf). Le tracce e le soluzioni hanno rispettivamente 48 e 69 pagine per lingua.
+
 [Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |

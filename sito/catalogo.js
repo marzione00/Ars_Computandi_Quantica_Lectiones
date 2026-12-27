@@ -6379,91 +6379,121 @@ window.CORSO = {
       "id": "G01",
       "titolo": "Porte e probabilità",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G01.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G01_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G01_soluzione.pdf",
+      "paginaProblema": 4,
+      "paginaSoluzione": 4
     },
     {
       "id": "G02",
       "titolo": "CNOT e stato di Bell",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G02.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G02_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G02_soluzione.pdf",
+      "paginaProblema": 7,
+      "paginaSoluzione": 8
     },
     {
       "id": "G03",
       "titolo": "Calcolo reversibile e ripristino",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G03.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G03_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G03_soluzione.pdf",
+      "paginaProblema": 10,
+      "paginaSoluzione": 12
     },
     {
       "id": "G04",
       "titolo": "Deutsch e Deutsch–Jozsa",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G04.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G04_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G04_soluzione.pdf",
+      "paginaProblema": 13,
+      "paginaSoluzione": 16
     },
     {
       "id": "G05",
       "titolo": "Stringhe e vincoli binari",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G05.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G05_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G05_soluzione.pdf",
+      "paginaProblema": 16,
+      "paginaSoluzione": 19
     },
     {
       "id": "L01",
       "titolo": "Ordine delle porte",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L01.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L01_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L01_soluzione.pdf",
+      "paginaProblema": 19,
+      "paginaSoluzione": 22
     },
     {
       "id": "L02",
       "titolo": "Interferometro a fase variabile",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L02.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L02_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L02_soluzione.pdf",
+      "paginaProblema": 22,
+      "paginaSoluzione": 25
     },
     {
       "id": "L03",
       "titolo": "CNOT e correlazioni",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L03.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L03_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L03_soluzione.pdf",
+      "paginaProblema": 25,
+      "paginaSoluzione": 28
     },
     {
       "id": "L04",
       "titolo": "Fase e cancellazione degli ausiliari",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L04.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L04_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L04_soluzione.pdf",
+      "paginaProblema": 28,
+      "paginaSoluzione": 31
     },
     {
       "id": "L05",
       "titolo": "Compilazione, costo ed equivalenza",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L05.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L05_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L05_soluzione.pdf",
+      "paginaProblema": 31,
+      "paginaSoluzione": 35
     },
     {
       "id": "L06",
       "titolo": "I quattro oracoli di Deutsch",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L06.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L06_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L06_soluzione.pdf",
+      "paginaProblema": 34,
+      "paginaSoluzione": 39
     },
     {
       "id": "L07",
       "titolo": "Deutsch–Jozsa, due famiglie",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L07.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L07_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L07_soluzione.pdf",
+      "paginaProblema": 37,
+      "paginaSoluzione": 42
     },
     {
       "id": "L08",
       "titolo": "Bernstein–Vazirani",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L08.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L08_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L08_soluzione.pdf",
+      "paginaProblema": 40,
+      "paginaSoluzione": 45
     },
     {
       "id": "L09",
       "titolo": "Simon a due bit",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L09.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L09_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L09_soluzione.pdf",
+      "paginaProblema": 43,
+      "paginaSoluzione": 48
     },
     {
       "id": "L10",
       "titolo": "Simon a tre bit e rango",
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L10.pdf",
-      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L10_soluzione.pdf"
+      "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L10_soluzione.pdf",
+      "paginaProblema": 46,
+      "paginaSoluzione": 51
     }
   ],
   "guide": [
@@ -6552,16 +6582,53 @@ window.CORSO = {
       "siglaProgrammi": "QS"
     },
     {
-      "titolo": "Tutti i problemi",
-      "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/Raccolta_completa.pdf"
+      "titolo": "QK15 – 15 problemi",
+      "pdf": "Slide/QK15/QK15_Problemi.pdf",
+      "tex": "Sorgenti/QK15_Problemi.tex",
+      "lingua": "it",
+      "raccolta": "Problemi",
+      "programmi": "Slide/QK15/QK15_Problemi_Notebook.zip",
+      "titoloProgrammi": "QK15 – 15 notebook da completare",
+      "siglaProgrammi": "QK"
+    },
+    {
+      "titolo": "QK15 – 15 problems (EN)",
+      "pdf": "Slide/QK15/QK15_Problemi_en.pdf",
+      "tex": "Sorgenti/QK15_Problemi_en.tex",
+      "lingua": "en",
+      "raccolta": "Problemi"
+    },
+    {
+      "titolo": "QK15 – Soluzionario",
+      "pdf": "Slide/QK15/QK15_Soluzioni.pdf",
+      "tex": "Sorgenti/QK15_Soluzioni.tex",
+      "lingua": "it",
+      "raccolta": "Soluzioni",
+      "programmi": "Slide/QK15/QK15_Soluzioni_Notebook.zip",
+      "titoloProgrammi": "QK15 – 15 notebook commentati",
+      "siglaProgrammi": "Sol."
+    },
+    {
+      "titolo": "QK15 – Worked solutions (EN)",
+      "pdf": "Slide/QK15/QK15_Soluzioni_en.pdf",
+      "tex": "Sorgenti/QK15_Soluzioni_en.tex",
+      "lingua": "en",
+      "raccolta": "Soluzioni"
+    },
+    {
+      "titolo": "Problemi",
+      "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/Raccolta_completa.pdf",
+      "formato": "A4"
     },
     {
       "titolo": "Soluzionario",
-      "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Soluzionario_completo.pdf"
+      "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Soluzionario_completo.pdf",
+      "formato": "A4"
     },
     {
-      "titolo": "Domande di discussione",
-      "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Appendice_domande.pdf"
+      "titolo": "Domande e risposte",
+      "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Appendice_domande.pdf",
+      "formato": "A4"
     }
   ]
 };

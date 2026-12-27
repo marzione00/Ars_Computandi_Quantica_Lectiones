@@ -11,8 +11,10 @@ SORGENTI = ROOT / "Sorgenti"
 SLIDE = ROOT / "Slide"
 
 
-def compila(numero, lingua="it", lab=False, guida=None):
-    if guida:
+def compila(numero, lingua="it", lab=False, guida=None, qk15=None):
+    if qk15:
+        modulo = "QK15_" + qk15.capitalize()
+    elif guida:
         modulo = {"qiskit": "Guida_Qiskit", "qsharp": "Guida_QSharp"}[guida]
     else:
         modulo = f"Lab_{numero:02d}" if lab else f"Modulo_{numero:02d}"
@@ -20,13 +22,13 @@ def compila(numero, lingua="it", lab=False, guida=None):
     tex = (SORGENTI / (nome + ".tex")).read_text(encoding="utf-8")
     archivio = (SORGENTI / "comune" / "grafici.tex").read_text(encoding="utf-8")
     chiavi = {k for k in re.findall(r"\\Grafico\{([^}]+)\}", tex) if '#' not in k}
-    if lab or guida:
-        prefisso = guida if guida else f"lab{numero:02d}"
+    if lab or guida or qk15:
+        prefisso = "qk15" if qk15 else (guida or f"lab{numero:02d}")
         chiavi.update(prefisso+":"+k for k in re.findall(r"\\LabFig(?:Large)?\{([^}]+)\}",tex) if '#' not in k)
     for chiave in chiavi:
         if archivio.count("grafico@" + chiave + r"\endcsname") != 1:
             raise SystemExit(f"Grafico assente o duplicato in grafici.tex — {chiave}")
-    target = SLIDE / modulo / (nome + ".pdf")
+    target = SLIDE / ("QK15" if qk15 else modulo) / (nome + ".pdf")
     with tempfile.TemporaryDirectory(prefix="compila-") as tmp:
         stage = Path(tmp)
         shutil.copy2(SORGENTI / (nome + ".tex"), stage)
@@ -61,6 +63,7 @@ def main():
                         help="Numero del modulo da compilare (predefinito 1)")
     scelta.add_argument("--lab", type=int, choices=(1, 2, 3, 4), help="Compila il laboratorio 01, 02, 03 o 04")
     scelta.add_argument("--guida", choices=("qiskit", "qsharp"), help="Compila la guida a Qiskit o a Q#")
+    scelta.add_argument("--qk15", choices=("problemi", "soluzioni", "tutto"), help="Compila le tracce QK15, il soluzionario o entrambi")
     scelta.add_argument("--tutti", action="store_true", help="Compila gli otto moduli")
     parser.add_argument("--lingua", choices=("it", "en", "tutte"), default="it",
                         help="Edizione da compilare: italiana (predefinita), inglese o entrambe")
@@ -68,6 +71,11 @@ def main():
     if not shutil.which("xelatex"):
         raise SystemExit("Installare XeLaTeX con Beamer, TikZ, adjustbox e unicode-math.")
     lingue = ("it", "en") if args.lingua == "tutte" else (args.lingua,)
+    if args.qk15:
+        for volume in (("problemi", "soluzioni") if args.qk15 == "tutto" else (args.qk15,)):
+            for lingua in lingue:
+                compila(None, lingua, qk15=volume)
+        return
     if args.guida:
         for lingua in lingue:
             compila(None, lingua, guida=args.guida)

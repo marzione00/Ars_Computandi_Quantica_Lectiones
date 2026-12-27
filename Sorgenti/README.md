@@ -12,6 +12,8 @@ Il laboratorio LAB 01 usa `Lab_01.tex` e `Lab_01_en.tex`, il medesimo archivio g
 
 [Q# – Linguaggio e algoritmi](../Slide/Guida_QSharp/README.md) · [Guida_QSharp.tex](Guida_QSharp.tex) · [Guida_QSharp_en.tex](Guida_QSharp_en.tex). Dalla radice compilare entrambe le lingue con `python strumenti/compila.py --guida qsharp --lingua tutte`. Le figure condivise hanno il prefisso `qsharp:`.
 
+[QK15 · 15 problemi con Qiskit](../Slide/QK15/README.md) · [Testi IT](../Slide/QK15/QK15_Problemi.pdf) · [Problems EN](../Slide/QK15/QK15_Problemi_en.pdf) · [Soluzionario IT](../Slide/QK15/QK15_Soluzioni.pdf) · [Solutions EN](../Slide/QK15/QK15_Soluzioni_en.pdf). Le tracce e le soluzioni hanno rispettivamente 48 e 69 pagine per lingua. Per ricompilare i quattro documenti dalla radice usare `python strumenti/compila.py --qk15 tutto --lingua tutte`. Le figure condivise hanno il prefisso `qk15:`.
+
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
 Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
@@ -26,6 +28,10 @@ Sorgenti/
 ├── Guida_Qiskit_en.tex             guida in inglese
 ├── Guida_QSharp.tex                guida in italiano
 ├── Guida_QSharp_en.tex             guida in inglese
+├── QK15_Problemi.tex               problemi
+├── QK15_Problemi_en.tex            problemi in inglese
+├── QK15_Soluzioni.tex              soluzionario
+├── QK15_Soluzioni_en.tex           soluzionario in inglese
 ├── comune/
 │   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze

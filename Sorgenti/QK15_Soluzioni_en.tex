@@ -1,0 +1,1200 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{QK15}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily QK15\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{qk15-s-index}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Prec.}{Prev.}}\qquad\hyperlink{\Successivo}{\Lingua{Succ.}{Next}}}
+  \Scrivi[east]{1230}{677}{16}{azzurro}{\ttfamily\hyperlink{\Rimando}{\TitoloLink}}}
+
+
+
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{qk15-s-index}
+\newcommand{\Successivo}{qk15-s-index}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{27.5}\raggedright\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{qk15:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{qk15:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\newcommand{\Rimando}{}
+\newcommand{\TitoloLink}{}
+\setlength{\fboxrule}{.5pt}
+\hypersetup{pdftitle={QK15. Qiskit solutions},pdfauthor={Marzio De Corato and Danilo Bruschi},pdfsubject={Quantum e post-quantum computing. CC BY-NC-SA 4.0},pdflang={en-US}}
+\begin{document}
+
+
+% CAPITOLO INTRODUCTION
+
+% SLIDE [qk15-s-cover] — Qiskit solutions
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS}
+\renewcommand{\Precedente}{qk15-s-index}\renewcommand{\Successivo}{qk15-s-index}
+\renewcommand{\Rimando}{qk15-s-guide}\renewcommand{\TitoloLink}{Guide}
+\pdfbookmark[0]{Qiskit solutions}{qkbook.cover}
+\begin{frame}[label=qk15-s-cover]{Qiskit solutions}
+\begin{PaginaACQ}
+\Marchio{52}{30}{60}
+\Scrivi{127}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily QK15\quad/\quad QK01–QK10}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\node[anchor=center] at (972,292){\adjustbox{width=490\ACQu}{\Grafico{qk15:cover}}};
+\Scrivi{51}{207}{82}{chiaro}{\TitoliACQ Qiskit}
+\Scrivi{52}{301}{56}{azzurro}{\TitoliACQ Worked solutions}
+\Scrivi{55}{432}{29}{testo}{\parbox{645\ACQu}{\raggedright Derivations, truth tables, and measurement distributions. The appendix answers all 30 discussion questions.}}
+\Scrivi[center]{976}{434}{22}{secondario}{\parbox{490\ACQu}{\centering Preparing and measuring a Bell pair}}
+\Scrivi{55}{554}{23}{menta}{\ttfamily \hyperlink{qk15-s-index}{Contents $\rightarrow$}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [qk15-s-index] — Contents
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS}
+\renewcommand{\Precedente}{qk15-s-cover}\renewcommand{\Successivo}{qk15-s-guide}
+\renewcommand{\Rimando}{qk15-s-guide}\renewcommand{\TitoloLink}{Guide}
+\pdfbookmark[0]{Contents}{qkbook.index}
+\begin{frame}[label=qk15-s-index]{Contents}
+\Testata{2}{Contents}
+\begin{LabContent}
+\begin{minipage}[t]{.47\linewidth}\raggedright {\Corpo{24}\color{testo}\hyperlink{qk15-s-G01-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily G01}Gates and probabilities}\hfill \hyperlink{qk15-s-G01-start}{{\color{secondario}\ttfamily 4}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-G02-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily G02}CNOT and the Bell state}\hfill \hyperlink{qk15-s-G02-start}{{\color{secondario}\ttfamily 8}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-G03-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily G03}Reversible computation}\hfill \hyperlink{qk15-s-G03-start}{{\color{secondario}\ttfamily 12}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-G04-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily G04}Deutsch and Deutsch–Jozsa}\hfill \hyperlink{qk15-s-G04-start}{{\color{secondario}\ttfamily 16}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-G05-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily G05}Strings and constraints}\hfill \hyperlink{qk15-s-G05-start}{{\color{secondario}\ttfamily 19}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-L01-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L01}Gate order}\hfill \hyperlink{qk15-s-L01-start}{{\color{secondario}\ttfamily 22}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-L02-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L02}Phase interferometer}\hfill \hyperlink{qk15-s-L02-start}{{\color{secondario}\ttfamily 25}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-L03-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L03}CNOT direction}\hfill \hyperlink{qk15-s-L03-start}{{\color{secondario}\ttfamily 28}}\par}\vspace{4pt}
+\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\raggedright {\Corpo{24}\color{testo}\hyperlink{qk15-s-L04-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L04}Uncomputation and phase}\hfill \hyperlink{qk15-s-L04-start}{{\color{secondario}\ttfamily 31}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-L05-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L05}Cost and correctness}\hfill \hyperlink{qk15-s-L05-start}{{\color{secondario}\ttfamily 35}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-L06-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L06}The four oracles}\hfill \hyperlink{qk15-s-L06-start}{{\color{secondario}\ttfamily 39}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-L07-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L07}Nonlinear function}\hfill \hyperlink{qk15-s-L07-start}{{\color{secondario}\ttfamily 42}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-L08-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L08}Bernstein–Vazirani}\hfill \hyperlink{qk15-s-L08-start}{{\color{secondario}\ttfamily 45}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-L09-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L09}Two-bit Simon}\hfill \hyperlink{qk15-s-L09-start}{{\color{secondario}\ttfamily 48}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-s-L10-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L10}Three-bit Simon}\hfill \hyperlink{qk15-s-L10-start}{{\color{secondario}\ttfamily 51}}\par}\vspace{4pt}
+{\Corpo{23}\color{menta}\hyperlink{qk15-s-G01-answers}{Appendix · 30 answers}\par}\end{minipage}\par\medskip {\color{secondario}\Corpo{22}G01–G05 · Guided exercises\qquad L01–L10 · Experiments\qquad\textcolor{azzurro}{\hyperlink{qk15-s-guide}{Reading guide}}}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-guide] — How to read the solutions
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS}
+\renewcommand{\Precedente}{qk15-s-index}\renewcommand{\Successivo}{qk15-s-G01-start}
+\renewcommand{\Rimando}{qk15-s-cover}\renewcommand{\TitoloLink}{Cover}
+\pdfbookmark[0]{How to read the solutions}{qkbook.guide}
+\begin{frame}[label=qk15-s-guide]{How to read the solutions}
+\Testata{3}{How to read the solutions}
+\begin{LabContent}
+\begin{minipage}[t]{.47\linewidth}\raggedright \LabHeading{azzurro}{Hand calculations}Five guided activities G01–G05 and ten experiments L01–L10 follow notebooks QK01–QK10. Matrices act on vectors from right to left.\par\medskip Use the 15 annotated notebooks to prepare and check the work. The \texttt{assert} statements test numerical results. The activities have no point values.\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\raggedright \LabHeading{menta}{Counts and probabilities}In $N$ shots the expected count of string $y$ is $N P(y)$. The observed count $N_y$ depends on the ideal simulator sample. The frequency is $N_y/N$.\par\medskip Answers opens the two questions for the current activity. In the appendix, Solution returns to the corresponding calculation.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO G01 — From gates to probabilities
+
+% SLIDE [qk15-s-G01-start] — G01 · Matrices, amplitudes, and interference
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G01  /  QK01, QK02}
+\renewcommand{\Precedente}{qk15-s-guide}\renewcommand{\Successivo}{qk15-s-G01-part2}
+\renewcommand{\Rimando}{qk15-s-G01-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{G01 · Matrices, amplitudes, and interference}{qkbook.G01-start}
+\begin{frame}[label=qk15-s-G01-start]{G01 · Matrices, amplitudes, and interference}
+\Testata{4}{\textcolor{azzurro}{G01}\enspace Matrices, amplitudes, and interference}
+\begin{LabContent}
+Use the basis $\ket0=(1,0)^T$, $\ket1=(0,1)^T$. The gate matrices are
+{\color{menta}\[
+H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]}
+{\color{menta}\RubricheACQ\Corpo{26}Two distinct states}\par\smallskip 
+{\color{menta}\[
+H\ket0=\tfrac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=\ket+,
+\qquad ZH\ket0=\tfrac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}=\ket-.
+\]}
+Gate $Z$ reverses the sign of the $\ket1$ component. This changes the relative phase and preserves the magnitude of the amplitude.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G01-part2] — G01 · Computational basis probabilities
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G01  /  QK01, QK02}
+\renewcommand{\Precedente}{qk15-s-G01-start}\renewcommand{\Successivo}{qk15-s-G01-part3}
+\renewcommand{\Rimando}{qk15-s-G01-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G01 · Computational basis probabilities}{qkbook.G01-part2}
+\begin{frame}[label=qk15-s-G01-part2]{G01 · Computational basis probabilities}
+\Testata{5}{\textcolor{azzurro}{G01}\enspace Computational basis probabilities}
+\begin{LabContent}
+For state $\alpha\ket0+\beta\ket1$ we have $P(0)=|\alpha|^2$ and $P(1)=|\beta|^2$. Both states give
+{\color{menta}\[P(0)=\left|\frac1{\sqrt2}\right|^2=\frac12,\qquad P(1)=\left|\frac{\pm1}{\sqrt2}\right|^2=\frac12.\]}
+{\color{menta}\RubricheACQ\Corpo{26}A final Hadamard reveals the phase}\par\smallskip 
+{\color{menta}\[
+HH\ket0=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\ket0,
+\quad HZH\ket0=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1\\-1\end{pmatrix}=\ket1.
+\]}
+Hence $P_{HH}(0)=1$ while $P_{HZH}(1)=1$.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G01-part3] — G01 · Circuits and counts
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G01  /  QK01, QK02}
+\renewcommand{\Precedente}{qk15-s-G01-part2}\renewcommand{\Successivo}{qk15-s-G01-part4}
+\renewcommand{\Rimando}{qk15-s-G01-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G01 · Circuits and counts}{qkbook.G01-part3}
+\begin{frame}[label=qk15-s-G01-part3]{G01 · Circuits and counts}
+\Testata{6}{\textcolor{azzurro}{G01}\enspace Circuits and counts}
+\begin{LabContent}
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{lcccc} \toprule\rowcolor{fondoA} 
+Sequence & amplitude $\ket0$ & amplitude $\ket1$ & $P(0)$ & $P(1)$\\\midrule
+$H$ & $1/\sqrt2$ & $1/\sqrt2$ & $1/2$ & $1/2$\\
+$H\to Z$ (time order) & $1/\sqrt2$ & $-1/\sqrt2$ & $1/2$ & $1/2$\\
+$HH$ & $1$ & $0$ & $1$ & $0$\\
+$HZH$ & $0$ & $1$ & $0$ & $1$\\ \bottomrule
+\end{tabular}\endgroup}}\par\smallskip
+With $32$ shots the expected counts for the first two circuits are $(16,16)$. With $256$ shots they are $(128,128)$. The last two circuits are deterministic, giving $(32,0)$ and $(0,32)$, or $(256,0)$ and $(0,256)$. Read the actual counts for probabilistic outcomes from the simulator. The solution gives their expected values.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G01-part4] — G01 · Relative phase and measurement basis
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G01  /  QK01, QK02}
+\renewcommand{\Precedente}{qk15-s-G01-part3}\renewcommand{\Successivo}{qk15-s-G02-start}
+\renewcommand{\Rimando}{qk15-s-G01-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G01 · Relative phase and measurement basis}{qkbook.G01-part4}
+\begin{frame}[label=qk15-s-G01-part4]{G01 · Relative phase and measurement basis}
+\Testata{7}{\textcolor{azzurro}{G01}\enspace Relative phase and measurement basis}
+\begin{LabContent}
+\begin{minipage}[c]{.54\linewidth}\raggedright A measurement in the $Z$ basis alone cannot distinguish $\ket+$ from $\ket-$. A Hadamard followed by a $Z$ measurement is equivalent to measuring in the $X$ basis. Two consecutive Hadamards implement the unitary operation $H^2=I$. Inserting a measurement would change the experiment.\par\end{minipage}\hfill\begin{minipage}[c]{.42\linewidth}\raggedright \LabFigLarge{G01}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO G02 — The CNOT truth table and the Bell state
+
+% SLIDE [qk15-s-G02-start] — G02 · The CNOT truth table and matrix
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G02  /  QK03}
+\renewcommand{\Precedente}{qk15-s-G01-part4}\renewcommand{\Successivo}{qk15-s-G02-part2}
+\renewcommand{\Rimando}{qk15-s-G02-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{G02 · The CNOT truth table and matrix}{qkbook.G02-start}
+\begin{frame}[label=qk15-s-G02-start]{G02 · The CNOT truth table and matrix}
+\Testata{8}{\textcolor{azzurro}{G02}\enspace The CNOT truth table and matrix}
+\begin{LabContent}
+\begin{minipage}[c]{.59\linewidth}\raggedright Write $\ket{q_1q_0}=\ket{ab}$ with control $a=q_1$ and target $b=q_0$. Then $b'=b\oplus a$. The full truth table is\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccccl}\toprule\rowcolor{fondoA}  $a$&$b$&$b\oplus a$&Input&Output\\\midrule
+0&0&0&$\ket{00}$&$\ket{00}$\\0&1&1&$\ket{01}$&$\ket{01}$\\1&0&1&$\ket{10}$&$\ket{11}$\\1&1&0&$\ket{11}$&$\ket{10}$\\\bottomrule\end{tabular}\endgroup}}\par\smallskip\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\raggedright \LabFigLarge{G02}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G02-part2] — G02 · From outputs to the CNOT matrix
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G02  /  QK03}
+\renewcommand{\Precedente}{qk15-s-G02-start}\renewcommand{\Successivo}{qk15-s-G02-part3}
+\renewcommand{\Rimando}{qk15-s-G02-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G02 · From outputs to the CNOT matrix}{qkbook.G02-part2}
+\begin{frame}[label=qk15-s-G02-part2]{G02 · From outputs to the CNOT matrix}
+\Testata{9}{\textcolor{azzurro}{G02}\enspace From outputs to the CNOT matrix}
+\begin{LabContent}
+The output state vectors form the columns of the matrix.
+{\color{menta}\[
+C=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\qquad
+C^2=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}=I_4.
+\]}
+To prepare input $ab$, apply $X$ to $q_1$ if $a=1$ and to $q_0$ if $b=1$. Then apply \texttt{cx(1,0)}. The notebook checks all four cases separately.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G02-part3] — G02 · Preparing and transforming a Bell state
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G02  /  QK03}
+\renewcommand{\Precedente}{qk15-s-G02-part2}\renewcommand{\Successivo}{qk15-s-G02-part4}
+\renewcommand{\Rimando}{qk15-s-G02-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G02 · Preparing and transforming a Bell state}{qkbook.G02-part3}
+\begin{frame}[label=qk15-s-G02-part3]{G02 · Preparing and transforming a Bell state}
+\Testata{10}{\textcolor{azzurro}{G02}\enspace Preparing and transforming a Bell state}
+\begin{LabContent}
+{\color{menta}\begin{align*}
+\ket{00}&\xrightarrow{H\ \text{on }q_1}\frac{\ket{00}+\ket{10}}{\sqrt2}
+=\frac1{\sqrt2}(1,0,1,0)^T,\\
+&\xrightarrow{\mathrm{CNOT}}\frac{\ket{00}+\ket{11}}{\sqrt2}
+=\frac1{\sqrt2}(1,0,0,1)^T,\\
+&\xrightarrow{X\ \text{on }q_0}\frac{\ket{01}+\ket{10}}{\sqrt2}
+=\frac1{\sqrt2}(0,1,1,0)^T.
+\end{align*}}
+The correlated state has $P(00)=P(11)=1/2$ and $P(01)=P(10)=0$. The anticorrelated state reverses these probabilities. Each qubit retains the marginal distribution $(1/2,1/2)$.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G02-part4] — G02 · Measurements and conditional probabilities
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G02  /  QK03}
+\renewcommand{\Precedente}{qk15-s-G02-part3}\renewcommand{\Successivo}{qk15-s-G03-start}
+\renewcommand{\Rimando}{qk15-s-G02-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G02 · Measurements and conditional probabilities}{qkbook.G02-part4}
+\begin{frame}[label=qk15-s-G02-part4]{G02 · Measurements and conditional probabilities}
+\Testata{11}{\textcolor{azzurro}{G02}\enspace Measurements and conditional probabilities}
+\begin{LabContent}
+In $256$ shots we expect $128$ occurrences of each allowed string on average. The empirical estimate is $\widehat P(q_0=0\mid q_1=0)=N_{00}/(N_{00}+N_{01})$ when the denominator is nonzero. Its theoretical value is $1$ for the correlated state and $0$ for the anticorrelated state.\par
+{\color{menta}\RubricheACQ\Corpo{26}Discussion}\par\smallskip 
+CNOT alone leaves $\ket{00}$ unchanged. First use $H$ to create a superposition. Computational basis counts cannot certify entanglement. The classical mixture $\rho=(\ket{00}\!\bra{00}+\ket{11}\!\bra{11})/2$ has the same $Z$ probabilities as the pure Bell state. Use other measurement bases or tomography.\par
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO G03 — Reversible computation and uncomputation
+
+% SLIDE [qk15-s-G03-start] — G03 · Reversible computation on three qubits
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G03  /  QK04, QK05}
+\renewcommand{\Precedente}{qk15-s-G02-part4}\renewcommand{\Successivo}{qk15-s-G03-part2}
+\renewcommand{\Rimando}{qk15-s-G03-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{G03 · Reversible computation on three qubits}{qkbook.G03-start}
+\begin{frame}[label=qk15-s-G03-start]{G03 · Reversible computation on three qubits}
+\Testata{12}{\textcolor{azzurro}{G03}\enspace Reversible computation on three qubits}
+\begin{LabContent}
+\begin{minipage}[c]{.59\linewidth}\raggedright Label the qubits $\ket{q_2q_1q_0}=\ket{abt}$ with ancilla $t$. The Toffoli gate computes $t'=t\oplus ab$. For $t=0$ we obtain\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{cccc}\toprule\rowcolor{fondoA}  $a$&$b$&before&after $\mathrm{CCX}$\\\midrule
+0&0&$\ket{000}$&$\ket{000}$\\0&1&$\ket{010}$&$\ket{010}$\\1&0&$\ket{100}$&$\ket{100}$\\1&1&$\ket{110}$&$\ket{111}$\\\bottomrule\end{tabular}\endgroup}}\par\smallskip\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\raggedright \LabFigLarge{G03}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G03-part2] — G03 · Intermediate states and signs
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G03  /  QK04, QK05}
+\renewcommand{\Precedente}{qk15-s-G03-start}\renewcommand{\Successivo}{qk15-s-G03-part3}
+\renewcommand{\Rimando}{qk15-s-G03-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G03 · Intermediate states and signs}{qkbook.G03-part2}
+\begin{frame}[label=qk15-s-G03-part2]{G03 · Intermediate states and signs}
+\Testata{13}{\textcolor{azzurro}{G03}\enspace Intermediate states and signs}
+\begin{LabContent}
+Applying $H$ to the controls gives
+{\color{menta}\[\ket{\psi_0}=\frac{\ket{000}+\ket{010}+\ket{100}+\ket{110}}2.\]}
+The first \texttt{ccx(2,1,0)} changes only $\ket{110}$ into $\ket{111}$.
+{\color{menta}\[\ket{\psi_1}=\tfrac12(\ket{000}+\ket{010}+\ket{100}+\ket{111}).\]}
+Applying $Z$ to $q_0$ reverses the sign of the branch with $t=1$.
+{\color{menta}\[\ket{\psi_2}=\tfrac12(\ket{000}+\ket{010}+\ket{100}-\ket{111}).\]}
+The second Toffoli restores the target and preserves the phase.
+{\color{menta}\[\boxed{\ket{\psi_3}=\tfrac12(\ket{000}+\ket{010}+\ket{100}-\ket{110}).}\]}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G03-part3] — G03 · Measurements and comparison with a controlled phase
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G03  /  QK04, QK05}
+\renewcommand{\Precedente}{qk15-s-G03-part2}\renewcommand{\Successivo}{qk15-s-G03-part4}
+\renewcommand{\Rimando}{qk15-s-G03-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G03 · Measurements and comparison with a controlled phase}{qkbook.G03-part3}
+\begin{frame}[label=qk15-s-G03-part3]{G03 · Measurements and comparison with a controlled phase}
+\Testata{14}{\textcolor{azzurro}{G03}\enspace Measurements and comparison with a controlled phase}
+\begin{LabContent}
+Without the second Toffoli, $P(q_0=1)=|{-1/2}|^2=1/4$. After uncomputation, $P(q_0=1)=0$. The final states of \texttt{ccx; z; ccx} and \texttt{cp(pi,2,1)} coincide for the initial input with $t=0$ because both apply $(-1)^{ab}$ to the controls. Agreement on that input cannot establish equivalence over the full eight-dimensional space. For $t=1$ the full sequence adds a sign that depends on $t$.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G03-part4] — G03 · State and operator equivalence
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G03  /  QK04, QK05}
+\renewcommand{\Precedente}{qk15-s-G03-part3}\renewcommand{\Successivo}{qk15-s-G04-start}
+\renewcommand{\Rimando}{qk15-s-G03-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G03 · State and operator equivalence}{qkbook.G03-part4}
+\begin{frame}[label=qk15-s-G03-part4]{G03 · State and operator equivalence}
+\Testata{15}{\textcolor{azzurro}{G03}\enspace State and operator equivalence}
+\begin{LabContent}
+\begin{minipage}[c]{.54\linewidth}\raggedright $Z$ changes the phase of the $t=1$ branch, leaving $P(t)$ unchanged because the squared magnitudes stay fixed. Operator equivalence requires checking every matrix column, for example with \texttt{Operator(...).equiv(...)}. A single state checks only one output.\par\end{minipage}\hfill\begin{minipage}[c]{.42\linewidth}\raggedright \LabFigLarge{G03}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO G04 — From Deutsch to Deutsch–Jozsa
+
+% SLIDE [qk15-s-G04-start] — G04 · Deutsch with one input
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G04  /  QK06, QK07}
+\renewcommand{\Precedente}{qk15-s-G03-part4}\renewcommand{\Successivo}{qk15-s-G04-part2}
+\renewcommand{\Rimando}{qk15-s-G04-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{G04 · Deutsch with one input}{qkbook.G04-start}
+\begin{frame}[label=qk15-s-G04-start]{G04 · Deutsch with one input}
+\Testata{16}{\textcolor{azzurro}{G04}\enspace Deutsch with one input}
+\begin{LabContent}
+The reversible oracle acts as $U_f\ket{x,y}=\ket{x,y\oplus f(x)}$. The two functions have the following values.\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccccc}\toprule\rowcolor{fondoA}  $x$&$f_0(x)=0$&$f_{\mathrm{id}}(x)=x$&class $f_0$&class $f_{\mathrm{id}}$\\\midrule 0&0&0&constant&balanced\\1&0&1&constant&balanced\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+The target is $\ket-=(\ket0-\ket1)/\sqrt2$. Since $X\ket-=-\ket-$, we obtain
+{\color{menta}\[
+U_f(\ket{x}\ket-)=(-1)^{f(x)}\ket{x}\ket-.
+\]}
+The initial input $\ket+$ becomes $\big(\ket0+(-1)^{f(1)\oplus f(0)}\ket1\big)/\sqrt2$ up to a global phase. The final $H$ produces $\ket0$ for the constant function and $\ket1$ for $f(x)=x$. Under ideal noiseless conditions the $128$ input measurements yield $\{0:128\}$ and $\{1:128\}$, respectively.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G04-part2] — G04 · Deutsch–Jozsa with two inputs
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G04  /  QK06, QK07}
+\renewcommand{\Precedente}{qk15-s-G04-start}\renewcommand{\Successivo}{qk15-s-G04-part3}
+\renewcommand{\Rimando}{qk15-s-G04-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G04 · Deutsch–Jozsa with two inputs}{qkbook.G04-part2}
+\begin{frame}[label=qk15-s-G04-part2]{G04 · Deutsch–Jozsa with two inputs}
+\Testata{17}{\textcolor{azzurro}{G04}\enspace Deutsch–Jozsa with two inputs}
+\begin{LabContent}
+\begin{minipage}[c]{.32\linewidth}\raggedright Define $f_C(a,b)=0$ and $f_X(a,b)=a\oplus b$. Their truth tables are\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  $ab$&$f_C$&$f_X$\\\midrule 00&0&0\\01&0&1\\10&0&1\\11&0&0\\\bottomrule\end{tabular}\endgroup}}\par\smallskip\end{minipage}\hfill\begin{minipage}[c]{.64\linewidth}\raggedright With target $q_0$ in $\ket-$ and inputs $q_2q_1$ in $\ket{++}$, implement XOR with \texttt{cx(2,0)} and \texttt{cx(1,0)}. After the final Hadamards the amplitude of string $y$ is
+{\color{menta}\[A_f(y)=\tfrac14\sum_{a,b\in\{0,1\}}(-1)^{f(a,b)+a y_1+b y_0}.\]}
+If $f_C=0$, only $y=00$ has amplitude $1$. If $f_X=a\oplus b$, only $y=11$ has a nonzero sum, giving $A_{f_X}(11)=1$. Under the promise, output $00$ means constant and a nonzero output means balanced.\par\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G04-part3] — G04 · Comparing the decisions
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G04  /  QK06, QK07}
+\renewcommand{\Precedente}{qk15-s-G04-part2}\renewcommand{\Successivo}{qk15-s-G05-start}
+\renewcommand{\Rimando}{qk15-s-G04-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G04 · Comparing the decisions}{qkbook.G04-part3}
+\begin{frame}[label=qk15-s-G04-part3]{G04 · Comparing the decisions}
+\Testata{18}{\textcolor{azzurro}{G04}\enspace Comparing the decisions}
+\begin{LabContent}
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{llll}\toprule\rowcolor{fondoA}  Experiment&Function values&class&input result\\\midrule Deutsch $f=0$&$(0,0)$&constant&$0$\\Deutsch $f=x$&$(0,1)$&balanced&$1$\\DJ $f=0$&$(0,0,0,0)$&constant&$00$\\DJ $f=a\oplus b$&$(0,1,1,0)$&balanced&$11$\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+Interference reveals a global property without reconstructing the full table. Preparing the target in $\ket-$ enables phase kickback in this method.\par
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO G05 — Hidden strings and constraints over GF(2)
+
+% SLIDE [qk15-s-G05-start] — G05 · Recovering the Bernstein–Vazirani string
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G05  /  QK08, QK09, QK10}
+\renewcommand{\Precedente}{qk15-s-G04-part3}\renewcommand{\Successivo}{qk15-s-G05-part2}
+\renewcommand{\Rimando}{qk15-s-G05-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{G05 · Recovering the Bernstein–Vazirani string}{qkbook.G05-start}
+\begin{frame}[label=qk15-s-G05-start]{G05 · Recovering the Bernstein–Vazirani string}
+\Testata{19}{\textcolor{azzurro}{G05}\enspace Recovering the Bernstein–Vazirani string}
+\begin{LabContent}
+For $s=101$ and $x=x_2x_1x_0$ define $f_s(x)=s\cdot x\bmod2=x_2\oplus x_0$. The full table is\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccccccccc}\toprule\rowcolor{fondoA}  $x$&000&001&010&011&100&101&110&111\\\midrule $f_s(x)$&0&1&0&1&1&0&1&0\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+In the four-qubit circuit, $q_3q_2q_1$ are inputs and $q_0$ is the target in $\ket-$. The oracle uses \texttt{cx(3,0)} and \texttt{cx(1,0)}. The target introduces the sign $(-1)^{s\cdot x}$. The final Hadamards concentrate the amplitude on the single string $y=s=101$. Thus $P(101)=1$ and 128 ideal shots yield 128 copies of $101$.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G05-part2] — G05 · From a two-bit Simon collision to an equation
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G05  /  QK08, QK09, QK10}
+\renewcommand{\Precedente}{qk15-s-G05-start}\renewcommand{\Successivo}{qk15-s-G05-part3}
+\renewcommand{\Rimando}{qk15-s-G05-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G05 · From a two-bit Simon collision to an equation}{qkbook.G05-part2}
+\begin{frame}[label=qk15-s-G05-part2]{G05 · From a two-bit Simon collision to an equation}
+\Testata{20}{\textcolor{azzurro}{G05}\enspace From a two-bit Simon collision to an equation}
+\begin{LabContent}
+The function $f(x_1x_0)=0\,x_0$ gives\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{cccccc}\toprule\rowcolor{fondoA}  $x$&00&01&10&11\\\midrule $f(x)$&00&01&00&01\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+The collisions are $(00,10)$ and $(01,11)$. Both have $x\oplus x'=10$, so the period is $s=10$. Simon’s promise constrains measurement $y=y_1y_0$ as follows.
+{\color{menta}\[y\cdot s=y_1s_1\oplus y_0s_0=y_1=0.\]}
+The allowed strings are $y=00$ and $01$, each with probability $1/2$. In $128$ shots we expect $64$ counts per string on average.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G05-part3] — G05 · Filtering candidates with limited data
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G05  /  QK08, QK09, QK10}
+\renewcommand{\Precedente}{qk15-s-G05-part2}\renewcommand{\Successivo}{qk15-s-L01-start}
+\renewcommand{\Rimando}{qk15-s-G05-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{G05 · Filtering candidates with limited data}{qkbook.G05-part3}
+\begin{frame}[label=qk15-s-G05-part3]{G05 · Filtering candidates with limited data}
+\Testata{21}{\textcolor{azzurro}{G05}\enspace Filtering candidates with limited data}
+\begin{LabContent}
+The initial nonzero candidates are $\{01,10,11\}$. Row $y=01$ imposes $s_0=0$, leaving only $10$. Row $y=00$ gives $0=0$ and rules out nothing. In the ideal case Bernstein–Vazirani returns $s$ directly. Simon’s algorithm returns one or more equations that constrain $s$.\par
+{\color{menta}\RubricheACQ\Corpo{26}Discussion}\par\smallskip 
+A single ideal query suffices for Bernstein–Vazirani because the search is restricted to binary linear functions. A zero or repeated value of $y$ in Simon’s algorithm leaves the rank unchanged. We need independent equations. In two bits one nonzero constraint suffices.\par
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L01 — Gate order and interference
+
+% SLIDE [qk15-s-L01-start] — L01 · Predictions and matrix products
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L01  /  QK01}
+\renewcommand{\Precedente}{qk15-s-G05-part3}\renewcommand{\Successivo}{qk15-s-L01-part2}
+\renewcommand{\Rimando}{qk15-s-L01-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{L01 · Predictions and matrix products}{qkbook.L01-start}
+\begin{frame}[label=qk15-s-L01-start]{L01 · Predictions and matrix products}
+\Testata{22}{\textcolor{azzurro}{L01}\enspace Predictions and matrix products}
+\begin{LabContent}
+\begin{minipage}[c]{.55\linewidth}\raggedright Qiskit lists operations in chronological order. Thus \texttt{x(0); h(0)} corresponds to $HX\ket0$ and \texttt{h(0); x(0)} corresponds to $XH\ket0$.
+{\color{menta}\[
+HX\ket0=H\ket1=\frac{\ket0-\ket1}{\sqrt2}=\ket-.\]\[
+XH\ket0=X\ket+=\ket+.
+\]}
+The vectors differ, yet both circuits give $P(0)=P(1)=1/2$.\par\end{minipage}\hfill\begin{minipage}[c]{.41\linewidth}\raggedright \LabFigLarge{L01}{340}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L01-part2] — L01 · Adding the final Hadamard
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L01  /  QK01}
+\renewcommand{\Precedente}{qk15-s-L01-start}\renewcommand{\Successivo}{qk15-s-L01-part3}
+\renewcommand{\Rimando}{qk15-s-L01-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L01 · Adding the final Hadamard}{qkbook.L01-part2}
+\begin{frame}[label=qk15-s-L01-part2]{L01 · Adding the final Hadamard}
+\Testata{23}{\textcolor{azzurro}{L01}\enspace Adding the final Hadamard}
+\begin{LabContent}
+{\color{menta}\[
+HHX\ket0=\ket1,\qquad HXH\ket0=\ket0.
+\]}
+The four sequences give the following results.\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{lcccc}\toprule\rowcolor{fondoA}  Gate order&$\alpha$&$\beta$&$P(0)$&$P(1)$\\\midrule
+$X,H$&$1/\sqrt2$&$-1/\sqrt2$&$1/2$&$1/2$\\
+$H,X$&$1/\sqrt2$&$1/\sqrt2$&$1/2$&$1/2$\\
+$X,H,H$&$0$&$1$&$0$&$1$\\
+$H,X,H$&$1$&$0$&$1$&$0$\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+With $64$ shots the first two circuits have expected counts $(32,32)$. With $512$ shots they have $(256,256)$. The final cases are deterministic. The notebook compares the counts observed in the sampler with these expectations.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L01-part3] — L01 · How to observe the phase difference
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L01  /  QK01}
+\renewcommand{\Precedente}{qk15-s-L01-part2}\renewcommand{\Successivo}{qk15-s-L02-start}
+\renewcommand{\Rimando}{qk15-s-L01-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L01 · How to observe the phase difference}{qkbook.L01-part3}
+\begin{frame}[label=qk15-s-L01-part3]{L01 · How to observe the phase difference}
+\Testata{24}{\textcolor{azzurro}{L01}\enspace How to observe the phase difference}
+\begin{LabContent}
+\begin{minipage}[c]{.54\linewidth}\raggedright NumPy matrix products verify the amplitude vectors for all four sequences. The final Hadamard makes the relative phase measurable. The two gate orders produce distinct states even though initial computational basis measurements cannot distinguish them.\par\end{minipage}\hfill\begin{minipage}[c]{.42\linewidth}\raggedright \LabFigLarge{L01}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L02 — A variable-phase interferometer
+
+% SLIDE [qk15-s-L02-start] — L02 · Probabilities in the interferometer
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L02  /  QK02}
+\renewcommand{\Precedente}{qk15-s-L01-part3}\renewcommand{\Successivo}{qk15-s-L02-part2}
+\renewcommand{\Rimando}{qk15-s-L02-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{L02 · Probabilities in the interferometer}{qkbook.L02-start}
+\begin{frame}[label=qk15-s-L02-start]{L02 · Probabilities in the interferometer}
+\Testata{25}{\textcolor{azzurro}{L02}\enspace Probabilities in the interferometer}
+\begin{LabContent}
+Set $P(\varphi)=\operatorname{diag}(1,e^{i\varphi})$. The state evolves as follows.
+{\color{menta}\begin{align*}
+\ket0&\xrightarrow{H}\frac{\ket0+\ket1}{\sqrt2}
+\xrightarrow{P(\varphi)}\frac{\ket0+e^{i\varphi}\ket1}{\sqrt2}\\
+&\xrightarrow{H}\frac{1+e^{i\varphi}}2\ket0+\frac{1-e^{i\varphi}}2\ket1.
+\end{align*}}
+For the $\ket1$ component we obtain
+{\color{menta}\begin{align*}
+P(1)&=\left|\frac{1-e^{i\varphi}}2\right|^2
+=\frac{(1-\cos\varphi)^2+\sin^2\varphi}4\\
+&=\frac{2-2\cos\varphi}4
+=\boxed{\frac{1-\cos\varphi}2=\sin^2(\varphi/2)}.
+\end{align*}}
+Similarly, $P(0)=(1+\cos\varphi)/2$.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L02-part2] — L02 · Predicted probabilities and expected counts
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L02  /  QK02}
+\renewcommand{\Precedente}{qk15-s-L02-start}\renewcommand{\Successivo}{qk15-s-L02-part3}
+\renewcommand{\Rimando}{qk15-s-L02-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L02 · Predicted probabilities and expected counts}{qkbook.L02-part2}
+\begin{frame}[label=qk15-s-L02-part2]{L02 · Predicted probabilities and expected counts}
+\Testata{26}{\textcolor{azzurro}{L02}\enspace Predicted probabilities and expected counts}
+\begin{LabContent}
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccccc}\toprule\rowcolor{fondoA}  $\varphi$&$P(1)$&expected /256&expected /1024&$P(0)$\\\midrule
+$0$&0&0&0&1\\$\pi/3$&$1/4$&64&256&$3/4$\\$\pi/2$&$1/2$&128&512&$1/2$\\$\pi$&1&256&1024&0\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+The table gives mean counts. Run the notebook for observed counts. Under ideal binomial sampling the standard deviation of the frequency is $\sqrt{P(1)(1-P(1))/N}$. For $P(1)=1/2$ this gives about $0.0313$ at $N=256$ and $0.0156$ at $N=1024$.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L02-part3] — L02 · Plot and interpretation
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L02  /  QK02}
+\renewcommand{\Precedente}{qk15-s-L02-part2}\renewcommand{\Successivo}{qk15-s-L03-start}
+\renewcommand{\Rimando}{qk15-s-L02-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L02 · Plot and interpretation}{qkbook.L02-part3}
+\begin{frame}[label=qk15-s-L02-part3]{L02 · Plot and interpretation}
+\Testata{27}{\textcolor{azzurro}{L02}\enspace Plot and interpretation}
+\begin{LabContent}
+\begin{minipage}[c]{.54\linewidth}\raggedright The notebook overlays the $\sin^2(\varphi/2)$ curve with observed frequencies for $256$ and $1024$ shots. The intermediate phase preserves the squared magnitudes $1/2,1/2$. The final Hadamard converts relative phase into interference. More shots generally reduce statistical fluctuations. Individual results can still differ from theory.\par\end{minipage}\hfill\begin{minipage}[c]{.42\linewidth}\raggedright \LabFigLarge{curve}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L03 — CNOT direction and correlations
+
+% SLIDE [qk15-s-L03-start] — L03 · CNOT in both directions
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L03  /  QK03}
+\renewcommand{\Precedente}{qk15-s-L02-part3}\renewcommand{\Successivo}{qk15-s-L03-part2}
+\renewcommand{\Rimando}{qk15-s-L03-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{L03 · CNOT in both directions}{qkbook.L03-start}
+\begin{frame}[label=qk15-s-L03-start]{L03 · CNOT in both directions}
+\Testata{28}{\textcolor{azzurro}{L03}\enspace CNOT in both directions}
+\begin{LabContent}
+\begin{minipage}[c]{.59\linewidth}\raggedright Always use the order $q_1q_0=ab$. The first CNOT implements $(a,b)\mapsto(a,b\oplus a)$ and the second implements $(a,b)\mapsto(a\oplus b,b)$.\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  Input&\texttt{cx(1,0)}&\texttt{cx(0,1)}\\\midrule 00&00&00\\01&01&11\\10&11&10\\11&10&01\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+For example, $\ket{10}$ becomes $\ket{11}$ in the first case and remains $\ket{10}$ in the second. Swapping the control and target changes the operation.\par\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\raggedright \LabFigLarge{L03}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L03-part2] — L03 · Correlated and anticorrelated states
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L03  /  QK03}
+\renewcommand{\Precedente}{qk15-s-L03-start}\renewcommand{\Successivo}{qk15-s-L03-part3}
+\renewcommand{\Rimando}{qk15-s-L03-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L03 · Correlated and anticorrelated states}{qkbook.L03-part2}
+\begin{frame}[label=qk15-s-L03-part2]{L03 · Correlated and anticorrelated states}
+\Testata{29}{\textcolor{azzurro}{L03}\enspace Correlated and anticorrelated states}
+\begin{LabContent}
+{\color{menta}\[
+\ket{\Phi^+}=\tfrac1{\sqrt2}(\ket{00}+\ket{11}),\qquad
+\ket{\Psi^+}=\tfrac1{\sqrt2}(\ket{01}+\ket{10}).
+\]}
+For $\ket{\Phi^+}$ we have $P(00)=P(11)=1/2$, and for $\ket{\Psi^+}$ we have $P(01)=P(10)=1/2$. Both have marginals $P(q_1=0)=P(q_0=0)=1/2$.\par
+{\color{menta}\RubricheACQ\Corpo{26}Conditional probabilities and sample estimates}\par\smallskip 
+{\color{menta}\[
+P(q_0=0\mid q_1=0)=\frac{P(00)}{P(00)+P(01)}
+=\begin{cases}1&\Phi^+\\0&\Psi^+.\end{cases}
+\]}
+In $256$ measurements we expect $128$ occurrences of each allowed string on average. The notebook also computes the frequencies and the estimate $\widehat P=N_{00}/(N_{00}+N_{01})$.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L03-part3] — L03 · What the counts tell us about entanglement
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L03  /  QK03}
+\renewcommand{\Precedente}{qk15-s-L03-part2}\renewcommand{\Successivo}{qk15-s-L04-start}
+\renewcommand{\Rimando}{qk15-s-L03-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L03 · What the counts tell us about entanglement}{qkbook.L03-part3}
+\begin{frame}[label=qk15-s-L03-part3]{L03 · What the counts tell us about entanglement}
+\Testata{30}{\textcolor{azzurro}{L03}\enspace What the counts tell us about entanglement}
+\begin{LabContent}
+\begin{minipage}[c]{.59\linewidth}\raggedright For a pure state, the coefficient matrix of $\ket{\Phi^+}$ is $\operatorname{diag}(1,1)/\sqrt2$ with determinant $1/2\ne0$. Hence it cannot factor as $\ket u\otimes\ket v$. Yet the same $Z$ distribution arises from a classical mixture of $00$ and $11$. To certify entanglement experimentally, use additional measurement bases or an entanglement criterion. The $Z$ counts alone are insufficient.\par\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\raggedright \LabFigLarge{L03}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L04 — Uncomputation and phase
+
+% SLIDE [qk15-s-L04-start] — L04 · The state before computing the auxiliary bit
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L04  /  QK04}
+\renewcommand{\Precedente}{qk15-s-L03-part3}\renewcommand{\Successivo}{qk15-s-L04-part2}
+\renewcommand{\Rimando}{qk15-s-L04-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{L04 · The state before computing the auxiliary bit}{qkbook.L04-start}
+\begin{frame}[label=qk15-s-L04-start]{L04 · The state before computing the auxiliary bit}
+\Testata{31}{\textcolor{azzurro}{L04}\enspace The state before computing the auxiliary bit}
+\begin{LabContent}
+\begin{minipage}[c]{.54\linewidth}\raggedright With $q_2=a$, $q_1=b$, $q_0=t$, the target starts in $0$ and
+{\color{menta}\[\ket{\psi_0}=\tfrac12(\ket{000}+\ket{010}+\ket{100}+\ket{110}).\]}
+The first Toffoli changes only $110$ to $111$. Therefore $P(t=1)=|1/2|^2=1/4$.\par\end{minipage}\hfill\begin{minipage}[c]{.42\linewidth}\raggedright \LabFigLarge{L04}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L04-part2] — L04 · Comparing the two variants
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L04  /  QK04}
+\renewcommand{\Precedente}{qk15-s-L04-start}\renewcommand{\Successivo}{qk15-s-L04-part3}
+\renewcommand{\Rimando}{qk15-s-L04-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L04 · Comparing the two variants}{qkbook.L04-part2}
+\begin{frame}[label=qk15-s-L04-part2]{L04 · Comparing the two variants}
+\Testata{32}{\textcolor{azzurro}{L04}\enspace Comparing the two variants}
+\begin{LabContent}
+Without uncomputation ($\mathrm{CCX};Z$), the result is
+{\color{menta}\[\ket{\psi_{\mathrm{without}}}=\tfrac12(\ket{000}+\ket{010}+\ket{100}-\ket{111}),\qquad P(t=1)=1/4.\]}
+With uncomputation ($\mathrm{CCX};Z;\mathrm{CCX}$), we obtain
+{\color{menta}\[\ket{\psi_{\mathrm{with}}}=\tfrac12(\ket{000}+\ket{010}+\ket{100}-\ket{110}),\qquad P(t=1)=0.\]}
+The full vector shows that the negative sign survives when the target returns to zero.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L04-part3] — L04 · Reference circuit and test
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L04  /  QK04}
+\renewcommand{\Precedente}{qk15-s-L04-part2}\renewcommand{\Successivo}{qk15-s-L04-part4}
+\renewcommand{\Rimando}{qk15-s-L04-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L04 · Reference circuit and test}{qkbook.L04-part3}
+\begin{frame}[label=qk15-s-L04-part3]{L04 · Reference circuit and test}
+\Testata{33}{\textcolor{azzurro}{L04}\enspace Reference circuit and test}
+\begin{LabContent}
+Prepare $\ket{\psi_0}$ and apply $CP(\pi)$ to $q_2,q_1$. This introduces $e^{i\pi}=-1$ when $a=b=1$ and yields exactly $\ket{\psi_{\mathrm{with}}}$. The notebook uses \texttt{np.allclose} to check vector equality on the prepared state. This does not establish that $\mathrm{CCX}\,Z_t\,\mathrm{CCX}$ and $CP(\pi)$ agree as operators for arbitrary $t$. For $t=1$ the target contributes an additional sign.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L04-part4] — L04 · The role of uncomputation
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L04  /  QK04}
+\renewcommand{\Precedente}{qk15-s-L04-part3}\renewcommand{\Successivo}{qk15-s-L05-start}
+\renewcommand{\Rimando}{qk15-s-L04-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L04 · The role of uncomputation}{qkbook.L04-part4}
+\begin{frame}[label=qk15-s-L04-part4]{L04 · The role of uncomputation}
+\Testata{34}{\textcolor{azzurro}{L04}\enspace The role of uncomputation}
+\begin{LabContent}
+\begin{minipage}[c]{.54\linewidth}\raggedright The computation writes $ab$ to $t$. Gate $Z$ encodes the value as phase $(-1)^{ab}$. Uncomputation erases the temporary value. Gate $Z$ alone preserves $P(t=1)$ because the squared magnitudes are unchanged. Reversing the computation reveals the difference.\par\end{minipage}\hfill\begin{minipage}[c]{.42\linewidth}\raggedright \LabFigLarge{L04}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L05 — Compilation cost and correctness
+
+% SLIDE [qk15-s-L05-start] — L05 · Logical circuit and reference state
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L05  /  QK05}
+\renewcommand{\Precedente}{qk15-s-L04-part4}\renewcommand{\Successivo}{qk15-s-L05-part2}
+\renewcommand{\Rimando}{qk15-s-L05-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{L05 · Logical circuit and reference state}{qkbook.L05-start}
+\begin{frame}[label=qk15-s-L05-start]{L05 · Logical circuit and reference state}
+\Testata{35}{\textcolor{azzurro}{L05}\enspace Logical circuit and reference state}
+\begin{LabContent}
+On register $\ket{q_2q_1q_0}$ apply $H(q_2)$, $CX(q_2,q_0)$, and $CX(q_0,q_1)$ in that order. Starting from $\ket{000}$ we obtain
+{\color{menta}\[
+\ket{000}\xrightarrow{H_2}\tfrac{\ket{000}+\ket{100}}{\sqrt2}
+\xrightarrow{CX_{2,0}}\tfrac{\ket{000}+\ket{101}}{\sqrt2}
+\xrightarrow{CX_{0,1}}\boxed{\tfrac{\ket{000}+\ket{111}}{\sqrt2}}.
+\]}
+Measurement in the $Z$ basis gives $P(000)=P(111)=1/2$. The other six strings have zero probability. With $256$ shots we expect $128$ occurrences of each allowed string on average.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L05-part2] — L05 · Compilation for a linear topology
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L05  /  QK05}
+\renewcommand{\Precedente}{qk15-s-L05-start}\renewcommand{\Successivo}{qk15-s-L05-part3}
+\renewcommand{\Rimando}{qk15-s-L05-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L05 · Compilation for a linear topology}{qkbook.L05-part2}
+\begin{frame}[label=qk15-s-L05-part2]{L05 · Compilation for a linear topology}
+\Testata{36}{\textcolor{azzurro}{L05}\enspace Compilation for a linear topology}
+\begin{LabContent}
+The required basis is $\{u,cx\}$ with links between $0\leftrightarrow1\leftrightarrow2$. The CNOT between $q_2$ and $q_0$ requires routing, for example by adjusting the layout, adding CNOT gates, or decomposing SWAP gates. A SWAP can use three CNOT gates. The SWAP count and final depth depend on the transpiler and optimization level.\par
+{\color{menta}\RubricheACQ\Corpo{26}Data to collect in the notebook}\par\smallskip 
+For the original circuit and levels $0$ and $3$, report the diagram, \texttt{count\_ops()}, \texttt{depth()}, initial and final layouts where defined, and any routing gates. A SWAP can decompose into $u,cx$. Inspect the mappings as well as gate names.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L05-part3] — L05 · Comparing operators and layouts
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L05  /  QK05}
+\renewcommand{\Precedente}{qk15-s-L05-part2}\renewcommand{\Successivo}{qk15-s-L05-part4}
+\renewcommand{\Rimando}{qk15-s-L05-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L05 · Comparing operators and layouts}{qkbook.L05-part3}
+\begin{frame}[label=qk15-s-L05-part3]{L05 · Comparing operators and layouts}
+\Testata{37}{\textcolor{azzurro}{L05}\enspace Comparing operators and layouts}
+\begin{LabContent}
+Let $U$ denote the logical unitary and $U_{\mathrm{comp}}$ the compiled unitary in logical order. Check $U_{\mathrm{comp}}\simeq U$, where $\simeq$ allows a global phase. In Qiskit use \texttt{Operator(qc).equiv(Operator.from\_circuit(compilato))}. The \texttt{from\_circuit} method accounts for recorded layouts. Comparing physical and logical columns directly can incorrectly flag a valid compilation.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L05-part4] — L05 · The limits of a single measurement test
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L05  /  QK05}
+\renewcommand{\Precedente}{qk15-s-L05-part3}\renewcommand{\Successivo}{qk15-s-L06-start}
+\renewcommand{\Rimando}{qk15-s-L05-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L05 · The limits of a single measurement test}{qkbook.L05-part4}
+\begin{frame}[label=qk15-s-L05-part4]{L05 · The limits of a single measurement test}
+\Testata{38}{\textcolor{azzurro}{L05}\enspace The limits of a single measurement test}
+\begin{LabContent}
+\begin{minipage}[c]{.54\linewidth}\raggedright The notebook samples $\ket{000}$ in both the original and the compiled circuit, restoring logical order. Both should yield the distribution $(P(000),P(111))=(1/2,1/2)$. Agreement of these measurements cannot establish $U_{\mathrm{comp}}\simeq U$ on all inputs. Compare the full unitaries to go beyond a single vector and measurement basis.\par\end{minipage}\hfill\begin{minipage}[c]{.42\linewidth}\raggedright \LabFigLarge{L05}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L06 — The four Deutsch oracles
+
+% SLIDE [qk15-s-L06-start] — L06 · Tables for all four functions
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L06  /  QK06}
+\renewcommand{\Precedente}{qk15-s-L05-part4}\renewcommand{\Successivo}{qk15-s-L06-part2}
+\renewcommand{\Rimando}{qk15-s-L06-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{L06 · Tables for all four functions}{qkbook.L06-start}
+\begin{frame}[label=qk15-s-L06-start]{L06 · Tables for all four functions}
+\Testata{39}{\textcolor{azzurro}{L06}\enspace Tables for all four functions}
+\begin{LabContent}
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{lcccc}\toprule\rowcolor{fondoA}  $f(x)$&$f(0)$&$f(1)$&$f(0)\oplus f(1)$&class\\\midrule
+$f_0=0$&0&0&0&constant\\$f_1=1$&1&1&0&constant\\$f_2=x$&0&1&1&balanced\\$f_3=1\oplus x$&1&0&1&balanced\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+In order, the oracles apply the identity, $X$ on the target, CNOT from input to target, and $X$ on the target followed by CNOT. In the last case the two gates commute.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L06-part2] — L06 · Phase kickback and the output bit
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L06  /  QK06}
+\renewcommand{\Precedente}{qk15-s-L06-start}\renewcommand{\Successivo}{qk15-s-L06-part3}
+\renewcommand{\Rimando}{qk15-s-L06-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L06 · Phase kickback and the output bit}{qkbook.L06-part2}
+\begin{frame}[label=qk15-s-L06-part2]{L06 · Phase kickback and the output bit}
+\Testata{40}{\textcolor{azzurro}{L06}\enspace Phase kickback and the output bit}
+\begin{LabContent}
+Prepare the target in $\ket-=(\ket0-\ket1)/\sqrt2$ so that $X\ket-=-\ket-$. Just after the oracle, the joint state is
+{\color{menta}\[\ket{\psi_f}=\tfrac1{\sqrt2}\big[(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1\big]\otimes\ket-.\]}
+After the Hadamard, the coefficient of $\ket0$ is
+{\color{menta}\[\alpha_0=\tfrac{(-1)^{f(0)}+(-1)^{f(1)}}2,\]}
+and the coefficient of $\ket1$ is
+{\color{menta}\[\alpha_1=\tfrac{(-1)^{f(0)}-(-1)^{f(1)}}2.\]}
+Equal values of $f$ give $0$ with certainty. Different values give $1$. The two constant functions yield states that differ by the global phase $-1$. The same holds for the two balanced functions.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L06-part3] — L06 · Ideal measurements
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L06  /  QK06}
+\renewcommand{\Precedente}{qk15-s-L06-part2}\renewcommand{\Successivo}{qk15-s-L07-start}
+\renewcommand{\Rimando}{qk15-s-L06-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L06 · Ideal measurements}{qkbook.L06-part3}
+\begin{frame}[label=qk15-s-L06-part3]{L06 · Ideal measurements}
+\Testata{41}{\textcolor{azzurro}{L06}\enspace Ideal measurements}
+\begin{LabContent}
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{lccc}\toprule\rowcolor{fondoA}  Function&class&measured input&counts in 128 shots\\\midrule
+$0$&constant&0&$\{0:128\}$\\$1$&constant&0&$\{0:128\}$\\$x$&balanced&1&$\{1:128\}$\\$1\oplus x$&balanced&1&$\{1:128\}$\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+{\color{menta}\RubricheACQ\Corpo{26}Discussion}\par\smallskip 
+Under the promise, the algorithm decides whether the function is constant or balanced without reading its full table. Global phase leaves measurements unchanged. The relative phase of the two input branches determines interference after the final Hadamard. Without $\ket-$ the XOR oracle would not give the same simple sign $(-1)^{f(x)}$.\par
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L07 — Linear and nonlinear functions in Deutsch–Jozsa
+
+% SLIDE [qk15-s-L07-start] — L07 · Checking the truth tables
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L07  /  QK07}
+\renewcommand{\Precedente}{qk15-s-L06-part3}\renewcommand{\Successivo}{qk15-s-L07-part2}
+\renewcommand{\Rimando}{qk15-s-L07-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{L07 · Checking the truth tables}{qkbook.L07-start}
+\begin{frame}[label=qk15-s-L07-start]{L07 · Checking the truth tables}
+\Testata{42}{\textcolor{azzurro}{L07}\enspace Checking the truth tables}
+\begin{LabContent}
+Consider $f_L(x_2,x_1,x_0)=x_2\oplus x_1\oplus x_0$ and $f_N(x_2,x_1,x_0)=x_0\oplus(x_2x_1)$.\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccc|ccc|ccc}\toprule\rowcolor{fondoA}  $x$&$f_L(x)$&$f_N(x)$&$x$&$f_L(x)$&$f_N(x)$&$x$&$f_L(x)$&$f_N(x)$\\\midrule
+000&0&0&001&1&1&010&1&0\\
+011&0&1&100&1&0&101&0&1\\
+110&0&1&111&1&0& & & \\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+Each function takes the value 0 four times and 1 four times. Both are balanced. For $f_N$, holding $x_2,x_1$ fixed while flipping $x_0$ exchanges 0 and 1.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L07-part2] — L07 · Oracles and interference sums
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L07  /  QK07}
+\renewcommand{\Precedente}{qk15-s-L07-start}\renewcommand{\Successivo}{qk15-s-L07-part3}
+\renewcommand{\Rimando}{qk15-s-L07-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L07 · Oracles and interference sums}{qkbook.L07-part2}
+\begin{frame}[label=qk15-s-L07-part2]{L07 · Oracles and interference sums}
+\Testata{43}{\textcolor{azzurro}{L07}\enspace Oracles and interference sums}
+\begin{LabContent}
+Prepare target $q_0$ in $\ket-$ and the three inputs $q_3q_2q_1$ in $\ket{+++}$. The oracle for $f_L$ uses a CNOT from each input. For $f_N$ it uses a CNOT from $q_1$ and the Toffoli \texttt{ccx(3,2,0)}. After the final Hadamards, the amplitude of input string $y$ is
+{\color{menta}\[A(y)=\frac18\sum_{x\in\{0,1\}^3}(-1)^{f(x)+x\cdot y}.\]}
+For $f_L$ we have $f_L=x\cdot111$. Hence $A(111)=1$ and all other amplitudes vanish. For $f_N=x_0\oplus x_2x_1$ the sum over $x_0$ cancels terms with $y_0=0$. For $y_0=1$ it leaves
+{\color{menta}\[A(y_2y_1 1)=\tfrac14\sum_{x_2,x_1}(-1)^{x_2x_1+x_2y_2+x_1y_1}.\]}
+The four sums are $+2,+2,+2,-2$ for $y_2y_1=00,01,10,11$, so the corresponding amplitudes are $+1/2,+1/2,+1/2,-1/2$.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L07-part3] — L07 · Comparing the predicted distributions
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L07  /  QK07}
+\renewcommand{\Precedente}{qk15-s-L07-part2}\renewcommand{\Successivo}{qk15-s-L08-start}
+\renewcommand{\Rimando}{qk15-s-L07-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L07 · Comparing the predicted distributions}{qkbook.L07-part3}
+\begin{frame}[label=qk15-s-L07-part3]{L07 · Comparing the predicted distributions}
+\Testata{44}{\textcolor{azzurro}{L07}\enspace Comparing the predicted distributions}
+\begin{LabContent}
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  Function&possible outcomes&probability\\\midrule $f_L$&111&1\\$f_N$&001, 011, 101, 111&$1/4$ each\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+With 256 shots, the first case gives 256 occurrences of $111$. The second gives 64 on average for each of four strings. Both have $P(000)=0$ and are correctly classified as balanced. The nonzero outcome can differ from one run to the next.\par
+{\color{menta}\RubricheACQ\Corpo{26}Discussion}\par\smallskip 
+Deutsch–Jozsa determines a global property without reconstructing the truth table. The nonlinear example shows that outcomes other than $000$ can span several strings while satisfying the promise.\par
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L08 — Bernstein–Vazirani for all eight strings
+
+% SLIDE [qk15-s-L08-start] — L08 · Theoretical model
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L08  /  QK08}
+\renewcommand{\Precedente}{qk15-s-L07-part3}\renewcommand{\Successivo}{qk15-s-L08-part2}
+\renewcommand{\Rimando}{qk15-s-L08-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{L08 · Theoretical model}{qkbook.L08-start}
+\begin{frame}[label=qk15-s-L08-start]{L08 · Theoretical model}
+\Testata{45}{\textcolor{azzurro}{L08}\enspace Theoretical model}
+\begin{LabContent}
+String $s=s_2s_1s_0$ defines $f_s(x)=s\cdot x\bmod2=s_2x_2\oplus s_1x_1\oplus s_0\,x_0$. The four-qubit oracle implements $U_s\ket{x,b}=\ket{x,b\oplus f_s(x)}$. Preparing target $q_0$ in $\ket-$ gives the input register the factor $(-1)^{s\cdot x}$.\par
+{\color{menta}\RubricheACQ\Corpo{26}Computing the final amplitudes}\par\smallskip 
+After a Hadamard on each of the three inputs,
+{\color{menta}\[A_s(y)=\frac18\sum_{x\in\{0,1\}^3}(-1)^{s\cdot x+x\cdot y}
+=\frac18\sum_x(-1)^{(s\oplus y)\cdot x}=\begin{cases}1&y=s,\\0&y\ne s.\end{cases}\]}
+When $s\oplus y$ is nonzero, terms in the sum cancel in pairs. The ideal distribution is deterministic and always yields $s$.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L08-part2] — L08 · Eight test cases
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L08  /  QK08}
+\renewcommand{\Precedente}{qk15-s-L08-start}\renewcommand{\Successivo}{qk15-s-L08-part3}
+\renewcommand{\Rimando}{qk15-s-L08-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L08 · Eight test cases}{qkbook.L08-part2}
+\begin{frame}[label=qk15-s-L08-part2]{L08 · Eight test cases}
+\Testata{46}{\textcolor{azzurro}{L08}\enspace Eight test cases}
+\begin{LabContent}
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{lcccccccc}\toprule\rowcolor{fondoA}  Hidden string&000&001&010&011&100&101&110&111\\\midrule Recovered string&000&001&010&011&100&101&110&111\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+One ideal shot yields $s$ once. With 128 shots we obtain 128 copies of $s$. The notebook builds eight distinct oracles. Function \texttt{interroga(oracle)} receives only the oracle circuit and never reads string $s$. Recovery therefore proceeds without direct access to the hidden variable.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L08-part3] — L08 · Bit order and final questions
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L08  /  QK08}
+\renewcommand{\Precedente}{qk15-s-L08-part2}\renewcommand{\Successivo}{qk15-s-L09-start}
+\renewcommand{\Rimando}{qk15-s-L08-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L08 · Bit order and final questions}{qkbook.L08-part3}
+\begin{frame}[label=qk15-s-L08-part3]{L08 · Bit order and final questions}
+\Testata{47}{\textcolor{azzurro}{L08}\enspace Bit order and final questions}
+\begin{LabContent}
+\begin{minipage}[c]{.59\linewidth}\raggedright In register $A=q_3q_2q_1$ the leftmost character of $s$ corresponds to control $q_3$, the middle character to $q_2$, and the rightmost to $q_1$. For $s=000$ the oracle is the identity and the final Hadamards correctly yield $000$. The target state $\ket-$ enables phase kickback. Without this preparation the XOR would not directly encode relative phase, and the final Hadamards would not recover $s$ in the same way.\par\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\raggedright \LabFigLarge{L08}{347}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L09 — Two-bit Simon periods and samples
+
+% SLIDE [qk15-s-L09-start] — L09 · Two oracles with different periods
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L09  /  QK09}
+\renewcommand{\Precedente}{qk15-s-L08-part3}\renewcommand{\Successivo}{qk15-s-L09-part2}
+\renewcommand{\Rimando}{qk15-s-L09-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{L09 · Two oracles with different periods}{qkbook.L09-start}
+\begin{frame}[label=qk15-s-L09-start]{L09 · Two oracles with different periods}
+\Testata{48}{\textcolor{azzurro}{L09}\enspace Two oracles with different periods}
+\begin{LabContent}
+Let $f_A(x_1x_0)=0\,x_0$ and $f_B(x_1x_0)=x_1\,0$. Their tables are\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  Input $x$&$f_A(x)$&$f_B(x)$\\\midrule 00&00&00\\01&01&00\\10&00&10\\11&01&10\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+For $f_A$, collisions $(00,10)$ and $(01,11)$ give $s_A=10$. For $f_B$, collisions $(00,01)$ and $(10,11)$ give $s_B=01$. Every output in the image has exactly two preimages. Both functions meet Simon’s promise.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L09-part2] — L09 · Measuring the register and identifying allowed strings
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L09  /  QK09}
+\renewcommand{\Precedente}{qk15-s-L09-start}\renewcommand{\Successivo}{qk15-s-L09-part3}
+\renewcommand{\Rimando}{qk15-s-L09-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L09 · Measuring the register and identifying allowed strings}{qkbook.L09-part2}
+\begin{frame}[label=qk15-s-L09-part2]{L09 · Measuring the register and identifying allowed strings}
+\Testata{49}{\textcolor{azzurro}{L09}\enspace Measuring the register and identifying allowed strings}
+\begin{LabContent}
+Simon’s circuit prepares $A=q_3q_2$ in superposition, applies the reversible oracle to $B=q_1q_0$, and applies the final Hadamards to $A$. Measure only A. Its output satisfies
+{\color{menta}\[y\cdot s=y_1s_1\oplus y_0s_0=0.\]}
+The resulting distributions are\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{26}\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  period&allowed $y$&probability per string\\\midrule $10$&$00,01$&$1/2$\\$01$&$00,10$&$1/2$\\\bottomrule\end{tabular}\endgroup}}\par\smallskip
+In $128$ shots we expect 64 occurrences of each allowed string on average. The notebook lists the impossible strings and reports the actual sampler counts.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L09-part3] — L09 · Candidates consistent with the constraints
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L09  /  QK09}
+\renewcommand{\Precedente}{qk15-s-L09-part2}\renewcommand{\Successivo}{qk15-s-L10-start}
+\renewcommand{\Rimando}{qk15-s-L09-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L09 · Candidates consistent with the constraints}{qkbook.L09-part3}
+\begin{frame}[label=qk15-s-L09-part3]{L09 · Candidates consistent with the constraints}
+\Testata{50}{\textcolor{azzurro}{L09}\enspace Candidates consistent with the constraints}
+\begin{LabContent}
+Initially $s\in\{01,10,11\}$. Outcome $y=00$ gives $0=0$ and leaves all three candidates. For $f_A$, string $y=01$ imposes $s_0=0$ and leaves only $10$. For $f_B$, outcome $y=10$ imposes $s_1=0$ and leaves only $01$. In this two-bit case one nonzero measurement determines the period. A zero measurement alone is insufficient.\par
+{\color{menta}\RubricheACQ\Corpo{26}Discussion}\par\smallskip 
+The two-to-one promise gives collisions with a fixed XOR difference. Measuring register A yields a vector orthogonal to the period over $GF(2)$. The result need not equal the period. Repeated occurrences of $00$ provide no new information and rule out no candidate.\par
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L10 — Three-bit Simon and the rank of the constraints
+
+% SLIDE [qk15-s-L10-start] — L10 · Functions and the four collision pairs
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L10  /  QK10}
+\renewcommand{\Precedente}{qk15-s-L09-part3}\renewcommand{\Successivo}{qk15-s-L10-part2}
+\renewcommand{\Rimando}{qk15-s-L10-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[0]{L10 · Functions and the four collision pairs}{qkbook.L10-start}
+\begin{frame}[label=qk15-s-L10-start]{L10 · Functions and the four collision pairs}
+\Testata{51}{\textcolor{azzurro}{L10}\enspace Functions and the four collision pairs}
+\begin{LabContent}
+Define the functions
+{\color{menta}\[f_{101}(x_2x_1x_0)=(x_2\oplus x_0,\;x_1,\;0),\quad
+f_{110}(x_2x_1x_0)=(x_2\oplus x_1,\;x_0,\;0).\]}\begin{minipage}[c]{.42\linewidth}\raggedright The tables are\par
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\Corpo{24}\renewcommand{\arraystretch}{1.07}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  $x$&$f_{101}(x)$&$f_{110}(x)$\\\midrule
+000&000&000\\001&100&010\\010&010&100\\011&110&110\\100&100&100\\101&000&110\\110&110&000\\111&010&010\\\bottomrule\end{tabular}\endgroup}}\par\smallskip\end{minipage}\hfill\begin{minipage}[c]{.54\linewidth}\raggedright For $s=101$ the pairs are $(000,101)$, $(001,100)$, $(010,111)$, $(011,110)$. For $s=110$ they are $(000,110)$, $(001,111)$, $(010,100)$, $(011,101)$. In each pair $x\oplus x'=s$. The four outputs are distinct, so the oracles satisfy the two-to-one promise.\par\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L10-part2] — L10 · Measurement constraints
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L10  /  QK10}
+\renewcommand{\Precedente}{qk15-s-L10-start}\renewcommand{\Successivo}{qk15-s-L10-part3}
+\renewcommand{\Rimando}{qk15-s-L10-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L10 · Measurement constraints}{qkbook.L10-part2}
+\begin{frame}[label=qk15-s-L10-part2]{L10 · Measurement constraints}
+\Testata{52}{\textcolor{azzurro}{L10}\enspace Measurement constraints}
+\begin{LabContent}
+With three qubits in A and three in B, the final Hadamards on A give $y$ satisfying $y\cdot s=0\pmod2$. Thus
+{\color{menta}\[
+\begin{array}{ll}
+s=101:&y_2\oplus y_0=0,\quad y\in\{000,010,101,111\},\\
+s=110:&y_2\oplus y_1=0,\quad y\in\{000,001,110,111\}.
+\end{array}
+\]}
+Each allowed string has probability $1/4$. In $256$ shots we expect 64 occurrences per string on average. Read the actual simulated counts in the notebook.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L10-part3] — L10 · Gaussian elimination using XOR over GF(2)
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L10  /  QK10}
+\renewcommand{\Precedente}{qk15-s-L10-part2}\renewcommand{\Successivo}{qk15-s-L10-part4}
+\renewcommand{\Rimando}{qk15-s-L10-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L10 · Gaussian elimination using XOR over GF(2)}{qkbook.L10-part3}
+\begin{frame}[label=qk15-s-L10-part3]{L10 · Gaussian elimination using XOR over GF(2)}
+\Testata{53}{\textcolor{azzurro}{L10}\enspace Gaussian elimination using XOR over GF(2)}
+\begin{LabContent}
+For $s=101$ choose two independent informative rows, for example $y^{(1)}=010$ and $y^{(2)}=101$.
+{\color{menta}\[
+\begin{pmatrix}0&1&0\\1&0&1\end{pmatrix}
+\begin{pmatrix}s_2\\s_1\\s_0\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}
+\pmod2\ \Longrightarrow\  s_1=0,\ s_2\oplus s_0=0.
+\]}
+Of the solutions $000$ and $101$, the nonzero period is $101$. For $s=110$ choose $y^{(1)}=001$ and $y^{(2)}=110$.
+{\color{menta}\[
+\begin{pmatrix}0&0&1\\1&1&0\end{pmatrix}
+\begin{pmatrix}s_2\\s_1\\s_0\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}
+\pmod2\ \Longrightarrow\  s_0=0,\ s_2\oplus s_1=0.
+\]}
+Of $000$ and $110$, select $110$. Elimination uses row exchanges and row addition by XOR. The notebook shows these operations and checks the rank.\par
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L10-part4] — L10 · What a small sample can reveal
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L10  /  QK10}
+\renewcommand{\Precedente}{qk15-s-L10-part3}\renewcommand{\Successivo}{qk15-s-G01-answers}
+\renewcommand{\Rimando}{qk15-s-L10-answers}\renewcommand{\TitoloLink}{Answers}
+\pdfbookmark[1]{L10 · What a small sample can reveal}{qkbook.L10-part4}
+\begin{frame}[label=qk15-s-L10-part4]{L10 · What a small sample can reveal}
+\Testata{54}{\textcolor{azzurro}{L10}\enspace What a small sample can reveal}
+\begin{LabContent}
+One nonzero row in three unknowns has rank 1 and a two-dimensional kernel, leaving $2^2-1=3$ nonzero candidate periods. Two independent rows have rank 2 and leave $2^{3-2}-1=1$ candidate. Row $000$ and repeated rows leave the rank unchanged and cannot establish uniqueness on their own.\par
+{\color{menta}\RubricheACQ\Corpo{26}Discussion}\par\smallskip 
+The solution space has dimension $3-r$ at rank $r$. Identifying the period requires $r=2$. Repeated strings add no independent equation and leave the solution space unchanged. String $000$ satisfies $000\cdot s=0$ for every $s$, so it is always compatible and uninformative.\par
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO APPENDIX
+
+% SLIDE [qk15-s-G01-answers] — G01 · Discussion · Gates and probabilities
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G01  /  QK01, QK02}
+\renewcommand{\Precedente}{qk15-s-L10-part4}\renewcommand{\Successivo}{qk15-s-G02-answers}
+\renewcommand{\Rimando}{qk15-s-G01-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[0]{G01 · Discussion · Gates and probabilities}{qkbook.G01-answers}
+\begin{frame}[label=qk15-s-G01-answers]{G01 · Discussion · Gates and probabilities}
+\Testata{55}{\textcolor{azzurro}{G01}\enspace Discussion · Gates and probabilities}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}What data can distinguish two states with identical computational basis probabilities?}\par\smallskip A final Hadamard reveals the relative sign in the $X$ basis. It maps $\ket+\mapsto\ket0$ and $\ket-\mapsto\ket1$. The $Z$ basis alone cannot distinguish the states.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Why does applying \texttt{h(0)} twice differ from taking two measurements?}\par\smallskip $H$ is a unitary gate that transforms amplitudes. Two consecutive $H$ gates satisfy $H^2=I$. Neither gate measures the state or causes collapse.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G02-answers] — G02 · Discussion · CNOT and the Bell state
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G02  /  QK03}
+\renewcommand{\Precedente}{qk15-s-G01-answers}\renewcommand{\Successivo}{qk15-s-G03-answers}
+\renewcommand{\Rimando}{qk15-s-G02-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{G02 · Discussion · CNOT and the Bell state}{qkbook.G02-answers}
+\begin{frame}[label=qk15-s-G02-answers]{G02 · Discussion · CNOT and the Bell state}
+\Testata{56}{\textcolor{azzurro}{G02}\enspace Discussion · CNOT and the Bell state}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Why does a CNOT alone fail to prepare a Bell state from \(|00\rangle\)?}\par\smallskip CNOT leaves $\ket{00}$ unchanged. First apply $H$ to the control to create a superposition.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Can computational basis counts alone demonstrate entanglement?}\par\smallskip No. A classical mixture $00/11$ has the same $Z$ count distribution as the pure Bell state. Testing for entanglement requires other measurements or tomography.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G03-answers] — G03 · Discussion · Reversible computation
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G03  /  QK04, QK05}
+\renewcommand{\Precedente}{qk15-s-G02-answers}\renewcommand{\Successivo}{qk15-s-G04-answers}
+\renewcommand{\Rimando}{qk15-s-G03-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{G03 · Discussion · Reversible computation}{qkbook.G03-answers}
+\begin{frame}[label=qk15-s-G03-answers]{G03 · Discussion · Reversible computation}
+\Testata{57}{\textcolor{azzurro}{G03}\enspace Discussion · Reversible computation}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Why does \texttt{z(0)} alone leave the immediate ancilla count distribution unchanged?}\par\smallskip $Z$ changes only the phase of one branch ($+\alpha\to-\alpha$). Its squared magnitude and the immediate probabilities stay the same.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Which check distinguishes equality of operators from equality of a single output?}\par\smallskip Compare the images of every basis state or test $U$ and $V$ using \texttt{Operator.equiv}. A single vector cannot establish operator equivalence.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G04-answers] — G04 · Discussion · Deutsch and Deutsch–Jozsa
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G04  /  QK06, QK07}
+\renewcommand{\Precedente}{qk15-s-G03-answers}\renewcommand{\Successivo}{qk15-s-G05-answers}
+\renewcommand{\Rimando}{qk15-s-G04-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{G04 · Discussion · Deutsch and Deutsch–Jozsa}{qkbook.G04-answers}
+\begin{frame}[label=qk15-s-G04-answers]{G04 · Discussion · Deutsch and Deutsch–Jozsa}
+\Testata{58}{\textcolor{azzurro}{G04}\enspace Discussion · Deutsch and Deutsch–Jozsa}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Do we read the answer directly from the target?}\par\smallskip No. The target in $\ket-$ produces the signs $(-1)^{f(x)}$ through phase kickback. The input reveals the decision.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Does a nonzero Deutsch–Jozsa outcome identify a specific function?}\par\smallskip No. Under the promise, a nonzero outcome identifies the balanced class. In general it leaves the truth table undetermined.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-G05-answers] — G05 · Discussion · Strings and constraints
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  G05  /  QK08, QK09, QK10}
+\renewcommand{\Precedente}{qk15-s-G04-answers}\renewcommand{\Successivo}{qk15-s-L01-answers}
+\renewcommand{\Rimando}{qk15-s-G05-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{G05 · Discussion · Strings and constraints}{qkbook.G05-answers}
+\begin{frame}[label=qk15-s-G05-answers]{G05 · Discussion · Strings and constraints}
+\Testata{59}{\textcolor{azzurro}{G05}\enspace Discussion · Strings and constraints}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Why is the Bernstein–Vazirani outcome deterministic on an ideal simulator?}\par\smallskip The final Hadamards reinforce the amplitude of string $s$ and cancel all other amplitudes. The ideal outcome is therefore deterministic.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Why does the string \(00\) rule out no candidate in Simon’s algorithm?}\par\smallskip $y=00$ imposes the equation $0\cdot s=0$, which holds for every $s$. All candidates remain.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L01-answers] — L01 · Discussion · Gate order
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L01  /  QK01}
+\renewcommand{\Precedente}{qk15-s-G05-answers}\renewcommand{\Successivo}{qk15-s-L02-answers}
+\renewcommand{\Rimando}{qk15-s-L01-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{L01 · Discussion · Gate order}{qkbook.L01-answers}
+\begin{frame}[label=qk15-s-L01-answers]{L01 · Discussion · Gate order}
+\Testata{60}{\textcolor{azzurro}{L01}\enspace Discussion · Gate order}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Which two states have the same probabilities and different relative phases?}\par\smallskip $HX\ket0=\ket-$ and $XH\ket0=\ket+$ have identical probabilities $1/2,1/2$ and different relative signs.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}What changes when the number of shots increases from 64 to 512?}\par\smallskip The theoretical value stays the same. Increasing the sample from 64 to 512 shots reduces the standard deviation of the frequency from about $0.0625$ to $0.0221$ for $P=1/2$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L02-answers] — L02 · Discussion · Phase interferometer
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L02  /  QK02}
+\renewcommand{\Precedente}{qk15-s-L01-answers}\renewcommand{\Successivo}{qk15-s-L03-answers}
+\renewcommand{\Rimando}{qk15-s-L02-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{L02 · Discussion · Phase interferometer}{qkbook.L02-answers}
+\begin{frame}[label=qk15-s-L02-answers]{L02 · Discussion · Phase interferometer}
+\Testata{61}{\textcolor{azzurro}{L02}\enspace Discussion · Phase interferometer}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Why does a phase gate acting alone on \(|+\rangle\) leave the squared magnitudes unchanged?}\par\smallskip $P(\varphi)$ multiplies the $\ket1$ component by a unit phase factor $e^{i\varphi}$. The intermediate squared magnitudes remain $1/2$.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Which angles give deterministic outcomes?}\par\smallskip At $\varphi=0$ the outcome is always 0 and at $\varphi=\pi$ it is always 1. At $\pi/3$ and $\pi/2$ the outcomes are probabilistic.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L03-answers] — L03 · Discussion · CNOT direction
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L03  /  QK03}
+\renewcommand{\Precedente}{qk15-s-L02-answers}\renewcommand{\Successivo}{qk15-s-L04-answers}
+\renewcommand{\Rimando}{qk15-s-L03-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{L03 · Discussion · CNOT direction}{qkbook.L03-answers}
+\begin{frame}[label=qk15-s-L03-answers]{L03 · Discussion · CNOT direction}
+\Testata{62}{\textcolor{azzurro}{L03}\enspace Discussion · CNOT direction}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}How do the two CNOT gates act on \(|10\rangle\)?}\par\smallskip $\mathrm{CX}(1,0)\ket{10}=\ket{11}$, whereas $\mathrm{CX}(0,1)\ket{10}=\ket{10}$ because the control of the second gate is 0.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}How do correlation and entanglement differ?}\par\smallskip Correlation describes joint data. Entanglement means that the quantum state is nonseparable. Statistics in the $Z$ basis alone can reveal correlations without establishing their quantum origin.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L04-answers] — L04 · Discussion · Uncomputation and phase
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L04  /  QK04}
+\renewcommand{\Precedente}{qk15-s-L03-answers}\renewcommand{\Successivo}{qk15-s-L05-answers}
+\renewcommand{\Rimando}{qk15-s-L04-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{L04 · Discussion · Uncomputation and phase}{qkbook.L04-answers}
+\begin{frame}[label=qk15-s-L04-answers]{L04 · Discussion · Uncomputation and phase}
+\Testata{63}{\textcolor{azzurro}{L04}\enspace Discussion · Uncomputation and phase}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Does an unmeasured target always remain in zero?}\par\smallskip No. Even without measurement the ancilla can be in superposition or correlated with the controls. Here the first Toffoli gives $P(q_0=1)=1/4$.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Which numerical check gives stronger evidence than comparing counts alone?}\par\smallskip Full vectors contain more information than counts. To check all inputs, compare the unitary matrices.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L05-answers] — L05 · Discussion · Cost and correctness
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L05  /  QK05}
+\renewcommand{\Precedente}{qk15-s-L04-answers}\renewcommand{\Successivo}{qk15-s-L06-answers}
+\renewcommand{\Rimando}{qk15-s-L05-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{L05 · Discussion · Cost and correctness}{qkbook.L05-answers}
+\begin{frame}[label=qk15-s-L05-answers]{L05 · Discussion · Cost and correctness}
+\Testata{64}{\textcolor{azzurro}{L05}\enspace Discussion · Cost and correctness}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Why is testing a single input vector less rigorous than comparing operators?}\par\smallskip One vector tests a single output $U\ket\psi$. Two operators can agree on this input and differ on others. Check matrix equivalence after accounting for the layout.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Is a compiled circuit necessarily shorter?}\par\smallskip No. Routing with limited connectivity can increase depth and gate count. Optimization reduces cost only when possible.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L06-answers] — L06 · Discussion · The four oracles
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L06  /  QK06}
+\renewcommand{\Precedente}{qk15-s-L05-answers}\renewcommand{\Successivo}{qk15-s-L07-answers}
+\renewcommand{\Rimando}{qk15-s-L06-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{L06 · Discussion · The four oracles}{qkbook.L06-answers}
+\begin{frame}[label=qk15-s-L06-answers]{L06 · Discussion · The four oracles}
+\Testata{65}{\textcolor{azzurro}{L06}\enspace Discussion · The four oracles}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Must both constant functions produce the same outcome on the input register?}\par\smallskip Yes. Both return 0 on the input register. In the ideal circuit their states differ only by a global phase $-1$.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}What distinguishes the full states for the two balanced functions?}\par\smallskip The two balanced functions also yield full states that differ by a global phase. Both give bit 1 on the input register.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L07-answers] — L07 · Discussion · Nonlinear function
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L07  /  QK07}
+\renewcommand{\Precedente}{qk15-s-L06-answers}\renewcommand{\Successivo}{qk15-s-L08-answers}
+\renewcommand{\Rimando}{qk15-s-L07-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{L07 · Discussion · Nonlinear function}{qkbook.L07-answers}
+\begin{frame}[label=qk15-s-L07-answers]{L07 · Discussion · Nonlinear function}
+\Testata{66}{\textcolor{azzurro}{L07}\enspace Discussion · Nonlinear function}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Which distribution appears for \(f_L\) and which for \(f_N\)?}\par\smallskip For $f_L$ only $111$ occurs. For $f_N$ the outcomes are $001,011,101,111$, each with probability $1/4$.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Which property of every balanced function guarantees that Deutsch–Jozsa works?}\par\smallskip For every balanced function the phase contributions at $y=000$ sum to zero, giving $A(000)=2^{-n}\sum_x(-1)^{f(x)}=0$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L08-answers] — L08 · Discussion · Bernstein–Vazirani
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L08  /  QK08}
+\renewcommand{\Precedente}{qk15-s-L07-answers}\renewcommand{\Successivo}{qk15-s-L09-answers}
+\renewcommand{\Rimando}{qk15-s-L08-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{L08 · Discussion · Bernstein–Vazirani}{qkbook.L08-answers}
+\begin{frame}[label=qk15-s-L08-answers]{L08 · Discussion · Bernstein–Vazirani}
+\Testata{67}{\textcolor{azzurro}{L08}\enspace Discussion · Bernstein–Vazirani}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Why does the procedure also work for \texttt{000}?}\par\smallskip If $s=000$, the oracle applies no CNOT gates. The final Hadamards exactly undo the preparation and yield $000$.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Why does the circuit include the target and its Hadamard preparation?}\par\smallskip Applying $X$ followed by $H$ to the target prepares $\ket-$, an eigenstate of $X$ with eigenvalue $-1$. The oracle XOR then produces a detectable phase on the input amplitudes.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L09-answers] — L09 · Discussion · Two-bit Simon
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L09  /  QK09}
+\renewcommand{\Precedente}{qk15-s-L08-answers}\renewcommand{\Successivo}{qk15-s-L10-answers}
+\renewcommand{\Rimando}{qk15-s-L09-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{L09 · Discussion · Two-bit Simon}{qkbook.L09-answers}
+\begin{frame}[label=qk15-s-L09-answers]{L09 · Discussion · Two-bit Simon}
+\Testata{68}{\textcolor{azzurro}{L09}\enspace Discussion · Two-bit Simon}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Why does observing \texttt{00} leave every candidate possible?}\par\smallskip $y=00$ gives the trivial equation $0=0$. Every nonzero candidate satisfies it.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Can a single nonzero outcome suffice for two bits?}\par\smallskip Yes. Under Simon’s promise, in two bits $y=01$ determines $s=10$ and $y=10$ determines $s=01$. Outcome $00$ is insufficient.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-s-L10-answers] — L10 · Discussion · Three-bit Simon
+\renewcommand{\ParteCorrente}{WORKED SOLUTIONS  /  L10  /  QK10}
+\renewcommand{\Precedente}{qk15-s-L09-answers}\renewcommand{\Successivo}{qk15-s-index}
+\renewcommand{\Rimando}{qk15-s-L10-start}\renewcommand{\TitoloLink}{Solution}
+\pdfbookmark[1]{L10 · Discussion · Three-bit Simon}{qkbook.L10-answers}
+\begin{frame}[label=qk15-s-L10-answers]{L10 · Discussion · Three-bit Simon}
+\Testata{69}{\textcolor{azzurro}{L10}\enspace Discussion · Three-bit Simon}
+\begin{LabContent}
+{\color{azzurro}\RubricheACQ\Corpo{26}Why do repeated measurements of the same string leave the rank unchanged?}\par\smallskip A repeated row is linearly dependent and introduces no new pivot. The rank stays the same.\par\medskip \par{\color{bordo}\rule{\linewidth}{.4pt}}\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Why is \texttt{000} compatible with every period?}\par\smallskip Since $000\cdot s=0$ for every string $s$, the equation holds identically and places no restriction on the period.
+\end{LabContent}
+\end{frame}
+
+\end{document}

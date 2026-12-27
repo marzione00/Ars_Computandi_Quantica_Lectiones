@@ -1,0 +1,760 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{QK15}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily QK15\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{qk15-p-index}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Prec.}{Prev.}}\qquad\hyperlink{\Successivo}{\Lingua{Succ.}{Next}}}
+  \Scrivi[east]{1230}{677}{16}{azzurro}{\ttfamily\hyperlink{\Rimando}{\TitoloLink}}}
+
+
+
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{qk15-p-index}
+\newcommand{\Successivo}{qk15-p-index}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{27.5}\raggedright\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{qk15:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{qk15:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\newcommand{\Rimando}{}
+\newcommand{\TitoloLink}{}
+\setlength{\fboxrule}{.5pt}
+\hypersetup{pdftitle={QK15. Problemi con Qiskit},pdfauthor={Marzio De Corato e Danilo Bruschi},pdfsubject={Quantum e post-quantum computing. CC BY-NC-SA 4.0},pdflang={it-IT}}
+\begin{document}
+
+
+% CAPITOLO INTRODUZIONE
+
+% SLIDE [qk15-p-cover] — Problemi con Qiskit
+\renewcommand{\ParteCorrente}{PROBLEMI}
+\renewcommand{\Precedente}{qk15-p-index}\renewcommand{\Successivo}{qk15-p-index}
+\renewcommand{\Rimando}{qk15-p-guide}\renewcommand{\TitoloLink}{Guida}
+\pdfbookmark[0]{Problemi con Qiskit}{qkbook.cover}
+\begin{frame}[label=qk15-p-cover]{Problemi con Qiskit}
+\begin{PaginaACQ}
+\Marchio{52}{30}{60}
+\Scrivi{127}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily QK15\quad/\quad QK01–QK10}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\node[anchor=center] at (972,292){\adjustbox{width=490\ACQu}{\Grafico{qk15:cover}}};
+\Scrivi{51}{207}{82}{chiaro}{\TitoliACQ Qiskit}
+\Scrivi{52}{301}{56}{azzurro}{\TitoliACQ 15 problemi}
+\Scrivi{55}{432}{29}{testo}{\parbox{645\ACQu}{\raggedright Cinque esercizi guidati e dieci esperimenti, dalle prime porte alla ricostruzione del periodo in Simon.}}
+\Scrivi[center]{976}{434}{22}{secondario}{\parbox{490\ACQu}{\centering Quali coppie di bit si possono osservare?}}
+\Scrivi{55}{554}{23}{menta}{\ttfamily \hyperlink{qk15-p-index}{Indice $\rightarrow$}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [qk15-p-index] — Indice
+\renewcommand{\ParteCorrente}{PROBLEMI}
+\renewcommand{\Precedente}{qk15-p-cover}\renewcommand{\Successivo}{qk15-p-guide}
+\renewcommand{\Rimando}{qk15-p-guide}\renewcommand{\TitoloLink}{Guida}
+\pdfbookmark[0]{Indice}{qkbook.index}
+\begin{frame}[label=qk15-p-index]{Indice}
+\Testata{2}{Indice}
+\begin{LabContent}
+\begin{minipage}[t]{.47\linewidth}\raggedright {\Corpo{24}\color{testo}\hyperlink{qk15-p-G01-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily G01}Porte e probabilità}\hfill \hyperlink{qk15-p-G01-start}{{\color{secondario}\ttfamily 4}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-G02-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily G02}CNOT e stato di Bell}\hfill \hyperlink{qk15-p-G02-start}{{\color{secondario}\ttfamily 7}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-G03-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily G03}Calcolo reversibile}\hfill \hyperlink{qk15-p-G03-start}{{\color{secondario}\ttfamily 10}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-G04-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily G04}Deutsch e Deutsch–Jozsa}\hfill \hyperlink{qk15-p-G04-start}{{\color{secondario}\ttfamily 13}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-G05-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily G05}Stringhe e vincoli}\hfill \hyperlink{qk15-p-G05-start}{{\color{secondario}\ttfamily 16}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-L01-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L01}Ordine delle porte}\hfill \hyperlink{qk15-p-L01-start}{{\color{secondario}\ttfamily 19}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-L02-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L02}Interferometro di fase}\hfill \hyperlink{qk15-p-L02-start}{{\color{secondario}\ttfamily 22}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-L03-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L03}Direzione della CNOT}\hfill \hyperlink{qk15-p-L03-start}{{\color{secondario}\ttfamily 25}}\par}\vspace{4pt}
+\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\raggedright {\Corpo{24}\color{testo}\hyperlink{qk15-p-L04-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L04}Uncompute e fase}\hfill \hyperlink{qk15-p-L04-start}{{\color{secondario}\ttfamily 28}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-L05-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L05}Costo e correttezza}\hfill \hyperlink{qk15-p-L05-start}{{\color{secondario}\ttfamily 31}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-L06-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L06}I quattro oracoli}\hfill \hyperlink{qk15-p-L06-start}{{\color{secondario}\ttfamily 34}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-L07-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L07}Funzione non lineare}\hfill \hyperlink{qk15-p-L07-start}{{\color{secondario}\ttfamily 37}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-L08-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L08}Bernstein–Vazirani}\hfill \hyperlink{qk15-p-L08-start}{{\color{secondario}\ttfamily 40}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-L09-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L09}Simon a due bit}\hfill \hyperlink{qk15-p-L09-start}{{\color{secondario}\ttfamily 43}}\par}\vspace{4pt}
+{\Corpo{24}\color{testo}\hyperlink{qk15-p-L10-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily L10}Simon a tre bit}\hfill \hyperlink{qk15-p-L10-start}{{\color{secondario}\ttfamily 46}}\par}\vspace{4pt}
+{\Corpo{23}\color{menta}\hyperlink{qk15-p-guide}{Come svolgere le attività}\par}\end{minipage}\par\medskip {\color{secondario}\Corpo{22}G01–G05 · Esercizi guidati\qquad L01–L10 · Esperimenti\qquad\textcolor{azzurro}{\hyperlink{qk15-p-cover}{Copertina}}}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-guide] — Come svolgere le attività
+\renewcommand{\ParteCorrente}{PROBLEMI}
+\renewcommand{\Precedente}{qk15-p-index}\renewcommand{\Successivo}{qk15-p-G01-start}
+\renewcommand{\Rimando}{qk15-p-cover}\renewcommand{\TitoloLink}{Copertina}
+\pdfbookmark[0]{Come svolgere le attività}{qkbook.guide}
+\begin{frame}[label=qk15-p-guide]{Come svolgere le attività}
+\Testata{3}{Come svolgere le attività}
+\begin{LabContent}
+\begin{minipage}[t]{.47\linewidth}\raggedright \LabHeading{azzurro}{Prima di eseguire il circuito}Ogni attività indica quali quaderni QK01–QK10 riprendere. Leggi la domanda e fissa l’ordine dei qubit. Le istruzioni si eseguono in ordine temporale, i prodotti di matrici si leggono da destra a sinistra.\par\medskip Prima di eseguire il circuito, annota quali risultati ti aspetti e come li confronterai con le misure.\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\raggedright \LabHeading{menta}{Dal calcolo alla consegna}Segui i passaggi degli esercizi G01–G05 e il protocollo degli esperimenti L01–L10. Apri la traccia con lo stesso codice. Per $N$ ripetizioni, confronta la frequenza $N_y/N$ con la probabilità teorica $P(y)$.\par\medskip Consegna apre i materiali richiesti e le due domande di discussione. Le attività sono senza punteggio. I conteggi provengono da una simulazione ideale.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO G01 — Dalle porte alle probabilità
+
+% SLIDE [qk15-p-G01-start] — G01 · Dalle porte alle probabilità
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G01  /  QK01, QK02}
+\renewcommand{\Precedente}{qk15-p-guide}\renewcommand{\Successivo}{qk15-p-G01-steps}
+\renewcommand{\Rimando}{qk15-p-G01-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{G01 · Dalle porte alle probabilità}{qkbook.G01-start}
+\begin{frame}[label=qk15-p-G01-start]{G01 · Dalle porte alle probabilità}
+\Testata{4}{\textcolor{azzurro}{G01}\enspace Dalle porte alle probabilità}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Due circuiti possono dare le stesse frequenze di 0 e 1 pur avendo vettori di stato diversi?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Calcolare lo stato di un qubit dopo una sequenza di porte, distinguendo ampiezze, fase relativa e risultati di misura.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK01: X poi H. QK02: H-Z-H e fase relativa.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{G01}{272}\par\medskip {\color{secondario}\Corpo{24}Un solo qubit; base ordinata \(|0\rangle,|1\rangle\).\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-G01-steps] — G01 · Svolgimento guidato · Porte e probabilità
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G01  /  QK01, QK02}
+\renewcommand{\Precedente}{qk15-p-G01-start}\renewcommand{\Successivo}{qk15-p-G01-tasks}
+\renewcommand{\Rimando}{qk15-p-G01-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{G01 · Svolgimento guidato · Porte e probabilità}{qkbook.G01-steps}
+\begin{frame}[label=qk15-p-G01-steps]{G01 · Svolgimento guidato · Porte e probabilità}
+\Testata{5}{\textcolor{azzurro}{G01}\enspace Svolgimento guidato · Porte e probabilità}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Scrivi \(|0\rangle=(1,0)^T\), le matrici \(H\) e \(Z\). Calcola a mano \(H|0\rangle\) e \(ZH|0\rangle\). Quale coefficiente cambia segno?\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Calcola le due coppie di probabilità \(P(0),P(1)\). Verifica che in entrambi i casi valgano \(1/2,1/2\), nonostante il diverso vettore.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Moltiplica entrambi i vettori per \(H\): confronta \(HH|0\rangle\) e \(HZH|0\rangle\). Verifica con NumPy e \texttt{np.allclose}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Costruisci quattro circuiti Qiskit: \texttt{H}, \texttt{H-Z}, \texttt{H-H} e \texttt{H-Z-H}. Calcola i vettori di stato; esegui 32 e 256 misure per ciascuno.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}05}}Compila una tabella con sequenza, ampiezze, probabilità e conteggi. Spiega perché le misure iniziali non distinguono i due stati, mentre la Hadamard finale sì.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{np.array}, \texttt{@}, \texttt{QuantumCircuit(1)}, \texttt{Statevector.from\_instruction}, \texttt{campiona}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-G01-tasks] — G01 · Consegna e discussione · Porte e probabilità
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G01  /  QK01, QK02}
+\renewcommand{\Precedente}{qk15-p-G01-steps}\renewcommand{\Successivo}{qk15-p-G02-start}
+\renewcommand{\Rimando}{qk15-p-G01-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{G01 · Consegna e discussione · Porte e probabilità}{qkbook.G01-tasks}
+\begin{frame}[label=qk15-p-G01-tasks]{G01 · Consegna e discussione · Porte e probabilità}
+\Testata{6}{\textcolor{azzurro}{G01}\enspace Consegna e discussione · Porte e probabilità}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Calcoli matriciali leggibili; codice commentato; tabella teoria/misura per due numeri di shot.\par\medskip Una breve spiegazione della differenza fra fase relativa e probabilità.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Quali dati consentono di distinguere due stati con le stesse probabilità nella base computazionale?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Perché eseguire due volte \texttt{h(0)} non significa effettuare due misure?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO G02 — Tabella della CNOT e stato di Bell
+
+% SLIDE [qk15-p-G02-start] — G02 · Tabella della CNOT e stato di Bell
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G02  /  QK03}
+\renewcommand{\Precedente}{qk15-p-G01-tasks}\renewcommand{\Successivo}{qk15-p-G02-steps}
+\renewcommand{\Rimando}{qk15-p-G02-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{G02 · Tabella della CNOT e stato di Bell}{qkbook.G02-start}
+\begin{frame}[label=qk15-p-G02-start]{G02 · Tabella della CNOT e stato di Bell}
+\Testata{7}{\textcolor{azzurro}{G02}\enspace Tabella della CNOT e stato di Bell}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Come si passa da quattro stati di base a uno stato con due risultati correlati?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Collegare la matrice della CNOT alla sua tavola di verità e alle correlazioni fra due qubit.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK03: tavola completa della CNOT, stato di Bell e distribuzione congiunta.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{G02}{272}\par\medskip {\color{secondario}\Corpo{24}Le stringhe lette nelle misure sono in ordine \(q_1q_0\).\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-G02-steps] — G02 · Svolgimento guidato · CNOT e stato di Bell
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G02  /  QK03}
+\renewcommand{\Precedente}{qk15-p-G02-start}\renewcommand{\Successivo}{qk15-p-G02-tasks}
+\renewcommand{\Rimando}{qk15-p-G02-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{G02 · Svolgimento guidato · CNOT e stato di Bell}{qkbook.G02-steps}
+\begin{frame}[label=qk15-p-G02-steps]{G02 · Svolgimento guidato · CNOT e stato di Bell}
+\Testata{8}{\textcolor{azzurro}{G02}\enspace Svolgimento guidato · CNOT e stato di Bell}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Fissa la convenzione \(|q_1q_0\rangle=|ab\rangle\): \texttt{a=q1} è il controllo e \texttt{b=q0} il bersaglio. Scrivi \(b'=b\oplus a\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Completa le quattro righe della CNOT e ricava le quattro colonne della matrice \(C\) nell’ordine \(|00\rangle,|01\rangle,|10\rangle,|11\rangle\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Calcola \(C^2\) e verifica con NumPy. Prepara separatamente tutti gli ingressi con \texttt{x(1)} e \texttt{x(0)}, quindi usa \texttt{cx(1,0)}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Prepara \(|00\rangle\), applica \texttt{h(1)} e poi \texttt{cx(1,0)}. Scrivi il vettore dopo ogni porta e ricava \(P(00),P(01),P(10),P(11)\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}05}}Ripeti 256 misure, calcola \(P(q_0=0\mid q_1=0)\) dalla distribuzione e aggiungi \texttt{x(0)} per studiare il caso anticorrelato.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{np.eye(4)}, \texttt{np.kron}, \texttt{cx(1,0)}, \texttt{probabilities\_dict}, \texttt{campiona}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-G02-tasks] — G02 · Consegna e discussione · CNOT e stato di Bell
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G02  /  QK03}
+\renewcommand{\Precedente}{qk15-p-G02-steps}\renewcommand{\Successivo}{qk15-p-G03-start}
+\renewcommand{\Rimando}{qk15-p-G02-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{G02 · Consegna e discussione · CNOT e stato di Bell}{qkbook.G02-tasks}
+\begin{frame}[label=qk15-p-G02-tasks]{G02 · Consegna e discussione · CNOT e stato di Bell}
+\Testata{9}{\textcolor{azzurro}{G02}\enspace Consegna e discussione · CNOT e stato di Bell}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Tabella della CNOT, matrice, derivazione dello stato di Bell e grafico dei conteggi.\par\medskip Confronto scritto fra correlazione e anticorrelazione, con probabilità condizionate.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Perché una CNOT da sola, applicata a \(|00\rangle\), non prepara uno stato di Bell?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}I soli conteggi della base computazionale sono sufficienti a dimostrare l’entanglement?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO G03 — Calcolo reversibile e ripristino
+
+% SLIDE [qk15-p-G03-start] — G03 · Calcolo reversibile e ripristino
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G03  /  QK04, QK05}
+\renewcommand{\Precedente}{qk15-p-G02-tasks}\renewcommand{\Successivo}{qk15-p-G03-steps}
+\renewcommand{\Rimando}{qk15-p-G03-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{G03 · Calcolo reversibile e ripristino}{qkbook.G03-start}
+\begin{frame}[label=qk15-p-G03-start]{G03 · Calcolo reversibile e ripristino}
+\Testata{10}{\textcolor{azzurro}{G03}\enspace Calcolo reversibile e ripristino}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}È possibile utilizzare un qubit come memoria temporanea e riportarlo a zero lasciando un effetto sui controlli?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Comprendere l’uso di un qubit ausiliario e verificare che il ripristino cancelli il dato temporaneo ma non la fase.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK04: Toffoli e compute-phase-uncompute. QK05: verifica degli operatori.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{G03}{272}\par\medskip {\color{secondario}\Corpo{24}Ordine dei ket su tre qubit: \(|q_2q_1q_0\rangle\).\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-G03-steps] — G03 · Svolgimento guidato · Calcolo reversibile
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G03  /  QK04, QK05}
+\renewcommand{\Precedente}{qk15-p-G03-start}\renewcommand{\Successivo}{qk15-p-G03-tasks}
+\renewcommand{\Rimando}{qk15-p-G03-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{G03 · Svolgimento guidato · Calcolo reversibile}{qkbook.G03-steps}
+\begin{frame}[label=qk15-p-G03-steps]{G03 · Svolgimento guidato · Calcolo reversibile}
+\Testata{11}{\textcolor{azzurro}{G03}\enspace Svolgimento guidato · Calcolo reversibile}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Prepara tre qubit \(q_2=a,q_1=b,q_0=t\). Compila la tavola \((a,b,t)\mapsto(a,b,t\oplus ab)\) della porta \texttt{ccx(2,1,0)} per \(t=0\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Inizia in \(|000\rangle\); applica \texttt{h([2,1])}. Elenca i quattro stati di base presenti, ciascuno con ampiezza \(1/2\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Applica nell’ordine \texttt{ccx(2,1,0)}, \texttt{z(0)}, \texttt{ccx(2,1,0)}. Calcola a mano il cambiamento di segno nel ramo \(a=b=1\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Simula il circuito e verifica che il qubit \texttt{q0} torni sicuramente a \(|0\rangle\). Confronta il vettore finale con quello ottenuto applicando una fase controllata a \(q_2,q_1\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}05}}Ripeti l’esperimento senza la seconda \texttt{ccx}. Confronta la probabilità di trovare \(q_0=1\) prima e dopo il ripristino.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{ccx(2,1,0)}, \texttt{z(0)}, \texttt{cp(np.pi,2,1)}, \texttt{Statevector}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-G03-tasks] — G03 · Consegna e discussione · Calcolo reversibile
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G03  /  QK04, QK05}
+\renewcommand{\Precedente}{qk15-p-G03-steps}\renewcommand{\Successivo}{qk15-p-G04-start}
+\renewcommand{\Rimando}{qk15-p-G03-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{G03 · Consegna e discussione · Calcolo reversibile}{qkbook.G03-tasks}
+\begin{frame}[label=qk15-p-G03-tasks]{G03 · Consegna e discussione · Calcolo reversibile}
+\Testata{12}{\textcolor{azzurro}{G03}\enspace Consegna e discussione · Calcolo reversibile}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Vettori prima e dopo ogni operazione; circuito con e senza uncompute; confronto numerico degli stati.\par\medskip Spiegazione di che cosa rimane nel registro principale dopo il ripristino.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Perché \texttt{z(0)} da sola non cambia i conteggi immediati del qubit ausiliario?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Quale controllo distingue uguaglianza di operatori da uguaglianza di una sola uscita?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO G04 — Dal problema di Deutsch a Deutsch–Jozsa
+
+% SLIDE [qk15-p-G04-start] — G04 · Dal problema di Deutsch a Deutsch–Jozsa
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G04  /  QK06, QK07}
+\renewcommand{\Precedente}{qk15-p-G03-tasks}\renewcommand{\Successivo}{qk15-p-G04-steps}
+\renewcommand{\Rimando}{qk15-p-G04-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{G04 · Dal problema di Deutsch a Deutsch–Jozsa}{qkbook.G04-start}
+\begin{frame}[label=qk15-p-G04-start]{G04 · Dal problema di Deutsch a Deutsch–Jozsa}
+\Testata{13}{\textcolor{azzurro}{G04}\enspace Dal problema di Deutsch a Deutsch–Jozsa}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Come si decide una proprietà globale della funzione con una sola interrogazione quantistica?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Costruire un oracolo reversibile e interpretare il risultato dell’interferenza per funzioni costanti e bilanciate.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK06: quattro oracoli Deutsch. QK07: contributi dei segni e XOR.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{G04}{272}\par\medskip {\color{secondario}\Corpo{24}Misurare solo il registro di ingresso, non il bersaglio ausiliario.\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-G04-steps] — G04 · Svolgimento guidato · Deutsch e Deutsch–Jozsa
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G04  /  QK06, QK07}
+\renewcommand{\Precedente}{qk15-p-G04-start}\renewcommand{\Successivo}{qk15-p-G04-tasks}
+\renewcommand{\Rimando}{qk15-p-G04-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{G04 · Svolgimento guidato · Deutsch e Deutsch–Jozsa}{qkbook.G04-steps}
+\begin{frame}[label=qk15-p-G04-steps]{G04 · Svolgimento guidato · Deutsch e Deutsch–Jozsa}
+\Testata{14}{\textcolor{azzurro}{G04}\enspace Svolgimento guidato · Deutsch e Deutsch–Jozsa}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Per Deutsch, scrivi le tabelle di \(f(x)=0\) e \(f(x)=x\); definisci l’oracolo \(U_f|x,y\rangle=|x,y\oplus f(x)\rangle\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Prepara il bersaglio in \(|-\rangle\) con \texttt{x(0); h(0)} e l’ingresso in \(|+\rangle\) con \texttt{h(1)}. Applica il rispettivo oracolo e poi \texttt{h(1)}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Determina a mano quale bit ci si aspetta misurando soltanto \texttt{q1}; confronta con 128 shot.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Estendi a due bit d’ingresso: confronta la funzione costante zero con \(f(a,b)=a\oplus b\). Usa un bersaglio ausiliario \(q_0\) e due CNOT, dai controlli \(q_2\) e \(q_1\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}05}}Compila una tabella contenente: tabella di verità, classe della funzione, parola misurata sugli ingressi e decisione costante/bilanciata.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{h}, \texttt{x}, \texttt{cx}, \texttt{campiona(qc, [1])}, \texttt{campiona(qc, [1,2])}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-G04-tasks] — G04 · Consegna e discussione · Deutsch e Deutsch–Jozsa
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G04  /  QK06, QK07}
+\renewcommand{\Precedente}{qk15-p-G04-steps}\renewcommand{\Successivo}{qk15-p-G05-start}
+\renewcommand{\Rimando}{qk15-p-G04-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{G04 · Consegna e discussione · Deutsch e Deutsch–Jozsa}{qkbook.G04-tasks}
+\begin{frame}[label=qk15-p-G04-tasks]{G04 · Consegna e discussione · Deutsch e Deutsch–Jozsa}
+\Testata{15}{\textcolor{azzurro}{G04}\enspace Consegna e discussione · Deutsch e Deutsch–Jozsa}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Tabelle di verità, circuiti Deutsch e Deutsch–Jozsa, risultati delle misure e derivazione dei segni.\par\medskip Una spiegazione del ruolo del bersaglio preparato in \(|-\rangle\).\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Il bersaglio serve a leggere direttamente la risposta?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Per Deutsch–Jozsa qualsiasi parola diversa da zero identifica una funzione specifica?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO G05 — Stringa nascosta e vincoli su GF(2)
+
+% SLIDE [qk15-p-G05-start] — G05 · Stringa nascosta e vincoli su GF(2)
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G05  /  QK08, QK09, QK10}
+\renewcommand{\Precedente}{qk15-p-G04-tasks}\renewcommand{\Successivo}{qk15-p-G05-steps}
+\renewcommand{\Rimando}{qk15-p-G05-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{G05 · Stringa nascosta e vincoli su GF(2)}{qkbook.G05-start}
+\begin{frame}[label=qk15-p-G05-start]{G05 · Stringa nascosta e vincoli su GF(2)}
+\Testata{16}{\textcolor{azzurro}{G05}\enspace Stringa nascosta e vincoli su GF(2)}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Quando una misura rivela l’intera stringa e quando fornisce soltanto un’equazione?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Distinguere l’identificazione diretta di Bernstein–Vazirani dai vincoli lineari ottenuti nell’algoritmo di Simon.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK08: stringhe 10 e 101. QK09: Simon a due bit. QK10: eliminazione modulo 2.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{G05}{272}\par\medskip {\color{secondario}\Corpo{24}In Simon distingui il periodo incognito \(s\) dalla parola misurata \(y\).\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-G05-steps] — G05 · Svolgimento guidato · Stringhe e vincoli
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G05  /  QK08, QK09, QK10}
+\renewcommand{\Precedente}{qk15-p-G05-start}\renewcommand{\Successivo}{qk15-p-G05-tasks}
+\renewcommand{\Rimando}{qk15-p-G05-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{G05 · Svolgimento guidato · Stringhe e vincoli}{qkbook.G05-steps}
+\begin{frame}[label=qk15-p-G05-steps]{G05 · Svolgimento guidato · Stringhe e vincoli}
+\Testata{17}{\textcolor{azzurro}{G05}\enspace Svolgimento guidato · Stringhe e vincoli}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Per \(s=101\) scrivi \(f_s(x)=s\cdot x\bmod2\) e calcola la tabella degli otto ingressi. Indica quale XOR esegue l’oracolo di Bernstein–Vazirani.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Prepara in Qiskit tre qubit d’ingresso e un bersaglio in \(|-\rangle\). Applica l’oracolo con CNOT dai bit di \(s\) che valgono 1, quindi le Hadamard finali. Leggi solo gli ingressi.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Per Simon a due bit, prendi \(f(x_1x_0)=0\,x_0\): trova le coppie di collisioni e il periodo \(s\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Realizza il circuito Simon a quattro qubit e raccogli 128 misure del registro A. Per ogni parola \(y\) non nulla scrivi il vincolo \(y\cdot s=0\) su GF(2).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}05}}Elenca tutti i candidati \(s\ne0\), filtra con i vincoli raccolti e descrivi che cosa accade se compare solo \(y=00\).\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{cx}, \texttt{h}, \texttt{campiona(qc, [1,2,3])}, \texttt{campiona(qc, [2,3])}, \texttt{\textasciicircum{}}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-G05-tasks] — G05 · Consegna e discussione · Stringhe e vincoli
+\renewcommand{\ParteCorrente}{PROBLEMI  /  G05  /  QK08, QK09, QK10}
+\renewcommand{\Precedente}{qk15-p-G05-steps}\renewcommand{\Successivo}{qk15-p-L01-start}
+\renewcommand{\Rimando}{qk15-p-G05-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{G05 · Consegna e discussione · Stringhe e vincoli}{qkbook.G05-tasks}
+\begin{frame}[label=qk15-p-G05-tasks]{G05 · Consegna e discussione · Stringhe e vincoli}
+\Testata{18}{\textcolor{azzurro}{G05}\enspace Consegna e discussione · Stringhe e vincoli}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Tabella di Bernstein–Vazirani, circuito e misura della stringa.\par\medskip Tabella di collisioni di Simon, vincoli binari e insieme dei candidati.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Perché il risultato di Bernstein–Vazirani è deterministico nel simulatore ideale?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Perché in Simon la parola \(00\) non elimina nessun candidato?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L01 — Ordine delle porte: un test di interferenza
+
+% SLIDE [qk15-p-L01-start] — L01 · Ordine delle porte: un test di interferenza
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L01  /  QK01}
+\renewcommand{\Precedente}{qk15-p-G05-tasks}\renewcommand{\Successivo}{qk15-p-L01-steps}
+\renewcommand{\Rimando}{qk15-p-L01-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{L01 · Ordine delle porte: un test di interferenza}{qkbook.L01-start}
+\begin{frame}[label=qk15-p-L01-start]{L01 · Ordine delle porte: un test di interferenza}
+\Testata{19}{\textcolor{azzurro}{L01}\enspace Ordine delle porte: un test di interferenza}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Le sequenze \texttt{x(0); h(0)} e \texttt{h(0); x(0)} producono lo stesso stato?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Usare i circuiti come esperimenti per distinguere stati che danno conteggi uguali nella base computazionale.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK01: X, H, stato meno e conteggi.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{L01}{272}\par\medskip {\color{secondario}\Corpo{24}Confrontare sempre i vettori, non solo i dizionari dei conteggi.\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L01-steps] — L01 · Protocollo sperimentale · Ordine delle porte
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L01  /  QK01}
+\renewcommand{\Precedente}{qk15-p-L01-start}\renewcommand{\Successivo}{qk15-p-L01-tasks}
+\renewcommand{\Rimando}{qk15-p-L01-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{L01 · Protocollo sperimentale · Ordine delle porte}{qkbook.L01-steps}
+\begin{frame}[label=qk15-p-L01-steps]{L01 · Protocollo sperimentale · Ordine delle porte}
+\Testata{20}{\textcolor{azzurro}{L01}\enspace Protocollo sperimentale · Ordine delle porte}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Formula un’ipotesi sui vettori di stato e sulle probabilità dei due circuiti.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Costruisci entrambi i circuiti. Stampa i vettori di stato e confronta le probabilità usando 64 e 512 shot.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Aggiungi una Hadamard finale a ciascuna sequenza. Ripeti le misure e individua ora una differenza osservabile.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Costruisci una tabella delle quattro sequenze e dei rispettivi risultati; controlla gli stati con NumPy.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{QuantumCircuit}, \texttt{x}, \texttt{h}, \texttt{Statevector}, \texttt{campiona}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L01-tasks] — L01 · Consegna e discussione · Ordine delle porte
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L01  /  QK01}
+\renewcommand{\Precedente}{qk15-p-L01-steps}\renewcommand{\Successivo}{qk15-p-L02-start}
+\renewcommand{\Rimando}{qk15-p-L01-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{L01 · Consegna e discussione · Ordine delle porte}{qkbook.L01-tasks}
+\begin{frame}[label=qk15-p-L01-tasks]{L01 · Consegna e discussione · Ordine delle porte}
+\Testata{21}{\textcolor{azzurro}{L01}\enspace Consegna e discussione · Ordine delle porte}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Quattro circuiti e tabella degli stati prima/dopo l’ultima Hadamard.\par\medskip Discussione: interferenza, fase relativa, limiti delle misure in una sola base.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Quali due stati hanno le stesse probabilità ma fasi relative diverse?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Come cambia la risposta passando da 64 a 512 shot?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L02 — Interferometro a fase variabile
+
+% SLIDE [qk15-p-L02-start] — L02 · Interferometro a fase variabile
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L02  /  QK02}
+\renewcommand{\Precedente}{qk15-p-L01-tasks}\renewcommand{\Successivo}{qk15-p-L02-steps}
+\renewcommand{\Rimando}{qk15-p-L02-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{L02 · Interferometro a fase variabile}{qkbook.L02-start}
+\begin{frame}[label=qk15-p-L02-start]{L02 · Interferometro a fase variabile}
+\Testata{22}{\textcolor{azzurro}{L02}\enspace Interferometro a fase variabile}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Nel circuito \(H-P(\varphi)-H\), come dipende \(P(1)\) dall’angolo \(\varphi\)?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Osservare come una fase relativa diventa una variazione delle probabilità dopo una seconda Hadamard.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK02: H-Z-H, fase P e famiglia di rotazioni.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{L02}{272}\par\medskip {\color{secondario}\Corpo{24}L’angolo è espresso in radianti.\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L02-steps] — L02 · Protocollo sperimentale · Interferometro di fase
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L02  /  QK02}
+\renewcommand{\Precedente}{qk15-p-L02-start}\renewcommand{\Successivo}{qk15-p-L02-tasks}
+\renewcommand{\Rimando}{qk15-p-L02-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{L02 · Protocollo sperimentale · Interferometro di fase}{qkbook.L02-steps}
+\begin{frame}[label=qk15-p-L02-steps]{L02 · Protocollo sperimentale · Interferometro di fase}
+\Testata{23}{\textcolor{azzurro}{L02}\enspace Protocollo sperimentale · Interferometro di fase}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Ricava l’ampiezza di \(|1\rangle\) usando la matrice \(P(\varphi)=\operatorname{diag}(1,e^{i\varphi})\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Scegli \(\varphi=0,\pi/3,\pi/2,\pi\); costruisci i quattro circuiti con \texttt{p(phi,0)}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Per ogni angolo raccogli 256 e 1024 shot, confrontando il dato con la probabilità teorica.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Rappresenta graficamente teoria e frequenza misurata; interpreta le variazioni.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{qc.p(phi,0)}, \texttt{np.exp(1j*phi)}, \texttt{plt.plot}, \texttt{campiona}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L02-tasks] — L02 · Consegna e discussione · Interferometro di fase
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L02  /  QK02}
+\renewcommand{\Precedente}{qk15-p-L02-steps}\renewcommand{\Successivo}{qk15-p-L03-start}
+\renewcommand{\Rimando}{qk15-p-L02-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{L02 · Consegna e discussione · Interferometro di fase}{qkbook.L02-tasks}
+\begin{frame}[label=qk15-p-L02-tasks]{L02 · Consegna e discussione · Interferometro di fase}
+\Testata{24}{\textcolor{azzurro}{L02}\enspace Consegna e discussione · Interferometro di fase}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Una tabella con angolo, probabilità teorica e frequenze.\par\medskip Un grafico etichettato e conclusioni sul ruolo dell’interferenza.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Perché la sola porta di fase su \(|+\rangle\) non cambia immediatamente i moduli quadri?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Per quali angoli l’esito è deterministico?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L03 — Direzione della CNOT e correlazioni
+
+% SLIDE [qk15-p-L03-start] — L03 · Direzione della CNOT e correlazioni
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L03  /  QK03}
+\renewcommand{\Precedente}{qk15-p-L02-tasks}\renewcommand{\Successivo}{qk15-p-L03-steps}
+\renewcommand{\Rimando}{qk15-p-L03-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{L03 · Direzione della CNOT e correlazioni}{qkbook.L03-start}
+\begin{frame}[label=qk15-p-L03-start]{L03 · Direzione della CNOT e correlazioni}
+\Testata{25}{\textcolor{azzurro}{L03}\enspace Direzione della CNOT e correlazioni}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Cambiando la direzione di una CNOT rimane invariata la sua tavola di verità?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Sperimentare l’effetto di scambiare controllo e bersaglio e confrontare due distribuzioni congiunte.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK03: CNOT, Bell, distribuzione congiunta.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{L03}{272}\par\medskip {\color{secondario}\Corpo{24}Usare sempre l’ordine delle parole \(q_1q_0\).\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L03-steps] — L03 · Protocollo sperimentale · Direzione della CNOT
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L03  /  QK03}
+\renewcommand{\Precedente}{qk15-p-L03-start}\renewcommand{\Successivo}{qk15-p-L03-tasks}
+\renewcommand{\Rimando}{qk15-p-L03-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{L03 · Protocollo sperimentale · Direzione della CNOT}{qkbook.L03-steps}
+\begin{frame}[label=qk15-p-L03-steps]{L03 · Protocollo sperimentale · Direzione della CNOT}
+\Testata{26}{\textcolor{azzurro}{L03}\enspace Protocollo sperimentale · Direzione della CNOT}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Prepara i quattro ingressi di base e applica sia \texttt{cx(1,0)} sia \texttt{cx(0,1)}. Raccogli entrambe le tabelle.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Usa \texttt{h(1); cx(1,0)} per ottenere una distribuzione correlata. Aggiungi \texttt{x(0)} per ottenere quella anticorrelata.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Campiona ciascuno stato 256 volte e calcola le probabilità marginali e le condizionate \(P(q_0=0\mid q_1=0)\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Spiega perché il campionamento nella base computazionale non basta, da solo, per certificare l’entanglement.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{cx(1,0)}, \texttt{cx(0,1)}, \texttt{probabilities\_dict}, \texttt{campiona}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L03-tasks] — L03 · Consegna e discussione · Direzione della CNOT
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L03  /  QK03}
+\renewcommand{\Precedente}{qk15-p-L03-steps}\renewcommand{\Successivo}{qk15-p-L04-start}
+\renewcommand{\Rimando}{qk15-p-L03-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{L03 · Consegna e discussione · Direzione della CNOT}{qkbook.L03-tasks}
+\begin{frame}[label=qk15-p-L03-tasks]{L03 · Consegna e discussione · Direzione della CNOT}
+\Testata{27}{\textcolor{azzurro}{L03}\enspace Consegna e discussione · Direzione della CNOT}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Due tavole di verità e due tabelle delle distribuzioni.\par\medskip Confronto fra frequenze, marginali e condizionate.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Qual è la differenza fra \(|10\rangle\) sotto le due CNOT?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}In che senso correlazione e entanglement sono concetti distinti?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L04 — Uncompute e fase
+
+% SLIDE [qk15-p-L04-start] — L04 · Uncompute e fase
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L04  /  QK04}
+\renewcommand{\Precedente}{qk15-p-L03-tasks}\renewcommand{\Successivo}{qk15-p-L04-steps}
+\renewcommand{\Rimando}{qk15-p-L04-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{L04 · Uncompute e fase}{qkbook.L04-start}
+\begin{frame}[label=qk15-p-L04-start]{L04 · Uncompute e fase}
+\Testata{28}{\textcolor{azzurro}{L04}\enspace Uncompute e fase}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Quale informazione rimane dopo \texttt{ccx; z; ccx}, e quale viene cancellata?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Misurare l’effetto concreto del ripristino di un ausiliario nella costruzione di una fase condizionata.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK04: Toffoli e calcolo-fase-ripristino.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{L04}{272}\par\medskip {\color{secondario}\Corpo{24}Non misurare il circuito prima di aver calcolato il vettore di stato.\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L04-steps] — L04 · Protocollo sperimentale · Uncompute e fase
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L04  /  QK04}
+\renewcommand{\Precedente}{qk15-p-L04-start}\renewcommand{\Successivo}{qk15-p-L04-tasks}
+\renewcommand{\Rimando}{qk15-p-L04-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{L04 · Protocollo sperimentale · Uncompute e fase}{qkbook.L04-steps}
+\begin{frame}[label=qk15-p-L04-steps]{L04 · Protocollo sperimentale · Uncompute e fase}
+\Testata{29}{\textcolor{azzurro}{L04}\enspace Protocollo sperimentale · Uncompute e fase}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Prepara \texttt{h([2,1])} con il bersaglio \(q_0\) in zero. Formula l’ipotesi per la probabilità di \(q_0=1\) dopo la prima \texttt{ccx}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Costruisci la variante con \texttt{ccx; z} e quella con \texttt{ccx; z; ccx}; confronta stato completo e marginale di \(q_0\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Costruisci un circuito di riferimento con \texttt{cp(np.pi,2,1)} sui controlli.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Verifica la coincidenza dei vettori di stato della versione ripristinata e del riferimento; commenta le ampiezze con segno meno.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{ccx(2,1,0)}, \texttt{z(0)}, \texttt{cp}, \texttt{Statevector}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L04-tasks] — L04 · Consegna e discussione · Uncompute e fase
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L04  /  QK04}
+\renewcommand{\Precedente}{qk15-p-L04-steps}\renewcommand{\Successivo}{qk15-p-L05-start}
+\renewcommand{\Rimando}{qk15-p-L04-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{L04 · Consegna e discussione · Uncompute e fase}{qkbook.L04-tasks}
+\begin{frame}[label=qk15-p-L04-tasks]{L04 · Consegna e discussione · Uncompute e fase}
+\Testata{30}{\textcolor{azzurro}{L04}\enspace Consegna e discussione · Uncompute e fase}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Tre diagrammi di circuito, due marginali, confronto dei vettori.\par\medskip Breve discussione sul ripristino come parte della reversibilità.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}L’assenza di misure del bersaglio implica che il qubit sia sempre in zero?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Quale test numerico ti dà una garanzia più forte del confronto di soli conteggi?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L05 — Compilazione: costo e correttezza
+
+% SLIDE [qk15-p-L05-start] — L05 · Compilazione: costo e correttezza
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L05  /  QK05}
+\renewcommand{\Precedente}{qk15-p-L04-tasks}\renewcommand{\Successivo}{qk15-p-L05-steps}
+\renewcommand{\Rimando}{qk15-p-L05-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{L05 · Compilazione: costo e correttezza}{qkbook.L05-start}
+\begin{frame}[label=qk15-p-L05-start]{L05 · Compilazione: costo e correttezza}
+\Testata{31}{\textcolor{azzurro}{L05}\enspace Compilazione: costo e correttezza}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Due circuiti con disegni e profondità differenti possono implementare lo stesso operatore?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Confrontare le rappresentazioni di un circuito prima e dopo la compilazione, senza confondere numero di porte ed equivalenza funzionale.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK05: transpile, operatori e coupling map lineare.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{L05}{272}\par\medskip {\color{secondario}\Corpo{24}Specificare i parametri del compilatore e il seed, senza imporre una diminuzione della profondità.\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L05-steps] — L05 · Protocollo sperimentale · Costo e correttezza
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L05  /  QK05}
+\renewcommand{\Precedente}{qk15-p-L05-start}\renewcommand{\Successivo}{qk15-p-L05-tasks}
+\renewcommand{\Rimando}{qk15-p-L05-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{L05 · Protocollo sperimentale · Costo e correttezza}{qkbook.L05-steps}
+\begin{frame}[label=qk15-p-L05-steps]{L05 · Protocollo sperimentale · Costo e correttezza}
+\Testata{32}{\textcolor{azzurro}{L05}\enspace Protocollo sperimentale · Costo e correttezza}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Costruisci un circuito a tre qubit con \texttt{h(2)}, \texttt{cx(2,0)}, \texttt{cx(0,1)}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Compila per la base \texttt{u,cx} con \texttt{coupling\_map} lineare fra qubit 0,1,2, e confronta \texttt{count\_ops} e \texttt{depth}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Ripeti con \texttt{optimization\_level=0} e \texttt{optimization\_level=3}. Indica eventuali SWAP e cambiamenti del layout.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Verifica l’equivalenza dell’operatore tenendo conto del layout finale tramite \texttt{Operator.from\_circuit} e \texttt{equiv}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}05}}Confronta il risultato di misura sull’ingresso \(|000\rangle\). Distingui questo controllo dall’equivalenza unitaria.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{transpile}, \texttt{count\_ops}, \texttt{depth}, \texttt{Operator.equiv}, \texttt{Operator.from\_circuit}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L05-tasks] — L05 · Consegna e discussione · Costo e correttezza
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L05  /  QK05}
+\renewcommand{\Precedente}{qk15-p-L05-steps}\renewcommand{\Successivo}{qk15-p-L06-start}
+\renewcommand{\Rimando}{qk15-p-L05-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{L05 · Consegna e discussione · Costo e correttezza}{qkbook.L05-tasks}
+\begin{frame}[label=qk15-p-L05-tasks]{L05 · Consegna e discussione · Costo e correttezza}
+\Testata{33}{\textcolor{azzurro}{L05}\enspace Consegna e discussione · Costo e correttezza}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Tabella con livello, porte e profondità; circuiti compilati.\par\medskip Test di equivalenza operatoriale e interpretazione dei risultati.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Perché testare un solo vettore in ingresso è meno rigoroso di confrontare gli operatori?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Un circuito compilato è necessariamente più corto?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L06 — Deutsch: catalogo dei quattro oracoli
+
+% SLIDE [qk15-p-L06-start] — L06 · Deutsch: catalogo dei quattro oracoli
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L06  /  QK06}
+\renewcommand{\Precedente}{qk15-p-L05-tasks}\renewcommand{\Successivo}{qk15-p-L06-steps}
+\renewcommand{\Rimando}{qk15-p-L06-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{L06 · Deutsch: catalogo dei quattro oracoli}{qkbook.L06-start}
+\begin{frame}[label=qk15-p-L06-start]{L06 · Deutsch: catalogo dei quattro oracoli}
+\Testata{34}{\textcolor{azzurro}{L06}\enspace Deutsch: catalogo dei quattro oracoli}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Come distinguere le funzioni costanti dalle bilanciate senza ricostruire l’intera tabella nell’algoritmo?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Trattare le quattro funzioni booleane su un bit come un confronto controllato con lo stesso protocollo di misura.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK06: costante zero/uno, identità e complemento.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{L06}{272}\par\medskip {\color{secondario}\Corpo{24}Per lo schema standard il risultato 0 significa costante, 1 significa bilanciata.\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L06-steps] — L06 · Protocollo sperimentale · I quattro oracoli
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L06  /  QK06}
+\renewcommand{\Precedente}{qk15-p-L06-start}\renewcommand{\Successivo}{qk15-p-L06-tasks}
+\renewcommand{\Rimando}{qk15-p-L06-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{L06 · Protocollo sperimentale · I quattro oracoli}{qkbook.L06-steps}
+\begin{frame}[label=qk15-p-L06-steps]{L06 · Protocollo sperimentale · I quattro oracoli}
+\Testata{35}{\textcolor{azzurro}{L06}\enspace Protocollo sperimentale · I quattro oracoli}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Costruisci le tavole di \(f_0(x)=0\), \(f_1(x)=1\), \(f_2(x)=x\), \(f_3(x)=1\oplus x\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Implementa ogni oracolo con nessuna porta, \texttt{x(0)}, \texttt{cx(1,0)} oppure entrambe.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Inserisci ogni oracolo tra preparazione \(|+\rangle| - \rangle\) e Hadamard finale sull’ingresso; campiona 128 shot di \texttt{q1}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Riporta per ogni funzione il valore di \(f(0)\oplus f(1)\) e la parola misurata; spiega il segno introdotto dal bersaglio.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{x}, \texttt{h}, \texttt{cx}, \texttt{campiona(qc,[1])}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L06-tasks] — L06 · Consegna e discussione · I quattro oracoli
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L06  /  QK06}
+\renewcommand{\Precedente}{qk15-p-L06-steps}\renewcommand{\Successivo}{qk15-p-L07-start}
+\renewcommand{\Rimando}{qk15-p-L06-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{L06 · Consegna e discussione · I quattro oracoli}{qkbook.L06-tasks}
+\begin{frame}[label=qk15-p-L06-tasks]{L06 · Consegna e discussione · I quattro oracoli}
+\Testata{36}{\textcolor{azzurro}{L06}\enspace Consegna e discussione · I quattro oracoli}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Quattro tabelle di verità; quattro circuiti; tabella comune di esiti.\par\medskip Argomentazione sul ruolo della fase globale per le due funzioni costanti.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Le due funzioni costanti devono produrre lo stesso esito sul registro d’ingresso?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Che cosa distingue le due funzioni bilanciate nello stato completo?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L07 — Deutsch–Jozsa: funzione lineare e non lineare
+
+% SLIDE [qk15-p-L07-start] — L07 · Deutsch–Jozsa: funzione lineare e non lineare
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L07  /  QK07}
+\renewcommand{\Precedente}{qk15-p-L06-tasks}\renewcommand{\Successivo}{qk15-p-L07-steps}
+\renewcommand{\Rimando}{qk15-p-L07-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{L07 · Deutsch–Jozsa: funzione lineare e non lineare}{qkbook.L07-start}
+\begin{frame}[label=qk15-p-L07-start]{L07 · Deutsch–Jozsa: funzione lineare e non lineare}
+\Testata{37}{\textcolor{azzurro}{L07}\enspace Deutsch–Jozsa: funzione lineare e non lineare}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Un’uscita non nulla di Deutsch–Jozsa identifica sempre la stessa parola?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Confrontare funzioni bilanciate che possono produrre distribuzioni di misura diverse pur fornendo la stessa decisione.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK07: somma dei contributi e funzione bilanciata a tre bit.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{L07}{272}\par\medskip {\color{secondario}\Corpo{24}Bersaglio \(q_0\), ingressi ordinati come \(q_3q_2q_1\).\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L07-steps] — L07 · Protocollo sperimentale · Funzione non lineare
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L07  /  QK07}
+\renewcommand{\Precedente}{qk15-p-L07-start}\renewcommand{\Successivo}{qk15-p-L07-tasks}
+\renewcommand{\Rimando}{qk15-p-L07-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{L07 · Protocollo sperimentale · Funzione non lineare}{qkbook.L07-steps}
+\begin{frame}[label=qk15-p-L07-steps]{L07 · Protocollo sperimentale · Funzione non lineare}
+\Testata{38}{\textcolor{azzurro}{L07}\enspace Protocollo sperimentale · Funzione non lineare}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Studia due funzioni di tre bit: \(f_L(x_2,x_1,x_0)=x_2\oplus x_1\oplus x_0\) e \(f_N(x_2,x_1,x_0)=x_0\oplus(x_2x_1)\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Verifica mediante tabella che entrambe sono bilanciate.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Costruisci due oracoli reversibili con tre ingressi e un bersaglio: per la funzione non lineare usa \texttt{ccx(3,2,0)}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Prepara \(|-\rangle\) sul bersaglio e applica Hadamard iniziali/finali sugli ingressi. Raccogli 256 shot del solo registro A.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}05}}Confronta il numero di parole osservabili e spiega come entrambe rispettino la promessa dell’algoritmo.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{cx}, \texttt{ccx}, \texttt{campiona(qc,[1,2,3])}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L07-tasks] — L07 · Consegna e discussione · Funzione non lineare
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L07  /  QK07}
+\renewcommand{\Precedente}{qk15-p-L07-steps}\renewcommand{\Successivo}{qk15-p-L08-start}
+\renewcommand{\Rimando}{qk15-p-L07-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{L07 · Consegna e discussione · Funzione non lineare}{qkbook.L07-tasks}
+\begin{frame}[label=qk15-p-L07-tasks]{L07 · Consegna e discussione · Funzione non lineare}
+\Testata{39}{\textcolor{azzurro}{L07}\enspace Consegna e discussione · Funzione non lineare}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Due tavole di verità e due istogrammi.\par\medskip Una spiegazione del perché la decisione costante/bilanciata non equivale alla ricostruzione di tutta la funzione.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Quale distribuzione appare per \(f_L\) e quale per \(f_N\)?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Quale proprietà di tutte le distribuzioni bilanciate garantisce la correttezza di Deutsch–Jozsa?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L08 — Bernstein–Vazirani: tutte le stringhe
+
+% SLIDE [qk15-p-L08-start] — L08 · Bernstein–Vazirani: tutte le stringhe
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L08  /  QK08}
+\renewcommand{\Precedente}{qk15-p-L07-tasks}\renewcommand{\Successivo}{qk15-p-L08-steps}
+\renewcommand{\Rimando}{qk15-p-L08-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{L08 · Bernstein–Vazirani: tutte le stringhe}{qkbook.L08-start}
+\begin{frame}[label=qk15-p-L08-start]{L08 · Bernstein–Vazirani: tutte le stringhe}
+\Testata{40}{\textcolor{azzurro}{L08}\enspace Bernstein–Vazirani: tutte le stringhe}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Un’unica interrogazione ideale restituisce correttamente ognuna delle otto stringhe?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Verificare sistematicamente il recupero della stringa nascosta su tre bit e diagnosticare errori nell’ordine del registro.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK08: s=10, s=101 e verifica sulle otto stringhe.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{L08}{272}\par\medskip {\color{secondario}\Corpo{24}Nel codice l’ordine dei qubit di A è \(q_3q_2q_1\).\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L08-steps] — L08 · Protocollo sperimentale · Bernstein–Vazirani
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L08  /  QK08}
+\renewcommand{\Precedente}{qk15-p-L08-start}\renewcommand{\Successivo}{qk15-p-L08-tasks}
+\renewcommand{\Rimando}{qk15-p-L08-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{L08 · Protocollo sperimentale · Bernstein–Vazirani}{qkbook.L08-steps}
+\begin{frame}[label=qk15-p-L08-steps]{L08 · Protocollo sperimentale · Bernstein–Vazirani}
+\Testata{41}{\textcolor{azzurro}{L08}\enspace Protocollo sperimentale · Bernstein–Vazirani}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Costruisci una funzione che riceva una stringa \texttt{s} di tre bit e costruisca il suo oracolo XOR reversibile.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Costruisci una seconda funzione che riceva l’oracolo e applichi il protocollo di Bernstein–Vazirani senza leggere \texttt{s}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Ripeti per \texttt{000}, \texttt{001}, fino a \texttt{111}; misura il registro d’ingresso con un solo shot e ripeti con 128 shot.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Verifica automaticamente la ricostruzione e spiega a quale qubit corrisponde il carattere più a sinistra.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{compose}, \texttt{cx}, \texttt{h}, \texttt{range}, \texttt{format(numero,"03b")}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L08-tasks] — L08 · Consegna e discussione · Bernstein–Vazirani
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L08  /  QK08}
+\renewcommand{\Precedente}{qk15-p-L08-steps}\renewcommand{\Successivo}{qk15-p-L09-start}
+\renewcommand{\Rimando}{qk15-p-L08-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{L08 · Consegna e discussione · Bernstein–Vazirani}{qkbook.L08-tasks}
+\begin{frame}[label=qk15-p-L08-tasks]{L08 · Consegna e discussione · Bernstein–Vazirani}
+\Testata{42}{\textcolor{azzurro}{L08}\enspace Consegna e discussione · Bernstein–Vazirani}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Tabella delle otto stringhe nascoste e ricostruite.\par\medskip Una verifica automatica e un commento sugli errori possibili di ordinamento.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Perché lo schema riesce anche per \texttt{000}?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Perché nel circuito si preparano anche il bersaglio e le sue Hadamard?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L09 — Simon a due bit: periodi e campioni
+
+% SLIDE [qk15-p-L09-start] — L09 · Simon a due bit: periodi e campioni
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L09  /  QK09}
+\renewcommand{\Precedente}{qk15-p-L08-tasks}\renewcommand{\Successivo}{qk15-p-L09-steps}
+\renewcommand{\Rimando}{qk15-p-L09-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{L09 · Simon a due bit: periodi e campioni}{qkbook.L09-start}
+\begin{frame}[label=qk15-p-L09-start]{L09 · Simon a due bit: periodi e campioni}
+\Testata{43}{\textcolor{azzurro}{L09}\enspace Simon a due bit: periodi e campioni}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Che cosa cambia nella distribuzione delle misure passando dal periodo \texttt{10} al periodo \texttt{01}?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Capire sperimentalmente quali vincoli produce Simon e quando un campione non consente di dedurre un unico periodo.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK09: collisioni, marginale di A, deduzione del periodo.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{L09}{272}\par\medskip {\color{secondario}\Corpo{24}I due esempi rispettano la promessa 2-a-1 di Simon.\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L09-steps] — L09 · Protocollo sperimentale · Simon a due bit
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L09  /  QK09}
+\renewcommand{\Precedente}{qk15-p-L09-start}\renewcommand{\Successivo}{qk15-p-L09-tasks}
+\renewcommand{\Rimando}{qk15-p-L09-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{L09 · Protocollo sperimentale · Simon a due bit}{qkbook.L09-steps}
+\begin{frame}[label=qk15-p-L09-steps]{L09 · Protocollo sperimentale · Simon a due bit}
+\Testata{44}{\textcolor{azzurro}{L09}\enspace Protocollo sperimentale · Simon a due bit}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Realizza due funzioni a due bit: \(f_A(x_1x_0)=0\,x_0\) e \(f_B(x_1x_0)=x_1\,0\). Verifica per ognuna le collisioni.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Prepara il protocollo Simon sui registri \(A=q_3q_2\) e \(B=q_1q_0\). Misura soltanto A per 128 shot.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Determina le parole teoricamente ammesse e controlla che le misure soddisfino \(y\cdot s=0\).\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Risolvi i vincoli per enumerazione dei candidati \texttt{01}, \texttt{10}, \texttt{11}. Ripeti l’inferenza usando un solo esito per simulare un campione insufficiente.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{cx}, \texttt{h}, \texttt{campiona(qc,[2,3])}, \texttt{\textasciicircum{}}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L09-tasks] — L09 · Consegna e discussione · Simon a due bit
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L09  /  QK09}
+\renewcommand{\Precedente}{qk15-p-L09-steps}\renewcommand{\Successivo}{qk15-p-L10-start}
+\renewcommand{\Rimando}{qk15-p-L09-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{L09 · Consegna e discussione · Simon a due bit}{qkbook.L09-tasks}
+\begin{frame}[label=qk15-p-L09-tasks]{L09 · Consegna e discussione · Simon a due bit}
+\Testata{45}{\textcolor{azzurro}{L09}\enspace Consegna e discussione · Simon a due bit}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Tabelle di collisioni, istogrammi e insiemi di periodi candidati.\par\medskip Commento su righe informative e non informative.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Perché l’osservazione \texttt{00} non elimina alcun candidato?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Un singolo esito non nullo può essere sufficiente nel caso a due bit?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO L10 — Simon a tre bit: rango e recupero del periodo
+
+% SLIDE [qk15-p-L10-start] — L10 · Simon a tre bit: rango e recupero del periodo
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L10  /  QK10}
+\renewcommand{\Precedente}{qk15-p-L09-tasks}\renewcommand{\Successivo}{qk15-p-L10-steps}
+\renewcommand{\Rimando}{qk15-p-L10-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[0]{L10 · Simon a tre bit: rango e recupero del periodo}{qkbook.L10-start}
+\begin{frame}[label=qk15-p-L10-start]{L10 · Simon a tre bit: rango e recupero del periodo}
+\Testata{46}{\textcolor{azzurro}{L10}\enspace Simon a tre bit: rango e recupero del periodo}
+\begin{LabContent}
+\begin{minipage}[c]{.50\linewidth}\raggedright {\Corpo{32}Quanti vincoli indipendenti servono per individuare un periodo non nullo a tre bit?\par}\par\medskip {\color{menta}\RubricheACQ\Corpo{26}Obiettivo}\par\smallskip Risolvere un sistema di vincoli binari ricavato da misure, distinguendo candidato, soluzione unica e informazione insufficiente.\par\medskip {\color{azzurro}\RubricheACQ\Corpo{26}Da riprendere}\par\smallskip QK10: quattro coppie, vincoli, eliminazione binaria.\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\raggedright \LabFigLarge{L10}{272}\par\medskip {\color{secondario}\Corpo{24}Il periodo si ricostruisce dai vincoli su GF(2), non leggendolo direttamente dalla misura.\par}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L10-steps] — L10 · Protocollo sperimentale · Simon a tre bit
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L10  /  QK10}
+\renewcommand{\Precedente}{qk15-p-L10-start}\renewcommand{\Successivo}{qk15-p-L10-tasks}
+\renewcommand{\Rimando}{qk15-p-L10-tasks}\renewcommand{\TitoloLink}{Consegna}
+\pdfbookmark[1]{L10 · Protocollo sperimentale · Simon a tre bit}{qkbook.L10-steps}
+\begin{frame}[label=qk15-p-L10-steps]{L10 · Protocollo sperimentale · Simon a tre bit}
+\Testata{47}{\textcolor{azzurro}{L10}\enspace Protocollo sperimentale · Simon a tre bit}
+\begin{LabContent}
+\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Costruisci due oracoli a tre bit, con periodi \texttt{101} e \texttt{110}, a partire da funzioni lineari 2-a-1.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}Per ciascun oracolo verifica le quattro coppie di ingressi con stessa uscita.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}03}}Esegui Simon con tre qubit d’ingresso e tre di uscita; misura il registro A per 256 shot e compila la tabella delle parole \texttt{y}.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}04}}Costruisci la matrice dei vincoli su GF(2), esegui l’eliminazione con XOR oppure enumera i sette periodi non nulli.\par\vspace{2.6pt}\par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}05}}Mostra che cosa resta conoscibile usando soltanto la prima misura non nulla e confronta con l’insieme di tutte le misure informative.\par\vspace{2.6pt}\par\smallskip{\Corpo{22}\color{secondario}\textcolor{menta}{\RubricheACQ Comandi utili}\quad \texttt{cx}, \texttt{campiona(qc,[3,4,5])}, XOR in Python, \texttt{np.array}.\par}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [qk15-p-L10-tasks] — L10 · Consegna e discussione · Simon a tre bit
+\renewcommand{\ParteCorrente}{PROBLEMI  /  L10  /  QK10}
+\renewcommand{\Precedente}{qk15-p-L10-steps}\renewcommand{\Successivo}{qk15-p-index}
+\renewcommand{\Rimando}{qk15-p-L10-start}\renewcommand{\TitoloLink}{Traccia}
+\pdfbookmark[1]{L10 · Consegna e discussione · Simon a tre bit}{qkbook.L10-tasks}
+\begin{frame}[label=qk15-p-L10-tasks]{L10 · Consegna e discussione · Simon a tre bit}
+\Testata{48}{\textcolor{azzurro}{L10}\enspace Consegna e discussione · Simon a tre bit}
+\begin{LabContent}
+\begin{minipage}[t]{.46\linewidth}\raggedright {\color{menta}\RubricheACQ\Corpo{26}Materiale da consegnare}\par\smallskip Due tabelle di collisioni, distribuzioni delle misure e riduzioni del sistema.\par\medskip Commento finale sul rango e sulle condizioni di unicità del periodo.\par\medskip {\color{secondario}\Corpo{24}Documenta i tentativi, i risultati ottenuti e gli errori corretti. Accompagna le schermate con una spiegazione.\par}\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\raggedright {\color{azzurro}\RubricheACQ\Corpo{26}Domande per la discussione}\par\smallskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}01}}Perché misure ripetute della stessa parola non aumentano il rango?\par\vspace{2.6pt}\par\medskip \par\noindent\hangindent=48\ACQu\hangafter=1\makebox[48\ACQu][l]{{\ttfamily\color{azzurro}02}}La parola \texttt{000} è compatibile con ogni periodo: perché?\par\vspace{2.6pt}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+\end{document}

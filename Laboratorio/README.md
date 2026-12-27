@@ -16,6 +16,12 @@ Le guide introducono gli ambienti di lavoro. Per ogni problema sono disponibili 
 
 [Q# – Linguaggio e algoritmi](../Slide/Guida_QSharp/README.md) · [PDF italiano](../Slide/Guida_QSharp/Guida_QSharp.pdf) · [English PDF](../Slide/Guida_QSharp/Guida_QSharp_en.pdf) · [56 programmi e due errori intenzionali](../Slide/Guida_QSharp/Guida_QSharp_Esempi.zip)
 
+[QK15 · 15 problemi con Qiskit](../Slide/QK15/README.md) · [Testi IT](../Slide/QK15/QK15_Problemi.pdf) · [Problems EN](../Slide/QK15/QK15_Problemi_en.pdf) · [Soluzionario IT](../Slide/QK15/QK15_Soluzioni.pdf) · [Solutions EN](../Slide/QK15/QK15_Soluzioni_en.pdf). Le tracce e le soluzioni hanno rispettivamente 48 e 69 pagine per lingua.
+
+[15 notebook da completare](../Slide/QK15/QK15_Problemi_Notebook.zip) · [15 notebook commentati](../Slide/QK15/QK15_Soluzioni_Notebook.zip)
+
+## Schede A4 originali in italiano
+
 [Tutti i problemi](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/Raccolta_completa.pdf) · [Soluzionario](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Soluzionario_completo.pdf) · [Domande di discussione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Appendice_domande.pdf)
 
 | Codice | Argomento | Materiali |
