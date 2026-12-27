@@ -4,7 +4,7 @@
 
 **Marzio De Corato e Danilo Bruschi**, Università degli Studi di Milano
 
-[Programma](#programma) · [Laboratorio](#laboratorio) · [Pagina di studio](#pagina-di-studio) · [Sorgenti](#sorgenti-tex) · [Libro online](https://marzione00.github.io/Ars_Computandi_Quantica/)
+**[Apri la pagina di studio](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/)** · [Programma](#programma) · [Laboratorio](#laboratorio) · [Sorgenti](#sorgenti-tex) · [Libro online](https://marzione00.github.io/Ars_Computandi_Quantica/)
 
 *All slides and lab handouts are also available in English, with the same page numbering: follow the **EN** links in the tables below.*
 
@@ -76,13 +76,11 @@ Ogni quaderno unisce una dispensa e un notebook Qiskit in italiano e in inglese,
 
 ## Pagina di studio
 
-Il file `index.html` apre una pagina che riunisce le slide di ciascun argomento, le letture consigliate con i riferimenti ai testi, una domanda di verifica con soluzione ragionata e, per diversi argomenti, un esperimento interattivo. Funziona nel browser, senza installazioni né server.
-
-1. Scaricare il [repository in formato ZIP](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/archive/refs/heads/main.zip), di circa 420 MB, ed estrarre la cartella.
-2. Aprire `index.html` con il browser.
-3. Scegliere un modulo e poi un argomento.
+La [pagina di studio](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/) riunisce le slide di ciascun argomento, le letture consigliate con i riferimenti ai testi, una domanda di verifica con soluzione ragionata e, per diversi argomenti, un esperimento interattivo. Si consulta nel browser, senza installazioni.
 
 La ricerca si apre con `/` oppure `Ctrl + K`. Scrivendo `2:321` si raggiunge la pagina 321 del Modulo 02.
+
+Per lavorare senza connessione si può scaricare il [repository in formato ZIP](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/archive/refs/heads/main.zip), di circa 420 MB, e aprire il file `index.html`.
 
 ## Sorgenti TeX
 
