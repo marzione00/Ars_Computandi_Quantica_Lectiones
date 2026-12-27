@@ -1,6 +1,6 @@
 # Modulo 07 · Protocolli e correzione degli errori
 
-[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_07.pdf) · [Sorgente Beamer](../../Sorgenti/Modulo_07.tex)
+[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_07.pdf) · [Sorgente Beamer](../../Sorgenti/Modulo_07.tex) · [English slides](Modulo_07_en.pdf) · [English TeX](../../Sorgenti/Modulo_07_en.tex)
 
 Marzio De Corato e Danilo Bruschi · Università degli Studi di Milano · Ars Computandi Quantica
 

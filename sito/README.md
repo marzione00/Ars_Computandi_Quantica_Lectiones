@@ -13,6 +13,8 @@ Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e
 
 La pagina `#sorgenti` collega gli otto file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
+Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
+
 Il campo `parti` raggruppa le lezioni nel sito. Nel Modulo 02 il campo `capitoli` elenca le 31 aperture del PDF. Ogni voce in `titoli` corrisponde a un segnalibro del PDF. La ricerca per numero di pagina accetta sia `321` per tutte le dispense indicizzate, sia `2:321` per il singolo modulo.
 
 Nella lezione **Regola di Born** il grafico usa un qubit puro con ampiezze √(1 − p) ed exp(iφ)√p. Per p = 0,2 e φ = 90° le probabilità di +1 lungo X, Y e Z sono 0,5, 0,9 e 0,8. Agendo sulla sola fase, la previsione per Z resta invariata.

@@ -1,0 +1,1996 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compile three times with XeLaTeX. The first pass sets the references.
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2} % English labels in the shared drawings
+\input{comune/grafici.tex}
+
+% THEME — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% The fonts are distributed with the project.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{01}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Typographic coordinate system. Origin at the upper left corner.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[anchor]{x}{y}{size}{color}{text}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% The logo is the original vector drawing of Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{slide2}{Contents}\qquad\hyperlink{\Precedente}{Prev. ch.}\qquad\hyperlink{\Successivo}{Next ch.}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\href{\Dispensa\#page=#1}{M\NumeroModulo\quad p. \DueCifre{#1}}}}
+
+\definecolor{menta}{HTML}{6FD7BF}
+\newcommand{\Precedente}{slide1}
+\newcommand{\Successivo}{slide2}
+\renewcommand{\NumeroModulo}{07}
+\renewcommand{\Dispensa}{https://github.com/marzione00/QuantumComputing_CORSO/blob/31b3b6e0907ce1af394486ba48781a21a1286ed0/Slide/Modulo_07/Protocolli_quantistici_revisione_integrale.pdf}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\definecolor{corallo}{HTML}{FA8478}
+% Main body and recall note. The vertical limit is computed from the text of the note.
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newsavebox{\CorpoACQ}
+\newsavebox{\NotaACQ}
+\newlength{\FineTesto}
+\newlength{\FineNota}
+\newlength{\LimiteCorpo}
+\newcommand{\Testata}[2]{%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}
+ \end{PaginaACQ}}
+\newcommand{\StileCorpo}{%
+  \sffamily\color{testo}\fontsize{12}{15.1}\selectfont\raggedright
+  \setlength{\arraycolsep}{3.6pt}\setlength{\jot}{2pt}%
+  \setlength{\parskip}{0pt}\emergencystretch=1.35em\hbadness=5200}
+\newcommand{\Lezione}[2]{%
+ \sbox{\CorpoACQ}{\begin{minipage}{18.35cm}\StileCorpo #1\par\end{minipage}}%
+ \sbox{\NotaACQ}{\begin{minipage}{1150\ACQu}\sffamily\color{testo}\Corpo{23.3}\raggedright #2\par\end{minipage}}%
+ \setlength{\FineNota}{618\ACQu}%
+ \setlength{\FineTesto}{\dimexpr\FineNota-20\ACQu-\ht\NotaACQ-\dp\NotaACQ\relax}%
+ \setlength{\LimiteCorpo}{\dimexpr\FineTesto-165\ACQu\relax}%
+ \typeout{CORPOACQ|\insertframenumber|\the\dimexpr\ht\CorpoACQ+\dp\CorpoACQ\relax|\the\LimiteCorpo}%
+ \begin{PaginaACQ}
+ \node[anchor=center] at (640,\dimexpr-\FineTesto/2-165\ACQu/2\relax)
+    {\adjustbox{width=1178\ACQu,max totalheight=\LimiteCorpo}{\usebox{\CorpoACQ}}};
+ \draw[ambra,line width=4\ACQu] (53,-\FineNota) -- ++(0pt,\dimexpr\ht\NotaACQ+\dp\NotaACQ\relax);
+ \node[anchor=south west] at (74,-\FineNota) {\usebox{\NotaACQ}};
+ \end{PaginaACQ}}
+\newcommand{\Stacco}{\par\vspace{.68em}\noindent\ignorespaces}
+\newcommand{\Colonne}[4]{%
+ \par\noindent\begin{minipage}[c]{#1\linewidth}\raggedright #2\par\end{minipage}\hfill
+ \begin{minipage}[c]{#3\linewidth}\raggedright #4\par\end{minipage}\par}
+\newcommand{\Calcolo}[1]{%
+ \par\noindent\makebox[\linewidth][c]{\color{menta}\fontsize{14}{17}\selectfont
+ \adjustbox{max width=.993\linewidth}{\(\displaystyle #1\)}}\par}
+\newcommand{\Didascalia}[1]{\par\smallskip{\fontsize{10.7}{13.1}\selectfont\color{secondario}\raggedright #1\par}}
+\newcommand{\Rimando}[2]{\textcolor{azzurro}{\hyperlink{#1}{#2}}}
+\newcommand{\Voce}[6]{%
+ \Scrivi{51}{#1}{22}{azzurro}{\ttfamily\hyperlink{#2}{#3}}
+ \Scrivi{114}{#1}{26}{chiaro}{\RubricheACQ\hyperlink{#2}{\adjustbox{max width=400\ACQu}{#4}}}
+ \Scrivi{544}{#1}{22.3}{secondario}{\hyperlink{#2}{\adjustbox{max width=552\ACQu}{#5}}}
+ \Scrivi[east]{1227}{#1}{20.5}{azzurro}{\ttfamily\hyperlink{#2}{#6}}
+ \Linea[griglia]{51}{#1+30}{1227}{#1+30}{1.2}}
+\newcommand{\TitoloParte}[4]{%
+ \IntestazioneACQ{#1}
+ \Scrivi{51}{164}{22}{azzurro}{\ttfamily CHAPTER #2}
+ \Scrivi{48}{271}{51}{chiaro}{\TitoliACQ #3}
+ \Scrivi{51}{406}{26}{testo}{#4}}
+\newcommand{\QuadroParte}[2]{%
+ \node[anchor=center] at (927,341) {\adjustbox{width=535\ACQu,max totalheight=367\ACQu}{\Grafico{#1}}};
+ \Scrivi[center]{927}{551}{20.5}{secondario}{\adjustbox{max width=556\ACQu}{#2}}}
+\newcommand{\PaginaParte}[4]{%
+ \Scrivi{51}{#1}{20}{azzurro}{\ttfamily\hyperlink{#2}{p.\,#3}}
+ \Scrivi{151}{#1}{21.5}{chiaro}{\hyperlink{#2}{\adjustbox{max width=465\ACQu}{#4}}}}
+
+\title{Quantum protocols}
+\subtitle{Communication and error correction}
+\author{Marzio De Corato and Danilo Bruschi}
+\institute{Department of Computer Science “Giovanni Degli Antoni,” Università degli Studi di Milano}
+\date{}
+\hypersetup{pdftitle={Module 07. Quantum protocols},
+ pdfsubject={Quantum and post-quantum computing. CC BY-NC-SA 4.0},
+ pdfauthor={Marzio De Corato and Danilo Bruschi},pdflang={en-US},pdfstartview=Fit}
+
+\newcommand{\Schema}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{width=.99\linewidth,max totalheight=3.72cm}{\Grafico{#1}}}\par}
+\newcommand{\InColonna}[2]{%
+ \par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2cm}{\Grafico{#1}}}\par}
+\newcommand{\Tabella}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\renewcommand{\arraystretch}{1.16}\arrayrulecolor{bordo}#1}}\par\smallskip}
+\begin{document}
+
+\renewcommand{\Precedente}{slide100}
+\renewcommand{\Successivo}{slide2}
+% SLIDE [slide1] — Quantum protocols
+\renewcommand{\ParteCorrente}{STATES AND MEASUREMENTS}
+\pdfbookmark[0]{Quantum protocols}{cover}
+\begin{frame}[label=slide1]{Quantum protocols}
+\begin{PaginaACQ}
+  \Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 07\quad/\quad QUANTUM INFORMATION}
+  \Linea[griglia]{54}{105}{1226}{105}{2}
+  \Marchio{862}{181}{345}
+  \Scrivi{51}{278.5}{81}{chiaro}{\TitoliACQ Quantum\\\TitoliACQ \textcolor{azzurro}{protocols}}
+  \Scrivi{55}{440}{27}{testo}{Communication and error correction}
+  \Scrivi{55}{495.73}{23.33}{secondario}{Quantum and post-quantum computing}
+  \Linea[griglia]{54}{613}{1226}{613}{2}
+  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+  \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+\renewcommand{\Precedente}{slide1}
+\renewcommand{\Successivo}{slide10}
+% SLIDE [slide2] — Contents
+\renewcommand{\ParteCorrente}{STATES AND MEASUREMENTS}
+\pdfbookmark[0]{Contents}{m07.slide2}
+\begin{frame}[label=slide2]{Contents}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\Scrivi{51}{125}{46}{chiaro}{\TitoliACQ Contents}
+\Voce{196}{slide3}{00}{States and gates}{Measurement bases, CNOT, and Bell states}{3–9}
+\Voce{261}{slide10}{01}{BB84}{From the preparations to the control sample}{10–28}
+\Voce{326}{slide29}{02}{QKD in networks}{Authentication, equipment, and network constraints}{29–45}
+\Voce{391}{slide46}{03}{Superdense coding}{Two bits per qubit and one shared pair}{46–56}
+\Voce{456}{slide57}{04}{Error correction}{Syndrome, recovery, and logical operations}{57–98}
+\Voce{521}{slide99}{R}{Summary and references}{Comparison of the protocols and reading suggestions}{99–100}
+\Scrivi{51}{599}{20.5}{secondario}{Prerequisites\quad Vectors, matrices, inner product, and elementary probability}
+\Scrivi[east]{1227}{599}{21}{azzurro}{\hyperlink{slide98}{Comparison of the codes, p. 98}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide3] — States, registers, and the order of operations
+\renewcommand{\ParteCorrente}{STATES AND MEASUREMENTS}
+\pdfbookmark[1]{States, registers, and the order of operations}{m07.slide3}
+\begin{frame}[label=slide3]{States, registers, and the order of operations}
+\Testata{3}{\insertframetitle}
+\Lezione{%
+A \textbf{register} of $n$ qubits has basis states $\ket{x_{n-1}\cdots x_0}$. Qubit 0 is on the right. Two registers in the states $\ket{x}$ and $\ket{y}$ have the product state $\ket{x}\otimes\ket{y}$, which we abbreviate as $\ket{x}\ket{y}$.
+\Stacco
+The indices of $C_{ij}$ denote the control $i$ and the target $j$ of the CNOT. In $UV\ket\psi$, $V$ acts first and then $U$. The circuit shows the same sequence from left to right.
+\Schema{m07:003:stati-registri-e-ordine-delle-operazioni}%
+}{%
+$\ket\psi$ denotes the state, $\langle\phi|\psi\rangle$ the inner product, $I$ the identity, and $\oplus$ addition modulo 2.%
+}
+\note{Mermin, §§1.2, 1.7, and 5.2.}
+\end{frame}
+
+% SLIDE [slide4] — Amplitudes and measurement probabilities
+\renewcommand{\ParteCorrente}{STATES AND MEASUREMENTS}
+\pdfbookmark[1]{Amplitudes and measurement probabilities}{m07.slide4}
+\begin{frame}[label=slide4]{Amplitudes and measurement probabilities}
+\Testata{4}{\insertframetitle}
+\Lezione{%
+In the state $\ket\psi=\alpha\ket0+\beta\ket1$, the complex amplitudes satisfy $\lvert\alpha\rvert^2+\lvert\beta\rvert^2=1$. For a measurement in the computational basis, the Born rule gives
+\par\smallskip\Calcolo{P(0)=|\alpha|^2,\qquad P(1)=|\beta|^2}\smallskip
+With $\alpha=3/5$ and $\beta=4/5$ we obtain $9/25$ and $16/25$. The two probabilities add up to 1. After the measurement the state is $\ket0$ for outcome 0 and $\ket1$ for outcome 1.
+\Schema{m07:004:ampiezze-e-probabilita-di-misura}%
+}{%
+The Born rule assigns to each outcome the squared modulus of its amplitude.%
+}
+\note{Mermin, §§1.5 and 1.8 · worked example.}
+\end{frame}
+
+% SLIDE [slide5] — The two bases used by BB84
+\renewcommand{\ParteCorrente}{STATES AND MEASUREMENTS}
+\pdfbookmark[1]{The two bases used by BB84}{m07.slide5}
+\begin{frame}[label=slide5]{The two bases used by BB84}
+\Testata{5}{\insertframetitle}
+\Lezione{%
+The two bases of BB84 are the computational basis $1$ and the $H$ basis. Applying a Hadamard to the vectors of the first gives those of the second.
+\par\smallskip\Calcolo{\ket+=\frac{\ket0+\ket1}{\sqrt2},\qquad \ket-=\frac{\ket0-\ket1}{\sqrt2}}\smallskip
+To measure in the $H$ basis, a Hadamard is applied before the ordinary measurement, since $H\ket+=\ket0$ and $H\ket-=\ket1$.
+\Schema{m07:005:le-due-basi-usate-da-bb84}%
+}{%
+The $1$ basis is $\{\ket0,\ket1\}$. The $H$ basis is $\{\ket+,\ket-\}$. In both cases the two states are orthogonal.%
+}
+\note{Mermin, §1.4, p. 14 · §6.2, pp. 139--140.}
+\end{frame}
+
+% SLIDE [slide6] — Bit flip and phase change
+\renewcommand{\ParteCorrente}{STATES AND MEASUREMENTS}
+\pdfbookmark[1]{Bit flip and phase change}{m07.slide6}
+\begin{frame}[label=slide6]{Bit flip and phase change}
+\Testata{6}{\insertframetitle}
+\Lezione{%
+The $X$ gate exchanges the amplitudes of $\ket0$ and $\ket1$. The $Z$ gate changes the sign of the amplitude of $\ket1$. On the state $\alpha\ket0+\beta\ket1$ the two actions are
+\par\smallskip\Calcolo{X(\alpha\ket0+\beta\ket1)=\beta\ket0+\alpha\ket1,\qquad Z(\alpha\ket0+\beta\ket1)=\alpha\ket0-\beta\ket1}\smallskip
+The change of basis exchanges the two gates, since $HXH=Z$ and $HZH=X$. Later we will use $X$ and $Z$ to encode messages and to describe errors.
+\Schema{m07:006:inversione-di-bit-e-cambio-di-fase}%
+}{%
+A relative phase distinguishes, for example, $\ket{+}$ from $\ket{-}$. After a Hadamard, 0 and 1 are read, respectively.%
+}
+\note{Mermin, §1.4, pp. 13--16.}
+\end{frame}
+
+% SLIDE [slide7] — The CNOT and correlations between two qubits
+\renewcommand{\ParteCorrente}{STATES AND MEASUREMENTS}
+\pdfbookmark[1]{The CNOT and correlations between two qubits}{m07.slide7}
+\begin{frame}[label=slide7]{The CNOT and correlations between two qubits}
+\Testata{7}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+The CNOT preserves the control bit $x$ and adds it modulo 2 to the target $y$. The target changes value only for $x=1$.
+\par\smallskip\Calcolo{C_{ab}\ket{x}_a\ket{y}_b=\ket{x}_a\ket{y\oplus x}_b}\smallskip
+On a superposition we apply the same rule to each term, preserving its amplitude. Two consecutive CNOTs with the same roles cancel because $(y\oplus x)\oplus x=y$.%
+}{.411}{%
+\InColonna{m07:007:la-cnot-e-le-correlazioni-fra-due-qubit}{2.1}
+\Tabella{\begin{tabular}{lc}\toprule\rowcolor{fondoA}
+Input & Output\\\midrule
+$00$ & $00$\\
+$01$ & $01$\\
+$10$ & $11$\\
+$11$ & $10$\\
+\bottomrule\end{tabular}}
+\Didascalia{The solid dot marks the control. The circle with the plus sign marks the target.}%
+}%
+}{%
+$C_{ab}$ has its control on wire $a$ and its target on wire $b$. $C_{ab}^{\,2}=I$.%
+}
+\note{Mermin, §1.3, pp. 9--10.}
+\end{frame}
+
+% SLIDE [slide8] — Preparing a Bell pair
+\renewcommand{\ParteCorrente}{STATES AND MEASUREMENTS}
+\pdfbookmark[1]{Preparing a Bell pair}{m07.slide8}
+\begin{frame}[label=slide8]{Preparing a Bell pair}
+\Testata{8}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We start from $\ket{00}$. The gate $H_a$ prepares an equal-amplitude superposition on the first qubit. The CNOT flips the second qubit in the term with $a=1$.
+\par\smallskip\Calcolo{\ket{00}\xrightarrow{H_a}\frac{\ket{00}+\ket{10}}{\sqrt2}\xrightarrow{C_{ab}}\frac{\ket{00}+\ket{11}}{\sqrt2}=\ket{\psi_{00}}}\smallskip
+A measurement in the computational basis gives $00$ or $11$, each with probability $1/2$. The single outcome is random. The two bits always coincide.%
+}{.411}{%
+\InColonna{m07:008:la-preparazione-di-una-coppia-di-bell}{2.1}
+\InColonna{m07:008:la-preparazione-di-una-coppia-di-bell-2}{3.2}
+\Didascalia{The pair is prepared by applying a Hadamard first and then a CNOT.}%
+}%
+}{%
+A pure state is entangled when it cannot be written as a product of states of the individual qubits.%
+}
+\note{Mermin, §6.1, p. 136, eq. (6.1)--(6.3).}
+\end{frame}
+
+% SLIDE [slide9] — Four Bell states, four outcomes
+\renewcommand{\ParteCorrente}{STATES AND MEASUREMENTS}
+\pdfbookmark[1]{Four Bell states, four outcomes}{m07.slide9}
+\begin{frame}[label=slide9]{Four Bell states, four outcomes}
+\Testata{9}{\insertframetitle}
+\Lezione{%
+Applying $C_{ab}H_a$ to the four states $\ket{xy}$ gives the four Bell states. The circuit is unitary, so it preserves inner products and maps the computational basis to another orthonormal basis.
+\Stacco
+The inverse circuit $H_a C_{ab}$ returns each Bell state to the corresponding $\ket{xy}$. Two measurements in the computational basis read the labels $x$ and $y$ and thus carry out a measurement in the Bell basis.
+\Schema{m07:009:quattro-stati-di-bell-quattro-esiti}%
+}{%
+A unitary transformation preserves orthogonality and normalization.%
+}
+\note{Mermin, §6.1, pp. 136--137 · §6.4, p. 147.}
+\end{frame}
+
+% CHAPTER 01 — BB84 and key distribution
+\renewcommand{\Precedente}{slide2}
+\renewcommand{\Successivo}{slide29}
+% SLIDE [slide10] — BB84 and key distribution
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[0]{BB84 and key distribution}{cap1}
+\begin{frame}[label=slide10]{BB84 and key distribution}
+\begin{PaginaACQ}
+\TitoloParte{10}{01}{BB84 and key\\\TitoliACQ distribution}{Preparation, measurement,\\and basis sifting}
+\QuadroParte{m07:015:la-scelta-di-misura-di-bob}{Alice’s and Bob’s choice of bases}
+\PaginaParte{533}{slide19}{19}{Nine transmissions and four sifted bits}
+\PaginaParte{581}{slide24}{24}{The size of the control sample}
+\end{PaginaACQ}
+\note{Mermin, §6.2, pp. 137--143}
+\end{frame}
+
+% SLIDE [slide11] — A shared random key
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{A shared random key}{m07.slide11}
+\begin{frame}[label=slide11]{A shared random key}
+\Testata{11}{\insertframetitle}
+\Lezione{%
+Alice and Bob share a secret string $K$, uniform, independent of the message $M$, and of the same length. In the \emph{one-time pad} Alice uses $K$ only once and transmits $C=M\oplus K$. Bob applies the XOR with $K$ again.
+\par\smallskip\Calcolo{C\oplus K=M\oplus K\oplus K=M}\smallskip
+Each new message needs a new key. BB84 addresses the problem of distributing secret bits through the preparation and measurement of qubits.
+\Schema{m07:011:una-chiave-casuale-condivisa}%
+}{%
+The XOR acts on single bits according to the rules $0\oplus0=1\oplus1=0$ and $0\oplus1=1\oplus0=1$.%
+}
+\note{Mermin, §6.2, pp. 138--139.}
+\end{frame}
+
+% SLIDE [slide12] — Encrypting and decrypting eight bits
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Encrypting and decrypting eight bits}{m07.slide12}
+\begin{frame}[label=slide12]{Encrypting and decrypting eight bits}
+\Testata{12}{\insertframetitle}
+\Lezione{%
+At each position, a key bit of 0 leaves the message bit unchanged and a key bit of 1 flips it. For an eight-bit message the calculation is as follows.
+\par\smallskip\Calcolo{\begin{array}{r@{\;}l}
+M=&10110010\\
+K=&01101001\\\hline
+C=M\oplus K=&11011011\\
+C\oplus K=&10110010
+\end{array}}\smallskip
+Bob repeats the same flips and recovers $M$. For a given $C$, each possible message corresponds to exactly one key. Since all keys are equally likely and independent of the message, knowing $C$ leaves the probabilities of the different messages unchanged.%
+}{%
+A uniform eight-bit key has $2^8$ equally likely values.%
+}
+\note{Mermin, §6.2, p. 138 · worked example.}
+\end{frame}
+
+% SLIDE [slide13] — An independent key for each message
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{An independent key for each message}{m07.slide13}
+\begin{frame}[label=slide13]{An independent key for each message}
+\Testata{13}{\insertframetitle}
+\Lezione{%
+For a message of $n$ bits we fix a possible value $m$ and a ciphertext $c$. The key $k=m\oplus c$ is the only one that turns $m$ into $c$. If $K$ is uniform and independent of $M$,
+\par\smallskip\Calcolo{P(C=c\mid M=m)=P(K=m\oplus c)=2^{-n}}\smallskip
+The probability is identical for every $m$ with positive probability. Also $P(C=c)$ equals $2^{-n}$, so $P(M=m\mid C=c)=P(M=m)$.
+\Stacco
+To apply the same proof to two messages, two independent keys are chosen. Two eight-bit messages require sixteen fresh secret bits.%
+}{%
+Perfect secrecy requires a key that is uniform, independent of the message, secret, and used only once.%
+}
+\note{Mermin, §6.2, pp. 138--139.}
+\end{frame}
+
+% SLIDE [slide14] — Alice’s four preparations
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Alice’s four preparations}{m07.slide14}
+\begin{frame}[label=slide14]{Alice’s four preparations}
+\Testata{14}{\insertframetitle}
+\Lezione{%
+For each transmission Alice independently chooses the bit $x$ and the basis. Both choices are equally likely. The basis selects a pair of states and the bit picks one of the two vectors.
+\Stacco
+Each of the states $\ket0,\ket1,\ket+,\ket-$ therefore has probability $1/2\cdot1/2=1/4$. Alice records both choices. During the public comparison she will announce the basis while keeping the bit private.
+\Schema{m07:014:le-quattro-preparazioni-di-alice}%
+}{%
+BB84 takes its name from Bennett and Brassard and from the year 1984.%
+}
+\note{Mermin, §6.2, p. 139.}
+\end{frame}
+
+% SLIDE [slide15] — Bob’s choice of measurement
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Bob’s choice of measurement}{m07.slide15}
+\begin{frame}[label=slide15]{Bob’s choice of measurement}
+\Testata{15}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Bob chooses the basis at random before knowing Alice’s. In the $1$ basis he measures directly. In the $H$ basis he first applies a Hadamard.
+\Stacco
+We denote by $a$ and $b$ the choices of Alice and Bob. The value 0 indicates the $1$ basis and the value 1 the $H$ basis. Before the measurement the state is
+\par\smallskip\Calcolo{H^bH^a\ket{x}=H^{a\oplus b}\ket{x}}\smallskip
+For $a=b$ what remains is $\ket x$. For $a\ne b$ what remains is $H\ket x$ and the two outcomes $y$ are equally likely.%
+}{.411}{%
+\InColonna{m07:015:la-scelta-di-misura-di-bob}{5.35}
+\Didascalia{$M$ denotes the measurement in the computational basis. The bits $a$ and $b$ are classical choices.}%
+}%
+}{%
+$H^0=I$, $H^1=H$ and $H^2=I$.%
+}
+\note{Mermin, §6.2, pp. 139--140.}
+\end{frame}
+
+% SLIDE [slide16] — The measurement result with equal bases
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{The measurement result with equal bases}{m07.slide16}
+\begin{frame}[label=slide16]{The measurement result with equal bases}
+\Testata{16}{\insertframetitle}
+\Lezione{%
+If the bases coincide, Bob’s transformation inverts Alice’s. In the computational basis both apply the identity. In the $H$ basis they use $H^2=I$.
+\par\smallskip\Calcolo{H(H\ket0)=\ket0,\qquad H(H\ket1)=\ket1}\smallskip
+For example, to send the bit 1 in the $H$ basis, Alice prepares $\ket-$. Bob turns it into $\ket1$ and reads 1 with certainty. On the ideal channel $P(y=x\mid a=b)=1$.
+\Schema{m07:016:il-risultato-della-misura-con-basi-uguali}%
+}{%
+With equal bases, $H^bH^a=I$. The measurement in the computational basis returns the prepared bit.%
+}
+\note{Mermin, §6.2, p. 140.}
+\end{frame}
+
+% SLIDE [slide17] — Two equally likely outcomes with different bases
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Two equally likely outcomes with different bases}{m07.slide17}
+\begin{frame}[label=slide17]{Two equally likely outcomes with different bases}
+\Testata{17}{\insertframetitle}
+\Lezione{%
+Alice prepares $\ket+$ and Bob measures in the computational basis. Both amplitudes have modulus $1/\sqrt2$. The Born rule gives
+\par\smallskip\Calcolo{P(y=0\mid a\ne b)=P(y=1\mid a\ne b)=\frac12}\smallskip
+The calculation holds for each of the four preparations read in the other basis. In these cases the outcome is independent of Alice’s bit. The corresponding positions will be discarded.
+\Schema{m07:017:due-esiti-equiprobabili-con-basi-diverse}%
+}{%
+The probabilities depend on the squared moduli. $|1/\sqrt2|^2=|-1/\sqrt2|^2=1/2$.%
+}
+\note{Mermin, §6.2, pp. 139--140.}
+\end{frame}
+
+% SLIDE [slide18] — Selecting the positions with equal bases
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Selecting the positions with equal bases}{m07.slide18}
+\begin{frame}[label=slide18]{Selecting the positions with equal bases}
+\Testata{18}{\insertframetitle}
+\Lezione{%
+After the measurement Alice and Bob compare the bases over the authenticated classical channel. They keep the positions where the choices coincide. This selection is called \emph{sifting}.
+\par\smallskip\Calcolo{P(a=b)=\frac12,\qquad \mathbb E[n_{\mathrm{sel}}]=\frac{N_{\mathrm{received}}}{2}}\smallskip
+The expected value assumes bases that are independent and equally likely, also among the signals received. The bases are made public, while the sifted bits are kept private.
+\Schema{m07:018:la-selezione-delle-posizioni-con-basi-uguali}%
+}{%
+$N_{\mathrm{received}}$ counts the qubits detected by Bob. $n_{\mathrm{sel}}$ counts the matching bases. $E[n_{\mathrm{sel}}]$ is the average over many runs.%
+}
+\note{Mermin, §6.2, p. 140 · NATO, §3.}
+\end{frame}
+
+% SLIDE [slide19] — Nine transmissions and four sifted bits
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Nine transmissions and four sifted bits}{m07.slide19}
+\begin{frame}[label=slide19]{Nine transmissions and four sifted bits}
+\Testata{19}{\insertframetitle}
+\Lezione{%
+In the nine transmissions listed in the table, each column collects the choices of Alice and Bob and the measurement result. The two rows of bases are compared.
+\Tabella{\begin{tabular}{lccccccccc}\toprule\rowcolor{fondoA}
+Position & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\\midrule
+Alice’s basis & $1$ & $H$ & $H$ & $H$ & $1$ & $1$ & $H$ & $1$ & $H$\\
+Alice’s bit & 0 & 1 & 0 & 1 & 1 & 0 & 1 & 0 & 0\\
+Bob’s basis & $H$ & $H$ & $H$ & $1$ & $1$ & $H$ & $1$ & $1$ & $1$\\
+Bob’s outcome & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 0\\
+Kept & -- & yes & yes & -- & yes & -- & -- & yes & --\\
+\bottomrule\end{tabular}}
+\Stacco
+The bases coincide at positions 2, 3, 5, and 8. Both read $1010$. At position 9 the bits coincide by chance and are discarded because the bases differ.%
+}{%
+A probabilistic average describes many runs. The actual number varies from one sequence to another.%
+}
+\note{Mermin, §6.2, p. 140, fig. 6.3.}
+\end{frame}
+
+% SLIDE [slide20] — The control sample
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{The control sample}{m07.slide20}
+\begin{frame}[label=slide20]{The control sample}
+\Testata{20}{\insertframetitle}
+\Lezione{%
+Alice and Bob choose a random sample of the sifted bits. They compare the values in public and compute the fraction of disagreements.
+\par\smallskip\Calcolo{q_{\mathrm{obs}}=\frac{\text{disagreements in the sample}}{\text{compared bits}}}\medskip
+On \Rimando{slide19}{page 19}, positions 3 and 8 both give 0. Removing the published bits leaves positions 2 and 5, that is, $11$.
+\Schema{m07:020:il-campione-di-controllo}%
+}{%
+The sample gives $q_{\mathrm{obs}}=0/2=0$. Two comparisons illustrate the procedure. The precision of the estimate depends on the size of the sample.%
+}
+\note{Mermin, §6.2, p. 141 · worked example.}
+\end{frame}
+
+% SLIDE [slide21] — Disturbance in the sifted data
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Disturbance in the sifted data}{m07.slide21}
+\begin{frame}[label=slide21]{Disturbance in the sifted data}
+\Testata{21}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A signal prepared in $\ket0$ reaches the receiver. If the channel preserves the state, a measurement in the same basis returns 0. To describe a disturbance we also consider a signal that arrives in the mixed state $I_2/2$.
+\Stacco
+With the mixed state both outcomes have probability $1/2$. A disagreement is therefore possible even if Alice and Bob chose the same basis. Comparing the sample measures the effect of the disturbance on the data.%
+}{.411}{%
+\InColonna{m07:021:il-disturbo-nei-dati-selezionati}{5.35}%
+}%
+}{%
+The error rate describes the frequency of disagreements. Identifying its cause requires other information.%
+}
+\note{Mermin, §6.2, pp. 140--141.}
+\end{frame}
+
+% SLIDE [slide22] — An error rate of 25 percent
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{An error rate of 25 percent}{m07.slide22}
+\begin{frame}[label=slide22]{An error rate of 25 percent}
+\Testata{22}{\insertframetitle}
+\Lezione{%
+We consider only the positions where the bases coincide. For half of the signals the measurement returns the prepared bit. For the other half the two outcomes are equally likely.
+\Stacco
+The error probability is the sum of the conditional probabilities, weighted by the frequencies of the two cases.
+\par\smallskip\Calcolo{q=\frac12\cdot0+\frac12\cdot\frac12=\frac14=25\%}\smallskip
+\Schema{m07:022:un-tasso-di-errore-del-25-per-cento}%
+}{%
+The value of 25 percent depends on the assumptions of the example. The acceptance threshold requires a separate analysis.%
+}
+\note{Mermin, §6.2, p. 141 · explicit derivation.}
+\end{frame}
+
+% SLIDE [slide23] — The error rate of two groups of signals
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{The error rate of two groups of signals}{m07.slide23}
+\begin{frame}[label=slide23]{The error rate of two groups of signals}
+\Testata{23}{\insertframetitle}
+\Lezione{%
+We compare two groups of sifted data. In the first the error rate is $1/4$, in the second it is zero. If the first group represents a fraction $f$ of the total, the weighted average is
+\par\smallskip\Calcolo{q=f\cdot\frac14+(1-f)\cdot0=\frac f4}\smallskip
+For $f=0.40$ the average rate is $0.10$. Out of 100 bits, 10 disagreements are expected. The observed number can vary from sample to sample.
+\Schema{m07:023:il-tasso-di-errore-di-due-gruppi-di-segnali}%
+}{%
+The expected number of disagreements over $m$ comparisons is $mq$.%
+}
+\note{Mermin, §6.2, p. 141 · example derived from the model.}
+\end{frame}
+
+% SLIDE [slide24] — The size of the control sample
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{The size of the control sample}{m07.slide24}
+\begin{frame}[label=slide24]{The size of the control sample}
+\Testata{24}{\insertframetitle}
+\Lezione{%
+In a model of independent errors with probability $q=1/4$, each comparison gives agreement with probability $3/4$. For $m$ comparisons the probability of observing zero disagreements is
+\par\smallskip\Calcolo{P(D=0)=(3/4)^m,\qquad P(D\ge1)=1-(3/4)^m}\smallskip
+With 10 comparisons the probability of zero disagreements is about $5.63\%$. With 40 it drops to about $0.00101\%$. A sample without errors thus leaves some uncertainty about the channel.
+\Schema{m07:024:la-dimensione-del-campione-di-controllo}%
+}{%
+$D$ counts the disagreements. The expression $(1-q)^m$ assumes independent trials with the same value of $q$.%
+}
+\note{Mermin, §6.2, p. 141 · calculation in the independent model.}
+\end{frame}
+
+% SLIDE [slide25] — The signal and the state of the environment
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{The signal and the state of the environment}{m07.slide25}
+\begin{frame}[label=slide25]{The signal and the state of the environment}
+\Testata{25}{\insertframetitle}
+\Lezione{%
+Consider a signal in one of the BB84 states $\ket{\phi_\nu}$ and an environment prepared in $\ket e$. Suppose the unitary interaction exactly preserves each signal state.
+\par\smallskip\Calcolo{U(\ket{\phi_\nu}\ket e)=\ket{\phi_\nu}\ket{E_\nu}}\smallskip
+For two inputs, unitarity requires $\langle\phi_\nu|\phi_\mu\rangle=\langle\phi_\nu|\phi_\mu\rangle\langle E_\nu|E_\mu\rangle$. If the inputs have a nonzero inner product, the two final states of the environment must coincide.
+\Schema{m07:025:il-segnale-e-lo-stato-dellambiente}%
+}{%
+A unitary operator satisfies $\langle Uv|Uw\rangle=\langle v|w\rangle$.%
+}
+\note{Mermin, §6.2, pp. 141--142, eq. (6.6).}
+\end{frame}
+
+% SLIDE [slide26] — Preservation of inner products
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{Preservation of inner products}{m07.slide26}
+\begin{frame}[label=slide26]{Preservation of inner products}
+\Testata{26}{\insertframetitle}
+\Lezione{%
+The preparations $\ket0$ and $\ket+$ have inner product $1/\sqrt2$. Substituting it into the previous identity gives
+\par\smallskip\Calcolo{\frac1{\sqrt2}=\frac1{\sqrt2}\langle E_0|E_+\rangle\quad\Longrightarrow\quad\langle E_0|E_+\rangle=1}\smallskip
+Two normalized vectors with inner product 1 coincide. In the diagram each segment joins non-orthogonal states. Following the segments, we conclude that all four final states of the environment are equal.
+\Schema{m07:026:la-conservazione-dei-prodotti-scalari}%
+}{%
+The chain of nonzero inner products connects the four states. The assumption is that each one is preserved exactly.%
+}
+\note{Mermin, §6.2, p. 142, eq. (6.7)--(6.9).}
+\end{frame}
+
+% SLIDE [slide27] — The version with entangled pairs
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{The version with entangled pairs}{m07.slide27}
+\begin{frame}[label=slide27]{The version with entangled pairs}
+\Testata{27}{\insertframetitle}
+\Lezione{%
+Alice and Bob each receive one qubit of the pair $\ket{\psi_{00}}$ and independently choose the $1$ or $H$ basis. When both choose $H$,
+\par\smallskip\Calcolo{(H\otimes H)\ket{\psi_{00}}=\ket{\psi_{00}}}\smallskip
+As in the computational basis, the outcomes coincide. If Alice measures first, her outcome prepares one of the four BB84 states on Bob’s qubit. The comparison of the bases and the check of the sample proceed as before.
+\Schema{m07:027:la-versione-con-coppie-entangled}%
+}{%
+$\ket{\psi_{00}}=(\ket{00}+\ket{11})/\sqrt2$ gives equal correlations in the $1$ and $H$ bases.%
+}
+\note{Mermin, §6.2, pp. 142--143.}
+\end{frame}
+
+% SLIDE [slide28] — From the sifted data to the key
+\renewcommand{\ParteCorrente}{BB84}
+\pdfbookmark[1]{From the sifted data to the key}{m07.slide28}
+\begin{frame}[label=slide28]{From the sifted data to the key}
+\Testata{28}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Sifting produces a candidate sequence. Comparing a sample estimates the error rate. The published bits are removed.
+\Stacco
+On the ideal channel the remaining sequences coincide. On a noisy channel, establishing how many secret bits can be obtained requires statistical bounds, information reconciliation, and privacy amplification.
+\Stacco
+The service that uses the key must also authenticate the parties, store the secrets, and protect the messages.%
+}{.411}{%
+\InColonna{m07:028:dai-dati-selezionati-alla-chiave}{5.35}%
+}%
+}{%
+Checking the sample is one of the conditions necessary for the security of the protocol.%
+}
+\note{Mermin, §6.2 · NATO, §§3 and 5.}
+\end{frame}
+
+% CHAPTER 02 — QKD in secure communications
+\renewcommand{\Precedente}{slide10}
+\renewcommand{\Successivo}{slide46}
+% SLIDE [slide29] — QKD in secure communications
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[0]{QKD in secure communications}{cap2}
+\begin{frame}[label=slide29]{QKD in secure communications}
+\begin{PaginaACQ}
+\TitoloParte{29}{02}{QKD in secure\\\TitoliACQ communications}{Authentication, networks,\\and service availability}
+\QuadroParte{m07:034:la-fiducia-iniziale-e-la-crescita-della-rete}{Trust relationships among four sites}
+\PaginaParte{533}{slide35}{35}{The distributed key and the encrypted data}
+\PaginaParte{581}{slide45}{45}{NATO’s assessment of QKD}
+\end{PaginaACQ}
+\note{NATO, AC/322-D(2026)0037, 11 August 2026, Annex 1.}
+\end{frame}
+
+% SLIDE [slide30] — The properties of a secure communication
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{The properties of a secure communication}{m07.slide30}
+\begin{frame}[label=slide30]{The properties of a secure communication}
+\Testata{30}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+\textbf{Confidentiality} restricts the reading of the data to authorized recipients. \textbf{Integrity} makes it possible to detect modifications and \textbf{authenticity} to verify who sent the messages. \textbf{Availability} concerns access to the service when it is needed.
+\Stacco
+QKD supplies secret material to the encryption equipment. Assessing the whole service also involves the random number generators, the authentication, the custody of the keys, and the continuity of the link.%
+}{.411}{%
+\InColonna{m07:030:le-proprieta-di-una-comunicazione-protetta}{6.3}%
+}%
+}{%
+The assessment criterion covers confidentiality, integrity, authenticity, and availability.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §§3--5.}
+\end{frame}
+
+% SLIDE [slide31] — How long confidentiality must last
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{How long confidentiality must last}{m07.slide31}
+\begin{frame}[label=slide31]{How long confidentiality must last}
+\Testata{31}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+The acronym CRQC (\emph{Cryptographically Relevant Quantum Computer}) denotes a quantum computer capable of compromising the cryptographic systems considered.
+\Stacco
+If today’s data must remain confidential for many years, the chosen protection must cover the whole period. The \emph{store now, decrypt later} scenario concerns the future confidentiality of encrypted data already stored.
+\Stacco
+The lifetime of the secret and the time needed to update the systems determine when to start the migration.%
+}{.411}{%
+\InColonna{m07:031:la-durata-della-riservatezza}{6.3}%
+}%
+}{%
+The confidentiality required over time ties the choice of protection to the adversary’s future capabilities.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §2.}
+\end{frame}
+
+% SLIDE [slide32] — PQC, QKD, and pre-shared keys
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{PQC, QKD, and pre-shared keys}{m07.slide32}
+\begin{frame}[label=slide32]{PQC, QKD, and pre-shared keys}
+\Testata{32}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+\textbf{Post-quantum cryptography} (PQC) rests on problems believed to be hard even for a quantum computer. Encapsulation establishes a shared secret. Signatures authenticate messages and certificates.
+\Stacco
+\textbf{Quantum key distribution} (QKD) requires a quantum channel and authenticated classical messages. Its guarantees depend on the physical assumptions of the protocol.
+\Stacco
+With \textbf{pre-sharing}, a secure means delivers the symmetric key to the parties before the communication.%
+}{.411}{%
+\InColonna{m07:032:pqc-qkd-e-chiavi-precondivise}{6.3}%
+}%
+}{%
+The choice involves both the method used to establish the key and the way identities are verified.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §3.}
+\end{frame}
+
+% SLIDE [slide33] — The identity of the parties
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{The identity of the parties}{m07.slide33}
+\begin{frame}[label=slide33]{The identity of the parties}
+\Testata{33}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Alice and Bob make public the names of the bases and the bits of the control sample. Before using these data, each must verify their origin and integrity.
+\Stacco
+Authentication of the classical channel ties the replies to the expected party. Without it, the agreement of the bits alone does not certify the identity of whoever takes part in the exchange.
+\Stacco
+The verification requires a pre-existing trust relationship, based for example on a shared secret or on verifiable certificates.%
+}{.411}{%
+\InColonna{m07:033:lidentita-degli-interlocutori}{6.3}%
+}%
+}{%
+Authentication makes it possible to verify the origin and integrity of the public messages.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §§3 and 5.}
+\end{frame}
+
+% SLIDE [slide34] — Initial trust and the growth of the network
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{Initial trust and the growth of the network}{m07.slide34}
+\begin{frame}[label=slide34]{Initial trust and the growth of the network}
+\Testata{34}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+If each pair of sites uses a distinct secret to authenticate, $n$ sites require $n(n-1)/2$ secrets. Each site stores $n-1$ of them. With four sites there are $4\cdot3/2=6$ pairs.
+\Stacco
+A certificate instead binds an identity to a public key through the signature of a trusted authority. The sites share the verification infrastructure. A post-quantum migration also considers the signatures on the certificates.%
+}{.411}{%
+\InColonna{m07:034:la-fiducia-iniziale-e-la-crescita-della-rete}{6.3}%
+}%
+}{%
+Scalability also concerns the initial distribution, the storage, and the updating of the secrets.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §5 · network example.}
+\end{frame}
+
+% SLIDE [slide35] — The distributed key and the encrypted data
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{The distributed key and the encrypted data}{m07.slide35}
+\begin{frame}[label=slide35]{The distributed key and the encrypted data}
+\Testata{35}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+An \textbf{information-theoretic} guarantee holds even against unlimited computing resources. A \textbf{computational} guarantee depends on the difficulty of the computation required.
+\Stacco
+The cipher used after QKD determines the protection of the data. The \emph{one-time pad} requires $n$ fresh secret bits for $n$ message bits.
+\Stacco
+For the volumes considered in the 2026 NATO document, this consumption limits the use of the one-time pad. The data rate must be compared with the rate of available secret bits.%
+}{.411}{%
+\InColonna{m07:035:la-chiave-distribuita-e-i-dati-cifrati}{6.3}%
+}%
+}{%
+The security of the key exchange and that of the encryption algorithm must be assessed separately.%
+}
+\note{NATO, Annex 1, §5 · Mermin, §6.2, pp. 138--139.}
+\end{frame}
+
+% SLIDE [slide36] — Random generation and management of the secrets
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{Random generation and management of the secrets}{m07.slide36}
+\begin{frame}[label=slide36]{Random generation and management of the secrets}
+\Testata{36}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+BB84 assumes that the bits and the bases are chosen with the distribution and independence prescribed by the protocol. The random number generators of the terminals must satisfy these assumptions.
+\Stacco
+After the exchange, the equipment transfers the key to the encryption system. Managing the secrets includes protecting this step, storing the key, and controlling access during use.
+\Stacco
+The verification therefore covers the entire path of the key, from its source to its use.%
+}{.411}{%
+\InColonna{m07:036:generazione-casuale-e-gestione-dei-segreti}{6.3}%
+}%
+}{%
+Key management includes generation, delivery to the equipment, storage, and controlled use.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §5.}
+\end{frame}
+
+% SLIDE [slide37] — Losses in the optical link
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{Losses in the optical link}{m07.slide37}
+\begin{frame}[label=slide37]{Losses in the optical link}
+\Testata{37}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Fiber losses reduce the number of signals that reach Bob. For the same number of signals sent, the events available for sifting and checking decrease as the distance grows.
+\Stacco
+In the document of 11 August 2026, NATO estimates a direct range on the order of a few hundred kilometers for the systems considered.
+\Stacco
+To connect more distant sites, trusted nodes, quantum repeaters, or satellite links are considered. The trust and availability conditions change.%
+}{.411}{%
+\InColonna{m07:037:le-perdite-nel-collegamento-ottico}{6.3}%
+}%
+}{%
+Technological and operational limit. The signals in the diagram represent the losses schematically, without a quantitative scale.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §6 · 11 August 2026.}
+\end{frame}
+
+% SLIDE [slide38] — Trust in the intermediate nodes
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{Trust in the intermediate nodes}{m07.slide38}
+\begin{frame}[label=slide38]{Trust in the intermediate nodes}
+\Testata{38}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A trusted node $T$ connects two links. Alice and the node share the key $K_{AT}$. The node and Bob share $K_{TB}$. The overall distance can thus exceed that of a single link.
+\Stacco
+The node handles the secrets of both links. The confidentiality of the communication between Alice and Bob therefore also depends on the protection of the intermediate site.
+\Stacco
+In a larger network, the assessment must include all the sites that handle the keys.%
+}{.411}{%
+\InColonna{m07:038:la-fiducia-nei-nodi-intermedi}{6.3}%
+}%
+}{%
+Extension through trusted nodes makes end-to-end security dependent on the intermediate sites.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §6.}
+\end{frame}
+
+% SLIDE [slide39] — Repeaters and satellite links
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{Repeaters and satellite links}{m07.slide39}
+\begin{frame}[label=slide39]{Repeaters and satellite links}
+\Testata{39}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A quantum repeater should extend the link by operating on the quantum states. In the NATO assessment of 11 August 2026, the possibility of using it in the networks considered remains uncertain.
+\Stacco
+In a satellite link the optical signal crosses a free-space path. Availability depends on the contact windows and on the weather.
+\Stacco
+For both solutions, the distance and the intervals during which the service is available must be specified.%
+}{.411}{%
+\InColonna{m07:039:ripetitori-e-collegamenti-satellitari}{6.3}%
+}%
+}{%
+The assessment of repeaters and satellites refers to the systems considered in the NATO document of 11 August 2026.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §§4 and 6.}
+\end{frame}
+
+% SLIDE [slide40] — Specialized equipment and integration
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{Specialized equipment and integration}{m07.slide40}
+\begin{frame}[label=slide40]{Specialized equipment and integration}
+\Testata{40}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+An optical QKD link requires sources and detectors suited to the prepared states. At the terminals, the measurement events are synchronized with the classical control messages.
+\Stacco
+The cost includes equipment, installation, maintenance, and integration with the systems that use the keys.
+\Stacco
+Post-quantum algorithms can run on ordinary hardware. Introducing them still requires updating software, protocols, and management procedures.%
+}{.411}{%
+\InColonna{m07:040:apparati-specializzati-e-integrazione}{6.3}%
+}%
+}{%
+The cost of the solution includes the specialized equipment and its integration into the network.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §6.}
+\end{frame}
+
+% SLIDE [slide41] — The physical model and the real devices
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{The physical model and the real devices}{m07.slide41}
+\begin{frame}[label=slide41]{The physical model and the real devices}
+\Testata{41}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A security proof of BB84 assumes a model of the preparations and measurements. The behavior of real sources and detectors must be compared with that model.
+\Stacco
+The verification must specify the operating conditions and document which assumptions the devices satisfy.
+\Stacco
+For classified communications, the 2026 NATO assessment points to the uncertainty about the guarantees offered by physical implementations and to the need to examine them separately.%
+}{.411}{%
+\InColonna{m07:041:il-modello-fisico-e-gli-apparati-reali}{6.3}%
+}%
+}{%
+The verification concerns the link between the assumptions of the protocol and the behavior of the device.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §6 and ref. [A].}
+\end{frame}
+
+% SLIDE [slide42] — Standardization and interoperability
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{Standardization and interoperability}{m07.slide42}
+\begin{frame}[label=slide42]{Standardization and interoperability}
+\Testata{42}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A specification establishes which states to prepare, which messages to exchange, and which checks to run. It makes explicit the conditions on which the security analysis rests.
+\Stacco
+With common rules, different manufacturers can verify that their terminals interpret signals and messages in the same way.
+\Stacco
+Assessing a network requires both compatibility tests between the devices and a verification of the assumptions of the implemented protocol.%
+}{.411}{%
+\InColonna{m07:042:standardizzazione-e-interoperabilita}{6.3}%
+}%
+}{%
+Standardization means making the specifications that underlie the implementations common and verifiable.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §6.}
+\end{frame}
+
+% SLIDE [slide43] — Availability of the link
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{Availability of the link}{m07.slide43}
+\begin{frame}[label=slide43]{Availability of the link}
+\Testata{43}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+\textbf{Availability} measures the possibility of using the service when it is needed. An interruption of the quantum channel can stop the production of new keys. A denial of service has the same effect on the continuity of the distribution.
+\Stacco
+The interruption of the supply and the confidentiality of the keys already stored are distinct properties.
+\Stacco
+The assessment of a government or military network also considers how long the service can operate during an interruption.%
+}{.411}{%
+\InColonna{m07:043:la-disponibilita-del-collegamento}{6.3}%
+}%
+}{%
+Denial-of-service attacks affect the availability of the security solution.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §§5--6.}
+\end{frame}
+
+% SLIDE [slide44] — Authentication and alternatives to QKD
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{Authentication and alternatives to QKD}{m07.slide44}
+\begin{frame}[label=slide44]{Authentication and alternatives to QKD}
+\Testata{44}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+To authenticate the classical messages of BB84, the parties must hold initial credentials, such as pre-shared secrets or certificates with post-quantum signatures.
+\Stacco
+With PQC, signatures can be combined with a key encapsulation mechanism (KEM). Distribution in advance can provide symmetric keys directly.
+\Stacco
+The comparison with these alternatives considers what function QKD adds and which equipment, trusted sites, and continuity conditions it requires.%
+}{.411}{%
+\InColonna{m07:044:autenticazione-e-alternative-alla-qkd}{6.3}%
+}%
+}{%
+The assessment concerns the contribution of QKD to the complete architecture, including the alternatives for authentication and keys.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §§5--7.}
+\end{frame}
+
+% SLIDE [slide45] — NATO’s assessment of QKD
+\renewcommand{\ParteCorrente}{QKD AND NETWORKS}
+\pdfbookmark[1]{NATO’s assessment of QKD}{m07.slide45}
+\begin{frame}[label=slide45]{NATO’s assessment of QKD}
+\Testata{45}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+NATO distinguishes the requirements that accompany every key exchange, such as authentication, from the technological constraints of range, equipment, and availability. Technical progress can change the latter.
+\Stacco
+In the document of 11 August 2026, the Digital Policy Committee names PQC as the priority for the migration of NATO communications.
+\Stacco
+The same document advises against QKD for government and military communications, in particular for the transmission of NATO classified information.%
+}{.411}{%
+\InColonna{m07:045:la-valutazione-della-nato-sulla-qkd}{6.3}%
+}%
+}{%
+The \Rimando{slide100}{source} is the Digital Policy Committee document of 11 August 2026, Annex 1, §7.%
+}
+\note{NATO, AC/322-D(2026)0037, Annex 1, §§1 and 4--7.}
+\end{frame}
+
+% CHAPTER 03 — Superdense coding
+\renewcommand{\Precedente}{slide29}
+\renewcommand{\Successivo}{slide57}
+% SLIDE [slide46] — Superdense coding
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[0]{Superdense coding}{cap3}
+\begin{frame}[label=slide46]{Superdense coding}
+\begin{PaginaACQ}
+\TitoloParte{46}{03}{Superdense\\\TitoliACQ coding}{From the Bell pair\\to channel capacity}
+\QuadroParte{m07:008:la-preparazione-di-una-coppia-di-bell-2}{Alice and Bob share a Bell pair}
+\PaginaParte{533}{slide50}{50}{Decoding the two bits}
+\PaginaParte{581}{slide54}{54}{Negative conditional entropy}
+\end{PaginaACQ}
+\note{Mermin, §6.4. Cerf and Adami (1997). Bowen (2001).}
+\end{frame}
+
+% SLIDE [slide47] — Two bits per transmitted qubit
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[1]{Two bits per transmitted qubit}{m07.slide47}
+\begin{frame}[label=slide47]{Two bits per transmitted qubit}
+\Testata{47}{\insertframetitle}
+\Lezione{%
+Alice must transmit one of four messages, $00$, $01$, $10$, and $11$. A single qubit has at most two orthogonal states. Distinguishing four alternatives with certainty takes two transmissions if the participants share no other resources.
+\Stacco
+With a Bell pair already distributed, Alice can prepare four orthogonal states by acting on qubit $a$ alone. She sends it to Bob, who measures the pair and reads the two bits.
+\Schema{m07:047:due-bit-per-qubit-trasmesso}%
+}{%
+A shared Bell pair provides one ebit of entanglement. Each run consumes one pair.%
+}
+\note{Mermin, §6.4, pp. 146--149 · resource accounting.}
+\end{frame}
+
+% SLIDE [slide48] — The cost of distributing a Bell pair
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[1]{The cost of distributing a Bell pair}{m07.slide48}
+\begin{frame}[label=slide48]{The cost of distributing a Bell pair}
+\Testata{48}{\insertframetitle}
+\Lezione{%
+Before choosing the message, Alice prepares a Bell pair, keeps $a$, and sends $b$ to Bob. Having chosen $xy$, she encodes the two bits on $a$ and sends this qubit as well.
+\Stacco
+There are two transmissions in total. Only the second takes place after the message is chosen. With 1000 pairs already distributed, 1000 transmissions in this phase convey 2000 bits. Without entanglement the same transmissions convey 1000.
+\Schema{m07:048:il-costo-di-distribuire-una-coppia-di-bell}%
+}{%
+Counting only the transmissions made after the choice of the message assumes that the pairs have already been distributed and stored.%
+}
+\note{Mermin, §6.4, pp. 146 and 149 · counting example.}
+\end{frame}
+
+% SLIDE [slide49] — Alice’s four operations
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[1]{Alice’s four operations}{m07.slide49}
+\begin{frame}[label=slide49]{Alice’s four operations}
+\Testata{49}{\insertframetitle}
+\Lezione{%
+Alice and Bob share $\ket{\psi_{00}}=(\ket{00}+\ket{11})/\sqrt2$. Alice applies $X_a$ if $y=1$ and then $Z_a$ if $x=1$. The order of the gates corresponds to the product $Z_a^x X_a^y$.
+\Stacco
+The operation on qubit $a$ prepares the Bell state $\ket{\psi_{xy}}$. The bit $y$ determines the parity of the two labels and the bit $x$ the relative sign of the components.
+\Schema{m07:049:le-quattro-operazioni-di-alice}%
+}{%
+For $y=0$ the labels are $00,11$. For $y=1$ they are $01,10$. The bit $x$ determines the relative sign.%
+}
+\note{Mermin, §§6.1 and 6.4, eq. (6.16).}
+\end{frame}
+
+% SLIDE [slide50] — Decoding the two bits
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[1]{Decoding the two bits}{m07.slide50}
+\begin{frame}[label=slide50]{Decoding the two bits}
+\Testata{50}{\insertframetitle}
+\Lezione{%
+Having received $a$, Bob applies $C_{ab}$. The parity $y$ appears on the second qubit, and $H\ket x$ remains on the first. Applying $H_a$ recovers $x$ as well.
+\par\smallskip\Calcolo{\ket{\psi_{xy}}\ \xrightarrow{\ C_{ab}\ }\ H\ket{x}_a\ket{y}_b
+\ \xrightarrow{\ H_a\ }\ \ket{x}_a\ket{y}_b}\smallskip
+For $xy=11$, Alice first applies $X_a$ and then $Z_a$. Bob’s circuit acts on the resulting state as follows.
+\par\smallskip\Calcolo{\frac{\ket{01}-\ket{10}}{\sqrt2}\ \xrightarrow{\ C_{ab}\ }\ \ket-\ket1
+\ \xrightarrow{\ H_a\ }\ \ket{11}}\smallskip
+\Schema{m07:050:la-decodifica-dei-due-bit}%
+}{%
+$C_{ab}\ket{01}=\ket{01}$ and $C_{ab}\ket{10}=\ket{11}$. For the message 11 we obtain $(\ket0-\ket1)\ket1/\sqrt2=\ket-\ket1$.%
+}
+\note{Mermin, §6.4, eq. (6.16)--(6.18) · circuit redrawn.}
+\end{frame}
+
+% SLIDE [slide51] — The density matrix and Bob’s qubit
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[1]{The density matrix and Bob’s qubit}{m07.slide51}
+\begin{frame}[label=slide51]{The density matrix and Bob’s qubit}
+\Testata{51}{\insertframetitle}
+\Lezione{%
+For the pure state $\ket\phi=\alpha\ket0+\beta\ket1$, the product of the column vector and its adjoint gives the \textbf{density matrix}
+\par\smallskip\Calcolo{\rho_\phi=\ket\phi\bra\phi=\begin{pmatrix}|\alpha|^2&\alpha\beta^*\\\alpha^*\beta&|\beta|^2\end{pmatrix}}\smallskip
+The diagonal lists the probabilities in the computational basis. The off-diagonal terms describe coherence. For Bob’s qubit in a Bell pair we find
+\par\smallskip\Calcolo{\rho_B=\tfrac12\ket0\bra0+\tfrac12\ket1\bra1=\begin{pmatrix}1/2&0\\0&1/2\end{pmatrix}=I_2/2}\smallskip
+This mixed state gives the same local statistics for all messages. Bob distinguishes the four cases when he receives $a$ and measures the pair.%
+}{%
+$\beta^*$ is the complex conjugate of $\beta$. $I_2$ is the $2\times2$ identity. $A$ and $B$ denote the systems associated with qubits $a$ and $b$.%
+}
+\note{Mermin, §§1.5, 1.9, and 6.4 · further reading: Bowen (2001).}
+\end{frame}
+
+% SLIDE [slide52] — The entropy of a quantum state
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[1]{The entropy of a quantum state}{m07.slide52}
+\begin{frame}[label=slide52]{The entropy of a quantum state}
+\Testata{52}{\insertframetitle}
+\Lezione{%
+The eigenvalues $\lambda_j$ of the density matrix are non-negative and add up to 1. In the eigenvector basis they represent the weights of the different orthogonal states. The \textbf{von Neumann entropy}, in bits, is
+\par\smallskip\Calcolo{S(\rho)=-\sum_j\lambda_j\log_2\lambda_j,\qquad 0\log_2 0:=0}\smallskip
+In the computational basis both $\ket+$ and $I_2/2$ give equally likely outcomes. In the $H$ basis, the state $\ket+$ gives 0 with certainty while $I_2/2$ keeps the two probabilities equal. The distribution of the outcomes also depends on the measurement basis.
+\Schema{m07:052:lentropia-di-uno-stato-quantistico}%
+}{%
+An eigenvector $\ket v$ satisfies $\rho\ket v=\lambda\ket v$. Base-2 logarithms express $S$ in bits. A pure state has eigenvalues $1,0,\ldots,0$.%
+}
+\note{Further reading: Cerf and Adami, PRL 79, 5194 (1997).}
+\end{frame}
+
+% SLIDE [slide53] — Entropy of the pair and of the individual qubits
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[1]{Entropy of the pair and of the individual qubits}{m07.slide53}
+\begin{frame}[label=slide53]{Entropy of the pair and of the individual qubits}
+\Testata{53}{\insertframetitle}
+\Lezione{%
+For the pair $\ket{\psi_{00}}=(\ket{00}+\ket{11})/\sqrt2$ the outer product gives
+\par\smallskip\Calcolo{\rho_{AB}=\tfrac12\bigl(\ket{00}\bra{00}+\ket{00}\bra{11}+\ket{11}\bra{00}+\ket{11}\bra{11}\bigr)}\smallskip
+The \textbf{partial trace} over $A$ sums the contributions associated with the two values of $A$. The cross terms vanish because $\langle0|1\rangle=0$. What remains is $\rho_B=(\ket0\bra0+\ket1\bra1)/2$ and, by symmetry, $\rho_A=I_2/2$.
+\Stacco
+The pair has eigenvalues $1,0,0,0$ and zero entropy. Each qubit has eigenvalues $1/2,1/2$ and an entropy of one bit.
+\Schema{m07:053:entropia-della-coppia-e-dei-singoli-qubit}%
+}{%
+One writes $\rho_B=\operatorname{Tr}_A\rho_{AB}$. The partial trace preserves the probabilities of all measurements on subsystem $B$.%
+}
+\note{Further reading: Cerf and Adami (1997), fig. 1 · explicit calculation.}
+\end{frame}
+
+% SLIDE [slide54] — Negative conditional entropy
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[1]{Negative conditional entropy}{m07.slide54}
+\begin{frame}[label=slide54]{Negative conditional entropy}
+\Testata{54}{\insertframetitle}
+\Lezione{%
+If two classical bits always coincide, knowing the second determines the first. Their conditional entropy is zero. For two quantum systems one defines
+\par\smallskip\Calcolo{S(A|B)=S(AB)-S(B)}\smallskip
+\Tabella{\begin{tabular}{p{9.1cm}ccc}\toprule\rowcolor{fondoA}
+Preparation of the pair & $S(AB)$ & $S(B)$ & $S(A|B)$\\\midrule
+$00$ or $11$, chosen at random & 1 & 1 & 0\\
+$(\ket{00}+\ket{11})/\sqrt2$ & 0 & 1 & $-1$\\\bottomrule
+\end{tabular}}
+\Stacco
+For a Bell pair, $B$ is a quantum memory and the difference equals $-1$ bits. Measuring both qubits in the computational basis gives two equal classical bits. The statistics of the results are then those of the first row.%
+}{%
+For the Bell pair we have $S(A)=S(B)=1$ and $S(AB)=0$. The conditional entropy is $S(A\mid B)=0-1=-1$ bits.%
+}
+\note{Further reading: Cerf and Adami (1997), eq. (3)--(4), fig. 1.}
+\end{frame}
+
+% SLIDE [slide55] — Channel capacity with a shared pair
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[1]{Channel capacity with a shared pair}{m07.slide55}
+\begin{frame}[label=slide55]{Channel capacity with a shared pair}
+\Testata{55}{\insertframetitle}
+\Lezione{%
+Consider many independent pairs prepared in the same state $\rho_{AB}$. Alice applies unitary operations to her own qubit and transmits it over an ideal channel. The capacity in classical bits per transmission is
+\par\smallskip\Calcolo{C_U=1+S(B)-S(AB)=1-S(A|B)}\smallskip
+Relative to one bit per transmission, the increase is $-S(A\mid B)$. For a Bell pair we have $C_U=1-(-1)=2$. The four messages are orthogonal and a single joint measurement already distinguishes them.
+\Schema{m07:055:la-capacita-del-canale-con-una-coppia-condiv}%
+}{%
+The subscript $U$ indicates that Alice is restricted to unitary encodings. For the derivation see \Rimando{slide100}{Bowen (2001)}.%
+}
+\note{Further reading: Bowen, PRA 63, 022302 (2001), eq. (19)--(23).}
+\end{frame}
+
+% SLIDE [slide56] — Accessible information and the Holevo bound
+\renewcommand{\ParteCorrente}{SUPERDENSE CODING}
+\pdfbookmark[1]{Accessible information and the Holevo bound}{m07.slide56}
+\begin{frame}[label=slide56]{Accessible information and the Holevo bound}
+\Testata{56}{\insertframetitle}
+\Lezione{%
+Each message $xy$ selects a pure state $\rho_{xy}=\ket{\psi_{xy}}\bra{\psi_{xy}}$. If the four messages are equally likely, the average matrix is $I_4/4$. Its four eigenvalues $1/4$ give entropy $\log_2 4=2$ bits.
+\Stacco
+The \textbf{Holevo quantity} bounds the classical information that a measurement can extract.
+\par\smallskip\Calcolo{\chi=S(\rho_{\mathrm{mean}})-\frac14\sum_{x,y}S(\rho_{xy})=2-0=2\ \text{bit}}\smallskip
+The Bell measurement reaches the bound because it distinguishes the four orthogonal states.
+\Schema{m07:056:linformazione-accessibile-e-il-limite-di-hol}%
+}{%
+$I_4$ is the identity on the two-qubit space. One shared pair and one transmitted qubit allow two bits to be recovered.%
+}
+\note{Mermin, §6.4 · further reading: Bowen (2001), eq. (1)--(2).}
+\end{frame}
+
+% CHAPTER 04 — Quantum error correction
+\renewcommand{\Precedente}{slide46}
+\renewcommand{\Successivo}{slide100}
+% SLIDE [slide57] — Quantum error correction
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[0]{Quantum error correction}{cap4}
+\begin{frame}[label=slide57]{Quantum error correction}
+\begin{PaginaACQ}
+\TitoloParte{57}{04}{Quantum error\\\TitoliACQ correction}{From parities to the five-,\\seven-, and nine-qubit codes}
+\QuadroParte{m07:063:registrare-le-parita-su-due-ausiliari}{The two parities of the three-qubit code}
+\PaginaParte{533}{slide65}{65}{Recovery after an error on the central qubit}
+\PaginaParte{581}{slide88}{88}{The syndrome 110 in the Steane code}
+\end{PaginaACQ}
+\note{Mermin, ch. 5 and appendix N.}
+\end{frame}
+
+% SLIDE [slide58] — Redundancy in the classical case
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Redundancy in the classical case}{m07.slide58}
+\begin{frame}[label=slide58]{Redundancy in the classical case}
+\Testata{58}{\insertframetitle}
+\Lezione{%
+A classical repetition code represents $0$ by $000$ and $1$ by $111$. After a single flip, two of the three positions keep the initial bit. The majority vote reconstructs it.
+\Stacco
+For example, $101$ is corrected to $111$. For a qubit, besides locating the flip, the diagnosis must preserve the complex amplitudes and their relative phase.
+\Schema{m07:058:la-ridondanza-nel-caso-classico}%
+}{%
+A code associates each logical value with a codeword made of several physical bits or qubits.%
+}
+\note{Mermin, §§5.1--5.2, pp. 99--101.}
+\end{frame}
+
+% SLIDE [slide59] — Encoding a qubit through linearity
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Encoding a qubit through linearity}{m07.slide59}
+\begin{frame}[label=slide59]{Encoding a qubit through linearity}
+\Testata{59}{\insertframetitle}
+\Lezione{%
+The encoding maps $\ket0$ to $\ket{0_L}=\ket{000}$ and $\ket1$ to $\ket{1_L}=\ket{111}$. These two codewords are the basis of the \textbf{logical qubit} stored on three physical qubits. By linearity,
+\par\smallskip\Calcolo{\alpha\ket0+\beta\ket1\longmapsto\alpha\ket{000}+\beta\ket{111}}\smallskip
+The two initial amplitudes accompany the codewords. The product of three copies of the initial state would have eight terms, with coefficients such as $\alpha^3$ and $\alpha^2\beta$.
+\Schema{m07:059:codificare-un-qubit-mediante-linearita}%
+}{%
+Encoding is a linear operation applied to the initial qubit and to two ancillas prepared in $\ket0$.%
+}
+\note{Mermin, §5.2, p. 101 · §2.1, pp. 39--40.}
+\end{frame}
+
+% SLIDE [slide60] — The three-qubit encoding circuit
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The three-qubit encoding circuit}{m07.slide60}
+\begin{frame}[label=slide60]{The three-qubit encoding circuit}
+\Testata{60}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+The qubit to be encoded is on wire 2. Wires 1 and 0 start from $\ket0$. We use wire 2 as the control of two CNOTs, one for each target.
+\par\smallskip\Calcolo{C_{21}C_{20}(\alpha\ket0+\beta\ket1)\ket{00}
+=\alpha\ket{000}+\beta\ket{111}}\smallskip
+The circuit leaves $\ket{000}$ unchanged and maps $\ket{100}$ to $\ket{111}$. Linearity extends these two transformations to every choice of $\alpha$ and $\beta$.%
+}{.411}{%
+\InColonna{m07:060:il-circuito-di-codifica-a-tre-qubit}{5.35}
+\Didascalia{The two CNOTs have the same control and different targets. Their order is interchangeable.}%
+}%
+}{%
+Wire 2 is the topmost one. The strings are written in the order $x_2x_1x_0$.%
+}
+\note{Mermin, §5.2, p. 101, fig. 5.1.}
+\end{frame}
+
+% SLIDE [slide61] — The three possible bit flips
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The three possible bit flips}{m07.slide61}
+\begin{frame}[label=slide61]{The three possible bit flips}
+\Testata{61}{\insertframetitle}
+\Lezione{%
+Between two checks we allow at most one bit flip. The possibilities are $I,X_0,X_1,X_2$. Each operator maps $\ket{000}$ and $\ket{111}$ to a distinct pair of basis states.
+\Stacco
+The four pairs span four orthogonal subspaces of dimension 2. The diagnosis identifies the subspace occupied by the state and preserves within it the combination with coefficients $\alpha$ and $\beta$.
+\Schema{m07:061:le-tre-possibili-inversioni-di-bit}%
+}{%
+The parities $s_{21}=x_2\oplus x_1$ and $s_{10}=x_1\oplus x_0$ form the syndrome that distinguishes the four cases of the diagram.%
+}
+\note{Mermin, §5.2, pp. 102--103, eq. (5.3)--(5.4).}
+\end{frame}
+
+% SLIDE [slide62] — Measuring a qubit and measuring a parity
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Measuring a qubit and measuring a parity}{m07.slide62}
+\begin{frame}[label=slide62]{Measuring a qubit and measuring a parity}
+\Testata{62}{\insertframetitle}
+\Lezione{%
+Measuring a single data qubit in the computational basis would distinguish $\ket{000}$ from $\ket{111}$. To locate the error we instead measure the parities of two pairs of adjacent positions.
+\par\smallskip\Calcolo{s_{21}=x_2\oplus x_1,\qquad s_{10}=x_1\oplus x_0}\smallskip
+After the same error, the two logical components have identical parities. The measurements therefore identify their common subspace and preserve the superposition.
+\Schema{m07:062:misura-di-un-qubit-e-misura-di-parita}%
+}{%
+The $x_i$ are the labels of each term of the superposition. The parity is 0 for equal labels and 1 for different labels.%
+}
+\note{Mermin, §5.2, pp. 102--105.}
+\end{frame}
+
+% SLIDE [slide63] — Recording the parities on two ancillas
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Recording the parities on two ancillas}{m07.slide63}
+\begin{frame}[label=slide63]{Recording the parities on two ancillas}
+\Testata{63}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We prepare two ancillas in $\ket{00}$. Two CNOTs add bits 2 and 1 modulo 2 onto the first ancilla. Two more add bits 1 and 0 onto the second.
+\Stacco
+The data act as controls. In the order data–ancillas, the action on a basis word is
+\par\smallskip\Calcolo{\ket{x_2x_1x_0}\ket{00}
+\longmapsto
+\ket{x_2x_1x_0}\ket{s_{21}s_{10}}}\smallskip
+We measure only the ancillas. The pair of results $s_{21}s_{10}$ is the \textbf{syndrome} of the error.%
+}{.411}{%
+\InColonna{m07:063:registrare-le-parita-su-due-ausiliari}{5.35}
+\Didascalia{The measurements of the two upper wires give the syndrome. The amplitudes remain on the three data wires.}%
+}%
+}{%
+For each term, two CNOTs onto a target initialized to zero compute the XOR. In the formula the data precede the ancillas.%
+}
+\note{Mermin, §5.2, pp. 103--104, fig. 5.3.}
+\end{frame}
+
+% SLIDE [slide64] — The syndrome table
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The syndrome table}{m07.slide64}
+\begin{frame}[label=slide64]{The syndrome table}
+\Testata{64}{\insertframetitle}
+\Lezione{%
+For each error we compute the two parities. Within a row, both labels of the superposition produce the same syndrome.
+\Tabella{\begin{tabular}{lccc}\toprule\rowcolor{fondoA}
+Error & Labels involved & $s_{21}s_{10}$ & Recovery\\\midrule
+$I$ & $000,111$ & $00$ & $I$\\
+$X_0$ & $001,110$ & $01$ & $X_0$\\
+$X_1$ & $010,101$ & $11$ & $X_1$\\
+$X_2$ & $100,011$ & $10$ & $X_2$\\
+\bottomrule\end{tabular}}
+\Stacco
+For $X_i$ the recovery applies $X_i$ again. Since $X_i^2=I$, both components return to their initial labels with their amplitudes.%
+}{%
+The table assumes an error of type $X$ on at most one qubit of the codeword.%
+}
+\note{Mermin, §5.2, pp. 104--105.}
+\end{frame}
+
+% SLIDE [slide65] — Recovery after an error on the central qubit
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Recovery after an error on the central qubit}{m07.slide65}
+\begin{frame}[label=slide65]{Recovery after an error on the central qubit}
+\Testata{65}{\insertframetitle}
+\Lezione{%
+Consider $\ket{\psi_L}=(3/5)\ket{000}+(4i/5)\ket{111}$. An error $X_1$ turns the labels into $010$ and $101$. In both cases the adjacent bits differ, so the \Rimando{slide64}{syndrome} is $11$.
+\par\smallskip\Calcolo{\left(\frac35\ket{010}+\frac{4i}{5}\ket{101}\right)\ket{11}_s}\smallskip
+The readout $11$ identifies the central qubit. The second application of $X_1$ returns the data to the initial state, including the relative phase $i$.
+\Schema{m07:065:il-recupero-dopo-un-errore-sul-qubit-central}%
+}{%
+$|3/5|^2+|4i/5|^2=1$. The recovery must preserve arbitrary complex amplitudes.%
+}
+\note{Mermin, §5.2 · worked example.}
+\end{frame}
+
+% SLIDE [slide66] — Preservation of the logical amplitudes
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Preservation of the logical amplitudes}{m07.slide66}
+\begin{frame}[label=slide66]{Preservation of the logical amplitudes}
+\Testata{66}{\insertframetitle}
+\Lezione{%
+Let $E\in\{I,X_0,X_1,X_2\}$. The components $E\ket{0_L}$ and $E\ket{1_L}$ produce the same syndrome $s(E)$. After extraction the common factor is collected
+\par\smallskip\Calcolo{\bigl(\alpha E\ket{0_L}+\beta E\ket{1_L}\bigr)\ket{s(E)}}\smallskip
+The measurement acts on the second register. The coefficients $\alpha$ and $\beta$ stay in the data and $E^{-1}$ returns the two components to the code space.
+\Stacco
+If the logical qubit belongs to the state $\alpha\ket{0_L}\ket A+\beta\ket{1_L}\ket B$, the same syndrome factor accompanies both terms. The recovery therefore also preserves the correlations with the external register.%
+}{%
+The recovery also preserves a state of the form $\alpha\ket{0_L}\ket A+\beta\ket{1_L}\ket B$.%
+}
+\note{Mermin, §5.2, pp. 105--106, eq. (5.6).}
+\end{frame}
+
+% SLIDE [slide67] — Two flips and an ambiguous diagnosis
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Two flips and an ambiguous diagnosis}{m07.slide67}
+\begin{frame}[label=slide67]{Two flips and an ambiguous diagnosis}
+\Testata{67}{\insertframetitle}
+\Lezione{%
+Two flips $X_2X_1$ map $\ket{000}$ to $\ket{110}$. The parities give $01$, the same syndrome as a single flip $X_0$ on the rightmost qubit.
+\Stacco
+The recovery prescribed for $01$ applies $X_0$ and gives $\ket{111}$. On a generic state the output is $\alpha\ket{111}+\beta\ket{000}$. The logical qubit is flipped. The model requires multiple errors between two checks to be rare.
+\Schema{m07:067:due-inversioni-e-una-diagnosi-ambigua}%
+}{%
+The recovery interprets the syndrome through the error model for which the code was built.%
+}
+\note{Mermin, §§5.1--5.2 · example on the limits of the model.}
+\end{frame}
+
+% SLIDE [slide68] — A phase error with zero syndrome
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{A phase error with zero syndrome}{m07.slide68}
+\begin{frame}[label=slide68]{A phase error with zero syndrome}
+\Testata{68}{\insertframetitle}
+\Lezione{%
+The gate $Z_0$ changes the sign of the component in which the rightmost qubit is 1.
+\par\smallskip\Calcolo{Z_0\ket{\psi_L}=\alpha\ket{000}-\beta\ket{111}}\smallskip
+Both labels keep their initial parities and the syndrome stays $00$. The relative phase has changed and can alter the results of a later interference measurement. Protecting an arbitrary qubit also requires phase checks.
+\Schema{m07:068:un-errore-di-fase-con-sindrome-nulla}%
+}{%
+$Z$ changes a relative phase. $HXH=Z$ connects bit errors and phase errors.%
+}
+\note{Mermin, §§5.2--5.3, pp. 108--112.}
+\end{frame}
+
+% SLIDE [slide69] — A combined bit and phase error
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{A combined bit and phase error}{m07.slide69}
+\begin{frame}[label=slide69]{A combined bit and phase error}
+\Testata{69}{\insertframetitle}
+\Lezione{%
+In this module we denote by $Y=ZX$ the composition of a bit flip and a phase flip. $X$ acts first, then $Z$.
+\par\smallskip\Calcolo{Y=ZX=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad Y\ket0=-\ket1,\qquad Y\ket1=\ket0}\smallskip
+With this convention $Y=i\sigma_y$, where $\sigma_y$ is the usual Pauli matrix. The factor $i$ is a global phase for an unconditional application of the gate. To recover the state exactly we use the inverse.
+\par\smallskip\Calcolo{Y^2=-I,\qquad Y^\dagger=XZ=-Y,\qquad Y^\dagger Y=I}\smallskip
+After $Y_i$ we therefore apply $X_i Z_i$.%
+}{%
+$Y=ZX$ is the convention used here. The symbol $\dagger$ denotes the conjugate transpose. For a unitary gate it coincides with the inverse.%
+}
+\note{Mermin, §5.3, p. 112 · §5.5, p. 119.}
+\end{frame}
+
+% SLIDE [slide70] — The interaction of the qubit with the environment
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The interaction of the qubit with the environment}{m07.slide70}
+\begin{frame}[label=slide70]{The interaction of the qubit with the environment}
+\Testata{70}{\insertframetitle}
+\Lezione{%
+The qubit can interact with other systems, collected under the term \textbf{environment}. The operators $I,X,Y,Z$ form a basis of the complex $2\times2$ matrices. For an environment initially in $\ket e$ the interaction can be written as
+\par\smallskip\Calcolo{U(\ket\psi\ket e)=\ket\psi\ket d+X\ket\psi\ket a+Y\ket\psi\ket b+Z\ket\psi\ket c}\smallskip
+The environment vectors absorb the coefficients of the expansion. If the code distinguishes the contributions and preserves the logical amplitudes in each branch, the recovery also corrects their coherent superposition.
+\Schema{m07:070:linterazione-del-qubit-con-lambiente}%
+}{%
+The environment vectors need not be orthogonal or normalized. Their coefficients are already part of the joint state.%
+}
+\note{Mermin, §5.3, pp. 111--113, eq. (5.7)--(5.18).}
+\end{frame}
+
+% SLIDE [slide71] — A continuous error and a discrete syndrome
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{A continuous error and a discrete syndrome}{m07.slide71}
+\begin{frame}[label=slide71]{A continuous error and a discrete syndrome}
+\Testata{71}{\insertframetitle}
+\Lezione{%
+On the central qubit we apply a rotation with real parameter $\varepsilon$. Since $X_1^2=I$, expanding the exponential gives
+\par\smallskip\Calcolo{e^{i\varepsilon X_1}=\cos\varepsilon\,I+i\sin\varepsilon\,X_1}\smallskip
+After extraction the state is $\cos\varepsilon\ket{\psi_L}\ket{00}_s+i\sin\varepsilon X_1\ket{\psi_L}\ket{11}_s$. The readouts $00$ and $11$ have probabilities $\cos^2\varepsilon$ and $\sin^2\varepsilon$. The corrections $I$ and $X_1$ restore the same logical state up to a global phase.
+\Schema{m07:071:un-errore-continuo-e-una-sindrome-discreta}%
+}{%
+A syndrome measurement selects an error subspace. The recovery maps that subspace back to the code.%
+}
+\note{Mermin, §§5.3--5.4 · example of a coherent error.}
+\end{frame}
+
+% SLIDE [slide72] — Parities as observables
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Parities as observables}{m07.slide72}
+\begin{frame}[label=slide72]{Parities as observables}
+\Testata{72}{\insertframetitle}
+\Lezione{%
+An \textbf{observable} is represented by a Hermitian operator. The product $Z_iZ_j$ has eigenvalue $+1$ for equal bits and $-1$ for different bits.
+\par\smallskip\Calcolo{Z_iZ_j\ket{x_i x_j}=(-1)^{x_i\oplus x_j}\ket{x_i x_j}}\smallskip
+In the three-qubit code, $S_1=Z_2Z_1$ and $S_2=Z_1Z_0$ both have eigenvalue $+1$ on the code. We record $+1$ as bit 0 and $-1$ as bit 1.
+\Stacco
+If $E$ anticommutes with $S$, then $SE=-ES$. From the relation $S\ket{\psi_L}=\ket{\psi_L}$ it follows that $SE\ket{\psi_L}=-E\ket{\psi_L}$. The check changes sign.%
+}{%
+If $S\ket{\psi_L}=\ket{\psi_L}$ and $SE=-ES$, then $SE\ket{\psi_L}=-E\ket{\psi_L}$.%
+}
+\note{Mermin, §5.2, pp. 106--107, table 5.1.}
+\end{frame}
+
+% SLIDE [slide73] — The circuit for measuring an observable
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The circuit for measuring an observable}{m07.slide73}
+\begin{frame}[label=slide73]{The circuit for measuring an observable}
+\Testata{73}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+An observable $S$ with $S^\dagger=S$ and $S^2=I$ has eigenvalues in $\{+1,-1\}$. We prepare the ancilla in $\ket+$ and the data in an eigenstate $S\ket\Psi=\lambda\ket\Psi$. The controlled gate produces
+\par\smallskip\Calcolo{\frac{\ket0\ket\Psi+\ket1 S\ket\Psi}{\sqrt2}=\frac{\ket0+\lambda\ket1}{\sqrt2}\ket\Psi}\smallskip
+The ancilla is in $\ket+$ for $\lambda=+1$ and in $\ket-$ for $\lambda=-1$. The second Hadamard maps the two states to $\ket0$ and $\ket1$. The measurement returns the syndrome bit.%
+}{.411}{%
+\InColonna{m07:073:il-circuito-per-misurare-unosservabile}{5.35}
+\par\smallskip\Calcolo{\lambda=(-1)^s}\smallskip \Didascalia{The lower wire can represent an entire data register. $S$ acts on that register.}%
+}%
+}{%
+The measurement of $S$ is carried out by an ordinary measurement on an ancilla qubit.%
+}
+\note{Mermin, §5.4, pp. 114--115, fig. 5.6.}
+\end{frame}
+
+% SLIDE [slide74] — Measurement as projection onto two subspaces
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Measurement as projection onto two subspaces}{m07.slide74}
+\begin{frame}[label=slide74]{Measurement as projection onto two subspaces}
+\Testata{74}{\insertframetitle}
+\Lezione{%
+For any state $\ket\Psi$ we introduce $P_+=(I+S)/2$ and $P_-=(I-S)/2$. These projectors extract the components in the two eigenspaces of $S$. The circuit on \Rimando{slide73}{page 73} produces
+\par\smallskip\Calcolo{\ket0P_+\ket\Psi+\ket1P_-\ket\Psi}\smallskip
+The probability of outcome 0 is $p_+=\lVert P_+\ket\Psi\rVert^2$. If $p_+>0$, the conditional state of the data is $P_+\ket\Psi/\sqrt{p_+}$. For outcome 1, $P_-$ and $p_-$ replace the corresponding quantities. The denominator restores unit norm.
+\Schema{m07:074:la-misura-come-proiezione-su-due-sottospazi}%
+}{%
+$P_++P_-=I$, $P_+P_-=0$, and $P_\pm^2=P_\pm$. Only a branch with positive probability is normalized.%
+}
+\note{Mermin, §5.4, pp. 114--115, eq. (5.22)--(5.23).}
+\end{frame}
+
+% SLIDE [slide75] — Several compatible checks
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Several compatible checks}{m07.slide75}
+\begin{frame}[label=slide75]{Several compatible checks}
+\Testata{75}{\insertframetitle}
+\Lezione{%
+We measure $r$ Hermitian observables $S_1,\ldots,S_r$ with $S_j^2=I$. Pairwise commutation $S_iS_j=S_jS_i$ allows the space to be decomposed into common eigenspaces.
+\Stacco
+The syndrome $s=(s_1,\ldots,s_r)$ corresponds to the projector
+\par\smallskip\Calcolo{P_s=\prod_{j=1}^{r}\frac{I+(-1)^{s_j}S_j}{2}}\smallskip
+The operators that fix every codeword are called \textbf{stabilizers}. On the code all checks give $+1$. For a Pauli error, the bit $s_j$ is 0 if the error commutes with $S_j$ and 1 if it anticommutes. Distinct syndromes identify the recoveries.%
+}{%
+Commutation makes the measurements of the different checks compatible.%
+}
+\note{Mermin, §5.4, pp. 115--116 · stabilizer terminology.}
+\end{frame}
+
+% SLIDE [slide76] — The dimension of the error space
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The dimension of the error space}{m07.slide76}
+\begin{frame}[label=slide76]{The dimension of the error space}
+\Testata{76}{\insertframetitle}
+\Lezione{%
+The logical qubit occupies two dimensions. If every single error $X_i,Y_i,Z_i$ and the identity must have mutually orthogonal subspaces, for $n$ physical qubits we need
+\par\smallskip\Calcolo{2(1+3n)\le2^n}\smallskip
+With four qubits, 26 dimensions are needed and 16 are available. With five, $2(1+15)=32=2^5$. This is the first value compatible with the count. The four observables that follow achieve this decomposition.
+\Schema{m07:076:la-dimensione-dello-spazio-degli-errori}%
+}{%
+The count concerns nondegenerate codes with orthogonal subspaces for all single errors.%
+}
+\note{Mermin, §5.4, pp. 116--117, eq. (5.28).}
+\end{frame}
+
+% SLIDE [slide77] — The four checks of the five-qubit code
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The four checks of the five-qubit code}{m07.slide77}
+\begin{frame}[label=slide77]{The four checks of the five-qubit code}
+\Testata{77}{\insertframetitle}
+\Lezione{%
+Each row represents a product of local operators. Each column identifies a physical qubit. The four checks fix all the logical states of the code.
+\par\smallskip\Calcolo{M_j\ket{\psi_L}=\ket{\psi_L},\qquad j=0,1,2,3}\smallskip
+We read the bits in the order $M_0,M_1,M_2,M_3$. The sixteen combinations distinguish the code space and the fifteen subspaces of the single errors.
+\Schema{m07:077:i-quattro-controlli-del-codice-a-cinque-qubi}%
+}{%
+The grid lists the qubits by increasing index. The strings keep the order $x_4\cdots x_0$. A sign $+1$ gives bit 0, a sign $-1$ gives bit 1.%
+}
+\note{Mermin, §5.5, p. 117, eq. (5.29).}
+\end{frame}
+
+% SLIDE [slide78] — Commutation of the checks
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Commutation of the checks}{m07.slide78}
+\begin{frame}[label=slide78]{Commutation of the checks}
+\Testata{78}{\insertframetitle}
+\Lezione{%
+To exchange the order of $M_0$ and $M_1$ we must swap two pairs of anticommuting factors, on qubits 2 and 4. The overall factor is $(-1)^2=1$. Every other pair of checks gives the same result.
+\Stacco
+The fifth operator of the cyclic sequence, $M_4=Z_0X_1X_2Z_3$, depends on the first four.
+\par\smallskip\Calcolo{M_0M_1M_2M_3M_4=I,\qquad M_4=M_0M_1M_2M_3}\smallskip
+\Schema{m07:078:la-commutazione-dei-controlli}%
+}{%
+Operators on different qubits commute. On the same qubit, $XZ=-ZX$.%
+}
+\note{Mermin, §5.5, pp. 117--118, eq. (5.29)--(5.32).}
+\end{frame}
+
+% SLIDE [slide79] — The two logical codewords
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The two logical codewords}{m07.slide79}
+\begin{frame}[label=slide79]{The two logical codewords}
+\Testata{79}{\insertframetitle}
+\Lezione{%
+We select the positive eigenvalue of the four checks starting from $\ket{00000}$ and from $\ket{11111}$. The normalized codewords are
+\par\smallskip\Calcolo{\begin{aligned}
+\ket{0_L}&=\frac14(I+M_0)(I+M_1)(I+M_2)(I+M_3)\ket{00000},\\
+\ket{1_L}&=\frac14(I+M_0)(I+M_1)(I+M_2)(I+M_3)\ket{11111}.
+\end{aligned}}\smallskip
+Before the factor $1/4$, each expansion contains sixteen distinct labels with coefficients $\pm1$. The squared norm is 16 and the norm is 4.
+\Stacco
+Each $M_j$ flips two qubits. The labels of $\ket{0_L}$ have even weight and those of $\ket{1_L}$ odd weight. The two codewords are orthogonal. All the checks preserve every linear combination of them.%
+}{%
+$M_j(I+M_j)=I+M_j$. Each factor selects the eigenvalue $+1$.%
+}
+\note{Mermin, §5.5, p. 118, eq. (5.33)--(5.37).}
+\end{frame}
+
+% SLIDE [slide80] — Sixteen syndromes for sixteen cases
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Sixteen syndromes for sixteen cases}{m07.slide80}
+\begin{frame}[label=slide80]{Sixteen syndromes for sixteen cases}
+\Testata{80}{\insertframetitle}
+\Lezione{%
+For each error, bit 0 indicates commutation with the check and bit 1 anticommutation. The sixteen syndromes are distinct.
+\Tabella{\begin{tabular}{cccc}\toprule\rowcolor{fondoA}
+Error & $s_0s_1s_2s_3$ & Error & $s_0s_1s_2s_3$\\\midrule
+$I$ & 0000 & $Y_2$ & 1101\\
+$X_0$ & 0100 & $Z_2$ & 1000\\
+$Y_0$ & 0111 & $X_3$ & 0010\\
+$Z_0$ & 0011 & $Y_3$ & 1110\\
+$X_1$ & 1010 & $Z_3$ & 1100\\
+$Y_1$ & 1011 & $X_4$ & 1001\\
+$Z_1$ & 0001 & $Y_4$ & 1111\\
+$X_2$ & 0101 & $Z_4$ & 0110\\
+\bottomrule\end{tabular}}
+\Stacco
+The recovery is the inverse of the operator identified, that is, $I$, $X_i$, $Z_i$, or $Y_i^\dagger$.%
+}{%
+The syndrome is ordered as $M_0,M_1,M_2,M_3$. This convention must be kept in the recovery.%
+}
+\note{Mermin, §5.5, p. 119, table 5.2 · conversion to bits.}
+\end{frame}
+
+% SLIDE [slide81] — A combined error on qubit 2
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{A combined error on qubit 2}{m07.slide81}
+\begin{frame}[label=slide81]{A combined error on qubit 2}
+\Testata{81}{\insertframetitle}
+\Lezione{%
+The error $Y_2=Z_2X_2$ anticommutes with $M_0,M_1,M_3$ and commutes with $M_2$. In the order of the four checks, the \Rimando{slide80}{syndrome} is $1101$.
+\Stacco
+The recovery applies $Y_2^\dagger=X_2Z_2$. The two $Z_2$ cancel, and so do the two $X_2$.
+\par\smallskip\Calcolo{(X_2Z_2)(Z_2X_2)\ket{\psi_L}=\ket{\psi_L}}\smallskip
+The result holds for every choice of the logical amplitudes.
+\Schema{m07:081:un-errore-combinato-sul-qubit-2}%
+}{%
+With $Y=ZX$, the recovery is $Y^{-1}=Y^\dagger=XZ$. In the circuit $Z$ is applied first and then $X$.%
+}
+\note{Mermin, §5.5, p. 119 · worked example.}
+\end{frame}
+
+% SLIDE [slide82] — Preparing a five-qubit logical codeword
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Preparing a five-qubit logical codeword}{m07.slide82}
+\begin{frame}[label=slide82]{Preparing a five-qubit logical codeword}
+\Testata{82}{\insertframetitle}
+\Lezione{%
+The checks $M_0,\ldots,M_3$ identify a syndrome subspace. After recovery, the logical observable $\overline Z=Z_0Z_1Z_2Z_3Z_4$ distinguishes $\ket{0_L}$ from $\ket{1_L}$ through the eigenvalues $+1$ and $-1$.
+\Stacco
+To prepare $\ket{0_L}$ we measure the checks, carry out the recovery from the table, and measure $\overline Z$. For $+1$ we already have $\ket{0_L}$. For $-1$ we use
+\par\smallskip\Calcolo{\overline X=X_0X_1X_2X_3X_4,\qquad\overline X\ket{1_L}=\ket{0_L}}\smallskip
+This procedure prepares a fixed codeword. Encoding an arbitrary state requires a unitary circuit that preserves both amplitudes.%
+}{%
+Preparing a fixed logical codeword and encoding an arbitrary qubit are distinct operations. The second must preserve the amplitudes of the input.%
+}
+\note{Mermin, §5.5, pp. 119--120 · §5.9, pp. 128--135.}
+\end{frame}
+
+% SLIDE [slide83] — The six checks of the Steane code
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The six checks of the Steane code}{m07.slide83}
+\begin{frame}[label=slide83]{The six checks of the Steane code}
+\Testata{83}{\insertframetitle}
+\Lezione{%
+In the Steane code one logical qubit occupies seven physical qubits. The checks $M_0,M_1,M_2$ are products of $X$, the checks $N_0,N_1,N_2$ products of $Z$. For example, $M_0=X_0 X_4 X_5 X_6$ and $N_0=Z_0 Z_4 Z_5 Z_6$.
+\Stacco
+Each pair $M_i,N_j$ has two or four positions in common. The local anticommutations give an overall positive sign. The six checks commute and have eigenvalue $+1$ on the whole code.
+\Schema{m07:083:i-sei-controlli-del-codice-di-steane}%
+}{%
+In the $M$ rows the indicated $X$ are multiplied. In the $N$ rows the $Z$ are multiplied. $I$ leaves the qubit of that column unchanged.%
+}
+\note{Mermin, §5.6, p. 121, eq. (5.42).}
+\end{frame}
+
+% SLIDE [slide84] — Building the Steane logical states
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Building the Steane logical states}{m07.slide84}
+\begin{frame}[label=slide84]{Building the Steane logical states}
+\Testata{84}{\insertframetitle}
+\Lezione{%
+The factors $I+M_j$ add to the state the result of applying $M_j$. On the all-zero string the three factors produce $2^3=8$ distinct labels with the same amplitude.
+\par\smallskip\Calcolo{\ket{0_L}=\frac1{\sqrt8}(I+M_0)(I+M_1)(I+M_2)\ket{0000000}}\smallskip
+Flipping all the qubits gives the second codeword.
+\par\smallskip\Calcolo{\ket{1_L}=\overline X\ket{0_L},\qquad
+\overline X=X_0X_1X_2X_3X_4X_5X_6}\smallskip
+The weight of a label is the number of bits equal to 1. The labels of $\ket{0_L}$ have even weight. Their complements have odd weight and form $\ket{1_L}$. The two codewords are orthogonal.%
+}{%
+The eight components of each logical codeword have amplitude $1/\sqrt8$.%
+}
+\note{Mermin, §5.6, p. 122, eq. (5.43)--(5.46).}
+\end{frame}
+
+% SLIDE [slide85] — The components of the two logical codewords
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The components of the two logical codewords}{m07.slide85}
+\begin{frame}[label=slide85]{The components of the two logical codewords}
+\Testata{85}{\insertframetitle}
+\Lezione{%
+The strings are ordered as $x_6x_5\cdots x_0$. Each label appears in its logical codeword with amplitude $1/\sqrt8$.
+\Tabella{\begin{tabular}{lccc}\toprule\rowcolor{fondoA}
+In $\ket{0_L}$ & Weight & In $\ket{1_L}$ & Weight\\\midrule
+$0000000$ & 0 & $1111111$ & 7\\
+$0011011$ & 4 & $1100100$ & 3\\
+$0101101$ & 4 & $1010010$ & 3\\
+$0110110$ & 4 & $1001001$ & 3\\
+$1000111$ & 4 & $0111000$ & 3\\
+$1011100$ & 4 & $0100011$ & 3\\
+$1101010$ & 4 & $0010101$ & 3\\
+$1110001$ & 4 & $0001110$ & 3\\
+\bottomrule\end{tabular}}
+\Stacco
+For each codeword the probabilities add up to $8\cdot(1/8)=1$.%
+}{%
+The complement of a string is obtained by applying $X$ to all its positions.%
+}
+\note{Mermin, §5.6, p. 122 · expansion of eq. (5.43).}
+\end{frame}
+
+% SLIDE [slide86] — The error position in three bits
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The error position in three bits}{m07.slide86}
+\begin{frame}[label=slide86]{The error position in three bits}
+\Testata{86}{\insertframetitle}
+\Lezione{%
+The column $h_j$ describes the checks that include qubit $j$. Its bit $i$ is 1 if position $j$ appears in check $i$. The seven columns are all different and nonzero.
+\Stacco
+An error $X_j$ produces $h_j$ in the checks $N_i$, an error $Z_j$ in the checks $M_i$. Qubit 5 appears in checks 0 and 1. In the order $0,1,2$ its column is $h_5=110$.
+\Schema{m07:086:la-posizione-dellerrore-in-tre-bit}%
+}{%
+The column $h_j$ lists the membership of qubit $j$ in the checks in the order 0, 1, 2. The group of checks identifies the type of error.%
+}
+\note{Mermin, §5.6, p. 123, table 5.3.}
+\end{frame}
+
+% SLIDE [slide87] — Distinguishing bit, phase, and combined errors
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Distinguishing bit, phase, and combined errors}{m07.slide87}
+\begin{frame}[label=slide87]{Distinguishing bit, phase, and combined errors}
+\Testata{87}{\insertframetitle}
+\Lezione{%
+We divide the six syndrome bits into $s_M$ and $s_N$. The checks $M_i$ of type $X$ reveal phase flips. The checks $N_i$ of type $Z$ reveal bit flips.
+\Stacco
+In the single-error model, if both groups report $h_j$, the error $Y_j=Z_jX_j$ has occurred. The recovery is $X_jZ_j$. The pair $000,000$ identifies the code space.
+\Schema{m07:087:distinguere-errori-di-bit-fase-e-combinati}%
+}{%
+The table covers the $1+3\cdot7=22$ cases corresponding to the identity and to all the basic single errors.%
+}
+\note{Mermin, §5.6, pp. 122--123.}
+\end{frame}
+
+% SLIDE [slide88] — The syndrome 110 in the Steane code
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The syndrome 110 in the Steane code}{m07.slide88}
+\begin{frame}[label=slide88]{The syndrome 110 in the Steane code}
+\Testata{88}{\insertframetitle}
+\Lezione{%
+The readouts $s_M=110$ and $s_N=110$ coincide with the \Rimando{slide86}{column $h_5$}. In the single-error model, both groups detect an alteration on qubit 5. The error is $Y_5$.
+\Stacco
+To restore the state we apply $X_5 Z_5$, the inverse of $Z_5 X_5$. If the readouts were $000$ and $110$, there would be only a bit flip and $X_5$ would suffice.
+\Schema{m07:088:la-sindrome-110-nel-codice-di-steane}%
+}{%
+For qubit 5, the checks with index 0 and 1 contain the local operator. Those with index 2 omit it.%
+}
+\note{Mermin, §5.6, p. 123 · worked example.}
+\end{frame}
+
+% SLIDE [slide89] — The seven-qubit encoding circuit
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The seven-qubit encoding circuit}{m07.slide89}
+\begin{frame}[label=slide89]{The seven-qubit encoding circuit}
+\Testata{89}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+The input qubit occupies wire 3. The other six start in $\ket0$. The Hadamards on wires 0, 1, and 2 prepare the controls of the three combinations $I+M_j$.
+\Stacco
+Wire 3 controls two flips on wires 4 and 5. Three groups of CNOTs follow, with controls 2, 1, and 0.
+\Stacco
+The circuit transfers the amplitudes of $\alpha\ket0+\beta\ket1$ to the codewords and produces $\alpha\ket{0_L}+\beta\ket{1_L}$.%
+}{.411}{%
+\InColonna{m07:089:il-circuito-di-codifica-a-sette-qubit}{5.35}
+\Didascalia{A control connected to several targets represents several CNOTs with the same control.}%
+}%
+}{%
+The wires are ordered from top to bottom as $6,5,4,3,2,1,0$.%
+}
+\note{Mermin, §5.8, pp. 127--128, fig. 5.10.}
+\end{frame}
+
+% SLIDE [slide90] — The action of the circuit on the two logical codewords
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The action of the circuit on the two logical codewords}{m07.slide90}
+\begin{frame}[label=slide90]{The action of the circuit on the two logical codewords}
+\Testata{90}{\insertframetitle}
+\Lezione{%
+For the input $\ket0$ on wire 3, the Hadamard on wire 2 and the CNOTs it controls create the two terms of $(I+M_2)\ket{0000000}/\sqrt2$. In the second term qubits $2,3,4,6$ are flipped.
+\Stacco
+The groups with controls 1 and 0 add the factors $(I+M_1)/\sqrt2$ and $(I+M_0)/\sqrt2$. This gives $\ket{0_L}$ as on \Rimando{slide84}{page 84}.
+\Stacco
+For the input $\ket1$, the first CNOTs also set wires 4 and 5 to 1. The output differs by $X_3X_4X_5$. The following identity holds
+\par\smallskip\Calcolo{X_3X_4X_5=\overline X M_0M_1M_2,}\smallskip
+Since the stabilizers fix $\ket{0_L}$, the output is $\overline X\ket{0_L}=\ket{1_L}$. Linearity extends the result to every input.%
+}{%
+To verify a linear encoding of one qubit, it is enough to check its action on $\ket0$ and $\ket1$.%
+}
+\note{Mermin, §5.8, pp. 127--128, eq. (5.66)--(5.67).}
+\end{frame}
+
+% SLIDE [slide91] — The logical X and Z gates
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The logical X and Z gates}{m07.slide91}
+\begin{frame}[label=slide91]{The logical X and Z gates}
+\Testata{91}{\insertframetitle}
+\Lezione{%
+The logical gates $\overline X$ and $\overline Z$ apply the same operation to all seven qubits of the Steane code.
+\par\smallskip\Calcolo{\overline X=X^{\otimes7},\qquad \overline Z=Z^{\otimes7}}\smallskip
+The first exchanges $\ket{0_L}$ and $\ket{1_L}$. The second multiplies each label of weight $w$ by $(-1)^w$. It therefore preserves $\ket{0_L}$ and changes the sign of $\ket{1_L}$.
+\Schema{m07:091:le-porte-logiche-x-e-z}%
+}{%
+A logical gate preserves the code space and changes the state within that space.%
+}
+\note{Mermin, §5.7, p. 124, eq. (5.52)--(5.53).}
+\end{frame}
+
+% SLIDE [slide92] — Hadamard on all seven qubits
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Hadamard on all seven qubits}{m07.slide92}
+\begin{frame}[label=slide92]{Hadamard on all seven qubits}
+\Testata{92}{\insertframetitle}
+\Lezione{%
+Applying $H$ to each qubit exchanges the checks $M_i$ and $N_i$, preserving the code space. The transformation also exchanges $\overline X$ and $\overline Z$ and acts on the logical codewords as follows.
+\par\smallskip\Calcolo{H^{\otimes7}\ket{0_L}=\frac{\ket{0_L}+\ket{1_L}}{\sqrt2},\qquad
+H^{\otimes7}\ket{1_L}=\frac{\ket{0_L}-\ket{1_L}}{\sqrt2}}\smallskip
+On the encoded qubit the amplitudes change according to the usual rule $(\alpha,\beta)\mapsto(\alpha+\beta,\alpha-\beta)/\sqrt2$.
+\Schema{m07:092:hadamard-su-tutti-i-sette-qubit}%
+}{%
+$HXH=Z$ and $HZH=X$. Applying $H$ to every qubit exchanges the checks $M_i$ and $N_i$ and implements the Hadamard in the basis $\ket{0_L},\ket{1_L}$.%
+}
+\note{Mermin, §5.7, pp. 125--126, eq. (5.54)--(5.64).}
+\end{frame}
+
+% SLIDE [slide93] — The CNOT between two logical codewords
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The CNOT between two logical codewords}{m07.slide93}
+\begin{frame}[label=slide93]{The CNOT between two logical codewords}
+\Testata{93}{\insertframetitle}
+\Lezione{%
+We connect the two blocks with seven CNOTs between corresponding positions. Block $a$ controls block $b$.
+\par\smallskip\Calcolo{\overline C=\prod_{j=0}^{6}C_{a_jb_j},\qquad\overline C\ket{x_L}\ket{y_L}=\ket{x_L}\ket{(x\oplus y)_L}}\smallskip
+The labels of $\ket{0_L}$ induce products of stabilizers on the target and leave it unchanged. The labels of $\ket{1_L}$ add $\overline X$. By linearity the rule extends to superpositions.
+\Schema{m07:093:la-cnot-fra-due-parole-logiche}%
+}{%
+The seven CNOTs act on disjoint physical pairs. This implementation is called transversal.%
+}
+\note{Mermin, §5.7, p. 126.}
+\end{frame}
+
+% SLIDE [slide94] — Error propagation through CNOTs
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Error propagation through CNOTs}{m07.slide94}
+\begin{frame}[label=slide94]{Error propagation through CNOTs}
+\Testata{94}{\insertframetitle}
+\Lezione{%
+Through a CNOT, an error $X_a$ on the control propagates to the target and an error $Z_b$ on the target propagates to the control. By contrast, $X_b$ and $Z_a$ commute with the gate.
+\Stacco
+In the transversal CNOT each physical pair belongs to two different blocks. A fault confined to one pair can therefore alter at most one qubit per block, within the correction capability of each code.
+\Schema{m07:094:la-propagazione-degli-errori-attraverso-cnot}%
+}{%
+The conjugation $CEC^\dagger$ moves the error $E$ from before to after the gate $C$.%
+}
+\note{Mermin, §§5.7--5.9, pp. 126--130, fig. 5.12.}
+\end{frame}
+
+% SLIDE [slide95] — Resetting the ancillas
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Resetting the ancillas}{m07.slide95}
+\begin{frame}[label=slide95]{Resetting the ancillas}
+\Testata{95}{\insertframetitle}
+\Lezione{%
+The syndrome can be measured, or it can control the recovery gates directly. For a basic error $E$ the recovery leaves the data separate from the ancillas, in the state $\ket{\psi_L}\ket{s(E)}$.
+\Stacco
+To reuse the ancillas we measure them and apply $X$ to the positions with outcome 1. For the syndrome $01$ only the second ancilla is flipped. The register returns to $\ket{00}$ and the data remain in $\ket{\psi_L}$.
+\Schema{m07:095:il-ripristino-degli-ausiliari}%
+}{%
+The ancillas record the error. After recovery they are separate from the amplitudes of the logical qubit and can be measured and prepared again.%
+}
+\note{Mermin, §5.2, pp. 105--106, fig. 5.4.}
+\end{frame}
+
+% SLIDE [slide96] — The three blocks of the Shor code
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{The three blocks of the Shor code}{m07.slide96}
+\begin{frame}[label=slide96]{The three blocks of the Shor code}
+\Testata{96}{\insertframetitle}
+\Lezione{%
+The Shor code groups nine qubits into three blocks. Each block uses the superpositions
+\par\smallskip\Calcolo{\ket{G_\pm}=\frac{\ket{000}\pm\ket{111}}{\sqrt2},\qquad\ket{0_L}=\ket{G_+}^{\otimes3},\quad\ket{1_L}=\ket{G_-}^{\otimes3}}\smallskip
+The internal parities locate the bit flips. A $Z$ on any qubit of the block exchanges $\ket{G_+}$ and $\ket{G_-}$. The checks between blocks detect the change of sign. Together the two levels correct an arbitrary error on one qubit.
+\Schema{m07:096:i-tre-blocchi-del-codice-di-shor}%
+}{%
+The two Shor codewords are orthogonal and normalized. Each contains eight basis labels.%
+}
+\note{Mermin, App. N, p. 207, eq. (N.1).}
+\end{frame}
+
+% SLIDE [slide97] — Eight checks and an example of degeneracy
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Eight checks and an example of degeneracy}{m07.slide97}
+\begin{frame}[label=slide97]{Eight checks and an example of degeneracy}
+\Testata{97}{\insertframetitle}
+\Lezione{%
+Six $ZZ$ checks compare qubits in the same block. Two $X^{\otimes6}$ checks compare adjacent blocks. They all give $+1$ on the code.
+\Stacco
+Since $Z_0 Z_1$ and $Z_1 Z_2$ fix every logical codeword, $Z_0\ket{\psi_L}=Z_1\ket{\psi_L}=Z_2\ket{\psi_L}$. The phase correction can act on any qubit of the identified block. This equivalence between physical errors is called \textbf{degeneracy}.
+\Schema{m07:097:otto-controlli-e-un-esempio-di-degenerazione}%
+}{%
+The distinct syndromes are $1+9+9+3=22$, counting the identity, nine $X$, nine $Y$, and one $Z$ for each of the three blocks.%
+}
+\note{Mermin, App. N, pp. 207--209, eq. (N.2)--(N.4).}
+\end{frame}
+
+% SLIDE [slide98] — Comparing the codes studied
+\renewcommand{\ParteCorrente}{ERROR CORRECTION}
+\pdfbookmark[1]{Comparing the codes studied}{m07.slide98}
+\begin{frame}[label=slide98]{Comparing the codes studied}
+\Testata{98}{\insertframetitle}
+\Lezione{%
+Each code in the table protects one logical qubit. The number of physical qubits counts the positions of the codeword. The measurement ancillas are counted separately.
+\Tabella{\begin{tabular}{ccll}\toprule\rowcolor{fondoA}
+Physical qubits & Checks & Errors corrected & Feature\\\midrule
+3 & 2 & One $X$ error & Pairwise parities\\
+5 & 4 & One arbitrary error & 16 distinct syndromes\\
+7 & 6 & One arbitrary error & Transversal logical gates\\
+9 & 8 & One arbitrary error & Three blocks and degeneracy\\
+\bottomrule\end{tabular}}
+\Stacco
+The choice depends on the noise model and on the operations to be performed on the data. For example, the seven-qubit code allows $X$, $Z$, $H$, and CNOT to be implemented transversally.%
+}{%
+A cycle comprises syndrome extraction, measurement, recovery, and preparation of the ancillas for the next cycle.%
+}
+\note{Mermin, ch. 5 and App. N.}
+\end{frame}
+
+% SLIDE [slide99] — The information obtained from the measurement
+\renewcommand{\ParteCorrente}{SUMMARY AND SOURCES}
+\pdfbookmark[1]{The information obtained from the measurement}{m07.slide99}
+\begin{frame}[label=slide99]{The information obtained from the measurement}
+\Testata{99}{\insertframetitle}
+\Lezione{%
+In BB84, comparing a sample of bits makes it possible to estimate the disturbance. Using the key also requires authentication, custody of the secrets, encryption, and availability of the link.
+\Stacco
+In superdense coding, the Bell measurement distinguishes four messages. With a pair already distributed, two bits are transmitted per qubit sent and the increase is $-S(A\mid B)=1$.
+\Stacco
+In error-correcting codes, the syndrome identifies a subspace and preserves the amplitudes of the logical qubit within it.
+\Schema{m07:099:le-informazioni-ricavate-dalla-misura}%
+}{%
+The three measurements concern the disagreement between bits, the Bell state, and the error subspace.%
+}
+\note{Mermin, chs. 5--6 · NATO, Annex 1 · Bowen (2001).}
+\end{frame}
+
+\renewcommand{\Precedente}{slide57}
+\renewcommand{\Successivo}{slide1}
+% SLIDE [slide100] — References and reading suggestions
+\renewcommand{\ParteCorrente}{SUMMARY AND SOURCES}
+\pdfbookmark[0]{References and reading suggestions}{m07.slide100}
+\begin{frame}[label=slide100]{References and reading suggestions}
+\Testata{100}{\insertframetitle}
+\Lezione{%
+\textbf{N. David Mermin}, \emph{Quantum Computer Science: An Introduction}, Cambridge University Press, 2007. States, gates, and measurements in ch. 1, Bell states and BB84 in §§6.1--6.2, superdense coding in §6.4, and error correction in ch. 5 and appendix N.
+\Stacco
+\textbf{NATO, Digital Policy Committee}, \href{https://www.kyberturvallisuuskeskus.fi/files/media/publication/NATO_Position-QKD.pdf}{\textcolor{azzurro}{Position Paper on Quantum Key Distribution}}, AC/322-D(2026)0037, 11 August 2026. Annex 1 describes the technologies in §§1--3 and assesses their use in §§4--7.
+\Stacco
+\textbf{N. J. Cerf and C. Adami}, \emph{Negative Entropy and Information in Quantum Mechanics}, Physical Review Letters \textbf{79}, 5194--5197 (1997). Conditional entropy and correlations. \href{https://doi.org/10.1103/PhysRevLett.79.5194}{\textcolor{azzurro}{doi:10.1103/PhysRevLett.79.5194}}.
+\Stacco
+\textbf{G. Bowen}, \emph{Classical Information Capacity of Superdense Coding}, Physical Review A \textbf{63}, 022302 (2001). Capacity of superdense coding. \href{https://doi.org/10.1103/PhysRevA.63.022302}{\textcolor{azzurro}{doi:10.1103/PhysRevA.63.022302}}.%
+}{%
+The remarks on QKD refer to the NATO assessment of 11 August 2026. The two publications on information theory are accessible through their DOIs.%
+}
+\note{Core sources and further reading on information theory.}
+\end{frame}
+
+\end{document}

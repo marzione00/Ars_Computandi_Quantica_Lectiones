@@ -2,16 +2,16 @@
 
 [Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
-| Modulo | Dispensa | Argomenti | Pagine | Edizione |
-| --- | --- | ---: | ---: | --- |
-| 01 | [Fenomeni e simulazione](Modulo_01/Modulo_01.pdf) | 42 | 519 | Ars Computandi Quantica |
-| 02 | [Fondamenti matematici](Modulo_02/Modulo_02.pdf) | 37 | 514 | Ars Computandi Quantica |
-| 03 | [Circuiti quantistici](Modulo_03/Modulo_03.pdf) | 15 | 177 | Ars Computandi Quantica |
-| 04 | [Bernstein–Vazirani e Simon](Modulo_04/Modulo_04.pdf) | 15 | 179 | Ars Computandi Quantica |
-| 05 | [Shor e richiami matematici](Modulo_05/Modulo_05.pdf) | 9 | 208 | Ars Computandi Quantica |
-| 06 | [Ricerca di Grover](Modulo_06/Modulo_06.pdf) | 14 | 253 | Ars Computandi Quantica |
-| 07 | [Protocolli e correzione degli errori](Modulo_07/Modulo_07.pdf) | 18 | 100 | Ars Computandi Quantica |
-| 08 | [Rumore e correzione degli errori](Modulo_08/Modulo_08.pdf) | 30 | 68 | Ars Computandi Quantica |
+| Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |
+| --- | --- | --- | ---: | ---: | --- |
+| 01 | [Fenomeni e simulazione](Modulo_01/Modulo_01.pdf) | [Phenomena and simulation](Modulo_01/Modulo_01_en.pdf) | 42 | 519 | Ars Computandi Quantica |
+| 02 | [Fondamenti matematici](Modulo_02/Modulo_02.pdf) | [Mathematical foundations](Modulo_02/Modulo_02_en.pdf) | 37 | 514 | Ars Computandi Quantica |
+| 03 | [Circuiti quantistici](Modulo_03/Modulo_03.pdf) | [Quantum circuits](Modulo_03/Modulo_03_en.pdf) | 15 | 177 | Ars Computandi Quantica |
+| 04 | [Bernstein–Vazirani e Simon](Modulo_04/Modulo_04.pdf) | [Bernstein–Vazirani and Simon](Modulo_04/Modulo_04_en.pdf) | 15 | 179 | Ars Computandi Quantica |
+| 05 | [Shor e richiami matematici](Modulo_05/Modulo_05.pdf) | [Shor’s algorithm](Modulo_05/Modulo_05_en.pdf) | 9 | 208 | Ars Computandi Quantica |
+| 06 | [Ricerca di Grover](Modulo_06/Modulo_06.pdf) | [Grover’s algorithm](Modulo_06/Modulo_06_en.pdf) | 14 | 253 | Ars Computandi Quantica |
+| 07 | [Protocolli e correzione degli errori](Modulo_07/Modulo_07.pdf) | [Quantum protocols](Modulo_07/Modulo_07_en.pdf) | 18 | 100 | Ars Computandi Quantica |
+| 08 | [Rumore e correzione degli errori](Modulo_08/Modulo_08.pdf) | [Noise and error correction](Modulo_08/Modulo_08_en.pdf) | 30 | 68 | Ars Computandi Quantica |
 
 ## Compilare i moduli
 
@@ -20,9 +20,13 @@ I sorgenti LaTeX Beamer degli otto moduli si trovano nella cartella [Sorgenti](.
 Per aggiornare un PDF pubblicato si usa, dalla radice della repository, il programma seguente. La compilazione avviene in una cartella temporanea e il PDF viene sostituito dopo i controlli.
 
 ```sh
-python3 strumenti/compila.py --modulo 2
+python3 strumenti/compila.py --modulo 2                  # italiano
+python3 strumenti/compila.py --modulo 2 --lingua en      # inglese
+python3 strumenti/compila.py --modulo 2 --lingua tutte   # entrambe
 python3 strumenti/controlla.py
 ```
+
+L’edizione inglese segue quella italiana pagina per pagina. Una modifica al testo o ai calcoli va riportata in entrambi i sorgenti. Il controllo confronta slide, identificativi, disegni richiamati e destinazioni dei due file.
 
 ## Criteri di revisione
 

@@ -51,6 +51,34 @@ def check_target(link):
         check(anchor[5:].isdigit() and 1 <= int(anchor[5:]) <= pages, url)
 
 
+def check_english(m):
+    """L’edizione inglese segue pagina per pagina quella italiana."""
+    n = m["numero"]
+    check(m.get("inglese", {}).get("titolo"), f"titolo inglese del Modulo {n:02}")
+    path = local(m["inglese"]["pdf"])
+    check(path.stem == Path(m["pdf"]).stem + "_en", f"nome del PDF inglese del Modulo {n:02}")
+    src = local(f"Sorgenti/{path.stem}.tex").read_text(encoding="utf-8")
+    original = local(f"Sorgenti/Modulo_{n:02}.tex").read_text(encoding="utf-8")
+    check(r"\newcommand{\Lingua}[2]{#2}" in src and r"\input{comune/grafici.tex}" in src,
+          f"lingua dei disegni nel sorgente inglese M{n}")
+    for schema, what in ((r"\\begin\{frame\}(\[[^\]]*\])?", "slide"), (r"% SLIDE \[([^\]]+)\]", "identificativi"),
+                         (r"\\Grafico\{([^{}]+)\}", "disegni"), (r"\\hypertarget\s*\{([^{}]+)\}", "destinazioni")):
+        check(re.findall(schema, src) == re.findall(schema, original), f"{what} dell’edizione inglese M{n}")
+    if not fitz:
+        return
+    with fitz.open(path) as doc:
+        check(len(doc) == m["pagine"], f"pagine del PDF inglese M{n}")
+        check([x[2] for x in doc.get_toc()] == list(range(1, len(doc) + 1)), f"segnalibri inglesi M{n}")
+        for i, p in enumerate(doc, 1):
+            text = p.get_text()
+            check("ARS COMPUTANDI QUANTICA" in text and "MODULO" not in text, f"testata inglese M{n}, p. {i}")
+            for link in p.get_links():
+                check_target(link)
+                check(link["kind"] != fitz.LINK_LAUNCH, f"avvio di un file, M{n} inglese p. {i}")
+                if link["kind"] in (1, 4):
+                    check(0 <= link.get("page", -1) < len(doc), f"destinazione inglese M{n}, p. {i}")
+
+
 def check_module(m, ids, readings, tests):
     n = m["numero"]
     page = 1
@@ -141,6 +169,7 @@ def main():
     for n, m in enumerate(data["moduli"], 1):
         check(m["numero"] == n, "ordine dei moduli")
         check_module(m, ids, data["letture"], tests)
+        check_english(m)
     check(set(tests).issubset(ids), "verifiche senza argomento")
     for q in data["esercizi"]:
         local(q["testo"])

@@ -1,6 +1,6 @@
 # Modulo 08 · Rumore e correzione degli errori
 
-[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_08.pdf) · [Sorgente Beamer](../../Sorgenti/Modulo_08.tex)
+[Corso](../../README.md) · [Dispense](../README.md) · [Apri il PDF](Modulo_08.pdf) · [Sorgente Beamer](../../Sorgenti/Modulo_08.tex) · [English slides](Modulo_08_en.pdf) · [English TeX](../../Sorgenti/Modulo_08_en.tex)
 
 Marzio De Corato e Danilo Bruschi · Università degli Studi di Milano · Ars Computandi Quantica
 

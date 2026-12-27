@@ -1,6 +1,6 @@
 # Modulo 04 · Bernstein–Vazirani e Simon
 
-[Corso](../../README.md) · [Dispensa completa](Modulo_04.pdf) · [LaTeX Beamer](../../Sorgenti/Modulo_04.tex) · [Compilazione](../../Sorgenti/README.md)
+[Corso](../../README.md) · [Dispensa completa](Modulo_04.pdf) · [LaTeX Beamer](../../Sorgenti/Modulo_04.tex) · [Compilazione](../../Sorgenti/README.md) · [English slides](Modulo_04_en.pdf) · [English TeX](../../Sorgenti/Modulo_04_en.tex)
 
 Per iniziare servono la porta di Hadamard, la CNOT e il ruolo del bersaglio nell’oracolo di Deutsch. Il [Modulo 03](../Modulo_03/README.md) ne sviluppa i circuiti. In questa dispensa l’indice 0 indica il bit all’estrema destra. Il prodotto binario si calcola modulo due.
 

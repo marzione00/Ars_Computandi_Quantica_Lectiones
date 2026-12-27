@@ -14,16 +14,18 @@ Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina cor
 
 ## Programma
 
-| Modulo | Dispensa | Argomenti | Pagine | Edizione |
-| --- | --- | ---: | ---: | --- |
-| 01 | [Fenomeni e simulazione](Slide/Modulo_01/Modulo_01.pdf) | 42 | 519 | Ars Computandi Quantica |
-| 02 | [Fondamenti matematici](Slide/Modulo_02/Modulo_02.pdf) | 37 | 514 | Ars Computandi Quantica |
-| 03 | [Circuiti quantistici](Slide/Modulo_03/Modulo_03.pdf) | 15 | 177 | Ars Computandi Quantica |
-| 04 | [Bernstein–Vazirani e Simon](Slide/Modulo_04/Modulo_04.pdf) | 15 | 179 | Ars Computandi Quantica |
-| 05 | [Shor e richiami matematici](Slide/Modulo_05/Modulo_05.pdf) | 9 | 208 | Ars Computandi Quantica |
-| 06 | [Ricerca di Grover](Slide/Modulo_06/Modulo_06.pdf) | 14 | 253 | Ars Computandi Quantica |
-| 07 | [Protocolli e correzione degli errori](Slide/Modulo_07/Modulo_07.pdf) | 18 | 100 | Ars Computandi Quantica |
-| 08 | [Rumore e correzione degli errori](Slide/Modulo_08/Modulo_08.pdf) | 30 | 68 | Ars Computandi Quantica |
+| Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |
+| --- | --- | --- | ---: | ---: | --- |
+| 01 | [Fenomeni e simulazione](Slide/Modulo_01/Modulo_01.pdf) | [Phenomena and simulation](Slide/Modulo_01/Modulo_01_en.pdf) | 42 | 519 | Ars Computandi Quantica |
+| 02 | [Fondamenti matematici](Slide/Modulo_02/Modulo_02.pdf) | [Mathematical foundations](Slide/Modulo_02/Modulo_02_en.pdf) | 37 | 514 | Ars Computandi Quantica |
+| 03 | [Circuiti quantistici](Slide/Modulo_03/Modulo_03.pdf) | [Quantum circuits](Slide/Modulo_03/Modulo_03_en.pdf) | 15 | 177 | Ars Computandi Quantica |
+| 04 | [Bernstein–Vazirani e Simon](Slide/Modulo_04/Modulo_04.pdf) | [Bernstein–Vazirani and Simon](Slide/Modulo_04/Modulo_04_en.pdf) | 15 | 179 | Ars Computandi Quantica |
+| 05 | [Shor e richiami matematici](Slide/Modulo_05/Modulo_05.pdf) | [Shor’s algorithm](Slide/Modulo_05/Modulo_05_en.pdf) | 9 | 208 | Ars Computandi Quantica |
+| 06 | [Ricerca di Grover](Slide/Modulo_06/Modulo_06.pdf) | [Grover’s algorithm](Slide/Modulo_06/Modulo_06_en.pdf) | 14 | 253 | Ars Computandi Quantica |
+| 07 | [Protocolli e correzione degli errori](Slide/Modulo_07/Modulo_07.pdf) | [Quantum protocols](Slide/Modulo_07/Modulo_07_en.pdf) | 18 | 100 | Ars Computandi Quantica |
+| 08 | [Rumore e correzione degli errori](Slide/Modulo_08/Modulo_08.pdf) | [Noise and error correction](Slide/Modulo_08/Modulo_08_en.pdf) | 30 | 68 | Ars Computandi Quantica |
+
+Le due edizioni hanno la stessa numerazione: la pagina 120 del testo inglese traduce la pagina 120 di quello italiano, con le stesse figure.
 
 ### Fenomeni e simulazione
 
@@ -59,7 +61,7 @@ Il [percorso del Modulo 08](Slide/Modulo_08/README.md) segue i 30 argomenti dell
 
 ## Sorgenti TeX
 
-La cartella [Sorgenti](Sorgenti/) contiene un file per ciascun modulo e una sottocartella `comune` con disegni, caratteri e marchio. Con TeX Live o MiKTeX, dalla cartella `Sorgenti` il comando `latexmk Modulo_05.tex` produce il PDF del quinto modulo. La [guida](Sorgenti/README.md) descrive anche l’uso con Overleaf. Nel sito la stessa cartella è accessibile dalla voce **Sorgenti**.
+La cartella [Sorgenti](Sorgenti/) contiene un file per ciascun modulo, la versione inglese dello stesso file (`Modulo_NN_en.tex`) e una sottocartella `comune` con disegni, caratteri e marchio. Con TeX Live o MiKTeX, dalla cartella `Sorgenti` il comando `latexmk Modulo_05.tex` produce il PDF del quinto modulo. La [guida](Sorgenti/README.md) descrive anche l’uso con Overleaf. Nel sito la stessa cartella è accessibile dalla voce **Sorgenti**.
 
 ## Bibliografia
 

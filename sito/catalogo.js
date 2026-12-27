@@ -4,6 +4,10 @@ window.CORSO = {
       "numero": 1,
       "titolo": "Fenomeni e simulazione",
       "pdf": "Slide/Modulo_01/Modulo_01.pdf",
+      "inglese": {
+        "titolo": "Phenomena and simulation",
+        "pdf": "Slide/Modulo_01/Modulo_01_en.pdf"
+      },
       "pagine": 519,
       "edizione": "Ars Computandi Quantica",
       "lezioni": [
@@ -1081,6 +1085,10 @@ window.CORSO = {
       "numero": 2,
       "titolo": "Fondamenti matematici",
       "pdf": "Slide/Modulo_02/Modulo_02.pdf",
+      "inglese": {
+        "titolo": "Mathematical foundations",
+        "pdf": "Slide/Modulo_02/Modulo_02_en.pdf"
+      },
       "pagine": 514,
       "edizione": "Ars Computandi Quantica",
       "lezioni": [
@@ -2183,6 +2191,10 @@ window.CORSO = {
       "numero": 3,
       "titolo": "Circuiti quantistici",
       "pdf": "Slide/Modulo_03/Modulo_03.pdf",
+      "inglese": {
+        "titolo": "Quantum circuits",
+        "pdf": "Slide/Modulo_03/Modulo_03_en.pdf"
+      },
       "pagine": 177,
       "edizione": "Ars Computandi Quantica",
       "lezioni": [
@@ -2652,6 +2664,10 @@ window.CORSO = {
       "numero": 4,
       "titolo": "Bernstein–Vazirani e Simon",
       "pdf": "Slide/Modulo_04/Modulo_04.pdf",
+      "inglese": {
+        "titolo": "Bernstein–Vazirani and Simon",
+        "pdf": "Slide/Modulo_04/Modulo_04_en.pdf"
+      },
       "pagine": 179,
       "edizione": "Ars Computandi Quantica",
       "lezioni": [
@@ -3117,6 +3133,10 @@ window.CORSO = {
       "numero": 5,
       "titolo": "Shor e richiami matematici",
       "pdf": "Slide/Modulo_05/Modulo_05.pdf",
+      "inglese": {
+        "titolo": "Shor’s algorithm",
+        "pdf": "Slide/Modulo_05/Modulo_05_en.pdf"
+      },
       "pagine": 208,
       "edizione": "Ars Computandi Quantica",
       "lezioni": [
@@ -3511,6 +3531,10 @@ window.CORSO = {
       "numero": 6,
       "titolo": "Ricerca di Grover",
       "pdf": "Slide/Modulo_06/Modulo_06.pdf",
+      "inglese": {
+        "titolo": "Grover’s algorithm",
+        "pdf": "Slide/Modulo_06/Modulo_06_en.pdf"
+      },
       "pagine": 253,
       "edizione": "Ars Computandi Quantica",
       "lezioni": [
@@ -4045,6 +4069,10 @@ window.CORSO = {
       "numero": 7,
       "titolo": "Protocolli e correzione degli errori",
       "pdf": "Slide/Modulo_07/Modulo_07.pdf",
+      "inglese": {
+        "titolo": "Quantum protocols",
+        "pdf": "Slide/Modulo_07/Modulo_07_en.pdf"
+      },
       "pagine": 100,
       "edizione": "Ars Computandi Quantica",
       "lezioni": [
@@ -4435,6 +4463,10 @@ window.CORSO = {
       "numero": 8,
       "titolo": "Rumore e correzione degli errori",
       "pdf": "Slide/Modulo_08/Modulo_08.pdf",
+      "inglese": {
+        "titolo": "Noise and error correction",
+        "pdf": "Slide/Modulo_08/Modulo_08_en.pdf"
+      },
       "pagine": 68,
       "edizione": "Ars Computandi Quantica",
       "lezioni": [

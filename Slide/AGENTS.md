@@ -5,12 +5,14 @@ Leggere questo file, il README e il modulo interessato prima di modificare il co
 ## Struttura vincolante
 
 - I sorgenti risiedono nella cartella `Sorgenti` alla radice della repository. I PDF pubblicati, i README e i programmi di verifica restano in `Slide/Modulo_NN`.
-- Un solo sorgente `.tex` per modulo: `Sorgenti/Modulo_NN.tex`.
+- Un solo sorgente `.tex` per modulo e per lingua: `Sorgenti/Modulo_NN.tex` in italiano, `Sorgenti/Modulo_NN_en.tex` in inglese. I due file hanno le stesse slide, nello stesso ordine e con gli stessi identificativi. Ogni modifica al contenuto si riporta in entrambi.
+- Le etichette dei disegni usano `\Lingua{italiano}{inglese}`; i decimali nelle formule dei disegni usano `\Virgola`. Non duplicare i disegni per lingua.
+- L’edizione inglese adotta l’ortografia americana, il punto decimale e un registro accademico senza lineette lunghe.
 - Un solo archivio TeX esterno per la grafica dell'intero corso: `Sorgenti/comune/grafici.tex`. La cartella `comune` contiene anche i caratteri e il marchio, condivisi da tutti i moduli.
 - Capitoli e slide sono blocchi consecutivi all'interno del file del modulo, con commenti leggibili e identificativi stabili.
 - Preambolo e stile appartengono al file del modulo. Non introdurre cartelle `contenuti`, `supporto`, `figure`, singoli file di slide o file di revisione.
 - Modificare direttamente il testo attivo. Sono vietate nuove catene di `\patchcmd`, ridefinizioni differite o sostituzioni del contenuto basate sul numero di pagina/frame.
-- Il corso ha una sola versione completa. Usare nomi neutri `Modulo_NN.tex` e `Modulo_NN.pdf`. Non introdurre varianti parallele, selettori di edizione o etichette legate al destinatario. Conservare tutti gli approfondimenti, i calcoli e i passaggi necessari delle sequenze.
+- Il corso ha una sola versione completa. Usare nomi neutri `Modulo_NN.tex` e `Modulo_NN.pdf`, con il suffisso `_en` per la sola traduzione inglese. Non introdurre altre varianti parallele, selettori di edizione o etichette legate al destinatario. Conservare tutti gli approfondimenti, i calcoli e i passaggi necessari delle sequenze.
 - Non rigenerare i sorgenti da copie storiche: i file attivi dei moduli sono i sorgenti autorevoli e devono conservare le modifiche manuali dell'autore.
 
 ## Procedura per un modulo futuro

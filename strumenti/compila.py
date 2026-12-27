@@ -11,14 +11,15 @@ SORGENTI = ROOT / "Sorgenti"
 SLIDE = ROOT / "Slide"
 
 
-def compila(numero):
-    nome = f"Modulo_{numero:02d}"
+def compila(numero, lingua="it"):
+    modulo = f"Modulo_{numero:02d}"
+    nome = modulo if lingua == "it" else f"{modulo}_{lingua}"
     tex = (SORGENTI / (nome + ".tex")).read_text(encoding="utf-8")
     archivio = (SORGENTI / "comune" / "grafici.tex").read_text(encoding="utf-8")
     for chiave in set(re.findall(r"\\Grafico\{([^}]+)\}", tex)):
         if archivio.count("grafico@" + chiave + r"\endcsname") != 1:
             raise SystemExit(f"Grafico assente o duplicato in grafici.tex — {chiave}")
-    target = SLIDE / nome / (nome + ".pdf")
+    target = SLIDE / modulo / (nome + ".pdf")
     with tempfile.TemporaryDirectory(prefix="compila-") as tmp:
         stage = Path(tmp)
         shutil.copy2(SORGENTI / (nome + ".tex"), stage)
@@ -51,11 +52,15 @@ def main():
     scelta.add_argument("--modulo", type=int, choices=range(1, 9), default=1,
                         help="Numero del modulo da compilare (predefinito 1)")
     scelta.add_argument("--tutti", action="store_true", help="Compila gli otto moduli")
+    parser.add_argument("--lingua", choices=("it", "en", "tutte"), default="it",
+                        help="Edizione da compilare: italiana (predefinita), inglese o entrambe")
     args = parser.parse_args()
     if not shutil.which("xelatex"):
         raise SystemExit("Installare XeLaTeX con Beamer, TikZ, adjustbox e unicode-math.")
+    lingue = ("it", "en") if args.lingua == "tutte" else (args.lingua,)
     for numero in range(1, 9) if args.tutti else (args.modulo,):
-        compila(numero)
+        for lingua in lingue:
+            compila(numero, lingua)
 
 
 if __name__ == "__main__":

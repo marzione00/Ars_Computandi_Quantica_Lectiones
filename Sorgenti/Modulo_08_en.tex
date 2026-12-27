@@ -1,0 +1,1588 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compile three times with XeLaTeX. The first pass sets the references.
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2} % English labels in the shared drawings
+\input{comune/grafici.tex}
+
+% THEME — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% The fonts are distributed with the project.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{01}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Typographic coordinate system. Origin at the upper left corner.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[anchor]{x}{y}{size}{color}{text}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% The logo is the original vector drawing of Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{slide2}{Contents}\qquad\hyperlink{\Precedente}{Prev. ch.}\qquad\hyperlink{\Successivo}{Next ch.}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{slide68}{M\NumeroModulo\quad Sources}}}
+
+\definecolor{menta}{HTML}{6FD7BF}
+\newcommand{\Precedente}{slide1}
+\newcommand{\Successivo}{slide2}
+\renewcommand{\NumeroModulo}{08}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\definecolor{corallo}{HTML}{FA8478}
+% Main body and recall note. The vertical limit is computed from the text of the note.
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newsavebox{\CorpoACQ}
+\newsavebox{\NotaACQ}
+\newlength{\FineTesto}
+\newlength{\FineNota}
+\newlength{\LimiteCorpo}
+\newcommand{\Testata}[2]{%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}
+ \end{PaginaACQ}}
+\newcommand{\StileCorpo}{%
+  \sffamily\color{testo}\fontsize{12}{15.1}\selectfont\raggedright
+  \setlength{\arraycolsep}{3.6pt}\setlength{\jot}{2pt}%
+  \setlength{\parskip}{0pt}\emergencystretch=1.35em\hbadness=5200}
+\newcommand{\Lezione}[2]{%
+ \sbox{\CorpoACQ}{\begin{minipage}{18.35cm}\StileCorpo #1\par\end{minipage}}%
+ \sbox{\NotaACQ}{\begin{minipage}{1150\ACQu}\sffamily\color{testo}\Corpo{23.3}\raggedright #2\par\end{minipage}}%
+ \setlength{\FineNota}{618\ACQu}%
+ \setlength{\FineTesto}{\dimexpr\FineNota-20\ACQu-\ht\NotaACQ-\dp\NotaACQ\relax}%
+ \setlength{\LimiteCorpo}{\dimexpr\FineTesto-165\ACQu\relax}%
+ \typeout{CORPOACQ|\insertframenumber|\the\dimexpr\ht\CorpoACQ+\dp\CorpoACQ\relax|\the\LimiteCorpo}%
+ \begin{PaginaACQ}
+ \node[anchor=center] at (640,\dimexpr-\FineTesto/2-165\ACQu/2\relax)
+    {\adjustbox{width=1178\ACQu,max totalheight=\LimiteCorpo}{\usebox{\CorpoACQ}}};
+ \draw[ambra,line width=4\ACQu] (53,-\FineNota) -- ++(0pt,\dimexpr\ht\NotaACQ+\dp\NotaACQ\relax);
+ \node[anchor=south west] at (74,-\FineNota) {\usebox{\NotaACQ}};
+ \end{PaginaACQ}}
+\newcommand{\Stacco}{\par\vspace{.68em}\noindent\ignorespaces}
+\newcommand{\Colonne}[4]{%
+ \par\noindent\begin{minipage}[c]{#1\linewidth}\raggedright #2\par\end{minipage}\hfill
+ \begin{minipage}[c]{#3\linewidth}\raggedright #4\par\end{minipage}\par}
+\newcommand{\Calcolo}[1]{%
+ \par\noindent\makebox[\linewidth][c]{\color{menta}\fontsize{14}{17}\selectfont
+ \adjustbox{max width=.993\linewidth}{\(\displaystyle #1\)}}\par}
+\newcommand{\Didascalia}[1]{\par\smallskip{\fontsize{10.7}{13.1}\selectfont\color{secondario}\raggedright #1\par}}
+\newcommand{\Rimando}[2]{\textcolor{azzurro}{\hyperlink{#1}{#2}}}
+\newcommand{\Voce}[6]{%
+ \Scrivi{51}{#1}{22}{azzurro}{\ttfamily\hyperlink{#2}{#3}}
+ \Scrivi{114}{#1}{26}{chiaro}{\RubricheACQ\hyperlink{#2}{\adjustbox{max width=400\ACQu}{#4}}}
+ \Scrivi{544}{#1}{22.3}{secondario}{\hyperlink{#2}{\adjustbox{max width=552\ACQu}{#5}}}
+ \Scrivi[east]{1227}{#1}{20.5}{azzurro}{\ttfamily\hyperlink{#2}{#6}}
+ \Linea[griglia]{51}{#1+30}{1227}{#1+30}{1.2}}
+\newcommand{\TitoloParte}[4]{%
+ \IntestazioneACQ{#1}
+ \Scrivi{51}{164}{22}{azzurro}{\ttfamily CHAPTER #2}
+ \Scrivi{48}{271}{51}{chiaro}{\TitoliACQ #3}
+ \Scrivi{51}{406}{26}{testo}{#4}}
+\newcommand{\QuadroParte}[2]{%
+ \node[anchor=center] at (927,341) {\adjustbox{width=535\ACQu,max totalheight=367\ACQu}{\Grafico{#1}}};
+ \Scrivi[center]{927}{551}{20.5}{secondario}{\adjustbox{max width=556\ACQu}{#2}}}
+\newcommand{\PaginaParte}[4]{%
+ \Scrivi{51}{#1}{20}{azzurro}{\ttfamily\hyperlink{#2}{p.\,#3}}
+ \Scrivi{151}{#1}{21.5}{chiaro}{\hyperlink{#2}{\adjustbox{max width=465\ACQu}{#4}}}}
+
+\title{Noise and error correction}
+\subtitle{Channels, syndromes, and quantum memory}
+\author{Marzio De Corato and Danilo Bruschi}
+\institute{Department of Computer Science “Giovanni Degli Antoni,” Università degli Studi di Milano}
+\date{}
+\hypersetup{pdftitle={Module 08. Noise and error correction},
+ pdfsubject={Quantum and post-quantum computing. CC BY-NC-SA 4.0},
+ pdfauthor={Marzio De Corato and Danilo Bruschi},pdflang={en-US},pdfstartview=Fit}
+
+\newcommand{\Schema}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{width=.99\linewidth,max totalheight=3.72cm}{\Grafico{#1}}}\par}
+\newcommand{\InColonna}[2]{%
+ \par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2cm}{\Grafico{#1}}}\par}
+\newcommand{\Tabella}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\renewcommand{\arraystretch}{1.16}\arrayrulecolor{bordo}#1}}\par\smallskip}
+\begin{document}
+
+\renewcommand{\Precedente}{slide68}
+\renewcommand{\Successivo}{slide2}
+% SLIDE [slide1] — Noise and error correction
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[0]{Noise and error correction}{cover}
+\begin{frame}[label=slide1]{Noise and error correction}
+\begin{PaginaACQ}
+  \Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 08\quad/\quad QUANTUM INFORMATION}
+  \Linea[griglia]{54}{105}{1226}{105}{2}
+  \Marchio{862}{181}{345}
+  \Scrivi{51}{278.5}{64}{chiaro}{\TitoliACQ Noise and\\\TitoliACQ \textcolor{azzurro}{error correction}}
+  \Scrivi{55}{440}{27}{testo}{Channels, syndromes, and quantum memory}
+  \Scrivi{55}{495.73}{23.33}{secondario}{Quantum and post-quantum computing}
+  \Linea[griglia]{54}{613}{1226}{613}{2}
+  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+  \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+\renewcommand{\Precedente}{slide1}
+\renewcommand{\Successivo}{slide3}
+% SLIDE [slide2] — Contents
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[0]{Contents}{m08.slide2}
+\begin{frame}[label=slide2]{Contents}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\Scrivi{51}{125}{46}{chiaro}{\TitoliACQ Contents}
+\Voce{196}{slide3}{01}{States and noise channels}{Coherence, parity, and error probability}{3–15}
+\Voce{261}{slide16}{02}{Size and depth}{Fidelity, concatenation, and correlations}{16–28}
+\Voce{326}{slide29}{03}{Circuits and measurements}{From gates to experimental counts}{29–41}
+\Voce{391}{slide42}{04}{Checking the models}{Controls, phase errors, and decoherence}{42–54}
+\Voce{456}{slide55}{05}{Memory and characterization}{Codes, coherence times, and experimental data}{55–67}
+\Voce{521}{slide68}{R}{References}{Course slides, notebooks, and further reading}{68}
+\Scrivi{51}{599}{20.5}{secondario}{Prerequisites\quad Matrices, probability, Pauli gates, and measurements}
+\Scrivi[east]{1227}{599}{21}{azzurro}{\hyperlink{slide11}{Syndrome table, p. 11}}
+\end{PaginaACQ}
+\end{frame}
+
+% CHAPTER 01 — States and noise channels
+\renewcommand{\Precedente}{slide2}
+\renewcommand{\Successivo}{slide16}
+% SLIDE [slide3] — States and noise channels
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[0]{States and noise channels}{cap1}
+\begin{frame}[label=slide3]{States and noise channels}
+\begin{PaginaACQ}
+\TitoloParte{3}{01}{States and\\\TitoliACQ noise channels}{Coherence, parity, and\\error probability}
+\QuadroParte{m08:008:dalla-fase-alla-probabilita-di-lettura}{The effect of phase noise on the fringes}
+\PaginaParte{533}{slide6}{6}{Kraus operators and trace preservation}
+\PaginaParte{581}{slide11}{11}{Two parities to locate a flip}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide4] — A matrix for the state of a qubit
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{A matrix for the state of a qubit}{m08.slide4}
+\begin{frame}[label=slide4]{A matrix for the state of a qubit}
+\Testata{4}{\insertframetitle}
+\Lezione{%
+A qubit prepared in $\ket{+}$ and an equal mixture of $\ket0$ and $\ket1$ give the same frequencies when we measure $Z$. The two density matrices have the same diagonal.
+\Stacco
+\Calcolo{\rho_+=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad \rho_m=\tfrac12\begin{pmatrix}1&0\\0&1\end{pmatrix}}
+\Stacco
+The off-diagonal elements describe coherence in the chosen basis. Here they allow us to predict the outcome of a measurement of $X$.%
+}{%
+For a pure state, $\rho=\ket\psi\bra\psi$. For an ensemble of preparations, the projectors are averaged with their respective probabilities.%
+}
+\note{L8-01. A matrix for the state of a qubit.}
+\end{frame}
+
+% SLIDE [slide5] — A measurement that distinguishes the preparations
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{A measurement that distinguishes the preparations}{m08.slide5}
+\begin{frame}[label=slide5]{A measurement that distinguishes the preparations}
+\Testata{5}{\insertframetitle}
+\Lezione{%
+We apply $H$ immediately before readout in the $Z$ basis. This sequence measures $X$ on the initial state. Since $H\ket+=\ket0$, in the first case we always obtain zero.
+\Stacco
+\Calcolo{P(0)=\bra+\rho\ket+,\qquad P_{\rm pure}(0)=1,\quad P_{\rm mix}(0)=\tfrac12}
+\Stacco
+The purity $P=\mathrm{Tr}(\rho^2)$ equals $1$ for the projector and $1/2$ for $I/2$. For a qubit, the eigenvalues of the density matrix are $\lambda$ and $1-\lambda$.%
+}{%
+The minimum of $\lambda^2+(1-\lambda)^2$ is reached at $\lambda=1/2$. The purity equals one only at the endpoints.%
+}
+\note{L8-01. A measurement that distinguishes the preparations.}
+\end{frame}
+
+% SLIDE [slide6] — Kraus operators and trace preservation
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{Kraus operators and trace preservation}{m08.slide6}
+\begin{frame}[label=slide6]{Kraus operators and trace preservation}
+\Testata{6}{\insertframetitle}
+\Lezione{%
+A channel transforms the density matrix. The Kraus representation sums the contributions of the different outcomes when we disregard which outcome occurred.
+\Stacco
+\Calcolo{\mathcal E(\rho)=\sum_j K_j\rho K_j^\dagger,\qquad \sum_j K_j^\dagger K_j=I}
+\Stacco
+For a bit flip with probability $p$ we choose $K_0=\sqrt{1-p}\,I$ and $K_1=\sqrt p\,X$. Applying the channel to $\ket0$, we read one with probability $p$.%
+}{%
+The cyclic property of the trace gives $\mathrm{Tr}\,\mathcal E(\rho)=\mathrm{Tr}(\rho\sum_j K_j^\dagger K_j)$. The second equality guarantees normalization.%
+}
+\note{L8-02. Kraus operators and trace preservation.}
+\end{frame}
+
+% SLIDE [slide7] — Four noise models
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{Four noise models}{m08.slide7}
+\begin{frame}[label=slide7]{Four noise models}
+\Testata{7}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A bit flip exchanges the populations. A phase flip changes the sign of the coherences. For depolarization we adopt the following convention, with $0\le p\le1$.
+\Stacco
+\Calcolo{\mathcal D_p(\rho)=(1-p)\rho+p\,I/2}
+\Stacco
+Under amplitude damping, an excited qubit decays with probability $\gamma$. The ground state is unchanged.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Channel & $P(1\mid 0)$ & $P(0\mid 1)$\\\midrule
+Bit $X$ & $p$ & $p$\\
+Phase $Z$ & $0$ & $0$\\
+Depol. & $p/2$ & $p/2$\\
+Damping & $0$ & $\gamma$\\
+\bottomrule\end{tabular}}
+\Didascalia{Transition probabilities in the computational basis.}%
+}%
+}{%
+With this convention, the total probability of applying a Pauli operator other than $I$ in the depolarizing channel is $3p/4$.%
+}
+\note{L8-02. Four noise models.}
+\end{frame}
+
+% SLIDE [slide8] — From phase to readout probability
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{From phase to readout probability}{m08.slide8}
+\begin{frame}[label=slide8]{From phase to readout probability}
+\Testata{8}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We prepare $\ket+$, apply $R_z(\varphi)$, and insert a $Z$ flip with probability $p$. A second Hadamard converts the relative phase into an imbalance between the outcomes.
+\Stacco
+\Calcolo{P(0\mid\varphi)=\frac{1+(1-2p)\cos\varphi}{2}}
+\Stacco
+Without a flip, the cosine term is positive at $\varphi=0$. If $Z$ occurs, the sign changes. The weighted average of the two cases gives the observed curve.%
+}{.411}{%
+\InColonna{m08:008:dalla-fase-alla-probabilita-di-lettura}{5.8}%
+}%
+}{%
+At $p=1/2$ every phase yields the same readout probability. The fringe disappears.%
+}
+\note{L8-03. From phase to readout probability.}
+\end{frame}
+
+% SLIDE [slide9] — Visibility and the sign of the contrast
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{Visibility and the sign of the contrast}{m08.slide9}
+\begin{frame}[label=slide9]{Visibility and the sign of the contrast}
+\Testata{9}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Let $M$ and $m$ be the maximum and minimum of $P(0\mid\varphi)$ over a complete scan. In this model $M+m=1$.
+\Stacco
+\Calcolo{V=\frac{M-m}{M+m}=\lvert1-2p\rvert}
+\Stacco
+For $p=0.2$ and $p=0.8$ we have $V=0.6$. The maximum, however, moves from $\varphi=0$ to $\varphi=\pi$.%
+}{.411}{%
+\InColonna{m08:009:visibilita-e-segno-del-contrasto}{5.8}
+\Didascalia{The visibility takes the same value at the two highlighted points.}%
+}%
+}{%
+A measurement at fixed phase distinguishes the two cases. At $\varphi=0$ the probabilities of zero are $0.8$ and $0.2$, respectively.%
+}
+\note{L8-03. Visibility and the sign of the contrast.}
+\end{frame}
+
+% SLIDE [slide10] — The three-qubit encoding
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{The three-qubit encoding}{m08.slide10}
+\begin{frame}[label=slide10]{The three-qubit encoding}
+\Testata{10}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Two CNOTs with the same control act on the initial qubit and on two qubits prepared in $\ket0$. The linearity of the circuit determines the output for every pair of amplitudes.
+\Stacco
+\Calcolo{(\alpha\ket0+\beta\ket1)\ket{00}\longmapsto\alpha\ket{000}+\beta\ket{111}}
+\Stacco
+If $\alpha\beta\ne0$, the product $\ket\psi^{\otimes3}$ would also contain $\ket{001}$ with amplitude $\alpha^2\beta$. The circuit assigns zero amplitude to this word.%
+}{.411}{%
+\InColonna{m08:010:la-codifica-a-tre-qubit}{5.8}
+\Didascalia{The first CNOT acts on wires 0 and 1, the second on wires 0 and 2.}%
+}%
+}{%
+The relative amplitudes are preserved in the full register. Each single qubit has a diagonal reduced matrix.%
+}
+\note{L8-04. The three-qubit encoding.}
+\end{frame}
+
+% SLIDE [slide11] — Two parities to locate a flip
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{Two parities to locate a flip}{m08.slide11}
+\begin{frame}[label=slide11]{Two parities to locate a flip}
+\Testata{11}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We number the wires from left to right, $q_0,q_1,q_2$. The syndrome lists the parities of the adjacent pairs in order.
+\Stacco
+\Calcolo{s=(q_0\oplus q_1,\ q_1\oplus q_2)}
+\Stacco
+An error on the central wire changes both parities. The words $010$ and $101$ therefore give the same outcome $11$.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lccc@{}}\toprule\rowcolor{fondoA}Error & $s_{01}$ & $s_{12}$ & Recovery\\\midrule
+$I$ & 0 & 0 & $I$\\
+$X_0$ & 1 & 0 & $X_0$\\
+$X_1$ & 1 & 1 & $X_1$\\
+$X_2$ & 0 & 1 & $X_2$\\
+\bottomrule\end{tabular}}
+\Didascalia{The diagnosis assumes at most one flip.}%
+}%
+}{%
+On page 64 of Module 07 the syndrome is written as $(s_{21},s_{10})$. Here we use $(s_{01},s_{12})$. For the same wire, the two bits are swapped.%
+}
+\note{L8-04. Two parities to locate a flip.}
+\end{frame}
+
+% SLIDE [slide12] — The logical error probability
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{The logical error probability}{m08.slide12}
+\begin{frame}[label=slide12]{The logical error probability}
+\Testata{12}{\insertframetitle}
+\Lezione{%
+Each qubit undergoes an $X$ flip with probability $p$, independently of the others. Ideal correction fails if the block contains two or three flips.
+\Stacco
+\Calcolo{f_3(p)=\binom32p^2(1-p)+p^3=3p^2-2p^3}
+\Stacco
+Two flips on the outer wires produce the same syndrome as a flip on the central one. Recovery applies $X$ to the central wire and completes the exchange of the two logical codewords.%
+}{%
+For $p=0.1$ the two contributions are $0.027$ and $0.001$. The logical error rate is $2.8\%$.%
+}
+\note{L8-05. The logical error probability.}
+\end{frame}
+
+% SLIDE [slide13] — When encoding pays off
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{When encoding pays off}{m08.slide13}
+\begin{frame}[label=slide13]{When encoding pays off}
+\Testata{13}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We compare the corrected block with a single qubit exposed to the same noise for the same interval. The advantage is the difference between the two error rates.
+\Stacco
+\Calcolo{p-f_3(p)=p(1-p)(1-2p)}
+\Stacco
+The gain is positive for $0<p<1/2$. At $p=1/2$ the two strategies fail with the same probability.%
+}{.411}{%
+\InColonna{m08:013:quando-conviene-codificare}{5.8}%
+}%
+}{%
+For $p>1/2$ the ordinary majority vote makes the result worse, except for equality at $p=1$. Here the recovery rule is fixed in advance.%
+}
+\note{L8-05. When encoding pays off.}
+\end{frame}
+
+% SLIDE [slide14] — A concatenation model
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{A concatenation model}{m08.slide14}
+\begin{frame}[label=slide14]{A concatenation model}
+\Testata{14}{\insertframetitle}
+\Lezione{%
+Let $p_\ell$ be the error probability at level $\ell$. If an isolated fault is corrected, the leading contribution to failure can come from pairs of faults.
+\Stacco
+\Calcolo{p_{\ell+1}=c\,p_\ell^2,\qquad c>0}
+\Stacco
+For $p_\ell>0$ the ratio between two consecutive levels is $c\,p_\ell$. The positive fixed point is $1/c$. With $c=100$ we obtain $0.01$.%
+}{%
+The recurrence approximates a rare-error regime. As soon as the quadratic term exceeds one, it can no longer be read as a probability.%
+}
+\note{L8-06. A concatenation model.}
+\end{frame}
+
+% SLIDE [slide15] — How many qubits the levels require
+\renewcommand{\ParteCorrente}{STATES AND CHANNELS}
+\pdfbookmark[1]{How many qubits the levels require}{m08.slide15}
+\begin{frame}[label=slide15]{How many qubits the levels require}
+\Testata{15}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Suppose each qubit is replaced by a block of seven. This count includes only the qubits that store the data. We set $p_0=10^{-3}$ and $c=100$.
+\Stacco
+\Calcolo{Q_\ell=7^\ell,\qquad p_\ell=(c\,p_0)^{2^\ell}/c}
+\Stacco
+At three levels the model requires 343 data qubits. At four it requires 2\,401. The jump depends on the integer level chosen.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Level & Qubits & Error\\\midrule
+0 & 1 & $10^{-3}$\\
+1 & 7 & $10^{-4}$\\
+2 & 49 & $10^{-6}$\\
+3 & 343 & $10^{-10}$\\
+4 & 2\,401 & $10^{-18}$\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+To size a memory, the target rate must be specified. The qubits needed for the measurements must then be counted separately.%
+}
+\note{L8-06. How many qubits the levels require.}
+\end{frame}
+
+% CHAPTER 02 — Size and depth
+\renewcommand{\Precedente}{slide3}
+\renewcommand{\Successivo}{slide29}
+% SLIDE [slide16] — Size and depth
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[0]{Size and depth}{cap2}
+\begin{frame}[label=slide16]{Size and depth}
+\begin{PaginaACQ}
+\TitoloParte{16}{02}{Size and\\\TitoliACQ depth}{Fidelity, concatenation,\\and correlations}
+\QuadroParte{m08:023:il-rumore-accumulato-con-la-profondita}{Decay of fidelity with depth}
+\PaginaParte{533}{slide20}{20}{The same noise on different blocks}
+\PaginaParte{581}{slide26}{26}{The same probability per wire}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide17] — Fidelity with respect to a pure state
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{Fidelity with respect to a pure state}{m08.slide17}
+\begin{frame}[label=slide17]{Fidelity with respect to a pure state}
+\Testata{17}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We want to preserve $\ket+$. The fidelity is the probability of finding that precise state again in a measurement in a basis that contains it. We use the squared convention.
+\Stacco
+\Calcolo{F=\bra+\rho\ket+}
+\Stacco
+An $X$ flip leaves $\ket+$ unchanged. A $Z$ flip turns it into $\ket-$, orthogonal to the initial state. The two channels therefore give different curves as $p$ varies.%
+}{.411}{%
+\InColonna{m08:017:fedelta-rispetto-a-uno-stato-puro}{5.8}%
+}%
+}{%
+Characterizing a channel requires more than one preparation. With $\ket+$ as the only input, an $X$ error goes unnoticed.%
+}
+\note{L8-07. Fidelity with respect to a pure state.}
+\end{frame}
+
+% SLIDE [slide18] — A pure state can be orthogonal to the target
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{A pure state can be orthogonal to the target}{m08.slide18}
+\begin{frame}[label=slide18]{A pure state can be orthogonal to the target}
+\Testata{18}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+After a random phase flip, the state is a mixture of $\ket+$ and $\ket-$ with weights $1-p$ and $p$. The purity depends on the spectrum of the mixture.
+\Stacco
+\Calcolo{P=(1-p)^2+p^2,\qquad F=1-p}
+\Stacco
+For $p=1$ the final state is always $\ket-$. The purity returns to one, while the fidelity drops to zero.%
+}{.411}{%
+\InColonna{m08:018:uno-stato-puro-puo-essere-ortogonale-al-bersag}{5.8}%
+}%
+}{%
+At $p=1/2$ both $P$ and $F$ equal $1/2$. Their equality at that point does not make the two quantities interchangeable.%
+}
+\note{L8-07. A pure state can be orthogonal to the target.}
+\end{frame}
+
+% SLIDE [slide19] — Majority voting on an odd block
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{Majority voting on an odd block}{m08.slide19}
+\begin{frame}[label=slide19]{Majority voting on an odd block}
+\Testata{19}{\insertframetitle}
+\Lezione{%
+A block of $n=2t+1$ qubits tolerates up to $t$ flips. With independent errors of equal probability $p$, the number $K$ of flips follows a binomial distribution.
+\Stacco
+\Calcolo{f_n(p)=\Pr(K\ge t+1)=\sum_{k=t+1}^{n}\binom nk p^k(1-p)^{n-k}}
+\Stacco
+For five qubits, the first unfavorable event has three errors. The ten triples of wires give the term $10p^3(1-p)^2$. The five quadruples and the case with five errors are then added.%
+}{%
+For small $p$ the leading term of the expansion is $\binom{2t+1}{t+1}p^{t+1}$. The coefficient counts the minimal configurations that exceed the capability of the code.%
+}
+\note{L8-08. Majority voting on an odd block.}
+\end{frame}
+
+% SLIDE [slide20] — The same noise on different blocks
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{The same noise on different blocks}{m08.slide20}
+\begin{frame}[label=slide20]{The same noise on different blocks}
+\Testata{20}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We fix $p=0.1$ and consider a single memory window. The parity readout and the recovery are ideal.
+\Stacco
+\Calcolo{f_5(p)=10p^3-15p^4+6p^5}
+\Stacco
+Going from three to five qubits, the rate drops from $0.028$ to $0.00856$. In the model considered, this saves about 19 errors per thousand blocks.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Wires & Errors tolerated & $f_n(0.1)$\\\midrule
+1 & 0 & 0.100000\\
+3 & 1 & 0.028000\\
+5 & 2 & 0.008560\\
+7 & 3 & 0.002728\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+The comparison keeps the probability per wire fixed. If the waiting time or the gate errors increase, the calculation must be revised.%
+}
+\note{L8-08. The same noise on different blocks.}
+\end{frame}
+
+% SLIDE [slide21] — The distance from threshold
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{The distance from threshold}{m08.slide21}
+\begin{frame}[label=slide21]{The distance from threshold}
+\Testata{21}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+The variable $u_\ell=c\,p_\ell$ turns the quadratic recurrence into a sequence of squares. At each level the exponent of the initial value doubles.
+\Stacco
+\Calcolo{u_{\ell+1}=u_\ell^2,\qquad u_\ell=u_0^{2^\ell}}
+\Stacco
+With $u_0=0.95$, after four levels about $0.440$ remains. Starting from $0.5$, we drop instead to about $0.0000153$.%
+}{.411}{%
+\InColonna{m08:021:la-distanza-dalla-soglia}{5.8}
+\Didascalia{The allowed levels are integers.}%
+}%
+}{%
+The two sequences converge to zero at very different rates. The initial distance from threshold affects the number of levels required.%
+}
+\note{L8-09. The distance from threshold.}
+\end{frame}
+
+% SLIDE [slide22] — The first level that reaches the target
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{The first level that reaches the target}{m08.slide22}
+\begin{frame}[label=slide22]{The first level that reaches the target}
+\Testata{22}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We fix $c=100$ and ask for $p_\ell\le10^{-15}$. For $0<u_0<1$ the condition is equivalent to a lower bound on $2^\ell$.
+\Stacco
+\Calcolo{u_0^{2^\ell}\le10^{-13}\quad\Longleftrightarrow\quad 2^\ell\ge\frac{\ln(10^{-13})}{\ln u_0}}
+\Stacco
+For $u_0=0.1$ four levels are needed. For $u_0=0.95$ ten are needed. In both cases the result is also checked at the previous level.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}$u_0$ & Minimum allowed $2^\ell$ & Level\\\midrule
+0.10 & 16 & 4\\
+0.50 & 64 & 6\\
+0.90 & 512 & 9\\
+0.95 & 1\,024 & 10\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+If $u_0\ge1$ the model does not reduce the error. A search for the minimum level must distinguish this case from an iteration limit set too low.%
+}
+\note{L8-09. The first level that reaches the target.}
+\end{frame}
+
+% SLIDE [slide23] — Noise accumulated with depth
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{Noise accumulated with depth}{m08.slide23}
+\begin{frame}[label=slide23]{Noise accumulated with depth}
+\Testata{23}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Between two ideal readouts we apply the depolarizing channel of \Rimando{slide7}{page 7} $d$ times. At each step the difference between $\rho$ and $I/2$ shrinks by a factor $1-p$.
+\Stacco
+\Calcolo{\rho_d-I/2=(1-p)^d(\rho_0-I/2)}
+\Stacco
+For a pure input the fidelity is $F_d=[1+(1-p)^d]/2$. The component that decays to zero for $p>0$ is the contrast $2F_d-1$.%
+}{.411}{%
+\InColonna{m08:023:il-rumore-accumulato-con-la-profondita}{5.8}%
+}%
+}{%
+As the state approaches $I/2$, the probability of finding the target tends to $1/2$.%
+}
+\note{L8-10. Noise accumulated with depth.}
+\end{frame}
+
+% SLIDE [slide24] — A useful depth for the memory
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{A useful depth for the memory}{m08.slide24}
+\begin{frame}[label=slide24]{A useful depth for the memory}
+\Testata{24}{\insertframetitle}
+\Lezione{%
+We fix the minimum fidelity at $0.90$ and the channel parameter at $0.01$. The memory is acceptable as long as the contrast stays at or above $0.80$.
+\Stacco
+\Calcolo{0.99^d\ge0.80\quad\Longrightarrow\quad d\le\frac{\ln 0.80}{\ln 0.99}\simeq22.20}
+\Stacco
+After 22 steps we have $F_{22}\simeq0.9008$. After 23 steps it drops to $F_{23}\simeq0.8968$.%
+}{%
+Here one step corresponds to one application of the channel. Translating the result into time requires knowing the duration of each step.%
+}
+\note{L8-10. A useful depth for the memory.}
+\end{frame}
+
+% SLIDE [slide25] — A fault that involves the neighbor
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{A fault that involves the neighbor}{m08.slide25}
+\begin{frame}[label=slide25]{A fault that involves the neighbor}
+\Testata{25}{\insertframetitle}
+\Lezione{%
+Three wires form a ring. The triggers on the three wires are independent, each with probability $p$. Each trigger also flips the next wire with conditional probability $r$.
+\Stacco
+\Calcolo{p_{\rm wire}=p(1-pr)+(1-p)pr}
+\Stacco
+A wire changes if it receives exactly one flip, either its own or its neighbor’s. Two flips on the same wire cancel because $X^2=I$.%
+}{%
+With $p=0.1$ and $r=0.5$ the marginal probability per wire rises to $0.14$. To isolate the effect of the correlations, equal marginals must be compared.%
+}
+\note{L8-11. A fault that involves the neighbor.}
+\end{frame}
+
+% SLIDE [slide26] — The same probability per wire
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{The same probability per wire}{m08.slide26}
+\begin{frame}[label=slide26]{The same probability per wire}
+\Testata{26}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Consider a second model. With probability $r$ a single error bit is drawn for all the wires. In the other cases three independent bits are drawn. Each draw equals one with probability $p$.
+\Stacco
+\Calcolo{P_{\rm L}=r\,p+(1-r)f_3(p)}
+\Stacco
+If $p=0.1$ and $r=0.5$, the logical probability rises from $0.028$ to $0.064$ while $p$ stays the same on each wire.%
+}{.411}{%
+\InColonna{m08:026:la-stessa-probabilita-per-filo}{5.8}
+\Didascalia{The fraction of trials with a common error ranges from zero to one.}%
+}%
+}{%
+A common flip exchanges the logical codewords and leaves both parities unchanged. The syndrome stays $00$.%
+}
+\note{L8-11. The same probability per wire.}
+\end{frame}
+
+% SLIDE [slide27] — The simulator’s memory
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{The simulator’s memory}{m08.slide27}
+\begin{frame}[label=slide27]{The simulator’s memory}
+\Testata{27}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A register of $n$ qubits requires $2^n$ complex amplitudes. A density matrix stored in full contains the square of that number of elements.
+\Stacco
+\Calcolo{B_{\psi}=16\cdot2^n,\qquad B_\rho=16\cdot4^n}
+\Stacco
+The formulas give the bytes taken up by the data alone, using 16 bytes per complex number. One more qubit doubles the vector and quadruples the matrix.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Qubits & Vector & Matrix\\\midrule
+10 & 16 KiB & 16 MiB\\
+12 & 64 KiB & 256 MiB\\
+14 & 256 KiB & 4 GiB\\
+15 & 512 KiB & 16 GiB\\
+\bottomrule\end{tabular}}
+\Didascalia{$1\,\mathrm{GiB}=2^{30}$ bytes.}%
+}%
+}{%
+With 8 GiB available, the vector alone reaches 29 qubits and the matrix 14. An actual computation also needs working space and memory for the program.%
+}
+\note{L8-12. The simulator’s memory.}
+\end{frame}
+
+% SLIDE [slide28] — Averaging over random trajectories
+\renewcommand{\ParteCorrente}{SIZE AND DEPTH}
+\pdfbookmark[1]{Averaging over random trajectories}{m08.slide28}
+\begin{frame}[label=slide28]{Averaging over random trajectories}
+\Testata{28}{\insertframetitle}
+\Lezione{%
+To simulate the phase channel we can draw one of two gates, $I$ or $Z$, at each step. Each run stores a state vector. To estimate an observable $A$, the final expectation values are averaged.
+\Stacco
+\Calcolo{\widehat a=\frac1N\sum_{j=1}^N\bra{\psi_j}A\ket{\psi_j}}
+\Stacco
+If we start from $\ket+$ and apply the channel once, each trajectory gives $X$ the value $+1$ or $-1$. The expected mean is $1-2p$.%
+}{%
+With independent trajectories the standard deviation of the mean is $2\sqrt{p(1-p)/N}$. A sequential simulation uses less memory at the cost of statistical uncertainty.%
+}
+\note{L8-12. Averaging over random trajectories.}
+\end{frame}
+
+% CHAPTER 03 — Circuits and measurements
+\renewcommand{\Precedente}{slide16}
+\renewcommand{\Successivo}{slide42}
+% SLIDE [slide29] — Circuits and measurements
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[0]{Circuits and measurements}{cap3}
+\begin{frame}[label=slide29]{Circuits and measurements}
+\begin{PaginaACQ}
+\TitoloParte{29}{03}{Circuits and\\\TitoliACQ measurements}{From gates to\\experimental counts}
+\QuadroParte{m08:032:il-circuito-di-estrazione-della-sindrome}{Two ancillas to read the parities}
+\PaginaParte{533}{slide30}{30}{How many times the channel acts}
+\PaginaParte{581}{slide38}{38}{The budget of a three-qubit memory}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide30] — How many times the channel acts
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{How many times the channel acts}{m08.slide30}
+\begin{frame}[label=slide30]{How many times the channel acts}
+\Testata{30}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+The circuit prepares $\ket+$ with $H$, runs $d$ pairs $XX$, and closes with $H$. In the ideal circuit every pair cancels. The noise model assigns a channel to each $X$ and $H$ gate executed.
+\Stacco
+\Calcolo{P(0)=\frac{1+(1-p)^m}{2}}
+\Stacco
+If all gates remain in the circuit, $m=2d+2$. For $d=5$ and $p=0.01$ we predict $P(0)\simeq0.9432$. Counting only the ten $X$ gates would give $0.9522$ instead.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Pairs $d$ & Gates $m$ & $P(0)$\\\midrule
+0 & 2 & 0.99005\\
+5 & 12 & 0.9432\\
+25 & 52 & 0.7965\\
+50 & 102 & 0.6794\\
+\bottomrule\end{tabular}}
+\Didascalia{The count includes every gate.}%
+}%
+}{%
+When comparing with Qiskit Aer, count the instructions after compilation. Optimization can remove pairs of gates and change the number of times the channel is applied.%
+}
+\note{L8-13. How many times the channel acts.}
+\end{frame}
+
+% SLIDE [slide31] — From the expected value to the counts
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{From the expected value to the counts}{m08.slide31}
+\begin{frame}[label=slide31]{From the expected value to the counts}
+\Testata{31}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+If $k$ of the $N$ independent runs give zero, the observed frequency is $\hat F=k/N$. Its spread depends on the theoretical probability $F$ and on the number of trials.
+\Stacco
+\Calcolo{\sigma_{\hat F}=\sqrt{\frac{F(1-F)}N}}
+\Stacco
+With $F\simeq0.9432$ and $N=8192$ the standard deviation is about $0.00256$. A deviation of $0.009$ is more than three times this value.%
+}{.411}{%
+\InColonna{m08:031:dal-valore-atteso-ai-conteggi}{5.8}
+\Didascalia{Quadrupling the sample halves the standard deviation.}%
+}%
+}{%
+Before enlarging the sample, compare the executed circuit, the noisy gates, and the channel parameter. More trials reduce random fluctuations.%
+}
+\note{L8-13. From the expected value to the counts.}
+\end{frame}
+
+% SLIDE [slide32] — The syndrome extraction circuit
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{The syndrome extraction circuit}{m08.slide32}
+\begin{frame}[label=slide32]{The syndrome extraction circuit}
+\Testata{32}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We prepare two ancilla qubits in $\ket0$. The first receives two CNOTs controlled by $q_0$ and $q_1$. The second is controlled by $q_1$ and $q_2$.
+\Stacco
+\Calcolo{\ket{q_0q_1q_2}\ket{00}\longmapsto\ket{q_0q_1q_2}\ket{s_{01}s_{12}}}
+\Stacco
+We measure only the ancillas. For a flip on the central wire, both return one.%
+}{.411}{%
+\InColonna{m08:032:il-circuito-di-estrazione-della-sindrome}{5.8}%
+}%
+}{%
+Check which classical bit appears on the left in the output string. A test with an error on wire 0 reveals a swap.%
+}
+\note{L8-14. The syndrome extraction circuit.}
+\end{frame}
+
+% SLIDE [slide33] — Coherence after the parity readout
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{Coherence after the parity readout}{m08.slide33}
+\begin{frame}[label=slide33]{Coherence after the parity readout}
+\Testata{33}{\insertframetitle}
+\Lezione{%
+A flip on the central wire turns the two logical codewords into $010$ and $101$. The ancillas take the same state for both components.
+\Stacco
+\Calcolo{\alpha\ket{010}\ket{11}+\beta\ket{101}\ket{11}=(\alpha\ket{010}+\beta\ket{101})\ket{11}}
+\Stacco
+The measurement returns $11$ with certainty. Applying $X_1$ to the register restores the initial superposition, including the relative phase between $\alpha$ and $\beta$.%
+}{%
+To check the phase, also prepare $\ket{-_{\rm L}}=(\ket{000}-\ket{111})/\sqrt2$. After recovery the product $X_0X_1X_2$ must have expectation value $-1$.%
+}
+\note{L8-14. Coherence after the parity readout.}
+\end{frame}
+
+% SLIDE [slide34] — The cost of a measurement cycle
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{The cost of a measurement cycle}{m08.slide34}
+\begin{frame}[label=slide34]{The cost of a measurement cycle}
+\Testata{34}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Extracting two parities takes four CNOTs. Under ideal conditions, gates that act on disjoint pairs can share the same time slot.
+\Stacco
+\Calcolo{D_{\rm CX}\ge2}
+\Stacco
+The central wire takes part in two gates. The table shows how to reach the limit if all the required pairs are connected and disjoint operations can proceed together.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Layer & Ancilla $a$ & Ancilla $b$\\\midrule
+1 & $q_0\to a$ & $q_1\to b$\\
+2 & $q_1\to a$ & $q_2\to b$\\
+\bottomrule\end{tabular}}
+\Didascalia{The arrow goes from the control to the target of each CNOT.}%
+}%
+}{%
+The count covers the extraction only. Preparation, readout, reset, and recovery contribute separately to the duration of the cycle.%
+}
+\note{L8-15. The cost of a measurement cycle.}
+\end{frame}
+
+% SLIDE [slide35] — How much noise recovery can introduce
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{How much noise recovery can introduce}{m08.slide35}
+\begin{frame}[label=slide35]{How much noise recovery can introduce}
+\Testata{35}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Suppose each CNOT has fault probability $g$ and the other steps are ideal. The probability of at least one fault in the four gates is at most $4g$.
+\Stacco
+\Calcolo{P_{\rm failure}\le f_3(p)+4g}
+\Stacco
+With $p=0.01$ we have $f_3=0.000298$. The bound is below $p$ if $g<0.0024255$. In this range the comparison guarantees an advantage.%
+}{.411}{%
+\InColonna{m08:035:quanto-rumore-puo-introdurre-il-recupero}{5.8}%
+}%
+}{%
+This is a sufficient condition. Above the bound, one must study which faults propagate to the logical data.%
+}
+\note{L8-15. How much noise recovery can introduce.}
+\end{frame}
+
+% SLIDE [slide36] — Three representations of the same parity
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{Three representations of the same parity}{m08.slide36}
+\begin{frame}[label=slide36]{Three representations of the same parity}
+\Testata{36}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+In a matrix simulation, the parity of two wires corresponds to the observable $Z_iZ_j$. Its eigenvalue is $+1$ for equal bits and $-1$ for different bits.
+\Stacco
+\Calcolo{\Pi_s=\frac{I+(-1)^s Z_iZ_j}{2},\qquad s\in\{0,1\}}
+\Stacco
+A circuit can transfer the parity to an ancilla. A high-level description can express the joint measurement directly.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lc@{}}\toprule\rowcolor{fondoA}Environment & Parity\\\midrule
+C++ & Matrix products\\
+Qiskit & CNOT and readout\\
+Q\# & Measurement of $ZZ$\\
+\bottomrule\end{tabular}}
+\Didascalia{Three choices of representation for the same experiment.}%
+}%
+}{%
+A comparison between implementations must specify both the bit returned and the state of the data conditioned on the outcome.%
+}
+\note{L8-16. Three representations of the same parity.}
+\end{frame}
+
+% SLIDE [slide37] — A common test for the three implementations
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{A common test for the three implementations}{m08.slide37}
+\begin{frame}[label=slide37]{A common test for the three implementations}
+\Testata{37}{\insertframetitle}
+\Lezione{%
+We prepare $\ket{\psi_{\rm L}}=(\ket{000}+i\ket{111})/\sqrt2$ and apply $X_0$. With the ordering chosen on \Rimando{slide11}{page 11}, the predicted syndrome is $10$.
+\Stacco
+\Calcolo{\ket{\psi_{\rm err}}=\frac{\ket{100}+i\ket{011}}{\sqrt2}}
+\Stacco
+After recovery we invert the encoding. On the first qubit we apply $S^\dagger$ and then $H$, with $S=\mathrm{diag}(1,i)$. The readout must return zero with certainty.%
+}{%
+If the phase has been lost and an equal mixture remains, the same test gives zero in only half of the trials.%
+}
+\note{L8-16. A common test for the three implementations.}
+\end{frame}
+
+% SLIDE [slide38] — The budget of a three-qubit memory
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{The budget of a three-qubit memory}{m08.slide38}
+\begin{frame}[label=slide38]{The budget of a three-qubit memory}
+\Testata{38}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A memory stores one logical qubit and reads the parities once. With two distinct ancillas the register reaches five simultaneous qubits.
+\Stacco
+\Calcolo{Q_{\rm peak}=3+2=5}
+\Stacco
+Encoding requires two CNOTs. Extraction requires four more. We use two classical bits to record the outcome and at most one $X$ correction.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Operation & CNOT & Readouts\\\midrule
+Encoding & 2 & 0\\
+Syndrome & 4 & 2\\
+Recovery & 0 & 0\\
+Total & 6 & 2\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+The number of simultaneous qubits and the number of operations answer different questions. For the former, what counts is how long each wire is in use.%
+}
+\note{L8-17. Self-contained example of a quantum memory.}
+\end{frame}
+
+% SLIDE [slide39] — Reusing a single ancilla
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{Reusing a single ancilla}{m08.slide39}
+\begin{frame}[label=slide39]{Reusing a single ancilla}
+\Testata{39}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We read the first parity, store the outcome, and return the ancilla to $\ket0$. The same wire can now collect the second parity.
+\Stacco
+\Calcolo{Q_{\rm peak}=3+1=4}
+\Stacco
+The four CNOTs share the ancilla and must be carried out in sequence. Meanwhile the three data wires remain exposed to noise.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Resource & Two ancillas & One\\\midrule
+Peak qubits & 5 & 4\\
+CNOT & 4 & 4\\
+CNOT layers & 2 & 4\\
+Serial readouts & 1 & 2\\
+\bottomrule\end{tabular}}
+\Didascalia{A single extraction is considered.}%
+}%
+}{%
+Choosing between the two solutions also requires measuring the time taken by the mid-circuit readout and by the reset.%
+}
+\note{L8-17. Self-contained example of a quantum memory.}
+\end{frame}
+
+% SLIDE [slide40] — A reproducible protocol
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{A reproducible protocol}{m08.slide40}
+\begin{frame}[label=slide40]{A reproducible protocol}
+\Testata{40}{\insertframetitle}
+\Lezione{%
+We prepare $\ket{0_{\rm L}}$ and simulate independent flips with $p=0.1$. For each of the 200\,000 trials we record whether the majority returns one. The analytical reference is $f_3(p)=0.028$.
+\Stacco
+\Calcolo{\mathbb E[K]=N f_3(p)=5\,600,\qquad \sigma_K=\sqrt{N f_3(p)(1-f_3(p))}\simeq73.8}
+\Stacco
+The number 5\,600 is the expected count. The simulation report should state the count obtained, the generator, the seed, the versions, and the decision rule.%
+}{%
+A second series with a different seed checks the stability of the result. Keeping the raw counts allows the frequencies to be recomputed.%
+}
+\note{L8-18. A reproducible protocol.}
+\end{frame}
+
+% SLIDE [slide41] — How to read a numerical comparison
+\renewcommand{\ParteCorrente}{CIRCUITS AND MEASUREMENTS}
+\pdfbookmark[1]{How to read a numerical comparison}{m08.slide41}
+\begin{frame}[label=slide41]{How to read a numerical comparison}
+\Testata{41}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+For a given experiment we distinguish the exact prediction from the estimate obtained from a sample. As a teaching example we use a hypothetical count of 5\,680 errors.
+\Stacco
+\Calcolo{\hat f=\frac{5680}{200\,000}=0.0284}
+\Stacco
+Compared with the prediction on \Rimando{slide40}{page 40}, the deviation is 80 errors, about $1.08$ standard deviations. The value is compatible with the expected fluctuations.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lc@{}}\toprule\rowcolor{fondoA}Quantity & Value\\\midrule
+Tests & 200\,000\\
+Expected errors & 5\,600\\
+Example & 5\,680\\
+Deviation & 80\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+The compatibility concerns the model and the sample described. A measurement on a device also requires the executed circuit and the acquisition conditions.%
+}
+\note{L8-18. How to read a numerical comparison.}
+\end{frame}
+
+% CHAPTER 04 — Checking the models
+\renewcommand{\Precedente}{slide29}
+\renewcommand{\Successivo}{slide55}
+% SLIDE [slide42] — Checking the models
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[0]{Checking the models}{cap4}
+\begin{frame}[label=slide42]{Checking the models}
+\begin{PaginaACQ}
+\TitoloParte{42}{04}{Checking the\\\TitoliACQ models}{Controls, phase errors,\\and decoherence}
+\QuadroParte{m08:045:un-errore-di-fase-invisibile-alle-parita}{The basis of the code changes the error rate}
+\PaginaParte{533}{slide43}{43}{Choosing the baseline for comparison}
+\PaginaParte{581}{slide53}{53}{The environment keeps information about the qubit}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide43] — Choosing the baseline for comparison
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{Choosing the baseline for comparison}{m08.slide43}
+\begin{frame}[label=slide43]{Choosing the baseline for comparison}
+\Testata{43}{\insertframetitle}
+\Lezione{%
+A simulation claims to compare one qubit with a corrected block. In both branches it generates three noisy bits and returns the majority vote.
+\Stacco
+\Calcolo{P_{\rm A}=P_{\rm B}=f_3(p)}
+\Stacco
+The statistics computed on the two branches coincide by construction. Any difference between the samples reflects only the fluctuations of the trials.%
+}{%
+To measure the advantage of encoding, the control branch must store and read a single qubit for the same interval.%
+}
+\note{L8-19. Choosing the baseline for comparison.}
+\end{frame}
+
+% SLIDE [slide44] — A control test with known numbers
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{A control test with known numbers}{m08.slide44}
+\begin{frame}[label=slide44]{A control test with known numbers}
+\Testata{44}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We choose $p=0.2$. For each trial we generate one flip in the single-qubit branch and three independent flips in the encoded branch.
+\Stacco
+\Calcolo{f_3(0.2)=0.104}
+\Stacco
+Over a thousand trials we expect 200 errors in the control and 104 in the block. If both give about 104, the readout rule of the control should be inspected.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Branch & $P_{\rm err}$ & Expected per thousand\\\midrule
+One wire & 0.200 & 200\\
+Three wires & 0.104 & 104\\
+Difference & 0.096 & 96\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+At $p=1/2$ the two branches give the same rate even if the program is correct. A test sensitive to the defect requires an interior value different from $1/2$.%
+}
+\note{L8-19. A control test with known numbers.}
+\end{frame}
+
+% SLIDE [slide45] — A phase error invisible to the parities
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{A phase error invisible to the parities}{m08.slide45}
+\begin{frame}[label=slide45]{A phase error invisible to the parities}
+\Testata{45}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A $Z$ flip on any wire leaves $\ket{000}$ unchanged and changes the sign of $\ket{111}$. The two parities stay even. The logical effect depends on the number of phase flips.
+\Stacco
+\Calcolo{P_{Z,{\rm L}}=3p(1-p)^2+p^3=3p-6p^2+4p^3}
+\Stacco
+With independent errors the sign changes if one or three events occur. For $p=0.1$ the probability is $0.244$.%
+}{.411}{%
+\InColonna{m08:045:un-errore-di-fase-invisibile-alle-parita}{5.8}%
+}%
+}{%
+The factor of three holds to first order for small $p$. At finite noise, an even number of flips cancels out.%
+}
+\note{L8-20. A phase error invisible to the parities.}
+\end{frame}
+
+% SLIDE [slide46] — Changing basis to protect the phase
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{Changing basis to protect the phase}{m08.slide46}
+\begin{frame}[label=slide46]{Changing basis to protect the phase}
+\Testata{46}{\insertframetitle}
+\Lezione{%
+We apply $H$ to each wire after the encoding. The two codewords become $\ket{+++}$ and $\ket{---}$. In this basis $Z$ exchanges the symbols $+$ and $-$.
+\Stacco
+\Calcolo{HZH=X,\qquad HXH=Z}
+\Stacco
+Before reading the parities we can return to the computational basis. A single phase flip then appears as a bit flip, which the code corrects.%
+}{%
+For independent phase noise alone with $p=0.1$, the logical rate drops to $0.028$. The added Hadamards are assumed ideal.%
+}
+\note{L8-20. Changing basis to protect the phase.}
+\end{frame}
+
+% SLIDE [slide47] — A measurement that reveals the data
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{A measurement that reveals the data}{m08.slide47}
+\begin{frame}[label=slide47]{A measurement that reveals the data}
+\Testata{47}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We prepare $\ket{+_{\rm L}}$. If a CNOT copies the first bit of the register onto an ancilla initially at zero, the two logical components leave distinct traces.
+\Stacco
+\Calcolo{\ket{\Psi}=\frac{\ket{000}\ket0+\ket{111}\ket1}{\sqrt2}}
+\Stacco
+Discarding the readout result yields a mixture of the two logical codewords. The off-diagonal elements vanish because $\langle0|1\rangle=0$.%
+}{.411}{%
+\InColonna{m08:047:una-misura-che-rivela-il-dato}{5.8}
+\Didascalia{Reduced matrix in the logical basis $\ket{000},\ket{111}$ before and after the interaction with the ancilla.}%
+}%
+}{%
+Even without reading the ancilla, ignoring it produces the same reduced matrix. To recover the coherence before the readout, the CNOT can be inverted.%
+}
+\note{L8-21. A measurement that reveals the data.}
+\end{frame}
+
+% SLIDE [slide48] — Which state is checked after the measurement
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{Which state is checked after the measurement}{m08.slide48}
+\begin{frame}[label=slide48]{Which state is checked after the measurement}
+\Testata{48}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A readout of the first bit leaves, conditioned on the outcome, the pure state $\ket{000}$ or $\ket{111}$. Both have squared overlap $1/2$ with the target $\ket{+_{\rm L}}$.
+\Stacco
+\Calcolo{F=\bra{+_{\rm L}}\rho\ket{+_{\rm L}}}
+\Stacco
+A measurement of the parity instead returns zero for both components. The register keeps the entire superposition.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}State & Purity & Fidelity\\\midrule
+Parity measured & 1 & 1\\
+First bit known & 1 & $1/2$\\
+Outcome ignored & $1/2$ & $1/2$\\
+\bottomrule\end{tabular}}
+\Didascalia{The target is the initial superposition.}%
+}%
+}{%
+Checking only the purity of each branch would also accept a readout that destroys the phase. Verify the fidelity with the target.%
+}
+\note{L8-21. Which state is checked after the measurement.}
+\end{frame}
+
+% SLIDE [slide49] — A channel that loses probability
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{A channel that loses probability}{m08.slide49}
+\begin{frame}[label=slide49]{A channel that loses probability}
+\Testata{49}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+In the bit channel we mistakenly replace $\sqrt p\,X$ with $pX$. The coefficient enters twice in the product that determines the trace.
+\Stacco
+\Calcolo{K_0^\dagger K_0+K_1^\dagger K_1=(1-p+p^2)I}
+\Stacco
+At $p=0.1$ any normalized state comes out with trace $0.91$. If one renormalizes without examining the cause, the effective weight of the flip becomes $0.01/0.91$.%
+}{.411}{%
+\InColonna{m08:049:un-canale-che-perde-probabilita}{5.8}%
+}%
+}{%
+A complete set of operators for a deterministic channel must preserve the trace for every input. The check is made before the simulation.%
+}
+\note{L8-22. A channel that loses probability.}
+\end{frame}
+
+% SLIDE [slide50] — A single outcome can have trace less than one
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{A single outcome can have trace less than one}{m08.slide50}
+\begin{frame}[label=slide50]{A single outcome can have trace less than one}
+\Testata{50}{\insertframetitle}
+\Lezione{%
+The projective measurement in the computational basis has two operators $P_b=\ket b\bra b$. If we keep only the zero outcome, we obtain a state still to be normalized.
+\Stacco
+\Calcolo{\tilde\rho_0=P_0\rho P_0,\qquad p_0=\mathrm{Tr}(\tilde\rho_0)}
+\Stacco
+For $\rho=\ket+\bra+$ the trace is $1/2$. Conditioning on zero, the state is $\tilde\rho_0/p_0=\ket0\bra0$. The sum of the two branches has trace one.%
+}{%
+The division makes sense only for $p_0>0$. A branch with zero probability must be excluded from the sampling.%
+}
+\note{L8-22. A single outcome can have trace less than one.}
+\end{frame}
+
+% SLIDE [slide51] — Which assumptions the threshold depends on
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{Which assumptions the threshold depends on}{m08.slide51}
+\begin{frame}[label=slide51]{Which assumptions the threshold depends on}
+\Testata{51}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+In the quadratic model, the parameter $c$ summarizes the contribution of the pairs of faults that cause a logical error. Changing the circuit or the error distribution can also change $c$.
+\Stacco
+\Calcolo{p_{\rm threshold}=1/c}
+\Stacco
+For $p_0=0.008$ the case $c=100$ reduces the error at the first level. The case $c=200$ increases it.%
+}{.411}{%
+\InColonna{m08:051:da-quali-ipotesi-dipende-la-soglia}{5.8}%
+}%
+}{%
+To interpret a threshold, one must state the code, the recovery procedure, the noise model, and the quantity used to define failure.%
+}
+\note{L8-23. Which assumptions the threshold depends on.}
+\end{frame}
+
+% SLIDE [slide52] — The crossing point of the exact curve
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{The crossing point of the exact curve}{m08.slide52}
+\begin{frame}[label=slide52]{The crossing point of the exact curve}
+\Testata{52}{\insertframetitle}
+\Lezione{%
+For ideal repetition on three wires the exact function is $f_3(p)=3p^2-2p^3$. Keeping only the leading term, one might estimate the crossing with the line $y=p$ at $p=1/3$.
+\Stacco
+\Calcolo{3p^2-2p^3=p\ \Longleftrightarrow\ p(1-p)(1-2p)=0}
+\Stacco
+In the open interval $(0,1)$ the exact curve crosses the line at $1/2$. At $p=1/3$ it is still $7/27$, less than $1/3$.%
+}{%
+The rare-error approximation loses accuracy precisely in the region where the crossing is sought.%
+}
+\note{L8-23. The crossing point of the exact curve.}
+\end{frame}
+
+% SLIDE [slide53] — The environment keeps information about the qubit
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{The environment keeps information about the qubit}{m08.slide53}
+\begin{frame}[label=slide53]{The environment keeps information about the qubit}
+\Testata{53}{\insertframetitle}
+\Lezione{%
+An interaction correlates the basis states of the qubit with two normalized states of the environment. Suppose the interaction leaves the populations unchanged.
+\Stacco
+\Calcolo{\ket{\Psi}=\alpha\ket0\ket{e_0}+\beta\ket1\ket{e_1}}
+\Stacco
+After the partial trace over the environment, the element $\rho_{01}$ equals $\alpha\beta^*\langle e_1|e_0\rangle$. If the environment states are orthogonal, the local coherence vanishes.%
+}{%
+The overall state can remain pure while the purity of the qubit alone decreases. The effect arises from the correlations with the environment.%
+}
+\note{L8-24. The environment keeps information about the qubit.}
+\end{frame}
+
+% SLIDE [slide54] — The visibility measures an overlap
+\renewcommand{\ParteCorrente}{CHECKING THE MODELS}
+\pdfbookmark[1]{The visibility measures an overlap}{m08.slide54}
+\begin{frame}[label=slide54]{The visibility measures an overlap}
+\Testata{54}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We prepare the qubit with amplitudes of equal modulus. In the interference experiment, the modulus of $\eta=\langle e_1|e_0\rangle$ sets the visibility. The phase of $\eta$ shifts the fringe.
+\Stacco
+\Calcolo{V=|\eta|,\qquad P=\frac{1+|\eta|^2}{2}}
+\Stacco
+If $\ket{e_0}=\ket0$ and $\ket{e_1}=\cos\theta\ket0+\sin\theta\ket1$, for $\theta=\pi/3$ we have $V=1/2$ and $P=5/8$.%
+}{.411}{%
+\InColonna{m08:054:la-visibilita-misura-una-sovrapposizione}{5.8}%
+}%
+}{%
+These relations assume balanced populations, ideal readout, and loss of coherence only. An initial imbalance changes the visibility.%
+}
+\note{L8-24. The visibility measures an overlap.}
+\end{frame}
+
+% CHAPTER 05 — Memory and characterization
+\renewcommand{\Precedente}{slide42}
+\renewcommand{\Successivo}{slide68}
+% SLIDE [slide55] — Memory and characterization
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[0]{Memory and characterization}{cap5}
+\begin{frame}[label=slide55]{Memory and characterization}
+\begin{PaginaACQ}
+\TitoloParte{55}{05}{Memory and\\\TitoliACQ characterization}{Codes, coherence times,\\and experimental data}
+\QuadroParte{m08:058:stimare-il-tempo-di-coerenza}{An exponential model for the visibility}
+\PaginaParte{533}{slide56}{56}{The nine-qubit Shor code}
+\PaginaParte{581}{slide66}{66}{How to document a memory measurement}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [slide56] — The nine-qubit Shor code
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{The nine-qubit Shor code}{m08.slide56}
+\begin{frame}[label=slide56]{The nine-qubit Shor code}
+\Testata{56}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We group the nine wires into three blocks. We denote by $\ket{G_\pm}$ the two superpositions of three qubits that differ in the relative sign.
+\Stacco
+\Calcolo{\ket{G_\pm}=\frac{\ket{000}\pm\ket{111}}{\sqrt2}}
+\Stacco
+The logical codewords are $\ket{0_{\rm L}}=\ket{G_+}^{\otimes3}$ and $\ket{1_{\rm L}}=\ket{G_-}^{\otimes3}$. Six checks of type $ZZ$ detect bit flips within the blocks.%
+}{.411}{%
+\InColonna{m08:056:il-codice-di-shor-a-nove-qubit}{5.8}
+\Didascalia{The wires are numbered from 0 to 8. Each block contains two adjacent pairs.}%
+}%
+}{%
+The other two checks compare the signs of adjacent blocks. In total, eight independent generators are measured.%
+}
+\note{L8-25. The nine-qubit Shor code.}
+\end{frame}
+
+% SLIDE [slide57] — Two checks for the signs of the blocks
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{Two checks for the signs of the blocks}{m08.slide57}
+\begin{frame}[label=slide57]{Two checks for the signs of the blocks}
+\Testata{57}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+Let $B_j$ be the product of the three $X$ operators on block $j$. The states $\ket{G_+}$ and $\ket{G_-}$ have opposite eigenvalues for $B_j$. We use the three indices $j=1,2,3$.
+\Stacco
+\Calcolo{S_1=B_1B_2,\qquad S_2=B_2B_3}
+\Stacco
+A $Z$ on the second block changes both outcomes from $+1$ to $-1$. Any $Z$ in that block restores the sign. For a $Y$, both the bit and the phase are corrected, up to a global phase.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Block with $Z$ & $S_1$ & $S_2$\\\midrule
+None & $+1$ & $+1$\\
+First & $-1$ & $+1$\\
+Second & $-1$ & $-1$\\
+Third & $+1$ & $-1$\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+The composition $f_3(f_3(p))$ describes two nested classical majority votes. For the Shor code, the type and position of the errors are also needed.%
+}
+\note{L8-25. Two checks for the signs of the blocks.}
+\end{frame}
+
+% SLIDE [slide58] — Estimating the coherence time
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{Estimating the coherence time}{m08.slide58}
+\begin{frame}[label=slide58]{Estimating the coherence time}
+\Testata{58}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We repeat the phase scan at different waiting times. We assume an exponential visibility $V(t)=V_0 e^{-t/T_2}$ with initial value $V_0$ and zero background.
+\Stacco
+\Calcolo{T_2=\frac{t_2-t_1}{\ln[V(t_1)/V(t_2)]}}
+\Stacco
+From the synthetic data $V(0)=0.90$ and $V(40\,\mu\mathrm{s})=0.45$ we obtain $T_2=40/\ln2\simeq57.7\,\mu\mathrm{s}$.%
+}{.411}{%
+\InColonna{m08:058:stimare-il-tempo-di-coerenza}{5.8}
+\Didascalia{Time in $\mu\mathrm{s}$. The two points are hypothetical values.}%
+}%
+}{%
+With more waiting times, the exponential trend can be checked and the uncertainty of the parameter estimated. The pulse sequence determines which coherence time is measured.%
+}
+\note{L8-26. Estimating the coherence time.}
+\end{frame}
+
+% SLIDE [slide59] — How many trials to estimate a probability
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{How many trials to estimate a probability}{m08.slide59}
+\begin{frame}[label=slide59]{How many trials to estimate a probability}
+\Testata{59}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+For a binomial frequency over independent trials, $\sigma_{\hat p}\le1/(2\sqrt N)$. We require three standard deviations to fit within an absolute tolerance $\delta$.
+\Stacco
+\Calcolo{N\ge\left\lceil\frac{9}{4\delta^2}\right\rceil}
+\Stacco
+For $\delta=0.01$ the conservative criterion requires 22\,500 trials. To distinguish bit noise from phase noise, the measurement is repeated on the inputs $\ket0$ and $\ket+$ in their respective bases.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lc@{}}\toprule\rowcolor{fondoA}Tolerance $\delta$ & Tests\\\midrule
+0.050 & 900\\
+0.010 & 22\,500\\
+0.005 & 90\,000\\
+0.001 & 2\,250\,000\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+The criterion concerns a single frequency. To compare two independent estimates, the variances are added. For $T_2$ the uncertainty of the curve must be propagated.%
+}
+\note{L8-26. How many trials to estimate a probability.}
+\end{frame}
+
+% SLIDE [slide60] — The cost of ten syndrome readouts
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{The cost of ten syndrome readouts}{m08.slide60}
+\begin{frame}[label=slide60]{The cost of ten syndrome readouts}
+\Testata{60}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+A memory uses the three data wires and two reusable ancillas. Each cycle measures the two parities and records both bits. We run ten cycles after a single encoding.
+\Stacco
+\Calcolo{N_{\rm CX}=2+4\cdot10=42}
+\Stacco
+If we keep the entire sequence of outcomes, 20 classical bits are needed. The two ancillas must be reset before the next cycle.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Cycles & CNOT & Bits stored\\\midrule
+1 & 6 & 2\\
+2 & 10 & 4\\
+5 & 22 & 10\\
+10 & 42 & 20\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+The five peak qubits stay the same throughout the trial. The CNOT count excludes the final decoding and the routing operations.%
+}
+\note{L8-27. Self-contained example of a quantum memory.}
+\end{frame}
+
+% SLIDE [slide61] — The time of a repeated readout
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{The time of a repeated readout}{m08.slide61}
+\begin{frame}[label=slide61]{The time of a repeated readout}
+\Testata{61}{\insertframetitle}
+\Lezione{%
+Consider a numerical example with two CNOT layers of $0.3\,\mu\mathrm{s}$ each, a parallel readout of $1\,\mu\mathrm{s}$, and a reset of $0.4\,\mu\mathrm{s}$. The three stages take place in sequence.
+\Stacco
+\Calcolo{T_{\rm cycle}=2\cdot0.3+1+0.4=2\,\mu\mathrm{s}}
+\Stacco
+Ten cycles take $20\,\mu\mathrm{s}$ if we also reset after the last readout. Omitting the last reset brings this down to $19.6\,\mu\mathrm{s}$.%
+}{%
+These durations are hypothetical. The calculation excludes preparation, decoding, and the latency of the classical decision.%
+}
+\note{L8-27. Self-contained example of a quantum memory.}
+\end{frame}
+
+% SLIDE [slide62] — Checks on the channel simulator
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{Checks on the channel simulator}{m08.slide62}
+\begin{frame}[label=slide62]{Checks on the channel simulator}
+\Testata{62}{\insertframetitle}
+\Lezione{%
+For a deterministic channel we check the completeness of the operators. On known inputs we then verify unit trace, Hermitian symmetry, and non-negative eigenvalues within numerical tolerance.
+\Stacco
+\Calcolo{\left\lVert\sum_j K_j^\dagger K_j-I\right\rVert\le\varepsilon}
+\Stacco
+At the endpoints $p=0$ and $p=1$ the bit channel produces the identity and an $X$, respectively. We add an intermediate value to catch the wrong coefficient of \Rimando{slide49}{page 49}.%
+}{%
+The phase channel leaves $\ket0$ unchanged. To reveal its action, the inputs must include at least one superposition.%
+}
+\note{L8-28. Checks on the channel simulator.}
+\end{frame}
+
+% SLIDE [slide63] — A transformation that leaves the channel unchanged
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{A transformation that leaves the channel unchanged}{m08.slide63}
+\begin{frame}[label=slide63]{A transformation that leaves the channel unchanged}
+\Testata{63}{\insertframetitle}
+\Lezione{%
+We multiply each operator $K_j$ by a factor $e^{i\theta_j}$ of modulus one. In the product with the adjoint, the two phase factors cancel.
+\Stacco
+\Calcolo{(e^{i\theta_j}K_j)\rho(e^{i\theta_j}K_j)^\dagger=K_j\rho K_j^\dagger}
+\Stacco
+A test that compares the elements of the two lists may flag a difference even if all the outputs coincide. We compare the actions on the density matrices.%
+}{%
+For a qubit, the projectors onto $\ket0,\ket1,\ket+$ and $(\ket0+i\ket1)/\sqrt2$ span the real space of Hermitian matrices. They suffice to compare two linear maps on all states.%
+}
+\note{L8-28. A transformation that leaves the channel unchanged.}
+\end{frame}
+
+% SLIDE [slide64] — What the calculation proves
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{What the calculation proves}{m08.slide64}
+\begin{frame}[label=slide64]{What the calculation proves}
+\Testata{64}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+In the model with three independent flips the logical rate is $3p^2-2p^3$. The derivation adds the probabilities of disjoint events and holds for every $p$ in the allowed interval.
+\Stacco
+\Calcolo{f_3(0.1)=0.028}
+\Stacco
+The simulation can check whether an implementation reproduces that value. A measurement on a physical circuit introduces further assumptions about the preparation, the noise, and the readout.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lc@{}}\toprule\rowcolor{fondoA}Source & What is checked\\\midrule
+Calculation & Assumptions and steps\\
+Simulation & Implementation\\
+Measurement & Physical behavior\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+To carry the prediction over to a real memory, one must verify the independence of the errors and estimate the recovery faults.%
+}
+\note{L8-29. What the calculation proves.}
+\end{frame}
+
+% SLIDE [slide65] — Two models with the same local error
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{Two models with the same local error}{m08.slide65}
+\begin{frame}[label=slide65]{Two models with the same local error}
+\Testata{65}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+We measure a flip rate of $10\%$ on each wire. The independent model and the common-error model of \Rimando{slide26}{page 26} both reproduce that local value.
+\Stacco
+\Calcolo{\Pr(E_0=1,E_1=1)=r\,p+(1-r)p^2}
+\Stacco
+For $r=1/2$ the expected frequency of two simultaneous errors on the first two wires is $0.055$. In the independent model it is $0.01$.%
+}{.411}{%
+\InColonna{m08:065:due-modelli-con-lo-stesso-errore-locale}{5.8}
+\Didascalia{The error probability of each wire stays at 10\%.}%
+}%
+}{%
+To check this prediction, a known codeword is prepared and the three outcomes are recorded in the same trial. Three separate histograms lose the joint information.%
+}
+\note{L8-29. Two models with the same local error.}
+\end{frame}
+
+% SLIDE [slide66] — How to document a memory measurement
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{How to document a memory measurement}{m08.slide66}
+\begin{frame}[label=slide66]{How to document a memory measurement}
+\Testata{66}{\insertframetitle}
+\Lezione{%
+The report must state which state is stored, for how long, and how an error is recognized. A reproducible comparison describes the control and the encoded block separately.
+\Stacco
+\Calcolo{\widehat\Delta=\frac{K_{\rm control}}{N_{\rm control}}-\frac{K_{\rm block}}{N_{\rm block}}}
+\Stacco
+For each branch, report the number of errors $K$ and the number of trials $N$. A positive value of $\widehat\Delta$ indicates an advantage of the block in the sample. Attach the compiled circuit, the channel parameters, and the raw data.%
+}{%
+State for every number whether it comes from a calculation, a simulation, or a measurement. Make explicit which times and which operations are included in the cost.%
+}
+\note{L8-30. How to document a memory measurement.}
+\end{frame}
+
+% SLIDE [slide67] — A result and its limits
+\renewcommand{\ParteCorrente}{MEMORY AND CHARACTERIZATION}
+\pdfbookmark[1]{A result and its limits}{m08.slide67}
+\begin{frame}[label=slide67]{A result and its limits}
+\Testata{67}{\insertframetitle}
+\Lezione{%
+\Colonne{.553}{%
+With independent $X$ errors at $10\%$ and ideal recovery, the majority over three wires reduces the error rate to $2.8\%$. In the model with a common error in half of the trials, the rate rises to $6.4\%$.
+\Stacco
+\Calcolo{\Delta_{\rm ind}=0.072,\qquad\Delta_{\rm common}=0.036}
+\Stacco
+The advantage over the single qubit is halved at equal local noise. An experimental comparison can measure the coincidences between wires and the error rate after recovery.%
+}{.411}{%
+\Tabella{\begin{tabular}{@{}lcc@{}}\toprule\rowcolor{fondoA}Model & Error & Gain\\\midrule
+One wire & 10\% & ---\\
+Independent & 2.8\% & 7.2 points\\
+Common at 50\% & 6.4\% & 3.6 points\\
+\bottomrule\end{tabular}}%
+}%
+}{%
+A test in the $Z$ basis checks bit flips. Assessing the storage of an arbitrary qubit also requires tests sensitive to the phase.%
+}
+\note{L8-30. A result and its limits.}
+\end{frame}
+
+\renewcommand{\Precedente}{slide55}
+\renewcommand{\Successivo}{slide1}
+% SLIDE [slide68] — References and reading paths
+\renewcommand{\ParteCorrente}{REFERENCES}
+\pdfbookmark[0]{References and reading paths}{m08.slide68}
+\begin{frame}[label=slide68]{References and reading paths}
+\Testata{68}{\insertframetitle}
+\Lezione{%
+\textbf{Course slides.} Module 07 introduces the three-qubit code, the parities, and the recovery. Pages 64–67 allow the syndrome conventions to be compared.
+\Stacco
+\textbf{Notebook L8.} The five parts follow groups 01–06, 07–12, 13–18, 19–24, and 25–30 in order. The cost estimates refer to the three-qubit memory.\Stacco \textbf{Reading.} M. A. Nielsen and I. L. Chuang, \emph{Quantum Computation and Quantum Information}, chs. 8–10. D. N. Mermin, \emph{Quantum Computer Science}, ch. 5.%
+}{%
+\Rimando{slide2}{Contents}\qquad\Rimando{slide8}{Interference}\qquad\Rimando{slide32}{Syndrome circuit}\qquad\Rimando{slide58}{Coherence time}\qquad\Rimando{slide66}{Report}%
+}
+\note{References for Module 08.}
+\end{frame}
+
+\end{document}

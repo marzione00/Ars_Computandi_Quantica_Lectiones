@@ -2,13 +2,14 @@
 
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
-Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. La sottocartella `comune` raccoglie ciò che gli otto file condividono.
+Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
 
 ```text
 Sorgenti/
 ├── Modulo_01.tex … Modulo_08.tex   un file per modulo
+├── Modulo_01_en.tex … _08_en.tex   gli stessi moduli in inglese
 ├── comune/
-│   ├── grafici.tex                 disegni TikZ di tutti i moduli
+│   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze
 │   └── marchio.pdf                 marchio Ars Computandi Quantica
 ├── latexmkrc                       impostazioni di compilazione
@@ -17,23 +18,24 @@ Sorgenti/
 
 | Modulo | Sorgente | Dispensa pubblicata | Pagine | Chiavi dei disegni |
 | --- | --- | --- | ---: | --- |
-| 01 | [Modulo_01.tex](Modulo_01.tex) | [Fenomeni e simulazione](../Slide/Modulo_01/Modulo_01.pdf) | 519 | `m01:` |
-| 02 | [Modulo_02.tex](Modulo_02.tex) | [Fondamenti matematici](../Slide/Modulo_02/Modulo_02.pdf) | 514 | `m02:` |
-| 03 | [Modulo_03.tex](Modulo_03.tex) | [Circuiti quantistici](../Slide/Modulo_03/Modulo_03.pdf) | 177 | `m03:` |
-| 04 | [Modulo_04.tex](Modulo_04.tex) | [Bernstein–Vazirani e Simon](../Slide/Modulo_04/Modulo_04.pdf) | 179 | `m04:bvs:` |
-| 05 | [Modulo_05.tex](Modulo_05.tex) | [Shor e richiami matematici](../Slide/Modulo_05/Modulo_05.pdf) | 208 | `m05:` |
-| 06 | [Modulo_06.tex](Modulo_06.tex) | [Ricerca di Grover](../Slide/Modulo_06/Modulo_06.pdf) | 253 | `m06:` |
-| 07 | [Modulo_07.tex](Modulo_07.tex) | [Protocolli e correzione degli errori](../Slide/Modulo_07/Modulo_07.pdf) | 100 | `m07:` |
-| 08 | [Modulo_08.tex](Modulo_08.tex) | [Rumore e correzione degli errori](../Slide/Modulo_08/Modulo_08.pdf) | 68 | `m08:` |
+| 01 | [Modulo_01.tex](Modulo_01.tex) · [en](Modulo_01_en.tex) | [Fenomeni e simulazione](../Slide/Modulo_01/Modulo_01.pdf) · [Phenomena and simulation](../Slide/Modulo_01/Modulo_01_en.pdf) | 519 | `m01:` |
+| 02 | [Modulo_02.tex](Modulo_02.tex) · [en](Modulo_02_en.tex) | [Fondamenti matematici](../Slide/Modulo_02/Modulo_02.pdf) · [Mathematical foundations](../Slide/Modulo_02/Modulo_02_en.pdf) | 514 | `m02:` |
+| 03 | [Modulo_03.tex](Modulo_03.tex) · [en](Modulo_03_en.tex) | [Circuiti quantistici](../Slide/Modulo_03/Modulo_03.pdf) · [Quantum circuits](../Slide/Modulo_03/Modulo_03_en.pdf) | 177 | `m03:` |
+| 04 | [Modulo_04.tex](Modulo_04.tex) · [en](Modulo_04_en.tex) | [Bernstein–Vazirani e Simon](../Slide/Modulo_04/Modulo_04.pdf) · [Bernstein–Vazirani and Simon](../Slide/Modulo_04/Modulo_04_en.pdf) | 179 | `m04:bvs:` |
+| 05 | [Modulo_05.tex](Modulo_05.tex) · [en](Modulo_05_en.tex) | [Shor e richiami matematici](../Slide/Modulo_05/Modulo_05.pdf) · [Shor’s algorithm](../Slide/Modulo_05/Modulo_05_en.pdf) | 208 | `m05:` |
+| 06 | [Modulo_06.tex](Modulo_06.tex) · [en](Modulo_06_en.tex) | [Ricerca di Grover](../Slide/Modulo_06/Modulo_06.pdf) · [Grover’s algorithm](../Slide/Modulo_06/Modulo_06_en.pdf) | 253 | `m06:` |
+| 07 | [Modulo_07.tex](Modulo_07.tex) · [en](Modulo_07_en.tex) | [Protocolli e correzione degli errori](../Slide/Modulo_07/Modulo_07.pdf) · [Quantum protocols](../Slide/Modulo_07/Modulo_07_en.pdf) | 100 | `m07:` |
+| 08 | [Modulo_08.tex](Modulo_08.tex) · [en](Modulo_08_en.tex) | [Rumore e correzione degli errori](../Slide/Modulo_08/Modulo_08.pdf) · [Noise and error correction](../Slide/Modulo_08/Modulo_08_en.pdf) | 68 | `m08:` |
 
 ## Compilare
 
 Occorre una distribuzione TeX recente (TeX Live, MacTeX o MiKTeX) con XeLaTeX e `latexmk`. Tutti i comandi si eseguono da questa cartella.
 
 ```sh
-latexmk Modulo_05.tex    # un modulo
-latexmk                  # tutti i moduli
-latexmk -c               # elimina i file ausiliari
+latexmk Modulo_05.tex      # un modulo
+latexmk Modulo_05_en.tex   # lo stesso modulo in inglese
+latexmk                    # tutti i moduli nelle due lingue
+latexmk -c                 # elimina i file ausiliari
 ```
 
 Il file `latexmkrc` seleziona XeLaTeX e ripete le passate finché indici, rimandi e posizioni delle figure sono stabili. Il PDF compare accanto al sorgente. Conviene cominciare dal Modulo 08, il più breve. Il Modulo 01 richiede qualche minuto.
@@ -60,7 +62,7 @@ I sorgenti caricano `beamer`, `fontspec`, `unicode-math`, `tikz`, `adjustbox`, `
 
 ### Overleaf
 
-1. Comprimere il contenuto di questa cartella in un file ZIP e caricarlo con *New Project → Upload Project*. Per un solo modulo bastano il file `Modulo_NN.tex` e la cartella `comune`.
+1. Comprimere il contenuto di questa cartella in un file ZIP e caricarlo con *New Project → Upload Project*. Per un solo modulo bastano il file `Modulo_NN.tex` (o `Modulo_NN_en.tex`) e la cartella `comune`.
 2. Nel menu del progetto scegliere **XeLaTeX** come compilatore e il modulo desiderato come documento principale.
 
 I primi due moduli superano le 500 pagine e possono eccedere il tempo di compilazione dei piani gratuiti. In quel caso conviene compilarli sul proprio computer.
@@ -80,9 +82,24 @@ Ogni slide è preceduta da un commento `% SLIDE` con identificativo e titolo. Pe
 I PDF prodotti qui sono copie di prova ed esclusi da Git. Per sostituire la dispensa pubblicata si esegue dalla radice della repository il programma che compila in una cartella temporanea e controlla l’esito.
 
 ```sh
-python3 strumenti/compila.py --modulo 5
+python3 strumenti/compila.py --modulo 5 --lingua tutte
 python3 strumenti/controlla.py
 ```
+
+Senza `--lingua` si compila l’edizione italiana. Con `--lingua en` si compila quella inglese.
+
+## Le due lingue
+
+Il sorgente inglese conserva gli identificativi, l’ordine delle slide e la numerazione di quello italiano. Una correzione al testo o a una formula va quindi riportata in entrambi i file, cercando lo stesso `% SLIDE [identificativo]`.
+
+I disegni sono in comune. Ogni etichetta è scritta una sola volta con le due lingue:
+
+```tex
+\node at (1,2) {\Lingua{probabilità}{probability}};
+$0\Virgola 25$   % 0,25 in italiano, 0.25 in inglese
+```
+
+Il comando `\Lingua` compone il primo argomento. I file inglesi lo definiscono prima di caricare `comune/grafici.tex`, in modo da comporre il secondo. I nomi dei comandi e degli identificativi restano gli stessi nelle due edizioni. L’archivio contiene anche disegni che nessuna dispensa richiama: hanno soltanto etichette italiane.
 
 ## Licenze
 
