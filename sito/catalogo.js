@@ -6120,6 +6120,603 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e convenzioni"
+    },
+    {
+      "numero": 11,
+      "titolo": "Entropia, correlazioni e recupero",
+      "pdf": "Slide/Modulo_11/Modulo_11.pdf",
+      "inglese": {
+        "titolo": "Entropy, correlations, and recovery",
+        "pdf": "Slide/Modulo_11/Modulo_11_en.pdf"
+      },
+      "pagine": 176,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M11.01",
+          "titolo": "Informazione di un evento",
+          "da": 1,
+          "a": 6,
+          "letture": [
+            "w10.1"
+          ],
+          "approfondimenti": [
+            "w10.3",
+            "w11.1"
+          ]
+        },
+        {
+          "id": "M11.02",
+          "titolo": "Media e incertezza binaria",
+          "da": 7,
+          "a": 12,
+          "letture": [
+            "w10.1"
+          ],
+          "approfondimenti": [
+            "w10.7",
+            "w11.1"
+          ]
+        },
+        {
+          "id": "M11.03",
+          "titolo": "Codici a prefisso e blocchi",
+          "da": 13,
+          "a": 22,
+          "letture": [
+            "w10.1"
+          ],
+          "approfondimenti": [
+            "w10.3",
+            "w10.5"
+          ]
+        },
+        {
+          "id": "M11.04",
+          "titolo": "Dai conteggi alle probabilità condizionate",
+          "da": 23,
+          "a": 28,
+          "letture": [
+            "w10.2"
+          ],
+          "approfondimenti": [
+            "w10.3",
+            "w10.4"
+          ]
+        },
+        {
+          "id": "M11.05",
+          "titolo": "Sorgenti e canale simmetrico",
+          "da": 29,
+          "a": 36,
+          "letture": [
+            "w10.4"
+          ],
+          "approfondimenti": [
+            "w10.2",
+            "w10.7"
+          ]
+        },
+        {
+          "id": "M11.06",
+          "titolo": "Canali in cascata e cancellazione",
+          "da": 37,
+          "a": 44,
+          "letture": [
+            "w10.7"
+          ],
+          "approfondimenti": [
+            "w10.4",
+            "w4.7"
+          ]
+        },
+        {
+          "id": "M11.07",
+          "titolo": "Entropia di misura e dello stato",
+          "da": 45,
+          "a": 50,
+          "letture": [
+            "w11.1"
+          ],
+          "approfondimenti": [
+            "w10.1",
+            "w10.9"
+          ]
+        },
+        {
+          "id": "M11.08",
+          "titolo": "Raggio di Bloch e spettro",
+          "da": 51,
+          "a": 56,
+          "letture": [
+            "w11.1"
+          ],
+          "approfondimenti": [
+            "w4.3",
+            "w11.2"
+          ]
+        },
+        {
+          "id": "M11.09",
+          "titolo": "Perdita di fase e concavità",
+          "da": 57,
+          "a": 66,
+          "letture": [
+            "w11.9"
+          ],
+          "approfondimenti": [
+            "w11.1",
+            "w11.10"
+          ]
+        },
+        {
+          "id": "M11.10",
+          "titolo": "Tre sorgenti con margini identici",
+          "da": 67,
+          "a": 72,
+          "letture": [
+            "w11.2"
+          ],
+          "approfondimenti": [
+            "w11.1",
+            "w4.3"
+          ]
+        },
+        {
+          "id": "M11.11",
+          "titolo": "Il segno dell’entropia condizionata",
+          "da": 73,
+          "a": 79,
+          "letture": [
+            "w11.4"
+          ],
+          "approfondimenti": [
+            "w11.3",
+            "w5.1"
+          ]
+        },
+        {
+          "id": "M11.12",
+          "titolo": "Rumore e limiti di entropia",
+          "da": 80,
+          "a": 88,
+          "letture": [
+            "w11.9"
+          ],
+          "approfondimenti": [
+            "w11.4",
+            "w11.5"
+          ]
+        },
+        {
+          "id": "M11.13",
+          "titolo": "Correlazioni e registri classici",
+          "da": 89,
+          "a": 93,
+          "letture": [
+            "w11.6"
+          ],
+          "approfondimenti": [
+            "w11.4",
+            "w11.2"
+          ]
+        },
+        {
+          "id": "M11.14",
+          "titolo": "Quantità di Holevo e lettura",
+          "da": 94,
+          "a": 101,
+          "letture": [
+            "w11.6"
+          ],
+          "approfondimenti": [
+            "w10.9",
+            "w13.3"
+          ]
+        },
+        {
+          "id": "M11.15",
+          "titolo": "Informazione coerente e ambiente",
+          "da": 102,
+          "a": 110,
+          "letture": [
+            "w11.5"
+          ],
+          "approfondimenti": [
+            "w5.2",
+            "w13.5"
+          ]
+        },
+        {
+          "id": "M11.16",
+          "titolo": "Costo di un modello sbagliato",
+          "da": 111,
+          "a": 117,
+          "letture": [
+            "w10.5"
+          ],
+          "approfondimenti": [
+            "w10.1",
+            "w10.7"
+          ]
+        },
+        {
+          "id": "M11.17",
+          "titolo": "Raggruppamento e perdita di informazione",
+          "da": 118,
+          "a": 122,
+          "letture": [
+            "w10.7"
+          ],
+          "approfondimenti": [
+            "w10.5",
+            "w10.8"
+          ]
+        },
+        {
+          "id": "M11.18",
+          "titolo": "Entropia relativa quantistica",
+          "da": 123,
+          "a": 132,
+          "letture": [
+            "w11.8"
+          ],
+          "approfondimenti": [
+            "w11.9",
+            "w12.1"
+          ]
+        },
+        {
+          "id": "M11.19",
+          "titolo": "Subadditività forte",
+          "da": 133,
+          "a": 138,
+          "letture": [
+            "w11.7"
+          ],
+          "approfondimenti": [
+            "w10.6",
+            "w11.9"
+          ]
+        },
+        {
+          "id": "M11.20",
+          "titolo": "Parità e stato GHZ",
+          "da": 139,
+          "a": 145,
+          "letture": [
+            "w10.6"
+          ],
+          "approfondimenti": [
+            "w11.7",
+            "w11.4"
+          ]
+        },
+        {
+          "id": "M11.21",
+          "titolo": "Ricostruzione delle correlazioni",
+          "da": 146,
+          "a": 154,
+          "letture": [
+            "w11.9"
+          ],
+          "approfondimenti": [
+            "w11.7",
+            "w12.6"
+          ]
+        },
+        {
+          "id": "M11.22",
+          "titolo": "Recupero classico e Bayes",
+          "da": 155,
+          "a": 159,
+          "letture": [
+            "w10.8"
+          ],
+          "approfondimenti": [
+            "w10.5",
+            "w12.3"
+          ]
+        },
+        {
+          "id": "M11.23",
+          "titolo": "Mappa di Petz e supporto",
+          "da": 160,
+          "a": 166,
+          "letture": [
+            "w12.3"
+          ],
+          "approfondimenti": [
+            "w11.8",
+            "w12.1"
+          ]
+        },
+        {
+          "id": "M11.24",
+          "titolo": "Fedeltà del recupero approssimato",
+          "da": 167,
+          "a": 176,
+          "letture": [
+            "w12.6"
+          ],
+          "approfondimenti": [
+            "w12.1",
+            "w9.2"
+          ]
+        }
+      ],
+      "titoli": [
+        "Entropia, correlazioni e recupero",
+        "I due pesi lasciati dalla memoria",
+        "Indice del modulo",
+        "Quanta informazione porta un esito?",
+        "L’informazione di un evento raro",
+        "Perché sommiamo i logaritmi",
+        "Dalla singola lettura alla media",
+        "Il termine che sembra infinito",
+        "Una sorgente sbilanciata",
+        "La curva dell’entropia binaria",
+        "Perché il massimo è al centro",
+        "Il primo risultato della memoria",
+        "Quattro lettere, tre lunghezze",
+        "Un codice che raggiunge la media",
+        "L’entropia può essere frazionaria",
+        "Due lettere per parola",
+        "Perché l’entropia del blocco raddoppia",
+        "Il costo di arrotondare",
+        "La sorgente più incerta",
+        "Che cosa perdiamo ignorando la sorgente?",
+        "Esercizio 1. Un alfabeto di cinque lettere",
+        "Soluzione 1. Il costo di un messaggio",
+        "Mille bit attraverso un filo rumoroso",
+        "Le due colonne hanno lo stesso totale",
+        "Bob ha letto zero",
+        "Mediare dopo aver distinto gli esiti",
+        "Descrivere i due registri insieme",
+        "La regola della catena",
+        "Quanto ha imparato Bob?",
+        "Un canale che sbaglia sempre",
+        "Cambiamo la sorgente lasciando fisso il rumore",
+        "Due letture con affidabilità diverse",
+        "Pesare le due colonne",
+        "Lo stesso guadagno da due direzioni",
+        "Quale distribuzione conviene trasmettere?",
+        "Se un esito aumenta l’incertezza",
+        "Due canali in cascata",
+        "Quanto si perde nel secondo tratto?",
+        "Un avviso al posto di un errore",
+        "Indovinare e conservare informazione",
+        "Dalle decisioni all’entropia residua",
+        "La stessa sorgente vista come due stati",
+        "Esercizio 2. Un canale da una tabella",
+        "Soluzione 2. Le due entropie condizionate",
+        "Un qubit puro, due entropie di misura",
+        "La base che diagonalizza lo stato",
+        "L’entropia di von Neumann",
+        "Un esempio già diagonale",
+        "Hadamard cambia la diagonale",
+        "Ritrovare lo spettro senza conoscere la sorgente",
+        "La distanza dal centro della sfera",
+        "A ogni raggio corrisponde un’entropia",
+        "La stessa diagonale per un’intera famiglia",
+        "Un ingresso complesso del Modulo 10",
+        "La sorgente del Modulo 09",
+        "L’etichetta e il qubit",
+        "La misura con entropia minima",
+        "Misurare e dimenticare",
+        "Il prezzo della perdita di coerenza",
+        "Il decadimento può ridurre l’entropia",
+        "Mescolare preparazioni",
+        "Tre livelli e una direzione inutilizzata",
+        "Due stati con la stessa purezza",
+        "Quanto conta un piccolo errore?",
+        "Esercizio 3. Una coerenza da non perdere",
+        "Soluzione 3. Due modi di valutare lo stato",
+        "Tre scatole con gli stessi risultati locali",
+        "Come leggere la matrice congiunta",
+        "L’additività per stati prodotto",
+        "Una moneta, due copie della lettera",
+        "La terza scatola conserva la fase",
+        "Un controllo nella base X",
+        "Estendere la regola della catena",
+        "Tre risposte alla stessa domanda",
+        "Che cosa significa meno un bit?",
+        "Una coppia parzialmente entangled",
+        "Dalla coppia prodotto alla coppia di Bell",
+        "Una fase che cambia a caso",
+        "La fase casuale scompare dalla diagonale",
+        "Il rumore uniforme su due qubit",
+        "Tre piccoli pesi contano insieme",
+        "Entropia condizionata positiva ed entanglement",
+        "Un limite dall’alto",
+        "Il limite di Araki e Lieb",
+        "Due memorie complementari",
+        "Il caso di una copia classica imperfetta",
+        "Esercizio 4. Un errore di segno",
+        "Soluzione 4. Una coerenza dimezzata",
+        "Quanta correlazione c’è nella coppia?",
+        "Un limite imposto dalle dimensioni",
+        "Una correlazione che dipende dalla fase",
+        "Una scelta classica accanto a un qubit",
+        "Sommare le entropie dentro i blocchi",
+        "La quantità di Holevo",
+        "Tre modi di preparare la stessa matrice",
+        "Due stati puri con sovrapposizione variabile",
+        "Quanto costa avvicinare i segnali?",
+        "Dalla misura di Helstrom ai conteggi",
+        "Quanta informazione arriva alla decisione?",
+        "Una verifica con stati che commutano",
+        "Un registro che conserva le lettere",
+        "L’informazione coerente",
+        "Due entropie dal circuito del Modulo 10",
+        "Variare il decadimento",
+        "Dove va la correlazione con R?",
+        "La memoria con cui siamo partiti",
+        "Il caso di una perdita segnalata",
+        "Un avviso ogni quattro invii",
+        "Esercizio 5. Confrontare due memorie",
+        "Soluzione 5. Un divario di due millesimi",
+        "Quanto costa usare un modello sbagliato?",
+        "L’entropia relativa classica",
+        "Un contributo può essere negativo",
+        "Scambiare i due modelli",
+        "Perché il totale non è negativo",
+        "Se il modello esclude una lettera possibile",
+        "Perché un codice a prefisso non batte l’entropia",
+        "Una mappa che raggruppa le lettere",
+        "Quando la divergenza rimane invariata",
+        "Quando i due modelli diventano indistinguibili",
+        "Dove finisce la differenza?",
+        "Il caso limite di un solo simbolo",
+        "Il logaritmo di due matrici",
+        "Due stati puri quasi coincidenti",
+        "Due spettri uguali e due basi diverse",
+        "Calcolare la traccia incrociata",
+        "Dal confronto quantistico a quello classico",
+        "Una dimostrazione della concavità",
+        "Una dimostrazione della subadditività",
+        "Dalla monotonia al limite di Holevo",
+        "Esercizio 6. Quale base perde meno?",
+        "Soluzione 6. Il verso del confronto",
+        "Quanto aggiunge una seconda memoria?",
+        "Una prova della subadditività forte",
+        "Un esempio con tre copie della stessa lettera",
+        "Una catena con due errori",
+        "Controllare l’indipendenza condizionata",
+        "Ricontare i bit della catena",
+        "Due bit indipendenti e la loro parità",
+        "Una correlazione rivelata dalla parità",
+        "Una parità affetta da errore",
+        "Lo stato GHZ",
+        "Quando il terzo filo vale un bit",
+        "Una misura collettiva della fase",
+        "Una formula per ogni terna pura",
+        "Quando basta il registro intermedio",
+        "Una ricostruzione con due coppie entangled",
+        "Quale parte della memoria si può sostituire?",
+        "Una condizione necessaria per il recupero",
+        "Ricopiare un bit non ricrea una fase",
+        "La fedeltà della ricostruzione",
+        "Un criterio per riconoscere l’entanglement",
+        "Esercizio 7. Due preparazioni a confronto",
+        "Soluzione 7. Pesi uguali nelle ridotte",
+        "Quale informazione serve per tornare indietro?",
+        "Una moneta diversa per ogni gruppo",
+        "Ricostruire due distribuzioni con la stessa regola",
+        "Il controllo con la divergenza",
+        "Quando un solo recupero non può bastare",
+        "La formula quantistica di Petz",
+        "Dividere solo sul supporto",
+        "Perché il recupero è un canale",
+        "Il riferimento torna sempre",
+        "Quando si recupera anche il segnale",
+        "Un calcolo matriciale completo",
+        "Come ritrovare il terzo registro",
+        "Se il recupero è soltanto approssimato",
+        "Quale mappa garantisce il limite?",
+        "Un recupero classico con errore controllato",
+        "Calcolare la fedeltà invece di stimarla",
+        "La garanzia e il risultato effettivo",
+        "Esercizio 8. Quanta correlazione si recupera?",
+        "Soluzione 8. Quanto manca alla ricostruzione esatta",
+        "Guida alla lettura e passaggio al Modulo 12",
+        "Esercizi e soluzioni",
+        "Fonti e convenzioni"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "I due pesi lasciati dalla memoria",
+          "codice": "01"
+        },
+        {
+          "inizio": 23,
+          "titolo": "Mille bit attraverso un filo rumoroso",
+          "codice": "02"
+        },
+        {
+          "inizio": 45,
+          "titolo": "Un qubit puro, due entropie di misura",
+          "codice": "03"
+        },
+        {
+          "inizio": 67,
+          "titolo": "Tre scatole con gli stessi risultati locali",
+          "codice": "04"
+        },
+        {
+          "inizio": 89,
+          "titolo": "Quanta correlazione c’è nella coppia?",
+          "codice": "05"
+        },
+        {
+          "inizio": 111,
+          "titolo": "Quanto costa usare un modello sbagliato?",
+          "codice": "06"
+        },
+        {
+          "inizio": 133,
+          "titolo": "Quanto aggiunge una seconda memoria?",
+          "codice": "07"
+        },
+        {
+          "inizio": 155,
+          "titolo": "Quale informazione serve per tornare indietro?",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Entropia di Shannon",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 23,
+          "titolo": "Informazione classica",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 45,
+          "titolo": "Entropia di von Neumann",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 67,
+          "titolo": "Entropia condizionata",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 89,
+          "titolo": "Correlazioni e informazione mutua",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 111,
+          "titolo": "Entropia relativa",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 133,
+          "titolo": "Subadditività forte",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 155,
+          "titolo": "Recupero di Petz",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e convenzioni"
     }
   ],
   "libri": {
@@ -7665,6 +8262,174 @@ window.CORSO = {
       "stampa": [
         260,
         265
+      ]
+    },
+    "w10.1": {
+      "libro": "W",
+      "sezione": "10.1",
+      "stampa": [
+        268,
+        273
+      ]
+    },
+    "w10.2": {
+      "libro": "W",
+      "sezione": "10.2",
+      "stampa": [
+        273,
+        274
+      ]
+    },
+    "w10.3": {
+      "libro": "W",
+      "sezione": "10.3",
+      "stampa": [
+        274,
+        275
+      ]
+    },
+    "w10.5": {
+      "libro": "W",
+      "sezione": "10.5",
+      "stampa": [
+        276,
+        278
+      ]
+    },
+    "w10.6": {
+      "libro": "W",
+      "sezione": "10.6",
+      "stampa": [
+        278,
+        279
+      ]
+    },
+    "w10.7": {
+      "libro": "W",
+      "sezione": "10.7",
+      "stampa": [
+        279,
+        291
+      ]
+    },
+    "w10.8": {
+      "libro": "W",
+      "sezione": "10.8",
+      "stampa": [
+        291,
+        297
+      ]
+    },
+    "w10.9": {
+      "libro": "W",
+      "sezione": "10.9",
+      "stampa": [
+        297,
+        299
+      ]
+    },
+    "w11.2": {
+      "libro": "W",
+      "sezione": "11.2",
+      "stampa": [
+        306,
+        309
+      ]
+    },
+    "w11.3": {
+      "libro": "W",
+      "sezione": "11.3",
+      "stampa": [
+        309,
+        311
+      ]
+    },
+    "w11.4": {
+      "libro": "W",
+      "sezione": "11.4",
+      "stampa": [
+        311,
+        313
+      ]
+    },
+    "w11.5": {
+      "libro": "W",
+      "sezione": "11.5",
+      "stampa": [
+        313,
+        315
+      ]
+    },
+    "w11.6": {
+      "libro": "W",
+      "sezione": "11.6",
+      "stampa": [
+        315,
+        318
+      ]
+    },
+    "w11.7": {
+      "libro": "W",
+      "sezione": "11.7",
+      "stampa": [
+        318,
+        321
+      ]
+    },
+    "w11.8": {
+      "libro": "W",
+      "sezione": "11.8",
+      "stampa": [
+        321,
+        327
+      ]
+    },
+    "w11.9": {
+      "libro": "W",
+      "sezione": "11.9",
+      "stampa": [
+        327,
+        339
+      ]
+    },
+    "w11.10": {
+      "libro": "W",
+      "sezione": "11.10",
+      "stampa": [
+        339,
+        345
+      ]
+    },
+    "w12.1": {
+      "libro": "W",
+      "sezione": "12.1",
+      "stampa": [
+        347,
+        348
+      ]
+    },
+    "w12.3": {
+      "libro": "W",
+      "sezione": "12.3",
+      "stampa": [
+        353,
+        355
+      ]
+    },
+    "w12.6": {
+      "libro": "W",
+      "sezione": "12.6",
+      "stampa": [
+        362,
+        366
+      ]
+    },
+    "w13.5": {
+      "libro": "W",
+      "sezione": "13.5",
+      "stampa": [
+        393,
+        398
       ]
     }
   },

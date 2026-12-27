@@ -919,5 +919,101 @@ window.VERIFICHE = {
   "M10.24": [
     "Dopo due applicazioni, cosa distingue la rotazione dalla Z casuale dell’esempio?",
     "La rotazione raddoppia l’angolo e dà (1 + 0,28)/2 = 0,64. Due errori indipendenti si compensano con probabilità 0,9² + 0,1² = 0,82."
+  ],
+  "M11.01": [
+    "Quanto vale l’informazione di un doppio scatto per due rivelatori indipendenti con probabilità 1/4 e 1/8?",
+    "La probabilità congiunta è 1/32. Il logaritmo in base due di 32 vale 5, cioè 2 + 3 bit."
+  ],
+  "M11.02": [
+    "Quanto contribuisce la lettera rara all’entropia se compare nel 20% dei casi?",
+    "L’informazione della lettera è log₂ 5 ≈ 2,32193 bit. Il suo contributo è 0,2 × 2,32193 ≈ 0,46439 bit."
+  ],
+  "M11.03": [
+    "Due lettere per blocco costano in media 1,56 bit. Quanti bit richiedono 800 lettere in media?",
+    "I blocchi sono 800/2 = 400. La lunghezza prevista è 400 × 1,56 = 624 bit, cioè 176 in meno di un bit per lettera."
+  ],
+  "M11.04": [
+    "Su 500 letture zero compaiono 50 errori. Quale entropia resta sulla lettera inviata?",
+    "La probabilità di uno è 50/500 = 0,1. L’entropia binaria è circa 0,46900 bit."
+  ],
+  "M11.05": [
+    "Con il 25% di uni e un tasso di errore del 10%, quanto vale l’informazione mutua?",
+    "La frequenza di uno in uscita è 0,75 × 0,1 + 0,25 × 0,9 = 0,3. Sottrai h₂(0,1) da h₂(0,3) e ottieni 0,41230 bit circa."
+  ],
+  "M11.06": [
+    "Due inversioni indipendenti con probabilità 0,1 e 0,2 danno quale tasso di errore complessivo?",
+    "Conta i casi con una sola inversione. La somma è 0,1 × 0,8 + 0,9 × 0,2 = 0,26."
+  ],
+  "M11.07": [
+    "Perché lo stato puro “più” dà un bit di entropia nella misura Z?",
+    "I due esiti hanno peso 1/2. Lo spettro dello stato è invece 1 e 0, quindi l’entropia di von Neumann è zero."
+  ],
+  "M11.08": [
+    "Quali sono gli autovalori di uno stato con raggio di Bloch 0,6?",
+    "Dimezza 1 + 0,6 e 1 − 0,6. Ottieni 0,8 e 0,2, con entropia 0,72193 bit circa."
+  ],
+  "M11.09": [
+    "Uno stato con popolazioni 0,5 e coerenza 0,3 perde la coerenza. Di quanto cresce l’entropia?",
+    "Lo spettro passa da (0,8 e 0,2) a due pesi uguali. La differenza è 1 − 0,72193 ≈ 0,27807 bit."
+  ],
+  "M11.10": [
+    "Perché la miscela di 00 e 11 e la coppia di Bell si distinguono in X?",
+    "Per la coppia Φ⁺ i segni concordano sempre. Per ogni termine della miscela concordano in due casi su quattro, quindi con probabilità 1/2."
+  ],
+  "M11.11": [
+    "Una coppia pura ha coefficienti di Schmidt √0,8 e √0,2. Quanto vale S(A dato B)?",
+    "La coppia ha entropia nulla e B ha entropia h₂(0,2). La differenza è circa −0,72193 bit."
+  ],
+  "M11.12": [
+    "Quali pesi ha una coppia Φ⁺ mescolata con il 20% di rumore uniforme?",
+    "Il rumore assegna 0,2/4 = 0,05 a ogni direzione di Bell. La prima pesa 0,85 e le altre tre 0,05 ciascuna."
+  ],
+  "M11.13": [
+    "Perché una coppia di Bell ha due bit di informazione mutua?",
+    "Le ridotte costano un bit ciascuna e la coppia pura ha entropia zero. Il calcolo è 1 + 1 − 0 = 2."
+  ],
+  "M11.14": [
+    "Quanto si perde con la misura di Helstrom sui due segnali equiprobabili con sovrapposizione 0,6?",
+    "La quantità di Holevo è h₂(0,2). La misura dà 1 − h₂(0,1). Sottraendo prima di arrotondare si trova 0,19092 bit circa."
+  ],
+  "M11.15": [
+    "Per la sonda di Bell e un decadimento di 0,36, quali entropie vanno sottratte?",
+    "Bob riceve popolazione 0,32 e il campo 0,18. La differenza h₂(0,32) − h₂(0,18) vale circa 0,22430 bit."
+  ],
+  "M11.16": [
+    "Quanto costa in più un modello uniforme per una sorgente di pesi 0,8 e 0,2?",
+    "Il modello uniforme assegna un bit a ogni lettera. Sottrai h₂(0,2) e ottieni circa 0,27807 bit per lettera."
+  ],
+  "M11.17": [
+    "Quando raggruppare le lettere conserva la divergenza?",
+    "A divergenza finita, per ogni gruppo di peso positivo sotto P le distribuzioni interne dei due modelli devono coincidere. I rapporti dei pesi sono allora costanti nel gruppo."
+  ],
+  "M11.18": [
+    "La stessa lista di autovalori garantisce divergenza zero?",
+    "No. Ruotando lo stato diagonale di pesi 0,8 e 0,2 con Hadamard, la divergenza fra lo stato iniziale e quello ruotato è 0,6 bit."
+  ],
+  "M11.19": [
+    "Quanto aggiunge C ad A dato B nella catena con due errori indipendenti?",
+    "Fissato B, le probabilità di A e C si fattorizzano. I due termini di rumore si cancellano e l’informazione condizionata è zero."
+  ],
+  "M11.20": [
+    "Due bit equi e indipendenti A e C hanno parità B. Quanto vale l’informazione mutua condizionata a B?",
+    "B lascia un bit di incertezza su A. Con B e C ricavi A tramite la parità. La differenza vale un bit."
+  ],
+  "M11.21": [
+    "Una copia in Z della ridotta AB di GHZ ricrea lo stato iniziale?",
+    "Ricrea la miscela di 000 e 111 con pesi uguali. La proiezione su GHZ riesce con probabilità 1/2 perché manca la coerenza."
+  ],
+  "M11.22": [
+    "Il gruppo ab pesa 0,75. La moneta di recupero sceglie a con probabilità 0,8. Quali pesi riappaiono?",
+    "Moltiplica 0,75 per 0,8 e 0,2. Ottieni 0,60 per a e 0,15 per b."
+  ],
+  "M11.23": [
+    "Come si tratta un autovalore nullo nell’inverso della radice?",
+    "Si invertono solo le radici positive. Sulla direzione nulla si pone zero e si completa il canale preparando uno stato fisso per il peso fuori supporto."
+  ],
+  "M11.24": [
+    "Con 0,1 bit di informazione condizionata quale fedeltà quadratica è garantita?",
+    "Esiste un recupero con fedeltà almeno 2 elevato a −0,1, cioè circa 0,93303. La garanzia riguarda un recupero opportunamente scelto."
   ]
 };

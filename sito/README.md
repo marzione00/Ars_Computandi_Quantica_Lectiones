@@ -11,7 +11,7 @@ La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScr
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i dieci file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega gli undici file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -54,6 +54,12 @@ Il confronto interattivo di M9.04, M9.05, M9.11 e M9.12 usa i segnali di pagina 
 Le 144 pagine coprono gli argomenti da M10.01 a M10.24. Gli otto capitoli iniziano alle pagine 2, 19, 37, 55, 73, 91, 109 e 127. La guida si trova a pagina 142 e l’indice degli esercizi a pagina 143.
 
 Il simulatore di M10.01, M10.03, M10.05, M10.19 e M10.20 mostra la popolazione eccitata ricevuta da Bob e dall’ambiente. Con p = 50% e γ = 36% controllare i risultati 32% e 18%. Selezionando l’esercizio 1 si ottengono 40,96% e 23,04%. La probabilità del più in X è 88,4%.
+
+## Modulo 11
+
+Le lezioni M11.01–M11.24 coprono le 176 pagine di entrambe le versioni. Gli otto capitoli cominciano alle pagine 2, 23, 45, 67, 89, 111, 133 e 155. Le pagine 174–176 raccolgono la guida, gli esercizi e i riferimenti.
+
+Le lezioni M11.04, M11.05, M11.06 e M11.14 includono il simulatore del canale binario. Con ingressi uniformi e probabilità di inversione del 10%, il guadagno vale circa 0,53100 bit. Il pulsante della pagina 31 porta a 0,41230 bit. L’esercizio 2 porta a 0,21214 bit.
 
 ## Revisione di un modulo
 
