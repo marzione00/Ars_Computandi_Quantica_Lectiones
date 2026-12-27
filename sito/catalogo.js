@@ -6597,6 +6597,21 @@ window.CORSO = {
       "siglaProgrammi": "A00"
     },
     {
+      "titolo": "Avanzati 01 – Grover su due e tre qubit",
+      "pdf": "Slide/Avanzati_01/Avanzati_01.pdf",
+      "tex": "Sorgenti/Avanzati_01.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 01 – Grover’s algorithm on two and three qubits (EN)",
+      "pdf": "Slide/Avanzati_01/Avanzati_01_en.pdf",
+      "tex": "Sorgenti/Avanzati_01_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_01/Avanzati_01_Notebook.zip",
+      "titoloProgrammi": "Avanzati 01 – Notebook IT/EN",
+      "siglaProgrammi": "A01"
+    },
+    {
       "titolo": "QK15 – 15 problemi",
       "pdf": "Slide/QK15/QK15_Problemi.pdf",
       "tex": "Sorgenti/QK15_Problemi.tex",

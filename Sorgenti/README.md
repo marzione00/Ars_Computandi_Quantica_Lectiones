@@ -16,6 +16,8 @@ Il laboratorio LAB 01 usa `Lab_01.tex` e `Lab_01_en.tex`, il medesimo archivio g
 
 [Avanzati 00 · Stati, porte e lettura delle misure](../Slide/Avanzati_00/README.md) · [PDF italiano](../Slide/Avanzati_00/Avanzati_00.pdf) · [English PDF](../Slide/Avanzati_00/Avanzati_00_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_00/Avanzati_00_Notebook.zip) · [TeX IT](Avanzati_00.tex) · [TeX EN](Avanzati_00_en.tex)
 
+[Avanzati 01 · Grover su due e tre qubit](../Slide/Avanzati_01/README.md) · [PDF italiano](../Slide/Avanzati_01/Avanzati_01.pdf) · [English PDF](../Slide/Avanzati_01/Avanzati_01_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_01/Avanzati_01_Notebook.zip) · [TeX IT](Avanzati_01.tex) · [TeX EN](Avanzati_01_en.tex)
+
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
 Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
@@ -36,6 +38,8 @@ Sorgenti/
 ├── QK15_Soluzioni_en.tex           soluzionario in inglese
 ├── Avanzati_00.tex                stati, porte e lettura delle misure
 ├── Avanzati_00_en.tex             states, gates, and measurement outcomes
+├── Avanzati_01.tex                Grover su due e tre qubit
+├── Avanzati_01_en.tex             Grover’s algorithm on two and three qubits
 ├── comune/
 │   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze
@@ -57,7 +61,7 @@ Sorgenti/
 
 ## Compilare
 
-Per compilare soltanto il quaderno avanzato 00 in entrambe le lingue, eseguire dalla radice `python strumenti/compila.py --avanzato 0 --lingua tutte`. Le dieci figure condivise hanno prefisso `av00:`.
+Per compilare soltanto il quaderno avanzato 00 in entrambe le lingue, eseguire dalla radice `python strumenti/compila.py --avanzato 0 --lingua tutte`. Per il quaderno 01 usare `python strumenti/compila.py --avanzato 1 --lingua tutte`. Le dieci figure del quaderno 00 e le tredici del quaderno 01 hanno rispettivamente prefisso `av00:` e `av01:`.
 
 Occorre una distribuzione TeX recente (TeX Live, MacTeX o MiKTeX) con XeLaTeX e `latexmk`. Tutti i comandi si eseguono da questa cartella.
 
