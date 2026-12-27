@@ -8,6 +8,7 @@ Leggere questo file, il README e il modulo interessato prima di modificare il co
 - Un solo sorgente `.tex` per modulo e per lingua: `Sorgenti/Modulo_NN.tex` in italiano, `Sorgenti/Modulo_NN_en.tex` in inglese. I due file hanno le stesse slide, nello stesso ordine e con gli stessi identificativi. Ogni modifica al contenuto si riporta in entrambi.
 - Le etichette dei disegni usano `\Lingua{italiano}{inglese}`; i decimali nelle formule dei disegni usano `\Virgola`. Non duplicare i disegni per lingua.
 - L’edizione inglese adotta l’ortografia americana, il punto decimale e un registro accademico senza lineette lunghe.
+- Il README della radice presenta il repository nel suo insieme. Per ogni nuovo modulo, dispensa o quaderno si aggiunge una sola riga alla tabella corrispondente e si aggiornano i totali, senza paragrafi dedicati. Indicazioni di lettura, esempi e note di revisione stanno nel README del singolo materiale. Lo stile dei titoli delle slide compare nella testata `sito/testata.svg`, con il testo già convertito in tracciati.
 - Un solo archivio TeX esterno per la grafica dell'intero corso: `Sorgenti/comune/grafici.tex`. La cartella `comune` contiene anche i caratteri e il marchio, condivisi da tutti i moduli.
 - Capitoli e slide sono blocchi consecutivi all'interno del file del modulo, con commenti leggibili e identificativi stabili.
 - Preambolo e stile appartengono al file del modulo. Non introdurre cartelle `contenuti`, `supporto`, `figure`, singoli file di slide o file di revisione.
