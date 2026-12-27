@@ -6582,6 +6582,21 @@ window.CORSO = {
       "siglaProgrammi": "QS"
     },
     {
+      "titolo": "Avanzati 00 – Stati, porte e lettura delle misure",
+      "pdf": "Slide/Avanzati_00/Avanzati_00.pdf",
+      "tex": "Sorgenti/Avanzati_00.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 00 – States, gates, and measurement outcomes (EN)",
+      "pdf": "Slide/Avanzati_00/Avanzati_00_en.pdf",
+      "tex": "Sorgenti/Avanzati_00_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_00/Avanzati_00_Notebook.zip",
+      "titoloProgrammi": "Avanzati 00 – Notebook IT/EN",
+      "siglaProgrammi": "A00"
+    },
+    {
       "titolo": "QK15 – 15 problemi",
       "pdf": "Slide/QK15/QK15_Problemi.pdf",
       "tex": "Sorgenti/QK15_Problemi.tex",

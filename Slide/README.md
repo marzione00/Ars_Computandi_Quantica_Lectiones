@@ -14,6 +14,8 @@
 
 [QK15 · 15 problemi con Qiskit](QK15/README.md) · [Testi IT](QK15/QK15_Problemi.pdf) · [Problems EN](QK15/QK15_Problemi_en.pdf) · [Soluzionario IT](QK15/QK15_Soluzioni.pdf) · [Solutions EN](QK15/QK15_Soluzioni_en.pdf). Le tracce e le soluzioni hanno rispettivamente 48 e 69 pagine per lingua.
 
+[Avanzati 00 · Stati, porte e lettura delle misure](Avanzati_00/README.md) · [PDF italiano](Avanzati_00/Avanzati_00.pdf) · [English PDF](Avanzati_00/Avanzati_00_en.pdf) · [Notebook IT/EN](Avanzati_00/Avanzati_00_Notebook.zip)
+
 [Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |

@@ -1,0 +1,595 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{ADVANCED 00}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily ADVANCED 00\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{av00-index}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Prec.}{Prev.}}\qquad\hyperlink{\Successivo}{\Lingua{Succ.}{Next}}}
+  \Scrivi[east]{1230}{677}{16}{azzurro}{\ttfamily\hyperlink{\Rimando}{\TitoloLink}}}
+
+
+
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{av00-index}
+\newcommand{\Successivo}{av00-index}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{27.5}\raggedright\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av00:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av00:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\newcommand{\Rimando}{}
+\newcommand{\TitoloLink}{}
+\setlength{\fboxrule}{.5pt}
+\hypersetup{pdftitle={ADVANCED 00. States, gates, and measurement outcomes},pdfauthor={Marzio De Corato and Danilo Bruschi},pdfsubject={Quantum and post-quantum computing. CC BY-NC-SA 4.0},pdflang={en-US}}
+\begin{document}
+
+% CAPITOLO INTRODUCTION
+
+% SLIDE [av00-cover] — States, gates, and measurement outcomes
+\renewcommand{\ParteCorrente}{INTRODUCTION}
+\renewcommand{\Precedente}{av00-index}\renewcommand{\Successivo}{av00-index}
+\renewcommand{\Rimando}{av00-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{States, gates, and measurement outcomes}{avbook.cover}
+\begin{frame}[label=av00-cover]{States, gates, and measurement outcomes}
+\begin{PaginaACQ}
+\Marchio{52}{30}{60}
+\Scrivi{127}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily ADVANCED 00\quad/\quad QISKIT}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\node[anchor=center] at (946,292){\adjustbox{width=520\ACQu}{\Grafico{av00:cover}}};
+\Scrivi{51}{206}{62}{chiaro}{\TitoliACQ States, gates, and}
+\Scrivi{52}{292}{45}{azzurro}{\TitoliACQ measurement outcomes}
+\Scrivi{55}{433}{29}{testo}{\parbox{569\ACQu}{\raggedright From the amplitudes of one qubit to correlations between Alice’s and Bob’s measurements.}}
+\Scrivi[center]{947}{435}{27}{menta}{$\displaystyle\ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt{2}}$}
+\Scrivi{55}{554}{23}{menta}{\ttfamily \hyperlink{av00-index}{Contents $\rightarrow$}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITY OF MILAN\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [av00-index] — Contents
+\renewcommand{\ParteCorrente}{INTRODUCTION}
+\renewcommand{\Precedente}{av00-cover}\renewcommand{\Successivo}{av00-plane}
+\renewcommand{\Rimando}{av00-start}\renewcommand{\TitoloLink}{Setup}
+\pdfbookmark[0]{Contents}{avbook.index}
+\begin{frame}[label=av00-index]{Contents}
+\Testata{2}{Contents}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.475\linewidth}\raggedright {\Corpo{25}\hyperlink{av00-plane}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 03}State and measurement}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-exact}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 06}Amplitudes and probabilities}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-trial}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 08}Probability and frequency}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-paths}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 10}Interference}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-phase}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 12}Phase and measurement basis}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-register}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 14}Binary weights of wires}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-cnot}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 16}Bell correlations}\par}\vspace{4pt}\end{minipage}\hfill\begin{minipage}[c]{0.48\linewidth}\raggedright {\Corpo{25}\hyperlink{av00-readout}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 19}Explicit measurements}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-marginal}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 21}Bob’s qubit}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-exercises}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 24}Exercises and solutions}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-summary}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 27}Summary}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-refs}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 28}References}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 29}Notebook setup}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av00-tools}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 30}Tables and circuits}\par}\vspace{4pt}\end{minipage}\par\medskip \hyperlink{av00-cover}{\textcolor{azzurro}{Cover}}\hfill \hyperlink{av00-ex-phase}{\textcolor{azzurro}{Solution 1}}\qquad \hyperlink{av00-ex-pair}{\textcolor{azzurro}{Solution 2}}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO STATE AND MEASUREMENT
+
+% SLIDE [av00-plane] — Two amplitudes in the complex plane
+\renewcommand{\ParteCorrente}{STATE AND MEASUREMENT}
+\renewcommand{\Precedente}{av00-index}\renewcommand{\Successivo}{av00-born}
+\renewcommand{\Rimando}{av00-phase}\renewcommand{\TitoloLink}{Relative phase}
+\pdfbookmark[0]{Two amplitudes in the complex plane}{avbook.plane}
+\begin{frame}[label=av00-plane]{Two amplitudes in the complex plane}
+\Testata{3}{Two amplitudes in the complex plane}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.575\linewidth}\raggedright A pure qubit state has two complex amplitudes. In the computational basis $\{\ket{0},\ket{1}\}$ we write
+\[\ket{\psi}=\alpha\ket{0}+\beta\ket{1}.\]
+In our example, $\alpha=3/5$ is real and $\beta=4\ii/5$ is purely imaginary. The arrows represent the two coefficients in the same plane.
+\par\medskip
+The squared length of each arrow gives the probability of its outcome. Here the relative phase is $\pi/2$.\end{minipage}\hfill\begin{minipage}[c]{0.38\linewidth}\raggedright \LabFigLarge{plane}{380}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-born] — The Born rule and the state after measurement
+\renewcommand{\ParteCorrente}{STATE AND MEASUREMENT}
+\renewcommand{\Precedente}{av00-plane}\renewcommand{\Successivo}{av00-linear}
+\renewcommand{\Rimando}{av00-trial}\renewcommand{\TitoloLink}{Trials}
+\pdfbookmark[1]{The Born rule and the state after measurement}{avbook.born}
+\begin{frame}[label=av00-born]{The Born rule and the state after measurement}
+\Testata{4}{The Born rule and the state after measurement}
+\begin{LabContent}
+The state vector has unit norm. In the computational basis, the squared magnitude of each amplitude gives the probability of the corresponding outcome.
+\[P(0)+P(1)=|\alpha|^2+|\beta|^2=1.\]\LabFigLarge{born}{216}\par\medskip An ideal projective measurement leaves the qubit in the state associated with the observed bit. Repeating the same measurement immediately returns that bit with certainty.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-linear] — How a gate acts on a superposition
+\renewcommand{\ParteCorrente}{STATE AND MEASUREMENT}
+\renewcommand{\Precedente}{av00-born}\renewcommand{\Successivo}{av00-exact}
+\renewcommand{\Rimando}{av00-paths}\renewcommand{\TitoloLink}{Interference}
+\pdfbookmark[1]{How a gate acts on a superposition}{avbook.linear}
+\begin{frame}[label=av00-linear]{How a gate acts on a superposition}
+\Testata{5}{How a gate acts on a superposition}
+\begin{LabContent}
+A unitary gate $U$ preserves the norm and acts linearly. To compute its effect, we only need its action on each basis vector.
+\[U\ket{\psi}=\alpha U\ket{0}+\beta U\ket{1},\qquad \|U\ket{\psi}\|^2=\langle\psi|U^\dagger U|\psi\rangle=1.\]\LabHeading{azzurro}{The two columns of the Hadamard matrix}\[H\ket{0}=\frac{\ket{0}+\ket{1}}{\sqrt 2},\qquad H\ket{1}=\frac{\ket{0}-\ket{1}}{\sqrt 2}.\]\par\medskip For $x\in\{0,1\}$, $X$ exchanges the basis labels and $Z$ reverses the sign of the term with $x=1$. The symbol $\oplus$ denotes addition modulo two.\[X\ket{x}=\ket{x\oplus1},\qquad Z\ket{x}=(-1)^x\ket{x}.\]
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 01 / AMPLITUDES
+
+% SLIDE [av00-exact] — Probabilities for a qubit with a complex phase
+\renewcommand{\ParteCorrente}{01 / AMPLITUDES}
+\renewcommand{\Precedente}{av00-linear}\renewcommand{\Successivo}{av00-prepare}
+\renewcommand{\Rimando}{av00-counts}\renewcommand{\TitoloLink}{Frequencies}
+\pdfbookmark[0]{Probabilities for a qubit with a complex phase}{avbook.exact}
+\begin{frame}[label=av00-exact]{Probabilities for a qubit with a complex phase}
+\Testata{6}{Probabilities for a qubit with a complex phase}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.54\linewidth}\raggedright For $\ket{\psi}=\frac35\ket{0}+\frac{4\ii}5\ket{1}$ we multiply each coefficient by its complex conjugate.
+\[\begin{aligned}
+ P(0)&=\frac35\cdot\frac35=\frac{9}{25}=0.36,\\[4pt]
+ P(1)&=\frac{4\ii}5\cdot\frac{-4\ii}5=\frac{16}{25}=0.64.
+\end{aligned}\]
+Since $\ii^2=-1$, the second product is real and positive. The sum $(9+16)/25=1$ confirms normalization.\end{minipage}\hfill\begin{minipage}[c]{0.415\linewidth}\raggedright \LabFigLarge{bars}{350}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-prepare] — Preparing the state in Qiskit
+\renewcommand{\ParteCorrente}{01 / AMPLITUDES}
+\renewcommand{\Precedente}{av00-exact}\renewcommand{\Successivo}{av00-trial}
+\renewcommand{\Rimando}{av00-tools}\renewcommand{\TitoloLink}{Tools}
+\pdfbookmark[1]{Preparing the state in Qiskit}{avbook.prepare}
+\begin{frame}[label=av00-prepare]{Preparing the state in Qiskit}
+\Testata{7}{Preparing the state in Qiskit}
+\begin{LabContent}
+In Python, \texttt{1j} denotes the imaginary unit. The preparation assigns the first coefficient to $\ket{0}$ and the second to $\ket{1}$. The simulator starts in $\ket{0}$.\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{alpha,\ beta\ =\ 3/5,\ 4j/5}\\\hspace*{0ex}\texttt{preparazione\ =\ QuantumCircuit(1)}\\\hspace*{0ex}\texttt{preparazione.prepare\_state([alpha,\ beta],\ [0])}\\\hspace*{0ex}\texttt{psi\ =\ Statevector.from\_instruction(preparazione)}\\\hspace*{0ex}\texttt{assert\ np.allclose(psi.probabilities(),\ [0.36,\ 0.64])}\par}\smallskip \par\medskip The array \texttt{psi.data} retains the amplitudes $(0.6,\,0.8\ii)$. The method \texttt{probabilities()} returns real values. If the difference from the prediction exceeds the numerical tolerance, \texttt{assert} stops execution.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 02 / SAMPLING
+
+% SLIDE [av00-trial] — One thousand independent preparations
+\renewcommand{\ParteCorrente}{02 / SAMPLING}
+\renewcommand{\Precedente}{av00-prepare}\renewcommand{\Successivo}{av00-counts}
+\renewcommand{\Rimando}{av00-born}\renewcommand{\TitoloLink}{Readout}
+\pdfbookmark[0]{One thousand independent preparations}{avbook.trial}
+\begin{frame}[label=av00-trial]{One thousand independent preparations}
+\Testata{8}{One thousand independent preparations}
+\begin{LabContent}
+Each trial includes preparation and measurement. To estimate $P(0)$ we prepare the same initial state for every trial. Measuring the same qubit again immediately after readout would repeat the first outcome.\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{SEME\ =\ 20261105}\\\hspace*{0ex}\texttt{psi.seed(SEME)}\\\hspace*{0ex}\texttt{shots\ =\ 1000}\\\hspace*{0ex}\texttt{conteggi\ =\ psi.sample\_counts(shots)}\par}\smallskip \LabHeading{azzurro}{Expected counts for $N=1000$ trials}\[\mathbb{E}[n_0]=1000\cdot0.36=360,\qquad \mathbb{E}[n_1]=1000\cdot0.64=640.\]\par\medskip The seed fixes the pseudorandom sequence. Changing it lets us draw another sample from the same distribution.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-counts] — The sample and the theoretical prediction
+\renewcommand{\ParteCorrente}{02 / SAMPLING}
+\renewcommand{\Precedente}{av00-trial}\renewcommand{\Successivo}{av00-paths}
+\renewcommand{\Rimando}{av00-exact}\renewcommand{\TitoloLink}{Prediction}
+\pdfbookmark[1]{The sample and the theoretical prediction}{avbook.counts}
+\begin{frame}[label=av00-counts]{The sample and the theoretical prediction}
+\Testata{9}{The sample and the theoretical prediction}
+\begin{LabContent}
+The frequency $f_x=n_x/N$ is the fraction of trials with outcome $x$. In the simulation with Qiskit 2.2.3 and seed \texttt{20261105}, the number of zeros exceeds its expected value by 13.
+\[\begin{array}{c r c c c}
+\text{Outcome}&\text{Count}&\text{Frequency}&\text{Probability}&f_x-P(x)\\\hline
+0&373&373/1000=0.373&0.36&+0.013\\
+1&627&627/1000=0.627&0.64&-0.013\\\hline
+\text{Total}&1000&1&1&0
+\end{array}\]\LabHeading{ambra}{Two checks on the data}The counts account for every trial and the frequencies sum to one. The deviations cancel because each trial contributes to exactly one row.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 03 / INTERFERENCE
+
+% SLIDE [av00-paths] — Two paths to each outcome
+\renewcommand{\ParteCorrente}{03 / INTERFERENCE}
+\renewcommand{\Precedente}{av00-counts}\renewcommand{\Successivo}{av00-cancel}
+\renewcommand{\Rimando}{av00-linear}\renewcommand{\TitoloLink}{Linearity}
+\pdfbookmark[0]{Two paths to each outcome}{avbook.paths}
+\begin{frame}[label=av00-paths]{Two paths to each outcome}
+\Testata{10}{Two paths to each outcome}
+\begin{LabContent}
+The first Hadamard gate prepares $\ket{+}=(\ket{0}+\ket{1})/\sqrt2$. With no intervening measurement, the second gate combines contributions from both terms.\LabFigLarge{paths}{246}\par\medskip The four arrows on the right show the product of the amplitudes along each path. For each outcome, we add these products before taking the squared magnitude.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-cancel] — The second Hadamard restores the initial state
+\renewcommand{\ParteCorrente}{03 / INTERFERENCE}
+\renewcommand{\Precedente}{av00-paths}\renewcommand{\Successivo}{av00-phase}
+\renewcommand{\Rimando}{av00-paths}\renewcommand{\TitoloLink}{Paths}
+\pdfbookmark[1]{The second Hadamard restores the initial state}{avbook.cancel}
+\begin{frame}[label=av00-cancel]{The second Hadamard restores the initial state}
+\Testata{11}{The second Hadamard restores the initial state}
+\begin{LabContent}
+The sign of the $\ket{1}$ component in $H\ket{1}$ determines the cancellation.
+\[H\ket{+}=\frac{H\ket{0}+H\ket{1}}{\sqrt2}
+=\frac{(\ket{0}+\ket{1})+(\ket{0}-\ket{1})}{2}=\ket{0}.\]\par\noindent\begin{minipage}[c]{0.53\linewidth}\raggedright \par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{prima\ =\ QuantumCircuit(1)}\\\hspace*{0ex}\texttt{prima.h(0)}\\\hspace*{0ex}\texttt{due\_h\ =\ prima.copy()}\\\hspace*{0ex}\texttt{due\_h.h(0)}\\\hspace*{0ex}\texttt{disegna(due\_h)}\par}\smallskip \end{minipage}\hfill\begin{minipage}[c]{0.425\linewidth}\raggedright \[\begin{array}{c cc}
+ & P(0)&P(1)\\\hline
+ H\ket{0}&1/2&1/2\\
+ H^2\ket{0}&1&0
+\end{array}\]\end{minipage}\par\medskip Making a copy preserves the circuit with one gate. When we compare the two state vectors, \texttt{mostra\_stato} lists two components first, then only $\ket{0}$.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 04 / RELATIVE PHASE
+
+% SLIDE [av00-phase] — Relative phase changes the readout after Hadamard
+\renewcommand{\ParteCorrente}{04 / RELATIVE PHASE}
+\renewcommand{\Precedente}{av00-cancel}\renewcommand{\Successivo}{av00-basis}
+\renewcommand{\Rimando}{av00-ex-phase}\renewcommand{\TitoloLink}{Exercise 1}
+\pdfbookmark[0]{Relative phase changes the readout after Hadamard}{avbook.phase}
+\begin{frame}[label=av00-phase]{Relative phase changes the readout after Hadamard}
+\Testata{12}{Relative phase changes the readout after Hadamard}
+\begin{LabContent}
+Insert $Z$ between the two Hadamard gates. Only one amplitude changes sign. Both magnitudes remain equal to $1/\sqrt2$.
+\[Z\ket{+}=\frac{Z\ket{0}+Z\ket{1}}{\sqrt2}
+=\frac{\ket{0}-\ket{1}}{\sqrt2}=\ket{-}.\]\LabFigLarge{phase}{203}\par\medskip Each row represents an independent circuit. The final gate converts the phase difference into two distinct, certain outcomes.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-basis] — Comparing the two measurement bases
+\renewcommand{\ParteCorrente}{04 / RELATIVE PHASE}
+\renewcommand{\Precedente}{av00-phase}\renewcommand{\Successivo}{av00-register}
+\renewcommand{\Rimando}{av00-phase}\renewcommand{\TitoloLink}{Circuits}
+\pdfbookmark[1]{Comparing the two measurement bases}{avbook.basis}
+\begin{frame}[label=av00-basis]{Comparing the two measurement bases}
+\Testata{13}{Comparing the two measurement bases}
+\begin{LabContent}
+Direct readout uses the computational basis. To measure in the basis $\{\ket{+},\ket{-}\}$, apply $H$ just before the usual readout.
+\[\begin{array}{c cc cc}
+&\multicolumn{2}{c}{\text{Direct readout}}&\multicolumn{2}{c}{\text{After } H}\\
+\text{State}&P(0)&P(1)&P(0)&P(1)\\\hline
+\ket{+}&1/2&1/2&1&0\\
+\ket{-}&1/2&1/2&0&1
+\end{array}\]\LabHeading{ambra}{Notebook check}The loop over \texttt{fase} computes \texttt{p\_z} before the final \texttt{qc.h(0)} and \texttt{p\_h} immediately afterward. Both rows have the same first pair of probabilities. The second pair identifies the sign with certainty.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 05 / REGISTERS
+
+% SLIDE [av00-register] — The binary weights of three wires
+\renewcommand{\ParteCorrente}{05 / REGISTERS}
+\renewcommand{\Precedente}{av00-basis}\renewcommand{\Successivo}{av00-weights}
+\renewcommand{\Rimando}{av00-weights}\renewcommand{\TitoloLink}{Table}
+\pdfbookmark[0]{The binary weights of three wires}{avbook.register}
+\begin{frame}[label=av00-register]{The binary weights of three wires}
+\Testata{14}{The binary weights of three wires}
+\begin{LabContent}
+Each label $q_j$ is either 0 or 1. In the tensor product, the qubit with the highest index appears on the left. Qubit 0 occupies the least significant position.
+\[\ket{q_2}\otimes\ket{q_1}\otimes\ket{q_0}=\ket{q_2q_1q_0},\qquad v=4q_2+2q_1+q_0.\]\par\noindent\begin{minipage}[c]{0.45\linewidth}\raggedright \LabFigLarge{bits}{219}\end{minipage}\hfill\begin{minipage}[c]{0.505\linewidth}\raggedright \LabHeading{azzurro}{Example on $q_2$}Starting in $\ket{000}$, the gate $X_2$ produces $\ket{100}$. The integer value is
+\[4\cdot1+2\cdot0+1\cdot0=4.\]\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-weights] — From the flipped qubit to the bit string
+\renewcommand{\ParteCorrente}{05 / REGISTERS}
+\renewcommand{\Precedente}{av00-register}\renewcommand{\Successivo}{av00-cnot}
+\renewcommand{\Rimando}{av00-register}\renewcommand{\TitoloLink}{Wire order}
+\pdfbookmark[1]{From the flipped qubit to the bit string}{avbook.weights}
+\begin{frame}[label=av00-weights]{From the flipped qubit to the bit string}
+\Testata{15}{From the flipped qubit to the bit string}
+\begin{LabContent}
+At each iteration we create a fresh register in $\ket{000}$ and apply a single $X_j$ gate. The string with probability one has a single set bit of weight $2^j$.\par\noindent\begin{minipage}[c]{0.565\linewidth}\raggedright \par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{for\ j\ in\ range(3):}\\\hspace*{4ex}\texttt{qc\ =\ QuantumCircuit(3)}\\\hspace*{4ex}\texttt{qc.x(j)}\par}\smallskip \end{minipage}\hfill\begin{minipage}[c]{0.39\linewidth}\raggedright \[\begin{array}{c c c}
+ j&q_2q_1q_0&v\\\hline
+ 0&\mathtt{001}&1\\
+ 1&\mathtt{010}&2\\
+ 2&\mathtt{100}&4
+\end{array}\]\end{minipage}\par\medskip The method \texttt{probabilities\_dict()} maps bit strings to probabilities. The function \texttt{max} selects the most likely string and \texttt{int(esito,\ 2)} reads it as a base-two integer.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 06 / BELL PAIR
+
+% SLIDE [av00-cnot] — Alice controls Bob’s qubit
+\renewcommand{\ParteCorrente}{06 / BELL PAIR}
+\renewcommand{\Precedente}{av00-weights}\renewcommand{\Successivo}{av00-bell}
+\renewcommand{\Rimando}{av00-bell}\renewcommand{\TitoloLink}{Preparation}
+\pdfbookmark[0]{Alice controls Bob’s qubit}{avbook.cnot}
+\begin{frame}[label=av00-cnot]{Alice controls Bob’s qubit}
+\Testata{16}{Alice controls Bob’s qubit}
+\begin{LabContent}
+Alice holds qubit $q_1$ and Bob holds qubit $q_0$. Write $\ket{ab}=\ket{q_1q_0}$. The gate \texttt{cx(1,\ 0)} uses $a$ as the control and $b$ as the target.
+\[C_{10}\ket{ab}=\ket{a}\otimes\ket{b\oplus a}.\]\par\noindent\begin{minipage}[c]{0.47\linewidth}\raggedright \LabHeading{azzurro}{Control equal to 0}\[\begin{aligned}\ket{00}&\longmapsto\ket{00}\\\ket{01}&\longmapsto\ket{01}\end{aligned}\]\end{minipage}\hfill\begin{minipage}[c]{0.485\linewidth}\raggedright \LabHeading{ambra}{Control equal to 1}\[\begin{aligned}\ket{10}&\longmapsto\ket{11}\\\ket{11}&\longmapsto\ket{10}\end{aligned}\]\end{minipage}\par\medskip By linearity, we can apply this table to each term of a superposition. In the next circuit the target starts in zero.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-bell] — Preparing the Bell pair
+\renewcommand{\ParteCorrente}{06 / BELL PAIR}
+\renewcommand{\Precedente}{av00-cnot}\renewcommand{\Successivo}{av00-sample}
+\renewcommand{\Rimando}{av00-cnot}\renewcommand{\TitoloLink}{CNOT rule}
+\pdfbookmark[1]{Preparing the Bell pair}{avbook.bell}
+\begin{frame}[label=av00-bell]{Preparing the Bell pair}
+\Testata{17}{Preparing the Bell pair}
+\begin{LabContent}
+\LabFigLarge{bell}{177}\[\ket{00}\xrightarrow{H_1}\frac{\ket{00}+\ket{10}}{\sqrt2}\xrightarrow{C_{10}}\frac{\ket{00}+\ket{11}}{\sqrt2}=\ket{\Phi^+}.\]\par\medskip The CNOT leaves $\ket{00}$ unchanged and maps $\ket{10}$ to $\ket{11}$. In the computational basis, Alice and Bob always observe the same bit. Each pair has probability $|1/\sqrt2|^2=1/2$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-sample] — Sampling the joint state
+\renewcommand{\ParteCorrente}{06 / BELL PAIR}
+\renewcommand{\Precedente}{av00-bell}\renewcommand{\Successivo}{av00-readout}
+\renewcommand{\Rimando}{av00-sampler}\renewcommand{\TitoloLink}{Comparison}
+\pdfbookmark[1]{Sampling the joint state}{avbook.sample}
+\begin{frame}[label=av00-sample]{Sampling the joint state}
+\Testata{18}{Sampling the joint state}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.645\linewidth}\raggedright \par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{bell\ =\ QuantumCircuit(2)}\\\hspace*{0ex}\texttt{bell.h(1)}\\\hspace*{0ex}\texttt{bell.cx(1,\ 0)}\\\hspace*{0ex}\texttt{phi\ =\ Statevector.from\_instruction(bell)}\\\hspace*{0ex}\texttt{phi.seed(SEME)}\\\hspace*{0ex}\texttt{phi.sample\_counts(1024)}\par}\smallskip \end{minipage}\hfill\begin{minipage}[c]{0.31\linewidth}\raggedright \[\begin{array}{c c r}
+ ab&P(ab)&n_{ab}\\\hline
+ 00&1/2&520\\
+ 01&0&0\\
+ 10&0&0\\
+ 11&1/2&504
+\end{array}\]\end{minipage}\par\medskip In 1,024 simulated trials we expect an average of 512 occurrences of each allowed pair. In the sample with seed \texttt{20261105} the deviations are $+8$ and $-8$.\par\medskip Counts can vary, but both bits agree on every trial of this ideal circuit.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 07 / EXPLICIT MEASUREMENTS
+
+% SLIDE [av00-readout] — From each qubit to the classical register
+\renewcommand{\ParteCorrente}{07 / EXPLICIT MEASUREMENTS}
+\renewcommand{\Precedente}{av00-sample}\renewcommand{\Successivo}{av00-sampler}
+\renewcommand{\Rimando}{av00-register}\renewcommand{\TitoloLink}{Bit order}
+\pdfbookmark[0]{From each qubit to the classical register}{avbook.readout}
+\begin{frame}[label=av00-readout]{From each qubit to the classical register}
+\Testata{19}{From each qubit to the classical register}
+\begin{LabContent}
+\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{circuito\_misurato\ =\ bell.measure\_all(inplace=False)}\par}\smallskip \LabFigLarge{readout}{187}\par\medskip The method creates a copy with two measurements $M$ in the computational basis. Each measurement writes one bit to the classical register \texttt{meas}. The original \texttt{bell} circuit remains available for state calculations.\par\medskip Read the result as $ab$. Alice’s bit is on the left and Bob’s is on the right.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-sampler] — Checking the register counts
+\renewcommand{\ParteCorrente}{07 / EXPLICIT MEASUREMENTS}
+\renewcommand{\Precedente}{av00-readout}\renewcommand{\Successivo}{av00-marginal}
+\renewcommand{\Rimando}{av00-sample}\renewcommand{\TitoloLink}{Sample}
+\pdfbookmark[1]{Checking the register counts}{avbook.sampler}
+\begin{frame}[label=av00-sampler]{Checking the register counts}
+\Testata{20}{Checking the register counts}
+\begin{LabContent}
+We run the measured copy with \texttt{StatevectorSampler}. The index \texttt{[0]} selects the result for the only circuit submitted to the simulator.\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{from\ qiskit.primitives\ import\ StatevectorSampler}\\\hspace*{0ex}\texttt{sampler\ =\ StatevectorSampler(seed=SEME)}\\\hspace*{0ex}\texttt{risultato\ =\ sampler.run([circuito\_misurato],\ shots=1024).result()[0]}\\\hspace*{0ex}\texttt{conteggi\_sampler\ =\ risultato.data.meas.get\_counts()}\\\hspace*{0ex}\texttt{assert\ set(conteggi\_sampler)\ <=\ \{"00",\ "11"\}}\\\hspace*{0ex}\texttt{assert\ sum(conteggi\_sampler.values())\ ==\ 1024}\par}\smallskip \par\medskip This run again gives 520 instances of \texttt{00} and 504 of \texttt{11}. The checks require only allowed outcomes and 1,024 trials in total. The exact split can change.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO FURTHER STUDY
+
+% SLIDE [av00-marginal] — What Bob observes on his own
+\renewcommand{\ParteCorrente}{FURTHER STUDY}
+\renewcommand{\Precedente}{av00-sampler}\renewcommand{\Successivo}{av00-trace}
+\renewcommand{\Rimando}{av00-bell}\renewcommand{\TitoloLink}{Joint state}
+\pdfbookmark[0]{What Bob observes on his own}{avbook.marginal}
+\begin{frame}[label=av00-marginal]{What Bob observes on his own}
+\Testata{21}{What Bob observes on his own}
+\begin{LabContent}
+To find Bob’s probabilities, sum over all possible results for Alice. Each column in the table collects outcomes with the same value of $b$.\par\noindent\begin{minipage}[c]{0.49\linewidth}\raggedright \[\begin{array}{c|cc|c}P(a,b)&b=0&b=1&P(a)\\\hline a=0&1/2&0&1/2\\a=1&0&1/2&1/2\\\hline P(b)&1/2&1/2&1\end{array}\]\end{minipage}\hfill\begin{minipage}[c]{0.465\linewidth}\raggedright \[\begin{aligned}P(b=0)&=P(00)+P(10)\\&=1/2+0=1/2,\\P(b=1)&=P(01)+P(11)\\&=0+1/2=1/2.\end{aligned}\]\end{minipage}\par\medskip Each bit is random. When Alice and Bob compare their results, the diagonal sum gives $P(a=b)=1/2+1/2=1$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-trace] — Taking the partial trace over Alice’s qubit
+\renewcommand{\ParteCorrente}{FURTHER STUDY}
+\renewcommand{\Precedente}{av00-marginal}\renewcommand{\Successivo}{av00-density}
+\renewcommand{\Rimando}{av00-marginal}\renewcommand{\TitoloLink}{Probabilities}
+\pdfbookmark[1]{Taking the partial trace over Alice’s qubit}{avbook.trace}
+\begin{frame}[label=av00-trace]{Taking the partial trace over Alice’s qubit}
+\Testata{22}{Taking the partial trace over Alice’s qubit}
+\begin{LabContent}
+The density matrix of the pair is $\rho_{AB}=\ket{\Phi^+}\bra{\Phi^+}$. To find $\rho_B$, add the contributions from the two values of $a$. Here $I$ is the identity on Bob’s qubit.
+\[\ket{v_a}=(\bra{a}\otimes I)\ket{\Phi^+},\qquad \rho_B=\sum_{a=0}^1\ket{v_a}\bra{v_a}.\]\LabHeading{azzurro}{The two unnormalized contributions}\[\begin{aligned}\ket{v_0}&=\frac{\braket{0}{0}\ket{0}+\braket{0}{1}\ket{1}}{\sqrt2}=\frac{\ket{0}}{\sqrt2},\\\ket{v_1}&=\frac{\braket{1}{0}\ket{0}+\braket{1}{1}\ket{1}}{\sqrt2}=\frac{\ket{1}}{\sqrt2}.\end{aligned}\]\par\medskip Inner products of distinct basis states vanish. Each vector has squared norm $1/2$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-density] — The density matrix of Bob’s qubit
+\renewcommand{\ParteCorrente}{FURTHER STUDY}
+\renewcommand{\Precedente}{av00-trace}\renewcommand{\Successivo}{av00-exercises}
+\renewcommand{\Rimando}{av00-trace}\renewcommand{\TitoloLink}{Derivation}
+\pdfbookmark[1]{The density matrix of Bob’s qubit}{avbook.density}
+\begin{frame}[label=av00-density]{The density matrix of Bob’s qubit}
+\Testata{23}{The density matrix of Bob’s qubit}
+\begin{LabContent}
+Adding the two outer products gives a matrix of trace one.
+\[\rho_B=\tfrac12\ket{0}\bra{0}+\tfrac12\ket{1}\bra{1}
+=\tfrac12\begin{pmatrix}1&0\\0&0\end{pmatrix}+\tfrac12\begin{pmatrix}0&0\\0&1\end{pmatrix}
+=\begin{pmatrix}1/2&0\\0&1/2\end{pmatrix}=\frac I2.\]\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{rho\_b\ =\ partial\_trace(phi,\ [1])}\\\hspace*{0ex}\texttt{assert\ np.allclose(rho\_b.data,\ np.eye(2)/2)}\par}\smallskip \par\medskip The list \texttt{[1]} specifies the qubit to trace out. The diagonal entries give Bob’s local probabilities. Recovering the correlation also requires Alice’s data.\par\medskip Notebook 07 returns to this matrix in the study of entropy.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO EXERCISES
+
+% SLIDE [av00-exercises] — Two predictions to test
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{av00-density}\renewcommand{\Successivo}{av00-ex-phase}
+\renewcommand{\Rimando}{av00-summary}\renewcommand{\TitoloLink}{Summary}
+\pdfbookmark[0]{Two predictions to test}{avbook.exercises}
+\begin{frame}[label=av00-exercises]{Two predictions to test}
+\Testata{24}{Two predictions to test}
+\begin{LabContent}
+\LabHeading{azzurro}{1. Phase and interference}Prepare $\ket{-}$ from $\ket{0}$ and apply a Hadamard gate. Write the two contributions to each outcome separately. Which bit will you observe with certainty?\par\medskip \hyperlink{av00-ex-phase}{\textcolor{azzurro}{Solution 1}}\par\bigskip \LabHeading{ambra}{2. A pair with opposite outcomes}Apply $X_0$ to the pair $\ket{\Phi^+}$. Predict both possible bit strings and their probabilities. What changes if Bob observes only his own bit?\par\medskip \hyperlink{av00-ex-pair}{\textcolor{azzurro}{Solution 2}}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-ex-phase] — 1. The sign that selects outcome one
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{av00-exercises}\renewcommand{\Successivo}{av00-ex-pair}
+\renewcommand{\Rimando}{av00-exercises}\renewcommand{\TitoloLink}{Exercises}
+\pdfbookmark[1]{1. The sign that selects outcome one}{avbook.ex-phase}
+\begin{frame}[label=av00-ex-phase]{1. The sign that selects outcome one}
+\Testata{25}{1. The sign that selects outcome one}
+\begin{LabContent}
+First apply $H$ and then $Z$ to prepare $\ket{-}$. In the final state $\ket{\psi_{\mathrm{out}}}$, the minus sign multiplies both terms in $H\ket{1}$.
+\[H\ket{-}=\frac{H\ket{0}-H\ket{1}}{\sqrt2}
+=\frac{(\ket{0}+\ket{1})-(\ket{0}-\ket{1})}{2}.\]
+\[\begin{aligned}
+\braket{0}{\psi_{\mathrm{out}}} &= 1/2-1/2=0, & P(0)&=|0|^2=0,\\
+\braket{1}{\psi_{\mathrm{out}}} &= 1/2+1/2=1, & P(1)&=|1|^2=1.
+\end{aligned}\]\par\medskip The circuit $HZH$ takes $\ket{0}$ to $\ket{1}$. Cancellation now occurs at zero. Without the $Z$ gate, it occurred at one.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-ex-pair] — 2. Flipping Bob’s qubit
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{av00-ex-phase}\renewcommand{\Successivo}{av00-summary}
+\renewcommand{\Rimando}{av00-exercises}\renewcommand{\TitoloLink}{Exercises}
+\pdfbookmark[1]{2. Flipping Bob’s qubit}{avbook.ex-pair}
+\begin{frame}[label=av00-ex-pair]{2. Flipping Bob’s qubit}
+\Testata{26}{2. Flipping Bob’s qubit}
+\begin{LabContent}
+\LabFigLarge{opposite}{155}\[X_0\ket{\Phi^+}=\frac{\ket{0}\,X\ket{0}+\ket{1}\,X\ket{1}}{\sqrt2}=\frac{\ket{01}+\ket{10}}{\sqrt2}.\]\par\medskip The second digit changes in both strings. Outcomes $01$ and $10$ each have probability $1/2$, so $P(a=b)=0$.\par\medskip Bob still sees zero and one with equal probability. To distinguish agreement from disagreement, he must compare his results with Alice’s.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO SUMMARY
+
+% SLIDE [av00-summary] — Which data distinguish the states
+\renewcommand{\ParteCorrente}{SUMMARY}
+\renewcommand{\Precedente}{av00-ex-pair}\renewcommand{\Successivo}{av00-refs}
+\renewcommand{\Rimando}{av00-exercises}\renewcommand{\TitoloLink}{Exercises}
+\pdfbookmark[0]{Which data distinguish the states}{avbook.summary}
+\begin{frame}[label=av00-summary]{Which data distinguish the states}
+\Testata{27}{Which data distinguish the states}
+\begin{LabContent}
+\LabHeading{azzurro}{One qubit and two bases}For $\ket{+}$ and $\ket{-}$ the computational basis probabilities agree. A Hadamard gate before measurement converts relative phase into a deterministic bit.\par\medskip \LabHeading{ambra}{Two qubits and a joint measurement}For both pairs studied here, Bob’s density matrix is $I/2$. Comparing the possible output strings reveals a property that local readout alone leaves undetermined.
+\[\begin{array}{c cc}
+&\{00,11\}&\{01,10\}\\\hline
+P(b=0)&1/2&1/2\\
+P(a=b)&1&0
+\end{array}\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-refs] — Sources and course connections
+\renewcommand{\ParteCorrente}{SUMMARY}
+\renewcommand{\Precedente}{av00-summary}\renewcommand{\Successivo}{av00-start}
+\renewcommand{\Rimando}{av00-start}\renewcommand{\TitoloLink}{Setup}
+\pdfbookmark[1]{Sources and course connections}{avbook.refs}
+\begin{frame}[label=av00-refs]{Sources and course connections}
+\Testata{28}{Sources and course connections}
+\begin{LabContent}
+\LabHeading{azzurro}{Course materials}Notebook 00, \emph{Stati, porte e lettura delle misure}, November 5, 2026 collection. The presentation cited in the notebook introduces the conventions on slides 3–9 and revisits the local density matrix on slides 51–54.\par\medskip N. D. Mermin, \emph{Quantum Computer Science: An Introduction}, chapter 1 and \S\,6.1.\par\medskip \LabHeading{ambra}{IBM documentation cited in the notebook}\href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.2/qiskit.quantum_info.Statevector}{\textcolor{azzurro}{Qiskit 2.2 · Statevector}}\qquad
+\href{https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering}{\textcolor{azzurro}{Bit ordering}}\par\medskip The counts in the tables come from local simulations with Qiskit 2.2.3 and NumPy 2.5.5. The formulas give the predictions for the ideal circuit.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO READING GUIDE
+
+% SLIDE [av00-start] — Running the notebook
+\renewcommand{\ParteCorrente}{READING GUIDE}
+\renewcommand{\Precedente}{av00-refs}\renewcommand{\Successivo}{av00-tools}
+\renewcommand{\Rimando}{av00-plane}\renewcommand{\TitoloLink}{First topic}
+\pdfbookmark[0]{Running the notebook}{avbook.start}
+\begin{frame}[label=av00-start]{Running the notebook}
+\Testata{29}{Running the notebook}
+\begin{LabContent}
+\LabHeading{azzurro}{Local environment}Use Python 3.11 or 3.12. Extract the notebook archive and activate a virtual environment as described in \texttt{LEGGIMI.md}. From the extracted folder, run\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{python\ -m\ pip\ install\ -r\ requirements.txt}\\\hspace*{0ex}\texttt{python\ -m\ jupyterlab}\par}\smallskip \LabHeading{ambra}{Before running the cells}Open the notebook in your preferred language and run the cells in order. The first code cell imports the libraries, sets \texttt{SEME\ =\ 20261105}, and prints the Qiskit version.\par\medskip Use the theoretical tables to predict the results. The excerpts in the slides rely on definitions from earlier cells.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av00-tools] — Reading the tables and circuits
+\renewcommand{\ParteCorrente}{READING GUIDE}
+\renewcommand{\Precedente}{av00-start}\renewcommand{\Successivo}{av00-index}
+\renewcommand{\Rimando}{av00-start}\renewcommand{\TitoloLink}{Setup}
+\pdfbookmark[1]{Reading the tables and circuits}{avbook.tools}
+\begin{frame}[label=av00-tools]{Reading the tables and circuits}
+\Testata{30}{Reading the tables and circuits}
+\begin{LabContent}
+\LabHeading{azzurro}{Amplitudes and probabilities}The function \texttt{tabella} displays six decimal places. The function \texttt{mostra\_stato} lists components with probability above $10^{-10}$. An omitted term can have a small numerical residual.\par\medskip The function \texttt{grafico\_probabilita} retains the leading zeros in bit strings. In the first sampling experiment the bars show the exact probabilities.\par\medskip \LabHeading{ambra}{Wire order}The function \texttt{disegna} uses \texttt{reverse\_bits=True} to draw the wires from highest to lowest index. The display follows the labels $\ket{q_{n-1}\cdots q_0}$ and the gates still act on the same qubits.
+\end{LabContent}
+\end{frame}
+\end{document}

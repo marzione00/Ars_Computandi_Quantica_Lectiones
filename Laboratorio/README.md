@@ -42,4 +42,8 @@ Le guide introducono gli ambienti di lavoro. Per ogni problema sono disponibili 
 | L09 | Simon a due bit | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L09.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L09_soluzione.pdf) |
 | L10 | Simon a tre bit e rango | [Testo](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L10.pdf) · [Soluzione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L10_soluzione.pdf) |
 
+## Argomenti avanzati
+
+[Avanzati 00 · Stati, porte e lettura delle misure](../Slide/Avanzati_00/README.md) · [PDF italiano](../Slide/Avanzati_00/Avanzati_00.pdf) · [English PDF](../Slide/Avanzati_00/Avanzati_00_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_00/Avanzati_00_Notebook.zip)
+
 [Argomenti avanzati](Argomenti_avanzati/) · [Indice dei materiali Qiskit](Argomenti_avanzati/Laboratori_Qiskit_revisionati/Laboratori_Qiskit_revisionati/INDICE.html) · [Archivio](../archivio/README.md)

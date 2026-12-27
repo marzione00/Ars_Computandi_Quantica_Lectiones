@@ -14,6 +14,8 @@ Il laboratorio LAB 01 usa `Lab_01.tex` e `Lab_01_en.tex`, il medesimo archivio g
 
 [QK15 · 15 problemi con Qiskit](../Slide/QK15/README.md) · [Testi IT](../Slide/QK15/QK15_Problemi.pdf) · [Problems EN](../Slide/QK15/QK15_Problemi_en.pdf) · [Soluzionario IT](../Slide/QK15/QK15_Soluzioni.pdf) · [Solutions EN](../Slide/QK15/QK15_Soluzioni_en.pdf). Le tracce e le soluzioni hanno rispettivamente 48 e 69 pagine per lingua. Per ricompilare i quattro documenti dalla radice usare `python strumenti/compila.py --qk15 tutto --lingua tutte`. Le figure condivise hanno il prefisso `qk15:`.
 
+[Avanzati 00 · Stati, porte e lettura delle misure](../Slide/Avanzati_00/README.md) · [PDF italiano](../Slide/Avanzati_00/Avanzati_00.pdf) · [English PDF](../Slide/Avanzati_00/Avanzati_00_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_00/Avanzati_00_Notebook.zip) · [TeX IT](Avanzati_00.tex) · [TeX EN](Avanzati_00_en.tex)
+
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
 Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
@@ -32,6 +34,8 @@ Sorgenti/
 ├── QK15_Problemi_en.tex            problemi in inglese
 ├── QK15_Soluzioni.tex              soluzionario
 ├── QK15_Soluzioni_en.tex           soluzionario in inglese
+├── Avanzati_00.tex                stati, porte e lettura delle misure
+├── Avanzati_00_en.tex             states, gates, and measurement outcomes
 ├── comune/
 │   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze
@@ -52,6 +56,8 @@ Sorgenti/
 | 08 | [Modulo_08.tex](Modulo_08.tex) · [en](Modulo_08_en.tex) | [Rumore e correzione degli errori](../Slide/Modulo_08/Modulo_08.pdf) · [Noise and error correction](../Slide/Modulo_08/Modulo_08_en.pdf) | 68 | `m08:` |
 
 ## Compilare
+
+Per compilare soltanto il quaderno avanzato 00 in entrambe le lingue, eseguire dalla radice `python strumenti/compila.py --avanzato 0 --lingua tutte`. Le dieci figure condivise hanno prefisso `av00:`.
 
 Occorre una distribuzione TeX recente (TeX Live, MacTeX o MiKTeX) con XeLaTeX e `latexmk`. Tutti i comandi si eseguono da questa cartella.
 

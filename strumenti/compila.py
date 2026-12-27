@@ -11,8 +11,10 @@ SORGENTI = ROOT / "Sorgenti"
 SLIDE = ROOT / "Slide"
 
 
-def compila(numero, lingua="it", lab=False, guida=None, qk15=None):
-    if qk15:
+def compila(numero, lingua="it", lab=False, guida=None, qk15=None, avanzato=None):
+    if avanzato is not None:
+        modulo = f"Avanzati_{avanzato:02d}"
+    elif qk15:
         modulo = "QK15_" + qk15.capitalize()
     elif guida:
         modulo = {"qiskit": "Guida_Qiskit", "qsharp": "Guida_QSharp"}[guida]
@@ -22,8 +24,9 @@ def compila(numero, lingua="it", lab=False, guida=None, qk15=None):
     tex = (SORGENTI / (nome + ".tex")).read_text(encoding="utf-8")
     archivio = (SORGENTI / "comune" / "grafici.tex").read_text(encoding="utf-8")
     chiavi = {k for k in re.findall(r"\\Grafico\{([^}]+)\}", tex) if '#' not in k}
-    if lab or guida or qk15:
-        prefisso = "qk15" if qk15 else (guida or f"lab{numero:02d}")
+    if lab or guida or qk15 or avanzato is not None:
+        prefisso = f"av{avanzato:02d}" if avanzato is not None else (
+            "qk15" if qk15 else (guida or f"lab{numero:02d}"))
         chiavi.update(prefisso+":"+k for k in re.findall(r"\\LabFig(?:Large)?\{([^}]+)\}",tex) if '#' not in k)
     for chiave in chiavi:
         if archivio.count("grafico@" + chiave + r"\endcsname") != 1:
@@ -63,6 +66,7 @@ def main():
                         help="Numero del modulo da compilare (predefinito 1)")
     scelta.add_argument("--lab", type=int, choices=(1, 2, 3, 4), help="Compila il laboratorio 01, 02, 03 o 04")
     scelta.add_argument("--guida", choices=("qiskit", "qsharp"), help="Compila la guida a Qiskit o a Q#")
+    scelta.add_argument("--avanzato", type=int, choices=(0,), help="Compila il quaderno avanzato 00")
     scelta.add_argument("--qk15", choices=("problemi", "soluzioni", "tutto"), help="Compila le tracce QK15, il soluzionario o entrambi")
     scelta.add_argument("--tutti", action="store_true", help="Compila gli otto moduli")
     parser.add_argument("--lingua", choices=("it", "en", "tutte"), default="it",
@@ -71,6 +75,10 @@ def main():
     if not shutil.which("xelatex"):
         raise SystemExit("Installare XeLaTeX con Beamer, TikZ, adjustbox e unicode-math.")
     lingue = ("it", "en") if args.lingua == "tutte" else (args.lingua,)
+    if args.avanzato is not None:
+        for lingua in lingue:
+            compila(None, lingua, avanzato=args.avanzato)
+        return
     if args.qk15:
         for volume in (("problemi", "soluzioni") if args.qk15 == "tutto" else (args.qk15,)):
             for lingua in lingue:

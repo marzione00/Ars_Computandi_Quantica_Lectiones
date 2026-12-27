@@ -75,6 +75,8 @@ Il [percorso del Modulo 08](Slide/Modulo_08/README.md) segue i 30 argomenti dell
 
 [QK15 · 15 problemi con Qiskit](Slide/QK15/README.md) · [Testi IT](Slide/QK15/QK15_Problemi.pdf) · [Problems EN](Slide/QK15/QK15_Problemi_en.pdf) · [Soluzionario IT](Slide/QK15/QK15_Soluzioni.pdf) · [Solutions EN](Slide/QK15/QK15_Soluzioni_en.pdf). Le tracce e le soluzioni hanno rispettivamente 48 e 69 pagine per lingua.
 
+[Avanzati 00 · Stati, porte e lettura delle misure](Slide/Avanzati_00/README.md) · [PDF italiano](Slide/Avanzati_00/Avanzati_00.pdf) · [English PDF](Slide/Avanzati_00/Avanzati_00_en.pdf) · [Notebook IT/EN](Slide/Avanzati_00/Avanzati_00_Notebook.zip)
+
 ## Sorgenti TeX
 
 La cartella [Sorgenti](Sorgenti/) contiene un file per ciascun modulo, la versione inglese dello stesso file (`Modulo_NN_en.tex`) e una sottocartella `comune` con disegni, caratteri e marchio. Con TeX Live o MiKTeX, dalla cartella `Sorgenti` il comando `latexmk Modulo_05.tex` produce il PDF del quinto modulo. La [guida](Sorgenti/README.md) descrive anche l’uso con Overleaf. Nel sito la stessa cartella è accessibile dalla voce **Sorgenti**.
