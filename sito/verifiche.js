@@ -1015,5 +1015,101 @@ window.VERIFICHE = {
   "M11.24": [
     "Con 0,1 bit di informazione condizionata quale fedeltà quadratica è garantita?",
     "Esiste un recupero con fedeltà almeno 2 elevato a −0,1, cioè circa 0,93303. La garanzia riguarda un recupero opportunamente scelto."
+  ],
+  "M12.01": [
+    "Se Bob conserva solo il secondo lancio e antepone uno zero, quando sbaglia?",
+    "Sbaglia sui blocchi 10 e 11. Le probabilità si sommano a 0,16 + 0,04 = 0,20."
+  ],
+  "M12.02": [
+    "Quanto pesano insieme le parole di quattro simboli con due uni se p = 0,2?",
+    "Le coppie di posizioni sono 4 × 3 / 2 = 6. Ogni parola pesa 0,8² × 0,2² = 0,0256. La massa è 0,1536."
+  ],
+  "M12.03": [
+    "Quanto guadagniamo passando da cinque a otto parole con tre bit?",
+    "Aggiungiamo tre parole da 0,0256. Il guadagno è 0,0768 e il successo raggiunge 0,896."
+  ],
+  "M12.04": [
+    "Se p = 0,2 e tre simboli su dieci sono uni, quanto vale L₁₀?",
+    "Il termine di base è −log₂ 0,8. Aggiungiamo 2 × 3/10 e otteniamo circa 0,92193 bit per simbolo."
+  ],
+  "M12.05": [
+    "Con dieci simboli e δ = 0,2, perché ci sono 175 parole nella fascia?",
+    "Per la nostra sorgente k va da 1 a 3. Sommiamo 10, 45 e 120 scelte di posizione."
+  ],
+  "M12.06": [
+    "Una stringa di soli zeri è tipica per una moneta equa?",
+    "In senso debole sì, perché Lₙ = 1. In senso forte con η = 0,2 la frequenza degli uni deve stare fra 0,4 e 0,6 e qui è nulla."
+  ],
+  "M12.07": [
+    "Quale indice riceve la terza parola con due uni nel dizionario di pagina 40?",
+    "I primi dieci indici sono occupati. Partiamo da 10 e aggiungiamo lo scarto 2. Il risultato è 12, cioè 00001100."
+  ],
+  "M12.08": [
+    "Quanto spazio resta dopo aver assegnato 176 parole a una memoria di otto bit?",
+    "Ci sono 256 − 176 = 80 posti. Per n = 10 e p = 0,2 i successivi 80 pesi aggiungono circa 0,03355."
+  ],
+  "M12.09": [
+    "Perché un tasso fisso inferiore a H porta l’errore a uno?",
+    "Scegliamo δ inferiore a H − R. La massa fuori fascia tende a zero. Il contributo interno è al più 2 elevato a −n(H − R − δ), che tende a zero."
+  ],
+  "M12.10": [
+    "Perché la coerenza media è 0,24?",
+    "Il primo proiettore ha elemento misto nullo. Il secondo ha 0,6 × 0,8 = 0,48. La media equiprobabile dà 0,24."
+  ],
+  "M12.11": [
+    "Come si verifica che u e v sono ortogonali?",
+    "Moltiplichiamo le componenti di (2,1) e (1,−2) e dividiamo per 5. Il prodotto interno è (2 − 2)/5 = 0."
+  ],
+  "M12.12": [
+    "Ripreparando la sola media, quanto spesso le due etichette discordano?",
+    "Le etichette diventano indipendenti. I casi diversi hanno probabilità 0,8 × 0,2 e 0,2 × 0,8. Insieme danno 0,32."
+  ],
+  "M12.13": [
+    "Che cosa rappresentano Tr Π e Tr(Πρₙ)?",
+    "La prima traccia conta le direzioni conservate. La seconda ne somma i pesi. A pagina 75 valgono rispettivamente 3 e 0,96."
+  ],
+  "M12.14": [
+    "Quanti qubit bastano per 175 direzioni ortogonali?",
+    "Sette qubit offrono 128 posti e otto ne offrono 256. Occorrono otto qubit."
+  ],
+  "M12.15": [
+    "Qual è la massima massa per quattro direzioni su quattro segnali con p = 0,2?",
+    "Prendiamo 0000 e tre parole con un uno. Otteniamo 0,4096 + 3 × 0,1024 = 0,7168."
+  ],
+  "M12.16": [
+    "Quali indici conservano la fase relativa dell’esempio a pagina 94?",
+    "La mappa manda uuuv in 001 e vuuu in 100. Per linearità il coefficiente i rimane sul secondo termine."
+  ],
+  "M12.17": [
+    "Perché la massa 0,8192 entra due volte nella fedeltà?",
+    "La probabilità del ramo e la fedeltà condizionata valgono entrambe q. Il prodotto è q² = 0,67108864. Lo scarto dà zero nel codice scelto."
+  ],
+  "M12.18": [
+    "Perché sul segnale ab il risultato sale da 0,9216 a 0,9472?",
+    "Il ramo di scarto pesa 0,04. Lo stato sostitutivo supera il test locale con probabilità 0,64. Si aggiunge 0,0256."
+  ],
+  "M12.19": [
+    "Con q = 0,995 il codice raggiunge una fedeltà di almeno 0,99?",
+    "Sì. Elevando 0,995 al quadrato otteniamo 0,990025, che supera la soglia."
+  ],
+  "M12.20": [
+    "Perché il prodotto degli operatori di un ramo ha rango al più M?",
+    "Il primo operatore manda il blocco in uno spazio di dimensione M. L’immagine di quello spazio attraverso il secondo operatore ha al più M dimensioni."
+  ],
+  "M12.21": [
+    "Per una sorgente massimamente mista, quale limite otteniamo con m = n − 2?",
+    "Ogni direzione pesa 2 elevato a −n. Ne teniamo 2 elevato a n − 2. La massa vale 1/4 e limita superiormente la fedeltà."
+  ],
+  "M12.22": [
+    "Quale peso ha la direzione rara della sorgente di Wilde?",
+    "Il determinante è 1/8 e la traccia è uno. La radice minore è (1 − 1/√2)/2, circa 0,14645."
+  ],
+  "M12.23": [
+    "Con due stati equiprobabili di sovrapposizione 0,8, quanto vale il limite?",
+    "Gli autovalori sono 0,9 e 0,1. L’entropia binaria del peso minore dà circa 0,46900 qubit per segnale."
+  ],
+  "M12.24": [
+    "Con venti segnali, sedici qubit e p = 0,2, quante direzioni della classe k = 7 entrano?",
+    "Dei 65.536 posti, 60.460 sono già occupati. Entrano 5.076 delle 77.520 direzioni. La massa totale è circa 0,91688."
   ]
 };

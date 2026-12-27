@@ -90,7 +90,7 @@ def check_module(m, ids, readings, tests):
         page = l["a"] + 1
         for ref in l["letture"] + l["approfondimenti"]:
             check(ref in readings, f"riferimento {ref} di {key}")
-        if n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11):
+        if n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12):
             check(key in tests and len(tests[key]) == 2 and all(tests[key]), f"verifica di {key}")
     check(page == m["pagine"] + 1, m["titolo"])
     path = local(m["pdf"])
@@ -119,6 +119,9 @@ def check_module(m, ids, readings, tests):
     if n == 11:
         check(len(m.get("capitoli", [])) == 8, "8 capitoli del Modulo 11")
         check(len(m["lezioni"]) == 24 and m["pagine"] == 176, "24 argomenti e 176 pagine del Modulo 11")
+    if n == 12:
+        check(len(m.get("capitoli", [])) == 8, "8 capitoli del Modulo 12")
+        check(len(m["lezioni"]) == 24 and m["pagine"] == 146, "24 argomenti e 146 pagine del Modulo 12")
     if n == 8:
         check(len(m.get("capitoli", [])) == 5, "5 capitoli del Modulo 08")
         check([l["id"] for l in m["lezioni"]] == [f"M8.{k:02d}" for k in range(1, 31)],
@@ -129,7 +132,7 @@ def check_module(m, ids, readings, tests):
         start = chapter["inizio"]
         check(1 <= start <= m["pagine"] and chapter["titolo"] and (n in (3, 4) or m["titoli"][start-1] == chapter["titolo"]),
               f"indice dei capitoli M{n}, p. {start}")
-    if n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11):
+    if n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12):
         src = local(f"Sorgenti/{path.stem}.tex").read_text(encoding="utf-8")
         check(r"\input{comune/grafici.tex}" in src, f"percorso dei disegni nel sorgente M{n}")
         check(src.count(r"\begin{frame}") == m["pagine"], "numero di frame")
@@ -138,7 +141,7 @@ def check_module(m, ids, readings, tests):
     if fitz:
         with fitz.open(path) as doc:
             check(len(doc) == m["pagine"], f"pagine PDF di M{n}")
-            if n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11):
+            if n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12):
                 check(not doc.get_ocgs(), "livelli opzionali nel PDF")
                 check([x[2] for x in doc.get_toc()] == list(range(1, len(doc)+1)), "segnalibri PDF")
                 check([x[1] for x in doc.get_toc()] == m["titoli"], "titoli da aggiornare nel sito")
@@ -155,6 +158,9 @@ def check_module(m, ids, readings, tests):
                 if n == 11:
                     openings = [pg for level, _, pg in doc.get_toc() if level == 1]
                     check(openings == [1, *starts, 174], "capitoli e guida del Modulo 11")
+                if n == 12:
+                    openings = [pg for level, _, pg in doc.get_toc() if level == 1]
+                    check(openings == [1, *starts, 144], "capitoli e guida del Modulo 12")
                 for i, p in enumerate(doc, 1):
                     text = p.get_text()
                     links = p.get_links()

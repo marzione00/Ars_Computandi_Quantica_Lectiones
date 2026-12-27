@@ -2,7 +2,7 @@
 
 **Marzio De Corato e Danilo Bruschi** · Università degli Studi di Milano
 
-[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 05](Slide/Modulo_05/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Studia il Modulo 09](Slide/Modulo_09/README.md) · [Studia il Modulo 10](Slide/Modulo_10/README.md) · [Studia il Modulo 11](Slide/Modulo_11/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti TeX e compilazione](Sorgenti/README.md)
+[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 05](Slide/Modulo_05/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Studia il Modulo 09](Slide/Modulo_09/README.md) · [Studia il Modulo 10](Slide/Modulo_10/README.md) · [Studia il Modulo 11](Slide/Modulo_11/README.md) · [Studia il Modulo 12](Slide/Modulo_12/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti TeX e compilazione](Sorgenti/README.md)
 
 ## Aprire il corso
 
@@ -27,6 +27,7 @@ Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina cor
 | 09 | [Distinguibilità e misure quantistiche](Slide/Modulo_09/Modulo_09.pdf) | [State discrimination and quantum measurements](Slide/Modulo_09/Modulo_09_en.pdf) | 26 | 148 | Ars Computandi Quantica |
 | 10 | [Canali quantistici, ambiente e purificazione](Slide/Modulo_10/Modulo_10.pdf) | [Quantum channels, environment, and purification](Slide/Modulo_10/Modulo_10_en.pdf) | 24 | 144 | Ars Computandi Quantica |
 | 11 | [Entropia, correlazioni e recupero](Slide/Modulo_11/Modulo_11.pdf) | [Entropy, correlations, and recovery](Slide/Modulo_11/Modulo_11_en.pdf) | 24 | 176 | Ars Computandi Quantica |
+| 12 | [Tipicità e compressione di Schumacher](Slide/Modulo_12/Modulo_12.pdf) | [Typicality and Schumacher compression](Slide/Modulo_12/Modulo_12_en.pdf) | 24 | 146 | Ars Computandi Quantica |
 
 Le due edizioni hanno la stessa numerazione: la pagina 120 del testo inglese traduce la pagina 120 di quello italiano, con le stesse figure.
 

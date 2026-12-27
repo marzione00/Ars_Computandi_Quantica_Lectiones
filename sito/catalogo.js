@@ -6717,6 +6717,573 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e convenzioni"
+    },
+    {
+      "numero": 12,
+      "titolo": "Tipicità e compressione di Schumacher",
+      "pdf": "Slide/Modulo_12/Modulo_12.pdf",
+      "inglese": {
+        "titolo": "Typicality and Schumacher compression",
+        "pdf": "Slide/Modulo_12/Modulo_12_en.pdf"
+      },
+      "pagine": 146,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M12.01",
+          "titolo": "Da due lanci a un codice",
+          "da": 1,
+          "a": 6,
+          "letture": [
+            "w2.1"
+          ],
+          "approfondimenti": [
+            "w10.1",
+            "w14.4"
+          ]
+        },
+        {
+          "id": "M12.02",
+          "titolo": "Peso di una parola e massa della classe",
+          "da": 7,
+          "a": 11,
+          "letture": [
+            "w14.7"
+          ],
+          "approfondimenti": [
+            "w2.1",
+            "w14.1"
+          ]
+        },
+        {
+          "id": "M12.03",
+          "titolo": "Indici disponibili e scelta ottima",
+          "da": 12,
+          "a": 18,
+          "letture": [
+            "w2.1"
+          ],
+          "approfondimenti": [
+            "w14.4",
+            "w15.1"
+          ]
+        },
+        {
+          "id": "M12.04",
+          "titolo": "Informazione per simbolo",
+          "da": 19,
+          "a": 22,
+          "letture": [
+            "w14.2"
+          ],
+          "approfondimenti": [
+            "w14.1",
+            "w10.1"
+          ]
+        },
+        {
+          "id": "M12.05",
+          "titolo": "La fascia di tipicità debole",
+          "da": 23,
+          "a": 28,
+          "letture": [
+            "w14.3"
+          ],
+          "approfondimenti": [
+            "w14.2",
+            "w14.4"
+          ]
+        },
+        {
+          "id": "M12.06",
+          "titolo": "Concentrazione e tipicità forte",
+          "da": 29,
+          "a": 36,
+          "letture": [
+            "w14.7"
+          ],
+          "approfondimenti": [
+            "w14.2",
+            "w14.3"
+          ]
+        },
+        {
+          "id": "M12.07",
+          "titolo": "Dimensioni e dizionario",
+          "da": 37,
+          "a": 42,
+          "letture": [
+            "w14.3"
+          ],
+          "approfondimenti": [
+            "w14.2",
+            "w14.4"
+          ]
+        },
+        {
+          "id": "M12.08",
+          "titolo": "Costruzione del codice classico",
+          "da": 43,
+          "a": 46,
+          "letture": [
+            "w14.4"
+          ],
+          "approfondimenti": [
+            "w2.1",
+            "w14.3"
+          ]
+        },
+        {
+          "id": "M12.09",
+          "titolo": "Il limite di Shannon",
+          "da": 47,
+          "a": 54,
+          "letture": [
+            "w14.4"
+          ],
+          "approfondimenti": [
+            "w14.3",
+            "w18.2"
+          ]
+        },
+        {
+          "id": "M12.10",
+          "titolo": "Preparazioni e matrice media",
+          "da": 55,
+          "a": 59,
+          "letture": [
+            "w18.1"
+          ],
+          "approfondimenti": [
+            "w11.1",
+            "w15.1"
+          ]
+        },
+        {
+          "id": "M12.11",
+          "titolo": "Base spettrale e fasi",
+          "da": 60,
+          "a": 64,
+          "letture": [
+            "w15.1"
+          ],
+          "approfondimenti": [
+            "w11.1",
+            "w18.1"
+          ]
+        },
+        {
+          "id": "M12.12",
+          "titolo": "Purificazione e blocchi di segnali",
+          "da": 65,
+          "a": 72,
+          "letture": [
+            "w18.1"
+          ],
+          "approfondimenti": [
+            "w9.2",
+            "w15.1"
+          ]
+        },
+        {
+          "id": "M12.13",
+          "titolo": "Proiettori e coerenza",
+          "da": 73,
+          "a": 78,
+          "letture": [
+            "w15.1"
+          ],
+          "approfondimenti": [
+            "w14.3",
+            "w18.1"
+          ]
+        },
+        {
+          "id": "M12.14",
+          "titolo": "La fascia nello spazio degli stati",
+          "da": 79,
+          "a": 83,
+          "letture": [
+            "w15.1"
+          ],
+          "approfondimenti": [
+            "w14.2",
+            "w15.3"
+          ]
+        },
+        {
+          "id": "M12.15",
+          "titolo": "Dimensione e massa ottima",
+          "da": 84,
+          "a": 90,
+          "letture": [
+            "w15.3"
+          ],
+          "approfondimenti": [
+            "w15.1",
+            "w18.2"
+          ]
+        },
+        {
+          "id": "M12.16",
+          "titolo": "Indice coerente e codificatore",
+          "da": 91,
+          "a": 96,
+          "letture": [
+            "w18.1"
+          ],
+          "approfondimenti": [
+            "w18.2",
+            "w9.2"
+          ]
+        },
+        {
+          "id": "M12.17",
+          "titolo": "Decodifica e fedeltà con il riferimento",
+          "da": 97,
+          "a": 102,
+          "letture": [
+            "w18.2"
+          ],
+          "approfondimenti": [
+            "w9.2",
+            "w15.1"
+          ]
+        },
+        {
+          "id": "M12.18",
+          "titolo": "Due test di ricostruzione",
+          "da": 103,
+          "a": 108,
+          "letture": [
+            "w9.2"
+          ],
+          "approfondimenti": [
+            "w18.1",
+            "w18.2"
+          ]
+        },
+        {
+          "id": "M12.19",
+          "titolo": "Il teorema e la costruzione",
+          "da": 109,
+          "a": 114,
+          "letture": [
+            "w18.2"
+          ],
+          "approfondimenti": [
+            "w15.1",
+            "w14.3"
+          ]
+        },
+        {
+          "id": "M12.20",
+          "titolo": "Un limite da ogni ramo",
+          "da": 115,
+          "a": 120,
+          "letture": [
+            "w18.2"
+          ],
+          "approfondimenti": [
+            "w15.1",
+            "w18.1"
+          ]
+        },
+        {
+          "id": "M12.21",
+          "titolo": "Converso forte e casi limite",
+          "da": 121,
+          "a": 126,
+          "letture": [
+            "w18.2"
+          ],
+          "approfondimenti": [
+            "w14.4",
+            "w15.1"
+          ]
+        },
+        {
+          "id": "M12.22",
+          "titolo": "Gli stati zero e più",
+          "da": 127,
+          "a": 131,
+          "letture": [
+            "w18.3"
+          ],
+          "approfondimenti": [
+            "w11.1",
+            "w15.1"
+          ]
+        },
+        {
+          "id": "M12.23",
+          "titolo": "Sovrapposizione e criteri di fedeltà",
+          "da": 132,
+          "a": 136,
+          "letture": [
+            "w18.4"
+          ],
+          "approfondimenti": [
+            "w18.3",
+            "w11.1"
+          ]
+        },
+        {
+          "id": "M12.24",
+          "titolo": "Simulazione e coppie logiche",
+          "da": 137,
+          "a": 146,
+          "letture": [
+            "w15.3"
+          ],
+          "approfondimenti": [
+            "w18.2",
+            "w15.1"
+          ]
+        }
+      ],
+      "titoli": [
+        "Tipicità e compressione di Schumacher",
+        "Una memoria con due soli posti",
+        "Indice del modulo",
+        "Il contratto fra Alice e Bob",
+        "Una regola completa per due lanci",
+        "Il costo di chiedere esattezza assoluta",
+        "Raggruppare le parole per numero di uni",
+        "Sei modi di scegliere due posizioni",
+        "Dalla probabilità individuale alla massa",
+        "Controllo dei sedici casi",
+        "Quanti bit per cinque parole?",
+        "Usare gli indici rimasti",
+        "Perché conviene scegliere le prime otto",
+        "Il primo salto utile di memoria",
+        "Un vincolo del novanta per cento",
+        "Che cosa cambia con una moneta equa",
+        "Esercizio 1. Tre lanci in due bit",
+        "Soluzione 1. Quattro indici esatti",
+        "Il peso della parola più probabile",
+        "Leggere una probabilità in bit",
+        "L’informazione media osservata",
+        "Due parole con lo stesso tipo",
+        "La fascia di tipicità debole",
+        "Contare le parole nella fascia",
+        "Quanto pesa quel diciassette per cento?",
+        "Una fascia più stretta",
+        "Perché la frequenza si stabilizza",
+        "Una garanzia senza enumerare i blocchi",
+        "La stima e la somma esatta",
+        "La proprietà di equipartizione asintotica",
+        "Il senso della parola equipartizione",
+        "La tipicità forte controlla i conteggi",
+        "Il caso che separa le due definizioni",
+        "Arrotondare gli estremi verso l’interno",
+        "Esercizio 2. Venti simboli",
+        "Soluzione 2. La fascia centrale",
+        "Da una fascia a un codice",
+        "Quante parole servono almeno?",
+        "Quanto sono precisi i limiti?",
+        "Costruire il dizionario",
+        "Codificare una parola a mano",
+        "Quando il blocco non è tipico",
+        "Riempire una memoria di otto bit",
+        "Un tasso raggiungibile",
+        "Una garanzia per diecimila simboli",
+        "Il costo di chiedere un errore minore",
+        "Separare i successi in due gruppi",
+        "Sotto l’entropia il successo svanisce",
+        "Proviamo a scendere a sei decimi",
+        "Come si legge il teorema di Shannon",
+        "Un blocco di cento simboli",
+        "Un esempio in cui l’indipendenza manca",
+        "Esercizio 3. Sette bit per dieci simboli",
+        "Soluzione 3. Una classe incompleta",
+        "Alice prepara due stati non ortogonali",
+        "Che cosa riceve il compressore?",
+        "Costruiamo i due proiettori",
+        "La matrice che descrive la sorgente",
+        "Ricavare i pesi dalla matrice",
+        "La direzione più pesante",
+        "Completiamo la base ortonormale",
+        "I segnali differiscono per un segno",
+        "Tre entropie per la stessa sorgente",
+        "Due descrizioni dello stesso stato medio",
+        "Il riferimento che rimane fuori",
+        "Perché ricreare la media non basta",
+        "Due emissioni indipendenti",
+        "Un blocco fisico nella base prodotto",
+        "Il costo di leggere la parola spettrale",
+        "Dalla coppia a un blocco di lunghezza n",
+        "Esercizio 4. Un’altra coppia di segnali",
+        "Soluzione 4. Uno spettro più sbilanciato",
+        "Dalle parole alle direzioni",
+        "Verificare che sia un proiettore",
+        "Due tracce, due domande",
+        "La proiezione di un segnale reale",
+        "Lo stato dopo il successo",
+        "Misurare solo l’appartenenza",
+        "Il proiettore tipico",
+        "La dimensione cresce come il numero di parole",
+        "Confrontare due operatori",
+        "Una verifica in quattro dimensioni",
+        "Ogni tipo genera un sottospazio",
+        "Cinque direzioni in tre qubit",
+        "Lo stesso blocco con la fascia debole",
+        "Può servire una base ruotata?",
+        "Il proiettore di massa massima",
+        "Una rotazione calcolata per esteso",
+        "Esercizio 5. Cinque qubit in ingresso",
+        "Soluzione 5. Otto oppure sedici posti",
+        "Una prova che coinvolge il riferimento",
+        "Costruire l’indice in modo coerente",
+        "Il dizionario per quattro segnali",
+        "Una fase passa attraverso la memoria",
+        "Dare un’uscita anche allo scarto",
+        "Controllare che sia un canale",
+        "Il decodificatore sui posti non usati",
+        "Il canale completo",
+        "Il contributo del ramo conservato",
+        "Il contributo del ramo scartato",
+        "La stessa memoria, due fedeltà",
+        "Un controllo con due qubit",
+        "Un test sul solo segnale",
+        "Dal peso perso all’infedeltà",
+        "Il confronto in distanza di traccia",
+        "Progettare a partire dalla fedeltà",
+        "Esercizio 6. Una memoria da quattro qubit",
+        "Soluzione 6. Il costo della soglia",
+        "Il teorema di compressione di Schumacher",
+        "La scelta dello spazio di memoria",
+        "La seconda metà della costruzione",
+        "Un progetto con parametri espliciti",
+        "Una somma esatta può bastare molto prima",
+        "Stringere la fascia a parità di blocco",
+        "Perché una memoria piccola impone un limite",
+        "Seguiamo un ramo dei due canali",
+        "Limitare la sovrapposizione di un ramo",
+        "Sommare senza conoscere i rami",
+        "Una fascia per la fedeltà ottima",
+        "Un obiettivo che possiamo escludere",
+        "Applichiamo il converso classico allo spettro",
+        "Lo stesso numero ha due significati",
+        "Avvicinarsi alla soglia con una sola successione",
+        "Che cosa accade agli estremi",
+        "Esercizio 7. Che cosa possiamo garantire?",
+        "Soluzione 7. Tre conclusioni diverse",
+        "Una sorgente con zero e più",
+        "La media conserva un termine fuori diagonale",
+        "Due radici e un angolo",
+        "Quanto costa un segnale di questa sorgente?",
+        "Quattro emissioni del nuovo apparato",
+        "Un parametro che unifica gli esempi",
+        "Il tasso in funzione della sovrapposizione",
+        "Se le preparazioni hanno pesi diversi",
+        "Un caso in dimensione tre",
+        "Un errore di modello su una sorgente mista",
+        "Costruire il simulatore per classi",
+        "Venti segnali in sedici qubit",
+        "La dimensione cresce a scatti",
+        "Un metodo di verifica indipendente",
+        "Lo stesso conteggio per due coppie",
+        "Esercizio 8. Preparare il Modulo 13",
+        "Soluzione 8. Una coppia di Bell logica",
+        "Guida alla lettura e passaggio al Modulo 13",
+        "Esercizi e soluzioni",
+        "Fonti e convenzioni"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Una memoria con due soli posti",
+          "codice": "01"
+        },
+        {
+          "inizio": 19,
+          "titolo": "Il peso della parola più probabile",
+          "codice": "02"
+        },
+        {
+          "inizio": 37,
+          "titolo": "Da una fascia a un codice",
+          "codice": "03"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Alice prepara due stati non ortogonali",
+          "codice": "04"
+        },
+        {
+          "inizio": 73,
+          "titolo": "Dalle parole alle direzioni",
+          "codice": "05"
+        },
+        {
+          "inizio": 91,
+          "titolo": "Una prova che coinvolge il riferimento",
+          "codice": "06"
+        },
+        {
+          "inizio": 109,
+          "titolo": "Il teorema di compressione di Schumacher",
+          "codice": "07"
+        },
+        {
+          "inizio": 127,
+          "titolo": "Una sorgente con zero e più",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Codici a blocchi",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 19,
+          "titolo": "Tipicità",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 37,
+          "titolo": "Compressione classica",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Sorgenti quantistiche",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 73,
+          "titolo": "Sottospazi tipici",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 91,
+          "titolo": "Codifica e fedeltà",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 109,
+          "titolo": "Teorema di Schumacher",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 127,
+          "titolo": "Casi di studio",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e convenzioni"
     }
   ],
   "libri": {
@@ -8430,6 +8997,94 @@ window.CORSO = {
       "stampa": [
         393,
         398
+      ]
+    },
+    "w2.1": {
+      "libro": "W",
+      "sezione": "2.1",
+      "stampa": [
+        26,
+        35
+      ]
+    },
+    "w14.1": {
+      "libro": "W",
+      "sezione": "14.1",
+      "stampa": [
+        407,
+        408
+      ]
+    },
+    "w14.2": {
+      "libro": "W",
+      "sezione": "14.2",
+      "stampa": [
+        408,
+        410
+      ]
+    },
+    "w14.3": {
+      "libro": "W",
+      "sezione": "14.3",
+      "stampa": [
+        410,
+        412
+      ]
+    },
+    "w14.4": {
+      "libro": "W",
+      "sezione": "14.4",
+      "stampa": [
+        412,
+        414
+      ]
+    },
+    "w14.7": {
+      "libro": "W",
+      "sezione": "14.7",
+      "stampa": [
+        420,
+        429
+      ]
+    },
+    "w15.1": {
+      "libro": "W",
+      "sezione": "15.1",
+      "stampa": [
+        444,
+        454
+      ]
+    },
+    "w15.3": {
+      "libro": "W",
+      "sezione": "15.3",
+      "stampa": [
+        464,
+        466
+      ]
+    },
+    "w18.1": {
+      "libro": "W",
+      "sezione": "18.1",
+      "stampa": [
+        506,
+        508
+      ]
+    },
+    "w18.3": {
+      "libro": "W",
+      "sezione": "18.3",
+      "stampa": [
+        512,
+        513
+      ]
+    },
+    "w18.4": {
+      "libro": "W",
+      "sezione": "18.4",
+      "stampa": [
+        513,
+        515
       ]
     }
   },
