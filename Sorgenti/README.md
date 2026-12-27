@@ -44,8 +44,8 @@ Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il
 
 ```text
 Sorgenti/
-├── Modulo_01.tex … Modulo_08.tex   un file per modulo
-├── Modulo_01_en.tex … _08_en.tex   gli stessi moduli in inglese
+├── Modulo_01.tex … Modulo_09.tex   un file per modulo
+├── Modulo_01_en.tex … _09_en.tex   gli stessi moduli in inglese
 ├── Lab_01.tex … Lab_04.tex         laboratori in italiano
 ├── Lab_01_en.tex … Lab_04_en.tex   laboratori in inglese
 ├── Guida_Qiskit.tex                guida in italiano
@@ -98,6 +98,7 @@ Sorgenti/
 | 06 | [Modulo_06.tex](Modulo_06.tex) · [en](Modulo_06_en.tex) | [Ricerca di Grover](../Slide/Modulo_06/Modulo_06.pdf) · [Grover’s algorithm](../Slide/Modulo_06/Modulo_06_en.pdf) | 253 | `m06:` |
 | 07 | [Modulo_07.tex](Modulo_07.tex) · [en](Modulo_07_en.tex) | [Protocolli e correzione degli errori](../Slide/Modulo_07/Modulo_07.pdf) · [Quantum protocols](../Slide/Modulo_07/Modulo_07_en.pdf) | 100 | `m07:` |
 | 08 | [Modulo_08.tex](Modulo_08.tex) · [en](Modulo_08_en.tex) | [Rumore e correzione degli errori](../Slide/Modulo_08/Modulo_08.pdf) · [Noise and error correction](../Slide/Modulo_08/Modulo_08_en.pdf) | 68 | `m08:` |
+| 09 | [Modulo_09.tex](Modulo_09.tex) · [en](Modulo_09_en.tex) | [Distinguibilità e misure quantistiche](../Slide/Modulo_09/Modulo_09.pdf) · [State discrimination and quantum measurements](../Slide/Modulo_09/Modulo_09_en.pdf) | 148 | `m09:` |
 
 ## Compilare
 

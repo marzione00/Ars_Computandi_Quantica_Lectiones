@@ -11,7 +11,7 @@ La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScr
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega gli otto file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i nove file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -42,6 +42,12 @@ Nel Modulo 08 gli argomenti M8.01–M8.30 seguono la numerazione dei notebook L8
 
 - In `#lezione/M8.03` portare la fase a zero e confrontare p = 25% con p = 75%. La probabilità di zero passa dal 75% al 25% e la visibilità resta al 50%.
 - In `#lezione/M8.11` mantenere p = 10%. Con r = 0%, 50% e 100% il tasso a tre fili deve assumere i valori 2,8%, 6,4% e 10%. Gli argomenti M8.05 e M8.08 aprono lo stesso confronto con errori indipendenti.
+
+## Modulo 09
+
+Le 148 pagine sono ripartite fra M9.01 e M9.26. Gli otto capitoli iniziano alle pagine 2, 19, 37, 57, 77, 97, 115 e 135. La guida e gli esercizi occupano le pagine 146 e 147. I riferimenti W usano le pagine a stampa della seconda edizione di Wilde.
+
+Il confronto interattivo di M9.04, M9.05, M9.11 e M9.12 usa i segnali di pagina 2. Il cursore modifica l’angolo delle ampiezze. Con pesi uguali la base Z dà 82% e quella ottima 90%. Con probabilità iniziale di A pari al 90% i risultati sono 96,4% e circa 96,648%.
 
 ## Revisione di un modulo
 

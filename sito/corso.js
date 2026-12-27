@@ -443,10 +443,52 @@
     update();
   }
 
+  function qitPanel(en=false) {
+    const t=(it,eng)=>en?eng:it;
+    return `<figure class="wave codice rumore" id="qit-panel" lang="${en?'en':'it'}">
+    <div class="stat"><span class="blue">M09 / ${t('MISURA','MEASUREMENT')}</span>
+    <button id="qit-reset" type="button">${t('Ripristina','Reset')} ↺</button></div>
+    <h2>${t('Quale base conviene?','Which basis works best?')}</h2>
+    <p>${t('A corrisponde a |0⟩ e B a (3|0⟩ + 4|1⟩)/5. Bob risponde A per la prima direzione della base, B per la seconda.','A means |0⟩ and B means (3|0⟩ + 4|1⟩)/5. Bob guesses A for the first basis direction and B for the second.')}</p>
+    <label for="qit-prior">${t('Probabilità di A','Prior probability of A')} <output id="qit-p" for="qit-prior"></output></label>
+    <input type="range" min="0" max="100" step="1" value="50" id="qit-prior">
+    <label for="qit-th">${t('Angolo della base','Basis angle')} θ <output for="qit-th" id="qit-angle"></output></label>
+    <input type="range" min="-45" max="45" step="0.001" value="0" id="qit-th">
+    <div class="actions"><button type="button" class="btn ghost" id="qit-z">${t('Base Z','Z basis')}</button><button type="button" class="btn" id="qit-best">${t('Usa la base ottima','Use the optimal basis')}</button></div>
+    <p class="scala">${t('Probabilità di successo, da 0 a 100%','Success probability from 0 to 100%')}</p>
+    ${[t('Scelta','Now'),t('Limite','Best')].map((s,i)=>`<div class="barra-errore"><span>${s}</span><div><i style="background:var(--${i?'gold':'blue'})" id="qit-bar${i}"></i></div><b id="qit-val${i}"></b></div>`).join('')}
+    <p class="risposta" role="status" id="qit-explain"></p>
+    <figcaption>${t('Con A al 50% prova prima Z e poi la misura ottima. Ripeti con A al 90%. I conteggi sono medie teoriche su mille invii.','With A at 50%, try Z and then the optimal measurement. Repeat with A at 90%. Counts are expected values per thousand signals.')}</figcaption></figure>`;
+  }
+  function bindQit() {
+    const el = key => document.getElementById('qit-'+key);
+    const a=el('th'), b=el('prior'), en=el('panel').lang==='en';
+    const number=(x,n=2)=>x.toLocaleString(en?'en-US':'it-IT',{maximumFractionDigits:n});
+    function update(){
+      const p=+b.value/100, theta=+a.value*Math.PI/180;
+      const A=p*Math.cos(theta)**2, B=(1-p)*(.8*Math.cos(theta)-.6*Math.sin(theta))**2;
+      const opt=.5*(1+Math.sqrt(1-4*p*(1-p)*.36));
+      el('p').textContent=b.value+'%';
+      el('angle').textContent=number(+a.value,3)+'°';
+      [A+B,opt].forEach((q,i)=>{
+        el('bar'+i).style.width=(q*100)+'%';
+        el('val'+i).textContent=number(q*100,3)+'%';
+      });
+      const n=[A,B,A+B].map(x=>number(1000*x,1));
+      el('explain').textContent=en?`Expected correct guesses per thousand from A and B add up to ${n[0]} + ${n[1]} ≈ ${n[2]}.`:`Su mille invii, A e B contribuiscono alle risposte corrette con ${n[0]} + ${n[1]} ≈ ${n[2]}.`;
+    }
+    a.oninput=b.oninput=update;
+    el('z').onclick=()=>{a.value=0;update()};
+    el('best').onclick=()=>{const p=+b.value/100;a.value=Math.atan2(-.96*(1-p),p+.28*(1-p))*90/Math.PI;update()};
+    el('reset').onclick=()=>{b.value=50;a.value=0;update()};
+    update();
+  }
+
+
   function home() {
     return `<div class="hero"><div><p class="kicker">Università degli Studi di Milano</p>
       <h1>Quantum e<br><span>post-quantum</span><br>computing</h1>
-      <p class="lead">Dalla previsione del moto di una particella alla misura di un qubit. Otto moduli con esempi svolti, esercizi e letture.</p>
+      <p class="lead">Dalla previsione del moto di una particella alla misura di un qubit. Nove moduli con esempi svolti, esercizi e letture.</p>
       <div class="actions"><a class="btn" href="#modulo/1">Inizia dal modulo 01 →</a>
       ${link(pdf(moduli[0]),'Apri le slide','btn ghost')}</div>
       ${saved?`<p class="actions"><a href="${lesson(saved.l)}">Riprendi · ${saved.l.titolo} →</a></p>`:''}
@@ -456,7 +498,7 @@
   }
   function syllabus() {
     return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">Gli otto moduli includono slide Ars Computandi Quantica e verifiche con soluzione.</p></div>
+      <p class="lead">I nove moduli includono slide Ars Computandi Quantica e verifiche con soluzione.</p></div>
       ${moduli.map(row).join('')}`;
   }
   function modulePage(m) {
@@ -469,12 +511,12 @@
     return `${crumb('<a href="#moduli">Moduli</a>','<b>'+pad(n)+'</b>')}
       <div class="intro"><p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>
       <h1>${m.titolo}</h1>
-      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
+      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Come si può passare da 820 a 900 risposte corrette su mille invii degli stessi qubit? Segui le proiezioni, il limite di Helstrom e la scelta della sonda per riconoscere un canale.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
       ${slides(m,1,'English slides','btn ghost')}
       ${link(tex(m),'Sorgente TeX','btn ghost')}
       <a href="${lesson(m.lezioni[0])}">Primo argomento →</a>
-      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':n===6?'<a href="#lezione/M6.05">Confronta le iterazioni →</a>':n===7?'<a href="#lezione/M7.08">Codifica due bit →</a><a href="#lezione/M7.10">Misura la sindrome →</a>':n===8?'<a href="#lezione/M8.03">Visibilità e fase →</a><a href="#lezione/M8.11">Confronta le maggioranze →</a>':''}</div>
+      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':n===6?'<a href="#lezione/M6.05">Confronta le iterazioni →</a>':n===7?'<a href="#lezione/M7.08">Codifica due bit →</a><a href="#lezione/M7.10">Misura la sindrome →</a>':n===8?'<a href="#lezione/M8.03">Visibilità e fase →</a><a href="#lezione/M8.11">Confronta le maggioranze →</a>':n===9?'<a href="#lezione/M9.04">Ruota la base →</a>':''}</div>
       ${m.capitoli?`<details class="indice-pdf"><summary>${m.titoloIndice || ('Indice dei '+m.capitoli.length+' capitoli della dispensa')}</summary>
       ${m.capitoli.map((c,i)=>`<a class="topic" href="${pdf(m,c.inizio)}" target="_blank" rel="noopener"><span class="num">${c.codice || pad(i+1)}</span><strong>${c.titolo}</strong><small>p. ${c.inizio}</small>${arrow}</a>`).join('')}
       <p>${link(pdf(m,m.pagine),(m.ultimaVoce || 'Collegamenti fra fenomeni, calcoli e misure')+' · p. '+m.pagine)}</p></details>`:''}</div>
@@ -514,6 +556,7 @@
       ${['M7.08','M7.09'].includes(l.id) ? messaggi():''}
       ${['M7.10','M7.16'].includes(l.id) ? ripetizione(l.id):''}
       ${['M8.03','M8.05','M8.08','M8.11'].includes(l.id) ? rumore(l.id):''}
+      ${['M9.04','M9.05','M9.11','M9.12'].includes(l.id) ? qitPanel():''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
       </div><aside><section><h2>Letture</h2>
@@ -568,7 +611,7 @@
   function sources() {
     return `${crumb('<b>Sorgenti</b>')}<div class="intro"><p class="kicker">LaTeX Beamer</p>
       <h1>Sorgenti delle dispense</h1>
-      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene gli otto file in italiano, le otto versioni inglesi, le dispense bilingui di laboratorio, le guide a Qiskit e Q#, i quaderni avanzati da 00 a 11, i problemi e il soluzionario QK15 in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
+      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene i nove file in italiano, le nove versioni inglesi, le dispense bilingui di laboratorio, le guide a Qiskit e Q#, i quaderni avanzati da 00 a 11, i problemi e il soluzionario QK15 in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
       <div class="actions">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti','Apri la cartella','btn')}
       ${link(repoURL+'Sorgenti/README.md','Guida alla compilazione','btn ghost')}</div></div>
       ${section('Dispense in italiano',moduli.length+' file')}
@@ -662,6 +705,7 @@ latexmk</code></pre>
     if($('#reset-codice')) bindRipetizione();
     if($('#passaggi-bell')) bindMessaggi();
     if($('#reset-rumore')) bindRumore();
+    if($('#qit-panel')) bindQit();
     if($('#segnalibro')) bookmark(ref.l);
     if(location.hash) main.focus({preventScroll:true});
     if(jump) document.getElementById(jump)?.scrollIntoView();

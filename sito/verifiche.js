@@ -719,5 +719,109 @@ window.VERIFICHE = {
   "M8.30": [
     "Un blocco corretto ha il 2,8% di errori e il controllo il 10%. Quanto vale il vantaggio assoluto?",
     "La differenza è 7,2 punti percentuali. Per interpretarla servono il modello di rumore, la durata, il recupero e, se si tratta di frequenze, il numero di prove per ramo."
+  ],
+  "M9.01": [
+    "Due vettori reali unitari hanno prodotto interno 3/5. Quanto vale la probabilità di proiettare il secondo sul primo?",
+    "Si eleva al quadrato il modulo del prodotto interno. Il risultato è 9/25, cioè 0,36."
+  ],
+  "M9.02": [
+    "Fra 680 letture zero ce ne sono 180 dovute a B. Quanto vale il peso di A dopo uno zero?",
+    "Restano 680 − 180 = 500 casi A. Il denominatore è il numero di zeri, quindi il peso è 500/680, circa 0,7353."
+  ],
+  "M9.03": [
+    "Se un dispositivo corretto nell’82% dei casi inverte la risposta con probabilità 10%, quanto spesso indovina?",
+    "Si conserva il 90% delle risposte corrette e si recupera il 10% degli errori. Il successo vale 0,82 × 0,90 + 0,18 × 0,10 = 0,756."
+  ],
+  "M9.04": [
+    "Per due segnali equiprobabili con angolo di 60° nel piano reale, quale rotazione conviene?",
+    "L’angolo della base è (60° − 90°)/2 = −15°. Il successo è (1 + sin 60°)/2, circa 0,9330."
+  ],
+  "M9.05": [
+    "Il vettore di misura è (3, −1) diviso per la radice di 10. Quanto pesa l’esito su A?",
+    "La proiezione di (1, 0) vale 3 diviso per la radice di 10. Il quadrato è 9/10."
+  ],
+  "M9.06": [
+    "Perché il prodotto interno dello stato (1, i) normalizzato con se stesso vale uno?",
+    "Il bra contiene −i. Il prodotto vale (1 + (−i)i)/2 = 1. La semplice trasposizione darebbe zero."
+  ],
+  "M9.07": [
+    "Gli effetti diagonali (0,7, 0) e (0,3, 0,2) sono raggruppati. Quale effetto manca per completare la misura?",
+    "L’effetto aggregato ha diagonale (1, 0,2). Sottraendolo dall’identità rimane la diagonale (0, 0,8)."
+  ],
+  "M9.08": [
+    "Per tre stati puri equiprobabili di un qubit, perché la probabilità di successo non supera 2/3?",
+    "La probabilità corretta per ciascuna lettera è al più la traccia del suo effetto. La somma delle tracce vale 2 e la media pesa ciascuna lettera per 1/3."
+  ],
+  "M9.09": [
+    "Una differenza fra stati ha autovalori 0,65 e −0,65. Quanto spesso si decide correttamente a pesi uguali?",
+    "La norma di traccia è 1,30. La distanza normalizzata è 0,65 e il successo massimo è (1 + 0,65)/2 = 0,825."
+  ],
+  "M9.10": [
+    "Le probabilità sono (0,6, 0,4) e (0,1, 0,9). Quanto vale la variazione totale?",
+    "Le due differenze assolute sono 0,5 e 0,5. Si dimezza la somma e si ottiene 0,5."
+  ],
+  "M9.11": [
+    "A ha probabilità 0,9 e l’esito v pesa 0,1 su A e 0,9 su B. Quanto è probabile A dopo v?",
+    "I pesi congiunti sono entrambi 0,09. Normalizzando si trova 0,09/0,18 = 0,5."
+  ],
+  "M9.12": [
+    "Con pesi 0,9 e 0,1 e sovrapposizione 0,6, di quanto migliora la misura ottima rispetto alla base Z?",
+    "Il massimo è (1 + √0,8704)/2, circa 0,966476. Togliendo 0,964 si ottengono circa 2,476 successi aggiuntivi ogni mille invii."
+  ],
+  "M9.13": [
+    "Con stato A di diagonale (0,8, 0,2), stato B uniforme e probabilità iniziale di A pari a 0,8, quando conviene scegliere B a costo uniforme?",
+    "Mai. I pesi congiunti di A sono 0,64 e 0,16. Quelli di B sono 0,10 per entrambi gli esiti."
+  ],
+  "M9.14": [
+    "Due stati puri equiprobabili hanno sovrapposizione in modulo 0,6. Si possono avere il 50% di risposte definitive e nessun errore?",
+    "La probabilità di astensione è almeno 0,6. Rimane al massimo 0,4 per le risposte definitive, quindi il 50% è impossibile."
+  ],
+  "M9.15": [
+    "Con fedeltà quadratica 0,51 fra stati puri, quale successo si ottiene con pesi uguali?",
+    "La distanza è √(1 − 0,51) = 0,7, quindi il massimo successo è 0,85."
+  ],
+  "M9.16": [
+    "Due stati di un qubit hanno determinanti 0,16 e 0,09 e traccia del prodotto 0,5. Quanto vale la fedeltà?",
+    "Alla traccia del prodotto si aggiunge due volte la radice del prodotto dei determinanti. Si ottiene 0,5 + 2 × 0,12 = 0,74."
+  ],
+  "M9.17": [
+    "Se la fedeltà è 0,64, quali estremi ha l’intervallo ammesso per la distanza?",
+    "Il limite inferiore è 1 − √0,64 = 0,2. Il superiore è √(1 − 0,64) = 0,6."
+  ],
+  "M9.18": [
+    "Un filtro ha ampiezze di trasmissione 0,9 e 0,6. Quanto trasmette dello stato più?",
+    "Le due componenti hanno uguale peso. Il risultato è (0,81 + 0,36)/2 = 0,585."
+  ],
+  "M9.19": [
+    "Un filtro a radice accetta con probabilità almeno 0,9975. Quanto può distare lo stato accettato da quello iniziale?",
+    "Il massimo scarto è 0,0025. La sua radice è 0,05, limite superiore per la distanza di traccia normalizzata."
+  ],
+  "M9.20": [
+    "Una coerenza iniziale di 0,5 attraversa due misure di intensità 0,6 con esiti dimenticati. Quanto ne resta?",
+    "A ogni passaggio il fattore è √(1 − 0,36) = 0,8. Il valore finale è 0,5 × 0,8 × 0,8 = 0,32."
+  ],
+  "M9.21": [
+    "Tre letture indipendenti a lettera fissata hanno successo 0,9 ciascuna. Quanto vale la probabilità di maggioranza errata?",
+    "Si sommano tre errori e due errori in tre posizioni possibili. Il valore è 0,001 + 3 × 0,01 × 0,9 = 0,028."
+  ],
+  "M9.22": [
+    "La distanza iniziale è 0,8. Un quarto dei segnali è sostituito dallo stesso stato, senza flag. Quanto resta della distanza?",
+    "Il contributo comune si cancella nella differenza. Rimane 0,75 × 0,8 = 0,6."
+  ],
+  "M9.23": [
+    "Perché una strategia con successo 90% può fornire zero bit?",
+    "Se A ha peso 0,9, si può rispondere sempre A. Una risposta costante lascia invariata l’incertezza sulla lettera."
+  ],
+  "M9.24": [
+    "Quale fra lo stato zero e lo stato più distingue l’identità dalla porta X?",
+    "Con zero le uscite sono zero e uno, perfettamente distinguibili. Con più la porta X lascia lo stato invariato."
+  ],
+  "M9.25": [
+    "Con una coppia di Bell, quanto vale il successo contro una sostituzione completa nel 20% degli usi di uno dei due canali equiprobabili?",
+    "La distanza 3/4 della sostituzione completa è moltiplicata per 0,2. Il successo è (1 + 0,15)/2 = 0,575."
+  ],
+  "M9.26": [
+    "Uno stato ha fedeltà almeno 0,96 con il riferimento. Quanto spesso si può distinguerlo dal riferimento a pesi uguali?",
+    "La distanza è al più √0,04 = 0,2. Il successo è quindi al più 0,6."
   ]
 };

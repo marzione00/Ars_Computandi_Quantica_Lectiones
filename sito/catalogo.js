@@ -4984,6 +4984,577 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice dei cinque capitoli",
       "ultimaVoce": "Riferimenti e percorsi di lettura"
+    },
+    {
+      "numero": 9,
+      "titolo": "Distinguibilità e misure quantistiche",
+      "pdf": "Slide/Modulo_09/Modulo_09.pdf",
+      "inglese": {
+        "titolo": "State discrimination and quantum measurements",
+        "pdf": "Slide/Modulo_09/Modulo_09_en.pdf"
+      },
+      "pagine": 148,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M9.01",
+          "titolo": "La sorgente e la sovrapposizione",
+          "da": 1,
+          "a": 6,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w4.1"
+          ]
+        },
+        {
+          "id": "M9.02",
+          "titolo": "Dalle probabilità di Born alla decisione",
+          "da": 7,
+          "a": 11,
+          "letture": [
+            "w4.2"
+          ],
+          "approfondimenti": [
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M9.03",
+          "titolo": "Fasi, ortogonalità ed errori del rivelatore",
+          "da": 12,
+          "a": 18,
+          "letture": [
+            "w4.2"
+          ],
+          "approfondimenti": [
+            "w4.7"
+          ]
+        },
+        {
+          "id": "M9.04",
+          "titolo": "Dalla base X alla rotazione ottima",
+          "da": 19,
+          "a": 24,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w4.2"
+          ]
+        },
+        {
+          "id": "M9.05",
+          "titolo": "I vettori della misura e la porta di lettura",
+          "da": 25,
+          "a": 30,
+          "letture": [
+            "w4.2"
+          ],
+          "approfondimenti": [
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M9.06",
+          "titolo": "Fasi complesse e scelta della base",
+          "da": 31,
+          "a": 36,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w9.2"
+          ]
+        },
+        {
+          "id": "M9.07",
+          "titolo": "Effetti e misure con più esiti",
+          "da": 37,
+          "a": 40,
+          "letture": [
+            "w4.2"
+          ],
+          "approfondimenti": [
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M9.08",
+          "titolo": "La misura trina e la sua ottimalità",
+          "da": 41,
+          "a": 44,
+          "letture": [
+            "w4.2"
+          ],
+          "approfondimenti": [
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M9.09",
+          "titolo": "Il limite di Holevo e Helstrom",
+          "da": 45,
+          "a": 52,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w4.1"
+          ]
+        },
+        {
+          "id": "M9.10",
+          "titolo": "Variazione totale e coerenze",
+          "da": 53,
+          "a": 56,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w4.2"
+          ]
+        },
+        {
+          "id": "M9.11",
+          "titolo": "Lettere rare e differenza pesata",
+          "da": 57,
+          "a": 61,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w4.1"
+          ]
+        },
+        {
+          "id": "M9.12",
+          "titolo": "Calcolo della nuova base ottima",
+          "da": 62,
+          "a": 66,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w9.2"
+          ]
+        },
+        {
+          "id": "M9.13",
+          "titolo": "Stati misti e costo delle decisioni",
+          "da": 67,
+          "a": 71,
+          "letture": [
+            "w4.1"
+          ],
+          "approfondimenti": [
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M9.14",
+          "titolo": "Risposte senza errore e astensione",
+          "da": 72,
+          "a": 76,
+          "letture": [
+            "w4.2"
+          ],
+          "approfondimenti": [
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M9.15",
+          "titolo": "Distanza e fedeltà degli stati puri",
+          "da": 77,
+          "a": 80,
+          "letture": [
+            "w9.2"
+          ],
+          "approfondimenti": [
+            "w9.3"
+          ]
+        },
+        {
+          "id": "M9.16",
+          "titolo": "Radici di matrici e stati misti",
+          "da": 81,
+          "a": 88,
+          "letture": [
+            "w9.2"
+          ],
+          "approfondimenti": [
+            "w4.1"
+          ]
+        },
+        {
+          "id": "M9.17",
+          "titolo": "I due limiti di Fuchs e van de Graaf",
+          "da": 89,
+          "a": 96,
+          "letture": [
+            "w9.3"
+          ],
+          "approfondimenti": [
+            "w9.6"
+          ]
+        },
+        {
+          "id": "M9.18",
+          "titolo": "Strumenti, filtri e stato condizionato",
+          "da": 97,
+          "a": 101,
+          "letture": [
+            "w4.2"
+          ],
+          "approfondimenti": [
+            "w5.3"
+          ]
+        },
+        {
+          "id": "M9.19",
+          "titolo": "Il lemma della misura delicata",
+          "da": 102,
+          "a": 108,
+          "letture": [
+            "w9.4"
+          ],
+          "approfondimenti": [
+            "w9.3"
+          ]
+        },
+        {
+          "id": "M9.20",
+          "titolo": "Letture successive e perdita di coerenza",
+          "da": 109,
+          "a": 114,
+          "letture": [
+            "w4.4"
+          ],
+          "approfondimenti": [
+            "w9.4"
+          ]
+        },
+        {
+          "id": "M9.21",
+          "titolo": "Copie, maggioranza e letture congiunte",
+          "da": 115,
+          "a": 121,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w9.3"
+          ]
+        },
+        {
+          "id": "M9.22",
+          "titolo": "Rumore e contrattività",
+          "da": 122,
+          "a": 125,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w4.7"
+          ]
+        },
+        {
+          "id": "M9.23",
+          "titolo": "Informazione mutua, entropia e compressione",
+          "da": 126,
+          "a": 134,
+          "letture": [
+            "w10.4"
+          ],
+          "approfondimenti": [
+            "w11.1",
+            "w13.3",
+            "w18.2"
+          ]
+        },
+        {
+          "id": "M9.24",
+          "titolo": "Progettare la sonda per un canale",
+          "da": 135,
+          "a": 138,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w4.7"
+          ]
+        },
+        {
+          "id": "M9.25",
+          "titolo": "Il vantaggio di un riferimento entangled",
+          "da": 139,
+          "a": 145,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": [
+            "w5.1"
+          ]
+        },
+        {
+          "id": "M9.26",
+          "titolo": "Guida allo studio e verifica finale",
+          "da": 146,
+          "a": 148,
+          "letture": [
+            "w9.3"
+          ],
+          "approfondimenti": [
+            "w9.4"
+          ]
+        }
+      ],
+      "titoli": [
+        "Distinguibilità e misure quantistiche",
+        "Il qubit arriva senza etichetta",
+        "Indice del modulo",
+        "Dalla memoria al ricevitore",
+        "Le coordinate delle due frecce",
+        "Quanto si sovrappongono gli stati",
+        "La misura nella base computazionale",
+        "Dalla lettera alla lettura",
+        "Da una lettura alla lettera",
+        "Una regola per ogni uscita",
+        "Tutte le decisioni per la stessa misura",
+        "Quando gli stati sono ortogonali",
+        "Due etichette per lo stesso stato",
+        "Due segnali con gli stessi conteggi in Z",
+        "Rendere visibile il segno",
+        "Esercizio 1. Un rivelatore imperfetto",
+        "Soluzione 1. I due percorsi verso la lettura 1",
+        "Quanti errori si attribuiscono al rivelatore",
+        "La stessa sorgente vista nella base X",
+        "Una lettura quasi certa per B",
+        "Una famiglia continua di basi",
+        "Il successo in funzione dell’angolo",
+        "Dove si trova il massimo",
+        "Quanto costa sbagliare angolo",
+        "Le componenti della base ruotata",
+        "Le quattro probabilità della misura",
+        "Ottanta decisioni corrette in più",
+        "Quanto è affidabile ciascuna risposta",
+        "Dalle ampiezze alla sfera di Bloch",
+        "Come programmare la rotazione",
+        "Un secondo alfabeto",
+        "Una fase relativa immaginaria",
+        "Il coniugato nel proiettore",
+        "Esercizio 2. Un angolo di trenta gradi",
+        "Soluzione 2. Cento successi in più",
+        "Il limite della ricerca fra angoli",
+        "L’operatore che descrive un esito",
+        "Una misura con tre spie",
+        "Il percorso di un segnale attraverso le spie",
+        "Da tre spie a due risposte",
+        "Tre direzioni sullo stesso qubit",
+        "La normalizzazione della misura trina",
+        "Tre lettere equiprobabili",
+        "Un limite ricavato dalla dimensione",
+        "La decisione binaria più generale",
+        "Una differenza fra due matrici",
+        "Le matrici dei due segnali",
+        "Gli autovalori della differenza",
+        "Gli autovettori ritrovano la rotazione",
+        "Perché il novanta per cento è il massimo",
+        "La norma di traccia",
+        "Il teorema di Holevo e Helstrom",
+        "Una componente in comune",
+        "La distanza accessibile con una misura",
+        "Esercizio 3. Due matrici con coerenze opposte",
+        "Soluzione 3. Leggere le coerenze",
+        "La lettera A diventa più frequente",
+        "Lo stesso esito ora produce un pareggio",
+        "Il vantaggio della base Z",
+        "La differenza pesata",
+        "La formula per pesi arbitrari",
+        "Gli elementi della matrice pesata",
+        "Quanto manca al limite",
+        "La nuova direzione di lettura",
+        "Dal prodotto interno alla curva di successo",
+        "Dove la sorgente è più difficile da leggere",
+        "Due sorgenti di stati misti",
+        "La decisione per matrici diagonali",
+        "Le due soglie di decisione",
+        "Un effetto ottimo può essere l’identità",
+        "Il costo di un errore raro",
+        "La possibilità di astenersi",
+        "La massima scala comune",
+        "Quattro risposte definitive ogni dieci prove",
+        "Esercizio 4. Si può rispondere più spesso?",
+        "Soluzione 4. Un limite alle risposte certe",
+        "Due modi di confrontare le preparazioni",
+        "La distanza fra due stati puri",
+        "Prevedere il successo dalla sovrapposizione",
+        "Un requisito sul ricevitore",
+        "La radice positiva di una matrice",
+        "Un esempio con elementi fuori diagonale",
+        "La fedeltà per stati misti",
+        "Due monete viste come stati quantistici",
+        "La fedeltà tra due stati di un qubit",
+        "Due stati che non commutano",
+        "Due controlli sulla stessa coppia",
+        "Distanza e geometria di Bloch",
+        "I limiti di Fuchs e van de Graaf",
+        "Una disuguaglianza per le radici",
+        "Il limite inferiore",
+        "Il limite superiore per distribuzioni",
+        "Dal risultato classico agli operatori",
+        "Un’altra norma e un registro innocuo",
+        "Esercizio 5. Una preparazione certificata",
+        "Soluzione 5. Una fedeltà, due distanze",
+        "Che cosa resta del segnale dopo la lettura",
+        "Due strumenti con le stesse statistiche",
+        "Un filtro che accetta quasi sempre",
+        "La radice dell’effetto",
+        "Lo stato trasmesso dal filtro",
+        "Il lemma della misura delicata",
+        "La fedeltà del ramo accettato",
+        "La stima del disturbo",
+        "Una spia sempre accesa può disturbare",
+        "Quando il ramo ha probabilità zero",
+        "Conservare anche il peso del ramo",
+        "Il limite per un ramo non normalizzato",
+        "Regolare l’intensità della misura",
+        "Un ingresso misto dopo l’esito positivo",
+        "Quando il risultato viene dimenticato",
+        "Il prezzo della lettura",
+        "Esercizio 6. Due letture successive",
+        "Soluzione 6. Il primo esito cambia il secondo",
+        "Tre qubit o tre lettere?",
+        "Due copie scritte per esteso",
+        "La legge per un numero qualsiasi di copie",
+        "Il guadagno di ogni copia aggiuntiva",
+        "Tre letture e un voto a maggioranza",
+        "Quanto costa il voto",
+        "Quante copie servono per superare il 99 per cento",
+        "Il segnale sostituito dal rumore",
+        "Verifica diretta sulle matrici rumorose",
+        "Una fase completamente perduta",
+        "Perché un canale comune non aiuta",
+        "Dal punteggio all’informazione",
+        "L’entropia di una scelta binaria",
+        "Quanti bit rivela una decisione",
+        "La sorgente prima della misura",
+        "L’entropia dello stato medio",
+        "Quattro scelte indipendenti",
+        "Un piccolo problema di memoria",
+        "Esercizio 7. Due compiti con gli stessi qubit",
+        "Soluzione 7. Contare le stringhe sbagliate",
+        "Una scatola con due possibili trasformazioni",
+        "Un ingresso che nasconde la trasformazione",
+        "Identità o rotazione di fase",
+        "Perché conviene bilanciare le ampiezze",
+        "Un riferimento che resta sul banco",
+        "Identità o sostituzione completa",
+        "Una coppia di Bell come sonda",
+        "Perché la coppia di Bell è ottima",
+        "Esercizio 8. Un guasto intermittente",
+        "Soluzione 8. Il ruolo del riferimento",
+        "Dove finisce l’informazione",
+        "Guida alla lettura",
+        "Esercizi e soluzioni",
+        "Fonti e convenzioni"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Il qubit arriva senza etichetta",
+          "codice": "01"
+        },
+        {
+          "inizio": 19,
+          "titolo": "La stessa sorgente vista nella base X",
+          "codice": "02"
+        },
+        {
+          "inizio": 37,
+          "titolo": "L’operatore che descrive un esito",
+          "codice": "03"
+        },
+        {
+          "inizio": 57,
+          "titolo": "La lettera A diventa più frequente",
+          "codice": "04"
+        },
+        {
+          "inizio": 77,
+          "titolo": "Due modi di confrontare le preparazioni",
+          "codice": "05"
+        },
+        {
+          "inizio": 97,
+          "titolo": "Che cosa resta del segnale dopo la lettura",
+          "codice": "06"
+        },
+        {
+          "inizio": 115,
+          "titolo": "Tre qubit o tre lettere?",
+          "codice": "07"
+        },
+        {
+          "inizio": 135,
+          "titolo": "Una scatola con due possibili trasformazioni",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "La decisione",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 19,
+          "titolo": "La base di misura",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 37,
+          "titolo": "Il limite di Helstrom",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 57,
+          "titolo": "Probabilità iniziali e stati misti",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 77,
+          "titolo": "Distanza e fedeltà",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 97,
+          "titolo": "Misura e disturbo",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 115,
+          "titolo": "Copie e rumore",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 135,
+          "titolo": "Distinguere due canali",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e convenzioni"
     }
   ],
   "libri": {
@@ -5010,6 +5581,12 @@ window.CORSO = {
       "autori": "Christopher Gerry e Peter Knight",
       "titolo": "Introductory Quantum Optics",
       "edizione": ""
+    },
+    "W": {
+      "sigla": "W",
+      "autori": "Mark M. Wilde",
+      "titolo": "Quantum Information Theory",
+      "edizione": "Seconda edizione, Cambridge University Press, 2017"
     }
   },
   "letture": {
@@ -6371,6 +6948,126 @@ window.CORSO = {
       "stampa": [
         312,
         313
+      ]
+    },
+    "w4.1": {
+      "libro": "W",
+      "sezione": "4.1",
+      "stampa": [
+        102,
+        113
+      ]
+    },
+    "w4.2": {
+      "libro": "W",
+      "sezione": "4.2",
+      "stampa": [
+        114,
+        116
+      ]
+    },
+    "w4.4": {
+      "libro": "W",
+      "sezione": "4.4",
+      "stampa": [
+        129,
+        140
+      ]
+    },
+    "w4.7": {
+      "libro": "W",
+      "sezione": "4.7",
+      "stampa": [
+        154,
+        161
+      ]
+    },
+    "w5.1": {
+      "libro": "W",
+      "sezione": "5.1",
+      "stampa": [
+        165,
+        167
+      ]
+    },
+    "w5.3": {
+      "libro": "W",
+      "sezione": "5.3",
+      "stampa": [
+        179,
+        180
+      ]
+    },
+    "w9.1": {
+      "libro": "W",
+      "sezione": "9.1",
+      "stampa": [
+        230,
+        242
+      ]
+    },
+    "w9.2": {
+      "libro": "W",
+      "sezione": "9.2",
+      "stampa": [
+        243,
+        252
+      ]
+    },
+    "w9.3": {
+      "libro": "W",
+      "sezione": "9.3",
+      "stampa": [
+        253,
+        257
+      ]
+    },
+    "w9.4": {
+      "libro": "W",
+      "sezione": "9.4",
+      "stampa": [
+        257,
+        260
+      ]
+    },
+    "w9.6": {
+      "libro": "W",
+      "sezione": "9.6",
+      "stampa": [
+        265,
+        266
+      ]
+    },
+    "w10.4": {
+      "libro": "W",
+      "sezione": "10.4",
+      "stampa": [
+        275,
+        276
+      ]
+    },
+    "w11.1": {
+      "libro": "W",
+      "sezione": "11.1",
+      "stampa": [
+        301,
+        305
+      ]
+    },
+    "w13.3": {
+      "libro": "W",
+      "sezione": "13.3",
+      "stampa": [
+        383,
+        388
+      ]
+    },
+    "w18.2": {
+      "libro": "W",
+      "sezione": "18.2",
+      "stampa": [
+        508,
+        512
       ]
     }
   },
