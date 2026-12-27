@@ -67,6 +67,8 @@ Il [percorso del Modulo 08](Slide/Modulo_08/README.md) segue i 30 argomenti dell
 
 [LAB 03 — C++ e diagnostica delle misure](Slide/Lab_03/README.md) · [PDF italiano](Slide/Lab_03/Lab_03.pdf) · [English PDF](Slide/Lab_03/Lab_03_en.pdf) · [Sei esercizi svolti in italiano e inglese](Slide/Lab_03/Lab_03_Esercizi.ipynb). Le due edizioni hanno 94 pagine corrispondenti.
 
+[LAB 04 — Primitive algoritmiche in codice](Slide/Lab_04/README.md) · [PDF italiano](Slide/Lab_04/Lab_04.pdf) · [English PDF](Slide/Lab_04/Lab_04_en.pdf) · [Cinque attività NumPy in italiano e inglese](Slide/Lab_04/lab01_21_primitive_algoritmi_espliciti.ipynb). Le due edizioni hanno 26 pagine corrispondenti.
+
 ## Sorgenti TeX
 
 La cartella [Sorgenti](Sorgenti/) contiene un file per ciascun modulo, la versione inglese dello stesso file (`Modulo_NN_en.tex`) e una sottocartella `comune` con disegni, caratteri e marchio. Con TeX Live o MiKTeX, dalla cartella `Sorgenti` il comando `latexmk Modulo_05.tex` produce il PDF del quinto modulo. La [guida](Sorgenti/README.md) descrive anche l’uso con Overleaf. Nel sito la stessa cartella è accessibile dalla voce **Sorgenti**.

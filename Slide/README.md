@@ -6,6 +6,8 @@
 
 **Laboratorio:** [LAB 03 — C++ e diagnostica delle misure](Lab_03/README.md) · [PDF italiano](Lab_03/Lab_03.pdf) · [English PDF](Lab_03/Lab_03_en.pdf) · [Sei esercizi svolti in italiano e inglese](Lab_03/Lab_03_Esercizi.ipynb).
 
+**Laboratorio:** [LAB 04 — Primitive algoritmiche in codice](Lab_04/README.md) · [PDF italiano](Lab_04/Lab_04.pdf) · [English PDF](Lab_04/Lab_04_en.pdf) · [Cinque attività NumPy in italiano e inglese](Lab_04/lab01_21_primitive_algoritmi_espliciti.ipynb).
+
 [Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |

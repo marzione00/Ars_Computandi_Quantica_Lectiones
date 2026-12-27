@@ -547,7 +547,7 @@
   function practice() {
     return `${crumb('<b>Esercizi</b>')}<div class="intro"><p class="kicker">Materiali del corso</p>
       <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Ogni argomento dei <a href="#moduli">moduli</a> include anche una verifica con soluzione.</p>
-      <div class="actions">${guide.map(q=>link(path(q.pdf),q.titolo,'btn ghost')+(q.notebook ? link(path(q.notebook),'LAB 03 – Notebook IT/EN','btn ghost') : '')).join('')}</div></div>
+      <div class="actions">${guide.map(q=>link(path(q.pdf),q.titolo,'btn ghost')+(q.notebook ? link(path(q.notebook),'LAB '+q.lab+' – Notebook IT/EN','btn ghost') : '')).join('')}</div></div>
       ${section('Problemi',esercizi.length+' esercizi')}
       ${esercizi.map(e=>`<div id="es-${e.id}" class="row exercise"><span class="num">${e.id}</span>
         <strong>${e.titolo}</strong><div class="links">${link(path(e.testo),'Testo')}${link(path(e.soluzione),'Soluzione')}</div></div>`).join('')}`;
@@ -568,8 +568,8 @@
       ${section('Laboratorio',guide.filter(g=>g.tex).length+' dispense')}
       ${guide.filter(g=>g.tex).map(g=>`<div class="row exercise"><span class="num">${g.lingua.toUpperCase()}</span>
         <strong lang="${g.lingua}">${g.titolo}</strong><div class="links">${link(path(g.tex),'TeX')}${link(path(g.pdf),'PDF')}</div></div>`).join('')}
-      ${guide.filter(g=>g.notebook).map(g=>`<div class="row exercise"><span class="num">03</span>
-        <strong>Sei esercizi svolti · IT/EN</strong><div class="links">${link(path(g.notebook),'Notebook')}</div></div>`).join('')}
+      ${guide.filter(g=>g.notebook).map(g=>`<div class="row exercise"><span class="num">${g.lab}</span>
+        <strong>${g.attivita} · IT/EN</strong><div class="links">${link(path(g.notebook),'Notebook')}</div></div>`).join('')}
       ${section('File comuni','cartella comune')}
       <div class="row exercise"><span class="num">TikZ</span><strong>Disegni di tutti i moduli</strong><div class="links">${link(path('Sorgenti/comune/grafici.tex'),'grafici.tex')}</div></div>
       <div class="row exercise"><span class="num">PDF</span><strong>Marchio del corso</strong><div class="links">${link(path('Sorgenti/comune/marchio.pdf'),'marchio.pdf')}</div></div>

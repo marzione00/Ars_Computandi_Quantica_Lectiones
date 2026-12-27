@@ -1,0 +1,699 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{04}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily LAB 04\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{lab04-p002}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Cap. prec.}{Prev. ch.}}\qquad\hyperlink{\Successivo}{\Lingua{Cap. succ.}{Next ch.}}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{lab04-p026}{LAB 04\quad \Lingua{Fonti}{Sources}}}}
+
+
+\usepackage{listings}
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{lab04-p002}
+\newcommand{\Successivo}{lab04-p002}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\lstdefinestyle{basecourse}{basicstyle=\ttfamily\fontsize{8.45}{10.1}\selectfont\color{chiaro},backgroundcolor=\color{cella},frame=single,rulecolor=\color{bordo},framerule=.4pt,framesep=4pt,xleftmargin=7pt,xrightmargin=7pt,aboveskip=3pt,belowskip=3pt,columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,tabsize=4,numbers=none,keywordstyle=\color{azzurro},commentstyle=\color{menta},stringstyle=\color{ambra}}
+\lstdefinestyle{pythoncourse}{style=basecourse,language=Python,numbers=left,numberstyle=\color{grigio}\ttfamily\fontsize{6}{7}\selectfont,numbersep=5pt,xleftmargin=17pt}
+\lstdefinelanguage{QSharp}{morekeywords={operation,function,use,return,Result,Qubit,Adjoint,Controlled,Double,Unit,Adj,Ctl,is,if,for,let,mutable,set,within,apply},sensitive=true,morecomment=[l]{//},morestring=[b]"}
+\lstdefinestyle{qsharpcourse}{style=basecourse,language=QSharp,numbers=left,numberstyle=\color{grigio}\ttfamily\fontsize{6}{7}\selectfont,numbersep=5pt,xleftmargin=17pt}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newenvironment{nucleo}[1][\Lingua{Nucleo concettuale}{Core idea}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{metodobox}[1][\Lingua{Metodo}{Method}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{formulabox}[1][\Lingua{Relazioni}{Relationships}]{\LabHeading{menta}{#1}}{\par}
+\newenvironment{esempio}[1][\Lingua{Esempio}{Example}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{analogia}[1][\Lingua{Analogia}{Analogy}]{\LabHeading{menta}{#1}}{\par}
+\newenvironment{errorebox}[1][\Lingua{Attenzione}{Caution}]{\LabHeading{ambra}{#1}}{\par}
+\newenvironment{obiettivi}[1][\Lingua{Obiettivi}{Objectives}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{codicebox}[1][\Lingua{Codice}{Code}]{\LabHeading{ambra}{#1}}{\par}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{28}\raggedright\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{lab04:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{lab04:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\hypersetup{pdftitle={LAB 04. Algorithmic primitives in code},pdfauthor={Marzio De Corato and Danilo Bruschi},pdfsubject={Quantum and post-quantum computing. CC BY-NC-SA 4.0},pdflang={en-US},pdfstartview=Fit}
+\begin{document}
+
+
+% CAPITOLO 0 — CONTENTS
+
+
+% SLIDE [lab04-p001] — Algorithmic primitives in code
+% QA14 LAB_04_primitive_codice.tex, righe 41-62
+\renewcommand{\ParteCorrente}{CONTENTS}
+\renewcommand{\Precedente}{lab04-p002}\renewcommand{\Successivo}{lab04-p003}
+\pdfbookmark[0]{Algorithmic primitives in code}{lab04.bookmark.001}
+\begin{frame}[label=lab04-p001]{Algorithmic primitives in code}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily LAB 04\quad/\quad LABORATORY}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{862}{181}{345}
+\Scrivi{51}{275}{56}{chiaro}{\TitoliACQ Algorithmic primitives\\\TitoliACQ \textcolor{azzurro}{in code}}
+\Scrivi{55}{442}{27}{testo}{State vectors, oracles, and quantum protocols}
+\Scrivi{55}{495}{23.33}{secondario}{Quantum and post-quantum computing}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [lab04-p002] — Contents
+% QA14 LAB_04_primitive_codice.tex, righe 68-74,198-213
+\renewcommand{\ParteCorrente}{CONTENTS}
+\renewcommand{\Precedente}{lab04-p002}\renewcommand{\Successivo}{lab04-p003}
+\pdfbookmark[0]{Contents}{lab04.bookmark.002}
+\begin{frame}[label=lab04-p002]{Contents}
+\begin{PaginaACQ}\IntestazioneACQ{2}\Scrivi{50}{122}{46}{chiaro}{\TitoliACQ Contents}
+\Scrivi{51}{183}{22}{azzurro}{\ttfamily\hyperlink{lab04-p003}{01}}
+\Scrivi{114}{183}{26}{chiaro}{\RubricheACQ\hyperlink{lab04-p003}{\adjustbox{max width=455\ACQu}{The Hadamard bit}}}
+\Scrivi{593}{183}{23}{secondario}{\hyperlink{lab04-p003}{\adjustbox{max width=530\ACQu}{Amplitudes and probabilities in NumPy}}}
+\Scrivi[east]{1227}{183}{21}{azzurro}{\ttfamily\hyperlink{lab04-p003}{03}}
+\Linea[griglia]{51}{210}{1227}{210}{1.2}
+\Scrivi{51}{240}{22}{azzurro}{\ttfamily\hyperlink{lab04-p006}{02}}
+\Scrivi{114}{240}{26}{chiaro}{\RubricheACQ\hyperlink{lab04-p006}{\adjustbox{max width=455\ACQu}{The limit of copying}}}
+\Scrivi{593}{240}{23}{secondario}{\hyperlink{lab04-p006}{\adjustbox{max width=530\ACQu}{CNOT on a superposition}}}
+\Scrivi[east]{1227}{240}{21}{azzurro}{\ttfamily\hyperlink{lab04-p006}{06}}
+\Linea[griglia]{51}{267}{1227}{267}{1.2}
+\Scrivi{51}{297}{22}{azzurro}{\ttfamily\hyperlink{lab04-p008}{03}}
+\Scrivi{114}{297}{26}{chiaro}{\RubricheACQ\hyperlink{lab04-p008}{\adjustbox{max width=455\ACQu}{Phase kickback}}}
+\Scrivi{593}{297}{23}{secondario}{\hyperlink{lab04-p008}{\adjustbox{max width=530\ACQu}{From a permutation to a sign}}}
+\Scrivi[east]{1227}{297}{21}{azzurro}{\ttfamily\hyperlink{lab04-p008}{08}}
+\Linea[griglia]{51}{324}{1227}{324}{1.2}
+\Scrivi{51}{354}{22}{azzurro}{\ttfamily\hyperlink{lab04-p012}{04}}
+\Scrivi{114}{354}{26}{chiaro}{\RubricheACQ\hyperlink{lab04-p012}{\adjustbox{max width=455\ACQu}{Deutsch’s algorithm}}}
+\Scrivi{593}{354}{23}{secondario}{\hyperlink{lab04-p012}{\adjustbox{max width=530\ACQu}{The state after each operation}}}
+\Scrivi[east]{1227}{354}{21}{azzurro}{\ttfamily\hyperlink{lab04-p012}{12}}
+\Linea[griglia]{51}{381}{1227}{381}{1.2}
+\Scrivi{51}{411}{22}{azzurro}{\ttfamily\hyperlink{lab04-p017}{05}}
+\Scrivi{114}{411}{26}{chiaro}{\RubricheACQ\hyperlink{lab04-p017}{\adjustbox{max width=455\ACQu}{The Bell basis}}}
+\Scrivi{593}{411}{23}{secondario}{\hyperlink{lab04-p017}{\adjustbox{max width=530\ACQu}{Orthogonality and superdense coding}}}
+\Scrivi[east]{1227}{411}{21}{azzurro}{\ttfamily\hyperlink{lab04-p017}{17}}
+\Linea[griglia]{51}{438}{1227}{438}{1.2}
+\Scrivi{51}{468}{22}{azzurro}{\ttfamily\hyperlink{lab04-p020}{06}}
+\Scrivi{114}{468}{26}{chiaro}{\RubricheACQ\hyperlink{lab04-p020}{\adjustbox{max width=455\ACQu}{Teleportation}}}
+\Scrivi{593}{468}{23}{secondario}{\hyperlink{lab04-p020}{\adjustbox{max width=530\ACQu}{Three qubits and four corrections}}}
+\Scrivi[east]{1227}{468}{21}{azzurro}{\ttfamily\hyperlink{lab04-p020}{20}}
+\Linea[griglia]{51}{495}{1227}{495}{1.2}
+\Scrivi{51}{525}{22}{azzurro}{\ttfamily\hyperlink{lab04-p025}{07}}
+\Scrivi{114}{525}{26}{chiaro}{\RubricheACQ\hyperlink{lab04-p025}{\adjustbox{max width=455\ACQu}{The NumPy notebook}}}
+\Scrivi{593}{525}{23}{secondario}{\hyperlink{lab04-p025}{\adjustbox{max width=530\ACQu}{Five independent blocks}}}
+\Scrivi[east]{1227}{525}{21}{azzurro}{\ttfamily\hyperlink{lab04-p025}{25}}
+\Linea[griglia]{51}{552}{1227}{552}{1.2}
+\Scrivi{51}{582}{22}{azzurro}{\ttfamily\hyperlink{lab04-p026}{F}}
+\Scrivi{114}{582}{26}{chiaro}{\RubricheACQ\hyperlink{lab04-p026}{\adjustbox{max width=455\ACQu}{Sources and checks}}}
+\Scrivi{593}{582}{23}{secondario}{\hyperlink{lab04-p026}{\adjustbox{max width=530\ACQu}{Materials, software, and license}}}
+\Scrivi[east]{1227}{582}{21}{azzurro}{\ttfamily\hyperlink{lab04-p026}{26}}
+\Linea[griglia]{51}{609}{1227}{609}{1.2}
+\end{PaginaACQ}
+\end{frame}
+
+% CAPITOLO 1 — PREPARATION
+
+
+% SLIDE [lab04-p003] — Two amplitudes for a random bit
+% QA14 LAB_04_primitive_codice.tex, righe 69-99,205
+\renewcommand{\ParteCorrente}{PREPARATION}
+\renewcommand{\Precedente}{lab04-p002}\renewcommand{\Successivo}{lab04-p006}
+\pdfbookmark[0]{Two amplitudes for a random bit}{lab04.bookmark.003}
+\begin{frame}[label=lab04-p003]{Two amplitudes for a random bit}
+\Testata{3}{Two amplitudes for a random bit}
+\begin{LabContent}
+In LAB 03 we compared models using frequencies. Here we track the state vector before measurement. In the ordered basis $(\ket0,\ket1)$, the gate $H$ maps $\ket0$ to $\ket+=(\ket0+\ket1)/\sqrt2$.
+\LabFigLarge{ampiezze}{245}
+In the real amplitude plane the vector makes a $45^\circ$ angle with each axis. Each squared projection equals $1/2$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p004] — Multiplying each row by the input
+% QA14 LAB_04_primitive_codice.tex, righe 72-99
+\renewcommand{\ParteCorrente}{PREPARATION}
+\renewcommand{\Precedente}{lab04-p002}\renewcommand{\Successivo}{lab04-p006}
+\pdfbookmark[1]{Multiplying each row by the input}{lab04.bookmark.004}
+\begin{frame}[label=lab04-p004]{Multiplying each row by the input}
+\Testata{4}{Multiplying each row by the input}
+\begin{LabContent}
+We use complex column vectors for states. In $U\ket\psi$ each row of $U$ determines one output component. The input $\ket0=(1,0)^{\mathsf T}$ selects the first column of $H$.
+\[H\ket0=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\binom10=\frac1{\sqrt2}\binom{1\cdot1+1\cdot0}{1\cdot1-1\cdot0}=\frac1{\sqrt2}\binom11.\]
+The Born rule assigns probability $|\psi_j|^2$ to outcome $j$. The inner product conjugates the first vector, so
+\[P(0)=P(1)=\tfrac12,\qquad \braket\psi\psi=\psi^\dagger\psi=|1/\sqrt2|^2+|1/\sqrt2|^2=1.\]
+\LabFigLarge{porte}{78}
+Of these five gates, only $H$ maps $\ket0$ to an equal superposition.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p005] — The Hadamard calculation in NumPy
+% QA14 LAB_04_primitive_codice.tex, righe 76-99
+\renewcommand{\ParteCorrente}{PREPARATION}
+\renewcommand{\Precedente}{lab04-p002}\renewcommand{\Successivo}{lab04-p006}
+\pdfbookmark[1]{The Hadamard calculation in NumPy}{lab04.bookmark.005}
+\begin{frame}[fragile,label=lab04-p005]{The Hadamard calculation in NumPy}
+\Testata{5}{The Hadamard calculation in NumPy}
+\begin{LabContent}
+Check the amplitudes and the probability sum, then print both arrays.
+% QA14-BLOCK 0
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+
+psi = H @ ket0
+prob = np.abs(psi)**2
+
+assert np.allclose(psi, (ket0 + ket1)/np.sqrt(2))
+assert np.isclose(prob.sum(), 1.0)
+print(psi)
+print(prob)
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 2 — LINEARITY
+
+
+% SLIDE [lab04-p006] — CNOT copies the two basis states
+% QA14 LAB_04_primitive_codice.tex, righe 202-206
+\renewcommand{\ParteCorrente}{LINEARITY}
+\renewcommand{\Precedente}{lab04-p003}\renewcommand{\Successivo}{lab04-p008}
+\pdfbookmark[0]{CNOT copies the two basis states}{lab04.bookmark.006}
+\begin{frame}[label=lab04-p006]{CNOT copies the two basis states}
+\Testata{6}{CNOT copies the two basis states}
+\begin{LabContent}
+Fix the order $00,01,10,11$. The first bit $x$ controls the gate and the second bit $y$ is the target. CNOT maps $\ket{xy}$ to $\ket{x,\,y\oplus x}$, where $\oplus$ denotes addition modulo two.
+\LabFigLarge{copia}{189}
+With the target initialized to zero, the outputs are $\ket{00}$ and $\ket{11}$. Linearity also fixes the output for every combination of the two inputs.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p007] — A superposition rules out universal copying
+% QA14 LAB_04_primitive_codice.tex, righe 205-206
+\renewcommand{\ParteCorrente}{LINEARITY}
+\renewcommand{\Precedente}{lab04-p003}\renewcommand{\Successivo}{lab04-p008}
+\pdfbookmark[1]{A superposition rules out universal copying}{lab04.bookmark.007}
+\begin{frame}[label=lab04-p007]{A superposition rules out universal copying}
+\Testata{7}{A superposition rules out universal copying}
+\begin{LabContent}
+Any linear operator $C$ that copies $\ket0$ and $\ket1$ onto a target $\ket0$ must satisfy
+\[C\ket{+0}=\frac{C\ket{00}+C\ket{10}}{\sqrt2}=\frac{\ket{00}+\ket{11}}{\sqrt2}=\ket{\Phi^+}.\]
+Two independent copies of $\ket+$ would give
+\[\ket{++}=\tfrac12(\ket{00}+\ket{01}+\ket{10}+\ket{11}).\]
+Outcome $01$ has probability zero in the first case and $1/4$ in the second. The notebook compares the distributions. No global phase can remove this difference.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 3 — PHASE KICKBACK
+
+
+% SLIDE [lab04-p008] — One oracle column per input
+% QA14 LAB_04_primitive_codice.tex, righe 102-117,132-146
+\renewcommand{\ParteCorrente}{PHASE KICKBACK}
+\renewcommand{\Precedente}{lab04-p006}\renewcommand{\Successivo}{lab04-p012}
+\pdfbookmark[0]{One oracle column per input}{lab04.bookmark.008}
+\begin{frame}[label=lab04-p008]{One oracle column per input}
+\Testata{8}{One oracle column per input}
+\begin{LabContent}
+A function $f$ assigns a bit to each $x\in\{0,1\}$. The reversible oracle preserves $x$ and adds $f(x)$ to the target modulo two. For $f(0)=0$ and $f(1)=1$ we recover CNOT.
+\[U_f\ket{x,y}=\ket{x,y\oplus f(x)},\qquad U_{01}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}.\]
+Column $2x+y$ contains a single 1 in row $2x+(y\oplus f(x))$. The columns are orthonormal. Applying the same permutation twice restores the input.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p009] — Building the matrix in NumPy
+% QA14 LAB_04_primitive_codice.tex, righe 108-118
+\renewcommand{\ParteCorrente}{PHASE KICKBACK}
+\renewcommand{\Precedente}{lab04-p006}\renewcommand{\Successivo}{lab04-p012}
+\pdfbookmark[1]{Building the matrix in NumPy}{lab04.bookmark.009}
+\begin{frame}[fragile,label=lab04-p009]{Building the matrix in NumPy}
+\Testata{9}{Building the matrix in NumPy}
+\begin{LabContent}
+The arguments \texttt{f0} and \texttt{f1} specify the function table. The symbol \texttt{\^{}} computes bitwise XOR. Row and column indices start at zero.
+% QA14-BLOCK 1
+\begin{lstlisting}[style=pythoncourse]
+def oracle_deutsch(f0, f1):
+    U = np.zeros((4, 4), dtype=complex)
+    for x in [0, 1]:
+        fx = f0 if x == 0 else f1
+        for y in [0, 1]:
+            inp = 2*x + y
+            out = 2*x + (y ^ fx)
+            U[out, inp] = 1
+    return U
+\end{lstlisting}
+For $(x,y)=(1,0)$ and $f(1)=1$, we have \texttt{inp = 2} and \texttt{out = 3}. The entry $U_{3,2}=1$ maps $\ket{10}$ to $\ket{11}$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p010] — The sign depends on the control bit
+% QA14 LAB_04_primitive_codice.tex, righe 131-146
+\renewcommand{\ParteCorrente}{PHASE KICKBACK}
+\renewcommand{\Precedente}{lab04-p006}\renewcommand{\Successivo}{lab04-p012}
+\pdfbookmark[1]{The sign depends on the control bit}{lab04.bookmark.010}
+\begin{frame}[label=lab04-p010]{The sign depends on the control bit}
+\Testata{10}{The sign depends on the control bit}
+\begin{LabContent}
+Prepare the target in $\ket-=(\ket0-\ket1)/\sqrt2$. The gate $X$ swaps the components, so $X\ket-=(\ket1-\ket0)/\sqrt2=-\ket-$.
+\LabFigLarge{segni}{164}
+It follows that $U_f\ket x\ket-=(-1)^{f(x)}\ket x\ket-$. For a single input the sign is global. In a superposition of two inputs it becomes relative when the function values differ.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p011] — Eight checks for phase kickback
+% QA14 LAB_04_primitive_codice.tex, righe 131-160
+\renewcommand{\ParteCorrente}{PHASE KICKBACK}
+\renewcommand{\Precedente}{lab04-p006}\renewcommand{\Successivo}{lab04-p012}
+\pdfbookmark[1]{Eight checks for phase kickback}{lab04.bookmark.011}
+\begin{frame}[fragile,label=lab04-p011]{Eight checks for phase kickback}
+\Testata{11}{Eight checks for phase kickback}
+\begin{LabContent}
+For each of the four functions and both values of $x$, compare the matrix product with the predicted vector, including its sign.
+% QA14-BLOCK 2
+\begin{lstlisting}[style=pythoncourse]
+ket_minus = (ket0 - ket1) / np.sqrt(2)
+
+for f0, f1 in [(0,0), (0,1), (1,0), (1,1)]:
+    U = oracle_deutsch(f0, f1)
+    for x, fx in [(0, f0), (1, f1)]:
+        ketx = ket0 if x == 0 else ket1
+        left = U @ np.kron(ketx, ket_minus)
+        right = ((-1)**fx) * np.kron(ketx, ket_minus)
+        assert np.allclose(left, right)
+\end{lstlisting}
+The simulator exposes the amplitudes. Direct measurement on a device returns outcomes. To observe the effect of a relative sign, we must recombine the amplitudes.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 4 — DEUTSCH
+
+
+% SLIDE [lab04-p012] — One call to the Deutsch oracle
+% QA14 LAB_04_primitive_codice.tex, righe 102-108,119-126
+\renewcommand{\ParteCorrente}{DEUTSCH}
+\renewcommand{\Precedente}{lab04-p008}\renewcommand{\Successivo}{lab04-p017}
+\pdfbookmark[0]{One call to the Deutsch oracle}{lab04.bookmark.012}
+\begin{frame}[label=lab04-p012]{One call to the Deutsch oracle}
+\Testata{12}{One call to the Deutsch oracle}
+\begin{LabContent}
+We want to distinguish constant functions, with $f(0)=f(1)$, from balanced functions, with $f(0)\ne f(1)$. Prepare the first qubit in $\ket0$ and the auxiliary qubit in $\ket1$. Time runs from left to right.
+\LabFigLarge{deutsch}{213}
+The oracle is supplied. Building its matrix in NumPy lets us check the circuit. The query count refers to uses of $U_f$ after preparation.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p013] — Four states for the identity function
+% QA14 LAB_04_primitive_codice.tex, righe 102-106,119-122
+\renewcommand{\ParteCorrente}{DEUTSCH}
+\renewcommand{\Precedente}{lab04-p008}\renewcommand{\Successivo}{lab04-p017}
+\pdfbookmark[1]{Four states for the identity function}{lab04.bookmark.013}
+\begin{frame}[label=lab04-p013]{Four states for the identity function}
+\Testata{13}{Four states for the identity function}
+\begin{LabContent}
+For $f(x)=x$, track the coefficients in the order $00,01,10,11$. Use $H\ket0=\ket+$ and $H\ket1=\ket-$.
+\[\begin{aligned}
+\ket{\psi_0}&=\ket{01}&&=(0,1,0,0)^{\mathsf T},\\
+\ket{\psi_1}&=(H\otimes H)\ket{\psi_0}=\ket{+-}&&=\tfrac12(1,-1,1,-1)^{\mathsf T},\\
+\ket{\psi_2}&=U_{01}\ket{\psi_1}=\ket{--}&&=\tfrac12(1,-1,-1,1)^{\mathsf T},\\
+\ket{\psi_3}&=(H\otimes I)\ket{\psi_2}=\ket{1-}&&=\tfrac1{\sqrt2}(0,0,1,-1)^{\mathsf T}.
+\end{aligned}\]
+The oracle swaps the last two components. The final Hadamard on the first qubit maps $\ket-$ to $\ket1$ and leaves the auxiliary qubit in $\ket-$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p014] — From the full vector to the first qubit
+% QA14 LAB_04_primitive_codice.tex, righe 119-127
+\renewcommand{\ParteCorrente}{DEUTSCH}
+\renewcommand{\Precedente}{lab04-p008}\renewcommand{\Successivo}{lab04-p017}
+\pdfbookmark[1]{From the full vector to the first qubit}{lab04.bookmark.014}
+\begin{frame}[fragile,label=lab04-p014]{From the full vector to the first qubit}
+\Testata{14}{From the full vector to the first qubit}
+\begin{LabContent}
+The listing continues from the function \texttt{oracle\_deutsch}. In \texttt{np.kron} the first factor corresponds to the most significant bit. The identity matrix leaves the second qubit unchanged.
+% QA14-BLOCK 1
+\begin{lstlisting}[style=pythoncourse]
+
+psi0 = np.kron(ket0, ket1)
+psi1 = np.kron(H, H) @ psi0
+psi2 = oracle_deutsch(0, 1) @ psi1
+psi3 = np.kron(H, np.eye(2)) @ psi2
+prob_first = np.array([
+    abs(psi3[0])**2 + abs(psi3[1])**2,
+    abs(psi3[2])**2 + abs(psi3[3])**2,
+])
+\end{lstlisting}
+The first two components share $x=0$ and the last two share $x=1$. To sum out $y$, add the probabilities of its distinct outcomes.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p015] — How phase changes a probability
+% QA14 LAB_04_primitive_codice.tex, righe 104-106,119-126,134-138
+\renewcommand{\ParteCorrente}{DEUTSCH}
+\renewcommand{\Precedente}{lab04-p008}\renewcommand{\Successivo}{lab04-p017}
+\pdfbookmark[1]{How phase changes a probability}{lab04.bookmark.015}
+\begin{frame}[label=lab04-p015]{How phase changes a probability}
+\Testata{15}{How phase changes a probability}
+\begin{LabContent}
+Just before the final Hadamard all four outcomes have weight $1/4$. For $f(x)=x$, components with the same $y$ cancel at output $x=0$ and reinforce at $x=1$.
+\LabFigLarge{marginali}{204}
+\[P(0)=|0|^2+|0|^2=0,\qquad P(1)=|1/\sqrt2|^2+|-1/\sqrt2|^2=1.\]
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p016] — All four functions and their parity
+% QA14 LAB_04_primitive_codice.tex, righe 102-106,148-157
+\renewcommand{\ParteCorrente}{DEUTSCH}
+\renewcommand{\Precedente}{lab04-p008}\renewcommand{\Successivo}{lab04-p017}
+\pdfbookmark[1]{All four functions and their parity}{lab04.bookmark.016}
+\begin{frame}[label=lab04-p016]{All four functions and their parity}
+\Testata{16}{All four functions and their parity}
+\begin{LabContent}
+Let $s_x=(-1)^{f(x)}$. Before the last gate the first qubit is in $(s_0\ket0+s_1\ket1)/\sqrt2$. The Hadamard produces amplitudes $(s_0+s_1)/2$ and $(s_0-s_1)/2$.
+\par\centering\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}ccccc@{}}\hline
+$f(0),f(1)$ & $s_0,s_1$ & \Lingua{Stato finale di $x$}{Final state of $x$} & $P(0),P(1)$ & \Lingua{Tipo}{Type}\\\hline
+$0,0$ & $+1,+1$ & $\ket0$ & $1,0$ & \Lingua{costante}{constant}\\
+$0,1$ & $+1,-1$ & $\ket1$ & $0,1$ & \Lingua{bilanciata}{balanced}\\
+$1,0$ & $-1,+1$ & $-\ket1$ & $0,1$ & \Lingua{bilanciata}{balanced}\\
+$1,1$ & $-1,-1$ & $-\ket0$ & $1,0$ & \Lingua{costante}{constant}\\\hline
+\end{tabular*}\par\raggedright
+The measurement returns $f(0)\oplus f(1)$. Reversing both signs introduces a global phase and preserves the probabilities.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 5 — BELL STATES
+
+
+% SLIDE [lab04-p017] — Four states from one transformation
+% QA14 LAB_04_primitive_codice.tex, righe 202-209
+\renewcommand{\ParteCorrente}{BELL STATES}
+\renewcommand{\Precedente}{lab04-p012}\renewcommand{\Successivo}{lab04-p020}
+\pdfbookmark[0]{Four states from one transformation}{lab04.bookmark.017}
+\begin{frame}[label=lab04-p017]{Four states from one transformation}
+\Testata{17}{Four states from one transformation}
+\begin{LabContent}
+The transformation $B=\mathrm{CNOT}(H\otimes I)$ first applies $H$ to the left qubit. With the first qubit as control, CNOT swaps $\ket{10}$ and $\ket{11}$.
+\[\begin{aligned}
+B\ket{00}&=(\ket{00}+\ket{11})/\sqrt2=\ket{\Phi^+},\\
+B\ket{01}&=(\ket{01}+\ket{10})/\sqrt2=\ket{\Psi^+},\\
+B\ket{10}&=(\ket{00}-\ket{11})/\sqrt2=\ket{\Phi^-},\\
+B\ket{11}&=(\ket{01}-\ket{10})/\sqrt2=\ket{\Psi^-}.
+\end{aligned}\]
+Each column has unit norm. The $\Phi$ and $\Psi$ states have disjoint support. Within each pair the inner product is $1/2-1/2=0$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p018] — A matrix for all sixteen inner products
+% QA14 LAB_04_primitive_codice.tex, righe 202-209
+\renewcommand{\ParteCorrente}{BELL STATES}
+\renewcommand{\Precedente}{lab04-p012}\renewcommand{\Successivo}{lab04-p020}
+\pdfbookmark[1]{A matrix for all sixteen inner products}{lab04.bookmark.018}
+\begin{frame}[label=lab04-p018]{A matrix for all sixteen inner products}
+\Testata{18}{A matrix for all sixteen inner products}
+\begin{LabContent}
+The columns $b_j$ of $B$ form an orthonormal basis if the Gram matrix $G_{ij}=b_i^\dagger b_j$ is the identity. In NumPy the conjugate transpose is \texttt{B.conj().T}.
+\LabFigLarge{gram}{270}
+The four diagonal ones check the norms. The twelve off-diagonal zeros check orthogonality. The inverse $B^\dagger$ maps each column back to its input.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p019] — Two bits with a shared pair
+% QA14 LAB_04_primitive_codice.tex, righe 202-209
+\renewcommand{\ParteCorrente}{BELL STATES}
+\renewcommand{\Precedente}{lab04-p012}\renewcommand{\Successivo}{lab04-p020}
+\pdfbookmark[1]{Two bits with a shared pair}{lab04.bookmark.019}
+\begin{frame}[label=lab04-p019]{Two bits with a shared pair}
+\Testata{19}{Two bits with a shared pair}
+\begin{LabContent}
+Alice and Bob share $\ket{\Phi^+}$. To send $ab$, Alice applies $Z^a X^b$ to her qubit and sends it to Bob. Bob applies $B^\dagger=(H\otimes I)\mathrm{CNOT}$ and measures both qubits.
+\par\centering\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}cccc@{}}\hline
+$ab$ & \Lingua{Porta}{Gate} & \Lingua{Stato codificato}{Encoded state} & \Lingua{Dopo $B^\dagger$}{After $B^\dagger$}\\\hline
+$00$ & $I$ & $\ket{\Phi^+}$ & $\ket{00}$\\
+$01$ & $X$ & $\ket{\Psi^+}$ & $\ket{01}$\\
+$10$ & $Z$ & $\ket{\Phi^-}$ & $\ket{10}$\\
+$11$ & $ZX$ & $\ket{\Psi^-}$ & $\ket{11}$\\\hline
+\end{tabular*}\par\raggedright
+For $11$, $X$ gives $(\ket{10}+\ket{01})/\sqrt2$ and $Z$ changes the sign of $\ket{10}$. The protocol uses both a shared pair and one transmitted qubit.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 6 — TELEPORTATION
+
+
+% SLIDE [lab04-p020] — Ordering the three qubits
+% QA14 LAB_04_primitive_codice.tex, righe 162-174,209
+\renewcommand{\ParteCorrente}{TELEPORTATION}
+\renewcommand{\Precedente}{lab04-p017}\renewcommand{\Successivo}{lab04-p025}
+\pdfbookmark[0]{Ordering the three qubits}{lab04.bookmark.020}
+\begin{frame}[label=lab04-p020]{Ordering the three qubits}
+\Testata{20}{Ordering the three qubits}
+\begin{LabContent}
+Qubit $A$ holds $\ket\psi=\alpha\ket0+\beta\ket1$, with $|\alpha|^2+|\beta|^2=1$. Alice holds $A$ and half $B$ of the pair $\ket{\Phi^+}_{BC}$. Bob holds $C$.
+\LabFigLarge{tele}{216}
+Alice applies CNOT from $A$ to $B$, then $H$ to $A$. She measures $A,B$ in the $Z$ basis and sends the bits $a,b$. Bob applies $X^b$ first and then $Z^a$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p021] — From eight amplitudes to four branches
+% QA14 LAB_04_primitive_codice.tex, righe 162-174
+\renewcommand{\ParteCorrente}{TELEPORTATION}
+\renewcommand{\Precedente}{lab04-p017}\renewcommand{\Successivo}{lab04-p025}
+\pdfbookmark[1]{From eight amplitudes to four branches}{lab04.bookmark.021}
+\begin{frame}[label=lab04-p021]{From eight amplitudes to four branches}
+\Testata{21}{From eight amplitudes to four branches}
+\begin{LabContent}
+Expand the initial state in the order $ABC$. CNOT flips $B$ only in terms with $A=1$.
+\[\begin{aligned}
+\ket{\Omega_0}&=\tfrac1{\sqrt2}\big[\alpha(\ket{000}+\ket{011})+\beta(\ket{100}+\ket{111})\big],\\
+\ket{\Omega_1}&=\tfrac1{\sqrt2}\big[\alpha(\ket{000}+\ket{011})+\beta(\ket{110}+\ket{101})\big].
+\end{aligned}\]
+Apply $H\ket0=\ket+$ and $H\ket1=\ket-$ on the first qubit and group terms by Alice’s two bits.
+\[\begin{aligned}
+\ket{\Omega_2}=\tfrac12\big[&\ket{00}(\alpha\ket0+\beta\ket1)+\ket{01}(\beta\ket0+\alpha\ket1)\\
++&\ket{10}(\alpha\ket0-\beta\ket1)+\ket{11}(-\beta\ket0+\alpha\ket1)\big].
+\end{aligned}\]
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p022] — The four corrections
+% QA14 LAB_04_primitive_codice.tex, righe 166-188
+\renewcommand{\ParteCorrente}{TELEPORTATION}
+\renewcommand{\Precedente}{lab04-p017}\renewcommand{\Successivo}{lab04-p025}
+\pdfbookmark[1]{The four corrections}{lab04.bookmark.022}
+\begin{frame}[label=lab04-p022]{The four corrections}
+\Testata{22}{The four corrections}
+\begin{LabContent}
+Identify the four vectors of qubit $C$. Each has unit norm. The factor $1/2$ in front of the sum gives probability $1/4$ for each of Alice’s outcomes.
+\[\ket{\Omega_2}=\tfrac12\big[\ket{00}\ket\psi+\ket{01}X\ket\psi+\ket{10}Z\ket\psi+\ket{11}XZ\ket\psi\big].\]
+\par\centering\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}cccc@{}}\hline
+\Lingua{Esito}{Outcome} & \Lingua{Stato ricevuto}{Received state} & \Lingua{Correzione}{Correction} & \Lingua{Prodotto}{Product}\\\hline
+$00$ & $\ket\psi$ & $I$ & $I I=I$\\
+$01$ & $X\ket\psi$ & $X$ & $X^2=I$\\
+$10$ & $Z\ket\psi$ & $Z$ & $Z^2=I$\\
+$11$ & $XZ\ket\psi$ & $ZX$ & $ZXXZ=I$\\\hline
+\end{tabular*}\par\raggedright
+The correction is the inverse of the received operation, so the order of the factors reverses.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p023] — Gate order in branch 11
+% QA14 LAB_04_primitive_codice.tex, righe 182-195
+\renewcommand{\ParteCorrente}{TELEPORTATION}
+\renewcommand{\Precedente}{lab04-p017}\renewcommand{\Successivo}{lab04-p025}
+\pdfbookmark[1]{Gate order in branch 11}{lab04.bookmark.023}
+\begin{frame}[fragile,label=lab04-p023]{Gate order in branch 11}
+\Testata{23}{Gate order in branch 11}
+\begin{LabContent}
+Set $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $Z=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$. In matrix notation the rightmost gate acts first. The sequence in branch $11$ is
+\[XZ\binom{\alpha}{\beta}=\binom{-\beta}{\alpha}\ \xrightarrow{X}\ \binom{\alpha}{-\beta}\ \xrightarrow{Z}\ \binom{\alpha}{\beta}.\]
+% QA14-BLOCK 3
+\begin{lstlisting}[style=pythoncourse]
+# Controllo tipico: dopo la correzione si torna allo stato iniziale.
+assert np.allclose(X @ (X @ psi), psi)
+assert np.allclose(Z @ (Z @ psi), psi)
+assert np.allclose(Z @ X @ (X @ Z @ psi), psi)
+\end{lstlisting}
+LAB 03 also used $XZ$ as the correction and obtained $-\ket\psi$. Since $XZ=-ZX$, the two choices differ by a global phase in the measured branch.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab04-p024] — A check with complex amplitudes
+% QA14 LAB_04_primitive_codice.tex, righe 162-195,209
+\renewcommand{\ParteCorrente}{TELEPORTATION}
+\renewcommand{\Precedente}{lab04-p017}\renewcommand{\Successivo}{lab04-p025}
+\pdfbookmark[1]{A check with complex amplitudes}{lab04.bookmark.024}
+\begin{frame}[label=lab04-p024]{A check with complex amplitudes}
+\Testata{24}{A check with complex amplitudes}
+\begin{LabContent}
+Choose $\alpha=\sqrt3/2$ and $\beta=i/2$. The notebook builds $\ket{\Omega_2}$ using gates on the three-qubit register. The call \texttt{reshape(4,2)} arranges the eight coefficients into four rows, one per outcome.
+\[\begin{pmatrix}r_{00}\\r_{01}\\r_{10}\\r_{11}\end{pmatrix}=\frac14\begin{pmatrix}\sqrt3&i\\i&\sqrt3\\\sqrt3&-i\\-i&\sqrt3\end{pmatrix},\qquad \|r_{ab}\|^2=\frac{3+1}{16}=\frac14.\]
+Divide each branch by $1/2$ and apply the correction from the table. Check the recovered vector and fidelity $|\braket{\psi}{\psi_{\rm corr}}|^2=1$. In general, normalize only branches with positive weight.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 7 — NOTEBOOK
+
+
+% SLIDE [lab04-p025] — Five calculations to reproduce
+% QA14 LAB_04_primitive_codice.tex, righe 198-213
+\renewcommand{\ParteCorrente}{NOTEBOOK}
+\renewcommand{\Precedente}{lab04-p020}\renewcommand{\Successivo}{lab04-p026}
+\pdfbookmark[0]{Five calculations to reproduce}{lab04.bookmark.025}
+\begin{frame}[label=lab04-p025]{Five calculations to reproduce}
+\Testata{25}{Five calculations to reproduce}
+\begin{LabContent}
+From the notebook folder, run \texttt{jupyter lab} and open the file below. Each block contains its own definitions and runs independently.
+\par\textcolor{azzurro}{\texttt{lab01\_21\_primitive\_algoritmi\_espliciti.ipynb}}
+\par\medskip
+\hyperlink{lab04-p003}{\textcolor{azzurro}{1.}} Check the probabilities of the bit generated by $H\ket0$.
+\par\hyperlink{lab04-p006}{\textcolor{azzurro}{2.}} Compare linear copying of basis states with two copies of $\ket+$.
+\par\hyperlink{lab04-p008}{\textcolor{azzurro}{3.}} Check phase kickback for all four Boolean functions.
+\par\hyperlink{lab04-p012}{\textcolor{azzurro}{4.}} Print the intermediate states and final probabilities in Deutsch’s algorithm.
+\par\hyperlink{lab04-p017}{\textcolor{azzurro}{5.}} Check the Bell basis, teleportation, and superdense coding.
+\par\medskip
+Write down the prediction before running the code. Each block ends with numerical assertions comparing the result with that prediction.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 8 — SOURCES
+
+
+% SLIDE [lab04-p026] — Sources and checks
+% QA14 LAB_04_primitive_codice.tex, righe 1-5,41-62,198-214
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\Precedente}{lab04-p025}\renewcommand{\Successivo}{lab04-p002}
+\pdfbookmark[0]{Sources and checks}{lab04.bookmark.026}
+\begin{frame}[label=lab04-p026]{Sources and checks}
+\Testata{26}{Sources and checks}
+\begin{LabContent}
+\textbf{Handout.} Marzio De Corato and Danilo Bruschi, Dipartimento di Informatica “Giovanni Degli Antoni”, Università degli Studi di Milano. \emph{Primitive algoritmiche in codice}, LAB 04, \href{https://github.com/marzione00/QuantumComputing_CORSO/tree/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14}{\textcolor{azzurro}{QA14 archive}}. All four listings retain their original text. The notebook extends the archived example to cover all five activities.
+\par\medskip
+\textbf{IBM Quantum Learning.} \href{https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm}{\textcolor{azzurro}{Deutsch}}, \href{https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation}{\textcolor{azzurro}{\Lingua{teletrasporto}{teleportation}}}, \href{https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/superdense-coding}{\textcolor{azzurro}{\Lingua{codifica superdensa}{superdense coding}}}.
+\par\medskip
+\textbf{NumPy.} \href{https://numpy.org/doc/stable/reference/generated/numpy.kron.html}{\textcolor{azzurro}{\texttt{kron}}}, \href{https://numpy.org/doc/stable/reference/generated/numpy.vdot.html}{\textcolor{azzurro}{\texttt{vdot}}}, \href{https://numpy.org/doc/stable/reference/generated/numpy.allclose.html}{\textcolor{azzurro}{\texttt{allclose}}}.
+\par\medskip
+Local simulations with Python 3.12 and NumPy 2.5.5. The results are state-vector calculations. Numerical checks compare each prediction with the code output.
+\par\href{\LicenzaACQ}{\textcolor{azzurro}{CC BY-NC-SA 4.0}}
+
+\end{LabContent}
+\end{frame}
+\end{document}

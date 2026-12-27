@@ -6,6 +6,8 @@ Il laboratorio LAB 01 usa `Lab_01.tex` e `Lab_01_en.tex`, il medesimo archivio g
 
 [LAB 03 — C++ e diagnostica delle misure](../Slide/Lab_03/README.md) · [Lab_03.tex](Lab_03.tex) · [Lab_03_en.tex](Lab_03_en.tex). Le due edizioni hanno 94 pagine. Per compilarle dalla radice usare `python strumenti/compila.py --lab 3 --lingua tutte`. Le figure hanno il prefisso `lab03:`.
 
+[LAB 04 — Primitive algoritmiche in codice](../Slide/Lab_04/README.md) · [Lab_04.tex](Lab_04.tex) · [Lab_04_en.tex](Lab_04_en.tex). Le due edizioni hanno 26 pagine. Per compilarle dalla radice usare `python strumenti/compila.py --lab 4 --lingua tutte`. Le figure hanno il prefisso `lab04:`.
+
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
 Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
@@ -14,8 +16,8 @@ Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il
 Sorgenti/
 ├── Modulo_01.tex … Modulo_08.tex   un file per modulo
 ├── Modulo_01_en.tex … _08_en.tex   gli stessi moduli in inglese
-├── Lab_01.tex … Lab_03.tex         laboratori in italiano
-├── Lab_01_en.tex … Lab_03_en.tex   laboratori in inglese
+├── Lab_01.tex … Lab_04.tex         laboratori in italiano
+├── Lab_01_en.tex … Lab_04_en.tex   laboratori in inglese
 ├── comune/
 │   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze

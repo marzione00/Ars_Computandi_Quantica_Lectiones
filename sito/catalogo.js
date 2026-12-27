@@ -6495,6 +6495,8 @@ window.CORSO = {
       "titolo": "LAB 03 – C++ e diagnostica delle misure",
       "pdf": "Slide/Lab_03/Lab_03.pdf",
       "tex": "Sorgenti/Lab_03.tex",
+      "lab": "03",
+      "attivita": "Sei esercizi svolti",
       "notebook": "Slide/Lab_03/Lab_03_Esercizi.ipynb",
       "lingua": "it"
     },
@@ -6502,6 +6504,21 @@ window.CORSO = {
       "titolo": "LAB 03 – C++ and measurement diagnostics (EN)",
       "pdf": "Slide/Lab_03/Lab_03_en.pdf",
       "tex": "Sorgenti/Lab_03_en.tex",
+      "lingua": "en"
+    },
+    {
+      "titolo": "LAB 04 – Primitive algoritmiche in codice",
+      "pdf": "Slide/Lab_04/Lab_04.pdf",
+      "tex": "Sorgenti/Lab_04.tex",
+      "lab": "04",
+      "attivita": "Cinque attività NumPy",
+      "notebook": "Slide/Lab_04/lab01_21_primitive_algoritmi_espliciti.ipynb",
+      "lingua": "it"
+    },
+    {
+      "titolo": "LAB 04 – Algorithmic primitives in code (EN)",
+      "pdf": "Slide/Lab_04/Lab_04_en.pdf",
+      "tex": "Sorgenti/Lab_04_en.tex",
       "lingua": "en"
     },
     {

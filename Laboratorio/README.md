@@ -8,6 +8,8 @@
 
 [LAB 03 — C++ e diagnostica delle misure](../Slide/Lab_03/README.md) · [PDF italiano](../Slide/Lab_03/Lab_03.pdf) · [English PDF](../Slide/Lab_03/Lab_03_en.pdf) · [Sei esercizi svolti in italiano e inglese](../Slide/Lab_03/Lab_03_Esercizi.ipynb).
 
+[LAB 04 — Primitive algoritmiche in codice](../Slide/Lab_04/README.md) · [PDF italiano](../Slide/Lab_04/Lab_04.pdf) · [English PDF](../Slide/Lab_04/Lab_04_en.pdf) · [Cinque attività NumPy in italiano e inglese](../Slide/Lab_04/lab01_21_primitive_algoritmi_espliciti.ipynb).
+
 Le guide introducono gli ambienti di lavoro. Per ogni problema sono disponibili il testo e lo svolgimento separato.
 
 [Guida a Qiskit](Guida_Qiskit_materiali/Guida_Qiskit/Guida_Qiskit.pdf) · [Guida a Q#](Guida_QSharp_materiali/Guida_QSharp/Guida_QSharp.pdf) · [Tutti i problemi](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/Raccolta_completa.pdf) · [Soluzionario](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Soluzionario_completo.pdf) · [Domande di discussione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Appendice_domande.pdf)

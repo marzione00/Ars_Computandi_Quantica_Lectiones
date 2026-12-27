@@ -180,7 +180,7 @@ def main():
             local(q["tex"])
         if q.get("notebook"):
             local(q["notebook"])
-    for numero, pagine in ((1, 98), (2, 34), (3, 94)):
+    for numero, pagine in ((1, 98), (2, 34), (3, 94), (4, 26)):
         modulo = f"Lab_{numero:02d}"
         sorgenti = []
         for suffisso in ("", "_en"):
