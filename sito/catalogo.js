@@ -6627,6 +6627,21 @@ window.CORSO = {
       "siglaProgrammi": "A02"
     },
     {
+      "titolo": "Avanzati 03 – Fourier, periodicità e stima della fase",
+      "pdf": "Slide/Avanzati_03/Avanzati_03.pdf",
+      "tex": "Sorgenti/Avanzati_03.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 03 – Fourier, periodicity, and phase estimation (EN)",
+      "pdf": "Slide/Avanzati_03/Avanzati_03_en.pdf",
+      "tex": "Sorgenti/Avanzati_03_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_03/Avanzati_03_Notebook.zip",
+      "titoloProgrammi": "Avanzati 03 – Notebook IT/EN",
+      "siglaProgrammi": "A03"
+    },
+    {
       "titolo": "QK15 – 15 problemi",
       "pdf": "Slide/QK15/QK15_Problemi.pdf",
       "tex": "Sorgenti/QK15_Problemi.tex",

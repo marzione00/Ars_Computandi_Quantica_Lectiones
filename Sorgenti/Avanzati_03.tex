@@ -1,0 +1,654 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{AVANZATI 03}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily AVANZATI 03\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{av03-index}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Prec.}{Prev.}}\qquad\hyperlink{\Successivo}{\Lingua{Succ.}{Next}}}
+  \Scrivi[east]{1230}{677}{16}{azzurro}{\ttfamily\hyperlink{\Rimando}{\TitoloLink}}}
+
+
+
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{av03-index}
+\newcommand{\Successivo}{av03-index}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{27.5}\raggedright\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av03:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av03:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\newcommand{\Rimando}{}
+\newcommand{\TitoloLink}{}
+\setlength{\fboxrule}{.5pt}
+\hypersetup{pdftitle={AVANZATI 03. Fourier, periodicità e stima della fase},pdfauthor={Marzio De Corato e Danilo Bruschi},pdfsubject={Quantum e post-quantum computing. CC BY-NC-SA 4.0},pdflang={it-IT}}
+\begin{document}
+
+% CAPITOLO INTRODUZIONE
+
+% SLIDE [av03-cover] — Fourier, periodicità e stima della fase
+\renewcommand{\ParteCorrente}{INTRODUZIONE}
+\renewcommand{\Precedente}{av03-index}\renewcommand{\Successivo}{av03-index}
+\renewcommand{\Rimando}{av03-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Fourier, periodicità e stima della fase}{avbook.cover}
+\begin{frame}[label=av03-cover]{Fourier, periodicità e stima della fase}
+\begin{PaginaACQ}
+\Marchio{52}{30}{60}
+\Scrivi{127}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily AVANZATI 03\quad/\quad QISKIT}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\node[anchor=center] at (946,279){\adjustbox{width=520\ACQu}{\Grafico{av03:cover}}};
+\Scrivi{51}{206}{53}{chiaro}{\TitoliACQ Fourier, periodicità}
+\Scrivi{52}{292}{49}{azzurro}{\TitoliACQ e stima della fase}
+\Scrivi{55}{433}{29}{testo}{\parbox{581\ACQu}{\raggedright Come le fasi delle ampiezze determinano le probabilità di otto possibili letture.}}
+\Scrivi[center]{947}{483}{26}{menta}{$\displaystyle F_8\frac{\ket{0}+\ket{2}+\ket{4}+\ket{6}}{2}=\frac{\ket{0}+\ket{4}}{\sqrt2}$}
+\Scrivi{55}{554}{23}{menta}{\ttfamily \hyperlink{av03-index}{Indice $\rightarrow$}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [av03-index] — Indice
+\renewcommand{\ParteCorrente}{INTRODUZIONE}
+\renewcommand{\Precedente}{av03-cover}\renewcommand{\Successivo}{av03-roots}
+\renewcommand{\Rimando}{av03-start}\renewcommand{\TitoloLink}{Avvio}
+\pdfbookmark[0]{Indice}{avbook.index}
+\begin{frame}[label=av03-index]{Indice}
+\Testata{2}{Indice}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.475\linewidth}\raggedright {\Corpo{25}\hyperlink{av03-roots}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 03}Fasi nel piano complesso}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-matrix}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 04}Trasformata e inversa}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-circuit}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 07}Porte e circuito}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-even}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 10}La sequenza pari}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-period}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 13}La distanza fra i picchi}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-odd}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 15}Traslazione e segno}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-transfer}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 17}La fase sui controlli}\par}\vspace{4pt}\end{minipage}\hfill\begin{minipage}[c]{0.48\linewidth}\raggedright {\Corpo{25}\hyperlink{av03-exact}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 20}La fase esatta 3/8}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-grid}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 22}La fase approssimata 1/3}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-table}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 26}Confronto degli esiti}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-cost}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 29}Risorse del circuito}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-exercises}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 30}Esercizi e soluzioni}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-summary}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 33}Sintesi e riferimenti}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av03-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 35}Guida al quaderno}\par}\vspace{4pt}\end{minipage}\par\medskip \hyperlink{av03-cover}{\textcolor{azzurro}{Copertina}}\qquad \hyperlink{av03-refs}{\textcolor{azzurro}{Riferimenti}}\hfill \hyperlink{av03-ex-four}{\textcolor{azzurro}{Soluzione 1}}\qquad \hyperlink{av03-ex-five}{\textcolor{azzurro}{Soluzione 2}}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 01 / FOURIER
+
+% SLIDE [av03-roots] — Oltre il segno delle ampiezze
+\renewcommand{\ParteCorrente}{01 / FOURIER}
+\renewcommand{\Precedente}{av03-index}\renewcommand{\Successivo}{av03-matrix}
+\renewcommand{\Rimando}{av03-sum}\renewcommand{\TitoloLink}{Interferenza}
+\pdfbookmark[0]{Oltre il segno delle ampiezze}{avbook.roots}
+\begin{frame}[label=av03-roots]{Oltre il segno delle ampiezze}
+\Testata{3}{Oltre il segno delle ampiezze}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.599\linewidth}\raggedright Nel quaderno precedente una porta $Z$ cambiava il segno di un’ampiezza. Nel piano complesso il fattore $-1$ ruota il vettore di mezzo giro.\par\medskip Con tre qubit useremo ottavi di giro. Poniamo $\omega=e^{2\pi i/8}$. Moltiplicare per $\omega$ ruota di $\pi/4$ in senso antiorario, a modulo invariato.\par\medskip $\omega^2=i$, $\omega^4=-1$ e $\omega^8=1$. Due termini di pari modulo e direzioni opposte si cancellano. La trasformata sfrutta questa somma prima della misura.\end{minipage}\hfill\begin{minipage}[c]{0.356\linewidth}\raggedright \LabFigLarge{roots}{407}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-matrix] — La trasformata e l’ordine dei bit
+\renewcommand{\ParteCorrente}{01 / FOURIER}
+\renewcommand{\Precedente}{av03-roots}\renewcommand{\Successivo}{av03-unitary}
+\renewcommand{\Rimando}{av03-unitary}\renewcommand{\TitoloLink}{Inversa}
+\pdfbookmark[1]{La trasformata e l’ordine dei bit}{avbook.matrix}
+\begin{frame}[label=av03-matrix]{La trasformata e l’ordine dei bit}
+\Testata{4}{La trasformata e l’ordine dei bit}
+\begin{LabContent}
+Per $n\ge1$ qubit poniamo $Q=2^n$. L’etichetta $x$ va da $0$ a $Q-1$. Il bit più significativo è a sinistra. Per esempio, $\ket{101}$ indica $4+0+1=5$.
+\[ F_Q\ket{x}=\frac1{\sqrt Q}\sum_{y=0}^{Q-1}e^{2\pi ixy/Q}\ket{y},\qquad (F_Q)_{yx}=\frac{e^{2\pi ixy/Q}}{\sqrt Q}.\]
+La colonna $x$ dà l’uscita per l’ingresso $\ket{x}$. Per una sovrapposizione di ampiezze $a_x$, la riga $y$ produce un’ampiezza $b_y$ e la misura ne usa il modulo quadro.
+\[b_y=\frac1{\sqrt Q}\sum_{x=0}^{Q-1}a_x e^{2\pi ixy/Q},\qquad P(y)=b_y^*b_y.\]
+Con $Q=8$, l’elemento di riga 3 e colonna 2 vale $\omega^6/\sqrt8=-i/\sqrt8$. Il segno positivo nell’esponente fissa la convenzione di tutto il quaderno.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-unitary] — Perché l’aggiunta inverte la trasformata
+\renewcommand{\ParteCorrente}{01 / FOURIER}
+\renewcommand{\Precedente}{av03-matrix}\renewcommand{\Successivo}{av03-bits}
+\renewcommand{\Rimando}{av03-check}\renewcommand{\TitoloLink}{Verifica}
+\pdfbookmark[1]{Perché l’aggiunta inverte la trasformata}{avbook.unitary}
+\begin{frame}[label=av03-unitary]{Perché l’aggiunta inverte la trasformata}
+\Testata{5}{Perché l’aggiunta inverte la trasformata}
+\begin{LabContent}
+L’aggiunta scambia righe e colonne e coniuga i coefficienti. Il prodotto fra la riga $u$ di $F_Q^\dagger$ e la colonna $v$ di $F_Q$ è la media di $Q$ potenze.
+\[(F_Q^\dagger F_Q)_{uv}=\frac1Q\sum_{y=0}^{Q-1} e^{-2\pi iuy/Q}e^{2\pi ivy/Q}=\frac1Q\sum_{y=0}^{Q-1}z^y,\qquad z=e^{2\pi i(v-u)/Q}.\]\LabHeading{azzurro}{Stessa colonna}Se $u=v$, allora $z=1$. La somma contiene $Q$ unità e la media vale $1$.\par\medskip \LabHeading{ambra}{Colonne distinte}Se $u\ne v$, allora $z\ne1$ e $z^Q=1$. Moltiplicando la somma per $1-z$ rimane $1-z^Q=0$. Il prodotto vale quindi $0$.
+\[F_Q^\dagger F_Q=I,\qquad F_Q^{-1}=F_Q^\dagger,\qquad \sum_y |b_y|^2=\sum_x |a_x|^2.\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-bits] — Una colonna di Fourier come prodotto di tre qubit
+\renewcommand{\ParteCorrente}{01 / FOURIER}
+\renewcommand{\Precedente}{av03-unitary}\renewcommand{\Successivo}{av03-circuit}
+\renewcommand{\Rimando}{av03-circuit}\renewcommand{\TitoloLink}{Circuito}
+\pdfbookmark[1]{Una colonna di Fourier come prodotto di tre qubit}{avbook.bits}
+\begin{frame}[label=av03-bits]{Una colonna di Fourier come prodotto di tre qubit}
+\Testata{6}{Una colonna di Fourier come prodotto di tre qubit}
+\begin{LabContent}
+Scriviamo $y=4y_2+2y_1+y_0$. Con $Q=8$ il fattore della colonna $x$ si separa in tre fattori, uno per ciascun bit dell’uscita.
+\[e^{2\pi ixy/8}=e^{2\pi ixy_2/2}\,e^{2\pi ixy_1/4}\,e^{2\pi ixy_0/8}.\]
+Poniamo $\ket{+_\alpha}=(\ket0+e^{i\alpha}\ket1)/\sqrt2$. Sviluppando il prodotto seguente si ritrova ciascuno degli otto termini con il fattore $1/\sqrt8$.
+\[F_8\ket x=\ket{+_{\pi x}}_2\,\ket{+_{\pi x/2}}_1\,\ket{+_{\pi x/4}}_0.\]
+Per $x=5$ gli angoli, ridotti modulo $2\pi$, sono $\pi$, $\pi/2$ e $5\pi/4$. La componente $101$ prende il fattore $e^{i(\pi+5\pi/4)}=\omega$, come $\omega^{5\cdot5}=\omega^{25}$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-circuit] — Le porte della trasformata a tre qubit
+\renewcommand{\ParteCorrente}{01 / FOURIER}
+\renewcommand{\Precedente}{av03-bits}\renewcommand{\Successivo}{av03-code}
+\renewcommand{\Rimando}{av03-bits}\renewcommand{\TitoloLink}{Fattori}
+\pdfbookmark[1]{Le porte della trasformata a tre qubit}{avbook.circuit}
+\begin{frame}[label=av03-circuit]{Le porte della trasformata a tre qubit}
+\Testata{7}{Le porte della trasformata a tre qubit}
+\begin{LabContent}
+\LabFigLarge{circuit}{185}Si procede da sinistra a destra. Ogni punto controlla la porta $P(\alpha)=\mathrm{diag}(1,e^{i\alpha})$ sul filo collegato. Solo la componente $\ket{11}$ dei due fili acquista $e^{i\alpha}$.\par\medskip Su $q_2$, $H$ dà la fase $\pi x_2$. I controlli aggiungono $\pi x_1/2+\pi x_0/4$. La somma è $\pi x/4$. Su $q_1$ si ottiene $\pi x_1+\pi x_0/2$ e su $q_0$ resta $\pi x_0$.\par\medskip Lo scambio finale tra $q_2$ e $q_0$ mette i tre fattori nell’ordine della pagina precedente.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-code] — Costruire il circuito in Qiskit
+\renewcommand{\ParteCorrente}{01 / FOURIER}
+\renewcommand{\Precedente}{av03-circuit}\renewcommand{\Successivo}{av03-check}
+\renewcommand{\Rimando}{av03-circuit}\renewcommand{\TitoloLink}{Porte}
+\pdfbookmark[1]{Costruire il circuito in Qiskit}{avbook.code}
+\begin{frame}[label=av03-code]{Costruire il circuito in Qiskit}
+\Testata{8}{Costruire il circuito in Qiskit}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.526\linewidth}\raggedright \par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{def\ qft(n):}\\\hspace*{4ex}\texttt{if\ n\ <\ 1:}\\\hspace*{8ex}\texttt{raise\ ValueError()}\\\hspace*{4ex}\texttt{qc\ =\ QuantumCircuit(n,\ name="QFT")}\\\hspace*{4ex}\texttt{for\ j\ in\ reversed(range(n)):}\\\hspace*{8ex}\texttt{qc.h(j)}\\\hspace*{8ex}\texttt{for\ k\ in\ reversed(range(j)):}\\\hspace*{12ex}\texttt{qc.cp(np.pi\ /\ 2**(j-k),\ k,\ j)}\\\hspace*{4ex}\texttt{for\ j\ in\ range(n//2):}\\\hspace*{8ex}\texttt{qc.swap(j,\ n-1-j)}\\\hspace*{4ex}\texttt{return\ qc}\par}\smallskip \end{minipage}\hfill\begin{minipage}[c]{0.429\linewidth}\raggedright Il ciclo esterno parte dal filo di indice maggiore. Quando applichiamo $H$ al filo $j$, i bit di indice $k<j$ possono ancora controllare le fasi.\par\medskip In \texttt{cp} gli argomenti sono angolo in radianti, controllo e bersaglio. La distanza $j-k$ fissa l’angolo $\pi/2^{j-k}$.\par\medskip L’ultimo ciclo scambia le coppie simmetriche. Con tre fili si scambia solo la coppia $(0,2)$.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-check] — Due verifiche sulla matrice del circuito
+\renewcommand{\ParteCorrente}{01 / FOURIER}
+\renewcommand{\Precedente}{av03-code}\renewcommand{\Successivo}{av03-even}
+\renewcommand{\Rimando}{av03-unitary}\renewcommand{\TitoloLink}{Dimostrazione}
+\pdfbookmark[1]{Due verifiche sulla matrice del circuito}{avbook.check}
+\begin{frame}[label=av03-check]{Due verifiche sulla matrice del circuito}
+\Testata{9}{Due verifiche sulla matrice del circuito}
+\begin{LabContent}
+\LabHeading{azzurro}{Convenzione di fase e ordine delle righe}\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{F\_circuito\ =\ qft(3)}\\\hspace*{0ex}\texttt{Q\ =\ 8}\\\hspace*{0ex}\texttt{F\_matrice\ =\ np.exp(2j*np.pi*np.outer(np.arange(Q),\ np.arange(Q))/Q)/np.sqrt(Q)}\\\hspace*{0ex}\texttt{assert\ np.allclose(Operator(F\_circuito).data,\ F\_matrice)}\par}\smallskip Il prodotto esterno costruisce gli interi $yx$. \texttt{2j} rappresenta $2i$ in Python. Il confronto verifica tutte le 64 ampiezze complesse, compresi i segni.\par\medskip \LabHeading{ambra}{Unitarietà}\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{assert\ np.allclose(F\_matrice.conj().T\ @\ F\_matrice,\ np.eye(Q))}\par}\smallskip \texttt{conj().T} calcola l’aggiunta e \texttt{@} il prodotto matriciale. Una trasformata con l’esponente opposto sarebbe ancora unitaria. Il primo controllo individua anche questo errore.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 02 / PERIODICITÀ
+
+% SLIDE [av03-even] — Preparare le quattro etichette pari
+\renewcommand{\ParteCorrente}{02 / PERIODICITÀ}
+\renewcommand{\Precedente}{av03-check}\renewcommand{\Successivo}{av03-sum}
+\renewcommand{\Rimando}{av03-sum}\renewcommand{\TitoloLink}{Somma}
+\pdfbookmark[0]{Preparare le quattro etichette pari}{avbook.even}
+\begin{frame}[label=av03-even]{Preparare le quattro etichette pari}
+\Testata{10}{Preparare le quattro etichette pari}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.395\linewidth}\raggedright \LabFigLarge{even}{209}\end{minipage}\hfill\begin{minipage}[c]{0.56\linewidth}\raggedright \par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{preparazione\_pari\ =\ QuantumCircuit(3)}\\\hspace*{0ex}\texttt{preparazione\_pari.h(1)}\\\hspace*{0ex}\texttt{preparazione\_pari.h(2)}\par}\smallskip Da $\ket{000}$, i due bit superiori variano in modo indipendente. Il bit $x_0$ resta zero.\end{minipage}\[\ket{+}_2\ket{+}_1\ket{0}_0=\frac{\ket{000}+\ket{010}+\ket{100}+\ket{110}}{2}.\]
+Ogni ampiezza vale $(1/\sqrt2)^2=1/2$. Il modulo quadro è $1/4$ e i quattro pesi sommano a uno. Le etichette $0,2,4,6$ sono distanziate di $r=2$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-sum] — Quattro contributi per ogni uscita
+\renewcommand{\ParteCorrente}{02 / PERIODICITÀ}
+\renewcommand{\Precedente}{av03-even}\renewcommand{\Successivo}{av03-peaks}
+\renewcommand{\Rimando}{av03-peaks}\renewcommand{\TitoloLink}{Picchi}
+\pdfbookmark[1]{Quattro contributi per ogni uscita}{avbook.sum}
+\begin{frame}[label=av03-sum]{Quattro contributi per ogni uscita}
+\Testata{11}{Quattro contributi per ogni uscita}
+\begin{LabContent}
+Per un’uscita $y$, sostituiamo $x=0,2,4,6$ nella riga di Fourier. Il rapporto tra due termini consecutivi è $z=e^{2\pi i\,2y/8}=i^y$.
+\[b_y=\frac{S}{2\sqrt8},\qquad S=1+z+z^2+z^3.\]\par\noindent\begin{minipage}[c]{0.464\linewidth}\raggedright \LabFigLarge{sum}{220}\end{minipage}\hfill\begin{minipage}[c]{0.491\linewidth}\raggedright \[\begin{array}{c|c|l}
+y&z&S\\\hline
+0,4&1&1+1+1+1=4\\
+1,5&i&1+i-1-i=0\\
+2,6&-1&1-1+1-1=0\\
+3,7&-i&1-i-1+i=0
+\end{array}\]\end{minipage}\par\medskip Nel piano complesso le frecce unitarie si sommano punta a coda. Per $y=1$ chiudono un quadrato.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-peaks] — Perché rimangono soltanto 000 e 100
+\renewcommand{\ParteCorrente}{02 / PERIODICITÀ}
+\renewcommand{\Precedente}{av03-sum}\renewcommand{\Successivo}{av03-period}
+\renewcommand{\Rimando}{av03-period}\renewcommand{\TitoloLink}{Passo}
+\pdfbookmark[1]{Perché rimangono soltanto 000 e 100}{avbook.peaks}
+\begin{frame}[label=av03-peaks]{Perché rimangono soltanto 000 e 100}
+\Testata{12}{Perché rimangono soltanto 000 e 100}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.57\linewidth}\raggedright \LabFigLarge{peaks}{281}\end{minipage}\hfill\begin{minipage}[c]{0.385\linewidth}\raggedright Per $y=0$ e $y=4$ la somma vale 4. In entrambi i casi
+\[ b_y=\frac4{2\sqrt8}=\frac1{\sqrt2},\qquad |b_y|^2=\frac12.\]
+Per gli altri sei valori la somma è nulla.\end{minipage}\par\smallskip \[F_8\,\frac{\ket0+\ket2+\ket4+\ket6}{2}=\frac{\ket{000}+\ket{100}}{\sqrt2}.\]\par\medskip La distanza fra i picchi è $4=8/2$. Le probabilità sommano a $1/2+1/2=1$. Una singola misura restituisce una sola delle due stringhe.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-period] — La distanza fra i picchi per un passo regolare
+\renewcommand{\ParteCorrente}{02 / PERIODICITÀ}
+\renewcommand{\Precedente}{av03-peaks}\renewcommand{\Successivo}{av03-even-code}
+\renewcommand{\Rimando}{av03-ex-four}\renewcommand{\TitoloLink}{Esercizio 1}
+\pdfbookmark[1]{La distanza fra i picchi per un passo regolare}{avbook.period}
+\begin{frame}[label=av03-period]{La distanza fra i picchi per un passo regolare}
+\Testata{13}{La distanza fra i picchi per un passo regolare}
+\begin{LabContent}
+Supponiamo che $r$ divida $Q$ e poniamo $L=Q/r$. Prepariamo $L$ ampiezze uguali sulle etichette $x=mr$, da $m=0$ a $L-1$.
+\[b_y=\frac1{\sqrt{LQ}}\sum_{m=0}^{L-1}z^m,\qquad z=e^{2\pi i ry/Q}=e^{2\pi iy/L}.\]\LabHeading{azzurro}{Se $y$ è multiplo di $L$}$z=1$. I termini sono tutti uguali e $b_y=L/\sqrt{LQ}=1/\sqrt r$. I multipli $0,L,\ldots,(r-1)L$ sono $r$, ciascuno di peso $1/r$.\par\medskip \LabHeading{ambra}{Per ogni altra etichetta}$z\ne1$ e $z^L=1$. La somma $(1-z^L)/(1-z)$ vale zero. La distanza tra picchi successivi è quindi $L=Q/r$. Il calcolo presuppone che la sequenza riempia esattamente il registro.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-even-code] — Confrontare il circuito con il vettore atteso
+\renewcommand{\ParteCorrente}{02 / PERIODICITÀ}
+\renewcommand{\Precedente}{av03-period}\renewcommand{\Successivo}{av03-odd}
+\renewcommand{\Rimando}{av03-peaks}\renewcommand{\TitoloLink}{Previsione}
+\pdfbookmark[1]{Confrontare il circuito con il vettore atteso}{avbook.even-code}
+\begin{frame}[label=av03-even-code]{Confrontare il circuito con il vettore atteso}
+\Testata{14}{Confrontare il circuito con il vettore atteso}
+\begin{LabContent}
+\LabHeading{azzurro}{Controllo della preparazione}\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{periodico\ =\ Statevector.from\_instruction(preparazione\_pari)}\\\hspace*{0ex}\texttt{v\ =\ np.zeros(8,\ dtype=complex)}\\\hspace*{0ex}\texttt{v[[0,\ 2,\ 4,\ 6]]\ =\ 0.5}\\\hspace*{0ex}\texttt{assert\ np.allclose(periodico.data,\ v)}\par}\smallskip Il vettore NumPy descrive la previsione. La simulazione parte dallo stato \texttt{periodico} costruito con le porte.\par\medskip \LabHeading{ambra}{Controllo della distribuzione}\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{trasformato\ =\ periodico.evolve(F\_circuito)}\\\hspace*{0ex}\texttt{mostra\_stato(trasformato)}\\\hspace*{0ex}\texttt{assert\ np.allclose(trasformato.probabilities(),\ [0.5,\ 0,\ 0,\ 0,\ 0.5,\ 0,\ 0,\ 0])}\par}\smallskip La tabella delle ampiezze consente di controllare anche la fase dei due termini sopravvissuti.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 03 / TRASLAZIONE
+
+% SLIDE [av03-odd] — Spostare l’origine di una posizione
+\renewcommand{\ParteCorrente}{03 / TRASLAZIONE}
+\renewcommand{\Precedente}{av03-even-code}\renewcommand{\Successivo}{av03-signs}
+\renewcommand{\Rimando}{av03-signs}\renewcommand{\TitoloLink}{Confronto}
+\pdfbookmark[0]{Spostare l’origine di una posizione}{avbook.odd}
+\begin{frame}[label=av03-odd]{Spostare l’origine di una posizione}
+\Testata{15}{Spostare l’origine di una posizione}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.355\linewidth}\raggedright \LabFigLarge{odd}{191}\end{minipage}\hfill\begin{minipage}[c]{0.6\linewidth}\raggedright \par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{preparazione\_dispari\ =\ preparazione\_pari.copy()}\\\hspace*{0ex}\texttt{preparazione\_dispari.x(0)}\par}\smallskip Tutti gli ingressi pari hanno $x_0=0$. Per questi ingressi $X_0$ aggiunge uno senza riporto.\end{minipage}\[\frac{\ket1+\ket3+\ket5+\ket7}{2}\quad\Longrightarrow\quad b'_y=\frac1{2\sqrt8}\sum_{m=0}^{3}e^{2\pi i(2m+1)y/8}=e^{2\pi iy/8}b_y.\]
+Per $y=0$ il fattore vale $1$. Per $y=4$ si ottiene $e^{i\pi}=-1$. Sugli altri sei esiti moltiplichiamo un’ampiezza nulla e otteniamo ancora zero.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-signs] — Stesse probabilità e fasi relative diverse
+\renewcommand{\ParteCorrente}{03 / TRASLAZIONE}
+\renewcommand{\Precedente}{av03-odd}\renewcommand{\Successivo}{av03-transfer}
+\renewcommand{\Rimando}{av03-odd}\renewcommand{\TitoloLink}{Traslazione}
+\pdfbookmark[1]{Stesse probabilità e fasi relative diverse}{avbook.signs}
+\begin{frame}[label=av03-signs]{Stesse probabilità e fasi relative diverse}
+\Testata{16}{Stesse probabilità e fasi relative diverse}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.532\linewidth}\raggedright \LabFigLarge{signs}{269}\end{minipage}\hfill\begin{minipage}[c]{0.423\linewidth}\raggedright Le frecce indicano ampiezze reali. Il verso distingue il segno.
+\[\ket{\psi_\pm}=\frac{\ket0\pm\ket4}{\sqrt2}.\]
+La probabilità di $100$ è $|\pm1/\sqrt2|^2=1/2$ in entrambi i casi.\end{minipage}\[\braket{\psi_+}{\psi_-}=\tfrac12(1-0+0-1)=0.\]I due stati sono ortogonali. Applicando $F_8^\dagger$ al primo ritroviamo le etichette pari e al secondo quelle dispari. Il controllo sulle ampiezze della cella 13 distingue i due segni.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 04 / STIMA DI FASE
+
+% SLIDE [av03-transfer] — La fase del bersaglio passa al controllo
+\renewcommand{\ParteCorrente}{04 / STIMA DI FASE}
+\renewcommand{\Precedente}{av03-signs}\renewcommand{\Successivo}{av03-powers}
+\renewcommand{\Rimando}{av03-powers}\renewcommand{\TitoloLink}{Potenze}
+\pdfbookmark[0]{La fase del bersaglio passa al controllo}{avbook.transfer}
+\begin{frame}[label=av03-transfer]{La fase del bersaglio passa al controllo}
+\Testata{17}{La fase del bersaglio passa al controllo}
+\begin{LabContent}
+Scriviamo la fase $\varphi$ in giri, con $0\le\varphi<1$, e l’angolo $\theta=2\pi\varphi$ in radianti. La porta $U=P(\theta)$ ha autostati ortonormali $\ket0,\ket1$ e autovalori $1,e^{i\theta}$.\par\medskip \par\noindent\begin{minipage}[c]{0.454\linewidth}\raggedright \LabFigLarge{transfer}{172}\end{minipage}\hfill\begin{minipage}[c]{0.501\linewidth}\raggedright Qui usiamo due fili. Prepariamo il bersaglio superiore in $\ket1$ e il controllo inferiore in $\ket0$. La Hadamard crea i due rami del controllo.\end{minipage}\[\frac{\ket{10}+\ket{11}}{\sqrt2}\ \longmapsto\ \frac{\ket{10}+e^{i\theta}\ket{11}}{\sqrt2}=\ket1\ket{+_\theta}.\]Soltanto il ramo con controllo $1$ acquista la fase. Il bersaglio resta nello stesso autostato.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-powers] — Il peso binario di ciascun controllo
+\renewcommand{\ParteCorrente}{04 / STIMA DI FASE}
+\renewcommand{\Precedente}{av03-transfer}\renewcommand{\Successivo}{av03-qpe}
+\renewcommand{\Rimando}{av03-qpe}\renewcommand{\TitoloLink}{Circuito}
+\pdfbookmark[1]{Il peso binario di ciascun controllo}{avbook.powers}
+\begin{frame}[label=av03-powers]{Il peso binario di ciascun controllo}
+\Testata{18}{Il peso binario di ciascun controllo}
+\begin{LabContent}
+In generale $U\ket u=e^{2\pi i\varphi}\ket u$ con $\braket{u}{u}=1$. Il controllo $q_j$ applica $U^{2^j}$ solo quando $x_j=1$. Il bersaglio è ora $q_3$ e i tre controlli codificano $x=4x_2+2x_1+x_0$.
+\[e^{i\theta x_0} e^{2i\theta x_1} e^{4i\theta x_2}=e^{i\theta(x_0+2x_1+4x_2)}=e^{2\pi i x\varphi}.\]\LabHeading{azzurro}{Il ramo 101}I bit $x_0$ e $x_2$ valgono uno, mentre $x_1=0$. Il prodotto è $e^{i\theta}\cdot1\cdot e^{4i\theta}=e^{5i\theta}$. Sommando gli otto rami della preparazione uniforme si ha
+\[\ket u\otimes\frac1{\sqrt8}\sum_{x=0}^{7}e^{2\pi ix\varphi}\ket x.\]
+Il bersaglio compare come fattore comune perché è un autostato di $U$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-qpe] — Il circuito di stima su quattro qubit
+\renewcommand{\ParteCorrente}{04 / STIMA DI FASE}
+\renewcommand{\Precedente}{av03-powers}\renewcommand{\Successivo}{av03-exact}
+\renewcommand{\Rimando}{av03-circuit}\renewcommand{\TitoloLink}{Fourier}
+\pdfbookmark[1]{Il circuito di stima su quattro qubit}{avbook.qpe}
+\begin{frame}[label=av03-qpe]{Il circuito di stima su quattro qubit}
+\Testata{19}{Il circuito di stima su quattro qubit}
+\begin{LabContent}
+\LabFigLarge{qpe}{235}Partiamo da $\ket{0000}$. La porta $X$ prepara $q_3$ in $\ket1$. Le tre Hadamard rendono equiprobabili gli otto valori dei controlli. Ogni punto abilita una fase sul bersaglio.\par\medskip Il blocco $F_8^\dagger$ inverte il circuito di pagina 7. Esegue prima lo scambio, poi le altre porte in ordine inverso con angoli negati. Le Hadamard sono autoinverse.\par\medskip Si leggono $y_2y_1y_0$ sui tre fili inferiori. La stima in giri è $y/8$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-exact] — Le ampiezze per la fase 3/8
+\renewcommand{\ParteCorrente}{04 / STIMA DI FASE}
+\renewcommand{\Precedente}{av03-qpe}\renewcommand{\Successivo}{av03-exact-code}
+\renewcommand{\Rimando}{av03-exact-code}\renewcommand{\TitoloLink}{Qiskit}
+\pdfbookmark[1]{Le ampiezze per la fase 3/8}{avbook.exact}
+\begin{frame}[label=av03-exact]{Le ampiezze per la fase 3/8}
+\Testata{20}{Le ampiezze per la fase 3/8}
+\begin{LabContent}
+Le frecce unitarie mostrano le fasi nel piano complesso. Per $\varphi=3/8$ l’esponente $k$ di $\omega$ è il resto di $3x$ diviso per 8. Per esempio, $3\cdot3=9$ dà $k=1$.\LabFigLarge{phase3}{181}\[\frac1{\sqrt8}\sum_{x=0}^7\omega^{3x}\ket x=F_8\ket3,\qquad F_8^\dagger F_8\ket3=\ket3=\ket{011}.\]Il bersaglio è ancora $\ket1$. Lo stato completo è $\ket{1011}$, quindi la lettura dei tre controlli è $011$ con probabilità uno.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-exact-code] — Leggere i soli qubit di controllo
+\renewcommand{\ParteCorrente}{04 / STIMA DI FASE}
+\renewcommand{\Precedente}{av03-exact}\renewcommand{\Successivo}{av03-grid}
+\renewcommand{\Rimando}{av03-qpe}\renewcommand{\TitoloLink}{Circuito}
+\pdfbookmark[1]{Leggere i soli qubit di controllo}{avbook.exact-code}
+\begin{frame}[label=av03-exact-code]{Leggere i soli qubit di controllo}
+\Testata{21}{Leggere i soli qubit di controllo}
+\begin{LabContent}
+\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{phi\ =\ 3/8}\\\hspace*{0ex}\texttt{stima\ =\ QuantumCircuit(4)}\\\hspace*{0ex}\texttt{stima.x(3)}\\\hspace*{0ex}\texttt{stima.h([0,\ 1,\ 2])}\\\hspace*{0ex}\texttt{for\ j\ in\ range(3):}\\\hspace*{4ex}\texttt{stima.cp(2*np.pi*phi*2**j,\ j,\ 3)}\\\hspace*{0ex}\texttt{stima.compose(qft(3).inverse(),\ qubits=[0,\ 1,\ 2],\ inplace=True)}\\\hspace*{0ex}\texttt{sv\ =\ Statevector.from\_instruction(stima)}\\\hspace*{0ex}\texttt{p\ =\ sv.probabilities([0,\ 1,\ 2])}\\\hspace*{0ex}\texttt{assert\ np.isclose(p[3],\ 1)}\par}\smallskip La chiamata \texttt{probabilities} somma i pesi relativi ai due valori di $q_3$. Per $y=3$ si ha $P(011)=P(0011)+P(1011)=0+1=1$.\par\medskip La tabella della cella 15 associa a ogni indice la stringa a tre bit, la stima $y/8$ e il relativo peso.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 05 / PRECISIONE
+
+% SLIDE [av03-grid] — La fase 1/3 cade tra due letture
+\renewcommand{\ParteCorrente}{05 / PRECISIONE}
+\renewcommand{\Precedente}{av03-exact-code}\renewcommand{\Successivo}{av03-amps}
+\renewcommand{\Rimando}{av03-amps}\renewcommand{\TitoloLink}{Ampiezze}
+\pdfbookmark[0]{La fase 1/3 cade tra due letture}{avbook.grid}
+\begin{frame}[label=av03-grid]{La fase 1/3 cade tra due letture}
+\Testata{22}{La fase 1/3 cade tra due letture}
+\begin{LabContent}
+Con tre bit la distanza tra due stime successive è $1/8$ di giro. Poiché $8\varphi=8/3=2+2/3$, le letture adiacenti sono $010$ e $011$. La figura ingrandisce l’intervallo da $2/8$ a $3/8$.\LabFigLarge{grid}{189}\[\left|\frac28-\frac13\right|=\frac{16-12}{48}=\frac1{12},\qquad \left|\frac38-\frac13\right|=\frac{18-16}{48}=\frac1{24}.\]La frazione più vicina è $3/8$. Per ricavare la probabilità di leggerla dobbiamo sommare le ampiezze.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-amps] — La somma che determina ogni probabilità
+\renewcommand{\ParteCorrente}{05 / PRECISIONE}
+\renewcommand{\Precedente}{av03-grid}\renewcommand{\Successivo}{av03-arcs}
+\renewcommand{\Rimando}{av03-arcs}\renewcommand{\TitoloLink}{Vettori}
+\pdfbookmark[1]{La somma che determina ogni probabilità}{avbook.amps}
+\begin{frame}[label=av03-amps]{La somma che determina ogni probabilità}
+\Testata{23}{La somma che determina ogni probabilità}
+\begin{LabContent}
+La riga $y$ di $F_8^\dagger$ introduce l’esponente negativo. Moltiplicandola per il vettore dei controlli, i due fattori $1/\sqrt8$ producono $1/8$. Scriviamo $\delta_y=\varphi-y/8$.
+\[A_y=\frac18\sum_{x=0}^7 e^{-2\pi ixy/8}e^{2\pi ix\varphi}=\frac18\sum_{x=0}^7z^x,\qquad z=e^{2\pi i\delta_y}.\]
+Se $z=1$ tutti i termini valgono uno e $A_y=1$. Se $z\ne1$, la somma geometrica e l’identità $1-e^{2it}=-2i\,e^{it}\sin t$ danno
+\[ A_y=\frac{1-z^8}{8(1-z)}=e^{7\pi i\delta_y}\frac{\sin(8\pi\delta_y)}{8\sin(\pi\delta_y)}.\]
+Il primo fattore ha modulo uno. Per $z\ne1$ rimane quindi
+\[P(y)=|A_y|^2=\frac{\sin^2(8\pi\delta_y)}{64\sin^2(\pi\delta_y)}.\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-arcs] — Come si sommano gli otto vettori
+\renewcommand{\ParteCorrente}{05 / PRECISIONE}
+\renewcommand{\Precedente}{av03-amps}\renewcommand{\Successivo}{av03-prob}
+\renewcommand{\Rimando}{av03-prob}\renewcommand{\TitoloLink}{Probabilità}
+\pdfbookmark[1]{Come si sommano gli otto vettori}{avbook.arcs}
+\begin{frame}[label=av03-arcs]{Come si sommano gli otto vettori}
+\Testata{24}{Come si sommano gli otto vettori}
+\begin{LabContent}
+Le frecce azzurre e verdi sono unitarie. In giallo è indicata la somma $8A_y$. La scala è comune, con asse reale verso destra e asse immaginario verso l’alto.\LabFigLarge{arcs}{222}\par\noindent\begin{minipage}[c]{0.473\linewidth}\raggedright \LabHeading{azzurro}{Lettura 010}$\delta_2=1/12$. Ogni passo ruota di $\pi/6$ in senso antiorario. Le ultime frecce cancellano parte dei primi contributi.\end{minipage}\hfill\begin{minipage}[c]{0.482\linewidth}\raggedright \LabHeading{ambra}{Lettura 011}$\delta_3=-1/24$. Il passo è di $\pi/12$ in senso orario. Le frecce restano più allineate e la somma ha modulo maggiore.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-prob] — Le probabilità delle due letture più vicine
+\renewcommand{\ParteCorrente}{05 / PRECISIONE}
+\renewcommand{\Precedente}{av03-arcs}\renewcommand{\Successivo}{av03-table}
+\renewcommand{\Rimando}{av03-table}\renewcommand{\TitoloLink}{Tabella}
+\pdfbookmark[1]{Le probabilità delle due letture più vicine}{avbook.prob}
+\begin{frame}[label=av03-prob]{Le probabilità delle due letture più vicine}
+\Testata{25}{Le probabilità delle due letture più vicine}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.533\linewidth}\raggedright \LabFigLarge{prob}{329}\end{minipage}\hfill\begin{minipage}[c]{0.422\linewidth}\raggedright Per $y=2$ e $y=3$ i numeratori sono $\sin^2(2\pi/3)$ e $\sin^2(-\pi/3)$. Entrambi valgono $3/4$.
+\[P(2)=\frac{3}{256\sin^2(\pi/12)}\simeq0{,}174940.\]
+\[P(3)=\frac{3}{256\sin^2(\pi/24)}\simeq0{,}687838.\]\end{minipage}\par\medskip La somma $P(2)+P(3)\simeq0{,}862778$ è la probabilità di ottenere una delle due frazioni adiacenti. Gli altri sei esiti hanno peso complessivo circa $0{,}137222$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-table] — Previsione teorica per tutti gli esiti
+\renewcommand{\ParteCorrente}{05 / PRECISIONE}
+\renewcommand{\Precedente}{av03-prob}\renewcommand{\Successivo}{av03-read}
+\renewcommand{\Rimando}{av03-grid}\renewcommand{\TitoloLink}{Errori}
+\pdfbookmark[1]{Previsione teorica per tutti gli esiti}{avbook.table}
+\begin{frame}[label=av03-table]{Previsione teorica per tutti gli esiti}
+\Testata{26}{Previsione teorica per tutti gli esiti}
+\begin{LabContent}
+\[\begin{array}{c|c|c|c|c}y&y/8&P_{3/8}(y)&P_{1/3}(y)&|y/8-1/3|\\\hline
+\mathtt{000}&0{,}000&0{,}000000&0{,}015625&0{,}333333\\
+\mathtt{001}&0{,}125&0{,}000000&0{,}031622&0{,}208333\\
+\textcolor{azzurro}{\mathtt{010}}&\textcolor{azzurro}{0{,}250}&\textcolor{azzurro}{0{,}000000}&\textcolor{azzurro}{0{,}174940}&\textcolor{azzurro}{0{,}083333}\\
+\textcolor{ambra}{\mathtt{011}}&\textcolor{ambra}{0{,}375}&\textcolor{ambra}{1{,}000000}&\textcolor{ambra}{0{,}687838}&\textcolor{ambra}{0{,}041667}\\
+\mathtt{100}&0{,}500&0{,}000000&0{,}046875&0{,}166667\\
+\mathtt{101}&0{,}625&0{,}000000&0{,}018619&0{,}291667\\
+\mathtt{110}&0{,}750&0{,}000000&0{,}012560&0{,}416667\\
+\mathtt{111}&0{,}875&0{,}000000&0{,}011922&0{,}541667\\
+\end{array}\]\par\medskip La prima colonna riporta $y$ in binario. L’errore assoluto dell’ultima colonna è in giri e si riferisce a $1/3$. Le otto probabilità per $1/3$ sommano a $1{,}000001$ dopo l’arrotondamento a sei decimali e a uno prima dell’arrotondamento.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-read] — Che cosa dice una singola lettura
+\renewcommand{\ParteCorrente}{05 / PRECISIONE}
+\renewcommand{\Precedente}{av03-table}\renewcommand{\Successivo}{av03-numeric}
+\renewcommand{\Rimando}{av03-table}\renewcommand{\TitoloLink}{Confronto}
+\pdfbookmark[1]{Che cosa dice una singola lettura}{avbook.read}
+\begin{frame}[label=av03-read]{Che cosa dice una singola lettura}
+\Testata{27}{Che cosa dice una singola lettura}
+\begin{LabContent}
+\LabHeading{azzurro}{Se il risultato è 011}La stima è $3/8=0{,}375$ giri. È compatibile con entrambe le fasi esaminate. Se la fase è $3/8$ l’errore è zero. Se è $1/3$ l’errore è $1/24$ di giro.\par\medskip \LabHeading{ambra}{Se il risultato è 010}La stima è $2/8=1/4$. Nel modello ideale questo esito ha probabilità zero per $3/8$ e circa $0{,}174940$ per $1/3$.\par\medskip \LabHeading{menta}{Precisione e ripetizioni}Ripetere la misura su nuove preparazioni permette di stimare le frequenze. Aggiungere un controllo dimezza la distanza tra i valori rappresentabili, da $1/8$ a $1/16$ di giro.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-numeric] — Verificare la previsione senza campionare
+\renewcommand{\ParteCorrente}{05 / PRECISIONE}
+\renewcommand{\Precedente}{av03-read}\renewcommand{\Successivo}{av03-cost}
+\renewcommand{\Rimando}{av03-amps}\renewcommand{\TitoloLink}{Formula}
+\pdfbookmark[1]{Verificare la previsione senza campionare}{avbook.numeric}
+\begin{frame}[label=av03-numeric]{Verificare la previsione senza campionare}
+\Testata{28}{Verificare la previsione senza campionare}
+\begin{LabContent}
+Nella cella 17 si ricostruisce il circuito con \texttt{phi\ =\ 1/3}. Il vettore \texttt{p} contiene le probabilità dei controlli. Calcoliamo per confronto la somma complessa della pagina 23.\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{p\ =\ Statevector.from\_instruction(approssimata).probabilities([0,\ 1,\ 2])}\\\hspace*{0ex}\texttt{x\ =\ np.arange(8)}\\\hspace*{0ex}\texttt{A\ =\ np.array([np.exp(2j*np.pi*x*(phi-y/8)).mean()\ for\ y\ in\ range(8)])}\\\hspace*{0ex}\texttt{assert\ np.allclose(p,\ np.abs(A)**2,\ rtol=0,\ atol=1e-12)}\\\hspace*{0ex}\texttt{assert\ np.isclose(p.sum(),\ 1)}\\\hspace*{0ex}\texttt{assert\ np.argmax(p)\ ==\ 3}\par}\smallskip \texttt{mean()} include il fattore $1/8$. Il confronto usa una tolleranza assoluta di $10^{-12}$ su ogni elemento. Gli ultimi controlli verificano la normalizzazione e la posizione del massimo.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO RISORSE
+
+% SLIDE [av03-cost] — Porte e profondità dei circuiti
+\renewcommand{\ParteCorrente}{RISORSE}
+\renewcommand{\Precedente}{av03-numeric}\renewcommand{\Successivo}{av03-exercises}
+\renewcommand{\Rimando}{av03-qpe}\renewcommand{\TitoloLink}{Circuito}
+\pdfbookmark[0]{Porte e profondità dei circuiti}{avbook.cost}
+\begin{frame}[label=av03-cost]{Porte e profondità dei circuiti}
+\Testata{29}{Porte e profondità dei circuiti}
+\begin{LabContent}
+Nella trasformata ogni coppia di fili richiede una fase controllata. Per $n=3$ abbiamo $3\cdot2/2=3$ coppie e $\lfloor3/2\rfloor=1$ scambio. L’inversa ha gli stessi conteggi.
+\[\begin{array}{l|c|ccccc}
+\text{Circuito}&\text{Qubit}&H&CP&X&\mathrm{SWAP}&\text{Profondità}\\\hline
+F_8&3&3&3&0&1&6\\
+\text{Stima di fase}&4&6&6&1&1&10
+\end{array}\]
+Il circuito di stima aggiunge tre Hadamard, una $X$ e tre porte $CP$. Per la porta diagonale usata qui ogni potenza si realizza con un solo angolo. Ripetere invece la porta di base richiederebbe $1+2+4=7$ applicazioni controllate.
+\par\medskip
+\texttt{count\_ops()} e \texttt{depth()} descrivono i circuiti logici prima della compilazione per un dispositivo. La conversione classica della lettura in una stima richiede la divisione per 8.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO ESERCIZI
+
+% SLIDE [av03-exercises] — Due previsioni da verificare
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{av03-cost}\renewcommand{\Successivo}{av03-ex-four}
+\renewcommand{\Rimando}{av03-start}\renewcommand{\TitoloLink}{Avvio}
+\pdfbookmark[0]{Due previsioni da verificare}{avbook.exercises}
+\begin{frame}[label=av03-exercises]{Due previsioni da verificare}
+\Testata{30}{Due previsioni da verificare}
+\begin{LabContent}
+\LabHeading{azzurro}{1. Un periodo più lungo}Parti da $\ket{000}$ e applica $H$ soltanto a $q_2$. Verifica che lo stato sia $(\ket0+\ket4)/\sqrt2$. Quali letture prevedi dopo $F_8$ e con quali probabilità?\par\medskip \hyperlink{av03-ex-four}{\textcolor{azzurro}{Svolgimento 1}}\par\bigskip \LabHeading{ambra}{2. Una fase esatta diversa}Sostituisci $3/8$ con $5/8$ nella cella 15 e ricostruisci il circuito. Prevedi le fasi dei controlli, la stringa a quattro bit e la lettura dei soli tre controlli.\par\medskip \hyperlink{av03-ex-five}{\textcolor{azzurro}{Svolgimento 2}}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-ex-four] — 1. Il passo quattro lascia le uscite pari
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{av03-exercises}\renewcommand{\Successivo}{av03-ex-five}
+\renewcommand{\Rimando}{av03-exercises}\renewcommand{\TitoloLink}{Esercizi}
+\pdfbookmark[1]{1. Il passo quattro lascia le uscite pari}{avbook.ex-four}
+\begin{frame}[label=av03-ex-four]{1. Il passo quattro lascia le uscite pari}
+\Testata{31}{1. Il passo quattro lascia le uscite pari}
+\begin{LabContent}
+Dopo $H_2$ gli unici ingressi sono $000$ e $100$. I due coefficienti valgono $1/\sqrt2$. Il passo è $r=4$ e la distanza fra i picchi prevista è $Q/r=2$.
+\[b_y=\frac{1+e^{2\pi i\,4y/8}}{\sqrt2\sqrt8}=\frac{1+(-1)^y}{4}.\]\par\noindent\begin{minipage}[c]{0.535\linewidth}\raggedright \LabFigLarge{four}{225}\end{minipage}\hfill\begin{minipage}[c]{0.42\linewidth}\raggedright Per $y$ pari i due termini si sommano. L’ampiezza è $2/4=1/2$, di peso $1/4$. Per $y$ dispari si cancellano.\par\medskip Le quattro uscite $0,2,4,6$ esauriscono il peso totale $4\cdot1/4=1$.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-ex-five] — 2. La fase 5/8 restituisce 101
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{av03-ex-four}\renewcommand{\Successivo}{av03-summary}
+\renewcommand{\Rimando}{av03-exercises}\renewcommand{\TitoloLink}{Esercizi}
+\pdfbookmark[1]{2. La fase 5/8 restituisce 101}{avbook.ex-five}
+\begin{frame}[label=av03-ex-five]{2. La fase 5/8 restituisce 101}
+\Testata{32}{2. La fase 5/8 restituisce 101}
+\begin{LabContent}
+Con $\varphi=5/8$ ogni vettore unitario nel piano complesso ruota di $5\pi/4$ rispetto al precedente. La riga $k$ mostra i resti di $5x$ diviso per 8.\LabFigLarge{phase5}{168}\[\ket{1}\otimes\frac1{\sqrt8}\sum_{x=0}^7\omega^{5x}\ket x=\ket1\otimes F_8\ket5\ \xrightarrow{\,I\otimes F_8^\dagger\,}\ \ket1\ket{101}.\]Lo stato completo è $\ket{1101}$. La lettura dei controlli è $101$ con probabilità uno. Infatti $4+0+1=5$ e la stima $5/8$ coincide con il valore preparato.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO SINTESI
+
+% SLIDE [av03-summary] — Che cosa si ricava dalla misura
+\renewcommand{\ParteCorrente}{SINTESI}
+\renewcommand{\Precedente}{av03-ex-five}\renewcommand{\Successivo}{av03-refs}
+\renewcommand{\Rimando}{av03-table}\renewcommand{\TitoloLink}{Tabella}
+\pdfbookmark[0]{Che cosa si ricava dalla misura}{avbook.summary}
+\begin{frame}[label=av03-summary]{Che cosa si ricava dalla misura}
+\Testata{33}{Che cosa si ricava dalla misura}
+\begin{LabContent}
+\LabHeading{azzurro}{Passo e origine della sequenza}Per $Q=8$ e $r=2$, $F_8$ concentra il peso su $000$ e $100$. Traslare la sequenza di una posizione cambia il segno della seconda ampiezza. Per distinguere le due origini si può invertire la trasformata prima della misura.\par\medskip \LabHeading{ambra}{Fase di un autostato}Le potenze controllate scrivono $e^{2\pi ix\varphi}$ sui rami $x$. L’inversa $F_8^\dagger$ trasforma queste fasi in probabilità. Per $3/8$ tutti i termini si sommano in $011$. Per $1/3$ la stessa lettura ha probabilità circa $0{,}687838$.\par\medskip In entrambi gli esperimenti il calcolo segue lo stesso ordine. Prima si sommano le ampiezze associate alla stessa uscita, poi si calcola il modulo quadro della somma.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-refs] — Fonti e collegamenti con il corso
+\renewcommand{\ParteCorrente}{SINTESI}
+\renewcommand{\Precedente}{av03-summary}\renewcommand{\Successivo}{av03-start}
+\renewcommand{\Rimando}{av03-start}\renewcommand{\TitoloLink}{Avvio}
+\pdfbookmark[1]{Fonti e collegamenti con il corso}{avbook.refs}
+\begin{frame}[label=av03-refs]{Fonti e collegamenti con il corso}
+\Testata{34}{Fonti e collegamenti con il corso}
+\begin{LabContent}
+\LabHeading{azzurro}{Materiale del corso}Quaderno 03, \emph{Fourier, periodicità e stima di una fase}, raccolta del 5 novembre 2026. La preparazione con porte di Hadamard costruisce il vettore periodico della precedente edizione. Il confronto tra $3/8$ e $1/3$ riprende lo stesso esperimento.\par\medskip Il quaderno riprende la teoria della trasformata di Fourier e prepara alla lettura del quaderno 04.\par\medskip N. D. Mermin, \emph{Quantum Computer Science: An Introduction}, \S\S\,3.4--3.7.\par\medskip \LabHeading{ambra}{Documentazione IBM indicata nel quaderno}\href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.2/qiskit.quantum_info.Statevector}{\textcolor{azzurro}{Qiskit 2.2 · Statevector}}\qquad
+\href{https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering}{\textcolor{azzurro}{Bit ordering}}
+\par\medskip
+Le tabelle riportano previsioni per circuiti ideali, verificate con simulazioni locali in Qiskit 2.2.3 e NumPy 2.5.5.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO GUIDA ALLA LETTURA
+
+% SLIDE [av03-start] — Come eseguire il quaderno
+\renewcommand{\ParteCorrente}{GUIDA ALLA LETTURA}
+\renewcommand{\Precedente}{av03-refs}\renewcommand{\Successivo}{av03-tools}
+\renewcommand{\Rimando}{av03-roots}\renewcommand{\TitoloLink}{Inizio}
+\pdfbookmark[0]{Come eseguire il quaderno}{avbook.start}
+\begin{frame}[label=av03-start]{Come eseguire il quaderno}
+\Testata{35}{Come eseguire il quaderno}
+\begin{LabContent}
+\LabHeading{azzurro}{Ambiente locale}Usa Python 3.11 o 3.12. Estrai l’archivio dei notebook e attiva un ambiente virtuale come descritto in \texttt{LEGGIMI.md}. Dalla cartella estratta esegui\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{python\ -m\ pip\ install\ -r\ requirements.txt}\\\hspace*{0ex}\texttt{python\ -m\ jupyterlab}\par}\smallskip \LabHeading{ambra}{Prima di eseguire le celle}Apri il quaderno di lavoro nella lingua scelta e procedi in ordine. La prima cella di codice importa le librerie, fissa \texttt{SEME\ =\ 20261105} e stampa la versione di Qiskit.\par\medskip Usa le tabelle teoriche per prevedere le uscite. Gli estratti nelle slide condividono le definizioni delle celle precedenti.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av03-tools] — Come leggere tabelle e circuiti
+\renewcommand{\ParteCorrente}{GUIDA ALLA LETTURA}
+\renewcommand{\Precedente}{av03-start}\renewcommand{\Successivo}{av03-index}
+\renewcommand{\Rimando}{av03-start}\renewcommand{\TitoloLink}{Avvio}
+\pdfbookmark[1]{Come leggere tabelle e circuiti}{avbook.tools}
+\begin{frame}[label=av03-tools]{Come leggere tabelle e circuiti}
+\Testata{36}{Come leggere tabelle e circuiti}
+\begin{LabContent}
+\LabHeading{azzurro}{Ampiezze e probabilità}La funzione \texttt{tabella} mostra sei cifre decimali. La funzione \texttt{mostra\_stato} elenca le componenti con probabilità superiore a $10^{-10}$. Un termine omesso può avere un piccolo residuo numerico.\par\medskip La funzione \texttt{grafico\_probabilita} conserva gli zeri iniziali delle stringhe. I grafici delle sezioni 2 e 5 riportano probabilità calcolate dal vettore di stato.\par\medskip \LabHeading{ambra}{Ordine dei fili}La funzione \texttt{disegna} usa \texttt{reverse\_bits=True} per disporre i fili dall’indice maggiore al minore. L’ordine grafico segue così le etichette $\ket{q_{n-1}\cdots q_0}$ e le porte agiscono sugli stessi qubit.
+\end{LabContent}
+\end{frame}
+\end{document}

@@ -20,6 +20,8 @@ Il laboratorio LAB 01 usa `Lab_01.tex` e `Lab_01_en.tex`, il medesimo archivio g
 
 [Avanzati 02 · Grover e il ripristino degli ausiliari](../Slide/Avanzati_02/README.md) · [PDF italiano](../Slide/Avanzati_02/Avanzati_02.pdf) · [English PDF](../Slide/Avanzati_02/Avanzati_02_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_02/Avanzati_02_Notebook.zip) · [TeX IT](Avanzati_02.tex) · [TeX EN](Avanzati_02_en.tex)
 
+[Avanzati 03 · Fourier, periodicità e stima della fase](../Slide/Avanzati_03/README.md) · [PDF italiano](../Slide/Avanzati_03/Avanzati_03.pdf) · [English PDF](../Slide/Avanzati_03/Avanzati_03_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_03/Avanzati_03_Notebook.zip) · [TeX IT](Avanzati_03.tex) · [TeX EN](Avanzati_03_en.tex)
+
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
 Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
@@ -44,6 +46,8 @@ Sorgenti/
 ├── Avanzati_01_en.tex             Grover’s algorithm on two and three qubits
 ├── Avanzati_02.tex                Grover e il ripristino degli ausiliari
 ├── Avanzati_02_en.tex             Grover’s algorithm and uncomputation
+├── Avanzati_03.tex                Fourier, periodicità e stima della fase
+├── Avanzati_03_en.tex             Fourier, periodicity, and phase estimation
 ├── comune/
 │   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze
@@ -72,6 +76,7 @@ Per compilare le due lingue di un quaderno avanzato dalla radice della repositor
 | 00 | `python strumenti/compila.py --avanzato 0 --lingua tutte` | `av00:` | 10 |
 | 01 | `python strumenti/compila.py --avanzato 1 --lingua tutte` | `av01:` | 13 |
 | 02 | `python strumenti/compila.py --avanzato 2 --lingua tutte` | `av02:` | 13 |
+| 03 | `python strumenti/compila.py --avanzato 3 --lingua tutte` | `av03:` | 16 |
 
 Occorre una distribuzione TeX recente (TeX Live, MacTeX o MiKTeX) con XeLaTeX e `latexmk`. I comandi seguenti si eseguono dalla cartella `Sorgenti`.
 

@@ -50,4 +50,6 @@ Le guide introducono gli ambienti di lavoro. Per ogni problema sono disponibili 
 
 [Avanzati 02 · Grover e il ripristino degli ausiliari](../Slide/Avanzati_02/README.md) · [PDF italiano](../Slide/Avanzati_02/Avanzati_02.pdf) · [English PDF](../Slide/Avanzati_02/Avanzati_02_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_02/Avanzati_02_Notebook.zip)
 
+[Avanzati 03 · Fourier, periodicità e stima della fase](../Slide/Avanzati_03/README.md) · [PDF italiano](../Slide/Avanzati_03/Avanzati_03.pdf) · [English PDF](../Slide/Avanzati_03/Avanzati_03_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_03/Avanzati_03_Notebook.zip)
+
 [Argomenti avanzati](Argomenti_avanzati/) · [Indice dei materiali Qiskit](Argomenti_avanzati/Laboratori_Qiskit_revisionati/Laboratori_Qiskit_revisionati/INDICE.html) · [Archivio](../archivio/README.md)

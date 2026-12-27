@@ -184,7 +184,7 @@ def main():
             local(q["notebook"])
     dispense = {"Lab_01": 98, "Lab_02": 34, "Lab_03": 94, "Lab_04": 26, "Guida_Qiskit": 154,
                 "Guida_QSharp": 144, "QK15_Problemi": 48, "QK15_Soluzioni": 69, "Avanzati_00": 30,
-                "Avanzati_01": 34, "Avanzati_02": 34}
+                "Avanzati_01": 34, "Avanzati_02": 34, "Avanzati_03": 36}
     for modulo, pagine in dispense.items():
         sorgenti = []
         for suffisso in ("", "_en"):
@@ -222,7 +222,7 @@ def main():
                             if link["kind"] in (1, 4):
                                 dest = link.get("page", -1)
                                 check(0 <= dest < pagine, f"{nome}: destinazione pagina {i}")
-                                if link.get("nameddest", "").startswith(("lab", "qiskit-", "qsharp-", "qk15-", "av00-", "av01-", "av02-")):
+                                if link.get("nameddest", "").startswith(("lab", "qiskit-", "qsharp-", "qk15-", "av00-", "av01-", "av02-", "av03-")):
                                     check(link["nameddest"] == labels[dest], f"{nome}: rinvio pagina {i}")
         check(sorgenti[0] == sorgenti[1], f"{modulo}: identificativi, listati e figure IT/EN")
     print(f'{len(data["moduli"])} moduli, {len(ids)} argomenti, {len(tests)} verifiche, '

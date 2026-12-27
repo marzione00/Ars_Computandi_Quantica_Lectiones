@@ -81,6 +81,8 @@ Il [percorso del Modulo 08](Slide/Modulo_08/README.md) segue i 30 argomenti dell
 
 [Avanzati 02 · Grover e il ripristino degli ausiliari](Slide/Avanzati_02/README.md) · [PDF italiano](Slide/Avanzati_02/Avanzati_02.pdf) · [English PDF](Slide/Avanzati_02/Avanzati_02_en.pdf) · [Notebook IT/EN](Slide/Avanzati_02/Avanzati_02_Notebook.zip)
 
+[Avanzati 03 · Fourier, periodicità e stima della fase](Slide/Avanzati_03/README.md) · [PDF italiano](Slide/Avanzati_03/Avanzati_03.pdf) · [English PDF](Slide/Avanzati_03/Avanzati_03_en.pdf) · [Notebook IT/EN](Slide/Avanzati_03/Avanzati_03_Notebook.zip)
+
 ## Sorgenti TeX
 
 La cartella [Sorgenti](Sorgenti/) contiene un file per ciascun modulo, la versione inglese dello stesso file (`Modulo_NN_en.tex`) e una sottocartella `comune` con disegni, caratteri e marchio. Con TeX Live o MiKTeX, dalla cartella `Sorgenti` il comando `latexmk Modulo_05.tex` produce il PDF del quinto modulo. La [guida](Sorgenti/README.md) descrive anche l’uso con Overleaf. Nel sito la stessa cartella è accessibile dalla voce **Sorgenti**.
