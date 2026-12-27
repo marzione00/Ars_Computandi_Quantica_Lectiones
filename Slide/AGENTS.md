@@ -1,6 +1,6 @@
 # Istruzioni per modifiche manuali e sviluppo con LLM
 
-Leggere questo file, il README e il modulo interessato prima di modificare il corso. Le istruzioni dell'autore nella conversazione corrente prevalgono. Il titolo è **Quantum e post-quantum computing**. Il formato delle nuove presentazioni è **Ars Computandi Quantica**. I moduli precedenti conservano i loro sorgenti fino alla revisione individuale.
+Leggere questo file, il README e il modulo interessato prima di modificare il corso. Le istruzioni dell'autore nella conversazione corrente prevalgono. Il titolo del corso è **Quantum e post-quantum computing**. La repository e la pagina delle lezioni si chiamano **Ars Computandi Quantica · Lectiones**; il nome Ars Computandi Quantica, senza aggiunte, indica il libro online e il marchio delle slide. Il formato delle nuove presentazioni è **Ars Computandi Quantica**. I moduli precedenti conservano i loro sorgenti fino alla revisione individuale.
 
 ## Struttura vincolante
 

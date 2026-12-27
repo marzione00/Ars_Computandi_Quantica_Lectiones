@@ -21,7 +21,7 @@ Le due edizioni seguono lo standard [Ars Computandi Quantica](../STANDARD_ARS_CO
 | 24–25 | 31–32 | Errore di rilascio, diagnosi e correzione |
 | Sintesi aggiunta | 33–34 | Confronto a fase π/2, documentazione e versioni provate |
 
-I commenti prima delle slide riportano gli intervalli del sorgente [LAB_02_qiskit_qsharp.tex nella QA14](https://github.com/marzione00/QuantumComputing_CORSO/blob/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14/sorgenti/moduli/LAB_02_qiskit_qsharp.tex). Il confronto con la QA3 mostra variazioni di impaginazione, titolo ed emblemi. Tutti i 19 listati e le trascrizioni sono identici alla QA14, commenti e stringhe compresi. Per questo motivo i blocchi di codice e output restano in lingua originale anche nella traduzione inglese.
+I commenti prima delle slide riportano gli intervalli del sorgente [LAB_02_qiskit_qsharp.tex nella QA14](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14/sorgenti/moduli/LAB_02_qiskit_qsharp.tex). Il confronto con la QA3 mostra variazioni di impaginazione, titolo ed emblemi. Tutti i 19 listati e le trascrizioni sono identici alla QA14, commenti e stringhe compresi. Per questo motivo i blocchi di codice e output restano in lingua originale anche nella traduzione inglese.
 
 Le due aperture storiche sono integrate nelle pagine 3 e 18. Le figure descrivono circuiti, probabilità simulate, spazio degli stati e piano complesso. Le otto definizioni condivise usano il prefisso `lab02:`. Le altre definizioni dell’archivio grafico restano invariate.
 

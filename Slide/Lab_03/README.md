@@ -25,7 +25,7 @@ Le edizioni seguono lo [standard Ars Computandi Quantica](../STANDARD_ARS_COMPUT
 | 77–78 | 85–86, 93 | Sei consegne e comandi di esecuzione |
 | Aggiunte | 87–92, 94 | Sei soluzioni, fonti e ambiente di verifica |
 
-I commenti prima di ciascuna slide indicano le righe del [sorgente QA14](https://github.com/marzione00/QuantumComputing_CORSO/blob/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14/sorgenti/moduli/LAB_03_cpp_diagnostica_misure.tex). I due testi riorganizzano le spiegazioni e conservano i 63 blocchi di codice e output, compresi commenti e stringhe in italiano. Le undici figure usano le chiavi `lab03:` nell’archivio comune.
+I commenti prima di ciascuna slide indicano le righe del [sorgente QA14](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14/sorgenti/moduli/LAB_03_cpp_diagnostica_misure.tex). I due testi riorganizzano le spiegazioni e conservano i 63 blocchi di codice e output, compresi commenti e stringhe in italiano. Le undici figure usano le chiavi `lab03:` nell’archivio comune.
 
 ## Esecuzione
 

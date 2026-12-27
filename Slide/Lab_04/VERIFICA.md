@@ -2,7 +2,7 @@
 
 ## Conservazione del materiale
 
-La base è il [sorgente QA14](https://github.com/marzione00/QuantumComputing_CORSO/blob/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14/sorgenti/moduli/LAB_04_primitive_codice.tex), oggetto Git `d23aa5b0dfa7f4d0d4decdbbe5f7da543297ed9b`. Il PDF originale ha 11 pagine. L’edizione precedente QA3 riporta gli stessi listati. La nuova edizione sviluppa le cinque attività del testo di chiusura e conserva la corrispondenza tra le due lingue.
+La base è il [sorgente QA14](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14/sorgenti/moduli/LAB_04_primitive_codice.tex), oggetto Git `d23aa5b0dfa7f4d0d4decdbbe5f7da543297ed9b`. Il PDF originale ha 11 pagine. L’edizione precedente QA3 riporta gli stessi listati. La nuova edizione sviluppa le cinque attività del testo di chiusura e conserva la corrispondenza tra le due lingue.
 
 | Controllo | Esito |
 | --- | --- |

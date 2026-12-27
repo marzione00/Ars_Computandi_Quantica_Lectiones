@@ -42,7 +42,7 @@ Aprire `index.html` dalla radice del corso e scegliere il Modulo 07. Ogni argome
 
 Il qubit 0 è a destra nelle stringhe. Gli indici dei controlli si leggono nell’ordine dichiarato accanto a ciascuna tabella. A pagina 69 si usa la convenzione `Y = ZX = iσᵧ`. L’inversa esatta è `XZ`. Il codice di Shor delle pagine 96–97 è il codice a nove qubit per la correzione degli errori.
 
-La revisione conserva la numerazione delle 100 pagine. A pagina 13 la segretezza del cifrario monouso è illustrata con una probabilità condizionata. Alle pagine 21–24 il calcolo usa un modello statistico di disturbo sui dati selezionati. Le pagine 25–26 esplicitano il ruolo dell’unitarietà. Il numero in basso a destra rimanda alla [dispensa precedente](https://github.com/marzione00/QuantumComputing_CORSO/blob/31b3b6e0907ce1af394486ba48781a21a1286ed0/Slide/Modulo_07/Protocolli_quantistici_revisione_integrale.pdf).
+La revisione conserva la numerazione delle 100 pagine. A pagina 13 la segretezza del cifrario monouso è illustrata con una probabilità condizionata. Alle pagine 21–24 il calcolo usa un modello statistico di disturbo sui dati selezionati. Le pagine 25–26 esplicitano il ruolo dell’unitarietà. Il numero in basso a destra rimanda alla [dispensa precedente](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/31b3b6e0907ce1af394486ba48781a21a1286ed0/Slide/Modulo_07/Protocolli_quantistici_revisione_integrale.pdf).
 
 ## Compilazione e verifiche
 

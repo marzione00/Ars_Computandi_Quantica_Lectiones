@@ -1,12 +1,14 @@
-# Quantum e post-quantum computing
+# Ars Computandi Quantica · Lectiones
 
-**Marzio De Corato e Danilo Bruschi** · Università degli Studi di Milano
+**Quantum e post-quantum computing** · corso di Marzio De Corato e Danilo Bruschi, Università degli Studi di Milano
+
+Le lezioni accompagnano il libro online [Ars Computandi Quantica](https://marzione00.github.io/Ars_Computandi_Quantica/).
 
 [Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 05](Slide/Modulo_05/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Studia il Modulo 09](Slide/Modulo_09/README.md) · [Studia il Modulo 10](Slide/Modulo_10/README.md) · [Studia il Modulo 11](Slide/Modulo_11/README.md) · [Studia il Modulo 12](Slide/Modulo_12/README.md) · [Studia il Modulo 13](Slide/Modulo_13/README.md) · [Studia il Modulo 14](Slide/Modulo_14/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti TeX e compilazione](Sorgenti/README.md)
 
 ## Aprire il corso
 
-1. [Scarica la repository in formato ZIP](https://github.com/marzione00/QuantumComputing_CORSO/archive/refs/heads/main.zip) ed estrai la cartella.
+1. [Scarica la repository in formato ZIP](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/archive/refs/heads/main.zip) ed estrai la cartella.
 2. Apri **index.html** con il browser. Su GitHub questo file viene mostrato come codice sorgente.
 3. Scegli un modulo, poi un argomento. La pagina di studio raccoglie le slide e le letture associate. Ogni argomento include una verifica con soluzione.
 

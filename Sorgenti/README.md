@@ -143,6 +143,8 @@ xelatex Modulo_05.tex
 xelatex Modulo_05.tex
 ```
 
+Il Modulo 01, con l’archivio dei disegni, supera la memoria predefinita di TeX Live. `latexmkrc` la amplia da sé; con `xelatex` occorre prima impostare la variabile `extra_mem_top`, per esempio `export extra_mem_top=12000000` su Linux e macOS.
+
 In un editor come TeXstudio, TeXworks o VS Code si apre il file del modulo. La prima riga indica già XeLaTeX come compilatore, altrimenti lo si sceglie dal menu. pdfLaTeX non legge i caratteri del corso.
 
 ### Pacchetti
@@ -165,8 +167,8 @@ I primi due moduli superano le 500 pagine e possono eccedere il tempo di compila
 ### Scaricare la sola cartella
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse https://github.com/marzione00/QuantumComputing_CORSO.git
-cd QuantumComputing_CORSO
+git clone --depth 1 --filter=blob:none --sparse https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones.git
+cd Ars_Computandi_Quantica_Lectiones
 git sparse-checkout set Sorgenti
 ```
 

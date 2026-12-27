@@ -1,5 +1,6 @@
 """Compila i moduli dalla cartella Sorgenti e sostituisce i PDF pubblicati a verifiche concluse."""
 import argparse
+import os
 from pathlib import Path
 import re
 import shutil
@@ -9,6 +10,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SORGENTI = ROOT / "Sorgenti"
 SLIDE = ROOT / "Slide"
+# Il Modulo 01, con l’archivio dei disegni, supera la memoria predefinita di TeX Live.
+AMBIENTE = {**os.environ, "extra_mem_top": "12000000"}
 
 
 def compila(numero, lingua="it", lab=False, guida=None, qk15=None, avanzato=None):
@@ -40,7 +43,7 @@ def compila(numero, lingua="it", lab=False, guida=None, qk15=None, avanzato=None
                "-halt-on-error", "-file-line-error", "-recorder", nome + ".tex"]
         for n in range(1, 4):
             print(f"{nome}, passaggio {n}/3", flush=True)
-            result = subprocess.run(cmd, cwd=stage, stdout=subprocess.PIPE,
+            result = subprocess.run(cmd, cwd=stage, env=AMBIENTE, stdout=subprocess.PIPE,
                                     stderr=subprocess.STDOUT, text=True, errors="replace")
             if result.returncode:
                 raise SystemExit(result.stdout[-3500:])

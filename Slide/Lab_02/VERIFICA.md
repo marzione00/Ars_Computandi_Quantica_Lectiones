@@ -1,6 +1,6 @@
 # LAB 02 · Rapporto di verifica
 
-Base di lavoro su GitHub, `marzione00/QuantumComputing_CORSO`, commit `03553f5c8b61220e43d9b907040907132b8babad`. Sorgente di riferimento QA14, blob `7977dd29d5d452856adedc31f1aea62e64928f4d`. Il PDF storico ha 25 pagine.
+Base di lavoro su GitHub, `marzione00/Ars_Computandi_Quantica_Lectiones`, commit `03553f5c8b61220e43d9b907040907132b8babad`. Sorgente di riferimento QA14, blob `7977dd29d5d452856adedc31f1aea62e64928f4d`. Il PDF storico ha 25 pagine.
 
 ## Conservazione e ampliamenti
 

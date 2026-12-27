@@ -8,7 +8,7 @@ La dispensa costruisce gli strumenti aritmetici necessari a RSA, riduce la decif
 
 ## Percorso di lettura
 
-Le 208 pagine comprendono la copertina, due pagine di indice, undici capitoli, un’appendice facoltativa e i riferimenti. Ogni apertura di capitolo rimanda a due pagine di approfondimento. I richiami in fondo alle pagine raccolgono definizioni, formule e indicazioni bibliografiche. Il numero in basso a destra apre la pagina corrispondente della [dispensa precedente](https://github.com/marzione00/QuantumComputing_CORSO/blob/31b3b6e0907ce1af394486ba48781a21a1286ed0/Slide/Modulo_05/Lezione_Shor.pdf).
+Le 208 pagine comprendono la copertina, due pagine di indice, undici capitoli, un’appendice facoltativa e i riferimenti. Ogni apertura di capitolo rimanda a due pagine di approfondimento. I richiami in fondo alle pagine raccolgono definizioni, formule e indicazioni bibliografiche. Il numero in basso a destra apre la pagina corrispondente della [dispensa precedente](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/31b3b6e0907ce1af394486ba48781a21a1286ed0/Slide/Modulo_05/Lezione_Shor.pdf).
 
 | Argomento | Vai alla prima pagina | Pagine |
 | --- | --- | ---: |

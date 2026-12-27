@@ -8,7 +8,7 @@ La dispensa segue la ricerca di una stringa a partire dal predicato che riconosc
 
 ## Percorso di lettura
 
-Le 253 pagine comprendono la copertina, due pagine di indice, dodici aperture di capitolo e 238 pagine di contenuto. Ogni apertura indica due pagine di approfondimento. I richiami in fondo alle slide raccolgono le formule e le convenzioni usate nel calcolo. Il numero in basso a destra apre la pagina corrispondente della [dispensa precedente](https://github.com/marzione00/QuantumComputing_CORSO/blob/5fe2a417198b22b13f2069ad0f9c484c4997e3c1/Slide/Modulo_06/Lezione_Grover.pdf).
+Le 253 pagine comprendono la copertina, due pagine di indice, dodici aperture di capitolo e 238 pagine di contenuto. Ogni apertura indica due pagine di approfondimento. I richiami in fondo alle slide raccolgono le formule e le convenzioni usate nel calcolo. Il numero in basso a destra apre la pagina corrispondente della [dispensa precedente](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/5fe2a417198b22b13f2069ad0f9c484c4997e3c1/Slide/Modulo_06/Lezione_Grover.pdf).
 
 | Argomento | Vai alla prima pagina | Pagine |
 | --- | --- | ---: |

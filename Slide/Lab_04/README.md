@@ -20,7 +20,7 @@ Le due dispense seguono lo [standard Ars Computandi Quantica](../STANDARD_ARS_CO
 | 11 | 6–7, 17–19, 25 | Non clonazione, base di Bell, codifica superdensa e cinque attività |
 | Fonti | 26 | Provenienza, documentazione e ambiente di prova |
 
-I commenti prima delle slide indicano le righe del [sorgente QA14](https://github.com/marzione00/QuantumComputing_CORSO/blob/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14/sorgenti/moduli/LAB_04_primitive_codice.tex). I quattro listati conservano l’originale, compreso il commento italiano nella correzione del teletrasporto. Il secondo listato continua a pagina 14 dopo la definizione dell’oracolo a pagina 9. Il quaderno mantiene il nome richiamato dalla dispensa e sviluppa le cinque attività in celle indipendenti. La copia storica rimane in `Slide/OLD`.
+I commenti prima delle slide indicano le righe del [sorgente QA14](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14/sorgenti/moduli/LAB_04_primitive_codice.tex). I quattro listati conservano l’originale, compreso il commento italiano nella correzione del teletrasporto. Il secondo listato continua a pagina 14 dopo la definizione dell’oracolo a pagina 9. Il quaderno mantiene il nome richiamato dalla dispensa e sviluppa le cinque attività in celle indipendenti. La copia storica rimane in `Slide/OLD`.
 
 ## Uso del quaderno
 

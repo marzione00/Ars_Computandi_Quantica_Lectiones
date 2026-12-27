@@ -10,7 +10,7 @@
   const lesson = l => '#lezione/'+l.id;
   const arrow = '<i aria-hidden="true">→</i>';
   const duration = m => m.lezioni.length+' argomenti · '+m.pagine+' pagine';
-  const repoURL = 'https://github.com/marzione00/QuantumComputing_CORSO/blob/main/';
+  const repoURL = 'https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/main/';
   // Nello ZIP di un solo modulo, le altre dispense restano disponibili su GitHub.
   const localModule = window.MODULO_LOCALE || (window.SOLO_MODULO_01 ? 1 : 0);
   function path(file) {
@@ -963,7 +963,7 @@ latexmk</code></pre>
       if(el.hash==='#'+active) el.setAttribute('aria-current','page');
       else el.removeAttribute('aria-current');
     });
-    document.title=(route==='corso'?course:main.querySelector('h1').textContent)+' · Ars Computandi Quantica';
+    document.title=(route==='corso'?course:main.querySelector('h1').textContent)+' · Ars Computandi Quantica · Lectiones';
     if($('#fase')) {$('#fase').oninput=draw; draw();}
     if($('#pop')) bindBorn();
     if($('#funzione')) bindDeutsch();

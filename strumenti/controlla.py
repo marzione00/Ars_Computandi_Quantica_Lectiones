@@ -36,7 +36,7 @@ def pdf_index(name):
 
 
 def check_target(link):
-    prefix = "https://github.com/marzione00/QuantumComputing_CORSO/blob/main/"
+    prefix = "https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/main/"
     url = link.get("uri", "")
     if not url.startswith(prefix):
         return

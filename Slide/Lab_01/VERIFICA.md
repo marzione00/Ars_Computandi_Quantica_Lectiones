@@ -1,6 +1,6 @@
 # LAB 01 — Rapporto di verifica IT/EN
 
-Base: `marzione00/QuantumComputing_CORSO`, commit `03553f5c8b61220e43d9b907040907132b8babad`.
+Base: `marzione00/Ars_Computandi_Quantica_Lectiones`, commit `03553f5c8b61220e43d9b907040907132b8babad`.
 Fonte storica: QA14, `LAB_01_setup_numpy.tex` (PDF di 84 pagine).
 
 | Controllo | Esito |
