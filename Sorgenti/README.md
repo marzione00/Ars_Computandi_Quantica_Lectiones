@@ -10,6 +10,8 @@ Il laboratorio LAB 01 usa `Lab_01.tex` e `Lab_01_en.tex`, il medesimo archivio g
 
 [Qiskit – Circuiti e algoritmi](../Slide/Guida_Qiskit/README.md) · [Guida_Qiskit.tex](Guida_Qiskit.tex) · [Guida_Qiskit_en.tex](Guida_Qiskit_en.tex). Dalla radice compilare entrambe le lingue con `python strumenti/compila.py --guida qiskit --lingua tutte`. Le figure condivise hanno il prefisso `qiskit:`.
 
+[Q# – Linguaggio e algoritmi](../Slide/Guida_QSharp/README.md) · [Guida_QSharp.tex](Guida_QSharp.tex) · [Guida_QSharp_en.tex](Guida_QSharp_en.tex). Dalla radice compilare entrambe le lingue con `python strumenti/compila.py --guida qsharp --lingua tutte`. Le figure condivise hanno il prefisso `qsharp:`.
+
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
 Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
@@ -22,6 +24,8 @@ Sorgenti/
 ├── Lab_01_en.tex … Lab_04_en.tex   laboratori in inglese
 ├── Guida_Qiskit.tex                guida in italiano
 ├── Guida_Qiskit_en.tex             guida in inglese
+├── Guida_QSharp.tex                guida in italiano
+├── Guida_QSharp_en.tex             guida in inglese
 ├── comune/
 │   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze

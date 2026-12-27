@@ -10,6 +10,8 @@
 
 [Qiskit – Circuiti e algoritmi](Guida_Qiskit/README.md) · [PDF italiano](Guida_Qiskit/Guida_Qiskit.pdf) · [English PDF](Guida_Qiskit/Guida_Qiskit_en.pdf) · 10 capitoli, 58 esempi, 154 pagine per lingua.
 
+[Q# – Linguaggio e algoritmi](Guida_QSharp/README.md) · [PDF italiano](Guida_QSharp/Guida_QSharp.pdf) · [English PDF](Guida_QSharp/Guida_QSharp_en.pdf) · [56 programmi e due errori intenzionali](Guida_QSharp/Guida_QSharp_Esempi.zip) · 10 capitoli, 144 pagine per lingua.
+
 [Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |

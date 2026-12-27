@@ -71,6 +71,8 @@ Il [percorso del Modulo 08](Slide/Modulo_08/README.md) segue i 30 argomenti dell
 
 [Qiskit – Circuiti e algoritmi](Slide/Guida_Qiskit/README.md) · [PDF italiano](Slide/Guida_Qiskit/Guida_Qiskit.pdf) · [English PDF](Slide/Guida_Qiskit/Guida_Qiskit_en.pdf) · [58 programmi Python](Laboratorio/Guida_Qiskit_materiali/Guida_Qiskit/esempi/). Le due edizioni hanno 154 pagine corrispondenti.
 
+[Q# – Linguaggio e algoritmi](Slide/Guida_QSharp/README.md) · [PDF italiano](Slide/Guida_QSharp/Guida_QSharp.pdf) · [English PDF](Slide/Guida_QSharp/Guida_QSharp_en.pdf) · [56 programmi e due errori intenzionali](Slide/Guida_QSharp/Guida_QSharp_Esempi.zip). Le due edizioni hanno 144 pagine corrispondenti.
+
 ## Sorgenti TeX
 
 La cartella [Sorgenti](Sorgenti/) contiene un file per ciascun modulo, la versione inglese dello stesso file (`Modulo_NN_en.tex`) e una sottocartella `comune` con disegni, caratteri e marchio. Con TeX Live o MiKTeX, dalla cartella `Sorgenti` il comando `latexmk Modulo_05.tex` produce il PDF del quinto modulo. La [guida](Sorgenti/README.md) descrive anche l’uso con Overleaf. Nel sito la stessa cartella è accessibile dalla voce **Sorgenti**.

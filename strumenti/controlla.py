@@ -182,7 +182,8 @@ def main():
             local(q["programmi"])
         if q.get("notebook"):
             local(q["notebook"])
-    dispense = {"Lab_01": 98, "Lab_02": 34, "Lab_03": 94, "Lab_04": 26, "Guida_Qiskit": 154}
+    dispense = {"Lab_01": 98, "Lab_02": 34, "Lab_03": 94, "Lab_04": 26, "Guida_Qiskit": 154,
+                "Guida_QSharp": 144}
     for modulo, pagine in dispense.items():
         sorgenti = []
         for suffisso in ("", "_en"):
@@ -194,7 +195,13 @@ def main():
             if modulo == "Guida_Qiskit":
                 blocchi = re.findall(r"^\\Q(?:Code|Out)Line\{.*\}$", tex, re.M)
                 check(len(blocchi) == 784, f"{nome}: righe degli estratti e dei terminali")
+            if modulo == "Guida_QSharp":
+                blocchi = re.findall(r"\\Q(?:Code|Out)Line\{[^}]+\}\{(.*)\}\};$", tex, re.M)
+                check(len(blocchi) == 760, f"{nome}: righe di codice e dei terminali")
             figure = re.findall(r"\\LabFig(?:Large)?\{([^}]+)\}", tex)
+            if modulo == "Guida_QSharp":
+                figure = re.findall(r"\\(?:LabFigLarge\{|Grafico\{qsharp:)(f\d+)\}", tex)
+                check(figure == [f"f{i:03}" for i in range(1, 143)], f"{nome}: grafici")
             sorgenti.append((labels, blocchi, figure))
             pdf = local(f"Slide/{modulo}/{nome}.pdf")
             if fitz:
@@ -206,7 +213,7 @@ def main():
                             if link["kind"] in (1, 4):
                                 dest = link.get("page", -1)
                                 check(0 <= dest < pagine, f"{nome}: destinazione pagina {i}")
-                                if link.get("nameddest", "").startswith(("lab", "qiskit-")):
+                                if link.get("nameddest", "").startswith(("lab", "qiskit-", "qsharp-")):
                                     check(link["nameddest"] == labels[dest], f"{nome}: rinvio pagina {i}")
         check(sorgenti[0] == sorgenti[1], f"{modulo}: identificativi, listati e figure IT/EN")
     print(f'{len(data["moduli"])} moduli, {len(ids)} argomenti, {len(tests)} verifiche, '

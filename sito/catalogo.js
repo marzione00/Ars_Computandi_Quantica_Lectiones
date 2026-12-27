@@ -6532,11 +6532,24 @@ window.CORSO = {
       "pdf": "Slide/Guida_Qiskit/Guida_Qiskit_en.pdf",
       "tex": "Sorgenti/Guida_Qiskit_en.tex",
       "lingua": "en",
-      "programmi": "Slide/Guida_Qiskit/Guida_Qiskit_Esempi.zip"
+      "programmi": "Slide/Guida_Qiskit/Guida_Qiskit_Esempi.zip",
+      "titoloProgrammi": "Qiskit – 58 programmi Python",
+      "siglaProgrammi": "PY"
     },
     {
-      "titolo": "Guida a Q#",
-      "pdf": "Laboratorio/Guida_QSharp_materiali/Guida_QSharp/Guida_QSharp.pdf"
+      "titolo": "Q# – Linguaggio e algoritmi",
+      "pdf": "Slide/Guida_QSharp/Guida_QSharp.pdf",
+      "tex": "Sorgenti/Guida_QSharp.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Q# – Language and algorithms (EN)",
+      "pdf": "Slide/Guida_QSharp/Guida_QSharp_en.pdf",
+      "tex": "Sorgenti/Guida_QSharp_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Guida_QSharp/Guida_QSharp_Esempi.zip",
+      "titoloProgrammi": "Q# – 56 programmi e due errori intenzionali",
+      "siglaProgrammi": "QS"
     },
     {
       "titolo": "Tutti i problemi",

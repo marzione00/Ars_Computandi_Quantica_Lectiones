@@ -12,8 +12,8 @@ SLIDE = ROOT / "Slide"
 
 
 def compila(numero, lingua="it", lab=False, guida=None):
-    if guida == "qiskit":
-        modulo = "Guida_Qiskit"
+    if guida:
+        modulo = {"qiskit": "Guida_Qiskit", "qsharp": "Guida_QSharp"}[guida]
     else:
         modulo = f"Lab_{numero:02d}" if lab else f"Modulo_{numero:02d}"
     nome = modulo if lingua == "it" else f"{modulo}_{lingua}"
@@ -60,7 +60,7 @@ def main():
     scelta.add_argument("--modulo", type=int, choices=range(1, 9), default=1,
                         help="Numero del modulo da compilare (predefinito 1)")
     scelta.add_argument("--lab", type=int, choices=(1, 2, 3, 4), help="Compila il laboratorio 01, 02, 03 o 04")
-    scelta.add_argument("--guida", choices=("qiskit",), help="Compila la guida a Qiskit")
+    scelta.add_argument("--guida", choices=("qiskit", "qsharp"), help="Compila la guida a Qiskit o a Q#")
     scelta.add_argument("--tutti", action="store_true", help="Compila gli otto moduli")
     parser.add_argument("--lingua", choices=("it", "en", "tutte"), default="it",
                         help="Edizione da compilare: italiana (predefinita), inglese o entrambe")

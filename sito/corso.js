@@ -547,7 +547,7 @@
   function practice() {
     return `${crumb('<b>Esercizi</b>')}<div class="intro"><p class="kicker">Materiali del corso</p>
       <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Ogni argomento dei <a href="#moduli">moduli</a> include anche una verifica con soluzione.</p>
-      <div class="actions">${guide.map(q=>link(path(q.pdf),q.titolo,'btn ghost')+(q.notebook ? link(path(q.notebook),'LAB '+q.lab+' – Notebook IT/EN','btn ghost') : '')+(q.programmi ? link(path(q.programmi),'Qiskit – 58 programmi Python (ZIP)','btn ghost') : '')).join('')}</div></div>
+      <div class="actions">${guide.map(q=>link(path(q.pdf),q.titolo,'btn ghost')+(q.notebook ? link(path(q.notebook),'LAB '+q.lab+' – Notebook IT/EN','btn ghost') : '')+(q.programmi ? link(path(q.programmi),q.titoloProgrammi+' (ZIP)','btn ghost') : '')).join('')}</div></div>
       ${section('Problemi',esercizi.length+' esercizi')}
       ${esercizi.map(e=>`<div id="es-${e.id}" class="row exercise"><span class="num">${e.id}</span>
         <strong>${e.titolo}</strong><div class="links">${link(path(e.testo),'Testo')}${link(path(e.soluzione),'Soluzione')}</div></div>`).join('')}`;
@@ -556,7 +556,7 @@
   function sources() {
     return `${crumb('<b>Sorgenti</b>')}<div class="intro"><p class="kicker">LaTeX Beamer</p>
       <h1>Sorgenti delle dispense</h1>
-      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene gli otto file in italiano, le otto versioni inglesi, le dispense bilingui di laboratorio, la guida a Qiskit in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
+      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene gli otto file in italiano, le otto versioni inglesi, le dispense bilingui di laboratorio, le guide a Qiskit e Q# in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
       <div class="actions">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti','Apri la cartella','btn')}
       ${link(repoURL+'Sorgenti/README.md','Guida alla compilazione','btn ghost')}</div></div>
       ${section('Dispense in italiano',moduli.length+' file')}
@@ -570,8 +570,8 @@
         <strong lang="${g.lingua}">${g.titolo}</strong><div class="links">${link(path(g.tex),'TeX')}${link(path(g.pdf),'PDF')}</div></div>`).join('')}
       ${guide.filter(g=>g.notebook).map(g=>`<div class="row exercise"><span class="num">${g.lab}</span>
         <strong>${g.attivita} · IT/EN</strong><div class="links">${link(path(g.notebook),'Notebook')}</div></div>`).join('')}
-      ${guide.filter(g=>g.programmi).map(g=>`<div class="row exercise"><span class="num">PY</span>
-        <strong>Qiskit · 58 programmi Python</strong><div class="links">${link(path(g.programmi),'ZIP')}</div></div>`).join('')}
+      ${guide.filter(g=>g.programmi).map(g=>`<div class="row exercise"><span class="num">${g.siglaProgrammi}</span>
+        <strong>${g.titoloProgrammi}</strong><div class="links">${link(path(g.programmi),'ZIP')}</div></div>`).join('')}
       ${section('File comuni','cartella comune')}
       <div class="row exercise"><span class="num">TikZ</span><strong>Disegni di tutti i moduli</strong><div class="links">${link(path('Sorgenti/comune/grafici.tex'),'grafici.tex')}</div></div>
       <div class="row exercise"><span class="num">PDF</span><strong>Marchio del corso</strong><div class="links">${link(path('Sorgenti/comune/marchio.pdf'),'marchio.pdf')}</div></div>
