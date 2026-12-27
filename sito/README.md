@@ -11,7 +11,7 @@ La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScr
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i dodici file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i tredici file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -66,6 +66,12 @@ Le lezioni M11.04, M11.05, M11.06 e M11.14 includono il simulatore del canale bi
 Le lezioni M12.01–M12.24 coprono le 146 pagine delle due dispense. Gli otto capitoli iniziano alle pagine 2, 19, 37, 55, 73, 91, 109 e 127. Le ultime tre pagine raccolgono la guida, gli esercizi e le fonti.
 
 Il simulatore compare nelle lezioni M12.03, M12.15, M12.17, M12.18, M12.20 e M12.24. Con quattro segnali e tre qubit, il pulsante “Usa tutti i posti” porta la massa da 0,8192 a 0,896. La fedeltà con il riferimento del codice con sostituzione fissa è il quadrato della massa. Il pulsante “Pagina 138” imposta venti segnali e sedici qubit.
+
+## Modulo 13
+
+Le lezioni M13.01–M13.24 coprono le 136 pagine di ciascuna edizione. Gli otto capitoli iniziano alle pagine 2, 18, 35, 52, 69, 86, 103 e 120. Seguono la guida, gli esercizi e le fonti.
+
+Il simulatore è nelle lezioni M13.12–M13.15, M13.17, M13.18 e M13.20. Con quattro coppie, peso minore 0,2 e due ebit, il protocollo per tipo produce in media 0,2944 ebit per coppia in ingresso. La probabilità di ottenerne almeno due è 0,5888. Nel verso opposto due ebit consentono una fedeltà ottima di 0,7168. Il pulsante “Due copie” riprende la misura del quarto capitolo.
 
 ## Revisione di un modulo
 

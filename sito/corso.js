@@ -609,10 +609,66 @@
     render();
   }
 
+  function pairsPanel(en=false) {
+    const t=(a,b)=>en?b:a;
+    const slider=(id,desc,lo,hi,x)=>`<label for="pairs-${id}">${desc}<output id="pairs-${id}-out" for="pairs-${id}"></output></label>
+    <input id="pairs-${id}" type="range" min="${lo}" max="${hi}" step="1" value="${x}">`;
+    return `<figure class="wave codice rumore" id="pairs-panel" lang="${t('it','en')}">
+    <div class="stat"><span class="blue">M13 / ENTANGLEMENT</span><button type="button" id="pairs-reset">${t('Ripristina','Reset')} ↺</button></div>
+    <h2>${t('Quante coppie di Bell?','How many Bell pairs?')}</h2>
+    ${slider('p',t('Peso di Schmidt minore p','Smaller Schmidt weight p'),0,50,20)}
+    ${slider('n',t('Coppie nel blocco n','Pairs per block n'),1,50,4)}
+    ${slider('m',t('Ebit richiesti o disponibili m','Ebits required or available m'),0,4,2)}
+    <div class="actions"><button type="button" class="btn ghost" id="pairs-two">${t('Due copie','Two copies')}</button><button type="button" class="btn" id="pairs-ten">${t('Dieci copie','Ten copies')}</button></div>
+    <p class="scala">${t('Concentrazione per tipo e diluizione ottima','Type concentration and optimal dilution')}</p>
+    ${[t('Ebit/coppia','Ebits/pair'),t('P(≥ m)','P(≥ m)'),t('Fedeltà','Fidelity')].map((s,i)=>`<div class="barra-errore" style="grid-template-columns:5.7em minmax(0,1fr) 5.2em"><span>${s}</span><div><i style="background:var(--${i===2?'gold':'blue'})" id="pairs-bar${i}"></i></div><b style="grid-column:3" id="pairs-val${i}"></b></div>`).join('')}
+    <p class="risposta" role="status" id="pairs-explain"></p>
+    <figcaption>${t('Le prime due righe mostrano il rendimento medio per coppia in ingresso e la probabilità di ottenere almeno m ebit misurando il tipo. L’ultima riga inverte il problema. Con m ebit, quanto fedelmente si preparano le n coppie iniziali?','The first two rows show mean yield per input pair and the probability of getting at least m ebits by measuring the type. The last row reverses the task. Given m ebits, how faithfully can we prepare the n initial pairs?')}</figcaption></figure>`;
+  }
+  function pairsStats(n,p,m) {
+    const budget=2**m;
+    let count=1, left=budget, mean=0, success=0, fidelity=0;
+    for(let k=0;k<=n;k++) {
+      const weight=p**k*(1-p)**(n-k), mass=weight*count;
+      mean+=mass*Math.floor(Math.log2(count));
+      if(count>=budget) success+=mass;
+      const used=Math.min(left,count);
+      fidelity+=used*weight;
+      left-=used;
+      count=Math.round(count*(n-k)/(k+1));
+    }
+    return [mean/n,success,fidelity].map(x=>Math.max(0,Math.min(x,1)));
+  }
+  function bindPairs() {
+    const g=id=>document.getElementById('pairs-'+id), en=g('panel').lang==='en';
+    const fmt=(x,k=0)=>x.toLocaleString(en?'en-US':'it-IT',{maximumFractionDigits:k,minimumFractionDigits:k});
+    function render() {
+      const n=+g('n').value,p=+g('p').value/100;
+      g('m').max=n;
+      const m=Math.min(n,+g('m').value);
+      g('p-out').textContent=fmt(p,2);
+      g('n-out').textContent=n;
+      g('m-out').textContent=m;
+      const v=pairsStats(n,p,m);
+      v.forEach((value,i)=>{g('bar'+i).style.width=value*100+'%';g('val'+i).textContent=fmt(value,5)});
+      g('explain').textContent=en?
+        `Mean per block ≈ ${fmt(n*v[0],5)} ebits. Preparing the target uses up to ${fmt(2**m)} Schmidt terms.`:
+        `Media per blocco ≈ ${fmt(n*v[0],5)} ebit. Per preparare il bersaglio si usano fino a ${fmt(2**m)} termini di Schmidt.`;
+    }
+    for(const id of ['p','n','m'])g(id).oninput=render;
+    function preset(n,m) {
+      g('p').value=20;g('n').value=n;g('m').max=n;g('m').value=m;render();
+    }
+    g('reset').onclick=()=>preset(4,2);
+    g('two').onclick=()=>preset(2,1);
+    g('ten').onclick=()=>preset(10,5);
+    render();
+  }
+
   function home() {
     return `<div class="hero"><div><p class="kicker">Università degli Studi di Milano</p>
       <h1>Quantum e<br><span>post-quantum</span><br>computing</h1>
-      <p class="lead">Dalla previsione del moto di una particella alla misura di un qubit. Dodici moduli con esempi svolti, esercizi e letture.</p>
+      <p class="lead">Dalla previsione del moto di una particella alla misura di un qubit. Tredici moduli con esempi svolti, esercizi e letture.</p>
       <div class="actions"><a class="btn" href="#modulo/1">Inizia dal modulo 01 →</a>
       ${link(pdf(moduli[0]),'Apri le slide','btn ghost')}</div>
       ${saved?`<p class="actions"><a href="${lesson(saved.l)}">Riprendi · ${saved.l.titolo} →</a></p>`:''}
@@ -622,7 +678,7 @@
   }
   function syllabus() {
     return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">I dodici moduli includono slide Ars Computandi Quantica e verifiche con soluzione.</p></div>
+      <p class="lead">I tredici moduli includono slide Ars Computandi Quantica e verifiche con soluzione.</p></div>
       ${moduli.map(row).join('')}`;
   }
   function modulePage(m) {
@@ -635,12 +691,12 @@
     return `${crumb('<a href="#moduli">Moduli</a>','<b>'+pad(n)+'</b>')}
       <div class="intro"><p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>
       <h1>${m.titolo}</h1>
-      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Come si può passare da 820 a 900 risposte corrette su mille invii degli stessi qubit? Segui le proiezioni, il limite di Helstrom e la scelta della sonda per riconoscere un canale.':n===10?'Quando un qubit perde energia, che cosa rimane a Bob e che cosa arriva al campo? Segui il decadimento dalla misura dei singoli fili fino al test di Bell.':n===11?'Con un errore ogni dieci bit Bob legge correttamente il 90% dei segnali. Quanta informazione riceve? Il percorso va dalle monete di Shannon alle correlazioni quantistiche e al recupero di Petz.':n===12?'Quanti qubit bastano per memorizzare un blocco di segnali? Dai conteggi su quattro simboli arriviamo al teorema di Schumacher e al test con un riferimento.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
+      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Come si può passare da 820 a 900 risposte corrette su mille invii degli stessi qubit? Segui le proiezioni, il limite di Helstrom e la scelta della sonda per riconoscere un canale.':n===10?'Quando un qubit perde energia, che cosa rimane a Bob e che cosa arriva al campo? Segui il decadimento dalla misura dei singoli fili fino al test di Bell.':n===11?'Con un errore ogni dieci bit Bob legge correttamente il 90% dei segnali. Quanta informazione riceve? Il percorso va dalle monete di Shannon alle correlazioni quantistiche e al recupero di Petz.':n===12?'Quanti qubit bastano per memorizzare un blocco di segnali? Dai conteggi su quattro simboli arriviamo al teorema di Schumacher e al test con un riferimento.':n===13?'Da due coppie parzialmente entangled, con quale probabilità possiamo ricavare una coppia di Bell? Confrontiamo tre misure e calcoliamo quanto costa il percorso inverso.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
       ${slides(m,1,'English slides','btn ghost')}
       ${link(tex(m),'Sorgente TeX','btn ghost')}
       <a href="${lesson(m.lezioni[0])}">Primo argomento →</a>
-      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':n===6?'<a href="#lezione/M6.05">Confronta le iterazioni →</a>':n===7?'<a href="#lezione/M7.08">Codifica due bit →</a><a href="#lezione/M7.10">Misura la sindrome →</a>':n===8?'<a href="#lezione/M8.03">Visibilità e fase →</a><a href="#lezione/M8.11">Confronta le maggioranze →</a>':n===9?'<a href="#lezione/M9.04">Ruota la base →</a>':n===10?'<a href="#lezione/M10.03">Segui il decadimento →</a>':n===11?'<a href="#lezione/M11.05">Prova il canale binario →</a>':n===12?'<a href="#lezione/M12.17">Simula la compressione →</a>':''}</div>
+      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':n===6?'<a href="#lezione/M6.05">Confronta le iterazioni →</a>':n===7?'<a href="#lezione/M7.08">Codifica due bit →</a><a href="#lezione/M7.10">Misura la sindrome →</a>':n===8?'<a href="#lezione/M8.03">Visibilità e fase →</a><a href="#lezione/M8.11">Confronta le maggioranze →</a>':n===9?'<a href="#lezione/M9.04">Ruota la base →</a>':n===10?'<a href="#lezione/M10.03">Segui il decadimento →</a>':n===11?'<a href="#lezione/M11.05">Prova il canale binario →</a>':n===12?'<a href="#lezione/M12.17">Simula la compressione →</a>':n===13?'<a href="#lezione/M13.14">Simula la concentrazione →</a>':''}</div>
       ${m.capitoli?`<details class="indice-pdf"><summary>${m.titoloIndice || ('Indice dei '+m.capitoli.length+' capitoli della dispensa')}</summary>
       ${m.capitoli.map((c,i)=>`<a class="topic" href="${pdf(m,c.inizio)}" target="_blank" rel="noopener"><span class="num">${c.codice || pad(i+1)}</span><strong>${c.titolo}</strong><small>p. ${c.inizio}</small>${arrow}</a>`).join('')}
       <p>${link(pdf(m,m.pagine),(m.ultimaVoce || 'Collegamenti fra fenomeni, calcoli e misure')+' · p. '+m.pagine)}</p></details>`:''}</div>
@@ -684,6 +740,7 @@
       ${['M10.01','M10.03','M10.05','M10.19','M10.20'].includes(l.id) ? decayPanel():''}
       ${['M11.04','M11.05','M11.06','M11.14'].includes(l.id) ? entropyPanel():''}
       ${['M12.03','M12.15','M12.17','M12.18','M12.20','M12.24'].includes(l.id) ? compressionPanel():''}
+      ${['M13.12','M13.13','M13.14','M13.15','M13.17','M13.18','M13.20'].includes(l.id) ? pairsPanel():''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
       </div><aside><section><h2>Letture</h2>
@@ -738,7 +795,7 @@
   function sources() {
     return `${crumb('<b>Sorgenti</b>')}<div class="intro"><p class="kicker">LaTeX Beamer</p>
       <h1>Sorgenti delle dispense</h1>
-      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene i dodici file in italiano, le dodici versioni inglesi, le dispense bilingui di laboratorio, le guide a Qiskit e Q#, i quaderni avanzati da 00 a 11, i problemi e il soluzionario QK15 in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
+      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene i tredici file in italiano, le tredici versioni inglesi, le dispense bilingui di laboratorio, le guide a Qiskit e Q#, i quaderni avanzati da 00 a 11, i problemi e il soluzionario QK15 in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
       <div class="actions">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti','Apri la cartella','btn')}
       ${link(repoURL+'Sorgenti/README.md','Guida alla compilazione','btn ghost')}</div></div>
       ${section('Dispense in italiano',moduli.length+' file')}
@@ -836,6 +893,7 @@ latexmk</code></pre>
     if($('#decay-panel')) bindDecay();
     if($('#entropy-panel')) bindEntropy();
     if($('#cmp-panel')) bindCompression();
+    if($('#pairs-panel')) bindPairs();
     if($('#segnalibro')) bookmark(ref.l);
     if(location.hash) main.focus({preventScroll:true});
     if(jump) document.getElementById(jump)?.scrollIntoView();

@@ -7284,6 +7284,563 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e convenzioni"
+    },
+    {
+      "numero": 13,
+      "titolo": "Entanglement come risorsa",
+      "pdf": "Slide/Modulo_13/Modulo_13.pdf",
+      "inglese": {
+        "titolo": "Entanglement as a resource",
+        "pdf": "Slide/Modulo_13/Modulo_13_en.pdf"
+      },
+      "pagine": 136,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M13.01",
+          "titolo": "Una coppia di Bell condivisa",
+          "da": 1,
+          "a": 5,
+          "letture": [
+            "w6.1"
+          ],
+          "approfondimenti": [
+            "w19.1",
+            "w7.1"
+          ]
+        },
+        {
+          "id": "M13.02",
+          "titolo": "La base che rivela la coerenza",
+          "da": 6,
+          "a": 10,
+          "letture": [
+            "w11.1"
+          ],
+          "approfondimenti": [
+            "w6.1",
+            "w19.1"
+          ]
+        },
+        {
+          "id": "M13.03",
+          "titolo": "Pesi di Schmidt ed entropia",
+          "da": 11,
+          "a": 17,
+          "letture": [
+            "w19.1"
+          ],
+          "approfondimenti": [
+            "w11.1",
+            "w6.1"
+          ]
+        },
+        {
+          "id": "M13.04",
+          "titolo": "Il ramo undici del teletrasporto",
+          "da": 18,
+          "a": 23,
+          "letture": [
+            "w6.2"
+          ],
+          "approfondimenti": [
+            "w6.3",
+            "w7.1"
+          ]
+        },
+        {
+          "id": "M13.05",
+          "titolo": "Due direzioni della comunicazione",
+          "da": 24,
+          "a": 29,
+          "letture": [
+            "w6.2"
+          ],
+          "approfondimenti": [
+            "w7.1",
+            "w8.1"
+          ]
+        },
+        {
+          "id": "M13.06",
+          "titolo": "Etichette coerenti e segni",
+          "da": 30,
+          "a": 34,
+          "letture": [
+            "w7.3"
+          ],
+          "approfondimenti": [
+            "w7.4",
+            "w7.5"
+          ]
+        },
+        {
+          "id": "M13.07",
+          "titolo": "Un filtro sul qubit di Alice",
+          "da": 35,
+          "a": 41,
+          "letture": [
+            "w19.1"
+          ],
+          "approfondimenti": [
+            "w19.2",
+            "w6.1"
+          ]
+        },
+        {
+          "id": "M13.08",
+          "titolo": "Maggiorazione e conversioni esatte",
+          "da": 42,
+          "a": 46,
+          "letture": [
+            "w19.2"
+          ],
+          "approfondimenti": [
+            "w19.1",
+            "w19.3"
+          ]
+        },
+        {
+          "id": "M13.09",
+          "titolo": "Il limite di successo su due copie",
+          "da": 47,
+          "a": 51,
+          "letture": [
+            "w19.3"
+          ],
+          "approfondimenti": [
+            "w19.1",
+            "w19.2"
+          ]
+        },
+        {
+          "id": "M13.10",
+          "titolo": "Contare gli uni senza localizzarli",
+          "da": 52,
+          "a": 56,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w15.3",
+            "w19.1"
+          ]
+        },
+        {
+          "id": "M13.11",
+          "titolo": "La misura con quattro rami",
+          "da": 57,
+          "a": 61,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w19.2",
+            "w19.3"
+          ]
+        },
+        {
+          "id": "M13.12",
+          "titolo": "Da un qutrit a una coppia di Bell",
+          "da": 62,
+          "a": 68,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w15.3",
+            "w19.1"
+          ]
+        },
+        {
+          "id": "M13.13",
+          "titolo": "Il rendimento di quattro coppie",
+          "da": 69,
+          "a": 73,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w14.7",
+            "w15.3"
+          ]
+        },
+        {
+          "id": "M13.14",
+          "titolo": "Perdite dovute al conteggio e agli interi",
+          "da": 74,
+          "a": 78,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w14.7",
+            "w19.1"
+          ]
+        },
+        {
+          "id": "M13.15",
+          "titolo": "Soglia di successo su dieci copie",
+          "da": 79,
+          "a": 85,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w19.3",
+            "w14.7"
+          ]
+        },
+        {
+          "id": "M13.16",
+          "titolo": "Rango e preparazione esatta",
+          "da": 86,
+          "a": 90,
+          "letture": [
+            "w19.1"
+          ],
+          "approfondimenti": [
+            "w19.4",
+            "w6.2"
+          ]
+        },
+        {
+          "id": "M13.17",
+          "titolo": "Massa conservata e fedeltà",
+          "da": 91,
+          "a": 95,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w18.2",
+            "w9.2"
+          ]
+        },
+        {
+          "id": "M13.18",
+          "titolo": "Il costo di quattro e venti coppie",
+          "da": 96,
+          "a": 102,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w18.2",
+            "w6.2"
+          ]
+        },
+        {
+          "id": "M13.19",
+          "titolo": "Il limite inferiore per la concentrazione",
+          "da": 103,
+          "a": 108,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w14.7",
+            "w15.3"
+          ]
+        },
+        {
+          "id": "M13.20",
+          "titolo": "Il test con uno stato separabile",
+          "da": 109,
+          "a": 114,
+          "letture": [
+            "w19.2"
+          ],
+          "approfondimenti": [
+            "w11.8",
+            "w19.4"
+          ]
+        },
+        {
+          "id": "M13.21",
+          "titolo": "Il costo limite e il suo converso",
+          "da": 115,
+          "a": 119,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w15.3",
+            "w19.3"
+          ]
+        },
+        {
+          "id": "M13.22",
+          "titolo": "Un preventivo per 843 bersagli",
+          "da": 120,
+          "a": 124,
+          "letture": [
+            "w19.4"
+          ],
+          "approfondimenti": [
+            "w19.1",
+            "w19.3"
+          ]
+        },
+        {
+          "id": "M13.23",
+          "titolo": "Conversione inversa e rumore di fase",
+          "da": 125,
+          "a": 128,
+          "letture": [
+            "w22.3"
+          ],
+          "approfondimenti": [
+            "w19.4",
+            "w6.2"
+          ]
+        },
+        {
+          "id": "M13.24",
+          "titolo": "Informazione mutua e cancellazioni",
+          "da": 129,
+          "a": 136,
+          "letture": [
+            "w22.3"
+          ],
+          "approfondimenti": [
+            "w6.2",
+            "w8.1"
+          ]
+        }
+      ],
+      "titoli": [
+        "Entanglement come risorsa",
+        "La coppia rimasta sul tavolo",
+        "Indice del modulo",
+        "Che cosa conta un ebit",
+        "Come si distribuisce la coppia",
+        "Una moneta condivisa può imitare la coppia",
+        "Ripetiamo il confronto nella base X",
+        "Lo stato che Alice può osservare",
+        "I coefficienti di Schmidt",
+        "Una coppia con pesi quattro a uno",
+        "Il calcolo che accompagnerà il modulo",
+        "Una base che nasconde la forma di Schmidt",
+        "Verifica mediante la matrice ridotta",
+        "Due copie sommano le entropie",
+        "Rango e quantità di entanglement",
+        "Esercizio 1. Un segno immaginario",
+        "Soluzione 1. Rimuovere la fase localmente",
+        "Una coppia può trasferire uno stato",
+        "Le quattro ampiezze prima della misura",
+        "Raccogliere i termini dopo Hadamard",
+        "Correggere l’esito undici",
+        "Prima che arrivino i due bit",
+        "Teletrasportare metà di una coppia",
+        "Il conto per tre qubit",
+        "Usare una coppia per inviare due bit",
+        "Seguire il messaggio dieci",
+        "Verificare anche la fase globale",
+        "La stessa dotazione per due obiettivi",
+        "Registrare entrate e uscite",
+        "Copiare coerentemente un’etichetta",
+        "Rendere coerente la codifica superdensa",
+        "Teletrasporto senza leggere i registri",
+        "Esercizio 2. Un messaggio misto",
+        "Soluzione 2. Il saldo e i canali fisici",
+        "Che cosa possiamo fare a distanza?",
+        "Tre significati di riuscita",
+        "Come agisce un filtro locale",
+        "Il ramo che produce una coppia perfetta",
+        "Dove finisce il resto del peso?",
+        "Bob non conosce ancora il ramo",
+        "Un filtro per ogni coppia binaria",
+        "Una disuguaglianza per ogni prefisso",
+        "Dalla coppia di Bell alla coppia iniziale",
+        "Costruiamo la misura promessa dal criterio",
+        "La correzione deve avvenire sui due lati",
+        "Quando i confronti si incrociano",
+        "Il limite di Vidal per il successo annunciato",
+        "Un bersaglio meno esigente",
+        "Due copie possono garantire un ebit?",
+        "Esercizio 3. Due tentativi indipendenti",
+        "Soluzione 3. Una probabilità e una media",
+        "Riorganizzare i quattro fili",
+        "Contare senza leggere le posizioni",
+        "Calcolare le probabilità dei tre esiti",
+        "Trasformare la coppia logica in due fili fisici",
+        "Se il rivelatore distingue le posizioni",
+        "Una misura che usa anche il termine dominante",
+        "Quattro operatori su Alice",
+        "Il successo ottimo su due copie",
+        "Tre protocolli sullo stesso ingresso",
+        "Perché tornare allora al conteggio?",
+        "Il blocco di tre copie",
+        "Una coppia di qutrit",
+        "Da tre livelli a una coppia senza scarto",
+        "La costruzione per dimensioni arbitrarie",
+        "Una finestra che attraversa lo zero",
+        "Esercizio 4. Separare le due coppie",
+        "Soluzione 4. La fattorizzazione binaria",
+        "Una formula per qualsiasi blocco",
+        "Quante coppie intere entrano in un ramo?",
+        "Quattro copie, cinque conteggi",
+        "Una produzione che varia da blocco a blocco",
+        "Il conto dell’entropia prima di arrotondare",
+        "Quanto costa conoscere il tipo",
+        "Separare le due perdite",
+        "Dal rendimento medio al limite",
+        "Quando conviene lavorare in blocco",
+        "Quando il cliente richiede esattamente m coppie",
+        "Dieci copie e una richiesta di cinque ebit",
+        "Passare da cinque a sei ebit",
+        "Un impegno con probabilità almeno 0,95",
+        "Quanto si può garantire senza fallimenti?",
+        "Due richieste con limiti diversi",
+        "Esercizio 5. Un blocco di cinque copie",
+        "Soluzione 5. La probabilità di ciascun lotto",
+        "Il problema inverso",
+        "Perché tre ebit non bastano per l’esattezza",
+        "Come preparare tutte le copie esatte",
+        "Una nuova libertà per Alice",
+        "Alice prepara i due registri",
+        "La fedeltà del bersaglio troncato",
+        "Perché nel Modulo 12 compariva un quadrato",
+        "È possibile superare la massa conservata?",
+        "La fedeltà ottima con un budget fissato",
+        "Un ebit per preparare due coppie",
+        "Tre ebit per quattro coppie",
+        "Calcolare le ampiezze che Alice prepara",
+        "Il costo per venti coppie",
+        "Un preventivo per cento coppie",
+        "Anche la comunicazione ha un costo",
+        "Esercizio 6. Dieci coppie con fedeltà 0,95",
+        "Soluzione 6. Il primo budget sufficiente",
+        "Quando molte copie diventano intercambiabili",
+        "Una stima per il numero di direzioni",
+        "Dal massimo della distribuzione al tasso",
+        "Un esempio con cento copie",
+        "Una garanzia senza classificare tutti i tipi",
+        "Dal successo segnalato a un’uscita fissa",
+        "Perché non possiamo superare l’entropia",
+        "Il costo iniziale in entropia relativa",
+        "Come risponde uno stato separabile al test",
+        "Il test finale riduce il problema a due numeri",
+        "Estrarre la disuguaglianza sul tasso",
+        "Una richiesta impossibile su cento coppie",
+        "Diluizione sopra l’entropia",
+        "Diluizione sotto l’entropia",
+        "Che cosa significa reversibilità",
+        "Esercizio 7. Un limite necessario",
+        "Soluzione 7. Distanza tra due garanzie",
+        "Da una sorgente di coppie a un’altra",
+        "Il tasso di conversione tra stati puri",
+        "Quante coppie con peso un quarto?",
+        "Un preventivo per mille ingressi",
+        "Quanto è affidabile il preventivo?",
+        "Invertire il percorso",
+        "Il rapporto non è una probabilità",
+        "Se la coppia disponibile è rumorosa",
+        "Quale bit è in pericolo?",
+        "Quanta informazione arriva?",
+        "Se il canale segnala una cancellazione",
+        "Una media su quattro invii",
+        "Esercizio 8. Tre invii con cancellazioni",
+        "Soluzione 8. Due arrivi oppure tre",
+        "Guida alla lettura e passaggio al Modulo 14",
+        "Esercizi e soluzioni",
+        "Fonti e convenzioni"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "La coppia rimasta sul tavolo",
+          "codice": "01"
+        },
+        {
+          "inizio": 18,
+          "titolo": "Una coppia può trasferire uno stato",
+          "codice": "02"
+        },
+        {
+          "inizio": 35,
+          "titolo": "Che cosa possiamo fare a distanza?",
+          "codice": "03"
+        },
+        {
+          "inizio": 52,
+          "titolo": "Riorganizzare i quattro fili",
+          "codice": "04"
+        },
+        {
+          "inizio": 69,
+          "titolo": "Una formula per qualsiasi blocco",
+          "codice": "05"
+        },
+        {
+          "inizio": 86,
+          "titolo": "Il problema inverso",
+          "codice": "06"
+        },
+        {
+          "inizio": 103,
+          "titolo": "Quando molte copie diventano intercambiabili",
+          "codice": "07"
+        },
+        {
+          "inizio": 120,
+          "titolo": "Da una sorgente di coppie a un’altra",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Unità di entanglement",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 18,
+          "titolo": "Protocolli",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 35,
+          "titolo": "Operazioni locali",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 52,
+          "titolo": "Concentrazione",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 69,
+          "titolo": "Rendimento",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 86,
+          "titolo": "Diluizione",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 103,
+          "titolo": "Reversibilità",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 120,
+          "titolo": "Conversioni",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e convenzioni"
     }
   ],
   "libri": {
@@ -9085,6 +9642,110 @@ window.CORSO = {
       "stampa": [
         513,
         515
+      ]
+    },
+    "w6.1": {
+      "libro": "W",
+      "sezione": "6.1",
+      "stampa": [
+        186,
+        188
+      ]
+    },
+    "w6.2": {
+      "libro": "W",
+      "sezione": "6.2",
+      "stampa": [
+        188,
+        197
+      ]
+    },
+    "w6.3": {
+      "libro": "W",
+      "sezione": "6.3",
+      "stampa": [
+        197,
+        199
+      ]
+    },
+    "w7.1": {
+      "libro": "W",
+      "sezione": "7.1",
+      "stampa": [
+        208,
+        210
+      ]
+    },
+    "w7.3": {
+      "libro": "W",
+      "sezione": "7.3",
+      "stampa": [
+        211,
+        213
+      ]
+    },
+    "w7.4": {
+      "libro": "W",
+      "sezione": "7.4",
+      "stampa": [
+        213,
+        215
+      ]
+    },
+    "w7.5": {
+      "libro": "W",
+      "sezione": "7.5",
+      "stampa": [
+        215,
+        216
+      ]
+    },
+    "w8.1": {
+      "libro": "W",
+      "sezione": "8.1",
+      "stampa": [
+        217,
+        221
+      ]
+    },
+    "w19.1": {
+      "libro": "W",
+      "sezione": "19.1",
+      "stampa": [
+        519,
+        522
+      ]
+    },
+    "w19.2": {
+      "libro": "W",
+      "sezione": "19.2",
+      "stampa": [
+        522,
+        524
+      ]
+    },
+    "w19.3": {
+      "libro": "W",
+      "sezione": "19.3",
+      "stampa": [
+        524,
+        525
+      ]
+    },
+    "w19.4": {
+      "libro": "W",
+      "sezione": "19.4",
+      "stampa": [
+        525,
+        535
+      ]
+    },
+    "w22.3": {
+      "libro": "W",
+      "sezione": "22.3",
+      "stampa": [
+        607,
+        610
       ]
     }
   },

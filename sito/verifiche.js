@@ -1111,5 +1111,101 @@ window.VERIFICHE = {
   "M12.24": [
     "Con venti segnali, sedici qubit e p = 0,2, quante direzioni della classe k = 7 entrano?",
     "Dei 65.536 posti, 60.460 sono già occupati. Entrano 5.076 delle 77.520 direzioni. La massa totale è circa 0,91688."
+  ],
+  "M13.01": [
+    "Alice prepara una coppia di Bell e tiene entrambi i qubit. Quanti ebit condivide con Bob?",
+    "Zero. Entrambi i qubit sono dalla stessa parte. Dopo aver consegnato un qubit a Bob attraverso un canale ideale, Alice condivide con lui un ebit."
+  ],
+  "M13.02": [
+    "In 1.000 misure in base X quanti esiti discordi ci aspettiamo per Φ⁺ e per la miscela uniforme di 00 e 11?",
+    "Per Φ⁺ le ampiezze discordi si cancellano. La miscela assegna invece 1/4 a ciascuno dei due esiti discordi. Otteniamo zero contro 1.000 × 1/2 = 500 in media."
+  ],
+  "M13.03": [
+    "Una fase cambia l’entanglement di una coppia con pesi 0,8 e 0,2? Quanto valgono due copie indipendenti?",
+    "Una fase su un termine di Schmidt si elimina localmente. I contributi all’entropia restano 0,25754 e 0,46439. Due copie danno 2 × 0,721928 ≈ 1,44386 ebit."
+  ],
+  "M13.04": [
+    "Bob ottiene il vettore non normalizzato (−0,4 e 0,3). Quanto è probabile il ramo e come lo corregge?",
+    "La norma al quadrato vale 0,16 + 0,09 = 0,25. Dividiamo per 0,5 e otteniamo (−0,8 e 0,6). X scambia i termini, Z cambia il segno del secondo. Ritroviamo 0,6 e 0,8."
+  ],
+  "M13.05": [
+    "Con tre ebit, che cosa occorre per teletrasportare tre qubit? E per trasmettere sei bit con codifica superdensa?",
+    "Per i tre teletrasporti occorrono 3 × 2 = 6 bit classici. Per i sei bit della codifica superdensa servono tre invii di un qubit. In entrambi i casi le tre coppie vengono consumate."
+  ],
+  "M13.06": [
+    "Perché cambiamo l’ordine di X e Z quando il messaggio è una sovrapposizione di 00 e 11?",
+    "XZ = −ZX. Il segno sul solo ramo 11 diventa relativo a 00, quindi altera l’interferenza. Nell’ordine ZX il decodificatore conserva il segno originale di entrambi i termini."
+  ],
+  "M13.07": [
+    "Applica il filtro diagonale (1/2, 1) ai pesi 0,8 e 0,2. Quanto spesso riesce?",
+    "Il primo peso è moltiplicato per 1/4 e diventa 0,2. Il secondo resta 0,2. La somma 0,4 è la probabilità di successo. Dopo la divisione entrambi valgono 1/2."
+  ],
+  "M13.08": [
+    "Puoi trasformare con certezza una coppia di Bell in una coppia con pesi 0,8 e 0,2? E nel verso opposto?",
+    "Nel primo verso il prefisso 0,5 ≤ 0,8 e le somme totali sono uguali. Nel verso opposto il primo confronto richiederebbe 0,8 ≤ 0,5. Solo il primo verso è deterministico."
+  ],
+  "M13.09": [
+    "Con due copie di pesi 0,8 e 0,2, quanto manca ai filtri indipendenti per raggiungere la probabilità ottima di ottenere almeno un ebit?",
+    "I filtri falliscono entrambi con probabilità 0,6² = 0,36. Otteniamo 0,64. La coda dei pesi del blocco vale 1 − 0,64 = 0,36. Dividendo per 0,5 troviamo 0,72, con un vantaggio di 8 punti percentuali."
+  ],
+  "M13.10": [
+    "Perché leggere 01 oppure 10 distrugge la coppia logica?",
+    "Le due parole hanno peso 0,16 ciascuna. Sapere soltanto che c’è un uno lascia la sovrapposizione con pesi 0,16/0,32 = 1/2. Conoscere la posizione seleziona un solo termine prodotto."
+  ],
+  "M13.11": [
+    "Quale parte del peso associato a 00 deve restare nel ramo di insuccesso della misura ottima?",
+    "I tre rami utili assorbono 0,16 + 0,16 + 0,04 = 0,36 del peso iniziale 0,64. Restano 0,28. Il coefficiente del filtro vale √(0,28/0,64) = √7/4."
+  ],
+  "M13.12": [
+    "Con tre copie e p = 0,2, quale probabilità ha il protocollo per tipo di produrre almeno un ebit?",
+    "Le classi con uno e due uni hanno entrambe tre parole. Ciascuna permette di ottenere un ebit con certezza. Le masse si sommano a 0,384 + 0,096 = 0,48."
+  ],
+  "M13.13": [
+    "Con n = 4 e p = 0,2, quanto rende in media la misura del tipo per singolo ingresso?",
+    "I tre tipi centrali hanno dimensioni 4, 6 e 4. Danno due ebit ciascuno. La loro probabilità totale è 1 − 0,4096 − 0,0016 = 0,5888. Otteniamo 2 × 0,5888 / 4 = 0,2944 ebit per ingresso."
+  ],
+  "M13.14": [
+    "Su quattro copie l’entanglement iniziale è 2,88771 ebit e dopo il conteggio ne restano in media 1,26745. Quanto costa l’arrotondamento?",
+    "Il conteggio costa 2,88771 − 1,26745 = 1,62026 ebit. Le coppie intere valgono 1,1776 ebit in media. L’arrotondamento costa altri 1,26745 − 1,1776 = 0,08985 ebit."
+  ],
+  "M13.15": [
+    "Perché la probabilità di successo scende tanto chiedendo sei ebit invece di cinque su dieci copie con p = 0,2?",
+    "La dimensione richiesta sale da 32 a 64. I tipi 2 e 8 hanno dimensione 45 e vengono esclusi. Sottraiamo 0,301989888 e 0,000073728 da 0,6241861632 e otteniamo circa 0,32212."
+  ],
+  "M13.16": [
+    "Perché tre ebit non bastano a preparare esattamente quattro coppie con p = 0,2?",
+    "Il rango iniziale è 2³ = 8. Quattro copie con entrambi i pesi positivi hanno rango 2⁴ = 16. Nessun ramo di operazioni locali può farlo salire da 8 a 16."
+  ],
+  "M13.17": [
+    "Con massa 0,8, perché qui troviamo fedeltà 0,8 e nel codice del Modulo 12 trovavamo 0,64?",
+    "Possiamo preparare direttamente il vettore troncato e normalizzato. L’ampiezza è √0,8 e il suo quadrato vale 0,8. Il codice con riferimento entrava nel ramo conservato solo con probabilità 0,8 e dava 0,8 × 0,8 = 0,64."
+  ],
+  "M13.18": [
+    "Per quattro coppie con p = 0,2 quali otto direzioni conservi con tre ebit?",
+    "Teniamo la parola con zero uni, le quattro con un uno e tre delle sei con due uni. La massa è 0,4096 + 4 × 0,1024 + 3 × 0,0256 = 0,896. I pareggi non cambiano la fedeltà."
+  ],
+  "M13.19": [
+    "Se 20 su 100 simboli sono uni, quante coppie intere fornisce il tipo osservato?",
+    "Il logaritmo in base due di C(100,20) è circa 68,86075. Poiché 2⁶⁸ ≤ C(100,20) < 2⁶⁹, possiamo ottenere 68 coppie con certezza in questo ramo."
+  ],
+  "M13.20": [
+    "Può uno stato separabile superare il test per tre ebit con probabilità 0,2?",
+    "Tre ebit corrispondono a dimensione 8. Un prodotto passa al più con probabilità 1/8 = 0,125 e una miscela conserva il limite. Quindi 0,2 è impossibile."
+  ],
+  "M13.21": [
+    "Per p = 0,2, tasso 0,6 e margine 0,08, quanto vale l’esponente per copia nel converso della diluizione?",
+    "Calcoliamo 0,721928 − 0,6 − 0,08 = 0,041928. È positivo, quindi il termine 2 elevato a −0,041928 n tende a zero. Anche la massa atipica tende a zero."
+  ],
+  "M13.22": [
+    "Se hai 700 ebit e riservi 0,83 ebit per bersaglio, perché ti fermi a 843 copie?",
+    "843 × 0,83 = 699,69 richiede 700 ebit interi. Per 844 servirebbero 700,52 e quindi 701 ebit. Il preventivo va poi verificato calcolando la fedeltà del blocco."
+  ],
+  "M13.23": [
+    "Nella codifica superdensa con probabilità 0,1 di inversione di fase, quali risultati sono possibili per il messaggio 11?",
+    "L’operatore Z cambia il primo bit. Con probabilità 0,9 Bob legge 11 e con probabilità 0,1 legge 01. Il secondo bit resta uno."
+  ],
+  "M13.24": [
+    "Con quattro invii superdensi e cancellazioni indipendenti di probabilità 1/4, qual è la probabilità di ricevere tutti gli otto bit?",
+    "Servono quattro arrivi. Moltiplichiamo le probabilità e otteniamo (3/4)⁴ = 81/256 ≈ 0,31641. Il numero medio di bit letti è invece 4 × 2 × 0,75 = 6."
   ]
 };
