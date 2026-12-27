@@ -48,4 +48,6 @@ Le guide introducono gli ambienti di lavoro. Per ogni problema sono disponibili 
 
 [Avanzati 01 · Grover su due e tre qubit](../Slide/Avanzati_01/README.md) · [PDF italiano](../Slide/Avanzati_01/Avanzati_01.pdf) · [English PDF](../Slide/Avanzati_01/Avanzati_01_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_01/Avanzati_01_Notebook.zip)
 
+[Avanzati 02 · Grover e il ripristino degli ausiliari](../Slide/Avanzati_02/README.md) · [PDF italiano](../Slide/Avanzati_02/Avanzati_02.pdf) · [English PDF](../Slide/Avanzati_02/Avanzati_02_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_02/Avanzati_02_Notebook.zip)
+
 [Argomenti avanzati](Argomenti_avanzati/) · [Indice dei materiali Qiskit](Argomenti_avanzati/Laboratori_Qiskit_revisionati/Laboratori_Qiskit_revisionati/INDICE.html) · [Archivio](../archivio/README.md)

@@ -1,0 +1,643 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{AVANZATI 02}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily AVANZATI 02\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{av02-index}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Prec.}{Prev.}}\qquad\hyperlink{\Successivo}{\Lingua{Succ.}{Next}}}
+  \Scrivi[east]{1230}{677}{16}{azzurro}{\ttfamily\hyperlink{\Rimando}{\TitoloLink}}}
+
+
+
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{av02-index}
+\newcommand{\Successivo}{av02-index}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{27.5}\raggedright\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av02:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av02:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\newcommand{\Rimando}{}
+\newcommand{\TitoloLink}{}
+\setlength{\fboxrule}{.5pt}
+\hypersetup{pdftitle={AVANZATI 02. Grover e il ripristino degli ausiliari},pdfauthor={Marzio De Corato e Danilo Bruschi},pdfsubject={Quantum e post-quantum computing. CC BY-NC-SA 4.0},pdflang={it-IT}}
+\begin{document}
+
+% CAPITOLO INTRODUZIONE
+
+% SLIDE [av02-cover] — Grover e il ripristino degli ausiliari
+\renewcommand{\ParteCorrente}{INTRODUZIONE}
+\renewcommand{\Precedente}{av02-index}\renewcommand{\Successivo}{av02-index}
+\renewcommand{\Rimando}{av02-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Grover e il ripristino degli ausiliari}{avbook.cover}
+\begin{frame}[label=av02-cover]{Grover e il ripristino degli ausiliari}
+\begin{PaginaACQ}
+\Marchio{52}{30}{60}
+\Scrivi{127}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily AVANZATI 02\quad/\quad QISKIT}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\node[anchor=center] at (946,279){\adjustbox{width=520\ACQu}{\Grafico{av02:cover}}};
+\Scrivi{51}{206}{67}{chiaro}{\TitoliACQ Grover e il}
+\Scrivi{52}{292}{43}{azzurro}{\TitoliACQ ripristino degli ausiliari}
+\Scrivi{55}{433}{29}{testo}{\parbox{581\ACQu}{\raggedright Come i due qubit di lavoro influenzano l’interferenza tra otto candidati.}}
+\Scrivi[center]{947}{457}{26}{menta}{$\displaystyle V^\dagger Z_t V\ket{00\,x}=(-1)^{f(x)}\ket{00\,x}$}
+\Scrivi{55}{554}{23}{menta}{\ttfamily \hyperlink{av02-index}{Indice $\rightarrow$}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [av02-index] — Indice
+\renewcommand{\ParteCorrente}{INTRODUZIONE}
+\renewcommand{\Precedente}{av02-cover}\renewcommand{\Successivo}{av02-plane}
+\renewcommand{\Rimando}{av02-start}\renewcommand{\TitoloLink}{Avvio}
+\pdfbookmark[0]{Indice}{avbook.index}
+\begin{frame}[label=av02-index]{Indice}
+\Testata{2}{Indice}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.475\linewidth}\raggedright {\Corpo{25}\hyperlink{av02-plane}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 03}Il piano della ricerca}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-map}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 04}Dati e ausiliari}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-truth}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 06}Tabella del verificatore}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-prepare}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 09}Fase e ripristino}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-diff}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 14}Diffusione sui dati}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-distribution}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 17}Probabilità degli esiti}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-sectors}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 19}Settori ausiliari}\par}\vspace{4pt}\end{minipage}\hfill\begin{minipage}[c]{0.48\linewidth}\raggedright {\Corpo{25}\hyperlink{av02-solution}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 22}I contributi a 011}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-trace}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 24}Traccia parziale e purezza}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-resources}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 27}Costo del ripristino}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-exercises}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 28}Esercizi e soluzioni}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-summary}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 31}Sintesi}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-refs}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 32}Riferimenti}\par}\vspace{4pt}
+{\Corpo{25}\hyperlink{av02-start}{\makebox[63\ACQu][l]{\color{azzurro}\ttfamily 33}Guida al quaderno}\par}\vspace{4pt}\end{minipage}\par\medskip \hyperlink{av02-cover}{\textcolor{azzurro}{Copertina}}\hfill \hyperlink{av02-ex-identity}{\textcolor{azzurro}{Soluzione 1}}\qquad \hyperlink{av02-ex-single}{\textcolor{azzurro}{Soluzione 2}}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO RICERCA
+
+% SLIDE [av02-plane] — Due soluzioni fra otto candidati
+\renewcommand{\ParteCorrente}{RICERCA}
+\renewcommand{\Precedente}{av02-index}\renewcommand{\Successivo}{av02-map}
+\renewcommand{\Rimando}{av02-success}\renewcommand{\TitoloLink}{Confronto}
+\pdfbookmark[0]{Due soluzioni fra otto candidati}{avbook.plane}
+\begin{frame}[label=av02-plane]{Due soluzioni fra otto candidati}
+\Testata{3}{Due soluzioni fra otto candidati}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.63\linewidth}\raggedright Il predicato $f(x)=(x_2\oplus x_1)\land x_0$ richiede $x_0=1$ e $x_2\ne x_1$. Le soluzioni sono $011$ e $101$.
+\par\medskip
+Nel piano dei dati, $\ket{g}$ e $\ket{b}$ sono le sovrapposizioni uniformi normalizzate delle due soluzioni e degli altri sei candidati.
+\[\ket{s}=\tfrac{\sqrt3}{2}\ket{b}+\tfrac12\ket{g}.\]
+Con l’oracolo di fase ideale, le due riflessioni portano l’angolo da $\pi/6$ a $\pi/2$. Esaminiamo come ottenere questo risultato usando due ausiliari.\end{minipage}\hfill\begin{minipage}[c]{0.325\linewidth}\raggedright \LabFigLarge{plane}{388}\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 01 / REGISTRI
+
+% SLIDE [av02-map] — Come leggere i cinque qubit
+\renewcommand{\ParteCorrente}{01 / REGISTRI}
+\renewcommand{\Precedente}{av02-plane}\renewcommand{\Successivo}{av02-compute}
+\renewcommand{\Rimando}{av02-example}\renewcommand{\TitoloLink}{Esempio}
+\pdfbookmark[0]{Come leggere i cinque qubit}{avbook.map}
+\begin{frame}[label=av02-map]{Come leggere i cinque qubit}
+\Testata{4}{Come leggere i cinque qubit}
+\begin{LabContent}
+I fili $q_2,q_1,q_0$ contengono il candidato $x$. I fili $q_3$ e $q_4$ partono da zero e memorizzano rispettivamente $a=x_2\oplus x_1$ e $t=a\land x_0$.\LabFigLarge{map}{188}\par\medskip Qiskit visualizza $\ket{t\,a\,x_2x_1x_0}$. Nella figura il prefisso $11$ contiene i risultati temporanei e il suffisso $101$ identifica il candidato.\par\medskip Con i dati scritti per primi, il quaderno indica l’ingresso come $\ket{x}\ket{00}$. Nelle stringhe del circuito lo stesso ingresso si legge $\ket{00\,x}$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-compute] — Il calcolo reversibile del predicato
+\renewcommand{\ParteCorrente}{01 / REGISTRI}
+\renewcommand{\Precedente}{av02-map}\renewcommand{\Successivo}{av02-truth}
+\renewcommand{\Rimando}{av02-truth}\renewcommand{\TitoloLink}{Tabella}
+\pdfbookmark[1]{Il calcolo reversibile del predicato}{avbook.compute}
+\begin{frame}[label=av02-compute]{Il calcolo reversibile del predicato}
+\Testata{5}{Il calcolo reversibile del predicato}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.47\linewidth}\raggedright \LabFigLarge{compute}{314}\end{minipage}\hfill\begin{minipage}[c]{0.485\linewidth}\raggedright \par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{V\ =\ QuantumCircuit(5)}\\\hspace*{0ex}\texttt{V.cx(2,\ 3)}\\\hspace*{0ex}\texttt{V.cx(1,\ 3)}\\\hspace*{0ex}\texttt{V.ccx(3,\ 0,\ 4)}\par}\smallskip \par\medskip Le due CNOT aggiornano $q_3$ con somme modulo due. La Toffoli inverte $q_4$ se $q_3$ e $q_0$ valgono entrambi 1.\end{minipage}\[a=0\oplus x_2\oplus x_1,\qquad t=0\oplus(a\,x_0),\qquad V\ket{00\,x}=\ket{t\,a\,x}.\]\par\medskip I punti pieni sono i controlli. Il cerchio con la croce indica il bersaglio. I tre bit del candidato restano invariati.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-truth] — Gli otto ingressi del verificatore
+\renewcommand{\ParteCorrente}{01 / REGISTRI}
+\renewcommand{\Precedente}{av02-compute}\renewcommand{\Successivo}{av02-basis-code}
+\renewcommand{\Rimando}{av02-map}\renewcommand{\TitoloLink}{Ordine dei bit}
+\pdfbookmark[1]{Gli otto ingressi del verificatore}{avbook.truth}
+\begin{frame}[label=av02-truth]{Gli otto ingressi del verificatore}
+\Testata{6}{Gli otto ingressi del verificatore}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.414\linewidth}\raggedright \[\begin{array}{c c c c}
+ x & a & t & ta\,x_2x_1x_0\\\hline
+000&0&0&\mathtt{00000}\\
+001&0&0&\mathtt{00001}\\
+010&1&0&\mathtt{01010}\\
+011&1&1&\mathtt{11011}\\
+100&1&0&\mathtt{01100}\\
+101&1&1&\mathtt{11101}\\
+110&0&0&\mathtt{00110}\\
+111&0&0&\mathtt{00111}
+\end{array}\]\end{minipage}\hfill\begin{minipage}[c]{0.541\linewidth}\raggedright \LabHeading{azzurro}{Tre prefissi possibili}Con $a=0$ anche $t$ vale zero. Quattro candidati hanno quindi prefisso $00$.
+\par\medskip
+Con $a=1$, il bit $x_0$ decide il risultato. Gli ingressi $010$ e $100$ danno $ta=01$. Le due soluzioni danno $ta=11$.
+\par\medskip
+Il prefisso $10$ è impossibile perché $t=1$ richiede $a=1$.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-basis-code] — Come ricostruire la tabella in Qiskit
+\renewcommand{\ParteCorrente}{01 / REGISTRI}
+\renewcommand{\Precedente}{av02-truth}\renewcommand{\Successivo}{av02-example}
+\renewcommand{\Rimando}{av02-truth}\renewcommand{\TitoloLink}{Uscite}
+\pdfbookmark[1]{Come ricostruire la tabella in Qiskit}{avbook.basis-code}
+\begin{frame}[label=av02-basis-code]{Come ricostruire la tabella in Qiskit}
+\Testata{7}{Come ricostruire la tabella in Qiskit}
+\begin{LabContent}
+Lo spazio di cinque qubit ha dimensione $2^5=32$. Gli indici da 0 a 7 preparano soltanto etichette con i due bit più significativi a zero.\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{for\ x\ in\ range(8):}\\\hspace*{4ex}\texttt{ingresso\ =\ Statevector.from\_int(x,\ 32)}\\\hspace*{4ex}\texttt{uscita\ =\ ingresso.evolve(V)}\\\hspace*{4ex}\texttt{indice\ =\ int(np.argmax(uscita.probabilities()))}\\\hspace*{4ex}\texttt{a\ =\ (indice\ >>\ 3)\ \&\ 1}\\\hspace*{4ex}\texttt{t\ =\ (indice\ >>\ 4)\ \&\ 1}\par}\smallskip \par\medskip Per ogni ingresso di base $V$ produce una sola etichetta con probabilità uno. \texttt{argmax} ne restituisce l’indice. Lo scorrimento a destra seguito dalla maschera 1 estrae il bit richiesto.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-example] — Il percorso del candidato 101
+\renewcommand{\ParteCorrente}{01 / REGISTRI}
+\renewcommand{\Precedente}{av02-basis-code}\renewcommand{\Successivo}{av02-prepare}
+\renewcommand{\Rimando}{av02-ex-single}\renewcommand{\TitoloLink}{Esercizio 2}
+\pdfbookmark[1]{Il percorso del candidato 101}{avbook.example}
+\begin{frame}[label=av02-example]{Il percorso del candidato 101}
+\Testata{8}{Il percorso del candidato 101}
+\begin{LabContent}
+Il registro parte da $\ket{00101}$. I due bit di sinistra sono gli ausiliari. Per $x_2=1$, $x_1=0$ e $x_0=1$ seguiamo le porte da sinistra a destra.\LabFigLarge{example}{126}\par\medskip La prima CNOT scrive $0\oplus1=1$ in $a$. La seconda lascia $1\oplus0=1$. La Toffoli trova i controlli $a=x_0=1$, quindi scrive $t=1$.\par\medskip L’indice finale è $16t+8a+4x_2+2x_1+x_0=16+8+4+0+1=29$. La scrittura a cinque bit di 29 è \texttt{11101}.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 02 / MARCATURA
+
+% SLIDE [av02-prepare] — La preparazione uniforme dei dati
+\renewcommand{\ParteCorrente}{02 / MARCATURA}
+\renewcommand{\Precedente}{av02-example}\renewcommand{\Successivo}{av02-phase}
+\renewcommand{\Rimando}{av02-truth}\renewcommand{\TitoloLink}{Tabella}
+\pdfbookmark[0]{La preparazione uniforme dei dati}{avbook.prepare}
+\begin{frame}[label=av02-prepare]{La preparazione uniforme dei dati}
+\Testata{9}{La preparazione uniforme dei dati}
+\begin{LabContent}
+Le tre Hadamard agiscono soltanto sul registro dei dati. Ogni candidato ha ampiezza reale $c=1/\sqrt8$ e probabilità $c^2=1/8$.
+\[\ket{\Psi_0}=\ket{00}\otimes H^{\otimes3}\ket{000}=\ket{00}\otimes\ket{s}=c\sum_{x=0}^7\ket{00\,x}.\]\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{preparazione\ =\ QuantumCircuit(5)}\\\hspace*{0ex}\texttt{preparazione.h([0,\ 1,\ 2])}\\\hspace*{0ex}\texttt{s0\ =\ Statevector.from\_instruction(preparazione)}\par}\smallskip \par\medskip Per linearità, $V$ applica la trasformazione della tabella a ciascun termine della somma. Il prefisso dipende ora dal candidato.\[V\ket{\Psi_0}=c\sum_x\ket{f(x)\,a(x)\,x}.\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-phase] — Il bit del predicato controlla il segno
+\renewcommand{\ParteCorrente}{02 / MARCATURA}
+\renewcommand{\Precedente}{av02-prepare}\renewcommand{\Successivo}{av02-inverse}
+\renewcommand{\Rimando}{av02-inverse}\renewcommand{\TitoloLink}{Inversa}
+\pdfbookmark[1]{Il bit del predicato controlla il segno}{avbook.phase}
+\begin{frame}[label=av02-phase]{Il bit del predicato controlla il segno}
+\Testata{10}{Il bit del predicato controlla il segno}
+\begin{LabContent}
+La porta $Z_t$ agisce sul filo $q_4$. Lascia invariata l’etichetta e moltiplica l’ampiezza per $(-1)^t$. Il prefisso $ta$ decide quali componenti cambiano segno.\LabFigLarge{phase}{128}\[Z_t V\ket{\Psi_0}=c\sum_x(-1)^{f(x)}\ket{f(x)\,a(x)\,x}.\]\par\medskip Le sole ampiezze negative appartengono a $\ket{11011}$ e $\ket{11101}$. Le probabilità dei dati sono ancora tutte $1/8$ perché il modulo di ogni coefficiente è invariato.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-inverse] — L’inversa ripristina i fili e conserva la fase
+\renewcommand{\ParteCorrente}{02 / MARCATURA}
+\renewcommand{\Precedente}{av02-phase}\renewcommand{\Successivo}{av02-switch}
+\renewcommand{\Rimando}{av02-ex-identity}\renewcommand{\TitoloLink}{Esercizio 1}
+\pdfbookmark[1]{L’inversa ripristina i fili e conserva la fase}{avbook.inverse}
+\begin{frame}[label=av02-inverse]{L’inversa ripristina i fili e conserva la fase}
+\Testata{11}{L’inversa ripristina i fili e conserva la fase}
+\begin{LabContent}
+\LabFigLarge{inverse}{222}\par\medskip Dopo $Z_t$ eseguiamo prima la Toffoli e poi le due CNOT in ordine inverso. Ogni porta è la propria inversa. I valori temporanei tornano a zero in ciascun ramo.\[V^\dagger Z_t V\ket{00\,x}=(-1)^{f(x)}V^\dagger\ket{f(x)\,a(x)\,x}=(-1)^{f(x)}\ket{00\,x}.\]\par\medskip Il segno resta nel coefficiente di $\ket{00\,x}$ per linearità di $V^\dagger$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-switch] — Un solo parametro distingue i due circuiti
+\renewcommand{\ParteCorrente}{02 / MARCATURA}
+\renewcommand{\Precedente}{av02-inverse}\renewcommand{\Successivo}{av02-factor}
+\renewcommand{\Rimando}{av02-inverse}\renewcommand{\TitoloLink}{Circuito}
+\pdfbookmark[1]{Un solo parametro distingue i due circuiti}{avbook.switch}
+\begin{frame}[label=av02-switch]{Un solo parametro distingue i due circuiti}
+\Testata{12}{Un solo parametro distingue i due circuiti}
+\begin{LabContent}
+\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{def\ oracolo\_con\_ausiliari(ripristina=True):}\\\hspace*{4ex}\texttt{qc\ =\ QuantumCircuit(5)}\\\hspace*{4ex}\texttt{qc.compose(V,\ inplace=True)}\\\hspace*{4ex}\texttt{qc.z(4)}\\\hspace*{4ex}\texttt{if\ ripristina:}\\\hspace*{8ex}\texttt{qc.compose(V.inverse(),\ inplace=True)}\\\hspace*{4ex}\texttt{return\ qc}\par}\smallskip \par\medskip Con \texttt{True} si eseguono $V$, $Z_t$ e $V^\dagger$. Con \texttt{False} il circuito si arresta dopo $Z_t$. Prepariamo entrambi gli stati a partire dallo stesso vettore iniziale.\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{pulito\ =\ s0.evolve(oracolo\_con\_ausiliari(True))}\\\hspace*{0ex}\texttt{sporco\ =\ s0.evolve(oracolo\_con\_ausiliari(False))}\par}\smallskip 
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-factor] — Quando si può raccogliere lo stato ausiliario
+\renewcommand{\ParteCorrente}{02 / MARCATURA}
+\renewcommand{\Precedente}{av02-switch}\renewcommand{\Successivo}{av02-diff}
+\renewcommand{\Rimando}{av02-sectors}\renewcommand{\TitoloLink}{Settori}
+\pdfbookmark[1]{Quando si può raccogliere lo stato ausiliario}{avbook.factor}
+\begin{frame}[label=av02-factor]{Quando si può raccogliere lo stato ausiliario}
+\Testata{13}{Quando si può raccogliere lo stato ausiliario}
+\begin{LabContent}
+\LabHeading{azzurro}{Con ripristino}Ogni stringa inizia con $00$. I termini $\ket{00011}$ e $\ket{00101}$ hanno coefficiente $-c$. Gli altri sei hanno coefficiente $+c$.
+\[\ket{\Psi_{\mathrm{A}}}=\ket{00}\otimes\left(c\sum_x(-1)^{f(x)}\ket{x}\right).\]\LabHeading{ambra}{Senza ripristino}Scriviamo $r(x)=f(x)\,a(x)$ per la coppia di bit temporanei. Ora il prefisso dipende da $x$ e resta all’interno della somma.
+\[\ket{\Psi_{\mathrm{B}}}=c\sum_x(-1)^{f(x)}\ket{r(x)}\otimes\ket{x}.\]\par\medskip Una lettura immediata dei dati dà la stessa distribuzione uniforme nei due casi. Il diffusore rivelerà la differenza.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 03 / DIFFUSIONE
+
+% SLIDE [av02-diff] — Il diffusore agisce soltanto sui dati
+\renewcommand{\ParteCorrente}{03 / DIFFUSIONE}
+\renewcommand{\Precedente}{av02-factor}\renewcommand{\Successivo}{av02-clean}
+\renewcommand{\Rimando}{av02-means}\renewcommand{\TitoloLink}{Medie}
+\pdfbookmark[0]{Il diffusore agisce soltanto sui dati}{avbook.diff}
+\begin{frame}[label=av02-diff]{Il diffusore agisce soltanto sui dati}
+\Testata{14}{Il diffusore agisce soltanto sui dati}
+\begin{LabContent}
+\LabFigLarge{diff}{169}Le porte sui tre fili realizzano $I-2\ket{s}\bra{s}$. La fase globale $\pi$ del circuito moltiplica questa matrice per $-1$ e dà $D=2\ket{s}\bra{s}-I$.\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{D.global\_phase\ +=\ np.pi}\par}\smallskip \par\medskip Sui cinque qubit l’operatore è $I_{ta}\otimes D$. Se fissiamo il prefisso $ta$, il diffusore riflette le otto ampiezze associate a quel prefisso attorno alla loro media.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-clean] — Con il ripristino basta una sola media
+\renewcommand{\ParteCorrente}{03 / DIFFUSIONE}
+\renewcommand{\Precedente}{av02-diff}\renewcommand{\Successivo}{av02-measure}
+\renewcommand{\Rimando}{av02-plane}\renewcommand{\TitoloLink}{Geometria}
+\pdfbookmark[1]{Con il ripristino basta una sola media}{avbook.clean}
+\begin{frame}[label=av02-clean]{Con il ripristino basta una sola media}
+\Testata{15}{Con il ripristino basta una sola media}
+\begin{LabContent}
+Nel settore $ta=00$ le sei ampiezze dei candidati scartati valgono $+c$ e le due delle soluzioni valgono $-c$. Gli altri settori sono vuoti.
+\[\bar a=\frac{6c-2c}{8}=\frac c2=\frac{1}{2\sqrt8},\qquad a'_x=2\bar a-a_x.\]\par\noindent\begin{minipage}[c]{0.47\linewidth}\raggedright \LabHeading{azzurro}{Sei candidati scartati}\[2\cdot\frac c2-c=0.\]\end{minipage}\hfill\begin{minipage}[c]{0.485\linewidth}\raggedright \LabHeading{ambra}{Due soluzioni}\[2\cdot\frac c2-(-c)=2c=\frac1{\sqrt2}.\]\end{minipage}\par\medskip Lo stato finale è $\ket{00}\otimes(\ket{011}+\ket{101})/\sqrt2$. Ognuna delle due soluzioni ha probabilità $|1/\sqrt2|^2=1/2$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-measure] — La distribuzione dei soli dati
+\renewcommand{\ParteCorrente}{03 / DIFFUSIONE}
+\renewcommand{\Precedente}{av02-clean}\renewcommand{\Successivo}{av02-distribution}
+\renewcommand{\Rimando}{av02-distribution}\renewcommand{\TitoloLink}{Tabella}
+\pdfbookmark[1]{La distribuzione dei soli dati}{avbook.measure}
+\begin{frame}[label=av02-measure]{La distribuzione dei soli dati}
+\Testata{16}{La distribuzione dei soli dati}
+\begin{LabContent}
+La lista \texttt{qargs=[0,\ 1,\ 2]} limita il diffusore ai tre fili dei dati. La chiamata \texttt{probabilities([0,\ 1,\ 2])} somma le probabilità sui valori di $ta$.\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{p\_buone\ =\ pulito.copy().evolve(D,\ qargs=[0,\ 1,\ 2]).probabilities([0,\ 1,\ 2])}\\\hspace*{0ex}\texttt{p\_cattive\ =\ sporco.copy().evolve(D,\ qargs=[0,\ 1,\ 2]).probabilities([0,\ 1,\ 2])}\\\hspace*{0ex}\texttt{assert\ np.isclose(p\_buone[[3,\ 5]].sum(),\ 1)}\\\hspace*{0ex}\texttt{assert\ np.isclose(p\_cattive[[3,\ 5]].sum(),\ 3/8)}\par}\smallskip \par\medskip Gli indici 3 e 5 corrispondono a \texttt{011} e \texttt{101}. Il simulatore calcola le probabilità dal vettore di stato, senza estrarre campioni.\par\medskip Usiamo \texttt{copy()} per conservare i segni delle ampiezze prima della diffusione anche con la fase globale di Qiskit 2.2.3.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-distribution] — Le probabilità degli otto esiti
+\renewcommand{\ParteCorrente}{03 / DIFFUSIONE}
+\renewcommand{\Precedente}{av02-measure}\renewcommand{\Successivo}{av02-success}
+\renewcommand{\Rimando}{av02-normalize}\renewcommand{\TitoloLink}{Controllo}
+\pdfbookmark[1]{Le probabilità degli otto esiti}{avbook.distribution}
+\begin{frame}[label=av02-distribution]{Le probabilità degli otto esiti}
+\Testata{17}{Le probabilità degli otto esiti}
+\begin{LabContent}
+Le colonne riportano le previsioni teoriche verificate con il simulatore. Ogni riga somma i contributi degli ausiliari per una singola stringa di dati.
+\[\begin{array}{c r r}
+ x & \text{Con ripristino} & \text{Senza ripristino}\\\hline
+\mathtt{000}&0{,}0000&0{,}0625\\
+\mathtt{001}&0{,}0000&0{,}0625\\
+\mathtt{010}&0{,}0000&0{,}1875\\
+\mathtt{011}&0{,}5000&0{,}1875\\
+\mathtt{100}&0{,}0000&0{,}1875\\
+\mathtt{101}&0{,}5000&0{,}1875\\
+\mathtt{110}&0{,}0000&0{,}0625\\
+\mathtt{111}&0{,}0000&0{,}0625
+\end{array}\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-success] — Il successo dopo una sola iterazione
+\renewcommand{\ParteCorrente}{03 / DIFFUSIONE}
+\renewcommand{\Precedente}{av02-distribution}\renewcommand{\Successivo}{av02-sectors}
+\renewcommand{\Rimando}{av02-sectors}\renewcommand{\TitoloLink}{Settori}
+\pdfbookmark[1]{Il successo dopo una sola iterazione}{avbook.success}
+\begin{frame}[label=av02-success]{Il successo dopo una sola iterazione}
+\Testata{18}{Il successo dopo una sola iterazione}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.475\linewidth}\raggedright \LabFigLarge{success}{339}\end{minipage}\hfill\begin{minipage}[c]{0.48\linewidth}\raggedright \LabHeading{azzurro}{Con ripristino}\[P(011)+P(101)=\frac12+\frac12=1.\]\LabHeading{ambra}{Senza ripristino}\[P(011)+P(101)=\frac3{16}+\frac3{16}=\frac38.\]\end{minipage}\par\medskip Preparazione, porta $Z_t$ e diffusore coincidono nei due circuiti. Omettere $V^\dagger$ riduce il successo di $1-3/8=5/8$, cioè di $62{,}5$ punti percentuali.\par\medskip Per ricavare il secondo risultato occorre separare gli stati degli ausiliari.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 04 / SETTORI AUSILIARI
+
+% SLIDE [av02-sectors] — I settori prima della diffusione
+\renewcommand{\ParteCorrente}{04 / SETTORI AUSILIARI}
+\renewcommand{\Precedente}{av02-success}\renewcommand{\Successivo}{av02-means}
+\renewcommand{\Rimando}{av02-truth}\renewcommand{\TitoloLink}{Prefissi}
+\pdfbookmark[0]{I settori prima della diffusione}{avbook.sectors}
+\begin{frame}[label=av02-sectors]{I settori prima della diffusione}
+\Testata{19}{I settori prima della diffusione}
+\begin{LabContent}
+Senza ripristino, ogni riga raggruppa le ampiezze con lo stesso prefisso $ta$. Ogni colonna identifica un candidato. I valori sono espressi in unità di $c=1/\sqrt8$.\LabFigLarge{sectors}{230}\par\medskip I pesi delle righe sono $4c^2=1/2$, $2c^2=1/4$, $0$ e $2c^2=1/4$. Le due colonne evidenziate contengono le soluzioni e hanno coefficiente $-c$ nel settore $11$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-means] — Una media per ogni prefisso
+\renewcommand{\ParteCorrente}{04 / SETTORI AUSILIARI}
+\renewcommand{\Precedente}{av02-sectors}\renewcommand{\Successivo}{av02-post}
+\renewcommand{\Rimando}{av02-post}\renewcommand{\TitoloLink}{Risultato}
+\pdfbookmark[1]{Una media per ogni prefisso}{avbook.means}
+\begin{frame}[label=av02-means]{Una media per ogni prefisso}
+\Testata{20}{Una media per ogni prefisso}
+\begin{LabContent}
+Per un prefisso fissato $r=ta$, indichiamo con $A_{r,x}$ l’ampiezza di $\ket{r\,x}$. La media comprende sempre otto termini, inclusi quelli nulli.
+\[\mu_r=\tfrac18\sum_x A_{r,x},\qquad A'_{r,x}=2\mu_r-A_{r,x}.\]
+\[\begin{array}{c c c c}
+ r &\mu_r& A_{r,x}\ne0\ \Rightarrow\ A'_{r,x}& A_{r,x}=0\ \Rightarrow\ A'_{r,x}\\\hline
+00 & 4c/8=c/2 & c-c=0 & c-0=c\\
+01 & 2c/8=c/4 & c/2-c=-c/2 & c/2-0=c/2\\
+10 & 0 & \text{nessun caso} & 0\\
+11 & -2c/8=-c/4 & -c/2+c=c/2 & -c/2-0=-c/2
+\end{array}\]\par\medskip Il settore $10$ resta vuoto. Il diffusore agisce sulle colonne senza trasferire peso fra le righe.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-post] — Le ampiezze dopo la diffusione
+\renewcommand{\ParteCorrente}{04 / SETTORI AUSILIARI}
+\renewcommand{\Precedente}{av02-means}\renewcommand{\Successivo}{av02-solution}
+\renewcommand{\Rimando}{av02-sectors}\renewcommand{\TitoloLink}{Prima}
+\pdfbookmark[1]{Le ampiezze dopo la diffusione}{avbook.post}
+\begin{frame}[label=av02-post]{Le ampiezze dopo la diffusione}
+\Testata{21}{Le ampiezze dopo la diffusione}
+\begin{LabContent}
+\LabFigLarge{post}{250}\par\medskip I coefficienti sono ancora in unità di $c=1/\sqrt8$. Per leggere $011$ seguiamo la sua colonna dall’alto in basso. Le quattro ampiezze sono $c$, $c/2$, $0$ e $c/2$.\par\medskip La colonna di $101$ è identica. La colonna di $010$ ha gli stessi moduli, ma i due termini di modulo $c/2$ hanno segno negativo.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-solution] — I tre contributi alla probabilità di 011
+\renewcommand{\ParteCorrente}{04 / SETTORI AUSILIARI}
+\renewcommand{\Precedente}{av02-post}\renewcommand{\Successivo}{av02-normalize}
+\renewcommand{\Rimando}{av02-post}\renewcommand{\TitoloLink}{Ampiezze}
+\pdfbookmark[1]{I tre contributi alla probabilità di 011}{avbook.solution}
+\begin{frame}[label=av02-solution]{I tre contributi alla probabilità di 011}
+\Testata{22}{I tre contributi alla probabilità di 011}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.46\linewidth}\raggedright \LabFigLarge{contributions}{232}\end{minipage}\hfill\begin{minipage}[c]{0.495\linewidth}\raggedright Gli stati $\ket{00}$, $\ket{01}$ e $\ket{11}$ del registro di lavoro sono ortogonali. Per la misura dei soli dati si sommano i moduli quadrati.
+\[P(x)=\sum_r|A'_{r,x}|^2.\]\end{minipage}\[P(011)=|c|^2+|c/2|^2+|c/2|^2=\frac18+\frac1{32}+\frac1{32}=\frac3{16}.\]\par\medskip Anche $P(101)=3/16$. Sommare prima le ampiezze introdurrebbe termini di interferenza fra stati ausiliari ortogonali, assenti nella misura dei soli dati.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-normalize] — Come verificare anche gli esiti scartati
+\renewcommand{\ParteCorrente}{04 / SETTORI AUSILIARI}
+\renewcommand{\Precedente}{av02-solution}\renewcommand{\Successivo}{av02-trace}
+\renewcommand{\Rimando}{av02-distribution}\renewcommand{\TitoloLink}{Tabella}
+\pdfbookmark[1]{Come verificare anche gli esiti scartati}{avbook.normalize}
+\begin{frame}[label=av02-normalize]{Come verificare anche gli esiti scartati}
+\Testata{23}{Come verificare anche gli esiti scartati}
+\begin{LabContent}
+\LabHeading{azzurro}{Quattro esiti con probabilità $1/16$}Per $000$, $001$, $110$ e $111$ il settore $00$ dà ampiezza zero. Gli altri due settori occupati contribuiscono con segni opposti.
+\[P(000)=0+|c/2|^2+|-c/2|^2=1/32+1/32=1/16.\]\LabHeading{ambra}{Quattro esiti con probabilità $3/16$}Gli esiti $010$ e $100$ aggiungono un contributo $|c|^2=1/8$ e raggiungono la stessa probabilità delle soluzioni $011$ e $101$. Soltanto due dei quattro esiti soddisfano il predicato.
+\[4\cdot\frac1{16}+4\cdot\frac3{16}=1,\qquad P(f=1)=2\cdot\frac3{16}=\frac38.\]
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO APPROFONDIMENTO
+
+% SLIDE [av02-trace] — La traccia parziale sugli ausiliari
+\renewcommand{\ParteCorrente}{APPROFONDIMENTO}
+\renewcommand{\Precedente}{av02-normalize}\renewcommand{\Successivo}{av02-purity}
+\renewcommand{\Rimando}{av02-sectors}\renewcommand{\TitoloLink}{Settori}
+\pdfbookmark[0]{La traccia parziale sugli ausiliari}{avbook.trace}
+\begin{frame}[label=av02-trace]{La traccia parziale sugli ausiliari}
+\Testata{24}{La traccia parziale sugli ausiliari}
+\begin{LabContent}
+Prima della diffusione raccogliamo in $\ket{v_r}=\sum_x A_{r,x}\ket{x}$ la riga associata a $r=ta$. Il vettore congiunto è $\ket{\Psi}=\sum_r\ket{r}\ket{v_r}$.
+\[\begin{aligned}
+ \rho_{\mathrm{d}}&=\operatorname{Tr}_{ta}(\ket{\Psi}\bra{\Psi})\\
+ &=\sum_{r,u}\braket{u}{r}\ket{v_r}\bra{v_u}
+ =\sum_r\ket{v_r}\bra{v_r}.
+\end{aligned}\]\par\medskip L’ortogonalità $\braket{u}{r}=\delta_{ur}$ elimina i termini fra prefissi diversi. La matrice ridotta conserva tutte le previsioni sulle sole misure dei dati.\par\medskip Con il ripristino resta un solo vettore di norma uno. La matrice ridotta è allora il proiettore su quello stato puro.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-purity] — La purezza del registro dei dati
+\renewcommand{\ParteCorrente}{APPROFONDIMENTO}
+\renewcommand{\Precedente}{av02-trace}\renewcommand{\Successivo}{av02-trace-code}
+\renewcommand{\Rimando}{av02-trace}\renewcommand{\TitoloLink}{Derivazione}
+\pdfbookmark[1]{La purezza del registro dei dati}{avbook.purity}
+\begin{frame}[label=av02-purity]{La purezza del registro dei dati}
+\Testata{25}{La purezza del registro dei dati}
+\begin{LabContent}
+Senza ripristino, prima del diffusore, le tre righe non nulle hanno supporti disgiunti. I vettori normalizzati $\ket{u_r}=\ket{v_r}/\sqrt{w_r}$ sono ortogonali e i pesi sono $w_r=\braket{v_r}{v_r}$.
+\[\rho_{\mathrm{d}}=\sum_{r:w_r>0}w_r\ket{u_r}\bra{u_r},\qquad
+\rho_{\mathrm{d}}^2=\sum_{r:w_r>0}w_r^2\ket{u_r}\bra{u_r}.\]\LabHeading{azzurro}{La traccia del quadrato}\[\operatorname{Tr}(\rho_{\mathrm{d}}^2)=\left(\frac12\right)^2+\left(\frac14\right)^2+\left(\frac14\right)^2=\frac38.\]\par\medskip Il settore $10$ ha peso nullo e si esclude dalla normalizzazione. Con il ripristino l’unico peso è 1 e la purezza vale $1^2=1$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-trace-code] — La purezza e il successo misurano cose diverse
+\renewcommand{\ParteCorrente}{APPROFONDIMENTO}
+\renewcommand{\Precedente}{av02-purity}\renewcommand{\Successivo}{av02-resources}
+\renewcommand{\Rimando}{av02-purity}\renewcommand{\TitoloLink}{Purezza}
+\pdfbookmark[1]{La purezza e il successo misurano cose diverse}{avbook.trace-code}
+\begin{frame}[label=av02-trace-code]{La purezza e il successo misurano cose diverse}
+\Testata{26}{La purezza e il successo misurano cose diverse}
+\begin{LabContent}
+\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{rho\_dati\ =\ partial\_trace(sv,\ [3,\ 4])}\\\hspace*{0ex}\texttt{rho\_aux\ =\ partial\_trace(sv,\ [0,\ 1,\ 2])}\\\hspace*{0ex}\texttt{p00\ =\ rho\_aux.probabilities()[0]}\\\hspace*{0ex}\texttt{purezza\ =\ float(np.trace(rho\_dati.data\ @\ rho\_dati.data).real)}\par}\smallskip \par\medskip La lista passata a \texttt{partial\_trace} indica i qubit da escludere. L’operatore \texttt{@} esegue il prodotto matriciale. Prima del diffusore $P(ta=00)$ vale 1 con ripristino e $1/2$ senza.\par\medskip Senza ripristino la purezza è $3/8$ già prima del diffusore, quando il successo vale $2/8$. L’unitaria sui dati conserva la purezza e porta il successo a $3/8$. La coincidenza numerica dipende da questo esempio.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO RISORSE
+
+% SLIDE [av02-resources] — Quanto costa ripristinare i due ausiliari
+\renewcommand{\ParteCorrente}{RISORSE}
+\renewcommand{\Precedente}{av02-trace-code}\renewcommand{\Successivo}{av02-exercises}
+\renewcommand{\Rimando}{av02-inverse}\renewcommand{\TitoloLink}{Inversa}
+\pdfbookmark[0]{Quanto costa ripristinare i due ausiliari}{avbook.resources}
+\begin{frame}[label=av02-resources]{Quanto costa ripristinare i due ausiliari}
+\Testata{27}{Quanto costa ripristinare i due ausiliari}
+\begin{LabContent}
+Contiamo la preparazione, una chiamata al verificatore di fase e il diffusore. Entrambi i circuiti usano tre qubit di dati e due di lavoro. I conteggi precedono la compilazione per un dispositivo.
+\[\begin{array}{l r r r r r r}
+ &H&X&Z&\mathrm{CX}&\mathrm{CCX}&\text{Profondità}\\\hline
+\text{Con ripristino}&11&6&1&4&3&15\\
+\text{Senza ripristino}&11&6&1&2&2&10
+\end{array}\]\par\medskip $V^\dagger$ aggiunge una Toffoli e due CNOT. La profondità cresce di cinque livelli perché il diffusore deve attendere che i fili condivisi siano liberi.\par\medskip \texttt{count\_ops()} e \texttt{depth()} descrivono le operazioni logiche. La tabella esclude lettura, verifica classica e tempi fisici.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO ESERCIZI
+
+% SLIDE [av02-exercises] — Due previsioni da verificare
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{av02-resources}\renewcommand{\Successivo}{av02-ex-identity}
+\renewcommand{\Rimando}{av02-summary}\renewcommand{\TitoloLink}{Riepilogo}
+\pdfbookmark[0]{Due previsioni da verificare}{avbook.exercises}
+\begin{frame}[label=av02-exercises]{Due previsioni da verificare}
+\Testata{28}{Due previsioni da verificare}
+\begin{LabContent}
+\LabHeading{azzurro}{1. Un calcolo seguito dalla sua inversa}Togliere $Z_t$ dal circuito completo. Calcolare $V^\dagger V$ sulla preparazione uniforme e indicare i valori finali dei due ausiliari e i segni delle ampiezze.\par\medskip \hyperlink{av02-ex-identity}{\textcolor{azzurro}{Svolgimento 1}}\par\bigskip \LabHeading{ambra}{2. Un singolo candidato}Seguire $101$ attraverso $V$, $Z_t$ e $V^\dagger$. Confrontare lo stato ottenuto con la stessa componente della sovrapposizione uniforme. In quale caso il segno modifica l’interferenza?\par\medskip \hyperlink{av02-ex-single}{\textcolor{azzurro}{Svolgimento 2}}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-ex-identity] — 1. Il circuito senza la porta di fase
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{av02-exercises}\renewcommand{\Successivo}{av02-ex-single}
+\renewcommand{\Rimando}{av02-exercises}\renewcommand{\TitoloLink}{Esercizi}
+\pdfbookmark[1]{1. Il circuito senza la porta di fase}{avbook.ex-identity}
+\begin{frame}[label=av02-ex-identity]{1. Il circuito senza la porta di fase}
+\Testata{29}{1. Il circuito senza la porta di fase}
+\begin{LabContent}
+\LabFigLarge{identity}{210}Le due Toffoli consecutive si annullano. Anche le CNOT si cancellano a coppie, prima quelle controllate da $q_1$, poi quelle controllate da $q_2$.
+\[V^\dagger V\ket{\Psi_0}=I\ket{\Psi_0}=c\sum_{x=0}^7\ket{00\,x}.\]\par\medskip Gli ausiliari tornano a zero e tutte le ampiezze dei candidati restano positive. La marcatura selettiva dipende dalla porta $Z_t$ intermedia.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-ex-single] — 2. Il segno di 101 nella sovrapposizione
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{av02-ex-identity}\renewcommand{\Successivo}{av02-summary}
+\renewcommand{\Rimando}{av02-exercises}\renewcommand{\TitoloLink}{Esercizi}
+\pdfbookmark[1]{2. Il segno di 101 nella sovrapposizione}{avbook.ex-single}
+\begin{frame}[label=av02-ex-single]{2. Il segno di 101 nella sovrapposizione}
+\Testata{30}{2. Il segno di 101 nella sovrapposizione}
+\begin{LabContent}
+\LabHeading{azzurro}{Un solo ingresso}\[\ket{00101}\xrightarrow{V}\ket{11101}\xrightarrow{Z_t}-\ket{11101}\xrightarrow{V^\dagger}-\ket{00101}.\]\par\medskip Il segno moltiplica l’intero stato. La probabilità di leggere $101$ vale $|-1|^2=1$, come prima dell’oracolo.\par\medskip \LabHeading{ambra}{Lo stesso ingresso nella preparazione uniforme}La componente di $101$ passa da $+c$ a $-c$. Quella di $100$ conserva $+c$. Il segno relativo influisce sulla riflessione attorno alla media $c/2$.
+\[a'_{101}=2(c/2)-(-c)=2c,\qquad a'_{100}=2(c/2)-c=0.\]
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO SINTESI
+
+% SLIDE [av02-summary] — Quale informazione rimane nei fili di lavoro
+\renewcommand{\ParteCorrente}{SINTESI}
+\renewcommand{\Precedente}{av02-ex-single}\renewcommand{\Successivo}{av02-refs}
+\renewcommand{\Rimando}{av02-solution}\renewcommand{\TitoloLink}{Contributi}
+\pdfbookmark[0]{Quale informazione rimane nei fili di lavoro}{avbook.summary}
+\begin{frame}[label=av02-summary]{Quale informazione rimane nei fili di lavoro}
+\Testata{31}{Quale informazione rimane nei fili di lavoro}
+\begin{LabContent}
+Il ripristino lascia la fase sui candidati e riporta il registro di lavoro nello stesso stato per tutte le etichette. Il diffusore combina così le otto ampiezze in un solo settore.
+\[\begin{array}{l c c}
+ &\text{Con ripristino}&\text{Senza ripristino}\\\hline
+P(ta=00)&1&1/2\\
+\operatorname{Tr}(\rho_{\mathrm{d}}^2)&1&3/8\\
+P(f=1)\ \text{prima di }D&1/4&1/4\\
+P(f=1)\ \text{dopo }D&1&3/8
+\end{array}\]\par\medskip Se gli ausiliari conservano il risultato temporaneo, la diffusione agisce separatamente nei tre settori occupati. La misura dei dati somma poi le loro probabilità.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-refs] — Fonti e collegamenti con il corso
+\renewcommand{\ParteCorrente}{SINTESI}
+\renewcommand{\Precedente}{av02-summary}\renewcommand{\Successivo}{av02-start}
+\renewcommand{\Rimando}{av02-start}\renewcommand{\TitoloLink}{Avvio}
+\pdfbookmark[1]{Fonti e collegamenti con il corso}{avbook.refs}
+\begin{frame}[label=av02-refs]{Fonti e collegamenti con il corso}
+\Testata{32}{Fonti e collegamenti con il corso}
+\begin{LabContent}
+\LabHeading{azzurro}{Materiale del corso}Quaderno 02, \emph{Grover e il ripristino degli ausiliari}, raccolta del 5 novembre 2026. Le dispense \emph{L’algoritmo di Grover}, slide 161–173, trattano il verificatore e il ripristino. Il calcolo della purezza sviluppa il controllo matriciale della prima edizione.\par\medskip N. D. Mermin, \emph{Quantum Computer Science: An Introduction}, \S\S\,2.3 e 4.3.\par\medskip \LabHeading{ambra}{Documentazione IBM indicata nel quaderno}\href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.2/qiskit.quantum_info.Statevector}{\textcolor{azzurro}{Qiskit 2.2 · Statevector}}\qquad
+\href{https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering}{\textcolor{azzurro}{Bit ordering}}\par\medskip Le tabelle riportano simulazioni locali con Qiskit 2.2.3 e NumPy 2.5.5. Le formule descrivono circuiti ideali.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO GUIDA ALLA LETTURA
+
+% SLIDE [av02-start] — Come eseguire il quaderno
+\renewcommand{\ParteCorrente}{GUIDA ALLA LETTURA}
+\renewcommand{\Precedente}{av02-refs}\renewcommand{\Successivo}{av02-tools}
+\renewcommand{\Rimando}{av02-plane}\renewcommand{\TitoloLink}{Inizio}
+\pdfbookmark[0]{Come eseguire il quaderno}{avbook.start}
+\begin{frame}[label=av02-start]{Come eseguire il quaderno}
+\Testata{33}{Come eseguire il quaderno}
+\begin{LabContent}
+\LabHeading{azzurro}{Ambiente locale}Usa Python 3.11 o 3.12. Estrai l’archivio dei notebook e attiva un ambiente virtuale come descritto in \texttt{LEGGIMI.md}. Dalla cartella estratta esegui\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{python\ -m\ pip\ install\ -r\ requirements.txt}\\\hspace*{0ex}\texttt{python\ -m\ jupyterlab}\par}\smallskip \LabHeading{ambra}{Prima di eseguire le celle}Apri il quaderno di lavoro nella lingua scelta e procedi in ordine. La prima cella di codice importa le librerie, fissa \texttt{SEME\ =\ 20261105} e stampa la versione di Qiskit.\par\medskip Usa le tabelle teoriche per prevedere le uscite. Gli estratti nelle slide condividono le definizioni delle celle precedenti.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av02-tools] — Come leggere tabelle e circuiti
+\renewcommand{\ParteCorrente}{GUIDA ALLA LETTURA}
+\renewcommand{\Precedente}{av02-start}\renewcommand{\Successivo}{av02-index}
+\renewcommand{\Rimando}{av02-start}\renewcommand{\TitoloLink}{Avvio}
+\pdfbookmark[1]{Come leggere tabelle e circuiti}{avbook.tools}
+\begin{frame}[label=av02-tools]{Come leggere tabelle e circuiti}
+\Testata{34}{Come leggere tabelle e circuiti}
+\begin{LabContent}
+\LabHeading{azzurro}{Ampiezze e probabilità}La funzione \texttt{tabella} mostra sei cifre decimali. La funzione \texttt{mostra\_stato} elenca le componenti con probabilità superiore a $10^{-10}$. Un termine omesso può avere un piccolo residuo numerico.\par\medskip La funzione \texttt{grafico\_probabilita} conserva gli zeri iniziali delle stringhe. Il grafico della sezione 3 confronta i due valori esatti del successo.\par\medskip \LabHeading{ambra}{Ordine dei fili}La funzione \texttt{disegna} usa \texttt{reverse\_bits=True} per disporre i fili dall’indice maggiore al minore. L’ordine grafico segue così le etichette $\ket{q_{n-1}\cdots q_0}$ e le porte agiscono sugli stessi qubit.
+\end{LabContent}
+\end{frame}
+\end{document}

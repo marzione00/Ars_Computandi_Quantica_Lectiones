@@ -6612,6 +6612,21 @@ window.CORSO = {
       "siglaProgrammi": "A01"
     },
     {
+      "titolo": "Avanzati 02 – Grover e il ripristino degli ausiliari",
+      "pdf": "Slide/Avanzati_02/Avanzati_02.pdf",
+      "tex": "Sorgenti/Avanzati_02.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 02 – Grover’s algorithm and uncomputation (EN)",
+      "pdf": "Slide/Avanzati_02/Avanzati_02_en.pdf",
+      "tex": "Sorgenti/Avanzati_02_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_02/Avanzati_02_Notebook.zip",
+      "titoloProgrammi": "Avanzati 02 – Notebook IT/EN",
+      "siglaProgrammi": "A02"
+    },
+    {
       "titolo": "QK15 – 15 problemi",
       "pdf": "Slide/QK15/QK15_Problemi.pdf",
       "tex": "Sorgenti/QK15_Problemi.tex",

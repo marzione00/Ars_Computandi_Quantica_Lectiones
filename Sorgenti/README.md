@@ -18,6 +18,8 @@ Il laboratorio LAB 01 usa `Lab_01.tex` e `Lab_01_en.tex`, il medesimo archivio g
 
 [Avanzati 01 · Grover su due e tre qubit](../Slide/Avanzati_01/README.md) · [PDF italiano](../Slide/Avanzati_01/Avanzati_01.pdf) · [English PDF](../Slide/Avanzati_01/Avanzati_01_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_01/Avanzati_01_Notebook.zip) · [TeX IT](Avanzati_01.tex) · [TeX EN](Avanzati_01_en.tex)
 
+[Avanzati 02 · Grover e il ripristino degli ausiliari](../Slide/Avanzati_02/README.md) · [PDF italiano](../Slide/Avanzati_02/Avanzati_02.pdf) · [English PDF](../Slide/Avanzati_02/Avanzati_02_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_02/Avanzati_02_Notebook.zip) · [TeX IT](Avanzati_02.tex) · [TeX EN](Avanzati_02_en.tex)
+
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
 Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
@@ -40,6 +42,8 @@ Sorgenti/
 ├── Avanzati_00_en.tex             states, gates, and measurement outcomes
 ├── Avanzati_01.tex                Grover su due e tre qubit
 ├── Avanzati_01_en.tex             Grover’s algorithm on two and three qubits
+├── Avanzati_02.tex                Grover e il ripristino degli ausiliari
+├── Avanzati_02_en.tex             Grover’s algorithm and uncomputation
 ├── comune/
 │   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze
@@ -61,9 +65,15 @@ Sorgenti/
 
 ## Compilare
 
-Per compilare soltanto il quaderno avanzato 00 in entrambe le lingue, eseguire dalla radice `python strumenti/compila.py --avanzato 0 --lingua tutte`. Per il quaderno 01 usare `python strumenti/compila.py --avanzato 1 --lingua tutte`. Le dieci figure del quaderno 00 e le tredici del quaderno 01 hanno rispettivamente prefisso `av00:` e `av01:`.
+Per compilare le due lingue di un quaderno avanzato dalla radice della repository, scegliere la riga corrispondente.
 
-Occorre una distribuzione TeX recente (TeX Live, MacTeX o MiKTeX) con XeLaTeX e `latexmk`. Tutti i comandi si eseguono da questa cartella.
+| Quaderno | Comando | Prefisso dei disegni | Figure |
+| --- | --- | --- | ---: |
+| 00 | `python strumenti/compila.py --avanzato 0 --lingua tutte` | `av00:` | 10 |
+| 01 | `python strumenti/compila.py --avanzato 1 --lingua tutte` | `av01:` | 13 |
+| 02 | `python strumenti/compila.py --avanzato 2 --lingua tutte` | `av02:` | 13 |
+
+Occorre una distribuzione TeX recente (TeX Live, MacTeX o MiKTeX) con XeLaTeX e `latexmk`. I comandi seguenti si eseguono dalla cartella `Sorgenti`.
 
 ```sh
 latexmk Modulo_05.tex      # un modulo

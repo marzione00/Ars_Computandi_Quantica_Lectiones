@@ -18,6 +18,8 @@
 
 [Avanzati 01 · Grover su due e tre qubit](Avanzati_01/README.md) · [PDF italiano](Avanzati_01/Avanzati_01.pdf) · [English PDF](Avanzati_01/Avanzati_01_en.pdf) · [Notebook IT/EN](Avanzati_01/Avanzati_01_Notebook.zip)
 
+[Avanzati 02 · Grover e il ripristino degli ausiliari](Avanzati_02/README.md) · [PDF italiano](Avanzati_02/Avanzati_02.pdf) · [English PDF](Avanzati_02/Avanzati_02_en.pdf) · [Notebook IT/EN](Avanzati_02/Avanzati_02_Notebook.zip)
+
 [Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |
