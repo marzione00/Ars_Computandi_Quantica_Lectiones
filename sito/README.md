@@ -2,6 +2,10 @@
 
 La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScript e caratteri sono locali. Il sito funziona da una copia estratta della repository, anche senza un server. Il browser può limitare il salvataggio dei segnalibri quando si usa un file locale.
 
+## Pubblicazione
+
+A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pubblica.yml) esegue `strumenti/controlla.py`, raccoglie con `strumenti/prepara_sito.py` i soli file richiamati dalla pagina e li pubblica su GitHub Pages. Se un controllo fallisce, resta in linea la versione precedente. Online i collegamenti a sorgenti e notebook aprono GitHub.
+
 ## Dati e navigazione
 
 - [catalogo.js](catalogo.js) contiene moduli, lezioni, letture, guide ed esercizi. L’assegnazione a `window.CORSO` racchiude un oggetto JSON. Conservare le virgolette doppie e omettere le virgole finali.

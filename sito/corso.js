@@ -13,8 +13,11 @@
   const repoURL = 'https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/main/';
   // Nello ZIP di un solo modulo, le altre dispense restano disponibili su GitHub.
   const localModule = window.MODULO_LOCALE || (window.SOLO_MODULO_01 ? 1 : 0);
+  // Online i sorgenti e i notebook si leggono su GitHub. Dalla copia locale si aprono nella cartella.
+  const online = location.protocol.startsWith('http');
   function path(file) {
-    return (localModule && file !== moduli[localModule-1].pdf ? repoURL : '') + encodeURI(file);
+    const github = localModule ? file !== moduli[localModule-1].pdf : online && /\.(tex|ipynb)$/.test(file);
+    return (github ? repoURL : '') + encodeURI(file);
   }
   function pdf(m,n=1) { return path(m.pdf)+'#page='+n; }
   const tex = (m,lingua='') => path('Sorgenti/Modulo_'+pad(m.numero)+lingua+'.tex');
