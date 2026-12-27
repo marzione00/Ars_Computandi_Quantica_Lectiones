@@ -11,7 +11,7 @@ La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScr
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i nove file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i dieci file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -48,6 +48,12 @@ Nel Modulo 08 gli argomenti M8.01–M8.30 seguono la numerazione dei notebook L8
 Le 148 pagine sono ripartite fra M9.01 e M9.26. Gli otto capitoli iniziano alle pagine 2, 19, 37, 57, 77, 97, 115 e 135. La guida e gli esercizi occupano le pagine 146 e 147. I riferimenti W usano le pagine a stampa della seconda edizione di Wilde.
 
 Il confronto interattivo di M9.04, M9.05, M9.11 e M9.12 usa i segnali di pagina 2. Il cursore modifica l’angolo delle ampiezze. Con pesi uguali la base Z dà 82% e quella ottima 90%. Con probabilità iniziale di A pari al 90% i risultati sono 96,4% e circa 96,648%.
+
+## Modulo 10
+
+Le 144 pagine coprono gli argomenti da M10.01 a M10.24. Gli otto capitoli iniziano alle pagine 2, 19, 37, 55, 73, 91, 109 e 127. La guida si trova a pagina 142 e l’indice degli esercizi a pagina 143.
+
+Il simulatore di M10.01, M10.03, M10.05, M10.19 e M10.20 mostra la popolazione eccitata ricevuta da Bob e dall’ambiente. Con p = 50% e γ = 36% controllare i risultati 32% e 18%. Selezionando l’esercizio 1 si ottengono 40,96% e 23,04%. La probabilità del più in X è 88,4%.
 
 ## Revisione di un modulo
 

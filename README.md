@@ -2,7 +2,7 @@
 
 **Marzio De Corato e Danilo Bruschi** · Università degli Studi di Milano
 
-[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 05](Slide/Modulo_05/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Studia il Modulo 09](Slide/Modulo_09/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti TeX e compilazione](Sorgenti/README.md)
+[Inizia dal Modulo 01](Slide/Modulo_01/README.md) · [Studia il Modulo 02](Slide/Modulo_02/README.md) · [Studia il Modulo 03](Slide/Modulo_03/README.md) · [Studia il Modulo 04](Slide/Modulo_04/README.md) · [Studia il Modulo 05](Slide/Modulo_05/README.md) · [Studia il Modulo 06](Slide/Modulo_06/README.md) · [Studia il Modulo 07](Slide/Modulo_07/README.md) · [Studia il Modulo 08](Slide/Modulo_08/README.md) · [Studia il Modulo 09](Slide/Modulo_09/README.md) · [Studia il Modulo 10](Slide/Modulo_10/README.md) · [Esercizi e guide](Laboratorio/README.md) · [Sorgenti TeX e compilazione](Sorgenti/README.md)
 
 ## Aprire il corso
 
@@ -25,6 +25,7 @@ Con **/** oppure **Ctrl + K** si apre la ricerca. Un numero mostra la pagina cor
 | 07 | [Protocolli e correzione degli errori](Slide/Modulo_07/Modulo_07.pdf) | [Quantum protocols](Slide/Modulo_07/Modulo_07_en.pdf) | 18 | 100 | Ars Computandi Quantica |
 | 08 | [Rumore e correzione degli errori](Slide/Modulo_08/Modulo_08.pdf) | [Noise and error correction](Slide/Modulo_08/Modulo_08_en.pdf) | 30 | 68 | Ars Computandi Quantica |
 | 09 | [Distinguibilità e misure quantistiche](Slide/Modulo_09/Modulo_09.pdf) | [State discrimination and quantum measurements](Slide/Modulo_09/Modulo_09_en.pdf) | 26 | 148 | Ars Computandi Quantica |
+| 10 | [Canali quantistici, ambiente e purificazione](Slide/Modulo_10/Modulo_10.pdf) | [Quantum channels, environment, and purification](Slide/Modulo_10/Modulo_10_en.pdf) | 24 | 144 | Ars Computandi Quantica |
 
 Le due edizioni hanno la stessa numerazione: la pagina 120 del testo inglese traduce la pagina 120 di quello italiano, con le stesse figure.
 

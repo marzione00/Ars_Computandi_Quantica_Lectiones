@@ -5555,6 +5555,571 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e convenzioni"
+    },
+    {
+      "numero": 10,
+      "titolo": "Canali quantistici, ambiente e purificazione",
+      "pdf": "Slide/Modulo_10/Modulo_10.pdf",
+      "inglese": {
+        "titolo": "Quantum channels, environment, and purification",
+        "pdf": "Slide/Modulo_10/Modulo_10_en.pdf"
+      },
+      "pagine": 144,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M10.01",
+          "titolo": "L’eccitazione e i due fili",
+          "da": 1,
+          "a": 6,
+          "letture": [
+            "w4.7"
+          ],
+          "approfondimenti": [
+            "w4.3",
+            "w5.2"
+          ]
+        },
+        {
+          "id": "M10.02",
+          "titolo": "La traccia parziale",
+          "da": 7,
+          "a": 11,
+          "letture": [
+            "w4.3"
+          ],
+          "approfondimenti": [
+            "w4.2",
+            "w5.1"
+          ]
+        },
+        {
+          "id": "M10.03",
+          "titolo": "Un ingresso in sovrapposizione",
+          "da": 12,
+          "a": 18,
+          "letture": [
+            "w5.2"
+          ],
+          "approfondimenti": [
+            "w4.3",
+            "w4.7"
+          ]
+        },
+        {
+          "id": "M10.04",
+          "titolo": "Dalle etichette alle matrici di Kraus",
+          "da": 19,
+          "a": 23,
+          "letture": [
+            "w4.4"
+          ],
+          "approfondimenti": [
+            "w5.2",
+            "w4.7"
+          ]
+        },
+        {
+          "id": "M10.05",
+          "titolo": "Coerenza, sfera di Bloch e aggiunta",
+          "da": 24,
+          "a": 28,
+          "letture": [
+            "w4.4"
+          ],
+          "approfondimenti": [
+            "w4.7",
+            "w5.2"
+          ]
+        },
+        {
+          "id": "M10.06",
+          "titolo": "Errori di fase e rilassamento",
+          "da": 29,
+          "a": 36,
+          "letture": [
+            "w4.7"
+          ],
+          "approfondimenti": [
+            "w4.4",
+            "w5.2"
+          ]
+        },
+        {
+          "id": "M10.07",
+          "titolo": "Miscele e trasposizione",
+          "da": 37,
+          "a": 41,
+          "letture": [
+            "w4.4"
+          ],
+          "approfondimenti": [
+            "w4.3",
+            "w4.2"
+          ]
+        },
+        {
+          "id": "M10.08",
+          "titolo": "La prova della coppia di Bell",
+          "da": 42,
+          "a": 48,
+          "letture": [
+            "w4.4"
+          ],
+          "approfondimenti": [
+            "w4.3",
+            "w5.1"
+          ]
+        },
+        {
+          "id": "M10.09",
+          "titolo": "La soglia del rumore uniforme",
+          "da": 49,
+          "a": 54,
+          "letture": [
+            "w4.4"
+          ],
+          "approfondimenti": [
+            "w4.7",
+            "w5.2"
+          ]
+        },
+        {
+          "id": "M10.10",
+          "titolo": "Blocchi e normalizzazione di Choi",
+          "da": 55,
+          "a": 59,
+          "letture": [
+            "w4.4"
+          ],
+          "approfondimenti": [
+            "w4.3",
+            "w5.2"
+          ]
+        },
+        {
+          "id": "M10.11",
+          "titolo": "Dallo spettro agli operatori",
+          "da": 60,
+          "a": 66,
+          "letture": [
+            "w4.4"
+          ],
+          "approfondimenti": [
+            "w5.2",
+            "w4.3"
+          ]
+        },
+        {
+          "id": "M10.12",
+          "titolo": "Tomografia con quattro ingressi",
+          "da": 67,
+          "a": 72,
+          "letture": [
+            "w4.4"
+          ],
+          "approfondimenti": [
+            "w4.7",
+            "w4.2"
+          ]
+        },
+        {
+          "id": "M10.13",
+          "titolo": "Una coppia per uno stato misto",
+          "da": 73,
+          "a": 77,
+          "letture": [
+            "w5.1"
+          ],
+          "approfondimenti": [
+            "w4.3",
+            "w9.2"
+          ]
+        },
+        {
+          "id": "M10.14",
+          "titolo": "Schmidt e dimensione del riferimento",
+          "da": 78,
+          "a": 83,
+          "letture": [
+            "w5.1"
+          ],
+          "approfondimenti": [
+            "w4.3",
+            "w5.2"
+          ]
+        },
+        {
+          "id": "M10.15",
+          "titolo": "Uhlmann e fedeltà degli stati",
+          "da": 84,
+          "a": 90,
+          "letture": [
+            "w9.2"
+          ],
+          "approfondimenti": [
+            "w5.1",
+            "w9.5"
+          ]
+        },
+        {
+          "id": "M10.16",
+          "titolo": "Dalla somma di Kraus all’isometria",
+          "da": 91,
+          "a": 96,
+          "letture": [
+            "w5.2"
+          ],
+          "approfondimenti": [
+            "w4.4",
+            "w5.1"
+          ]
+        },
+        {
+          "id": "M10.17",
+          "titolo": "Basi ambientali e strumenti",
+          "da": 97,
+          "a": 101,
+          "letture": [
+            "w5.3"
+          ],
+          "approfondimenti": [
+            "w5.2",
+            "w5.4"
+          ]
+        },
+        {
+          "id": "M10.18",
+          "titolo": "Marcatura dei cammini e correzione",
+          "da": 102,
+          "a": 108,
+          "letture": [
+            "w5.4"
+          ],
+          "approfondimenti": [
+            "w5.2",
+            "w4.7"
+          ]
+        },
+        {
+          "id": "M10.19",
+          "titolo": "Il canale complementare",
+          "da": 109,
+          "a": 114,
+          "letture": [
+            "w5.2"
+          ],
+          "approfondimenti": [
+            "w4.7",
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M10.20",
+          "titolo": "Degradabilità e simulazione",
+          "da": 115,
+          "a": 120,
+          "letture": [
+            "w5.2"
+          ],
+          "approfondimenti": [
+            "w9.1",
+            "w4.7"
+          ]
+        },
+        {
+          "id": "M10.21",
+          "titolo": "Una perdita segnalata",
+          "da": 121,
+          "a": 126,
+          "letture": [
+            "w4.7"
+          ],
+          "approfondimenti": [
+            "w5.2",
+            "w9.1"
+          ]
+        },
+        {
+          "id": "M10.22",
+          "titolo": "Fedeltà di entanglement",
+          "da": 127,
+          "a": 131,
+          "letture": [
+            "w9.5"
+          ],
+          "approfondimenti": [
+            "w9.2",
+            "w5.1"
+          ]
+        },
+        {
+          "id": "M10.23",
+          "titolo": "La misura di Bell e la media uniforme",
+          "da": 132,
+          "a": 136,
+          "letture": [
+            "w9.5"
+          ],
+          "approfondimenti": [
+            "w4.4",
+            "w9.2"
+          ]
+        },
+        {
+          "id": "M10.24",
+          "titolo": "Due errori con la stessa media",
+          "da": 137,
+          "a": 144,
+          "letture": [
+            "w9.5"
+          ],
+          "approfondimenti": [
+            "w4.7",
+            "w9.2"
+          ]
+        }
+      ],
+      "titoli": [
+        "Canali quantistici, ambiente e purificazione",
+        "Il qubit che Bob non vede più",
+        "Indice del modulo",
+        "Una trasformazione con due uscite",
+        "Un decadimento del trentasei per cento",
+        "Una mappa che conserva i prodotti interni",
+        "Chi vede il decadimento?",
+        "La matrice congiunta di un singolo ingresso",
+        "Che cosa significa ignorare un registro",
+        "La traccia parziale elemento per elemento",
+        "Uno stato puro può avere una parte mista",
+        "Un ingresso in sovrapposizione",
+        "Le due matrici da sommare",
+        "Una lettura che rivela la coerenza",
+        "La stessa preparazione vista dal campo",
+        "Due spettri che coincidono",
+        "Esercizio 1. Un segnale sbilanciato",
+        "Soluzione 1. Il contributo dell’ingresso",
+        "Le righe che descrivono lo stesso ambiente",
+        "Dall’isometria alla somma di Kraus",
+        "La somma che garantisce traccia uno",
+        "Il ramo in cui non avviene l’emissione",
+        "Il ramo in cui il campo riceve energia",
+        "La legge del decadimento di ampiezza",
+        "Una coerenza con parte immaginaria",
+        "La sfera di Bloch cambia forma",
+        "Il centro della sfera si sposta",
+        "Riportare la misura all’ingresso",
+        "Il rivelatore di Bob visto da Alice",
+        "Uno scambio casuale dei due livelli",
+        "Un errore invisibile nella base Z",
+        "Quando la visibilità ritorna",
+        "Due intervalli di decadimento",
+        "Quanto dura un’eccitazione?",
+        "Esercizio 2. Il tempo di rilassamento",
+        "Soluzione 2. Dalle frequenze al tempo",
+        "Quando una regola descrive un dispositivo?",
+        "Due ricette per la stessa matrice",
+        "Una proposta che dipende dalla ricetta",
+        "La trasposizione supera la prima prova",
+        "Una riflessione sul piano equatoriale",
+        "Un qubit rimane con Alice",
+        "Che cosa perde un controllo locale?",
+        "La differenza fra una coppia e una miscela",
+        "Trasporre soltanto il secondo fattore",
+        "Una probabilità impossibile",
+        "Il criterio di positività completa",
+        "Perché la forma di Kraus funziona",
+        "Cosa vede il riferimento dopo un decadimento?",
+        "La sostituzione con rumore uniforme",
+        "Quanto rumore basta?",
+        "Un circuito casuale sulla frontiera",
+        "Esercizio 3. Due apparati da valutare",
+        "Soluzione 3. Il limite operativo",
+        "Un solo ingresso per conoscere una mappa",
+        "I quattro blocchi della matrice di Choi",
+        "I blocchi diagonali del decadimento",
+        "Dove va il fattore di coerenza?",
+        "Una traccia parziale controlla la normalizzazione",
+        "Una matrice positiva con la traccia giusta",
+        "Ricostruire un’uscita dai blocchi",
+        "Lo spettro si legge in un quadrato",
+        "Da due vettori a due matrici",
+        "Perché basta una sonda",
+        "Quanti operatori servono davvero?",
+        "Una sonda richiede molte letture",
+        "Dal conteggio alla matrice",
+        "Separare la parte reale e quella immaginaria",
+        "Ricomporre il blocco mancante",
+        "Quando i dati escono dalla sfera",
+        "Esercizio 4. Un canale da identificare",
+        "Soluzione 4. Dal dato allo spettro",
+        "Come si ottiene uno stato misto da uno puro?",
+        "Preparare la coppia con due porte",
+        "Mettere alla prova la preparazione",
+        "Alice sceglie come leggere R",
+        "Due punti sulla stessa corda",
+        "Una formula per ogni stato",
+        "Una matrice di coefficienti per due sistemi",
+        "Un controllo con ampiezze complesse",
+        "La decomposizione di Schmidt",
+        "Ritorno al decadimento di un più",
+        "Cambiare il riferimento senza toccare A",
+        "Quanta libertà rimane?",
+        "Due stati e molte sovrapposizioni",
+        "Il teorema di Uhlmann",
+        "Perché compaiono i valori singolari",
+        "Due stati di qubit che non commutano",
+        "Esercizio 5. Una fase nascosta",
+        "Soluzione 5. Riallineare le ampiezze",
+        "Dai rami a un’unica evoluzione",
+        "La dilatazione di Stinespring",
+        "Due colonne dentro quattro dimensioni",
+        "Completare una base ortonormale",
+        "La porta completa e la sua inversa",
+        "Un circuito con due porte controllate",
+        "Cosa succede se l’ambiente non è pronto?",
+        "Un canale, due famiglie di Kraus",
+        "Quanto spesso si osserva il più?",
+        "Conservare il risultato della misura",
+        "Un ambiente che registra il cammino",
+        "La visibilità misura la sovrapposizione",
+        "Etichette ortogonali e perdita di fase",
+        "Un’altra realizzazione della stessa mappa",
+        "Cancellare l’informazione sul cammino",
+        "Recuperare un ingresso arbitrario",
+        "Esercizio 6. Il messaggio sbagliato",
+        "Soluzione 6. Una fase residua",
+        "Se tenessimo l’altro filo?",
+        "Leggere l’ambiente dai prodotti di Kraus",
+        "Il complemento è un altro decadimento",
+        "Chi distingue meglio i segni?",
+        "Dai segni ai livelli",
+        "Le due letture sono indipendenti?",
+        "Simulare l’ambiente a partire da Bob",
+        "Il parametro del secondo decadimento",
+        "Perché la soglia è esatta",
+        "Quando l’ambiente può simulare Bob",
+        "Due uscite uguali sono due copie?",
+        "Un errore che lascia un avviso",
+        "L’isometria del canale di cancellazione",
+        "Una matrice con tre livelli",
+        "Simulare la perdita con una seconda perdita",
+        "Cosa vale un avviso per Bob?",
+        "Esercizio 7. Un collegamento con molte perdite",
+        "Soluzione 7. Conservare sette dati su tredici",
+        "Quanto è fedele una memoria quantistica?",
+        "Il caso peggiore per il decadimento",
+        "La fedeltà di entanglement",
+        "Una traccia per ogni ramo",
+        "Una prova per ogni intensità di rumore",
+        "Come misurare la fedeltà con due porte",
+        "Dove finiscono gli altri conteggi?",
+        "La media su tutti gli ingressi puri",
+        "Perché bastano sei stati",
+        "Una relazione fra le due fedeltà",
+        "La stessa media può nascondere errori diversi",
+        "Due errori di fase con lo stesso esito iniziale",
+        "Lo stesso errore agisce due volte",
+        "Esercizio 8. Dalla sonda alla memoria",
+        "Soluzione 8. Due numeri per lo spettro",
+        "Guida alla lettura",
+        "Esercizi e soluzioni",
+        "Fonti e convenzioni"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Il qubit che Bob non vede più",
+          "codice": "01"
+        },
+        {
+          "inizio": 19,
+          "titolo": "Le righe che descrivono lo stesso ambiente",
+          "codice": "02"
+        },
+        {
+          "inizio": 37,
+          "titolo": "Quando una regola descrive un dispositivo?",
+          "codice": "03"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Un solo ingresso per conoscere una mappa",
+          "codice": "04"
+        },
+        {
+          "inizio": 73,
+          "titolo": "Come si ottiene uno stato misto da uno puro?",
+          "codice": "05"
+        },
+        {
+          "inizio": 91,
+          "titolo": "Dai rami a un’unica evoluzione",
+          "codice": "06"
+        },
+        {
+          "inizio": 109,
+          "titolo": "Se tenessimo l’altro filo?",
+          "codice": "07"
+        },
+        {
+          "inizio": 127,
+          "titolo": "Quanto è fedele una memoria quantistica?",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Sistema e ambiente",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 19,
+          "titolo": "Operatori di Kraus",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 37,
+          "titolo": "Positività completa",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Matrice di Choi",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 73,
+          "titolo": "Purificazione",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 91,
+          "titolo": "Dilatazione isometrica",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 109,
+          "titolo": "Canale complementare",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 127,
+          "titolo": "Fedeltà di un canale",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e convenzioni"
     }
   ],
   "libri": {
@@ -7068,6 +7633,38 @@ window.CORSO = {
       "stampa": [
         508,
         512
+      ]
+    },
+    "w4.3": {
+      "libro": "W",
+      "sezione": "4.3",
+      "stampa": [
+        117,
+        129
+      ]
+    },
+    "w5.2": {
+      "libro": "W",
+      "sezione": "5.2",
+      "stampa": [
+        168,
+        179
+      ]
+    },
+    "w5.4": {
+      "libro": "W",
+      "sezione": "5.4",
+      "stampa": [
+        180,
+        181
+      ]
+    },
+    "w9.5": {
+      "libro": "W",
+      "sezione": "9.5",
+      "stampa": [
+        260,
+        265
       ]
     }
   },

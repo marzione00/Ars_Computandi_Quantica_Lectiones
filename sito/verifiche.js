@@ -823,5 +823,101 @@ window.VERIFICHE = {
   "M9.26": [
     "Uno stato ha fedeltà almeno 0,96 con il riferimento. Quanto spesso si può distinguerlo dal riferimento a pesi uguali?",
     "La distanza è al più √0,04 = 0,2. Il successo è quindi al più 0,6."
+  ],
+  "M10.01": [
+    "Se la probabilità di salto è 0,36, quali ampiezze accompagnano 10 e 01 per un ingresso eccitato?",
+    "Per 10 prendiamo la radice della sopravvivenza, √0,64 = 0,8. Per 01 la radice di 0,36 vale 0,6. I quadrati sommano a uno."
+  ],
+  "M10.02": [
+    "Perché Bob vede una miscela se la coppia è pura?",
+    "Le etichette ambientali 0 e 1 sono ortogonali. Tracciando E il termine incrociato si annulla. La purezza locale vale 0,36² + 0,64² = 0,5392."
+  ],
+  "M10.03": [
+    "Con il più in ingresso, quanto valgono le popolazioni eccitate di B ed E?",
+    "La popolazione iniziale è 0,5. Bob ne trattiene 0,64 × 0,5 = 0,32. Il campo riceve 0,36 × 0,5 = 0,18."
+  ],
+  "M10.04": [
+    "Come si verifica la conservazione della traccia?",
+    "Somma i prodotti K†K. Le diagonali (1, 0,64) e (0, 0,36) danno insieme (1, 1). Gli elementi fuori diagonale sono nulli."
+  ],
+  "M10.05": [
+    "Che cosa diventa la coerenza 0,2 − 0,3i con decadimento 0,36?",
+    "La radice della sopravvivenza è 0,8. Moltiplicando entrambe le componenti si ottiene 0,16 − 0,24i."
+  ],
+  "M10.06": [
+    "Due decadimenti indipendenti del 20% danno una perdita del 40%?",
+    "Dopo ogni intervallo resta l’80% di quanto era presente. La sopravvivenza finale è 0,8² = 0,64 e la perdita è il 36%."
+  ],
+  "M10.07": [
+    "Come cambia un vettore di Bloch sotto trasposizione?",
+    "L’elemento (x − iy)/2 diventa (x + iy)/2. Cambia segno soltanto y e la lunghezza resta invariata."
+  ],
+  "M10.08": [
+    "Quanto pesa il singoletto dopo la trasposizione parziale della coppia Φ⁺?",
+    "Il blocco centrale scambia 01 e 10 e dimezza le ampiezze. Il singoletto cambia segno e ha autovalore −1/2. Una probabilità negativa esclude il canale."
+  ],
+  "M10.09": [
+    "Quanto può pesare la trasposizione nella combinazione con la sostituzione uniforme?",
+    "Il singoletto pesa (1 − 3η)/4, quindi η ≤ 1/3. Al bordo bastano I, X e Z con uguale probabilità."
+  ],
+  "M10.10": [
+    "Il canale di un qubit ha una matrice di Choi di traccia uno o due?",
+    "Con il vettore non normalizzato la traccia è due. Il vero stato della sonda è J/2. Per verificare la conservazione della traccia controlla che la traccia parziale su B dia l’identità."
+  ],
+  "M10.11": [
+    "Se J ha autovalori 1,64 e 0,36 e due zeri, quanti operatori di Kraus servono al minimo?",
+    "Il rango è due. Ogni vettore pesato con la radice dell’autovalore produce un operatore. Un solo vettore darebbe rango al più uno."
+  ],
+  "M10.12": [
+    "Con frequenze positive 0,5 in X e 0,9 in Y, quanto vale la coerenza?",
+    "Calcola x = 2 × 0,5 − 1 = 0 e y = 2 × 0,9 − 1 = 0,8. L’elemento in alto a destra vale (x − iy)/2 = −0,4i."
+  ],
+  "M10.13": [
+    "Come prepari una ridotta diagonale con pesi 0,8 e 0,2?",
+    "Assegna le ampiezze √0,8 e √0,2 ai vettori 00 e 11. Tracciando il primo registro scompaiono le coerenze fra le due etichette."
+  ],
+  "M10.14": [
+    "Quante dimensioni servono per purificare uno stato con spettro 0,7, 0,2, 0,1 e 0?",
+    "I tre pesi positivi richiedono tre etichette ortogonali. Una purificazione con tre termini di Schmidt raggiunge il minimo."
+  ],
+  "M10.15": [
+    "Quanto vale la fedeltà fra lo stato diagonale di pesi 0,8 e 0,2 e I/2?",
+    "Allinea le etichette. La somma √0,4 + √0,1 vale 3/√10 e il suo quadrato vale 0,9."
+  ],
+  "M10.16": [
+    "Perché un’isometria da due a quattro dimensioni non è un’unitaria?",
+    "Il prodotto V†V è l’identità in due dimensioni. Il prodotto VV† proietta su un sottospazio di dimensione due e ha traccia due invece di quattro."
+  ],
+  "M10.17": [
+    "Con il più in ingresso e decadimento 0,36 quanto pesa il più nella lettura X di E?",
+    "Somma le due colonne di ramo e dividi per √2. Ottieni (0,8, 0,4). Il peso vale 0,8² + 0,4² = 0,8."
+  ],
+  "M10.18": [
+    "Se le etichette hanno sovrapposizione reale 0,6, quanto spesso si ritrova il più iniziale?",
+    "La coerenza passa da 0,5 a 0,3. Sommandola a 0,5 si ottiene una probabilità di 0,8."
+  ],
+  "M10.19": [
+    "Quale canale descrive E quando il decadimento di Bob è 0,36?",
+    "E trattiene il 36% dell’eccitazione. Il suo parametro di decadimento è 1 − 0,36 = 0,64. La coerenza viene moltiplicata per 0,6."
+  ],
+  "M10.20": [
+    "Come puoi ottenere l’uscita di E da quella di Bob con decadimento 0,36?",
+    "Il secondo passaggio deve conservare 0,36/0,64 = 0,5625 delle eccitazioni. Imposta il decadimento aggiuntivo a 0,4375."
+  ],
+  "M10.21": [
+    "Con cancellazione 0,25 come riduci 750 dati ricevuti a 250?",
+    "Mantieni ciascun dato con probabilità 250/750 = 1/3. Cancella con probabilità 2/3 e conserva gli avvisi già presenti."
+  ],
+  "M10.22": [
+    "Per il decadimento di esempio, quanto vale la fedeltà di entanglement su I/2?",
+    "Le tracce degli operatori di Kraus sono 1,8 e 0. La somma dei quadrati divisa per quattro dà 0,81."
+  ],
+  "M10.23": [
+    "Come si passa da 810 successi di Bell su mille alla fedeltà media del qubit?",
+    "Stima la fedeltà di entanglement con 0,81. Inserisci il valore in (2 × 0,81 + 1)/3 e ottieni circa 0,87333."
+  ],
+  "M10.24": [
+    "Dopo due applicazioni, cosa distingue la rotazione dalla Z casuale dell’esempio?",
+    "La rotazione raddoppia l’angolo e dà (1 + 0,28)/2 = 0,64. Due errori indipendenti si compensano con probabilità 0,9² + 0,1² = 0,82."
   ]
 };
