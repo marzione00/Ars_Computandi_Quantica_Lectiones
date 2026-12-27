@@ -69,6 +69,8 @@ Il [percorso del Modulo 08](Slide/Modulo_08/README.md) segue i 30 argomenti dell
 
 [LAB 04 — Primitive algoritmiche in codice](Slide/Lab_04/README.md) · [PDF italiano](Slide/Lab_04/Lab_04.pdf) · [English PDF](Slide/Lab_04/Lab_04_en.pdf) · [Cinque attività NumPy in italiano e inglese](Slide/Lab_04/lab01_21_primitive_algoritmi_espliciti.ipynb). Le due edizioni hanno 26 pagine corrispondenti.
 
+[Qiskit – Circuiti e algoritmi](Slide/Guida_Qiskit/README.md) · [PDF italiano](Slide/Guida_Qiskit/Guida_Qiskit.pdf) · [English PDF](Slide/Guida_Qiskit/Guida_Qiskit_en.pdf) · [58 programmi Python](Laboratorio/Guida_Qiskit_materiali/Guida_Qiskit/esempi/). Le due edizioni hanno 154 pagine corrispondenti.
+
 ## Sorgenti TeX
 
 La cartella [Sorgenti](Sorgenti/) contiene un file per ciascun modulo, la versione inglese dello stesso file (`Modulo_NN_en.tex`) e una sottocartella `comune` con disegni, caratteri e marchio. Con TeX Live o MiKTeX, dalla cartella `Sorgenti` il comando `latexmk Modulo_05.tex` produce il PDF del quinto modulo. La [guida](Sorgenti/README.md) descrive anche l’uso con Overleaf. Nel sito la stessa cartella è accessibile dalla voce **Sorgenti**.

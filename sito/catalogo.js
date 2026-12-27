@@ -6522,8 +6522,17 @@ window.CORSO = {
       "lingua": "en"
     },
     {
-      "titolo": "Guida a Qiskit",
-      "pdf": "Laboratorio/Guida_Qiskit_materiali/Guida_Qiskit/Guida_Qiskit.pdf"
+      "titolo": "Qiskit – Circuiti e algoritmi",
+      "pdf": "Slide/Guida_Qiskit/Guida_Qiskit.pdf",
+      "tex": "Sorgenti/Guida_Qiskit.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Qiskit – Circuits and algorithms (EN)",
+      "pdf": "Slide/Guida_Qiskit/Guida_Qiskit_en.pdf",
+      "tex": "Sorgenti/Guida_Qiskit_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Guida_Qiskit/Guida_Qiskit_Esempi.zip"
     },
     {
       "titolo": "Guida a Q#",

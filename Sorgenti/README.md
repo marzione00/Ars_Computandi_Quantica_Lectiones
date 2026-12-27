@@ -8,6 +8,8 @@ Il laboratorio LAB 01 usa `Lab_01.tex` e `Lab_01_en.tex`, il medesimo archivio g
 
 [LAB 04 — Primitive algoritmiche in codice](../Slide/Lab_04/README.md) · [Lab_04.tex](Lab_04.tex) · [Lab_04_en.tex](Lab_04_en.tex). Le due edizioni hanno 26 pagine. Per compilarle dalla radice usare `python strumenti/compila.py --lab 4 --lingua tutte`. Le figure hanno il prefisso `lab04:`.
 
+[Qiskit – Circuiti e algoritmi](../Slide/Guida_Qiskit/README.md) · [Guida_Qiskit.tex](Guida_Qiskit.tex) · [Guida_Qiskit_en.tex](Guida_Qiskit_en.tex). Dalla radice compilare entrambe le lingue con `python strumenti/compila.py --guida qiskit --lingua tutte`. Le figure condivise hanno il prefisso `qiskit:`.
+
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
 Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
@@ -18,6 +20,8 @@ Sorgenti/
 ├── Modulo_01_en.tex … _08_en.tex   gli stessi moduli in inglese
 ├── Lab_01.tex … Lab_04.tex         laboratori in italiano
 ├── Lab_01_en.tex … Lab_04_en.tex   laboratori in inglese
+├── Guida_Qiskit.tex                guida in italiano
+├── Guida_Qiskit_en.tex             guida in inglese
 ├── comune/
 │   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze

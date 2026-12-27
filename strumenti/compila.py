@@ -11,14 +11,18 @@ SORGENTI = ROOT / "Sorgenti"
 SLIDE = ROOT / "Slide"
 
 
-def compila(numero, lingua="it", lab=False):
-    modulo = f"Lab_{numero:02d}" if lab else f"Modulo_{numero:02d}"
+def compila(numero, lingua="it", lab=False, guida=None):
+    if guida == "qiskit":
+        modulo = "Guida_Qiskit"
+    else:
+        modulo = f"Lab_{numero:02d}" if lab else f"Modulo_{numero:02d}"
     nome = modulo if lingua == "it" else f"{modulo}_{lingua}"
     tex = (SORGENTI / (nome + ".tex")).read_text(encoding="utf-8")
     archivio = (SORGENTI / "comune" / "grafici.tex").read_text(encoding="utf-8")
     chiavi = {k for k in re.findall(r"\\Grafico\{([^}]+)\}", tex) if '#' not in k}
-    if lab:
-        chiavi.update(f"lab{numero:02d}:"+k for k in re.findall(r"\\LabFig(?:Large)?\{([^}]+)\}",tex) if '#' not in k)
+    if lab or guida:
+        prefisso = guida if guida else f"lab{numero:02d}"
+        chiavi.update(prefisso+":"+k for k in re.findall(r"\\LabFig(?:Large)?\{([^}]+)\}",tex) if '#' not in k)
     for chiave in chiavi:
         if archivio.count("grafico@" + chiave + r"\endcsname") != 1:
             raise SystemExit(f"Grafico assente o duplicato in grafici.tex — {chiave}")
@@ -56,6 +60,7 @@ def main():
     scelta.add_argument("--modulo", type=int, choices=range(1, 9), default=1,
                         help="Numero del modulo da compilare (predefinito 1)")
     scelta.add_argument("--lab", type=int, choices=(1, 2, 3, 4), help="Compila il laboratorio 01, 02, 03 o 04")
+    scelta.add_argument("--guida", choices=("qiskit",), help="Compila la guida a Qiskit")
     scelta.add_argument("--tutti", action="store_true", help="Compila gli otto moduli")
     parser.add_argument("--lingua", choices=("it", "en", "tutte"), default="it",
                         help="Edizione da compilare: italiana (predefinita), inglese o entrambe")
@@ -63,6 +68,10 @@ def main():
     if not shutil.which("xelatex"):
         raise SystemExit("Installare XeLaTeX con Beamer, TikZ, adjustbox e unicode-math.")
     lingue = ("it", "en") if args.lingua == "tutte" else (args.lingua,)
+    if args.guida:
+        for lingua in lingue:
+            compila(None, lingua, guida=args.guida)
+        return
     if args.lab:
         for lingua in lingue:
             compila(args.lab, lingua, lab=True)

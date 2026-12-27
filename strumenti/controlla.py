@@ -178,10 +178,12 @@ def main():
         local(q["pdf"])
         if q.get("tex"):
             local(q["tex"])
+        if q.get("programmi"):
+            local(q["programmi"])
         if q.get("notebook"):
             local(q["notebook"])
-    for numero, pagine in ((1, 98), (2, 34), (3, 94), (4, 26)):
-        modulo = f"Lab_{numero:02d}"
+    dispense = {"Lab_01": 98, "Lab_02": 34, "Lab_03": 94, "Lab_04": 26, "Guida_Qiskit": 154}
+    for modulo, pagine in dispense.items():
         sorgenti = []
         for suffisso in ("", "_en"):
             nome = modulo + suffisso
@@ -189,6 +191,9 @@ def main():
             labels = re.findall(r"\\begin\{frame\}\[(?:fragile,)?label=([^\]]+)\]", tex)
             check(len(set(labels)) == len(labels) == pagine, f"{nome}: identificativi")
             blocchi = re.findall(r"\\begin\{lstlisting\}.*?\\end\{lstlisting\}", tex, re.S)
+            if modulo == "Guida_Qiskit":
+                blocchi = re.findall(r"^\\Q(?:Code|Out)Line\{.*\}$", tex, re.M)
+                check(len(blocchi) == 784, f"{nome}: righe degli estratti e dei terminali")
             figure = re.findall(r"\\LabFig(?:Large)?\{([^}]+)\}", tex)
             sorgenti.append((labels, blocchi, figure))
             pdf = local(f"Slide/{modulo}/{nome}.pdf")
@@ -201,7 +206,7 @@ def main():
                             if link["kind"] in (1, 4):
                                 dest = link.get("page", -1)
                                 check(0 <= dest < pagine, f"{nome}: destinazione pagina {i}")
-                                if link.get("nameddest", "").startswith("lab"):
+                                if link.get("nameddest", "").startswith(("lab", "qiskit-")):
                                     check(link["nameddest"] == labels[dest], f"{nome}: rinvio pagina {i}")
         check(sorgenti[0] == sorgenti[1], f"{modulo}: identificativi, listati e figure IT/EN")
     print(f'{len(data["moduli"])} moduli, {len(ids)} argomenti, {len(tests)} verifiche, '

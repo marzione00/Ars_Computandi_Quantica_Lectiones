@@ -12,7 +12,9 @@
 
 Le guide introducono gli ambienti di lavoro. Per ogni problema sono disponibili il testo e lo svolgimento separato.
 
-[Guida a Qiskit](Guida_Qiskit_materiali/Guida_Qiskit/Guida_Qiskit.pdf) · [Guida a Q#](Guida_QSharp_materiali/Guida_QSharp/Guida_QSharp.pdf) · [Tutti i problemi](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/Raccolta_completa.pdf) · [Soluzionario](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Soluzionario_completo.pdf) · [Domande di discussione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Appendice_domande.pdf)
+[Qiskit – Circuiti e algoritmi](../Slide/Guida_Qiskit/README.md) · [PDF italiano](../Slide/Guida_Qiskit/Guida_Qiskit.pdf) · [English PDF](../Slide/Guida_Qiskit/Guida_Qiskit_en.pdf) · [58 programmi Python](Guida_Qiskit_materiali/Guida_Qiskit/esempi/)
+
+[Guida a Q#](Guida_QSharp_materiali/Guida_QSharp/Guida_QSharp.pdf) · [Tutti i problemi](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/Raccolta_completa.pdf) · [Soluzionario](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Soluzionario_completo.pdf) · [Domande di discussione](QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Appendice_domande.pdf)
 
 | Codice | Argomento | Materiali |
 | --- | --- | --- |
