@@ -11,12 +11,15 @@ SORGENTI = ROOT / "Sorgenti"
 SLIDE = ROOT / "Slide"
 
 
-def compila(numero, lingua="it"):
-    modulo = f"Modulo_{numero:02d}"
+def compila(numero, lingua="it", lab=False):
+    modulo = f"Lab_{numero:02d}" if lab else f"Modulo_{numero:02d}"
     nome = modulo if lingua == "it" else f"{modulo}_{lingua}"
     tex = (SORGENTI / (nome + ".tex")).read_text(encoding="utf-8")
     archivio = (SORGENTI / "comune" / "grafici.tex").read_text(encoding="utf-8")
-    for chiave in set(re.findall(r"\\Grafico\{([^}]+)\}", tex)):
+    chiavi = {k for k in re.findall(r"\\Grafico\{([^}]+)\}", tex) if '#' not in k}
+    if lab:
+        chiavi.update(f"lab{numero:02d}:"+k for k in re.findall(r"\\LabFig(?:Large)?\{([^}]+)\}",tex) if '#' not in k)
+    for chiave in chiavi:
         if archivio.count("grafico@" + chiave + r"\endcsname") != 1:
             raise SystemExit(f"Grafico assente o duplicato in grafici.tex — {chiave}")
     target = SLIDE / modulo / (nome + ".pdf")
@@ -42,6 +45,7 @@ def compila(numero, lingua="it"):
         pages = re.search(r"Output written on .*? \((\d+) pages?", log)
         if not pages or int(pages[1]) != count:
             raise SystemExit(f"Verificare il numero di pagine atteso ({count}).")
+        target.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(stage / (nome + ".pdf"), target)
         print(f"{target.relative_to(ROOT)} pronto, {count} pagine.")
 
@@ -51,6 +55,7 @@ def main():
     scelta = parser.add_mutually_exclusive_group()
     scelta.add_argument("--modulo", type=int, choices=range(1, 9), default=1,
                         help="Numero del modulo da compilare (predefinito 1)")
+    scelta.add_argument("--lab", type=int, choices=(1, 2, 3), help="Compila il laboratorio 01, 02 o 03")
     scelta.add_argument("--tutti", action="store_true", help="Compila gli otto moduli")
     parser.add_argument("--lingua", choices=("it", "en", "tutte"), default="it",
                         help="Edizione da compilare: italiana (predefinita), inglese o entrambe")
@@ -58,6 +63,10 @@ def main():
     if not shutil.which("xelatex"):
         raise SystemExit("Installare XeLaTeX con Beamer, TikZ, adjustbox e unicode-math.")
     lingue = ("it", "en") if args.lingua == "tutte" else (args.lingua,)
+    if args.lab:
+        for lingua in lingue:
+            compila(args.lab, lingua, lab=True)
+        return
     for numero in range(1, 9) if args.tutti else (args.modulo,):
         for lingua in lingue:
             compila(numero, lingua)

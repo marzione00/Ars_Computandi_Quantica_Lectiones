@@ -1,5 +1,11 @@
 # Dispense del corso
 
+**Laboratorio:** [LAB 01 — Setup, NumPy e convenzioni operative](Lab_01/README.md) · [PDF italiano](Lab_01/Lab_01.pdf) · [English PDF](Lab_01/Lab_01_en.pdf).
+
+**Laboratorio:** [LAB 02 — Qiskit e Q#](Lab_02/README.md) · [PDF italiano](Lab_02/Lab_02.pdf) · [English PDF](Lab_02/Lab_02_en.pdf).
+
+**Laboratorio:** [LAB 03 — C++ e diagnostica delle misure](Lab_03/README.md) · [PDF italiano](Lab_03/Lab_03.pdf) · [English PDF](Lab_03/Lab_03_en.pdf) · [Sei esercizi svolti in italiano e inglese](Lab_03/Lab_03_Esercizi.ipynb).
+
 [Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |
@@ -49,3 +55,4 @@ L’ottavo modulo è una nuova dispensa di 68 pagine, suddivisa in cinque capito
 I precedenti documenti di verifica e le specifiche del tema Seminario sono descritti nell’[archivio](../archivio/README.md).
 
 [Indicazioni editoriali](AGENTS.md) · [Procedura di aggiornamento del sito](../sito/README.md)
+

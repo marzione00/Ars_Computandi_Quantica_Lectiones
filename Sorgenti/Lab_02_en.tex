@@ -1,0 +1,885 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{02}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily LAB 02\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{lab02-p002}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Cap. prec.}{Prev. ch.}}\qquad\hyperlink{\Successivo}{\Lingua{Cap. succ.}{Next ch.}}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{lab02-p034}{LAB 02\quad \Lingua{Fonti}{Sources}}}}
+
+
+\usepackage{listings}
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{lab02-p002}
+\newcommand{\Successivo}{lab02-p002}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\lstdefinestyle{basecourse}{basicstyle=\ttfamily\fontsize{8.45}{10.1}\selectfont\color{chiaro},backgroundcolor=\color{cella},frame=single,rulecolor=\color{bordo},framerule=.4pt,framesep=4pt,xleftmargin=7pt,xrightmargin=7pt,aboveskip=3pt,belowskip=3pt,columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,tabsize=4,numbers=none,keywordstyle=\color{azzurro},commentstyle=\color{menta},stringstyle=\color{ambra}}
+\lstdefinestyle{pythoncourse}{style=basecourse,language=Python,numbers=left,numberstyle=\color{grigio}\ttfamily\fontsize{6}{7}\selectfont,numbersep=5pt,xleftmargin=17pt}
+\lstdefinelanguage{QSharp}{morekeywords={operation,function,use,return,Result,Qubit,Adjoint,Controlled,Double,Unit,Adj,Ctl,is,if,for,let,mutable,set,within,apply},sensitive=true,morecomment=[l]{//},morestring=[b]"}
+\lstdefinestyle{qsharpcourse}{style=basecourse,language=QSharp,numbers=left,numberstyle=\color{grigio}\ttfamily\fontsize{6}{7}\selectfont,numbersep=5pt,xleftmargin=17pt}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newenvironment{nucleo}[1][\Lingua{Nucleo concettuale}{Core idea}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{metodobox}[1][\Lingua{Metodo}{Method}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{formulabox}[1][\Lingua{Relazioni}{Relationships}]{\LabHeading{menta}{#1}}{\par}
+\newenvironment{esempio}[1][\Lingua{Esempio}{Example}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{analogia}[1][\Lingua{Analogia}{Analogy}]{\LabHeading{menta}{#1}}{\par}
+\newenvironment{errorebox}[1][\Lingua{Attenzione}{Caution}]{\LabHeading{ambra}{#1}}{\par}
+\newenvironment{obiettivi}[1][\Lingua{Obiettivi}{Objectives}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{codicebox}[1][\Lingua{Codice}{Code}]{\LabHeading{ambra}{#1}}{\par}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{28}\raggedright\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{lab02:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{lab02:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\hypersetup{pdftitle={LAB 02. Qiskit and Q\#},pdfauthor={Marzio De Corato and Danilo Bruschi},pdfsubject={Quantum and post-quantum computing. CC BY-NC-SA 4.0},pdflang={en-US},pdfstartview=Fit}
+\begin{document}
+
+
+% CAPITOLO 0 — CONTENTS
+
+
+% SLIDE [lab02-p001] — Qiskit and Q\#
+% QA14 LAB_02_qiskit_qsharp.tex, righe 41-62
+\renewcommand{\ParteCorrente}{CONTENTS}
+\renewcommand{\Precedente}{lab02-p002}\renewcommand{\Successivo}{lab02-p003}
+\pdfbookmark[0]{Qiskit and Q\#}{lab02.bookmark.001}
+\begin{frame}[label=lab02-p001]{Qiskit and Q\#}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily LAB 02\quad/\quad LABORATORY}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{862}{181}{345}
+\Scrivi{51}{275}{74}{chiaro}{\TitoliACQ Qiskit and \textcolor{azzurro}{Q\#}}
+\Scrivi{55}{414}{28}{testo}{Circuits, measurements, and qubit reuse}
+\Scrivi{55}{495}{23.33}{secondario}{Quantum and post-quantum computing}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [lab02-p002] — Contents
+% QA14 LAB_02_qiskit_qsharp.tex, righe 66-67, 206-207
+\renewcommand{\ParteCorrente}{CONTENTS}
+\renewcommand{\Precedente}{lab02-p002}\renewcommand{\Successivo}{lab02-p003}
+\pdfbookmark[0]{Contents}{lab02.bookmark.002}
+\begin{frame}[label=lab02-p002]{Contents}
+\begin{PaginaACQ}\IntestazioneACQ{2}\Scrivi{50}{122}{46}{chiaro}{\TitoliACQ Contents}
+\Scrivi{51}{194}{22}{azzurro}{\ttfamily\hyperlink{lab02-p003}{01}}
+\Scrivi{114}{194}{26}{chiaro}{\RubricheACQ\hyperlink{lab02-p003}{\adjustbox{max width=455\ACQu}{The first circuit}}}
+\Scrivi{593}{194}{23}{secondario}{\hyperlink{lab02-p003}{\adjustbox{max width=530\ACQu}{Final state and the HZH identity}}}
+\Scrivi[east]{1227}{194}{21}{azzurro}{\ttfamily\hyperlink{lab02-p003}{03}}
+\Linea[griglia]{51}{224}{1227}{224}{1.2}
+\Scrivi{51}{258}{22}{azzurro}{\ttfamily\hyperlink{lab02-p008}{02}}
+\Scrivi{114}{258}{26}{chiaro}{\RubricheACQ\hyperlink{lab02-p008}{\adjustbox{max width=455\ACQu}{From circuits to counts}}}
+\Scrivi{593}{258}{23}{secondario}{\hyperlink{lab02-p008}{\adjustbox{max width=530\ACQu}{Interferometer and fluctuations}}}
+\Scrivi[east]{1227}{258}{21}{azzurro}{\ttfamily\hyperlink{lab02-p008}{08}}
+\Linea[griglia]{51}{288}{1227}{288}{1.2}
+\Scrivi{51}{322}{22}{azzurro}{\ttfamily\hyperlink{lab02-p014}{03}}
+\Scrivi{114}{322}{26}{chiaro}{\RubricheACQ\hyperlink{lab02-p014}{\adjustbox{max width=455\ACQu}{Operators and states}}}
+\Scrivi{593}{322}{23}{secondario}{\hyperlink{lab02-p014}{\adjustbox{max width=530\ACQu}{Matrices and Bloch vectors}}}
+\Scrivi[east]{1227}{322}{21}{azzurro}{\ttfamily\hyperlink{lab02-p014}{14}}
+\Linea[griglia]{51}{352}{1227}{352}{1.2}
+\Scrivi{51}{386}{22}{azzurro}{\ttfamily\hyperlink{lab02-p018}{04}}
+\Scrivi{114}{386}{26}{chiaro}{\RubricheACQ\hyperlink{lab02-p018}{\adjustbox{max width=455\ACQu}{Programming in Q\#}}}
+\Scrivi{593}{386}{23}{secondario}{\hyperlink{lab02-p018}{\adjustbox{max width=530\ACQu}{Types, operations, and measurement}}}
+\Scrivi[east]{1227}{386}{21}{azzurro}{\ttfamily\hyperlink{lab02-p018}{18}}
+\Linea[griglia]{51}{416}{1227}{416}{1.2}
+\Scrivi{51}{450}{22}{azzurro}{\ttfamily\hyperlink{lab02-p024}{05}}
+\Scrivi{114}{450}{26}{chiaro}{\RubricheACQ\hyperlink{lab02-p024}{\adjustbox{max width=455\ACQu}{Inspecting the state}}}
+\Scrivi{593}{450}{23}{secondario}{\hyperlink{lab02-p024}{\adjustbox{max width=530\ACQu}{Amplitudes and relative phases}}}
+\Scrivi[east]{1227}{450}{21}{azzurro}{\ttfamily\hyperlink{lab02-p024}{24}}
+\Linea[griglia]{51}{480}{1227}{480}{1.2}
+\Scrivi{51}{514}{22}{azzurro}{\ttfamily\hyperlink{lab02-p027}{06}}
+\Scrivi{114}{514}{26}{chiaro}{\RubricheACQ\hyperlink{lab02-p027}{\adjustbox{max width=455\ACQu}{Inversion and release}}}
+\Scrivi{593}{514}{23}{secondario}{\hyperlink{lab02-p027}{\adjustbox{max width=530\ACQu}{Controls and qubit reuse}}}
+\Scrivi[east]{1227}{514}{21}{azzurro}{\ttfamily\hyperlink{lab02-p027}{27}}
+\Linea[griglia]{51}{544}{1227}{544}{1.2}
+\Scrivi{51}{578}{22}{azzurro}{\ttfamily\hyperlink{lab02-p034}{F}}
+\Scrivi{114}{578}{26}{chiaro}{\RubricheACQ\hyperlink{lab02-p034}{\adjustbox{max width=455\ACQu}{Sources}}}
+\Scrivi{593}{578}{23}{secondario}{\hyperlink{lab02-p034}{\adjustbox{max width=530\ACQu}{Documentation and versions}}}
+\Scrivi[east]{1227}{578}{21}{azzurro}{\ttfamily\hyperlink{lab02-p034}{34}}
+\Linea[griglia]{51}{608}{1227}{608}{1.2}
+\end{PaginaACQ}
+\end{frame}
+
+% CAPITOLO 1 — QISKIT
+
+
+% SLIDE [lab02-p003] — The same gate in both environments
+% QA14 LAB_02_qiskit_qsharp.tex, righe 66-72
+\renewcommand{\ParteCorrente}{QISKIT}
+\renewcommand{\Precedente}{lab02-p002}\renewcommand{\Successivo}{lab02-p008}
+\pdfbookmark[0]{The same gate in both environments}{lab02.bookmark.003}
+\begin{frame}[label=lab02-p003]{The same gate in both environments}
+\Testata{3}{The same gate in both environments}
+\begin{LabContent}
+In LAB 01 we added the amplitudes of different paths. Starting again from $\ket0$, we compare two instructions that prepare the same superposition.
+\LabFigLarge{due-linguaggi}{156}
+Qiskit is a Python library widely used beyond this course. A single call can hide many steps in the calculation.
+\par\textbf{Verification method.} Before accepting a library result, derive it by hand or reproduce it with elementary NumPy operations.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p004] — Circuits, simulation, and results in Qiskit
+% QA14 LAB_02_qiskit_qsharp.tex, righe 74-87
+\renewcommand{\ParteCorrente}{QISKIT}
+\renewcommand{\Precedente}{lab02-p002}\renewcommand{\Successivo}{lab02-p008}
+\pdfbookmark[1]{Circuits, simulation, and results in Qiskit}{lab02.bookmark.004}
+\begin{frame}[label=lab02-p004]{Circuits, simulation, and results in Qiskit}
+\Testata{4}{Circuits, simulation, and results in Qiskit}
+\begin{LabContent}
+A circuit describes operations in time order. We can track their effect on amplitudes or simulate a series of measurements.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Object}&\textbf{Available information}\\\midrule
+\texttt{QuantumCircuit(n,m)} & $n$ qubits and $m$ classical bits that store the outcomes.\\
+\texttt{Statevector} & Complex amplitudes of the ideal state after the gates and before measurement.\\
+\texttt{AerSimulator} & With measurements and \texttt{get\_counts()}, counts by bit string, comparable to device results.\\\bottomrule
+\end{tabularx}
+\par\medskip
+A single measurement on a physical device gives one outcome. Reconstructing the state up to a global phase requires repeated preparations and measurements in different bases.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p005] — Three gates take zero to one
+% QA14 LAB_02_qiskit_qsharp.tex, righe 89, 96-99
+\renewcommand{\ParteCorrente}{QISKIT}
+\renewcommand{\Precedente}{lab02-p002}\renewcommand{\Successivo}{lab02-p008}
+\pdfbookmark[1]{Three gates take zero to one}{lab02.bookmark.005}
+\begin{frame}[label=lab02-p005]{Three gates take zero to one}
+\Testata{5}{Three gates take zero to one}
+\begin{LabContent}
+Recall the identity $HZH=X$ from Chapter 1. Read the gates from left to right on the wire and apply matrices to column vectors from right to left.
+\LabFigLarge{hzh}{91}
+The $Z$ gate reverses the sign of the $\ket1$ component. The final $H$ recombines the two paths according to the rules from LAB 01.
+\[
+ H\ket-=\frac{H\ket0-H\ket1}{\sqrt2}
+ =\frac{(\ket0+\ket1)-(\ket0-\ket1)}{2}=\ket1.
+\]
+The amplitudes for $\ket0$ cancel. Those for $\ket1$ add up to one.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p006] — The state vector before measurement
+% QA14 LAB_02_qiskit_qsharp.tex, righe 91-100
+\renewcommand{\ParteCorrente}{QISKIT}
+\renewcommand{\Precedente}{lab02-p002}\renewcommand{\Successivo}{lab02-p008}
+\pdfbookmark[1]{The state vector before measurement}{lab02.bookmark.006}
+\begin{frame}[fragile,label=lab02-p006]{The state vector before measurement}
+\Testata{6}{The state vector before measurement}
+\begin{LabContent}
+First run \texttt{import numpy as np}, as in LAB 01. Use Qiskit and Qiskit Aer in the same Python session for all the examples that follow.
+\begin{lstlisting}[style=pythoncourse]
+from qiskit import QuantumCircuit, transpile
+from qiskit.quantum_info import Statevector, Operator
+from qiskit_aer import AerSimulator
+
+qc = QuantumCircuit(1)
+qc.h(0); qc.z(0); qc.h(0)
+print(qc.draw(output="text"))
+print("stato finale:", Statevector(qc).data.round(10))
+\end{lstlisting}
+The circuit has a single qubit with index 0. With no measurements, \texttt{Statevector(qc)} lets us inspect both amplitudes. Rounding affects only the printed values.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p007] — What the final vector establishes
+% QA14 LAB_02_qiskit_qsharp.tex, righe 89, 102-108
+\renewcommand{\ParteCorrente}{QISKIT}
+\renewcommand{\Precedente}{lab02-p002}\renewcommand{\Successivo}{lab02-p008}
+\pdfbookmark[1]{What the final vector establishes}{lab02.bookmark.007}
+\begin{frame}[fragile,label=lab02-p007]{What the final vector establishes}
+\Testata{7}{What the final vector establishes}
+\begin{LabContent}
+The original transcript shows the circuit and its amplitudes in the ordered basis $(\ket0,\ket1)$. The box characters may vary by Qiskit version.
+\begin{lstlisting}[style=basecourse,numbers=none]
+   +---++---++---+
+q: | H || Z || H |
+   +---++---++---+
+
+stato finale: [0.+0.j 1.+0.j]
+\end{lstlisting}
+The vector $(0,1)^{\mathsf T}$ confirms the prediction for input $\ket0$. To verify the entire gate, we also need the other column.
+\[
+ \ket1 \xrightarrow{H} \ket- \xrightarrow{Z} \ket+ \xrightarrow{H} \ket0,
+ \qquad HZH=\begin{pmatrix}0&1\\1&0\end{pmatrix}=X .
+\]
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 2 — COUNTS
+
+
+% SLIDE [lab02-p008] — From individual outcomes to counts
+% QA14 LAB_02_qiskit_qsharp.tex, righe 112-122
+\renewcommand{\ParteCorrente}{COUNTS}
+\renewcommand{\Precedente}{lab02-p003}\renewcommand{\Successivo}{lab02-p014}
+\pdfbookmark[0]{From individual outcomes to counts}{lab02.bookmark.008}
+\begin{frame}[label=lab02-p008]{From individual outcomes to counts}
+\Testata{8}{From individual outcomes to counts}
+\begin{LabContent}
+In Young’s experiment each arrival leaves a dot on the screen. A longer exposure of the photographic plate accumulates more arrivals in each region. Their spatial distribution reveals the fringes.
+\par\medskip
+In the simulator, each repetition of the circuit with measurement, called a \emph{shot}, yields one outcome. The number of shots $N$ plays the same statistical role as exposure time at constant flux.
+\[
+ N_0+N_1=N,\qquad \widehat p_0=\frac{N_0}{N},\qquad
+ \widehat p_1=\frac{N_1}{N}=1-\widehat p_0 .
+\]
+One outcome cannot determine the distribution. We will compare frequencies with predicted probabilities and assess sampling fluctuations.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p009] — A certain outcome in 4096 shots
+% QA14 LAB_02_qiskit_qsharp.tex, righe 122-140
+\renewcommand{\ParteCorrente}{COUNTS}
+\renewcommand{\Precedente}{lab02-p003}\renewcommand{\Successivo}{lab02-p014}
+\pdfbookmark[1]{A certain outcome in 4096 shots}{lab02.bookmark.009}
+\begin{frame}[fragile,label=lab02-p009]{A certain outcome in 4096 shots}
+\Testata{9}{A certain outcome in 4096 shots}
+\begin{LabContent}
+Measurement writes to classical bit 0. The \texttt{transpile} function adapts the circuit to the instructions and constraints of the selected backend. We show this step on Aer as well because a physical device requires a compatible circuit.
+\begin{lstlisting}[style=pythoncourse]
+qc = QuantumCircuit(1, 1)
+qc.h(0); qc.z(0); qc.h(0)
+qc.measure(0, 0)
+
+sim = AerSimulator()
+esito = sim.run(transpile(qc, sim), shots=4096, seed_simulator=7).result()
+print("conteggi:", esito.get_counts())
+\end{lstlisting}
+\begin{lstlisting}[style=basecourse,numbers=none]
+conteggi: {'1': 4096}
+\end{lstlisting}
+In the ideal model $P(1)=1$. All 4096 shots return 1, as predicted without a statistical estimate. An intermediate phase changes this conclusion.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p010] — Phase determines the output probability
+% QA14 LAB_02_qiskit_qsharp.tex, righe 140-152
+\renewcommand{\ParteCorrente}{COUNTS}
+\renewcommand{\Precedente}{lab02-p003}\renewcommand{\Successivo}{lab02-p014}
+\pdfbookmark[1]{Phase determines the output probability}{lab02.bookmark.010}
+\begin{frame}[label=lab02-p010]{Phase determines the output probability}
+\Testata{10}{Phase determines the output probability}
+\begin{LabContent}
+Replace $Z$ with a rotation through an angle $\phi$ in radians. The two amplitudes acquire opposite phases before the second Hadamard gate.
+\LabFigLarge{fase}{78}
+\[
+ R_z(\phi)\ket+=\frac{e^{-i\phi/2}\ket0+e^{i\phi/2}\ket1}{\sqrt2},
+ \qquad
+ HR_z(\phi)\ket+=\cos(\phi/2)\ket0-i\sin(\phi/2)\ket1 .
+\]
+The second $H$ gives half the sum and half the difference of the exponentials. The Born rule yields $P(0)=\cos^2(\phi/2)$ and $P(1)=\sin^2(\phi/2)$.
+\par At $\phi=\pi$, $R_z(\pi)=-iZ$. The global phase $-i$ leaves the counts for $HZH$ unchanged.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p011] — Six interferometer angles in Aer
+% QA14 LAB_02_qiskit_qsharp.tex, righe 142-153
+\renewcommand{\ParteCorrente}{COUNTS}
+\renewcommand{\Precedente}{lab02-p003}\renewcommand{\Successivo}{lab02-p014}
+\pdfbookmark[1]{Six interferometer angles in Aer}{lab02.bookmark.011}
+\begin{frame}[fragile,label=lab02-p011]{Six interferometer angles in Aer}
+\Testata{11}{Six interferometer angles in Aer}
+\begin{LabContent}
+Sample six equally spaced angles from 0 to $\pi$. Seed 11 makes the simulation repeatable in the same environment.
+\begin{lstlisting}[style=pythoncourse]
+def interferometro(phi, shots=4096, seed=11):
+    qc = QuantumCircuit(1, 1)
+    qc.h(0); qc.rz(phi, 0); qc.h(0); qc.measure(0, 0)
+    sim = AerSimulator()
+    c = sim.run(transpile(qc, sim),
+                shots=shots, seed_simulator=seed).result().get_counts()
+    return c.get('0', 0) / shots
+
+for phi in np.linspace(0, np.pi, 6):
+    print(f"{phi:6.3f}   {interferometro(phi):.4f}   {np.cos(phi/2)**2:.4f}")
+\end{lstlisting}
+If the key \texttt{'0'} is absent, its count is zero. The function returns the relative frequency $N_0/N$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p012] — Simulated fringe and theoretical prediction
+% QA14 LAB_02_qiskit_qsharp.tex, righe 124, 155-163
+\renewcommand{\ParteCorrente}{COUNTS}
+\renewcommand{\Precedente}{lab02-p003}\renewcommand{\Successivo}{lab02-p014}
+\pdfbookmark[1]{Simulated fringe and theoretical prediction}{lab02.bookmark.012}
+\begin{frame}[fragile,label=lab02-p012]{Simulated fringe and theoretical prediction}
+\Testata{12}{Simulated fringe and theoretical prediction}
+\begin{LabContent}
+Original simulation with angles in radians rounded after computation.
+\begin{lstlisting}[style=basecourse,numbers=none]
+  phi        P(0) misurata   cos^2(phi/2)
+ 0.000        1.0000          1.0000
+ 0.628        0.8994          0.9045
+ 1.257        0.6450          0.6545
+ 1.885        0.3413          0.3455
+ 2.513        0.0928          0.0955
+ 3.142        0.0000          0.0000
+\end{lstlisting}
+\LabFigLarge{frangia}{205}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p013] — How much a frequency can fluctuate
+% QA14 LAB_02_qiskit_qsharp.tex, righe 116-124, 155-163
+\renewcommand{\ParteCorrente}{COUNTS}
+\renewcommand{\Precedente}{lab02-p003}\renewcommand{\Successivo}{lab02-p014}
+\pdfbookmark[1]{How much a frequency can fluctuate}{lab02.bookmark.013}
+\begin{frame}[label=lab02-p013]{How much a frequency can fluctuate}
+\Testata{13}{How much a frequency can fluctuate}
+\begin{LabContent}
+For $N$ independent shots with probability $p=P(0)$, the count $N_0$ has variance $Np(1-p)$. The standard deviation of the frequency is therefore
+\[
+ \sigma_{\widehat p}=\frac{\sqrt{Np(1-p)}}{N}
+ =\sqrt{\frac{p(1-p)}{4096}}\leq\frac{1}{128}=0.0078125<0.008.
+\]
+At $\phi=\pi/5$ the absolute difference is about $0.0051$. At $2\pi/5$ it reaches $0.0095$, with $\sigma_{\widehat p}\simeq0.0074$. The difference is about $1.28\,\sigma_{\widehat p}$.
+\par\medskip
+Typical differences are on the order of $0.005$. One standard deviation gives a scale for fluctuations. Runs with different seeds can yield different counts. Compare the discrepancy with this scale before suspecting a programming error.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 3 — STATES AND OPERATORS
+
+
+% SLIDE [lab02-p014] — The matrix of HZH equals X
+% QA14 LAB_02_qiskit_qsharp.tex, righe 167-169, 173-185
+\renewcommand{\ParteCorrente}{STATES AND OPERATORS}
+\renewcommand{\Precedente}{lab02-p008}\renewcommand{\Successivo}{lab02-p018}
+\pdfbookmark[0]{The matrix of HZH equals X}{lab02.bookmark.014}
+\begin{frame}[fragile,label=lab02-p014]{The matrix of HZH equals X}
+\Testata{14}{The matrix of HZH equals X}
+\begin{LabContent}
+Return to the circuit without measurement. With \texttt{Operator} we can compare both columns with those of $X$, as in the calculation on \hyperlink{lab02-p007}{\textcolor{azzurro}{page 7}}.
+\begin{lstlisting}[style=pythoncourse]
+qc = QuantumCircuit(1); qc.h(0); qc.z(0); qc.h(0)
+M = Operator(qc).data
+print("matrice di H Z H:\n", M.round(10))
+print("coincide con X ?", np.allclose(M, np.array([[0, 1], [1, 0]])))
+\end{lstlisting}
+\begin{lstlisting}[style=basecourse,numbers=none]
+matrice di H Z H:
+ [[0.+0.j 1.+0.j]
+  [1.+0.j 0.+0.j]]
+coincide con X ? True
+\end{lstlisting}
+\texttt{allclose} compares entries within a numerical tolerance before rounding for display. Here the identity holds even with the global phase fixed.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p015] — The three components of the Bloch vector
+% QA14 LAB_02_qiskit_qsharp.tex, righe 187-194
+\renewcommand{\ParteCorrente}{STATES AND OPERATORS}
+\renewcommand{\Precedente}{lab02-p008}\renewcommand{\Successivo}{lab02-p018}
+\pdfbookmark[1]{The three components of the Bloch vector}{lab02.bookmark.015}
+\begin{frame}[fragile,label=lab02-p015]{The three components of the Bloch vector}
+\Testata{15}{The three components of the Bloch vector}
+\begin{LabContent}
+For a normalized pure state $\ket\psi=a\ket0+b\ket1$, each component of $\mathbf r$ is the expectation value of a Pauli matrix. Conjugating the amplitudes in the bra gives
+\[
+ \begin{aligned}
+ r_x &= a^*b+b^*a=2\operatorname{Re}(a^*b),\\
+ r_y &= -ia^*b+ib^*a=2\operatorname{Im}(a^*b),\\
+ r_z &= a^*a-b^*b=|a|^2-|b|^2 .
+ \end{aligned}
+\]
+\begin{lstlisting}[style=pythoncourse]
+from qiskit.quantum_info import Pauli
+def bloch(qc):
+    sv = Statevector(qc)
+    return [np.real(sv.expectation_value(Pauli(p))) for p in ("X", "Y", "Z")]
+\end{lstlisting}
+The expectation value of each Hermitian operator is real. \texttt{np.real} removes any residual imaginary part caused by finite precision.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p016] — Four states on the Bloch sphere
+% QA14 LAB_02_qiskit_qsharp.tex, righe 171, 196-201
+\renewcommand{\ParteCorrente}{STATES AND OPERATORS}
+\renewcommand{\Precedente}{lab02-p008}\renewcommand{\Successivo}{lab02-p018}
+\pdfbookmark[1]{Four states on the Bloch sphere}{lab02.bookmark.016}
+\begin{frame}[label=lab02-p016]{Four states on the Bloch sphere}
+\Testata{16}{Four states on the Bloch sphere}
+\begin{LabContent}
+The unit sphere sections represent state space. $\ket0$ is at the north pole and $\ket+$ lies on the $+x$ axis. The $S$ gate moves $\ket+$ to the $+y$ axis on the equator.
+\LabFigLarge{bloch}{265}
+For $R_y(\pi/3)\ket0$ the amplitudes are $(\sqrt3/2,1/2)$. Thus $\mathbf r=(\sqrt3/2,0,1/2)$ and the angle from $+z$ is $\arccos(1/2)=60^\circ$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p017] — Checking the norm
+% QA14 LAB_02_qiskit_qsharp.tex, righe 171, 187-201
+\renewcommand{\ParteCorrente}{STATES AND OPERATORS}
+\renewcommand{\Precedente}{lab02-p008}\renewcommand{\Successivo}{lab02-p018}
+\pdfbookmark[1]{Checking the norm}{lab02.bookmark.017}
+\begin{frame}[fragile,label=lab02-p017]{Checking the norm}
+\Testata{17}{Checking the norm}
+\begin{LabContent}
+For each row, prepare a one-qubit circuit, apply the indicated gates, and pass the circuit to \texttt{bloch}. The last row applies $H$ first and then $S$.
+\begin{lstlisting}[style=basecourse,numbers=none]
+|0>            r = [0. 0. 1.]   |r| = 1.0000
+H|0> = |+>     r = [1. 0. 0.]   |r| = 1.0000
+Ry(pi/3)|0>    r = [0.866 0.    0.5  ]   |r| = 1.0000
+H poi S        r = [0. 1. 0.]   |r| = 1.0000
+\end{lstlisting}
+Here $S\ket+=(\ket0+i\ket1)/\sqrt2$, so $a^*b=i/2$ and $\mathbf r=(0,1,0)$. All four pure states satisfy
+\[
+ \|\mathbf r\|^2=4|a|^2|b|^2+(|a|^2-|b|^2)^2=(|a|^2+|b|^2)^2=1 .
+\]
+Compute the norm before rounding the components.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 4 — Q\#
+
+
+% SLIDE [lab02-p018] — Q\# as a programming language
+% QA14 LAB_02_qiskit_qsharp.tex, righe 206-218
+\renewcommand{\ParteCorrente}{Q\#}
+\renewcommand{\Precedente}{lab02-p014}\renewcommand{\Successivo}{lab02-p024}
+\pdfbookmark[0]{Q\# as a programming language}{lab02.bookmark.018}
+\begin{frame}[label=lab02-p018]{Q\# as a programming language}
+\Testata{18}{Q\# as a programming language}
+\begin{LabContent}
+In Qiskit we build a Python object describing a circuit and pass it to the simulator. In Q\# we express quantum operations and classical control in a dedicated language with its own compiler.
+\LabFigLarge{due-linguaggi}{144}
+The same $H$ gate requires us to identify a qubit. Q\# also makes explicit where we allocate it, the state required at release, and which operations support an adjoint.
+\par These constraints matter even in environments that leave the checks to the programmer.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p019] — Comparing Qiskit and Q\#
+% QA14 LAB_02_qiskit_qsharp.tex, righe 214-234
+\renewcommand{\ParteCorrente}{Q\#}
+\renewcommand{\Precedente}{lab02-p014}\renewcommand{\Successivo}{lab02-p024}
+\pdfbookmark[1]{Comparing Qiskit and Q\#}{lab02.bookmark.019}
+\begin{frame}[label=lab02-p019]{Comparing Qiskit and Q\#}
+\Testata{19}{Comparing Qiskit and Q\#}
+\begin{LabContent}
+{\Corpo{25.8}\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}p{.216\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Feature} & \textbf{Qiskit} & \textbf{Q\#}\\\midrule
+Environment & Python library & Language with a compiler\\
+Qubits & Integer indices in a register & Resources allocated by \texttt{use} and released at scope exit\\
+Types & Dynamic Python types & Static types such as \texttt{Qubit}, \texttt{Result}, \texttt{Int}, \texttt{Double}, \texttt{Bool}\\
+Measurement & Instruction that writes to a classical bit & Operation that returns a \texttt{Result}\\
+Adjoint and control & \texttt{inverse()} and \texttt{control()} methods for compatible gates & \texttt{Adjoint} and \texttt{Controlled} functors for compatible operations\\
+Control flow & The program builds a circuit as a data object & Conditions and loops are part of the language\\\bottomrule
+\end{tabularx}}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p020] — The lifetime of a qubit
+% QA14 LAB_02_qiskit_qsharp.tex, righe 236-238, 256-259
+\renewcommand{\ParteCorrente}{Q\#}
+\renewcommand{\Precedente}{lab02-p014}\renewcommand{\Successivo}{lab02-p024}
+\pdfbookmark[1]{The lifetime of a qubit}{lab02.bookmark.020}
+\begin{frame}[label=lab02-p020]{The lifetime of a qubit}
+\Testata{20}{The lifetime of a qubit}
+\begin{LabContent}
+A \texttt{use} statement allocates a qubit initialized in $\ket0$. When its scope ends, the qubit must be back in $\ket0$. Follow the resource through the interferometer.
+\LabFigLarge{ciclo}{174}
+\texttt{MResetZ} returns the result of a measurement in the $Z$ basis and resets the qubit. The classical result remains available after the qubit is released.
+\par The simulator can check the qubit state at release during execution. The compiler provides no general static guarantee of this property.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p021] — Anatomy of an operation
+% QA14 LAB_02_qiskit_qsharp.tex, righe 241-260
+\renewcommand{\ParteCorrente}{Q\#}
+\renewcommand{\Precedente}{lab02-p014}\renewcommand{\Successivo}{lab02-p024}
+\pdfbookmark[1]{Anatomy of an operation}{lab02.bookmark.021}
+\begin{frame}[fragile,label=lab02-p021]{Anatomy of an operation}
+\Testata{21}{Anatomy of an operation}
+\begin{LabContent}
+The signature specifies the required input and output types. The body allocates the qubit and applies the gates. The final statement returns a \texttt{Result} and resets the resource.
+\begin{lstlisting}[style=qsharpcourse]
+operation Interferometro(phi : Double) : Result {
+    use q = Qubit();        // alloca un qubit, inizializzato a |0>
+    H(q);                   // applica una porta
+    Rz(phi, q);             // rotazione di fase, argomento in radianti
+    H(q);
+    return MResetZ(q);      // misura in base Z e riporta il qubit a |0>
+}
+\end{lstlisting}
+An \texttt{operation} can act on qubits. Use a \texttt{function} for deterministic classical code, subject to compiler checks for purity. The angle \texttt{phi} is a \texttt{Double} in radians.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p022] — Running Q\# from Python
+% QA14 LAB_02_qiskit_qsharp.tex, righe 216-218, 262-269
+\renewcommand{\ParteCorrente}{Q\#}
+\renewcommand{\Precedente}{lab02-p014}\renewcommand{\Successivo}{lab02-p024}
+\pdfbookmark[1]{Running Q\# from Python}{lab02.bookmark.022}
+\begin{frame}[fragile,label=lab02-p022]{Running Q\# from Python}
+\Testata{22}{Running Q\# from Python}
+\begin{LabContent}
+Store the full operation from the previous page in the Python string \texttt{programma\_qsharp}. Triple quotes preserve its line breaks.
+\begin{lstlisting}[style=pythoncourse]
+from qdk import qsharp
+qsharp.init()
+qsharp.eval(programma_qsharp)          # compila e registra le operazioni
+esiti = qsharp.run("Interferometro(1.5708)", shots=2000)
+\end{lstlisting}
+\texttt{eval} registers the operation. The call to \texttt{run} returns 2000 results for one angle, close to $\pi/2$. To build the table, repeat the call for $\phi=k\pi/4$ with $k=0,\ldots,4$.
+\par\medskip
+\textcolor{ambra}{Versions.} Syntax, packages, APIs, and initialization depend on the installed QDK. This sequence was tested with \texttt{qdk 1.35.0}.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p023] — Q\# counts for five angles
+% QA14 LAB_02_qiskit_qsharp.tex, righe 271-278
+\renewcommand{\ParteCorrente}{Q\#}
+\renewcommand{\Precedente}{lab02-p014}\renewcommand{\Successivo}{lab02-p024}
+\pdfbookmark[1]{Q\# counts for five angles}{lab02.bookmark.023}
+\begin{frame}[fragile,label=lab02-p023]{Q\# counts for five angles}
+\Testata{23}{Q\# counts for five angles}
+\begin{LabContent}
+In each row of the original simulation, the counts of \texttt{Zero} and \texttt{One} sum to 2000. The last column gives the theoretical probability of \texttt{Zero}.
+\begin{lstlisting}[style=basecourse,numbers=none]
+  phi        Zero    One    cos^2(phi/2)
+ 0.000       2000      0      1.0000
+ 0.785       1715    285      0.8536
+ 1.571        981   1019      0.5000
+ 2.356        295   1705      0.1464
+ 3.142          0   2000      0.0000
+\end{lstlisting}
+At $\phi=\pi/2$ the frequency is $981/2000=0.4905$. The difference from $0.5$ is $0.0095$, less than $\sqrt{0.5\cdot0.5/2000}\simeq0.0112$.
+\par With no fixed seed the intermediate counts can change. At $0$ and $\pi$ the ideal model predicts certain outcomes.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 5 — DIAGNOSTICS
+
+
+% SLIDE [lab02-p024] — Inspecting the state with DumpMachine
+% QA14 LAB_02_qiskit_qsharp.tex, righe 281-296
+\renewcommand{\ParteCorrente}{DIAGNOSTICS}
+\renewcommand{\Precedente}{lab02-p018}\renewcommand{\Successivo}{lab02-p027}
+\pdfbookmark[0]{Inspecting the state with DumpMachine}{lab02.bookmark.024}
+\begin{frame}[fragile,label=lab02-p024]{Inspecting the state with DumpMachine}
+\Testata{24}{Inspecting the state with DumpMachine}
+\begin{LabContent}
+In the simulator, \texttt{DumpMachine} displays amplitudes without measuring the qubit. A physical device does not expose its state vector this way.
+\begin{lstlisting}[style=qsharpcourse]
+operation MostraStato() : Unit {
+    use q = Qubit();
+    H(q);
+    Microsoft.Quantum.Diagnostics.DumpMachine();
+    Rz(3.14159265358979, q);
+    Microsoft.Quantum.Diagnostics.DumpMachine();
+    Reset(q);
+}
+\end{lstlisting}
+The first display follows $H$ and the second follows $R_z(\pi)$. We retain the original qualified name. The QDK reference uses \texttt{Std.Diagnostics.DumpMachine()}.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p025] — The amplitudes change phase
+% QA14 LAB_02_qiskit_qsharp.tex, righe 285, 298-305
+\renewcommand{\ParteCorrente}{DIAGNOSTICS}
+\renewcommand{\Precedente}{lab02-p018}\renewcommand{\Successivo}{lab02-p027}
+\pdfbookmark[1]{The amplitudes change phase}{lab02.bookmark.025}
+\begin{frame}[fragile,label=lab02-p025]{The amplitudes change phase}
+\Testata{25}{The amplitudes change phase}
+\begin{LabContent}
+After $H$ the amplitudes are real and equal. The rotation by $\pi$ multiplies them by $e^{-i\pi/2}=-i$ and $e^{i\pi/2}=i$, respectively.
+\begin{lstlisting}[style=basecourse,numbers=none]
+STATE:
+|0>: 0.7071+0.0000i
+|1>: 0.7071+0.0000i
+STATE:
+|0>: 0.0000-0.7071i
+|1>: 0.0000+0.7071i
+\end{lstlisting}
+In both displays $|a_0|=|a_1|=1/\sqrt2$. A measurement in the $Z$ basis would therefore give the same probabilities $(0.5,\,0.5)$ in both cases.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p026] — The second Hadamard reveals relative phase
+% QA14 LAB_02_qiskit_qsharp.tex, righe 283-285, 298-305
+\renewcommand{\ParteCorrente}{DIAGNOSTICS}
+\renewcommand{\Precedente}{lab02-p018}\renewcommand{\Successivo}{lab02-p027}
+\pdfbookmark[1]{The second Hadamard reveals relative phase}{lab02.bookmark.026}
+\begin{frame}[label=lab02-p026]{The second Hadamard reveals relative phase}
+\Testata{26}{The second Hadamard reveals relative phase}
+\begin{LabContent}
+In the complex plane the circle has radius $1/\sqrt2$. On the left the amplitudes coincide. On the right their relative phase is $\pi$.
+\LabFigLarge{piano-complesso}{243}
+A second $H$ takes the state on the left to $\ket0$. On the right we have $H(-i\ket-)=-i\ket1$. The global phase $-i$ leaves outcome 1 certain.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 6 — ADJOINT AND RELEASE
+
+
+% SLIDE [lab02-p027] — Generating adjoint and controlled operations
+% QA14 LAB_02_qiskit_qsharp.tex, righe 309-326
+\renewcommand{\ParteCorrente}{ADJOINT AND RELEASE}
+\renewcommand{\Precedente}{lab02-p024}\renewcommand{\Successivo}{lab02-p034}
+\pdfbookmark[0]{Generating adjoint and controlled operations}{lab02.bookmark.027}
+\begin{frame}[fragile,label=lab02-p027]{Generating adjoint and controlled operations}
+\Testata{27}{Generating adjoint and controlled operations}
+\begin{LabContent}
+For this unitary sequence, \texttt{is Adj + Ctl} allows the compiler to generate the adjoint and controlled specializations.
+\begin{lstlisting}[style=qsharpcourse]
+operation Preparazione(q : Qubit) : Unit is Adj + Ctl {
+    H(q);
+    T(q);
+    S(q);
+}
+
+operation VerificaInverso() : Result {
+    use q = Qubit();
+    Preparazione(q);
+    Adjoint Preparazione(q);   // il compilatore genera l'inversa
+    return MResetZ(q);
+}
+\end{lstlisting}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p028] — The inverse reverses the order of the gates
+% QA14 LAB_02_qiskit_qsharp.tex, righe 311, 328-332
+\renewcommand{\ParteCorrente}{ADJOINT AND RELEASE}
+\renewcommand{\Precedente}{lab02-p024}\renewcommand{\Successivo}{lab02-p034}
+\pdfbookmark[1]{The inverse reverses the order of the gates}{lab02.bookmark.028}
+\begin{frame}[fragile,label=lab02-p028]{The inverse reverses the order of the gates}
+\Testata{28}{The inverse reverses the order of the gates}
+\begin{LabContent}
+In time order we apply $H,T,S$. On column vectors the combined matrix is $U=STH$. To undo it, we first apply $S^\dagger$, then $T^\dagger$, and finally $H^\dagger$.
+\LabFigLarge{inversa}{127}
+\[
+ U^\dagger U=(H^\dagger T^\dagger S^\dagger)(STH)
+ =H^\dagger T^\dagger T H=H^\dagger H=I.
+\]
+\begin{lstlisting}[style=basecourse,numbers=none]
+Preparazione seguita dalla sua inversa: Zero=500/500
+\end{lstlisting}
+The result is certain. The compiler-generated adjoint removes the need to reverse a long sequence by hand and avoids ordering errors.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p029] — Both branches of controlled preparation
+% QA14 LAB_02_qiskit_qsharp.tex, righe 309-318
+\renewcommand{\ParteCorrente}{ADJOINT AND RELEASE}
+\renewcommand{\Precedente}{lab02-p024}\renewcommand{\Successivo}{lab02-p034}
+\pdfbookmark[1]{Both branches of controlled preparation}{lab02.bookmark.029}
+\begin{frame}[label=lab02-p029]{Both branches of controlled preparation}
+\Testata{29}{Both branches of controlled preparation}
+\begin{LabContent}
+In the pair $\ket c\ket q$ the first qubit is the control and the second is the target. The call \texttt{Controlled Preparazione([c], q)} applies $U$ when $c=1$.
+\[
+ \begin{aligned}
+ \ket0\ket0 &\longmapsto \ket0\ket0,\\
+ \ket1\ket0 &\longmapsto \ket1\,U\ket0
+ =\ket1\,\frac{\ket0+e^{3i\pi/4}\ket1}{\sqrt2}.
+ \end{aligned}
+\]
+On the active branch $H$ prepares $\ket+$, then $T$ and $S$ add phases of $\pi/4$ and $\pi/2$ to the target’s $\ket1$ component.
+\par For a control in superposition the operation acts coherently on both branches. No control measurement is needed.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p030] — Compute, copy, uncompute
+% QA14 LAB_02_qiskit_qsharp.tex, righe 334-336
+\renewcommand{\ParteCorrente}{ADJOINT AND RELEASE}
+\renewcommand{\Precedente}{lab02-p024}\renewcommand{\Successivo}{lab02-p034}
+\pdfbookmark[1]{Compute, copy, uncompute}{lab02.bookmark.030}
+\begin{frame}[label=lab02-p030]{Compute, copy, uncompute}
+\Testata{30}{Compute, copy, uncompute}
+\begin{LabContent}
+In Chapters 6 and 10 of the original course the adjoint frees auxiliary qubits while preserving superposition. Order the registers as input, work, and output. For each word $x$, follow these three steps.
+\[
+ \begin{aligned}
+ \ket{x}\ket0\ket0 &\xrightarrow{U_f} \ket{x}\ket{f(x)}\ket0\\
+ &\xrightarrow{\mathrm{XOR}} \ket{x}\ket{f(x)}\ket{f(x)}\\
+ &\xrightarrow{U_f^\dagger} \ket{x}\ket0\ket{f(x)} .
+ \end{aligned}
+\]
+The XOR step copies a computational basis value. By linearity, for a superposition of inputs each branch retains its amplitude and the work register returns to zero.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p031] — The simulator detects an invalid release
+% QA14 LAB_02_qiskit_qsharp.tex, righe 339-356
+\renewcommand{\ParteCorrente}{ADJOINT AND RELEASE}
+\renewcommand{\Precedente}{lab02-p024}\renewcommand{\Successivo}{lab02-p034}
+\pdfbookmark[1]{The simulator detects an invalid release}{lab02.bookmark.031}
+\begin{frame}[fragile,label=lab02-p031]{The simulator detects an invalid release}
+\Testata{31}{The simulator detects an invalid release}
+\begin{LabContent}
+The snippet contains a deliberate error. The $X$ gate takes the qubit from $\ket0$ to $\ket1$ and the scope ends without resetting it.
+\begin{lstlisting}[style=qsharpcourse]
+operation QubitNonRestituito() : Unit {
+    use q = Qubit();
+    X(q);
+    // manca Reset(q)
+}
+\end{lstlisting}
+\begin{lstlisting}[style=basecourse,numbers=none]
+errore rilevato dal runtime:
+  Error: Qubit0 released while not in |0> state
+\end{lstlisting}
+The Q\# simulator detects the violation at runtime. In Qiskit, simply building a circuit with an $X$ gate does not involve the same resource release.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p032] — Resetting a qubit before reuse
+% QA14 LAB_02_qiskit_qsharp.tex, righe 341-360
+\renewcommand{\ParteCorrente}{ADJOINT AND RELEASE}
+\renewcommand{\Precedente}{lab02-p024}\renewcommand{\Successivo}{lab02-p034}
+\pdfbookmark[1]{Resetting a qubit before reuse}{lab02.bookmark.032}
+\begin{frame}[label=lab02-p032]{Resetting a qubit before reuse}
+\Testata{32}{Resetting a qubit before reuse}
+\begin{LabContent}
+A device has a limited number of qubits and reuses them. A residual state or a correlation with other registers can affect later computations. The release check makes the error easy to identify.
+\par\medskip
+\textcolor{azzurro}{\textbf{In the previous snippet}} the qubit is isolated in $\ket1$. Inserting \texttt{Reset(q);} immediately after \texttt{X(q);} returns it to $\ket0$. In this known case another $X$ also works because $X^2=I$.
+\par\medskip
+\textcolor{ambra}{\textbf{If the qubit is correlated}} with a register whose coherence must be preserved, a reset can discard information. Undo the auxiliary computation with the adjoint, as on \hyperlink{lab02-p030}{\textcolor{azzurro}{page 30}}.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab02-p033] — Final check for a phase of $\pi/2$
+% QA14 LAB_02_qiskit_qsharp.tex, righe 72, 87-89, 116-124, 217, 236-238, 334-360
+\renewcommand{\ParteCorrente}{ADJOINT AND RELEASE}
+\renewcommand{\Precedente}{lab02-p024}\renewcommand{\Successivo}{lab02-p034}
+\pdfbookmark[1]{Final check for a phase of π/2}{lab02.bookmark.033}
+\begin{frame}[label=lab02-p033]{Final check for a phase of $\pi/2$}
+\Testata{33}{Final check for a phase of $\pi/2$}
+\begin{LabContent}
+Run the same interferometer on $\ket0$ in both environments. With $\phi=\pi/2$ we can predict the final state, the frequencies, and the state of the qubit after reset.
+\[
+ HR_z(\pi/2)H\ket0=\frac{\ket0-i\ket1}{\sqrt2},
+ \qquad P(0)=P(1)=\tfrac12.
+\]
+\textbf{Qiskit.} With 4096 shots the expected count of 0 is $4096/2=2048$, with standard deviation $\sqrt{4096/4}=32$. The angle $\pi/2$ lies between two rows in the table on \hyperlink{lab02-p012}{\textcolor{azzurro}{page 12}}.
+\par\medskip
+\textbf{Q\#.} In 2000 shots we expect 1000 zeros. The 981 zeros on \hyperlink{lab02-p023}{\textcolor{azzurro}{page 23}} are consistent with that prediction. After each \texttt{MResetZ} the qubit is in $\ket0$ for either outcome.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 7 — SOURCES
+
+
+% SLIDE [lab02-p034] — Sources and test environment
+% QA14 LAB_02_qiskit_qsharp.tex, righe 1-5, 41-62, 216-218
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\Precedente}{lab02-p027}\renewcommand{\Successivo}{lab02-p002}
+\pdfbookmark[0]{Sources and test environment}{lab02.bookmark.034}
+\begin{frame}[label=lab02-p034]{Sources and test environment}
+\Testata{34}{Sources and test environment}
+\begin{LabContent}
+\textbf{Course material}\par
+Marzio De Corato and Danilo Bruschi, \emph{Qiskit and Q\#}, LAB 02, QA14.
+\href{https://github.com/marzione00/QuantumComputing_CORSO}{\textcolor{azzurro}{QuantumComputing\_CORSO}}. The listings and simulation transcripts are preserved in their original language.
+\par\medskip\textbf{IBM Quantum and Qiskit Aer}\par \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.quantum_info.Statevector}{\textcolor{azzurro}{Statevector}} \quad \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.quantum_info.Operator}{\textcolor{azzurro}{Operator}} \quad \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RZGate}{\textcolor{azzurro}{RZGate}} \quad \href{https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html}{\textcolor{azzurro}{AerSimulator}}
+\par\medskip\textbf{Microsoft Learn, Q\#}\par \href{https://learn.microsoft.com/en-us/qsharp/api/qsharp-lang/std.measurement/mresetz}{\textcolor{azzurro}{MResetZ}} \quad \href{https://learn.microsoft.com/en-us/qsharp/api/qsharp-lang/std.diagnostics/dumpmachine}{\textcolor{azzurro}{DumpMachine}} \quad \href{https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/expressions/functorapplication}{\textcolor{azzurro}{Functors}} \quad \href{https://learn.microsoft.com/en-us/azure/quantum/user-guide/language/statements/quantummemorymanagement}{\textcolor{azzurro}{Qubit allocation}}
+\par\medskip Tested with Qiskit 2.6.3, Aer 0.18.4 and QDK 1.35.0.
+\par \href{\LicenzaACQ}{\textcolor{azzurro}{CC BY-NC-SA 4.0}}
+\end{LabContent}
+\end{frame}
+\end{document}

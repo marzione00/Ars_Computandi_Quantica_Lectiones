@@ -176,6 +176,34 @@ def main():
         local(q["soluzione"])
     for q in data["guide"]:
         local(q["pdf"])
+        if q.get("tex"):
+            local(q["tex"])
+        if q.get("notebook"):
+            local(q["notebook"])
+    for numero, pagine in ((1, 98), (2, 34), (3, 94)):
+        modulo = f"Lab_{numero:02d}"
+        sorgenti = []
+        for suffisso in ("", "_en"):
+            nome = modulo + suffisso
+            tex = local(f"Sorgenti/{nome}.tex").read_text(encoding="utf-8")
+            labels = re.findall(r"\\begin\{frame\}\[(?:fragile,)?label=([^\]]+)\]", tex)
+            check(len(set(labels)) == len(labels) == pagine, f"{nome}: identificativi")
+            blocchi = re.findall(r"\\begin\{lstlisting\}.*?\\end\{lstlisting\}", tex, re.S)
+            figure = re.findall(r"\\LabFig(?:Large)?\{([^}]+)\}", tex)
+            sorgenti.append((labels, blocchi, figure))
+            pdf = local(f"Slide/{modulo}/{nome}.pdf")
+            if fitz:
+                with fitz.open(pdf) as doc:
+                    check(len(doc) == pagine, f"{nome}: {pagine} pagine")
+                    check([v[2] for v in doc.get_toc()] == list(range(1, pagine + 1)), f"{nome}: segnalibri")
+                    for i, pagina in enumerate(doc, 1):
+                        for link in pagina.get_links():
+                            if link["kind"] in (1, 4):
+                                dest = link.get("page", -1)
+                                check(0 <= dest < pagine, f"{nome}: destinazione pagina {i}")
+                                if link.get("nameddest", "").startswith("lab"):
+                                    check(link["nameddest"] == labels[dest], f"{nome}: rinvio pagina {i}")
+        check(sorgenti[0] == sorgenti[1], f"{modulo}: identificativi, listati e figure IT/EN")
     print(f'{len(data["moduli"])} moduli, {len(ids)} argomenti, {len(tests)} verifiche, '
           f'{len(data["esercizi"])} esercizi, {len(data["letture"])} riferimenti.')
     print("PDF verificati." if fitz else "Per controllare anche il contenuto dei PDF installare PyMuPDF.")

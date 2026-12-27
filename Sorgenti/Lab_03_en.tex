@@ -1,0 +1,2212 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{03}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily LAB 03\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{lab03-p002}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Cap. prec.}{Prev. ch.}}\qquad\hyperlink{\Successivo}{\Lingua{Cap. succ.}{Next ch.}}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{lab03-p094}{LAB 03\quad \Lingua{Fonti}{Sources}}}}
+
+
+\usepackage{listings}
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{lab03-p002}
+\newcommand{\Successivo}{lab03-p002}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\lstdefinestyle{basecourse}{basicstyle=\ttfamily\fontsize{8.45}{10.1}\selectfont\color{chiaro},backgroundcolor=\color{cella},frame=single,rulecolor=\color{bordo},framerule=.4pt,framesep=4pt,xleftmargin=7pt,xrightmargin=7pt,aboveskip=3pt,belowskip=3pt,columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,tabsize=4,numbers=none,keywordstyle=\color{azzurro},commentstyle=\color{menta},stringstyle=\color{ambra}}
+\lstdefinestyle{pythoncourse}{style=basecourse,language=Python,numbers=left,numberstyle=\color{grigio}\ttfamily\fontsize{6}{7}\selectfont,numbersep=5pt,xleftmargin=17pt}
+\lstdefinelanguage{QSharp}{morekeywords={operation,function,use,return,Result,Qubit,Adjoint,Controlled,Double,Unit,Adj,Ctl,is,if,for,let,mutable,set,within,apply},sensitive=true,morecomment=[l]{//},morestring=[b]"}
+\lstdefinestyle{qsharpcourse}{style=basecourse,language=QSharp,numbers=left,numberstyle=\color{grigio}\ttfamily\fontsize{6}{7}\selectfont,numbersep=5pt,xleftmargin=17pt}
+\lstdefinestyle{cppcourse}{style=basecourse,language=C++,numbers=left,numberstyle=\color{grigio}\ttfamily\fontsize{6}{7}\selectfont,numbersep=5pt,xleftmargin=17pt}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newenvironment{nucleo}[1][\Lingua{Nucleo concettuale}{Core idea}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{metodobox}[1][\Lingua{Metodo}{Method}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{formulabox}[1][\Lingua{Relazioni}{Relationships}]{\LabHeading{menta}{#1}}{\par}
+\newenvironment{esempio}[1][\Lingua{Esempio}{Example}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{analogia}[1][\Lingua{Analogia}{Analogy}]{\LabHeading{menta}{#1}}{\par}
+\newenvironment{errorebox}[1][\Lingua{Attenzione}{Caution}]{\LabHeading{ambra}{#1}}{\par}
+\newenvironment{obiettivi}[1][\Lingua{Obiettivi}{Objectives}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{codicebox}[1][\Lingua{Codice}{Code}]{\LabHeading{ambra}{#1}}{\par}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{28}\raggedright\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{lab03:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{lab03:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\hypersetup{pdftitle={LAB 03. C++ and measurement diagnostics},pdfauthor={Marzio De Corato and Danilo Bruschi},pdfsubject={Quantum and post-quantum computing. CC BY-NC-SA 4.0},pdflang={en-US},pdfstartview=Fit}
+\begin{document}
+
+
+% CAPITOLO 0 — CONTENTS
+
+
+% SLIDE [lab03-p001] — C++ and measurement diagnostics
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 41-62
+\renewcommand{\ParteCorrente}{CONTENTS}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p003}
+\pdfbookmark[0]{C++ and measurement diagnostics}{lab03.bookmark.001}
+\begin{frame}[label=lab03-p001]{C++ and measurement diagnostics}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily LAB 03\quad/\quad LABORATORY}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{862}{181}{345}
+\Scrivi{51}{275}{56}{chiaro}{\TitoliACQ C++ and measurement\\\TitoliACQ \textcolor{azzurro}{diagnostics}}
+\Scrivi{55}{442}{27}{testo}{Classical simulation, gates, and protocols}
+\Scrivi{55}{495}{23.33}{secondario}{Quantum and post-quantum computing}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [lab03-p002] — Contents
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 66-68,183-185,455-457
+\renewcommand{\ParteCorrente}{CONTENTS}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p003}
+\pdfbookmark[0]{Contents}{lab03.bookmark.002}
+\begin{frame}[label=lab03-p002]{Contents}
+\begin{PaginaACQ}\IntestazioneACQ{2}\Scrivi{50}{122}{46}{chiaro}{\TitoliACQ Contents}
+\Scrivi{51}{183}{22}{azzurro}{\ttfamily\hyperlink{lab03-p003}{01}}
+\Scrivi{114}{183}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p003}{\adjustbox{max width=455\ACQu}{The classical baseline}}}
+\Scrivi{593}{183}{23}{secondario}{\hyperlink{lab03-p003}{\adjustbox{max width=530\ACQu}{Bits, amplitudes, and memory}}}
+\Scrivi[east]{1227}{183}{21}{azzurro}{\ttfamily\hyperlink{lab03-p003}{03}}
+\Linea[griglia]{51}{210}{1227}{210}{1.2}
+\Scrivi{51}{240}{22}{azzurro}{\ttfamily\hyperlink{lab03-p015}{02}}
+\Scrivi{114}{240}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p015}{\adjustbox{max width=455\ACQu}{Six diagnostic cases}}}
+\Scrivi{593}{240}{23}{secondario}{\hyperlink{lab03-p015}{\adjustbox{max width=530\ACQu}{Copying, readout, reversibility, and measurement}}}
+\Scrivi[east]{1227}{240}{21}{azzurro}{\ttfamily\hyperlink{lab03-p015}{15}}
+\Linea[griglia]{51}{267}{1227}{267}{1.2}
+\Scrivi{51}{297}{22}{azzurro}{\ttfamily\hyperlink{lab03-p033}{03}}
+\Scrivi{114}{297}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p033}{\adjustbox{max width=455\ACQu}{From gates to measurement}}}
+\Scrivi{593}{297}{23}{secondario}{\hyperlink{lab03-p033}{\adjustbox{max width=530\ACQu}{Pauli, Stern–Gerlach, and Deutsch}}}
+\Scrivi[east]{1227}{297}{21}{azzurro}{\ttfamily\hyperlink{lab03-p033}{33}}
+\Linea[griglia]{51}{324}{1227}{324}{1.2}
+\Scrivi{51}{354}{22}{azzurro}{\ttfamily\hyperlink{lab03-p044}{04}}
+\Scrivi{114}{354}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p044}{\adjustbox{max width=455\ACQu}{Protocols in NumPy}}}
+\Scrivi{593}{354}{23}{secondario}{\hyperlink{lab03-p044}{\adjustbox{max width=530\ACQu}{Bases, correlations, and teleportation}}}
+\Scrivi[east]{1227}{354}{21}{azzurro}{\ttfamily\hyperlink{lab03-p044}{44}}
+\Linea[griglia]{51}{381}{1227}{381}{1.2}
+\Scrivi{51}{411}{22}{azzurro}{\ttfamily\hyperlink{lab03-p062}{05}}
+\Scrivi{114}{411}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p062}{\adjustbox{max width=455\ACQu}{Numerical physics}}}
+\Scrivi{593}{411}{23}{secondario}{\hyperlink{lab03-p062}{\adjustbox{max width=530\ACQu}{Radiation, spectra, and matter waves}}}
+\Scrivi[east]{1227}{411}{21}{azzurro}{\ttfamily\hyperlink{lab03-p062}{62}}
+\Linea[griglia]{51}{438}{1227}{438}{1.2}
+\Scrivi{51}{468}{22}{azzurro}{\ttfamily\hyperlink{lab03-p067}{06}}
+\Scrivi{114}{468}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p067}{\adjustbox{max width=455\ACQu}{Algorithms and gates}}}
+\Scrivi{593}{468}{23}{secondario}{\hyperlink{lab03-p067}{\adjustbox{max width=530\ACQu}{Oracles, rotations, and interference}}}
+\Scrivi[east]{1227}{468}{21}{azzurro}{\ttfamily\hyperlink{lab03-p067}{67}}
+\Linea[griglia]{51}{495}{1227}{495}{1.2}
+\Scrivi{51}{525}{22}{azzurro}{\ttfamily\hyperlink{lab03-p083}{07}}
+\Scrivi{114}{525}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p083}{\adjustbox{max width=455\ACQu}{Formulas and exercises}}}
+\Scrivi{593}{525}{23}{secondario}{\hyperlink{lab03-p083}{\adjustbox{max width=530\ACQu}{Six worked problems}}}
+\Scrivi[east]{1227}{525}{21}{azzurro}{\ttfamily\hyperlink{lab03-p083}{83}}
+\Linea[griglia]{51}{552}{1227}{552}{1.2}
+\Scrivi{51}{582}{22}{azzurro}{\ttfamily\hyperlink{lab03-p094}{F}}
+\Scrivi{114}{582}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p094}{\adjustbox{max width=455\ACQu}{Sources and checks}}}
+\Scrivi{593}{582}{23}{secondario}{\hyperlink{lab03-p094}{\adjustbox{max width=530\ACQu}{Data, software, and license}}}
+\Scrivi[east]{1227}{582}{21}{azzurro}{\ttfamily\hyperlink{lab03-p094}{94}}
+\Linea[griglia]{51}{609}{1227}{609}{1.2}
+\end{PaginaACQ}
+\end{frame}
+
+% CAPITOLO 1 — CLASSICAL BASELINE
+
+
+% SLIDE [lab03-p003] — One histogram, two models
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 66-76
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[0]{One histogram, two models}{lab03.bookmark.003}
+\begin{frame}[label=lab03-p003]{One histogram, two models}
+\Testata{3}{One histogram, two models}
+\begin{LabContent}
+In LAB 02 we compared amplitudes and counts in Qiskit and Q\#. We now build a classical baseline in C++. A quantum advantage claim requires a specific task and a resource estimate for both programs.
+\LabFigLarge{conteggi}{193}
+The first program draws a bit with a specified probability. The second stores amplitudes. Both can produce the same histogram for a measurement in the $Z$ basis.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p004] — From amplitudes to probabilities
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 70-76
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{From amplitudes to probabilities}{lab03.bookmark.004}
+\begin{frame}[label=lab03-p004]{From amplitudes to probabilities}
+\Testata{4}{From amplitudes to probabilities}
+\begin{LabContent}
+Prepare a pure qubit in the ordered basis $(\ket0,\ket1)$. The entries of a column vector are complex amplitudes. The Born rule takes their squared magnitudes.
+\[\ket\psi=\tfrac{\sqrt3}{2}\ket0+\tfrac{i}{2}\ket1,\qquad P(0)=\tfrac34,\quad P(1)=\tfrac14,\quad P(0)+P(1)=1.\]
+A Bernoulli bit with $p=1/4$ reproduces these probabilities. Its internal state contains no relative phase $\pi/2$. Recombining the paths can make a relative phase observable.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p005] — Ten thousand draws in C++
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 78-90
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Ten thousand draws in C++}{lab03.bookmark.005}
+\begin{frame}[fragile,label=lab03-p005]{Ten thousand draws in C++}
+\Testata{5}{Ten thousand draws in C++}
+\begin{LabContent}
+The generator starts with seed 1234. Each draw returns 1 with probability $1/4$.
+% QA14-BLOCK 0
+\begin{lstlisting}[style=cppcourse]
+#include <random>
+#include <iostream>
+
+int main() {
+    std::mt19937 gen(1234);
+    std::bernoulli_distribution bit(0.25);   // P(1) = 1/4
+    int uni = 0;
+    for (int i = 0; i < 10000; ++i) uni += bit(gen);
+    std::cout << "uni: " << uni << "  zeri: " << 10000 - uni << "\n";
+    return 0;
+}
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p006] — A difference of 16 counts
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 76,93-98
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{A difference of 16 counts}{lab03.bookmark.006}
+\begin{frame}[fragile,label=lab03-p006]{A difference of 16 counts}
+\Testata{6}{A difference of 16 counts}
+\begin{LabContent}
+The original transcript reports the numbers of ones and zeros. We reproduced these counts with the same program and the C++ library used for testing.
+% QA14-BLOCK 1
+\begin{lstlisting}[style=basecourse]
+uni: 2484  zeri: 7516
+\end{lstlisting}
+\[E[N_1]=Np=10^4/4=2500,\quad \sigma_{N_1}=\sqrt{10^4\cdot0\Virgola75\cdot0\Virgola25}\simeq43\Virgola3.\]
+The absolute difference $|2484-2500|=16$ is about $0.37$ standard deviations. The histogram agrees with the prediction. Testing phase requires a different experiment.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p007] — Index pairs for a Hadamard gate
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 102-119
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Index pairs for a Hadamard gate}{lab03.bookmark.007}
+\begin{frame}[label=lab03-p007]{Index pairs for a Hadamard gate}
+\Testata{7}{Index pairs for a Hadamard gate}
+\begin{LabContent}
+To simulate interference we store the amplitude vector. Bit $q=0$ is the least significant bit, on the right. On qubit $q$, the $H$ gate transforms each pair that differs only in this bit.
+\LabFigLarge{coppie}{170}
+For $q=1$ the stride is $2^1=2$. In each pair, save $a,b$ before overwriting the entries with $(a+b)/\sqrt2$ and $(a-b)/\sqrt2$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p008] — Visiting each pair once
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 104-120
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Visiting each pair once}{lab03.bookmark.008}
+\begin{frame}[fragile,label=lab03-p008]{Visiting each pair once}
+\Testata{8}{Visiting each pair once}
+\begin{LabContent}
+The condition selects indices with bit $q$ equal to zero. OR with the mask locates the partner with bit $q$ equal to one.
+% QA14-BLOCK 2
+\begin{lstlisting}[style=cppcourse]
+using cd = std::complex<double>;
+
+void applica_H(std::vector<cd>& psi, int q) {
+    const std::size_t passo = std::size_t(1) << q;
+    const double s = 1.0/std::sqrt(2.0);
+    for (std::size_t i = 0; i < psi.size(); ++i)
+        if (!(i & passo)) {
+            cd a = psi[i], b = psi[i | passo];
+            psi[i] = s*(a+b); psi[i|passo] = s*(a-b);
+        }
+}
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p009] — State vector time and memory
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 122-134
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{State vector time and memory}{lab03.bookmark.009}
+\begin{frame}[fragile,label=lab03-p009]{State vector time and memory}
+\Testata{9}{State vector time and memory}
+\begin{LabContent}
+Apply $H$ to each of the $n$ qubits starting from $\ket{0\ldots0}$. The historical table reports dimension, memory in MiB, and time in milliseconds.
+% QA14-BLOCK 3
+\begin{lstlisting}[style=basecourse]
+ n        dim        MiB          ms
+10       1024       0.02        0.02
+12       4096       0.06        0.07
+14      16384       0.25        0.30
+16      65536       1.00        1.47
+18     262144       4.00        7.07
+20    1048576      16.00       29.47
+22    4194304      64.00      139.17
+24   16777216     256.00     1676.90
+\end{lstlisting}
+Timings depend on the machine and compiler. At 24 qubits the vector alone requires $2^{24}\cdot16$ bytes, or 256 MiB.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p010] — Each qubit doubles memory
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 106,122-139
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Each qubit doubles memory}{lab03.bookmark.010}
+\begin{frame}[label=lab03-p010]{Each qubit doubles memory}
+\Testata{10}{Each qubit doubles memory}
+\begin{LabContent}
+At 16 bytes per complex amplitude, the vector requires $M(n)=16\cdot2^n$ bytes. A local gate updates $2^{n-1}$ pairs. Applying it to every qubit therefore costs $\Theta(n2^n)$, with a theoretical ratio of $2(n+1)/n$ between consecutive sizes.
+\LabFigLarge{memoria}{165}
+These three values extrapolate vector storage. They exclude program overhead and provide no measured timing data.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p011] — Parameters of a pure register
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 139
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Parameters of a pure register}{lab03.bookmark.011}
+\begin{frame}[label=lab03-p011]{Parameters of a pure register}
+\Testata{11}{Parameters of a pure register}
+\begin{LabContent}
+A product state requires two real angles per qubit. For a general pure state start from $2^n$ complex amplitudes and remove one normalization constraint and one global phase.
+\LabFigLarge{crescita}{258}
+The gap on a logarithmic scale shows the ratio of parameter counts. A general register can carry correlations beyond the individual pure-state descriptions.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p012] — What the two programs reproduce
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 143-160
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{What the two programs reproduce}{lab03.bookmark.012}
+\begin{frame}[label=lab03-p012]{What the two programs reproduce}
+\Testata{12}{What the two programs reproduce}
+\begin{LabContent}
+For bits we count the memory of one realization. For the simulator we count the dense vector of a generic pure state.
+\par\medskip\begin{tabularx}{\linewidth}{@{}Xll@{}}\toprule
+& \textbf{Probabilistic bit} & \textbf{Amplitudes}\\\midrule
+Memory for $n$ units & $n$ bits & $2^n$ complex numbers\\
+Time per local gate & constant & proportional to $2^n$\\
+Histogram in the chosen basis & yes & yes\\
+Path interference & no & yes\\
+50 units on a typical PC & yes & no, 16 PiB required\\\bottomrule
+\end{tabularx}\par\medskip
+The gate cost refers to this update algorithm. Some structured circuit families admit more efficient simulations.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p013] — Two random choices and the HZH circuit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 162-174
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Two random choices and the HZH circuit}{lab03.bookmark.013}
+\begin{frame}[fragile,label=lab03-p013]{Two random choices and the HZH circuit}
+\Testata{13}{Two random choices and the HZH circuit}
+\begin{LabContent}
+Compare the LAB 02 circuit with two independent choices. We use matrices $H,Z$ and the lab’s NumPy generator \texttt{rng}.
+% QA14-BLOCK 4
+\begin{lstlisting}[style=pythoncourse,basicstyle=\ttfamily\fontsize{8.04}{9.81}\selectfont\color{chiaro}]
+print("quantistico  H Z H |0> :", np.round(H@Z@H@ket0, 10),
+      " -> esito 1 certo")
+_prima_scelta = rng.integers(0, 2, 10000)
+esiti = rng.integers(0, 2, 10000)
+print("classico     dopo due scelte casuali:", {0: int((esiti==0).sum()),
+                                                 1: int((esiti==1).sum())})
+\end{lstlisting}
+% QA14-BLOCK 5
+\begin{lstlisting}[style=basecourse,basicstyle=\ttfamily\fontsize{7.82}{9.54}\selectfont\color{chiaro}]
+quantistico  H Z H |0> : [-0.+0.j  1.+0.j]  -> esito 1 certo
+classico     dopo due scelte casuali: {0: 5013, 1: 4987}  -> nessun esito certo
+\end{lstlisting}
+The sign of a numerical zero does not change its probability. In $HZH$ outcome 1 is certain. The final classical draw remains unbiased.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p014] — Limits of the classical comparison
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 176-178,187-193
+\renewcommand{\ParteCorrente}{CLASSICAL BASELINE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Limits of the classical comparison}{lab03.bookmark.014}
+\begin{frame}[label=lab03-p014]{Limits of the classical comparison}
+\Testata{14}{Limits of the classical comparison}
+\begin{LabContent}
+The mixture of exclusive paths uses probabilities and requires few resources. Storing all amplitudes reproduces cancellation at an exponential memory cost.
+\par\medskip
+Classical waves also have phase and interfere. Establishing a quantum advantage requires comparing algorithms for a specific problem or distribution. Interference alone is insufficient.
+\par\medskip
+The next six cases ask which properties each model preserves for a fixed task and where the predictions diverge.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 2 — DIAGNOSTIC CASES
+
+
+% SLIDE [lab03-p015] — Comparing two predictions
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 183-193,211-213
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[0]{Comparing two predictions}{lab03.bookmark.015}
+\begin{frame}[label=lab03-p015]{Comparing two predictions}
+\Testata{15}{Comparing two predictions}
+\begin{LabContent}
+We now move from timing to six tests of the models. Trying a copy in C++ and identifying the step that fails for a qubit helps explain the no-cloning theorem.
+\LabFigLarge{procedura}{217}
+In statistical tests we repeat the preparation and compare frequencies. In the sixth case a correct program will produce a wrong physical prediction.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p016] — The six properties compared
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 195-209
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{The six properties compared}{lab03.bookmark.016}
+\begin{frame}[label=lab03-p016]{The six properties compared}
+\Testata{16}{The six properties compared}
+\begin{LabContent}
+{\Corpo{25.5}\renewcommand{\arraystretch}{1.32}\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{Property}&\textbf{C++ model}&\textbf{Q\# and theory}\\\midrule
+1. Copying & Linear cost & No universal copy of nonorthogonal states\\
+2. Readout & The value is preserved & The first measurement projects the state\\
+3. Reversibility & AND loses information & A unitary gate is invertible\\
+4. Interference & A mixture without phase & Amplitudes can cancel\\
+5. Randomness & The seed reproduces the sequence & Intrinsic in the ideal physical model\\
+6. Preset values & Readout causes no disturbance & Different measurement bases refute the prediction\\\bottomrule
+\end{tabularx}}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p017] — 1. Copying a classical register
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 218-236
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{1. Copying a classical register}{lab03.bookmark.017}
+\begin{frame}[fragile,label=lab03-p017]{1. Copying a classical register}
+\Testata{17}{1. Copying a classical register}
+\begin{LabContent}
+A classical bit has a value the program can read repeatedly. A single statement copies the vector at a cost that grows linearly with its length.
+% QA14-BLOCK 6
+\begin{lstlisting}[style=cppcourse]
+std::vector<int> registro = {1, 0, 1, 1, 0};
+std::vector<int> copia = registro;   // copia esatta, costo lineare
+copia[0] = 0;                        // le due copie sono indipendenti
+\end{lstlisting}
+% QA14-BLOCK 7
+\begin{lstlisting}[style=basecourse]
+originale: 10110
+copia:     00110
+sono indipendenti: 1
+\end{lstlisting}
+Changing the first bit of the copy leaves the original intact. We require this same independence of a hypothetical quantum cloner.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p018] — The inner product constraint
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 222-224,238
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{The inner product constraint}{lab03.bookmark.018}
+\begin{frame}[label=lab03-p018]{The inner product constraint}
+\Testata{18}{The inner product constraint}
+\begin{LabContent}
+In the double-slit experiment amplitudes appear in the distribution of many arrivals. Before detection we have no readable classical record to duplicate.
+\par A universal unitary cloner would satisfy $U\ket\psi\ket0=\ket\psi\ket\psi$ for every normalized state. Set $s=\braket{\psi}{\varphi}$.
+\[s=\braket{\psi}{\varphi}\braket00=\braket{\psi}{\varphi}\braket{\psi}{\varphi}=s^2.\]
+Preserving the inner product requires $s=0$ or $s=1$. One pair of distinct nonorthogonal states gives a contradiction.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p019] — A pair that rules out universal cloning
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 240-250
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{A pair that rules out universal cloning}{lab03.bookmark.019}
+\begin{frame}[fragile,label=lab03-p019]{A pair that rules out universal cloning}
+\Testata{19}{A pair that rules out universal cloning}
+\begin{LabContent}
+% QA14-BLOCK 8
+\begin{lstlisting}[style=basecourse,basicstyle=\ttfamily\fontsize{7.02}{8.57}\selectfont\color{chiaro}]
+|0> e |1>  (ortogonali)     |<a|b>| = 0.0000   dopo la clonazione dovrebbe valere 0.0000
+|0> e |+>  (non ortogonali) |<a|b>| = 0.7071   dopo la clonazione dovrebbe valere 0.5000
+|+> e |->  (ortogonali)     |<a|b>| = 0.0000   dopo la clonazione dovrebbe valere 0.0000
+\end{lstlisting}
+The second row would require $1/\sqrt2=1/2$. A known orthogonal basis can be copied. An arbitrary unknown state can be transferred or stored without creating an independent duplicate.
+\par Ancillas, temporary registers, and compute, copy, uncompute procedures remain possible. In ideal quantum key distribution, no-cloning complements authentication, error estimation, and privacy amplification.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p020] — 2. Reading the same variable ten times
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 253-271
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{2. Reading the same variable ten times}{lab03.bookmark.020}
+\begin{frame}[fragile,label=lab03-p020]{2. Reading the same variable ten times}
+\Testata{20}{2. Reading the same variable ten times}
+\begin{LabContent}
+The classical variable holds 1 before the first read and retains this value for every later read.
+% QA14-BLOCK 9
+\begin{lstlisting}[style=cppcourse]
+int b = 1;
+for (int i = 0; i < 10; ++i) std::cout << b;   // dieci letture
+\end{lstlisting}
+% QA14-BLOCK 10
+\begin{lstlisting}[style=basecourse]
+dieci letture successive: 1111111111
+il valore non e cambiato: 1
+\end{lstlisting}
+Now prepare $\ket+=(\ket0+\ket1)/\sqrt2$ and measure in the $Z$ basis. Each first outcome has probability $1/2$. The subsequent state depends on the observed outcome.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p021] — Consecutive measurements on one qubit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 271-284
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Consecutive measurements on one qubit}{lab03.bookmark.021}
+\begin{frame}[fragile,label=lab03-p021]{Consecutive measurements on one qubit}
+\Testata{21}{Consecutive measurements on one qubit}
+\begin{LabContent}
+In Q\# we prepare the qubit once. Inside the loop \texttt{M} measures without resetting it. \texttt{Reset} runs only after the tenth read.
+% QA14-BLOCK 11
+\begin{lstlisting}[style=qsharpcourse]
+operation DieciLetture() : String {
+    use q = Qubit();
+    H(q);                          // stato |+>
+    mutable esiti = "";
+    for _ in 1..10 {
+        set esiti = esiti + (M(q) == One ? "1" | "0");
+    }
+    Reset(q);
+    return esiti;
+}
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p022] — The first outcome fixes the next nine
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 258,286-292
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{The first outcome fixes the next nine}{lab03.bookmark.022}
+\begin{frame}[fragile,label=lab03-p022]{The first outcome fixes the next nine}
+\Testata{22}{The first outcome fixes the next nine}
+\begin{LabContent}
+% QA14-BLOCK 12
+\begin{lstlisting}[style=basecourse]
+esecuzione 1 : 1111111111        esecuzione 4 : 0000000000
+esecuzione 2 : 1111111111        esecuzione 5 : 1111111111
+esecuzione 3 : 1111111111        esecuzione 6 : 0000000000
+\end{lstlisting}
+In each run the first measurement projects onto $\ket0$ or $\ket1$. With no intervening evolution, nine more measurements in the same basis confirm the outcome without adding information.
+\par In a Stern–Gerlach cascade, a second analyzer along $z$ confirms the first. Inserting a measurement along $x$ removes the certainty of the final $z$ reading.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p023] — 3. Three inputs give the same output
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 296-316
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{3. Three inputs give the same output}{lab03.bookmark.023}
+\begin{frame}[fragile,label=lab03-p023]{3. Three inputs give the same output}
+\Testata{23}{3. Three inputs give the same output}
+\begin{LabContent}
+Overwriting a value can lose information. If only the result of AND remains, output 0 does not identify the input.
+% QA14-BLOCK 13
+\begin{lstlisting}[style=basecourse]
+a b | AND
+0 0 |  0
+0 1 |  0
+1 0 |  0
+1 1 |  1
+ingressi che danno 0: 3 su 4
+dall'uscita 0 non si risale all'ingresso
+\end{lstlisting}
+The function is therefore noninjective. By Landauer’s principle, erasing one unbiased bit in a thermal bath at temperature $T$ has an ideal minimum heat cost of $k_BT\ln2$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p024] — Reversibility preserves information
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 300-304,316-324
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Reversibility preserves information}{lab03.bookmark.024}
+\begin{frame}[fragile,label=lab03-p024]{Reversibility preserves information}
+\Testata{24}{Reversibility preserves information}
+\begin{LabContent}
+For an isolated system, unitary evolution has inverse $U^\dagger$. If the environment records the path, the contributions become distinguishable and visible interference can diminish or vanish.
+% QA14-BLOCK 14
+\begin{lstlisting}[style=basecourse]
+X: U^dag U = I ? True   determinante |det| = 1.0000
+Z: U^dag U = I ? True   determinante |det| = 1.0000
+H: U^dag U = I ? True   determinante |det| = 1.0000
+S: U^dag U = I ? True   determinante |det| = 1.0000
+T: U^dag U = I ? True   determinante |det| = 1.0000
+\end{lstlisting}
+The full check is $U^\dagger U=I$. The condition $|\det U|=1$ follows from it and is insufficient on its own.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p025] — Toffoli computes AND and retains both inputs
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 304,326-335
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Toffoli computes AND and retains both inputs}{lab03.bookmark.025}
+\begin{frame}[fragile,label=lab03-p025]{Toffoli computes AND and retains both inputs}
+\Testata{25}{Toffoli computes AND and retains both inputs}
+\begin{LabContent}
+The Toffoli gate maps $(a,b,c)$ to $(a,b,c\oplus ab)$. For $c=0$ the third bit holds AND. Applying the gate again restores the target because $ab\oplus ab=0$.
+% QA14-BLOCK 15
+\begin{lstlisting}[style=basecourse]
+a b c | a b c^(a&b)
+0 0 0 |  0 0 0      1 0 0 |  1 0 0
+0 0 1 |  0 0 1      1 0 1 |  1 0 1
+0 1 0 |  0 1 0      1 1 0 |  1 1 1
+0 1 1 |  0 1 1      1 1 1 |  1 1 0
+la mappa e una permutazione degli 8 stati
+\end{lstlisting}
+The cost depends on how the function is embedded reversibly. Uncomputation allows reuse of auxiliary and intermediate registers, as in LAB 02.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p026] — 4. A mixture of two exclusive paths
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 339-358
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{4. A mixture of two exclusive paths}{lab03.bookmark.026}
+\begin{frame}[fragile,label=lab03-p026]{4. A mixture of two exclusive paths}
+\Testata{26}{4. A mixture of two exclusive paths}
+\begin{LabContent}
+In the Monte Carlo model each path has probability $1/2$ and produces 1 with probability $1/2$. For $N=200\,000$ trials the prediction is $P(1)=1/4+1/4=1/2$.
+% QA14-BLOCK 16
+\begin{lstlisting}[style=cppcourse]
+std::bernoulli_distribution scelta(0.5);   // sceglie il cammino
+std::bernoulli_distribution esito(0.5);    // esito lungo il cammino
+for (int i = 0; i < N; ++i) { scelta(gen); uni += esito(gen); }
+\end{lstlisting}
+% QA14-BLOCK 17
+\begin{lstlisting}[style=basecourse]
+P(1) stimata = 0.499725
+con contributi entrambi positivi non vi e annullamento per cancellazione
+\end{lstlisting}
+The new sample gives $0.499925$. More trials reduce typical sampling fluctuations. A sum of two positive contributions cannot explain a dark fringe on Young’s screen.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p027] — Opposite amplitudes cancel outcome 1
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 344,360-373
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Opposite amplitudes cancel outcome 1}{lab03.bookmark.027}
+\begin{frame}[fragile,label=lab03-p027]{Opposite amplitudes cancel outcome 1}
+\Testata{27}{Opposite amplitudes cancel outcome 1}
+\begin{LabContent}
+% QA14-BLOCK 18
+\begin{lstlisting}[style=basecourse]
+HH|0>  = [ 1.+0.j -0.+0.j]    P(1) = 0.0
+
+contabilita' dei due cammini che portano a |1>:
+  0 -> 0 -> 1 :  (1/sqrt2)*( 1/sqrt2) = +0.5
+  0 -> 1 -> 1 :  (1/sqrt2)*(-1/sqrt2) = -0.5
+  somma delle ampiezze                =  0.0   -> esito impossibile
+\end{lstlisting}
+Each path in isolation can reach output 1. With both alternatives coherent, $P(1)=|1/2-1/2|^2=0$. For output 0 the signs agree and $P(0)=|1/2+1/2|^2=1$.
+\par This comparison singles out the exclusive-path mixture. A classical wave can also exhibit cancellation through phase.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p028] — 5. The seed determines the sequence
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 376-399
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{5. The seed determines the sequence}{lab03.bookmark.028}
+\begin{frame}[fragile,label=lab03-p028]{5. The seed determines the sequence}
+\Testata{28}{5. The seed determines the sequence}
+\begin{LabContent}
+The pseudorandom generator starts twice from seed 2024. We take the least significant bit of each number. The same algorithm and seed reproduce the entire sequence.
+% QA14-BLOCK 19
+\begin{lstlisting}[style=cppcourse]
+for (int prova = 0; prova < 2; ++prova) {
+    std::mt19937 gen(2024);                 // stesso seme
+    for (int i = 0; i < 12; ++i) std::cout << (gen() & 1);
+}
+\end{lstlisting}
+% QA14-BLOCK 20
+\begin{lstlisting}[style=basecourse]
+esecuzione 1: 000010011110
+esecuzione 2: 000010011110
+le due sequenze coincidono: il seme determina tutto
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p029] — A sequence cannot certify its source
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 378-386,401-408
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{A sequence cannot certify its source}{lab03.bookmark.029}
+\begin{frame}[fragile,label=lab03-p029]{A sequence cannot certify its source}
+\Testata{29}{A sequence cannot certify its source}
+\begin{LabContent}
+In the ideal quantum model, measuring $H\ket0$ in the $Z$ basis gives two equally likely outcomes with intrinsic randomness. A simulator still generates its samples in software.
+% QA14-BLOCK 21
+\begin{lstlisting}[style=basecourse]
+esecuzione 1: 010001011101
+esecuzione 2: 101010001010
+esecuzione 3: 000011010110
+nessun seme applicativo e fissato: le sequenze tipicamente differiscono
+\end{lstlisting}
+A good pseudorandom generator can pass the same tests. Assessing a real source, for example for key generation, requires device assumptions, an entropy estimate, and often an extractor. Bell inequalities require a separate experiment.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p030] — 6. Reading preassigned values
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 412-431
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{6. Reading preassigned values}{lab03.bookmark.030}
+\begin{frame}[fragile,label=lab03-p030]{6. Reading preassigned values}
+\Testata{30}{6. Reading preassigned values}
+\begin{LabContent}
+Assume each atom leaves the source with two independent values $s_z,s_x=\pm1$. Each analyzer reads one value without changing the other. The snippet is the body of the loop over atoms.
+% QA14-BLOCK 22
+\begin{lstlisting}[style=cppcourse,basicstyle=\ttfamily\fontsize{7.93}{9.68}\selectfont\color{chiaro}]
+int sz = meta(gen) ? +1 : -1;      // valori posseduti, decisi alla sorgente
+int sx = meta(gen) ? +1 : -1;
+if (sz != +1) continue;            // primo apparato: seleziona +z
+++selezionati;
+if (sx == +1) {                    // secondo apparato: legge sx
+    ++dopo_x;
+    if (sz == +1) ++finale_piu;    // terzo apparato: rilegge sz
+}
+\end{lstlisting}
+One atom passes through three analyzers. There is no locality assumption about separated systems.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p031] — The third measurement separates the predictions
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 433-445
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{The third measurement separates the predictions}{lab03.bookmark.031}
+\begin{frame}[fragile,label=lab03-p031]{The third measurement separates the predictions}
+\Testata{31}{The third measurement separates the predictions}
+\begin{LabContent}
+% QA14-BLOCK 23
+\begin{lstlisting}[style=basecourse]
+selezionati +z          : 50049
+di questi, +x           : 0.49969
+di questi, di nuovo +z  : 1
+\end{lstlisting}
+After selecting $+z$ and then $+x$, the model retains $s_z=+1$. It predicts 100\% final $+z$ outcomes. The selected quantum state is $\ket{+x}$, with $|\braket{+z}{+x}|^2=1/2$.
+% QA14-BLOCK 24
+\begin{lstlisting}[style=basecourse]
+quantistico : di nuovo +z nel 49.9 % dei casi
+C++ non disturbante: di nuovo +z nel 100.0 % dei casi
+esperimento : circa 50 %
+\end{lstlisting}
+The “esperimento” row is the illustrative comparison from the original handout. QA14 supplies no raw experimental series here.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p032] — Which assumption fails in the cascade
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 417-420,439-451
+\renewcommand{\ParteCorrente}{DIAGNOSTIC CASES}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Which assumption fails in the cascade}{lab03.bookmark.032}
+\begin{frame}[label=lab03-p032]{Which assumption fails in the cascade}
+\Testata{32}{Which assumption fails in the cascade}
+\begin{LabContent}
+\LabFigLarge{cascata}{180}
+The program faithfully implements preassigned values and nondisturbing readout. Together they explain the first two selections and fail on the third. The limitation lies in the physical model.
+\par A single-system cascade does not establish nonlocality. In the chapter on entanglement and Bell, the CHSH inequality bounds local correlations in a bipartite experiment.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 3 — PAULI AND MEASUREMENT
+
+
+% SLIDE [lab03-p033] — From hand calculation to numerical checks
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 455-465
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[0]{From hand calculation to numerical checks}{lab03.bookmark.033}
+\begin{frame}[label=lab03-p033]{From hand calculation to numerical checks}
+\Testata{33}{From hand calculation to numerical checks}
+\begin{LabContent}
+We revisit the examples from Chapter 1. Before running the code, choose a basis, write the matrices, and predict the outcome. Each numerical test checks one step of the derivation.
+\LabFigLarge{primitive}{115}
+If the results differ, check the calculation and the conventions in the Chapter 1 appendix. Names such as \texttt{lab01\_04} identify the original notebooks. The script \texttt{verifica.py} provides the definitions needed by the snippets.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p034] — The three Pauli matrices
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 459-477
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{The three Pauli matrices}{lab03.bookmark.034}
+\begin{frame}[fragile,label=lab03-p034]{The three Pauli matrices}
+\Testata{34}{The three Pauli matrices}
+\begin{LabContent}
+In \texttt{lab01\_04}, \texttt{sigma} denotes the ordered list $(X,Y,Z)$, \texttt{nomi} holds the labels, and $I$ is the $2\times2$ identity.
+% QA14-BLOCK 25
+\begin{lstlisting}[style=pythoncourse]
+print("quadrati:",   [np.allclose(s @ s, I) for s in sigma])
+print("tracce  :",   [np.trace(s).real      for s in sigma])
+print("hermitiane:", [np.allclose(s, s.conj().T) for s in sigma])
+print("unitarie:",   [np.allclose(s.conj().T @ s, I) for s in sigma])
+
+for (j,k), l in {(0,1):2, (1,2):0, (2,0):1}.items():
+    comm = sigma[j] @ sigma[k] - sigma[k] @ sigma[j]
+    print(f"[s{nomi[j]}, s{nomi[k]}] = 2i s{nomi[l]} ?",
+          np.allclose(comm, 2j*sigma[l]))
+\end{lstlisting}
+The pairs $(x,y)$, $(y,z)$, and $(z,x)$ follow cyclic order. The commutator is $[A,B]=AB-BA$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p035] — Commutators determine the sign
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 479-487
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Commutators determine the sign}{lab03.bookmark.035}
+\begin{frame}[fragile,label=lab03-p035]{Commutators determine the sign}
+\Testata{35}{Commutators determine the sign}
+\begin{LabContent}
+% QA14-BLOCK 26
+\begin{lstlisting}[style=basecourse]
+quadrati: [True, True, True]
+tracce  : [0.0, 0.0, 0.0]
+hermitiane: [True, True, True]
+unitarie  : [True, True, True]
+[sx, sy] = 2i sz ? True
+[sy, sz] = 2i sx ? True
+[sz, sx] = 2i sy ? True
+\end{lstlisting}
+For example, $XY=\operatorname{diag}(i,-i)=iZ$ and $YX=\operatorname{diag}(-i,i)=-iZ$. Subtraction gives $[X,Y]=2iZ$. Cyclic permutation gives the remaining cases.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p036] — Two ways to compute a rotation
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 465,489-495
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Two ways to compute a rotation}{lab03.bookmark.036}
+\begin{frame}[fragile,label=lab03-p036]{Two ways to compute a rotation}
+\Testata{36}{Two ways to compute a rotation}
+\begin{LabContent}
+Normalize the axis $\mathbf n\ne0$ and set $A=\hat n_xX+\hat n_yY+\hat n_zZ$. Since $A^2=I$, even and odd powers in the exponential form two series.
+\[R_{\hat n}(\alpha)=e^{-i\alpha A/2}=\cos(\alpha/2)I-i\sin(\alpha/2)A.\]
+% QA14-BLOCK 27
+\begin{lstlisting}[style=pythoncourse]
+def R_chiusa(n, alpha):
+    return np.cos(alpha/2)*I - 1j*np.sin(alpha/2)*n_sigma(n)
+def R_expm(n, alpha):    return expm(-1j*alpha/2 * n_sigma(n))
+\end{lstlisting}
+\texttt{n\_sigma} normalizes the axis. \texttt{expm} computes the matrix exponential. The angle is in radians.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p037] — The sign after one full turn
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 465,497-505
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{The sign after one full turn}{lab03.bookmark.037}
+\begin{frame}[fragile,label=lab03-p037]{The sign after one full turn}
+\Testata{37}{The sign after one full turn}
+\begin{LabContent}
+% QA14-BLOCK 28
+\begin{lstlisting}[style=basecourse]
+forma chiusa ed esponenziale coincidono su tutti i casi provati
+
+n=[0, 0, 1]:  R(2pi) = -I ? True   R(4pi) = +I ? True
+n=[1, 0, 0]:  R(2pi) = -I ? True   R(4pi) = +I ? True
+n=[1, 1, 1]:  R(2pi) = -I ? True   R(4pi) = +I ? True
+
+H = i * R_n(pi) ? True
+\end{lstlisting}
+At $\alpha=2\pi$ the cosine is $-1$ and the sine vanishes. At $4\pi$ the matrix returns to $I$. For axis $\hat n=(1,0,1)/\sqrt2$ we obtain $R_{\hat n}(\pi)=-i(X+Z)/\sqrt2=-iH$.
+\par Thus the Hadamard gate is a rotation by $\pi$ about the bisector of $x$ and $z$, up to a global phase.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p038] — Measuring along an axis
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 509-522
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Measuring along an axis}{lab03.bookmark.038}
+\begin{frame}[fragile,label=lab03-p038]{Measuring along an axis}
+\Testata{38}{Measuring along an axis}
+\begin{LabContent}
+For a unit vector $\hat n$, the projectors are $P_\pm=(I\pm\hat n\cdot\boldsymbol\sigma)/2$. The branch probability is $p_\pm=\langle\psi|P_\pm|\psi\rangle$.
+% QA14-BLOCK 29
+\begin{lstlisting}[style=pythoncourse]
+def misura(psi, n):
+    Pp, Pm = proiettori(n)
+    p_piu = np.real(np.vdot(psi, Pp @ psi))
+    if rng.random() < p_piu:
+        nuovo = Pp @ psi
+        return +1, nuovo/np.linalg.norm(nuovo)
+    nuovo = Pm @ psi
+    return -1, nuovo/np.linalg.norm(nuovo)
+\end{lstlisting}
+Normalize only the sampled branch with positive probability. Exclude a zero-weight branch before division.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p039] — Three Stern–Gerlach sequences
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 524-532
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Three Stern–Gerlach sequences}{lab03.bookmark.039}
+\begin{frame}[fragile,label=lab03-p039]{Three Stern–Gerlach sequences}
+\Testata{39}{Three Stern–Gerlach sequences}
+\begin{LabContent}
+The original handout reports simulations with 10,000 atoms per sequence. The first analyzer selects $+z$.
+% QA14-BLOCK 30
+\begin{lstlisting}[style=basecourse]
+SGz poi SGz : +z in 1.000 dei casi
+SGz poi SGx : +x: 0.499   -x: 0.501
+SGz SGx SGz : +z: 0.502   -z: 0.498
+\end{lstlisting}
+After selection of $+x$, the state is $(\ket{+z}+\ket{-z})/\sqrt2$. Each final $z$ outcome has probability $1/2$ in the selected subsample.
+\par Starting from $+z$, the joint probability of passing both filters $+x,+z$ is instead $(1/2)(1/2)=1/4$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p040] — The angle between the analyzers
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 534-542
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{The angle between the analyzers}{lab03.bookmark.040}
+\begin{frame}[fragile,label=lab03-p040]{The angle between the analyzers}
+\Testata{40}{The angle between the analyzers}
+\begin{LabContent}
+For input $\ket{+z}$ and an axis tilted by $\theta$, the transmission probability is $\langle+z|P_{+n}|+z\rangle=(1+\cos\theta)/2=\cos^2(\theta/2)$.
+% QA14-BLOCK 31
+\begin{lstlisting}[style=basecourse]
+theta [gradi]   P(+n) simulata   cos^2(theta/2)
+       0          1.0000          1.0000
+      30          0.9330          0.9330
+      60          0.7500          0.7500
+      90          0.5000          0.5000
+     120          0.2500          0.2500
+     180          0.0000          0.0000
+\end{lstlisting}
+At $60^\circ$ transmission is $3/4$. Parallel and opposite axes give 1 and 0, respectively. Values are rounded to four decimal places.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p041] — Deutsch’s phase oracle
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 545-557
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Deutsch’s phase oracle}{lab03.bookmark.041}
+\begin{frame}[fragile,label=lab03-p041]{Deutsch’s phase oracle}
+\Testata{41}{Deutsch’s phase oracle}
+\begin{LabContent}
+The reversible oracle applies $X^{f(x)}$ to the ancilla. Since $X\ket-=-\ket-$, one call with the ancilla in $\ket-$ places the phase $(-1)^{f(x)}$ on the first qubit.
+% QA14-BLOCK 32
+\begin{lstlisting}[style=pythoncourse]
+def oracolo(f0, f1):
+    return np.diag([(-1.0)**f0, (-1.0)**f1]).astype(complex)
+
+for f0 in (0,1):
+    for f1 in (0,1):
+        psi = H @ oracolo(f0,f1) @ H @ ket0
+        print(f0, f1, np.round(psi,3), int(round(abs(psi[1])**2)))
+\end{lstlisting}
+The oracle takes the place of $R_z$ in the LAB 02 interferometer. The two Hadamard gates prepare and recombine the paths.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p042] — The four possible oracles
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 559-565
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{The four possible oracles}{lab03.bookmark.042}
+\begin{frame}[fragile,label=lab03-p042]{The four possible oracles}
+\Testata{42}{The four possible oracles}
+\begin{LabContent}
+Set $s_j=(-1)^{f(j)}$. After the second Hadamard the amplitudes are $(s_0+s_1)/2$ and $(s_0-s_1)/2$. For each pair one of these terms vanishes.
+% QA14-BLOCK 33
+\begin{lstlisting}[style=basecourse]
+f(0) f(1)   tipo         stato finale        esito   interrogazione
+  0    0    costante     [ 1.+0.j -0.+0.j]     0       1
+  0    1    bilanciata   [-0.+0.j  1.+0.j]     1       1
+  1    0    bilanciata   [ 0.+0.j -1.+0.j]     1       1
+  1    1    costante     [-1.+0.j  0.+0.j]     0       1
+\end{lstlisting}
+Reversing the sign of both amplitudes preserves probabilities. The measurement returns $f(0)\oplus f(1)$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p043] — Deutsch in Qiskit and Q\#
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 567-581
+\renewcommand{\ParteCorrente}{PAULI AND MEASUREMENT}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Deutsch in Qiskit and Q\#}{lab03.bookmark.043}
+\begin{frame}[fragile,label=lab03-p043]{Deutsch in Qiskit and Q\#}
+\Testata{43}{Deutsch in Qiskit and Q\#}
+\begin{LabContent}
+% QA14-BLOCK 34
+\begin{lstlisting}[style=basecourse]
+Qiskit                              Q#
+f=(0,0) costante   {'0': 2048}      f=(0,0) costante     One in   0/200
+f=(0,1) bilanciata {'1': 2048}      f=(0,1) bilanciata   One in 200/200
+f=(1,0) bilanciata {'1': 2048}      f=(1,0) bilanciata   One in 200/200
+f=(1,1) costante   {'0': 2048}      f=(1,1) costante     One in   0/200
+\end{lstlisting}
+The final state is a measurement eigenstate. Each ideal run uses one quantum query. A deterministic classical method needs both values of $f$ for an exact decision.
+\par For the four known examples, the oracle equals $I$ or $Z$ up to global phase. Choosing a gate from the table tests the circuit. The query count assumes access to a supplied oracle.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 4 — APPLICATIONS
+
+
+% SLIDE [lab03-p044] — One sequence in three representations
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 589-611
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[0]{One sequence in three representations}{lab03.bookmark.044}
+\begin{frame}[fragile,label=lab03-p044]{One sequence in three representations}
+\Testata{44}{One sequence in three representations}
+\begin{LabContent}
+Follow each protocol from the algebraic prediction to the matrix product and finally to simulated counts. Reintroduce the NumPy definitions to run the examples in a fresh session.
+% QA14-BLOCK 35
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+ket0 = np.array([1,0], dtype=complex)
+ket1 = np.array([0,1], dtype=complex)
+H = np.array([[1,1],[1,-1]], dtype=complex)/np.sqrt(2)
+X = np.array([[0,1],[1,0]], dtype=complex)
+Z = np.array([[1,0],[0,-1]], dtype=complex)
+
+def probabilita(psi):
+    return np.abs(psi)**2
+\end{lstlisting}
+% QA14-BLOCK 36
+\begin{lstlisting}[style=basecourse]
+controlli: norma, unitarieta, somma delle probabilita
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p045] — Two checks for a bit generator
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 614-626
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Two checks for a bit generator}{lab03.bookmark.045}
+\begin{frame}[label=lab03-p045]{Two checks for a bit generator}
+\Testata{45}{Two checks for a bit generator}
+\begin{LabContent}
+The circuit $H\ket0$ gives amplitudes $1/\sqrt2$ and probabilities $1/2$. The first test compares the calculated state with the hand calculation. Hardware provides no direct readout of amplitudes.
+\par\medskip
+The second test compares frequencies with probabilities. The standard deviation is $\sigma_{\widehat p}=1/(2\sqrt N)$. If only the first test passes, check the sample size, threshold, and sampling variability.
+\par\medskip
+Even an ideal circuit can occasionally exceed the discrepancy threshold. This test alone cannot certify a physical generator.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p046] — Ten thousand samples from the Born distribution
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 628-639
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Ten thousand samples from the Born distribution}{lab03.bookmark.046}
+\begin{frame}[fragile,label=lab03-p046]{Ten thousand samples from the Born distribution}
+\Testata{46}{Ten thousand samples from the Born distribution}
+\begin{LabContent}
+For $N=10{,}000$ the standard deviation is $0.005$. The test accepts an absolute difference below $3\sigma=0.015$.
+% QA14-BLOCK 37
+\begin{lstlisting}[style=pythoncourse]
+psi = H @ ket0
+p = probabilita(psi)
+print(np.round(psi, 3), p, p.sum())
+
+rng = np.random.default_rng(7)
+N = 10000
+campioni = rng.choice([0,1], size=N, p=p)
+phat = campioni.mean()
+sigma = np.sqrt(0.25/N)
+print(phat, sigma, abs(phat-0.5) < 3*sigma)
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p047] — Checking the statistical threshold
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 641-644
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Checking the statistical threshold}{lab03.bookmark.047}
+\begin{frame}[fragile,label=lab03-p047]{Checking the statistical threshold}
+\Testata{47}{Checking the statistical threshold}
+\begin{LabContent}
+Here we retain the QA14 output. The sum $0.9999999999999998$ differs from one because of floating-point representation.
+% QA14-BLOCK 38
+\begin{lstlisting}[style=basecourse]
+[0.707+0.j 0.707+0.j] [0.5 0.5] 0.9999999999999998
+0.5015 0.005 True
+\end{lstlisting}
+\[\big|0\Virgola5015-0\Virgola5\big|=0\Virgola0015<0\Virgola015.\]
+In the new run using NumPy 2.5.5 and seed 7 we obtained $0.5017$. The difference is $0.0017$. Both samples pass the check. The original transcript does not establish why the two values differ.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p048] — Measuring in the Z and X bases
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 648-664
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Measuring in the Z and X bases}{lab03.bookmark.048}
+\begin{frame}[fragile,label=lab03-p048]{Measuring in the Z and X bases}
+\Testata{48}{Measuring in the Z and X bases}
+\begin{LabContent}
+To measure in the $X$ basis apply $H$ just before computational basis readout. This maps $\ket+$ to outcome 0 and $\ket-$ to outcome 1.
+% QA14-BLOCK 39
+\begin{lstlisting}[style=pythoncourse]
+stati = {
+    "Z0": ket0,
+    "Z1": ket1,
+    "X0": H @ ket0,
+    "X1": H @ ket1,
+}
+
+for nome, psi in stati.items():
+    pZ = probabilita(psi)
+    pX = probabilita(H @ psi)
+    print(nome, "misura Z", np.round(pZ,3), "misura X", np.round(pX,3))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p049] — The preparation basis fixes the certain outcome
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 666-671
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{The preparation basis fixes the certain outcome}{lab03.bookmark.049}
+\begin{frame}[fragile,label=lab03-p049]{The preparation basis fixes the certain outcome}
+\Testata{49}{The preparation basis fixes the certain outcome}
+\begin{LabContent}
+% QA14-BLOCK 40
+\begin{lstlisting}[style=basecourse]
+Z0 misura Z [1. 0.] misura X [0.5 0.5]
+Z1 misura Z [0. 1.] misura X [0.5 0.5]
+X0 misura Z [0.5 0.5] misura X [1. 0.]
+X1 misura Z [0.5 0.5] misura X [0. 1.]
+\end{lstlisting}
+In the preparation basis a single outcome has unit probability. In the other basis each projection has magnitude $1/\sqrt2$ and weight $1/2$.
+\par For example, $\ket-=(\ket0-\ket1)/\sqrt2$ gives two equally likely outcomes in $Z$. In $X$ the transformation $H\ket-=\ket1$ always gives the second outcome.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p050] — The Bell state and two coins
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 674-684
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{The Bell state and two coins}{lab03.bookmark.050}
+\begin{frame}[label=lab03-p050]{The Bell state and two coins}
+\Testata{50}{The Bell state and two coins}
+\begin{LabContent}
+Use the basis order $00,01,10,11$. The first qubit controls the second. Applying $H$ to the first qubit followed by CNOT gives
+\[\ket{00}\longmapsto\frac{\ket{00}+\ket{10}}{\sqrt2}\longmapsto\frac{\ket{00}+\ket{11}}{\sqrt2}=\ket{\Phi^+}.\]
+\LabFigLarge{congiunta}{208}
+Each bit alone has the statistics of a fair coin. The joint distribution distinguishes the Bell pair from two independent coins.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p051] — How to sum marginal probabilities
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 686-695
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{How to sum marginal probabilities}{lab03.bookmark.051}
+\begin{frame}[fragile,label=lab03-p051]{How to sum marginal probabilities}
+\Testata{51}{How to sum marginal probabilities}
+\begin{LabContent}
+In the chosen basis order the first qubit is the most significant bit. Indices 0 and 1 share the first bit, while indices 0 and 2 share the second.
+% QA14-BLOCK 41
+\begin{lstlisting}[style=pythoncourse]
+I = np.eye(2, dtype=complex)
+CNOT = np.array([[1,0,0,0], [0,1,0,0],
+                 [0,0,0,1], [0,0,1,0]], dtype=complex)
+ket00 = np.array([1,0,0,0], dtype=complex)
+psi = CNOT @ np.kron(H, I) @ ket00
+p = np.abs(psi)**2
+print(np.round(psi,3), p)
+print("marginali:", p[0]+p[1], p[2]+p[3], p[0]+p[2], p[1]+p[3])
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p052] — What the joint distribution reveals
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 677-681,697-700
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{What the joint distribution reveals}{lab03.bookmark.052}
+\begin{frame}[fragile,label=lab03-p052]{What the joint distribution reveals}
+\Testata{52}{What the joint distribution reveals}
+\begin{LabContent}
+% QA14-BLOCK 42
+\begin{lstlisting}[style=basecourse]
+[0.707+0.j 0.   +0.j 0.   +0.j 0.707+0.j] [0.5 0.  0.  0.5]
+marginali: 0.5 0.5 0.5 0.5
+\end{lstlisting}
+\[P_A(0)=P(00)+P(01)=\tfrac12,\qquad P_B(0)=P(00)+P(10)=\tfrac12.\]
+The two marginals for 1 are also $1/2$. Disagreeing outcomes have zero weight and $P(B=0\mid A=0)=1$. A single qubit’s state does not reveal the pair’s entanglement.
+\par An equal mixture of $00$ and $11$ gives the same distribution in $Z$. In the $X$ basis the outcomes always agree for $\ket{\Phi^+}$ and agree half the time for the mixture.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p053] — Inner products before and after copying
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 705-723
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Inner products before and after copying}{lab03.bookmark.053}
+\begin{frame}[fragile,label=lab03-p053]{Inner products before and after copying}
+\Testata{53}{Inner products before and after copying}
+\begin{LabContent}
+\texttt{np.vdot} conjugates the first vector. Compare the original inner product with the value required for two perfect copies.
+% QA14-BLOCK 43
+\begin{lstlisting}[style=pythoncourse]
+ket_plus  = H @ ket0
+ket_minus = H @ ket1
+
+def inner(a, b):
+    return np.vdot(a, b)
+
+coppie = [(ket0, ket1), (ket0, ket_plus), (ket_plus, ket_minus)]
+for a, b in coppie:
+    prima = inner(a, b)
+    dopo = prima**2
+    print(np.round(prima, 6), np.round(dopo, 6))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p054] — The second row violates unitarity
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 707-709,725-729
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{The second row violates unitarity}{lab03.bookmark.054}
+\begin{frame}[fragile,label=lab03-p054]{The second row violates unitarity}
+\Testata{54}{The second row violates unitarity}
+\begin{LabContent}
+% QA14-BLOCK 44
+\begin{lstlisting}[style=basecourse]
+0j 0j
+(0.707107+0j) (0.5+0j)
+0j 0j
+\end{lstlisting}
+For $\ket0,\ket1$ and for $\ket+,\ket-$ the inner product is zero and its square remains zero. For $\ket0,\ket+$ we get
+\[\braket0+=\frac{\braket00+\braket01}{\sqrt2}=\frac1{\sqrt2},\qquad \left(\frac1{\sqrt2}\right)^2=\frac12.\]
+A unitary transformation cannot produce this change. The numerical test exhibits the same contradiction as the first diagnostic case.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p055] — Superdense coding in NumPy
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 733-751
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Superdense coding in NumPy}{lab03.bookmark.055}
+\begin{frame}[fragile,label=lab03-p055]{Superdense coding in NumPy}
+\Testata{55}{Superdense coding in NumPy}
+\begin{LabContent}
+The initial pair is $\ket{\Phi^+}$. Apply one of four gates to the first qubit. After sending that qubit, invert the Bell circuit.
+% QA14-BLOCK 45
+\begin{lstlisting}[style=pythoncourse]
+I = np.eye(2, dtype=complex)
+Z = np.array([[1,0],[0,-1]], dtype=complex)
+CNOT = np.array([[1,0,0,0], [0,1,0,0],
+                 [0,0,0,1], [0,0,1,0]], dtype=complex)
+ket00 = np.array([1,0,0,0], dtype=complex)
+Bell = CNOT @ np.kron(H, I) @ ket00
+
+def decodifica(phi):
+    return np.kron(H, I) @ CNOT @ phi
+
+for bits, U in {"00":I, "01":X, "10":Z, "11":Z@X}.items():
+    out = decodifica(np.kron(U, I) @ Bell)
+    print(bits, np.round(np.abs(out)**2, 3))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p056] — Decoding all four messages
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 735,753-758
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Decoding all four messages}{lab03.bookmark.056}
+\begin{frame}[fragile,label=lab03-p056]{Decoding all four messages}
+\Testata{56}{Decoding all four messages}
+\begin{LabContent}
+% QA14-BLOCK 46
+\begin{lstlisting}[style=basecourse]
+00 [1. 0. 0. 0.]
+01 [0. 1. 0. 0.]
+10 [0. 0. 1. 0.]
+11 [0. 0. 0. 1.]
+\end{lstlisting}
+For $01$, applying $X$ to the first qubit takes $\ket{\Phi^+}$ to $(\ket{10}+\ket{01})/\sqrt2$. CNOT gives $(\ket{11}+\ket{01})/\sqrt2=\ket+\ket1$, and the final Hadamard produces $\ket{01}$.
+\par The $Z$ gate changes the relative sign and therefore the first decoded bit. Combining it with $X$ gives $11$. The identity returns $00$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p057] — The four branches of teleportation
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 761-779
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{The four branches of teleportation}{lab03.bookmark.057}
+\begin{frame}[label=lab03-p057]{The four branches of teleportation}
+\Testata{57}{The four branches of teleportation}
+\begin{LabContent}
+Order the qubits as input, local half of the pair, and remote half. Start with $\ket\psi\ket{\Phi^+}$, where $\ket\psi=\alpha\ket0+\beta\ket1$. After CNOT from the first to the second qubit and $H$ on the first, the state becomes
+\[\frac12\left(\ket{00}\ket\psi+\ket{01}X\ket\psi+\ket{10}Z\ket\psi+\ket{11}XZ\ket\psi\right).\]
+Every conditional vector has norm one. The factor $1/2$ gives probability $1/4$ for each branch. After receiving the two classical bits, the recipient applies the corresponding correction.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p058] — Corrections on the remote qubit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 765-780
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Corrections on the remote qubit}{lab03.bookmark.058}
+\begin{frame}[fragile,label=lab03-p058]{Corrections on the remote qubit}
+\Testata{58}{Corrections on the remote qubit}
+\begin{LabContent}
+The code directly represents the four conditional vectors for $\alpha=0.6$ and $\beta=0.8e^{0.3i}$.
+% QA14-BLOCK 47
+\begin{lstlisting}[style=pythoncourse]
+alpha = 0.6
+beta = 0.8*np.exp(0.3j)
+psi = np.array([alpha, beta], dtype=complex)
+psi = psi / np.linalg.norm(psi)
+blocchi = {
+    "00": np.array([alpha, beta]),
+    "01": np.array([beta, alpha]),
+    "10": np.array([alpha, -beta]),
+    "11": np.array([-beta, alpha]),
+}
+for m, v in blocchi.items():
+    v = v / np.linalg.norm(v)
+    corr = {"00":I, "01":X, "10":Z, "11":X@Z}[m] @ v
+    print(m, np.allclose(corr, psi) or np.allclose(corr, -psi))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p059] — The global phase of the fourth branch
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 782-787
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{The global phase of the fourth branch}{lab03.bookmark.059}
+\begin{frame}[fragile,label=lab03-p059]{The global phase of the fourth branch}
+\Testata{59}{The global phase of the fourth branch}
+\begin{LabContent}
+% QA14-BLOCK 48
+\begin{lstlisting}[style=basecourse]
+00 True
+01 True
+10 True
+11 True
+\end{lstlisting}
+For the first three branches $I^2=X^2=Z^2=I$. In branch $11$ the code uses $XZ$ and the relation $ZX=-XZ$ gives $(XZ)^2=-I$. The corrected vector is $-\ket\psi$, physically equivalent to $\ket\psi$.
+\par The verification program also constructs the three-qubit state and compares its blocks with those entered in the listing.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p060] — Deutsch as a diagonal matrix
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 790-802
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Deutsch as a diagonal matrix}{lab03.bookmark.060}
+\begin{frame}[fragile,label=lab03-p060]{Deutsch as a diagonal matrix}
+\Testata{60}{Deutsch as a diagonal matrix}
+\begin{LabContent}
+The phase matrix is diagonal in the computational basis. For each function, check the final state, probabilities, and index of the certain outcome.
+% QA14-BLOCK 49
+\begin{lstlisting}[style=pythoncourse,basicstyle=\ttfamily\fontsize{8.26}{10.08}\selectfont\color{chiaro}]
+def Ufase(f0, f1):
+    return np.diag([(-1)**f0, (-1)**f1]).astype(complex)
+
+for f0, f1 in [(0,0),(0,1),(1,0),(1,1)]:
+    psi = H @ Ufase(f0,f1) @ H @ ket0
+    p = probabilita(psi)
+    print((f0,f1), np.round(psi,3), np.round(p,3), "esito", np.argmax(p))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p061] — Parity of the function values
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 804-809
+\renewcommand{\ParteCorrente}{APPLICATIONS}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Parity of the function values}{lab03.bookmark.061}
+\begin{frame}[fragile,label=lab03-p061]{Parity of the function values}
+\Testata{61}{Parity of the function values}
+\begin{LabContent}
+% QA14-BLOCK 50
+\begin{lstlisting}[style=basecourse]
+(0, 0) [1.+0.j 0.+0.j] [1. 0.] esito 0
+(0, 1) [0.+0.j 1.+0.j] [0. 1.] esito 1
+(1, 0) [ 0.+0.j -1.+0.j] [0. 1.] esito 1
+(1, 1) [-1.+0.j  0.+0.j] [1. 0.] esito 0
+\end{lstlisting}
+If the function values agree, the amplitudes add in phase at output 0. If they differ, the amplitudes reinforce at output 1. The observed bit is $f(0)\oplus f(1)$.
+\par Here \texttt{argmax} identifies a certain outcome. On a generic state, sampling would require a draw from the Born probabilities.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 5 — NUMERICAL PHYSICS
+
+
+% SLIDE [lab03-p062] — Planck’s spectrum and Wien’s law
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 812-824
+\renewcommand{\ParteCorrente}{NUMERICAL PHYSICS}
+\renewcommand{\Precedente}{lab03-p044}\renewcommand{\Successivo}{lab03-p067}
+\pdfbookmark[0]{Planck’s spectrum and Wien’s law}{lab03.bookmark.062}
+\begin{frame}[fragile,label=lab03-p062]{Planck’s spectrum and Wien’s law}
+\Testata{62}{Planck’s spectrum and Wien’s law}
+\begin{LabContent}
+The original \texttt{lab01\_07} example compares the peak per unit wavelength with $\lambda_{\max}=b/T$, where $b\simeq2.898\cdot10^{-3}\,\mathrm{m\,K}$. The two halves of the table use different variables.
+% QA14-BLOCK 51
+\begin{lstlisting}[style=basecourse,basicstyle=\ttfamily\fontsize{8.03}{9.79}\selectfont\color{chiaro}]
+ T [K]   picco calcolato   legge di Wien        lambda   RJ/Planck (T=5000 K)
+  3000        965.9 nm         965.9 nm          1 um        5.828127
+  4000        724.4 nm         724.4 nm         10 um        1.158731
+  5000        579.6 nm         579.6 nm        100 um        1.014527
+  5772        502.1 nm         502.0 nm       1000 um        1.001440
+\end{lstlisting}
+At 5000 K, $2.898\cdot10^{-3}/5000$ m corresponds to $579.6$ nm. At 5772 K the tabulated numerical peak and Wien estimate differ by about $0.1$ nm.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p063] — The classical limit at long wavelengths
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 826-834
+\renewcommand{\ParteCorrente}{NUMERICAL PHYSICS}
+\renewcommand{\Precedente}{lab03-p044}\renewcommand{\Successivo}{lab03-p067}
+\pdfbookmark[1]{The classical limit at long wavelengths}{lab03.bookmark.063}
+\begin{frame}[fragile,label=lab03-p063]{The classical limit at long wavelengths}
+\Testata{63}{The classical limit at long wavelengths}
+\begin{LabContent}
+Set $x=h\nu/(k_BT)=hc/(\lambda k_BT)$. The Rayleigh–Jeans to Planck ratio is $(e^x-1)/x$. When $h\nu\ll k_BT$, the approximation $e^x-1\simeq x$ gives a ratio approaching one.
+% QA14-BLOCK 52
+\begin{lstlisting}[style=basecourse]
+  nu [Hz]     T [K]   hv/kT      <E>/kT
+   1.0e+12     300     0.160   0.922144
+   6.0e+13     300     9.598   0.000651
+   5.0e+14     300    79.987   0.000000
+   5.0e+14    6000     3.999   0.074666
+\end{lstlisting}
+Excluding zero-point energy, the mean thermal energy satisfies $\langle E\rangle/(k_BT)=x/(e^x-1)$. The printed zero near $x=80$ is a rounding effect.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p064] — From physical constants to solar luminosity
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 816
+\renewcommand{\ParteCorrente}{NUMERICAL PHYSICS}
+\renewcommand{\Precedente}{lab03-p044}\renewcommand{\Successivo}{lab03-p067}
+\pdfbookmark[1]{From physical constants to solar luminosity}{lab03.bookmark.064}
+\begin{frame}[label=lab03-p064]{From physical constants to solar luminosity}
+\Testata{64}{From physical constants to solar luminosity}
+\begin{LabContent}
+Integrating the blackbody spectrum gives the Stefan–Boltzmann constant. Its units convert the fourth power of temperature to power per unit area.
+\[\sigma=\frac{2\pi^5 k_B^4}{15h^3c^2}\simeq5\Virgola670374\cdot10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}.\]
+For nominal radius $R=6.957\cdot10^8$ m and effective temperature $T=5772$ K we find
+\[L=4\pi R^2\sigma T^4\simeq3\Virgola828\cdot10^{26}\ \mathrm{W}.\]
+The solar value in QA14 agrees with the nominal value in IAU Resolution B3. The calculation checks the consistency of the adopted data.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p065] — Photoelectric effect, spectra, and matter waves
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 836-848
+\renewcommand{\ParteCorrente}{NUMERICAL PHYSICS}
+\renewcommand{\Precedente}{lab03-p044}\renewcommand{\Successivo}{lab03-p067}
+\pdfbookmark[1]{Photoelectric effect, spectra, and matter waves}{lab03.bookmark.065}
+\begin{frame}[fragile,label=lab03-p065]{Photoelectric effect, spectra, and matter waves}
+\Testata{65}{Photoelectric effect, spectra, and matter waves}
+\begin{LabContent}
+Historical results for the photoelectric fit, Bohr series, and de Broglie wavelengths.
+% QA14-BLOCK 53
+\begin{lstlisting}[style=basecourse]
+h stimata = 6.64217e-34 J s   (riferimento 6.62607e-34, errore 0.24 %)
+lavoro di estrazione = 2.289 eV      frequenza di soglia = 5.5210e+14 Hz
+
+Lyman    (m=1):   121.5 nm    102.5 nm     97.2 nm     94.9 nm
+Balmer   (m=2):   656.1 nm    486.0 nm    433.9 nm    410.1 nm
+Paschen  (m=3):  1874.6 nm   1281.5 nm   1093.5 nm   1004.7 nm
+
+elettrone  54 eV :  166.9 pm     neutrone termico :  145.2 pm  (38.8 meV)
+elettrone  50 keV:    5.48 pm    pallina da tennis:  3.81e-34 m
+\end{lstlisting}
+The fit estimates $h$ from the slope of $K_{\max}=h\nu-W$. The relative difference is about $0.24\%$. The minimal notebook lacks the raw regression data.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p066] — Checking spectra and wavelengths
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 836-848
+\renewcommand{\ParteCorrente}{NUMERICAL PHYSICS}
+\renewcommand{\Precedente}{lab03-p044}\renewcommand{\Successivo}{lab03-p067}
+\pdfbookmark[1]{Checking spectra and wavelengths}{lab03.bookmark.066}
+\begin{frame}[label=lab03-p066]{Checking spectra and wavelengths}
+\Testata{66}{Checking spectra and wavelengths}
+\begin{LabContent}
+For levels $n>m$ use $1/\lambda=R_\infty(1/m^2-1/n^2)$ in the fixed-nucleus Bohr model. For $3\to2$, $\lambda=36/(5R_\infty)\simeq656.1$ nm gives the first Balmer line.
+\par\medskip
+For mass $m$ and kinetic energy $K$, the relation $\lambda=h/p$ yields $\lambda=h/\sqrt{2mK}$ in the nonrelativistic limit. At 54 eV an electron has a wavelength of $166.9$ pm.
+\par At 50 keV the historical $5.48$ pm uses this approximation. With $pc=\sqrt{K(K+2mc^2)}$ the relativistic estimate is $5.36$ pm.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 6 — EXPLICIT CALCULATIONS
+
+
+% SLIDE [lab03-p067] — Preparing the Deutsch circuit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 852-870
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[0]{Preparing the Deutsch circuit}{lab03.bookmark.067}
+\begin{frame}[fragile,label=lab03-p067]{Preparing the Deutsch circuit}
+\Testata{67}{Preparing the Deutsch circuit}
+\begin{LabContent}
+In a new session define the basis states and the Kronecker product. We will follow preparation, the oracle, final interference, and measurement.
+% QA14-BLOCK 54
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+
+I = np.eye(2, dtype=complex)
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+
+def kron(*ops):
+    out = np.array([1], dtype=complex)
+    for op in ops:
+        out = np.kron(out, op)
+    return out
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p068] — The oracle as a permutation
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 872-884
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{The oracle as a permutation}{lab03.bookmark.068}
+\begin{frame}[label=lab03-p068]{The oracle as a permutation}
+\Testata{68}{The oracle as a permutation}
+\begin{LabContent}
+For $f:\{0,1\}\to\{0,1\}$, the oracle preserves the first bit and adds $f(x)$ to the second modulo two. Rows and columns follow the order $00,01,10,11$.
+\[\ket x\ket y\longmapsto\ket x\ket{y\oplus f(x)},\qquad j=2x+y,\quad i=2x+(y\oplus f(x)).\]
+For $f(x)=x$, input $10$ lies in column 2 and output $11$ in row 3. Every column contains a single 1, each in a distinct row.
+\par Check $U^\dagger U=I$, unit state norm, and probabilities summing to one.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p069] — Building the matrix column by column
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 886-895
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Building the matrix column by column}{lab03.bookmark.069}
+\begin{frame}[fragile,label=lab03-p069]{Building the matrix column by column}
+\Testata{69}{Building the matrix column by column}
+\begin{LabContent}
+The index \texttt{col} identifies the input. Variable \texttt{yy} computes the new second bit and \texttt{row} identifies the output.
+% QA14-BLOCK 55
+\begin{lstlisting}[style=pythoncourse]
+def deutsch_oracle(f):
+    U = np.zeros((4, 4), dtype=complex)
+    for x in (0, 1):
+        for y in (0, 1):
+            col = 2*x + y
+            yy = y ^ f(x)
+            row = 2*x + yy
+            U[row, col] = 1
+    return U
+\end{lstlisting}
+Applying the oracle twice undoes the XOR and restores the original pair.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p070] — The four one-bit functions
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 897-903
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{The four one-bit functions}{lab03.bookmark.070}
+\begin{frame}[fragile,label=lab03-p070]{The four one-bit functions}
+\Testata{70}{The four one-bit functions}
+\begin{LabContent}
+% QA14-BLOCK 55
+\begin{lstlisting}[style=pythoncourse]
+
+funzioni = {
+    "costante_0": lambda x: 0,
+    "costante_1": lambda x: 1,
+    "identita":   lambda x: x,
+    "negazione": lambda x: 1 ^ x,
+}
+\end{lstlisting}
+Constant functions give the same value on both inputs. Identity and negation are balanced, each with one zero and one one.
+\par The classical matrix builder calls \texttt{f} for each pair $(x,y)$. In the query model we count uses of the supplied oracle within the circuit.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p071] — Running Deutsch using only NumPy
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 907-924
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Running Deutsch using only NumPy}{lab03.bookmark.071}
+\begin{frame}[fragile,label=lab03-p071]{Running Deutsch using only NumPy}
+\Testata{71}{Running Deutsch using only NumPy}
+\begin{LabContent}
+The input is $\ket{01}$. Preparation with $H\otimes H$ gives $\ket+\ket-$. The final gate $H\otimes I$ acts on the first qubit.
+% QA14-BLOCK 56
+\begin{lstlisting}[style=pythoncourse]
+def deutsch(f):
+    psi = np.kron(ket0, ket1)
+    Uprep = kron(H, H)          # prepara |+>|-> a partire da |0>|1>
+    Uoracle = deutsch_oracle(f)
+    Ufinal = kron(H, I)
+    out = Ufinal @ Uoracle @ Uprep @ psi
+    probs = np.abs(out.reshape(2, 2))**2
+    return probs.sum(axis=1)    # probabilita del primo qubit
+
+for nome, f in funzioni.items():
+    p = deutsch(f)
+    print(nome, p)
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p072] — Reading the first qubit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 926-936
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Reading the first qubit}{lab03.bookmark.072}
+\begin{frame}[fragile,label=lab03-p072]{Reading the first qubit}
+\Testata{72}{Reading the first qubit}
+\begin{LabContent}
+\texttt{reshape(2, 2)} puts outcomes 00 and 01 in the first row and 10 and 11 in the second. Summing across columns removes the auxiliary bit from the distribution.
+% QA14-BLOCK 57
+\begin{lstlisting}[style=basecourse]
+costante_0 [1. 0.]
+costante_1 [1. 0.]
+identita   [0. 1.]
+negazione  [0. 1.]
+\end{lstlisting}
+The vector $[1,0]$ indicates a constant function and $[0,1]$ a balanced function. These predictions agree with the one-qubit phase oracle.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p073] — Deutsch–Jozsa as a sum of phases
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 939-947
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Deutsch–Jozsa as a sum of phases}{lab03.bookmark.073}
+\begin{frame}[label=lab03-p073]{Deutsch–Jozsa as a sum of phases}
+\Testata{73}{Deutsch–Jozsa as a sum of phases}
+\begin{LabContent}
+Under the promise that $f$ is constant or balanced, each input contributes to $\ket{0^n}$ through the preparation factor $1/\sqrt{2^n}$, the oracle sign, and the final transform factor $1/\sqrt{2^n}$.
+\[\alpha_{0^n}=\frac1{2^n}\sum_x(-1)^{f(x)},\qquad P(0^n)=|\alpha_{0^n}|^2.\]
+For $n=3$ a constant function gives $8/8$ or $-8/8$. If $f$ returns the first bit, four positive and four negative contributions cancel.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p074] — Summing contributions without a matrix
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 949-956
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Summing contributions without a matrix}{lab03.bookmark.074}
+\begin{frame}[fragile,label=lab03-p074]{Summing contributions without a matrix}
+\Testata{74}{Summing contributions without a matrix}
+\begin{LabContent}
+% QA14-BLOCK 58
+\begin{lstlisting}[style=pythoncourse]
+def ampiezza_zero_deutsch_jozsa(f, n):
+    somma = 0
+    for x in range(2**n):
+        bits = tuple((x >> k) & 1 for k in reversed(range(n)))
+        somma += (-1)**f(bits)
+    return somma / 2**n
+
+\end{lstlisting}
+The loop enumerates $2^n$ classical inputs. \texttt{reversed} places the most significant bit on the left. The calculation checks the amplitude directly without allocating the oracle matrix.
+\par Enumeration is a cost of classical verification. The ideal Deutsch–Jozsa circuit queries the oracle once.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p075] — Two tests for eight inputs
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 957-965
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Two tests for eight inputs}{lab03.bookmark.075}
+\begin{frame}[fragile,label=lab03-p075]{Two tests for eight inputs}
+\Testata{75}{Two tests for eight inputs}
+\begin{LabContent}
+% QA14-BLOCK 58
+\begin{lstlisting}[style=pythoncourse]
+def f_costante(bits):
+    return 0
+
+def f_bilanciata(bits):
+    return bits[0]
+
+assert np.isclose(abs(ampiezza_zero_deutsch_jozsa(f_costante, 3)), 1)
+assert np.isclose(ampiezza_zero_deutsch_jozsa(f_bilanciata, 3), 0)
+\end{lstlisting}
+With $f=0$ every sign is $+1$. With $f(x)=x_0$, where $x_0$ here denotes the first tuple entry, the sign changes between the first and last four inputs. The tests check reinforcement and cancellation, respectively.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p076] — Matrices of six single-qubit gates
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 971-989
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Matrices of six single-qubit gates}{lab03.bookmark.076}
+\begin{frame}[fragile,label=lab03-p076]{Matrices of six single-qubit gates}
+\Testata{76}{Matrices of six single-qubit gates}
+\begin{LabContent}
+Start from complex column vectors. Each matrix produces a new state. The \texttt{prob} function computes its Born weights.
+% QA14-BLOCK 59
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+Y = np.array([[0, -1j], [1j, 0]], dtype=complex)
+Z = np.array([[1, 0], [0, -1]], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+S = np.array([[1, 0], [0, 1j]], dtype=complex)
+T = np.array([[1, 0], [0, np.exp(1j*np.pi/4)]], dtype=complex)
+
+def prob(psi):
+    return np.abs(psi)**2
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p077] — Components after each gate
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 992-1007
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Components after each gate}{lab03.bookmark.077}
+\begin{frame}[fragile,label=lab03-p077]{Components after each gate}
+\Testata{77}{Components after each gate}
+\begin{LabContent}
+Choose $\alpha=\sqrt3/2$ and $\beta=e^{i\pi/3}/2$. The squared norm is $3/4+1/4=1$. Each assertion compares a matrix product with the component calculation.
+% QA14-BLOCK 60
+\begin{lstlisting}[style=pythoncourse,basicstyle=\ttfamily\fontsize{7.93}{9.68}\selectfont\color{chiaro}]
+alpha = np.sqrt(3)/2
+beta = np.exp(1j*np.pi/3)/2
+psi = np.array([alpha, beta], dtype=complex)
+
+assert np.allclose(X @ psi, np.array([beta, alpha]))
+assert np.allclose(Y @ psi, np.array([-1j*beta, 1j*alpha]))
+assert np.allclose(Z @ psi, np.array([alpha, -beta]))
+assert np.allclose(H @ psi, np.array([alpha+beta, alpha-beta]) / np.sqrt(2))
+assert np.allclose(S @ psi, np.array([alpha, 1j*beta]))
+assert np.allclose(T @ psi, np.array([alpha, np.exp(1j*np.pi/4)*beta]))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p078] — Norm, probabilities, and unitarity
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1009-1016
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Norm, probabilities, and unitarity}{lab03.bookmark.078}
+\begin{frame}[fragile,label=lab03-p078]{Norm, probabilities, and unitarity}
+\Testata{78}{Norm, probabilities, and unitarity}
+\begin{LabContent}
+% QA14-BLOCK 60
+\begin{lstlisting}[style=pythoncourse]
+
+for U in [X, Y, Z, H, S, T]:
+    out = U @ psi
+    assert np.isclose(np.vdot(out, out), 1.0)
+    assert np.isclose(np.sum(prob(out)), 1.0)
+\end{lstlisting}
+For the selected input each output has unit norm and probabilities summing to one. A failed test indicates an inconsistency in the matrix, the input state, or the calculation convention.
+\par A single input cannot establish unitarity. For each matrix we also check $U^\dagger U=I$, which implies $\|U\psi\|^2=\langle\psi|U^\dagger U|\psi\rangle=\|\psi\|^2$ for all $\psi$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p079] — Rotations about the three axes
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1019-1036
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Rotations about the three axes}{lab03.bookmark.079}
+\begin{frame}[fragile,label=lab03-p079]{Rotations about the three axes}
+\Testata{79}{Rotations about the three axes}
+\begin{LabContent}
+The matrices use the half-angle. Arguments are in radians.
+% QA14-BLOCK 61
+\begin{lstlisting}[style=pythoncourse]
+def Rx(theta):
+    c = np.cos(theta/2)
+    s = np.sin(theta/2)
+    return np.array([[c, -1j*s], [-1j*s, c]], dtype=complex)
+
+def Ry(theta):
+    c = np.cos(theta/2)
+    s = np.sin(theta/2)
+    return np.array([[c, -s], [s, c]], dtype=complex)
+
+def Rz(phi):
+    return np.array([[np.exp(-1j*phi/2), 0],
+                     [0, np.exp(1j*phi/2)]], dtype=complex)
+
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p080] — Two rotations applied to the zero state
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1038-1044
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Two rotations applied to the zero state}{lab03.bookmark.080}
+\begin{frame}[fragile,label=lab03-p080]{Two rotations applied to the zero state}
+\Testata{80}{Two rotations applied to the zero state}
+\begin{LabContent}
+% QA14-BLOCK 61
+\begin{lstlisting}[style=pythoncourse]
+out_y = Ry(np.pi/3) @ ket0
+assert np.allclose(out_y, np.array([np.sqrt(3)/2, 1/2]))
+assert np.allclose(prob(out_y), np.array([3/4, 1/4]))
+
+out_x = Rx(np.pi) @ ket0
+assert np.allclose(out_x, -1j * ket1)
+\end{lstlisting}
+The first column of $R_y(\pi/3)$ is $(\cos(\pi/6),\sin(\pi/6))^{\mathsf T}$. Its Born weights are therefore $3/4$ and $1/4$.
+\par For $R_x(\pi)$ we have $\cos(\pi/2)=0$, $\sin(\pi/2)=1$, giving $-i\ket1$. Finally $R_z(\phi)\ket0=e^{-i\phi/2}\ket0$ preserves the probabilities.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p081] — Interference at the Hadamard gate
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1047-1068
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Interference at the Hadamard gate}{lab03.bookmark.081}
+\begin{frame}[fragile,label=lab03-p081]{Interference at the Hadamard gate}
+\Testata{81}{Interference at the Hadamard gate}
+\begin{LabContent}
+\[H\binom{\alpha}{\beta}=\frac1{\sqrt2}\binom{\alpha+\beta}{\alpha-\beta}.\]
+% QA14-BLOCK 62
+\begin{lstlisting}[style=pythoncourse]
+psi_plus = (ket0 + ket1) / np.sqrt(2)
+psi_minus = (ket0 - ket1) / np.sqrt(2)
+
+out_plus = H @ psi_plus
+out_minus = H @ psi_minus
+
+assert np.allclose(out_plus, ket0)
+assert np.allclose(out_minus, ket1)
+
+print(prob(out_plus))   # [1. 0.]
+print(prob(out_minus))  # [0. 1.]
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p082] — Sum and difference select the output
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1066-1068
+\renewcommand{\ParteCorrente}{EXPLICIT CALCULATIONS}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Sum and difference select the output}{lab03.bookmark.082}
+\begin{frame}[label=lab03-p082]{Sum and difference select the output}
+\Testata{82}{Sum and difference select the output}
+\begin{LabContent}
+\LabFigLarge{interferenza}{204}
+For $\ket+$ the two contributions add at output 0 and cancel at output 1. For $\ket-$ the opposite relative sign exchanges the two outputs.
+\par The final probabilities follow from interference of amplitudes. Choosing a path randomly before recombination would remove the interference term.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 7 — EXERCISES
+
+
+% SLIDE [lab03-p083] — State and measurement formulas
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1071-1092
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[0]{State and measurement formulas}{lab03.bookmark.083}
+\begin{frame}[label=lab03-p083]{State and measurement formulas}
+\Testata{83}{State and measurement formulas}
+\begin{LabContent}
+The formulas used throughout the notebooks start from a normalized pure state.
+\[\ket\psi=\alpha\ket0+\beta\ket1,\qquad |\alpha|^2+|\beta|^2=1.\]
+In the computational basis the Born rule gives
+\[P(0)=|\alpha|^2,\qquad P(1)=|\beta|^2.\]
+The $X$ basis eigenstates and the action of the Hadamard gate are
+\[\ket\pm=\frac{\ket0\pm\ket1}{\sqrt2},\qquad H\ket0=\ket+,\quad H\ket1=\ket-,\quad H\ket+=\ket0,\quad H\ket-=\ket1.\]
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p084] — Gates and sampling error
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1094-1112
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Gates and sampling error}{lab03.bookmark.084}
+\begin{frame}[label=lab03-p084]{Gates and sampling error}
+\Testata{84}{Gates and sampling error}
+\begin{LabContent}
+\[X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.\]
+For these gates $X^2=Z^2=H^2=I$. The general unitarity condition is $U^\dagger U=I$. The two reference circuits give
+\[HH\ket0=\ket0,\qquad HZH\ket0=\ket1.\]
+For $N$ independent trials with probability $p$, the standard deviation of the estimated frequency is
+\[\sigma_{\widehat p}=\sqrt{\frac{p(1-p)}N}.\]
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p085] — Six notebook exercises
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1114-1126
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Six notebook exercises}{lab03.bookmark.085}
+\begin{frame}[label=lab03-p085]{Six notebook exercises}
+\Testata{85}{Six notebook exercises}
+\begin{LabContent}
+The original handout allows about two hours of individual work. Attempt each exercise before reading the solutions on the following pages.
+\par\medskip
+\hyperlink{lab03-p087}{\textcolor{azzurro}{\textbf{1.}}} In \texttt{lab01\_01}, vary the sample size from $10^2$ to $10^6$. Plot the error relative to theory on log–log axes and test the $1/\sqrt N$ law.
+\par \hyperlink{lab03-p088}{\textcolor{azzurro}{\textbf{2.}}} In \texttt{lab01\_02}, replace \texttt{rz} with \texttt{rx} in the interferometer and find the law that replaces $\cos^2(\phi/2)$.
+\par \hyperlink{lab03-p089}{\textcolor{azzurro}{\textbf{3.}}} In \texttt{lab01\_03}, use just two Q\# rotations to prepare $\frac{\sqrt3}2\ket0+\frac i2\ket1$. Check the probabilities over 4000 shots.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p086] — Rotations, polarizers, and simulation
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1123-1125
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Rotations, polarizers, and simulation}{lab03.bookmark.086}
+\begin{frame}[label=lab03-p086]{Rotations, polarizers, and simulation}
+\Testata{86}{Rotations, polarizers, and simulation}
+\begin{LabContent}
+\hyperlink{lab03-p090}{\textcolor{azzurro}{\textbf{4.}}} In \texttt{lab01\_04}, choose a one-qubit unitary. Fit the three angles in $R_z(\beta)R_y(\theta)R_z(\delta)$ numerically and check agreement up to global phase.
+\par\medskip
+\hyperlink{lab03-p091}{\textcolor{azzurro}{\textbf{5.}}} In \texttt{lab01\_05}, compute transmission through a chain of polarizers as a function of $N$. Find the smallest $N$ that exceeds $90\%$.
+\par\medskip
+\hyperlink{lab03-p092}{\textcolor{azzurro}{\textbf{6.}}} In \texttt{lab01\_08}, extend the timing table to the available memory budget. Extrapolate the maximum number of qubits that fit, reserving memory for the system.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p087] — Solution 1. The error slope
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1120
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Solution 1. The error slope}{lab03.bookmark.087}
+\begin{frame}[label=lab03-p087]{Solution 1. The error slope}
+\Testata{87}{Solution 1. The error slope}
+\begin{LabContent}
+For $p=1/2$ the root mean square error is $\sqrt{E[(\widehat p-p)^2]}=1/(2\sqrt N)$. Taking logarithms gives a straight line of slope $-1/2$.
+\LabFigLarge{errore}{225}
+From $10^2$ to $10^6$ trials the typical error falls from $0.05$ to $0.0005$. A single series can fluctuate. The notebook averages squared errors over replicates.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p088] — Solution 2. Rotation about X
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1121
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Solution 2. Rotation about X}{lab03.bookmark.088}
+\begin{frame}[label=lab03-p088]{Solution 2. Rotation about X}
+\Testata{88}{Solution 2. Rotation about X}
+\begin{LabContent}
+The first Hadamard prepares $\ket+$. Since $X\ket+=\ket+$, the rotation $R_x(\phi)$ changes only the global phase of this state.
+\[HR_x(\phi)H\ket0=H e^{-i\phi/2}\ket+=e^{-i\phi/2}\ket0.\]
+\LabFigLarge{rx}{186}
+The prediction is $P(0)=1$ and $P(1)=0$ for every $\phi$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p089] — Solution 3. Two rotations in Q\#
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1122
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Solution 3. Two rotations in Q\#}{lab03.bookmark.089}
+\begin{frame}[label=lab03-p089]{Solution 3. Two rotations in Q\#}
+\Testata{89}{Solution 3. Two rotations in Q\#}
+\begin{LabContent}
+Apply $R_y(\pi/3)$ first and then $R_z(\pi/2)$. The first gate sets the magnitudes. The second introduces a relative phase of $\pi/2$.
+\[R_z(\pi/2)R_y(\pi/3)\ket0=e^{-i\pi/4}\left(\frac{\sqrt3}2\ket0+\frac i2\ket1\right).\]
+The global phase preserves weights $3/4$ and $1/4$. In 4000 shots we expect 3000 zeros and 1000 ones, with a count standard deviation of $\sqrt{4000\cdot3/16}\simeq27.4$.
+\par In the notebook, \texttt{MResetZ} measures and resets the qubit after the two rotations.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p090] — Solution 4. Three angles for a gate
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1123
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Solution 4. Three angles for a gate}{lab03.bookmark.090}
+\begin{frame}[label=lab03-p090]{Solution 4. Three angles for a gate}
+\Testata{90}{Solution 4. Three angles for a gate}
+\begin{LabContent}
+Choose $U=H$ and set $V=R_z(\beta)R_y(\theta)R_z(\delta)$. To remove the global phase, minimize
+\[d=1-\frac{|\operatorname{tr}(U^\dagger V)|^2}{4}.\]
+One solution is $\beta=0,\ \theta=\pi/2,\ \delta=\pi$. Indeed $R_z(\pi)=-iZ$ and $R_y(\pi/2)Z=H$, so $V=-iH$ and $d=0$.
+\par The notebook fits the angles starting away from the solution. Equivalent triples can reach the same minimum.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p091] — Solution 5. The 90 percent threshold
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1124
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Solution 5. The 90 percent threshold}{lab03.bookmark.091}
+\begin{frame}[label=lab03-p091]{Solution 5. The 90 percent threshold}
+\Testata{91}{Solution 5. The 90 percent threshold}
+\begin{LabContent}
+Assume polarized input light and a total rotation of $90^\circ$ divided into $N$ equal steps. By Malus’s law each step transmits a fraction $\cos^2(\pi/(2N))$ of the incident intensity.
+\[T_N=\cos^{2N}\!\left(\frac{\pi}{2N}\right),\qquad T_{23}\simeq0\Virgola8982,\quad T_{24}\simeq0\Virgola9022.\]
+Searching consecutive positive integers first exceeds $90\%$ at step 24. Including the preparation polarizer gives 25 physical elements. Transmission is relative to the already polarized input.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p092] — Solution 6. The memory limit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1125
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Solution 6. The memory limit}{lab03.bookmark.092}
+\begin{frame}[label=lab03-p092]{Solution 6. The memory limit}
+\Testata{92}{Solution 6. The memory limit}
+\begin{LabContent}
+If $B$ bytes are available for the vector alone, the storage requirement is $16\cdot2^n\le B$. The largest feasible integer is
+\[n_{\max}=\left\lfloor\log_2(B/16)\right\rfloor.\]
+With 8 GiB reserved for the vector, $B=2^{33}$ and $n_{\max}=29$. A thirtieth qubit would require 16 GiB. The supplied test defaults to 256 MiB, or 24 qubits.
+\par Timings depend on the machine. To estimate a practical limit, allow for temporary copies, other processes, and the time budget.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p093] — Running the notebooks
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1128-1140
+\renewcommand{\ParteCorrente}{EXERCISES}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Running the notebooks}{lab03.bookmark.093}
+\begin{frame}[label=lab03-p093]{Running the notebooks}
+\Testata{93}{Running the notebooks}
+\begin{LabContent}
+The original commands assume the historical \texttt{notebook/} directory. For the environment check, run \texttt{lab01\_00\_ambiente.ipynb}.
+\par\medskip\textcolor{azzurro}{JupyterLab}\par\texttt{jupyter lab notebook/}
+\par\medskip
+Full execution on a working copy. The \texttt{--inplace} option rewrites the files.
+\par{\Corpo{23}\texttt{jupyter nbconvert --execute --to notebook --inplace notebook/lab01\_*.ipynb}}
+\par\medskip
+The QA14 notebooks contain minimal examples. To run all six bilingual solutions, use this command in the folder containing the supplied notebook.
+\par\texttt{jupyter lab Lab\_03\_Esercizi.ipynb}
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 8 — SOURCES
+
+
+% SLIDE [lab03-p094] — Sources and checks
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1-5,41-62,812-848,1114-1140
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\Precedente}{lab03-p083}\renewcommand{\Successivo}{lab03-p002}
+\pdfbookmark[0]{Sources and checks}{lab03.bookmark.094}
+\begin{frame}[label=lab03-p094]{Sources and checks}
+\Testata{94}{Sources and checks}
+\begin{LabContent}
+\textbf{Original material.} Marzio De Corato and Danilo Bruschi, \emph{C++ e diagnostica delle misure}, LAB 03, QA14, \href{https://github.com/marzione00/QuantumComputing_CORSO}{\textcolor{azzurro}{QuantumComputing\_CORSO}} archive. The historical transcripts retain the original text, rounding, and language.
+\par\medskip
+\textbf{Physics and data.} \href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{\textcolor{azzurro}{NIST, CODATA 2022}}, \href{https://doi.org/10.3847/0004-6256/152/2/41}{\textcolor{azzurro}{IAU, Resolution B3}}, \href{https://doi.org/10.1038/nature10872}{\textcolor{azzurro}{Bérut et al., Landauer}}, \href{https://doi.org/10.1103/PhysRevLett.23.880}{\textcolor{azzurro}{CHSH}}.
+\par\medskip
+\textbf{Documentation.} \href{https://quantum.cloud.ibm.com/learning/en/modules/computer-science/deutsch-jozsa}{\textcolor{azzurro}{IBM Quantum, Deutsch–Jozsa}}. \href{https://learn.microsoft.com/en-us/qsharp/api/qsharp-lang/std.intrinsic/rx}{\textcolor{azzurro}{Microsoft Learn, Q\# rotations}}.
+\par\medskip
+Local checks with GCC 14.2, NumPy 2.5.5, Qiskit 2.6.3, Aer 0.18.4, and QDK 1.35.0. \href{\LicenzaACQ}{\textcolor{azzurro}{CC BY-NC-SA 4.0}}
+
+\end{LabContent}
+\end{frame}
+\end{document}

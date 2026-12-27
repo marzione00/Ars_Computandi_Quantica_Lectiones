@@ -6468,6 +6468,43 @@ window.CORSO = {
   ],
   "guide": [
     {
+      "titolo": "LAB 01 – Setup, NumPy e convenzioni operative",
+      "pdf": "Slide/Lab_01/Lab_01.pdf",
+      "tex": "Sorgenti/Lab_01.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "LAB 01 – Setup, NumPy, and operational conventions (EN)",
+      "pdf": "Slide/Lab_01/Lab_01_en.pdf",
+      "tex": "Sorgenti/Lab_01_en.tex",
+      "lingua": "en"
+    },
+    {
+      "titolo": "LAB 02 – Qiskit e Q#",
+      "pdf": "Slide/Lab_02/Lab_02.pdf",
+      "tex": "Sorgenti/Lab_02.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "LAB 02 – Qiskit and Q# (EN)",
+      "pdf": "Slide/Lab_02/Lab_02_en.pdf",
+      "tex": "Sorgenti/Lab_02_en.tex",
+      "lingua": "en"
+    },
+    {
+      "titolo": "LAB 03 – C++ e diagnostica delle misure",
+      "pdf": "Slide/Lab_03/Lab_03.pdf",
+      "tex": "Sorgenti/Lab_03.tex",
+      "notebook": "Slide/Lab_03/Lab_03_Esercizi.ipynb",
+      "lingua": "it"
+    },
+    {
+      "titolo": "LAB 03 – C++ and measurement diagnostics (EN)",
+      "pdf": "Slide/Lab_03/Lab_03_en.pdf",
+      "tex": "Sorgenti/Lab_03_en.tex",
+      "lingua": "en"
+    },
+    {
       "titolo": "Guida a Qiskit",
       "pdf": "Laboratorio/Guida_Qiskit_materiali/Guida_Qiskit/Guida_Qiskit.pdf"
     },

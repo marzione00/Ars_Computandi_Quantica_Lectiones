@@ -1,0 +1,2211 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{03}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily LAB 03\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{lab03-p002}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Cap. prec.}{Prev. ch.}}\qquad\hyperlink{\Successivo}{\Lingua{Cap. succ.}{Next ch.}}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{lab03-p094}{LAB 03\quad \Lingua{Fonti}{Sources}}}}
+
+
+\usepackage{listings}
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{lab03-p002}
+\newcommand{\Successivo}{lab03-p002}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\lstdefinestyle{basecourse}{basicstyle=\ttfamily\fontsize{8.45}{10.1}\selectfont\color{chiaro},backgroundcolor=\color{cella},frame=single,rulecolor=\color{bordo},framerule=.4pt,framesep=4pt,xleftmargin=7pt,xrightmargin=7pt,aboveskip=3pt,belowskip=3pt,columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,tabsize=4,numbers=none,keywordstyle=\color{azzurro},commentstyle=\color{menta},stringstyle=\color{ambra}}
+\lstdefinestyle{pythoncourse}{style=basecourse,language=Python,numbers=left,numberstyle=\color{grigio}\ttfamily\fontsize{6}{7}\selectfont,numbersep=5pt,xleftmargin=17pt}
+\lstdefinelanguage{QSharp}{morekeywords={operation,function,use,return,Result,Qubit,Adjoint,Controlled,Double,Unit,Adj,Ctl,is,if,for,let,mutable,set,within,apply},sensitive=true,morecomment=[l]{//},morestring=[b]"}
+\lstdefinestyle{qsharpcourse}{style=basecourse,language=QSharp,numbers=left,numberstyle=\color{grigio}\ttfamily\fontsize{6}{7}\selectfont,numbersep=5pt,xleftmargin=17pt}
+\lstdefinestyle{cppcourse}{style=basecourse,language=C++,numbers=left,numberstyle=\color{grigio}\ttfamily\fontsize{6}{7}\selectfont,numbersep=5pt,xleftmargin=17pt}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newenvironment{nucleo}[1][\Lingua{Nucleo concettuale}{Core idea}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{metodobox}[1][\Lingua{Metodo}{Method}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{formulabox}[1][\Lingua{Relazioni}{Relationships}]{\LabHeading{menta}{#1}}{\par}
+\newenvironment{esempio}[1][\Lingua{Esempio}{Example}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{analogia}[1][\Lingua{Analogia}{Analogy}]{\LabHeading{menta}{#1}}{\par}
+\newenvironment{errorebox}[1][\Lingua{Attenzione}{Caution}]{\LabHeading{ambra}{#1}}{\par}
+\newenvironment{obiettivi}[1][\Lingua{Obiettivi}{Objectives}]{\LabHeading{azzurro}{#1}}{\par}
+\newenvironment{codicebox}[1][\Lingua{Codice}{Code}]{\LabHeading{ambra}{#1}}{\par}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{28}\raggedright\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{lab03:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{lab03:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\hypersetup{pdftitle={LAB 03. C++ e diagnostica delle misure},pdfauthor={Marzio De Corato e Danilo Bruschi},pdfsubject={Quantum and post-quantum computing. CC BY-NC-SA 4.0},pdflang={it-IT},pdfstartview=Fit}
+\begin{document}
+
+
+% CAPITOLO 0 — INDICE
+
+
+% SLIDE [lab03-p001] — C++ e diagnostica delle misure
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 41-62
+\renewcommand{\ParteCorrente}{INDICE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p003}
+\pdfbookmark[0]{C++ e diagnostica delle misure}{lab03.bookmark.001}
+\begin{frame}[label=lab03-p001]{C++ e diagnostica delle misure}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily LAB 03\quad/\quad LABORATORIO}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{862}{181}{345}
+\Scrivi{51}{275}{56}{chiaro}{\TitoliACQ C++ e diagnostica\\\TitoliACQ \textcolor{azzurro}{delle misure}}
+\Scrivi{55}{442}{27}{testo}{Simulazione classica, porte e protocolli}
+\Scrivi{55}{495}{23.33}{secondario}{Quantum e post-quantum computing}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [lab03-p002] — Indice della dispensa
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 66-68,183-185,455-457
+\renewcommand{\ParteCorrente}{INDICE}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p003}
+\pdfbookmark[0]{Indice della dispensa}{lab03.bookmark.002}
+\begin{frame}[label=lab03-p002]{Indice della dispensa}
+\begin{PaginaACQ}\IntestazioneACQ{2}\Scrivi{50}{122}{46}{chiaro}{\TitoliACQ Indice della dispensa}
+\Scrivi{51}{183}{22}{azzurro}{\ttfamily\hyperlink{lab03-p003}{01}}
+\Scrivi{114}{183}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p003}{\adjustbox{max width=455\ACQu}{Il confronto classico}}}
+\Scrivi{593}{183}{23}{secondario}{\hyperlink{lab03-p003}{\adjustbox{max width=530\ACQu}{Bit, ampiezze e costo di memoria}}}
+\Scrivi[east]{1227}{183}{21}{azzurro}{\ttfamily\hyperlink{lab03-p003}{03}}
+\Linea[griglia]{51}{210}{1227}{210}{1.2}
+\Scrivi{51}{240}{22}{azzurro}{\ttfamily\hyperlink{lab03-p015}{02}}
+\Scrivi{114}{240}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p015}{\adjustbox{max width=455\ACQu}{Sei casi diagnostici}}}
+\Scrivi{593}{240}{23}{secondario}{\hyperlink{lab03-p015}{\adjustbox{max width=530\ACQu}{Copia, lettura, reversibilità e misura}}}
+\Scrivi[east]{1227}{240}{21}{azzurro}{\ttfamily\hyperlink{lab03-p015}{15}}
+\Linea[griglia]{51}{267}{1227}{267}{1.2}
+\Scrivi{51}{297}{22}{azzurro}{\ttfamily\hyperlink{lab03-p033}{03}}
+\Scrivi{114}{297}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p033}{\adjustbox{max width=455\ACQu}{Dalle porte alla misura}}}
+\Scrivi{593}{297}{23}{secondario}{\hyperlink{lab03-p033}{\adjustbox{max width=530\ACQu}{Pauli, Stern–Gerlach e Deutsch}}}
+\Scrivi[east]{1227}{297}{21}{azzurro}{\ttfamily\hyperlink{lab03-p033}{33}}
+\Linea[griglia]{51}{324}{1227}{324}{1.2}
+\Scrivi{51}{354}{22}{azzurro}{\ttfamily\hyperlink{lab03-p044}{04}}
+\Scrivi{114}{354}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p044}{\adjustbox{max width=455\ACQu}{Protocolli in NumPy}}}
+\Scrivi{593}{354}{23}{secondario}{\hyperlink{lab03-p044}{\adjustbox{max width=530\ACQu}{Basi, correlazioni e teletrasporto}}}
+\Scrivi[east]{1227}{354}{21}{azzurro}{\ttfamily\hyperlink{lab03-p044}{44}}
+\Linea[griglia]{51}{381}{1227}{381}{1.2}
+\Scrivi{51}{411}{22}{azzurro}{\ttfamily\hyperlink{lab03-p062}{05}}
+\Scrivi{114}{411}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p062}{\adjustbox{max width=455\ACQu}{Fisica numerica}}}
+\Scrivi{593}{411}{23}{secondario}{\hyperlink{lab03-p062}{\adjustbox{max width=530\ACQu}{Radiazione, spettri e onde di materia}}}
+\Scrivi[east]{1227}{411}{21}{azzurro}{\ttfamily\hyperlink{lab03-p062}{62}}
+\Linea[griglia]{51}{438}{1227}{438}{1.2}
+\Scrivi{51}{468}{22}{azzurro}{\ttfamily\hyperlink{lab03-p067}{06}}
+\Scrivi{114}{468}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p067}{\adjustbox{max width=455\ACQu}{Algoritmi e porte}}}
+\Scrivi{593}{468}{23}{secondario}{\hyperlink{lab03-p067}{\adjustbox{max width=530\ACQu}{Oracoli, rotazioni e interferenza}}}
+\Scrivi[east]{1227}{468}{21}{azzurro}{\ttfamily\hyperlink{lab03-p067}{67}}
+\Linea[griglia]{51}{495}{1227}{495}{1.2}
+\Scrivi{51}{525}{22}{azzurro}{\ttfamily\hyperlink{lab03-p083}{07}}
+\Scrivi{114}{525}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p083}{\adjustbox{max width=455\ACQu}{Formulario ed esercizi}}}
+\Scrivi{593}{525}{23}{secondario}{\hyperlink{lab03-p083}{\adjustbox{max width=530\ACQu}{Sei problemi con svolgimento}}}
+\Scrivi[east]{1227}{525}{21}{azzurro}{\ttfamily\hyperlink{lab03-p083}{83}}
+\Linea[griglia]{51}{552}{1227}{552}{1.2}
+\Scrivi{51}{582}{22}{azzurro}{\ttfamily\hyperlink{lab03-p094}{F}}
+\Scrivi{114}{582}{26}{chiaro}{\RubricheACQ\hyperlink{lab03-p094}{\adjustbox{max width=455\ACQu}{Fonti e verifiche}}}
+\Scrivi{593}{582}{23}{secondario}{\hyperlink{lab03-p094}{\adjustbox{max width=530\ACQu}{Dati, software e licenza}}}
+\Scrivi[east]{1227}{582}{21}{azzurro}{\ttfamily\hyperlink{lab03-p094}{94}}
+\Linea[griglia]{51}{609}{1227}{609}{1.2}
+\end{PaginaACQ}
+\end{frame}
+
+% CAPITOLO 1 — CONFRONTO CLASSICO
+
+
+% SLIDE [lab03-p003] — Un istogramma, due modelli
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 66-76
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[0]{Un istogramma, due modelli}{lab03.bookmark.003}
+\begin{frame}[label=lab03-p003]{Un istogramma, due modelli}
+\Testata{3}{Un istogramma, due modelli}
+\begin{LabContent}
+Nel LAB 02 abbiamo confrontato ampiezze e conteggi in Qiskit e Q\#. In C++ costruiamo il termine di paragone classico. Per discutere un vantaggio quantistico occorre precisare il compito e le risorse di entrambi i programmi.
+\LabFigLarge{conteggi}{193}
+Il primo programma estrae un bit con probabilità assegnata. Il secondo conserva le ampiezze. Con la stessa misura in base $Z$ i due modelli possono dare lo stesso istogramma.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p004] — Dalle ampiezze alle probabilità
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 70-76
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Dalle ampiezze alle probabilità}{lab03.bookmark.004}
+\begin{frame}[label=lab03-p004]{Dalle ampiezze alle probabilità}
+\Testata{4}{Dalle ampiezze alle probabilità}
+\begin{LabContent}
+Prepariamo un qubit puro nella base ordinata $(\ket0,\ket1)$. Le componenti di un vettore colonna sono ampiezze complesse. La regola di Born ne prende i moduli al quadrato.
+\[\ket\psi=\tfrac{\sqrt3}{2}\ket0+\tfrac{i}{2}\ket1,\qquad P(0)=\tfrac34,\quad P(1)=\tfrac14,\quad P(0)+P(1)=1.\]
+Un bit di Bernoulli con $p=1/4$ riproduce queste probabilità. La fase relativa $\pi/2$ è assente dal suo stato interno. Una successiva ricombinazione dei cammini può rendere osservabile la fase.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p005] — Diecimila estrazioni in C++
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 78-90
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Diecimila estrazioni in C++}{lab03.bookmark.005}
+\begin{frame}[fragile,label=lab03-p005]{Diecimila estrazioni in C++}
+\Testata{5}{Diecimila estrazioni in C++}
+\begin{LabContent}
+Il generatore parte dal seme 1234. Ogni estrazione vale 1 con probabilità $1/4$.
+% QA14-BLOCK 0
+\begin{lstlisting}[style=cppcourse]
+#include <random>
+#include <iostream>
+
+int main() {
+    std::mt19937 gen(1234);
+    std::bernoulli_distribution bit(0.25);   // P(1) = 1/4
+    int uni = 0;
+    for (int i = 0; i < 10000; ++i) uni += bit(gen);
+    std::cout << "uni: " << uni << "  zeri: " << 10000 - uni << "\n";
+    return 0;
+}
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p006] — Lo scarto di 16 conteggi
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 76,93-98
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Lo scarto di 16 conteggi}{lab03.bookmark.006}
+\begin{frame}[fragile,label=lab03-p006]{Lo scarto di 16 conteggi}
+\Testata{6}{Lo scarto di 16 conteggi}
+\begin{LabContent}
+La trascrizione originale riporta il numero di uni e di zeri. Con lo stesso programma e la libreria C++ usata nella verifica abbiamo riprodotto questi conteggi.
+% QA14-BLOCK 1
+\begin{lstlisting}[style=basecourse]
+uni: 2484  zeri: 7516
+\end{lstlisting}
+\[E[N_1]=Np=10^4/4=2500,\quad \sigma_{N_1}=\sqrt{10^4\cdot0\Virgola75\cdot0\Virgola25}\simeq43\Virgola3.\]
+Lo scarto assoluto $|2484-2500|=16$ vale circa $0{,}37$ deviazioni standard. L’istogramma è compatibile con la previsione. La fase richiede una prova diversa.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p007] — Le coppie di indici della Hadamard
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 102-119
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Le coppie di indici della Hadamard}{lab03.bookmark.007}
+\begin{frame}[label=lab03-p007]{Le coppie di indici della Hadamard}
+\Testata{7}{Le coppie di indici della Hadamard}
+\begin{LabContent}
+Per simulare l’interferenza conserviamo il vettore delle ampiezze. Il bit $q=0$ è il meno significativo, a destra. Sul qubit $q$ la porta $H$ trasforma ogni coppia che differisce solo in quel bit.
+\LabFigLarge{coppie}{170}
+Per $q=1$ il passo è $2^1=2$. In ogni coppia salviamo $a,b$ prima di sovrascrivere le celle con $(a+b)/\sqrt2$ e $(a-b)/\sqrt2$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p008] — Una sola visita per coppia
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 104-120
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Una sola visita per coppia}{lab03.bookmark.008}
+\begin{frame}[fragile,label=lab03-p008]{Una sola visita per coppia}
+\Testata{8}{Una sola visita per coppia}
+\begin{LabContent}
+La condizione seleziona gli indici con bit $q$ nullo. L’OR con la maschera individua il partner con bit $q$ uguale a uno.
+% QA14-BLOCK 2
+\begin{lstlisting}[style=cppcourse]
+using cd = std::complex<double>;
+
+void applica_H(std::vector<cd>& psi, int q) {
+    const std::size_t passo = std::size_t(1) << q;
+    const double s = 1.0/std::sqrt(2.0);
+    for (std::size_t i = 0; i < psi.size(); ++i)
+        if (!(i & passo)) {
+            cd a = psi[i], b = psi[i | passo];
+            psi[i] = s*(a+b); psi[i|passo] = s*(a-b);
+        }
+}
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p009] — Tempo e memoria del vettore di stato
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 122-134
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Tempo e memoria del vettore di stato}{lab03.bookmark.009}
+\begin{frame}[fragile,label=lab03-p009]{Tempo e memoria del vettore di stato}
+\Testata{9}{Tempo e memoria del vettore di stato}
+\begin{LabContent}
+Applichiamo $H$ a ciascuno degli $n$ qubit partendo da $\ket{0\ldots0}$. La tabella storica riporta dimensione, memoria in MiB e tempo in millisecondi.
+% QA14-BLOCK 3
+\begin{lstlisting}[style=basecourse]
+ n        dim        MiB          ms
+10       1024       0.02        0.02
+12       4096       0.06        0.07
+14      16384       0.25        0.30
+16      65536       1.00        1.47
+18     262144       4.00        7.07
+20    1048576      16.00       29.47
+22    4194304      64.00      139.17
+24   16777216     256.00     1676.90
+\end{lstlisting}
+I tempi dipendono dalla macchina e dal compilatore. A 24 qubit il solo vettore occupa $2^{24}\cdot16$ byte, cioè 256 MiB.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p010] — Ogni qubit raddoppia la memoria
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 106,122-139
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Ogni qubit raddoppia la memoria}{lab03.bookmark.010}
+\begin{frame}[label=lab03-p010]{Ogni qubit raddoppia la memoria}
+\Testata{10}{Ogni qubit raddoppia la memoria}
+\begin{LabContent}
+Con 16 byte per ampiezza complessa, la memoria del vettore è $M(n)=16\cdot2^n$ byte. Una porta locale aggiorna $2^{n-1}$ coppie. Applicarla su ciascun qubit costa quindi $\Theta(n2^n)$, con rapporto teorico $2(n+1)/n$ tra due taglie successive.
+\LabFigLarge{memoria}{165}
+Questi tre valori sono estrapolazioni della memoria richiesta. Non sono tempi misurati né stime della memoria totale del programma.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p011] — I parametri di un registro puro
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 139
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{I parametri di un registro puro}{lab03.bookmark.011}
+\begin{frame}[label=lab03-p011]{I parametri di un registro puro}
+\Testata{11}{I parametri di un registro puro}
+\begin{LabContent}
+Uno stato prodotto richiede due angoli reali per qubit. Per lo stato puro generale si parte da $2^n$ ampiezze complesse e si eliminano un vincolo di norma e una fase globale.
+\LabFigLarge{crescita}{258}
+La distanza in scala logaritmica esprime il rapporto tra i numeri di parametri. Il modello generale ammette correlazioni che i singoli stati puri non descrivono.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p012] — Che cosa riproducono i due programmi
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 143-160
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Che cosa riproducono i due programmi}{lab03.bookmark.012}
+\begin{frame}[label=lab03-p012]{Che cosa riproducono i due programmi}
+\Testata{12}{Che cosa riproducono i due programmi}
+\begin{LabContent}
+Per il bit contiamo la memoria di una singola realizzazione. Per il simulatore consideriamo il vettore denso di uno stato puro generico.
+\par\medskip\begin{tabularx}{\linewidth}{@{}Xll@{}}\toprule
+& \textbf{Bit probabilistico} & \textbf{Ampiezze}\\\midrule
+Memoria per $n$ unità & $n$ bit & $2^n$ numeri complessi\\
+Tempo per porta locale & costante & proporzionale a $2^n$\\
+Istogramma nella base scelta & sì & sì\\
+Interferenza fra cammini & no & sì\\
+50 unità su un PC ordinario & sì & no, servono 16 PiB\\\bottomrule
+\end{tabularx}\par\medskip
+Il tempo per porta riguarda questo algoritmo di aggiornamento. Alcune famiglie strutturate di circuiti ammettono simulazioni più efficienti.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p013] — Due scelte casuali e il circuito HZH
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 162-174
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{Due scelte casuali e il circuito HZH}{lab03.bookmark.013}
+\begin{frame}[fragile,label=lab03-p013]{Due scelte casuali e il circuito HZH}
+\Testata{13}{Due scelte casuali e il circuito HZH}
+\begin{LabContent}
+Confrontiamo il circuito del LAB 02 con due scelte indipendenti. Usiamo le matrici $H,Z$ e il generatore NumPy \texttt{rng} del laboratorio.
+% QA14-BLOCK 4
+\begin{lstlisting}[style=pythoncourse,basicstyle=\ttfamily\fontsize{8.04}{9.81}\selectfont\color{chiaro}]
+print("quantistico  H Z H |0> :", np.round(H@Z@H@ket0, 10),
+      " -> esito 1 certo")
+_prima_scelta = rng.integers(0, 2, 10000)
+esiti = rng.integers(0, 2, 10000)
+print("classico     dopo due scelte casuali:", {0: int((esiti==0).sum()),
+                                                 1: int((esiti==1).sum())})
+\end{lstlisting}
+% QA14-BLOCK 5
+\begin{lstlisting}[style=basecourse,basicstyle=\ttfamily\fontsize{7.82}{9.54}\selectfont\color{chiaro}]
+quantistico  H Z H |0> : [-0.+0.j  1.+0.j]  -> esito 1 certo
+classico     dopo due scelte casuali: {0: 5013, 1: 4987}  -> nessun esito certo
+\end{lstlisting}
+Il segno di uno zero numerico non cambia la probabilità. In $HZH$ l’esito 1 è certo. L’ultima estrazione classica rimane equiprobabile.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p014] — I limiti del confronto classico
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 176-178,187-193
+\renewcommand{\ParteCorrente}{CONFRONTO CLASSICO}
+\renewcommand{\Precedente}{lab03-p002}\renewcommand{\Successivo}{lab03-p015}
+\pdfbookmark[1]{I limiti del confronto classico}{lab03.bookmark.014}
+\begin{frame}[label=lab03-p014]{I limiti del confronto classico}
+\Testata{14}{I limiti del confronto classico}
+\begin{LabContent}
+La miscela di cammini esclusivi usa probabilità e richiede poche risorse. Conservare tutte le ampiezze permette invece di riprodurre le cancellazioni al prezzo di una memoria esponenziale.
+\par\medskip
+Anche le onde classiche hanno fase e interferiscono. Per stabilire un vantaggio quantistico occorre confrontare algoritmi per uno specifico problema o una specifica distribuzione. L’interferenza, da sola, non basta.
+\par\medskip
+Nei sei casi seguenti cambiamo domanda. Fissato lo stesso compito, quali proprietà conserva ciascun modello e in quale passaggio divergono le previsioni?
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 2 — CASI DIAGNOSTICI
+
+
+% SLIDE [lab03-p015] — Come confrontare due previsioni
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 183-193,211-213
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[0]{Come confrontare due previsioni}{lab03.bookmark.015}
+\begin{frame}[label=lab03-p015]{Come confrontare due previsioni}
+\Testata{15}{Come confrontare due previsioni}
+\begin{LabContent}
+Il confronto dei tempi lascia il posto a sei prove sui modelli. Tentare una copia in C++ e individuare il passaggio che fallisce per un qubit aiuta a capire il teorema di non clonazione.
+\LabFigLarge{procedura}{217}
+Per le prove statistiche ripetiamo la preparazione e confrontiamo le frequenze. Nel sesto caso un programma corretto produrrà una previsione fisica errata.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p016] — Le sei proprietà a confronto
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 195-209
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Le sei proprietà a confronto}{lab03.bookmark.016}
+\begin{frame}[label=lab03-p016]{Le sei proprietà a confronto}
+\Testata{16}{Le sei proprietà a confronto}
+\begin{LabContent}
+{\Corpo{25.5}\renewcommand{\arraystretch}{1.32}\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{Proprietà}&\textbf{Modello in C++}&\textbf{Q\# e formalismo}\\\midrule
+1. Copia & Costo lineare & Copia universale impossibile per stati non ortogonali\\
+2. Rilettura & Il valore si conserva & La prima misura proietta\\
+3. Reversibilità & AND perde informazione & Una porta unitaria è invertibile\\
+4. Interferenza & Miscela priva di fase & Le ampiezze si cancellano\\
+5. Casualità & Sequenza riproducibile dal seme & Intrinseca nel modello fisico ideale\\
+6. Valori preesistenti & La lettura non disturba & Le misure in basi diverse smentiscono la previsione\\\bottomrule
+\end{tabularx}}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p017] — 1. La copia di un registro classico
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 218-236
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{1. La copia di un registro classico}{lab03.bookmark.017}
+\begin{frame}[fragile,label=lab03-p017]{1. La copia di un registro classico}
+\Testata{17}{1. La copia di un registro classico}
+\begin{LabContent}
+Un bit classico possiede un valore che il programma può leggere ripetutamente. Una sola istruzione duplica il vettore e il costo cresce linearmente con la sua lunghezza.
+% QA14-BLOCK 6
+\begin{lstlisting}[style=cppcourse]
+std::vector<int> registro = {1, 0, 1, 1, 0};
+std::vector<int> copia = registro;   // copia esatta, costo lineare
+copia[0] = 0;                        // le due copie sono indipendenti
+\end{lstlisting}
+% QA14-BLOCK 7
+\begin{lstlisting}[style=basecourse]
+originale: 10110
+copia:     00110
+sono indipendenti: 1
+\end{lstlisting}
+Modificare il primo bit della copia lascia intatto l’originale. Questa indipendenza è il requisito che imponiamo a un ipotetico clonatore quantistico.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p018] — La condizione imposta dal prodotto interno
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 222-224,238
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{La condizione imposta dal prodotto interno}{lab03.bookmark.018}
+\begin{frame}[label=lab03-p018]{La condizione imposta dal prodotto interno}
+\Testata{18}{La condizione imposta dal prodotto interno}
+\begin{LabContent}
+Nella doppia fenditura le ampiezze si manifestano nella distribuzione di molti arrivi. Prima della rivelazione non abbiamo un dato classico già leggibile da duplicare.
+\par Un clonatore unitario universale dovrebbe soddisfare $U\ket\psi\ket0=\ket\psi\ket\psi$ per ogni stato normalizzato. Poniamo $s=\braket{\psi}{\varphi}$.
+\[s=\braket{\psi}{\varphi}\braket00=\braket{\psi}{\varphi}\braket{\psi}{\varphi}=s^2.\]
+La conservazione del prodotto interno richiede $s=0$ oppure $s=1$. Basta una coppia distinta non ortogonale per ottenere una contraddizione.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p019] — Una coppia che esclude il clonatore universale
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 240-250
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Una coppia che esclude il clonatore universale}{lab03.bookmark.019}
+\begin{frame}[fragile,label=lab03-p019]{Una coppia che esclude il clonatore universale}
+\Testata{19}{Una coppia che esclude il clonatore universale}
+\begin{LabContent}
+% QA14-BLOCK 8
+\begin{lstlisting}[style=basecourse,basicstyle=\ttfamily\fontsize{7.02}{8.57}\selectfont\color{chiaro}]
+|0> e |1>  (ortogonali)     |<a|b>| = 0.0000   dopo la clonazione dovrebbe valere 0.0000
+|0> e |+>  (non ortogonali) |<a|b>| = 0.7071   dopo la clonazione dovrebbe valere 0.5000
+|+> e |->  (ortogonali)     |<a|b>| = 0.0000   dopo la clonazione dovrebbe valere 0.0000
+\end{lstlisting}
+La seconda riga richiederebbe $1/\sqrt2=1/2$. Una base ortogonale nota si può copiare. Uno stato ignoto arbitrario può essere trasferito o memorizzato, senza duplicarlo per un esame indipendente.
+\par Sono possibili ancille, registri temporanei e procedure \emph{compute, copy, uncompute}. Nel modello ideale della distribuzione quantistica di chiavi, la non clonazione si affianca ad autenticazione, stima degli errori e amplificazione della riservatezza.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p020] — 2. Dieci letture della stessa variabile
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 253-271
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{2. Dieci letture della stessa variabile}{lab03.bookmark.020}
+\begin{frame}[fragile,label=lab03-p020]{2. Dieci letture della stessa variabile}
+\Testata{20}{2. Dieci letture della stessa variabile}
+\begin{LabContent}
+La variabile classica vale 1 prima della prima lettura e conserva quel valore per tutte le letture successive.
+% QA14-BLOCK 9
+\begin{lstlisting}[style=cppcourse]
+int b = 1;
+for (int i = 0; i < 10; ++i) std::cout << b;   // dieci letture
+\end{lstlisting}
+% QA14-BLOCK 10
+\begin{lstlisting}[style=basecourse]
+dieci letture successive: 1111111111
+il valore non e cambiato: 1
+\end{lstlisting}
+Prepariamo ora $\ket+=(\ket0+\ket1)/\sqrt2$ e misuriamo in base $Z$. Il primo esito ha probabilità $1/2$ per ciascun valore. Lo stato successivo dipende dall’esito ottenuto.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p021] — Misure consecutive sullo stesso qubit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 271-284
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Misure consecutive sullo stesso qubit}{lab03.bookmark.021}
+\begin{frame}[fragile,label=lab03-p021]{Misure consecutive sullo stesso qubit}
+\Testata{21}{Misure consecutive sullo stesso qubit}
+\begin{LabContent}
+In Q\# prepariamo il qubit una volta sola. Nel ciclo \texttt{M} misura senza ripristinare il qubit. \texttt{Reset} interviene solo dopo la decima lettura.
+% QA14-BLOCK 11
+\begin{lstlisting}[style=qsharpcourse]
+operation DieciLetture() : String {
+    use q = Qubit();
+    H(q);                          // stato |+>
+    mutable esiti = "";
+    for _ in 1..10 {
+        set esiti = esiti + (M(q) == One ? "1" | "0");
+    }
+    Reset(q);
+    return esiti;
+}
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p022] — Il primo esito determina i nove successivi
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 258,286-292
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Il primo esito determina i nove successivi}{lab03.bookmark.022}
+\begin{frame}[fragile,label=lab03-p022]{Il primo esito determina i nove successivi}
+\Testata{22}{Il primo esito determina i nove successivi}
+\begin{LabContent}
+% QA14-BLOCK 12
+\begin{lstlisting}[style=basecourse]
+esecuzione 1 : 1111111111        esecuzione 4 : 0000000000
+esecuzione 2 : 1111111111        esecuzione 5 : 1111111111
+esecuzione 3 : 1111111111        esecuzione 6 : 0000000000
+\end{lstlisting}
+In ogni esecuzione la prima misura proietta su $\ket0$ o $\ket1$. In assenza di evoluzione, le altre nove misure nella stessa base confermano l’esito senza aggiungere informazione.
+\par Negli apparati di Stern e Gerlach in cascata il secondo apparato lungo $z$ conferma il primo. Se si interpone una misura lungo $x$, la lettura finale lungo $z$ perde la certezza iniziale.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p023] — 3. Tre ingressi danno la stessa uscita
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 296-316
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{3. Tre ingressi danno la stessa uscita}{lab03.bookmark.023}
+\begin{frame}[fragile,label=lab03-p023]{3. Tre ingressi danno la stessa uscita}
+\Testata{23}{3. Tre ingressi danno la stessa uscita}
+\begin{LabContent}
+Un’assegnazione che sovrascrive un valore può perdere informazione. Se conserviamo solo il risultato di AND, l’uscita 0 non identifica l’ingresso.
+% QA14-BLOCK 13
+\begin{lstlisting}[style=basecourse]
+a b | AND
+0 0 |  0
+0 1 |  0
+1 0 |  0
+1 1 |  1
+ingressi che danno 0: 3 su 4
+dall'uscita 0 non si risale all'ingresso
+\end{lstlisting}
+La funzione è quindi non iniettiva. La cancellazione fisica di un bit equiprobabile in un bagno a temperatura $T$ ha un costo termico minimo ideale $k_BT\ln2$ secondo il principio di Landauer.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p024] — La reversibilità conserva l’informazione
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 300-304,316-324
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{La reversibilità conserva l’informazione}{lab03.bookmark.024}
+\begin{frame}[fragile,label=lab03-p024]{La reversibilità conserva l’informazione}
+\Testata{24}{La reversibilità conserva l’informazione}
+\begin{LabContent}
+In un sistema isolato l’evoluzione unitaria ha inversa $U^\dagger$. Se l’ambiente registra il cammino, i contributi diventano distinguibili e l’interferenza osservabile può ridursi fino a sparire.
+% QA14-BLOCK 14
+\begin{lstlisting}[style=basecourse]
+X: U^dag U = I ? True   determinante |det| = 1.0000
+Z: U^dag U = I ? True   determinante |det| = 1.0000
+H: U^dag U = I ? True   determinante |det| = 1.0000
+S: U^dag U = I ? True   determinante |det| = 1.0000
+T: U^dag U = I ? True   determinante |det| = 1.0000
+\end{lstlisting}
+Il controllo completo è $U^\dagger U=I$. La condizione $|\det U|=1$ ne consegue, ma da sola non è sufficiente.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p025] — La Toffoli calcola AND senza perdere gli ingressi
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 304,326-335
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{La Toffoli calcola AND senza perdere gli ingressi}{lab03.bookmark.025}
+\begin{frame}[fragile,label=lab03-p025]{La Toffoli calcola AND senza perdere gli ingressi}
+\Testata{25}{La Toffoli calcola AND senza perdere gli ingressi}
+\begin{LabContent}
+La porta di Toffoli trasforma $(a,b,c)$ in $(a,b,c\oplus ab)$. Con $c=0$ il terzo bit contiene AND. Ripetendo l’operazione, $ab\oplus ab=0$ ripristina il bersaglio.
+% QA14-BLOCK 15
+\begin{lstlisting}[style=basecourse]
+a b c | a b c^(a&b)
+0 0 0 |  0 0 0      1 0 0 |  1 0 0
+0 0 1 |  0 0 1      1 0 1 |  1 0 1
+0 1 0 |  0 1 0      1 1 0 |  1 1 1
+0 1 1 |  0 1 1      1 1 1 |  1 1 0
+la mappa e una permutazione degli 8 stati
+\end{lstlisting}
+Il costo dipende da come si rende reversibile la funzione. Il decalcolo permette di riutilizzare i registri ausiliari e intermedi, come nel LAB 02.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p026] — 4. La miscela di due cammini esclusivi
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 339-358
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{4. La miscela di due cammini esclusivi}{lab03.bookmark.026}
+\begin{frame}[fragile,label=lab03-p026]{4. La miscela di due cammini esclusivi}
+\Testata{26}{4. La miscela di due cammini esclusivi}
+\begin{LabContent}
+Nel Monte Carlo ciascun cammino ha probabilità $1/2$ e dà 1 con probabilità $1/2$. Con $N=200\,000$ ripetizioni la previsione è $P(1)=1/4+1/4=1/2$.
+% QA14-BLOCK 16
+\begin{lstlisting}[style=cppcourse]
+std::bernoulli_distribution scelta(0.5);   // sceglie il cammino
+std::bernoulli_distribution esito(0.5);    // esito lungo il cammino
+for (int i = 0; i < N; ++i) { scelta(gen); uni += esito(gen); }
+\end{lstlisting}
+% QA14-BLOCK 17
+\begin{lstlisting}[style=basecourse]
+P(1) stimata = 0.499725
+con contributi entrambi positivi non vi e annullamento per cancellazione
+\end{lstlisting}
+Il nuovo campione dà $0{,}499925$. Più prove riducono la fluttuazione tipica. Nessuna somma di due contributi positivi può spiegare una frangia scura sullo schermo di Young.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p027] — Due ampiezze opposte annullano l’esito 1
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 344,360-373
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Due ampiezze opposte annullano l’esito 1}{lab03.bookmark.027}
+\begin{frame}[fragile,label=lab03-p027]{Due ampiezze opposte annullano l’esito 1}
+\Testata{27}{Due ampiezze opposte annullano l’esito 1}
+\begin{LabContent}
+% QA14-BLOCK 18
+\begin{lstlisting}[style=basecourse]
+HH|0>  = [ 1.+0.j -0.+0.j]    P(1) = 0.0
+
+contabilita' dei due cammini che portano a |1>:
+  0 -> 0 -> 1 :  (1/sqrt2)*( 1/sqrt2) = +0.5
+  0 -> 1 -> 1 :  (1/sqrt2)*(-1/sqrt2) = -0.5
+  somma delle ampiezze                =  0.0   -> esito impossibile
+\end{lstlisting}
+Ogni cammino isolato può raggiungere l’uscita 1. Con entrambe le alternative coerenti, $P(1)=|1/2-1/2|^2=0$. Per l’uscita 0 i segni coincidono e $P(0)=|1/2+1/2|^2=1$.
+\par Il confronto discrimina la miscela di cammini esclusivi. Anche un’onda classica può produrre cancellazione grazie alla fase.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p028] — 5. Il seme determina la sequenza
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 376-399
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{5. Il seme determina la sequenza}{lab03.bookmark.028}
+\begin{frame}[fragile,label=lab03-p028]{5. Il seme determina la sequenza}
+\Testata{28}{5. Il seme determina la sequenza}
+\begin{LabContent}
+Il generatore pseudocasuale riparte due volte dal seme 2024. Preleviamo il bit meno significativo di ogni numero. Con lo stesso algoritmo e lo stesso seme si ricostruisce l’intera sequenza.
+% QA14-BLOCK 19
+\begin{lstlisting}[style=cppcourse]
+for (int prova = 0; prova < 2; ++prova) {
+    std::mt19937 gen(2024);                 // stesso seme
+    for (int i = 0; i < 12; ++i) std::cout << (gen() & 1);
+}
+\end{lstlisting}
+% QA14-BLOCK 20
+\begin{lstlisting}[style=basecourse]
+esecuzione 1: 000010011110
+esecuzione 2: 000010011110
+le due sequenze coincidono: il seme determina tutto
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p029] — Una sequenza non certifica la sorgente
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 378-386,401-408
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Una sequenza non certifica la sorgente}{lab03.bookmark.029}
+\begin{frame}[fragile,label=lab03-p029]{Una sequenza non certifica la sorgente}
+\Testata{29}{Una sequenza non certifica la sorgente}
+\begin{LabContent}
+Nel modello quantistico ideale misurare $H\ket0$ in base $Z$ dà due esiti equiprobabili con casualità intrinseca. Un simulatore genera comunque gli esiti via software.
+% QA14-BLOCK 21
+\begin{lstlisting}[style=basecourse]
+esecuzione 1: 010001011101
+esecuzione 2: 101010001010
+esecuzione 3: 000011010110
+nessun seme applicativo e fissato: le sequenze tipicamente differiscono
+\end{lstlisting}
+Un buon generatore pseudocasuale può superare gli stessi test. Per valutare una sorgente reale, ad esempio per generare una chiave, servono ipotesi sul dispositivo, una stima dell’entropia e spesso un estrattore. Le disuguaglianze di Bell richiedono un esperimento distinto.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p030] — 6. Una misura che legge valori preesistenti
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 412-431
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{6. Una misura che legge valori preesistenti}{lab03.bookmark.030}
+\begin{frame}[fragile,label=lab03-p030]{6. Una misura che legge valori preesistenti}
+\Testata{30}{6. Una misura che legge valori preesistenti}
+\begin{LabContent}
+Supponiamo che ogni atomo porti dalla sorgente due valori $s_z,s_x=\pm1$ indipendenti. Ogni apparato legge un valore senza modificare l’altro. Il frammento è il corpo del ciclo sugli atomi.
+% QA14-BLOCK 22
+\begin{lstlisting}[style=cppcourse,basicstyle=\ttfamily\fontsize{7.93}{9.68}\selectfont\color{chiaro}]
+int sz = meta(gen) ? +1 : -1;      // valori posseduti, decisi alla sorgente
+int sx = meta(gen) ? +1 : -1;
+if (sz != +1) continue;            // primo apparato: seleziona +z
+++selezionati;
+if (sx == +1) {                    // secondo apparato: legge sx
+    ++dopo_x;
+    if (sz == +1) ++finale_piu;    // terzo apparato: rilegge sz
+}
+\end{lstlisting}
+Lo stesso atomo attraversa tre apparati. Qui non compare un’ipotesi di località fra sistemi separati.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p031] — La terza misura separa le previsioni
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 433-445
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{La terza misura separa le previsioni}{lab03.bookmark.031}
+\begin{frame}[fragile,label=lab03-p031]{La terza misura separa le previsioni}
+\Testata{31}{La terza misura separa le previsioni}
+\begin{LabContent}
+% QA14-BLOCK 23
+\begin{lstlisting}[style=basecourse]
+selezionati +z          : 50049
+di questi, +x           : 0.49969
+di questi, di nuovo +z  : 1
+\end{lstlisting}
+Dopo aver selezionato $+z$ e poi $+x$, il modello conserva $s_z=+1$. Prevede quindi il 100\% di esiti finali $+z$. Lo stato quantistico selezionato è invece $\ket{+x}$, con $|\braket{+z}{+x}|^2=1/2$.
+% QA14-BLOCK 24
+\begin{lstlisting}[style=basecourse]
+quantistico : di nuovo +z nel 49.9 % dei casi
+C++ non disturbante: di nuovo +z nel 100.0 % dei casi
+esperimento : circa 50 %
+\end{lstlisting}
+La riga «esperimento» è il confronto indicativo della dispensa originale. La QA14 non fornisce qui una serie di misure grezze.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p032] — Quale ipotesi fallisce nella cascata
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 417-420,439-451
+\renewcommand{\ParteCorrente}{CASI DIAGNOSTICI}
+\renewcommand{\Precedente}{lab03-p003}\renewcommand{\Successivo}{lab03-p033}
+\pdfbookmark[1]{Quale ipotesi fallisce nella cascata}{lab03.bookmark.032}
+\begin{frame}[label=lab03-p032]{Quale ipotesi fallisce nella cascata}
+\Testata{32}{Quale ipotesi fallisce nella cascata}
+\begin{LabContent}
+\LabFigLarge{cascata}{180}
+Il programma implementa fedelmente i valori preassegnati e la lettura senza disturbo. Questa combinazione spiega le prime due selezioni e fallisce sulla terza. Il limite è nel modello fisico.
+\par La cascata su un solo sistema non dimostra la non località. Nel capitolo su entanglement e Bell, la disuguaglianza CHSH pone un limite quantitativo alle correlazioni locali in un esperimento bipartito.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 3 — PAULI E MISURA
+
+
+% SLIDE [lab03-p033] — Dal calcolo su carta alla verifica numerica
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 455-465
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[0]{Dal calcolo su carta alla verifica numerica}{lab03.bookmark.033}
+\begin{frame}[label=lab03-p033]{Dal calcolo su carta alla verifica numerica}
+\Testata{33}{Dal calcolo su carta alla verifica numerica}
+\begin{LabContent}
+Ripercorriamo gli esempi del capitolo 1. Prima di eseguire il codice fissiamo la base, scriviamo le matrici e prevediamo l’esito. Ogni verifica numerica controlla un passaggio della derivazione.
+\LabFigLarge{primitive}{115}
+Se il risultato diverge, controlliamo il conto e le convenzioni dell’appendice del capitolo 1. I nomi come \texttt{lab01\_04} identificano i notebook storici. Il programma \texttt{verifica.py} fornisce le definizioni necessarie ai frammenti.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p034] — Le tre matrici di Pauli
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 459-477
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Le tre matrici di Pauli}{lab03.bookmark.034}
+\begin{frame}[fragile,label=lab03-p034]{Le tre matrici di Pauli}
+\Testata{34}{Le tre matrici di Pauli}
+\begin{LabContent}
+In \texttt{lab01\_04} usiamo \texttt{sigma} per la lista ordinata $(X,Y,Z)$, \texttt{nomi} per le etichette e $I$ per la matrice identità $2\times2$.
+% QA14-BLOCK 25
+\begin{lstlisting}[style=pythoncourse]
+print("quadrati:",   [np.allclose(s @ s, I) for s in sigma])
+print("tracce  :",   [np.trace(s).real      for s in sigma])
+print("hermitiane:", [np.allclose(s, s.conj().T) for s in sigma])
+print("unitarie:",   [np.allclose(s.conj().T @ s, I) for s in sigma])
+
+for (j,k), l in {(0,1):2, (1,2):0, (2,0):1}.items():
+    comm = sigma[j] @ sigma[k] - sigma[k] @ sigma[j]
+    print(f"[s{nomi[j]}, s{nomi[k]}] = 2i s{nomi[l]} ?",
+          np.allclose(comm, 2j*sigma[l]))
+\end{lstlisting}
+Le coppie $(x,y)$, $(y,z)$ e $(z,x)$ seguono l’ordine ciclico. Il commutatore è $[A,B]=AB-BA$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p035] — I commutatori fissano il segno
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 479-487
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{I commutatori fissano il segno}{lab03.bookmark.035}
+\begin{frame}[fragile,label=lab03-p035]{I commutatori fissano il segno}
+\Testata{35}{I commutatori fissano il segno}
+\begin{LabContent}
+% QA14-BLOCK 26
+\begin{lstlisting}[style=basecourse]
+quadrati: [True, True, True]
+tracce  : [0.0, 0.0, 0.0]
+hermitiane: [True, True, True]
+unitarie  : [True, True, True]
+[sx, sy] = 2i sz ? True
+[sy, sz] = 2i sx ? True
+[sz, sx] = 2i sy ? True
+\end{lstlisting}
+Per esempio, $XY=\operatorname{diag}(i,-i)=iZ$ e $YX=\operatorname{diag}(-i,i)=-iZ$. Sottraendo troviamo $[X,Y]=2iZ$. La permutazione ciclica dà gli altri due casi.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p036] — Due modi di calcolare una rotazione
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 465,489-495
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Due modi di calcolare una rotazione}{lab03.bookmark.036}
+\begin{frame}[fragile,label=lab03-p036]{Due modi di calcolare una rotazione}
+\Testata{36}{Due modi di calcolare una rotazione}
+\begin{LabContent}
+Normalizziamo l’asse $\mathbf n\ne0$ e poniamo $A=\hat n_xX+\hat n_yY+\hat n_zZ$. Poiché $A^2=I$, i termini pari e dispari dell’esponenziale si raccolgono in due serie.
+\[R_{\hat n}(\alpha)=e^{-i\alpha A/2}=\cos(\alpha/2)I-i\sin(\alpha/2)A.\]
+% QA14-BLOCK 27
+\begin{lstlisting}[style=pythoncourse]
+def R_chiusa(n, alpha):
+    return np.cos(alpha/2)*I - 1j*np.sin(alpha/2)*n_sigma(n)
+def R_expm(n, alpha):    return expm(-1j*alpha/2 * n_sigma(n))
+\end{lstlisting}
+\texttt{n\_sigma} normalizza l’asse. \texttt{expm} calcola l’esponenziale di matrice. L’angolo è in radianti.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p037] — Il segno dopo un giro completo
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 465,497-505
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Il segno dopo un giro completo}{lab03.bookmark.037}
+\begin{frame}[fragile,label=lab03-p037]{Il segno dopo un giro completo}
+\Testata{37}{Il segno dopo un giro completo}
+\begin{LabContent}
+% QA14-BLOCK 28
+\begin{lstlisting}[style=basecourse]
+forma chiusa ed esponenziale coincidono su tutti i casi provati
+
+n=[0, 0, 1]:  R(2pi) = -I ? True   R(4pi) = +I ? True
+n=[1, 0, 0]:  R(2pi) = -I ? True   R(4pi) = +I ? True
+n=[1, 1, 1]:  R(2pi) = -I ? True   R(4pi) = +I ? True
+
+H = i * R_n(pi) ? True
+\end{lstlisting}
+Per $\alpha=2\pi$ il coseno vale $-1$ e il seno si annulla. A $4\pi$ si ritrova $I$. Sull’asse $\hat n=(1,0,1)/\sqrt2$ otteniamo $R_{\hat n}(\pi)=-i(X+Z)/\sqrt2=-iH$.
+\par La Hadamard realizza quindi una rotazione di $\pi$ attorno alla bisettrice tra $x$ e $z$, a meno di fase globale.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p038] — La misura lungo un asse
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 509-522
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{La misura lungo un asse}{lab03.bookmark.038}
+\begin{frame}[fragile,label=lab03-p038]{La misura lungo un asse}
+\Testata{38}{La misura lungo un asse}
+\begin{LabContent}
+Per un versore $\hat n$ i proiettori sono $P_\pm=(I\pm\hat n\cdot\boldsymbol\sigma)/2$. La probabilità del ramo è $p_\pm=\langle\psi|P_\pm|\psi\rangle$.
+% QA14-BLOCK 29
+\begin{lstlisting}[style=pythoncourse]
+def misura(psi, n):
+    Pp, Pm = proiettori(n)
+    p_piu = np.real(np.vdot(psi, Pp @ psi))
+    if rng.random() < p_piu:
+        nuovo = Pp @ psi
+        return +1, nuovo/np.linalg.norm(nuovo)
+    nuovo = Pm @ psi
+    return -1, nuovo/np.linalg.norm(nuovo)
+\end{lstlisting}
+Si normalizza il solo ramo estratto con probabilità positiva. Un ramo di peso nullo va escluso prima della divisione.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p039] — Tre sequenze di Stern e Gerlach
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 524-532
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Tre sequenze di Stern e Gerlach}{lab03.bookmark.039}
+\begin{frame}[fragile,label=lab03-p039]{Tre sequenze di Stern e Gerlach}
+\Testata{39}{Tre sequenze di Stern e Gerlach}
+\begin{LabContent}
+La dispensa originale riporta simulazioni con 10\,000 atomi per sequenza. Il primo apparato seleziona $+z$.
+% QA14-BLOCK 30
+\begin{lstlisting}[style=basecourse]
+SGz poi SGz : +z in 1.000 dei casi
+SGz poi SGx : +x: 0.499   -x: 0.501
+SGz SGx SGz : +z: 0.502   -z: 0.498
+\end{lstlisting}
+Dopo la selezione $+x$ lo stato è $(\ket{+z}+\ket{-z})/\sqrt2$. I due esiti finali lungo $z$ hanno ciascuno probabilità $1/2$ nel sottocampione selezionato.
+\par Partendo da $+z$, la probabilità congiunta di passare entrambi i filtri $+x,+z$ vale invece $(1/2)(1/2)=1/4$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p040] — L’angolo tra i due apparati
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 534-542
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{L’angolo tra i due apparati}{lab03.bookmark.040}
+\begin{frame}[fragile,label=lab03-p040]{L’angolo tra i due apparati}
+\Testata{40}{L’angolo tra i due apparati}
+\begin{LabContent}
+Per un ingresso $\ket{+z}$ e un asse inclinato di $\theta$, la probabilità di trasmissione è $\langle+z|P_{+n}|+z\rangle=(1+\cos\theta)/2=\cos^2(\theta/2)$.
+% QA14-BLOCK 31
+\begin{lstlisting}[style=basecourse]
+theta [gradi]   P(+n) simulata   cos^2(theta/2)
+       0          1.0000          1.0000
+      30          0.9330          0.9330
+      60          0.7500          0.7500
+      90          0.5000          0.5000
+     120          0.2500          0.2500
+     180          0.0000          0.0000
+\end{lstlisting}
+A $60^\circ$ la trasmissione vale $3/4$. Assi paralleli e opposti danno rispettivamente 1 e 0. I valori sono arrotondati a quattro cifre decimali.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p041] — L’oracolo di fase di Deutsch
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 545-557
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{L’oracolo di fase di Deutsch}{lab03.bookmark.041}
+\begin{frame}[fragile,label=lab03-p041]{L’oracolo di fase di Deutsch}
+\Testata{41}{L’oracolo di fase di Deutsch}
+\begin{LabContent}
+L’oracolo reversibile applica $X^{f(x)}$ all’ancilla. Poiché $X\ket-=-\ket-$, una sola chiamata con l’ancilla in $\ket-$ lascia sul primo qubit la fase $(-1)^{f(x)}$.
+% QA14-BLOCK 32
+\begin{lstlisting}[style=pythoncourse]
+def oracolo(f0, f1):
+    return np.diag([(-1.0)**f0, (-1.0)**f1]).astype(complex)
+
+for f0 in (0,1):
+    for f1 in (0,1):
+        psi = H @ oracolo(f0,f1) @ H @ ket0
+        print(f0, f1, np.round(psi,3), int(round(abs(psi[1])**2)))
+\end{lstlisting}
+Nell’interferometro del LAB 02 l’oracolo prende il posto di $R_z$. Le due Hadamard preparano e ricombinano i cammini.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p042] — I quattro possibili oracoli
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 559-565
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{I quattro possibili oracoli}{lab03.bookmark.042}
+\begin{frame}[fragile,label=lab03-p042]{I quattro possibili oracoli}
+\Testata{42}{I quattro possibili oracoli}
+\begin{LabContent}
+Poniamo $s_j=(-1)^{f(j)}$. Dopo la seconda Hadamard le ampiezze sono $(s_0+s_1)/2$ e $(s_0-s_1)/2$. Per ogni coppia uno dei due termini si annulla.
+% QA14-BLOCK 33
+\begin{lstlisting}[style=basecourse]
+f(0) f(1)   tipo         stato finale        esito   interrogazione
+  0    0    costante     [ 1.+0.j -0.+0.j]     0       1
+  0    1    bilanciata   [-0.+0.j  1.+0.j]     1       1
+  1    0    bilanciata   [ 0.+0.j -1.+0.j]     1       1
+  1    1    costante     [-1.+0.j  0.+0.j]     0       1
+\end{lstlisting}
+Scambiare il segno di entrambe le ampiezze lascia invariate le probabilità. La misura restituisce $f(0)\oplus f(1)$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p043] — Deutsch in Qiskit e Q\#
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 567-581
+\renewcommand{\ParteCorrente}{PAULI E MISURA}
+\renewcommand{\Precedente}{lab03-p015}\renewcommand{\Successivo}{lab03-p044}
+\pdfbookmark[1]{Deutsch in Qiskit e Q\#}{lab03.bookmark.043}
+\begin{frame}[fragile,label=lab03-p043]{Deutsch in Qiskit e Q\#}
+\Testata{43}{Deutsch in Qiskit e Q\#}
+\begin{LabContent}
+% QA14-BLOCK 34
+\begin{lstlisting}[style=basecourse]
+Qiskit                              Q#
+f=(0,0) costante   {'0': 2048}      f=(0,0) costante     One in   0/200
+f=(0,1) bilanciata {'1': 2048}      f=(0,1) bilanciata   One in 200/200
+f=(1,0) bilanciata {'1': 2048}      f=(1,0) bilanciata   One in 200/200
+f=(1,1) costante   {'0': 2048}      f=(1,1) costante     One in   0/200
+\end{lstlisting}
+Lo stato finale è un autostato della misura. Ogni prova ideale usa una chiamata quantistica. Per distinguere con certezza i casi, il metodo classico deterministico richiede i due valori di $f$.
+\par Per i quattro esempi noti l’oracolo equivale a $I$ o $Z$ a meno di fase globale. Scegliere la porta dalla tabella serve a testare il circuito. Il conteggio delle interrogazioni presuppone invece un oracolo già disponibile.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 4 — APPLICAZIONI
+
+
+% SLIDE [lab03-p044] — La stessa catena in tre notazioni
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 589-611
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[0]{La stessa catena in tre notazioni}{lab03.bookmark.044}
+\begin{frame}[fragile,label=lab03-p044]{La stessa catena in tre notazioni}
+\Testata{44}{La stessa catena in tre notazioni}
+\begin{LabContent}
+Seguiamo ogni protocollo dalla previsione algebrica al prodotto matriciale e infine ai conteggi simulati. Riprendiamo le definizioni NumPy per eseguire gli esempi in una nuova sessione.
+% QA14-BLOCK 35
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+ket0 = np.array([1,0], dtype=complex)
+ket1 = np.array([0,1], dtype=complex)
+H = np.array([[1,1],[1,-1]], dtype=complex)/np.sqrt(2)
+X = np.array([[0,1],[1,0]], dtype=complex)
+Z = np.array([[1,0],[0,-1]], dtype=complex)
+
+def probabilita(psi):
+    return np.abs(psi)**2
+\end{lstlisting}
+% QA14-BLOCK 36
+\begin{lstlisting}[style=basecourse]
+controlli: norma, unitarieta, somma delle probabilita
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p045] — Due verifiche per un generatore di bit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 614-626
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Due verifiche per un generatore di bit}{lab03.bookmark.045}
+\begin{frame}[label=lab03-p045]{Due verifiche per un generatore di bit}
+\Testata{45}{Due verifiche per un generatore di bit}
+\begin{LabContent}
+Il circuito $H\ket0$ ha ampiezze $1/\sqrt2$ e probabilità $1/2$. La prima verifica confronta lo stato calcolato con la previsione su carta. Un dispositivo reale non offre una lettura diretta delle ampiezze.
+\par\medskip
+La seconda verifica confronta frequenze e probabilità. La deviazione standard è $\sigma_{\widehat p}=1/(2\sqrt N)$. Se il primo test riesce e il secondo fallisce, controlliamo il numero di prove, la soglia e la variabilità del campione.
+\par\medskip
+Anche un circuito ideale può occasionalmente superare la soglia di scarto. Questo test da solo non certifica un generatore fisico.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p046] — Diecimila campioni dalla distribuzione di Born
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 628-639
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Diecimila campioni dalla distribuzione di Born}{lab03.bookmark.046}
+\begin{frame}[fragile,label=lab03-p046]{Diecimila campioni dalla distribuzione di Born}
+\Testata{46}{Diecimila campioni dalla distribuzione di Born}
+\begin{LabContent}
+Con $N=10\,000$ la deviazione standard è $0{,}005$. Il test accetta uno scarto assoluto minore di $3\sigma=0{,}015$.
+% QA14-BLOCK 37
+\begin{lstlisting}[style=pythoncourse]
+psi = H @ ket0
+p = probabilita(psi)
+print(np.round(psi, 3), p, p.sum())
+
+rng = np.random.default_rng(7)
+N = 10000
+campioni = rng.choice([0,1], size=N, p=p)
+phat = campioni.mean()
+sigma = np.sqrt(0.25/N)
+print(phat, sigma, abs(phat-0.5) < 3*sigma)
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p047] — Verifica della soglia statistica
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 641-644
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Verifica della soglia statistica}{lab03.bookmark.047}
+\begin{frame}[fragile,label=lab03-p047]{Verifica della soglia statistica}
+\Testata{47}{Verifica della soglia statistica}
+\begin{LabContent}
+Conserviamo qui l’output della QA14. La somma $0{,}9999999999999998$ differisce da uno per effetto della rappresentazione in virgola mobile.
+% QA14-BLOCK 38
+\begin{lstlisting}[style=basecourse]
+[0.707+0.j 0.707+0.j] [0.5 0.5] 0.9999999999999998
+0.5015 0.005 True
+\end{lstlisting}
+\[\big|0\Virgola5015-0\Virgola5\big|=0\Virgola0015<0\Virgola015.\]
+Nella nuova esecuzione con NumPy 2.5.5 e seme 7 abbiamo ottenuto $0{,}5017$. Lo scarto è $0{,}0017$. Entrambi i campioni superano il controllo. La trascrizione storica non documenta la causa della differenza.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p048] — Misurare nelle basi Z e X
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 648-664
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Misurare nelle basi Z e X}{lab03.bookmark.048}
+\begin{frame}[fragile,label=lab03-p048]{Misurare nelle basi Z e X}
+\Testata{48}{Misurare nelle basi Z e X}
+\begin{LabContent}
+Per misurare in base $X$ applichiamo $H$ subito prima della lettura in base computazionale. Così $\ket+$ viene letto come 0 e $\ket-$ come 1.
+% QA14-BLOCK 39
+\begin{lstlisting}[style=pythoncourse]
+stati = {
+    "Z0": ket0,
+    "Z1": ket1,
+    "X0": H @ ket0,
+    "X1": H @ ket1,
+}
+
+for nome, psi in stati.items():
+    pZ = probabilita(psi)
+    pX = probabilita(H @ psi)
+    print(nome, "misura Z", np.round(pZ,3), "misura X", np.round(pX,3))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p049] — La base di preparazione fissa l’esito certo
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 666-671
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{La base di preparazione fissa l’esito certo}{lab03.bookmark.049}
+\begin{frame}[fragile,label=lab03-p049]{La base di preparazione fissa l’esito certo}
+\Testata{49}{La base di preparazione fissa l’esito certo}
+\begin{LabContent}
+% QA14-BLOCK 40
+\begin{lstlisting}[style=basecourse]
+Z0 misura Z [1. 0.] misura X [0.5 0.5]
+Z1 misura Z [0. 1.] misura X [0.5 0.5]
+X0 misura Z [0.5 0.5] misura X [1. 0.]
+X1 misura Z [0.5 0.5] misura X [0. 1.]
+\end{lstlisting}
+Nella base di preparazione un solo esito ha probabilità uno. Passando all’altra base ogni proiezione ha modulo $1/\sqrt2$, quindi peso $1/2$.
+\par Per esempio, $\ket-=(\ket0-\ket1)/\sqrt2$ dà due esiti equiprobabili in $Z$. In $X$ la trasformazione $H\ket-=\ket1$ dà sempre il secondo esito.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p050] — Lo stato di Bell e le due monete
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 674-684
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Lo stato di Bell e le due monete}{lab03.bookmark.050}
+\begin{frame}[label=lab03-p050]{Lo stato di Bell e le due monete}
+\Testata{50}{Lo stato di Bell e le due monete}
+\begin{LabContent}
+Ordiniamo la base come $00,01,10,11$. Il primo qubit controlla il secondo. Applicando $H$ al primo qubit e poi CNOT otteniamo
+\[\ket{00}\longmapsto\frac{\ket{00}+\ket{10}}{\sqrt2}\longmapsto\frac{\ket{00}+\ket{11}}{\sqrt2}=\ket{\Phi^+}.\]
+\LabFigLarge{congiunta}{208}
+Ogni singolo bit ha le statistiche di una moneta equa. La distribuzione congiunta distingue la coppia di Bell da due monete indipendenti.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p051] — Come sommare le probabilità marginali
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 686-695
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Come sommare le probabilità marginali}{lab03.bookmark.051}
+\begin{frame}[fragile,label=lab03-p051]{Come sommare le probabilità marginali}
+\Testata{51}{Come sommare le probabilità marginali}
+\begin{LabContent}
+Con l’ordine di base scelto, il primo qubit è il bit più significativo. Gli indici 0 e 1 condividono il primo bit, gli indici 0 e 2 condividono il secondo.
+% QA14-BLOCK 41
+\begin{lstlisting}[style=pythoncourse]
+I = np.eye(2, dtype=complex)
+CNOT = np.array([[1,0,0,0], [0,1,0,0],
+                 [0,0,0,1], [0,0,1,0]], dtype=complex)
+ket00 = np.array([1,0,0,0], dtype=complex)
+psi = CNOT @ np.kron(H, I) @ ket00
+p = np.abs(psi)**2
+print(np.round(psi,3), p)
+print("marginali:", p[0]+p[1], p[2]+p[3], p[0]+p[2], p[1]+p[3])
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p052] — Che cosa rivela la distribuzione congiunta
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 677-681,697-700
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Che cosa rivela la distribuzione congiunta}{lab03.bookmark.052}
+\begin{frame}[fragile,label=lab03-p052]{Che cosa rivela la distribuzione congiunta}
+\Testata{52}{Che cosa rivela la distribuzione congiunta}
+\begin{LabContent}
+% QA14-BLOCK 42
+\begin{lstlisting}[style=basecourse]
+[0.707+0.j 0.   +0.j 0.   +0.j 0.707+0.j] [0.5 0.  0.  0.5]
+marginali: 0.5 0.5 0.5 0.5
+\end{lstlisting}
+\[P_A(0)=P(00)+P(01)=\tfrac12,\qquad P_B(0)=P(00)+P(10)=\tfrac12.\]
+Le marginali per 1 valgono anch’esse $1/2$. Gli esiti discordi hanno peso zero e $P(B=0\mid A=0)=1$. Lo stato di un singolo qubit non rivela l’entanglement della coppia.
+\par Una miscela equiprobabile di $00$ e $11$ dà gli stessi esiti in $Z$. In base $X$ gli esiti coincidono sempre per $\ket{\Phi^+}$ e solo in metà dei casi per la miscela.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p053] — Il prodotto interno prima e dopo la copia
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 705-723
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Il prodotto interno prima e dopo la copia}{lab03.bookmark.053}
+\begin{frame}[fragile,label=lab03-p053]{Il prodotto interno prima e dopo la copia}
+\Testata{53}{Il prodotto interno prima e dopo la copia}
+\begin{LabContent}
+\texttt{np.vdot} coniuga il primo vettore. Confrontiamo il prodotto interno originale con quello richiesto da due copie perfette.
+% QA14-BLOCK 43
+\begin{lstlisting}[style=pythoncourse]
+ket_plus  = H @ ket0
+ket_minus = H @ ket1
+
+def inner(a, b):
+    return np.vdot(a, b)
+
+coppie = [(ket0, ket1), (ket0, ket_plus), (ket_plus, ket_minus)]
+for a, b in coppie:
+    prima = inner(a, b)
+    dopo = prima**2
+    print(np.round(prima, 6), np.round(dopo, 6))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p054] — La seconda riga viola l’unitarietà
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 707-709,725-729
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{La seconda riga viola l’unitarietà}{lab03.bookmark.054}
+\begin{frame}[fragile,label=lab03-p054]{La seconda riga viola l’unitarietà}
+\Testata{54}{La seconda riga viola l’unitarietà}
+\begin{LabContent}
+% QA14-BLOCK 44
+\begin{lstlisting}[style=basecourse]
+0j 0j
+(0.707107+0j) (0.5+0j)
+0j 0j
+\end{lstlisting}
+Per $\ket0,\ket1$ e per $\ket+,\ket-$ il prodotto interno vale zero e il quadrato resta zero. Per $\ket0,\ket+$ si ha invece
+\[\braket0+=\frac{\braket00+\braket01}{\sqrt2}=\frac1{\sqrt2},\qquad \left(\frac1{\sqrt2}\right)^2=\frac12.\]
+Una trasformazione unitaria non può produrre questo cambiamento. La prova numerica individua la stessa contraddizione del primo caso diagnostico.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p055] — La codifica superdensa in NumPy
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 733-751
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{La codifica superdensa in NumPy}{lab03.bookmark.055}
+\begin{frame}[fragile,label=lab03-p055]{La codifica superdensa in NumPy}
+\Testata{55}{La codifica superdensa in NumPy}
+\begin{LabContent}
+La coppia iniziale è $\ket{\Phi^+}$. Applichiamo una delle quattro porte al primo qubit. Dopo la trasmissione di quel qubit invertiamo il circuito di Bell.
+% QA14-BLOCK 45
+\begin{lstlisting}[style=pythoncourse]
+I = np.eye(2, dtype=complex)
+Z = np.array([[1,0],[0,-1]], dtype=complex)
+CNOT = np.array([[1,0,0,0], [0,1,0,0],
+                 [0,0,0,1], [0,0,1,0]], dtype=complex)
+ket00 = np.array([1,0,0,0], dtype=complex)
+Bell = CNOT @ np.kron(H, I) @ ket00
+
+def decodifica(phi):
+    return np.kron(H, I) @ CNOT @ phi
+
+for bits, U in {"00":I, "01":X, "10":Z, "11":Z@X}.items():
+    out = decodifica(np.kron(U, I) @ Bell)
+    print(bits, np.round(np.abs(out)**2, 3))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p056] — La decodifica dei quattro messaggi
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 735,753-758
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{La decodifica dei quattro messaggi}{lab03.bookmark.056}
+\begin{frame}[fragile,label=lab03-p056]{La decodifica dei quattro messaggi}
+\Testata{56}{La decodifica dei quattro messaggi}
+\begin{LabContent}
+% QA14-BLOCK 46
+\begin{lstlisting}[style=basecourse]
+00 [1. 0. 0. 0.]
+01 [0. 1. 0. 0.]
+10 [0. 0. 1. 0.]
+11 [0. 0. 0. 1.]
+\end{lstlisting}
+Per $01$, $X$ sul primo qubit trasforma $\ket{\Phi^+}$ in $(\ket{10}+\ket{01})/\sqrt2$. CNOT dà $(\ket{11}+\ket{01})/\sqrt2=\ket+\ket1$ e la Hadamard finale produce $\ket{01}$.
+\par La porta $Z$ cambia il segno relativo e quindi il primo bit decodificato. Combinandola con $X$ otteniamo $11$. L’identità restituisce $00$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p057] — I quattro rami del teletrasporto
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 761-779
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{I quattro rami del teletrasporto}{lab03.bookmark.057}
+\begin{frame}[label=lab03-p057]{I quattro rami del teletrasporto}
+\Testata{57}{I quattro rami del teletrasporto}
+\begin{LabContent}
+Ordiniamo i qubit come ingresso, metà locale della coppia e metà remota. Lo stato iniziale è $\ket\psi\ket{\Phi^+}$, con $\ket\psi=\alpha\ket0+\beta\ket1$. Dopo CNOT dal primo al secondo qubit e $H$ sul primo, lo stato diventa
+\[\frac12\left(\ket{00}\ket\psi+\ket{01}X\ket\psi+\ket{10}Z\ket\psi+\ket{11}XZ\ket\psi\right).\]
+Ogni vettore condizionato ha norma uno. Il fattore $1/2$ dà probabilità $1/4$ a ciascun ramo. Dopo la comunicazione dei due bit, il destinatario applica la correzione corrispondente.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p058] — Le correzioni sul qubit remoto
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 765-780
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Le correzioni sul qubit remoto}{lab03.bookmark.058}
+\begin{frame}[fragile,label=lab03-p058]{Le correzioni sul qubit remoto}
+\Testata{58}{Le correzioni sul qubit remoto}
+\begin{LabContent}
+Il codice rappresenta direttamente i quattro vettori condizionati per $\alpha=0{,}6$ e $\beta=0{,}8e^{0{,}3i}$.
+% QA14-BLOCK 47
+\begin{lstlisting}[style=pythoncourse]
+alpha = 0.6
+beta = 0.8*np.exp(0.3j)
+psi = np.array([alpha, beta], dtype=complex)
+psi = psi / np.linalg.norm(psi)
+blocchi = {
+    "00": np.array([alpha, beta]),
+    "01": np.array([beta, alpha]),
+    "10": np.array([alpha, -beta]),
+    "11": np.array([-beta, alpha]),
+}
+for m, v in blocchi.items():
+    v = v / np.linalg.norm(v)
+    corr = {"00":I, "01":X, "10":Z, "11":X@Z}[m] @ v
+    print(m, np.allclose(corr, psi) or np.allclose(corr, -psi))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p059] — La fase globale del quarto ramo
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 782-787
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{La fase globale del quarto ramo}{lab03.bookmark.059}
+\begin{frame}[fragile,label=lab03-p059]{La fase globale del quarto ramo}
+\Testata{59}{La fase globale del quarto ramo}
+\begin{LabContent}
+% QA14-BLOCK 48
+\begin{lstlisting}[style=basecourse]
+00 True
+01 True
+10 True
+11 True
+\end{lstlisting}
+Per i primi tre rami $I^2=X^2=Z^2=I$. Nel ramo $11$ il codice usa $XZ$ e la relazione $ZX=-XZ$ dà $(XZ)^2=-I$. Il vettore corretto è $-\ket\psi$, fisicamente equivalente a $\ket\psi$.
+\par Il programma di verifica costruisce anche lo stato a tre qubit e confronta i blocchi con quelli inseriti nel listato.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p060] — Deutsch come matrice diagonale
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 790-802
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{Deutsch come matrice diagonale}{lab03.bookmark.060}
+\begin{frame}[fragile,label=lab03-p060]{Deutsch come matrice diagonale}
+\Testata{60}{Deutsch come matrice diagonale}
+\begin{LabContent}
+La matrice di fase è diagonale nella base computazionale. Per ogni funzione controlliamo lo stato finale, le probabilità e l’indice dell’esito certo.
+% QA14-BLOCK 49
+\begin{lstlisting}[style=pythoncourse,basicstyle=\ttfamily\fontsize{8.26}{10.08}\selectfont\color{chiaro}]
+def Ufase(f0, f1):
+    return np.diag([(-1)**f0, (-1)**f1]).astype(complex)
+
+for f0, f1 in [(0,0),(0,1),(1,0),(1,1)]:
+    psi = H @ Ufase(f0,f1) @ H @ ket0
+    p = probabilita(psi)
+    print((f0,f1), np.round(psi,3), np.round(p,3), "esito", np.argmax(p))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p061] — La parità dei valori della funzione
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 804-809
+\renewcommand{\ParteCorrente}{APPLICAZIONI}
+\renewcommand{\Precedente}{lab03-p033}\renewcommand{\Successivo}{lab03-p062}
+\pdfbookmark[1]{La parità dei valori della funzione}{lab03.bookmark.061}
+\begin{frame}[fragile,label=lab03-p061]{La parità dei valori della funzione}
+\Testata{61}{La parità dei valori della funzione}
+\begin{LabContent}
+% QA14-BLOCK 50
+\begin{lstlisting}[style=basecourse]
+(0, 0) [1.+0.j 0.+0.j] [1. 0.] esito 0
+(0, 1) [0.+0.j 1.+0.j] [0. 1.] esito 1
+(1, 0) [ 0.+0.j -1.+0.j] [0. 1.] esito 1
+(1, 1) [-1.+0.j  0.+0.j] [1. 0.] esito 0
+\end{lstlisting}
+Se i valori coincidono, le ampiezze arrivano in fase all’uscita 0. Se differiscono, si rinforzano all’uscita 1. Il bit osservato è $f(0)\oplus f(1)$.
+\par \texttt{argmax} identifica qui un esito certo. Su uno stato generico il campionamento richiederebbe un’estrazione secondo le probabilità di Born.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 5 — FISICA NUMERICA
+
+
+% SLIDE [lab03-p062] — Lo spettro di Planck e la legge di Wien
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 812-824
+\renewcommand{\ParteCorrente}{FISICA NUMERICA}
+\renewcommand{\Precedente}{lab03-p044}\renewcommand{\Successivo}{lab03-p067}
+\pdfbookmark[0]{Lo spettro di Planck e la legge di Wien}{lab03.bookmark.062}
+\begin{frame}[fragile,label=lab03-p062]{Lo spettro di Planck e la legge di Wien}
+\Testata{62}{Lo spettro di Planck e la legge di Wien}
+\begin{LabContent}
+Il riferimento storico \texttt{lab01\_07} confronta il massimo dello spettro per unità di lunghezza d’onda con $\lambda_{\max}=b/T$, dove $b\simeq2{,}898\cdot10^{-3}\,\mathrm{m\,K}$. Le due metà della tabella usano variabili diverse.
+% QA14-BLOCK 51
+\begin{lstlisting}[style=basecourse,basicstyle=\ttfamily\fontsize{8.03}{9.79}\selectfont\color{chiaro}]
+ T [K]   picco calcolato   legge di Wien        lambda   RJ/Planck (T=5000 K)
+  3000        965.9 nm         965.9 nm          1 um        5.828127
+  4000        724.4 nm         724.4 nm         10 um        1.158731
+  5000        579.6 nm         579.6 nm        100 um        1.014527
+  5772        502.1 nm         502.0 nm       1000 um        1.001440
+\end{lstlisting}
+A 5000 K, $2{,}898\cdot10^{-3}/5000$ m corrisponde a $579{,}6$ nm. A 5772 K il picco numerico e la stima di Wien differiscono di circa $0{,}1$ nm nella tabella.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p063] — Il limite classico alle grandi lunghezze d’onda
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 826-834
+\renewcommand{\ParteCorrente}{FISICA NUMERICA}
+\renewcommand{\Precedente}{lab03-p044}\renewcommand{\Successivo}{lab03-p067}
+\pdfbookmark[1]{Il limite classico alle grandi lunghezze d’onda}{lab03.bookmark.063}
+\begin{frame}[fragile,label=lab03-p063]{Il limite classico alle grandi lunghezze d’onda}
+\Testata{63}{Il limite classico alle grandi lunghezze d’onda}
+\begin{LabContent}
+Poniamo $x=h\nu/(k_BT)=hc/(\lambda k_BT)$. Il rapporto Rayleigh–Jeans/Planck vale $(e^x-1)/x$. Se $h\nu\ll k_BT$, l’approssimazione $e^x-1\simeq x$ porta il rapporto a uno.
+% QA14-BLOCK 52
+\begin{lstlisting}[style=basecourse]
+  nu [Hz]     T [K]   hv/kT      <E>/kT
+   1.0e+12     300     0.160   0.922144
+   6.0e+13     300     9.598   0.000651
+   5.0e+14     300    79.987   0.000000
+   5.0e+14    6000     3.999   0.074666
+\end{lstlisting}
+Senza il termine di punto zero, l’energia termica media soddisfa $\langle E\rangle/(k_BT)=x/(e^x-1)$. Lo zero stampato per $x\simeq80$ deriva dall’arrotondamento.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p064] — Dalle costanti fisiche alla luminosità solare
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 816
+\renewcommand{\ParteCorrente}{FISICA NUMERICA}
+\renewcommand{\Precedente}{lab03-p044}\renewcommand{\Successivo}{lab03-p067}
+\pdfbookmark[1]{Dalle costanti fisiche alla luminosità solare}{lab03.bookmark.064}
+\begin{frame}[label=lab03-p064]{Dalle costanti fisiche alla luminosità solare}
+\Testata{64}{Dalle costanti fisiche alla luminosità solare}
+\begin{LabContent}
+L’integrale dello spettro del corpo nero dà la costante di Stefan–Boltzmann. Le sue unità convertono la quarta potenza della temperatura in potenza per unità di superficie.
+\[\sigma=\frac{2\pi^5 k_B^4}{15h^3c^2}\simeq5\Virgola670374\cdot10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}.\]
+Con raggio nominale $R=6{,}957\cdot10^8$ m e temperatura efficace $T=5772$ K si ottiene
+\[L=4\pi R^2\sigma T^4\simeq3\Virgola828\cdot10^{26}\ \mathrm{W}.\]
+Il valore solare riportato nella QA14 coincide con quello nominale della risoluzione IAU B3. Il calcolo verifica la coerenza dei dati adottati.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p065] — Effetto fotoelettrico, spettri e onde di materia
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 836-848
+\renewcommand{\ParteCorrente}{FISICA NUMERICA}
+\renewcommand{\Precedente}{lab03-p044}\renewcommand{\Successivo}{lab03-p067}
+\pdfbookmark[1]{Effetto fotoelettrico, spettri e onde di materia}{lab03.bookmark.065}
+\begin{frame}[fragile,label=lab03-p065]{Effetto fotoelettrico, spettri e onde di materia}
+\Testata{65}{Effetto fotoelettrico, spettri e onde di materia}
+\begin{LabContent}
+Risultati storici della regressione fotoelettrica, delle serie di Bohr e del calcolo delle lunghezze d’onda di de Broglie.
+% QA14-BLOCK 53
+\begin{lstlisting}[style=basecourse]
+h stimata = 6.64217e-34 J s   (riferimento 6.62607e-34, errore 0.24 %)
+lavoro di estrazione = 2.289 eV      frequenza di soglia = 5.5210e+14 Hz
+
+Lyman    (m=1):   121.5 nm    102.5 nm     97.2 nm     94.9 nm
+Balmer   (m=2):   656.1 nm    486.0 nm    433.9 nm    410.1 nm
+Paschen  (m=3):  1874.6 nm   1281.5 nm   1093.5 nm   1004.7 nm
+
+elettrone  54 eV :  166.9 pm     neutrone termico :  145.2 pm  (38.8 meV)
+elettrone  50 keV:    5.48 pm    pallina da tennis:  3.81e-34 m
+\end{lstlisting}
+La regressione stima $h$ dalla pendenza di $K_{\max}=h\nu-W$. Lo scarto relativo è circa $0{,}24\%$. I dati grezzi della regressione non sono inclusi nel notebook minimo.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p066] — Come controllare spettri e lunghezze d’onda
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 836-848
+\renewcommand{\ParteCorrente}{FISICA NUMERICA}
+\renewcommand{\Precedente}{lab03-p044}\renewcommand{\Successivo}{lab03-p067}
+\pdfbookmark[1]{Come controllare spettri e lunghezze d’onda}{lab03.bookmark.066}
+\begin{frame}[label=lab03-p066]{Come controllare spettri e lunghezze d’onda}
+\Testata{66}{Come controllare spettri e lunghezze d’onda}
+\begin{LabContent}
+Per una transizione tra livelli $n>m$ usiamo $1/\lambda=R_\infty(1/m^2-1/n^2)$ nel modello di Bohr a nucleo fisso. Per $3\to2$ si trova $\lambda=36/(5R_\infty)\simeq656{,}1$ nm, prima riga della serie di Balmer.
+\par\medskip
+Per una particella di massa $m$ ed energia cinetica $K$, la relazione $\lambda=h/p$ dà $\lambda=h/\sqrt{2mK}$ nel limite non relativistico. A 54 eV si ottengono $166{,}9$ pm per l’elettrone.
+\par A 50 keV i $5{,}48$ pm storici usano questa approssimazione. Con $pc=\sqrt{K(K+2mc^2)}$ la stima relativistica è $5{,}36$ pm.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 6 — CALCOLO ESPLICITO
+
+
+% SLIDE [lab03-p067] — La preparazione del circuito di Deutsch
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 852-870
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[0]{La preparazione del circuito di Deutsch}{lab03.bookmark.067}
+\begin{frame}[fragile,label=lab03-p067]{La preparazione del circuito di Deutsch}
+\Testata{67}{La preparazione del circuito di Deutsch}
+\begin{LabContent}
+In una nuova sessione definiamo gli stati base e il prodotto di Kronecker. Seguiremo preparazione, oracolo, interferenza finale e misura.
+% QA14-BLOCK 54
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+
+I = np.eye(2, dtype=complex)
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+
+def kron(*ops):
+    out = np.array([1], dtype=complex)
+    for op in ops:
+        out = np.kron(out, op)
+    return out
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p068] — L’oracolo come permutazione
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 872-884
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{L’oracolo come permutazione}{lab03.bookmark.068}
+\begin{frame}[label=lab03-p068]{L’oracolo come permutazione}
+\Testata{68}{L’oracolo come permutazione}
+\begin{LabContent}
+Per $f:\{0,1\}\to\{0,1\}$, l’oracolo conserva il primo bit e somma $f(x)$ al secondo modulo due. Righe e colonne seguono l’ordine $00,01,10,11$.
+\[\ket x\ket y\longmapsto\ket x\ket{y\oplus f(x)},\qquad j=2x+y,\quad i=2x+(y\oplus f(x)).\]
+Per $f(x)=x$, l’ingresso $10$ è nella colonna 2 e l’uscita $11$ nella riga 3. Ogni colonna contiene un solo 1 e le righe occupate sono tutte diverse.
+\par Controlliamo $U^\dagger U=I$, norma unitaria degli stati e somma delle probabilità pari a uno.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p069] — Costruire la matrice colonna per colonna
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 886-895
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Costruire la matrice colonna per colonna}{lab03.bookmark.069}
+\begin{frame}[fragile,label=lab03-p069]{Costruire la matrice colonna per colonna}
+\Testata{69}{Costruire la matrice colonna per colonna}
+\begin{LabContent}
+L’indice \texttt{col} identifica l’ingresso. La variabile \texttt{yy} calcola il nuovo valore del secondo bit e \texttt{row} identifica l’uscita.
+% QA14-BLOCK 55
+\begin{lstlisting}[style=pythoncourse]
+def deutsch_oracle(f):
+    U = np.zeros((4, 4), dtype=complex)
+    for x in (0, 1):
+        for y in (0, 1):
+            col = 2*x + y
+            yy = y ^ f(x)
+            row = 2*x + yy
+            U[row, col] = 1
+    return U
+\end{lstlisting}
+Applicare l’oracolo due volte annulla lo XOR e ripristina la coppia iniziale.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p070] — Le quattro funzioni di un bit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 897-903
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Le quattro funzioni di un bit}{lab03.bookmark.070}
+\begin{frame}[fragile,label=lab03-p070]{Le quattro funzioni di un bit}
+\Testata{70}{Le quattro funzioni di un bit}
+\begin{LabContent}
+% QA14-BLOCK 55
+\begin{lstlisting}[style=pythoncourse]
+
+funzioni = {
+    "costante_0": lambda x: 0,
+    "costante_1": lambda x: 1,
+    "identita":   lambda x: x,
+    "negazione": lambda x: 1 ^ x,
+}
+\end{lstlisting}
+Le funzioni costanti danno lo stesso valore su entrambi gli ingressi. Identità e negazione sono bilanciate, con uno zero e un uno.
+\par La costruzione classica della matrice chiama \texttt{f} per ciascuna coppia $(x,y)$. Nel modello a interrogazioni si conta l’uso della matrice già disponibile nel circuito.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p071] — Eseguire Deutsch con le sole operazioni NumPy
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 907-924
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Eseguire Deutsch con le sole operazioni NumPy}{lab03.bookmark.071}
+\begin{frame}[fragile,label=lab03-p071]{Eseguire Deutsch con le sole operazioni NumPy}
+\Testata{71}{Eseguire Deutsch con le sole operazioni NumPy}
+\begin{LabContent}
+L’ingresso è $\ket{01}$. La preparazione $H\otimes H$ dà $\ket+\ket-$. La porta finale $H\otimes I$ agisce sul primo qubit.
+% QA14-BLOCK 56
+\begin{lstlisting}[style=pythoncourse]
+def deutsch(f):
+    psi = np.kron(ket0, ket1)
+    Uprep = kron(H, H)          # prepara |+>|-> a partire da |0>|1>
+    Uoracle = deutsch_oracle(f)
+    Ufinal = kron(H, I)
+    out = Ufinal @ Uoracle @ Uprep @ psi
+    probs = np.abs(out.reshape(2, 2))**2
+    return probs.sum(axis=1)    # probabilita del primo qubit
+
+for nome, f in funzioni.items():
+    p = deutsch(f)
+    print(nome, p)
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p072] — Leggere il primo qubit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 926-936
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Leggere il primo qubit}{lab03.bookmark.072}
+\begin{frame}[fragile,label=lab03-p072]{Leggere il primo qubit}
+\Testata{72}{Leggere il primo qubit}
+\begin{LabContent}
+\texttt{reshape(2, 2)} raccoglie sulla prima riga gli esiti 00 e 01, sulla seconda 10 e 11. Sommando sulle colonne si elimina il bit ausiliario dalla distribuzione.
+% QA14-BLOCK 57
+\begin{lstlisting}[style=basecourse]
+costante_0 [1. 0.]
+costante_1 [1. 0.]
+identita   [0. 1.]
+negazione  [0. 1.]
+\end{lstlisting}
+Il vettore $[1,0]$ indica una funzione costante e $[0,1]$ una funzione bilanciata. Sono le stesse previsioni dell’oracolo di fase a un qubit.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p073] — Deutsch–Jozsa come somma di fasi
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 939-947
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Deutsch–Jozsa come somma di fasi}{lab03.bookmark.073}
+\begin{frame}[label=lab03-p073]{Deutsch–Jozsa come somma di fasi}
+\Testata{73}{Deutsch–Jozsa come somma di fasi}
+\begin{LabContent}
+Con la promessa che $f$ sia costante oppure bilanciata, ogni ingresso contribuisce a $\ket{0^n}$ con il fattore $1/\sqrt{2^n}$ della preparazione, il segno dell’oracolo e il fattore $1/\sqrt{2^n}$ della trasformazione finale.
+\[\alpha_{0^n}=\frac1{2^n}\sum_x(-1)^{f(x)},\qquad P(0^n)=|\alpha_{0^n}|^2.\]
+Per $n=3$ una funzione costante dà $8/8$ o $-8/8$. Se $f$ restituisce il primo bit, i quattro contributi positivi e i quattro negativi si cancellano.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p074] — Sommare i contributi senza costruire la matrice
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 949-956
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Sommare i contributi senza costruire la matrice}{lab03.bookmark.074}
+\begin{frame}[fragile,label=lab03-p074]{Sommare i contributi senza costruire la matrice}
+\Testata{74}{Sommare i contributi senza costruire la matrice}
+\begin{LabContent}
+% QA14-BLOCK 58
+\begin{lstlisting}[style=pythoncourse]
+def ampiezza_zero_deutsch_jozsa(f, n):
+    somma = 0
+    for x in range(2**n):
+        bits = tuple((x >> k) & 1 for k in reversed(range(n)))
+        somma += (-1)**f(bits)
+    return somma / 2**n
+
+\end{lstlisting}
+Il ciclo enumera $2^n$ ingressi classici. \texttt{reversed} scrive il bit più significativo a sinistra. Si verifica direttamente l’ampiezza senza allocare la matrice dell’oracolo.
+\par Il costo dell’enumerazione appartiene alla verifica classica. Il circuito ideale di Deutsch–Jozsa interroga l’oracolo una volta.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p075] — Due test per otto ingressi
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 957-965
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Due test per otto ingressi}{lab03.bookmark.075}
+\begin{frame}[fragile,label=lab03-p075]{Due test per otto ingressi}
+\Testata{75}{Due test per otto ingressi}
+\begin{LabContent}
+% QA14-BLOCK 58
+\begin{lstlisting}[style=pythoncourse]
+def f_costante(bits):
+    return 0
+
+def f_bilanciata(bits):
+    return bits[0]
+
+assert np.isclose(abs(ampiezza_zero_deutsch_jozsa(f_costante, 3)), 1)
+assert np.isclose(ampiezza_zero_deutsch_jozsa(f_bilanciata, 3), 0)
+\end{lstlisting}
+Con $f=0$ tutti i segni valgono $+1$. Con $f(x)=x_0$, dove $x_0$ è qui il primo elemento della tupla, il segno cambia tra i primi quattro ingressi e gli ultimi quattro. I due test controllano rispettivamente rinforzo e cancellazione.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p076] — Le matrici di sei porte a un qubit
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 971-989
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Le matrici di sei porte a un qubit}{lab03.bookmark.076}
+\begin{frame}[fragile,label=lab03-p076]{Le matrici di sei porte a un qubit}
+\Testata{76}{Le matrici di sei porte a un qubit}
+\begin{LabContent}
+Ripartiamo da vettori colonna complessi. Ogni matrice produce un nuovo stato. La funzione \texttt{prob} ne calcola i pesi di Born.
+% QA14-BLOCK 59
+\begin{lstlisting}[style=pythoncourse]
+import numpy as np
+
+ket0 = np.array([1, 0], dtype=complex)
+ket1 = np.array([0, 1], dtype=complex)
+
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+Y = np.array([[0, -1j], [1j, 0]], dtype=complex)
+Z = np.array([[1, 0], [0, -1]], dtype=complex)
+H = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2)
+S = np.array([[1, 0], [0, 1j]], dtype=complex)
+T = np.array([[1, 0], [0, np.exp(1j*np.pi/4)]], dtype=complex)
+
+def prob(psi):
+    return np.abs(psi)**2
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p077] — Le componenti dopo ogni porta
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 992-1007
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Le componenti dopo ogni porta}{lab03.bookmark.077}
+\begin{frame}[fragile,label=lab03-p077]{Le componenti dopo ogni porta}
+\Testata{77}{Le componenti dopo ogni porta}
+\begin{LabContent}
+Scegliamo $\alpha=\sqrt3/2$ e $\beta=e^{i\pi/3}/2$. La norma al quadrato è $3/4+1/4=1$. Ogni asserzione confronta il prodotto matriciale con il calcolo per componenti.
+% QA14-BLOCK 60
+\begin{lstlisting}[style=pythoncourse,basicstyle=\ttfamily\fontsize{7.93}{9.68}\selectfont\color{chiaro}]
+alpha = np.sqrt(3)/2
+beta = np.exp(1j*np.pi/3)/2
+psi = np.array([alpha, beta], dtype=complex)
+
+assert np.allclose(X @ psi, np.array([beta, alpha]))
+assert np.allclose(Y @ psi, np.array([-1j*beta, 1j*alpha]))
+assert np.allclose(Z @ psi, np.array([alpha, -beta]))
+assert np.allclose(H @ psi, np.array([alpha+beta, alpha-beta]) / np.sqrt(2))
+assert np.allclose(S @ psi, np.array([alpha, 1j*beta]))
+assert np.allclose(T @ psi, np.array([alpha, np.exp(1j*np.pi/4)*beta]))
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p078] — Norma, probabilità e unitarietà
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1009-1016
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Norma, probabilità e unitarietà}{lab03.bookmark.078}
+\begin{frame}[fragile,label=lab03-p078]{Norma, probabilità e unitarietà}
+\Testata{78}{Norma, probabilità e unitarietà}
+\begin{LabContent}
+% QA14-BLOCK 60
+\begin{lstlisting}[style=pythoncourse]
+
+for U in [X, Y, Z, H, S, T]:
+    out = U @ psi
+    assert np.isclose(np.vdot(out, out), 1.0)
+    assert np.isclose(np.sum(prob(out)), 1.0)
+\end{lstlisting}
+Per lo stato scelto ogni uscita ha norma unitaria e probabilità con somma uno. Un fallimento segnala un’incoerenza da ricercare nella matrice, nello stato o nella convenzione di calcolo.
+\par La verifica su un solo ingresso non dimostra l’unitarietà. Per ogni matrice controlliamo anche $U^\dagger U=I$, che implica $\|U\psi\|^2=\langle\psi|U^\dagger U|\psi\rangle=\|\psi\|^2$ per ogni $\psi$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p079] — Le rotazioni intorno ai tre assi
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1019-1036
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Le rotazioni intorno ai tre assi}{lab03.bookmark.079}
+\begin{frame}[fragile,label=lab03-p079]{Le rotazioni intorno ai tre assi}
+\Testata{79}{Le rotazioni intorno ai tre assi}
+\begin{LabContent}
+Le matrici usano il semiangolo. Gli argomenti sono espressi in radianti.
+% QA14-BLOCK 61
+\begin{lstlisting}[style=pythoncourse]
+def Rx(theta):
+    c = np.cos(theta/2)
+    s = np.sin(theta/2)
+    return np.array([[c, -1j*s], [-1j*s, c]], dtype=complex)
+
+def Ry(theta):
+    c = np.cos(theta/2)
+    s = np.sin(theta/2)
+    return np.array([[c, -s], [s, c]], dtype=complex)
+
+def Rz(phi):
+    return np.array([[np.exp(-1j*phi/2), 0],
+                     [0, np.exp(1j*phi/2)]], dtype=complex)
+
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p080] — Due rotazioni applicate allo stato zero
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1038-1044
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Due rotazioni applicate allo stato zero}{lab03.bookmark.080}
+\begin{frame}[fragile,label=lab03-p080]{Due rotazioni applicate allo stato zero}
+\Testata{80}{Due rotazioni applicate allo stato zero}
+\begin{LabContent}
+% QA14-BLOCK 61
+\begin{lstlisting}[style=pythoncourse]
+out_y = Ry(np.pi/3) @ ket0
+assert np.allclose(out_y, np.array([np.sqrt(3)/2, 1/2]))
+assert np.allclose(prob(out_y), np.array([3/4, 1/4]))
+
+out_x = Rx(np.pi) @ ket0
+assert np.allclose(out_x, -1j * ket1)
+\end{lstlisting}
+La prima colonna di $R_y(\pi/3)$ è $(\cos(\pi/6),\sin(\pi/6))^{\mathsf T}$. I pesi di Born sono dunque $3/4$ e $1/4$.
+\par Per $R_x(\pi)$ si ha $\cos(\pi/2)=0$, $\sin(\pi/2)=1$ e il risultato è $-i\ket1$. Infine $R_z(\phi)\ket0=e^{-i\phi/2}\ket0$ conserva le probabilità.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p081] — L’interferenza della Hadamard
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1047-1068
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{L’interferenza della Hadamard}{lab03.bookmark.081}
+\begin{frame}[fragile,label=lab03-p081]{L’interferenza della Hadamard}
+\Testata{81}{L’interferenza della Hadamard}
+\begin{LabContent}
+\[H\binom{\alpha}{\beta}=\frac1{\sqrt2}\binom{\alpha+\beta}{\alpha-\beta}.\]
+% QA14-BLOCK 62
+\begin{lstlisting}[style=pythoncourse]
+psi_plus = (ket0 + ket1) / np.sqrt(2)
+psi_minus = (ket0 - ket1) / np.sqrt(2)
+
+out_plus = H @ psi_plus
+out_minus = H @ psi_minus
+
+assert np.allclose(out_plus, ket0)
+assert np.allclose(out_minus, ket1)
+
+print(prob(out_plus))   # [1. 0.]
+print(prob(out_minus))  # [0. 1.]
+\end{lstlisting}
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p082] — Somma e differenza selezionano l’uscita
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1066-1068
+\renewcommand{\ParteCorrente}{CALCOLO ESPLICITO}
+\renewcommand{\Precedente}{lab03-p062}\renewcommand{\Successivo}{lab03-p083}
+\pdfbookmark[1]{Somma e differenza selezionano l’uscita}{lab03.bookmark.082}
+\begin{frame}[label=lab03-p082]{Somma e differenza selezionano l’uscita}
+\Testata{82}{Somma e differenza selezionano l’uscita}
+\begin{LabContent}
+\LabFigLarge{interferenza}{204}
+Per $\ket+$ i due contributi all’uscita 0 si sommano e quelli all’uscita 1 si annullano. Per $\ket-$ il segno relativo opposto scambia le due uscite.
+\par Le probabilità finali derivano dall’interferenza delle ampiezze. Una scelta casuale del percorso prima della ricombinazione eliminerebbe il termine di interferenza.
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 7 — ESERCIZI
+
+
+% SLIDE [lab03-p083] — Formulario degli stati e delle misure
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1071-1092
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[0]{Formulario degli stati e delle misure}{lab03.bookmark.083}
+\begin{frame}[label=lab03-p083]{Formulario degli stati e delle misure}
+\Testata{83}{Formulario degli stati e delle misure}
+\begin{LabContent}
+Le relazioni ricorrenti nei notebook partono da uno stato puro normalizzato.
+\[\ket\psi=\alpha\ket0+\beta\ket1,\qquad |\alpha|^2+|\beta|^2=1.\]
+Nella base computazionale la regola di Born dà
+\[P(0)=|\alpha|^2,\qquad P(1)=|\beta|^2.\]
+Gli autostati della base $X$ e le trasformazioni della porta di Hadamard sono
+\[\ket\pm=\frac{\ket0\pm\ket1}{\sqrt2},\qquad H\ket0=\ket+,\quad H\ket1=\ket-,\quad H\ket+=\ket0,\quad H\ket-=\ket1.\]
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p084] — Formulario delle porte e dell’errore statistico
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1094-1112
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Formulario delle porte e dell’errore statistico}{lab03.bookmark.084}
+\begin{frame}[label=lab03-p084]{Formulario delle porte e dell’errore statistico}
+\Testata{84}{Formulario delle porte e dell’errore statistico}
+\begin{LabContent}
+\[X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.\]
+Per queste tre porte $X^2=Z^2=H^2=I$. La condizione generale di unitarietà è $U^\dagger U=I$. I due circuiti di riferimento danno
+\[HH\ket0=\ket0,\qquad HZH\ket0=\ket1.\]
+Per $N$ prove indipendenti con probabilità $p$, la deviazione standard della frequenza stimata è
+\[\sigma_{\widehat p}=\sqrt{\frac{p(1-p)}N}.\]
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p085] — Sei esercizi sui notebook
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1114-1126
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Sei esercizi sui notebook}{lab03.bookmark.085}
+\begin{frame}[label=lab03-p085]{Sei esercizi sui notebook}
+\Testata{85}{Sei esercizi sui notebook}
+\begin{LabContent}
+Lavoro individuale previsto nella dispensa originale, circa due ore. Provare gli esercizi prima di consultare le soluzioni nelle pagine successive.
+\par\medskip
+\hyperlink{lab03-p087}{\textcolor{azzurro}{\textbf{1.}}} In \texttt{lab01\_01} passare da $10^2$ a $10^6$ prove. Tracciare l’errore rispetto alla probabilità teorica in scala logaritmica su entrambi gli assi e verificare la legge $1/\sqrt N$.
+\par \hyperlink{lab03-p088}{\textcolor{azzurro}{\textbf{2.}}} In \texttt{lab01\_02} sostituire \texttt{rz} con \texttt{rx} nell’interferometro e trovare la legge che sostituisce $\cos^2(\phi/2)$.
+\par \hyperlink{lab03-p089}{\textcolor{azzurro}{\textbf{3.}}} In \texttt{lab01\_03} preparare in Q\# lo stato $\frac{\sqrt3}2\ket0+\frac i2\ket1$ con due sole rotazioni. Verificare le probabilità su 4000 prove.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p086] — Rotazioni, polarizzatori e simulazione
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1123-1125
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Rotazioni, polarizzatori e simulazione}{lab03.bookmark.086}
+\begin{frame}[label=lab03-p086]{Rotazioni, polarizzatori e simulazione}
+\Testata{86}{Rotazioni, polarizzatori e simulazione}
+\begin{LabContent}
+\hyperlink{lab03-p090}{\textcolor{azzurro}{\textbf{4.}}} In \texttt{lab01\_04} assegnare una matrice unitaria a un qubit. Determinare per adattamento numerico i tre angoli di $R_z(\beta)R_y(\theta)R_z(\delta)$ e verificare l’accordo a meno di fase globale.
+\par\medskip
+\hyperlink{lab03-p091}{\textcolor{azzurro}{\textbf{5.}}} In \texttt{lab01\_05} calcolare la trasmissione di una catena di polarizzatori in funzione di $N$. Determinare il minimo $N$ per superare il $90\%$.
+\par\medskip
+\hyperlink{lab03-p092}{\textcolor{azzurro}{\textbf{6.}}} In \texttt{lab01\_08} estendere la tabella dei tempi fino al limite di memoria disponibile. Stimare per estrapolazione il numero massimo di qubit simulabili, riservando memoria al sistema.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p087] — Soluzione 1. La pendenza dell’errore
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1120
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Soluzione 1. La pendenza dell’errore}{lab03.bookmark.087}
+\begin{frame}[label=lab03-p087]{Soluzione 1. La pendenza dell’errore}
+\Testata{87}{Soluzione 1. La pendenza dell’errore}
+\begin{LabContent}
+Per $p=1/2$ l’errore quadratico medio in radice è $\sqrt{E[(\widehat p-p)^2]}=1/(2\sqrt N)$. Prendendo il logaritmo si ottiene una retta di pendenza $-1/2$.
+\LabFigLarge{errore}{225}
+Da $10^2$ a $10^6$ prove l’errore tipico scende da $0{,}05$ a $0{,}0005$. Una singola serie può oscillare. Nel quaderno si mediano i quadrati su più repliche.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p088] — Soluzione 2. Rotazione intorno a X
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1121
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Soluzione 2. Rotazione intorno a X}{lab03.bookmark.088}
+\begin{frame}[label=lab03-p088]{Soluzione 2. Rotazione intorno a X}
+\Testata{88}{Soluzione 2. Rotazione intorno a X}
+\begin{LabContent}
+La prima Hadamard prepara $\ket+$. Poiché $X\ket+=\ket+$, la rotazione $R_x(\phi)$ cambia soltanto la fase globale di questo stato.
+\[HR_x(\phi)H\ket0=H e^{-i\phi/2}\ket+=e^{-i\phi/2}\ket0.\]
+\LabFigLarge{rx}{186}
+La previsione è $P(0)=1$ e $P(1)=0$ per ogni $\phi$.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p089] — Soluzione 3. Due rotazioni in Q\#
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1122
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Soluzione 3. Due rotazioni in Q\#}{lab03.bookmark.089}
+\begin{frame}[label=lab03-p089]{Soluzione 3. Due rotazioni in Q\#}
+\Testata{89}{Soluzione 3. Due rotazioni in Q\#}
+\begin{LabContent}
+Prima applichiamo $R_y(\pi/3)$ e poi $R_z(\pi/2)$. La prima porta sceglie i moduli. La seconda introduce una fase relativa $\pi/2$.
+\[R_z(\pi/2)R_y(\pi/3)\ket0=e^{-i\pi/4}\left(\frac{\sqrt3}2\ket0+\frac i2\ket1\right).\]
+La fase globale non cambia i pesi $3/4$ e $1/4$. In 4000 prove attendiamo 3000 zeri e 1000 uni, con deviazione standard del conteggio $\sqrt{4000\cdot3/16}\simeq27{,}4$.
+\par Nel quaderno, \texttt{MResetZ} misura e ripristina il qubit dopo le due rotazioni.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p090] — Soluzione 4. Tre angoli per una porta
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1123
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Soluzione 4. Tre angoli per una porta}{lab03.bookmark.090}
+\begin{frame}[label=lab03-p090]{Soluzione 4. Tre angoli per una porta}
+\Testata{90}{Soluzione 4. Tre angoli per una porta}
+\begin{LabContent}
+Scegliamo $U=H$ e poniamo $V=R_z(\beta)R_y(\theta)R_z(\delta)$. Per eliminare la fase globale minimizziamo la funzione
+\[d=1-\frac{|\operatorname{tr}(U^\dagger V)|^2}{4}.\]
+Una soluzione è $\beta=0,\ \theta=\pi/2,\ \delta=\pi$. Infatti $R_z(\pi)=-iZ$ e $R_y(\pi/2)Z=H$, dunque $V=-iH$ e $d=0$.
+\par Il quaderno stima gli angoli partendo da valori diversi dalla soluzione. Terne equivalenti possono dare lo stesso minimo.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p091] — Soluzione 5. La soglia del 90 per cento
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1124
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Soluzione 5. La soglia del 90 per cento}{lab03.bookmark.091}
+\begin{frame}[label=lab03-p091]{Soluzione 5. La soglia del 90 per cento}
+\Testata{91}{Soluzione 5. La soglia del 90 per cento}
+\begin{LabContent}
+Assumiamo luce già polarizzata e una rotazione totale di $90^\circ$ divisa in $N$ intervalli uguali. Dalla legge di Malus ogni passaggio trasmette una frazione $\cos^2(\pi/(2N))$ dell’intensità incidente.
+\[T_N=\cos^{2N}\!\left(\frac{\pi}{2N}\right),\qquad T_{23}\simeq0\Virgola8982,\quad T_{24}\simeq0\Virgola9022.\]
+La ricerca per interi crescenti supera per la prima volta il $90\%$ al passo 24. Se si conta anche il polarizzatore di preparazione, gli elementi fisici sono 25. La trasmissione è riferita alla luce già preparata.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p092] — Soluzione 6. Il limite di memoria
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1125
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Soluzione 6. Il limite di memoria}{lab03.bookmark.092}
+\begin{frame}[label=lab03-p092]{Soluzione 6. Il limite di memoria}
+\Testata{92}{Soluzione 6. Il limite di memoria}
+\begin{LabContent}
+Se $B$ byte sono disponibili per il solo vettore, servono $16\cdot2^n\le B$ byte. Il massimo intero ammissibile è quindi
+\[n_{\max}=\left\lfloor\log_2(B/16)\right\rfloor.\]
+Con 8 GiB riservati al vettore, $B=2^{33}$ e $n_{\max}=29$. Un trentesimo qubit richiederebbe 16 GiB. Nel test allegato il limite predefinito è 256 MiB, cioè 24 qubit.
+\par Le misure di tempo dipendono dalla macchina. Per stimare il limite operativo includere le copie temporanee, gli altri processi e il tempo accettabile.
+
+\end{LabContent}
+\end{frame}
+
+% SLIDE [lab03-p093] — Come eseguire i notebook
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1128-1140
+\renewcommand{\ParteCorrente}{ESERCIZI}
+\renewcommand{\Precedente}{lab03-p067}\renewcommand{\Successivo}{lab03-p094}
+\pdfbookmark[1]{Come eseguire i notebook}{lab03.bookmark.093}
+\begin{frame}[label=lab03-p093]{Come eseguire i notebook}
+\Testata{93}{Come eseguire i notebook}
+\begin{LabContent}
+I comandi originali presuppongono la cartella storica \texttt{notebook/}. Per il controllo dell’ambiente eseguire \texttt{lab01\_00\_ambiente.ipynb}.
+\par\medskip\textcolor{azzurro}{JupyterLab}\par\texttt{jupyter lab notebook/}
+\par\medskip
+Esecuzione completa su una copia di lavoro. L’opzione \texttt{--inplace} riscrive i file.
+\par{\Corpo{23}\texttt{jupyter nbconvert --execute --to notebook --inplace notebook/lab01\_*.ipynb}}
+\par\medskip
+I notebook QA14 contengono esempi minimi. Per i sei svolgimenti bilingui eseguire il comando nella cartella dell’allegato.
+\par\texttt{jupyter lab Lab\_03\_Esercizi.ipynb}
+
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO 8 — FONTI
+
+
+% SLIDE [lab03-p094] — Fonti e verifiche
+% QA14 LAB_03_cpp_diagnostica_misure.tex, righe 1-5,41-62,812-848,1114-1140
+\renewcommand{\ParteCorrente}{FONTI}
+\renewcommand{\Precedente}{lab03-p083}\renewcommand{\Successivo}{lab03-p002}
+\pdfbookmark[0]{Fonti e verifiche}{lab03.bookmark.094}
+\begin{frame}[label=lab03-p094]{Fonti e verifiche}
+\Testata{94}{Fonti e verifiche}
+\begin{LabContent}
+\textbf{Materiale originale.} Marzio De Corato e Danilo Bruschi, \emph{C++ e diagnostica delle misure}, LAB 03, QA14, archivio \href{https://github.com/marzione00/QuantumComputing_CORSO}{\textcolor{azzurro}{QuantumComputing\_CORSO}}. Le trascrizioni storiche conservano testo, arrotondamenti e lingua originali.
+\par\medskip
+\textbf{Fisica e dati.} \href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{\textcolor{azzurro}{NIST, CODATA 2022}}, \href{https://doi.org/10.3847/0004-6256/152/2/41}{\textcolor{azzurro}{IAU, risoluzione B3}}, \href{https://doi.org/10.1038/nature10872}{\textcolor{azzurro}{Bérut et al., Landauer}}, \href{https://doi.org/10.1103/PhysRevLett.23.880}{\textcolor{azzurro}{CHSH}}.
+\par\medskip
+\textbf{Documentazione.} \href{https://quantum.cloud.ibm.com/learning/en/modules/computer-science/deutsch-jozsa}{\textcolor{azzurro}{IBM Quantum, Deutsch–Jozsa}}. \href{https://learn.microsoft.com/en-us/qsharp/api/qsharp-lang/std.intrinsic/rx}{\textcolor{azzurro}{Microsoft Learn, rotazioni Q\#}}.
+\par\medskip
+Verifiche locali con GCC 14.2, NumPy 2.5.5, Qiskit 2.6.3, Aer 0.18.4 e QDK 1.35.0. \href{\LicenzaACQ}{\textcolor{azzurro}{CC BY-NC-SA 4.0}}
+
+\end{LabContent}
+\end{frame}
+\end{document}

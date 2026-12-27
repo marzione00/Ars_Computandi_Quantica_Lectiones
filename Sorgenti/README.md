@@ -1,5 +1,11 @@
 # Sorgenti TeX del corso
 
+Il laboratorio LAB 01 usa `Lab_01.tex` e `Lab_01_en.tex`, il medesimo archivio grafico `comune/grafici.tex` e il medesimo tema. Compilare dalla cartella Sorgenti con `latexmk Lab_01.tex` o `latexmk Lab_01_en.tex`; in alternativa, dalla radice `python strumenti/compila.py --lab 1 --lingua tutte`. I PDF sono pubblicati in `Slide/Lab_01/`.
+
+[LAB 02 — Qiskit e Q#](../Slide/Lab_02/README.md) · [Lab_02.tex](Lab_02.tex) · [Lab_02_en.tex](Lab_02_en.tex). Le due edizioni hanno 34 pagine. Per compilarle dalla radice usare `python strumenti/compila.py --lab 2 --lingua tutte`. Le figure hanno il prefisso `lab02:`.
+
+[LAB 03 — C++ e diagnostica delle misure](../Slide/Lab_03/README.md) · [Lab_03.tex](Lab_03.tex) · [Lab_03_en.tex](Lab_03_en.tex). Le due edizioni hanno 94 pagine. Per compilarle dalla radice usare `python strumenti/compila.py --lab 3 --lingua tutte`. Le figure hanno il prefisso `lab03:`.
+
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
 Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
@@ -8,6 +14,8 @@ Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il
 Sorgenti/
 ├── Modulo_01.tex … Modulo_08.tex   un file per modulo
 ├── Modulo_01_en.tex … _08_en.tex   gli stessi moduli in inglese
+├── Lab_01.tex … Lab_03.tex         laboratori in italiano
+├── Lab_01_en.tex … Lab_03_en.tex   laboratori in inglese
 ├── comune/
 │   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze
@@ -104,3 +112,4 @@ Il comando `\Lingua` compone il primo argomento. I file inglesi lo definiscono p
 ## Licenze
 
 I testi e i disegni sono distribuiti con licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it). I caratteri conservano la licenza SIL Open Font, riportata nella cartella [fonts](comune/fonts/).
+

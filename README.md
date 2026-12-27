@@ -59,6 +59,14 @@ Il [percorso del Modulo 07](Slide/Modulo_07/README.md) collega il confronto dell
 
 Il [percorso del Modulo 08](Slide/Modulo_08/README.md) segue i 30 argomenti della serie L8. In **Visibilità e fase** confronta due frange con la stessa visibilità e massimi in posizioni diverse. In **Confronta le maggioranze** mantieni fisso il tasso di errore di un filo e varia la frequenza degli errori comuni. Le [pagine 25–26](Slide/Modulo_08/Modulo_08.pdf#page=25) spiegano come isolare il contributo delle correlazioni.
 
+## Laboratorio
+
+[LAB 01 — Setup, NumPy e convenzioni operative](Slide/Lab_01/README.md) · [PDF italiano](Slide/Lab_01/Lab_01.pdf) · [English PDF](Slide/Lab_01/Lab_01_en.pdf). Le due dispense hanno la stessa numerazione (98 pagine) e adottano lo standard Ars Computandi Quantica.
+
+[LAB 02 — Qiskit e Q#](Slide/Lab_02/README.md) · [PDF italiano](Slide/Lab_02/Lab_02.pdf) · [English PDF](Slide/Lab_02/Lab_02_en.pdf). Le edizioni italiana e inglese hanno 34 pagine corrispondenti.
+
+[LAB 03 — C++ e diagnostica delle misure](Slide/Lab_03/README.md) · [PDF italiano](Slide/Lab_03/Lab_03.pdf) · [English PDF](Slide/Lab_03/Lab_03_en.pdf) · [Sei esercizi svolti in italiano e inglese](Slide/Lab_03/Lab_03_Esercizi.ipynb). Le due edizioni hanno 94 pagine corrispondenti.
+
 ## Sorgenti TeX
 
 La cartella [Sorgenti](Sorgenti/) contiene un file per ciascun modulo, la versione inglese dello stesso file (`Modulo_NN_en.tex`) e una sottocartella `comune` con disegni, caratteri e marchio. Con TeX Live o MiKTeX, dalla cartella `Sorgenti` il comando `latexmk Modulo_05.tex` produce il PDF del quinto modulo. La [guida](Sorgenti/README.md) descrive anche l’uso con Overleaf. Nel sito la stessa cartella è accessibile dalla voce **Sorgenti**.
