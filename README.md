@@ -83,6 +83,22 @@ Il [percorso del Modulo 08](Slide/Modulo_08/README.md) segue i 30 argomenti dell
 
 [Avanzati 03 · Fourier, periodicità e stima della fase](Slide/Avanzati_03/README.md) · [PDF italiano](Slide/Avanzati_03/Avanzati_03.pdf) · [English PDF](Slide/Avanzati_03/Avanzati_03_en.pdf) · [Notebook IT/EN](Slide/Avanzati_03/Avanzati_03_Notebook.zip)
 
+[Avanzati 04 · L’algoritmo di Shor per il numero 15](Slide/Avanzati_04/README.md) · [PDF italiano](Slide/Avanzati_04/Avanzati_04.pdf) · [English PDF](Slide/Avanzati_04/Avanzati_04_en.pdf) · [Notebook IT/EN](Slide/Avanzati_04/Avanzati_04_Notebook.zip)
+
+[Avanzati 05 · BB84 e la scelta delle basi](Slide/Avanzati_05/README.md) · [PDF italiano](Slide/Avanzati_05/Avanzati_05.pdf) · [English PDF](Slide/Avanzati_05/Avanzati_05_en.pdf) · [Notebook IT/EN](Slide/Avanzati_05/Avanzati_05_Notebook.zip)
+
+[Avanzati 06 · QKD e gestione delle chiavi](Slide/Avanzati_06/README.md) · [PDF italiano](Slide/Avanzati_06/Avanzati_06.pdf) · [English PDF](Slide/Avanzati_06/Avanzati_06_en.pdf) · [Notebook IT/EN](Slide/Avanzati_06/Avanzati_06_Notebook.zip)
+
+[Avanzati 07 · Codifica superdensa ed entropia condizionata](Slide/Avanzati_07/README.md) · [PDF italiano](Slide/Avanzati_07/Avanzati_07.pdf) · [English PDF](Slide/Avanzati_07/Avanzati_07_en.pdf) · [Notebook IT/EN](Slide/Avanzati_07/Avanzati_07_Notebook.zip)
+
+[Avanzati 08 · Il codice a tre qubit contro le inversioni](Slide/Avanzati_08/README.md) · [PDF italiano](Slide/Avanzati_08/Avanzati_08.pdf) · [English PDF](Slide/Avanzati_08/Avanzati_08_en.pdf) · [Notebook IT/EN](Slide/Avanzati_08/Avanzati_08_Notebook.zip)
+
+[Avanzati 09 · Il codice a cinque qubit e le sedici sindromi](Slide/Avanzati_09/README.md) · [PDF italiano](Slide/Avanzati_09/Avanzati_09.pdf) · [English PDF](Slide/Avanzati_09/Avanzati_09_en.pdf) · [Notebook IT/EN](Slide/Avanzati_09/Avanzati_09_Notebook.zip)
+
+[Avanzati 10 · Il codice di Steane a sette qubit](Slide/Avanzati_10/README.md) · [PDF italiano](Slide/Avanzati_10/Avanzati_10.pdf) · [English PDF](Slide/Avanzati_10/Avanzati_10_en.pdf) · [Notebook IT/EN](Slide/Avanzati_10/Avanzati_10_Notebook.zip)
+
+[Avanzati 11 · Il codice di Shor a nove qubit](Slide/Avanzati_11/README.md) · [PDF italiano](Slide/Avanzati_11/Avanzati_11.pdf) · [English PDF](Slide/Avanzati_11/Avanzati_11_en.pdf) · [Notebook IT/EN](Slide/Avanzati_11/Avanzati_11_Notebook.zip)
+
 ## Sorgenti TeX
 
 La cartella [Sorgenti](Sorgenti/) contiene un file per ciascun modulo, la versione inglese dello stesso file (`Modulo_NN_en.tex`) e una sottocartella `comune` con disegni, caratteri e marchio. Con TeX Live o MiKTeX, dalla cartella `Sorgenti` il comando `latexmk Modulo_05.tex` produce il PDF del quinto modulo. La [guida](Sorgenti/README.md) descrive anche l’uso con Overleaf. Nel sito la stessa cartella è accessibile dalla voce **Sorgenti**.

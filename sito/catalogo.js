@@ -6642,6 +6642,126 @@ window.CORSO = {
       "siglaProgrammi": "A03"
     },
     {
+      "titolo": "Avanzati 04 – L’algoritmo di Shor per il numero 15",
+      "pdf": "Slide/Avanzati_04/Avanzati_04.pdf",
+      "tex": "Sorgenti/Avanzati_04.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 04 – Shor’s algorithm for the number 15 (EN)",
+      "pdf": "Slide/Avanzati_04/Avanzati_04_en.pdf",
+      "tex": "Sorgenti/Avanzati_04_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_04/Avanzati_04_Notebook.zip",
+      "titoloProgrammi": "Avanzati 04 – Notebook IT/EN",
+      "siglaProgrammi": "A04"
+    },
+    {
+      "titolo": "Avanzati 05 – BB84 e la scelta delle basi",
+      "pdf": "Slide/Avanzati_05/Avanzati_05.pdf",
+      "tex": "Sorgenti/Avanzati_05.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 05 – BB84 and the choice of bases (EN)",
+      "pdf": "Slide/Avanzati_05/Avanzati_05_en.pdf",
+      "tex": "Sorgenti/Avanzati_05_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_05/Avanzati_05_Notebook.zip",
+      "titoloProgrammi": "Avanzati 05 – Notebook IT/EN",
+      "siglaProgrammi": "A05"
+    },
+    {
+      "titolo": "Avanzati 06 – QKD e gestione delle chiavi",
+      "pdf": "Slide/Avanzati_06/Avanzati_06.pdf",
+      "tex": "Sorgenti/Avanzati_06.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 06 – QKD and the key supply (EN)",
+      "pdf": "Slide/Avanzati_06/Avanzati_06_en.pdf",
+      "tex": "Sorgenti/Avanzati_06_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_06/Avanzati_06_Notebook.zip",
+      "titoloProgrammi": "Avanzati 06 – Notebook IT/EN",
+      "siglaProgrammi": "A06"
+    },
+    {
+      "titolo": "Avanzati 07 – Codifica superdensa ed entropia condizionata",
+      "pdf": "Slide/Avanzati_07/Avanzati_07.pdf",
+      "tex": "Sorgenti/Avanzati_07.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 07 – Superdense coding and conditional entropy (EN)",
+      "pdf": "Slide/Avanzati_07/Avanzati_07_en.pdf",
+      "tex": "Sorgenti/Avanzati_07_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_07/Avanzati_07_Notebook.zip",
+      "titoloProgrammi": "Avanzati 07 – Notebook IT/EN",
+      "siglaProgrammi": "A07"
+    },
+    {
+      "titolo": "Avanzati 08 – Il codice a tre qubit contro le inversioni",
+      "pdf": "Slide/Avanzati_08/Avanzati_08.pdf",
+      "tex": "Sorgenti/Avanzati_08.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 08 – The three-qubit code for bit flips (EN)",
+      "pdf": "Slide/Avanzati_08/Avanzati_08_en.pdf",
+      "tex": "Sorgenti/Avanzati_08_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_08/Avanzati_08_Notebook.zip",
+      "titoloProgrammi": "Avanzati 08 – Notebook IT/EN",
+      "siglaProgrammi": "A08"
+    },
+    {
+      "titolo": "Avanzati 09 – Il codice a cinque qubit e le sedici sindromi",
+      "pdf": "Slide/Avanzati_09/Avanzati_09.pdf",
+      "tex": "Sorgenti/Avanzati_09.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 09 – The five-qubit code and its sixteen syndromes (EN)",
+      "pdf": "Slide/Avanzati_09/Avanzati_09_en.pdf",
+      "tex": "Sorgenti/Avanzati_09_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_09/Avanzati_09_Notebook.zip",
+      "titoloProgrammi": "Avanzati 09 – Notebook IT/EN",
+      "siglaProgrammi": "A09"
+    },
+    {
+      "titolo": "Avanzati 10 – Il codice di Steane a sette qubit",
+      "pdf": "Slide/Avanzati_10/Avanzati_10.pdf",
+      "tex": "Sorgenti/Avanzati_10.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 10 – The Steane code on seven qubits (EN)",
+      "pdf": "Slide/Avanzati_10/Avanzati_10_en.pdf",
+      "tex": "Sorgenti/Avanzati_10_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_10/Avanzati_10_Notebook.zip",
+      "titoloProgrammi": "Avanzati 10 – Notebook IT/EN",
+      "siglaProgrammi": "A10"
+    },
+    {
+      "titolo": "Avanzati 11 – Il codice di Shor a nove qubit",
+      "pdf": "Slide/Avanzati_11/Avanzati_11.pdf",
+      "tex": "Sorgenti/Avanzati_11.tex",
+      "lingua": "it"
+    },
+    {
+      "titolo": "Advanced 11 – Shor’s code on nine qubits (EN)",
+      "pdf": "Slide/Avanzati_11/Avanzati_11_en.pdf",
+      "tex": "Sorgenti/Avanzati_11_en.tex",
+      "lingua": "en",
+      "programmi": "Slide/Avanzati_11/Avanzati_11_Notebook.zip",
+      "titoloProgrammi": "Avanzati 11 – Notebook IT/EN",
+      "siglaProgrammi": "A11"
+    },
+    {
       "titolo": "QK15 – 15 problemi",
       "pdf": "Slide/QK15/QK15_Problemi.pdf",
       "tex": "Sorgenti/QK15_Problemi.tex",

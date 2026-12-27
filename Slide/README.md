@@ -22,6 +22,22 @@
 
 [Avanzati 03 · Fourier, periodicità e stima della fase](Avanzati_03/README.md) · [PDF italiano](Avanzati_03/Avanzati_03.pdf) · [English PDF](Avanzati_03/Avanzati_03_en.pdf) · [Notebook IT/EN](Avanzati_03/Avanzati_03_Notebook.zip)
 
+[Avanzati 04 · L’algoritmo di Shor per il numero 15](Avanzati_04/README.md) · [PDF italiano](Avanzati_04/Avanzati_04.pdf) · [English PDF](Avanzati_04/Avanzati_04_en.pdf) · [Notebook IT/EN](Avanzati_04/Avanzati_04_Notebook.zip)
+
+[Avanzati 05 · BB84 e la scelta delle basi](Avanzati_05/README.md) · [PDF italiano](Avanzati_05/Avanzati_05.pdf) · [English PDF](Avanzati_05/Avanzati_05_en.pdf) · [Notebook IT/EN](Avanzati_05/Avanzati_05_Notebook.zip)
+
+[Avanzati 06 · QKD e gestione delle chiavi](Avanzati_06/README.md) · [PDF italiano](Avanzati_06/Avanzati_06.pdf) · [English PDF](Avanzati_06/Avanzati_06_en.pdf) · [Notebook IT/EN](Avanzati_06/Avanzati_06_Notebook.zip)
+
+[Avanzati 07 · Codifica superdensa ed entropia condizionata](Avanzati_07/README.md) · [PDF italiano](Avanzati_07/Avanzati_07.pdf) · [English PDF](Avanzati_07/Avanzati_07_en.pdf) · [Notebook IT/EN](Avanzati_07/Avanzati_07_Notebook.zip)
+
+[Avanzati 08 · Il codice a tre qubit contro le inversioni](Avanzati_08/README.md) · [PDF italiano](Avanzati_08/Avanzati_08.pdf) · [English PDF](Avanzati_08/Avanzati_08_en.pdf) · [Notebook IT/EN](Avanzati_08/Avanzati_08_Notebook.zip)
+
+[Avanzati 09 · Il codice a cinque qubit e le sedici sindromi](Avanzati_09/README.md) · [PDF italiano](Avanzati_09/Avanzati_09.pdf) · [English PDF](Avanzati_09/Avanzati_09_en.pdf) · [Notebook IT/EN](Avanzati_09/Avanzati_09_Notebook.zip)
+
+[Avanzati 10 · Il codice di Steane a sette qubit](Avanzati_10/README.md) · [PDF italiano](Avanzati_10/Avanzati_10.pdf) · [English PDF](Avanzati_10/Avanzati_10_en.pdf) · [Notebook IT/EN](Avanzati_10/Avanzati_10_Notebook.zip)
+
+[Avanzati 11 · Il codice di Shor a nove qubit](Avanzati_11/README.md) · [PDF italiano](Avanzati_11/Avanzati_11.pdf) · [English PDF](Avanzati_11/Avanzati_11_en.pdf) · [Notebook IT/EN](Avanzati_11/Avanzati_11_Notebook.zip)
+
 [Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |

@@ -1,0 +1,428 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{ADVANCED 04}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily ADVANCED 04\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{av04-index}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Prec.}{Prev.}}\qquad\hyperlink{\Successivo}{\Lingua{Succ.}{Next}}}
+  \Scrivi[east]{1230}{677}{16}{azzurro}{\ttfamily\hyperlink{\Rimando}{\TitoloLink}}}
+
+
+
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{av04-index}
+\newcommand{\Successivo}{av04-index}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{27.5}\raggedright\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av04:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av04:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\newcommand{\Rimando}{}
+\newcommand{\TitoloLink}{}
+\setlength{\fboxrule}{.5pt}
+\hypersetup{pdftitle={ADVANCED 04. Shor’s algorithm for the number 15},pdfauthor={Marzio De Corato and Danilo Bruschi},pdfsubject={Quantum and post-quantum computing. CC BY-NC-SA 4.0},pdflang={en-US}}
+\begin{document}
+
+% CAPITOLO INTRODUCTION
+
+% SLIDE [av04-cover] — Shor’s algorithm for the number 15
+\renewcommand{\ParteCorrente}{INTRODUCTION}
+\renewcommand{\Precedente}{av04-index}\renewcommand{\Successivo}{av04-index}
+\renewcommand{\Rimando}{av04-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Shor’s algorithm for the number 15}{avbook.cover}
+\begin{frame}[label=av04-cover]{Shor’s algorithm for the number 15}
+\begin{PaginaACQ}
+\Marchio{52}{30}{60}
+\Scrivi{127}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily ADVANCED 04\quad/\quad QISKIT}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\node[anchor=center] at (946,280){\adjustbox{width=512\ACQu,max totalheight=283\ACQu}{\Grafico{av04:cover}}};
+\Scrivi{52}{206}{57}{chiaro}{\TitoliACQ\adjustbox{max width=580\ACQu}{Shor’s algorithm}}
+\Scrivi{52}{289}{49}{azzurro}{\TitoliACQ\adjustbox{max width=580\ACQu}{for the number 15}}
+\Scrivi{55}{433}{29}{testo}{\parbox{569\ACQu}{\raggedright Eight powers of 2 show how a periodic sequence gives rise to four Fourier peaks.}}
+\Scrivi[center]{947}{489}{26}{menta}{\adjustbox{max width=526\ACQu}{$\displaystyle w=2^x\bmod 15$}}
+\Scrivi{55}{554}{23}{menta}{\ttfamily \hyperlink{av04-index}{Contents $\rightarrow$}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITY OF MILAN\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [av04-index] — Contents
+\renewcommand{\ParteCorrente}{INTRODUCTION}
+\renewcommand{\Precedente}{av04-cover}\renewcommand{\Successivo}{av04-intro}
+\renewcommand{\Rimando}{av04-start}\renewcommand{\TitoloLink}{Setup}
+\pdfbookmark[0]{Contents}{avbook.index}
+\begin{frame}[label=av04-index]{Contents}
+\Testata{2}{Contents}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.475\linewidth}\raggedright {\Corpo{24.5}\hyperlink{av04-intro}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 03}Powers and periods}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av04-sequence}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 06}The eight powers}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av04-mapping}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 07}Reversible multiplication}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av04-exponent}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 08}Three exponent bits}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av04-fourier}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 10}Inverse Fourier transform}\par}\vspace{3pt}\end{minipage}\hfill\begin{minipage}[c]{0.48\linewidth}\raggedright {\Corpo{24.5}\hyperlink{av04-fractions}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 12}Observed fractions}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av04-sample}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 14}Twelve trials}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av04-exercises}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 15}Exercises and solutions}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av04-summary}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 18}Summary and references}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av04-start}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 20}Notebook guide}\par}\vspace{3pt}\end{minipage}\par\medskip \hyperlink{av04-cover}{\textcolor{azzurro}{Cover}}\quad \hyperlink{av04-refs}{\textcolor{azzurro}{References}}\hfill \hyperlink{av04-solution1}{\textcolor{azzurro}{Solution 1}}\quad \hyperlink{av04-solution2}{\textcolor{azzurro}{Solution 2}}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO POWERS AND PERIODS
+
+% SLIDE [av04-intro] — The two registers
+\renewcommand{\ParteCorrente}{POWERS AND PERIODS}
+\renewcommand{\Precedente}{av04-index}\renewcommand{\Successivo}{av04-period}
+\renewcommand{\Rimando}{av04-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{The two registers}{avbook.intro}
+\begin{frame}[label=av04-intro]{The two registers}
+\Testata{3}{The two registers}
+\begin{LabContent}
+This example relates the factors of 15 to the period of a sequence of modular powers and a greatest common divisor calculation. With base 2 and modulus 15, one table shows every exponent and its corresponding residue before the Fourier transform turns the pattern into measurement outcomes.\par\medskip Each point on the cover pairs exponent $x$ with residue $w$. Points at the same height lie four horizontal units apart.\par\medskip \textcolor{azzurro}{\textbf{Register size.}} Seven qubits, four for the residue and three for the exponent.
+\par\medskip 
+\textcolor{azzurro}{\textbf{Course connection.}} Period finding, the Fourier transform, and factorization.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av04-period] — The first return to 1
+\renewcommand{\ParteCorrente}{POWERS AND PERIODS}
+\renewcommand{\Precedente}{av04-intro}\renewcommand{\Successivo}{av04-register}
+\renewcommand{\Rimando}{av04-intro}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{The first return to 1}{avbook.period}
+\begin{frame}[label=av04-period]{The first return to 1}
+\Testata{4}{The first return to 1}
+\begin{LabContent}
+The expression $a^x\bmod N$ denotes the remainder when $a^x$ is divided by $N$. If $a$ and $N$ are coprime, their greatest common divisor is 1. The powers then repeat with period $r$, the least positive integer for which $a^r\equiv1\pmod N$.\par\medskip \[2^4\equiv 1\pmod{15}\]\par\medskip When $r$ is even, let $z=a^{r/2}\bmod N$. The identity $a^r-1=(a^{r/2}-1)(a^{r/2}+1)$ implies that $N$ divides $(z-1)(z+1)$. In this example, when $z$ differs from both 1 and $N-1$, the greatest common divisors with $z-1$ and $z+1$ give proper factors. For $N=15$ and $a=2$ the powers $1,2,4,8,1$ give $r=4$, hence $z=4$ and the factors 3 and 5.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av04-register] — Eight exponents for a period of four
+\renewcommand{\ParteCorrente}{POWERS AND PERIODS}
+\renewcommand{\Precedente}{av04-period}\renewcommand{\Successivo}{av04-sequence}
+\renewcommand{\Rimando}{av04-intro}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Eight exponents for a period of four}{avbook.register}
+\begin{frame}[label=av04-register]{Eight exponents for a period of four}
+\Testata{5}{Eight exponents for a period of four}
+\begin{LabContent}
+The quantum part prepares a superposition of exponents, computes the residues reversibly, and applies the inverse Fourier transform to the exponent register. With $Q=8$, the period 4 divides the register dimension exactly. The outcomes are multiples of $Q/r=2$. Dividing the outcome $y$ by $Q$ gives a fraction $s/r$. In lowest terms its denominator must divide the order. The arithmetic check tells us which readings recover that order.\par\medskip \LabHeading{azzurro}{The case of 15}\par\medskip Seven qubits suffice for this particular example because the small period produces exact peaks. The general setting requires higher precision, usually with $Q$ on the scale of $N^2$, and reversible arithmetic circuits in place of the explicit matrices used here.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO THE EIGHT POWERS
+
+% SLIDE [av04-sequence] — Two cycles in the table of powers
+\renewcommand{\ParteCorrente}{THE EIGHT POWERS}
+\renewcommand{\Precedente}{av04-register}\renewcommand{\Successivo}{av04-mapping}
+\renewcommand{\Rimando}{av04-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Two cycles in the table of powers}{avbook.sequence}
+\begin{frame}[label=av04-sequence]{Two cycles in the table of powers}
+\Testata{6}{Two cycles in the table of powers}
+\begin{LabContent}
+The table of powers provides an arithmetic reference. The Python function \texttt{pow(a,\ x,\ N)} returns the residue of $a^x$ directly. The circuit uses $N$, $a$, and the powers $a^{2^j}\bmod N$. We use the observed period to interpret the output.\par\medskip \LabFigLarge{powers}{195}\par\medskip The expected sequence is 1, 2, 4, 8, 1, 2, 4, 8. Exponents four steps apart have the same residue. None of the first three positive exponents gives 1, so the first return establishes that the order is 4.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO REVERSIBLE MULTIPLICATION
+
+% SLIDE [av04-mapping] — The permutation for multiplier 2
+\renewcommand{\ParteCorrente}{REVERSIBLE MULTIPLICATION}
+\renewcommand{\Precedente}{av04-sequence}\renewcommand{\Successivo}{av04-exponent}
+\renewcommand{\Rimando}{av04-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{The permutation for multiplier 2}{avbook.mapping}
+\begin{frame}[label=av04-mapping]{The permutation for multiplier 2}
+\Testata{7}{The permutation for multiplier 2}
+\begin{LabContent}
+The four-qubit register holds sixteen labels, 0 through 15. For $w<15$ the map is $w\mapsto bw\bmod15$, while label 15 stays fixed. When $b$ is coprime to 15, each output has exactly one input, so this is a permutation.\par\medskip \LabFigLarge{perm}{172}\par\medskip Column $w$ has a single 1 in the output row. The class \texttt{UnitaryGate} turns the matrix into a gate for the simulator. The explicit representation already takes $16\times16$ entries for four qubits. It lets us display the entire reversible function here. Larger registers use efficient arithmetic circuits.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO THREE EXPONENT BITS
+
+% SLIDE [av04-exponent] — Controlled multiplications
+\renewcommand{\ParteCorrente}{THREE EXPONENT BITS}
+\renewcommand{\Precedente}{av04-mapping}\renewcommand{\Successivo}{av04-pairs}
+\renewcommand{\Rimando}{av04-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Controlled multiplications}{avbook.exponent}
+\begin{frame}[label=av04-exponent]{Controlled multiplications}
+\Testata{8}{Controlled multiplications}
+\begin{LabContent}
+Wires 0–3 hold residue $w$, initially 1. Wires 4–6 encode $x=x_0+2x_1+4x_2$. Since bit $x_j$ controls multiplication by $a^{2^j}$, the active operations have product
+\[\prod_{j=0}^2(a^{2^j})^{x_j}=a^{x_0+2x_1+4x_2}=a^x.\]\par\medskip For $a=2$ the modular multipliers are 2, 4, and 1. Three Hadamard gates assign equal weight to all eight exponents. The controlled multiplications then produce the joint state
+\[\frac1{\sqrt8}\sum_{x=0}^{7}|x\rangle|2^x\bmod15\rangle.\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av04-pairs] — Exponent and residue pairs
+\renewcommand{\ParteCorrente}{THREE EXPONENT BITS}
+\renewcommand{\Precedente}{av04-exponent}\renewcommand{\Successivo}{av04-fourier}
+\renewcommand{\Rimando}{av04-exponent}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Exponent and residue pairs}{avbook.pairs}
+\begin{frame}[label=av04-pairs]{Exponent and residue pairs}
+\Testata{9}{Exponent and residue pairs}
+\begin{LabContent}
+Bit shifts separate the three exponent bits from the four residue bits in the full string, so each row can be read as a pair of integers.\par\medskip \LabFigLarge{bits}{200}\par\medskip Each row has probability $1/8$. Both $x=3$ and $x=7$ correspond to residue 8. The repeated residue links exponents four steps apart, even though a direct measurement returns just one of the eight pairs.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO INVERSE FOURIER TRANSFORM
+
+% SLIDE [av04-fourier] — Four equally likely outcomes
+\renewcommand{\ParteCorrente}{INVERSE FOURIER TRANSFORM}
+\renewcommand{\Precedente}{av04-pairs}\renewcommand{\Successivo}{av04-read}
+\renewcommand{\Rimando}{av04-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Four equally likely outcomes}{avbook.fourier}
+\begin{frame}[label=av04-fourier]{Four equally likely outcomes}
+\Testata{10}{Four equally likely outcomes}
+\begin{LabContent}
+The inverse Fourier transform acts on wires 4, 5, and 6. The method \texttt{probabilities([4,5,6])} gives their marginal distribution by summing over the possible readings of the residue, which remains in the joint register.\par\medskip \LabFigLarge{peaks}{225}\par\medskip Since $Q/r=2$, the predicted outcomes are 0, 2, 4, and 6, each with probability $1/4$. The strings \texttt{000}, \texttt{010}, \texttt{100}, and \texttt{110} represent the measured number $y$ used in the classical interpretation of the period.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av04-read] — Probabilities on the exponent register
+\renewcommand{\ParteCorrente}{INVERSE FOURIER TRANSFORM}
+\renewcommand{\Precedente}{av04-fourier}\renewcommand{\Successivo}{av04-fractions}
+\renewcommand{\Rimando}{av04-fourier}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Probabilities on the exponent register}{avbook.read}
+\begin{frame}[label=av04-read]{Probabilities on the exponent register}
+\Testata{11}{Probabilities on the exponent register}
+\begin{LabContent}
+\LabHeading{menta}{Cell 16 · Python}\par\smallskip{\Corpo{24}\color{menta}\ttfamily\setlength{\parskip}{0pt}\noindent\adjustbox{max width=.995\linewidth}{\begin{tabular}{@{}l@{}}\texttt{completo\ =\ modexp.copy()}\\\texttt{completo.compose(qft(3).inverse(),\ qubits=[4,\ 5,\ 6],\ inplace=True)}\\\texttt{uscita\ =\ Statevector.from\_instruction(completo)}\\\texttt{p\_y\ =\ uscita.probabilities([4,\ 5,\ 6])}\end{tabular}}\par}\smallskip \par\medskip The transform on the exponent register yields the fractions examined in the arithmetic check before computing the factors.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO OBSERVED FRACTIONS
+
+% SLIDE [av04-fractions] — Comparing two readings
+\renewcommand{\ParteCorrente}{OBSERVED FRACTIONS}
+\renewcommand{\Precedente}{av04-read}\renewcommand{\Successivo}{av04-outcomes}
+\renewcommand{\Rimando}{av04-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Comparing two readings}{avbook.fractions}
+\begin{frame}[label=av04-fractions]{Comparing two readings}
+\Testata{12}{Comparing two readings}
+\begin{LabContent}
+For reading \texttt{010} the fraction $y/8=1/4$ suggests $r=4$, which passes the check $2^r\bmod15=1$. For \texttt{100} the fraction reduces to $1/2$. Its denominator 2 divides the order, since $2^2\bmod15=4$ and the next multiple, 4, gives residue 1.\par\medskip \LabFigLarge{fractions}{170}\par\medskip The function compares checking just the denominator with checking its double as well. The two-check limit is specific to this small example. A zero reading leaves the period undetermined and calls for another run.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av04-outcomes] — Results for the four readings
+\renewcommand{\ParteCorrente}{OBSERVED FRACTIONS}
+\renewcommand{\Precedente}{av04-fractions}\renewcommand{\Successivo}{av04-sample}
+\renewcommand{\Rimando}{av04-fractions}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Results for the four readings}{avbook.outcomes}
+\begin{frame}[label=av04-outcomes]{Results for the four readings}
+\Testata{13}{Results for the four readings}
+\begin{LabContent}
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.98\linewidth}{\Corpo{26}\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{6pt}\begin{tabular}{cccc}\toprule 
+\textcolor{azzurro}{Reading} & \textcolor{azzurro}{Fraction} & \textcolor{azzurro}{Denominator} & \textcolor{azzurro}{Result with doubling}\\\midrule
+\texttt{000} & $0$ & 1 & Repeat\\
+\texttt{010} & $1/4$ & 4 & $r=4$, factors 3 and 5\\
+\texttt{100} & $1/2$ & 2 & $r=4$, factors 3 and 5\\
+\texttt{110} & $3/4$ & 4 & $r=4$, factors 3 and 5\\
+\bottomrule\end{tabular}}}\par\smallskip \par\medskip All four readings are equally likely. The direct check succeeds with probability $1/2$ and including the double gives $3/4$ in this instance. Once 4 is established, the results are $z=2^2\bmod15=4$, $\gcd(3,15)=3$, and $\gcd(5,15)=5$.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO TWELVE TRIALS
+
+% SLIDE [av04-sample] — Frequencies in twelve trials
+\renewcommand{\ParteCorrente}{TWELVE TRIALS}
+\renewcommand{\Precedente}{av04-outcomes}\renewcommand{\Successivo}{av04-exercises}
+\renewcommand{\Rimando}{av04-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Frequencies in twelve trials}{avbook.sample}
+\begin{frame}[label=av04-sample]{Frequencies in twelve trials}
+\Testata{14}{Frequencies in twelve trials}
+\begin{LabContent}
+Each draw represents a fresh preparation and a measurement of the exponent register. The table uses the version that also checks twice the denominator. It retains readings that call for another trial.\par\medskip \LabFigLarge{sample}{251}\par\medskip Frequencies vary between samples. The theoretical distribution gives equal weight to all four outcomes.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO EXERCISES AND SOLUTIONS
+
+% SLIDE [av04-exercises] — Two exercises to try
+\renewcommand{\ParteCorrente}{EXERCISES AND SOLUTIONS}
+\renewcommand{\Precedente}{av04-sample}\renewcommand{\Successivo}{av04-solution1}
+\renewcommand{\Rimando}{av04-start}\renewcommand{\TitoloLink}{Setup}
+\pdfbookmark[0]{Two exercises to try}{avbook.exercises}
+\begin{frame}[label=av04-exercises]{Two exercises to try}
+\Testata{15}{Two exercises to try}
+\begin{LabContent}
+\LabHeading{azzurro}{1. Changing the base}Given that 7 has order 4 modulo 15, obtain both factors from the final check.\par\medskip \hyperlink{av04-solution1}{\textcolor{azzurro}{Solution 1}}\par\bigskip \LabHeading{ambra}{2. Comparing the two checks}Apply \texttt{interpreta} to all four readings with both settings of \texttt{prova\_multipli} and add the probabilities of the successful cases.\par\medskip \hyperlink{av04-solution2}{\textcolor{azzurro}{Solution 2}}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av04-solution1] — 1. Changing the base
+\renewcommand{\ParteCorrente}{EXERCISES AND SOLUTIONS}
+\renewcommand{\Precedente}{av04-exercises}\renewcommand{\Successivo}{av04-solution2}
+\renewcommand{\Rimando}{av04-exercises}\renewcommand{\TitoloLink}{Exercises}
+\pdfbookmark[1]{1. Changing the base}{avbook.solution1}
+\begin{frame}[label=av04-solution1]{1. Changing the base}
+\Testata{16}{1. Changing the base}
+\begin{LabContent}
+\LabHeading{azzurro}{Problem}Given that 7 has order 4 modulo 15, obtain both factors from the final check.\par\medskip \LabHeading{ambra}{Solution}Since $7^2\bmod15=4$, we again get $\gcd(4-1,15)=3$ and $\gcd(4+1,15)=5$. The classical step uses the same modular square root as in the base-2 example.\par\medskip \[7^2=49=3\cdot 15+4\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av04-solution2] — 2. Comparing the two checks
+\renewcommand{\ParteCorrente}{EXERCISES AND SOLUTIONS}
+\renewcommand{\Precedente}{av04-solution1}\renewcommand{\Successivo}{av04-summary}
+\renewcommand{\Rimando}{av04-exercises}\renewcommand{\TitoloLink}{Exercises}
+\pdfbookmark[1]{2. Comparing the two checks}{avbook.solution2}
+\begin{frame}[label=av04-solution2]{2. Comparing the two checks}
+\Testata{17}{2. Comparing the two checks}
+\begin{LabContent}
+\LabHeading{azzurro}{Problem}Apply \texttt{interpreta} to all four readings with both settings of \texttt{prova\_multipli} and add the probabilities of the successful cases.\par\medskip \LabHeading{ambra}{Solution}The direct check accepts 010 and 110, with total probability $1/2$. Including the double also accepts 100, giving $3/4$. Both versions call for a new trial after 000.\par\medskip \LabFigLarge{success}{147}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO SUMMARY AND REFERENCES
+
+% SLIDE [av04-summary] — Results and assumptions
+\renewcommand{\ParteCorrente}{SUMMARY AND REFERENCES}
+\renewcommand{\Precedente}{av04-solution2}\renewcommand{\Successivo}{av04-refs}
+\renewcommand{\Rimando}{av04-refs}\renewcommand{\TitoloLink}{Sources}
+\pdfbookmark[0]{Results and assumptions}{avbook.summary}
+\begin{frame}[label=av04-summary]{Results and assumptions}
+\Testata{18}{Results and assumptions}
+\begin{LabContent}
+\LabHeading{azzurro}{Periodicity}The eight exponents run through 1, 2, 4, 8 twice.\par\medskip \LabHeading{ambra}{Fourier}The inverse transform assigns probability $1/4$ to each of the four even values of $y$.\par\medskip \LabHeading{menta}{The sample}In twelve trials the readings 000, 010, 100 and 110 occur 3, 1, 3 and 5 times respectively.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av04-refs] — Sources and course connections
+\renewcommand{\ParteCorrente}{SUMMARY AND REFERENCES}
+\renewcommand{\Precedente}{av04-summary}\renewcommand{\Successivo}{av04-start}
+\renewcommand{\Rimando}{av04-start}\renewcommand{\TitoloLink}{Setup}
+\pdfbookmark[1]{Sources and course connections}{avbook.refs}
+\begin{frame}[label=av04-refs]{Sources and course connections}
+\Testata{19}{Sources and course connections}
+\begin{LabContent}
+\LabHeading{azzurro}{Course materials}N. D. Mermin, §§3.4–3.10 and Appendix K. Checking small multiples of the denominator illustrates the classical processing discussed in the treatment of order finding. The numerical values refer to N = 15.\par\medskip \LabHeading{ambra}{Technical references in the notebook}The matrix construction uses \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.2/qiskit.circuit.library.UnitaryGate}{\textcolor{azzurro}{UnitaryGate, version 2.2}}.\par\medskip For simulation instructions, see IBM’s documentation for \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.2/qiskit.quantum_info.Statevector}{\textcolor{azzurro}{Statevector, version 2.2}} and \href{https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering}{\textcolor{azzurro}{bit ordering}}. The experiments use Qiskit 2.2.3.\par\medskip The tables report theoretical values and local simulations with Qiskit 2.2.3 and NumPy 2.5.5.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO NOTEBOOK GUIDE
+
+% SLIDE [av04-start] — Running the notebook
+\renewcommand{\ParteCorrente}{NOTEBOOK GUIDE}
+\renewcommand{\Precedente}{av04-refs}\renewcommand{\Successivo}{av04-tools}
+\renewcommand{\Rimando}{av04-tools}\renewcommand{\TitoloLink}{Reading}
+\pdfbookmark[0]{Running the notebook}{avbook.start}
+\begin{frame}[label=av04-start]{Running the notebook}
+\Testata{20}{Running the notebook}
+\begin{LabContent}
+\LabHeading{azzurro}{Local environment}Use Python 3.11 or 3.12. Extract the archive and follow \texttt{LEGGIMI.md} to activate a virtual environment. From the extracted directory run these two commands.\par\medskip {\color{menta}\texttt{python\ -m\ pip\ install\ -r\ requirements.txt}\\\texttt{python\ -m\ jupyterlab}}\par\medskip \LabHeading{ambra}{Execution}Open the Italian or English notebook in the main folder. Run the cells in order. Code excerpts use definitions from earlier cells. Restart the kernel before changing languages.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av04-tools] — Reading the results
+\renewcommand{\ParteCorrente}{NOTEBOOK GUIDE}
+\renewcommand{\Precedente}{av04-start}\renewcommand{\Successivo}{av04-index}
+\renewcommand{\Rimando}{av04-intro}\renewcommand{\TitoloLink}{First topic}
+\pdfbookmark[1]{Reading the results}{avbook.tools}
+\begin{frame}[label=av04-tools]{Reading the results}
+\Testata{21}{Reading the results}
+\begin{LabContent}
+\LabHeading{azzurro}{Tables}The function \texttt{tabella} uses six decimal places. \texttt{mostra\_stato} lists components with probability above $10^{-10}$. Printed values may reflect rounding.\par\medskip \LabHeading{ambra}{Conventions}The function \texttt{disegna} uses \texttt{reverse\_bits=True} to order wires as in bit strings $q_{n-1}\cdots q_0$. Qubit 0 is least significant. Plot labels keep their leading zeros.\par\medskip The notebook sets \texttt{SEME\ =\ 20261105} for sampling. Amplitudes determine probabilities. Frequencies depend on the draws.
+\end{LabContent}
+\end{frame}
+\end{document}

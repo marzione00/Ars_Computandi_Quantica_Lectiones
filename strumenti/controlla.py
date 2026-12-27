@@ -184,7 +184,10 @@ def main():
             local(q["notebook"])
     dispense = {"Lab_01": 98, "Lab_02": 34, "Lab_03": 94, "Lab_04": 26, "Guida_Qiskit": 154,
                 "Guida_QSharp": 144, "QK15_Problemi": 48, "QK15_Soluzioni": 69, "Avanzati_00": 30,
-                "Avanzati_01": 34, "Avanzati_02": 34, "Avanzati_03": 36}
+                "Avanzati_01": 34, "Avanzati_02": 34, "Avanzati_03": 36,
+                "Avanzati_04": 21, "Avanzati_05": 24, "Avanzati_06": 22, "Avanzati_07": 29,
+                "Avanzati_08": 23, "Avanzati_09": 31, "Avanzati_10": 31, "Avanzati_11": 34}
+    prefissi_avanzati = tuple(f"av{i:02d}-" for i in range(12))
     for modulo, pagine in dispense.items():
         sorgenti = []
         for suffisso in ("", "_en"):
@@ -222,7 +225,7 @@ def main():
                             if link["kind"] in (1, 4):
                                 dest = link.get("page", -1)
                                 check(0 <= dest < pagine, f"{nome}: destinazione pagina {i}")
-                                if link.get("nameddest", "").startswith(("lab", "qiskit-", "qsharp-", "qk15-", "av00-", "av01-", "av02-", "av03-")):
+                                if link.get("nameddest", "").startswith(("lab", "qiskit-", "qsharp-", "qk15-", *prefissi_avanzati)):
                                     check(link["nameddest"] == labels[dest], f"{nome}: rinvio pagina {i}")
         check(sorgenti[0] == sorgenti[1], f"{modulo}: identificativi, listati e figure IT/EN")
     print(f'{len(data["moduli"])} moduli, {len(ids)} argomenti, {len(tests)} verifiche, '

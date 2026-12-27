@@ -66,7 +66,7 @@ def main():
                         help="Numero del modulo da compilare (predefinito 1)")
     scelta.add_argument("--lab", type=int, choices=(1, 2, 3, 4), help="Compila il laboratorio 01, 02, 03 o 04")
     scelta.add_argument("--guida", choices=("qiskit", "qsharp"), help="Compila la guida a Qiskit o a Q#")
-    scelta.add_argument("--avanzato", type=int, choices=(0, 1, 2, 3), help="Compila il quaderno avanzato 00, 01, 02 o 03")
+    scelta.add_argument("--avanzato", type=int, choices=range(12), help="Compila un quaderno avanzato da 00 a 11")
     scelta.add_argument("--qk15", choices=("problemi", "soluzioni", "tutto"), help="Compila le tracce QK15, il soluzionario o entrambi")
     scelta.add_argument("--tutti", action="store_true", help="Compila gli otto moduli")
     parser.add_argument("--lingua", choices=("it", "en", "tutte"), default="it",

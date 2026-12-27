@@ -1,0 +1,579 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{AVANZATI 09}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily AVANZATI 09\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{av09-index}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Prec.}{Prev.}}\qquad\hyperlink{\Successivo}{\Lingua{Succ.}{Next}}}
+  \Scrivi[east]{1230}{677}{16}{azzurro}{\ttfamily\hyperlink{\Rimando}{\TitoloLink}}}
+
+
+
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{av09-index}
+\newcommand{\Successivo}{av09-index}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{27.5}\raggedright\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av09:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av09:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\newcommand{\Rimando}{}
+\newcommand{\TitoloLink}{}
+\setlength{\fboxrule}{.5pt}
+\hypersetup{pdftitle={AVANZATI 09. Il codice a cinque qubit e le sedici sindromi},pdfauthor={Marzio De Corato e Danilo Bruschi},pdfsubject={Quantum e post-quantum computing. CC BY-NC-SA 4.0},pdflang={it-IT}}
+\begin{document}
+
+% CAPITOLO INTRODUZIONE
+
+% SLIDE [av09-cover] — Il codice a cinque qubit e le sedici sindromi
+\renewcommand{\ParteCorrente}{INTRODUZIONE}
+\renewcommand{\Precedente}{av09-index}\renewcommand{\Successivo}{av09-index}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Il codice a cinque qubit e le sedici sindromi}{avbook.cover}
+\begin{frame}[label=av09-cover]{Il codice a cinque qubit e le sedici sindromi}
+\begin{PaginaACQ}
+\Marchio{52}{30}{60}
+\Scrivi{127}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily AVANZATI 09\quad/\quad QISKIT}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\node[anchor=center] at (946,280){\adjustbox{width=512\ACQu,max totalheight=283\ACQu}{\Grafico{av09:cover}}};
+\Scrivi{52}{206}{57}{chiaro}{\TitoliACQ\adjustbox{max width=580\ACQu}{Il codice a cinque qubit}}
+\Scrivi{52}{289}{49}{azzurro}{\TitoliACQ\adjustbox{max width=580\ACQu}{e le sedici sindromi}}
+\Scrivi{55}{433}{29}{testo}{\parbox{569\ACQu}{\raggedright Quattro controlli distinguono l’identità e quindici errori. Il circuito misura il primo controllo con un ausiliario.}}
+\Scrivi[center]{947}{489}{26}{menta}{\adjustbox{max width=526\ACQu}{$\displaystyle M_0=Z_1X_2X_3Z_4$}}
+\Scrivi{55}{554}{23}{menta}{\ttfamily \hyperlink{av09-index}{Indice $\rightarrow$}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [av09-index] — Indice
+\renewcommand{\ParteCorrente}{INTRODUZIONE}
+\renewcommand{\Precedente}{av09-cover}\renewcommand{\Successivo}{av09-intro}
+\renewcommand{\Rimando}{av09-start}\renewcommand{\TitoloLink}{Avvio}
+\pdfbookmark[0]{Indice}{avbook.index}
+\begin{frame}[label=av09-index]{Indice}
+\Testata{2}{Indice}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.475\linewidth}\raggedright {\Corpo{24.5}\hyperlink{av09-intro}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 03}Spazio logico e sindrome}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-parity}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 06}La parità di due qubit}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-checks}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 08}I quattro stabilizzatori}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-codewords}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 11}Proiettori e parole logiche}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-prediction}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 12}Un errore combinato}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-measurement}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 13}Misura dei controlli}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-lookup}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 17}Tabella dei recuperi}\par}\vspace{3pt}\end{minipage}\hfill\begin{minipage}[c]{0.48\linewidth}\raggedright {\Corpo{24.5}\hyperlink{av09-readout}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 18}La sindrome 1101}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-results}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 19}Tutti i casi ammessi}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-rotation}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 22}Due rotazioni sul qubit 2}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-exercises}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 25}Esercizi e soluzioni}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-summary}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 28}Sintesi e riferimenti}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av09-start}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 30}Guida al quaderno}\par}\vspace{3pt}\end{minipage}\par\medskip \hyperlink{av09-cover}{\textcolor{azzurro}{Copertina}}\quad \hyperlink{av09-refs}{\textcolor{azzurro}{Riferimenti}}\hfill \hyperlink{av09-solution1}{\textcolor{azzurro}{Soluzione 1}}\quad \hyperlink{av09-solution2}{\textcolor{azzurro}{Soluzione 2}}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO SPAZIO LOGICO E SINDROME
+
+% SLIDE [av09-intro] — Quattro bit per sedici casi
+\renewcommand{\ParteCorrente}{SPAZIO LOGICO E SINDROME}
+\renewcommand{\Precedente}{av09-index}\renewcommand{\Successivo}{av09-signs}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Quattro bit per sedici casi}{avbook.intro}
+\begin{frame}[label=av09-intro]{Quattro bit per sedici casi}
+\Testata{3}{Quattro bit per sedici casi}
+\begin{LabContent}
+Il codice a cinque qubit assegna sindromi distinte a tutti gli errori di base su una singola posizione. Per comprendere la diagnosi si comincia dalla misura di una parità su due dati, quindi si estende la stessa costruzione ai quattro controlli del codice e al recupero di una parola logica.\par\medskip Nello spazio dei cinque qubit, ogni sindrome seleziona un sottospazio di dimensione due. I sedici sottospazi ortogonali occupano tutte le $2^5$ dimensioni.\par\medskip \textcolor{azzurro}{\textbf{Registro}} sei qubit, dei quali cinque per i dati e uno ausiliario riutilizzato.
+\par\medskip 
+\textcolor{azzurro}{\textbf{Corso}} slide 73–82.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-signs] — Il segno distingue le due possibilità
+\renewcommand{\ParteCorrente}{SPAZIO LOGICO E SINDROME}
+\renewcommand{\Precedente}{av09-intro}\renewcommand{\Successivo}{av09-basis}
+\renewcommand{\Rimando}{av09-intro}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{Il segno distingue le due possibilità}{avbook.signs}
+\begin{frame}[label=av09-signs]{Il segno distingue le due possibilità}
+\Testata{4}{Il segno distingue le due possibilità}
+\begin{LabContent}
+Una parola logica ha forma $|\psi_L\rangle=\alpha|0_L\rangle+\beta|1_L\rangle$, dove i due vettori ortogonali definiscono uno spazio di dimensione due. Un controllo $S$ è un operatore hermitiano con $S^2=I$, i cui autovalori sono $+1$ e $-1$. Quando lascia invariati tutti gli stati del codice, è detto stabilizzatore.\par\medskip Se un errore $E$ commuta con $S$, lo stato alterato conserva autovalore $+1$. Se anticommuta, vale
+\[SE|\psi_L\rangle=-ES|\psi_L\rangle=-E|\psi_L\rangle,\]
+e la lettura diventa $-1$. Associando i segni ai bit 0 e 1, i risultati di più controlli costituiscono la sindrome. Il codice a cinque qubit usa quattro controlli, sufficienti a distinguere sedici casi: identità e quindici errori $X_j,Z_j,Z_jX_j$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-basis] — Gli errori su una sola posizione
+\renewcommand{\ParteCorrente}{SPAZIO LOGICO E SINDROME}
+\renewcommand{\Precedente}{av09-signs}\renewcommand{\Successivo}{av09-parity}
+\renewcommand{\Rimando}{av09-intro}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{Gli errori su una sola posizione}{avbook.basis}
+\begin{frame}[label=av09-basis]{Gli errori su una sola posizione}
+\Testata{5}{Gli errori su una sola posizione}
+\begin{LabContent}
+Gli operatori $I,X,Z,ZX$ formano una base delle matrici su un qubit, per cui un disturbo generale su una posizione può essere sviluppato come loro combinazione. La misura della sindrome separa i contributi correggibili e ciascun recupero restituisce i coefficienti logici del ramo selezionato.\par\medskip \LabHeading{azzurro}{Il confronto con la parola iniziale}\par\medskip Nella simulazione si scelgono parole di riferimento note e si misura la fedeltà $F=|\langle\psi_L|\psi_{\mathrm{rec}}\rangle|^2$. La costruzione matriciale delle parole serve a predisporre gli ingressi di prova, mentre la codifica unitaria di un qubit arbitrario costituisce un procedimento distinto.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO LA PARITÀ DI DUE QUBIT
+
+% SLIDE [av09-parity] — Un ausiliario legge il segno della parità
+\renewcommand{\ParteCorrente}{LA PARITÀ DI DUE QUBIT}
+\renewcommand{\Precedente}{av09-basis}\renewcommand{\Successivo}{av09-test}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Un ausiliario legge il segno della parità}{avbook.parity}
+\begin{frame}[label=av09-parity]{Un ausiliario legge il segno della parità}
+\Testata{6}{Un ausiliario legge il segno della parità}
+\begin{LabContent}
+Il controllo $Z_1Z_0$ dà $+1$ su 00 e 11 e $-1$ su 01 e 10, poiché ogni fattore $Z$ contribuisce con il segno del proprio bit. Preparando l’ausiliario sul filo 2, la sequenza $H_2$, due CZ e $H_2$ converte quel segno in una lettura.\par\medskip \LabFigLarge{parity}{190}\par\medskip Poiché nella sovrapposizione $(|00\rangle+|11\rangle)/\sqrt2$ entrambe le componenti hanno parità zero, l’ausiliario restituisce 0 e i dati conservano la loro combinazione. La prima prova confronta questo stato con 00 e 01.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-test] — La sovrapposizione dopo il controllo
+\renewcommand{\ParteCorrente}{LA PARITÀ DI DUE QUBIT}
+\renewcommand{\Precedente}{av09-parity}\renewcommand{\Successivo}{av09-checks}
+\renewcommand{\Rimando}{av09-parity}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{La sovrapposizione dopo il controllo}{avbook.test}
+\begin{frame}[label=av09-test]{La sovrapposizione dopo il controllo}
+\Testata{7}{La sovrapposizione dopo il controllo}
+\begin{LabContent}
+\par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.98\linewidth}{\Corpo{26}\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{6pt}\begin{tabular}{ccc}\toprule 
+\textcolor{azzurro}{Dati} & \textcolor{azzurro}{Bit} & \textcolor{azzurro}{Fedeltà}\\\midrule
+\texttt{00} & 0 & 1\\
+\texttt{01} & 1 & 1\\
+$(\ket{00}+\ket{11})\frac{1}{\sqrt{2}}$ & 0 & 1\\
+\bottomrule\end{tabular}}}\par\smallskip \par\medskip Le tre letture previste sono 0, 1 e 0, con fedeltà dei dati pari a uno in ciascun caso. In particolare la terza riga mostra che una parità definita può essere letta mentre i dati restano in sovrapposizione, perché il controllo assegna lo stesso segno a entrambe le componenti.\par\medskip Le Hadamard trasformano il segno acquisito dall’ausiliario in un bit, mentre il prodotto controllato agisce sul registro dei dati.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO I QUATTRO STABILIZZATORI
+
+% SLIDE [av09-checks] — I fattori dei quattro prodotti
+\renewcommand{\ParteCorrente}{I QUATTRO STABILIZZATORI}
+\renewcommand{\Precedente}{av09-test}\renewcommand{\Successivo}{av09-notation}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{I fattori dei quattro prodotti}{avbook.checks}
+\begin{frame}[label=av09-checks]{I fattori dei quattro prodotti}
+\Testata{8}{I fattori dei quattro prodotti}
+\begin{LabContent}
+I controlli sono $M_0=Z_1X_2X_3Z_4$, $M_1=Z_2X_3X_4Z_0$, $M_2=Z_3X_4X_0Z_1$ e $M_3=Z_4X_0X_1Z_2$. Poiché per ogni coppia le anticommutazioni locali avvengono su un numero pari di posizioni, i segni si compensano e i prodotti commutano.\par\medskip \LabFigLarge{checks}{185}\par\medskip Qui i fili sono in ordine decrescente. La riga $S_j$ rappresenta $M_j$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-notation] — Le due convenzioni per l’ordine dei fili
+\renewcommand{\ParteCorrente}{I QUATTRO STABILIZZATORI}
+\renewcommand{\Precedente}{av09-checks}\renewcommand{\Successivo}{av09-ordering}
+\renewcommand{\Rimando}{av09-checks}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{Le due convenzioni per l’ordine dei fili}{avbook.notation}
+\begin{frame}[label=av09-notation]{Le due convenzioni per l’ordine dei fili}
+\Testata{9}{Le due convenzioni per l’ordine dei fili}
+\begin{LabContent}
+La tabella elenca i fattori in ordine crescente dei fili e affianca la stringa richiesta da Qiskit. Il controllo matriciale verifica sia $M_j^2=I$ sia la commutazione fra ogni coppia.\par\medskip \[M_0=Z_1X_2X_3Z_4\quad\longleftrightarrow\quad\mathtt{ZXXZI}\]\par\medskip Nei dizionari un fattore come \texttt{\{2:"X"\}} individua direttamente il filo 2, mentre la stringa accettata da \texttt{Pauli} elenca i fattori in ordine decrescente degli indici. La conversione mantiene quindi le etichette coerenti con $|q_{n-1}\cdots q_0\rangle$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-ordering] — Le porte per l’errore e il recupero
+\renewcommand{\ParteCorrente}{I QUATTRO STABILIZZATORI}
+\renewcommand{\Precedente}{av09-notation}\renewcommand{\Successivo}{av09-codewords}
+\renewcommand{\Rimando}{av09-checks}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{Le porte per l’errore e il recupero}{avbook.ordering}
+\begin{frame}[label=av09-ordering]{Le porte per l’errore e il recupero}
+\Testata{10}{Le porte per l’errore e il recupero}
+\begin{LabContent}
+Per l’errore combinato si usa $Y=ZX$, come nelle slide, per cui si applicano prima $X$ e poi $Z$. La porta \texttt{y} di Qiskit rappresenta invece $\sigma_y$, con $ZX=i\sigma_y$. Scrivendo esplicitamente le due porte, il recupero può invertirle nell’ordine esatto $Y^{-1}=XZ$.\par\medskip \LabFigLarge{inverse}{205}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO PROIETTORI E PAROLE LOGICHE
+
+% SLIDE [av09-codewords] — Come si preparano le due parole?
+\renewcommand{\ParteCorrente}{PROIETTORI E PAROLE LOGICHE}
+\renewcommand{\Precedente}{av09-ordering}\renewcommand{\Successivo}{av09-prediction}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Come si preparano le due parole?}{avbook.codewords}
+\begin{frame}[label=av09-codewords]{Come si preparano le due parole?}
+\Testata{11}{Come si preparano le due parole?}
+\begin{LabContent}
+Il proiettore $(I+M_j)/2$ conserva la componente con autovalore $+1$ e annulla quella con autovalore $-1$. Applicando i quattro proiettori a $|00000\rangle$ e normalizzando, si ottiene $|0_L\rangle$. Invertendo tutti i qubit si ottiene $|1_L\rangle$.\par\medskip \[P=\prod_{j=0}^3\frac{I+M_j}{2},\qquad \ket{0_L}=\frac{P\ket{00000}}{\|P\ket{00000}\|}\]\par\medskip La parola zero contiene sedici componenti con ampiezza $+1/4$ o $-1/4$, la cui norma al quadrato è $16\cdot(1/4)^2=1$. Poiché ogni controllo lascia invariati entrambi i vettori, la stessa proprietà vale per $\alpha|0_L\rangle+\beta|1_L\rangle$.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO UN ERRORE COMBINATO
+
+% SLIDE [av09-prediction] — I fattori sul qubit 2
+\renewcommand{\ParteCorrente}{UN ERRORE COMBINATO}
+\renewcommand{\Precedente}{av09-codewords}\renewcommand{\Successivo}{av09-measurement}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{I fattori sul qubit 2}{avbook.prediction}
+\begin{frame}[label=av09-prediction]{I fattori sul qubit 2}
+\Testata{12}{I fattori sul qubit 2}
+\begin{LabContent}
+Inseriamo $E=Z_2X_2$, che sul qubit 2 anticommuta sia con $X_2$ sia con $Z_2$. Nei quattro controlli il fattore locale è rispettivamente $X_2,Z_2,I,Z_2$, per cui i segni attesi sono $-1,-1,+1,-1$ e la sindrome è 1101.\par\medskip \LabFigLarge{local}{179}\par\medskip L’operazione inversa è $X_2Z_2$, che nel circuito applica prima $Z_2$ e poi $X_2$. Il confronto seguente calcola i quattro valori medi per anticipare le letture che verranno eseguite con l’ausiliario.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO MISURA DEI CONTROLLI
+
+% SLIDE [av09-measurement] — Dall’autovalore al bit della sindrome
+\renewcommand{\ParteCorrente}{MISURA DEI CONTROLLI}
+\renewcommand{\Precedente}{av09-prediction}\renewcommand{\Successivo}{av09-branches}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Dall’autovalore al bit della sindrome}{avbook.measurement}
+\begin{frame}[label=av09-measurement]{Dall’autovalore al bit della sindrome}
+\Testata{13}{Dall’autovalore al bit della sindrome}
+\begin{LabContent}
+Per misurare un prodotto $S$ di fattori $X$ e $Z$ si aggiunge un ausiliario in zero e si applica la sequenza Hadamard, $S$ controllata, Hadamard. Se i dati sono un autostato con autovalore $\lambda$, lo stato intermedio è
+\[\frac{|0\rangle|\Psi\rangle+|1\rangle S|\Psi\rangle}{\sqrt2} =\frac{|0\rangle+\lambda|1\rangle}{\sqrt2}|\Psi\rangle,\]
+per cui l’ultima Hadamard produce il bit 0 per $\lambda=+1$ e il bit 1 per $\lambda=-1$.\par\medskip \LabFigLarge{sign}{145}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-branches] — La misura seleziona un ramo
+\renewcommand{\ParteCorrente}{MISURA DEI CONTROLLI}
+\renewcommand{\Precedente}{av09-measurement}\renewcommand{\Successivo}{av09-ancilla}
+\renewcommand{\Rimando}{av09-measurement}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{La misura seleziona un ramo}{avbook.branches}
+\begin{frame}[label=av09-branches]{La misura seleziona un ramo}
+\Testata{14}{La misura seleziona un ramo}
+\begin{LabContent}
+Su uno stato generale, i due rami dei dati sono $P_+|\Psi\rangle$ e $P_-|\Psi\rangle$, con $P_\pm=(I\pm S)/2$. La misura seleziona e normalizza uno di questi rami. Poiché i controlli del codice commutano, le letture successive individuano un autospazio comune.\par\medskip \[P_++P_-=I,\qquad P_+P_-=0\]\par\medskip Il filo aggiunto ha indice $n$, per cui nella stringa completa precede i dati. Dopo la misura il suo valore è definito: \texttt{reshape(2,2**n)} separa i due possibili valori dell’ausiliario in due righe, dalle quali viene estratta quella del ramo selezionato, già normalizzata.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-ancilla] — Un solo ausiliario per tutti i controlli
+\renewcommand{\ParteCorrente}{MISURA DEI CONTROLLI}
+\renewcommand{\Precedente}{av09-branches}\renewcommand{\Successivo}{av09-expectation}
+\renewcommand{\Rimando}{av09-measurement}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{Un solo ausiliario per tutti i controlli}{avbook.ancilla}
+\begin{frame}[label=av09-ancilla]{Un solo ausiliario per tutti i controlli}
+\Testata{15}{Un solo ausiliario per tutti i controlli}
+\begin{LabContent}
+\LabHeading{menta}{Cella 22 · Python}\par\smallskip{\Corpo{24}\color{menta}\ttfamily\setlength{\parskip}{0pt}\noindent\adjustbox{max width=.995\linewidth}{\begin{tabular}{@{}l@{}}\texttt{n\ =\ stato.num\_qubits}\\\texttt{insieme\ =\ Statevector(np.kron([1,\ 0],\ stato.data))}\\\texttt{insieme\ =\ insieme.evolve(circuito\_controllo(n,\ fattori))}\\\texttt{insieme.seed(int(rng.integers(0,\ 2**31-1)))}\\\texttt{bit,\ ramo\ =\ insieme.measure([n])}\\\texttt{\#\ L'ausiliario\ è\ il\ bit\ più\ significativo\ e\ ha\ ora\ un\ valore\ definito.}\\\texttt{vettore\_dati\ =\ ramo.data.reshape(2,\ 2**n)[int(bit),\ :]}\\\texttt{return\ bit,\ Statevector(vettore\_dati)}\end{tabular}}\par}\smallskip \par\medskip La lettura successiva aggiunge nuovamente un ausiliario a zero, rappresentando la ripreparazione dello stesso filo. La memoria quantistica simultanea richiesta è quindi quella dei dati più un qubit.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-expectation] — Quando basta il valore medio?
+\renewcommand{\ParteCorrente}{MISURA DEI CONTROLLI}
+\renewcommand{\Precedente}{av09-ancilla}\renewcommand{\Successivo}{av09-lookup}
+\renewcommand{\Rimando}{av09-measurement}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{Quando basta il valore medio?}{avbook.expectation}
+\begin{frame}[label=av09-expectation]{Quando basta il valore medio?}
+\Testata{16}{Quando basta il valore medio?}
+\begin{LabContent}
+Per costruire la tabella teorica delle sindromi, la funzione seguente usa il valore medio $\langle S\rangle$, che su un autostato coincide con l’autovalore $+1$ o $-1$. Il bit corrispondente viene quindi determinato dal segno. Quando lo stato contiene più sindromi, si usa invece la procedura di misura appena definita.\par\medskip \[\langle S\rangle=P(+1)-P(-1)\]\par\medskip Se i due risultati sono equiprobabili, il valore medio è zero. La singola lettura produce comunque uno dei due segni.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO TABELLA DEI RECUPERI
+
+% SLIDE [av09-lookup] — Una correzione per ogni sindrome
+\renewcommand{\ParteCorrente}{TABELLA DEI RECUPERI}
+\renewcommand{\Precedente}{av09-expectation}\renewcommand{\Successivo}{av09-readout}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Una correzione per ogni sindrome}{avbook.lookup}
+\begin{frame}[label=av09-lookup]{Una correzione per ogni sindrome}
+\Testata{17}{Una correzione per ogni sindrome}
+\begin{LabContent}
+Per ogni errore ammesso si calcolano i segni dei quattro controlli e si associa alla stringa risultante la trasformazione da invertire. Poiché tutte le stringhe sono distinte, una lettura completa individua un solo caso nel modello di errore singolo.
+\par\medskip 
+Il dizionario \texttt{recuperi} raccoglie questa corrispondenza, che verrà consultata usando la sindrome letta. L’errore inserito rimane disponibile soltanto per verificare l’esperimento.\par\medskip \[1+3\cdot5=16=2^4\]
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO LA SINDROME 1101
+
+% SLIDE [av09-readout] — Le quattro letture sullo stesso registro
+\renewcommand{\ParteCorrente}{LA SINDROME 1101}
+\renewcommand{\Precedente}{av09-lookup}\renewcommand{\Successivo}{av09-results}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Le quattro letture sullo stesso registro}{avbook.readout}
+\begin{frame}[label=av09-readout]{Le quattro letture sullo stesso registro}
+\Testata{18}{Le quattro letture sullo stesso registro}
+\begin{LabContent}
+Le quattro letture successive utilizzano l’ausiliario riutilizzabile, conservando fra una misura e l’altra il ramo normalizzato dei dati. Alla sindrome 1101 la tabella associa l’errore combinato sulla posizione 2, del quale viene applicata l’inversa.\par\medskip \LabFigLarge{readout}{185}\par\medskip Ci si attende fedeltà uno con lo stato iniziale, mentre il disegno espone il primo controllo $M_0$, che viene letto sul filo 5. Gli altri tre controlli applicano la stessa costruzione ai rispettivi prodotti locali.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO TUTTI I CASI AMMESSI
+
+% SLIDE [av09-results] — Il confronto per sedici errori di base
+\renewcommand{\ParteCorrente}{TUTTI I CASI AMMESSI}
+\renewcommand{\Precedente}{av09-readout}\renewcommand{\Successivo}{av09-syndromes1}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Il confronto per sedici errori di base}{avbook.results}
+\begin{frame}[label=av09-results]{Il confronto per sedici errori di base}
+\Testata{19}{Il confronto per sedici errori di base}
+\begin{LabContent}
+Il ciclo successivo inserisce identità e tutti i quindici errori di base, misura la sindrome e sceglie il recupero dalla tabella. Ogni riga deve restituire fedeltà uno, poiché il codice associa i casi ammessi a settori ortogonali che conservano le stesse due ampiezze logiche.\par\medskip \[F=\left|\langle\psi_L\mid\psi_{\mathrm{out}}\rangle\right|^2=1\]\par\medskip Nelle due pagine seguenti ogni riga riporta l’operatore inserito, i quattro bit della sindrome e la fedeltà dopo il recupero.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-syndromes1] — Sindrome e recupero (1/2)
+\renewcommand{\ParteCorrente}{TUTTI I CASI AMMESSI}
+\renewcommand{\Precedente}{av09-results}\renewcommand{\Successivo}{av09-syndromes2}
+\renewcommand{\Rimando}{av09-results}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{Sindrome e recupero (1/2)}{avbook.syndromes1}
+\begin{frame}[label=av09-syndromes1]{Sindrome e recupero (1/2)}
+\Testata{20}{Sindrome e recupero (1/2)}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.59\linewidth}\raggedright \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.98\linewidth}{\Corpo{26}\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{6pt}\begin{tabular}{ccc}\toprule 
+\textcolor{azzurro}{Errore inserito} & \textcolor{azzurro}{Sindrome} & \textcolor{azzurro}{Fedeltà dopo recupero}\\\midrule
+\texttt{I} & \texttt{0000} & 1.000000\\
+\texttt{X0} & \texttt{0100} & 1.000000\\
+\texttt{ZX0} & \texttt{0111} & 1.000000\\
+\texttt{Z0} & \texttt{0011} & 1.000000\\
+\texttt{X1} & \texttt{1010} & 1.000000\\
+\texttt{ZX1} & \texttt{1011} & 1.000000\\
+\texttt{Z1} & \texttt{0001} & 1.000000\\
+\texttt{X2} & \texttt{0101} & 1.000000\\
+\bottomrule\end{tabular}}}\par\smallskip \end{minipage}\hfill\begin{minipage}[c]{0.365\linewidth}\raggedright La \textcolor{azzurro}{\textbf{previsione teorica}} seguente raccoglie i valori ricavati dalle formule del quaderno, affinché il risultato delle celle possa essere confrontato anche durante una lettura del solo testo.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-syndromes2] — Sindrome e recupero (2/2)
+\renewcommand{\ParteCorrente}{TUTTI I CASI AMMESSI}
+\renewcommand{\Precedente}{av09-syndromes1}\renewcommand{\Successivo}{av09-rotation}
+\renewcommand{\Rimando}{av09-results}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{Sindrome e recupero (2/2)}{avbook.syndromes2}
+\begin{frame}[label=av09-syndromes2]{Sindrome e recupero (2/2)}
+\Testata{21}{Sindrome e recupero (2/2)}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.59\linewidth}\raggedright \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.98\linewidth}{\Corpo{26}\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{6pt}\begin{tabular}{ccc}\toprule 
+\textcolor{azzurro}{Errore inserito} & \textcolor{azzurro}{Sindrome} & \textcolor{azzurro}{Fedeltà dopo recupero}\\\midrule
+\texttt{ZX2} & \texttt{1101} & 1.000000\\
+\texttt{Z2} & \texttt{1000} & 1.000000\\
+\texttt{X3} & \texttt{0010} & 1.000000\\
+\texttt{ZX3} & \texttt{1110} & 1.000000\\
+\texttt{Z3} & \texttt{1100} & 1.000000\\
+\texttt{X4} & \texttt{1001} & 1.000000\\
+\texttt{ZX4} & \texttt{1111} & 1.000000\\
+\texttt{Z4} & \texttt{0110} & 1.000000\\
+\bottomrule\end{tabular}}}\par\smallskip \end{minipage}\hfill\begin{minipage}[c]{0.365\linewidth}\raggedright La prima riga mostra l’errore combinato sul qubit 2. La stringa 1101 lo distingue dalle altre quindici possibilità.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO DUE ROTAZIONI SUL QUBIT 2
+
+% SLIDE [av09-rotation] — Quattro sindromi con probabilità diverse
+\renewcommand{\ParteCorrente}{DUE ROTAZIONI SUL QUBIT 2}
+\renewcommand{\Precedente}{av09-syndromes2}\renewcommand{\Successivo}{av09-weights}
+\renewcommand{\Rimando}{av09-index}\renewcommand{\TitoloLink}{Indice}
+\pdfbookmark[0]{Quattro sindromi con probabilità diverse}{avbook.rotation}
+\begin{frame}[label=av09-rotation]{Quattro sindromi con probabilità diverse}
+\Testata{22}{Quattro sindromi con probabilità diverse}
+\begin{LabContent}
+Le rotazioni $R_x(0,8)$ e $R_z(0,6)$ producono una combinazione di $I,X_2,Z_2,Z_2X_2$. Prima della diagnosi lo stato contiene quindi più settori di sindrome. La lettura seleziona uno di essi, al quale la tabella associa un recupero.\par\medskip \LabFigLarge{rot}{195}\par\medskip I quattro risultati possibili sono 0000, 0101, 1000 e 1101. Le probabilità dipendono dai coefficienti delle rotazioni, mentre il registro logico deve essere ricostruito in ogni ramo selezionato.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-weights] — I pesi dei quattro rami
+\renewcommand{\ParteCorrente}{DUE ROTAZIONI SUL QUBIT 2}
+\renewcommand{\Precedente}{av09-rotation}\renewcommand{\Successivo}{av09-sample}
+\renewcommand{\Rimando}{av09-rotation}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{I pesi dei quattro rami}{avbook.weights}
+\begin{frame}[label=av09-weights]{I pesi dei quattro rami}
+\Testata{23}{I pesi dei quattro rami}
+\begin{LabContent}
+Per ogni asse $a$ indichiamo con $\theta_a$ metà dell’angolo della porta. Scriviamo $c_a=\cos\theta_a$ e $s_a=\sin\theta_a$.\par\medskip \[(\theta_x,\theta_z)=(0{,}4,\ 0{,}3)\]\par\medskip Nell’ordine $I,X,Z,ZX$, i quadrati dei moduli dei coefficienti danno le quattro altezze del grafico.\par\medskip \[(c_x^2c_z^2,\ s_x^2c_z^2,\ c_x^2s_z^2,\ s_x^2s_z^2)\]\par\medskip La somma è $(c_x^2+s_x^2)(c_z^2+s_z^2)=1$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-sample] — Il campione di otto prove
+\renewcommand{\ParteCorrente}{DUE ROTAZIONI SUL QUBIT 2}
+\renewcommand{\Precedente}{av09-weights}\renewcommand{\Successivo}{av09-exercises}
+\renewcommand{\Rimando}{av09-rotation}\renewcommand{\TitoloLink}{Sezione}
+\pdfbookmark[1]{Il campione di otto prove}{avbook.sample}
+\begin{frame}[label=av09-sample]{Il campione di otto prove}
+\Testata{24}{Il campione di otto prove}
+\begin{LabContent}
+\LabFigLarge{sample}{200}\par\medskip Con il seme del quaderno tutte le otto prove danno 0000. Le altre tre sindromi hanno comunque probabilità positiva.\par\medskip Dato che ogni prova riparte dallo stesso stato rumoroso, le differenze fra le sindromi riflettono gli esiti della misura. La fedeltà unitaria in ciascuna riga controlla il recupero del ramo, mentre l’informazione sul disturbo è trasferita alla lettura della sindrome.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO ESERCIZI E SOLUZIONI
+
+% SLIDE [av09-exercises] — Due esercizi da svolgere
+\renewcommand{\ParteCorrente}{ESERCIZI E SOLUZIONI}
+\renewcommand{\Precedente}{av09-sample}\renewcommand{\Successivo}{av09-solution1}
+\renewcommand{\Rimando}{av09-start}\renewcommand{\TitoloLink}{Avvio}
+\pdfbookmark[0]{Due esercizi da svolgere}{avbook.exercises}
+\begin{frame}[label=av09-exercises]{Due esercizi da svolgere}
+\Testata{25}{Due esercizi da svolgere}
+\begin{LabContent}
+\LabHeading{azzurro}{1. Un errore diverso}Sostituire $Z_2X_2$ con $Z_4$ e prevedere la sindrome attraverso i fattori dei controlli.\par\medskip \hyperlink{av09-solution1}{\textcolor{azzurro}{Svolgimento 1}}\par\bigskip \LabHeading{ambra}{2. Coefficienti logici diversi}Usare $\alpha=\sqrt{0,2}$ e $\beta=e^{i\pi/3}\sqrt{0,8}$ e ripetere il controllo dei sedici casi.\par\medskip \hyperlink{av09-solution2}{\textcolor{azzurro}{Svolgimento 2}}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-solution1] — 1. Un errore diverso
+\renewcommand{\ParteCorrente}{ESERCIZI E SOLUZIONI}
+\renewcommand{\Precedente}{av09-exercises}\renewcommand{\Successivo}{av09-solution2}
+\renewcommand{\Rimando}{av09-exercises}\renewcommand{\TitoloLink}{Esercizi}
+\pdfbookmark[1]{1. Un errore diverso}{avbook.solution1}
+\begin{frame}[label=av09-solution1]{1. Un errore diverso}
+\Testata{26}{1. Un errore diverso}
+\begin{LabContent}
+\LabHeading{azzurro}{Consegna}Sostituire $Z_2X_2$ con $Z_4$ e prevedere la sindrome attraverso i fattori dei controlli.\par\medskip \LabHeading{ambra}{Svolgimento}Poiché $Z_4$ anticommuta con i fattori $X_4$ di $M_1$ e $M_2$, i bit 1 e 2 valgono uno e la stringa è 0110. Il recupero applica $Z_4$, riportando la fedeltà a uno.\par\medskip \[M_0,M_1,M_2,M_3\quad\longrightarrow\quad (+1,-1,-1,+1)\quad\longrightarrow\quad\mathtt{0110}\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-solution2] — 2. Coefficienti logici diversi
+\renewcommand{\ParteCorrente}{ESERCIZI E SOLUZIONI}
+\renewcommand{\Precedente}{av09-solution1}\renewcommand{\Successivo}{av09-summary}
+\renewcommand{\Rimando}{av09-exercises}\renewcommand{\TitoloLink}{Esercizi}
+\pdfbookmark[1]{2. Coefficienti logici diversi}{avbook.solution2}
+\begin{frame}[label=av09-solution2]{2. Coefficienti logici diversi}
+\Testata{27}{2. Coefficienti logici diversi}
+\begin{LabContent}
+\LabHeading{azzurro}{Consegna}Usare $\alpha=\sqrt{0,2}$ e $\beta=e^{i\pi/3}\sqrt{0,8}$ e ripetere il controllo dei sedici casi.\par\medskip \LabHeading{ambra}{Svolgimento}Le sindromi dipendono dalle commutazioni dell’errore con i controlli, per cui la tabella rimane invariata. Il recupero deve conservare anche il nuovo rapporto complesso fra le ampiezze.\par\medskip \[|\alpha|^2+|\beta|^2=\tfrac15+\tfrac45=1\]
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO SINTESI E RIFERIMENTI
+
+% SLIDE [av09-summary] — Risultati e ipotesi
+\renewcommand{\ParteCorrente}{SINTESI E RIFERIMENTI}
+\renewcommand{\Precedente}{av09-solution2}\renewcommand{\Successivo}{av09-refs}
+\renewcommand{\Rimando}{av09-refs}\renewcommand{\TitoloLink}{Fonti}
+\pdfbookmark[0]{Risultati e ipotesi}{avbook.summary}
+\begin{frame}[label=av09-summary]{Risultati e ipotesi}
+\Testata{28}{Risultati e ipotesi}
+\begin{LabContent}
+\LabHeading{azzurro}{Diagnosi}Quattro bit distinguono i sedici casi. Ogni sindrome corrisponde a un solo errore della tabella.\par\medskip \LabHeading{ambra}{Recupero}La lettura 1101 individua $Z_2X_2$. La sua inversa riporta i dati alla parola iniziale.\par\medskip \LabHeading{menta}{Ipotesi}Il modello ammette un disturbo su un solo qubit tra due cicli e considera ideali le operazioni di correzione.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-refs] — Fonti e collegamenti con il corso
+\renewcommand{\ParteCorrente}{SINTESI E RIFERIMENTI}
+\renewcommand{\Precedente}{av09-summary}\renewcommand{\Successivo}{av09-start}
+\renewcommand{\Rimando}{av09-start}\renewcommand{\TitoloLink}{Avvio}
+\pdfbookmark[1]{Fonti e collegamenti con il corso}{avbook.refs}
+\begin{frame}[label=av09-refs]{Fonti e collegamenti con il corso}
+\Testata{29}{Fonti e collegamenti con il corso}
+\begin{LabContent}
+\LabHeading{azzurro}{Materiale del corso}Presentazione del corso, slide 73–82. N. D. Mermin, §§5.4–5.5. Il primo esempio applica la misura di osservabile al prodotto $Z_1Z_0$. La costruzione dei vettori logici usa i proiettori del codice.\par\medskip \LabHeading{ambra}{Riferimenti tecnici del quaderno}Per le istruzioni di simulazione si fa riferimento alla documentazione IBM di \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.2/qiskit.quantum_info.Statevector}{\textcolor{azzurro}{Statevector, versione 2.2}} e alle \href{https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering}{\textcolor{azzurro}{convenzioni sugli indici}}. La versione prevista per gli esperimenti è Qiskit 2.2.3.\par\medskip Le tabelle riportano calcoli teorici e simulazioni locali con Qiskit 2.2.3 e NumPy 2.5.5.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO GUIDA AL QUADERNO
+
+% SLIDE [av09-start] — Come eseguire il quaderno
+\renewcommand{\ParteCorrente}{GUIDA AL QUADERNO}
+\renewcommand{\Precedente}{av09-refs}\renewcommand{\Successivo}{av09-tools}
+\renewcommand{\Rimando}{av09-tools}\renewcommand{\TitoloLink}{Lettura}
+\pdfbookmark[0]{Come eseguire il quaderno}{avbook.start}
+\begin{frame}[label=av09-start]{Come eseguire il quaderno}
+\Testata{30}{Come eseguire il quaderno}
+\begin{LabContent}
+\LabHeading{azzurro}{Ambiente locale}Usa Python 3.11 o 3.12. Estrai lo ZIP e attiva un ambiente virtuale seguendo \texttt{LEGGIMI.md}. Dalla cartella estratta esegui le due istruzioni seguenti.\par\medskip {\color{menta}\texttt{python\ -m\ pip\ install\ -r\ requirements.txt}\\\texttt{python\ -m\ jupyterlab}}\par\medskip \LabHeading{ambra}{Esecuzione}Apri il quaderno italiano o inglese nella cartella principale. Esegui le celle in ordine. Gli estratti nelle slide usano le definizioni delle celle precedenti. Riavvia il kernel prima di cambiare lingua.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av09-tools] — Come leggere i risultati
+\renewcommand{\ParteCorrente}{GUIDA AL QUADERNO}
+\renewcommand{\Precedente}{av09-start}\renewcommand{\Successivo}{av09-index}
+\renewcommand{\Rimando}{av09-intro}\renewcommand{\TitoloLink}{Inizio}
+\pdfbookmark[1]{Come leggere i risultati}{avbook.tools}
+\begin{frame}[label=av09-tools]{Come leggere i risultati}
+\Testata{31}{Come leggere i risultati}
+\begin{LabContent}
+\LabHeading{azzurro}{Le tabelle}La funzione \texttt{tabella} usa sei decimali. \texttt{mostra\_stato} elenca le componenti con probabilità superiore a $10^{-10}$. I numeri stampati possono risentire degli arrotondamenti.\par\medskip \LabHeading{ambra}{Convenzioni}La funzione \texttt{disegna} usa \texttt{reverse\_bits=True} per disporre i fili come nelle stringhe $q_{n-1}\cdots q_0$. Il qubit 0 è il meno significativo. Le etichette dei grafici conservano gli zeri iniziali.\par\medskip Il quaderno fissa \texttt{SEME\ =\ 20261105} per le prove con campionamento. Le probabilità si ricavano dalle ampiezze. Le frequenze dipendono dalle estrazioni effettuate.
+\end{LabContent}
+\end{frame}
+\end{document}

@@ -1,0 +1,625 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks,fpu}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{ADVANCED 11}
+\providecommand{\ParteCorrente}{}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell'angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily ADVANCED 11\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{810}{677}{18}{azzurro}{\hyperlink{av11-index}{\Lingua{Indice}{Contents}}\qquad\hyperlink{\Precedente}{\Lingua{Prec.}{Prev.}}\qquad\hyperlink{\Successivo}{\Lingua{Succ.}{Next}}}
+  \Scrivi[east]{1230}{677}{16}{azzurro}{\ttfamily\hyperlink{\Rimando}{\TitoloLink}}}
+
+
+
+\definecolor{menta}{HTML}{6FD7BF}
+\definecolor{corallo}{HTML}{FA8478}
+\newcommand{\Precedente}{av11-index}
+\newcommand{\Successivo}{av11-index}
+\providecommand{\ket}[1]{\lvert#1\rangle}
+\providecommand{\bra}[1]{\langle#1\rvert}
+\providecommand{\braket}[2]{\langle#1\mid#2\rangle}
+\providecommand{\Prob}{\mathop{\mathrm{P}}}
+\providecommand{\Complex}{\mathbb C}
+\providecommand{\ii}{\mathrm i}
+\providecommand{\parolachiave}[1]{\textcolor{azzurro}{\textbf{#1}}}
+\setbeamercolor{structure}{fg=azzurro}
+\setbeamercolor{itemize item}{fg=azzurro}
+\setbeamercolor{enumerate item}{fg=azzurro}
+\setbeamertemplate{itemize item}{\textcolor{azzurro}{\small$\bullet$}}
+\setbeamertemplate{enumerate item}{\textcolor{azzurro}{\insertenumlabel.}}
+\newcommand{\LabHeading}[2]{\par\noindent{\color{#1}\RubricheACQ\Corpo{30}#2}\par\smallskip\noindent\ignorespaces}
+\newsavebox{\LabBox}
+\newenvironment{LabContent}{\begin{lrbox}{\LabBox}\begin{minipage}{1178\ACQu}\sffamily\color{testo}\Corpo{27.5}\raggedright\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}\setlength{\jot}{2pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{bordo}\emergencystretch=1.5em}{\par\end{minipage}\end{lrbox}\typeout{LABBODY|\insertframenumber|\the\dimexpr\ht\LabBox+\dp\LabBox\relax|\the\dimexpr465\ACQu\relax}\begin{PaginaACQ}\node[anchor=center] at (640,403){\adjustbox{max totalheight=465\ACQu,max width=1178\ACQu}{\usebox{\LabBox}}};\end{PaginaACQ}}
+\newcommand{\LabFig}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av11:#1}}}\par}
+\newcommand{\LabFigLarge}[2]{\par\noindent\makebox[\linewidth][c]{\adjustbox{width=.96\linewidth,max totalheight=#2\ACQu}{\Grafico{av11:#1}}}\par}
+\newcommand{\Testata}[2]{\begin{PaginaACQ}\IntestazioneACQ{#1}\Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}\end{PaginaACQ}}
+
+\newcommand{\Rimando}{}
+\newcommand{\TitoloLink}{}
+\setlength{\fboxrule}{.5pt}
+\hypersetup{pdftitle={ADVANCED 11. Shor’s code on nine qubits},pdfauthor={Marzio De Corato and Danilo Bruschi},pdfsubject={Quantum and post-quantum computing. CC BY-NC-SA 4.0},pdflang={en-US}}
+\begin{document}
+
+% CAPITOLO INTRODUCTION
+
+% SLIDE [av11-cover] — Shor’s code on nine qubits
+\renewcommand{\ParteCorrente}{INTRODUCTION}
+\renewcommand{\Precedente}{av11-index}\renewcommand{\Successivo}{av11-index}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Shor’s code on nine qubits}{avbook.cover}
+\begin{frame}[label=av11-cover]{Shor’s code on nine qubits}
+\begin{PaginaACQ}
+\Marchio{52}{30}{60}
+\Scrivi{127}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily ADVANCED 11\quad/\quad QISKIT}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\node[anchor=center] at (946,280){\adjustbox{width=512\ACQu,max totalheight=283\ACQu}{\Grafico{av11:cover}}};
+\Scrivi{52}{206}{57}{chiaro}{\TitoliACQ\adjustbox{max width=580\ACQu}{Shor’s code}}
+\Scrivi{52}{289}{49}{azzurro}{\TitoliACQ\adjustbox{max width=580\ACQu}{on nine qubits}}
+\Scrivi{55}{433}{29}{testo}{\parbox{569\ACQu}{\raggedright Each digit stands for a 000 or 111 block. The rows give the signs of the eight amplitudes in the two codewords.}}
+\Scrivi[center]{947}{489}{26}{menta}{\adjustbox{max width=526\ACQu}{$\displaystyle \ket{0_L}=\ket{G_+}^{\otimes3},\qquad \ket{1_L}=\ket{G_-}^{\otimes3}$}}
+\Scrivi{55}{554}{23}{menta}{\ttfamily \hyperlink{av11-index}{Contents $\rightarrow$}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITY OF MILAN\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\end{frame}
+
+% SLIDE [av11-index] — Contents
+\renewcommand{\ParteCorrente}{INTRODUCTION}
+\renewcommand{\Precedente}{av11-cover}\renewcommand{\Successivo}{av11-intro}
+\renewcommand{\Rimando}{av11-start}\renewcommand{\TitoloLink}{Setup}
+\pdfbookmark[0]{Contents}{avbook.index}
+\begin{frame}[label=av11-index]{Contents}
+\Testata{2}{Contents}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.475\linewidth}\raggedright {\Corpo{24.5}\hyperlink{av11-intro}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 03}Three blocks of three qubits}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-block}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 07}Phase of a block}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-encoder}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 09}Nine-qubit encoding}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-checks}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 11}The eight stabilizers}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-measurement}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 13}Measuring the checks}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-equiv}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 18}Equivalent errors}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-classes}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 19}Twenty-two syndromes}\par}\vspace{3pt}\end{minipage}\hfill\begin{minipage}[c]{0.48\linewidth}\raggedright {\Corpo{24.5}\hyperlink{av11-readout}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 20}Syndrome 00110011}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-results}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 21}The twenty-eight labels}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-rotation}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 25}Rotations on qubit 7}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-exercises}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 28}Exercises and solutions}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-summary}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 31}Summary and references}\par}\vspace{3pt}
+{\Corpo{24.5}\hyperlink{av11-start}{\makebox[62\ACQu][l]{\color{azzurro}\ttfamily 33}Notebook guide}\par}\vspace{3pt}\end{minipage}\par\medskip \hyperlink{av11-cover}{\textcolor{azzurro}{Cover}}\quad \hyperlink{av11-refs}{\textcolor{azzurro}{References}}\hfill \hyperlink{av11-solution1}{\textcolor{azzurro}{Solution 1}}\quad \hyperlink{av11-solution2}{\textcolor{azzurro}{Solution 2}}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO THREE BLOCKS OF THREE QUBITS
+
+% SLIDE [av11-intro] — Checks within and between blocks
+\renewcommand{\ParteCorrente}{THREE BLOCKS OF THREE QUBITS}
+\renewcommand{\Precedente}{av11-index}\renewcommand{\Successivo}{av11-phase}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Checks within and between blocks}{avbook.intro}
+\begin{frame}[label=av11-intro]{Checks within and between blocks}
+\Testata{3}{Checks within and between blocks}
+\begin{LabContent}
+Shor’s code combines three blocks in which a relative sign distinguishes two states. Following a phase change on one block first explains why nine-qubit diagnosis combines internal parity checks with comparisons between blocks and why some physical errors share a recovery.\par\medskip In the real plane spanned by $\ket{000}$ and $\ket{111}$, vectors $G_+$ and $G_-$ lie on the two angle bisectors. Reversing the second component interchanges them.\par\medskip \textcolor{azzurro}{\textbf{Register size.}} Ten qubits, nine for data and one reusable ancilla.
+\par\medskip 
+\textcolor{azzurro}{\textbf{Course connection.}} Slides 96–98. Notebook 04 covers the separate factorization algorithm.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-phase] — The sign distinguishes the two block states
+\renewcommand{\ParteCorrente}{THREE BLOCKS OF THREE QUBITS}
+\renewcommand{\Precedente}{av11-intro}\renewcommand{\Successivo}{av11-words}
+\renewcommand{\Rimando}{av11-intro}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{The sign distinguishes the two block states}{avbook.phase}
+\begin{frame}[label=av11-phase]{The sign distinguishes the two block states}
+\Testata{4}{The sign distinguishes the two block states}
+\begin{LabContent}
+Define the three-qubit states
+\[|G_\pm\rangle=\frac{|000\rangle\pm|111\rangle}{\sqrt2}.\]
+A $Z$ on any position exchanges $G_+$ and $G_-$ by reversing the sign of the 111 component alone. The product $X\otimes X\otimes X$ has eigenvalue $+1$ on $G_+$ and $-1$ on $G_-$. It lets us compare the sign of one block with that of another.\par\medskip \[Z_j\ket{G_\pm}=\ket{G_\mp},\qquad j\in\{0,1,2\}\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-words] — Two codewords and eight checks
+\renewcommand{\ParteCorrente}{THREE BLOCKS OF THREE QUBITS}
+\renewcommand{\Precedente}{av11-phase}\renewcommand{\Successivo}{av11-limits}
+\renewcommand{\Rimando}{av11-intro}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Two codewords and eight checks}{avbook.words}
+\begin{frame}[label=av11-words]{Two codewords and eight checks}
+\Testata{5}{Two codewords and eight checks}
+\begin{LabContent}
+The logical words are $|0_L\rangle=|G_+\rangle^{\otimes3}$ and $|1_L\rangle=|G_-\rangle^{\otimes3}$. Six internal $ZZ$ checks locate bit flips. Two products of six $X$ operators on neighboring blocks detect phase changes. All checks have eigenvalue $+1$ on both words, so diagnosis preserves every logical superposition.\par\medskip In the block containing 0, 1, and 2 we have $Z_0|\psi_L\rangle=Z_1|\psi_L\rangle=Z_2|\psi_L\rangle$. The other blocks have the same property. This equivalence, called degeneracy, allows recovery to use a representative of the block. The identity and twenty-seven single-error labels give twenty-two distinct syndromes, counted as $1+9+9+3$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-limits] — Which errors does the model allow?
+\renewcommand{\ParteCorrente}{THREE BLOCKS OF THREE QUBITS}
+\renewcommand{\Precedente}{av11-words}\renewcommand{\Successivo}{av11-block}
+\renewcommand{\Rimando}{av11-intro}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Which errors does the model allow?}{avbook.limits}
+\begin{frame}[label=av11-limits]{Which errors does the model allow?}
+\Testata{6}{Which errors does the model allow?}
+\begin{LabContent}
+The experiment allows an error at one site between cycles and assumes ideal encoding, checks, and recovery. For a combined error we retain the convention $Y=ZX$. Recovery uses its inverse $XZ$.\par\medskip Before measuring, identify the internal parities that can change and the checks that compare the affected block with its neighbors.\par\medskip \[3\cdot 2+2=8\]
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO PHASE OF A BLOCK
+
+% SLIDE [av11-block] — Preparing the first block
+\renewcommand{\ParteCorrente}{PHASE OF A BLOCK}
+\renewcommand{\Precedente}{av11-limits}\renewcommand{\Successivo}{av11-same}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Preparing the first block}{avbook.block}
+\begin{frame}[label=av11-block]{Preparing the first block}
+\Testata{7}{Preparing the first block}
+\begin{LabContent}
+Prepare $G_+$ by applying a Hadamard on wire 0 and two CNOTs from that wire to the others. Applying a single $Z$ at any of the three positions should give the same state $G_-$ because each choice gives a negative sign to 111 and a positive sign to 000.\par\medskip \LabFigLarge{block}{186}\par\medskip The cell compares all three vectors directly with the prediction, showing the equivalence of the errors before we construct the full code.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-same] — Three Z gates with the same effect
+\renewcommand{\ParteCorrente}{PHASE OF A BLOCK}
+\renewcommand{\Precedente}{av11-block}\renewcommand{\Successivo}{av11-encoder}
+\renewcommand{\Rimando}{av11-block}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Three Z gates with the same effect}{avbook.same}
+\begin{frame}[label=av11-same]{Three Z gates with the same effect}
+\Testata{8}{Three Z gates with the same effect}
+\begin{LabContent}
+\[Z_0\ket{G_+}=Z_1\ket{G_+}=Z_2\ket{G_+}=\ket{G_-}\]\par\medskip All three predicted fidelities are one. The amplitude of 111 reverses sign relative to the preparation. Since the result depends on the gate’s effect on the entire block, recovery does not require the exact site of the Z error.\par\medskip For 000 each gate preserves the sign. For 111 the phase changes by $\pi$ whichever qubit we choose.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO NINE-QUBIT ENCODING
+
+% SLIDE [av11-encoder] — From the input to three blocks
+\renewcommand{\ParteCorrente}{NINE-QUBIT ENCODING}
+\renewcommand{\Precedente}{av11-same}\renewcommand{\Successivo}{av11-support}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{From the input to three blocks}{avbook.encoder}
+\begin{frame}[label=av11-encoder]{From the input to three blocks}
+\Testata{9}{From the input to three blocks}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.47\linewidth}\raggedright \LabFigLarge{encoder}{360}\end{minipage}\hfill\begin{minipage}[c]{0.485\linewidth}\raggedright The input occupies wire 0. The first two CNOTs connect it to wires 3 and 6. A Hadamard on each block leader converts the input value into a relative sign. The internal CNOTs extend each component to a three-wire block.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-support] — The eight configurations of a codeword
+\renewcommand{\ParteCorrente}{NINE-QUBIT ENCODING}
+\renewcommand{\Precedente}{av11-encoder}\renewcommand{\Successivo}{av11-checks}
+\renewcommand{\Rimando}{av11-encoder}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{The eight configurations of a codeword}{avbook.support}
+\begin{frame}[label=av11-support]{The eight configurations of a codeword}
+\Testata{10}{The eight configurations of a codeword}
+\begin{LabContent}
+Input zero gives three $G_+$ factors. Input one gives three $G_-$ factors. By linearity, input $\alpha|0\rangle+\beta|1\rangle$ is encoded as $\alpha|0_L\rangle+\beta|1_L\rangle$.\par\medskip The zero word contains eight equally likely labels obtained by choosing 000 or 111 in each block. In the one word the sign of each label depends on the number of 111 blocks, as follows by expanding the three G-minus factors.\par\medskip For example, \texttt{111000111} contains two 111 blocks. Its coefficient has a positive sign in both codewords.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO THE EIGHT STABILIZERS
+
+% SLIDE [av11-checks] — Six parities and two block comparisons
+\renewcommand{\ParteCorrente}{THE EIGHT STABILIZERS}
+\renewcommand{\Precedente}{av11-support}\renewcommand{\Successivo}{av11-ordering}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Six parities and two block comparisons}{avbook.checks}
+\begin{frame}[label=av11-checks]{Six parities and two block comparisons}
+\Testata{11}{Six parities and two block comparisons}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.52\linewidth}\raggedright \LabFigLarge{checks}{353}\end{minipage}\hfill\begin{minipage}[c]{0.435\linewidth}\raggedright The first six syndrome positions correspond in order to $Z_0Z_1$, $Z_1Z_2$, $Z_3Z_4$, $Z_4Z_5$, $Z_6Z_7$, and $Z_7Z_8$. The final two correspond to $X_0X_1X_2X_3X_4X_5$ and $X_3X_4X_5X_6X_7X_8$.\end{minipage}\par\medskip A single $X$ changes internal block parities. A single $Z$ changes the sign of each product of six $X$ operators containing its site. A combined error produces both effects in the same string.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-ordering] — Pauli strings and gate order
+\renewcommand{\ParteCorrente}{THE EIGHT STABILIZERS}
+\renewcommand{\Precedente}{av11-checks}\renewcommand{\Successivo}{av11-measurement}
+\renewcommand{\Rimando}{av11-checks}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Pauli strings and gate order}{avbook.ordering}
+\begin{frame}[label=av11-ordering]{Pauli strings and gate order}
+\Testata{12}{Pauli strings and gate order}
+\begin{LabContent}
+In a dictionary a factor such as \texttt{\{2:"X"\}} refers directly to wire 2. The string accepted by \texttt{Pauli} lists factors in decreasing index order. Conversion keeps the labels consistent with $|q_{n-1}\cdots q_0\rangle$.\par\medskip \LabFigLarge{inverse}{154}\par\medskip For the combined error we follow the course convention $Y=ZX$, applying $X$ first and $Z$ second. The Qiskit gate \texttt{y} represents $\sigma_y$, with $ZX=i\sigma_y$. Writing the two gates explicitly lets recovery invert them in the exact order $Y^{-1}=XZ$.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO MEASURING THE CHECKS
+
+% SLIDE [av11-measurement] — From eigenvalue to syndrome bit
+\renewcommand{\ParteCorrente}{MEASURING THE CHECKS}
+\renewcommand{\Precedente}{av11-ordering}\renewcommand{\Successivo}{av11-branches}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{From eigenvalue to syndrome bit}{avbook.measurement}
+\begin{frame}[label=av11-measurement]{From eigenvalue to syndrome bit}
+\Testata{13}{From eigenvalue to syndrome bit}
+\begin{LabContent}
+To measure a product $S$ of $X$ and $Z$ factors, add an ancilla in state zero. Apply a Hadamard, controlled $S$, and a final Hadamard. For data in an eigenstate with eigenvalue $\lambda$, the intermediate state is
+\[\frac{|0\rangle|\Psi\rangle+|1\rangle S|\Psi\rangle}{\sqrt2} =\frac{|0\rangle+\lambda|1\rangle}{\sqrt2}|\Psi\rangle,\]
+so the last Hadamard gives bit 0 for $\lambda=+1$ and bit 1 for $\lambda=-1$.\par\medskip \LabFigLarge{sign}{145}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-branches] — Measurement selects a branch
+\renewcommand{\ParteCorrente}{MEASURING THE CHECKS}
+\renewcommand{\Precedente}{av11-measurement}\renewcommand{\Successivo}{av11-ancilla}
+\renewcommand{\Rimando}{av11-measurement}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Measurement selects a branch}{avbook.branches}
+\begin{frame}[label=av11-branches]{Measurement selects a branch}
+\Testata{14}{Measurement selects a branch}
+\begin{LabContent}
+For general input, the data branches are $P_+|\Psi\rangle$ and $P_-|\Psi\rangle$, with $P_\pm=(I\pm S)/2$. Measurement selects and normalizes one branch. Since the checks commute, successive readings identify a common eigenspace.\par\medskip \[P_++P_-=I,\qquad P_+P_-=0\]\par\medskip The added wire has index $n$ and appears before the data in the full string. After measurement it has a definite value. The call \texttt{reshape(2,2**n)} separates the two ancilla values into rows. We extract the row for the selected branch, which is already normalized.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-ancilla] — One ancilla for every check
+\renewcommand{\ParteCorrente}{MEASURING THE CHECKS}
+\renewcommand{\Precedente}{av11-branches}\renewcommand{\Successivo}{av11-expectation}
+\renewcommand{\Rimando}{av11-measurement}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{One ancilla for every check}{avbook.ancilla}
+\begin{frame}[label=av11-ancilla]{One ancilla for every check}
+\Testata{15}{One ancilla for every check}
+\begin{LabContent}
+\LabHeading{menta}{Cell 20 · Python}\par\smallskip{\Corpo{24}\color{menta}\ttfamily\setlength{\parskip}{0pt}\noindent\adjustbox{max width=.995\linewidth}{\begin{tabular}{@{}l@{}}\texttt{n\ =\ stato.num\_qubits}\\\texttt{insieme\ =\ Statevector(np.kron([1,\ 0],\ stato.data))}\\\texttt{insieme\ =\ insieme.evolve(circuito\_controllo(n,\ fattori))}\\\texttt{insieme.seed(int(rng.integers(0,\ 2**31-1)))}\\\texttt{bit,\ ramo\ =\ insieme.measure([n])}\\\texttt{\#\ The\ ancilla\ is\ the\ most\ significant\ bit\ and\ now\ has\ a\ definite\ value.}\\\texttt{vettore\_dati\ =\ ramo.data.reshape(2,\ 2**n)[int(bit),\ :]}\\\texttt{return\ bit,\ Statevector(vettore\_dati)}\end{tabular}}\par}\smallskip \par\medskip The next reading adds an ancilla in state zero again, modeling a reset of the same wire. The simultaneous quantum memory requirement is the data register plus one qubit.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-expectation] — When is the expectation value sufficient?
+\renewcommand{\ParteCorrente}{MEASURING THE CHECKS}
+\renewcommand{\Precedente}{av11-ancilla}\renewcommand{\Successivo}{av11-firstpair}
+\renewcommand{\Rimando}{av11-measurement}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{When is the expectation value sufficient?}{avbook.expectation}
+\begin{frame}[label=av11-expectation]{When is the expectation value sufficient?}
+\Testata{16}{When is the expectation value sufficient?}
+\begin{LabContent}
+The function builds the theoretical syndrome table from the expectation $\langle S\rangle$. On an eigenstate this equals eigenvalue $+1$ or $-1$, so the sign determines the bit. States spanning several syndromes require the measurement procedure just defined.\par\medskip \[\langle S\rangle=P(+1)-P(-1)\]\par\medskip When the two outcomes are equally likely, the expectation is zero. Each measurement still gives one of the two signs.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-firstpair] — Comparing the first two blocks
+\renewcommand{\ParteCorrente}{MEASURING THE CHECKS}
+\renewcommand{\Precedente}{av11-expectation}\renewcommand{\Successivo}{av11-equiv}
+\renewcommand{\Rimando}{av11-measurement}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Comparing the first two blocks}{avbook.firstpair}
+\begin{frame}[label=av11-firstpair]{Comparing the first two blocks}
+\Testata{17}{Comparing the first two blocks}
+\begin{LabContent}
+\LabFigLarge{measure}{318}\par\medskip Qubit 9 controls six $X$ gates on wires 0 through 5. Its reading gives the seventh syndrome bit.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO EQUIVALENT ERRORS
+
+% SLIDE [av11-equiv] — The final two bits for a phase flip on qubit j
+\renewcommand{\ParteCorrente}{EQUIVALENT ERRORS}
+\renewcommand{\Precedente}{av11-firstpair}\renewcommand{\Successivo}{av11-classes}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{The final two bits for a phase flip on qubit j}{avbook.equiv}
+\begin{frame}[label=av11-equiv]{The final two bits for a phase flip on qubit j}
+\Testata{18}{The final two bits for a phase flip on qubit j}
+\begin{LabContent}
+The single-block result extends to the encoded word. The operations $Z_0$, $Z_1$, and $Z_2$ transform both logical vectors in the same way, so they also agree on every superposition.\par\medskip \LabFigLarge{equiv}{130}\par\medskip All three errors commute with the six $ZZ$ checks and anticommute with the first product of six $X$ operators. The predicted syndrome is 00000010. Its first six bits and last bit are zero.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO TWENTY-TWO SYNDROMES
+
+% SLIDE [av11-classes] — How many distinct syndromes occur?
+\renewcommand{\ParteCorrente}{TWENTY-TWO SYNDROMES}
+\renewcommand{\Precedente}{av11-equiv}\renewcommand{\Successivo}{av11-readout}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{How many distinct syndromes occur?}{avbook.classes}
+\begin{frame}[label=av11-classes]{How many distinct syndromes occur?}
+\Testata{19}{How many distinct syndromes occur?}
+\begin{LabContent}
+There are 28 physical labels, counting the identity, nine $X$ errors, nine $ZX$ errors, and nine $Z$ errors. Phase errors within each block induce equivalent transformations, leaving 22 independent cases.\par\medskip \LabFigLarge{classes}{177}\par\medskip The dictionary keeps the first representative for each syndrome. A second table lists all equivalent labels. For a phase error the representative may act at a different position in the same block.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO SYNDROME 00110011
+
+% SLIDE [av11-readout] — The combined error on qubit 4
+\renewcommand{\ParteCorrente}{SYNDROME 00110011}
+\renewcommand{\Precedente}{av11-classes}\renewcommand{\Successivo}{av11-results}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{The combined error on qubit 4}{avbook.readout}
+\begin{frame}[label=av11-readout]{The combined error on qubit 4}
+\Testata{20}{The combined error on qubit 4}
+\begin{LabContent}
+Qubit 4 is the center of block 3, 4, 5. Its bit flip changes both internal checks of that block. Its phase change affects both interblock comparisons because the central block participates in both.\par\medskip \LabFigLarge{readout}{159}\par\medskip The expected syndrome is 00110011. After measurement the recovery looks up the representative and applies its inverse. Comparison with the initial state should give unit fidelity.\par\medskip The internal checks locate the bit flip. Products across blocks detect a relative sign change.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO THE TWENTY-EIGHT LABELS
+
+% SLIDE [av11-results] — How do we check recovery for each label?
+\renewcommand{\ParteCorrente}{THE TWENTY-EIGHT LABELS}
+\renewcommand{\Precedente}{av11-readout}\renewcommand{\Successivo}{av11-syndromes1}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{How do we check recovery for each label?}{avbook.results}
+\begin{frame}[label=av11-results]{How do we check recovery for each label?}
+\Testata{21}{How do we check recovery for each label?}
+\begin{LabContent}
+The loop tests all twenty-eight physical labels, including those sharing a syndrome. The table places the inserted error next to the representative selected for recovery, checking phase-error equivalence through the final operation.
+\par\medskip 
+Every row should give unit fidelity because each representative cancels the effect of its equivalence class on the code space.\par\medskip \[1+9+9+9=28,\qquad 1+9+9+3=22\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-syndromes1] — Syndrome and recovery (1/3)
+\renewcommand{\ParteCorrente}{THE TWENTY-EIGHT LABELS}
+\renewcommand{\Precedente}{av11-results}\renewcommand{\Successivo}{av11-syndromes2}
+\renewcommand{\Rimando}{av11-results}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Syndrome and recovery (1/3)}{avbook.syndromes1}
+\begin{frame}[label=av11-syndromes1]{Syndrome and recovery (1/3)}
+\Testata{22}{Syndrome and recovery (1/3)}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.59\linewidth}\raggedright \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.98\linewidth}{\Corpo{26}\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{6pt}\begin{tabular}{ccc}\toprule 
+\textcolor{azzurro}{Inserted error} & \textcolor{azzurro}{Syndrome} & \textcolor{azzurro}{Fidelity after recovery}\\\midrule
+\texttt{I} & \texttt{00000000} & 1.000000\\
+\texttt{X0} & \texttt{10000000} & 1.000000\\
+\texttt{ZX0} & \texttt{10000010} & 1.000000\\
+\texttt{Z0} & \texttt{00000010} & 1.000000\\
+\texttt{X1} & \texttt{11000000} & 1.000000\\
+\texttt{ZX1} & \texttt{11000010} & 1.000000\\
+\texttt{Z1} & \texttt{00000010} & 1.000000\\
+\texttt{X2} & \texttt{01000000} & 1.000000\\
+\texttt{ZX2} & \texttt{01000010} & 1.000000\\
+\texttt{Z2} & \texttt{00000010} & 1.000000\\
+\bottomrule\end{tabular}}}\par\smallskip \end{minipage}\hfill\begin{minipage}[c]{0.365\linewidth}\raggedright The table follows the check order used in this notebook so that each computed row can be compared with its predicted diagnosis.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-syndromes2] — Syndrome and recovery (2/3)
+\renewcommand{\ParteCorrente}{THE TWENTY-EIGHT LABELS}
+\renewcommand{\Precedente}{av11-syndromes1}\renewcommand{\Successivo}{av11-syndromes3}
+\renewcommand{\Rimando}{av11-results}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Syndrome and recovery (2/3)}{avbook.syndromes2}
+\begin{frame}[label=av11-syndromes2]{Syndrome and recovery (2/3)}
+\Testata{23}{Syndrome and recovery (2/3)}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.59\linewidth}\raggedright \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.98\linewidth}{\Corpo{26}\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{6pt}\begin{tabular}{ccc}\toprule 
+\textcolor{azzurro}{Inserted error} & \textcolor{azzurro}{Syndrome} & \textcolor{azzurro}{Fidelity after recovery}\\\midrule
+\texttt{X3} & \texttt{00100000} & 1.000000\\
+\texttt{ZX3} & \texttt{00100011} & 1.000000\\
+\texttt{Z3} & \texttt{00000011} & 1.000000\\
+\texttt{X4} & \texttt{00110000} & 1.000000\\
+\texttt{ZX4} & \texttt{00110011} & 1.000000\\
+\texttt{Z4} & \texttt{00000011} & 1.000000\\
+\texttt{X5} & \texttt{00010000} & 1.000000\\
+\texttt{ZX5} & \texttt{00010011} & 1.000000\\
+\texttt{Z5} & \texttt{00000011} & 1.000000\\
+\bottomrule\end{tabular}}}\par\smallskip \end{minipage}\hfill\begin{minipage}[c]{0.365\linewidth}\raggedright The three phase errors on the middle block have syndrome 00000011. Any $Z$ on that block restores the initial phase.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-syndromes3] — Syndrome and recovery (3/3)
+\renewcommand{\ParteCorrente}{THE TWENTY-EIGHT LABELS}
+\renewcommand{\Precedente}{av11-syndromes2}\renewcommand{\Successivo}{av11-rotation}
+\renewcommand{\Rimando}{av11-results}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Syndrome and recovery (3/3)}{avbook.syndromes3}
+\begin{frame}[label=av11-syndromes3]{Syndrome and recovery (3/3)}
+\Testata{24}{Syndrome and recovery (3/3)}
+\begin{LabContent}
+\par\noindent\begin{minipage}[c]{0.59\linewidth}\raggedright \par\smallskip\noindent\makebox[\linewidth][c]{\adjustbox{max width=.98\linewidth}{\Corpo{26}\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{6pt}\begin{tabular}{ccc}\toprule 
+\textcolor{azzurro}{Inserted error} & \textcolor{azzurro}{Syndrome} & \textcolor{azzurro}{Fidelity after recovery}\\\midrule
+\texttt{X6} & \texttt{00001000} & 1.000000\\
+\texttt{ZX6} & \texttt{00001001} & 1.000000\\
+\texttt{Z6} & \texttt{00000001} & 1.000000\\
+\texttt{X7} & \texttt{00001100} & 1.000000\\
+\texttt{ZX7} & \texttt{00001101} & 1.000000\\
+\texttt{Z7} & \texttt{00000001} & 1.000000\\
+\texttt{X8} & \texttt{00000100} & 1.000000\\
+\texttt{ZX8} & \texttt{00000101} & 1.000000\\
+\texttt{Z8} & \texttt{00000001} & 1.000000\\
+\bottomrule\end{tabular}}}\par\smallskip \end{minipage}\hfill\begin{minipage}[c]{0.365\linewidth}\raggedright In the third block $Z_6$, $Z_7$ and $Z_8$ give 00000001. Bit flips produce three distinct parity pairs.\end{minipage}
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO ROTATIONS ON QUBIT 7
+
+% SLIDE [av11-rotation] — Four branches of the rotation
+\renewcommand{\ParteCorrente}{ROTATIONS ON QUBIT 7}
+\renewcommand{\Precedente}{av11-syndromes3}\renewcommand{\Successivo}{av11-weights}
+\renewcommand{\Rimando}{av11-index}\renewcommand{\TitoloLink}{Contents}
+\pdfbookmark[0]{Four branches of the rotation}{avbook.rotation}
+\begin{frame}[label=av11-rotation]{Four branches of the rotation}
+\Testata{25}{Four branches of the rotation}
+\begin{LabContent}
+Applying $R_x(0.7)$ and $R_z(0.5)$ at the same site creates a coherent combination of the identity, a bit flip, a phase change, and their composition. Measuring the checks selects one of the four corresponding syndromes probabilistically.\par\medskip \LabFigLarge{rot}{228}\par\medskip Each trial starts from the same state. Recovery depends on the reading, while the initial logical word remains the reference for every selected branch.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-weights] — Weights of the four branches
+\renewcommand{\ParteCorrente}{ROTATIONS ON QUBIT 7}
+\renewcommand{\Precedente}{av11-rotation}\renewcommand{\Successivo}{av11-sample}
+\renewcommand{\Rimando}{av11-rotation}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Weights of the four branches}{avbook.weights}
+\begin{frame}[label=av11-weights]{Weights of the four branches}
+\Testata{26}{Weights of the four branches}
+\begin{LabContent}
+For each axis $a$, let $\theta_a$ be half the gate angle. Write $c_a=\cos\theta_a$ and $s_a=\sin\theta_a$.\par\medskip \[(\theta_x,\theta_z)=(0.35,0.25)\]\par\medskip In the order $I,X,Z,ZX$, the squared coefficient magnitudes give the four bar heights.\par\medskip \[(c_x^2c_z^2,\ s_x^2c_z^2,\ c_x^2s_z^2,\ s_x^2s_z^2)\]\par\medskip Their sum is $(c_x^2+s_x^2)(c_z^2+s_z^2)=1$.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-sample] — Recovery in eight trials
+\renewcommand{\ParteCorrente}{ROTATIONS ON QUBIT 7}
+\renewcommand{\Precedente}{av11-weights}\renewcommand{\Successivo}{av11-exercises}
+\renewcommand{\Rimando}{av11-rotation}\renewcommand{\TitoloLink}{Section}
+\pdfbookmark[1]{Recovery in eight trials}{avbook.sample}
+\begin{frame}[label=av11-sample]{Recovery in eight trials}
+\Testata{27}{Recovery in eight trials}
+\begin{LabContent}
+The notebook seed gives seven 00000000 readings and one 00001100 reading. The last two bars of the plot have positive probabilities even though neither occurs in this sample.\par\medskip \[F_1=F_2=\cdots=F_8=1\]\par\medskip The different syndromes record which component of the disturbance the measurement selected. Unit fidelity shows that the logical amplitudes were restored. The model restricts noise to one position and assumes ideal correction operations.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO EXERCISES AND SOLUTIONS
+
+% SLIDE [av11-exercises] — Two exercises to try
+\renewcommand{\ParteCorrente}{EXERCISES AND SOLUTIONS}
+\renewcommand{\Precedente}{av11-sample}\renewcommand{\Successivo}{av11-solution1}
+\renewcommand{\Rimando}{av11-start}\renewcommand{\TitoloLink}{Setup}
+\pdfbookmark[0]{Two exercises to try}{avbook.exercises}
+\begin{frame}[label=av11-exercises]{Two exercises to try}
+\Testata{28}{Two exercises to try}
+\begin{LabContent}
+\LabHeading{azzurro}{1. Another block}Compare the effects of $Z_3$, $Z_4$, and $Z_5$ on the logical state.\par\medskip \hyperlink{av11-solution1}{\textcolor{azzurro}{Solution 1}}\par\bigskip \LabHeading{ambra}{2. Comparison with five qubits}Explain why the two codes require different numbers of syndromes for basis errors.\par\medskip \hyperlink{av11-solution2}{\textcolor{azzurro}{Solution 2}}
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-solution1] — 1. Another block
+\renewcommand{\ParteCorrente}{EXERCISES AND SOLUTIONS}
+\renewcommand{\Precedente}{av11-exercises}\renewcommand{\Successivo}{av11-solution2}
+\renewcommand{\Rimando}{av11-exercises}\renewcommand{\TitoloLink}{Exercises}
+\pdfbookmark[1]{1. Another block}{avbook.solution1}
+\begin{frame}[label=av11-solution1]{1. Another block}
+\Testata{29}{1. Another block}
+\begin{LabContent}
+\LabHeading{azzurro}{Problem}Compare the effects of $Z_3$, $Z_4$, and $Z_5$ on the logical state.\par\medskip \LabHeading{ambra}{Solution}The three gates change the sign in the same central block. They produce the same state and syndrome 00000011. Recovery can apply Z at any of those three positions.\par\medskip \[Z_3\ket{\psi_L}=Z_4\ket{\psi_L}=Z_5\ket{\psi_L}\]
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-solution2] — 2. Comparison with five qubits
+\renewcommand{\ParteCorrente}{EXERCISES AND SOLUTIONS}
+\renewcommand{\Precedente}{av11-solution1}\renewcommand{\Successivo}{av11-summary}
+\renewcommand{\Rimando}{av11-exercises}\renewcommand{\TitoloLink}{Exercises}
+\pdfbookmark[1]{2. Comparison with five qubits}{avbook.solution2}
+\begin{frame}[label=av11-solution2]{2. Comparison with five qubits}
+\Testata{30}{2. Comparison with five qubits}
+\begin{LabContent}
+\LabHeading{azzurro}{Problem}Explain why the two codes require different numbers of syndromes for basis errors.\par\medskip \LabHeading{ambra}{Solution}In the five-qubit code the fifteen single errors lead to distinct subspaces. Including the identity gives sixteen syndromes. In Shor’s code some Z operators are equivalent on the logical space, giving twenty-two syndromes for twenty-eight physical labels.\par\medskip \[1+3\cdot5=16,\qquad 1+2\cdot9+3=22\]
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO SUMMARY AND REFERENCES
+
+% SLIDE [av11-summary] — Results and assumptions
+\renewcommand{\ParteCorrente}{SUMMARY AND REFERENCES}
+\renewcommand{\Precedente}{av11-solution2}\renewcommand{\Successivo}{av11-refs}
+\renewcommand{\Rimando}{av11-refs}\renewcommand{\TitoloLink}{Sources}
+\pdfbookmark[0]{Results and assumptions}{avbook.summary}
+\begin{frame}[label=av11-summary]{Results and assumptions}
+\Testata{31}{Results and assumptions}
+\begin{LabContent}
+\LabHeading{azzurro}{Bit flip}Parities within the block identify the flipped qubit.\par\medskip \LabHeading{ambra}{Phase flip}Two checks across blocks identify the affected block. Its three positions are equivalent for phase flips.\par\medskip \LabHeading{menta}{Recovery}The simulation gives unit fidelity for all 28 labels under the ideal single-error model.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-refs] — Sources and course connections
+\renewcommand{\ParteCorrente}{SUMMARY AND REFERENCES}
+\renewcommand{\Precedente}{av11-summary}\renewcommand{\Successivo}{av11-start}
+\renewcommand{\Rimando}{av11-start}\renewcommand{\TitoloLink}{Setup}
+\pdfbookmark[1]{Sources and course connections}{avbook.refs}
+\begin{frame}[label=av11-refs]{Sources and course connections}
+\Testata{32}{Sources and course connections}
+\begin{LabContent}
+\LabHeading{azzurro}{Course materials}Course slides 96–98. N. D. Mermin, Appendix N, pp. 207–209. The three-qubit block illustrates the structure of the G-plus and G-minus states used in the two logical words.\par\medskip \LabHeading{ambra}{Technical references in the notebook}For simulation instructions, see IBM’s documentation for \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.2/qiskit.quantum_info.Statevector}{\textcolor{azzurro}{Statevector, version 2.2}} and \href{https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering}{\textcolor{azzurro}{bit ordering}}. The experiments use Qiskit 2.2.3.\par\medskip The tables report theoretical values and local simulations with Qiskit 2.2.3 and NumPy 2.5.5.
+\end{LabContent}
+\end{frame}
+
+% CAPITOLO NOTEBOOK GUIDE
+
+% SLIDE [av11-start] — Running the notebook
+\renewcommand{\ParteCorrente}{NOTEBOOK GUIDE}
+\renewcommand{\Precedente}{av11-refs}\renewcommand{\Successivo}{av11-tools}
+\renewcommand{\Rimando}{av11-tools}\renewcommand{\TitoloLink}{Reading}
+\pdfbookmark[0]{Running the notebook}{avbook.start}
+\begin{frame}[label=av11-start]{Running the notebook}
+\Testata{33}{Running the notebook}
+\begin{LabContent}
+\LabHeading{azzurro}{Local environment}Use Python 3.11 or 3.12. Extract the archive and follow \texttt{LEGGIMI.md} to activate a virtual environment. From the extracted directory run these two commands.\par\medskip {\color{menta}\texttt{python\ -m\ pip\ install\ -r\ requirements.txt}\\\texttt{python\ -m\ jupyterlab}}\par\medskip \LabHeading{ambra}{Execution}Open the Italian or English notebook in the main folder. Run the cells in order. Code excerpts use definitions from earlier cells. Restart the kernel before changing languages.
+\end{LabContent}
+\end{frame}
+
+% SLIDE [av11-tools] — Reading the results
+\renewcommand{\ParteCorrente}{NOTEBOOK GUIDE}
+\renewcommand{\Precedente}{av11-start}\renewcommand{\Successivo}{av11-index}
+\renewcommand{\Rimando}{av11-intro}\renewcommand{\TitoloLink}{First topic}
+\pdfbookmark[1]{Reading the results}{avbook.tools}
+\begin{frame}[label=av11-tools]{Reading the results}
+\Testata{34}{Reading the results}
+\begin{LabContent}
+\LabHeading{azzurro}{Tables}The function \texttt{tabella} uses six decimal places. \texttt{mostra\_stato} lists components with probability above $10^{-10}$. Printed values may reflect rounding.\par\medskip \LabHeading{ambra}{Conventions}The function \texttt{disegna} uses \texttt{reverse\_bits=True} to order wires as in bit strings $q_{n-1}\cdots q_0$. Qubit 0 is least significant. Plot labels keep their leading zeros.\par\medskip The notebook sets \texttt{SEME\ =\ 20261105} for sampling. Amplitudes determine probabilities. Frequencies depend on the draws.
+\end{LabContent}
+\end{frame}
+\end{document}

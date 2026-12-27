@@ -22,6 +22,22 @@ Il laboratorio LAB 01 usa `Lab_01.tex` e `Lab_01_en.tex`, il medesimo archivio g
 
 [Avanzati 03 · Fourier, periodicità e stima della fase](../Slide/Avanzati_03/README.md) · [PDF italiano](../Slide/Avanzati_03/Avanzati_03.pdf) · [English PDF](../Slide/Avanzati_03/Avanzati_03_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_03/Avanzati_03_Notebook.zip) · [TeX IT](Avanzati_03.tex) · [TeX EN](Avanzati_03_en.tex)
 
+[Avanzati 04 · L’algoritmo di Shor per il numero 15](../Slide/Avanzati_04/README.md) · [PDF italiano](../Slide/Avanzati_04/Avanzati_04.pdf) · [English PDF](../Slide/Avanzati_04/Avanzati_04_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_04/Avanzati_04_Notebook.zip) · [TeX IT](Avanzati_04.tex) · [TeX EN](Avanzati_04_en.tex)
+
+[Avanzati 05 · BB84 e la scelta delle basi](../Slide/Avanzati_05/README.md) · [PDF italiano](../Slide/Avanzati_05/Avanzati_05.pdf) · [English PDF](../Slide/Avanzati_05/Avanzati_05_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_05/Avanzati_05_Notebook.zip) · [TeX IT](Avanzati_05.tex) · [TeX EN](Avanzati_05_en.tex)
+
+[Avanzati 06 · QKD e gestione delle chiavi](../Slide/Avanzati_06/README.md) · [PDF italiano](../Slide/Avanzati_06/Avanzati_06.pdf) · [English PDF](../Slide/Avanzati_06/Avanzati_06_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_06/Avanzati_06_Notebook.zip) · [TeX IT](Avanzati_06.tex) · [TeX EN](Avanzati_06_en.tex)
+
+[Avanzati 07 · Codifica superdensa ed entropia condizionata](../Slide/Avanzati_07/README.md) · [PDF italiano](../Slide/Avanzati_07/Avanzati_07.pdf) · [English PDF](../Slide/Avanzati_07/Avanzati_07_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_07/Avanzati_07_Notebook.zip) · [TeX IT](Avanzati_07.tex) · [TeX EN](Avanzati_07_en.tex)
+
+[Avanzati 08 · Il codice a tre qubit contro le inversioni](../Slide/Avanzati_08/README.md) · [PDF italiano](../Slide/Avanzati_08/Avanzati_08.pdf) · [English PDF](../Slide/Avanzati_08/Avanzati_08_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_08/Avanzati_08_Notebook.zip) · [TeX IT](Avanzati_08.tex) · [TeX EN](Avanzati_08_en.tex)
+
+[Avanzati 09 · Il codice a cinque qubit e le sedici sindromi](../Slide/Avanzati_09/README.md) · [PDF italiano](../Slide/Avanzati_09/Avanzati_09.pdf) · [English PDF](../Slide/Avanzati_09/Avanzati_09_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_09/Avanzati_09_Notebook.zip) · [TeX IT](Avanzati_09.tex) · [TeX EN](Avanzati_09_en.tex)
+
+[Avanzati 10 · Il codice di Steane a sette qubit](../Slide/Avanzati_10/README.md) · [PDF italiano](../Slide/Avanzati_10/Avanzati_10.pdf) · [English PDF](../Slide/Avanzati_10/Avanzati_10_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_10/Avanzati_10_Notebook.zip) · [TeX IT](Avanzati_10.tex) · [TeX EN](Avanzati_10_en.tex)
+
+[Avanzati 11 · Il codice di Shor a nove qubit](../Slide/Avanzati_11/README.md) · [PDF italiano](../Slide/Avanzati_11/Avanzati_11.pdf) · [English PDF](../Slide/Avanzati_11/Avanzati_11_en.pdf) · [Notebook IT/EN](../Slide/Avanzati_11/Avanzati_11_Notebook.zip) · [TeX IT](Avanzati_11.tex) · [TeX EN](Avanzati_11_en.tex)
+
 [Corso](../README.md) · [Dispense in PDF](../Slide/README.md) · [Standard grafico](../Slide/STANDARD_ARS_COMPUTANDI_QUANTICA.md) · [Indicazioni editoriali](../Slide/AGENTS.md)
 
 Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il suffisso `_en` indica la versione inglese. La sottocartella `comune` raccoglie ciò che i file condividono.
@@ -48,6 +64,22 @@ Sorgenti/
 ├── Avanzati_02_en.tex             Grover’s algorithm and uncomputation
 ├── Avanzati_03.tex                Fourier, periodicità e stima della fase
 ├── Avanzati_03_en.tex             Fourier, periodicity, and phase estimation
+├── Avanzati_04.tex                L’algoritmo di Shor per il numero 15
+├── Avanzati_04_en.tex             Shor’s algorithm for the number 15
+├── Avanzati_05.tex                BB84 e la scelta delle basi
+├── Avanzati_05_en.tex             BB84 and the choice of bases
+├── Avanzati_06.tex                QKD e gestione delle chiavi
+├── Avanzati_06_en.tex             QKD and the key supply
+├── Avanzati_07.tex                Codifica superdensa ed entropia condizionata
+├── Avanzati_07_en.tex             Superdense coding and conditional entropy
+├── Avanzati_08.tex                Il codice a tre qubit contro le inversioni
+├── Avanzati_08_en.tex             The three-qubit code for bit flips
+├── Avanzati_09.tex                Il codice a cinque qubit e le sedici sindromi
+├── Avanzati_09_en.tex             The five-qubit code and its sixteen syndromes
+├── Avanzati_10.tex                Il codice di Steane a sette qubit
+├── Avanzati_10_en.tex             The Steane code on seven qubits
+├── Avanzati_11.tex                Il codice di Shor a nove qubit
+├── Avanzati_11_en.tex             Shor’s code on nine qubits
 ├── comune/
 │   ├── grafici.tex                 disegni TikZ di tutti i moduli, etichette in due lingue
 │   ├── fonts/                      IBM Plex e Chakra Petch, con licenze
@@ -77,6 +109,14 @@ Per compilare le due lingue di un quaderno avanzato dalla radice della repositor
 | 01 | `python strumenti/compila.py --avanzato 1 --lingua tutte` | `av01:` | 13 |
 | 02 | `python strumenti/compila.py --avanzato 2 --lingua tutte` | `av02:` | 13 |
 | 03 | `python strumenti/compila.py --avanzato 3 --lingua tutte` | `av03:` | 16 |
+| 04 | `python strumenti/compila.py --avanzato 4 --lingua tutte` | `av04:` | 8 |
+| 05 | `python strumenti/compila.py --avanzato 5 --lingua tutte` | `av05:` | 8 |
+| 06 | `python strumenti/compila.py --avanzato 6 --lingua tutte` | `av06:` | 7 |
+| 07 | `python strumenti/compila.py --avanzato 7 --lingua tutte` | `av07:` | 9 |
+| 08 | `python strumenti/compila.py --avanzato 8 --lingua tutte` | `av08:` | 8 |
+| 09 | `python strumenti/compila.py --avanzato 9 --lingua tutte` | `av09:` | 9 |
+| 10 | `python strumenti/compila.py --avanzato 10 --lingua tutte` | `av10:` | 10 |
+| 11 | `python strumenti/compila.py --avanzato 11 --lingua tutte` | `av11:` | 11 |
 
 Occorre una distribuzione TeX recente (TeX Live, MacTeX o MiKTeX) con XeLaTeX e `latexmk`. I comandi seguenti si eseguono dalla cartella `Sorgenti`.
 
