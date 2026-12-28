@@ -55,8 +55,8 @@ Gli identificativi indicano la corrispondenza tematica. Ogni argomento del sito 
 
 ## Convenzioni ed esempi
 
-- [Pagina 11](Modulo_08.pdf#page=11) usa la coppia di parità 01, 12. Nella [tabella del Modulo 07](../Modulo_07/Modulo_07.pdf#page=64) si legge prima la coppia 21 e poi la 10. Per confrontare lo stesso errore si scambiano i due bit della sindrome.
-- [Pagina 26](Modulo_08.pdf#page=26) aggiunge un modello di errore comune con probabilità marginali fisse. Serve a isolare l’effetto delle correlazioni rispetto al modello di propagazione al vicino.
+- A [pagina 11](Modulo_08.pdf#page=11) numeriamo i fili da sinistra a destra con 0, 1, 2 e leggiamo le parità delle coppie 01 e 12. Nella [tabella del Modulo 07](../Modulo_07/Modulo_07.pdf#page=64) i fili erano numerati 2, 1, 0 e le coppie erano 21 e 10. In entrambi i moduli leggiamo prima la coppia di sinistra. Per la parola `100` la sindrome è quindi sempre `10`, sebbene il filo su cui intervenire si chiami ora 0 e prima si chiamasse 2.
+- A [pagina 25](Modulo_08.pdf#page=25) la propagazione al vicino porta l’errore per filo dal 10% al 14%. A [pagina 26](Modulo_08.pdf#page=26) usiamo invece un’unica estrazione per tutti i fili in metà delle prove. L’errore per filo resta al 10% e quello logico passa dal 2,8% al 6,4%. Le [pagine 65–67](Modulo_08.pdf#page=65) riprendono il confronto contando le inversioni simultanee.
 - [Pagine 30–31](Modulo_08.pdf#page=30) distinguono fra coppie di porte richieste e porte rumorose effettivamente eseguite. Le frequenze esemplificative e le durate ipotetiche sono indicate nel testo.
 - Per L8-17 e L8-27 il bilancio è un esercizio autonomo su una memoria a tre qubit. Le [pagine 38–39](Modulo_08.pdf#page=38) confrontano il numero di ausiliari e le [pagine 60–61](Modulo_08.pdf#page=60) calcolano il costo di dieci cicli.
 - Le [pagine 56–57](Modulo_08.pdf#page=56) distinguono i controlli di bit e di fase del codice a nove qubit. Gli ultimi due argomenti riguardano il confronto fra dati e previsioni e la relazione sulla memoria.
