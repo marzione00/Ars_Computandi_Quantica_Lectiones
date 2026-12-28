@@ -68,6 +68,15 @@ def petz(Y, sigma, Ks):
 # 1. Shannon entropy and prefix codes.
 printed(h(.375),.95443)
 printed(h(.2),.72193)
+# Pp. 9, 98–101. Contributi e conteggi / Contributions and expected counts.
+weights = np.array([.8, .2])
+check(-weights*np.log2(weights), [.257542, .464386], 5e-7)
+basis = np.array([[3., -1.], [1., 3.]])/np.sqrt(10)
+signals = np.array([[1., 0.], [.6, .8]])
+counts = 500 * (signals @ basis.T)**2
+check(counts, [[450, 50], [50, 450]])
+printed(1-h(1-np.trace(counts)/counts.sum()), .53100)
+printed(1-h(.2), .27807)
 check(H([.5,.25,.125,.125]),1.75)
 check(np.dot([.64,.16,.16,.04],[1,2,3,3])/2,.78)
 check(H([.5,.25,.125,.0625,.0625]),1.875)

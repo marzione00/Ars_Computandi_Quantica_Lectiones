@@ -102,6 +102,11 @@ def blocks():
             check(stats(n, m), [mean, success, sum(ordered[:2**m])])
     check(stats(2, 1), [.32, .32, .8])
     check(stats(4, 2), [1.1776, .5888, .7168])
+    # P. 77. Dividere prima di arrotondare / Divide before rounding.
+    block_mean = stats(8, 1)[0]
+    check(block_mean, 3.24100096)
+    check(block_mean/8, .40512512)
+    check(block_mean/8, .40513, .000005)
     check(stats(4, 3)[2], .896)
     check(stats(5, 2)[:2], [1.6, .672])
     check(stats(10, 5)[1], .6241861632)

@@ -253,8 +253,8 @@ window.VERIFICHE = {
     "L’esponente vale −4σ²/(8σ²) = −1/2. Quindi γ ≈ 0,607. Il modulo quadro è exp(−1) ≈ 0,368."
   ],
   "M2.22": [
-    "Un contatore segue una distribuzione di Poisson con media 3 per intervallo. Con quale probabilità si registra almeno un conteggio?",
-    "La probabilità di zero conteggi è exp(−3). L’evento complementare ha probabilità 1 − exp(−3) ≈ 0,950."
+    "Per i 1000 impulsi di pagina 314, con probabilità 0,003 per impulso, calcola la probabilità di almeno un conteggio e confrontala con l’approssimazione di Poisson di media 3.",
+    "Nella binomiale la probabilità di zero conteggi è 0,997¹⁰⁰⁰, quindi quella di almeno un conteggio è 1 − 0,997¹⁰⁰⁰ ≈ 0,95044. Con la Poisson di media 3 la probabilità di zero è exp(−3). Per complemento otteniamo 1 − exp(−3) ≈ 0,95021."
   ],
   "M2.23": [
     "Normalizza il ket 2|0⟩ + i|1⟩. Qual è la fase relativa della seconda ampiezza rispetto alla prima?",
@@ -614,7 +614,7 @@ window.VERIFICHE = {
   ],
   "M8.04": [
     "Quali parità danno 100 e 011 se leggi i fili nell’ordine 0, 1, 2?",
-    "In entrambe le parole i primi due bit differiscono e gli ultimi due coincidono. La sindrome è 10. Se si ammette una sola inversione, il recupero agisce sul filo 0."
+    "In entrambe le parole i primi due bit differiscono e gli ultimi due coincidono. La sindrome è 10. Se si ammette una sola inversione, il recupero agisce sul filo di sinistra. Qui è il filo 0, a pagina 64 del Modulo 07 era il filo 2. In entrambi i casi leggiamo prima la parità della coppia a sinistra."
   ],
   "M8.05": [
     "Quanto vale il tasso logico a tre qubit con inversioni indipendenti al 5% e recupero ideale?",
@@ -1218,7 +1218,7 @@ window.VERIFICHE = {
   ],
   "M14.03": [
     "Una lettura binaria simmetrica con errore 0,1 dà 0,9 bit per uso uniforme?",
-    "Il successo è 0,9. Per i bit sottraiamo l’entropia dell’errore da un bit. Il risultato è 1 − 0,46900 ≈ 0,53100 bit per uso."
+    "Le 900 risposte corrette attese su 1000 invii corrispondono a una probabilità di successo di 0,9. Per ricavare l’informazione mutua sottraiamo da un bit l’entropia dell’errore e otteniamo 1 − h₂(0,1) ≈ 0,53100 bit per uso."
   ],
   "M14.04": [
     "La matrice media ha traccia uno e determinante 0,16. Quali sono gli autovalori?",

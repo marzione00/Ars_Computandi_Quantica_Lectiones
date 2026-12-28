@@ -139,6 +139,11 @@ def check_long_blocks():
 
 def check_channels():
     check(1-h(.1),.53100,5e-6)
+    # Pp. 17, 59. Per uso di canale / Per channel use.
+    check(.75*(1-h(.1)), .39825, 5e-6)
+    # Strict inequalities require a nonempty open interval for r.
+    for rate, feasible in [(.40, True), (.49, True), (.50, False), (.52, False)]:
+        assert (.25 < .75-rate) == feasible
     f=lambda q:h(.64*q)-h(.36*q)
     # Independent optimization without using the derivative in the slides.
     lo,hi=0.,1.

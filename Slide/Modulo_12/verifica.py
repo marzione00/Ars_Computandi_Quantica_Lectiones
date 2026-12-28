@@ -141,6 +141,14 @@ for lo,hi,bits,fid in [(20,60,174,.99935422),(30,50,159,.87839379)]:
 # 8. Wilde's example, the twenty-signal block and two shared pairs.
 p=(1-1/sqrt(2))/2
 printed(h(p),.60088)
+# P. 130. Entropia della lettura e informazione mutua / Readout entropy and mutual information.
+given = (h(0) + h(.5))/2
+printed(h(.25), .81128)
+printed(h(.25) - given, .31128)
+# P. 137. All allowed memory sizes for an eight-qubit block.
+for m in range(9):
+    close(top(8, 2**m, .5), 2**(m-8))
+    close(top(8, 2**m, 0), 1.)
 printed(top(4,5,p),.89507)
 printed(top(4,8,p)**2,.88725)
 printed(-p*log2(p),.40588)

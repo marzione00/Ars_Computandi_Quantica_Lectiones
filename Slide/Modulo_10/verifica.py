@@ -99,6 +99,11 @@ L = [(K[0]+sign*K[1])/np.sqrt(2) for sign in [1,-1]]
 check(channel(L,rho),channel(K,rho))
 check([np.linalg.norm(k @ plus)**2 for k in L],[.8,.2])
 check(overlap(b,.9*proj(b)+.1*proj(Z@b)),.90784)
+# Pp. 18, 108. Stessa statistica in X, diversa in Z / Same X statistics, different Z statistics.
+damped = channel(K, proj(b))
+dephased = .9*proj(b) + .1*proj(Z @ b)
+check([overlap(plus, state) for state in (damped, dephased)], [.884, .884])
+check([overlap(one, state) for state in (damped, dephased)], [.4096, .64])
 
 # 7. Complementary maps and flagged erasure.
 for g in np.linspace(0,1,101):

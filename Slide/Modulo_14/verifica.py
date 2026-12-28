@@ -90,6 +90,10 @@ def packing():
     for op, effect in zip(ops, effects):
         check(np.trace(effect @ op/2), .75)
     check([.0402+(m-1)/256 for m in (8, 16, 17)], [.06754375, .09879375, .1027])
+    # P. 71. Percentuale arrotondata per eccesso / Round the bound upwards.
+    percent = 100*(.0402 + 4*(8-1)/1024)
+    check(percent, 6.754375)
+    check(np.ceil(percent*1000)/1000, 6.755)
     outside = sum(comb(1000, j)*4**(1000-j) for j in range(1001)
                   if not 150 <= j <= 250) / 5**1000
     check(outside, .00006903606882216191)

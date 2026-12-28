@@ -128,6 +128,9 @@ def dephasing():
             check(np.linalg.det(env), .0324)
             check([1-h(a), joint, time], [.531004, .257229, .249039], 6e-7)
             check(100*(joint/time-1), 3.29, .005)
+            # P. 89. Tassi non arrotondati / Unrounded rates.
+            check(10000*(joint-time), 81.898589, 5e-7)
+            check(10000*(joint-time), 81.899, .0005)
         if a == .25:
             check(round(5000*(joint-time)), 21)
         print(f"06  a = {a:.2f}   C = {1-h(a):.6f}   Q = {joint:.6f}   "
