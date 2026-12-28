@@ -139,7 +139,7 @@
 \node[anchor=center] at (946,279){\adjustbox{width=520\ACQu}{\Grafico{av02:cover}}};
 \Scrivi{51}{206}{56}{chiaro}{\TitoliACQ Grover’s algorithm}
 \Scrivi{52}{292}{45}{azzurro}{\TitoliACQ and uncomputation}
-\Scrivi{55}{433}{29}{testo}{\parbox{569\ACQu}{\raggedright How two work qubits affect interference among eight candidates.}}
+\Scrivi{55}{433}{29}{testo}{\parbox{569\ACQu}{\raggedright Restoring the two work qubits changes the interference among the eight candidates.}}
 \Scrivi[center]{947}{457}{26}{menta}{$\displaystyle V^\dagger Z_t V\ket{00\,x}=(-1)^{f(x)}\ket{00\,x}$}
 \Scrivi{55}{554}{23}{menta}{\ttfamily \hyperlink{av02-index}{Contents $\rightarrow$}}
 \Linea[griglia]{54}{613}{1226}{613}{2}
@@ -192,13 +192,13 @@ With the ideal phase oracle, two reflections take the angle from $\pi/6$ to $\pi
 
 % CAPITOLO 01 / REGISTERS
 
-% SLIDE [av02-map] — Reading the five qubits
+% SLIDE [av02-map] — Ordering the three data qubits and the two ancillas
 \renewcommand{\ParteCorrente}{01 / REGISTERS}
 \renewcommand{\Precedente}{av02-plane}\renewcommand{\Successivo}{av02-compute}
 \renewcommand{\Rimando}{av02-example}\renewcommand{\TitoloLink}{Example}
-\pdfbookmark[0]{Reading the five qubits}{avbook.map}
-\begin{frame}[label=av02-map]{Reading the five qubits}
-\Testata{4}{Reading the five qubits}
+\pdfbookmark[0]{Ordering the three data qubits and the two ancillas}{avbook.map}
+\begin{frame}[label=av02-map]{Ordering the three data qubits and the two ancillas}
+\Testata{4}{Ordering the three data qubits and the two ancillas}
 \begin{LabContent}
 Wires $q_2,q_1,q_0$ hold candidate $x$. Wires $q_3$ and $q_4$ start at zero and store $a=x_2\oplus x_1$ and $t=a\land x_0$, respectively.\LabFigLarge{map}{188}\par\medskip Qiskit displays $\ket{t\,a\,x_2x_1x_0}$. In the figure, the prefix $11$ holds the temporary results and the suffix $101$ identifies the candidate.\par\medskip With data first, the notebook writes the input as $\ket{x}\ket{00}$. In the circuit’s bit strings, the same input reads $\ket{00\,x}$.
 \end{LabContent}
@@ -242,13 +242,13 @@ Prefix $10$ is impossible because $t=1$ requires $a=1$.\end{minipage}
 \end{LabContent}
 \end{frame}
 
-% SLIDE [av02-basis-code] — Reconstructing the table in Qiskit
+% SLIDE [av02-basis-code] — The verifier’s truth table in Qiskit
 \renewcommand{\ParteCorrente}{01 / REGISTERS}
 \renewcommand{\Precedente}{av02-truth}\renewcommand{\Successivo}{av02-example}
 \renewcommand{\Rimando}{av02-truth}\renewcommand{\TitoloLink}{Outputs}
-\pdfbookmark[1]{Reconstructing the table in Qiskit}{avbook.basis-code}
-\begin{frame}[label=av02-basis-code]{Reconstructing the table in Qiskit}
-\Testata{7}{Reconstructing the table in Qiskit}
+\pdfbookmark[1]{The verifier’s truth table in Qiskit}{avbook.basis-code}
+\begin{frame}[label=av02-basis-code]{The verifier’s truth table in Qiskit}
+\Testata{7}{The verifier’s truth table in Qiskit}
 \begin{LabContent}
 The five-qubit space has dimension $2^5=32$. Indices 0 through 7 prepare only labels whose two most significant bits are zero.\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{for\ x\ in\ range(8):}\\\hspace*{4ex}\texttt{ingresso\ =\ Statevector.from\_int(x,\ 32)}\\\hspace*{4ex}\texttt{uscita\ =\ ingresso.evolve(V)}\\\hspace*{4ex}\texttt{indice\ =\ int(np.argmax(uscita.probabilities()))}\\\hspace*{4ex}\texttt{a\ =\ (indice\ >>\ 3)\ \&\ 1}\\\hspace*{4ex}\texttt{t\ =\ (indice\ >>\ 4)\ \&\ 1}\par}\smallskip \par\medskip For each basis input, $V$ produces a single label with probability one. The function \texttt{argmax} returns its index. A right shift followed by a mask of 1 extracts the requested bit.
 \end{LabContent}
@@ -305,25 +305,25 @@ Gate $Z_t$ acts on wire $q_4$. It preserves the label and multiplies the amplitu
 \end{LabContent}
 \end{frame}
 
-% SLIDE [av02-switch] — One parameter distinguishes the two circuits
+% SLIDE [av02-switch] — The uncomputation parameter in the oracle circuit
 \renewcommand{\ParteCorrente}{02 / PHASE MARKING}
 \renewcommand{\Precedente}{av02-inverse}\renewcommand{\Successivo}{av02-factor}
 \renewcommand{\Rimando}{av02-inverse}\renewcommand{\TitoloLink}{Circuit}
-\pdfbookmark[1]{One parameter distinguishes the two circuits}{avbook.switch}
-\begin{frame}[label=av02-switch]{One parameter distinguishes the two circuits}
-\Testata{12}{One parameter distinguishes the two circuits}
+\pdfbookmark[1]{The uncomputation parameter in the oracle circuit}{avbook.switch}
+\begin{frame}[label=av02-switch]{The uncomputation parameter in the oracle circuit}
+\Testata{12}{The uncomputation parameter in the oracle circuit}
 \begin{LabContent}
 \par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{def\ oracolo\_con\_ausiliari(ripristina=True):}\\\hspace*{4ex}\texttt{qc\ =\ QuantumCircuit(5)}\\\hspace*{4ex}\texttt{qc.compose(V,\ inplace=True)}\\\hspace*{4ex}\texttt{qc.z(4)}\\\hspace*{4ex}\texttt{if\ ripristina:}\\\hspace*{8ex}\texttt{qc.compose(V.inverse(),\ inplace=True)}\\\hspace*{4ex}\texttt{return\ qc}\par}\smallskip \par\medskip With \texttt{True} the circuit applies $V$, $Z_t$, and $V^\dagger$. With \texttt{False} it stops after $Z_t$. Prepare both states from the same initial vector.\par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{pulito\ =\ s0.evolve(oracolo\_con\_ausiliari(True))}\\\hspace*{0ex}\texttt{sporco\ =\ s0.evolve(oracolo\_con\_ausiliari(False))}\par}\smallskip 
 \end{LabContent}
 \end{frame}
 
-% SLIDE [av02-factor] — When the ancilla state factors out
+% SLIDE [av02-factor] — Separability of the work and data registers
 \renewcommand{\ParteCorrente}{02 / PHASE MARKING}
 \renewcommand{\Precedente}{av02-switch}\renewcommand{\Successivo}{av02-diff}
 \renewcommand{\Rimando}{av02-sectors}\renewcommand{\TitoloLink}{Sectors}
-\pdfbookmark[1]{When the ancilla state factors out}{avbook.factor}
-\begin{frame}[label=av02-factor]{When the ancilla state factors out}
-\Testata{13}{When the ancilla state factors out}
+\pdfbookmark[1]{Separability of the work and data registers}{avbook.factor}
+\begin{frame}[label=av02-factor]{Separability of the work and data registers}
+\Testata{13}{Separability of the work and data registers}
 \begin{LabContent}
 \LabHeading{azzurro}{With uncomputation}Every string starts with $00$. The coefficients of $\ket{00011}$ and $\ket{00101}$ are $-c$. The other six coefficients are $+c$.
 \[\ket{\Psi_{\mathrm{A}}}=\ket{00}\otimes\left(c\sum_x(-1)^{f(x)}\ket{x}\right).\]\LabHeading{ambra}{Without uncomputation}Write $r(x)=f(x)\,a(x)$ for the pair of work bits. The prefix now depends on $x$ and stays inside the sum.
@@ -464,13 +464,13 @@ For a fixed prefix $r=ta$, let $A_{r,x}$ be the amplitude of $\ket{r\,x}$. The m
 \end{LabContent}
 \end{frame}
 
-% SLIDE [av02-normalize] — Checking the rejected outcomes
+% SLIDE [av02-normalize] — Probabilities of outcomes that fail the predicate
 \renewcommand{\ParteCorrente}{04 / ANCILLA SECTORS}
 \renewcommand{\Precedente}{av02-solution}\renewcommand{\Successivo}{av02-trace}
 \renewcommand{\Rimando}{av02-distribution}\renewcommand{\TitoloLink}{Table}
-\pdfbookmark[1]{Checking the rejected outcomes}{avbook.normalize}
-\begin{frame}[label=av02-normalize]{Checking the rejected outcomes}
-\Testata{23}{Checking the rejected outcomes}
+\pdfbookmark[1]{Probabilities of outcomes that fail the predicate}{avbook.normalize}
+\begin{frame}[label=av02-normalize]{Probabilities of outcomes that fail the predicate}
+\Testata{23}{Probabilities of outcomes that fail the predicate}
 \begin{LabContent}
 \LabHeading{azzurro}{Four outcomes with probability $1/16$}For $000$, $001$, $110$, and $111$, sector $00$ contributes zero amplitude. The other two occupied sectors contribute with opposite signs.
 \[P(000)=0+|c/2|^2+|-c/2|^2=1/32+1/32=1/16.\]\LabHeading{ambra}{Four outcomes with probability $3/16$}Outcomes $010$ and $100$ add a contribution $|c|^2=1/8$ and reach the same probability as solutions $011$ and $101$. Only two of these four outcomes satisfy the predicate.
@@ -511,13 +511,13 @@ Without uncomputation, the three nonzero rows before diffusion have disjoint sup
 \end{LabContent}
 \end{frame}
 
-% SLIDE [av02-trace-code] — Purity and success describe different properties
+% SLIDE [av02-trace-code] — Register purity and success probability
 \renewcommand{\ParteCorrente}{FURTHER STUDY}
 \renewcommand{\Precedente}{av02-purity}\renewcommand{\Successivo}{av02-resources}
 \renewcommand{\Rimando}{av02-purity}\renewcommand{\TitoloLink}{Purity}
-\pdfbookmark[1]{Purity and success describe different properties}{avbook.trace-code}
-\begin{frame}[label=av02-trace-code]{Purity and success describe different properties}
-\Testata{26}{Purity and success describe different properties}
+\pdfbookmark[1]{Register purity and success probability}{avbook.trace-code}
+\begin{frame}[label=av02-trace-code]{Register purity and success probability}
+\Testata{26}{Register purity and success probability}
 \begin{LabContent}
 \par\smallskip{\color{menta}\Corpo{24}\setlength{\parskip}{0pt}\ttfamily \hspace*{0ex}\texttt{rho\_dati\ =\ partial\_trace(sv,\ [3,\ 4])}\\\hspace*{0ex}\texttt{rho\_aux\ =\ partial\_trace(sv,\ [0,\ 1,\ 2])}\\\hspace*{0ex}\texttt{p00\ =\ rho\_aux.probabilities()[0]}\\\hspace*{0ex}\texttt{purezza\ =\ float(np.trace(rho\_dati.data\ @\ rho\_dati.data).real)}\par}\smallskip \par\medskip The list passed to \texttt{partial\_trace} specifies the qubits to trace out. The operator \texttt{@} performs matrix multiplication. Before diffusion, $P(ta=00)$ is 1 with uncomputation and $1/2$ without it.\par\medskip Without uncomputation, purity is already $3/8$ before diffusion, when success is $2/8$. The data unitary preserves purity and raises success to $3/8$. Their numerical agreement is specific to this example.
 \end{LabContent}
@@ -525,13 +525,13 @@ Without uncomputation, the three nonzero rows before diffusion have disjoint sup
 
 % CAPITOLO RESOURCES
 
-% SLIDE [av02-resources] — The cost of restoring two ancillas
+% SLIDE [av02-resources] — Cost of restoring the two ancillas
 \renewcommand{\ParteCorrente}{RESOURCES}
 \renewcommand{\Precedente}{av02-trace-code}\renewcommand{\Successivo}{av02-exercises}
 \renewcommand{\Rimando}{av02-inverse}\renewcommand{\TitoloLink}{Inverse}
-\pdfbookmark[0]{The cost of restoring two ancillas}{avbook.resources}
-\begin{frame}[label=av02-resources]{The cost of restoring two ancillas}
-\Testata{27}{The cost of restoring two ancillas}
+\pdfbookmark[0]{Cost of restoring the two ancillas}{avbook.resources}
+\begin{frame}[label=av02-resources]{Cost of restoring the two ancillas}
+\Testata{27}{Cost of restoring the two ancillas}
 \begin{LabContent}
 We count preparation, one phase oracle call, and diffusion. Both circuits use three data qubits and two work qubits. The counts precede compilation for a particular device.
 \[\begin{array}{l r r r r r r}
@@ -544,13 +544,13 @@ We count preparation, one phase oracle call, and diffusion. Both circuits use th
 
 % CAPITOLO EXERCISES
 
-% SLIDE [av02-exercises] — Two predictions to test
+% SLIDE [av02-exercises] — Exercises on the inverse circuit and the phase of 101
 \renewcommand{\ParteCorrente}{EXERCISES}
 \renewcommand{\Precedente}{av02-resources}\renewcommand{\Successivo}{av02-ex-identity}
 \renewcommand{\Rimando}{av02-summary}\renewcommand{\TitoloLink}{Summary}
-\pdfbookmark[0]{Two predictions to test}{avbook.exercises}
-\begin{frame}[label=av02-exercises]{Two predictions to test}
-\Testata{28}{Two predictions to test}
+\pdfbookmark[0]{Exercises on the inverse circuit and the phase of 101}{avbook.exercises}
+\begin{frame}[label=av02-exercises]{Exercises on the inverse circuit and the phase of 101}
+\Testata{28}{Exercises on the inverse circuit and the phase of 101}
 \begin{LabContent}
 \LabHeading{azzurro}{1. A computation followed by its inverse}Remove $Z_t$ from the complete circuit. Apply $V^\dagger V$ to the uniform preparation and determine the final ancilla values and amplitude signs.\par\medskip \hyperlink{av02-ex-identity}{\textcolor{azzurro}{Solution 1}}\par\bigskip \LabHeading{ambra}{2. A single candidate}Trace $101$ through $V$, $Z_t$, and $V^\dagger$. Compare the resulting state with the same component of the uniform superposition. When does the sign affect interference?\par\medskip \hyperlink{av02-ex-single}{\textcolor{azzurro}{Solution 2}}
 \end{LabContent}
@@ -584,15 +584,15 @@ We count preparation, one phase oracle call, and diffusion. Both circuits use th
 
 % CAPITOLO SUMMARY
 
-% SLIDE [av02-summary] — What remains in the work register
+% SLIDE [av02-summary] — Effect of the work register on interference
 \renewcommand{\ParteCorrente}{SUMMARY}
 \renewcommand{\Precedente}{av02-ex-single}\renewcommand{\Successivo}{av02-refs}
 \renewcommand{\Rimando}{av02-solution}\renewcommand{\TitoloLink}{Contributions}
-\pdfbookmark[0]{What remains in the work register}{avbook.summary}
-\begin{frame}[label=av02-summary]{What remains in the work register}
-\Testata{31}{What remains in the work register}
+\pdfbookmark[0]{Effect of the work register on interference}{avbook.summary}
+\begin{frame}[label=av02-summary]{Effect of the work register on interference}
+\Testata{31}{Effect of the work register on interference}
 \begin{LabContent}
-Uncomputation leaves the phase on the candidates and returns the work register to the same state for every label. The diffuser can then combine all eight amplitudes in one sector.
+Uncomputation returns the work register to the same state for all candidates while preserving the phase of each amplitude, so the diffuser can combine all eight amplitudes in a single sector.
 \[\begin{array}{l c c}
  &\text{With uncomputation}&\text{Without uncomputation}\\\hline
 P(ta=00)&1&1/2\\
@@ -630,13 +630,13 @@ P(f=1)\ \text{after }D&1&3/8
 \end{LabContent}
 \end{frame}
 
-% SLIDE [av02-tools] — Reading the tables and circuits
+% SLIDE [av02-tools] — Reading tables and circuit diagrams
 \renewcommand{\ParteCorrente}{READING GUIDE}
 \renewcommand{\Precedente}{av02-start}\renewcommand{\Successivo}{av02-index}
 \renewcommand{\Rimando}{av02-start}\renewcommand{\TitoloLink}{Setup}
-\pdfbookmark[1]{Reading the tables and circuits}{avbook.tools}
-\begin{frame}[label=av02-tools]{Reading the tables and circuits}
-\Testata{34}{Reading the tables and circuits}
+\pdfbookmark[1]{Reading tables and circuit diagrams}{avbook.tools}
+\begin{frame}[label=av02-tools]{Reading tables and circuit diagrams}
+\Testata{34}{Reading tables and circuit diagrams}
 \begin{LabContent}
 \LabHeading{azzurro}{Amplitudes and probabilities}The function \texttt{tabella} displays six decimal places. The function \texttt{mostra\_stato} lists components with probability above $10^{-10}$. An omitted term can have a small numerical residual.\par\medskip The function \texttt{grafico\_probabilita} retains the leading zeros in bit strings. The chart in section 3 compares the two exact success probabilities.\par\medskip \LabHeading{ambra}{Wire order}The function \texttt{disegna} uses \texttt{reverse\_bits=True} to draw the wires from highest to lowest index. The display follows the labels $\ket{q_{n-1}\cdots q_0}$ and the gates still act on the same qubits.
 \end{LabContent}
