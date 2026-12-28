@@ -132,4 +132,81 @@ check(Fe(kraus(.75),I/2),.5625)
 Rz = np.diag([1,.8+.6j])
 check(abs(np.vdot(plus,Rz @ Rz @ plus))**2,.64)
 check(.9**2+.1**2,.82)
+
+# Pp. 7–18, 24–29. Stesso ingresso, tre calcoli / one input, three calculations.
+atom, field = reduced(V @ one)
+check([atom[1, 1], field[1, 1], np.trace(atom @ atom)], [.64, .36, .5392])
+atom, field = reduced(V @ b)
+check(atom, damped)
+check([field[1, 1], atom[1, 1], atom[0, 1]], [.2304, .4096, .384])
+check(atom[1, 1] + field[1, 1], abs(b[1])**2)
+check(overlap(plus, atom), overlap(b, effect))
+check(np.linalg.eigvalsh(effect), [.1, .9])
+check(np.linalg.det(channel(K, rho)), .107264)
+check(channel(K, I / 2), np.diag([.68, .32]))
+check(np.linalg.eigvalsh(Bp), (1 + np.array([-1, 1])*np.sqrt(.7696))/2)
+
+# Pp. 38–54. Preparazioni e soglia CP / preparations and CP threshold.
+check((channel(K, proj(plus)) + channel(K, proj(minus)))/2, (B0+B1)/2)
+for eta, low, high in [(.30, .025, .325), (.36, -.02, .34)]:
+    test = eta*W + (1-eta)*np.eye(4)/4
+    check(np.linalg.eigvalsh(test), [low, high, high, high])
+check(.3*(rho + X@rho@X + Z@rho@Z) + .1*I/2, .30*rho.T + .70*I/2)
+
+# Pp. 60–72. Blocchi e tomografia / blocks and tomography.
+bad = np.diag([1.2, 0., .3, .5])
+check(np.trace(bad), 2)
+check(np.trace(bad.reshape(2, 2, 2, 2), axis1=1, axis2=3), np.diag([1.2, .8]))
+check(np.trace((J/2).reshape(2, 2, 2, 2), axis1=0, axis2=2), channel(K, I/2))
+for state, counts in [(Bp, [900, 500, 680]), (Bi, [500, 900, 680])]:
+    check([1000*overlap(v, state) for v in [plus, ip, zero]], counts)
+estimate = (I + X + .08*Y + .06*Z)/2
+check(np.linalg.eigvalsh(estimate)[0], (1-np.sqrt(1.01))/2)
+for state, row in [(one, [.25, .5, .5]), (plus, [.125, .75, .5]), (ip, [.125, .5, .75])]:
+    check([overlap(v, channel(kraus(.75), proj(state))) for v in [one, plus, ip]], row)
+
+# Pp. 73–90. Purificazioni e fasi / purifications and phases.
+check(reduced(u)[1], np.diag([.8, .2]))
+check(abs(np.vdot(u, np.kron(X, I) @ u)), 0)
+check(reduced(cr)[0], np.array([[2, 1j], [-1j, 1]])/3)
+check(reduced(cr)[1], np.array([[1, -1j], [1j, 2]])/3)
+check(reduced(w)[1], np.diag([.36, .64]))
+check(np.trace(reduced(w)[1] @ reduced(w)[1]), .5392)
+
+# Pp. 94–108. Due estensioni unitarie / two unitary extensions.
+controlled_ry = np.eye(4)
+controlled_ry[2:, 2:] = [[.8, -.6], [.6, .8]]
+circuit = np.eye(4)[[0, 3, 2, 1]] @ controlled_ry
+check(circuit[:, [0, 2]], U[:, [0, 2]])
+check([.01*np.linalg.norm(gate[2:, 1])**2 for gate in (U, circuit)], [.0036, .01])
+post = [op @ plus for op in L]
+check([abs(v[1])**2 / np.vdot(v, v) for v in post], [.2, .8])
+check(sum(proj(v) for v in post), Bp)
+check(1-overlap(b, dephased), .09216)
+check(overlap(plus, proj(b)), .98)
+
+# Pp. 111–126. Distanza di traccia e perdite / trace distance and losses.
+for g, rates in [(.36, [.90, .82]), (.64, [.80, .68])]:
+    for (x, y), rate in zip([(plus, minus), (zero, one)], rates):
+        diff = channel(kraus(g), proj(x)-proj(y))
+        check(.5 + np.linalg.norm(diff, ord='nuc')/4, rate)
+check(channel(kraus(.4375), Bp), reduced(V @ plus)[1])
+
+check(overlap(plus, channel(kraus(.5), proj(plus))), .5+1/(2*np.sqrt(2)))
+check(.25+.75*(2/3), .75)
+check(.125/(.5+.125), .2)
+check([1-700/1300, 1350/2000, 1650/2000], [6/13, .675, .825])
+
+# Pp. 127–141. Dalla misura di Bell allo spettro / Bell test to spectrum.
+for p in np.linspace(0, 1, 51):
+    signal = np.array([np.sqrt(1-p), 1j*np.sqrt(p)])
+    check(overlap(signal, channel(K, proj(signal))), 1-.04*p-.32*p*p)
+check(overlap(one, channel([.9*I, np.sqrt(.19)*X], proj(one))) - overlap(one, B1), .17)
+check([overlap(ip, proj(Rz @ plus)), overlap(ip, .9*proj(plus)+.1*proj(minus))], [.8, .5])
+fraction = 5625/10000
+survival = (2*np.sqrt(fraction)-1)**2
+check(survival, .25)
+check((2*fraction+1)/3, (1+survival+4*.75)/6)
+check(np.linalg.eigvalsh(choi(kraus(1-survival))/2), [0, 0, .375, .625])
+
 print("Modulo 10 · 8/8 OK")

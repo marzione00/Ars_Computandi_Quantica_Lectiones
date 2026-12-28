@@ -21,6 +21,13 @@ La guida alla lettura si trova a pagina 142. A pagina 143 si può scegliere cias
 
 The reading guide is on page 142. Page 143 links to all eight exercises and their worked solutions. Page 144 gives sources and conventions.
 
+## Due percorsi numerici · Two numerical examples
+
+- Nella [soluzione 1](Modulo_10.pdf#page=18) il decadimento porta la probabilità di leggere il segno positivo in X a 0,884. Nella [soluzione 6](Modulo_10.pdf#page=108) un errore nel messaggio di correzione dà la stessa probabilità. Misurando in Z possiamo distinguere le due uscite, perché la probabilità di uno è rispettivamente 0,4096 e 0,64.
+- In [Solution 1](Modulo_10_en.pdf#page=18) damping brings the probability of a plus outcome in X to 0.884. In [Solution 6](Modulo_10_en.pdf#page=108) errors in the correction message give the same probability. A Z measurement distinguishes the distributions, since the probabilities of one are 0.4096 and 0.64, respectively.
+- A [pagina 72](Modulo_10.pdf#page=72) la matrice di Choi ha autovalori non nulli 1,25 e 0,75. A [pagina 141](Modulo_10.pdf#page=141) dividiamo per due per ottenere i pesi 0,625 e 0,375 dello stato della coppia, da cui parte il [Modulo 11](../Modulo_11/Modulo_11.pdf#page=2).
+- On [page 72](Modulo_10_en.pdf#page=72) the nonzero Choi eigenvalues are 1.25 and 0.75. On [page 141](Modulo_10_en.pdf#page=141) we divide by two to obtain the weights 0.625 and 0.375 of the pair state used at the start of [Module 11](../Modulo_11/Modulo_11_en.pdf#page=2).
+
 [Verifica numerica](verifica.py) · [Corso](../../README.md)
 
 Marzio De Corato e Danilo Bruschi · Università degli Studi di Milano · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
