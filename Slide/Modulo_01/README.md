@@ -8,7 +8,7 @@ Il punto di partenza è la previsione del moto di una pallina. Segui prima l’e
 
 | Capitolo | Argomento | Pagine |
 | --- | --- | ---: |
-| Apertura | [Come si costruisce una previsione](Modulo_01.pdf#page=1) | 1–12 |
+| Apertura | [La costruzione di una previsione](Modulo_01.pdf#page=1) | 1–12 |
 | 01 · La simulazione classica | [Stato, posizione, velocità e metodo di Eulero](Modulo_01.pdf#page=13) | 13–45 |
 |  | [Ripresa del calcolo e incertezza iniziale](Modulo_01.pdf#page=46) | 46–53 |
 | 02 · La simulazione statistica | [Moneta, molecole e distribuzione dei risultati](Modulo_01.pdf#page=54) | 54–67 |
@@ -30,7 +30,7 @@ Il punto di partenza è la previsione del moto di una pallina. Segui prima l’e
 |  | [Perdita di coerenza e scala temporale](Modulo_01.pdf#page=294) | 294–303 |
 | 09 · Informazione e irreversibilità | [Informazione, memoria e irreversibilità](Modulo_01.pdf#page=304) | 304–311 |
 | 10 · Il progetto di simulazione | [Sintesi e prove su un campione finito](Modulo_01.pdf#page=312) | 312–328 |
-| 11 · Come si costruisce un computer quantistico | [Dal programma ai dispositivi](Modulo_01.pdf#page=329) | 329–332 |
+| 11 · Realizzazione fisica di un computer quantistico | [Dal programma ai dispositivi](Modulo_01.pdf#page=329) | 329–332 |
 |  | [Confinamento degli ioni e livelli interni](Modulo_01.pdf#page=333) | 333–338 |
 |  | [Impulsi, fase e lettura dello ione](Modulo_01.pdf#page=339) | 339–348 |
 |  | [Moto collettivo e porte fra ioni](Modulo_01.pdf#page=349) | 349–354 |

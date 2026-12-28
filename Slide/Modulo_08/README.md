@@ -41,7 +41,7 @@ Gli identificativi indicano la corrispondenza tematica. Ogni argomento del sito 
 | L8-17 | M8.17 | [Le risorse di una memoria logica](Modulo_08.pdf#page=38) | 38–39 |
 | L8-18 | M8.18 | [Il resoconto di una simulazione](Modulo_08.pdf#page=40) | 40–41 |
 | L8-19 | M8.19 | [Il ramo di controllo](Modulo_08.pdf#page=42) | 42–44 |
-| L8-20 | M8.20 | [Quando il codice protegge dal rumore sbagliato](Modulo_08.pdf#page=45) | 45–46 |
+| L8-20 | M8.20 | [Codice di correzione e modello di rumore](Modulo_08.pdf#page=45) | 45–46 |
 | L8-21 | M8.21 | [Una sindrome che rivela il dato](Modulo_08.pdf#page=47) | 47–48 |
 | L8-22 | M8.22 | [La normalizzazione di un canale](Modulo_08.pdf#page=49) | 49–50 |
 | L8-23 | M8.23 | [Il significato della soglia](Modulo_08.pdf#page=51) | 51–52 |
