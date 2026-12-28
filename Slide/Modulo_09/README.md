@@ -21,6 +21,10 @@ La guida alla lettura si trova a pagina 146. A pagina 147 si può scegliere cias
 
 The reading guide is on page 146. Page 147 links to all eight exercises and their worked solutions. Page 148 gives sources and conventions.
 
-[Verifica numerica](verifica.py) · [Corso](../../README.md)
+Alle pagine 8–10 e 27–28 la scelta della base riduce gli errori attesi da 180 a 100 per mille invii. Le pagine 126–130 riprendono gli stessi conteggi per ricavare l’informazione mutua e confrontarla con la quantità di Holevo.
+
+On pages 8–10 and 27–28, changing the measurement basis reduces the expected error count from 180 to 100 per thousand trials. Pages 126–130 use the same counts to compute the mutual information and compare it with the Holevo quantity.
+
+[Verifica numerica](verifica.py) · [Controlli integrativi / Supplementary checks](verifica_esempi.py) · [Corso](../../README.md)
 
 Marzio De Corato e Danilo Bruschi · Università degli Studi di Milano · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
