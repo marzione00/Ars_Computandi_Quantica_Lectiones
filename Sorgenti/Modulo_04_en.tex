@@ -226,7 +226,7 @@ The measurement distributions for the two functions are compared on p. 157.%
 \hypertarget{Outline0.2.1.3}{}
 \Testata{3}{\insertframetitle}
 \Lezione{%
-In this module the bits are numbered from the right, starting from zero. In $x=x_{n-1}\cdots x_0$, the bit $x_0$ is the last on the right. The product $s\cdot x$ is computed modulo two. For two bits we obtain
+On page 131 of Module 03 the two-bit parity circuit always gave 11. We now want to find which bits enter the parity. We number positions from the right, so the rightmost bit of $x=x_{n-1}\cdots x_0$ is $x_0$. Computing $s\cdot x$ modulo two for two bits gives
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}s=s_1s_0,\quad x=x_1x_0,\quad f_s(x)=s_1x_1\oplus s_0x_0.\\[3pt]s_j=0\Rightarrow s_jx_j=0,\qquad s_j=1\Rightarrow s_jx_j=x_j.\end{aligned}}%
@@ -234,7 +234,7 @@ In this module the bits are numbered from the right, starting from zero. In $x=x
 \Schema{\Grafico{m04:bvs:Relation}{$s_1\quad s_0$}{Bits included in the parity}{$s_1x_1\oplus s_0x_0$}}%
 }%
 }{%
-The symbol $\oplus$ denotes XOR. The parity depends on $x_j$ exactly when $s_j=1$.%
+In addition modulo two, denoted by $\oplus$, each coefficient selects whether to include the corresponding bit. The value of $x_j$ matters precisely when $s_j=1$.%
 }
 \note{%
 $x=x_1x_0$ is the input and $s=s_1s_0$ contains the two coefficients sought. $\oplus$ is XOR: $0\oplus0=1\oplus1=0$, $0\oplus1=1\oplus0=1$. Parity: 0 for an even number of 1 bits, 1 for an odd number.%
@@ -247,7 +247,7 @@ $x=x_1x_0$ is the input and $s=s_1s_0$ contains the two coefficients sought. $\o
 \begin{frame}[label=M4.003]{The function with coefficients 10}
 \Testata{4}{\insertframetitle}
 \Lezione{%
-To check the calculations we fix $s=10$, so $f(x_1x_0)=x_1$. The algorithm knows the form of the function and can query the oracle. It must derive the coefficients from the answers.
+Choose $s=10$ so that $f(x_1x_0)=x_1$, and keep the table in view to check our calculations. Someone querying the oracle knows the form of the parity function but still has to discover which coefficients we chose.
 \par\medskip
 \Affianca{.662}{%
 {\renewcommand{\arraystretch}{1.12}
@@ -270,7 +270,7 @@ In this example $s=10$ and $f(x_1x_0)=x_1$. The strings follow the order $00,01,
 \begin{frame}[label=M4.004]{The left coefficient}
 \Testata{5}{\insertframetitle}
 \Lezione{%
-The input $10$ isolates the coefficient $s_1$. The bit $x_0$ is zero and cancels the term $s_0x_0$.
+We begin with a classical procedure. Querying the function on $10$ gives $s_1$ directly, because setting $x_0$ to zero removes the term $s_0x_0$ from the sum.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}f_s(10)=s_1\cdot1\oplus s_0\cdot0=s_1\oplus0=s_1,\\[3pt]f_{10}(10)=1\cdot1\oplus0\cdot0=1\oplus0=1.\end{aligned}}%
@@ -291,7 +291,7 @@ $s=s_1s_0$ is the string sought. In the input $10$, the first bit is 1 and the s
 \begin{frame}[label=M4.005]{The right coefficient}
 \Testata{6}{\insertframetitle}
 \Lezione{%
-The input $01$ isolates $s_0$. The answer to the first query has already fixed $s_1=1$.
+To distinguish the two remaining possibilities we need only exchange the input bits. With $01$ we read $s_0$ and can put the new answer alongside the result of our first query, $s_1=1$.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}f_s(01)=s_1\cdot0\oplus s_0\cdot1=0\oplus s_0=s_0,\\[3pt]f_{10}(01)=1\cdot0\oplus0\cdot1=0,\\[3pt]s=(f_s(10),f_s(01))=(1,0)=10.\end{aligned}}%
@@ -317,7 +317,7 @@ The answers $f_s(10)$ and $f_s(01)$ return the first and the second coefficient,
 \Testata{7}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Register $A$ contains two qubits. Register $B$ contains the target qubit. The oracle $U_f$ preserves the input $x$ and adds $f(x)$ modulo two to the bit $t$ of $B$.%
+Let us try to get both answers with one query. We give the two qubits of $A$ a separate target qubit $B$. As in Deutsch’s circuit, $U_f$ preserves $x$ and adds $f(x)$ modulo two to the value $t$ in register $B$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{0}{2}{1}{-}{}}%
 }
@@ -338,7 +338,7 @@ A contains two qubits and B one qubit. In $\ket x_A\ket t_B$, $x$ is the input a
 \Testata{8}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The $H$ gate transforms $\ket1$ into $\ket-$. To understand the effect of the oracle it is enough to compute how $X$ acts on this state.%
+We prepare the target as in Deutsch’s circuit. The gate $H$ takes $\ket1$ to $\ket-$, and whenever the function value is one the oracle applies $X$ to that same vector.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{1}{2}{1}{-}{}}%
 }
@@ -359,7 +359,7 @@ $\ket0=(1,0)^T$ and $\ket1=(0,1)^T$. The X gate exchanges $\ket0$ and $\ket1$: $
 \Testata{9}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-A Hadamard gate on each qubit prepares $A$ in the uniform superposition and $B$ in the state $\ket-$.%
+While the two Hadamards on register $A$ spread the amplitude over four inputs, the third prepares $B$ in $\ket-$. We can therefore factor the same target state out of all four terms.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{1}{2}{1}{-}{}}%
 }
@@ -380,7 +380,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$ and $H\ket1=\ket-=(\ket0-\ket1)/\sqrt2$. The symbo
 \Testata{10}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=10$ the oracle applies $X$ to the target when $x_1=1$. By linearity we can compute the action on each term of the superposition.%
+Return to the last column of the table on page 4. For $s=10$ the oracle applies $X$ to the target only when $x_1=1$, so expanding the state by linearity gives us the two minus signs in the last two positions.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{2}{2}{1}{-}{}}%
 }
@@ -401,7 +401,7 @@ $f(x)=x_1$, so $f(00),f(01),f(10),f(11)=(0,0,1,1)$. $X^0=I$ and $X^1=X$. $\ket{x
 \Testata{11}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-A measurement of $A$ in the computational basis assigns to each input a probability equal to the squared modulus of its amplitude.%
+If we measured $A$ in the computational basis right away, taking the squared magnitudes would erase precisely the difference in sign between the first two amplitudes and the last two.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{2}{2}{1}{-}{Before the final H gates: hypothetical measurement}}%
 }
@@ -412,7 +412,7 @@ A measurement of $A$ in the computational basis assigns to each input a probabil
 \Schema{\Grafico{m04:bvs:ProbBars}{00/0.25,01/0.25,10/0.25,11/0.25}{Probabilities before the Hadamards}}%
 }%
 }{%
-All four outcomes have probability $1/4$. To distinguish the relative signs, the amplitudes must interfere before the measurement.%
+Every string would occur with probability $1/4$, including the one we want. To make the relative signs observable we let the amplitudes interfere before measuring.%
 }
 \note{%
 The amplitudes of A are $(1,1,-1,-1)/2$ in the order $00,01,10,11$. The Born rule gives $p(y)=|A_y|^2$, where $A_y$ is the amplitude of outcome y. Oracle: an operation that makes the function f available. Computational basis: the states $\ket{00},\ket{01},\ldots$ associated with the strings read in the measurement. The ket $\ket x$ denotes the basis state associated with the string x.%
@@ -426,7 +426,7 @@ The amplitudes of A are $(1,1,-1,-1)/2$ in the order $00,01,10,11$. The Born rul
 \Testata{12}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The tensor product $H\otimes H$ acts on the four amplitudes of $A$. The columns indicate the inputs $x$ and the rows the outcomes $y$, in binary order.%
+Apply $H\otimes H$ to the four amplitudes of $A$. In binary order the column identifies input $x$ and the row identifies outcome $y$, so reading across a row lets us follow all contributions reaching the same output.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
@@ -451,7 +451,7 @@ Rows and columns follow the order $00,01,10,11$. The initial vector is $(1,1,-1,
 \Testata{13}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The vector of signs is $\symbf{\sigma}=(1,1,-1,-1)$. The symbol $\odot$ denotes the component-by-component product with the row of signs $\mathbf r_y$.%
+Take the signs $\symbf{\sigma}=(1,1,-1,-1)$ left by the oracle. We use $\odot$ to denote the entrywise product of these signs with those of row $\mathbf r_y$. We begin with the first two rows of the matrix.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
@@ -478,7 +478,7 @@ $\symbf{\sigma}=(1,1,-1,-1)$ contains the signs after the oracle. $\mathbf r_y$ 
 \Testata{14}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Row $10$ has the same signs as $\symbf{\sigma}=(1,1,-1,-1)$. Row $11$ inverts two of them.%
+In row $10$ we finally find the same signs as in $\symbf{\sigma}=(1,1,-1,-1)$. Even the two minus signs give a positive product when paired, whereas in row $11$ two of the four products become negative again.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
@@ -505,7 +505,7 @@ $\symbf{\sigma}=(1,1,-1,-1)$ contains the signs after the oracle. $\mathbf r_y$ 
 \Testata{15}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-The Born rule assigns probability $\lvert A_y\rvert^2$ to outcome $y$ of the measurement of $A$.
+Put the four results together. By the Born rule the probability $\lvert A_y\rvert^2$ of outcome $y$ when measuring $A$ is the squared magnitude of the corresponding entry. Only the third entry received four contributions of the same sign.
 \par\medskip
 \Calcolo{\begin{aligned}(A_{00},A_{01},A_{10},A_{11})=(0,0,1,0),\\[3pt]\ket{\Psi_3}=\ket{10}_A\ket-_B,\\[3pt](p_{00},p_{01},p_{10},p_{11})=(|0|^2,|0|^2,|1|^2,|0|^2)=(0,0,1,0).\end{aligned}}%
 }{.314}{%
@@ -528,7 +528,7 @@ $A_y$ denotes the amplitude of outcome y of register A and $p_y=|A_y|^2$ its pro
 \Testata{16}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-After the oracle the state of $A$ can be written as a product of two single-qubit states. The relative sign depends only on the left bit.%
+We can recover the same result without multiplying the entire matrix. In the state of $A$ after the oracle, the sign changes only when the left bit changes, so we can factor the state into one term for each qubit.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
@@ -550,7 +550,7 @@ $\ket+=(\ket0+\ket1)/\sqrt2$ and $\ket-=(\ket0-\ket1)/\sqrt2$. The Hadamards giv
 \Testata{17}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=11$ the function is $f(x)=x_1\oplus x_0$. As on page 124 of Module 03, the value is one when the bits differ. We now label them $x_1,x_0$ instead of $x_1,x_2$.%
+We now include the right bit in the parity as well. With $s=11$ we obtain $f(x)=x_1\oplus x_0$, which is one when the two bits differ. This is the function from page 124 of Module 03, where the bits we now call $x_1,x_0$ were labeled $x_1,x_2$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{0}{2}{1}{-}{}}%
 }
@@ -573,7 +573,7 @@ In this instance $s=s_1s_0=11$, so $f(x_1x_0)=x_1\oplus x_0$. XOR is 1 when the 
 \Testata{18}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The preparation is the same as in the case $s=10$. The oracle changes the sign of the terms $\ket{01}$ and $\ket{10}$.%
+We prepare the registers exactly as for $s=10$. This time the minus sign accompanies $\ket{01}$ and $\ket{10}$ because each of these strings contains exactly one bit set to one.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{2}{2}{1}{-}{}}%
 }
@@ -594,7 +594,7 @@ $f(00),f(01),f(10),f(11)=(0,1,1,0)$. With B in $\ket-=(\ket0-\ket1)/\sqrt2$, the
 \Testata{19}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $y=00$ the four contributions keep the signs of $\symbf{\sigma}=(1,-1,-1,1)$. For $y=01$ the second and the fourth change sign.%
+For $y=00$ we simply add the entries of $\symbf{\sigma}=(1,-1,-1,1)$. Moving to $y=01$ reverses the signs of the second and fourth contributions, one negative and one positive, so the sum stays zero.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
@@ -621,7 +621,7 @@ $\symbf{\sigma}=(1,-1,-1,1)$ contains the signs after the oracle. $\mathbf r_y$ 
 \Testata{20}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The product of $\symbf{\sigma}=(1,-1,-1,1)$ with row $11$ gives four positive signs.%
+In the third row the contributions still cancel. When we multiply $\symbf{\sigma}=(1,-1,-1,1)$ by row $11$, however, every minus sign meets another minus sign and all four products equal one.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
@@ -634,7 +634,7 @@ The product of $\symbf{\sigma}=(1,-1,-1,1)$ with row $11$ gives four positive si
 \smallskip\centering\adjustbox{max width=.8\linewidth}{\Grafico{m04:bvs:Contribution}{11}{1,1,1,1}{4}{1}}\par%
 }%
 }{%
-The sum is zero for $y=10$ and one for $y=11$. Register $A$ ends in the state $\ket{11}$ from page 131 of Module 03. Here the two bits tell us which inputs contribute to the parity.%
+We get zero for $y=10$ and one for $y=11$. In $A$ we recover $\ket{11}$ as on page 131 of Module 03. There it sufficed to rule out 00. Here the two bits tell us which inputs enter the parity.%
 }
 \note{%
 $\symbf{\sigma}=(1,-1,-1,1)$ contains the signs after the oracle. $\mathbf r_y$ is the row of Hadamard signs for outcome y. $\odot$ multiplies component by component. We add the products and divide by 4. Order: $00,01,10,11$. Amplitude: coefficient of the state. For a real coefficient a, $p=|a|^2=a^2$. The ket $\ket x$ denotes the basis state associated with the string x.%
@@ -648,7 +648,7 @@ $\symbf{\sigma}=(1,-1,-1,1)$ contains the signs after the oracle. $\mathbf r_y$ 
 \Testata{21}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-After the oracle each qubit of $A$ is in the state $\ket-$. The factorization lets us read the effect of the two Hadamards separately.%
+Read the same sum as a product of two states. After the oracle both qubits of $A$ are in $\ket-$, so the final Hadamards perform exactly the same operation on each.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{4}{2}{1}{-}{}}%
 }
@@ -677,7 +677,7 @@ In this example $f(x)=x_1\oplus x_0$ and the string sought is $11$. The measurem
 \Testata{22}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-With $s=s_2s_1s_0=101$ the inputs $100,010,001$ isolate the three coefficients of the parity.%
+Insert a bit between the two that entered the parity and give it coefficient zero. For $s=s_2s_1s_0=101$ the classical procedure uses the inputs $100,010,001$, which pick out one coefficient at a time from left to right.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{0}{3}{1}{-}{}}%
 }
@@ -698,7 +698,7 @@ The input is $x=x_2x_1x_0$ and the string sought is $s=101$. The function $f(x)=
 \Testata{23}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-The table shows the value of the function and the sign of the amplitude for each input. Rows that differ only in $x_1$ have the same value.
+Beside each input we write the function value and the resulting sign. Comparing 000 with 010, then the other pairs that differ only in $x_1$, shows why the middle bit changes neither column.
 \par\medskip
 {\renewcommand{\arraystretch}{1.12}
 \Tavola{\begin{tabular}{ccc}\toprule $x$ & $f(x)$ & $(-1)^{f(x)}$\\\midrule $000$ & $(1\cdot0)\oplus(0\cdot0)\oplus(1\cdot0)=0$ & $1$\\$001$ & $(1\cdot0)\oplus(0\cdot0)\oplus(1\cdot1)=1$ & $-1$\\$010$ & $(1\cdot0)\oplus(0\cdot1)\oplus(1\cdot0)=0$ & $1$\\$011$ & $(1\cdot0)\oplus(0\cdot1)\oplus(1\cdot1)=1$ & $-1$\\$100$ & $(1\cdot1)\oplus(0\cdot0)\oplus(1\cdot0)=1$ & $-1$\\$101$ & $(1\cdot1)\oplus(0\cdot0)\oplus(1\cdot1)=0$ & $1$\\$110$ & $(1\cdot1)\oplus(0\cdot1)\oplus(1\cdot0)=1$ & $-1$\\$111$ & $(1\cdot1)\oplus(0\cdot1)\oplus(1\cdot1)=0$ & $1$\\\bottomrule\end{tabular}}
@@ -723,7 +723,7 @@ $f(x_2x_1x_0)=x_2\oplus x_0$. The rows follow the order from 000 to 111. Parity:
 \Testata{24}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Register $A$ contains three qubits and $B$ a single qubit. The product of the three Hadamards on $A$ generates eight terms.%
+Register $A$ now has three qubits, while $B$ still needs just one. Expanding the product of the three Hadamards on $A$ gives us all eight inputs in the same order as in the table.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{1}{3}{1}{-}{}}%
 }
@@ -744,7 +744,7 @@ A contains three qubits initially in $\ket{000}$ and B one qubit initially in $\
 \Testata{25}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The oracle changes the sign of the terms for which the first and the last bit are different.%
+In the eight terms we just wrote down, reverse the sign whenever the two outer bits differ. The four minus signs fall on the rows where the table on page 23 showed a one.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{2}{3}{1}{-}{}}%
 }
@@ -765,7 +765,7 @@ $f(x)=x_2\oplus x_0$. The vector of signs is $\symbf{\sigma}=(1,-1,1,-1,-1,1,-1,
 \Testata{26}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-With $S_4=2H^{\otimes2}$, the product $H\otimes H^{\otimes2}$ is written as a matrix of four blocks.
+We reuse the two-bit sign matrix $S_4=2H^{\otimes2}$. In the product $H\otimes H^{\otimes2}$ each entry of the first Hadamard multiplies a copy of the smaller matrix, giving the four blocks below.
 \par\medskip
 \Calcolo{\begin{aligned}H^{\otimes3}=\tfrac1{\sqrt8}\begin{pmatrix}S_4&S_4\\S_4&-S_4\end{pmatrix}=\tfrac1{\sqrt8}\begin{pmatrix}1&1&1&1&1&1&1&1\\1&-1&1&-1&1&-1&1&-1\\1&1&-1&-1&1&1&-1&-1\\1&-1&-1&1&1&-1&-1&1\\1&1&1&1&-1&-1&-1&-1\\1&-1&1&-1&-1&1&-1&1\\1&1&-1&-1&-1&-1&1&1\\1&-1&-1&1&-1&1&1&-1\end{pmatrix}\end{aligned}}%
 }{.314}{%
@@ -788,7 +788,7 @@ $S_4=2H^{\otimes2}$. The tensor product uses the blocks $1S_4$, $1S_4$, $1S_4$, 
 \Testata{27}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The vector $\symbf{\sigma}=(1,-1,1,-1,-1,1,-1,1)$ collects the signs after the oracle. Each row $\mathbf r_y$ fixes the signs of the final transformation.%
+Compare the vector $\symbf{\sigma}=(1,-1,1,-1,-1,1,-1,1)$ left by the oracle with each row $\mathbf r_y$ of the final transformation. For the first two rows we need only line up the two halves of the product to see where cancellation occurs.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
@@ -815,7 +815,7 @@ $\symbf{\sigma}=(1,-1,1,-1,-1,1,-1,1)$ contains the signs after the oracle. $\ma
 \Testata{28}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-In rows $010$ and $011$ the middle bit of $y$ is one. With the other bits unchanged, flipping $x_1$ changes the sign of the row and leaves the function unchanged.%
+In rows $010$ and $011$ the middle bit of $y$ is one. Recall the pair 000 and 010 from page 23. Changing $x_1$ preserves the sign from the function but reverses the sign from the row, so the contributions cancel.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
@@ -842,7 +842,7 @@ $\symbf{\sigma}=(1,-1,1,-1,-1,1,-1,1)$ contains the signs after the oracle. $\ma
 \Testata{29}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Row $101$ coincides with the vector of the oracle signs. In row $100$ the sign changes for the inputs with $x_0=1$.%
+Row $101$ matches every sign from the oracle. To see why the preceding row, $100$, sums to zero, look at the four positions where $x_0=1$ and the two rows have opposite signs.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
@@ -869,7 +869,7 @@ $\symbf{\sigma}=(1,-1,1,-1,-1,1,-1,1)$ contains the signs after the oracle. $\ma
 \Testata{30}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The last two rows also have $y_1=1$. Each product comprises four positive terms and four negative ones.%
+The last two rows also have $y_1=1$. We can therefore repeat the pairing from page 28, matching each of the four positive contributions with a negative one of equal magnitude.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
@@ -896,7 +896,7 @@ $\symbf{\sigma}=(1,-1,1,-1,-1,1,-1,1)$ contains the signs after the oracle. $\ma
 \Testata{31}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The vector of amplitudes follows the binary order of the outcomes. The sum of the squared moduli verifies normalization.%
+Put the results of the eight sums in binary order. When we go from amplitudes to probabilities, only one nonzero entry remains, so it must account for the entire probability.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{4}{3}{1}{-}{}}%
 }
@@ -921,7 +921,7 @@ $A_y$ is the amplitude of outcome y of A and $p_y=|A_y|^2$. The order of the com
 \Testata{32}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sign $(-1)^{x_2\oplus x_0}$ is the product $(-1)^{x_2}(-1)^{x_0}$. The dependence on each bit can therefore be separated.%
+Return to the table of signs and write $(-1)^{x_2\oplus x_0}$ as $(-1)^{x_2}(-1)^{x_0}$. The first factor depends on the left bit and the second on the right bit, while the two amplitudes of the middle bit have the same sign.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
@@ -946,7 +946,7 @@ $\ket\pm=(\ket0\pm\ket1)/\sqrt2$. The identities $H\ket+=\ket0$ and $H\ket-=\ket
 \Testata{33}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Two CNOTs with the same target are enough to implement $f(x)=x_2\oplus x_0$. The controls are the qubits with indices 2 and 0.%
+The separation of the two outer bits also appears in the circuit. To compute $f(x)=x_2\oplus x_0$, we add first the bit at position 2 and then the bit at position 0 to the same target, using a CNOT for each.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{2}{3}{1}{-}{}}%
 }
@@ -971,7 +971,7 @@ A CNOT controlled by a updates the target b: $\ket{a,b}\mapsto\ket{a,b\oplus a}$
 \Testata{34}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-On the qubits $A$ and $B$ we have $(H\otimes H)C_{A\to B}(H\otimes H)=C_{B\to A}$. The first two rows verify the identity on the inputs $00$ and $01$.%
+To follow the circuit one gate at a time, first consider a single CNOT between $A$ and $B$. Hadamards on both wires exchange the roles of the qubits according to $(H\otimes H)C_{A\to B}(H\otimes H)=C_{B\to A}$, which we check first on inputs $00$ and $01$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CnotTrack}}%
 }
@@ -1000,7 +1000,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$, $H\ket1=(\ket0-\ket1)/\sqrt2$. $C_{A\to B}\ket{a,
 \Testata{35}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-To complete the check on the computational basis, the inputs $10$ and $11$ remain.
+We now choose $10$ and $11$, the other two computational basis vectors. In both cases the first bit is one, but only in the second is the control bit in the equivalent circuit also one.
 \par\medskip
 \Calcolo{\begin{aligned}\ket{10}\xrightarrow{H\otimes H}\tfrac12(1,1,-1,-1)^T\xrightarrow{C_{A\to B}}\tfrac12(1,1,-1,-1)^T,\\[3pt]\ket{11}\xrightarrow{H\otimes H}\tfrac12(1,-1,-1,1)^T\xrightarrow{C_{A\to B}}\tfrac12(1,-1,1,-1)^T,\end{aligned}}
 {\renewcommand{\arraystretch}{1.12}
@@ -1027,7 +1027,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$, $H\ket1=(\ket0-\ket1)/\sqrt2$. $C_{A\to B}\ket{a,
 \Testata{36}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-A final Hadamard on $B$ as well lets us conjugate the entire oracle. This gate on $B$ leaves the measurement probabilities of $A$ unchanged.
+We add a final Hadamard on $B$ as well. Since it acts only on $B$, the probabilities of the outcomes on $A$ stay the same and we can apply the identity we just proved to both CNOT gates.
 \par\medskip
 \Calcolo{\begin{aligned}K=H^{\otimes4},\quad K^2=I,\quad U_f=C_{0\to B}C_{2\to B},\\[3pt]KU_fK=KC_{0\to B}(KK)C_{2\to B}K\\[3pt]=(KC_{0\to B}K)(KC_{2\to B}K)=C_{B\to0}C_{B\to2}.\end{aligned}}%
 }{.314}{%
@@ -1050,7 +1050,7 @@ $K=H_A^{\otimes3}\otimes H_B$ applies H to all four qubits. Since $H^2=I$, $K^2=
 \Testata{37}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Register $A$ starts from $\ket{000}$ and the control $B$ from $\ket1$. Both CNOTs act on their respective targets.%
+In the equivalent circuit $A$ starts in $\ket{000}$, while $B$, now the control for both gates, starts in $\ket1$. Following the wires, we see the leftmost one appear first and the rightmost one next.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BVequiv}{4}{3}{1}{-}{Equivalent circuit: reading A}}%
 }
@@ -1076,7 +1076,7 @@ $C_{B\to j}$ flips the qubit $x_j$ when B is 1. The order of the bits of A is $x
 \Testata{38}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-In the expansion of $H^{\otimes2}\ket{10}$ the index $y$ identifies the basis vector to which each coefficient refers.
+To move from the example to the general formula, return to a single column of the matrix. In the expansion of $H^{\otimes2}\ket{10}$ we use $y$ to identify the output string whose amplitude we are calculating.
 \par\medskip
 {\renewcommand{\arraystretch}{1.12}
 \Tavola{\begin{tabular}{ccc}\toprule $y$ & $10\cdot y$ & $(-1)^{10\cdot y}$\\\midrule $00$ & $1\cdot0\oplus0\cdot0=0$ & $+1$\\$01$ & $1\cdot0\oplus0\cdot1=0$ & $+1$\\$10$ & $1\cdot1\oplus0\cdot0=1$ & $-1$\\$11$ & $1\cdot1\oplus0\cdot1=1$ & $-1$\\\bottomrule\end{tabular}}
@@ -1102,7 +1102,7 @@ $x=10$ is the transformed input. y runs over $00,01,10,11$. The binary product $
 \Testata{39}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For a fixed input $x=x_{n-1}\cdots x_0$, the coefficient of $\ket y$ is the product of $n$ single-qubit coefficients.%
+For fixed $x=x_{n-1}\cdots x_0$ we can build the coefficient of $\ket y$ by selecting in each of the $n$ Hadamard matrices the entry specified by the bits at the same position in the input and output strings.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{n}{1}{-}{Formula for the final H gates on the individual bits}}%
 }
@@ -1123,7 +1123,7 @@ $H\ket{x_j}=(\ket0+(-1)^{x_j}\ket1)/\sqrt2$. $x\cdot y$ is the XOR of the produc
 \Testata{40}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-A Hadamard on each qubit of $A$ prepares $2^n$ equally likely inputs. The gate on $B$ prepares $\ket-$.%
+We now extend the preparation to the entire register. A Hadamard on each qubit of $A$ gives equal weight to all $2^n$ inputs, while the gate on $B$ again prepares $\ket-$, the vector that allows us to factor out the sign from the function.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{2}{n}{1}{-}{}}%
 }
@@ -1144,7 +1144,7 @@ A contains n qubits and B one qubit. $0^n$ is the string of n zeros. $f_s(x)=s\c
 \Testata{41}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Each input $x$ contributes to the amplitude of $\ket y$ with one sign given by the oracle and one given by the final transformation.%
+Follow input $x$ to $\ket y$. The oracle supplies one sign and the Hadamard row the other. The grid on the right lists inputs vertically, so one column collects the contributions to be added for a given output.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{n}{1}{-}{}}%
 }
@@ -1169,7 +1169,7 @@ x is the input and y the final result of A. $A_y$ is the coefficient of $\ket y_
 \Testata{42}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-Setting $r=s\oplus y$, we have $(-1)^{r\cdot x}=\prod_j(-1)^{r_jx_j}$. The sum over $x$ includes both choices of each bit.
+Let $r=s\oplus y$, so that $(-1)^{r\cdot x}=\prod_j(-1)^{r_jx_j}$. To see how to separate the sum over $x$, expand it first for two bits. Grouping the four terms puts the two possible choices of a single bit in each bracket.
 \par\medskip
 \Calcolo{\begin{aligned}\sum_{x_1,x_0}(-1)^{r_1x_1}(-1)^{r_0x_0}\\[3pt]=(1)(1)+(1)(-1)^{r_0}+(-1)^{r_1}(1)+(-1)^{r_1}(-1)^{r_0}\\[3pt]=[1+(-1)^{r_1}][1+(-1)^{r_0}],\\[3pt]\sum_{x_{n-1}=0}^1\cdots\sum_{x_0=0}^1\prod_j(-1)^{r_jx_j}=\prod_j[1+(-1)^{r_j}].\end{aligned}}%
 }{.314}{%
@@ -1190,7 +1190,7 @@ $r=s\oplus y$ compares bit by bit the string sought with the possible result. $r
 \Testata{43}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-Each factor depends only on two bits in the same position, $s_j$ and $y_j$.
+In each bracket we compare $s_j$ with $y_j$, the coefficient we seek with the bit we would like to read in the same position. If the two differ, the terms in that bracket cancel.
 \par\medskip
 {\renewcommand{\arraystretch}{1.12}
 \Tavola{\begin{tabular}{cccc}\toprule $s_j$ & $y_j$ & $s_j\oplus y_j$ & $1+(-1)^{s_j\oplus y_j}$\\\midrule $0$ & $0$ & $0$ & $1+1=2$\\$0$ & $1$ & $1$ & $1-1=0$\\$1$ & $0$ & $1$ & $1-1=0$\\$1$ & $1$ & $0$ & $1+1=2$\\\bottomrule\end{tabular}}
@@ -1214,7 +1214,7 @@ The bit $r_j=s_j\oplus y_j$ is 0 if the two bits coincide and 1 if they are diff
 \Testata{44}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The normalization factor $2^{-n}$ multiplies the product just computed. For $y=s$ it compensates exactly the factor $2^n$.%
+Restore the factor $2^{-n}$ from the two layers of Hadamards. When $y=s$ it cancels $2^n$ exactly, while for every other string at least one bracket is already zero.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{4}{n}{1}{-}{}}%
 }
@@ -1239,7 +1239,7 @@ $A_y$ is the amplitude of result y of A and $p(y)=|A_y|^2$. In the family $f_s(x
 \Testata{45}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $n=1$ and $s=1$ we have $f(x)=x$. A single Hadamard matrix transforms the two coefficients after the oracle.%
+Check the formula in the smallest case, $n=1$. With $s=1$ we have $f(x)=x$ and recognize the identity oracle from Deutsch’s circuit. A single final Hadamard recombines the two amplitudes on the first wire.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{1}{1}{-}{}}%
 }
@@ -1260,7 +1260,7 @@ With n=1, input x and coefficient s are single bits. $H\ket+=\ket0$ and $H\ket-=
 \Testata{46}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-If $s=00$, the function is zero on every input. The oracle preserves all the amplitudes of the initial superposition.%
+At the other extreme, with $s=00$ no bit enters the parity. The function always returns zero, so the oracle leaves every amplitude intact between the two layers of Hadamards.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{2}{1}{-}{}}%
 }
@@ -1285,7 +1285,7 @@ With $s=00$, $f(x)=0$ for all four inputs and the signs are $(1,1,1,1)$. The com
 \Testata{47}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The zero string corresponds to the identically zero function. The measurement distribution confirms it.%
+In the preceding calculation all four contributions added in the first row of the matrix. Reading two zeros therefore gives a complete answer, identifying the function that returns zero on every input.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{4}{2}{1}{-}{}}%
 }
@@ -1310,7 +1310,7 @@ Here A contains two qubits and is measured after the final Hadamards. The result
 \Testata{48}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-The affine function $f_{s,b}(x)=(s\cdot x)\oplus b$ contains a constant bit $b$. For $s=011$ and $b=1$ we have $f(x)=x_1\oplus x_0\oplus1$.
+In the affine function $f_{s,b}(x)=(s\cdot x)\oplus b$ we add a fixed bit $b$ to the parity. To follow its effect on the amplitudes we choose $s=011$ and $b=1$, so that $f(x)=x_1\oplus x_0\oplus1$.
 \par\medskip
 {\renewcommand{\arraystretch}{1.10}
 \Tavola{\begin{tabular}{ccc}\toprule $x$ & $f(x)$ & $(-1)^{f(x)}$\\\midrule $000$ & $(0\cdot0)\oplus(1\cdot0)\oplus(1\cdot0)\oplus1=1$ & $-1$\\$001$ & $(0\cdot0)\oplus(1\cdot0)\oplus(1\cdot1)\oplus1=0$ & $1$\\$010$ & $(0\cdot0)\oplus(1\cdot1)\oplus(1\cdot0)\oplus1=0$ & $1$\\$011$ & $(0\cdot0)\oplus(1\cdot1)\oplus(1\cdot1)\oplus1=1$ & $-1$\\$100$ & $(0\cdot1)\oplus(1\cdot0)\oplus(1\cdot0)\oplus1=1$ & $-1$\\$101$ & $(0\cdot1)\oplus(1\cdot0)\oplus(1\cdot1)\oplus1=0$ & $1$\\$110$ & $(0\cdot1)\oplus(1\cdot1)\oplus(1\cdot0)\oplus1=0$ & $1$\\$111$ & $(0\cdot1)\oplus(1\cdot1)\oplus(1\cdot1)\oplus1=1$ & $-1$\\\bottomrule\end{tabular}}
@@ -1333,7 +1333,7 @@ $s=011$, $b=1$. The constant term b inverts the values of the function. Parity: 
 \Testata{49}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-Register $A$ starts from $\ket{000}$ and the target from $\ket1$. After the preparation, the oracle assigns to each input the sign of the affine function.
+We again prepare $A$ in $\ket{000}$ and the target in $\ket1$. Since the constant term flips the function value on every input, we can factor the same sign out of the entire superposition.
 \par\medskip
 \Calcolo{\begin{aligned}\ket{\Psi_0}=\ket{000}\ket1,\\[3pt]\ket{\Psi_1}=\tfrac1{\sqrt8}(\ket{000}+\ket{001}+\ket{010}+\ket{011}\\[3pt]\hspace{20mm}+\ket{100}+\ket{101}+\ket{110}+\ket{111})\ket-,\\[3pt]\ket{\Psi_2}=\tfrac1{\sqrt8}(-\ket{000}+\ket{001}+\ket{010}-\ket{011}\\[3pt]\hspace{20mm}-\ket{100}+\ket{101}+\ket{110}-\ket{111})\ket-,\\[3pt](-1)^{s\cdot x\oplus1}=-(-1)^{s\cdot x}.\end{aligned}}%
 }{.314}{%
@@ -1354,7 +1354,7 @@ With $s=011$ and $b=1$, the signs are $\symbf{\sigma}=(-1,1,1,-1,-1,1,1,-1)$ in 
 \Testata{50}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=011$ and $b=1$ the vector of signs is $\symbf{\sigma}=(-1,1,1,-1,-1,1,1,-1)$.%
+With $s=011$ and $b=1$ we read $\symbf{\sigma}=(-1,1,1,-1,-1,1,1,-1)$ from the table. We still expect cancellation at the first two outputs, since reversing every sign reverses the sign of the sum and a zero sum stays zero.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
@@ -1381,7 +1381,7 @@ $\symbf{\sigma}=(-1,1,1,-1,-1,1,1,-1)$ contains the signs after the oracle. $\ma
 \Testata{51}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Row $011$ has opposite signs with respect to the vector produced by the oracle. Each contribution to the amplitude of $011$ is $-1/8$.%
+Row $011$ matches the signs of the linear part, but the constant term has reversed them all. Each contribution to the amplitude of $011$ therefore equals $-1/8$ and all eight add with the same sign.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
@@ -1408,7 +1408,7 @@ $\symbf{\sigma}=(-1,1,1,-1,-1,1,1,-1)$ contains the signs after the oracle. $\ma
 \Testata{52}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The affine function is independent of $x_2$. In rows $100$ and $101$ the bit $y_2$ is one.%
+Since the function is independent of $x_2$, the first four signs from the oracle recur in the second half of the vector. In rows $100$ and $101$, however, $y_2$ is one and the signs in the second half reverse.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
@@ -1435,7 +1435,7 @@ $\symbf{\sigma}=(-1,1,1,-1,-1,1,1,-1)$ contains the signs after the oracle. $\ma
 \Testata{53}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-In rows $110$ and $111$ the contributions of the inputs that differ only in $x_2$ have opposite signs.%
+The same argument applies to rows $110$ and $111$. When we pair inputs differing only in $x_2$, each term in the first half meets its opposite in the second.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{3}{3}{1}{-}{}}%
 }
@@ -1462,7 +1462,7 @@ $\symbf{\sigma}=(-1,1,1,-1,-1,1,1,-1)$ contains the signs after the oracle. $\ma
 \Testata{54}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $b=0$ the final state of $A$ is $\ket{011}$. For $b=1$ it is $-\ket{011}$. The Born rule gives the same distribution in both cases.%
+For $b=0$ the final state of $A$ is $\ket{011}$, whereas for $b=1$ it is $-\ket{011}$. The two vectors differ by a common factor of unit magnitude, which drops out when we compute the probabilities by the Born rule.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{4}{3}{1}{-}{}}%
 }
@@ -1487,7 +1487,7 @@ A global phase multiplies all the amplitudes by the same factor of modulus one. 
 \Testata{55}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For the zero input the product $s\cdot x$ is zero. Preparing $A$ in $\ket{000}$ and $B$ in $\ket0$, the oracle writes the value $f(000)$ in $B$.%
+To isolate the constant term we need only make $s\cdot x$ vanish. We therefore prepare $A$ in $\ket{000}$ and $B$ in $\ket0$. The answer $f(000)$ written into $B$ is independent of the parity coefficients.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:ConstantTrack}}%
 }
@@ -1507,7 +1507,7 @@ $0^n$ is the input with all bits zero, so $f(0^n)=b$. $e_j$ has a single 1 bit, 
 \begin{frame}[label=M4.055]{The classical queries in the affine case}
 \Testata{56}{\insertframetitle}
 \Lezione{%
-The answer to $000$ fixes $b=1$. For each basis vector $e_j$, the answer $f(e_j)=s_j\oplus b$ lets us derive $s_j$.
+In the classical procedure it also helps to start with $000$, since the answer fixes $b=1$. For each basis vector $e_j$ we can then use $f(e_j)=s_j\oplus b$ and add the known bit once more to isolate $s_j$.
 \par\medskip
 \Calcolo{f_{s,b}(e_j)=s_j\oplus b\quad\Longrightarrow\quad f_{s,b}(e_j)\oplus b=s_j\oplus\underbrace{b\oplus b}_{0}=s_j.}
  {\renewcommand{\arraystretch}{1.2}
@@ -1531,7 +1531,7 @@ $e_j$ is the input with a single 1 in position j. The XOR of a bit with itself i
 \hypertarget{Outline0.2.8.57}{}
 \Testata{57}{\insertframetitle}
 \Lezione{%
-In the linear family the value $b=0$ is known. The input $e_j$ has a single bit equal to one, in position $j$.
+Return to the linear family, where we know from the outset that $b=0$. There is no longer any need to query the all-zero input. We simply choose in turn the input $e_j$ with a single one at position $j$.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}(e_j)_k=\begin{cases}1&k=j,\\0&k\neq j,\end{cases}\\[3pt]f_s(e_j)=\bigoplus_{k=0}^{n-1}s_k(e_j)_k=s_j\cdot1\oplus\bigoplus_{k\neq j}s_k\cdot0=s_j,\\[3pt]s=(f(e_{n-1}),\ldots,f(e_0)).\end{aligned}}%
@@ -1552,7 +1552,7 @@ $e_j$ is the input with a single 1 bit in position j. In the family $f_s(x)=s\cd
 \begin{frame}[label=M4.057]{The minimum number of classical queries}
 \Testata{58}{\insertframetitle}
 \Lezione{%
-A deterministic and exact classical algorithm must distinguish $2^n$ strings. Each query has two possible answers, even if the choice of the input depends on the previous answers.
+Even if each input depends on earlier answers, a deterministic classical procedure must distinguish $2^n$ strings with certainty. Each new answer can split the remaining possibilities into at most two groups.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}q\text{ binary answers}\ \Longrightarrow\ \text{at most }2^q\text{ paths},\\[3pt]\#\{s\}=2^n,\quad2^q\ge2^n\quad\Longrightarrow\quad q\ge n.\end{aligned}}%
@@ -1574,7 +1574,7 @@ The count assumes a deterministic classical algorithm, exact for every s, with a
 \Testata{59}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-In the oracle model each application of $U_f$ counts as one query. The table lists separately the external gates, the qubits, and the bits measured.%
+We can now compare the methods by counting each application of $U_f$ as one query. The table lists separately the gates outside the oracle, the qubits we prepare and the bits we read at the end.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{BV}{4}{n}{1}{-}{}}%
 }
@@ -1601,7 +1601,7 @@ A contains n qubits and B one qubit. If all start from zero, an X prepares B in 
 \hypertarget{Outline0.3.1.60}{}
 \Testata{60}{\insertframetitle}
 \Lezione{%
-In Simon’s problem there is a fixed string $s\ne0^n$ that associates with each input $x$ a second input with the same output.
+So far the string we sought told us which bits to include in a parity. In the version of Simon’s problem we will study, a fixed string $s\ne0^n$ tells us which bits of $x$ to flip to obtain another input with the same function value.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}\text{Bernstein--Vazirani:}\quad &f_s(x)=s\cdot x.\\[9pt]\text{Simon:}\quad &x\longmapsto x\oplus s,\\[3pt]&f(x)=f(x\oplus s).\end{aligned}}%
@@ -1622,7 +1622,7 @@ $x$ and $s$ are strings of $n$ bits. In Simon’s problem $s\neq0^n$: the partne
 \begin{frame}[label=M4.060]{The XOR of the two inputs}
 \Testata{61}{\insertframetitle}
 \Lezione{%
-Let $f$ be a function from $n$ bits to $m$ bits. For $x\ne z$, the outputs coincide if and only if $z=x\oplus s$.
+Let $f$ map $n$ bits to $m$ bits. The promise states that for $x\ne z$ the two outputs agree exactly when $z=x\oplus s$. We can therefore recover the string as soon as we know both inputs in a pair.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}x\oplus z&=x\oplus(x\oplus s)\\[3pt]&=(x\oplus x)\oplus s\\[3pt]&=0^n\oplus s\\[3pt]&=s.\end{aligned}}%
@@ -1643,7 +1643,7 @@ $s\neq0^n$. For $x\neq z$: $f(x)=f(z)\iff x\oplus z=s$. XOR between strings acts
 \begin{frame}[label=M4.061]{A function that returns the right bit}
 \Testata{62}{\insertframetitle}
 \Lezione{%
-For $f(x_1x_0)=x_0$ the value of the function depends only on the bit with index zero.
+Begin with the function $f(x_1x_0)=x_0$, which returns the bit at position zero. If we hold the right bit fixed and flip the left one, the answer stays the same and we obtain one of the pairs we seek.
 \par\medskip
 \Affianca{.662}{%
 {\renewcommand{\arraystretch}{1.2}
@@ -1666,7 +1666,7 @@ Instance: two input bits and one output bit. The formula of the function helps t
 \begin{frame}[label=M4.062]{The difference between the inputs of each pair}
 \Testata{63}{\insertframetitle}
 \Lezione{%
-XOR is one in the positions that change between the two inputs. The calculation is done separately for each output.
+Take the XOR of the two inputs that yield zero and repeat the calculation for the two that yield one. In each position the result is one if the bits in the pair differ and zero if they agree.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}00\oplus10&=(0\oplus1,\;0\oplus0)=(1,0)=10,\\[7pt]01\oplus11&=(0\oplus1,\;1\oplus1)=(1,0)=10.\end{aligned}}
@@ -1690,7 +1690,7 @@ $0\oplus0=0$, $0\oplus1=1$, $1\oplus0=1$, $1\oplus1=0$. The pair $(1,0)$ denotes
 \hypertarget{Outline0.3.2.64}{}
 \Testata{64}{\insertframetitle}
 \Lezione{%
-A classical procedure knows Simon’s promise and can choose the inputs. The first query concerns $00$.
+Set the table aside and keep only Simon’s promise. Since we are free to choose the first input, we query the function on $00$ and record the answer beside the string that produced it.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{s\in\{01,10,11\}.}
@@ -1715,7 +1715,7 @@ $s\neq0^n$. For $x\neq z$: $f(x)=f(z)\iff x\oplus z=s$. XOR between strings acts
 \begin{frame}[label=M4.064]{Two different outputs exclude one string}
 \Testata{65}{\insertframetitle}
 \Lezione{%
-The second query concerns $01$. If $s=01$, the inputs $00$ and $01$ must have the same output.
+For the second query choose $01$. If $s=01$, the two inputs $00$ and $01$ would belong to the same pair and we would have to see the zero we recorded on our first query.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}00\oplus01&=(0\oplus0,\;0\oplus1)=(0,1)=01,\\[5pt]f(00)\neq f(01)&\quad\Longrightarrow\quad s\neq01.\end{aligned}}
@@ -1738,7 +1738,7 @@ $s\neq0^n$. For $x\neq z$: $f(x)=f(z)\iff x\oplus z=s$. XOR between strings acts
 \begin{frame}[label=M4.065]{The first pair with the same output}
 \Testata{66}{\insertframetitle}
 \Lezione{%
-At the third query the input $10$ produces the same value already observed for $00$.
+We now query the function on $10$. The answer matches the one we recorded for $00$, so we can identify a pair without completing the table.
 \par\medskip
 \Affianca{.662}{%
 {\renewcommand{\arraystretch}{1.15}
@@ -1767,7 +1767,7 @@ $s\neq0^n$. For $x\neq z$: $f(x)=f(z)\iff x\oplus z=s$. XOR between strings acts
 \Testata{67}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Register $A$ contains two qubits. For this function the output is one bit, and one qubit in $B$ is enough. The oracle adds $f(x)$ to the target modulo two.%
+We turn to the quantum version of the same example. Alongside the two qubits of the input register $A$, we need only one qubit in $B$ because the value $f(x)$ that the oracle adds to the target modulo two is a single bit.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{0}{2}{1}{-}{}}%
 }
@@ -1790,7 +1790,7 @@ $U_f^2\ket{x,t}=\ket{x,t\oplus f(x)\oplus f(x)}=\ket{x,t}$: two applications res
 \Testata{68}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The two Hadamard gates act on register $A$. Register $B$ remains in the state $\ket0$.%
+We want to retain the function value alongside each input. We therefore apply the two Hadamards only to $A$ and leave register $B$ in $\ket0$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{1}{2}{1}{-}{}}%
 }
@@ -1811,13 +1811,13 @@ Instance: $n=2$, $m=1$, $f(x_1x_0)=x_0$, $s=10$. $\ket{x,t}=\ket x_A\otimes\ket 
 \Testata{69}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $f(x)=x_0$ the qubit of $B$ changes value exactly when the right bit of the input is one.%
+Since $f(x)=x_0$, the oracle flips the qubit in $B$ only in terms where the rightmost input bit is one. We can read the four lines below as the action of a CNOT controlled by that bit.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{2}{2}{1}{-}{}}%
 }
 \par\medskip
 \Affianca{.662}{%
-\Calcolo{\begin{aligned}U_f\ket{00.0}&=\ket{00,0\oplus0}=\ket{00,0},\\[2pt]U_f\ket{01.0}&=\ket{01,0\oplus1}=\ket{01,1},\\[2pt]U_f\ket{10.0}&=\ket{10,0\oplus0}=\ket{10,0},\\[2pt]U_f\ket{11.0}&=\ket{11,0\oplus1}=\ket{11,1}.\end{aligned}}
+\Calcolo{\begin{aligned}U_f\ket{00,0}&=\ket{00,0\oplus0}=\ket{00,0},\\[2pt]U_f\ket{01,0}&=\ket{01,0\oplus1}=\ket{01,1},\\[2pt]U_f\ket{10,0}&=\ket{10,0\oplus0}=\ket{10,0},\\[2pt]U_f\ket{11,0}&=\ket{11,0\oplus1}=\ket{11,1}.\end{aligned}}
 
 \Calcolo{\ket{\Psi_{\rm oracle}}=\frac12\bigl(\ket{00,0}+\ket{01,1}+\ket{10,0}+\ket{11,1}\bigr).}%
 }{.314}{%
@@ -1839,7 +1839,7 @@ Instance: $n=2$, $m=1$, $f(x_1x_0)=x_0$, $s=10$. $\ket{x,t}=\ket x_A\otimes\ket 
 \Testata{70}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-In $\ket{x,f(x)}$ the comma separates the contents of $A$ from those of $B$. Each term identifies an input and its output.%
+In $\ket{x,f(x)}$ we keep the input stored in $A$ to the left of the comma and the result written to $B$ on the right. To identify the pairs from the table we now need only compare the digits to the right of the comma.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{2}{2}{1}{-}{}}%
 }
@@ -1862,7 +1862,7 @@ $A$: two qubits for the input; $B$: one qubit for $f(x)=x_0$. $\ket{x,t}=\ket x_
 \Testata{71}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Collecting the terms with the same value of $B$, the joint state is written as a sum of two products.%
+Factor out the state of $B$ first from the terms ending in zero and then from those ending in one. This gives a sum of two products, with each bracket bringing together the two inputs in a pair.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{2}{2}{1}{-}{}}%
 }
@@ -1887,7 +1887,7 @@ $A$: two qubits for the input; $B$: one qubit for $f(x)=x_0$. $\ket{x,t}=\ket x_
 \Testata{72}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-A measurement of $B$ with outcome zero selects the terms with inputs $00$ and $10$.%
+Suppose we measure $B$ and read zero. The first bracket survives, with inputs $00$ and $10$, but both amplitudes still have the values they had in the sum of four terms.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{2}{1}{0}{}}%
 }
@@ -1912,7 +1912,7 @@ $A$: two qubits for the input; $B$: one qubit for $f(x)=x_0$. $\ket{x,t}=\ket x_
 \Testata{73}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The norm of the projected vector is the square root of the probability of outcome $B=0$.%
+To describe the register left after we observe $B=0$, we must divide both amplitudes by the norm of the projection, namely the square root of the probability of the observed outcome.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{2}{1}{0}{}}%
 }
@@ -1938,7 +1938,7 @@ $A$: two qubits for the input; $B$: one qubit for $f(x)=x_0$. $\ket{x,t}=\ket x_
 \Testata{74}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Right after obtaining $B=0$, a measurement of $A$ in the computational basis can give $00$ or $10$.%
+If we measured $B=0$ and immediately measured $A$, each run would show either $00$ or $10$. We would know one member of the pair, but to calculate their XOR we would need the other as well.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{2}{1}{0}{Selected pair: before the final H gates}}%
 }
@@ -1965,7 +1965,7 @@ Instance: $n=2$, $m=1$, $f(x_1x_0)=x_0$, $s=10$. $\ket{x,t}=\ket x_A\otimes\ket 
 \Testata{75}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-The transformation of $\ket{00}$ is the product of two copies of $H\ket0$.
+We therefore keep the superposition and work out how each term transforms separately. For $\ket{00}$ both wires start at zero, so the tensor product contains two copies of $H\ket0$.
 \par\medskip
 \Calcolo{\begin{aligned}H^{\otimes2}\ket{00}
     &=(H\ket0)\otimes(H\ket0)\\[4pt]
@@ -1990,7 +1990,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$; $H\ket1=(\ket0-\ket1)/\sqrt2$. The probability of
 \Testata{76}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-In $\ket{10}$ the left qubit is in the state $\ket1$. Its transform introduces a negative sign for $y_1=1$.%
+Moving to $\ket{10}$ changes only the left qubit, which now starts in $\ket1$. Its transform therefore introduces a minus sign whenever $y_1=1$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{2}{1}{0}{}}%
 }
@@ -2015,7 +2015,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$; $H\ket1=(\ket0-\ket1)/\sqrt2$. The probability of
 \Testata{77}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-By linearity, the transform of $(\ket{00}+\ket{10})/\sqrt2$ is the sum of the two transforms divided by $\sqrt2$.%
+By linearity we can now assemble the transform of $(\ket{00}+\ket{10})/\sqrt2$. We add the two columns we just calculated, one output at a time, and divide by $\sqrt2$ as required by the normalization of the initial pair.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{2}{1}{0}{}}%
 }
@@ -2036,7 +2036,7 @@ The sums in red are zero. The two sums in light blue give an amplitude of $1/\sq
 \Testata{78}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The only nonzero amplitudes correspond to the states $\ket{00}$ and $\ket{01}$. The Born rule gives the probabilities conditional on $B=0$.%
+Only $\ket{00}$ and $\ket{01}$ remain. Their squared magnitudes give the probabilities conditional on $B=0$ and show that the left bit is now fixed.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{4}{2}{1}{0}{}}%
 }
@@ -2064,7 +2064,7 @@ $A$: two qubits for the input; $B$: one qubit for $f(x)=x_0$. $\ket{x,t}=\ket x_
 \Testata{79}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Outcome $B=1$ selects the inputs $01$ and $11$. Their overall probability is $1/2$.%
+Return to the second bracket on page 71. Outcome $B=1$ selects $01$ and $11$ and occurs with probability $1/2$, just as often as the outcome we have just examined.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{2}{1}{1}{}}%
 }
@@ -2091,7 +2091,7 @@ $A$: two qubits for the input; $B$: one qubit for $f(x)=x_0$. $\ket{x,t}=\ket x_
 \Testata{80}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The Hadamards act on $(\ket{01}+\ket{11})/\sqrt2$. The right bit, common to the inputs, introduces the factor $(-1)^{y_0}$.%
+We apply the two Hadamards to $(\ket{01}+\ket{11})/\sqrt2$. This time both inputs end in one and therefore introduce the same factor $(-1)^{y_0}$, which reverses the sign of the second surviving amplitude.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{2}{1}{1}{}}%
 }
@@ -2115,7 +2115,7 @@ The amplitude of $\ket{01}$ changes sign with respect to the case $B=0$. The two
 \Testata{81}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The probability of an outcome of $A$ is the average of the conditional probabilities, weighted with the probabilities of the two outcomes of $B$.%
+To recover the overall frequency of 01 in register $A$, we average the conditional probabilities, weighting each group of trials by the probability of the corresponding outcome on $B$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{4}{2}{1}{*}{}}%
 }
@@ -2142,7 +2142,7 @@ $A$: two qubits for the input; $B$: one qubit for $f(x)=x_0$. $\ket{x,t}=\ket x_
 \Testata{82}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Register $B$ can remain in the joint state. The final Hadamards act only on the two qubits of $A$.%
+Repeat the calculation with $B$ left unmeasured in the joint state. The Hadamards on the two wires of $A$ act separately on the brackets accompanying the two values of the second register.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{2}{1}{-}{}}%
 }
@@ -2167,7 +2167,7 @@ $A$: two qubits for the input; $B$: one qubit for $f(x)=x_0$. $\ket{x,t}=\ket x_
 \Testata{83}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The final state is $(\ket{00,0}+\ket{01,0}+\ket{00,1}-\ket{01,1})/2$. For a fixed value of $A$ we add the probabilities for the two values of $B$.%
+In $(\ket{00,0}+\ket{01,0}+\ket{00,1}-\ket{01,1})/2$ the two entries with first register 01 have opposite signs. For fixed $A$, however, the values of $B$ distinguish orthogonal vectors, so we add the probabilities of the two alternatives.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{4}{2}{1}{-}{}}%
 }
@@ -2195,7 +2195,7 @@ $A$: two qubits for the input; $B$: one qubit for $f(x)=x_0$. $\ket{x,t}=\ket x_
 \Testata{84}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Row $01$ of the Hadamard matrix assigns opposite signs to inputs with a different right bit. For each hypothesis on $s$ we add the contributions that have the same value of $B$.%
+Suppose we read $01$. The corresponding row assigns opposite signs to inputs with different right bits. For each hypothesis about $s$ we add amplitudes with the same value of $B$ first, then take the squared magnitudes of those sums and add them.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{2}{1}{-}{}}%
 }
@@ -2229,7 +2229,7 @@ B starts from $\ket0$. The outputs of B are interchangeable labels. The promise 
 \Testata{85}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $y=00$ all the inputs contribute with positive sign, whatever the pair considered.%
+If we read $y=00$ instead, every term arrives with a positive sign. The sum is the same whichever pair the oracle selects, so all three hypotheses remain possible.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{2}{1}{-}{}}%
 }
@@ -2254,7 +2254,7 @@ $00$ is here a result measured in A. The promise, by contrast, excludes the hidd
 \Testata{86}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $f(x_1x_0)=x_1\oplus x_0$ the inputs with equal bits give zero and those with different bits give one.%
+Return to the parity function $f(x_1x_0)=x_1\oplus x_0$ from page 17. Inputs with equal bits give zero and the others give one. In Simon’s problem we use this table to find which bits must change together for the answer to stay the same.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{0}{2}{1}{-}{}}%
 }
@@ -2281,7 +2281,7 @@ $x_1$ is the first bit of the input, $x_0$ the second. $f(x_1x_0)=x_1\oplus x_0$
 \Testata{87}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The new function again uses two input qubits and one output qubit. The first Hadamards act on $A$.%
+We again need two input qubits and one output qubit. Applying the initial Hadamards only to $A$ lets us compare the two functions while keeping the register preparation identical.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{1}{2}{1}{-}{}}%
 }
@@ -2302,7 +2302,7 @@ A contains two input qubits; B starts from $\ket0$. After the preparation, each 
 \Testata{88}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For each term of the superposition the oracle writes in $B$ the parity of the bits of $A$.%
+In each of the four terms the oracle writes into $B$ the parity of the bits in $A$. Grouping by the answer puts the two strings with equal bits together in one bracket and the two with different bits in the other.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{2}{2}{1}{-}{}}%
 }
@@ -2327,7 +2327,7 @@ $\ket{x,c}=\ket x_A\ket c_B$: $x$ is the input, $c=f(x)$ the output of the funct
 \Testata{89}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The projection onto $B=0$ keeps two coefficients of value $1/2$. The overall probability is $1/2$.%
+Selecting $B=0$ retains the two coefficients of value $1/2$ that accompany the strings with matching bits. Adding their squared magnitudes gives $1/2$, the probability of selecting this pair.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{2}{1}{0}{}}%
 }
@@ -2355,7 +2355,7 @@ Reading $B=0$ selects the pair of inputs $00,11$. Dividing by $\sqrt{P(B=0)}$ ma
 \Testata{90}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The transform of $\ket{11}$ introduces the sign $(-1)^{y_1\oplus y_0}$. The transform of $\ket{00}$ has all positive coefficients.%
+In the transform of $\ket{11}$ the sign $(-1)^{y_1\oplus y_0}$ depends on both bits of the outcome. For each output compare it with the sign in the transform of $\ket{00}$, which is always positive.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{2}{1}{0}{}}%
 }
@@ -2379,7 +2379,7 @@ The contributions cancel for $01,10$ and add up for $00,11$. Each of the two all
 \Testata{91}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-With $B=1$ the normalized pair is $(\ket{01}+\ket{10})/\sqrt2$. The signs of the two transforms depend on different bits of $y$.%
+If we read $B=1$, normalization gives $(\ket{01}+\ket{10})/\sqrt2$. The sign of the first contribution now depends on the right bit of $y$ and that of the second on the left bit.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{2}{1}{1}{}}%
 }
@@ -2403,7 +2403,7 @@ The amplitude of $\ket{11}$ is negative. Its squared modulus is still $1/2$, lik
 \Testata{92}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The two values of $B$ have equal probability. For each of them, $A$ can take the values $00$ and $11$.%
+The two outcomes on $B$ have equal weights. Either way, register $A$ can give only $00$ and $11$, since the sign distinguishing the two pairs disappears when we take the squared magnitudes.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{4}{2}{1}{*}{}}%
 }
@@ -2428,7 +2428,7 @@ The two values of B select different pairs. For each one, the probabilities of A
 \Testata{93}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $A=11$ the sign of each contribution depends on the parity of the input. Only pairs with the same parity can give a nonzero contribution.%
+For $A=11$ the sign of each contribution depends on the parity of the input. If the two members of a pair had different parities, their contributions would cancel.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{2}{1}{-}{}}%
 }
@@ -2462,7 +2462,7 @@ The outputs of B are interchangeable labels. The promise excludes $s=00$. Amplit
 \Testata{94}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Each trial starts again from the initial registers. The table shows how the set of compatible strings changes after each measurement.%
+We prepare the registers afresh on every run while keeping the function fixed. As we follow the three readings in the table, we distinguish the probability of this particular sequence from the hypotheses left after each reading.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{2}{1}{-}{}}%
 }
@@ -2490,11 +2490,12 @@ Each run uses one call to the oracle and a new preparation of the registers. The
 \Testata{95}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-With three bits there are seven nonzero strings. A single independent equation leaves two free bits and three nonzero solutions. The function of the example is%
+With three bits we have seven nonzero strings. A first independent equation leaves two free bits, hence four solutions of which three are nonzero. To follow the calculation we choose the function%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{0}{3}{2}{-}{}}%
 }
 \par\medskip
+\Calcolo{f(x_2x_1x_0)=(x_1,\;x_2\oplus x_0).}
 \Calcolo{\text{Possible hidden strings:}\quad 001,\ 010,\ 011,\ 100,\ 101,\ 110,\ 111.}
  Registers $A$ and $B$ contain three and two qubits, respectively.%
 }{%
@@ -2512,7 +2513,7 @@ $x_2$: first bit; $x_1$: middle bit; $x_0$: last bit. The promise excludes the h
 \Testata{96}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-Each input $x_2x_1x_0$ corresponds to the middle bit $x_1$ and the parity $x_2\oplus x_0$.
+To build the table we read the string $x_2x_1x_0$ in two stages. We copy the middle bit $x_1$ into the first output position and write the parity $x_2\oplus x_0$ of the outer bits in the second.
 \par\medskip
 {\renewcommand{\arraystretch}{1.12}
 \Tavola{\begin{tabular}{cc}\toprule $x$ & $f(x)$\\\midrule $000$ & $(0,0\oplus0)=00$\\$001$ & $(0,0\oplus1)=01$\\$010$ & $(1,0\oplus0)=10$\\$011$ & $(1,0\oplus1)=11$\\$100$ & $(0,1\oplus0)=01$\\$101$ & $(0,1\oplus1)=00$\\$110$ & $(1,1\oplus0)=11$\\$111$ & $(1,1\oplus1)=10$\\\bottomrule\end{tabular}}
@@ -2537,7 +2538,7 @@ Input: $x_2x_1x_0$. Output in B: $(x_1,x_2\oplus x_0)$. Parity: 0 for an even nu
 \Testata{97}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Sorting the rows of the table by output, the two inputs of each pair can be compared.%
+Bring together the rows with the same output. In the first pair, 000 and 101, the middle bit stays fixed and both outer bits change. We use XOR to check the same relation in the remaining three pairs.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{0}{3}{2}{-}{}}%
 }
@@ -2562,7 +2563,7 @@ The reader can check from the table that the XOR of the inputs of each pair is $
 \Testata{98}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The first qubit of $B$ receives $x_1$. To the second, first $x_2$ and then $x_0$ are added modulo two.%
+With the target initially zero, the first qubit of $B$ receives $x_1$ through a CNOT. To the second qubit we add $x_2$ and then $x_0$ modulo two, reusing the parity circuit from Module 03.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{2}{3}{2}{-}{}}%
 }
@@ -2587,7 +2588,7 @@ B starts from $\ket{00}$. A CNOT flips the target bit if the control bit is 1; t
 \Testata{99}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Three Hadamards act on the qubits of $A$. The two qubits of $B$ start from $\ket{00}$.%
+We prepare the eight inputs with three Hadamards on $A$. To record the two-bit answer alongside each input, we leave the qubits of $B$ in $\ket{00}$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{1}{3}{2}{-}{}}%
 }
@@ -2608,14 +2609,14 @@ Three Hadamards prepare the eight inputs of A with amplitude $1/\sqrt8$; the two
 \Testata{100}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The oracle associates with each of the eight inputs the corresponding value of $f$. The state can be grouped by value of $B$.%
+Beside each of the eight inputs we write the value of $f$ from the table. Grouping terms with the same value of $B$ brings out the four pairs from page 97 within a single state.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{2}{3}{2}{-}{}}%
 }
 \par\medskip
 \Calcolo{\begin{aligned}
 U_f\ket{x,00}&=\ket{x,f(x)},\\[3pt]
-\ket{\Psi}&=\tfrac1{\sqrt8}(\ket{000,00}+\ket{001,01}+\ket{010,10}+\ket{011.11}\\
+\ket{\Psi}&=\tfrac1{\sqrt8}(\ket{000,00}+\ket{001,01}+\ket{010,10}+\ket{011,11}\\
 &\qquad+\ket{100,01}+\ket{101,00}+\ket{110,11}+\ket{111,10})\\[4pt]
 &=\tfrac1{\sqrt8}\bigl[(\ket{000}+\ket{101})\ket{00}+(\ket{001}+\ket{100})\ket{01}\\
 &\qquad+(\ket{010}+\ket{111})\ket{10}+(\ket{011}+\ket{110})\ket{11}\bigr].
@@ -2635,7 +2636,7 @@ In $\ket{x,c}$, the first three bits belong to A and the last two to B. Each joi
 \Testata{101}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Outcome $B=00$ selects the terms $\ket{000}$ and $\ket{101}$ of $A$. To normalize the projection it must be divided by $1/2$.%
+Observing $B=00$ selects $\ket{000}$ and $\ket{101}$ in register $A$. This outcome has probability one quarter, so we normalize the projection by dividing both amplitudes by $1/2$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{3}{2}{00}{}}%
 }
@@ -2660,7 +2661,7 @@ Output $B=00$ has probability $2/8=1/4$. After selecting it, the two inputs of A
 \Testata{102}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For every $y$, the contribution of $000$ is positive and that of $101$ has sign $(-1)^{y_2\oplus y_0}$. The terms are aligned by outcome.%
+Align the two transforms so that each $y$ has its own column. The contribution from $000$ is always positive, while for $101$ the sign $(-1)^{y_2\oplus y_0}$ depends only on the outer bits of the outcome.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{00}{}}%
 }
@@ -2684,7 +2685,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$, $H\ket1=(\ket0-\ket1)/\sqrt2$. Three Hadamards gi
 \Testata{103}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Each contribution has modulus $1/(\sqrt2\sqrt8)=1/4$. For $y_2=y_0$ the two contributions add up.%
+The factor from the normalized pair and the one from the three Hadamards give each contribution magnitude $1/(\sqrt2\sqrt8)=1/4$. When $y_2=y_0$ the signs agree and the sum doubles the contribution. Otherwise the terms cancel.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{00}{}}%
 }
@@ -2706,7 +2707,7 @@ A is the register we will measure. Here B has given $00$. \textcolor{InterfRosso
 \Testata{104}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-The measurement of $A$ assigns to each outcome the squared modulus of the amplitude computed for $B=00$.
+To go from the four surviving amplitudes to the expected frequencies when measuring $A$, we take their squared magnitudes, restricting attention for now to runs in which we read $B=00$.
 \par\medskip
 \Calcolo{\begin{aligned}
 P(A=000\mid B=00)&=|1/2|^2=1/4,\\[3pt]
@@ -2739,7 +2740,7 @@ Here B=00 and $s=101$. $P(A=y\mid B=00)$ is the probability of y after this read
 \Testata{105}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Each row gives the amplitudes of $A$ conditional on the value of $B$. The four columns correspond to the outcomes with $y_2=y_0$.%
+The first row shows the amplitudes we just found for $A$. Changing the value observed on $B$ reverses some signs, but the nonzero columns remain the four for which $y_2=y_0$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{4}{3}{2}{*}{}}%
 }
@@ -2750,7 +2751,7 @@ $01$ & $001,\ 100$ & $+1/2$ & $+1/2$ & $-1/2$ & $-1/2$ \\
 $10$ & $010,\ 111$ & $+1/2$ & $-1/2$ & $+1/2$ & $-1/2$ \\
 $11$ & $011,\ 110$ & $+1/2$ & $-1/2$ & $-1/2$ & $+1/2$\\\bottomrule\end{tabular}}
 }
-\Calcolo{P(A=y)=4\cdot\underbrace{\tfrac14}_{\text{probability of B}}\cdot\underbrace{(\tfrac12)^2}_{\text{probability of A given B}}=\tfrac14.}%
+\Calcolo{y\in\{000,010,101,111\}:\quad P(A=y)=4\cdot\underbrace{\tfrac14}_{\text{probability of B}}\cdot\underbrace{(\tfrac12)^2}_{\text{probability of A given B}}=\tfrac14.}%
 }{%
 The signs vary with the pair. Each allowed outcome has probability $1/4$. Calculations on pp. \Rimando{M4.170}{160}–\Rimando{M4.178}{168}.%
 }
@@ -2766,7 +2767,7 @@ Full calculations: slides \hyperlink{M4.170}{160}--\hyperlink{M4.178}{168}. Each
 \Testata{106}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-At the start all seven nonzero strings are possible. The product $000\cdot s$ is zero for each of them.%
+Imagine we have no access to the table and keep all seven nonzero hypotheses open. If our first reading is three zeros, the product $000\cdot s$ vanishes for every hypothesis, just as it did for two bits on page 85.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -2789,7 +2790,7 @@ A = 000 is the result of the measurement after the Hadamards. The hidden string 
 \Testata{107}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sign associated with $010$ depends only on the middle bit of the input. A pair in which this bit changes gives zero amplitude.%
+On the second run we read $010$. The sign of each contribution now depends on the middle bit of the input, so we can discard all hypotheses in which this bit changes between the two members of a pair.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -2813,7 +2814,7 @@ In a normalized pair, $(1/\sqrt2)(1/\sqrt8)=1/4$. The sign $\pm$ is that of the 
 \Testata{108}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The third trial again gives $010$. The corresponding equation had already been obtained at the second trial.%
+On the third run $010$ appears again. We can add a line to the record of our measurements, but the system would contain a second copy of the preceding equation and the three hypotheses remain indistinguishable.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -2838,7 +2839,7 @@ The number of runs does not coincide with the number of different pieces of info
 \Testata{109}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sign for $111$ depends on the parity of all the bits. The three remaining hypotheses predict pairs that differ in one or two positions.%
+On the fourth run we read $111$, which depends on the parity of all the bits. Of the three remaining hypotheses, two would flip a single bit and one would flip two. Only the last preserves parity.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -2863,7 +2864,7 @@ The two inputs of a pair have the same function output. In the normalized state 
 \Testata{110}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The bits of each outcome are the coefficients of a linear equation in $s_2,s_1,s_0$. The operations are carried out modulo two.%
+Return to the two measurements that reduced the number of hypotheses. Their digits become, in order, the coefficients of the unknowns $s_2,s_1,s_0$ in two equations to be solved modulo two.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -2894,7 +2895,7 @@ XOR is 0 when the two bits are equal: $0\oplus0=0$, $1\oplus1=0$. The promise ex
 \Testata{111}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The matrix has the measurements $010$ and $111$ as rows. Adding the first row to the second modulo two eliminates the middle coefficient.%
+Write $010$ and $111$ as rows of a matrix. Adding the first row to the second modulo two makes the middle coefficient appear twice and cancel, leaving only the outer bits to compare.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -2927,7 +2928,7 @@ $R_1,R_2$ denote the two rows of the matrix. All sums are XORs and the right-han
 \Testata{112}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Outcome $101$ differs from both previous outcomes. Its contribution to the rank is checked by reducing it with the rows already available.%
+Suppose we run the circuit again and read $101$. The string differs from both measurements used in the system but matches the row we just obtained by adding them. We can check its dependence by reducing it.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -2952,16 +2953,16 @@ The row 000 and a row already read are also dependent. To decide whether a measu
 \Testata{113}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For each measurement the table indicates whether the new row increases the rank of the system.%
+Return to the four runs in the example. Comparing the second and third rows shows that a repeated outcome leaves both the rank and the set of possibilities unchanged.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
 \par\medskip
 {\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{12pt}
-\Tavola{\begin{tabular}{@{}ccc@{}}\toprule Run & Result measured in A & Hidden strings still possible\\\midrule 1 & $000$ & $001,010,011,100,101,110,111$ \\
-2 & $010$ & $001,100,101$ \\
-3 & $010$ & $001,100,101$ \\
-4 & $111$ & $\boxed{101}$\\\bottomrule\end{tabular}}
+\Tavola{\begin{tabular}{@{}cccc@{}}\toprule Run & Result measured in A & Hidden strings still possible & Rank\\\midrule 1 & $000$ & $001,010,011,100,101,110,111$  & $0$\\
+2 & $010$ & $001,100,101$  & $1$\\
+3 & $010$ & $001,100,101$  & $1$\\
+4 & $111$ & $\boxed{101}$ & $2$\\\bottomrule\end{tabular}}
 }
 \Calcolo{\text{Check on the table:}\quad f(000)=f(101)=00,\qquad000\oplus101=101.}%
 }{%
@@ -2980,7 +2981,7 @@ The four runs are one possible random sequence. The useful measurements are 010 
 \Testata{114}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For the second function the inputs with the same output differ in all positions. The two components of the output are parities of adjacent bits.%
+Keep the three input bits but now form two parities of adjacent bits. If we flip every bit, each parity changes twice and returns to its starting value, so each input is paired with its complement.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{0}{3}{2}{-}{}}%
 }
@@ -3002,7 +3003,7 @@ $x_2$ is the first bit of the input, $x_1$ the middle one, and $x_0$ the last. T
 \Testata{115}{\insertframetitle}
 \Lezione{%
 \Affianca{.662}{%
-The first component is $x_2\oplus x_1$, the second $x_1\oplus x_0$. Changing all three bits preserves both parities.
+The middle bit appears in both the first component $x_2\oplus x_1$ and the second component $x_1\oplus x_0$. We check row by row that flipping all three bits preserves both parities.
 \par\medskip
 {\renewcommand{\arraystretch}{1.12}
 \Tavola{\begin{tabular}{cc}\toprule $x$ & $f(x)$\\\midrule $000$ & $(0\oplus0,0\oplus0)=00$\\$001$ & $(0\oplus0,0\oplus1)=01$\\$010$ & $(0\oplus1,1\oplus0)=11$\\$011$ & $(0\oplus1,1\oplus1)=10$\\$100$ & $(1\oplus0,0\oplus0)=10$\\$101$ & $(1\oplus0,0\oplus1)=11$\\$110$ & $(1\oplus1,1\oplus0)=01$\\$111$ & $(1\oplus1,1\oplus1)=00$\\\bottomrule\end{tabular}}
@@ -3027,7 +3028,7 @@ The function computes $f(x_2x_1x_0)=(x_2\oplus x_1,x_1\oplus x_0)$. The two comp
 \Testata{116}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The calculation of the XOR verifies the promise for each pair. The circuit starts from three qubits in $A$ and two in $B$, all in the state $\ket0$.%
+Take the XOR of the two inputs in each pair to verify the promise. As in the preceding example we then prepare three qubits in $A$ and two in $B$, all initially in $\ket0$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{1}{3}{2}{-}{}}%
 }
@@ -3048,14 +3049,14 @@ The reader checks $s=111$ from the pairs. The circuit starts from $\ket{000}_A\k
 \Testata{117}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The oracle writes the two parities in $B$. Collecting the terms by output we obtain four pairs of complementary inputs.%
+Grouping terms by the two parities written in $B$ gives four pairs of complementary inputs. For both parities to vanish, each bit must agree with its neighbor.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{2}{3}{2}{-}{}}%
 }
 \par\medskip
 \Calcolo{\begin{aligned}
 U_f\ket{x,00}&=\ket{x,f(x)},\\[3pt]
-\ket{\Psi}&=\tfrac1{\sqrt8}(\ket{000,00}+\ket{001,01}+\ket{010,11}+\ket{011.10}\\
+\ket{\Psi}&=\tfrac1{\sqrt8}(\ket{000,00}+\ket{001,01}+\ket{010,11}+\ket{011,10}\\
 &\qquad+\ket{100,10}+\ket{101,11}+\ket{110,01}+\ket{111,00})\\[4pt]
 &=\tfrac1{\sqrt8}\bigl[(\ket{000}+\ket{111})\ket{00}+(\ket{001}+\ket{110})\ket{01}\\
 &\qquad+(\ket{010}+\ket{101})\ket{11}+(\ket{011}+\ket{100})\ket{10}\bigr].
@@ -3075,7 +3076,7 @@ In $\ket{x,c}$, $x$ is the three-bit input kept in A; $c=f(x)$ is the two-bit ou
 \Testata{118}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The projection onto $B=00$ has squared norm $2/8=1/4$. Division by $1/2$ normalizes the selected vector.%
+We again select $B=00$. The two terms still have combined squared norm $2/8=1/4$ and we divide by $1/2$ to normalize the projection. Compared with page 101, the second input in the pair has changed.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{3}{2}{00}{}}%
 }
@@ -3100,7 +3101,7 @@ After reading B = 00, the state of A is $(\ket{000}+\ket{111})/\sqrt2$. Each fin
 \Testata{119}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sign in the transform of $\ket{111}$ depends on the parity of $y$. In the transform of $\ket{000}$ every sign is positive.%
+In the transform of $\ket{111}$ the sign now depends on the parity of all three bits of $y$. The coefficients in the transform of $\ket{000}$ are still positive throughout, giving us the same reference for comparison.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{00}{}}%
 }
@@ -3124,7 +3125,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$, $H\ket1=(\ket0-\ket1)/\sqrt2$. Three Hadamards gi
 \Testata{120}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sum keeps the basis states with zero or two bits equal to one. The overall factor of each pair of contributions is $1/4$.%
+With three bits, even parity means either zero or two ones. Only in those columns do the contributions reinforce each other, each with the factor $1/4$ from the preparation of the pair and the Hadamards.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{00}{}}%
 }
@@ -3146,7 +3147,7 @@ A is the register we will measure. Here B has given $00$. \textcolor{InterfRosso
 \Testata{121}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Each row gives the amplitudes conditional on a value of $B$. The columns correspond to the four outcomes with even parity.%
+Repeat the sum for each value of $B$. The four columns of the table correspond to the even-parity outcomes and show how the signs of the conditional amplitudes change from one pair to another.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{4}{3}{2}{*}{}}%
 }
@@ -3157,7 +3158,7 @@ $01$ & $001,\ 110$ & $+1/2$ & $-1/2$ & $-1/2$ & $+1/2$ \\
 $11$ & $010,\ 101$ & $+1/2$ & $-1/2$ & $+1/2$ & $-1/2$ \\
 $10$ & $011,\ 100$ & $+1/2$ & $+1/2$ & $-1/2$ & $-1/2$\\\bottomrule\end{tabular}}
 }
-\Calcolo{P(A=y)=4\cdot\underbrace{\tfrac14}_{\text{probability of B}}\cdot\underbrace{(\tfrac12)^2}_{\text{probability of A given B}}=\tfrac14.}%
+\Calcolo{y\in\{000,011,101,110\}:\quad P(A=y)=4\cdot\underbrace{\tfrac14}_{\text{probability of B}}\cdot\underbrace{(\tfrac12)^2}_{\text{probability of A given B}}=\tfrac14.}%
 }{%
 For all the pairs $P(A=111)=0$. Each allowed outcome has probability $1/4$. Calculations on pp. \Rimando{M4.179}{169}–\Rimando{M4.187}{177}.%
 }
@@ -3173,7 +3174,7 @@ Full calculations: slides \hyperlink{M4.179}{169}--\hyperlink{M4.187}{177}. Each
 \Testata{122}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For outcome $011$ only the last two positions matter. If only one of these bits changes in the pair, the contributions cancel.%
+Suppose we observe $011$. The first input bit has no effect on the sign, and if just one of the last two bits changed, the contributions of the pair would cancel.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -3198,7 +3199,7 @@ The two inputs of a pair have the same function output. In the normalized state 
 \Testata{123}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The result $101$ requires the first and the last bit of the hidden string to be equal.%
+On the second run we read $101$. We can now compare the first bit with the last, which we already compared with the middle bit in the preceding trial.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -3223,7 +3224,7 @@ The two inputs of a pair have the same function output. In the normalized state 
 \Testata{124}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The measurements $011$ and $101$ give two independent equations that share the term $s_0$.%
+Measurements $011$ and $101$ give two independent equations. Since $s_0$ occurs in both, we can use it to express the other two bits and see which strings satisfy both constraints.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -3252,7 +3253,7 @@ The rows of the matrix are the measured results 011 and 101; the columns follow 
 \Testata{125}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The string $111$ has odd parity. The product $111\cdot111$ is one modulo two.%
+We have reconstructed $111$, a string of odd parity. The product $111\cdot111$ equals one modulo two, so the very string we seek is absent from the possible measurement outcomes.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{}}%
 }
@@ -3283,7 +3284,7 @@ The comparison among all the outputs of B has already shown that the cancellatio
 \Testata{126}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=101$ the four labels $00,01,10,11$ can be replaced with $000,001,010,100$. The new function is $f'=g\circ f$, with $g$ injective on the outputs of $f$.%
+Return to the function with $s=101$ and replace the four labels $00,01,10,11$ with $000,001,010,100$ in that order. Write the new function as $f'=g\circ f$, choosing $g$ to be injective on the range of $f$ so that the four pairs remain distinct.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{0}{3}{3}{-}{}}%
 }
@@ -3309,7 +3310,7 @@ The new function is $f^{\prime}=g\circ f$, with $g(00)=000$, $g(01)=001$, $g(10)
 \Testata{127}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The new label $000$ selects the same inputs $000,101$ as the previous label $00$. The transforms of the individual terms are on p. \Rimando{M4.101}{102}.%
+If we read $000$ we recover the inputs $000,101$ that previously gave $00$. We can reuse the two transforms on page \Rimando{M4.101}{102} to check that the extra digit in the label leaves the interference unchanged.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{3}{000}{}}%
 }
@@ -3332,7 +3333,7 @@ The four outcomes still have probability $1/4$. The transforms of the other pair
 \Testata{128}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The function $f$ maps $n$ bits to $m$ bits. For a fixed string $s\ne0^n$ and for every pair of inputs $x,z$ the following condition holds%
+Our examples varied both the function and the length of the labels. In general $f$ maps $n$ bits to an answer of $m$ bits. We require a single fixed string $s\ne0^n$ such that for every pair of inputs $x,z$ we have%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{0}{n}{m}{-}{}}%
 }
@@ -3357,7 +3358,7 @@ $A$: input register, $n$ qubits. $B$: register of the values of f, $m$ qubits. $
 \Testata{129}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-A Hadamard on each of the $n$ qubits of $A$ generates the uniform superposition. The qubits of $B$ remain at zero.%
+Apply a Hadamard to each of the $n$ qubits of $A$. All inputs then receive the same amplitude and, by leaving the qubits of $B$ at zero, we can record each answer beside its argument.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{1}{n}{m}{-}{}}%
 }
@@ -3385,7 +3386,7 @@ $A$: input register, $n$ qubits. $B$: register of the values of f, $m$ qubits. $
 \Testata{130}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-A single application of $U_f$ associates with each input $x$ the state $\ket{f(x)}_B$.%
+A single application of $U_f$ pairs each $x$ with the state $\ket{f(x)}_B$. As in the three-bit tables, we can group the terms in pairs by their answer instead of listing them in input order.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{2}{n}{m}{-}{}}%
 }
@@ -3411,7 +3412,7 @@ $A$: input register, $n$ qubits. $B$: register of the values of f, $m$ qubits. $
 \Testata{131}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For each output $c$, the inputs $u_c$ and $u_c\oplus s$ both contribute to the coefficient of $\ket y_A\ket c_B$ after the Hadamards.%
+Fix a label $c$. The two inputs $u_c$ and $u_c\oplus s$ contribute to the same amplitude of $\ket y_A\ket c_B$ after the Hadamards. Factoring out the sign of the first term shows when the second reinforces it and when it cancels it.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{n}{m}{-}{}}%
 }
@@ -3442,7 +3443,7 @@ $y$: possible result of A. $c$: value in register B. $x\cdot y=x_{n-1}y_{n-1}\op
 \Testata{132}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Distinct labels correspond to orthogonal states of $B$. To obtain the probability of $A=y$ we add the squared moduli of the respective amplitudes.%
+For different labels the states of $B$ are orthogonal. To find the probability of $A=y$ we therefore add the squared magnitudes of the joint amplitudes we just found, one for each label.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{4}{n}{m}{-}{}}%
 }
@@ -3472,7 +3473,7 @@ $y$: measured string. $s$: hidden string. The different labels c identify distin
 \Testata{133}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-After $r$ trials, the outcomes of $A$ are the rows of a binary matrix $Y$. The product of each row and the unknown string is zero modulo two.%
+After $r$ runs we arrange the outcomes of $A$ as rows of a binary matrix $Y$. Each row has zero inner product modulo two with the string we seek, so the number of independent equations tells us how many possibilities remain.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{n}{m}{-}{Solving the binary system}}%
 }
@@ -3504,7 +3505,7 @@ All sums in the system are XORs. Independent condition: it cannot be obtained as
 \Testata{134}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=101$ the outcomes $000,010,101,111$ are equally likely. The first useful row is any of the three nonzero ones.%
+For $s=101$ the four outcomes $000,010,101,111$ are equally likely. Initially any of the three nonzero rows will do, but once we have collected one we must also exclude its repetitions from the count.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{Rank of the measurements}}%
 }
@@ -3528,7 +3529,7 @@ A useful condition is independent of the previous ones. In binary arithmetic the
 \Testata{135}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-If each independent trial has probability $p$ of success, after a failure the mean residual waiting time is still $E_p$.%
+Call a trial successful if it gives a row independent of those already collected. As long as the rank stays fixed, each trial has the same chance $p$ of success, and after a failure we still expect to wait $E_p$ more trials.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{Rank of the measurements}}%
 }
@@ -3549,7 +3550,7 @@ $\mathbb E[T]$ is the mean of the total number T of trials. The runs are indepen
 \Testata{136}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The $k$ independent rows already acquired generate $2^k$ distinct binary combinations, including the zero row. The possible outcomes are $2^{n-1}$, all equally likely.%
+With $k$ independent rows we can already form $2^k$ distinct binary combinations, including the zero row. To find the chance of learning something new we remove those combinations from the $2^{n-1}$ equally likely outcomes.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{n}{m}{-}{Classical processing}}%
 }
@@ -3570,7 +3571,7 @@ The combinations are distinct because the rows are independent. The set of all t
 \Testata{137}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Up to rank $n-1$ each increase requires $1/p_k$ trials on average. The lowest value of $p_k$ is reached for $k=n-2$.%
+To reach rank $n-1$ we add the mean waiting times, allowing $1/p_k$ trials on average for each increase. The longest wait occurs when $p_k$ is smallest, at $k=n-2$, just before we obtain the last independent row.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{n}{m}{-}{Classical processing}}%
 }
@@ -3591,7 +3592,7 @@ The mean is at most $2(n-1)$. A single complete run may require more trials.%
 \Testata{138}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=101$ the rank stays below two when at most one type of nonzero outcome appears. The table lists the sequences that contain only $000$ and at least one $010$.%
+Now fix the number of trials at three. For $s=101$ the rank stays below two if, apart from $000$, at most one type of outcome appears. Start with the sequences in which $010$ occurs at least once and is the only nonzero result.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{Rank of the measurements}}%
 }
@@ -3614,7 +3615,7 @@ The parentheses list the results of the first, second, and third trials. Two dif
 \Testata{139}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The three independent trials produce $4^3$ equally likely sequences. To the three groups of seven incomplete sequences we add the all-zero sequence.%
+The three independent measurements produce $4^3$ equally likely sequences. We counted seven for each of the three possible nonzero rows. We still have to include the sequence of three zero rows, which belongs to none of these groups.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{Rank of the measurements}}%
 }
@@ -3635,7 +3636,7 @@ $Q_3$ is the probability of already having enough conditions within three trials
 \Testata{140}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The strings $010$ and $101$ are independent. Every allowed outcome is expressed as a binary combination of these two strings.%
+We can recover the same count without listing the sequences. Choose the independent vectors $010$ and $101$ as a basis and use two coordinates to indicate whether to include each vector in the XOR that gives the outcome.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{Rank of the measurements}}%
 }
@@ -3658,7 +3659,7 @@ Basis: an independent set that generates all the results considered through XOR.
 \Testata{141}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sequence $010,101,111$ has coordinates $(1,0),(0,1),(1,1)$. Each row of the matrix $C$ corresponds to one trial.%
+For instance, the three readings $010,101,111$ have coordinates $(1,0),(0,1),(1,1)$. Write them in the rows of $C$, one per trial, and turn to the columns, which will let us count the matrices of full rank.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{3}{2}{-}{Rank of the measurements}}%
 }
@@ -3682,7 +3683,7 @@ C contains coordinates for counting the sequences. Y contains instead the bits a
 \Testata{142}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The space of the outcomes has dimension $d=n-1$. For $r\ge d$ trials, the matrix of coordinates has $r$ rows and $d$ columns. Each column contains $r$ bits.%
+In general the outcome space has dimension $d=n-1$. After $r\ge d$ trials the coordinate matrix has $r$ rows and $d$ columns. Each time we choose a column of $r$ bits we must avoid all combinations of columns already selected.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{n}{m}{-}{Classical processing}}%
 }
@@ -3705,7 +3706,7 @@ Row rank and column rank coincide: elimination finds the same number of pivots. 
 \Testata{143}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $r\ge d$ the product of the allowed choices counts the matrices of rank $d$. The possible matrices are $(2^r)^d$ and all have the same probability.%
+When $r\ge d$, multiplying the numbers of remaining choices gives the number of matrices of rank $d$. We divide by $(2^r)^d$, the number of all possible matrices, which are equally likely because the trials are independent and uniform.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{n}{m}{-}{Classical processing}}%
 }
@@ -3726,7 +3727,7 @@ $d=n-1$ is the number of independent conditions required. $Q_r$ is the probabili
 \Testata{144}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-To estimate $1-Q_r$ it is enough to bound from above the complement of a product of factors $1-a_j$, with $0\le a_j\le1$.%
+To decide how many trials to run, an upper bound on $1-Q_r$ is enough. We start with two factors and add one factor $1-a_j$ at a time, using $0\le a_j\le1$ at each step.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{n}{m}{-}{Classical processing}}%
 }
@@ -3747,7 +3748,7 @@ This is a proof by induction: the first case is checked and it is shown that add
 \Testata{145}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sum of the terms $2^j/2^r$ is a geometric progression. The number of trials beyond the $d=n-1$ required is denoted $t=r-d$.%
+The terms $2^j/2^r$ we just added form a geometric progression. Set aside the $d=n-1$ trials needed for full rank and denote the number of extra trials by $t=r-d$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{n}{m}{-}{Classical processing}}%
 }
@@ -3768,7 +3769,7 @@ An upper bound can be larger than the actual probability. $1-Q_r$ is the probabi
 \Testata{146}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-With $n=10$ nine independent rows are needed. To choose the number of trials in advance we use $r=9+t$ and the bound $1-Q_r<2^{-t}$.%
+For $n=10$ we need nine independent rows. To decide in advance how many measurements to make, we write $r=9+t$ and use $1-Q_r<2^{-t}$ to choose the margin according to the risk we are willing to accept.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{10}{m}{-}{Number of runs for ten bits}}%
 }
@@ -3795,7 +3796,7 @@ The rank counts the independent conditions. If it reaches $n-1$, the reconstruct
 \hypertarget{Outline0.5}{}
 \Testata{147}{\insertframetitle}
 \Lezione{%
-A classical procedure draws inputs uniformly and without replacement. If the first $j$ outputs are distinct, each input already drawn has a partner among the $8-j$ remaining.
+Return to the eight inputs of our example and draw them uniformly at random without replacement. If the first $j$ answers are all different, the partner of each input already drawn must still be among the $8-j$ remaining inputs.
 \par\medskip
 {\renewcommand{\arraystretch}{1.2}
 \Tavola{\begin{tabular}{cccc}\toprule Inputs already tried j & Inputs remaining & Partners among those remaining & Probability of finding one\\\midrule 1 & $8-1=7$ & 1 & $1/7$\\[3pt]2 & $8-2=6$ & 2 & $2/6$\\[3pt]3 & $8-3=5$ & 3 & $3/5$\\[3pt]4 & $8-4=4$ & 4 & $4/4=1$\\\bottomrule\end{tabular}}
@@ -3814,7 +3815,7 @@ Collision: two distinct inputs give the same output. By Simon’s promise they a
 \begin{frame}[label=R18.035]{Three, four, and five queries}
 \Testata{148}{\insertframetitle}
 \Lezione{%
-Let $P_0(q)$ be the probability that the first $q$ outputs are all distinct. Each factor of the product is conditional on the absence of pairs in the previous trials.
+Let $P_0(q)$ be the probability that the first $q$ answers are all different. To reach three draws without completing a pair, we must avoid a match on the second draw and then, conditional on having done so, on the third as well.
 \par\medskip
 \Calcolo{\begin{aligned}P_0(3)&=1\cdot\frac67\cdot\frac46=\frac47,\qquad P(\text{collision within 3})=1-\frac47=\frac37,\\[6pt]P_0(4)&=\frac47\cdot\frac25=\frac8{35},\qquad P(\text{collision within 4})=1-\frac8{35}=\frac{27}{35},\\[6pt]P_0(5)&=\frac8{35}\cdot\frac04=0,\qquad P(\text{collision within 5})=1.\end{aligned}}%
 }{%
@@ -3831,9 +3832,9 @@ The fractions are probabilities conditional on the absence of previous collision
 \begin{frame}[label=R18.036]{The probability of a pair among N inputs}
 \Testata{149}{\insertframetitle}
 \Lezione{%
-For $N=2^n$ and $j$ distinct outputs, among the $N-j$ remaining inputs there are $j$ partners. The product is valid up to $q=N/2+1$.
+With $N=2^n$ inputs, if the first $j$ answers are distinct, the $N-j$ remaining inputs include $j$ partners. We multiply the conditional probabilities of avoiding them up to $q=N/2+1$, when the last factor vanishes.
 \par\medskip
-\Calcolo{\begin{aligned}P(\text{avoiding the collision at step }j+1)&=\frac{N-2j}{N-j}=1-\frac j{N-j},\\[6pt]P_0(q)&=\prod_{j=0}^{q-1}\left(1-\frac j{N-j}\right),\\[4pt]P(\text{collision within }q)&=1-P_0(q).\end{aligned}}%
+\Calcolo{\begin{aligned}P(\text{no pair at step }j+1\mid\text{first }j\text{ outputs distinct})&=\frac{N-2j}{N-j}=1-\frac j{N-j},\\[6pt]P_0(q)&=\prod_{j=0}^{q-1}\left(1-\frac j{N-j}\right),\\[4pt]P(\text{collision within }q)&=1-P_0(q).\end{aligned}}%
 }{%
 Beyond $N/2$ distinct inputs we have $P_0(q)=0$. There are in fact only $N/2$ different values of the function.%
 }
@@ -3848,7 +3849,7 @@ $\prod$ denotes the product of all the factors. $N=2^n$. The formula is valid up
 \begin{frame}[label=R18.037]{The number of pairs among q queries}
 \Testata{150}{\insertframetitle}
 \Lezione{%
-With uniform sampling without replacement, a fixed pair of queries has probability $1/(N-1)$ of producing the same output.
+Fix two positions in a sequence of uniform draws without replacement. For each input in the first position only one of the remaining inputs is its partner, so the probability of matching answers is $1/(N-1)$.
 \par\medskip
 \Calcolo{\begin{aligned}\text{pairs of queries}&=\frac{q(q-1)}2,\\[4pt]P(\text{at least one collision})&\le\frac{q(q-1)}{2(N-1)},\\[6pt]P(\text{collision})\ge\frac12&\quad\Longrightarrow\quad q(q-1)\ge N-1\\[3pt]&\quad\Longrightarrow\quad q\ge\sqrt{N-1}.\end{aligned}}%
 }{%
@@ -3865,7 +3866,7 @@ Union bound: the probability that at least one of several events occurs is at mo
 \begin{frame}[label=R18.038]{A threshold for random search}
 \Testata{151}{\insertframetitle}
 \Lezione{%
-For $q\le N/2+1$ the inequality $1-u\le e^{-u}$ bounds each factor of $P_0(q)$ from above. Replacing $N-j$ with $N$ makes the estimate less tight.
+For $q\le N/2+1$ we can apply $1-u\le e^{-u}$ to every factor of $P_0(q)$. Replacing the denominator $N-j$ by $N$ then gives a looser bound, but one from which we can read off a sufficient number of draws.
 \par\medskip
 \Calcolo{\begin{aligned}P_0(q)&=\prod_{j=0}^{q-1}\left(1-\frac j{N-j}\right)\le\exp\left(-\sum_{j=0}^{q-1}\frac j{N-j}\right)\\[5pt]&\le\exp\left(-\frac1N\sum_{j=0}^{q-1}j\right)=\exp\left(-\frac{q(q-1)}{2N}\right),\\[6pt]\exp\left(-\frac{q(q-1)}{2N}\right)\le\delta&\quad\Longleftrightarrow\quad q(q-1)\ge2N\ln(1/\delta).\end{aligned}}%
 }{%
@@ -3882,11 +3883,13 @@ $\exp(z)=e^z$ and $\ln$ is the natural logarithm. The graph of $e^{-u}$ lies abo
 \begin{frame}[label=R18.039]{The comparison for ten bits}
 \Testata{152}{\insertframetitle}
 \Lezione{%
-For $N=1024$ and failure threshold $\delta=1/8$ the two bounds provide sufficient numbers of queries.
+To compare the procedures we return to the ten bits of page 146. With $N=1024$ we impose the same failure threshold $\delta=1/8$ and use the two bounds to find a sufficient number of queries for each procedure.
 \par\medskip
-\Calcolo{\begin{aligned}\text{Simon:}\quad r&=(10-1)+3=12,\qquad1-Q_{12}<2^{-3}=\frac18,\\[7pt]\text{Random search:}\quad2N\ln(1/\delta)&=2048\ln8\simeq4258.70,\\[4pt]q=66:\quad q(q-1)&=66\cdot65=4290\ge4258.70,\\[3pt]&\hspace{9mm}P_0(66)\le1/8.\end{aligned}}%
+\Calcolo{\begin{aligned}\text{Simon:}\quad r&=(10-1)+3=12,\qquad1-Q_{12}<2^{-3}=\frac18,\\[7pt]\text{Random search:}\quad2N\ln(1/\delta)&=2048\ln8\simeq4258.70,\\[4pt]q=66:\quad q(q-1)&=66\cdot65=4290\ge4258.70,\\[3pt]&\hspace{9mm}P_0(66)\le1/8.\end{aligned}}
+Evaluating the products on pages 143 and 149 gives the actual failure probabilities.
+\Calcolo{1-Q_{12}=1-\prod_{j=0}^{8}(1-2^{j-12})\simeq0.11967,\qquad P_0(66)=\prod_{j=0}^{65}\frac{1024-2j}{1024-j}\simeq0.10650.}%
 }{%
-The estimates give 12 Simon trials and 66 classical draws without replacement. The comparison concerns this random strategy with the promise on the pairs alone.%
+With only the promise about pairs, 12 runs of Simon’s circuit or 66 uniform classical draws without replacement suffice. Both failure probabilities are below one eighth.%
 }
 \note{%
 $\delta$ is the maximum failure allowed. A quantum trial uses one call to the oracle. The random classical scale is $\sqrt{2^n}=2^{n/2}$, while the quantum one is linear in n. Simon’s promise: every output has two inputs, x and $x\oplus s$, with $s\ne0^n$. Independent condition: it cannot be obtained as the XOR of the previous ones.%
@@ -3899,7 +3902,7 @@ $\delta$ is the maximum failure allowed. A quantum trial uses one call to the or
 \begin{frame}[label=R18.040]{Linearity as an additional assumption}
 \Testata{153}{\insertframetitle}
 \Lezione{%
-If it is also known that $f$ is linear, the images of the basis vectors determine its matrix $L$. In the three-bit example this information makes it possible to solve $Ls=0$.
+Return to the function on page 95. If we also know that $f$ is linear, we need only query it on the three basis vectors to write down the columns of $L$. We can then find the string by solving $Ls=0$.
 \par\medskip
 \Calcolo{\begin{aligned}f(100)&=01,\qquad f(010)=10,\qquad f(001)=01,\\[4pt]L&=\begin{pmatrix}0&1&0\\1&0&1\end{pmatrix},\qquad Ls=\binom{s_1}{s_2\oplus s_0}=\binom00,\\[5pt]s_1=0,\quad s_2=s_0&\quad\Longrightarrow\quad s\in\{000,101\}\quad\Longrightarrow\quad s=101.\end{aligned}}%
 }{%
@@ -3917,7 +3920,7 @@ Binary linear function: $f(x\oplus z)=f(x)\oplus f(z)$. The answers to $100,010,
 \Testata{154}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Reducing a measurement uses the independent rows already kept. In the example the pivots of $101$ and $010$ make it possible to reduce $111$ with two XORs.%
+We now account for the work that follows each measurement. If we have kept rows $101$ and $010$, we can use their pivots to reduce $111$ with two XOR operations and decide whether to add a row to the system.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{n}{m}{-}{Classical processing}}%
 }
@@ -3938,7 +3941,7 @@ Pivot: the first 1 bit of a reduced row, used to cancel the same position in the
 \Testata{155}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-Checking a row costs $O(n^2)$ bit operations. The mean number of rows examined is at most $2(n-1)$. At the end the binary system is solved.%
+We spend $O(n^2)$ bit operations on each row and examine at most $2(n-1)$ rows on average. To the cost of reduction we add the cost of solving the binary system once we have reached the required rank.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{5}{n}{m}{-}{Classical processing}}%
 }
@@ -3966,7 +3969,7 @@ $O(n^3)$ denotes growth at most proportional to $n^3$ for large n, neglecting co
 \hypertarget{Outline0.6.1.156}{}
 \Testata{156}{\insertframetitle}
 \Lezione{%
-In Bernstein–Vazirani $s=101$ selects the two outer bits of the parity. In Simon the same string associates $x$ with the input $x\oplus101$.
+Revisit the two examples in which $s=101$ appears. For Bernstein–Vazirani the ones select the two outer bits of the parity, while for Simon they mark the positions to flip in $x$ to obtain the same output on $x\oplus101$.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}\text{BV:}\quad f_s(x)=x_2\oplus x_0\in\{0,1\},\quad m=1,\\[3pt]\text{Simon:}\quad f(x)=(x_1,x_2\oplus x_0)\in\{0,1\}^2,\quad m=2.\end{aligned}}
@@ -3989,7 +3992,7 @@ In both examples s = 101. BV uses $f_s(x)=x_2\oplus x_0$; Simon uses $f(x)=(x_1,
 \begin{frame}[label=M4.167]{The distributions of the outcomes for s = 101}
 \Testata{157}{\insertframetitle}
 \Lezione{%
-The table and the charts give the probability of each of the eight outcomes for a single run of the two circuits.
+Compare row 101 of the table with the two corresponding bars. Of the eight three-bit strings the first circuit returns just one and the second can return four, even though we are looking for the same string.
 \par\medskip
 \Affianca{.662}{%
 {\renewcommand{\arraystretch}{1.12}
@@ -4012,7 +4015,7 @@ Data: BV $f_s(x)=x_2\oplus x_0$; Simon $f(x)=(x_1,x_2\oplus x_0)$; string of the
 \begin{frame}[label=M4.168]{The reconstruction of the string in the two circuits}
 \Testata{158}{\insertframetitle}
 \Lezione{%
-In the first circuit the outcome of $A$ coincides with $s$. In the second, each outcome provides the coefficients of a homogeneous equation modulo two.
+In the first circuit the reading on $A$ gives $s$ directly. In the second each reading supplies the coefficients of a homogeneous equation modulo two. We take the two independent measurements from page 110 and solve their equations together.
 \par\medskip
 \Affianca{.662}{%
 \Calcolo{\begin{aligned}\text{BV:}\quad y=101\quad\Longrightarrow\quad s=101,\\[3pt]\text{Simon:}\quad y^{(1)}=010,\ y^{(2)}=111\\[3pt]\Longrightarrow\quad s_1=0,\ s_2\oplus s_1\oplus s_0=0\\[3pt]\Longrightarrow\quad s\in\{000,101\},\ s\neq000\quad\Longrightarrow\quad s=101.\end{aligned}}%
@@ -4038,7 +4041,7 @@ $y^{(1)},y^{(2)}$ are two results measured in A. In the hidden string $s_2s_1s_0
 \hypertarget{Outline0.7.1.159}{}
 \Testata{159}{\insertframetitle}
 \Lezione{%
-The tables on pp. \Rimando{M4.104}{105} and \Rimando{M4.120}{121} collect the amplitudes conditional on the value of $B$. Here we develop the sums for the six remaining pairs.
+We have already derived the first row of the tables on pages \Rimando{M4.104}{105} and \Rimando{M4.120}{121} by conditioning on the all-zero value of $B$. To complete the other six rows we follow each pair from projection to the sum of its two transforms.
 \par\medskip
 \textbf{String 101}\quad \Rimando{M4.170}{160}–\Rimando{M4.178}{168}\qquad Pairs $(001,100)$, $(010,111)$, and $(011,110)$.\par\bigskip\textbf{String 111}\quad \Rimando{M4.179}{169}–\Rimando{M4.187}{177}\qquad Pairs $(001,110)$, $(010,101)$, and $(011,100)$.\par\bigskip\textbf{New labels}\quad \Rimando{M4.188}{178}–\Rimando{M4.189}{179}\qquad Joint state and distribution of $A$.%
 }{%
@@ -4057,7 +4060,7 @@ Tables in the main route: example 101, slide \hyperlink{M4.104}{105}; example 11
 \Testata{160}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=101$ outcome $B=01$ selects the inputs $ 001$ and $ 100$ of the table on p. \Rimando{M4.104}{105}. The two initial amplitudes are $1/\sqrt8$.%
+Start again with $s=101$. When we observe $B=01$ the pair consists of $ 001$ and $ 100$, as in the second row on page \Rimando{M4.104}{105}. Before projection each term has amplitude $1/\sqrt8$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{3}{2}{01}{}}%
 }
@@ -4082,7 +4085,7 @@ These calculations verify the comparison table on slide \hyperlink{M4.104}{105}.
 \Testata{161}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sign of the contribution of $ 001$ is $(-1)^{y_0}$. That of $ 100$ is $(-1)^{y_2}$. The two expansions follow the same order of the outcomes.%
+Line up the outputs of the two transforms. For $ 001$ we read the sign $(-1)^{y_0}$ from the right bit and for $ 100$ the sign $(-1)^{y_2}$ from the left bit. The signs agree in columns where the outer bits match.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{01}{}}%
 }
@@ -4106,7 +4109,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$, $H\ket1=(\ket0-\ket1)/\sqrt2$. Three Hadamards gi
 \Testata{162}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The factor $1/\sqrt2$ of the normalized pair multiplies the $1/\sqrt8$ of the transformation. Each contribution therefore has modulus $1/4$.%
+Multiplying $1/\sqrt2$ by $1/\sqrt8$ gives a contribution of magnitude $1/4$. In columns 101 and 111 both outer bits are one, so two negative contributions add.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{01}{}}%
 }
@@ -4129,7 +4132,7 @@ A is the register we will measure. Here B has given $01$. \textcolor{InterfRosso
 \Testata{163}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=101$ outcome $B=10$ selects the inputs $ 010$ and $ 111$ of the table on p. \Rimando{M4.104}{105}. The two initial amplitudes are $1/\sqrt8$.%
+Keep $s=101$ but now select $B=10$. Inputs $ 010$ and $ 111$ occupy the third row on page \Rimando{M4.104}{105} and still have the same amplitude $1/\sqrt8$ before projection.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{3}{2}{10}{}}%
 }
@@ -4154,7 +4157,7 @@ These calculations verify the comparison table on slide \hyperlink{M4.104}{105}.
 \Testata{164}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sign of the contribution of $ 010$ is $(-1)^{y_1}$. That of $ 111$ is $(-1)^{y_2\oplus y_1\oplus y_0}$. The two expansions follow the same order of the outcomes.%
+In the first term $ 010$ only the middle bit matters, with sign $(-1)^{y_1}$. In the second, $ 111$, all three bits enter the sign $(-1)^{y_2\oplus y_1\oplus y_0}$. Reading the expansions in the same order shows where the outer bits cancel each other.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{10}{}}%
 }
@@ -4178,7 +4181,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$, $H\ket1=(\ket0-\ket1)/\sqrt2$. Three Hadamards gi
 \Testata{165}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The factor $1/\sqrt2$ of the normalized pair multiplies the $1/\sqrt8$ of the transformation. Each contribution therefore has modulus $1/4$.%
+Multiply the factor $1/\sqrt2$ from the pair by $1/\sqrt8$ from the transform. Each contribution has magnitude $1/4$ and in columns 010 and 111 the middle bit makes both terms negative.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{10}{}}%
 }
@@ -4201,7 +4204,7 @@ A is the register we will measure. Here B has given $10$. \textcolor{InterfRosso
 \Testata{166}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=101$ outcome $B=11$ selects the inputs $ 011$ and $ 110$ of the table on p. \Rimando{M4.104}{105}. The two initial amplitudes are $1/\sqrt8$.%
+Complete the table for $s=101$ with outcome $B=11$. In the row for $ 011$ and $ 110$ on page \Rimando{M4.104}{105}, the two amplitudes before selection are $1/\sqrt8$, just as for the other pairs.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{3}{2}{11}{}}%
 }
@@ -4226,7 +4229,7 @@ These calculations verify the comparison table on slide \hyperlink{M4.104}{105}.
 \Testata{167}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sign of the contribution of $ 011$ is $(-1)^{y_1\oplus y_0}$. That of $ 110$ is $(-1)^{y_2\oplus y_1}$. The two expansions follow the same order of the outcomes.%
+For $ 011$ the sign $(-1)^{y_1\oplus y_0}$ depends on the last two bits, while for $ 110$ the sign $(-1)^{y_2\oplus y_1}$ depends on the first two. Aligning the columns shows that the middle bit appears in both parities.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{11}{}}%
 }
@@ -4250,7 +4253,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$, $H\ket1=(\ket0-\ket1)/\sqrt2$. Three Hadamards gi
 \Testata{168}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The factor $1/\sqrt2$ of the normalized pair multiplies the $1/\sqrt8$ of the transformation. Each contribution therefore has modulus $1/4$.%
+The product of $1/\sqrt2$ and $1/\sqrt8$ again has magnitude $1/4$. In column 111 each parity involves two ones, so both contributions are positive, unlike those in the preceding two examples.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{11}{}}%
 }
@@ -4273,7 +4276,7 @@ A is the register we will measure. Here B has given $11$. \textcolor{InterfRosso
 \Testata{169}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=111$ outcome $B=01$ selects the inputs $ 001$ and $ 110$ of the table on p. \Rimando{M4.120}{121}. The two initial amplitudes are $1/\sqrt8$.%
+Turn to $s=111$. With $B=01$ our first input is again $ 001$, but the second is now $ 110$, as we see on page \Rimando{M4.120}{121}. Both terms still start with amplitude $1/\sqrt8$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{3}{2}{01}{}}%
 }
@@ -4298,7 +4301,7 @@ These calculations verify the comparison table on slide \hyperlink{M4.120}{121}.
 \Testata{170}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sign of the contribution of $ 001$ is $(-1)^{y_0}$. That of $ 110$ is $(-1)^{y_2\oplus y_1}$. The two expansions follow the same order of the outcomes.%
+For $ 001$ the sign $(-1)^{y_0}$ depends on the last bit. For $ 110$ the sign $(-1)^{y_2\oplus y_1}$ depends on the parity of the first two. Reading the columns in the same order shows that the signs match when the overall parity is even.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{01}{}}%
 }
@@ -4322,7 +4325,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$, $H\ket1=(\ket0-\ket1)/\sqrt2$. Three Hadamards gi
 \Testata{171}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The factor $1/\sqrt2$ of the normalized pair multiplies the $1/\sqrt8$ of the transformation. Each contribution therefore has modulus $1/4$.%
+The product of $1/\sqrt2$ and $1/\sqrt8$ gives each contribution magnitude $1/4$. In 011, for example, the last bit is one and the first two bits have odd parity, so both contributions are negative.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{01}{}}%
 }
@@ -4345,7 +4348,7 @@ A is the register we will measure. Here B has given $01$. \textcolor{InterfRosso
 \Testata{172}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=111$ outcome $B=11$ selects the inputs $ 010$ and $ 101$ of the table on p. \Rimando{M4.120}{121}. The two initial amplitudes are $1/\sqrt8$.%
+For $s=111$ take $B=11$ next. Inputs $ 010$ and $ 101$ are complementary, like the other pairs in the table on page \Rimando{M4.120}{121}. Each appears with initial amplitude $1/\sqrt8$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{3}{2}{11}{}}%
 }
@@ -4370,7 +4373,7 @@ These calculations verify the comparison table on slide \hyperlink{M4.120}{121}.
 \Testata{173}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sign of the contribution of $ 010$ is $(-1)^{y_1}$. That of $ 101$ is $(-1)^{y_2\oplus y_0}$. The two expansions follow the same order of the outcomes.%
+For $ 010$ we read the sign $(-1)^{y_1}$ from the middle bit. For $ 101$ we read $(-1)^{y_2\oplus y_0}$ from the two outer bits. Align the expansions to compare the middle bit with the parity of the outer bits in each column.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{11}{}}%
 }
@@ -4394,7 +4397,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$, $H\ket1=(\ket0-\ket1)/\sqrt2$. Three Hadamards gi
 \Testata{174}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The factor $1/\sqrt2$ of the normalized pair multiplies the $1/\sqrt8$ of the transformation. Each contribution therefore has modulus $1/4$.%
+We multiply $1/\sqrt2$ by $1/\sqrt8$, obtaining magnitude $1/4$. In column 101 the outer bits are both one and the middle bit is zero, so both contributions are positive this time.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{11}{}}%
 }
@@ -4417,7 +4420,7 @@ A is the register we will measure. Here B has given $11$. \textcolor{InterfRosso
 \Testata{175}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-For $s=111$ outcome $B=10$ selects the inputs $ 011$ and $ 100$ of the table on p. \Rimando{M4.120}{121}. The two initial amplitudes are $1/\sqrt8$.%
+To complete the case $s=111$ we still need outcome $B=10$. The two inputs $ 011$ and $ 100$ form the last pair on page \Rimando{M4.120}{121}. Before normalization the amplitudes are again $1/\sqrt8$.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{6}{3}{2}{10}{}}%
 }
@@ -4442,7 +4445,7 @@ These calculations verify the comparison table on slide \hyperlink{M4.120}{121}.
 \Testata{176}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The sign of the contribution of $ 011$ is $(-1)^{y_1\oplus y_0}$. That of $ 100$ is $(-1)^{y_2}$. The two expansions follow the same order of the outcomes.%
+In the transform of $ 011$ we find the sign $(-1)^{y_1\oplus y_0}$, while in that of $ 100$ we find $(-1)^{y_2}$. In each column we therefore compare the parity of the last two bits with the value of the first.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{10}{}}%
 }
@@ -4466,7 +4469,7 @@ $H\ket0=(\ket0+\ket1)/\sqrt2$, $H\ket1=(\ket0-\ket1)/\sqrt2$. Three Hadamards gi
 \Testata{177}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The factor $1/\sqrt2$ of the normalized pair multiplies the $1/\sqrt8$ of the transformation. Each contribution therefore has modulus $1/4$.%
+From the factors $1/\sqrt2$ and $1/\sqrt8$ we obtain a contribution of magnitude $1/4$. In column 011 the last two bits have even parity and the first is zero, so we recover a positive amplitude.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{2}{10}{}}%
 }
@@ -4489,14 +4492,14 @@ A is the register we will measure. Here B has given $10$. \textcolor{InterfRosso
 \Testata{178}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-In the relabeling of pp. \Rimando{M4.125}{126}–\Rimando{M4.126}{127} the labels $00,01,10,11$ become $000,001,010,100$. For $s=101$ registers $A$ and $B$ contain three qubits each.%
+Return to the encoding on pages \Rimando{M4.125}{126}–\Rimando{M4.126}{127}, which replaces labels $00,01,10,11$ with $000,001,010,100$. For $s=101$ we now need three qubits in each of the registers $A$ and $B$. Follow the extra digit to the right of the comma in all eight terms.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{2}{3}{3}{-}{}}%
 }
 \par\medskip
 \Calcolo{\begin{aligned}U_{f^{\prime}}\ket{x,000}=\ket{x,000\oplus g(f(x))}=\ket{x,g(f(x))},\\[3pt]U_{f^{\prime}}\tfrac1{\sqrt8}\sum_x\ket{x,000}=\tfrac1{\sqrt8}\sum_x\ket{x,g(f(x))}.\end{aligned}}
 
-\Calcolo{\begin{aligned}\ket{\Psi_{\rm start}}=\ket{000}\ket{000},\quad\ket{\Psi_{\rm prep}}=\tfrac1{\sqrt8}\sum_x\ket{x,000},\\[3pt]\ket{\Psi_{\rm oracle}^{\prime}}=\tfrac1{\sqrt8}(\ket{000,000}+\ket{001,001}+\ket{010,010}+\ket{011.100}\\[3pt]\hspace{13mm}+\ket{100,001}+\ket{101,000}+\ket{110,100}+\ket{111,010}).\end{aligned}}%
+\Calcolo{\begin{aligned}\ket{\Psi_{\rm start}}=\ket{000}\ket{000},\quad\ket{\Psi_{\rm prep}}=\tfrac1{\sqrt8}\sum_x\ket{x,000},\\[3pt]\ket{\Psi_{\rm oracle}^{\prime}}=\tfrac1{\sqrt8}(\ket{000,000}+\ket{001,001}+\ket{010,010}+\ket{011,100}\\[3pt]\hspace{13mm}+\ket{100,001}+\ket{101,000}+\ket{110,100}+\ket{111,010}).\end{aligned}}%
 }{%
 Each label keeps the original pair and has probability $1/4$.%
 }
@@ -4512,7 +4515,7 @@ $f^{\prime}=g\circ f$ changes the labels. In $\ket{x,c}$, x is in A and c in B. 
 \Testata{179}{\insertframetitle}
 \Lezione{%
 \Affianca{.631}{%
-The four pairs keep the same states of $A$. The sums are on pp. \Rimando{M4.101}{102}–\Rimando{M4.102}{103}, \Rimando{M4.171}{161}–\Rimando{M4.172}{162}, \Rimando{M4.174}{164}–\Rimando{M4.175}{165}, and \Rimando{M4.177}{167}–\Rimando{M4.178}{168}.%
+Each label still selects the original pair in $A$. We can therefore use the results from pages \Rimando{M4.101}{102}–\Rimando{M4.102}{103}, \Rimando{M4.171}{161}–\Rimando{M4.172}{162}, \Rimando{M4.174}{164}–\Rimando{M4.175}{165} and \Rimando{M4.177}{167}–\Rimando{M4.178}{168} in that order and compare them with the original table.%
 }{.345}{%
 \Circuito{\Grafico{m04:bvs:CircuitTrack}{Simon}{3}{3}{3}{*}{}}%
 }
@@ -4528,7 +4531,7 @@ B=100:\quad H^{\otimes3}\frac{\ket{011}+\ket{110}}{\sqrt2}
 &=\frac{\ket{000}-\ket{010}-\ket{101}+\ket{111}}2.
 \end{aligned}}%
 }{%
-The labels of $B$ change. The distribution of $A$ still assigns probability $1/4$ to each of the outcomes $000,010,101,111$.%
+Even though $B$ now takes one more wire, in $A$ we still find probability $1/4$ for each outcome $000,010,101,111$. What matters is which pairs the labels distinguish, regardless of how we encode them.%
 }
 \note{%
 The complete calculations are on slides \hyperlink{M4.101}{102}--\hyperlink{M4.102}{103}, \hyperlink{M4.171}{161}--\hyperlink{M4.172}{162}, \hyperlink{M4.174}{164}--\hyperlink{M4.175}{165}, and \hyperlink{M4.177}{167}--\hyperlink{M4.178}{168}. Amplitude: coefficient of the state. For a real coefficient a, $p=|a|^2=a^2$. The ket $\ket x$ denotes the basis state associated with the string x.%
