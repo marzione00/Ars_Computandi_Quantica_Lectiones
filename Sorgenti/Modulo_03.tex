@@ -250,10 +250,10 @@
 \begin{frame}[label=M3.01.01]{Il primo circuito, da sinistra a destra}
 \Testata{3}{\insertframetitle}
 \Lezione{%
-Prepariamo $\ket0$, applichiamo $X$ e poi $H$. Infine misuriamo nella base $(\ket0,\ket1)$. Il tempo scorre da sinistra a destra.
+Seguiamo il filo da sinistra a destra, a partire da $\ket0$. Il qubit attraversa prima la porta $X$ e poi la porta $H$, finché la misura nella base $(\ket0,\ket1)$ restituisce uno dei due esiti possibili.
 \par{\centering\adjustbox{max width=\linewidth}{\Grafico{m03:RVOneCircuitLabels}}\par}
 \[\ket{\psi_0}=\ket0,\qquad \ket{\psi_1}=X\ket{\psi_0},\qquad \ket{\psi_2}=H\ket{\psi_1}=HX\ket0.\]
-Per una sequenza $U_1,U_2,U_3$, lo stato prima della misura è $U_3 U_2 U_1\ket{\psi_0}$. Il simbolo $M_Z$ indica la misura finale. Ogni esecuzione restituisce un solo esito, 0 oppure 1.%
+Se lungo il filo incontriamo, nell’ordine, $U_1,U_2,U_3$, appena prima della misura lo stato è $U_3 U_2 U_1\ket{\psi_0}$. Al simbolo $M_Z$ leggiamo un solo bit per esecuzione, 0 oppure 1.%
 }{%
 La matrice a destra agisce per prima. Nel prodotto $HX$ lo stato attraversa prima la porta $X$ e poi la porta $H$.%
 }
@@ -268,7 +268,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $X=\Xmat$.
 \begin{frame}[label=M3.01.02]{Le ampiezze nel simulatore}
 \Testata{4}{\insertframetitle}
 \Lezione{%
-Nella base ordinata $(\ket0,\ket1)$, il simulatore conserva le ampiezze complesse nella colonna $(a,b)^T$: la prima componente accompagna $\ket0$, la seconda $\ket1$.
+Per seguire il qubit anche fra una porta e la successiva, scegliamo la base ordinata $(\ket0,\ket1)$. Il simulatore raccoglie le due ampiezze complesse nella colonna $(a,b)^T$, dove la prima riga si riferisce a $\ket0$ e la seconda a $\ket1$.
 \[\ket\psi=a\ket0+b\ket1\ \longleftrightarrow\ \binom ab,
 \qquad |a|^2+|b|^2=1.\]
 Per $\ket0=(1,0)^T$ si ha $|1|^2+|0|^2=1+0=1$.
@@ -288,13 +288,13 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $a,b\in\mathbb C$, $|z|^2=z^*z$. $T$ trasforma
 \begin{frame}[label=M3.01.04]{La sequenza X, H}
 \Testata{5}{\insertframetitle}
 \Lezione{%
-Con $\ket0=(1,0)^T$, eseguiamo il programma $HX\ket0$ nell’ordine indicato dal circuito. Il primo prodotto fornisce lo stato intermedio; il secondo usa quel risultato come ingresso. La norma finale controlla la normalizzazione.
+Partendo da $\ket0=(1,0)^T$, calcoliamo $HX\ket0$ in due tempi. La colonna che otteniamo con il primo prodotto diventa l’ingresso della seconda porta e, a calcolo concluso, ne controlliamo la normalizzazione.
 \[X\ket0=\begin{pmatrix}\color{azzurro}0\cdot1+1\cdot0\\1\cdot1+0\cdot0\end{pmatrix}=\binom01=\ket1.\]
 \[H\ket1=\frac1{\sqrt2}\begin{pmatrix}1\cdot0+1\cdot1\\1\cdot0-1\cdot1\end{pmatrix}
 =\frac1{\sqrt2}\binom1{-1}=\ket-.\]
 \[\|\ket-\|^2=\frac{|1|^2+|-1|^2}{2}=\frac{1+1}{2}=1.\]\par{\centering \adjustbox{max width=\linewidth}{\Grafico{m03:RVOneFlow}{\ket0=(1,0)^T}{X}{\ket1=(0,1)^T}{H}{\ket-=(1,-1)^T/\sqrt2}}\par}%
 }{%
-L’uscita è $\ket-=(\ket0-\ket1)/\sqrt2$. Il segno della seconda ampiezza dipende dalla seconda colonna di $H$.%
+All’uscita troviamo $\ket-=(\ket0-\ket1)/\sqrt2$. Il segno meno viene dalla seconda colonna di $H$, selezionata perché dopo la prima porta la seconda componente è l’unica diversa da zero.%
 }
 \note{%
 $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $X=\Xmat$. $\ket\pm=(1,\pm1)^T/\sqrt2$. $\|(a,b)^T\|^2=|a|^2+|b|^2$; $|z|^2=z^*z$.%
@@ -307,7 +307,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $X=\Xmat$.
 \begin{frame}[label=M3.01.05]{Probabilità e stati dopo la misura}
 \Testata{6}{\insertframetitle}
 \Lezione{%
-Per $\ket\psi=(a,b)^T$, la misura seleziona il ramo $v_0=(a,0)^T$ oppure $v_1=(0,b)^T$. Assumiamo $p_j=\|v_j\|^2$ e $\ket{\psi_j}=v_j/\sqrt{p_j}$ per $p_j>0$. L’ingresso $\ket-=(1,-1)^T/\sqrt2$ ha $a=1/\sqrt2$, $b=-1/\sqrt2$.
+Quando misuriamo $\ket\psi=(a,b)^T$, a ciascun esito corrisponde una proiezione, $v_0=(a,0)^T$ oppure $v_1=(0,b)^T$. La probabilità è $p_j=\|v_j\|^2$ e lo stato condizionato all’esito è $\ket{\psi_j}=v_j/\sqrt{p_j}$, purché $p_j>0$. Per lo stato appena preparato, $\ket-=(1,-1)^T/\sqrt2$, sostituiamo $a=1/\sqrt2$ e $b=-1/\sqrt2$.
 \DueColonne{.48}{\centering\adjustbox{max width=\linewidth}{\Grafico{m03:RVOneBranch}{0}}
 \[\begin{aligned}
 v_0&=(1,0)^T/\sqrt2,\\
@@ -336,14 +336,14 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $\|(x,y)^T\|^2=|x|^2+|y|^2$, $|z|^2=z^*z$. $v_
 \begin{frame}[label=M3.01.06]{Conteggi attesi e frequenze}
 \Testata{7}{\insertframetitle}
 \Lezione{%
-Il circuito $\ket0\to X\to H\to M_Z$ dà $p_0=p_1=1/2$. Consideriamo $N=100$ esecuzioni indipendenti, ciascuna con una nuova preparazione. A titolo di esempio, supponiamo di contare 48 zeri e 52 uni.
+Anche se il circuito $\ket0\to X\to H\to M_Z$ assegna ai due esiti la stessa probabilità, $p_0=p_1=1/2$, i conteggi di un campione possono differire. Supponiamo che in $N=100$ esecuzioni indipendenti, preparando ogni volta il qubit da capo, si osservino 48 zeri e 52 uni.
 \ArtTwo[.39]{\ArtFigure{\Grafico{m03:RVOneCounts}}\ArtCap{Ogni barra conta esiti in cento esecuzioni.}}{\[\mathbb E[K_0]=100\cdot\frac12=50,\qquad\mathbb E[K_1]=100\cdot\frac12=50.\]
 Per $K_0=48$, $K_1=52$:
 \[\widehat p_0=\frac{48}{100}=0{,}48,\qquad\widehat p_1=\frac{52}{100}=0{,}52,\]
 \[0{,}48+0{,}52=1.\]
 I conteggi variano fra campioni; il valore atteso è la media su ripetizioni dell’intero esperimento.}%
 }{%
-In cento prove indipendenti la deviazione standard di $K_0$ è $\sqrt{100(1/2)(1/2)}=5$. Il conteggio 48 si discosta dalla media di 2.%
+Per il numero di zeri $K_0$ la deviazione standard è $\sqrt{100(1/2)(1/2)}=5$. I due zeri in meno rispetto alla media corrispondono quindi a quattro decimi di deviazione standard.%
 }
 \note{%
 $\ket0=(1,0)^T$, $\ket-=(1,-1)^T/\sqrt2$; $X(a,b)^T=(b,a)^T$. $H(a,b)^T=(a+b,a-b)^T/\sqrt2$. $p_0=|a|^2$, $p_1=|b|^2$; $|z|^2=z^*z$. $M_Z$ indica la misura nella base $(\ket0,\ket1)$. $K_j$: conteggio; $\widehat p_j=K_j/N$: frequenza; si assume $\mathbb E[K_j]=Np_j$, con $N=100$.%
@@ -356,7 +356,7 @@ $\ket0=(1,0)^T$, $\ket-=(1,-1)^T/\sqrt2$; $X(a,b)^T=(b,a)^T$. $H(a,b)^T=(a+b,a-b
 \begin{frame}[label=G01]{Le coordinate di Bloch di uno stato puro}
 \Testata{8}{\insertframetitle}
 \Lezione{%
-Per lo stato puro normalizzato $\ket\psi=a\ket0+b\ket1$, i moduli quadri determinano la quota. Il prodotto $q=a^*b$, che dipende dai moduli e dalla fase relativa, determina le due coordinate orizzontali.
+Nei conteggi abbiamo perso traccia del segno della seconda ampiezza. Sulla sfera di Bloch di uno stato puro normalizzato $\ket\psi=a\ket0+b\ket1$, i moduli quadri fissano la quota, mentre il prodotto $q=a^*b$ conserva nelle coordinate orizzontali anche l’informazione sulla fase relativa.
 \ArtTwo[.29]{\ArtFigure{\Grafico{m03:RVOneBlochMinus}}\ArtCap{Il punto illustrato è quello dell’esempio $\ket-$.}}{
 \[\underbrace{|a|^2}_{p_0}\ ,\ \underbrace{|b|^2}_{p_1}\quad\longrightarrow\quad r_z=p_0-p_1.\]
 \[q=\underbrace{\Re q}_{\text{parte reale}}+i\underbrace{\Im q}_{\text{parte immaginaria}}
@@ -380,7 +380,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $|a|^2+|b|^2=1$, $|z|
 \begin{frame}[label=G02]{La norma del vettore di Bloch}
 \Testata{9}{\insertframetitle}
 \Lezione{%
-Per verificare il raggio della rappresentazione, ripartiamo da $q=a^*b$, $p_0=|a|^2$, $p_1=|b|^2$ e $p_0+p_1=1$. La distanza dall’origine combina la componente orizzontale $r_\perp$ e la quota $r_z$.
+Nell’esempio il punto cade sull’equatore. Per calcolarne la distanza dall’origine anche a quote diverse da zero, poniamo $q=a^*b$, $p_0=|a|^2$, $p_1=|b|^2$ e ricordiamo che $p_0+p_1=1$. I cateti sono la lunghezza $r_\perp$ della proiezione orizzontale e il valore assoluto della quota $r_z$.
 \ArtTwo[.29]{\ArtFigure{\Grafico{m03:RVOneTriangle}}\ArtCap{Cateti: $r_\perp$ e $|r_z|$.}}{\[\begin{aligned}
 r_\perp^2=r_x^2+r_y^2&=4[(\Re q)^2+(\Im q)^2]=4|q|^2\\
 &=4(a^*b)^*(a^*b)=4(ab^*)(a^*b)\\
@@ -404,7 +404,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $r_x=2\Re(a^*b)$, $r_
 \begin{frame}[label=G03]{Quattro stati di riferimento sulla sfera}
 \Testata{10}{\insertframetitle}
 \Lezione{%
-Fissiamo quattro riferimenti per leggere le figure successive: $\ket0=(1,0)^T$, $\ket1=(0,1)^T$, $\ket\pm=(1,\pm1)^T/\sqrt2$. Le ampiezze reali danno $\Im(a^*b)=0$, quindi tutti i punti appartengono alla sezione $r_y=0$.
+Prendiamo come riferimenti i due stati della base di calcolo, $\ket0=(1,0)^T$ e $\ket1=(0,1)^T$, e i due stati $\ket\pm=(1,\pm1)^T/\sqrt2$. Poiché le ampiezze sono reali, $\Im(a^*b)=0$ e i quattro punti giacciono tutti nel piano $r_y=0$.
 \ArtTwo[.30]{\ArtFigure{\Grafico{m03:AtlasAFourStates}}\par\ArtCap{Sezione $r_y=0$ nel piano $(r_x,r_z)$.}}{\[\ket0:\ a^*b=1\cdot0=0,\quad r=(0,0,1^2-0^2)=(0,0,1);\]
 \[\ket1:\ a^*b=0\cdot1=0,\quad r=(0,0,0^2-1^2)=(0,0,-1).\]
 \[\ket\pm:\ a^*b=\frac1{\sqrt2}\frac{\pm1}{\sqrt2}=\pm\frac12,\]
@@ -428,7 +428,7 @@ $\ket\psi=a\ket0+b\ket1$, $|a|^2+|b|^2=1$; Per $|a|^2+|b|^2=1$: $r_x=2\Re(a^*b)$
 \begin{frame}[label=M3.02.01]{Le porte X, Z e Hadamard}
 \Testata{11}{\insertframetitle}
 \Lezione{%
-Confrontiamo $X$, $Z$ e $H$ nella stessa base $(\ket0,\ket1)$. Le matrici realizzano rispettivamente lo scambio delle ampiezze, il cambio di segno della seconda e la ricombinazione in somma e differenza.
+Leggiamo le matrici di $X$, $Z$ e $H$ nella base $(\ket0,\ket1)$. La prima scambia le due ampiezze, la seconda cambia segno solo alla seconda ampiezza e la terza ne forma la somma e la differenza, con il fattore di normalizzazione che compare davanti alla matrice.
 \[X=\Xmat,\qquad Z=\Zmat,\qquad H=\Hmat.\]
 \par{\centering \adjustbox{max width=\linewidth}{\Grafico{m03:RVOneGateActions}}\par}
 \[\begin{pmatrix}u_{00}&u_{01}\\u_{10}&u_{11}\end{pmatrix}\binom ab
@@ -448,7 +448,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $a,b\in\mathbb C$; $j
 \begin{frame}[label=G05]{Preparazione dello stato di riferimento}
 \Testata{12}{\insertframetitle}
 \Lezione{%
-Prepariamo l’ingresso del Modulo 02 con una rotazione attorno a $y$ seguita dalla porta di fase $S=\operatorname{diag}(1,i)$. Ponendo $\beta=2\arctan(1/2)$, si ha
+Per preparare lo stato finale del Modulo 02 ruotiamo il qubit dal polo nord attorno a $y$ e introduciamo la fase relativa con $S=\operatorname{diag}(1,i)$. Scegliendo $\beta=2\arctan(1/2)$ otteniamo
 \[R_y(\beta)\ket0=\cos(\beta/2)\ket0+\sin(\beta/2)\ket1
 =\frac{2\ket0+\ket1}{\sqrt5},\qquad S R_y(\beta)\ket0=\frac{2\ket0+i\ket1}{\sqrt5}.\]
 \ArtTwo[.34]{\ArtFigure{\Grafico{m03:AtlasANumericState}}\par\ArtCap{$a=2/\sqrt5$, $b=i/\sqrt5$; sezione $r_x=0$.}}{\[\begin{aligned}
@@ -475,7 +475,7 @@ Il rapporto $\tan(\beta/2)=1/2$ fissa i due moduli. La porta $S$ moltiplica per 
 \begin{frame}[label=M3.02.02]{Applicare X a uno stato complesso}
 \Testata{13}{\insertframetitle}
 \Lezione{%
-Applichiamo $X$ a $\ket\psi=(2,i)^T/\sqrt5$. Ogni riga della matrice seleziona una componente del vettore, producendo lo scambio delle ampiezze. Il prodotto per il coniugato consente di controllare che tale scambio conservi la norma.
+Applichiamo $X$ allo stato appena preparato, $\ket\psi=(2,i)^T/\sqrt5$. La prima riga seleziona l’ampiezza immaginaria, la seconda quella reale. Nel calcolo della norma ciascuna ampiezza viene moltiplicata per il proprio coniugato.
 \ArtTwo[.30]{\ArtFigure{\Grafico{m03:AtlasAXComponents}}\par\ArtCap{Righe: componenti di $\ket0$ e $\ket1$. In uscita $a^{\prime}=b$, $b^{\prime}=a$.}}{\[\|\ket\psi\|^2=\frac{2^2+(-i)i}{5}=\frac{4+1}{5}=1.\]
 \[X\ket\psi=\frac1{\sqrt5}\binom{0\cdot2+1\cdot i}{1\cdot2+0\cdot i}
 =\frac1{\sqrt5}\binom i2.\]
@@ -495,7 +495,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $X=\Xmat$. $i^2=-1$, 
 \begin{frame}[label=M3.02.03]{Lo scambio delle probabilità}
 \Testata{14}{\insertframetitle}
 \Lezione{%
-La porta $X$ ha trasformato $(2,i)^T/\sqrt5$ in $(i,2)^T/\sqrt5$. Confrontiamo le probabilità prima e dopo l’operazione: ciascun esito riceve il modulo quadro dell’ampiezza che occupa la sua posizione.
+Dopo il passaggio attraverso $X$, lo stato è cambiato da $(2,i)^T/\sqrt5$ a $(i,2)^T/\sqrt5$. Se ripetiamo la misura su qubit preparati prima e dopo lo scambio, la frequenza degli zeri stima nei due casi il modulo quadro della prima componente.
 \[p_0=\frac{2^2}{5}=\frac45,\quad p_1=\frac{(-i)i}{5}=\frac15;
 \qquad p'_0=\frac{(-i)i}{5}=\frac15,\quad p'_1=\frac{2^2}{5}=\frac45.\]
 \par{\centering \adjustbox{max width=\linewidth}{\Grafico{m03:RVOneXProbabilitiesCompact}}\par}
@@ -515,7 +515,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $X=\Xmat$. $p_0=|a|^2
 \begin{frame}[label=G06]{La geometria dello scambio X}
 \Testata{15}{\insertframetitle}
 \Lezione{%
-Il risultato $X(2,i)^T/\sqrt5=(i,2)^T/\sqrt5$ suggerisce un’inversione della quota. Ricaviamo l’intera mappa geometrica per un ingresso generale: poniamo $q=a^*b=q_R+iq_I$, con $q_R,q_I\in\mathbb R$, quindi sostituiamo $a'=b$, $b'=a$ nelle coordinate.
+Dallo scambio $X(2,i)^T/\sqrt5=(i,2)^T/\sqrt5$ sappiamo già che la quota cambia segno. Per seguire anche le coordinate orizzontali scriviamo $q=a^*b=q_R+iq_I$, con $q_R,q_I\in\mathbb R$, e osserviamo che, sostituendo $a'=b$ e $b'=a$, il prodotto iniziale si trasforma nel suo coniugato.
 \ArtTwo[.32]{\ArtFigure{\Grafico{m03:AtlasAXRotation}}\par\ArtCap{Sezione $r_x=0$; rotazione di $\pi$ attorno all’asse $x$.}}{\[
 \begin{aligned}
 a'^*b'&=b^*a=q^*,\\
@@ -541,7 +541,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. Per $|a|^2+|b|^2=1$: 
 \begin{frame}[label=M3.02.04]{Applicare Z allo stesso ingresso}
 \Testata{16}{\insertframetitle}
 \Lezione{%
-Partiamo dallo stesso ingresso $\ket\psi=(2,i)^T/\sqrt5$ e applichiamo $Z$. La matrice conserva la prima ampiezza e cambia il segno della seconda. Calcoliamo anche le probabilità per stabilire se la misura computazionale rilevi questa modifica.
+Prepariamo di nuovo $\ket\psi=(2,i)^T/\sqrt5$, questa volta per applicare $Z$. La prima ampiezza rimane al suo posto e la seconda cambia segno, per cui, calcolando i moduli quadri, ritroviamo esattamente le probabilità di partenza.
 \ArtTwo[.29]{\ArtFigure{\Grafico{m03:RVOneZPhase}}\ArtCap{La componente $b$ cambia fase; i moduli restano uguali.}}{\[Z\ket\psi=\frac1{\sqrt5}\binom{1\cdot2+0\cdot i}{0\cdot2+(-1)i}
 =\frac1{\sqrt5}\binom2{-i}.\]
 \[p'_0=\frac{2^2}{5}=\frac45,\qquad
@@ -561,7 +561,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $Z=\Zmat$. $p_0=|a|^2
 \begin{frame}[label=G07]{La geometria del cambio di segno Z}
 \Testata{17}{\insertframetitle}
 \Lezione{%
-La porta $Z$ dà $a'=a$, $b'=-b$ e conserva i pesi della misura. Ricaviamo le nuove coordinate e applichiamo la mappa a $(2,i)^T/\sqrt5$, così da individuare la modifica dello stato.
+Con $Z$ le ampiezze diventano $a'=a$ e $b'=-b$. La quota resta la stessa, ma il prodotto fra il coniugato della prima ampiezza e la seconda cambia segno. Per $(2,i)^T/\sqrt5$ la figura mostra come si sposta il punto lungo il parallelo.
 \ArtTwo[.29]{\ArtFigure{\Grafico{m03:REVZRotation}}\par\ArtCap{Sezione $r_z=3/5$; raggio $4/5$.}}{\[\begin{aligned}
 a'^*b'&=a^*(-b)=-a^*b,\\
 r'_x&=2\Re(-a^*b)=-2\Re(a^*b)=-r_x,\\
@@ -585,7 +585,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. Per $|a|^2+|b|^2=1$: 
 \begin{frame}[label=M3.02.05]{Hadamard sui vettori di base}
 \Testata{18}{\insertframetitle}
 \Lezione{%
-Dopo scambio e cambio di segno, studiamo la ricombinazione: $H$ forma somma e differenza delle ampiezze. Partiamo dai vettori di base $\ket0=(1,0)^T$, $\ket1=(0,1)^T$, che individuano le colonne della matrice e producono $\ket+$ e $\ket-$.
+La porta $H$ combina le due ampiezze per somma e differenza. Applicandola prima a $\ket0=(1,0)^T$ e poi, in una preparazione separata, a $\ket1=(0,1)^T$, leggiamo nelle sue colonne i due stati $\ket+$ e $\ket-$.
 \ArtTwo[.32]{\ArtFigure{\Grafico{m03:RVOneHColumns}}}{\[H\ket0=\frac1{\sqrt2}\binom{1\cdot1+1\cdot0}{1\cdot1-1\cdot0}
 =\frac1{\sqrt2}\binom11=\ket+.\]
 \[H\ket1=\frac1{\sqrt2}\binom{1\cdot0+1\cdot1}{1\cdot0-1\cdot1}
@@ -605,7 +605,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $\ket\pm=(
 \begin{frame}[label=M3.02.06]{Distinguere gli stati $\ket+$ e $\ket-$}
 \Testata{19}{\insertframetitle}
 \Lezione{%
-Gli stati $\ket\pm=(1,\pm1)^T/\sqrt2$ differiscono per un segno e danno gli stessi pesi nella misura computazionale. Applichiamo $H$ prima della misura per verificare se la somma e la differenza delle componenti producano esiti distinguibili.
+Se misuriamo direttamente gli stati $\ket\pm=(1,\pm1)^T/\sqrt2$, in entrambi i casi otteniamo in media tanti zeri quanti uni. Inseriamo allora $H$ prima della misura, affinché il segno che distingueva le due preparazioni determini quale delle due ampiezze si annulla.
 \[H\ket+=\frac12\binom{1\cdot1+1\cdot1}{1\cdot1-1\cdot1}
 =\frac12\binom20=\ket0.\]
 \[H\ket-=\frac12\binom{1\cdot1+1\cdot(-1)}{1\cdot1-1\cdot(-1)}
@@ -629,7 +629,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $\ket\pm=(
 \begin{frame}[label=M3.02.07]{Hadamard su due ampiezze complesse}
 \Testata{20}{\insertframetitle}
 \Lezione{%
-Applichiamo $H$ a $\ket\psi=(2,i)^T/\sqrt5$. Il piano complesso confronta i numeratori delle ampiezze; i prodotti per il coniugato ne calcolano i moduli quadri.
+Applichiamo ora $H$ a $\ket\psi=(2,i)^T/\sqrt5$. Nel piano complesso la somma e la differenza hanno entrambe parte reale positiva e parti immaginarie opposte, come mostrano i numeratori in figura.
 \ArtTwo[.30]{\ArtFigure{\Grafico{m03:AtlasAHComplex}}\par\ArtCap{Numeratori di $a^{\prime}$ (sopra) e $b^{\prime}$ (sotto); denominatore $\sqrt{10}$.}}{\[H\ket\psi=\frac1{\sqrt{10}}\binom{1\cdot2+1\cdot i}{1\cdot2-1\cdot i}
 =\frac1{\sqrt{10}}\binom{2+i}{2-i}.\]
 \[(2+i)^*(2+i)=(2-i)(2+i)=4+2i-2i-i^2=5.\]
@@ -649,13 +649,13 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $i^2=-1$, 
 \begin{frame}[label=M3.02.08]{Probabilità dopo le porte X, Z e H}
 \Testata{21}{\insertframetitle}
 \Lezione{%
-Per $H\ket\psi=(2+i,2-i)^T/\sqrt{10}$ i prodotti con i coniugati danno i pesi delle due uscite.
+Moltiplicando per il rispettivo coniugato le due ampiezze di $H\ket\psi=(2+i,2-i)^T/\sqrt{10}$, otteniamo l’ultima delle tre distribuzioni che possiamo ora confrontare a parità di preparazione.
 \ArtTwo[.32]{\ArtFigure{\Grafico{m03:AtlasAProbabilityComparison}}\par\ArtCap{Il primo segmento rappresenta $p_0$, il secondo $p_1$.}}{\[p_0=\frac{(2-i)(2+i)}{10}=\frac5{10}=\frac12,
 \qquad p_1=\frac{(2+i)(2-i)}{10}=\frac5{10}=\frac12.\]
 \[\|H\ket\psi\|^2=p_0+p_1=\frac12+\frac12=1.\]
 Nel confronto fra le tre porte manteniamo fisso l’ingresso $(2,i)^T/\sqrt5$. La somma delle lunghezze dei due segmenti di ogni barra vale uno.}%
 }{%
-Sull’ingresso $(2,i)^T/\sqrt5$, le porte $X$, $Z$ e $H$ danno rispettivamente $p_0=1/5$, $4/5$ e $1/2$.%
+Se prepariamo $(2,i)^T/\sqrt5$ e applichiamo di volta in volta $X$, $Z$ o $H$, in cento prove ci aspettiamo in media 20, 80 o 50 zeri. Le rispettive probabilità sono $p_0=1/5$, $4/5$ e $1/2$.%
 }
 \note{%
 $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H(a,b)^T=(a+b,a-b)^T/\sqrt2$. $X(a,b)^T=(b,a)^T$. $Z(a,b)^T=(a,-b)^T$. $p_0=|a|^2$, $p_1=|b|^2$; $|z|^2=z^*z$. $i^2=-1$, $i^*=-i$; $^*$ indica il coniugato. $|2\pm i|^2=4\pm2i\mp2i-i^2=5$. Gli ingressi del confronto coincidono: $(2,i)^T/\sqrt5$.%
@@ -668,7 +668,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H(a,b)^T=(a+b,a-b)^T
 \begin{frame}[label=G08]{Le coordinate di Bloch dopo Hadamard}
 \Testata{22}{\insertframetitle}
 \Lezione{%
-La porta $H$ trasforma $(a,b)^T$ in $(a',b')^T=((a+b),(a-b))^T/\sqrt2$. Poniamo $q=a^*b=q_R+iq_I$, con $q_R=\Re q$, $q_I=\Im q$ reali, per ricavare le coordinate orizzontali.
+Per vedere da dove venga l’uguaglianza delle probabilità nell’ultima prova, seguiamo sul piano orizzontale l’azione di $H$, che manda $(a,b)^T$ in $(a',b')^T=((a+b),(a-b))^T/\sqrt2$. Separiamo parte reale e parte immaginaria scrivendo $q=a^*b=q_R+iq_I$, con $q_R=\Re q$ e $q_I=\Im q$.
 \ArtTwo[.30]{\ArtFigure{\Grafico{m03:RVOneConjugate}}}{\[\begin{aligned}
 a'^*b'&=(a^*+b^*)(a-b)/2\\
 &=(a^*a-a^*b+b^*a-b^*b)/2\\
@@ -692,7 +692,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. Per $|a|^2+|b|^2=1$: 
 \begin{frame}[label=G09]{La differenza tra le probabilità di 0 e 1}
 \Testata{23}{\insertframetitle}
 \Lezione{%
-Le ampiezze dopo Hadamard sono $a'=(a+b)/\sqrt2$, $b'=(a-b)/\sqrt2$. Per completare la mappa geometrica calcoliamo $|a'|^2-|b'|^2$: nella sottrazione sopravvivono i termini incrociati che contengono la relazione fra le ampiezze iniziali.
+Ci resta da calcolare la quota. Nelle ampiezze $a'=(a+b)/\sqrt2$ e $b'=(a-b)/\sqrt2$ la seconda componente dell’ingresso compare con segni opposti, perciò in $|a'|^2-|b'|^2$ i quadrati dei moduli iniziali si cancellano e rimangono soltanto i termini incrociati.
 \[\begin{aligned}
 r'_z&=\frac{(a^*+b^*)(a+b)-(a^*-b^*)(a-b)}2\\
 &=\frac{|a|^2+a^*b+b^*a+|b|^2-|a|^2+a^*b+b^*a-|b|^2}{2}\\
@@ -715,7 +715,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. Per $|a|^2+|b|^2=1$: 
 \begin{frame}[label=G09b]{Hadamard sullo stato di riferimento}
 \Testata{24}{\insertframetitle}
 \Lezione{%
-Applichiamo la mappa ottenuta a $\ket\psi=(2,i)^T/\sqrt5$, con $r=(0,4/5,3/5)$. Il calcolo geometrico deve concordare con l’uscita algebrica $H\ket\psi=(2+i,2-i)^T/\sqrt{10}$ e con le sue probabilità uguali.
+Per $\ket\psi=(2,i)^T/\sqrt5$ il punto di partenza è $r=(0,4/5,3/5)$. La sua prima coordinata è nulla e diventerà la quota finale, in accordo con le probabilità uguali che avevamo ricavato da $H\ket\psi=(2+i,2-i)^T/\sqrt{10}$.
 \ArtTwo[.34]{\ArtFigure{\Grafico{m03:AtlasAHRotation}}\par\ArtCap{Ingresso $r$; uscita $r^{\prime}$ sull’equatore. L’arco è un’interpolazione geometrica.}}{\[\begin{aligned}
 r'_x&=r_z=3/5,\\ r'_y&=-r_y=-4/5,\\r'_z&=r_x=0,\\
 \|r'\|^2&=9/25+16/25+0=1.
@@ -736,7 +736,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. Per $|a|^2+|b|^2=1$: 
 \begin{frame}[label=G10]{L’asse di rotazione di Hadamard}
 \Testata{25}{\insertframetitle}
 \Lezione{%
-{Assumiamo la formula della rotazione di $\pi$: per $n\in\mathbb R^3$ unitario, $R=2nn^T-I_3$, dove $I_3$ è l’identità $3\times3$. Cerchiamo una direzione fissa della mappa di $H$: $(x,y,z)\mapsto(z,-y,x)$. Le condizioni $z=x$ e $-y=y$ danno $2y=0$, quindi $y=0$. Scegliamo $(1,0,1)^T$ e dividiamo per $\sqrt{1^2+0^2+1^2}=\sqrt2$: $n=(1,0,1)^T/\sqrt2$, $\|n\|^2=2/2=1$.
+{Per una rotazione di $\pi$ attorno a un versore $n\in\mathbb R^3$ vale $R=2nn^T-I_3$, dove $I_3$ è l’identità $3\times3$. Troviamo l’asse di $H$ cercando i punti fissi di $(x,y,z)\mapsto(z,-y,x)$. Dalle condizioni $z=x$ e $-y=y$ segue $2y=0$, ossia $y=0$. Normalizzando $(1,0,1)^T$ mediante la divisione per $\sqrt{1^2+0^2+1^2}=\sqrt2$, otteniamo $n=(1,0,1)^T/\sqrt2$, con $\|n\|^2=2/2=1$.
 \ArtTwo[.24]{\ArtFigure{\Grafico{m03:RVOneHAxisPlane}}}{
 \[
 2nn^T=\frac22
@@ -771,7 +771,7 @@ $H(a,b)^T=(a+b,a-b)^T/\sqrt2$ agisce sulle ampiezze; $R$ agisce su $r=(r_x,r_y,r
 \begin{frame}[label=M3.03.01]{Due Hadamard restituiscono l’ingresso}
 \Testata{26}{\insertframetitle}
 \Lezione{%
-Conosciamo l’effetto delle porte singole. Per studiarne la composizione, cerchiamo prima un’operazione che annulli Hadamard: applicare una seconda $H$ corrisponde al prodotto $H^2$. Il calcolo della matrice stabilirà il risultato per ogni ingresso.
+Se ripetiamo la rotazione di mezzo giro appena trovata, ogni punto della sfera torna al suo posto. Applicando una seconda $H$ e calcolando $H^2$, verifichiamo che tornano identiche anche le ampiezze, compresa la fase comune.
 \[H^2=\frac12\begin{pmatrix}1\cdot1+1\cdot1&1\cdot1+1\cdot(-1)\\1\cdot1+(-1)\cdot1&1\cdot1+(-1)(-1)\end{pmatrix}
 =\frac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=I_2.\]
 Per $\ket\chi=(a,b)^T$, il circuito $\ket\chi\xrightarrow{H}H\ket\chi\xrightarrow{H}\ket\chi$ corrisponde a
@@ -793,7 +793,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $I_2=\Imat
 \begin{frame}[label=M3.03.02]{Le inverse di X e Z}
 \Testata{27}{\insertframetitle}
 \Lezione{%
-La relazione $H^2=I_2$ ha fornito un circuito che annulla Hadamard. Calcoliamo ogni elemento di $X^2$ e $Z^2$ per stabilire se lo scambio delle ampiezze e il cambio di segno possano essere annullati ripetendo la stessa porta.
+L’identità $H^2=I_2$ si può leggere come una regola per disfare l’ultima operazione. Calcoliamo ora $X^2$ e $Z^2$, tenendo presente che due scambi restituiscono a ciascuna ampiezza la sua posizione e due cambi di segno si compensano.
 \[X^2=\begin{pmatrix}0\cdot0+1\cdot1&0\cdot1+1\cdot0\\1\cdot0+0\cdot1&1\cdot1+0\cdot0\end{pmatrix}
 =\begin{pmatrix}1&0\\0&1\end{pmatrix}=I_2,\]
 \[Z^2=\begin{pmatrix}1\cdot1+0\cdot0&1\cdot0+0(-1)\\0\cdot1+(-1)0&0\cdot0+(-1)(-1)\end{pmatrix}
@@ -813,7 +813,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $X=\Xmat$. $Z=\Zmat$.
 \begin{frame}[label=M3.03.03]{Prima X, poi H}
 \Testata{28}{\insertframetitle}
 \Lezione{%
-Riprendiamo il circuito iniziale con ingresso $\ket0$: prima $X$, poi $H$. Costruiamo la matrice complessiva $HX$, così da collegare la composizione al prodotto delle matrici e confrontarla in seguito con l’ordine opposto.
+Riprendiamo il circuito con cui abbiamo aperto il modulo, partendo da $\ket0$ e applicando $X$ e poi $H$. Questa volta formiamo la matrice $HX$, così da poter confrontare, colonna per colonna, i due possibili ordini delle porte.
 \[HX=\frac1{\sqrt2}\begin{pmatrix}1\cdot0+1\cdot1&1\cdot1+1\cdot0\\1\cdot0+(-1)1&1\cdot1+(-1)0\end{pmatrix}
 =\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}.\]
 \[HX\ket0=\frac1{\sqrt2}\binom{1\cdot1+1\cdot0}{-1\cdot1+1\cdot0}
@@ -834,7 +834,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $X=\Xmat$. $H=\Hmat$.
 \begin{frame}[label=M3.03.04]{Invertire l’ordine delle porte}
 \Testata{29}{\insertframetitle}
 \Lezione{%
-Con lo stesso ingresso $\ket0$, applichiamo prima $H$ e poi $X$. Il confronto fra $XH$ e $HX$ attribuisce all’ordine delle istruzioni la differenza fra le uscite.
+Lasciamo invariato l’ingresso $\ket0$ e invertiamo l’ordine, facendo agire $H$ prima di $X$. Già nella prima colonna di $XH$ e di $HX$ troveremo la differenza fra i due circuiti.
 \[XH=\frac1{\sqrt2}\begin{pmatrix}0\cdot1+1\cdot1&0\cdot1+1(-1)\\1\cdot1+0\cdot1&1\cdot1+0(-1)\end{pmatrix}
 =\frac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}.\]
 \[XH\ket0=\frac1{\sqrt2}\binom{1\cdot1-1\cdot0}{1\cdot1+1\cdot0}
@@ -857,7 +857,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $X=\Xmat$. $H=\Hmat$.
 \begin{frame}[label=G11]{La sequenza X, H sulla sfera di Bloch}
 \Testata{30}{\insertframetitle}
 \Lezione{%
-La sequenza $X$, $H$ su $\ket0$ ha dato $HX\ket0=\ket-$. Ricostruiamo i punti intermedi sulla sfera usando le mappe delle porte: questo confronto verifica che il disegno e il prodotto matriciale descrivano la stessa esecuzione.
+Applicando nell’ordine $X$ e $H$ a $\ket0$ abbiamo ottenuto $HX\ket0=\ket-$. Sulla sfera si riconosce il passaggio per il polo sud che, nel calcolo con le matrici, ci aveva portato a scegliere la seconda colonna di Hadamard.
 \ArtTwo[.37]{\ArtFigure{\Grafico{m03:AtlasBSequenceXH}}\ArtCap{Stati discreti: $r_0:\ket0$, $r_1:\ket1$, $r_2:\ket-$.}}{\[\begin{aligned}
 \ket0:&\quad r_0=(0,0,1),\\
 X:&\quad r_1=(0,-0,-1)=(0,0,-1),\\
@@ -879,7 +879,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $\ket\pm=(1,\pm1)^T/\
 \begin{frame}[label=G11b]{La sequenza H, X sulla sfera di Bloch}
 \Testata{31}{\insertframetitle}
 \Lezione{%
-Con ingresso $\ket0$, la sequenza $H,X$ dà $XH\ket0=\ket+$. Seguiamo le coordinate e verifichiamo l’azione di $X$ sullo stato intermedio, per confrontare i due ordini.
+Dallo stesso polo nord, $\ket0$, la sequenza $H,X$ conduce invece a $XH\ket0=\ket+$. La prima porta ha già portato il punto sull’asse della rotazione successiva, così che $X$ lo lascia dov’è.
 \ArtTwo[.32]{\ArtFigure{\Grafico{m03:AtlasBSequenceHX}}\ArtCap{$r_1=r_2$: $X$ conserva $\ket+$.}}{
 \[\begin{aligned}
 r_0&=(0,0,1),\\
@@ -889,7 +889,7 @@ r_2&=(r_{1x},-r_{1y},-r_{1z})=(1,0,0).
 \[X\ket+=\frac1{\sqrt2}\binom{0\cdot1+1\cdot1}{1\cdot1+0\cdot1}=\frac1{\sqrt2}\binom11=\ket+.\]
 L'altro ordine dà $HX\ket0=\ket-=(1,-1)^T/\sqrt2$. In entrambi i casi $p_0=|1/\sqrt2|^2=1/2$ e $p_1=|\pm1/\sqrt2|^2=1/2$.}%
 }{%
-Il punto corrispondente a $\ket+$ è sull’asse della rotazione $X$. Per questo il secondo passo lascia invariato lo stato.%
+Lo stato $\ket+$ giace sull’asse di $X$. I due circuiti terminano agli estremi opposti di un diametro equatoriale eppure, se misuriamo subito, ritroviamo le stesse frequenze attese.%
 }
 \note{%
 $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $X=\Xmat$. $\ket\pm=(1,\pm1)^T/\sqrt2$. Per $|a|^2+|b|^2=1$: $r_x=2\Re(a^*b)$, $r_y=2\Im(a^*b)$, $r_z=|a|^2-|b|^2=p_0-p_1$; $\Re,\Im$ indicano parte reale e immaginaria. $H:r\mapsto(r_z,-r_y,r_x)$; $X:r\mapsto(r_x,-r_y,-r_z)$. $p_0=|a|^2$, $p_1=|b|^2$; $|z|^2=z^*z$.%
@@ -902,7 +902,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $X=\Xmat$. $\ket\pm=(
 \begin{frame}[label=M3.03.05]{L’inversa di una sequenza unitaria}
 \Testata{32}{\insertframetitle}
 \Lezione{%
-Per invertire una sequenza occorre rispettarne le dipendenze. Se $U$ è seguita da $V$, l’operatore complessivo è $W=VU$: recuperiamo lo stato precedente annullando prima $V$, poi $U$. Verifichiamo algebricamente questa scelta per porte unitarie.
+Se il qubit ha attraversato prima $U$ e poi $V$, lo stato finale dipende dal prodotto $W=VU$. Per risalire all’ingresso dobbiamo dapprima disfare l’azione di $V$ e soltanto allora quella di $U$, come mostra il prodotto delle matrici unitarie.
 \[(U^{-1}V^{-1})(VU)=U^{-1}(V^{-1}V)U=U^{-1}I U=I.\]
 Anche $(VU)(U^{-1}V^{-1})=V(UU^{-1})V^{-1}=VV^{-1}=I$.
 \par Quindi $W^{-1}=U^{-1}V^{-1}$. Per $W=ZH$ si ha $W^{-1}=HZ$, poiché $H^{-1}=H$ e $Z^{-1}=Z$.
@@ -921,7 +921,7 @@ $U,V$ sono porte unitarie sullo stesso registro; $I$ è l’identità sul regist
 \begin{frame}[label=M3.03.06]{Eseguire H e poi Z}
 \Testata{33}{\insertframetitle}
 \Lezione{%
-Prepariamo $\ket\psi=(2,i)^T/\sqrt5$ e applichiamo $H$, poi $Z$. La traccia $\ket\psi\xrightarrow{H}H\ket\psi\xrightarrow{Z}v$ individua gli ingressi dei due prodotti; il controllo della norma precede il percorso inverso.
+Seguiamo lo stato $\ket\psi=(2,i)^T/\sqrt5$ lungo il circuito e poi a ritroso. All’andata applichiamo $H$ e poi $Z$, conservando il risultato intermedio lungo il percorso $\ket\psi\xrightarrow{H}H\ket\psi\xrightarrow{Z}v$ per riconoscerlo al ritorno. Prima di invertire il circuito controlliamo la norma.
 \[H\ket\psi=\frac1{\sqrt{10}}\binom{1\cdot2+1\cdot i}{1\cdot2-1\cdot i}=\frac1{\sqrt{10}}\binom{2+i}{2-i}.\]
 \[ZH\ket\psi=\frac1{\sqrt{10}}\binom{1(2+i)+0(2-i)}{0(2+i)-1(2-i)}
 =\frac1{\sqrt{10}}\binom{2+i}{-2+i}.\]
@@ -940,7 +940,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $Z=\Zmat$.
 \begin{frame}[label=M3.03.07]{Applicare il circuito inverso}
 \Testata{34}{\insertframetitle}
 \Lezione{%
-Il circuito diretto ha prodotto $v=(2+i,-2+i)^T/\sqrt{10}$. L’inversa di $ZH$ è $HZ$: applichiamo prima $Z$ a $v$, quindi $H$. Ogni riga mostra come il calcolo recuperi una componente dell’ingresso.
+Ripartiamo dall’uscita $v=(2+i,-2+i)^T/\sqrt{10}$. Poiché l’inversa di $ZH$ è $HZ$, la prima operazione consiste nell’applicare $Z$ a $v$. Ritroviamo così le due ampiezze coniugate, che $H$ ricombina nelle componenti iniziali.
 \[Zv=\frac1{\sqrt{10}}\binom{1(2+i)+0(-2+i)}{0(2+i)-1(-2+i)}=\frac1{\sqrt{10}}\binom{2+i}{2-i}.\]
 \[HZv=\frac1{\sqrt{20}}\binom{(2+i)+(2-i)}{(2+i)-(2-i)}
 =\frac1{\sqrt{20}}\binom4{2i}.\]
@@ -960,7 +960,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $Z=\Zmat$.
 \begin{frame}[label=M3.03.08]{L’identità HZH = X}
 \Testata{35}{\insertframetitle}
 \Lezione{%
-Cerchiamo una descrizione più breve del circuito che applica $H$, poi $Z$, poi $H$. Calcolando $HZH$ e confrontandolo con $X$, possiamo stabilire l’equivalenza su ogni ingresso e interpretare il ruolo del cambio di segno intermedio.
+Prolunghiamo il circuito di andata di una sola porta, applicando nell’ordine $H$, $Z$ e $H$. Dal confronto fra $HZH$ e $X$ vedremo come il segno introdotto a metà percorso possa produrre uno scambio delle ampiezze per qualunque ingresso.
 \[ZH=\frac1{\sqrt2}\begin{pmatrix}1\cdot1+0\cdot1&1\cdot1+0(-1)\\0\cdot1-1\cdot1&0\cdot1+(-1)(-1)\end{pmatrix}=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}.\]
 Quindi
 \[HZH=\frac12\begin{pmatrix}1\cdot1+1(-1)&1\cdot1+1\cdot1\\1\cdot1+(-1)(-1)&1\cdot1+(-1)1\end{pmatrix}
@@ -983,7 +983,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $Z=\Zmat$.
 \begin{frame}[label=M3.04.01]{L’effetto di una fase globale}
 \Testata{36}{\insertframetitle}
 \Lezione{%
-Per interpretare $HZH=X$, distinguiamo le modifiche di fase. Confrontiamo $\ket+=(1,1)^T/\sqrt2$ e $i\ket+=(i,i)^T/\sqrt2$ nella misura computazionale e dopo $H$.
+Per capire quale cambiamento di fase intervenga in $HZH=X$, cominciamo con un fattore comune alle due ampiezze. Confrontiamo $\ket+=(1,1)^T/\sqrt2$ e $i\ket+=(i,i)^T/\sqrt2$ misurando prima direttamente nella base di calcolo e poi, su nuove preparazioni, dopo $H$.
 \ArtTwo[.31]{\ArtFigure{\Grafico{m03:RVOnePhasePair}}}{\[|i/\sqrt2|^2=\frac{(-i)i}{2}=\frac{-i^2}{2}=\frac12.\]Nell’esempio $\gamma=\pi/2$ ed $e^{i\gamma}=i$: lo stesso fattore ruota entrambe le ampiezze.}
 La misura computazionale dà $(1/2,1/2)$ in entrambi i casi. Dopo $H$:
 \[H(i\ket+)=\frac12\binom{i+i}{i-i}=\binom i0=i\ket0,\quad
@@ -1003,7 +1003,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $\ket\pm=(
 \begin{frame}[label=G13]{La fase globale nella sfera di Bloch}
 \Testata{37}{\insertframetitle}
 \Lezione{%
-Per $a'=e^{i\gamma}a$, $b'=e^{i\gamma}b$, con $\gamma\in\mathbb R$, verifichiamo l’invarianza geometrica calcolando $a'^*b'$ e i moduli quadri, dai quali dipendono le tre coordinate.
+Moltiplichiamo entrambe le ampiezze per lo stesso fattore, così che $a'=e^{i\gamma}a$ e $b'=e^{i\gamma}b$, con $\gamma\in\mathbb R$. Nel prodotto $a'^*b'$ la coniugazione della prima componente compensa la fase della seconda, proprio come accade nei moduli quadri.
 \ArtTwo[.30]{\ArtFigure{\Grafico{m03:AtlasBGlobalPhase}}\ArtCap{Ampiezze sopra; Bloch sotto.}}{\[\begin{aligned}
 a'^*b'&=(e^{i\gamma}a)^*(e^{i\gamma}b)\\&=e^{-i\gamma}e^{i\gamma}a^*b=a^*b,\\
 |a'|^2&=e^{-i\gamma}e^{i\gamma}a^*a=|a|^2,\\
@@ -1026,7 +1026,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $\ket\pm=(1,\pm1)^T/\
 \begin{frame}[label=M3.04.02]{Una fase relativa fra due componenti}
 \Testata{38}{\insertframetitle}
 \Lezione{%
-Partiamo da $\ket+=(1,1)^T/\sqrt2$ e applichiamo $Z$: la prima componente resta invariata, la seconda cambia segno. Il confronto con la fase comune permette di individuare l’effetto di una variazione relativa fra le ampiezze.
+Prepariamo ancora $\ket+=(1,1)^T/\sqrt2$, ma questa volta applichiamo $Z$. Poiché cambia segno soltanto la seconda ampiezza, un eventuale fattore comune dovrebbe soddisfare due condizioni incompatibili fra loro.
 \ArtTwo[.30]{\ArtFigure{\Grafico{m03:AtlasBRelativePhase}}\ArtCap{Righe: ampiezze di $\ket0$ e $\ket1$. Verde: ingresso; azzurro: uscita.}}{\[Z\ket+=\frac1{\sqrt2}\binom{1\cdot1+0\cdot1}{0\cdot1-1\cdot1}
 =\frac1{\sqrt2}\binom1{-1}=\ket-.\]
 Un fattore comune $g$ dovrebbe soddisfare contemporaneamente $g\cdot1=1$ e $g\cdot1=-1$, cioè $g=1$ e $g=-1$: impossibile.
@@ -1045,7 +1045,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $Z=\Zmat$. $\ket\pm=(
 \begin{frame}[label=M3.04.03]{Ricombinare senza cambio di fase}
 \Testata{39}{\insertframetitle}
 \Lezione{%
-Prepariamo $\ket0$, applichiamo due Hadamard e misuriamo. La prima $H$ crea due ampiezze uguali; la seconda ne forma somma e differenza, che seguiamo separatamente per ciascun esito.
+Seguiamo separatamente i due contributi che arrivano a ciascuna uscita. A partire da $\ket0$, la prima $H$ produce due ampiezze uguali, che la seconda Hadamard somma in corrispondenza dello zero e sottrae in corrispondenza dell’uno.
 \ArtTwo[.31]{\ArtFigure{\Grafico{m03:OneCircuit}{\ket0}{H,H}{1}}}{\ArtFigure{\Grafico{m03:AtlasBInterference}{0}}\ArtCap{$a^{\prime}_j$: ampiezza dell’esito $j$. Ogni contributo vale $(\pm1/\sqrt2)(1/\sqrt2)=\pm1/2$.}}
 \[\ket0\ \xrightarrow{H}\ \frac1{\sqrt2}\binom{1\cdot1+1\cdot0}{1\cdot1-1\cdot0}=\frac1{\sqrt2}\binom11
 \ \xrightarrow{H}\ \frac12\binom{1+1}{1-1}=\binom10.\]
@@ -1064,7 +1064,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $\ket\pm=(
 \begin{frame}[label=M3.04.04]{Ricombinare dopo un cambio di segno}
 \Testata{40}{\insertframetitle}
 \Lezione{%
-Manteniamo $\ket0$ e inseriamo $Z$ fra le due Hadamard. Questa sola modifica cambia il segno della seconda ampiezza prima della ricombinazione. Confrontiamo i contributi ai due esiti con quelli del circuito precedente.
+A parità di ingresso $\ket0$, inseriamo $Z$ fra le due Hadamard. Quando la seconda porta di Hadamard ricombina le ampiezze, il contributo che prima si sommava all’altro ora lo cancella.
 \ArtTwo[.31]{\adjustbox{max width=\linewidth,max totalheight=1.7cm}{\Grafico{m03:OneCircuit}{\ket0}{H,Z,H}{1}}}{\ArtFigure{\Grafico{m03:RVTwoInterferenza}}}
 \[H\ket0=\frac1{\sqrt2}\binom{1\cdot1+1\cdot0}{1\cdot1-1\cdot0}=\frac1{\sqrt2}\binom11,\quad ZH\ket0=\frac1{\sqrt2}\binom{1\cdot1+0\cdot1}{0\cdot1-1\cdot1}=\frac1{\sqrt2}\binom1{-1}.\]\[HZH\ket0=\frac12\binom{1\cdot1+1(-1)}{1\cdot1-1(-1)}=\frac12\binom02=\binom01,\quad p_0=|0|^2=0,\quad p_1=|1|^2=1.\]
 Il cambio di segno trasferisce la cancellazione dalla seconda alla prima componente.%
@@ -1082,7 +1082,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $\ket\psi=a\ket0+b\ket1\leftrightarrow(a,b)^T$
 \begin{frame}[label=G12]{La sequenza H, Z, H sulla sfera}
 \Testata{41}{\insertframetitle}
 \Lezione{%
-I due circuiti hanno mostrato l’effetto di una fase relativa. Seguiamo ora $HZH\ket0=\ket1$ sulla sfera: la prima Hadamard prepara un punto equatoriale, $Z$ ne cambia la posizione e l’ultima Hadamard determina la quota finale.
+Ripercorriamo $HZH\ket0=\ket1$ sulla sfera. La prima Hadamard porta il punto all’equatore, $Z$ lo sposta all’estremo opposto dello stesso diametro e l’ultima Hadamard lo porta al polo sud.
 \ArtTwo[.34]{\ArtFigure{\Grafico{m03:RVTwoSequenceHZH}}\ArtCap{I punti indicano gli stati dopo ogni porta.}}{\[\begin{aligned}
 r_0&=(0,0,1),\\
 r_1&=(r_{0z},-r_{0y},r_{0x})=(1,0,0),\\
@@ -1105,7 +1105,7 @@ $\ket\pm=(1,\pm1)^T/\sqrt2$. $r=(2\Re(a^*b),2\Im(a^*b),|a|^2-|b|^2)$ per $\ket\p
 \begin{frame}[label=M3.04.05]{Interferenza con una fase relativa arbitraria}
 \Testata{42}{\insertframetitle}
 \Lezione{%
-Generalizziamo il confronto fra segni opposti introducendo la fase reale $\varphi$. Lo stato preparato è $\ket{\psi_\varphi}=(1,e^{i\varphi})^T/\sqrt2$: i moduli restano uguali mentre cambia la relazione fra le ampiezze. Calcoliamo la Hadamard conclusiva.
+Finora abbiamo lasciato intatta la seconda ampiezza oppure ne abbiamo invertito il segno. Ammettiamo ora un angolo reale qualsiasi $\varphi$ e applichiamo l’ultima Hadamard a $\ket{\psi_\varphi}=(1,e^{i\varphi})^T/\sqrt2$, mantenendo uguali i moduli delle due ampiezze in ingresso.
 \ArtTwo[.30]{\adjustbox{max width=\linewidth,max totalheight=3.6cm}{\Grafico{m03:AtlasBComplexPhase}}\ArtCap{Fattore unitario $e^{i\varphi}$; seconda ampiezza $b=e^{i\varphi}/\sqrt2$.}}{\[\|\ket{\psi_\varphi}\|^2=\frac{1+e^{-i\varphi}e^{i\varphi}}2=\frac{1+1}2=1.\]
 \[H\ket{\psi_\varphi}=\frac12\binom{1\cdot1+1e^{i\varphi}}{1\cdot1-1e^{i\varphi}}
 =\frac12\binom{1+e^{i\varphi}}{1-e^{i\varphi}}.\]
@@ -1124,7 +1124,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $\ket\psi=a\ket0+b\ket1\leftrightarrow(a,b)^T$
 \begin{frame}[label=M3.04.06]{Le probabilità in funzione della fase}
 \Testata{43}{\insertframetitle}
 \Lezione{%
-Partiamo dalle ampiezze $a_0=(1+e^{i\varphi})/2$, $a_1=(1-e^{i\varphi})/2$. Il prodotto di ciascuna per il proprio coniugato mostra come la fase relativa entri nelle probabilità. La somma finale ne controlla la normalizzazione.
+Nelle ampiezze $a_0=(1+e^{i\varphi})/2$ e $a_1=(1-e^{i\varphi})/2$ ritroviamo gli stessi due contributi, una volta sommati e una volta sottratti. Moltiplicando ciascuna ampiezza per il proprio coniugato possiamo seguire il termine che fa crescere una probabilità a spese dell’altra.
 \[\begin{aligned}
 p_0&=\frac{(1+e^{-i\varphi})(1+e^{i\varphi})}{4}
 =\frac{1+e^{i\varphi}+e^{-i\varphi}+1}{4}
@@ -1148,7 +1148,7 @@ $a_0=(1+e^{i\varphi})/2$, $a_1=(1-e^{i\varphi})/2$: ampiezze dopo $H$. $p_j=|a_j
 \begin{frame}[label=M3.04.07]{Quattro valori della fase}
 \Testata{44}{\insertframetitle}
 \Lezione{%
-Per l’ingresso $(1,e^{i\varphi})^T/\sqrt2$, dopo $H$ vale $p_{0,1}=(1\pm\cos\varphi)/2$. Confrontiamo quattro valori di $\varphi$: sostituire un solo parametro permette di seguire il passaggio fra cancellazione completa e contributi parziali.
+Per l’ingresso $(1,e^{i\varphi})^T/\sqrt2$ la misura dopo $H$ dà $p_{0,1}=(1\pm\cos\varphi)/2$. Fra i quattro valori di $\varphi$ in tabella, l’ultimo ci permetterà di seguire sulla sfera un caso in cui nessun esito è certo e uno è tre volte più probabile dell’altro.
 \ArtTwo[.34]{\ArtFigure{\Grafico{m03:AtlasBProbabilities}}\ArtCap{$p_0$: esito $0$; $p_1$: esito $1$. Le curve descrivono la misura dopo $H$; i punti sono i valori della tabella.}}{\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{c c c c}\toprule
 $\varphi$&$\cos\varphi$&$p_0$&$p_1$\\\midrule
 $0$&$1$&$(1+1)/2=1$&$(1-1)/2=0$\\
@@ -1171,7 +1171,7 @@ $\ket{\psi_\varphi}=(1,e^{i\varphi})^T/\sqrt2$; $H\ket{\psi_\varphi}=\bigl((1+e^
 \begin{frame}[label=G14]{La fase relativa sul piano equatoriale}
 \Testata{45}{\insertframetitle}
 \Lezione{%
-Il parametro $\varphi$ ha determinato le probabilità dopo $H$. Per interpretarlo geometricamente, ripartiamo da $\ket{\psi_\varphi}=(1,e^{i\varphi})^T/\sqrt2$, con prima ampiezza reale positiva, e calcoliamo le coordinate del punto prima della ricombinazione.
+Prima di applicare la porta finale, l’angolo $\varphi$ che compare nelle probabilità dopo $H$ si può già leggere sulla sfera. Scegliamo reale e positiva la prima ampiezza di $\ket{\psi_\varphi}=(1,e^{i\varphi})^T/\sqrt2$ e calcoliamo le coordinate del punto sull’equatore.
 \ArtTwo[.34]{\ArtFigure{\Grafico{m03:RVTwoEquator}}\par\RVCaption{Esempio disegnato: $\varphi=\pi/3$.}}{\[a^*b=\frac{e^{i\varphi}}2=\frac{\cos\varphi+i\sin\varphi}{2},\]
 \[r_x=2\frac{\cos\varphi}{2}=\cos\varphi,\quad r_y=2\frac{\sin\varphi}{2}=\sin\varphi,\quad r_z=\frac12-\frac12=0.\]
 Il fattore $e^{i\varphi}$ ha modulo $1$; l’ampiezza $b=e^{i\varphi}/\sqrt2$ ha modulo $1/\sqrt2$; il vettore $r$ appartiene all’equatore di raggio $1$.
@@ -1191,7 +1191,7 @@ $a=1/\sqrt2$, $b=e^{i\varphi}/\sqrt2$; $r_x=2\Re(a^*b)$, $r_y=2\Im(a^*b)$, $r_z=
 \begin{frame}[label=G15]{Probabilità e quota del vettore di Bloch}
 \Testata{46}{\insertframetitle}
 \Lezione{%
-Colleghiamo la lettura del grafico alla regola di Born. Per uno stato normalizzato, $r_z=p_0-p_1$ e $p_0+p_1=1$: queste due relazioni determinano i pesi. Le applichiamo alla quota raggiunta dopo $H$ nel caso $\varphi=2\pi/3$.
+La regola di Born permette di passare dalla scala delle quote a quella delle probabilità. Risolvendo insieme $r_z=p_0-p_1$ e $p_0+p_1=1$, ritroviamo dal disegno le probabilità della tabella dopo $H$, nel caso $\varphi=2\pi/3$.
 \ArtTwo[.34]{\ArtFigure{\Grafico{m03:AtlasBBornAxis}}\ArtCap{$r_z$: quota; $p_0$: probabilità dell’esito $0$. Qui $p_0=1/4$ e $p_1=1-p_0=3/4$.}}{\[r_z=p_0-(1-p_0)=2p_0-1.\]\[2p_0=1+r_z,\qquad p_0=\frac{1+r_z}{2}.\]
 \[p_1=1-\frac{1+r_z}{2}=\frac{2-1-r_z}{2}=\frac{1-r_z}{2}.\]
 Per $r'_z=\cos(2\pi/3)=-1/2$,
@@ -1215,7 +1215,7 @@ $p_j=|a_j|^2$: probabilità dell’esito $j$; $|z|^2=z^*z$. $p_0+p_1=1$; $r_z=p_
 \begin{frame}[label=M3.05.01]{La base di un registro a due qubit}
 \Testata{47}{\insertframetitle}
 \Lezione{%
-Per conservare l’ingresso di una funzione mentre se ne registra il risultato, useremo due qubit. Il registro possiede quattro configurazioni di base. Fissiamo il primo qubit sul filo superiore e l’ordine $\mathcal B=(\ket{00},\ket{01},\ket{10},\ket{11})$.
+Per registrare il valore di una funzione senza cancellarne l’argomento ci serviranno due qubit. Al primo, sul filo superiore, riserviamo la cifra di sinistra nelle quattro stringhe della base $\mathcal B=(\ket{00},\ket{01},\ket{10},\ket{11})$.
 \[\ket{00}=\begin{pmatrix}1\\0\\0\\0\end{pmatrix},\quad
 \ket{01}=\begin{pmatrix}0\\1\\0\\0\end{pmatrix},\quad
 \ket{10}=\begin{pmatrix}0\\0\\1\\0\end{pmatrix},\quad
@@ -1235,7 +1235,7 @@ Base: $\ket0=(1,0)^T$, $\ket1=(0,1)^T$. In $xy$, il primo bit pesa $2$ e il seco
 \begin{frame}[label=M3.05.02]{Costruire due stati prodotto}
 \Testata{48}{\insertframetitle}
 \Lezione{%
-Costruiamo il registro a partire da $\ket0=(1,0)^T$ e $\ket1=(0,1)^T$. Il prodotto tensoriale associa tutte le coppie di componenti: confrontare $\ket0\otimes\ket1$ con $\ket1\otimes\ket0$ chiarisce perché l’ordine dei fattori debba seguire quello dei fili.
+Formiamo ora le quattro componenti del registro a partire dai vettori $\ket0=(1,0)^T$ e $\ket1=(0,1)^T$. Scrivendo per esteso i prodotti $\ket0\otimes\ket1$ e $\ket1\otimes\ket0$ vediamo che, quando scambiamo i fili, l’unica componente diversa da zero cambia posizione.
 \ArtTwo[.25]{\ArtFigure{\Grafico{m03:RVTwoTensorSymbolic}}\ArtCap{Righe: primo vettore; colonne: secondo. Ordine $00,01,10,11$.}}{\[\binom ab\otimes\binom cd=\begin{pmatrix}ac\\ad\\bc\\bd\end{pmatrix}.\]
 \[\ket0\otimes\ket1=\begin{pmatrix}1\cdot0\\1\cdot1\\0\cdot0\\0\cdot1\end{pmatrix}
 =\begin{pmatrix}0\\1\\0\\0\end{pmatrix}=\ket{01},\qquad
@@ -1255,7 +1255,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $\ket\psi=a\ket0+b\ket1\leftrightarrow(a,b)^T$
 \begin{frame}[label=M3.05.03]{Un prodotto con ampiezze complesse}
 \Testata{49}{\insertframetitle}
 \Lezione{%
-Scegliamo $u=(3,4)^T/5$ per assegnare pesi diversi al primo qubit e $v=(1,i)^T/\sqrt2$ per introdurre una fase relativa sul secondo, mantenendone uguali i pesi. Il prodotto mostra come queste proprietà si combinino nelle quattro ampiezze. I numeri $3,4,5$ rendono immediata la normalizzazione: $\|u\|^2=(3^2+4^2)/25=(9+16)/25=1$ e $\|v\|^2=(1^2+(-i)i)/2=(1-i^2)/2=1$. Il prodotto tensoriale costruisce le quattro ampiezze congiunte:
+Scegliamo per il primo qubit $u=(3,4)^T/5$, così che i due esiti abbiano probabilità diverse, e per il secondo $v=(1,i)^T/\sqrt2$, dove i moduli sono uguali ma compare una fase relativa. Grazie alla terna $3,4,5$ la normalizzazione si verifica a mente, poiché $\|u\|^2=(3^2+4^2)/25=(9+16)/25=1$ e $\|v\|^2=(1^2+(-i)i)/2=(1-i^2)/2=1$. Formiamo le quattro ampiezze congiunte moltiplicando fra loro le componenti dei due vettori.
 \ArtTwo[.32]{\ArtFigure{\Grafico{m03:JTensorGrid}}\ArtCap{$c$: ampiezza congiunta; $p=|c|^2$: probabilità. A identifica la riga, B la colonna.}}{\[u\otimes v=\frac1{5\sqrt2}\begin{pmatrix}3\cdot1\\3\cdot i\\4\cdot1\\4\cdot i\end{pmatrix}
 =\frac1{5\sqrt2}\begin{pmatrix}3\\3i\\4\\4i\end{pmatrix}.\]
 L’ordine dei quattro coefficienti segue le righe della griglia: $00,01,10,11$.}%
@@ -1273,7 +1273,7 @@ $(a,b)^T\otimes(c,d)^T=(ac,ad,bc,bd)^T$. Base $(00,01,10,11)$; $c_{xy}$ è l’a
 \begin{frame}[label=M3.05.03b]{Le probabilità di uno stato prodotto}
 \Testata{50}{\insertframetitle}
 \Lezione{%
-Lo stato $u\otimes v=(3,3i,4,4i)^T/(5\sqrt2)$ proviene da $u=(3,4)^T/5$ e $v=(1,i)^T/\sqrt2$. La griglia permette di confrontare i pesi congiunti e quelli dei singoli qubit.
+Leggiamo per righe le ampiezze di $u\otimes v=(3,3i,4,4i)^T/(5\sqrt2)$. Per ritrovare nella griglia le probabilità dei singoli qubit, preparati in $u=(3,4)^T/5$ e $v=(1,i)^T/\sqrt2$, calcoliamo prima il modulo quadro di ogni casella e solo allora sommiamo per riga o per colonna.
 \JCols{Nella base $(00,01,10,11)$, la regola di Born dà
 \[\begin{aligned}(p_{00},p_{01},p_{10},p_{11})&=\frac1{50}(3^2,(-3i)(3i),4^2,(-4i)(4i))\\&=\frac1{50}(9,-9i^2,16,-16i^2)=\frac1{50}(9,9,16,16).\end{aligned}\]
 La somma è $(9+9+16+16)/50=50/50=1$.}{\JFigure{\Grafico{m03:JTensorGrid}}}
@@ -1295,7 +1295,7 @@ $(a,b)^T\otimes(c,d)^T=(ac,ad,bc,bd)^T$. Base $(00,01,10,11)$; $c_{xy}$ è l’a
 \begin{frame}[label=M3.05.KR]{Costruire il prodotto tensoriale di matrici}
 \Testata{51}{\insertframetitle}
 \Lezione{%
-Per collocare porte locali sul registro, definiamo il prodotto tensoriale: con $A=(a_{jk})$ di dimensione $m\times n$ e $B$ di dimensione $p\times q$, $A\otimes B=(a_{jk}B)_{jk}$ ha dimensione $mp\times nq$.
+Per far agire una porta su un solo filo ci occorre la stessa costruzione usata per gli stati. Se $A=(a_{jk})$ ha dimensione $m\times n$ e $B$ ha dimensione $p\times q$, sostituendo a ciascun elemento della prima matrice la seconda moltiplicata per quell’elemento otteniamo $A\otimes B=(a_{jk}B)_{jk}$, di dimensione $mp\times nq$.
 \[\underbrace{A=\begin{pmatrix}a&b\\c&d\end{pmatrix}}_{\text{primo fattore}},\quad \underbrace{B=\begin{pmatrix}e&f\\g&h\end{pmatrix}}_{\text{secondo fattore}},\quad A\otimes B=\Grafico{m03:AuditTensorBlocks}.\]
 Per $u=(u_0,u_1)^T$, $v=(v_0,v_1)^T$, la componente $(i,j)$, di indice $2i+j$ con $i,j\in\{0,1\}$, è
 \[\begin{aligned}\relax[(A\otimes B)(u\otimes v)]_{ij}
@@ -1318,7 +1318,7 @@ $(a,b)^T\otimes(c,d)^T=(ac,ad,bc,bd)^T$. $A\otimes B=(A_{jk}B)_{jk}$: ogni eleme
 \begin{frame}[label=M3.05.04]{Hadamard sul primo qubit}
 \Testata{52}{\insertframetitle}
 \Lezione{%
-Usiamo il prodotto tensoriale per collocare $H$ sul primo qubit. L’ingresso è $\ket{00}=(1,0,0,0)^T$; il secondo qubit deve rimanere invariato. Per questo la matrice congiunta è $H\otimes I_2$.
+Ripartiamo da due zeri e applichiamo $H$ al primo qubit. Poiché nell’ingresso $\ket{00}=(1,0,0,0)^T$ il secondo zero deve rimanere al suo posto, all’operazione sul filo superiore affianchiamo l’identità sul filo inferiore, ottenendo $H\otimes I_2$.
 \ArtTwo[.28]{\ArtFigure{\Grafico{m03:RVTwoLocal}{0}{H}{00\leftrightarrow10}{01\leftrightarrow11}}\par\RVCaption{Si combinano coppie con secondo indice fisso.}}{\[H\otimes I_2=\frac1{\sqrt2}\begin{pmatrix}I_2&I_2\\I_2&-I_2\end{pmatrix}
 =\frac1{\sqrt2}\begin{pmatrix}1&0&1&0\\0&1&0&1\\1&0&-1&0\\0&1&0&-1\end{pmatrix}.\]}
 \[(H\otimes I_2)\ket{00}=\frac1{\sqrt2}\begin{pmatrix}1\cdot1+0\cdot0+1\cdot0+0\cdot0\\0\cdot1+1\cdot0+0\cdot0+1\cdot0\\1\cdot1+0\cdot0-1\cdot0+0\cdot0\\0\cdot1+1\cdot0+0\cdot0-1\cdot0\end{pmatrix}
@@ -1337,7 +1337,7 @@ $H=\Hmat$. $I_2=\Imat$. Base $(00,01,10,11)$; $c_{xy}$ è l’ampiezza di $\ket{
 \begin{frame}[label=M3.05.05]{Hadamard sul secondo qubit}
 \Testata{53}{\insertframetitle}
 \Lezione{%
-Collochiamo $H$ sul secondo filo e scegliamo $\ket{01}=(0,1,0,0)^T$: il qubit trasformato parte da uno, così vedremo anche il segno negativo di $H\ket1$. Rispetto all’esempio precedente cambiano quindi sia il filo sia l’ingresso. Il primo fattore è l’identità e l’operatore diventa $I_2\otimes H$. I blocchi permettono di individuare le componenti combinate dalla porta.
+Spostiamo $H$ sul secondo filo e cambiamo anche l’ingresso, scegliendo $\ket{01}=(0,1,0,0)^T$ per rendere visibile il segno meno di $H\ket1$. Nella matrice a blocchi $I_2\otimes H$ l’identità occupa il primo posto nel prodotto, perché le componenti da combinare hanno ora la stessa prima cifra.
 \ArtTwo[.28]{\ArtFigure{\Grafico{m03:RVTwoLocal}{-1}{H}{00\leftrightarrow01}{10\leftrightarrow11}}\par\RVCaption{Si combinano coppie con primo indice fisso.}}{\[I_2\otimes H=\begin{pmatrix}H&0\\0&H\end{pmatrix}
 =\frac1{\sqrt2}\begin{pmatrix}1&1&0&0\\1&-1&0&0\\0&0&1&1\\0&0&1&-1\end{pmatrix}.\]}
 \[(I_2\otimes H)\ket{01}=\frac1{\sqrt2}\begin{pmatrix}1\cdot0+1\cdot1+0\cdot0+0\cdot0\\1\cdot0-1\cdot1+0\cdot0+0\cdot0\\0\cdot0+0\cdot1+1\cdot0+1\cdot0\\0\cdot0+0\cdot1+1\cdot0-1\cdot0\end{pmatrix}
@@ -1356,7 +1356,7 @@ $H=\Hmat$. $I_2=\Imat$. Base $(00,01,10,11)$; $c_{xy}$ è l’ampiezza di $\ket{
 \begin{frame}[label=M3.05.06]{La porta X sul primo o sul secondo filo}
 \Testata{54}{\insertframetitle}
 \Lezione{%
-Fissiamo l’ingresso $\ket{01}=\ket0\otimes\ket1=(0,1,0,0)^T$, nella base $(00,01,10,11)$. Ogni circuito modifica soltanto il qubit indicato, mentre l’identità conserva l’altro.
+Per isolare l’effetto della scelta del filo teniamo fisso $\ket{01}=\ket0\otimes\ket1=(0,1,0,0)^T$, scritto nella base $(00,01,10,11)$. Il bit su cui agisce la porta si inverte, mentre l’altro conserva il valore che aveva all’ingresso.
 \DueColonne{.49}{
 \centering\Grafico{m03:RVTwoLocal}{0}{X}{\ket{01}\mapsto\ket{11}}{\text{cambia il primo bit}}
 \[X\otimes I_2=\begin{pmatrix}0I_2&1I_2\\1I_2&0I_2\end{pmatrix}=\left(\begin{smallmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{smallmatrix}\right).\]
@@ -1380,7 +1380,7 @@ $X=\Xmat$. $I_2=\Imat$. Base $(00,01,10,11)$; $A\otimes B=(A_{jk}B)_{jk}$: ciasc
 \begin{frame}[label=M3.05.07]{Due Hadamard e ingresso 00}
 \Testata{55}{\insertframetitle}
 \Lezione{%
-Prepariamo $\ket{00}=(1,0,0,0)^T$ e applichiamo una Hadamard su ciascun filo. L’operatore $W=H\otimes H$ permette di costruire una sovrapposizione delle quattro configurazioni: seguiamo la formazione di tutte le ampiezze.
+Torniamo a $\ket{00}=(1,0,0,0)^T$ e applichiamo una Hadamard a ciascun qubit. Seguendo la prima colonna di $W=H\otimes H$ vediamo come le due ampiezze uguali ottenute sul primo filo si ripartiscano a loro volta fra le due possibilità del secondo.
 \ArtTwo[.28]{\ArtFigure{\Grafico{m03:RVTwoGrid}{ampiezze dopo $H\otimes H$}{1/2}{1/2}{1/2}{1/2}}}{\[W=H\otimes H=\frac1{\sqrt2}\begin{pmatrix}H&H\\H&-H\end{pmatrix}
 =\frac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix}.\]}
 \[W\ket{00}=\frac12\begin{pmatrix}1\cdot1+1\cdot0+1\cdot0+1\cdot0\\1\cdot1-1\cdot0+1\cdot0-1\cdot0\\1\cdot1+1\cdot0-1\cdot0-1\cdot0\\1\cdot1-1\cdot0-1\cdot0+1\cdot0\end{pmatrix}
@@ -1400,7 +1400,7 @@ $H=\Hmat$. Base $(00,01,10,11)$; $c_{xy}$ è l’ampiezza di $\ket{xy}$; $p_{xy}
 \begin{frame}[label=M3.05.08]{Due Hadamard e ingresso 01}
 \Testata{56}{\insertframetitle}
 \Lezione{%
-Manteniamo $W=H\otimes H$ e scegliamo $\ket{01}=(0,1,0,0)^T$. Il confronto con $\ket{00}$ mostra il ruolo della preparazione: il secondo bit modifica i segni delle ampiezze. Questa configurazione sarà utilizzata nel circuito di Deutsch.
+Lasciamo le porte al loro posto, così che valga ancora $W=H\otimes H$, e prepariamo $\ket{01}=(0,1,0,0)^T$. Rispetto a $\ket{00}$ cambia soltanto la seconda cifra, ma proprio da quella cifra dipendono i segni che ci serviranno nel circuito di Deutsch.
 \[W\ket{01}=\frac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix}\begin{pmatrix}0\\1\\0\\0\end{pmatrix}
 =\frac12\begin{pmatrix}1\cdot0+1\cdot1+1\cdot0+1\cdot0\\1\cdot0-1\cdot1+1\cdot0-1\cdot0\\1\cdot0+1\cdot1-1\cdot0-1\cdot0\\1\cdot0-1\cdot1-1\cdot0+1\cdot0\end{pmatrix}.
 \]
@@ -1421,7 +1421,7 @@ $H=\Hmat$. $\ket\pm=(1,\pm1)^T/\sqrt2$. Base $(00,01,10,11)$; $c_{xy}$ è l’am
 \begin{frame}[label=M3.05.09]{Due operazioni locali su uno stato prodotto}
 \Testata{57}{\insertframetitle}
 \Lezione{%
-Riprendiamo $u=(3,4)^T/5$, $v=(1,i)^T/\sqrt2$ per verificare il calcolo sui fattori. Con $H\otimes X$, H ricombina $u$ e X scambia $v$; ricomponiamo le uscite nella base $(00,01,10,11)$.
+Riprendiamo i due qubit della griglia, $u=(3,4)^T/5$ e $v=(1,i)^T/\sqrt2$. Per calcolare l’azione di $H\otimes X$ applichiamo Hadamard a $u$ e scambiamo le due ampiezze di $v$, poi ricomponiamo i risultati nell’ordine $(00,01,10,11)$.
 \DueColonne{.49}{\centering\par\RVCaption{Primo qubit: $u\xrightarrow{H}Hu$.}\[Hu=\frac1{5\sqrt2}\binom{1\cdot3+1\cdot4}{1\cdot3-1\cdot4}
 =\frac1{5\sqrt2}\binom7{-1},\]
 }{.49}{\centering\par\RVCaption{Secondo qubit: $v\xrightarrow{X}Xv$.}\[Xv=\frac1{\sqrt2}\binom{0\cdot1+1\cdot i}{1\cdot1+0\cdot i}
@@ -1442,7 +1442,7 @@ $H=\Hmat$. $X=\Xmat$. $(a,b)^T\otimes(c,d)^T=(ac,ad,bc,bd)^T$. $i^2=-1$, $i^*=-i
 \begin{frame}[label=M3.05.10]{Verifica mediante la matrice del registro}
 \Testata{58}{\insertframetitle}
 \Lezione{%
-Partiamo da $w=(3,3i,4,4i)^T/(5\sqrt2)$. Il prodotto per $H\otimes X$ verifica il calcolo sui fattori; i moduli quadri delle quattro componenti forniscono le probabilità congiunte.
+Rifacciamo il conto partendo direttamente dalla colonna $w=(3,3i,4,4i)^T/(5\sqrt2)$. Se moltiplichiamo per $H\otimes X$ dobbiamo ritrovare, nello stesso ordine, le quattro ampiezze appena ottenute e dai loro moduli quadri possiamo ricavare le probabilità congiunte.
 \[H\otimes X=\frac1{\sqrt2}\begin{pmatrix}X&X\\X&-X\end{pmatrix}=\frac1{\sqrt2}\begin{pmatrix}0&1&0&1\\1&0&1&0\\0&1&0&-1\\1&0&-1&0\end{pmatrix}.\]
 Fattore $1/(\sqrt2\,5\sqrt2)=1/10$; numeratore $n_{xy}$, ampiezza finale $c_{xy}^{\prime}=n_{xy}/10$.
 \[\renewcommand{\arraystretch}{1.0}\begin{array}{c|l|l}
@@ -1454,7 +1454,7 @@ xy&n_{xy}&p_{xy}=|n_{xy}|^2/100\\\hline
 \end{array}\]
 Uscita: $(7i,7,-i,-1)^T/10$. Norma quadrata: $(49+49+1+1)/100=100/100=1$.%
 }{%
-Il prodotto per la matrice $4\times4$ restituisce gli stessi coefficienti del calcolo sui due fattori, nello stesso ordine.%
+Con la matrice $4\times4$ ritroviamo le quattro ampiezze. Su cento prove ci aspettiamo 98 zeri sul primo qubit e 50 sul secondo.%
 }
 \note{%
 $H=\Hmat$. $X=\Xmat$. Base $(00,01,10,11)$; $c_{xy}$ è l’ampiezza di $\ket{xy}$; $p_{xy}=|c_{xy}|^2$. $i^2=-1$, $i^*=-i$; $|z|^2=z^*z$.%
@@ -1470,7 +1470,7 @@ $H=\Hmat$. $X=\Xmat$. Base $(00,01,10,11)$; $c_{xy}$ è l’ampiezza di $\ket{xy
 \begin{frame}[label=M3.06.01]{La CNOT nella base di calcolo}
 \Testata{59}{\insertframetitle}
 \Lezione{%
-Le porte locali hanno agito separatamente sui due qubit. Introduciamo un’operazione il cui effetto sul bersaglio dipende dal valore del controllo, così da produrre correlazioni nello stato congiunto. La CNOT applica $X$ al bersaglio quando il controllo vale uno e lo lascia invariato quando vale zero. Per i bit $x,y$ definiamo $C\ket{x,y}=\ket{x,y\oplus x}$.
+Finora abbiamo potuto eseguire un calcolo per ciascun filo. Con la CNOT, invece, il valore del primo bit decide che cosa accade sul secondo. Se il controllo vale uno si applica $X$ al bersaglio, se vale zero il bersaglio rimane com’è. Per due bit $x,y$ la regola si scrive $C\ket{x,y}=\ket{x,y\oplus x}$.
 \DueColonne{.41}{
 \begin{center}\Grafico{m03:CGrid}\end{center}
 
@@ -1493,7 +1493,7 @@ Base $(00,01,10,11)$; $c_{xy}$ è l’ampiezza di $\ket{xy}$; $p_{xy}=|c_{xy}|^2
 \begin{frame}[label=M3.06.02]{L’azione della CNOT su quattro ampiezze}
 \Testata{60}{\insertframetitle}
 \Lezione{%
-Verifichiamo la CNOT sugli ingressi $01$ e $11$, poi sul vettore generale $v=(a,b,c,d)^T$. Questo passaggio dalla base alla sovrapposizione permette di individuare i contributi conservati e quelli scambiati.
+Confrontiamo $01$ e $11$, che hanno lo stesso bersaglio e controlli diversi. Una volta stabilito dove la CNOT manda ciascun vettore della base, per linearità possiamo seguire anche le quattro ampiezze di $v=(a,b,c,d)^T$.
 \[C\ket{01}=\ket{0,1\oplus0}=\ket{01},\qquad
 C\ket{11}=\ket{1,1\oplus1}=\ket{10}.\]
 \ArtTwo[.32]{\ArtFigure{\Grafico{m03:RVTwoFullSwap}{a}{b}{c}{d}{a}{b}{d}{c}}\par\RVCaption{$a=c_{00}$, $b=c_{01}$, $c=c_{10}$, $d=c_{11}$.}}{Il prodotto sul registro completo dà
@@ -1514,7 +1514,7 @@ $C=\Cmat$. Base $(00,01,10,11)$; $c_{xy}$ è l’ampiezza di $\ket{xy}$; $p_{xy}
 \begin{frame}[label=M3.06.03]{Preparare la sovrapposizione iniziale}
 \Testata{61}{\insertframetitle}
 \Lezione{%
-Per studiare l’effetto della CNOT su una sovrapposizione, partiamo da $\ket{00}$ e applichiamo prima $H$ al controllo. Calcoliamo lo stato intermedio $v$: esso contiene i due contributi sui quali agirà la porta controllata.
+Ripetiamo il calcolo già fatto partendo da $\ket{00}$ e applicando $H$ al primo filo. Questa volta ci fermiamo appena prima della CNOT per distinguere in $v$ i due termini sui quali il controllo agirà diversamente.
 \begin{center}\Grafico{m03:RVTwoBellPreparation}\end{center}
 \[v=(H\otimes I_2)\ket{00}=
 \left[\frac1{\sqrt2}\binom{1\cdot1+1\cdot0}{1\cdot1-1\cdot0}\right]\otimes\binom10
@@ -1534,7 +1534,7 @@ $H=\Hmat$. $I_2=\Imat$. $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $\ket\psi=a\ket0+b\ket
 \begin{frame}[label=M3.06.03b]{Applicare il controllo coerente}
 \Testata{62}{\insertframetitle}
 \Lezione{%
-La Hadamard ha preparato $v=(\ket{00}+\ket{10})/\sqrt2$. La CNOT lascia fisso il termine con controllo zero e inverte il bersaglio nel termine con controllo uno. L’estensione lineare realizza entrambe le trasformazioni nella stessa sovrapposizione.
+Nello stato $v=(\ket{00}+\ket{10})/\sqrt2$ il bersaglio vale zero in entrambi i termini. Per linearità la CNOT lascia il primo termine al suo posto e inverte il bersaglio nel secondo, senza che occorra misurare il controllo.
 \[C\ket{00}=\ket{0,0\oplus0}=\ket{00},\qquad
 C\ket{10}=\ket{1,0\oplus1}=\ket{11}.\]
 \ArtTwo[.34]{\ArtFigure{\Grafico{m03:RVTwoBellMap}}\par\ArtCap{Un unico vettore: due termini di ampiezza $1/\sqrt2$. Il termine $10$ diventa $11$.}}{Per linearità,
@@ -1555,7 +1555,7 @@ $C(a,b,c,d)^T=(a,b,d,c)^T$ nella base $(00,01,10,11)$; $C\ket{xy}=\ket{x,y\oplus
 \begin{frame}[label=M3.06.04]{Probabilità congiunte e marginali}
 \Testata{63}{\insertframetitle}
 \Lezione{%
-Per $\ket{\Phi^+}=(1,0,0,1)^T/\sqrt2$, nella base $(00,01,10,11)$, distinguiamo due letture: le coppie di esiti e i risultati di ciascun qubit, indicati con $A$ e $B$. Le probabilità marginali si ottengono sommando sulle possibilità dell’altro indice.
+Immaginiamo di annotare su ogni riga di un quaderno la coppia di esiti ottenuta preparando $\ket{\Phi^+}=(1,0,0,1)^T/\sqrt2$ e misurando nella base $(00,01,10,11)$. Se leggiamo una sola delle due colonne, $A$ oppure $B$, dobbiamo sommare le probabilità di tutte le coppie che hanno lo stesso esito in quella colonna.
 \ArtTwo[.30]{\ArtFigure{\Grafico{m03:RVTwoMarginals}}\par\ArtCap{Le somme per riga forniscono $p_A$; quelle per colonna forniscono $p_B$.}}{\[\begin{aligned}
 p_{00}&=\left|\frac1{\sqrt2}\right|^2=\frac12,&p_{01}&=|0|^2=0,\\
 p_{10}&=|0|^2=0,&p_{11}&=\left|\frac1{\sqrt2}\right|^2=\frac12.
@@ -1579,7 +1579,7 @@ Base $(00,01,10,11)$; $c_{xy}$ è l’ampiezza di $\ket{xy}$; $p_{xy}=|c_{xy}|^2
 \begin{frame}[label=M3.06.05]{La misura del primo qubit della coppia di Bell}
 \Testata{64}{\insertframetitle}
 \Lezione{%
-Misuriamo il primo qubit di $\ket{\Phi^+}=(1,0,0,1)^T/\sqrt2$, nella base $(00,01,10,11)$. Ciascun proiettore seleziona le componenti compatibili con l’esito; la divisione per $\sqrt{p_j}$ restituisce uno stato di norma uno.
+Supponiamo di aver letto soltanto il primo esito della coppia $\ket{\Phi^+}=(1,0,0,1)^T/\sqrt2$. Nell’ordine $(00,01,10,11)$ il proiettore corrispondente conserva le componenti compatibili con il dato osservato e, dividendo per $\sqrt{p_j}$, otteniamo lo stato normalizzato dei due qubit.
 \DueColonne{.48}{\centering
 \Grafico{m03:RVTwoMeasureHead}{0}{1,1,0,0}
 \[v_0=P_0\ket{\Phi^+}=\frac1{\sqrt2}\begin{pmatrix}1\cdot1\\1\cdot0\\0\cdot0\\0\cdot1\end{pmatrix}=\frac{\ket{00}}{\sqrt2}.\]
@@ -1607,7 +1607,7 @@ Base $(00,01,10,11)$; $c_{xy}$ è l’ampiezza di $\ket{xy}$; $p_{xy}=|c_{xy}|^2
 \begin{frame}[label=M3.06.06]{La non separabilità della coppia di Bell}
 \Testata{65}{\insertframetitle}
 \Lezione{%
-La correlazione osservata richiede un esame dello stato. Cerchiamo due vettori il cui prodotto sia $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$: confrontare le quattro ampiezze conduce alle condizioni che una fattorizzazione dovrebbe soddisfare.
+Anche due bit classici possono dare esiti sempre uguali. Per stabilire se lo stato puro $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$ sia separabile, cerchiamo due vettori il cui prodotto ne riproduca tutte e quattro le ampiezze, comprese quelle nulle.
 \[\begin{aligned}
 &(a_0\ket0+a_1\ket1)\otimes(b_0\ket0+b_1\ket1)\\
 &\qquad=a_0b_0\ket{00}+a_0b_1\ket{01}+a_1b_0\ket{10}+a_1b_1\ket{11}.
@@ -1629,7 +1629,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $\ket\psi=a\ket0+b\ket1\leftrightarrow(a,b)^T$
 \begin{frame}[label=NC01]{La condizione per la clonazione universale}
 \Testata{66}{\insertframetitle}
 \Lezione{%
-La coppia di Bell ha mostrato che i due registri possono avere esiti correlati. Precisiamo ora la richiesta di clonazione: ricevere uno stato arbitrario in A e produrre due copie indipendenti, descritte dal prodotto dello stesso vettore. Il registro B parte sempre da uno stato fissato $\ket0$.\DGCols{\[V(\ket\psi_A\otimes\ket0_B)=\ket\psi_A\otimes\ket\psi_B.\]Il teorema di non clonazione afferma che nessun unico operatore unitario $V$ può soddisfare questa uguaglianza per ogni stato normalizzato $\ket\psi$. La procedura dovrebbe essere la stessa per qualunque ingresso.\par Uno stato noto può essere preparato più volte. Il teorema riguarda un dispositivo universale che duplichi uno stato arbitrario ricevuto in ingresso.}{\Grafico{m03:CloneGoal}\par\medskip Il prodotto in uscita esprime due copie dello stesso stato. Verificheremo il limite usando la linearità.}%
+L’uguaglianza degli esiti della coppia di Bell suggerisce di precisare che cosa intendiamo per copia. Se in A riceviamo uno stato arbitrario e in B prepariamo sempre $\ket0$, vorremmo trovare in uscita il prodotto di due esemplari dello stato ricevuto.\DGCols{\[V(\ket\psi_A\otimes\ket0_B)=\ket\psi_A\otimes\ket\psi_B.\]Il teorema di non clonazione afferma che nessun unico operatore unitario $V$ può soddisfare questa uguaglianza per ogni stato normalizzato $\ket\psi$. La procedura dovrebbe essere la stessa per qualunque ingresso.\par Uno stato noto può essere preparato più volte. Il teorema riguarda un dispositivo universale che duplichi uno stato arbitrario ricevuto in ingresso.}{\Grafico{m03:CloneGoal}\par\medskip Il prodotto in uscita esprime due copie dello stesso stato. Verificheremo il limite usando la linearità.}%
 }{%
 Un clonatore universale dovrebbe produrre due copie dello stesso stato per ogni ingresso e con una sola preparazione iniziale dell’ausiliario.%
 }
@@ -1644,7 +1644,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{xy}=\ket{x}_A\otimes\ket{y}_B$; base $(
 \begin{frame}[label=NC01b]{Copiare i vettori della base con la CNOT}
 \Testata{67}{\insertframetitle}
 \Lezione{%
-Prepariamo il bersaglio B in $\ket0$ e usiamo A come controllo. Se A è in uno dei due vettori della base, la regola della CNOT riporta lo stesso valore su entrambi i registri:\[\begin{aligned}C(\ket0_A\ket0_B)&=\ket{0,0\oplus0}=\ket{00}=\ket0_A\ket0_B,\\C(\ket1_A\ket0_B)&=\ket{1,0\oplus1}=\ket{11}=\ket1_A\ket1_B.\end{aligned}\]La porta riesce quindi a copiare il valore di base anche quando chi la applica ignora se l’ingresso sia zero oppure uno. Per verificare la richiesta universale, occorre includere anche le sovrapposizioni. Scegliamo $\ket+=(\ket0+\ket1)/\sqrt2$ e prepariamo\[\ket+_A\ket0_B=\frac{\ket0_A\ket0_B+\ket1_A\ket0_B}{\sqrt2}=\frac{\ket{00}+\ket{10}}{\sqrt2}.\]Questa espressione consente di usare le due immagini appena calcolate, conservando il coefficiente $1/\sqrt2$ in ciascun termine.%
+Proviamo a usare la CNOT, con B preparato in $\ket0$ e A come controllo. Finché A contiene uno dei due vettori della base, i due registri riportano in uscita proprio il valore che avevamo affidato al primo.\[\begin{aligned}C(\ket0_A\ket0_B)&=\ket{0,0\oplus0}=\ket{00}=\ket0_A\ket0_B,\\C(\ket1_A\ket0_B)&=\ket{1,0\oplus1}=\ket{11}=\ket1_A\ket1_B.\end{aligned}\]La porta riesce quindi a copiare il valore di base anche quando chi la applica ignora se l’ingresso sia zero oppure uno. Per verificare la richiesta universale, occorre includere anche le sovrapposizioni. Scegliamo $\ket+=(\ket0+\ket1)/\sqrt2$ e prepariamo\[\ket+_A\ket0_B=\frac{\ket0_A\ket0_B+\ket1_A\ket0_B}{\sqrt2}=\frac{\ket{00}+\ket{10}}{\sqrt2}.\]Questa espressione consente di usare le due immagini appena calcolate, conservando il coefficiente $1/\sqrt2$ in ciascun termine.%
 }{%
 L’azione della CNOT su $\ket{00}$ e $\ket{10}$ realizza la copia dei due stati ortogonali della base di calcolo.%
 }
@@ -1659,7 +1659,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{xy}=\ket{x}_A\otimes\ket{y}_B$; base $(
 \begin{frame}[label=NC02]{La coppia di Bell e il prodotto di due copie}
 \Testata{68}{\insertframetitle}
 \Lezione{%
-\DGCols{Prepariamo A in $\ket+$ e B in $\ket0$. La linearità determina l’uscita della CNOT a partire dai due casi di base:\[\begin{aligned}C(\ket+\ket0)&=C\left(\frac{\ket0+\ket1}{\sqrt2}\otimes\ket0\right)\\&=\frac{C\ket{00}+C\ket{10}}{\sqrt2}=\frac{\ket{00}+\ket{11}}{\sqrt2}.\end{aligned}\]Per avere due copie, entrambi i fattori dovrebbero invece essere $\ket+$. Sviluppiamo il prodotto richiesto:\[\begin{aligned}\ket+\ket+&=\frac{\ket0+\ket1}{\sqrt2}\otimes\frac{\ket0+\ket1}{\sqrt2}\\&=\frac{\ket{00}+\ket{01}+\ket{10}+\ket{11}}2.\end{aligned}\]}{\Grafico{m03:CloneComparison}\par\smallskip Le righe indicano A, le colonne B. Le celle $01$ e $10$ valgono zero nell’uscita effettiva e $1/2$ nel prodotto richiesto: i due stati sono differenti.}%
+\DGCols{Prepariamo ora A in $\ket+$ e lasciamo B in $\ket0$. Per linearità l’uscita è già fissata dalle due righe della tabella precedente, perché a ciascun termine della sovrapposizione dobbiamo applicare la stessa CNOT.\[\begin{aligned}C(\ket+\ket0)&=C\left(\frac{\ket0+\ket1}{\sqrt2}\otimes\ket0\right)\\&=\frac{C\ket{00}+C\ket{10}}{\sqrt2}=\frac{\ket{00}+\ket{11}}{\sqrt2}.\end{aligned}\]Per avere due copie, entrambi i fattori dovrebbero invece essere $\ket+$. Sviluppiamo il prodotto richiesto:\[\begin{aligned}\ket+\ket+&=\frac{\ket0+\ket1}{\sqrt2}\otimes\frac{\ket0+\ket1}{\sqrt2}\\&=\frac{\ket{00}+\ket{01}+\ket{10}+\ket{11}}2.\end{aligned}\]}{\Grafico{m03:CloneComparison}\par\smallskip Le righe indicano A, le colonne B. Le celle $01$ e $10$ valgono zero nell’uscita effettiva e $1/2$ nel prodotto richiesto: i due stati sono differenti.}%
 }{%
 Su due copie di $\ket+$ gli esiti 01 e 10 hanno probabilità $1/4$ ciascuno. Per la coppia di Bell sono entrambi impossibili.%
 }
@@ -1674,7 +1674,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{xy}=\ket{x}_A\otimes\ket{y}_B$; base $(
 \begin{frame}[label=NC03]{Il teorema di non clonazione}
 \Testata{69}{\insertframetitle}
 \Lezione{%
-Supponiamo che un operatore unitario $V$ cloni ogni stato, usando un secondo registro inizializzato nello stesso stato normalizzato $\ket b$. La richiesta applicata ai vettori di base impone\[V(\ket0\ket b)=\ket{00},\qquad V(\ket1\ket b)=\ket{11}.\]Ogni operatore unitario è lineare. Applicando la linearità a $\ket+=(\ket0+\ket1)/\sqrt2$ otteniamo pertanto\[\begin{aligned}V(\ket+\ket b)&=V\left(\frac{\ket0\ket b+\ket1\ket b}{\sqrt2}\right)\\&=\frac{V(\ket0\ket b)+V(\ket1\ket b)}{\sqrt2}=\frac{\ket{00}+\ket{11}}{\sqrt2}.\end{aligned}\]La richiesta di clonazione darebbe invece $\ket+\ket+=(\ket{00}+\ket{01}+\ket{10}+\ket{11})/2$. Il coefficiente di $\ket{01}$ dovrebbe essere contemporaneamente $0$ e $1/2$: la contraddizione esclude un tale $V$. La dimostrazione vale per qualsiasi stato iniziale fissato $\ket b$ dell’ausiliario.%
+Il limite incontrato con la CNOT discende dalla linearità. Supponiamo infatti che un qualunque operatore unitario $V$ cloni ogni stato a partire da un ausiliario preparato sempre nello stesso stato normalizzato $\ket b$. Già sui due vettori di base avremmo\[V(\ket0\ket b)=\ket{00},\qquad V(\ket1\ket b)=\ket{11}.\]Ogni operatore unitario è lineare. Applicando la linearità a $\ket+=(\ket0+\ket1)/\sqrt2$ otteniamo pertanto\[\begin{aligned}V(\ket+\ket b)&=V\left(\frac{\ket0\ket b+\ket1\ket b}{\sqrt2}\right)\\&=\frac{V(\ket0\ket b)+V(\ket1\ket b)}{\sqrt2}=\frac{\ket{00}+\ket{11}}{\sqrt2}.\end{aligned}\]La richiesta di clonazione darebbe invece $\ket+\ket+=(\ket{00}+\ket{01}+\ket{10}+\ket{11})/2$. Il coefficiente di $\ket{01}$ dovrebbe essere contemporaneamente $0$ e $1/2$: la contraddizione esclude un tale $V$. La dimostrazione vale per qualsiasi stato iniziale fissato $\ket b$ dell’ausiliario.%
 }{%
 La linearità fissa l’uscita su $\ket+$ appena si conoscono le uscite su $\ket0$ e $\ket1$. Il risultato contraddice la richiesta di clonazione universale.%
 }
@@ -1689,7 +1689,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{xy}=\ket{x}_A\otimes\ket{y}_B$; base $(
 \begin{frame}[label=G17]{Una porta locale su una coppia di Bell}
 \Testata{70}{\insertframetitle}
 \Lezione{%
-Per trasformare esiti uguali in esiti opposti, applichiamo $X$ al primo qubit di $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$. Seguiamo per linearità lo scambio del primo indice nei due termini dello stato congiunto.
+Torniamo alla coppia di Bell e applichiamo $X$ al primo qubit di $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$. Scambiando la prima cifra di ciascun termine trasformiamo le coppie di esiti concordi in coppie discordi, pur conservando le frequenze attese su ciascun filo.
 \ArtTwo[.30]{\ArtFigure{\Grafico{m03:RVTwoPair}{$X$ scambia le righe}{1/\sqrt2}{0}{0}{1/\sqrt2}{0}{1/\sqrt2}{1/\sqrt2}{0}}}{
 \[X\ket0=\binom{0\cdot1+1\cdot0}{1\cdot1+0\cdot0}=\ket1,\quad X\ket1=\binom{0\cdot0+1\cdot1}{1\cdot0+0\cdot1}=\ket0.\]
 \[\begin{aligned}(X\otimes I_2)\ket{\Phi^+}
@@ -1711,7 +1711,7 @@ $X=\Xmat$. $I_2=\Imat$. Base $(00,01,10,11)$; $c_{xy}$ è l’ampiezza di $\ket{
 \begin{frame}[label=M3.06.10]{Invertire la preparazione di Bell}
 \Testata{71}{\insertframetitle}
 \Lezione{%
-Completiamo lo studio della preparazione di Bell invertendone il circuito. Partiamo da $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$, prima di una misura: annulliamo la CNOT, poi applichiamo $H$ al primo qubit per recuperare $\ket{00}$.
+Ripartiamo dalla coppia originale $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$, prima di eseguire alcuna misura. Per disfarne la preparazione ripetiamo la CNOT e solo in seguito applichiamo $H$ al primo qubit, così da ritrovare $\ket{00}$.
 \begin{center}\adjustbox{max width=\linewidth,max totalheight=1.35cm}{\Grafico{m03:RVTwoBellInverse}}\end{center}
 \[C\ket{\Phi^+}=\frac{C\ket{00}+C\ket{11}}{\sqrt2}
 =\frac{\ket{00}+\ket{10}}{\sqrt2}=\ket+\ket0.\]
@@ -1734,7 +1734,7 @@ $H=\Hmat$. $I_2=\Imat$. $\ket\pm=(1,\pm1)^T/\sqrt2$. $C\ket{xy}=\ket{x,y\oplus x
 \begin{frame}[label=T02]{Calcolare AND conservando i due ingressi}
 \Testata{72}{\insertframetitle}
 \Lezione{%
-Il prodotto logico di due bit vale uno soltanto quando entrambi valgono uno. Per conservare gli ingressi $a,b$, registriamo il risultato in un terzo bit $t$, inizializzato a zero. La porta che realizza questo aggiornamento è la \emph{Toffoli}.
+Tre delle quattro coppie di bit danno per risultato zero quando ne calcoliamo il prodotto logico. Per poter risalire a $a,b$ anche in questi casi, scriviamo il risultato in un terzo bit $t$, inizialmente a zero, servendoci della porta di \emph{Toffoli}.
 \NDCols[.39]{\[
 \begin{array}{cc|c|c}
 a&b&a\land b=ab&\text{uscita }(a,b,t')\\\hline
@@ -1760,7 +1760,7 @@ $a,b$: bit di ingresso; $t$: bit ausiliario; $t'$: suo valore in uscita. $a\land
 \begin{frame}[label=T03]{La regola completa della porta di Toffoli}
 \Testata{73}{\insertframetitle}
 \Lezione{%
-Toffoli, indicata con $T$ o $\mathrm{CCX}$, conserva i due controlli $a,b$ e aggiorna il bersaglio mediante XOR. Per $ab=0$ il bersaglio resta uguale; per $ab=1$ cambia valore:
+La porta di Toffoli, indicata con $T$ o $\mathrm{CCX}$, conserva i due controlli $a,b$ e somma al bersaglio il loro prodotto mediante XOR. Quando $ab=0$ il bersaglio conserva il valore iniziale, mentre quando $ab=1$ lo inverte.
 \[T\ket{a,b,t}=\ket{a,b,t\oplus ab},\qquad t\oplus0=t,\quad t\oplus1=1-t.\]
 \NDCols[.47]{\[\renewcommand{\arraystretch}{1.08}\begin{array}{c|c|c}
 abt&t\oplus ab&\text{uscita}\\\hline
@@ -1785,7 +1785,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b,t\in\{0,1\}$. $\oplus$: XOR; $0\oplus0
 \begin{frame}[label=R001]{Calcolare AND con memoria iniziale zero}
 \Testata{74}{\insertframetitle}
 \Lezione{%
-Fissiamo $t=0$ e consideriamo le quattro coppie dei controlli. Calcoliamo prima $ab$, poi aggiorniamo il terzo bit mediante XOR; i primi due bit restano disponibili in uscita.\NRCols{\[\begin{array}{c|c|c|c}abt&ab&t\oplus ab&T\ket{abt}\\\hline000&0\cdot0=0&0\oplus0=0&\ket{000}\\010&0\cdot1=0&0\oplus0=0&\ket{010}\\100&1\cdot0=0&0\oplus0=0&\ket{100}\\110&1\cdot1=1&0\oplus1=1&\ket{111}\end{array}\]Con $t=0$ si ha $t\oplus ab=0\oplus ab=ab$: leggere il terzo bit fornisce il valore di AND. L’uscita $111$ proviene dalla coppia $11$.}{\Grafico{m03:NRTBits}{1}{1}{0}{1}{1}{1}\par\smallskip Il circuito evidenzia il caso con entrambi i controlli attivi.}%
+Con $t=0$, al termine del calcolo possiamo leggere sul terzo filo il prodotto $ab$ dei controlli, poiché lo XOR con zero lascia invariato il bit che vi sommiamo. Seguiamo tutte e quattro le coppie senza modificarne i valori.\NRCols{\[\begin{array}{c|c|c|c}abt&ab&t\oplus ab&T\ket{abt}\\\hline000&0\cdot0=0&0\oplus0=0&\ket{000}\\010&0\cdot1=0&0\oplus0=0&\ket{010}\\100&1\cdot0=0&0\oplus0=0&\ket{100}\\110&1\cdot1=1&0\oplus1=1&\ket{111}\end{array}\]Con $t=0$ si ha $t\oplus ab=0\oplus ab=ab$: leggere il terzo bit fornisce il valore di AND. L’uscita $111$ proviene dalla coppia $11$.}{\Grafico{m03:NRTBits}{1}{1}{0}{1}{1}{1}\par\smallskip Il circuito evidenzia il caso con entrambi i controlli attivi.}%
 }{%
 Se $t=0$, il bersaglio contiene $0\oplus ab=ab$. I controlli conservano i valori iniziali.%
 }
@@ -1800,7 +1800,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=R002]{Toffoli con il bersaglio iniziale a uno}
 \Testata{75}{\insertframetitle}
 \Lezione{%
-Fissiamo $t=1$ e consideriamo le quattro coppie dei controlli. Calcoliamo prima $ab$, poi aggiorniamo il terzo bit mediante XOR; i primi due bit restano disponibili in uscita.\NRCols{\[\begin{array}{c|c|c|c}abt&ab&t\oplus ab&T\ket{abt}\\\hline001&0\cdot0=0&1\oplus0=1&\ket{001}\\011&0\cdot1=0&1\oplus0=1&\ket{011}\\101&1\cdot0=0&1\oplus0=1&\ket{101}\\111&1\cdot1=1&1\oplus1=0&\ket{110}\end{array}\]Con $t=1$ si ha $t\oplus ab=1\oplus ab=1-ab$. Per i controlli $11$ l’ausiliario torna a zero; per le altre coppie resta uno. La preparazione della memoria determina il significato del bit letto.}{\Grafico{m03:NRTBits}{1}{1}{1}{1}{1}{0}\par\smallskip Il circuito evidenzia il caso con entrambi i controlli attivi.}%
+Prepariamo adesso $t=1$ e ripercorriamo le stesse quattro righe. Il prodotto $ab$ dei controlli rimane quello di prima, ma lo XOR con uno ne dà il complemento, che leggiamo sul terzo filo accanto ai due ingressi ancora intatti.\NRCols{\[\begin{array}{c|c|c|c}abt&ab&t\oplus ab&T\ket{abt}\\\hline001&0\cdot0=0&1\oplus0=1&\ket{001}\\011&0\cdot1=0&1\oplus0=1&\ket{011}\\101&1\cdot0=0&1\oplus0=1&\ket{101}\\111&1\cdot1=1&1\oplus1=0&\ket{110}\end{array}\]Con $t=1$ si ha $t\oplus ab=1\oplus ab=1-ab$. Per i controlli $11$ l’ausiliario torna a zero; per le altre coppie resta uno. La preparazione della memoria determina il significato del bit letto.}{\Grafico{m03:NRTBits}{1}{1}{1}{1}{1}{0}\par\smallskip Il circuito evidenzia il caso con entrambi i controlli attivi.}%
 }{%
 Se $t=1$, il bersaglio contiene $1\oplus ab$, cioè il complemento di AND. La preparazione della memoria determina quale funzione si legge.%
 }
@@ -1815,7 +1815,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=IndiceTreQubit]{L’indice di una stringa di tre bit}
 \Testata{76}{\insertframetitle}
 \Lezione{%
-Per costruire la matrice di Toffoli numeriamo gli otto stati di base da zero a sette. Scegliamo l’ordine binario: in $abt$, il bit $a$ pesa quattro, $b$ pesa due e $t$ pesa uno. Sommiamo i tre contributi per ottenere $j$.
+Per passare dalla tabella alla matrice di Toffoli numeriamo le otto stringhe da zero a sette. Nella scrittura binaria $abt$ il contributo di $a$ vale quattro volte il bit, quello di $b$ due volte e quello di $t$ una volta sola. La loro somma dà l’indice $j$.
 \NDCols[.55]{\renewcommand{\arraystretch}{.98}
 \[\begin{array}{c|c|c}
 \text{stato}&\text{calcolo}&j\\\hline
@@ -1845,7 +1845,7 @@ $a,b,t\in\{0,1\}$; $\ket{abt}=\ket a\otimes\ket b\otimes\ket t$. $a$: primo cont
 \begin{frame}[label=T01]{Dalle immagini della base alla matrice di Toffoli}
 \Testata{77}{\insertframetitle}
 \Lezione{%
-Riprendiamo la base $\mathcal B_3=(000,001,010,011,100,101,110,111)$ e l’indice binario $j=4a+2b+t$. Per $110$, $j=4\cdot1+2\cdot1+0=6$. Il prodotto tensoriale conferma la posizione del valore $1$ nel vettore:
+Nella base $\mathcal B_3=(000,001,010,011,100,101,110,111)$ usiamo l’indice $j=4a+2b+t$. Per $110$ otteniamo $j=4\cdot1+2\cdot1+0=6$, perciò l’unico $1$ del vettore si trova in settima posizione, come conferma il prodotto tensoriale.
 \[\ket{11}=(0,1)^T\otimes(0,1)^T=(0\cdot0,0\cdot1,1\cdot0,1\cdot1)^T=(0,0,0,1)^T.\]
 \NDCols[.45]{\[\ket{110}=\ket{11}\otimes\ket0
 =\begin{pmatrix}0\cdot1\\0\cdot0\\0\cdot1\\0\cdot0\\0\cdot1\\0\cdot0\\1\cdot1\\1\cdot0\end{pmatrix}
@@ -1866,7 +1866,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b,t\in\{0,1\}$. Base $(000,001,010,011,1
 \begin{frame}[label=R003]{Moltiplicare la matrice di Toffoli per un ingresso}
 \Testata{78}{\insertframetitle}
 \Lezione{%
-Usiamo la base $(000,001,010,011,100,101,110,111)$. L’ingresso è $v=\ket{110}=(0,0,0,0,0,0,1,0)^T$. Ogni componente dell’uscita si ottiene moltiplicando una riga di $T$ per $v$.\NRCols{\[T=\Grafico{m03:NRTMatrix}.\]\par Le prime sei righe conservano le prime sei componenti; le ultime due righe scambiano le posizioni di indice $6$ e $7$.}{\Grafico{m03:NRT}{110\longmapsto111}{Il prodotto matriciale deve riprodurre lo scambio indicato dalla porta.}}%
+Manteniamo l’ordine $(000,001,010,011,100,101,110,111)$ e scegliamo proprio $v=\ket{110}=(0,0,0,0,0,0,1,0)^T$. Nel prodotto fra ciascuna riga di $T$ e la colonna $v$ può sopravvivere un solo termine, quello che incontra l’uno in settima posizione.\NRCols{\[T=\Grafico{m03:NRTMatrix}.\]\par Le prime sei righe conservano le prime sei componenti; le ultime due righe scambiano le posizioni di indice $6$ e $7$.}{\Grafico{m03:NRT}{110\longmapsto111}{Il prodotto matriciale deve riprodurre lo scambio indicato dalla porta.}}%
 }{%
 Moltiplicare una matrice per un vettore della base seleziona la colonna corrispondente all’ingresso.%
 }
@@ -1881,7 +1881,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. Base $(0
 \begin{frame}[label=R004]{Le otto componenti del prodotto matrice-vettore}
 \Testata{79}{\insertframetitle}
 \Lezione{%
-Partiamo da $v=(0,0,0,0,0,0,1,0)^T$ e calcoliamo $w=Tv$. Ogni riga comprende tutti gli otto prodotti della matrice precedente.\[\begin{aligned}w_0=1\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot1+0\cdot0=0\\w_1=0\cdot0+1\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot1+0\cdot0=0\\w_2=0\cdot0+0\cdot0+1\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot1+0\cdot0=0\\w_3=0\cdot0+0\cdot0+0\cdot0+1\cdot0+0\cdot0+0\cdot0+0\cdot1+0\cdot0=0\\w_4=0\cdot0+0\cdot0+0\cdot0+0\cdot0+1\cdot0+0\cdot0+0\cdot1+0\cdot0=0\\w_5=0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+1\cdot0+0\cdot1+0\cdot0=0\\w_6=0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot1+1\cdot0=0\\w_7=0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+1\cdot1+0\cdot0=1\end{aligned}\]Il risultato è $w=(0,0,0,0,0,0,0,1)^T=\ket{111}$. La componente unitaria si trova ora nell’ottava posizione.%
+Sviluppiamo per esteso gli otto prodotti scalari fra le righe della matrice e $v=(0,0,0,0,0,0,1,0)^T$. Nel calcolo di $w=Tv$ conserviamo anche i prodotti nulli per vedere su quale riga l’uno della settima colonna incontra quello dell’ingresso.\[\begin{aligned}w_0=1\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot1+0\cdot0=0\\w_1=0\cdot0+1\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot1+0\cdot0=0\\w_2=0\cdot0+0\cdot0+1\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot1+0\cdot0=0\\w_3=0\cdot0+0\cdot0+0\cdot0+1\cdot0+0\cdot0+0\cdot0+0\cdot1+0\cdot0=0\\w_4=0\cdot0+0\cdot0+0\cdot0+0\cdot0+1\cdot0+0\cdot0+0\cdot1+0\cdot0=0\\w_5=0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+1\cdot0+0\cdot1+0\cdot0=0\\w_6=0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot1+1\cdot0=0\\w_7=0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+0\cdot0+1\cdot1+0\cdot0=1\end{aligned}\]Il risultato è $w=(0,0,0,0,0,0,0,1)^T=\ket{111}$. La componente unitaria si trova ora nell’ottava posizione.%
 }{%
 L’unica componente non nulla passa dall’indice 6 all’indice 7. Lo stato di uscita è $\ket{111}$.%
 }
@@ -1896,7 +1896,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. Base $(0
 \begin{frame}[label=R005]{Applicare due volte la stessa porta}
 \Testata{80}{\insertframetitle}
 \Lezione{%
-Verifichiamo la reversibilità su due ingressi, mantenendo invariati i controlli fra la prima e la seconda applicazione. Per $110$, il prodotto dei controlli è $1\cdot1=1$:\[T\ket{110}=\ket{11,0\oplus1}=\ket{111},\qquad T\ket{111}=\ket{11,1\oplus1}=\ket{110}.\]\NRCols{Per $100$, il prodotto è $1\cdot0=0$ e le due applicazioni conservano il bersaglio:\[T\ket{100}=\ket{10,0\oplus0}=\ket{100},\]\[T\ket{100}=\ket{10,0\oplus0}=\ket{100}.\]In entrambi i casi l’uscita finale coincide con l’ingresso. La seconda porta usa nuovamente gli stessi due controlli.}{\NDFig{\Grafico{m03:REVDoubleToffoli}}}%
+Applichiamo una seconda volta la porta all’uscita appena ottenuta, lasciando invariati i controlli. Nell’esempio partito da $110$ il loro prodotto vale ancora $1\cdot1=1$, perciò il bersaglio cambia di nuovo.\[T\ket{110}=\ket{11,0\oplus1}=\ket{111},\qquad T\ket{111}=\ket{11,1\oplus1}=\ket{110}.\]\NRCols{Per $100$, il prodotto è $1\cdot0=0$ e le due applicazioni conservano il bersaglio:\[T\ket{100}=\ket{10,0\oplus0}=\ket{100},\]\[T\ket{100}=\ket{10,0\oplus0}=\ket{100}.\]In entrambi i casi l’uscita finale coincide con l’ingresso. La seconda porta usa nuovamente gli stessi due controlli.}{\NDFig{\Grafico{m03:REVDoubleToffoli}}}%
 }{%
 Le due applicazioni aggiungono al bersaglio lo stesso bit $ab$ per XOR. Poiché $ab\oplus ab=0$, il bersaglio torna al valore iniziale.%
 }
@@ -1911,7 +1911,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=T04]{Invertire Toffoli e verificarne l’unitarietà}
 \Testata{81}{\insertframetitle}
 \Lezione{%
-Poiché i controlli restano invariati, applicare nuovamente Toffoli usa lo stesso prodotto $ab$. Seguiamo entrambe le trasformazioni sul medesimo ingresso:
+Il ragionamento vale per qualunque ingresso della base, perché la seconda porta ritrova esattamente il prodotto $ab$ che la prima ha sommato al bersaglio. Seguendo le due applicazioni otteniamo quindi l’inversa.
 \[T^2\ket{a,b,t}=T\ket{a,b,t\oplus ab}=\ket{a,b,(t\oplus ab)\oplus ab}=\ket{a,b,t}.\]
 Infatti $ab\oplus ab=0$ sia per $ab=0$ sia per $ab=1$; quindi $(t\oplus ab)\oplus ab=t\oplus0=t$. Per linearità, $T^2=I_8$ e $T^{-1}=T$.
 \NDCols[.67]{Per verificare l’unitarietà, calcoliamo
@@ -1933,7 +1933,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b,t\in\{0,1\}$. $\oplus$: XOR; $0\oplus0
 \begin{frame}[label=R006]{Toffoli con un controllo fissato}
 \Testata{82}{\insertframetitle}
 \Lezione{%
-Fissiamo il primo controllo $a$ e osserviamo la trasformazione degli altri due qubit. Per $a=0$ il prodotto $ab$ è sempre zero; per $a=1$ coincide con $b$.\[T\ket{0,b,t}=\ket{0,b,t\oplus(0\cdot b)}=\ket{0,b,t\oplus0}=\ket{0,b,t},\]\[T\ket{1,b,t}=\ket{1,b,t\oplus(1\cdot b)}=\ket{1,b,t\oplus b}.\]\NRCols{\[\begin{array}{cc|c|c}b&t&t\oplus b&\text{uscita con }a=1\\\hline0&0&0\oplus0=0&100\\0&1&1\oplus0=1&101\\1&0&0\oplus1=1&111\\1&1&1\oplus1=0&110\end{array}\]}{\Grafico{m03:NRT}{a=1:\quad(b,t)\mapsto(b,t\oplus b)}{Con il primo controllo a uno, i due fili inferiori eseguono una CNOT. Con il primo controllo a zero, entrambi restano invariati.}}%
+Teniamo fisso il primo controllo $a$. Per $a=0$ il prodotto $ab$ si annulla qualunque sia il secondo controllo, mentre per $a=1$ il prodotto coincide con $b$ e sui due fili inferiori ritroviamo la CNOT.\[T\ket{0,b,t}=\ket{0,b,t\oplus(0\cdot b)}=\ket{0,b,t\oplus0}=\ket{0,b,t},\]\[T\ket{1,b,t}=\ket{1,b,t\oplus(1\cdot b)}=\ket{1,b,t\oplus b}.\]\NRCols{\[\begin{array}{cc|c|c}b&t&t\oplus b&\text{uscita con }a=1\\\hline0&0&0\oplus0=0&100\\0&1&1\oplus0=1&101\\1&0&0\oplus1=1&111\\1&1&1\oplus1=0&110\end{array}\]}{\Grafico{m03:NRT}{a=1:\quad(b,t)\mapsto(b,t\oplus b)}{Con il primo controllo a uno, i due fili inferiori eseguono una CNOT. Con il primo controllo a zero, entrambi restano invariati.}}%
 }{%
 Fissando il primo controllo a 1 si ottiene una CNOT fra gli altri due fili. Fissandolo a 0 si ottiene l’identità.%
 }
@@ -1948,7 +1948,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=R007]{Una sovrapposizione con controllo inattivo}
 \Testata{83}{\insertframetitle}
 \Lezione{%
-Confrontiamo due ingressi che differiscono soltanto nel primo controllo. Cominciamo da $\ket\Psi=\ket0\ket+\ket0$, con $\ket+=(\ket0+\ket1)/\sqrt2$: il controllo fissato a zero deve mantenere inattiva la porta anche quando il secondo è in sovrapposizione. Espandiamo il prodotto perché Toffoli è definita sui vettori della base:\[\ket\Psi=\ket0\frac{\ket0+\ket1}{\sqrt2}\ket0=\frac{\ket{000}+\ket{010}}{\sqrt2},\qquad \|\Psi\|^2=\tfrac12+\tfrac12=1.\]\NRCols{Entrambi i termini hanno $a=0$. Calcoliamo le immagini:\[T\ket{000}=\ket{00,0\oplus(0\cdot0)}=\ket{000},\]\[T\ket{010}=\ket{01,0\oplus(0\cdot1)}=\ket{010}.\]Per linearità,\[T\ket\Psi=\frac{T\ket{000}+T\ket{010}}{\sqrt2}=\frac{\ket{000}+\ket{010}}{\sqrt2}=\ket\Psi.\]}{\Grafico{m03:NRMap}{000}{000}{1/\sqrt2}{010}{010}{1/\sqrt2}}%
+Prepariamo $\ket\Psi=\ket0\ket+\ket0$, con $\ket+=(\ket0+\ket1)/\sqrt2$. Sviluppando il prodotto vedremo che il primo controllo, fissato a zero, rende inattiva la porta su entrambi i termini anche se il secondo è in sovrapposizione.\[\ket\Psi=\ket0\frac{\ket0+\ket1}{\sqrt2}\ket0=\frac{\ket{000}+\ket{010}}{\sqrt2},\qquad \|\Psi\|^2=\tfrac12+\tfrac12=1.\]\NRCols{Entrambi i termini hanno $a=0$. Calcoliamo le immagini:\[T\ket{000}=\ket{00,0\oplus(0\cdot0)}=\ket{000},\]\[T\ket{010}=\ket{01,0\oplus(0\cdot1)}=\ket{010}.\]Per linearità,\[T\ket\Psi=\frac{T\ket{000}+T\ket{010}}{\sqrt2}=\frac{\ket{000}+\ket{010}}{\sqrt2}=\ket\Psi.\]}{\Grafico{m03:NRMap}{000}{000}{1/\sqrt2}{010}{010}{1/\sqrt2}}%
 }{%
 Il primo controllo vale 0 in entrambi i termini. Il bersaglio resta in $\ket0$ per qualsiasi sovrapposizione del secondo controllo.%
 }
@@ -1963,7 +1963,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=R008]{Attivare il controllo su una sovrapposizione}
 \Testata{84}{\insertframetitle}
 \Lezione{%
-\JCols{Cambiamo soltanto il primo controllo da zero a uno. Ora $\ket\Psi=\ket1\ket+\ket0=(\ket{100}+\ket{110})/\sqrt2$, con norma quadrata $1/2+1/2=1$: Toffoli diventa una CNOT fra il secondo controllo e l’ausiliario. I prodotti dei controlli sono $1\cdot0=0$ e $1\cdot1=1$:
+\JCols{Portiamo a uno il solo primo controllo. Lo stato $\ket\Psi=\ket1\ket+\ket0=(\ket{100}+\ket{110})/\sqrt2$ ha norma quadrata $1/2+1/2=1$ e sui due fili inferiori ritroviamo il circuito che preparava la coppia di Bell. Nei due termini i prodotti dei controlli valgono rispettivamente $1\cdot0=0$ e $1\cdot1=1$.
 \[T\ket{100}=\ket{10,0\oplus0}=\ket{100},\qquad T\ket{110}=\ket{11,0\oplus1}=\ket{111}.\]
 La linearità conserva i coefficienti:
 \[\begin{aligned}T\ket\Psi&=\frac{T\ket{100}+T\ket{110}}{\sqrt2}=\frac{\ket{100}+\ket{111}}{\sqrt2}\\&=\ket1\otimes\frac{\ket{00}+\ket{11}}{\sqrt2}.\end{aligned}\]
@@ -1982,7 +1982,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=T05]{La funzione AND su quattro ingressi in sovrapposizione}
 \Testata{85}{\insertframetitle}
 \Lezione{%
-Per includere le quattro coppie con uguale ampiezza, prepariamo $\ket+=(\ket0+\ket1)/\sqrt2$ sui controlli e $\ket0$ sull’ausiliario, che registrerà AND. Espandiamo lo stato per seguire i quattro contributi.
+Lasciamo che anche il primo controllo vari, preparando entrambi i controlli in $\ket+=(\ket0+\ket1)/\sqrt2$ e l’ausiliario in $\ket0$. Nello sviluppo del prodotto ciascuna delle quattro coppie compare una volta, con la stessa ampiezza, e il terzo filo ne registra il prodotto logico.
 \[\ket{\Psi_0}=\ket+\ket+\ket0=\frac{(\ket0+\ket1)\otimes(\ket0+\ket1)\otimes\ket0}{2}
 =\frac{\ket{00}\otimes\ket0+\ket{01}\otimes\ket0+\ket{10}\otimes\ket0+\ket{11}\otimes\ket0}{2}\]
 \[=\frac{\ket{000}+\ket{010}+\ket{100}+\ket{110}}2.\]
@@ -2008,7 +2008,7 @@ $\ket+=(\ket0+\ket1)/\sqrt2$; $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$. Per $000,010,
 \begin{frame}[label=T06]{Probabilità di misura dell’ausiliario}
 \Testata{86}{\insertframetitle}
 \Lezione{%
-Per $\ket{\Psi_1}=(1,0,1,0,1,0,0,1)^T/2$, nella base $000,\ldots,111$, prevediamo una misura eventuale: $p(a,b,t)=|c_{abt}|^2$. Le somme per ciascun valore di $t$ danno la distribuzione dell’ausiliario.
+Leggiamo lo stato $\ket{\Psi_1}=(1,0,1,0,1,0,0,1)^T/2$ nell’ordine $000,\ldots,111$. Per la regola di Born ogni stringa ha probabilità $p(a,b,t)=|c_{abt}|^2$ e, se misuriamo soltanto l’ausiliario, dobbiamo sommare le probabilità delle stringhe che hanno lo stesso valore di $t$.
 \[\renewcommand{\arraystretch}{.90}\begin{array}{c|cccccccc}abt&000&001&010&011&100&101&110&111\\\hline
 c_{abt}&1/2&0&1/2&0&1/2&0&0&1/2\\
 p(a,b,t)&(1/2)^2&0^2&(1/2)^2&0^2&(1/2)^2&0^2&0^2&(1/2)^2\\
@@ -2033,7 +2033,7 @@ $c_{abt}$: ampiezza di $\ket{abt}$; $p(a,b,t)=|c_{abt}|^2$; $p(t)=\sum_{a,b}p(a,
 \begin{frame}[label=R010]{Un ingresso con ampiezze 3/5 e 4/5}
 \Testata{87}{\insertframetitle}
 \Lezione{%
-Per studiare il peso del caso inattivo e di quello attivo, fissiamo il secondo controllo $b=1$ e l’ausiliario $t=0$. Il primo controllo è $\ket\chi=(3\ket0+4\ket1)/5$; i numeri $3,4,5$ consentono una normalizzazione semplice.
+Per dare pesi diversi ai due casi fissiamo $b=1$ e $t=0$. Sul primo filo riprendiamo $\ket\chi=(3\ket0+4\ket1)/5$, già incontrato nel prodotto di due qubit. La terna $3,4,5$ ci permette di riconoscere nella misura dell’ausiliario le probabilità calcolate allora per il primo qubit.
 \JCols{Il prodotto rende esplicita la preparazione:
 \[\begin{aligned}\ket\Psi&=\left(\frac35\ket0+\frac45\ket1\right)\otimes\ket1\otimes\ket0\\&=\frac35\ket0\ket1\ket0+\frac45\ket1\ket1\ket0\\&=\frac35\ket{010}+\frac45\ket{110}.\end{aligned}\]
 \[\begin{aligned}\|\Psi\|^2&=\left|\frac35\right|^2+\left|\frac45\right|^2=\frac{3^2}{5^2}+\frac{4^2}{5^2}\\&=\frac9{25}+\frac{16}{25}=\frac{25}{25}=1.\end{aligned}\]
@@ -2052,7 +2052,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=R010b]{Trasferimento delle ampiezze con Toffoli}
 \Testata{88}{\insertframetitle}
 \Lezione{%
-Partiamo da $\ket\Psi=\frac35\ket{010}+\frac45\ket{110}$, con $b=1$ e $t=0$. Toffoli conserva i controlli e aggiorna l’ausiliario con $t\oplus ab$, così il suo valore finale distingue i due casi.
+Nello sviluppo $\ket\Psi=\frac35\ket{010}+\frac45\ket{110}$ abbiamo in entrambi i termini $b=1$ e $t=0$. Poiché i controlli restano al loro posto, è sul terzo filo che possiamo leggere il risultato dell’aggiornamento $t\oplus ab$ e distinguere i due casi.
 \JCols{Per il primo termine, $ab=0\cdot1=0$:
 \[T\ket{010}=\ket{01,0\oplus0}=\ket{010}.\]
 Per il secondo, $ab=1\cdot1=1$:
@@ -2074,9 +2074,9 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=R011]{Dalle ampiezze alle probabilità dell’ausiliario}
 \Testata{89}{\insertframetitle}
 \Lezione{%
-Lo stato dopo Toffoli è $\ket\Phi=\frac35\ket{010}+\frac45\ket{111}$. I termini $010$ e $111$ provengono dai casi AND zero e AND uno: la misura dell’ausiliario ne leggerà i pesi.\NRCols{Applichiamo Born a ciascuna componente presente:\[p(010)=\left|\frac35\right|^2=\frac9{25},\qquad p(111)=\left|\frac45\right|^2=\frac{16}{25}.\]Gli altri sei esiti hanno probabilità $|0|^2=0$. Sommando per terzo indice,\[p_t(0)=p(000)+p(010)+p(100)+p(110)\]\[=0+\frac9{25}+0+0=\frac9{25},\]\[p_t(1)=0+0+0+\frac{16}{25}=\frac{16}{25}.\]}{\NDFig{\Grafico{m03:NRProbT}}\par $9/25=0{,}36$, $16/25=0{,}64$.\par\smallskip Il diagramma mostra probabilità; le ampiezze iniziali erano $3/5$ e $4/5$.}%
+Dopo la porta troviamo $\ket\Phi=\frac35\ket{010}+\frac45\ket{111}$. Una misura del terzo filo distingue $010$ da $111$, perché il primo termine proviene da una coppia di controlli con prodotto zero e il secondo da una coppia con prodotto uno.\NRCols{Applichiamo Born a ciascuna componente presente:\[p(010)=\left|\frac35\right|^2=\frac9{25},\qquad p(111)=\left|\frac45\right|^2=\frac{16}{25}.\]Gli altri sei esiti hanno probabilità $|0|^2=0$. Sommando per terzo indice,\[p_t(0)=p(000)+p(010)+p(100)+p(110)\]\[=0+\frac9{25}+0+0=\frac9{25},\]\[p_t(1)=0+0+0+\frac{16}{25}=\frac{16}{25}.\]}{\NDFig{\Grafico{m03:NRProbT}}\par $9/25=0{,}36$, $16/25=0{,}64$.\par\smallskip Il diagramma mostra probabilità; le ampiezze iniziali erano $3/5$ e $4/5$.}%
 }{%
-Le probabilità $9/25$ e $16/25$ sommano a uno. La misura del bersaglio distingue i due valori del primo controllo.%
+In 25 preparazioni ci aspettiamo in media 9 zeri e 16 uni sul bersaglio. Le probabilità $9/25$ e $16/25$ sommano a uno e coincidono con quelle del primo controllo.%
 }
 \note{%
 $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. Base $(000,001,010,011,100,101,110,111)$; $\ket{abt}=\ket a\otimes\ket b\otimes\ket t$. $p(abt)=|c_{abt}|^2$; $p_t(j)=\sum_{a,b=0}^1|c_{abj}|^2$.%
@@ -2089,7 +2089,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. Base $(0
 \begin{frame}[label=R012]{Condizionare lo stato all’esito 0 dell’ausiliario}
 \Testata{90}{\insertframetitle}
 \Lezione{%
-Riprendiamo $\ket\Phi=\frac35\ket{010}+\frac45\ket{111}$, ottenuto da $\frac35\ket{010}+\frac45\ket{110}$. Se la misura di $t$ restituisce 0, selezioniamo le componenti con quel terzo indice mediante $P_0=I_2\otimes I_2\otimes\ket{0}\bra{0}$.\[P_0=\operatorname{diag}(1,0,1,0,1,0,1,0).\]\NRCols{Il proiettore seleziona il terzo indice:\[P_0\ket{010}=1\ket{010},\quad P_0\ket{111}=0\ket{111}.\]\[P_0\ket\Phi=(3/5)\cdot1\ket{010}+(4/5)\cdot0\ket{111}=(3/5)\ket{010}.\]La norma quadrata fornisce la probabilità:\[p_t(0)=\|P_0\Phi\|^2=(3/5)^2=9/25.\]Dividiamo per la radice di questo valore:\[\ket{\Phi_0}=\frac{P_0\ket\Phi}{\sqrt{p_t(0)}}=\frac{(3/5)\ket{010}}{\sqrt{9/25}}=\frac{(3/5)\ket{010}}{3/5}=\ket{010}.\]}{\Grafico{m03:NRTMeasure}{\ket{010}=\ket{01}\ket{0}}{Dopo la misura selettiva, i controlli sono nello stato $\ket{01}$. Il risultato si riferisce alle esecuzioni con esito 0.}}%
+Consideriamo lo stato $\ket\Phi=\frac35\ket{010}+\frac45\ket{111}$ che la porta ha prodotto a partire da $\frac35\ket{010}+\frac45\ket{110}$. Tra le esecuzioni in cui misuriamo $t$ teniamo quelle con esito zero, selezionando con $P_0=I_2\otimes I_2\otimes\ket{0}\bra{0}$ le componenti che terminano per zero.\[P_0=\operatorname{diag}(1,0,1,0,1,0,1,0).\]\NRCols{Il proiettore seleziona il terzo indice:\[P_0\ket{010}=1\ket{010},\quad P_0\ket{111}=0\ket{111}.\]\[P_0\ket\Phi=(3/5)\cdot1\ket{010}+(4/5)\cdot0\ket{111}=(3/5)\ket{010}.\]La norma quadrata fornisce la probabilità:\[p_t(0)=\|P_0\Phi\|^2=(3/5)^2=9/25.\]Dividiamo per la radice di questo valore:\[\ket{\Phi_0}=\frac{P_0\ket\Phi}{\sqrt{p_t(0)}}=\frac{(3/5)\ket{010}}{\sqrt{9/25}}=\frac{(3/5)\ket{010}}{3/5}=\ket{010}.\]}{\Grafico{m03:NRTMeasure}{\ket{010}=\ket{01}\ket{0}}{Dopo la misura selettiva, i controlli sono nello stato $\ket{01}$. Il risultato si riferisce alle esecuzioni con esito 0.}}%
 }{%
 Per questo ingresso l’esito 0 seleziona i controlli 01. In generale anche 00 e 10 danno AND uguale a zero.%
 }
@@ -2104,7 +2104,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. Base $(0
 \begin{frame}[label=R013]{Condizionare lo stato all’esito 1 dell’ausiliario}
 \Testata{91}{\insertframetitle}
 \Lezione{%
-Riprendiamo $\ket\Phi=\frac35\ket{010}+\frac45\ket{111}$, ottenuto da $\frac35\ket{010}+\frac45\ket{110}$. Se la misura di $t$ restituisce 1, selezioniamo le componenti con quel terzo indice mediante $P_1=I_2\otimes I_2\otimes\ket{1}\bra{1}$.\[P_1=\operatorname{diag}(0,1,0,1,0,1,0,1).\]\NRCols{Il proiettore seleziona il terzo indice:\[P_1\ket{010}=0\ket{010},\quad P_1\ket{111}=1\ket{111}.\]\[P_1\ket\Phi=(3/5)\cdot0\ket{010}+(4/5)\cdot1\ket{111}=(4/5)\ket{111}.\]La norma quadrata fornisce la probabilità:\[p_t(1)=\|P_1\Phi\|^2=(4/5)^2=16/25.\]Dividiamo per la radice di questo valore:\[\ket{\Phi_1}=\frac{P_1\ket\Phi}{\sqrt{p_t(1)}}=\frac{(4/5)\ket{111}}{\sqrt{16/25}}=\frac{(4/5)\ket{111}}{4/5}=\ket{111}.\]}{\Grafico{m03:NRTMeasure}{\ket{111}=\ket{11}\ket{1}}{Dopo la misura selettiva, i controlli sono nello stato $\ket{11}$. Il risultato si riferisce alle esecuzioni con esito 1.}}%
+Nello stesso stato $\ket\Phi=\frac35\ket{010}+\frac45\ket{111}$, ottenuto ancora da $\frac35\ket{010}+\frac45\ket{110}$, seguiamo ora le esecuzioni in cui la misura di $t$ restituisce uno. Il proiettore $P_1=I_2\otimes I_2\otimes\ket{1}\bra{1}$ conserva le componenti che il precedente aveva annullato.\[P_1=\operatorname{diag}(0,1,0,1,0,1,0,1).\]\NRCols{Dei due termini resta questa volta il secondo.\[P_1\ket{010}=0\ket{010},\quad P_1\ket{111}=1\ket{111}.\]\[P_1\ket\Phi=(3/5)\cdot0\ket{010}+(4/5)\cdot1\ket{111}=(4/5)\ket{111}.\]Il quadrato della sua norma dà la probabilità dell’esito uno.\[p_t(1)=\|P_1\Phi\|^2=(4/5)^2=16/25.\]Per normalizzare il ramo dividiamo per la radice della probabilità appena trovata.\[\ket{\Phi_1}=\frac{P_1\ket\Phi}{\sqrt{p_t(1)}}=\frac{(4/5)\ket{111}}{\sqrt{16/25}}=\frac{(4/5)\ket{111}}{4/5}=\ket{111}.\]}{\Grafico{m03:NRTMeasure}{\ket{111}=\ket{11}\ket{1}}{Quando osserviamo 1 sul terzo filo, i controlli si trovano dunque in $\ket{11}$.}}%
 }{%
 Il ramo con esito 1 ha norma $4/5$. Dividere per questa norma restituisce il vettore unitario $\ket{111}$.%
 }
@@ -2119,7 +2119,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. Base $(0
 \begin{frame}[label=R014]{Trasformare un’ampiezza complessa con Toffoli}
 \Testata{92}{\insertframetitle}
 \Lezione{%
-Per separare il ruolo della fase da quello dei pesi, moltiplichiamo per $i$ soltanto la seconda ampiezza: $\ket\Psi=\frac35\ket{010}+\frac{4i}{5}\ket{110}$. La fase relativa aumenta di $\pi/2$ e i moduli restano uguali. Con $i^2=-1$ e $i^*=-i$, verifichiamo:\[\left|\frac{4i}{5}\right|^2=\frac{(-4i)(4i)}{25}=\frac{-16i^2}{25}=\frac{16}{25},\qquad\|\Psi\|^2=\frac9{25}+\frac{16}{25}=1.\]\NRCols{Le immagini della base restano\[T\ket{010}=\ket{01,0\oplus(0\cdot1)}=\ket{010},\]\[T\ket{110}=\ket{11,0\oplus(1\cdot1)}=\ket{111}.\]Per linearità,\[T\ket\Psi=\frac35T\ket{010}+\frac{4i}{5}T\ket{110}=\frac35\ket{010}+\frac{4i}{5}\ket{111}.\]}{\Grafico{m03:NRMap}{010}{010}{3/5}{110}{111}{4i/5}}%
+Moltiplichiamo per $i$ la sola seconda ampiezza, ottenendo $\ket\Psi=\frac35\ket{010}+\frac{4i}{5}\ket{110}$. La fase relativa aumenta di $\pi/2$, mentre ciascun modulo conserva il proprio valore iniziale. Per verificarlo nel calcolo della norma usiamo $i^2=-1$ e $i^*=-i$.\[\left|\frac{4i}{5}\right|^2=\frac{(-4i)(4i)}{25}=\frac{-16i^2}{25}=\frac{16}{25},\qquad\|\Psi\|^2=\frac9{25}+\frac{16}{25}=1.\]\NRCols{Le immagini della base restano\[T\ket{010}=\ket{01,0\oplus(0\cdot1)}=\ket{010},\]\[T\ket{110}=\ket{11,0\oplus(1\cdot1)}=\ket{111}.\]Per linearità,\[T\ket\Psi=\frac35T\ket{010}+\frac{4i}{5}T\ket{110}=\frac35\ket{010}+\frac{4i}{5}\ket{111}.\]}{\Grafico{m03:NRMap}{010}{010}{3/5}{110}{111}{4i/5}}%
 }{%
 La fase $i$ resta sul termine trasferito da $\ket{110}$ a $\ket{111}$. La probabilità di quel termine vale ancora $16/25$.%
 }
@@ -2134,7 +2134,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. Base $(0
 \begin{frame}[label=R015]{La misura del bersaglio e la fase relativa}
 \Testata{93}{\insertframetitle}
 \Lezione{%
-Confrontiamo le uscite $\ket{\Phi_R}=\frac35\ket{010}+\frac45\ket{111}$ e $\ket{\Phi_C}=\frac35\ket{010}+\frac{4i}{5}\ket{111}$. La misura dell’ausiliario usa soltanto i moduli quadrati delle componenti.\NRCols{\[p_{t,R}(0)=\frac{3\cdot3}{25}=\frac9{25},\quad p_{t,R}(1)=\frac{4\cdot4}{25}=\frac{16}{25},\]\[p_{t,C}(0)=\frac9{25},\quad p_{t,C}(1)=\frac{(-4i)(4i)}{25}=\frac{-16i^2}{25}=\frac{16}{25}.\]Tutte le componenti omesse sono nulle. In entrambi i casi $p_t(0)+p_t(1)=25/25=1$.\par I due stati hanno una fase relativa diversa: il rapporto fra le due ampiezze è $4/3$ nel primo caso e $4i/3$ nel secondo.}{\NDFig{\Grafico{m03:NRProbT}}\par La stessa distribuzione può essere associata a stati differenti.}%
+Mettiamo a confronto $\ket{\Phi_R}=\frac35\ket{010}+\frac45\ket{111}$ e $\ket{\Phi_C}=\frac35\ket{010}+\frac{4i}{5}\ket{111}$. Se contiamo gli uni sul terzo filo, il fattore immaginario si cancella nel prodotto con il suo coniugato e in entrambi gli esperimenti ritroviamo in media sedici uni ogni venticinque prove.\NRCols{\[p_{t,R}(0)=\frac{3\cdot3}{25}=\frac9{25},\quad p_{t,R}(1)=\frac{4\cdot4}{25}=\frac{16}{25},\]\[p_{t,C}(0)=\frac9{25},\quad p_{t,C}(1)=\frac{(-4i)(4i)}{25}=\frac{-16i^2}{25}=\frac{16}{25}.\]Tutte le componenti omesse sono nulle. In entrambi i casi $p_t(0)+p_t(1)=25/25=1$.\par I due stati hanno una fase relativa diversa: il rapporto fra le due ampiezze è $4/3$ nel primo caso e $4i/3$ nel secondo.}{\NDFig{\Grafico{m03:NRProbT}}\par La stessa distribuzione può essere associata a stati differenti.}%
 }{%
 La misura nella base di calcolo dà gli stessi pesi per le due preparazioni. Per distinguere le fasi occorre ricombinare le ampiezze.%
 }
@@ -2152,7 +2152,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. Base $(0
 \begin{frame}[label=DG01]{La classificazione delle funzioni a un bit}
 \Testata{94}{\insertframetitle}
 \Lezione{%
-Un dispositivo realizza una funzione fissata $f:\{0,1\}\to\{0,1\}$. Possiamo interrogarlo scegliendo un ingresso. Dobbiamo stabilire con certezza se i due valori siano uguali oppure diversi. Le possibilità sono quattro:
+Abbiamo visto che una fase può sfuggire alla misura del bersaglio. Nel problema di Deutsch useremo proprio una fase per stabilire se una funzione fissata $f:\{0,1\}\to\{0,1\}$ restituisca lo stesso valore sui due ingressi oppure valori diversi. Possiamo scegliere l’ingresso del dispositivo e vogliamo stabilire con certezza a quale classe appartenga la funzione.
 \[\begin{array}{c|cc|c|c}f(x)&f(0)&f(1)&d=f(0)\oplus f(1)&\text{classe}\\\hline
 0&0&0&0\oplus0=0&\text{costante}\\x&0&1&0\oplus1=1&\text{bilanciata}\\1&1&1&1\oplus1=0&\text{costante}\\1\oplus x&1&0&1\oplus0=1&\text{bilanciata}\end{array}\]L’oracolo usa la stessa funzione in tutte le interrogazioni. Il compito è determinarne la classe con certezza, senza sapere in anticipo quale delle quattro righe si applica.%
 }{%
@@ -2169,7 +2169,7 @@ $\oplus$: XOR; $0\oplus0=1\oplus1=0$, $0\oplus1=1\oplus0=1$. $f:\{0,1\}\to\{0,1\
 \begin{frame}[label=DG02]{Il costo classico della classificazione esatta}
 \Testata{95}{\insertframetitle}
 \Lezione{%
-Interroghiamo il dispositivo su $0$ e su $1$, poi calcoliamo lo XOR delle risposte. Per esempio, se osserviamo $f(0)=0$ e $f(1)=1$, otteniamo $d=0\oplus1=1$: la funzione è bilanciata.
+Nel calcolo classico possiamo interrogare il dispositivo prima su $0$ e poi su $1$. Se riceviamo $f(0)=0$ e $f(1)=1$, lo XOR delle due risposte dà $d=0\oplus1=1$ e sappiamo che la funzione è bilanciata.
 \par Una sola interrogazione lascia invece due classi compatibili, qualunque siano l’ingresso e la risposta:
 \[\begin{array}{cc|c|c}x&f(x)\ \text{osservato}&(f(0),f(1))\ \text{costante}&(f(0),f(1))\ \text{bilanciata}\\\hline
 0&0&(0,0)&(0,1)\\0&1&(1,1)&(1,0)\\1&0&(0,0)&(1,0)\\1&1&(1,1)&(0,1)\end{array}\]In ogni riga restano una funzione con $d=0$ e una con $d=1$. Una procedura classica sempre corretta richiede quindi due interrogazioni. Per cercare una procedura quantistica, definiamo ora una porta che rappresenti la funzione e che possa agire coerentemente su una sovrapposizione.%
@@ -2187,7 +2187,7 @@ $\oplus$: XOR; $0\oplus0=1\oplus1=0$, $0\oplus1=1\oplus0=1$. $f:\{0,1\}\to\{0,1\
 \begin{frame}[label=DG03]{L’argomento e il bersaglio dell’oracolo}
 \Testata{96}{\insertframetitle}
 \Lezione{%
-L’oracolo $U_f$ agisce su due qubit. Il registro $A$ rappresenta l’argomento $x$. Il registro $B$ contiene il valore ausiliario $y$, scelto prima dell’interrogazione.
+Riprendiamo l’idea usata per la porta di Toffoli. Nell’oracolo $U_f$ il registro $A$ conserva l’argomento $x$, mentre nel registro $B$ prepariamo prima dell’interrogazione un bit ausiliario $y$, al quale sommeremo il valore della funzione mediante XOR.
 \NDCols[.61]{\raggedright Per un ingresso della base, la regola è
 \[U_f\ket x_A\ket y_B=\ket x_A\ket{y\oplus f(x)}_B.\]
 L’etichetta $x$ viene conservata; il valore $f(x)$ viene combinato con $y$ mediante XOR. Preparando B in zero, otteniamo
@@ -2208,7 +2208,7 @@ $A$: argomento; $B$: ausiliario. $x,y\in\{0,1\}$; $\ket{xy}=\ket x_A\otimes\ket 
 \begin{frame}[label=DG03xor]{Lo XOR rende reversibile l’aggiornamento}
 \Testata{97}{\insertframetitle}
 \Lezione{%
-Quando $f(x)=0$, lo XOR conserva $y$; quando $f(x)=1$, lo inverte. Le due azioni sono rispettivamente $I_2$ e $X$. L’esponente seleziona il caso:
+Se $f(x)=0$, l’aggiornamento lascia invariato $y$, mentre se $f(x)=1$ lo inverte. Possiamo quindi rappresentare le due azioni, $I_2$ e $X$, con un’unica potenza della porta che scambia i vettori della base.
 \[U_f\ket x_A\ket y_B=\ket x_A\otimes X^{f(x)}\ket y_B,\qquad X^0=I_2,\quad X^1=X.\]
 \NDCols[.42]{\raggedright Le quattro possibilità sono:
 \[\begin{array}{cc|c|c} f(x)&y&y\oplus f(x)&\text{porta su B}\\\hline
@@ -2240,7 +2240,7 @@ $x,y,f(x)\in\{0,1\}$; $\ket{x,y}=\ket x_A\otimes\ket y_B$. Lo XOR è associativo
 \begin{frame}[label=UFreal]{Realizzare le due funzioni costanti}
 \Testata{98}{\insertframetitle}
 \Lezione{%
-Per una funzione costante, l’operazione su B è indipendente da A: la costante zero conserva B, la costante uno lo inverte sempre. Verifichiamo $U_f\ket{x,y}=\ket{x,y\oplus f(x)}$ sui quattro ingressi.
+Esaminiamo prima le due righe della tabella in cui il valore della funzione è indipendente da A. Sostituendo i quattro ingressi in $U_f\ket{x,y}=\ket{x,y\oplus f(x)}$ vediamo che la costante zero lascia sempre B com’è, mentre la costante uno lo inverte ogni volta.
 \NDCols[.49]{\raggedright\centering $f(x)=0:\quad U_f=I_4=I_2\otimes I_2$.\par\smallskip
 \Grafico{m03:ORGate}{0}\par
 \[\begin{aligned}
@@ -2273,7 +2273,7 @@ $\ket{xy}=\ket x_A\otimes\ket y_B$; base $(00,01,10,11)$. $I_2=\Imat$, $X=\Xmat$
 \begin{frame}[label=UFidentita]{L’oracolo della funzione identità}
 \Testata{99}{\insertframetitle}
 \Lezione{%
-Consideriamo $f(x)=x$: il dispositivo restituisce il proprio argomento. Il valore che decide l’inversione coincide quindi con il bit di A. Se $x=0$, B conserva il proprio valore; se $x=1$, B viene invertito. Questa dipendenza è esattamente quella della CNOT, con A come controllo e B come bersaglio.
+Nel caso $f(x)=x$ è lo stesso bit di A a decidere se il bersaglio debba cambiare. Quando $x=0$ ritroviamo B invariato e quando $x=1$ lo troviamo invertito, esattamente come nella CNOT con A per controllo e B per bersaglio.
 \NDCols[.64]{\raggedright Sostituiamo $f(0)=0$ e $f(1)=1$ nella definizione:
 \[\begin{aligned}
 U_f\ket{00}&=\ket{0,0\oplus f(0)}=\ket{0,0\oplus0}=\ket{00},\\
@@ -2298,7 +2298,7 @@ $A$: argomento; $B$: ausiliario. $x,y\in\{0,1\}$; $\ket{xy}=\ket x_A\otimes\ket 
 \begin{frame}[label=UFcomplemento]{L’oracolo della funzione complemento}
 \Testata{100}{\insertframetitle}
 \Lezione{%
-Per $f(x)=1\oplus x$ si ha $f(0)=1\oplus0=1$ e $f(1)=1\oplus1=0$. Otteniamo l’uscita combinando prima $y$ con $x$ mediante CNOT, poi invertendo il risultato con $X$ su B:
+Per la seconda funzione bilanciata, $f(x)=1\oplus x$, le risposte si scambiano rispetto al caso precedente, poiché $f(0)=1\oplus0=1$ e $f(1)=1\oplus1=0$. Possiamo dunque riutilizzare la CNOT che combina $y$ con $x$ mediante XOR e farla seguire da $X$ sul filo B.
 \[y\oplus f(x)=y\oplus(1\oplus x)=y\oplus(x\oplus1)=(y\oplus x)\oplus1,\qquad U_f=(I_2\otimes X)\,\mathrm{CNOT}_{A\to B}.\]
 \NDCols[.64]{\raggedright Il circuito si esegue da sinistra a destra; nel prodotto di operatori agisce per prima la CNOT a destra.
 \[\begin{array}{c|c|c}
@@ -2324,7 +2324,7 @@ $A$: controllo $x$; $B$: bersaglio $y$; $\ket{xy}=\ket x_A\otimes\ket y_B$. $X_B
 \begin{frame}[label=DG04]{Il circuito di Deutsch}
 \Testata{101}{\insertframetitle}
 \Lezione{%
-\DGCols{Usiamo lo stesso circuito esterno nei quattro casi, inserendo una sola chiamata a $U_f$ fra preparazione e lettura. All’inizio poniamo A in $\ket0$ e B in $\ket1$; le due Hadamard preparano gli stati che raggiungono l’oracolo. Indichiamo ogni sezione mediante lo stato congiunto:\[\begin{aligned}\ket{\psi_0}&=\ket0\ket1,\\
+\DGCols{D’ora in avanti immaginiamo di ignorare quale dei quattro circuiti si trovi dentro $U_f$. Lo interrogheremo una volta sola, preparando A in $\ket0$ e B in $\ket1$ e applicando una Hadamard a ciascuno. Le sezioni verticali indicano dove calcoleremo lo stato congiunto.\[\begin{aligned}\ket{\psi_0}&=\ket0\ket1,\\
 \ket{\psi_1}&=(H\otimes H)\ket{\psi_0},\\
 \ket{\psi_2}&=U_f\ket{\psi_1},\\
 \ket{\psi_3}&=(H\otimes I_2)\ket{\psi_2}.\end{aligned}\]Le due linee del circuito indicano i registri; il vettore a due qubit descrive lo stato congiunto in ogni tappa.}{\Grafico{m03:DGCircuit}{0}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_0}=\ket0\ket1}I valori $\ket0$ e $\ket1$ sono gli ingressi iniziali. Le etichette $\ket+$ e $\ket-$ indicano gli stati immediatamente prima di $U_f$.\par\medskip }%
@@ -2342,7 +2342,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG05]{La preparazione dei due registri}
 \Testata{102}{\insertframetitle}
 \Lezione{%
-\DGCols{Il circuito parte da $\ket{\psi_0}=\ket0_A\ket1_B$. Per conoscere gli ingressi effettivi dell’oracolo, calcoliamo le due Hadamard separatamente, poiché ciascuna agisce su uno dei fattori. I prodotti di riga determinano i coefficienti di ciascun qubit:\[\begin{aligned}H\ket0&=\frac1{\sqrt2}\binom{1\cdot1+1\cdot0}{1\cdot1-1\cdot0}=\frac{\ket0+\ket1}{\sqrt2},\\
+\DGCols{Ritroviamo la preparazione di pagina 56, $\ket{\psi_0}=\ket0_A\ket1_B$. Prima di ricomporre il vettore del registro, eseguiamo i due prodotti riga per colonna separatamente, così da vedere su quale filo compare il segno meno.\[\begin{aligned}H\ket0&=\frac1{\sqrt2}\binom{1\cdot1+1\cdot0}{1\cdot1-1\cdot0}=\frac{\ket0+\ket1}{\sqrt2},\\
 H\ket1&=\frac1{\sqrt2}\binom{1\cdot0+1\cdot1}{1\cdot0-1\cdot1}=\frac{\ket0-\ket1}{\sqrt2}.\end{aligned}\]Abbiamo ottenuto $\ket+$ per A e $\ket-$ per B. Costruiamo ora il vettore congiunto, che costituisce l’ingresso effettivo dell’oracolo.}{\Grafico{m03:DGCircuit}{1}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_1}=\ket+_A\ket-_B}A entra nell’oracolo in $\ket+$, B in $\ket-$. Il segno opposto delle ampiezze di B farà dipendere dallo scambio un fattore $-1$.\par\medskip }%
 }{%
 I due qubit hanno probabilità uguali nella base di calcolo. Solo il secondo ha ampiezze con segno opposto.%
@@ -2358,7 +2358,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG05b]{Lo stato prima dell’oracolo}
 \Testata{103}{\insertframetitle}
 \Lezione{%
-\DGCols{Le due Hadamard hanno dato $H\ket0=(\ket0+\ket1)/\sqrt2$ e $H\ket1=(\ket0-\ket1)/\sqrt2$. Poiché l’ingresso è un prodotto, l’azione congiunta si ricompone attraverso il prodotto tensoriale:\[\begin{aligned}\ket{\psi_1}&=(H\otimes H)(\ket0\otimes\ket1)\\&=(H\ket0)\otimes(H\ket1)\\&=\frac{\ket0+\ket1}{\sqrt2}\otimes\frac{\ket0-\ket1}{\sqrt2}\\&=\frac12(\ket0+\ket1)(\ket0-\ket1).\end{aligned}\]Il coefficiente comune è $(1/\sqrt2)(1/\sqrt2)=1/2$. I registri arrivano dunque all’oracolo in $\ket+_A\ket-_B$: il primo fornisce i contributi dei due argomenti, il secondo prepara ampiezze di segno opposto.}{\Grafico{m03:DGCircuit}{1}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_1}=\ket+_A\ket-_B}La sezione precede $U_f$. La normalizzazione di ciascun fattore è $(1^2+1^2)/2=1$; il prodotto ha norma uno.\par\medskip }%
+\DGCols{Con le due porte abbiamo ottenuto $H\ket0=(\ket0+\ket1)/\sqrt2$ e $H\ket1=(\ket0-\ket1)/\sqrt2$. Poiché i registri erano stati preparati separatamente e ciascuna porta agisce sul proprio filo, il loro prodotto tensoriale dà lo stato che entra nell’oracolo.\[\begin{aligned}\ket{\psi_1}&=(H\otimes H)(\ket0\otimes\ket1)\\&=(H\ket0)\otimes(H\ket1)\\&=\frac{\ket0+\ket1}{\sqrt2}\otimes\frac{\ket0-\ket1}{\sqrt2}\\&=\frac12(\ket0+\ket1)(\ket0-\ket1).\end{aligned}\]Il coefficiente comune è $(1/\sqrt2)(1/\sqrt2)=1/2$. I registri arrivano dunque all’oracolo in $\ket+_A\ket-_B$: il primo fornisce i contributi dei due argomenti, il secondo prepara ampiezze di segno opposto.}{\Grafico{m03:DGCircuit}{1}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_1}=\ket+_A\ket-_B}La sezione precede $U_f$. La normalizzazione di ciascun fattore è $(1^2+1^2)/2=1$; il prodotto ha norma uno.\par\medskip }%
 }{%
 Ciascuna delle quattro stringhe ha probabilità $1/4$. Il secondo bit determina il segno del suo coefficiente.%
 }
@@ -2373,7 +2373,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG06]{Sviluppo nella base di calcolo}
 \Testata{104}{\insertframetitle}
 \Lezione{%
-\DGCols{L’oracolo riceve $\ket+_A\ket-_B$. La sua definizione è scritta sui vettori della base, quindi espandiamo il prodotto in quattro termini ai quali applicare la stessa regola. La distribuzione conserva sia le ampiezze sia i segni della preparazione:\[\begin{aligned}\ket{\psi_1}&=\frac12(\ket0+\ket1)(\ket0-\ket1)\\
+\DGCols{Scriviamo $\ket+_A\ket-_B$ nella base in cui abbiamo definito l’oracolo. A ogni valore del primo bit corrispondono due termini di segno opposto, che terremo distinti per seguire gli eventuali scambi sul secondo filo.\[\begin{aligned}\ket{\psi_1}&=\frac12(\ket0+\ket1)(\ket0-\ket1)\\
 &=\frac12(\ket0\ket0-\ket0\ket1+\ket1\ket0-\ket1\ket1)\\
 &=\frac12(\ket{00}-\ket{01}+\ket{10}-\ket{11}).\end{aligned}\]La linearità consente di trasformare separatamente questi quattro vettori, mantenendo i coefficienti:
 \[\ket{\psi_2}=\frac12\bigl(U_f\ket{00}-U_f\ket{01}+U_f\ket{10}-U_f\ket{11}\bigr).\]}{\Grafico{m03:DGCircuit}{1}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_1}=\frac{\ket{00}-\ket{01}+\ket{10}-\ket{11}}2}Calcoliamo le quattro immagini senza assegnare ancora valori specifici alla funzione.\par\medskip }%
@@ -2391,7 +2391,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG07]{Applicare l’oracolo a ciascun ingresso della base}
 \Testata{105}{\insertframetitle}
 \Lezione{%
-\DGCols{La preparazione ha dato $\ket{\psi_1}=(\ket{00}-\ket{01}+\ket{10}-\ket{11})/2$. Per trasformarla usiamo $U_f\ket{x,y}=\ket{x,y\oplus f(x)}$: il primo indice seleziona il valore della funzione e il secondo entra nello XOR. Sostituiamo le quattro coppie:\[\begin{aligned}U_f\ket{00}&=\ket0\ket{f(0)\oplus0},\\
+\DGCols{A ciascun termine di $\ket{\psi_1}=(\ket{00}-\ket{01}+\ket{10}-\ket{11})/2$ applichiamo la regola $U_f\ket{x,y}=\ket{x,y\oplus f(x)}$. Leggiamo dal primo indice quale valore della funzione usare e dal secondo a quale bit sommarlo mediante XOR.\[\begin{aligned}U_f\ket{00}&=\ket0\ket{f(0)\oplus0},\\
 U_f\ket{01}&=\ket0\ket{f(0)\oplus1},\\
 U_f\ket{10}&=\ket1\ket{f(1)\oplus0},\\
 U_f\ket{11}&=\ket1\ket{f(1)\oplus1}.\end{aligned}\]Il primo indice determina quale valore della funzione interviene. Il secondo indice determina il bit con cui quel valore viene combinato. Inseriamo queste immagini nella combinazione lineare, conservando i due segni meno della preparazione.}{\Grafico{m03:DGCircuit}{2}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_2}=U_f\ket{\psi_1}}Le quattro righe sono il calcolo lineare di una sola trasformazione. Il dispositivo viene applicato una volta allo stato congiunto.\par Lo XOR è commutativo: $y\oplus f(x)=f(x)\oplus y$.\par\medskip }%
@@ -2409,7 +2409,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG08]{Ricomporre i contributi dopo l’oracolo}
 \Testata{106}{\insertframetitle}
 \Lezione{%
-\DGCols{Le quattro immagini appena calcolate devono ora essere ricomposte con i coefficienti della preparazione. Riprendiamo dunque l’azione dell’oracolo sullo stato completo:\[\ket{\psi_2}=\tfrac12(U_f\ket{00}-U_f\ket{01}+U_f\ket{10}-U_f\ket{11}).\]Sostituiamo le quattro immagini e raccogliamo i termini che hanno lo stesso primo indice:
+\DGCols{Riuniamo le quattro immagini con i coefficienti che avevano all’ingresso. Per ciascun valore dell’argomento ricompare così la differenza fra due vettori del bersaglio, eventualmente scambiati di posto.\[\ket{\psi_2}=\tfrac12(U_f\ket{00}-U_f\ket{01}+U_f\ket{10}-U_f\ket{11}).\]Sostituiamo le quattro immagini e raccogliamo i termini che hanno lo stesso primo indice:
 \[\begin{aligned}\ket{\psi_2}=\frac12\Big[&\ket0\bigl(\ket{f(0)\oplus0}-\ket{f(0)\oplus1}\bigr)\\
 +{}&\ket1\bigl(\ket{f(1)\oplus0}-\ket{f(1)\oplus1}\bigr)\Big].\end{aligned}\]Questa espressione mantiene distinti i contributi associati a $0$ e a $1$. Per semplificarla, calcoleremo la differenza fra i due vettori dell’ausiliario per ciascun possibile valore della funzione.}{\Grafico{m03:DGCircuit}{2}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_2}=U_f\ket{\psi_1}}La sezione è dopo l’oracolo. Stiamo riscrivendo lo stato ottenuto, senza aggiungere porte.\par\medskip }%
 }{%
@@ -2426,9 +2426,9 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG09]{Il segno prodotto dallo scambio}
 \Testata{107}{\insertframetitle}
 \Lezione{%
-\DGCols{Nell’uscita dell’oracolo compare la differenza $\ket{b\oplus0}-\ket{b\oplus1}$, con $b=f(0)$ oppure $b=f(1)$. Per comprendere il ruolo del segno iniziale dell’ausiliario, calcoliamo questa differenza per i due valori possibili di $b$:\[\begin{aligned}b=0:\quad\ket{0\oplus0}-\ket{0\oplus1}&=\ket0-\ket1,\\
+\DGCols{Nelle due parentesi compare la stessa differenza $\ket{b\oplus0}-\ket{b\oplus1}$, una volta con $b=f(0)$ e l’altra con $b=f(1)$. Il segno meno che avevamo preparato sul secondo filo ci obbliga a tener conto dell’ordine dei termini nei due casi possibili per $b$.\[\begin{aligned}b=0:\quad\ket{0\oplus0}-\ket{0\oplus1}&=\ket0-\ket1,\\
 b=1:\quad\ket{1\oplus0}-\ket{1\oplus1}&=\ket1-\ket0\\&=-(\ket0-\ket1).\end{aligned}\]Il secondo caso scambia l’ordine dei due termini, perciò introduce un segno meno. Poiché $(-1)^0=1$ e $(-1)^1=-1$, le due uguaglianze si scrivono insieme:
-\[\ket{b\oplus0}-\ket{b\oplus1}=(-1)^b(\ket0-\ket1).\]Useremo questa identità per $b=f(0)$ e per $b=f(1)$.}{\Grafico{m03:DGCircuit}{2}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_2}=U_f\ket{\psi_1}}L’oracolo produce il segno; questa slide ne sviluppa il calcolo sui due valori possibili.\par\medskip }%
+\[\ket{b\oplus0}-\ket{b\oplus1}=(-1)^b(\ket0-\ket1).\]Useremo questa identità per $b=f(0)$ e per $b=f(1)$.}{\Grafico{m03:DGCircuit}{2}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_2}=U_f\ket{\psi_1}}Quando il bersaglio si inverte, i due termini si scambiano e la differenza cambia segno.\par\medskip }%
 }{%
 La relazione $X\ket-=-\ket-$ assegna al ramo $x$ il fattore $(-1)^{f(x)}$.%
 }
@@ -2443,7 +2443,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG10]{Sostituire i due segni nello stato congiunto}
 \Testata{108}{\insertframetitle}
 \Lezione{%
-\DGCols{La differenza dei due vettori dell’ausiliario equivale a $(-1)^b(\ket0-\ket1)$. Inseriamo questo risultato nello stato congiunto, prima con $b=f(0)$ e poi con $b=f(1)$. In questo modo ogni valore della funzione diventa un coefficiente di segno:\[\begin{aligned}\ket{\psi_2}=\frac12\Big[&\ket0\bigl(\ket{f(0)\oplus0}-\ket{f(0)\oplus1}\bigr)\\+{}&\ket1\bigl(\ket{f(1)\oplus0}-\ket{f(1)\oplus1}\bigr)\Big]\\
+\DGCols{Riconosciamo nella differenza appena calcolata il vettore $(-1)^b(\ket0-\ket1)$. Sostituendo prima $b=f(0)$ e poi $b=f(1)$, ritroviamo lo stesso vettore del bersaglio moltiplicato di volta in volta per il segno determinato dalla funzione.\[\begin{aligned}\ket{\psi_2}=\frac12\Big[&\ket0\bigl(\ket{f(0)\oplus0}-\ket{f(0)\oplus1}\bigr)\\+{}&\ket1\bigl(\ket{f(1)\oplus0}-\ket{f(1)\oplus1}\bigr)\Big]\\
 =\frac12\Big[&(-1)^{f(0)}\ket0(\ket0-\ket1)\\+{}&(-1)^{f(1)}\ket1(\ket0-\ket1)\Big].\end{aligned}\]}{\Grafico{m03:DGCircuit}{2}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_2}=U_f\ket{\psi_1}}Il valore della funzione compare ora nel coefficiente di ciascun contributo. Il vettore dell’ausiliario è identico nei due termini, quindi può essere raccolto mediante la distributività del prodotto tensoriale.\par\medskip }%
 }{%
 Il secondo qubit è ancora in $\ket-$. La dipendenza da $f$ compare nei coefficienti dei due stati del primo registro.%
@@ -2459,11 +2459,11 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG11]{La fase globale del primo registro}
 \Testata{109}{\insertframetitle}
 \Lezione{%
-\DGCols{Raccogliamo il vettore comune dell’ausiliario, $\ket0-\ket1$, per confrontare i coefficienti di A:\[\ket{\psi_2}=\frac12\bigl[(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1\bigr](\ket0-\ket1).\]
-Il secondo coefficiente, diviso per il segno raccolto, diventa\[\frac{(-1)^{f(1)}}{(-1)^{f(0)}}=(-1)^{f(1)}(-1)^{f(0)}.\]Le quattro coppie verificano che questo prodotto dipende dallo XOR:
+\DGCols{Raccogliamo il fattore comune $\ket0-\ket1$ per confrontare i due segni di A.\[\ket{\psi_2}=\frac12\bigl[(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1\bigr](\ket0-\ket1).\]
+Dividiamo il secondo coefficiente per il primo.\[\frac{(-1)^{f(1)}}{(-1)^{f(0)}}=(-1)^{f(1)}(-1)^{f(0)}.\]Le quattro coppie verificano che questo prodotto dipende dallo XOR:
 \[\begin{array}{cc|c|c}f(0)&f(1)&(-1)^{f(0)}(-1)^{f(1)}&(-1)^{f(0)\oplus f(1)}\\\hline0&0&1\cdot1=1&(-1)^0=1\\0&1&1\cdot(-1)=-1&(-1)^1=-1\\1&0&(-1)\cdot1=-1&(-1)^1=-1\\1&1&(-1)(-1)=1&(-1)^0=1\end{array}\]}{\Grafico{m03:DGCircuit}{2}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_2}=U_f\ket{\psi_1}}Per raccogliere anche $(-1)^{f(0)}$, dividiamo il secondo coefficiente per questo segno. Un numero uguale a $+1$ o $-1$ coincide con il proprio inverso. Il rapporto calcolato a sinistra usa questa proprietà.\par\medskip }%
 }{%
-Raccogliere $(-1)^{f(0)}$ modifica la fase globale. La probabilità di ciascun esito resta invariata.%
+Raccogliendo $(-1)^{f(0)}$ separiamo la fase globale dal segno relativo senza alterare le probabilità.%
 }
 \note{%
 $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy}$; base $(00,01,10,11)$. $U_f\ket{x}\ket{y}=\ket{x}\ket{f(x)\oplus y}$, esteso per linearità. $\oplus$: XOR; $0\oplus0=1\oplus1=0$, $0\oplus1=1\oplus0=1$. $M_Z$: misura di $A$ in $(\ket0,\ket1)$; ambra: sezione; azzurro: porta corrente.%
@@ -2476,7 +2476,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG12]{La fase relativa codifica la classe}
 \Testata{110}{\insertframetitle}
 \Lezione{%
-\JCols{Usiamo il rapporto dei segni appena calcolato per raccogliere $(-1)^{f(0)}$. Manteniamo espliciti entrambi i fattori dello stato:\[\begin{aligned}\ket{\psi_2}&=\frac12\bigl[(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1\bigr](\ket0-\ket1)\\
+\JCols{Portiamo ora in evidenza $(-1)^{f(0)}$ e lasciamo visibili entrambi i registri. Nel primo il rapporto fra i segni dipende soltanto dalla classe della funzione, nel secondo ritroviamo lo stato che avevamo preparato.\[\begin{aligned}\ket{\psi_2}&=\frac12\bigl[(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1\bigr](\ket0-\ket1)\\
 &=\frac{(-1)^{f(0)}}2\left[\ket0+\frac{(-1)^{f(1)}}{(-1)^{f(0)}}\ket1\right](\ket0-\ket1)\\
 &=(-1)^{f(0)}\frac12\bigl[\ket0+(-1)^{f(0)\oplus f(1)}\ket1\bigr](\ket0-\ket1).\end{aligned}\]Poniamo $d=f(0)\oplus f(1)$ e distribuiamo $1/2=(1/\sqrt2)(1/\sqrt2)$ fra i due fattori. I due stati normalizzati sono indicati accanto al circuito; A contiene il segno relativo della classificazione.}{\JFigure{\Grafico{m03:DGCircuit}{2}}\par\medskip $\ket\phi_A=\dfrac{\ket0+(-1)^d\ket1}{\sqrt2}$,\par\medskip $\ket-_B=\dfrac{\ket0-\ket1}{\sqrt2}$.\par\medskip $\ket{\psi_2}=(-1)^{f(0)}\ket\phi_A\otimes\ket-_B$.\par\medskip La fase globale ha modulo quadro $|(-1)^{f(0)}|^2=1$ e conserva le probabilità.}%
 }{%
@@ -2493,7 +2493,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG16]{Espandere l’azione dell’ultima Hadamard}
 \Testata{111}{\insertframetitle}
 \Lezione{%
-\JCols{Per rendere osservabile il segno relativo applichiamo la Hadamard al fattore $\ket\phi=(\ket0+(-1)^{f(0)\oplus f(1)}\ket1)/\sqrt2$. La linearità permette di trasformare ciascun vettore della base mantenendo il suo coefficiente:\[H\ket\phi=\frac1{\sqrt2}\bigl(H\ket0+(-1)^{f(0)\oplus f(1)}H\ket1\bigr).\]Sostituiamo $H\ket0=(\ket0+\ket1)/\sqrt2$ e $H\ket1=(\ket0-\ket1)/\sqrt2$, poi distribuiamo:
+\JCols{Se misurassimo subito $\ket\phi=(\ket0+(-1)^{f(0)\oplus f(1)}\ket1)/\sqrt2$, leggeremmo zero e uno con la stessa probabilità per entrambe le classi. Applichiamo invece una Hadamard, conservando il coefficiente che accompagna ciascun vettore della base.\[H\ket\phi=\frac1{\sqrt2}\bigl(H\ket0+(-1)^{f(0)\oplus f(1)}H\ket1\bigr).\]Sostituiamo $H\ket0=(\ket0+\ket1)/\sqrt2$ e $H\ket1=(\ket0-\ket1)/\sqrt2$, poi distribuiamo:
 \[\begin{aligned}H\ket\phi=\frac12\Bigl(&\ket0+\ket1\\&+(-1)^{f(0)\oplus f(1)}\ket0\\&-(-1)^{f(0)\oplus f(1)}\ket1\Bigr).\end{aligned}\]}{\JFigure{\Grafico{m03:DGCircuit}{3}}\par\medskip Prima di H,\[p_A(0)=|1/\sqrt2|^2=1/2,\]\[p_A(1)=|(-1)^d/\sqrt2|^2=1/2.\]La misura diretta dà gli stessi pesi per entrambe le classi. H combina i segni e rende diversi gli esiti finali.}%
 }{%
 L’ultima $H$ trasforma la somma delle ampiezze nel coefficiente di $\ket0$ e la loro differenza in quello di $\ket1$.%
@@ -2509,7 +2509,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG17]{I coefficienti dei due esiti}
 \Testata{112}{\insertframetitle}
 \Lezione{%
-\DGCols{La Hadamard ha prodotto due contributi per ciascun esito. Per ricavarne le probabilità dobbiamo prima sommare le ampiezze che accompagnano lo stesso vettore. Riprendiamo l’espansione, con $d=f(0)\oplus f(1)$:\[H\ket\phi=\tfrac12\bigl(\ket0+\ket1+(-1)^d\ket0-(-1)^d\ket1\bigr).\]I termini che moltiplicano lo stesso vettore contribuiscono alla stessa ampiezza. Raccogliendo prima $\ket0$ e poi $\ket1$ otteniamo
+\DGCols{Poniamo $d=f(0)\oplus f(1)$. Come nei due circuiti di interferenza, a ciascuna uscita arrivano due contributi che dobbiamo sommare prima di calcolare il modulo quadro.\[H\ket\phi=\tfrac12\bigl(\ket0+\ket1+(-1)^d\ket0-(-1)^d\ket1\bigr).\]I termini che moltiplicano lo stesso vettore contribuiscono alla stessa ampiezza. Raccogliendo prima $\ket0$ e poi $\ket1$ otteniamo
 \[\begin{aligned}H\ket\phi=\frac12\Big[&\bigl(1+(-1)^{f(0)\oplus f(1)}\bigr)\ket0\\+{}&\bigl(1-(-1)^{f(0)\oplus f(1)}\bigr)\ket1\Big].\end{aligned}\]}{\Grafico{m03:DGCircuit}{3}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_3}=(-1)^{f(0)}H\ket\phi_A\ket-_B}La prima ampiezza somma i due segni; la seconda ne calcola la differenza. Sostituiremo $d=0$ e $d=1$ per individuare l’esito che conserva ampiezza.\par\medskip }%
 }{%
 Fra i due coefficienti $1+(-1)^d$ e $1-(-1)^d$ uno vale 2 e l’altro 0. Il divisore 2 normalizza lo stato.%
@@ -2525,7 +2525,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG18]{Leggere zero per le funzioni costanti}
 \Testata{113}{\insertframetitle}
 \Lezione{%
-\DGCols{Per una funzione costante i due valori coincidono, dunque $d=f(0)\oplus f(1)=0$ e $(-1)^d=1$. Sostituiamo questo segno nelle ampiezze finali: la loro somma e la loro differenza stabiliscono quali esiti possono essere osservati.\[c_0=\frac{1+(1)}{2}=2/2=1,\qquad c_1=\frac{1-(1)}{2}=0/2=0.\]Quindi $H\ket\phi=1\ket0+0\ket1=\ket0$. La regola di Born fornisce\[p_A(0)=|1|^2=1,\qquad p_A(1)=|0|^2=0.\]La probabilità totale è $1+0=1$. La misura restituisce con certezza 0, che coincide con la classificazione cercata. Il fattore globale $(-1)^{f(0)}$ conserva questi pesi.}{\Grafico{m03:DGCircuit}{4}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_3}=(-1)^{f(0)}\ket0_A\ket-_B}La misura legge A nella base computazionale. Il secondo qubit resta nello stesso fattore.\par\medskip }%
+\DGCols{Se la funzione è costante i due valori coincidono, per cui $d=f(0)\oplus f(1)=0$ e $(-1)^d=1$. I due contributi che arrivano all’uscita zero si sommano, mentre all’uscita uno si cancellano.\[c_0=\frac{1+(1)}{2}=2/2=1,\qquad c_1=\frac{1-(1)}{2}=0/2=0.\]Quindi $H\ket\phi=1\ket0+0\ket1=\ket0$. La regola di Born fornisce\[p_A(0)=|1|^2=1,\qquad p_A(1)=|0|^2=0.\]La probabilità totale è $1+0=1$. La misura restituisce con certezza 0, che coincide con la classificazione cercata. Il fattore globale $(-1)^{f(0)}$ conserva questi pesi.}{\Grafico{m03:DGCircuit}{4}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_3}=(-1)^{f(0)}\ket0_A\ket-_B}La misura legge A nella base computazionale. Il secondo qubit resta nello stesso fattore.\par\medskip }%
 }{%
 Per una funzione costante i segni coincidono. La differenza si annulla e la misura del primo qubit dà 0 con certezza.%
 }
@@ -2540,7 +2540,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG19]{Leggere uno per le funzioni bilanciate}
 \Testata{114}{\insertframetitle}
 \Lezione{%
-\DGCols{Per una funzione bilanciata i due valori differiscono, dunque $d=f(0)\oplus f(1)=1$ e $(-1)^d=-1$. Applichiamo le stesse espressioni delle ampiezze: il cambio di segno scambia il contributo che si annulla.\[c_0=\frac{1+(-1)}{2}=0/2=0,\qquad c_1=\frac{1-(-1)}{2}=2/2=1.\]Quindi $H\ket\phi=0\ket0+1\ket1=\ket1$. La regola di Born fornisce\[p_A(0)=|0|^2=0,\qquad p_A(1)=|1|^2=1.\]La probabilità totale è $0+1=1$. La misura restituisce con certezza 1, che coincide con la classificazione cercata. Il fattore globale $(-1)^{f(0)}$ conserva questi pesi.}{\Grafico{m03:DGCircuit}{4}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_3}=(-1)^{f(0)}\ket1_A\ket-_B}La misura legge A nella base computazionale. Il secondo qubit resta nello stesso fattore.\par\medskip }%
+\DGCols{Se la funzione è bilanciata i due valori differiscono, quindi $d=f(0)\oplus f(1)=1$ e $(-1)^d=-1$. Il solo cambiamento di segno sposta la cancellazione sull’uscita zero, come accadeva quando inserivamo una porta di fase fra le due Hadamard.\[c_0=\frac{1+(-1)}{2}=0/2=0,\qquad c_1=\frac{1-(-1)}{2}=2/2=1.\]Quindi $H\ket\phi=0\ket0+1\ket1=\ket1$. La regola di Born fornisce\[p_A(0)=|0|^2=0,\qquad p_A(1)=|1|^2=1.\]La probabilità totale è $0+1=1$. La misura restituisce con certezza 1, che coincide con la classificazione cercata. Il fattore globale $(-1)^{f(0)}$ conserva questi pesi.}{\Grafico{m03:DGCircuit}{4}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_3}=(-1)^{f(0)}\ket1_A\ket-_B}La misura legge A nella base computazionale. Il secondo qubit resta nello stesso fattore.\par\medskip }%
 }{%
 Per una funzione bilanciata i segni sono opposti. La somma si annulla e la misura del primo qubit dà 1 con certezza.%
 }
@@ -2558,7 +2558,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG28]{L’ausiliario come autostato di X}
 \Testata{115}{\insertframetitle}
 \Lezione{%
-\DGCols{La derivazione ha mostrato che l’ausiliario conserva il fattore $\ket-=(\ket0-\ket1)/\sqrt2$, mentre i valori della funzione diventano segni. Possiamo ora interpretare questo risultato: quando $f(x)=1$, l’oracolo applica al bersaglio la porta X. Calcoliamone l’azione:\[\begin{aligned}X\ket-&=\frac1{\sqrt2}\begin{pmatrix}0&1\\1&0\end{pmatrix}\binom1{-1}\\&=\frac1{\sqrt2}\binom{0\cdot1+1\cdot(-1)}{1\cdot1+0\cdot(-1)}\\&=\frac1{\sqrt2}\binom{-1}1=-\ket-.\end{aligned}\]Un vettore restituito come multiplo di sé è un autovettore; il moltiplicatore è l’autovalore. Qui l’autovalore è $-1$. }{\Grafico{m03:DGCircuit}{2}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_2}=U_f\ket{\psi_1}}Se $f(x)=0$, l’oracolo conserva l’ausiliario; se $f(x)=1$, applica X e produce il segno appena calcolato.\par\medskip }%
+\DGCols{Nell’intero calcolo abbiamo potuto raccogliere lo stesso fattore $\ket-=(\ket0-\ket1)/\sqrt2$ dell’ausiliario. La ragione si vede nel solo caso in cui il bersaglio viene invertito, ossia quando $f(x)=1$ e l’oracolo applica la porta X.\[\begin{aligned}X\ket-&=\frac1{\sqrt2}\begin{pmatrix}0&1\\1&0\end{pmatrix}\binom1{-1}\\&=\frac1{\sqrt2}\binom{0\cdot1+1\cdot(-1)}{1\cdot1+0\cdot(-1)}\\&=\frac1{\sqrt2}\binom{-1}1=-\ket-.\end{aligned}\]Un vettore restituito come multiplo di sé è un autovettore; il moltiplicatore è l’autovalore. Qui l’autovalore è $-1$. }{\Grafico{m03:DGCircuit}{2}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_2}=U_f\ket{\psi_1}}Se $f(x)=0$, l’oracolo conserva l’ausiliario; se $f(x)=1$, applica X e produce il segno appena calcolato.\par\medskip }%
 }{%
 Il bersaglio è un autostato di $X$ con autovalore $-1$. Per questo uno scambio sul secondo qubit produce un segno sul ramo del primo.%
 }
@@ -2573,7 +2573,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=DG29]{La classe della funzione nel primo qubit}
 \Testata{116}{\insertframetitle}
 \Lezione{%
-\DGCols{Il ruolo dell’ausiliario è stato chiarito attraverso $X\ket-=-\ket-$. Il primo registro contiene invece la risposta nei due stati $\ket+$ e $\ket-$. Verifichiamo anche l’azione di X sullo stato più, così da caratterizzare entrambi i possibili risultati prima della Hadamard:\[X\ket+=\tfrac1{\sqrt2}\binom{0\cdot1+1\cdot1}{1\cdot1+0\cdot1}=\tfrac1{\sqrt2}\binom11=\ket+.\]Dopo l’oracolo, il primo registro ha il fattore $\ket\phi=(\ket0+(-1)^d\ket1)/\sqrt2$. Quindi
+\DGCols{Sappiamo ormai che $X\ket-=-\ket-$. Sul primo filo, appena prima dell’ultima Hadamard, la classe della funzione distingue invece $\ket+$ da $\ket-$. Calcolando come X agisce anche sul primo di questi stati, possiamo riconoscere la classe dal suo autovalore.\[X\ket+=\tfrac1{\sqrt2}\binom{0\cdot1+1\cdot1}{1\cdot1+0\cdot1}=\tfrac1{\sqrt2}\binom11=\ket+.\]Dopo l’oracolo, il primo registro ha il fattore $\ket\phi=(\ket0+(-1)^d\ket1)/\sqrt2$. Quindi
 \[\begin{array}{c|c|c}d&\ket\phi&X\ket\phi\\\hline0&\ket+&+\ket+\\1&\ket-&-\ket-\end{array}\]}{\Grafico{m03:DGCircuit}{3}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_3}=(-1)^{f(0)}\ket d_A\ket-_B}La Hadamard finale li porta a $\ket0$ e $\ket1$, come mostrano i prodotti già svolti. Il bit misurato è $d$; l’autovalore di X prima di H è $(-1)^d$.\par\medskip }%
 }{%
 Le due classi corrispondono a direzioni opposte lungo $x$. L’ultima porta $H$ le porta ai due poli dell’asse $z$.%
@@ -2589,7 +2589,7 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=N124]{Il primo qubit sulla sfera di Bloch}
 \Testata{117}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Il primo qubit passa da $\ket0$ a $\ket+$. Con il bersaglio $\ket-$, l’oracolo produce le direzioni delle due classi; Hadamard le porta sui poli della misura.
+\renewcommand{\arraystretch}{.96}Seguiamo sulla sfera il primo qubit, da $\ket0$ a $\ket+$. Con il bersaglio in $\ket-$, dopo l’oracolo il punto può restare dov’è oppure passare all’estremo opposto del diametro equatoriale. L’ultima Hadamard porta i due punti ai poli.
 \NDStrip{\Grafico{m03:NDBlochPath}{0}}
 \NDStrip{\Grafico{m03:NDBlochPath}{1}}
 Ai poli usiamo $p_A(0)=(1+r_z)/2$ e $p_A(1)=(1-r_z)/2$.
@@ -2609,7 +2609,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=DG32]{Le interrogazioni nel problema di Deutsch}
 \Testata{118}{\insertframetitle}
 \Lezione{%
-\JCols{Il calcolo e la rappresentazione geometrica hanno condotto allo stesso stato finale. Riprendiamo la sua espressione per distinguere la risposta ottenuta dalle risorse impiegate per determinarla:\[\ket{\psi_3}=(-1)^{f(0)}\ket{f(0)\oplus f(1)}\otimes\ket-.\]La misura del primo registro restituisce dunque la classe con certezza. Nell’intera sequenza compare una sola applicazione di $U_f$; gli altri blocchi sono tre Hadamard e una misura.
+\JCols{I due poli corrispondono alle due classi che volevamo distinguere. Rileggiamo lo stato finale del circuito tenendo separato il bit che ricaviamo dalla misura dal numero di volte in cui abbiamo interrogato la funzione.\[\ket{\psi_3}=(-1)^{f(0)}\ket{f(0)\oplus f(1)}\otimes\ket-.\]La misura del primo registro restituisce dunque la classe con certezza. Nell’intera sequenza compare una sola applicazione di $U_f$; gli altri blocchi sono tre Hadamard e una misura.
 \[\begin{array}{l|c}\text{procedura esatta}&\text{interrogazioni}\\\hline\text{classica}&2\\\text{quantistica, accesso coerente}&1\end{array}\]Il costo conta gli accessi alla funzione. Estendendo l’ingresso a $n$ bit, le stringhe diventano $2^n$. Studiamo la classificazione su questo dominio più ampio.}{\Grafico{m03:DGCircuit}{4}\Grafico{m03:DGState}{Stato alla sezione}{\ket{\psi_3}=(-1)^{f(0)}\ket d_A\ket-_B}\par\medskip }%
 }{%
 Il confronto riguarda le interrogazioni. Il costo delle porte interne a $U_f$ dipende dalla sua realizzazione.%
@@ -2628,9 +2628,9 @@ $A$: primo qubit; $B$: ausiliario; $\ket{x}\ket{y}=\ket{x}\otimes\ket{y}=\ket{xy
 \begin{frame}[label=J01]{La promessa di Deutsch–Jozsa}
 \Testata{119}{\insertframetitle}
 \Lezione{%
-Consideriamo $f:\{0,1\}^n\to\{0,1\}$: gli ingressi sono $2^n$ stringhe. Usiamo $n$ per la lunghezza e conserviamo $d$ per il bit di classificazione.
+Con un solo bit ogni funzione ricadeva necessariamente in una delle due classi. Per $f:\{0,1\}^n\to\{0,1\}$, invece, il dominio comprende $2^n$ stringhe di lunghezza $n$ e dobbiamo precisare in quali casi abbia senso chiedere il bit di classificazione $d$.
 \par Il problema di Deutsch–Jozsa assume che la funzione sia \emph{costante} oppure \emph{bilanciata}: nel secondo caso produce $2^{n-1}$ zeri e $2^{n-1}$ uni. Questa ipotesi è la promessa del problema.
-\par Per $n=2$, gli ingressi sono $00,01,10,11$. Le tre tabelle mostrano perché la promessa deve essere dichiarata:
+\par Per $n=2$ gli ingressi sono $00,01,10,11$. La terza riga della tabella mostra una funzione che la promessa esclude.
 \begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{c|cccc|l}
 $x$&$00$&$01$&$10$&$11$&classe\\\hline
 $f(x)$&0&0&0&0&costante\\
@@ -2652,7 +2652,7 @@ $n$: numero di bit dell’ingresso; $\{0,1\}^n$: tutte le stringhe di lunghezza 
 \begin{frame}[label=J02]{Quattro interrogazioni su otto ingressi}
 \Testata{120}{\insertframetitle}
 \Lezione{%
-Prendiamo $n=3$, quindi $2^3=8$ ingressi. Interroghiamo quattro stringhe distinte e riceviamo sempre zero. La riga osservata ammette ancora due completamenti compatibili con la promessa:
+Scegliamo $n=3$, così da avere $2^3=8$ ingressi, e supponiamo di ottenere quattro zeri interrogando quattro stringhe diverse. Per capire che cosa possiamo concludere, completiamo la parte ancora ignota della tabella in due modi compatibili con la promessa.
 \par\medskip\centering\JFigure{\Grafico{m03:JQueryWitness}}\par\raggedright\medskip
 Nel primo completamento tutti gli otto valori sono zero. Nel secondo, i quattro valori ancora ignoti sono uno: gli zeri e gli uni sono entrambi quattro.
 \par Una quinta interrogazione su un ingresso nuovo decide la classe. Una risposta 1 esclude la funzione costante; una risposta 0 porta a cinque zeri, mentre una funzione bilanciata può averne soltanto quattro.%
@@ -2670,7 +2670,7 @@ $n=3$; $N=2^3=8$ ingressi. Una funzione bilanciata ha $N/2=4$ zeri e 4 uni. Ogni
 \begin{frame}[label=J03]{Il costo classico nel caso peggiore}
 \Testata{121}{\insertframetitle}
 \Lezione{%
-Poniamo $N=2^n$. Dopo $N/2$ interrogazioni distinte con risposta sempre $b\in\{0,1\}$, restano due funzioni compatibili: la costante $b$ e una bilanciata che vale $1-b$ sugli ingressi ancora ignoti.
+Il ragionamento si estende a $N=2^n$ ingressi. Se dopo $N/2$ interrogazioni distinte abbiamo ricevuto sempre $b\in\{0,1\}$, le risposte osservate ammettono ancora sia la funzione costante di valore $b$ sia quella bilanciata che vale $1-b$ su tutti gli ingressi rimanenti.
 \par Occorre quindi almeno un’altra interrogazione nel caso peggiore. Sono sufficienti $N/2+1$ interrogazioni: se compaiono entrambi i valori, la funzione è bilanciata; se tutte le risposte coincidono, la promessa impone che sia costante.
 \[Q_{\mathrm{classico,esatto}}(n)=\frac{2^n}{2}+1=2^{n-1}+1.\]
 Per esempio,
@@ -2690,7 +2690,7 @@ $Q$: numero di interrogazioni alla funzione. Il confronto richiede una classific
 \begin{frame}[label=J04]{Il circuito di Deutsch–Jozsa}
 \Testata{122}{\insertframetitle}
 \Lezione{%
-Il registro A contiene $n$ qubit e rappresenta la stringa $x=x_1\cdots x_n$. B rimane un qubit, perché il valore $f(x)$ è ancora un bit. La regola dell’oracolo diventa
+Allarghiamo il registro A a $n$ qubit per rappresentare la stringa $x=x_1\cdots x_n$. Per B basta ancora un solo qubit, poiché $f(x)$ continua a essere un bit e la regola di aggiornamento rimane
 \[U_f\ket x_A\ket y_B=\ket x_A\ket{y\oplus f(x)}_B.\]
 \begin{center}\adjustbox{max width=.70\linewidth,max totalheight=2.5cm}{\Grafico{m03:JCircuit}{0}{n}}\end{center}
 Prepariamo $\ket{\psi_0}=\ket{0^n}_A\ket1_B$. Le sezioni successive sono
@@ -2713,7 +2713,7 @@ $n\ge1$ intero. $A$: registro di $n$ qubit; $B$: un qubit ausiliario. $x=x_1\cdo
 \Testata{123}{\insertframetitle}
 \Lezione{%
 \JCols{
-Studiamo $f(x_1,x_2)=x_1\oplus x_2$, una funzione bilanciata il cui oracolo si costruisce con due CNOT. Per seguirne l’esecuzione partiamo da $\ket{\psi_0}=\ket{00}_A\ket1_B$, con $n=2$. Ogni Hadamard agisce sul proprio fattore. Usando $H\ket0=(\ket0+\ket1)/\sqrt2$ e $H\ket1=\ket-$, otteniamo
+Seguiamo il circuito nel caso della parità $f(x_1,x_2)=x_1\oplus x_2$, una funzione bilanciata che realizzeremo con due CNOT. Partiamo da $\ket{\psi_0}=\ket{00}_A\ket1_B$, con $n=2$. Le due Hadamard su A usano entrambe la relazione $H\ket0=(\ket0+\ket1)/\sqrt2$, mentre sul filo ausiliario vale $H\ket1=\ket-$, perciò otteniamo
 \[\begin{aligned}
 \ket{\psi_1}&=(H\ket0)\otimes(H\ket0)\otimes(H\ket1)\\
 &=\frac{(\ket0+\ket1)(\ket0+\ket1)}2\otimes\ket-\\
@@ -2734,7 +2734,7 @@ $A$: due qubit, base $(00,01,10,11)$; $B$: ausiliario. $\ket\pm=(\ket0\pm\ket1)/
 \begin{frame}[label=J06]{L’oracolo della parità}
 \Testata{124}{\insertframetitle}
 \Lezione{%
-Per costruire l’oracolo della parità $f(x_1,x_2)=x_1\oplus x_2$ bastano due CNOT. Prima di disegnare il circuito, calcoliamo la parità per ciascuna coppia di bit.
+Prima di collegare le due CNOT, scriviamo la tabella di $f(x_1,x_2)=x_1\oplus x_2$. Un solo bit uguale a uno rende la parità dispari, mentre due uni si compensano proprio come due inversioni dello stesso bersaglio.
 \JCols{\[\begin{array}{c|cccc}x_1x_2&00&01&10&11\\\hline
 f(x_1,x_2)&0\oplus0=0&0\oplus1=1&1\oplus0=1&1\oplus1=0\end{array}\]
 Due zeri e due uni soddisfano la promessa bilanciata. Per conservare gli argomenti, $U_f$ aggiorna un terzo qubit:
@@ -2755,7 +2755,7 @@ $A=(x_1,x_2)$; $B=y$. Ordine dei fili e dei fattori: $x_1,x_2,y$. $f(x)=x_1\oplu
 \begin{frame}[label=J06a]{Comporre due CNOT sullo stesso bersaglio}
 \Testata{125}{\insertframetitle}
 \Lezione{%
-Indichiamo con $C_1$ la CNOT controllata da $x_1$ e con $C_2$ quella controllata da $x_2$. Le porte condividono B, quindi la seconda usa il valore prodotto dalla prima:
+Chiamiamo $C_1$ la CNOT controllata da $x_1$ e $C_2$ quella controllata da $x_2$. Seguendo il filo B da sinistra a destra, prendiamo come ingresso della seconda porta il risultato che la prima ha appena scritto sullo stesso bersaglio.
 \[\ket{x_1,x_2,y}\xrightarrow{C_1}\ket{x_1,x_2,y\oplus x_1}
 \xrightarrow{C_2}\ket{x_1,x_2,(y\oplus x_1)\oplus x_2}.\]
 Per associatività, $(y\oplus x_1)\oplus x_2=y\oplus(x_1\oplus x_2)=y\oplus f(x)$. Pertanto $U_f=C_2C_1$.
@@ -2777,7 +2777,7 @@ $A=(x_1,x_2)$; $B=y$. Ordine dei fili e dei fattori: $x_1,x_2,y$. $f(x)=x_1\oplu
 \begin{frame}[label=J06b]{Due inversioni restituiscono il valore iniziale}
 \Testata{126}{\insertframetitle}
 \Lezione{%
-Manteniamo $y=0$ e scegliamo $x_1x_2=11$ per attivare entrambe le CNOT. Il circuito è lo stesso; cambiano i valori dei controlli:
+Lasciamo $y=0$ e scegliamo $x_1x_2=11$. Questa volta entrambi i controlli valgono uno, quindi la seconda CNOT annulla l’inversione compiuta dalla prima e il bersaglio torna al valore di partenza.
 \JCols{\[\ket{110}\xrightarrow{C_1}\ket{11,0\oplus1}=\ket{111},\]
 \[\ket{111}\xrightarrow{C_2}\ket{11,1\oplus1}=\ket{110}.\]
 La prima inversione porta B da zero a uno; la seconda lo riporta a zero. Otteniamo $f(1,1)=1\oplus1=0$.
@@ -2797,7 +2797,7 @@ $A=(x_1,x_2)$; $B=y$. Ordine dei fili e dei fattori: $x_1,x_2,y$. $f(x)=x_1\oplu
 \begin{frame}[label=J06c]{Verificare gli otto ingressi dell’oracolo}
 \Testata{127}{\insertframetitle}
 \Lezione{%
-Per $f=x_1\oplus x_2$, poniamo $u=y\oplus x_1$ e $v=u\oplus x_2$. Ogni riga confronta le due CNOT con $v=y\oplus f(x)$:
+Per verificare l’oracolo di $f=x_1\oplus x_2$ anche quando il bersaglio parte da uno, riportiamo in tabella il valore intermedio $u=y\oplus x_1$ e quello finale $v=u\oplus x_2$. L’ultima colonna permette di confrontare riga per riga il risultato con $v=y\oplus f(x)$.
 \JCols{\[\setlength{\arraycolsep}{3pt}\renewcommand{\arraystretch}{1.05}\begin{array}{c|c|c|c|c|c}
 x_1x_2y&u=y\oplus x_1&\text{dopo }C_1&v=u\oplus x_2&\text{dopo }C_2&y\oplus f(x)\\\hline
 000&0\oplus0=0&\ket{000}&0\oplus0=0&\ket{000}&0\oplus0=0\\
@@ -2824,7 +2824,7 @@ $A=(x_1,x_2)$; $B=y$. Ordine dei fili e dei fattori: $x_1,x_2,y$. $f(x)=x_1\oplu
 \begin{frame}[label=J07]{Dallo scambio al segno di fase}
 \Testata{128}{\insertframetitle}
 \Lezione{%
-L’algoritmo prepara B in $\ket-=(\ket0-\ket1)/\sqrt2$, perché $X$ restituisce questo vettore con segno opposto. Seguiamo le due CNOT per ciascun argomento:
+Prepariamo B in $\ket-=(\ket0-\ket1)/\sqrt2$. Poiché $X$ cambia il segno di questo vettore, per conoscere il segno di ciascun termine basta contare le inversioni del bersaglio dovute alle due CNOT.
 \JCols{La prima applica $X$ se $x_1=1$; la seconda se $x_2=1$. L’identità conserva $\ket-$: $I_2\ket-=\ket-$.
 \[\begin{aligned}
 \ket{00}\ket-&\xrightarrow{C_1}\ket{00}\ket-\xrightarrow{C_2}\ket{00}\ket-,\\
@@ -2850,7 +2850,7 @@ $A=(x_1,x_2)$; $B=y$. Ordine dei fili e dei fattori: $x_1,x_2,y$. $f(x)=x_1\oplu
 \Testata{129}{\insertframetitle}
 \Lezione{%
 \JCols{
-La preparazione ha dato $\ket{\psi_1}=(\ket{00}+\ket{01}+\ket{10}+\ket{11})\ket-/2$. Le immagini ottenute sono $\ket{00}\ket-$, $-\ket{01}\ket-$, $-\ket{10}\ket-$ e $\ket{11}\ket-$. La linearità conserva il coefficiente $1/2$ di ogni contributo:
+Torniamo all’ingresso $\ket{\psi_1}=(\ket{00}+\ket{01}+\ket{10}+\ket{11})\ket-/2$. Sostituendo nell’ordine le quattro immagini $\ket{00}\ket-$, $-\ket{01}\ket-$, $-\ket{10}\ket-$ e $\ket{11}\ket-$, manteniamo per linearità il coefficiente iniziale $1/2$ davanti alla loro somma.
 \[\begin{aligned}
 \ket{\psi_2}&=\frac12\bigl[\ket{00}\ket--\ket{01}\ket-\\&\hspace{18mm}-\ket{10}\ket-+\ket{11}\ket-\bigr]\\
 &=\underbrace{\frac{\ket{00}-\ket{01}-\ket{10}+\ket{11}}2}_{\ket\chi_A}\otimes\ket-_B.
@@ -2872,7 +2872,7 @@ $A$: due qubit, base $(00,01,10,11)$; $B$: ausiliario. $\ket\pm=(\ket0\pm\ket1)/
 \Testata{130}{\insertframetitle}
 \Lezione{%
 \JCols{
-Partiamo da $\ket\chi=(1,-1,-1,1)^T/2$. La matrice della porta finale su A è
+I segni di $\ket\chi=(1,-1,-1,1)^T/2$ coincidono con quelli dell’ultima colonna della matrice che agisce su A. Seguiamoli nei quattro prodotti di riga.
 \[H^{\otimes2}=\frac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix}.\]
 Il fattore comune del prodotto è $(1/2)(1/2)=1/4$. Calcoliamo ogni numeratore:
 \[\begin{aligned}
@@ -2897,7 +2897,7 @@ $A$: due qubit, base $(00,01,10,11)$; $B$: ausiliario. $\ket\pm=(\ket0\pm\ket1)/
 \Testata{131}{\insertframetitle}
 \Lezione{%
 \JCols{
-La trasformazione ha prodotto $\ket{\psi_3}=\ket{11}_A\ket-_B$. Le ampiezze di A sono $(0,0,0,1)^T$, quindi Born dà
+All’uscita troviamo $\ket{\psi_3}=\ket{11}_A\ket-_B$. Poiché nel registro A le quattro ampiezze sono $(0,0,0,1)^T$, la regola di Born assegna tutta la probabilità a una sola stringa.
 \[\begin{aligned}p(00)&=|0|^2=0,&p(01)&=|0|^2=0,\\p(10)&=|0|^2=0,&p(11)&=|1|^2=1.\end{aligned}\]
 La somma è $0+0+0+1=1$. A restituisce $z=11$ con certezza. La regola di decisione assegna $d=1$ quando almeno un bit misurato vale uno:
 \[d=z_1\lor z_2=1\lor1=1.\]
@@ -2918,7 +2918,7 @@ $A$: due qubit, base $(00,01,10,11)$; $B$: ausiliario. $\ket\pm=(\ket0\pm\ket1)/
 \Testata{132}{\insertframetitle}
 \Lezione{%
 \JCols{
-Riprendiamo $\ket{\psi_0}=\ket{0^n}_A\ket1_B$. Su ogni qubit di A, $H\ket0=(\ket0+\ket1)/\sqrt2$. Distribuendo il prodotto dei $n$ fattori, ciascuna scelta $x_1,\ldots,x_n$ genera una stringa:
+Passiamo dal caso della parità a un ingresso di lunghezza arbitraria, partendo da $\ket{\psi_0}=\ket{0^n}_A\ket1_B$. Per ciascun qubit di A vale $H\ket0=(\ket0+\ket1)/\sqrt2$, dunque nello sviluppo del prodotto di $n$ fattori ogni scelta $x_1,\ldots,x_n$ compare una volta sola.
 \[\begin{aligned}
 H^{\otimes n}\ket{0^n}
 &=\bigotimes_{j=1}^n\frac{\ket0+\ket1}{\sqrt2}\\
@@ -2941,7 +2941,7 @@ $n\ge1$ intero. $A$: registro di $n$ qubit; $B$: un qubit ausiliario. $x=x_1\cdo
 \Testata{133}{\insertframetitle}
 \Lezione{%
 \JCols{
-L’ingresso è $\ket{\psi_1}=2^{-n/2}\sum\nolimits_x\ket x\ket-$. L’identità già usata in Deutsch vale per ogni stringa, perché $f(x)$ rimane un singolo bit:
+Applichiamo l’oracolo a $\ket{\psi_1}=2^{-n/2}\sum\nolimits_x\ket x\ket-$. Per quanto lunga sia la stringa di ingresso, ciascun termine richiede lo stesso calcolo di Deutsch, perché $f(x)$ può ancora assumere soltanto due valori.
 \[U_f\ket x\ket-=(-1)^{f(x)}\ket x\ket-.\]
 Usiamo la linearità e raccogliamo il fattore comune dell’ausiliario:
 \[\begin{aligned}
@@ -2965,7 +2965,7 @@ $n\ge1$ intero. $A$: registro di $n$ qubit; $B$: un qubit ausiliario. $x=x_1\cdo
 \Testata{134}{\insertframetitle}
 \Lezione{%
 \JCols{
-Nel caso a due bit, ogni riga di $H^{\otimes2}$ combina le quattro ampiezze con segni precisi. Indichiamo con $x$ la colonna dell’ingresso e con $z$ la riga dell’uscita.
+Nella matrice $H^{\otimes2}$ usata per la parità, la riga dell’esito 11 aveva proprio i segni necessari per sommare tutti e quattro i contributi. Per ricavare la regola generale indichiamo con $x$ la colonna di ingresso e con $z$ la riga di uscita.
 \par Definiamo il prodotto binario
 \[x\cdot z=x_1z_1\oplus\cdots\oplus x_nz_n.\]
 Ogni prodotto $x_jz_j$ vale 0 oppure 1; lo XOR finale restituisce la parità del numero di prodotti uguali a uno. Per esempio,
@@ -2990,7 +2990,7 @@ $n\ge1$ intero. $A$: registro di $n$ qubit; $B$: un qubit ausiliario. $x=x_1\cdo
 \begin{frame}[label=J14]{Espandere la Hadamard sull’intero registro}
 \Testata{135}{\insertframetitle}
 \Lezione{%
-Per un bit $x_j$, le due immagini note si scrivono insieme:
+Ricaviamo la regola dei segni partendo da una sola posizione. Per il bit $x_j$ le due colonne di Hadamard si possono scrivere con la stessa formula.
 \[H\ket{x_j}=\frac{\ket0+(-1)^{x_j}\ket1}{\sqrt2}
 =\frac1{\sqrt2}\sum\nolimits_{z_j=0}^1(-1)^{x_jz_j}\ket{z_j}.\]
 Nel prodotto, gli indici $z_1,\ldots,z_n$ formano la stringa $z$:
@@ -3018,7 +3018,7 @@ $n\ge1$ intero. $A$: registro di $n$ qubit; $B$: un qubit ausiliario. $x=x_1\cdo
 \Testata{136}{\insertframetitle}
 \Lezione{%
 \JCols{
-L’oracolo ha dato $\ket{\psi_2}=2^{-n/2}\sum\nolimits_x(-1)^{f(x)}\ket x\ket-$. Applichiamo $H^{\otimes n}$ ad A e sostituiamo l’immagine di ciascun $\ket x$:
+Dopo l’oracolo abbiamo $\ket{\psi_2}=2^{-n/2}\sum\nolimits_x(-1)^{f(x)}\ket x\ket-$. Applichiamo $H^{\otimes n}$ al solo registro A e sviluppiamo l’immagine di ciascun $\ket x$, in modo da raccogliere nella stessa somma tutti i contributi che raggiungono una data uscita.
 \[\begin{aligned}
 \ket{\psi_3}&=\frac1{\sqrt{2^n}}\sum\nolimits_x(-1)^{f(x)}H^{\otimes n}\ket x\ket-\\
 &=\frac1{2^n}\sum\nolimits_x\sum\nolimits_z(-1)^{f(x)}(-1)^{x\cdot z}\ket z\ket-\\
@@ -3042,7 +3042,7 @@ $n\ge1$ intero. $A$: registro di $n$ qubit; $B$: un qubit ausiliario. $x=x_1\cdo
 \Testata{137}{\insertframetitle}
 \Lezione{%
 \JCols{
-Abbiamo ottenuto $\alpha_z=2^{-n}\sum\nolimits_x(-1)^{f(x)+x\cdot z}$. Per $z=0^n$, ogni prodotto $x_j\cdot0$ vale zero, dunque $x\cdot0^n=0$ e
+Nella formula $\alpha_z=2^{-n}\sum\nolimits_x(-1)^{f(x)+x\cdot z}$ c’è una riga che permette di decidere la classe senza calcolare tutte le altre. Per $z=0^n$ ciascun prodotto $x_j\cdot0$ si annulla, quindi $x\cdot0^n=0$ e rimangono soltanto i segni introdotti dall’oracolo.
 \[\alpha_{0^n}=\frac1{2^n}\sum\nolimits_x(-1)^{f(x)}.\]
 Indichiamo con $N_0$ il numero di ingressi per cui $f(x)=0$ e con $N_1$ quello per cui $f(x)=1$. Poiché ciascun ingresso appartiene a uno dei due gruppi, $N_0+N_1=2^n$. Separando i contributi,
 \[\begin{aligned}
@@ -3066,7 +3066,7 @@ $n\ge1$ intero. $A$: registro di $n$ qubit; $B$: un qubit ausiliario. $x=x_1\cdo
 \Testata{138}{\insertframetitle}
 \Lezione{%
 \JCols{
-Usiamo $\alpha_{0^n}=(N_0-N_1)/2^n$. Se $f(x)=0$ per ogni ingresso, $N_0=2^n$ e $N_1=0$:
+La relazione $\alpha_{0^n}=(N_0-N_1)/2^n$ dipende solo da quante volte ricorre ciascuna risposta. Se $f(x)=0$ per ogni ingresso, abbiamo $N_0=2^n$ e $N_1=0$, perciò tutti i contributi si sommano con segno positivo.
 \[\alpha_{0^n}=\frac{2^n-0}{2^n}=1,\qquad p(0^n)=|1|^2=1.\]
 Se $f(x)=1$ per ogni ingresso, $N_0=0$ e $N_1=2^n$:
 \[\alpha_{0^n}=\frac{0-2^n}{2^n}=-1,\qquad p(0^n)=|-1|^2=1.\]
@@ -3088,7 +3088,7 @@ $n\ge1$ intero. $A$: registro di $n$ qubit; $B$: un qubit ausiliario. $x=x_1\cdo
 \Testata{139}{\insertframetitle}
 \Lezione{%
 \JCols{
-Per una funzione bilanciata, $N_0=N_1=2^{n-1}$. La stessa formula dà
+Per una funzione bilanciata $N_0=N_1=2^{n-1}$, quindi i due conteggi si compensano.
 \[\alpha_{0^n}=\frac{2^{n-1}-2^{n-1}}{2^n}=\frac0{2^n}=0,\qquad p(0^n)=|0|^2=0.\]
 La probabilità complessiva degli altri esiti è
 \[\sum\nolimits_{z\ne0^n}p(z)=1-p(0^n)=1-0=1.\]
@@ -3110,7 +3110,7 @@ $n\ge1$ intero. $A$: registro di $n$ qubit; $B$: un qubit ausiliario. $x=x_1\cdo
 \begin{frame}[label=J19]{Una funzione bilanciata a tre bit}
 \Testata{140}{\insertframetitle}
 \Lezione{%
-Lo XOR a due bit ha prodotto un solo esito. Per studiare una classificazione certa con più esiti possibili, scegliamo $n=3$ e $f(x_1,x_2,x_3)=x_1\oplus(x_2x_3)$. Il termine AND permette di usare Toffoli.
+Con la parità a due bit leggevamo sempre la stessa stringa. Per distinguere la certezza sulla classe da quella sul singolo esito, scegliamo $n=3$ e $f(x_1,x_2,x_3)=x_1\oplus(x_2x_3)$. Realizzeremo il prodotto logico degli ultimi due bit con una Toffoli.
 \JCols{\[\begin{array}{c|c|c}
 x&x_2x_3&f(x)\\\hline
 000&0\cdot0=0&0\oplus0=0\\001&0\cdot1=0&0\oplus0=0\\
@@ -3135,7 +3135,7 @@ $A$: tre qubit, base $(000,001,010,011,100,101,110,111)$; $B$: ausiliario. $f(x)
 \Testata{141}{\insertframetitle}
 \Lezione{%
 \JCols{
-Per $f=x_1\oplus x_2x_3$, usiamo CNOT da $x_1$ a B, poi Toffoli da $x_2,x_3$ a B: $(y\oplus x_1)\oplus(x_2x_3)=y\oplus f(x)$. Con $y=0$, scegliamo $011$ e $111$ per confrontare una e due inversioni. Per $x=011$, la CNOT ha controllo zero; Toffoli ha entrambi i controlli uguali a uno:
+Per $f=x_1\oplus x_2x_3$ applichiamo al bersaglio B prima la CNOT controllata da $x_1$ e poi la Toffoli controllata da $x_2,x_3$, ottenendo $(y\oplus x_1)\oplus(x_2x_3)=y\oplus f(x)$. Fissiamo $y=0$ e confrontiamo $011$ con $111$. Per $x=011$ si attiva soltanto la Toffoli, perché il primo controllo vale zero e gli altri due valgono uno.
 \[\begin{aligned}
 \ket{011,0}&\xrightarrow{\mathrm{CNOT}}\ket{011,0\oplus0}=\ket{011,0}\\
 &\xrightarrow{\mathrm{Toffoli}}\ket{011,0\oplus(1\cdot1)}=\ket{011,1}.
@@ -3160,9 +3160,9 @@ $A$: tre qubit, base $(000,001,010,011,100,101,110,111)$; $B$: ausiliario. $f(x)
 \begin{frame}[label=J21]{Distribuire i segni sulle otto componenti}
 \Testata{142}{\insertframetitle}
 \Lezione{%
-Con $n=3$, la preparazione fornisce
+Torniamo alla preparazione dell’algoritmo. Per $n=3$ il registro degli argomenti contiene otto termini di uguale ampiezza e l’ausiliario è di nuovo nello stato con il segno meno.
 \[\ket{\psi_1}=\frac{\ket{000}+\ket{001}+\ket{010}+\ket{011}+\ket{100}+\ket{101}+\ket{110}+\ket{111}}{\sqrt8}\otimes\ket-.\]
-La tabella di $f=x_1\oplus x_2x_3$ dà i valori $(0,0,0,1,1,1,1,0)$. La regola $U_f\ket x\ket-=(-1)^{f(x)}\ket x\ket-$ assegna dunque i segni $(+,+,+,-,-,-,-,+)$:
+Leggendo in ordine la tabella di $f=x_1\oplus x_2x_3$ troviamo $(0,0,0,1,1,1,1,0)$. Con la regola $U_f\ket x\ket-=(-1)^{f(x)}\ket x\ket-$ otteniamo perciò $(+,+,+,-,-,-,-,+)$, dove la seconda metà dei segni è l’opposto della prima.
 \[\begin{aligned}
 \ket{\psi_2}=\frac1{\sqrt8}\bigl(&\ket{000}+\ket{001}+\ket{010}-\ket{011}\\
 &-\ket{100}-\ket{101}-\ket{110}+\ket{111}\bigr)\otimes\ket-.
@@ -3183,7 +3183,7 @@ $A$: tre qubit, base $(000,001,010,011,100,101,110,111)$; $B$: ausiliario. $f(x)
 \Testata{143}{\insertframetitle}
 \Lezione{%
 \JCols{
-Nello stato dopo l’oracolo, poniamo $G=\ket{00}+\ket{01}+\ket{10}-\ket{11}$. Il fattore di A si raccoglie come
+Per sfruttare questa simmetria indichiamo con $G=\ket{00}+\ket{01}+\ket{10}-\ket{11}$ la combinazione che accompagna il primo bit quando vale zero. Quando vale uno ritroviamo la stessa combinazione cambiata di segno, così che il registro A si fattorizza.
 \[\begin{aligned}
 \ket\chi_A&=\frac{\ket0G-\ket1G}{\sqrt8}
 =\frac{\ket0-\ket1}{\sqrt2}\otimes\frac G2
@@ -3210,7 +3210,7 @@ $A$: tre qubit, base $(000,001,010,011,100,101,110,111)$; $B$: ausiliario. $f(x)
 \Testata{144}{\insertframetitle}
 \Lezione{%
 \JCols{
-Il fattore da trasformare è $\ket g=(1,1,1,-1)^T/2$, nella base $(00,01,10,11)$. Usiamo
+Rimane da trasformare $\ket g=(1,1,1,-1)^T/2$ nella base $(00,01,10,11)$. Moltiplichiamo le righe della matrice usata per la parità per questa nuova colonna.
 \[H^{\otimes2}=\frac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix}.\]
 Il fattore comune del prodotto è $1/4$. I quattro numeratori sono
 \[\begin{aligned}
@@ -3235,7 +3235,7 @@ $A$: tre qubit, base $(000,001,010,011,100,101,110,111)$; $B$: ausiliario. $f(x)
 \Testata{145}{\insertframetitle}
 \Lezione{%
 \JCols{
-I prodotti hanno dato $H\ket-=\ket1$ e $H^{\otimes2}\ket g=\ket g$, quindi
+Riuniamo i due risultati, $H\ket-=\ket1$ e $H^{\otimes2}\ket g=\ket g$. Il primo bit è ormai fissato, mentre sugli altri due ritroviamo la stessa sovrapposizione che avevamo prima delle Hadamard finali.
 \[\begin{aligned}
 \ket{\psi_3}&=\ket1\otimes\frac{\ket{00}+\ket{01}+\ket{10}-\ket{11}}2\otimes\ket-\\
 &=\frac{\ket{100}+\ket{101}+\ket{110}-\ket{111}}2\otimes\ket-.
@@ -3259,7 +3259,7 @@ $A$: tre qubit, base $(000,001,010,011,100,101,110,111)$; $B$: ausiliario. $f(x)
 \Testata{146}{\insertframetitle}
 \Lezione{%
 \JCols{
-Una chiamata a $U_f$ è sufficiente per ogni $n$. La procedura classica esatta può richiedere $2^{n-1}+1$ accessi:
+In entrambi gli esempi abbiamo interrogato $U_f$ una sola volta. Il calcolo dell’ampiezza della stringa di zeri mostra che la conclusione vale per ogni $n$, mentre nel caso peggiore la procedura classica esatta richiede $2^{n-1}+1$ interrogazioni.
 \[\begin{array}{c|c|c}n&Q_{\rm classico}&Q_{\rm quantistico}\\\hline
 1&2^0+1=2&1\\3&2^2+1=5&1\\10&2^9+1=513&1\\20&2^{19}+1=524\,289&1
 \end{array}\]
@@ -3279,7 +3279,7 @@ $n\ge1$ intero. $A$: registro di $n$ qubit; $B$: un qubit ausiliario. $x=x_1\cdo
 \begin{frame}[label=J26]{Il costo classico con errore ammesso}
 \Testata{147}{\insertframetitle}
 \Lezione{%
-Consideriamo $k\ge 1$ ingressi estratti uniformemente e indipendentemente, ammettendo ripetizioni. Una procedura classica dichiara la classe costante se tutte le risposte coincidono; altrimenti dichiara la classe bilanciata.
+Se ammettiamo una piccola probabilità di errore, possiamo estrarre $k\ge 1$ ingressi in modo uniforme e indipendente, con possibilità di ripetizione. Dichiariamo la funzione costante quando tutte le risposte coincidono e bilanciata appena osserviamo due risposte diverse.
 \par Per una funzione costante la risposta è sempre corretta. Per una bilanciata, ciascuna estrazione dà 0 oppure 1 con probabilità $1/2$. L’errore si verifica nei due eventi disgiunti «tutti zero» e «tutti uno»:
 \[\begin{aligned}
 P(\mathrm{errore}\mid f\text{ bilanciata})
@@ -3304,7 +3304,7 @@ $k\ge1$: numero di interrogazioni casuali indipendenti con reinserimento. $P(\ma
 \begin{frame}[label=N89]{Reversibilità per funzioni con uscite coincidenti}
 \Testata{148}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Verifichiamo perché l’oracolo conservi l’argomento in un registro. Una porta unitaria conserva i prodotti interni. La regola diretta $\ket x\mapsto\ket{f(x)}$ violerebbe questa proprietà per una funzione costante, poiché renderebbe identici due ingressi ortogonali.
+\renewcommand{\arraystretch}{.96}Torniamo alla scelta di conservare l’argomento dell’oracolo. Se per una funzione costante usassimo direttamente la regola $\ket x\mapsto\ket{f(x)}$, due ingressi ortogonali avrebbero la stessa immagine, mentre una porta unitaria deve conservarne il prodotto interno.
 \par\smallskip
 \DDCols{\DDFig{\Grafico{m03:DDCollision}}}{Prendiamo $f(0)=f(1)=0$. Prima della trasformazione,
 \[\braket01=(1,0)\binom01=1\cdot0+0\cdot1=0.\]
@@ -3328,7 +3328,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$, $\ket\pm=(1,\pm1)^T/\sqrt2$. $U^\dagger$ è la
 \begin{frame}[label=N92]{Applicare due volte l’oracolo ripristina i dati}
 \Testata{149}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Nel caso a un bit, con $f:\{0,1\}\to\{0,1\}$, verifichiamo il recupero dell’ingresso applicando due volte lo stesso oracolo. Poiché $x$ resta invariato, il dispositivo usa ancora il medesimo bit $f(x)$; l’algoritmo può eseguire questa seconda chiamata lasciandone ignoto il valore:
+\renewcommand{\arraystretch}{.96}Per $f:\{0,1\}\to\{0,1\}$ ripetiamo l’interrogazione senza intervenire sui fili. Poiché il primo registro conserva $x$, la seconda chiamata somma di nuovo lo stesso bit $f(x)$ e ripristina il bersaglio anche se ignoriamo quale sia quel bit.
 \[\begin{aligned}
 U_f^2\ket{x,y}&=U_f\ket{x,y\oplus f(x)}\\
 &=\ket{x,(y\oplus f(x))\oplus f(x)}.
@@ -3352,7 +3352,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N93]{Le colonne dell’oracolo sono ortonormali}
 \Testata{150}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}La trasformazione permuta i quattro vettori della base: ogni colonna della matrice contiene un unico $1$, in una riga diversa dalle altre colonne. Verifichiamo il prodotto $U_f^\dagger U_f$ attraverso i prodotti interni delle colonne.
+\renewcommand{\arraystretch}{.96}A ogni ingresso corrisponde una diversa uscita della base, perciò l’unico $1$ di ciascuna colonna occupa una riga diversa. Possiamo quindi leggere gli elementi di $U_f^\dagger U_f$ direttamente dai prodotti interni fra le colonne.
 \NDCols[.34]{\NDFig{\Grafico{m03:DDUnitary}}}{Per gli indici di colonna $j,k\in\{0,1,2,3\}$,
 \[(U_f^\dagger U_f)_{jk}=\sum_{\ell=0}^3 (U_f)^*_{\ell j}(U_f)_{\ell k}.\]
 Se $j=k$, l’unica componente unitaria contribuisce $1\cdot1$:
@@ -3374,7 +3374,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N121]{Costruire la matrice che agisce sul registro congiunto}
 \Testata{151}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}\renewcommand{\arraystretch}{.92}Per verificare l’esecuzione sulle quattro componenti, costruiamo $H\otimes I_2$: ogni coefficiente di H moltiplica un blocco $I_2$.
+\renewcommand{\arraystretch}{.96}\renewcommand{\arraystretch}{.92}Ripetiamo il calcolo dell’ultima Hadamard di Deutsch senza separare i due registri. Nella matrice $H\otimes I_2$ ciascun coefficiente della porta sul primo filo moltiplica un intero blocco $I_2$.
 \[H\otimes I_2=\frac1{\sqrt2}\begin{pmatrix}1I_2&1I_2\\1I_2&-1I_2\end{pmatrix}=\Grafico{m03:DDH}.\]
 \DDCols{\adjustbox{max width=\linewidth,max totalheight=3.5cm}{\Grafico{m03:REVJoinedPairs}}}{Per $v=(a,b,c,e)^T$, svolgiamo le quattro righe:
 \[(H\otimes I_2)v=\frac1{\sqrt2}\begin{pmatrix}1a+0b+1c+0e\\0a+1b+0c+1e\\1a+0b-1c+0e\\0a+1b+0c-1e\end{pmatrix}
@@ -3394,7 +3394,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N122]{La fattorizzazione dalle quattro componenti}
 \Testata{152}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Partiamo da $w=(s_0,-s_0,s_1,-s_1)^T/2$, con $s_x=(-1)^{f(x)}$. Nel prodotto $(H\otimes I_2)w$, il fattore comune è $1/(2\sqrt2)$; calcoliamo i quattro numeratori, poi raccogliamo i termini a primo indice fissato:
+\renewcommand{\arraystretch}{.96}Per lo stato $w=(s_0,-s_0,s_1,-s_1)^T/2$, con $s_x=(-1)^{f(x)}$, sviluppiamo il prodotto $(H\otimes I_2)w$. Lasciando fuori dalla somma il fattore $1/(2\sqrt2)$, calcoliamo i quattro numeratori e raggruppiamo le componenti con lo stesso primo indice.
 \[\begin{aligned}
 n_{00}&=1s_0+0(-s_0)+1s_1+0(-s_1)=s_0+s_1,\\
 n_{01}&=0s_0+1(-s_0)+0s_1+1(-s_1)=-s_0-s_1,\\
@@ -3422,7 +3422,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N100]{Autovettori e autovalori della porta X}
 \Testata{153}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Un vettore $v\ne0$ è un \emph{autovettore} di $X$ quando $Xv=\lambda v$ per un numero $\lambda$, detto \emph{autovalore}. L’operazione restituisce quindi un multiplo del vettore. Ricaviamo tutti i casi:
+\renewcommand{\arraystretch}{.96}Un vettore $v\ne0$ è un \emph{autovettore} di $X$ quando $Xv=\lambda v$ per un numero $\lambda$, detto \emph{autovalore}. Cerchiamo dunque tutti i vettori che lo scambio delle componenti restituisce come multipli di sé stessi.
 \[X\binom ab=\binom ba=\lambda\binom ab
 \quad\Longrightarrow\quad b=\lambda a,\quad a=\lambda b.\]
 Se $a=0$, la prima relazione dà $b=0$, escluso per $v\ne0$. Poiché $a\ne0$, possiamo sostituire $b$ e dividere per $a$:
@@ -3447,7 +3447,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$, $\ket\pm=(1,\pm1)^T/\sqrt2$. $X=\Xmat$; $X\ket
 \begin{frame}[label=M3.02.10]{Due vettori normalizzati con fasi diverse}
 \Testata{154}{\insertframetitle}
 \Lezione{%
-Per $\ket\psi=(2,i)^T/\sqrt5$, confrontiamo la proposta $w=(2+i,2+i)^T/\sqrt{10}$ con il prodotto corretto $v=H\ket\psi$. I controlli di norma e probabilità usano gli stessi moduli quadri:
+Torniamo al calcolo di pagina 20 per $\ket\psi=(2,i)^T/\sqrt5$. Supponiamo di avere copiato la prima riga del risultato anche nella seconda, ottenendo $w=(2+i,2+i)^T/\sqrt{10}$ al posto di $v=H\ket\psi$. Con la sola norma e le probabilità nella base di calcolo l’errore passerebbe inosservato.
 \[\begin{aligned}
 |2+i|^2&=(2-i)(2+i)=4+2i-2i-i^2=5,\\
 |2-i|^2&=(2+i)(2-i)=4-2i+2i-i^2=5.
@@ -3467,9 +3467,9 @@ p_0(v)&=|2+i|^2/10=5/10=1/2,\\
 p_1(v)&=|2-i|^2/10=5/10=1/2,\\
 \|v\|^2&=(5+5)/10=1.
 \end{aligned}\]
-}%
+}\par\smallskip Ripetendo la porta troviamo $Hw=(2+i,0)^T/\sqrt5$ e $Hv=(2,i)^T/\sqrt5$.%
 }{%
-Le due colonne hanno norma uno e gli stessi pesi nella base di calcolo. Per riconoscere l’errore bisogna controllare la fase relativa.%
+Entrambi i vettori hanno norma uno e probabilità uguali. Una seconda Hadamard rivela la diversa fase relativa, dando zero con probabilità 1 per la copia errata e 4/5 per il risultato corretto.%
 }
 \note{%
 $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $p_0=|a|^2$, $p_1=|b|^2$; $|z|^2=z^*z$. $i^2=-1$, $i^*=-i$; $^*$ indica il coniugato. Prima componente corretta: $v_0=(1\cdot2+1\cdot i)/\sqrt{10}=(2+i)/\sqrt{10}$.%
@@ -3485,7 +3485,7 @@ $\ket0=(1,0)^T$, $\ket1=(0,1)^T$; $(a,b)^T=a\ket0+b\ket1$. $H=\Hmat$. $p_0=|a|^2
 \begin{frame}[label=N141]{Il ritorno di fase per ampiezze arbitrarie}
 \Testata{155}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Per una funzione a un bit variamo la preparazione di A: scegliamo $\ket\chi=\alpha\ket0+\beta\ket1$, con $|\alpha|^2+|\beta|^2=1$, e il bersaglio $\ket-$. Definiamo $s_0=(-1)^{f(0)}$ e $s_1=(-1)^{f(1)}$. Ciascun segno vale $+1$ oppure $-1$.
+\renewcommand{\arraystretch}{.96}Per una funzione a un bit prepariamo A in $\ket\chi=\alpha\ket0+\beta\ket1$, con $|\alpha|^2+|\beta|^2=1$, e il bersaglio in $\ket-$. I segni $s_0=(-1)^{f(0)}$ e $s_1=(-1)^{f(1)}$ valgono ciascuno $+1$ oppure $-1$.
 \[\begin{aligned}
 U_f(\ket\chi\ket-)&=U_f\bigl(\alpha\ket0\ket-+\beta\ket1\ket-\bigr)
 \\&=\alpha U_f(\ket0\ket-)+\beta U_f(\ket1\ket-)\\
@@ -3497,7 +3497,7 @@ U_f(\ket\chi\ket-)&=U_f\bigl(\alpha\ket0\ket-+\beta\ket1\ket-\bigr)
 =|\alpha|^2\cdot1+|\beta|^2\cdot1=1.\]
 La norma del primo registro si conserva perché $|s_0|^2=|s_1|^2=1$.}%
 }{%
-Per un controllo in $a\ket0+b\ket1$, i due fattori di fase moltiplicano separatamente $a$ e $b$. La regola vale anche per coefficienti complessi.%
+Per un controllo in $\alpha\ket0+\beta\ket1$ i due segni moltiplicano rispettivamente $\alpha$ e $\beta$, anche quando le ampiezze sono complesse.%
 }
 \note{%
 $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,10,11)$. $\ket0=(1,0)^T$, $\ket1=(0,1)^T$, $\ket\pm=(1,\pm1)^T/\sqrt2$. $U_f\ket{xy}=\ket{x,y\oplus f(x)}$; XOR: $0\oplus0=1\oplus1=0$, $0\oplus1=1\oplus0=1$. $s_x=(-1)^{f(x)}$; $(-1)^0=1$, $(-1)^1=-1$. $\ket\chi=\alpha\ket0+\beta\ket1$; $|\alpha|^2+|\beta|^2=1$. $|s_x|^2=1$.%
@@ -3510,7 +3510,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=M3.06.07]{CNOT con il bersaglio nello stato $\ket+$}
 \Testata{156}{\insertframetitle}
 \Lezione{%
-Riprendiamo CNOT con controllo $\ket\chi=a\ket0+b\ket1$, $|a|^2+|b|^2=1$, e bersaglio $\ket+=(\ket0+\ket1)/\sqrt2$. Calcoliamo prima $X\ket+$, poiché la CNOT applica questo scambio nel ramo con controllo uno.
+Usiamo la CNOT per confrontare i due autostati appena trovati. Prepariamo il controllo in $\ket\chi=a\ket0+b\ket1$, con $|a|^2+|b|^2=1$, e il bersaglio in $\ket+=(\ket0+\ket1)/\sqrt2$. Poiché lo scambio avviene soltanto nel termine con controllo uno, ci basta calcolare $X\ket+$.
 \ArtTwo[.29]{\ArtFigure{\Grafico{m03:RVTwoFullSwap}{a/\sqrt2}{a/\sqrt2}{b/\sqrt2}{b/\sqrt2}{a/\sqrt2}{a/\sqrt2}{b/\sqrt2}{b/\sqrt2}}\par\RVCaption{$\chi=(a,b)^T$: coefficienti del controllo. Il bersaglio $\ket+$ rende uguali le due ampiezze scambiate.}}{
 \[X\ket+=\frac1{\sqrt2}\binom{0\cdot1+1\cdot1}{1\cdot1+0\cdot1}=\frac1{\sqrt2}\binom11=\ket+.\]
 \[C\ket0\ket+=\ket0\otimes I_2\ket+=\ket0\ket+,\quad C\ket1\ket+=\ket1\otimes X\ket+=\ket1\ket+.\]
@@ -3535,7 +3535,7 @@ $X=\Xmat$. $I_2=\Imat$. $C\ket{xy}=\ket{x,y\oplus x}$; $00\mapsto00$, $01\mapsto
 \begin{frame}[label=M3.06.08]{CNOT con il bersaglio nello stato $\ket-$}
 \Testata{157}{\insertframetitle}
 \Lezione{%
-Manteniamo $\ket\chi=a\ket0+b\ket1$, $|a|^2+|b|^2=1$, e prepariamo il bersaglio $\ket-=(\ket0-\ket1)/\sqrt2$. Lo scambio di due ampiezze opposte produce un segno nel ramo con controllo uno.
+Lasciamo il controllo in $\ket\chi=a\ket0+b\ket1$, con $|a|^2+|b|^2=1$, e prepariamo ora $\ket-=(\ket0-\ket1)/\sqrt2$ sul secondo filo. Nel termine con controllo uno la porta scambia due ampiezze opposte, cosicché, raccogliendo il vettore del bersaglio, rimane un segno meno sul primo filo.
 \[X\ket-=\frac1{\sqrt2}\binom{0\cdot1+1(-1)}{1\cdot1+0(-1)}=\frac1{\sqrt2}\binom{-1}1=-\frac1{\sqrt2}\binom1{-1}=-\ket-.\]
 \ArtTwo[.35]{\ArtFigure{\Grafico{m03:RVTwoMinusComparison}}}{Per linearità,
 \[\begin{aligned}C(\ket\chi\otimes\ket-)
@@ -3560,7 +3560,7 @@ $X=\Xmat$. $I_2=\Imat$. $C\ket{xy}=\ket{x,y\oplus x}$; $00\mapsto00$, $01\mapsto
 \begin{frame}[label=M3.06.09]{Esempio numerico con il bersaglio in $\ket+$}
 \Testata{158}{\insertframetitle}
 \Lezione{%
-Usiamo $\ket\chi=(2,i)^T/\sqrt5$ e $\ket+=(1,1)^T/\sqrt2$. Espandiamo il prodotto prima della CNOT: le posizioni $10$ e $11$ permettono di verificare con coefficienti complessi l’invarianza già dimostrata in forma generale.
+Riprendiamo il qubit $\ket\chi=(2,i)^T/\sqrt5$ della prima parte del modulo e affianchiamogli $\ket+=(1,1)^T/\sqrt2$. Prima di applicare la CNOT leggiamo nelle posizioni $10$ e $11$ le due ampiezze immaginarie che la porta sta per scambiare.
 \ArtTwo[.25]{\ArtFigure{\Grafico{m03:RVTwoGrid}{prima e dopo; fattore $1/\sqrt{10}$}{2}{2}{i}{i}}}{\[\ket\chi\ket+=\frac1{\sqrt{10}}(2\cdot1,2\cdot1,i\cdot1,i\cdot1)^T
 =\frac1{\sqrt{10}}(2,2,i,i)^T.\]}
 \[C\ket\chi\ket+=\frac1{\sqrt{10}}\begin{pmatrix}1\cdot2+0\cdot2+0\cdot i+0\cdot i\\0\cdot2+1\cdot2+0\cdot i+0\cdot i\\0\cdot2+0\cdot2+0\cdot i+1\cdot i\\0\cdot2+0\cdot2+1\cdot i+0\cdot i\end{pmatrix}
@@ -3580,7 +3580,7 @@ Base $(00,01,10,11)$; $C(v_{00},v_{01},v_{10},v_{11})^T=(v_{00},v_{01},v_{11},v_
 \begin{frame}[label=M3.06.09b]{Esempio numerico con il bersaglio in $\ket-$}
 \Testata{159}{\insertframetitle}
 \Lezione{%
-Per $\ket\chi=(2,i)^T/\sqrt5$ e $\ket-=(1,-1)^T/\sqrt2$, la CNOT scambia $10,11$. La fattorizzazione identifica il nuovo controllo.
+Ripetiamo la prova con $\ket\chi=(2,i)^T/\sqrt5$ e $\ket-=(1,-1)^T/\sqrt2$. Le componenti di indice $10,11$ hanno ora segni opposti e, dopo lo scambio, possiamo raccogliere il fattore del bersaglio per leggere il nuovo stato del controllo.
 \[\ket\chi\ket-=\frac{(2\cdot1,2\cdot(-1),i\cdot1,i\cdot(-1))^T}{\sqrt{10}}
 =\frac{(2,-2,i,-i)^T}{\sqrt{10}}.\]
 \ArtTwo[.21]{\ArtFigure{\Grafico{m03:RVTwoGrid}{uscita; fattore $1/\sqrt{10}$}{2}{-2}{-i}{i}}}{\[C\ket\chi\ket-=\frac1{\sqrt{10}}\begin{pmatrix}1\cdot2+0(-2)+0i+0(-i)\\0\cdot2+1(-2)+0i+0(-i)\\0\cdot2+0(-2)+0i+1(-i)\\0\cdot2+0(-2)+1i+0(-i)\end{pmatrix}
@@ -3603,7 +3603,7 @@ Base $(00,01,10,11)$; $C(v_{00},v_{01},v_{10},v_{11})^T=(v_{00},v_{01},v_{11},v_
 \begin{frame}[label=G18]{Due bersagli, due effetti sul controllo}
 \Testata{160}{\insertframetitle}
 \Lezione{%
-Con controllo iniziale $(2,i)^T/\sqrt5$, entrambi i bersagli hanno lasciato il registro fattorizzato. Rappresentiamo quindi il primo qubit sulla sfera: il confronto delle coordinate individua la differenza prodotta dalla preparazione del bersaglio.
+In entrambe le prove siamo partiti da $(2,i)^T/\sqrt5$ e abbiamo ottenuto uno stato prodotto. Possiamo quindi riportare il solo controllo sulla sfera e confrontare i due punti con quelli che avevamo trovato a pagina 17 prima e dopo la porta Z.
 \ArtTwo[.33]{\adjustbox{max width=\linewidth,max totalheight=3.8cm}{\Grafico{m03:RVTwoControlSection}}\par\ArtCap{Sezione del controllo, il cui stato è puro perché l’uscita si fattorizza.}}{Con bersaglio $\ket+$, il controllo resta $(2,i)^T/\sqrt5$:
 \[a^*b=(2/\sqrt5)(i/\sqrt5)=2i/5,\]
 \[r=(2\cdot0,2\cdot2/5,4/5-1/5)=(0,4/5,3/5).\]
@@ -3626,7 +3626,7 @@ $r=(2\Re(a^*b),2\Im(a^*b),|a|^2-|b|^2)$ per lo stato normalizzato $(a,b)^T$; $p_
 \begin{frame}[label=N102]{Deutsch con l’ausiliario in $\ket+$}
 \Testata{161}{\insertframetitle}
 \Lezione{%
-Nel circuito di Deutsch manteniamo A in $\ket+$ e poniamo B in $\ket+$ per isolare il ruolo del segno relativo. La preparazione $\ket+_A\ket+_B$ si ottiene da $\ket{00}$. Poiché $H\ket0=(1\cdot1+1\cdot0,1\cdot1-1\cdot0)^T/\sqrt2=(1,1)^T/\sqrt2$,
+Nel circuito di Deutsch lasciamo A in $\ket+$ e prepariamo anche B in $\ket+$ per vedere quali informazioni sopravvivano allo scambio. Per ottenere $\ket+_A\ket+_B$ partiamo da $\ket{00}$ e applichiamo una Hadamard a ciascun filo. Poiché $H\ket0=(1\cdot1+1\cdot0,1\cdot1-1\cdot0)^T/\sqrt2=(1,1)^T/\sqrt2$, abbiamo
 \[(H\otimes H)\ket{00}=\frac12\binom11\otimes\binom11
 =\frac12(1\cdot1,1\cdot1,1\cdot1,1\cdot1)^T=\frac12(1,1,1,1)^T.\]
 La norma quadrata è $4(1/2)^2=4/4=1$. Le due azioni possibili sul bersaglio danno lo stesso risultato:
@@ -3651,7 +3651,7 @@ $A$: primo qubit; $B$: bersaglio; $\ket{xy}=\ket x\otimes\ket y$. Base $(00,01,1
 \begin{frame}[label=N103]{La risposta con il bersaglio in $\ket+$}
 \Testata{162}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Partiamo dallo stato $v=(1,1,1,1)^T/2$, comune a tutti gli oracoli con il bersaglio in $\ket+$. Proviamo ad applicare $H$ al primo registro per combinarne le ampiezze prima della misura. Svolgiamo ogni prodotto di riga:
+\renewcommand{\arraystretch}{.96}Per tutte e quattro le funzioni l’uscita dell’oracolo è ora $v=(1,1,1,1)^T/2$, perché il bersaglio era in $\ket+$. Calcoliamo riga per riga l’azione di $H$ sul primo registro per vedere quale risposta darebbe il circuito al termine della misura.
 \[\begin{aligned}
 (H\otimes I_2)v&=\frac1{2\sqrt2}
 \begin{pmatrix}1&0&1&0\\0&1&0&1\\1&0&-1&0\\0&1&0&-1\end{pmatrix}\begin{pmatrix}1\\1\\1\\1\end{pmatrix}
@@ -3676,7 +3676,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N94]{Deutsch con l’ausiliario in zero}
 \Testata{163}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Proviamo a registrare direttamente il valore della funzione in B, inizializzandolo a zero. Scegliamo $f(x)=x$, così l’oracolo è la CNOT già nota, e prepariamo $\ket+_A=(\ket0+\ket1)/\sqrt2$, $\ket0_B$. Applichiamo la linearità ai due contributi:
+\renewcommand{\arraystretch}{.96}Proviamo allora a scrivere il valore della funzione sul secondo filo inizializzandolo a zero. Per $f(x)=x$ l’oracolo coincide con la CNOT, perciò, preparando $\ket+_A=(\ket0+\ket1)/\sqrt2$ e $\ket0_B$, ritroviamo esattamente il circuito della coppia di Bell.
 \[\begin{aligned}
 U_f(\ket+\ket0)&=U_f\frac{\ket{00}+\ket{10}}{\sqrt2}
 =\frac{U_f\ket{00}+U_f\ket{10}}{\sqrt2}\\
@@ -3699,7 +3699,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N96]{La misura immediata restituisce una sola coppia}
 \Testata{164}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Per l’identità, l’ingresso $\ket+\ket0$ ha prodotto $\ket\Psi=(1,0,0,1)^T/\sqrt2$. Calcoliamo separatamente i quattro pesi della misura nella base congiunta:
+\renewcommand{\arraystretch}{.96}Nel caso dell’identità siamo passati da $\ket+\ket0$ a $\ket\Psi=(1,0,0,1)^T/\sqrt2$. Se misuriamo subito entrambi i registri otteniamo una coppia di bit, e dai quattro moduli quadri possiamo stabilire quali coppie siano effettivamente osservabili.
 \[\begin{aligned}
 p(0,0)&=|1/\sqrt2|^2=1/2,&p(0,1)&=|0|^2=0,\\
 p(1,0)&=|0|^2=0,&p(1,1)&=|1/\sqrt2|^2=1/2.
@@ -3721,7 +3721,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N143]{Misurare il primo registro e conservare il bersaglio}
 \Testata{165}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Partiamo da $\ket{\Psi_{\rm out}}=\eta\ket d\ket-=(\eta\ket{d0}-\eta\ket{d1})/\sqrt2$, con $\eta=\pm1$ e $d=f(0)\oplus f(1)$. I due termini hanno lo stesso primo indice:
+\renewcommand{\arraystretch}{.96}Ripristiniamo la preparazione originale di Deutsch e torniamo all’uscita $\ket{\Psi_{\rm out}}=\eta\ket d\ket-=(\eta\ket{d0}-\eta\ket{d1})/\sqrt2$, dove $\eta=\pm1$ e $d=f(0)\oplus f(1)$. Poiché entrambi i termini cominciano con la stessa cifra, la misura del primo filo conserva la sovrapposizione sul secondo.
 \[p(d,0)=|\eta/\sqrt2|^2=\eta^2/2=\tfrac12,\qquad
 p(d,1)=|-\eta/\sqrt2|^2=(-\eta)^2/2=\tfrac12,\]
 \[p_A(d)=\tfrac12+\tfrac12=1,\qquad p_A(1-d)=0+0=0.\]
@@ -3746,7 +3746,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N144]{La CNOT su un ingresso complesso}
 \Testata{166}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Per studiare il ruolo della preparazione di A, riprendiamo $\ket\chi=(2\ket0+i\ket1)/\sqrt5$: rispetto a $\ket+$ cambiano insieme i moduli e la fase relativa. Fissiamo $f(x)=x$, quindi $U_f$ è CNOT. Confrontiamo B in $\ket0$ e in $\ket-$, iniziando da $\ket\chi\ket0_B$. La norma è $(|2|^2+|i|^2)/5=(4+1)/5=1$.
+\renewcommand{\arraystretch}{.96}Riprendiamo $\ket\chi=(2\ket0+i\ket1)/\sqrt5$, che rispetto a $\ket+$ differisce sia nei moduli sia nella fase relativa. Scegliamo $f(x)=x$, così che $U_f$ sia la CNOT, e confrontiamo il bersaglio in $\ket0$ con il bersaglio in $\ket-$. Nel primo esperimento prepariamo $\ket\chi\ket0_B$, con norma quadrata $(|2|^2+|i|^2)/5=(4+1)/5=1$.
 \[\ket\chi\otimes\ket0=\frac1{\sqrt5}(2,i)^T\otimes(1,0)^T
 =\frac1{\sqrt5}(2\cdot1,2\cdot0,i\cdot1,i\cdot0)^T=\frac1{\sqrt5}(2,0,i,0)^T.\]
 \[U_f\ket{\chi,0}=\frac1{\sqrt5}\Cmat\begin{pmatrix}2\\0\\i\\0\end{pmatrix}
@@ -3768,7 +3768,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N145]{Probabilità e correlazioni dopo la CNOT}
 \Testata{167}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Per $f(x)=x$, l’ingresso $(2\ket0+i\ket1)\ket0/\sqrt5$ ha prodotto $\ket\Psi=(2,0,0,i)^T/\sqrt5$. Applichiamo Born usando il coniugato dell’ampiezza complessa:
+\renewcommand{\arraystretch}{.96}Per $f(x)=x$ si passa da $(2\ket0+i\ket1)\ket0/\sqrt5$ a $\ket\Psi=(2,0,0,i)^T/\sqrt5$. Il prodotto con il coniugato dà ora pesi diversi alle due stringhe della coppia di Bell.
 \[\begin{aligned}
 p(0,0)&=\left|2/\sqrt5\right|^2=4/5,&p(0,1)&=|0|^2=0,\\
 p(1,0)&=|0|^2=0,&p(1,1)&=\left|i/\sqrt5\right|^2=\frac{(-i)i}{5}=\frac{-i^2}{5}=1/5.
@@ -3793,7 +3793,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N146]{Ingresso complesso e bersaglio in $\ket-$}
 \Testata{168}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Per la stessa identità $f(0)=0$, $f(1)=1$, cambiamo soltanto B. Prepariamo $\ket\chi=(2\ket0+i\ket1)/\sqrt5$ e $\ket-=(\ket0-\ket1)/\sqrt2$. I fattori sono $s_0=(-1)^0=1$ e $s_1=(-1)^1=-1$. Per linearità:
+\renewcommand{\arraystretch}{.96}Lasciamo invariati i valori della funzione identità, $f(0)=0$ e $f(1)=1$, e cambiamo soltanto il bersaglio. Con $\ket\chi=(2\ket0+i\ket1)/\sqrt5$ e $\ket-=(\ket0-\ket1)/\sqrt2$ i segni $s_0=(-1)^0=1$ e $s_1=(-1)^1=-1$ moltiplicano separatamente i due termini, come avevamo visto nel calcolo generale.
 \DDCols{\DDFig{\Grafico{m03:DDGauss}}}{
 \[\begin{aligned}
 U_f(\ket\chi\ket-)&=\bigl[2U_f(\ket0\ket-)+iU_f(\ket1\ket-)\bigr]/\sqrt5\\
@@ -3820,7 +3820,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N147]{Hadamard combina le ampiezze complesse}
 \Testata{169}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Per $f(x)=x$, l’ingresso $(2\ket0+i\ket1)\ket-/\sqrt5$ ha prodotto $(2\ket0-i\ket1)\ket-/\sqrt5$. Hadamard agisce sul primo fattore:
+\renewcommand{\arraystretch}{.96}Per $f(x)=x$ il passaggio da $(2\ket0+i\ket1)\ket-/\sqrt5$ a $(2\ket0-i\ket1)\ket-/\sqrt5$ ha invertito il segno della parte immaginaria. Proseguiamo ora fino all’ultima Hadamard, che sul primo filo formerà la somma e la differenza di un numero reale e di uno puramente immaginario.
 \[H\frac1{\sqrt5}\binom2{-i}
 =\frac1{\sqrt{10}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\binom2{-i}
 =\frac1{\sqrt{10}}\binom{1\cdot2+1(-i)}{1\cdot2-1(-i)}
@@ -3842,7 +3842,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=N148]{La dipendenza dalla preparazione iniziale}
 \Testata{170}{\insertframetitle}
 \Lezione{%
-\renewcommand{\arraystretch}{.96}Per l’identità, l’esempio complesso ha dato $A_0=(2-i)/\sqrt{10}$ e $A_1=(2+i)/\sqrt{10}$. Sviluppiamo i prodotti con i coniugati:
+\renewcommand{\arraystretch}{.96}Per la funzione identità abbiamo ottenuto $A_0=(2-i)/\sqrt{10}$ e $A_1=(2+i)/\sqrt{10}$. Poiché nessuna delle due ampiezze si annulla, anche la risposta errata ha probabilità positiva. Calcoliamola moltiplicando per il coniugato.
 \[\begin{aligned}
 p_A(0)&=|A_0|^2=\frac{(2+i)(2-i)}{10}
 =\frac{2\cdot2+2(-i)+i\cdot2+i(-i)}{10}\\
@@ -3854,7 +3854,7 @@ p_A(1)&=|A_1|^2=\frac{(2-i)(2+i)}{10}
 \NDCols[.30]{\NDFig{\Grafico{m03:NDProbability}{Esempio complesso}{.5}{.5}}}{La somma dei pesi è $1/2+1/2=1$. Questa funzione richiede $d=1$; il circuito produce anche zero con probabilità $1/2$.
 \par\smallskip Preparando $A$ in $\ket+$ e mantenendo $B$ in $\ket-$, l’esito errato ha ampiezza nulla per cancellazione.}%
 }{%
-Con l’ingresso $(2,i)^T/\sqrt5$, anche per l’identità si ottengono 0 e 1 con probabilità $1/2$. La preparazione uniforme di Deutsch è essenziale per la risposta certa.%
+Con $(2,i)^T/\sqrt5$ entrambi gli esiti hanno probabilità $1/2$. Per rispondere con certezza, il circuito di Deutsch richiede sul primo filo ampiezze uguali sia in modulo sia in fase.%
 }
 \note{%
 $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,10,11)$. $\ket0=(1,0)^T$, $\ket1=(0,1)^T$, $\ket\pm=(1,\pm1)^T/\sqrt2$. $p_A(j)=|A_j|^2$; $|z|^2=z^*z$; $(2\pm i)^*=2\mp i$, $i^2=-1$. Il bersaglio normalizzato resta fattorizzato.%
@@ -3870,7 +3870,7 @@ $A$: primo qubit; $B$: bersaglio. $\ket{xy}=\ket x\otimes\ket y$; base $(00,01,1
 \begin{frame}[label=R047]{Il calcolo coerente di AND}
 \Testata{171}{\insertframetitle}
 \Lezione{%
-Vogliamo assegnare un segno meno al termine con $a=b=1$, mantenendo infine l’ausiliario in zero. Prepariamo $\ket{\Psi_0}=\ket+\ket+\ket0$ e sviluppiamo il prodotto:
+Torniamo alla sovrapposizione usata a pagina 85 per calcolare AND. Questa volta vogliamo cambiare il segno del solo termine con $a=b=1$ e ritrovare alla fine l’ausiliario in zero. Ripartiamo quindi da $\ket{\Psi_0}=\ket+\ket+\ket0$.
 \[\ket{\Psi_0}=\frac{(\ket0+\ket1)(\ket0+\ket1)\ket0}{2}
 =\frac{\ket{000}+\ket{010}+\ket{100}+\ket{110}}2.\]\NRCols{Calcoliamo AND su ciascuna componente:
 \[\begin{aligned}T\ket{000}&=\ket{00,0\oplus(0\cdot0)}=\ket{000},\\
@@ -3892,7 +3892,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=T07]{La fase controllata dal valore di AND}
 \Testata{172}{\insertframetitle}
 \Lezione{%
-Partiamo da $\ket{\Psi_1}=(\ket{000}+\ket{010}+\ket{100}+\ket{111})/2$. L’ausiliario contiene AND. La porta $Z_t$ usa quel valore per cambiare il segno del contributo con terzo indice uno:
+Nello stato $\ket{\Psi_1}=(\ket{000}+\ket{010}+\ket{100}+\ket{111})/2$ il terzo bit vale uno soltanto dove il prodotto dei controlli vale uno. Possiamo dunque usare $Z_t$ sull’ausiliario per cambiare il segno di quel solo termine senza misurare il risultato di AND.
 \[Z\ket0=\binom{1\cdot1+0\cdot0}{0\cdot1-1\cdot0}=\ket0,\qquad
 Z\ket1=\binom{1\cdot0+0\cdot1}{0\cdot0-1\cdot1}=-\ket1.\]\NRCols{Sul registro completo,
 \[Z_t\ket{000}=\ket{000},\quad Z_t\ket{010}=\ket{010},\]
@@ -3914,7 +3914,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b,t\in\{0,1\}$. Base $(000,001,010,011,1
 \begin{frame}[label=T08]{Ripristino del qubit ausiliario}
 \Testata{173}{\insertframetitle}
 \Lezione{%
-Partiamo da $\ket{\Psi_2}=(\ket{000}+\ket{010}+\ket{100}-\ket{111})/2$. Applichiamo di nuovo Toffoli: la porta conserva i coefficienti e riporta il terzo bit a zero in ogni termine.
+Nello stato $\ket{\Psi_2}=(\ket{000}+\ket{010}+\ket{100}-\ket{111})/2$ l’ultimo coefficiente ha già il segno voluto. Una seconda Toffoli può ora riportare a zero il terzo bit di ciascun termine, perché la porta sposta le ampiezze conservandone il segno.
 \NDCols[.40]{\Grafico{m03:NRPhase}{3}{\ket+}{\ket+}{\ket{\Psi_3}=T\ket{\Psi_2}}
 \NDCap{Sequenza: $T$, poi $Z_t$, poi $T$.}}{
 \[T\frac{\ket{000}}2=\frac{\ket{000}}2,\quad T\frac{\ket{010}}2=\frac{\ket{010}}2,\]
@@ -3937,7 +3937,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b,t\in\{0,1\}$. $\oplus$: XOR; $0\oplus0
 \begin{frame}[label=R044]{La sequenza su due ampiezze diverse}
 \Testata{174}{\insertframetitle}
 \Lezione{%
-Riprendiamo l’ingresso già usato per misurare AND: $\ket{\Psi_0}=\frac35\ket{010}+\frac45\ket{110}$, con norma quadrata $9/25+16/25=1$. Il controllo $b=1$ e l’ausiliario $t=0$ isolano i casi inattivo e attivo. Vogliamo assegnare un segno meno al contributo con $a=b=1$ e recuperare infine l’ausiliario in zero.\NRCols{La prima Toffoli calcola il predicato:\[T\ket{010}=\ket{01,0\oplus0}=\ket{010},\]\[T\ket{110}=\ket{11,0\oplus1}=\ket{111},\]\[\ket{\Psi_1}=T\ket{\Psi_0}=\frac35\ket{010}+\frac45\ket{111}.\]I controlli restano disponibili. Il terzo bit distingue ora il contributo cui deve essere assegnata la fase.}{\Grafico{m03:NRPhase}{1}{\ket\chi}{\ket1}{\ket{\Psi_1}=T\ket{\Psi_0}}\par La sequenza prevede Toffoli, Z sul terzo qubit e una seconda Toffoli.}%
+Ripetiamo la sequenza sull’ingresso di pagina 87, $\ket{\Psi_0}=\frac35\ket{010}+\frac45\ket{110}$, di norma quadrata $9/25+16/25=1$. Con $b=1$ e $t=0$ possiamo seguire separatamente le due ampiezze, cambiare il segno di quella per cui $a=b=1$ e infine recuperare il qubit ausiliario in zero.\NRCols{La prima Toffoli calcola il predicato:\[T\ket{010}=\ket{01,0\oplus0}=\ket{010},\]\[T\ket{110}=\ket{11,0\oplus1}=\ket{111},\]\[\ket{\Psi_1}=T\ket{\Psi_0}=\frac35\ket{010}+\frac45\ket{111}.\]I controlli restano disponibili. Il terzo bit distingue ora il contributo cui deve essere assegnata la fase.}{\Grafico{m03:NRPhase}{1}{\ket\chi}{\ket1}{\ket{\Psi_1}=T\ket{\Psi_0}}\par La sequenza prevede Toffoli, Z sul terzo qubit e una seconda Toffoli.}%
 }{%
 I controlli 01 e 11 hanno rispettivamente ampiezza $3/5$ e $4/5$. La prima applicazione di Toffoli li distingue nel terzo bit.%
 }
@@ -3952,7 +3952,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=R045]{Il segno della seconda ampiezza}
 \Testata{175}{\insertframetitle}
 \Lezione{%
-Partiamo da $\ket{\Psi_1}=\frac35\ket{010}+\frac45\ket{111}$. La porta $Z_t$ agisce sul terzo qubit. Svolgiamo i prodotti sui due possibili valori dell’ausiliario:
+Dopo la prima Toffoli ritroviamo $\ket{\Psi_1}=\frac35\ket{010}+\frac45\ket{111}$. A pagina 89 avremmo potuto leggere il terzo filo per distinguere i due termini. Ora vi applichiamo $Z_t$, lasciando che sia il valore dell’ausiliario a determinare il segno.
 \[Z\ket0=\binom{1\cdot1+0\cdot0}{0\cdot1-1\cdot0}=\ket0,\qquad
 Z\ket1=\binom{1\cdot0+0\cdot1}{0\cdot0-1\cdot1}=-\ket1.\]\NRCols{Per i due contributi dello stato congiunto,
 \[Z_t\ket{010}=\ket{010},\qquad Z_t\ket{111}=-\ket{111}.\]
@@ -3973,7 +3973,7 @@ $T\ket{a,b,t}=\ket{a,b,t\oplus ab}$; $a,b$: controlli, $t$: ausiliario. $\oplus$
 \begin{frame}[label=R046]{Lo stato dei dati dopo il ripristino}
 \Testata{176}{\insertframetitle}
 \Lezione{%
-Partiamo da $\ket{\Psi_2}=\frac35\ket{010}-\frac45\ket{111}$. La seconda Toffoli usa gli stessi due controlli:
+In $\ket{\Psi_2}=\frac35\ket{010}-\frac45\ket{111}$ la seconda ampiezza ha già il segno voluto. La seconda Toffoli ritrova i controlli invariati.
 \[T\ket{010}=\ket{01,0\oplus(0\cdot1)}=\ket{010},\qquad
 T\ket{111}=\ket{11,1\oplus(1\cdot1)}=\ket{110}.\]\NRCols{La linearità conserva il coefficiente negativo:
 \[\ket{\Psi_3}=T\ket{\Psi_2}=\frac35T\ket{010}-\frac45T\ket{111}
@@ -3981,7 +3981,7 @@ T\ket{111}=\ket{11,1\oplus(1\cdot1)}=\ket{110}.\]\NRCols{La linearità conserva 
 Raccogliamo il terzo fattore, uguale nei due termini:
 \[\ket{\Psi_3}=\frac35\ket{01}\ket0-\frac45\ket{11}\ket0
 =\left(\frac35\ket{01}-\frac45\ket{11}\right)\otimes\ket0.\]
-L’ausiliario torna separato dai dati e può essere riutilizzato.}{\Grafico{m03:NRPhase}{3}{\ket\chi}{\ket1}{\ket{\Psi_3}=T\ket{\Psi_2}}\par Il segno relativo rimane nei dati dopo il ripristino della memoria.}%
+L’ausiliario torna separato dai dati e può essere riutilizzato.}{\Grafico{m03:NRPhase}{3}{\ket\chi}{\ket1}{\ket{\Psi_3}=T\ket{\Psi_2}}\par Il segno relativo rimane nei dati dopo il ripristino della memoria.}\par\smallskip Con una Hadamard sul primo qubit, la probabilità di leggere zero vale $(3+4)^2/50=49/50$ per lo stato iniziale e $(3-4)^2/50=1/50$ per quello finale.%
 }{%
 Lo stato finale si fattorizza in $(3\ket{01}-4\ket{11})/5$ e $\ket0$. La memoria è di nuovo disponibile e i dati conservano la fase relativa.%
 }
@@ -4004,7 +4004,7 @@ N. David Mermin, \emph{Quantum Computer Science: An Introduction}, Cambridge Uni
 IBM Quantum Learning, \emph{Fundamentals of Quantum Algorithms}. Lezioni \textcolor{menta}{\href{https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/query-model-of-computation}{The query model of computation}} e \textcolor{menta}{\href{https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm}{The Deutsch–Jozsa algorithm}}.
 \par A. A. Abbott, \emph{The Deutsch–Jozsa Problem: De-quantisation and Entanglement}, Natural Computing 11, 3–11 (2012), \textcolor{menta}{\href{https://arxiv.org/abs/0910.1990}{arXiv:0910.1990}}.
 \par\medskip\textcolor{azzurro}{\textbf{Ordine dei registri}}\par
-Il registro $A$ precede l’ausiliario $B$. I fili si leggono dall’alto verso il basso, con $x_1$ a sinistra nella stringa. La base è ordinata in senso lessicografico.%
+Nelle formule il registro $A$ precede l’ausiliario $B$. Leggendo i fili dall’alto verso il basso si ottiene la stringa con $x_1$ all’estrema sinistra. Le stringhe della base seguono l’ordine lessicografico.%
 }{%
 Sotto la promessa di Deutsch–Jozsa, $z=0^n$ identifica una funzione costante. Qualsiasi altra stringa identifica una funzione bilanciata.%
 }
