@@ -168,5 +168,99 @@ Ks = [np.outer(eye[j//2],np.eye(4)[j]) for j in range(4)]
 check(petz(np.diag(T@P),np.diag(Q),Ks),np.diag(P))
 check(petz(r,eye/2,[proj(x) for x in eye]),r)
 printed(2**(h(.2)-1),.82469)
-print("Modulo 11 · 8/8 OK · 441 binary channel settings")
 
+# Pp. 2–19. Dallo spettro al codice / From the spectrum to the code.
+spectrum = np.array([1.25, .75, 0, 0])/2
+check(spectrum*1000, [625, 375, 0, 0])
+check(-np.log2(spectrum[:2]), [.678072, 1.415037], 5e-7)
+check(H(spectrum), .954434, 5e-7)
+detector = np.array([.25, .75])
+printed(-detector*np.log2(detector), [.5, .31128])
+printed(H(detector), .81128)
+check(10/2**10, .00977, 5e-6)
+check(20/2**20, .0000191, 5e-8)
+printed(-np.log2([.8, .2]), [.32193, 2.32193])
+check(800*np.dot([.5, .25, .125, .125], [1, 2, 3, 3]), 1400)
+pair = np.kron([.8, .2], [.8, .2])
+printed([H(pair), .78-h(.2), np.log2(3)], [1.44386, .05807, 1.58496])
+
+# Pp. 23–44. Conteggi, colonne ed errori / Counts, columns and errors.
+def conditional(table):
+    p = np.asarray(table, dtype=float)
+    p /= p.sum()
+    return H(p)-H(p.sum(axis=0))
+
+check(-np.log2([.9, .1]), [.152003, 3.321928], 5e-7)
+printed([.9*.152003+.1*3.321928, h(.1)], [.46900, .46900])
+printed([-.9*np.log2(.45), -.1*np.log2(.05), H(counts/1000)],
+        [1.03680, .43219, 1.46900])
+asymmetric_input = np.array([[270, 30], [10, 90]])
+check(asymmetric_input[1]/asymmetric_input.sum(axis=0), [1/28, .75])
+printed([h(1/28), conditional(asymmetric_input), H(asymmetric_input/400)],
+        [.22228, .39898, 1.28027])
+printed([h(9/13), h(1/37), conditional([[72, 8], [2, 18]])],
+        [.89049, .17926, .36418])
+printed([h(.26)-h(.1), 1-h(.125), h(.125)-.25], [.35775, .45644, .29356])
+printed(conditional([[120, 30], [10, 40]]), .59914)
+
+# Pp. 54–101. Coerenza, spettri ed esiti / Coherence, spectra and outcomes.
+for state, change in [(np.array([[.68, .4], [.4, .32]]), .57154),
+                      (np.array([[.7, .3j], [-.3j, .3]]), .29851)]:
+    printed(H(state.diagonal().real)-S(state), change)
+printed([h(.01), H(np.kron([.8, .2], [.75, .25]))], [.08079, 1.53321])
+printed([-.85*np.log2(.85), -.15*np.log2(.05)], [.19930, .64829])
+printed(h((1-1/np.sqrt(2))/2), .60088)
+minus_pair = proj(np.array([1, 0, 0, -1])/np.sqrt(2))
+phase_noise = .75*Phi + .25*minus_pair
+both_X = np.kron(had, had)
+for state, agreements in [(phase_noise, 750), (np.diag(phase_noise.diagonal()), 500)]:
+    check(1000*np.diag(both_X @ state @ both_X)[[0, 3]].sum(), agreements)
+# Same observed counts, different Holevo quantities.
+classical_signals = [np.diag(p) for p in counts/500]
+check(sum(classical_signals)/2, eye/2)
+printed([S(avg), 1-sum(map(S, classical_signals))/2], [.72193, .53100])
+
+# Pp. 103–132. Memorie e divergenze / Memories and divergences.
+coherent = h(.32)-h(.18)
+printed([coherent, 1+coherent, 1-coherent], [.22430, 1.22430, .77570])
+printed(1+h(.125)-h(.375), .58913)
+check([h(.4), h(.1), h(.4)-h(.1)], [.970951, .468996, .501955], 5e-7)
+printed([h(.25)+.75, h(.25)+.25, h(.4)-h(.1)], [1.56128, 1.06128, .50196])
+v = np.array([np.sqrt(.99), .1])
+assert np.isinf(qrel(proj(eye[0]), proj(v)))
+check(np.linalg.norm(proj(eye[0])-proj(v), ord="nuc")/2, .1)
+losses = [qrel(r, s)-D(np.diag(U @ r @ U), np.diag(U @ s @ U))
+          for U in (eye, had)]
+printed([*losses, losses[0]-losses[1]], [.32193, .27807, .04386])
+
+# Pp. 136–154. Catena e terna pura / Chain and pure triple.
+abc = chain.reshape(2, 2, 2)
+check(abc[:, 0, :]/abc[:, 0, :].sum(), [[.72, .18], [.08, .02]])
+check([H(abc.sum(axis=2)), H(abc.sum(axis=0)), H(chain)],
+      [1.468996, 1.721928, 2.190924], 5e-7)
+check(H(chain), 1+h(.1)+h(.2))
+ghz = (np.eye(8)[0]+np.eye(8)[7])/np.sqrt(2)
+xxx = np.eye(8)[::-1]
+for state, positives in [(proj(ghz), 200), (np.diag(ghz**2), 100)]:
+    check(200*np.trace(state @ (np.eye(8)+xxx)/2), positives)
+check(.8**2+.2**2, .68)
+
+# Pp. 155–174. Recupero esatto e approssimato / Exact and approximate recovery.
+printed(D(P, Q), .18872)
+check(T @ [.4, .1, .1, .4], T @ (np.ones(4)/4))
+dephasing = [proj(x) for x in eye]
+lost = sum(k @ proj(plus) @ k for k in dephasing)
+check(plus @ petz(lost, eye/2, dephasing) @ plus, .5)
+printed(2**(-.1), .93303)
+for error, expected in [(.4, [.02905, .98007, .98990, .00983]),
+                        (.2, [.27807, .82469, .90000, .07531])]:
+    parity = np.array([.25*(error if a^b^c else 1-error)
+                       for a,b,c in np.ndindex(2,2,2)])
+    info = cmi(np.diag(parity))
+    bound = 2**(-info)
+    fidelity = np.sqrt(parity/8).sum()**2
+    printed([info, bound, fidelity, fidelity-bound], expected)
+check(np.sort(np.linalg.eigvalsh(np.kron(avg, avg))), np.sort(pair))
+check([pair[:2].sum(), pair[:3].sum()], [.80, .96])
+
+print("Modulo 11 · 8/8 OK · 441 binary channel settings")

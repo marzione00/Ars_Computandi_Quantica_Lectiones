@@ -2,9 +2,9 @@
 
 [Dispensa italiana](Modulo_11.pdf) · [English edition](Modulo_11_en.pdf) · [Sorgente italiano](../../Sorgenti/Modulo_11.tex) · [English source](../../Sorgenti/Modulo_11_en.tex)
 
-Quanto cambia l’incertezza quando Bob riceve un secondo registro? Dai conteggi di un canale binario passiamo allo spettro di una matrice di densità. Confrontiamo tre coppie con gli stessi margini, misuriamo quanta informazione viene persa e costruiamo un recupero di Petz.
+Quando Bob riceve un secondo registro, la variazione dell’entropia dipende da come è stata preparata la coppia. Partiamo dai conteggi di un canale binario e passiamo allo spettro di una matrice densità. Per tre coppie con gli stessi stati ridotti troviamo entropie condizionate di +1, 0 e −1 bit. Studiamo poi quanta informazione si perde scartando un registro e in quali casi la mappa di Petz consente di ricostruire lo stato congiunto.
 
-How does uncertainty change when Bob receives another register? We go from counts on a binary channel to the spectrum of a density matrix. We compare three pairs with identical marginals, quantify the information lost, and construct a Petz recovery map.
+When Bob receives a second register, the change in entropy depends on how the pair was prepared. We start with the counts from a binary channel and turn to the spectrum of a density matrix. For three pairs with identical reduced states we find conditional entropies of +1, 0 and −1 bits. We then study the information lost when a register is discarded and the conditions under which the Petz map can recover the joint state.
 
 | Capitolo | Chapter | Pagine / Pages |
 | --- | --- | ---: |
@@ -20,6 +20,15 @@ How does uncertainty change when Bob receives another register? We go from count
 La guida alla lettura si trova a pagina 174. A pagina 175 si può scegliere ciascuno degli otto esercizi o aprirne la soluzione. Le fonti si trovano a pagina 176.
 
 The reading guide is on page 174. Page 175 links to all eight exercises and their worked solutions. Page 176 gives sources and conventions.
+
+## Tre percorsi numerici · Three numerical examples
+
+- I pesi 0,625 e 0,375 della [memoria del Modulo 10](../Modulo_10/Modulo_10.pdf#page=141) danno [0,954434 bit di entropia](Modulo_11.pdf#page=12). A [pagina 106](Modulo_11.pdf#page=106) la stessa entropia compare nel calcolo dell’informazione coerente, che per la sonda di Bell vale circa −0,41087 bit.
+- The weights 0.625 and 0.375 of the [memory in Module 10](../Modulo_10/Modulo_10_en.pdf#page=141) give [0.954434 bits of entropy](Modulo_11_en.pdf#page=12). On [page 106](Modulo_11_en.pdf#page=106) the same entropy enters the coherent information, about −0.41087 bits for the Bell probe.
+- Il [canale binario](Modulo_11.pdf#page=23) e la [misura di Helstrom](Modulo_11.pdf#page=98) danno entrambi 450 risposte corrette e 50 errori per lettera. Il confronto fra [segnali puri](Modulo_11.pdf#page=99) e [stati diagonali](Modulo_11.pdf#page=100) mostra perché i conteggi da soli non determinano la quantità di Holevo.
+- The [binary channel](Modulo_11_en.pdf#page=23) and the [Helstrom measurement](Modulo_11_en.pdf#page=98) both give 450 correct decisions and 50 errors per letter. Comparing [pure signals](Modulo_11_en.pdf#page=99) with [diagonal states](Modulo_11_en.pdf#page=100) shows why counts alone do not determine the Holevo quantity.
+- Per [due emissioni indipendenti](Modulo_11.pdf#page=174), tre direzioni raccolgono il 96% del peso. All’inizio del [Modulo 12](../Modulo_12/Modulo_12.pdf#page=2) conserviamo soltanto due direzioni e il peso scende all’80%.
+- For [two independent emissions](Modulo_11_en.pdf#page=174), three directions carry 96% of the weight. At the start of [Module 12](../Modulo_12/Modulo_12_en.pdf#page=2) we keep only two directions and retain 80%.
 
 [Verifica numerica](verifica.py) · [Corso](../../README.md)
 
