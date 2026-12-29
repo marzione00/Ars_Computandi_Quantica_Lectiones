@@ -12252,6 +12252,567 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e approfondimenti"
+    },
+    {
+      "numero": 22,
+      "titolo": "Modelli generativi quantistici",
+      "pdf": "Slide/Modulo_22/Modulo_22.pdf",
+      "inglese": {
+        "titolo": "Quantum generative models",
+        "pdf": "Slide/Modulo_22/Modulo_22_en.pdf"
+      },
+      "pagine": 120,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M22.01",
+          "titolo": "Le frequenze congiunte e marginali",
+          "da": 1,
+          "a": 5,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J.-G. Liu, L. Wang",
+            "url": "https://arxiv.org/abs/1804.04168"
+          }
+        },
+        {
+          "id": "M22.02",
+          "titolo": "La dipendenza e la variazione totale",
+          "da": 6,
+          "a": 9,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J.-G. Liu, L. Wang",
+            "url": "https://arxiv.org/abs/1804.04168"
+          }
+        },
+        {
+          "id": "M22.03",
+          "titolo": "La famiglia delle inversioni casuali",
+          "da": 10,
+          "a": 15,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J.-G. Liu, L. Wang",
+            "url": "https://arxiv.org/abs/1804.04168"
+          }
+        },
+        {
+          "id": "M22.04",
+          "titolo": "La preparazione e il controllo",
+          "da": 16,
+          "a": 19,
+          "letture": [
+            "ctrl"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J.-G. Liu, L. Wang",
+            "url": "https://arxiv.org/abs/1804.04168"
+          }
+        },
+        {
+          "id": "M22.05",
+          "titolo": "La legge di Born e lo stato ridotto",
+          "da": 20,
+          "a": 23,
+          "letture": [
+            "tensor"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J.-G. Liu, L. Wang",
+            "url": "https://arxiv.org/abs/1804.04168"
+          }
+        },
+        {
+          "id": "M22.06",
+          "titolo": "Le fasi e la misura inversa",
+          "da": 24,
+          "a": 27,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. M. Barnett, S. Croke",
+            "url": "https://arxiv.org/abs/0810.1970"
+          }
+        },
+        {
+          "id": "M22.07",
+          "titolo": "Il massimo della verosimiglianza",
+          "da": 28,
+          "a": 30,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J.-G. Liu, L. Wang",
+            "url": "https://arxiv.org/abs/1804.04168"
+          }
+        },
+        {
+          "id": "M22.08",
+          "titolo": "L’entropia e il costo della dipendenza ignorata",
+          "da": 31,
+          "a": 34,
+          "letture": [],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J.-G. Liu, L. Wang",
+            "url": "https://arxiv.org/abs/1804.04168"
+          }
+        },
+        {
+          "id": "M22.09",
+          "titolo": "L’incertezza dell’angolo e la prova indipendente",
+          "da": 35,
+          "a": 39,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. De Corato, D. Bruschi",
+            "url": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/21"
+          }
+        },
+        {
+          "id": "M22.10",
+          "titolo": "Le medie delle caratteristiche",
+          "da": 40,
+          "a": 42,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "A. Gretton et al.",
+            "url": "https://jmlr.org/papers/v13/gretton12a.html"
+          }
+        },
+        {
+          "id": "M22.11",
+          "titolo": "Le collisioni e la scelta del kernel",
+          "da": 43,
+          "a": 47,
+          "letture": [
+            "mat"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "A. Gretton et al.",
+            "url": "https://jmlr.org/papers/v13/gretton12a.html"
+          }
+        },
+        {
+          "id": "M22.12",
+          "titolo": "La discesa con probabilità traslate",
+          "da": 48,
+          "a": 54,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M22.13",
+          "titolo": "La distorsione degli istogrammi finiti",
+          "da": 55,
+          "a": 57,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "A. Gretton et al.",
+            "url": "https://jmlr.org/papers/v13/gretton12a.html"
+          }
+        },
+        {
+          "id": "M22.14",
+          "titolo": "Le collisioni fra indici distinti",
+          "da": 58,
+          "a": 60,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "A. Gretton et al.",
+            "url": "https://jmlr.org/papers/v13/gretton12a.html"
+          }
+        },
+        {
+          "id": "M22.15",
+          "titolo": "Il costo dei gradienti e degli eventi rari",
+          "da": 61,
+          "a": 66,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. De Corato, D. Bruschi",
+            "url": "https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/21"
+          }
+        },
+        {
+          "id": "M22.16",
+          "titolo": "I livelli di energia e i pesi di Gibbs",
+          "da": 67,
+          "a": 70,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. H. Amin et al.",
+            "url": "https://arxiv.org/abs/1601.02036"
+          }
+        },
+        {
+          "id": "M22.17",
+          "titolo": "La correlazione e la stima dell’interazione",
+          "da": 71,
+          "a": 73,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. H. Amin et al.",
+            "url": "https://arxiv.org/abs/1601.02036"
+          }
+        },
+        {
+          "id": "M22.18",
+          "titolo": "La marginalizzazione dello spin nascosto",
+          "da": 74,
+          "a": 78,
+          "letture": [
+            "tensor"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. H. Amin et al.",
+            "url": "https://arxiv.org/abs/1601.02036"
+          }
+        },
+        {
+          "id": "M22.19",
+          "titolo": "La matrice termica di un qubit",
+          "da": 79,
+          "a": 83,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. H. Amin et al.",
+            "url": "https://arxiv.org/abs/1601.02036"
+          }
+        },
+        {
+          "id": "M22.20",
+          "titolo": "Il campo trasverso e la distribuzione visibile",
+          "da": 84,
+          "a": 87,
+          "letture": [
+            "mat"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. H. Amin et al.",
+            "url": "https://arxiv.org/abs/1601.02036"
+          }
+        },
+        {
+          "id": "M22.21",
+          "titolo": "Il gradiente di un modello non commutante",
+          "da": 88,
+          "a": 97,
+          "letture": [
+            "mat"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. H. Amin et al.",
+            "url": "https://arxiv.org/abs/1601.02036"
+          }
+        },
+        {
+          "id": "M22.22",
+          "titolo": "La decisione fra due sorgenti",
+          "da": 98,
+          "a": 101,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. M. Barnett, S. Croke",
+            "url": "https://arxiv.org/abs/0810.1970"
+          }
+        },
+        {
+          "id": "M22.23",
+          "titolo": "Il gioco avversario e la varietà dei campioni",
+          "da": 102,
+          "a": 108,
+          "letture": [],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "I. Goodfellow et al.",
+            "url": "https://arxiv.org/abs/1406.2661"
+          }
+        },
+        {
+          "id": "M22.24",
+          "titolo": "La misura ottima su una copia",
+          "da": 109,
+          "a": 120,
+          "letture": [
+            "eig"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Lloyd, C. Weedbrook",
+            "url": "https://arxiv.org/abs/1804.09139"
+          }
+        }
+      ],
+      "titoli": [
+        "Modelli generativi quantistici",
+        "La distribuzione delle coppie di bit",
+        "Indice del modulo",
+        "Dai conteggi alla legge empirica",
+        "Le frequenze di ciascun bit",
+        "Le frequenze condizionate",
+        "Il generatore indipendente",
+        "La distanza di variazione totale",
+        "L’evento che distingue le due leggi",
+        "La parità come osservabile",
+        "La probabilità di inversione",
+        "Una famiglia di distribuzioni",
+        "La distanza lungo il segmento",
+        "Esercizio 1. Due accordi di frequenza diversa",
+        "Soluzione 1. L’informazione persa sommando",
+        "Un generatore di Born a due qubit",
+        "La rotazione del secondo filo",
+        "Le quattro ampiezze prima del controllo",
+        "L’azione della CNOT su ciascun ramo",
+        "La legge delle letture",
+        "L’angolo che riproduce l’archivio",
+        "Lo stato ridotto del primo filo",
+        "L’entanglement della preparazione",
+        "Una fase invisibile nella base di calcolo",
+        "La lettura del prodotto di due operatori X",
+        "Esercizio 2. Il circuito inverso",
+        "Soluzione 2. La probabilità di ritorno",
+        "La verosimiglianza del campione",
+        "La perdita logaritmica",
+        "Il minimo interno",
+        "La perdita come costo di una codifica",
+        "La divergenza di Kullback e Leibler",
+        "L’ordine delle distribuzioni",
+        "L’incertezza sul parametro appreso",
+        "La sensibilità dell’angolo",
+        "L’assenza di un evento nel campione",
+        "La perdita su nuove coppie",
+        "Esercizio 3. La curvatura al minimo",
+        "Soluzione 3. La curvatura in radianti",
+        "Il confronto fra generatori impliciti",
+        "Il massimo scarto fra medie",
+        "Un kernel per confrontare le stringhe",
+        "Il kernel di uguaglianza",
+        "Le collisioni fra estrazioni",
+        "Un kernel insensibile alla correlazione",
+        "Il peso della distanza di Hamming",
+        "La direzione che misura la parità",
+        "La perdita del circuito di Born",
+        "La derivata rispetto all’angolo",
+        "Le due traslazioni del circuito",
+        "La derivata con un kernel generale",
+        "La discesa a partire dal modello indipendente",
+        "Esercizio 4. Un passo con tre serie di misure",
+        "Soluzione 4. Il passo ricavato dai conteggi",
+        "Le frequenze di una simulazione",
+        "Lo scarto che rimane all’ottimo",
+        "La distorsione della stima per sostituzione",
+        "Le coppie di indici distinti",
+        "Una stima corretta anche in campioni piccoli",
+        "Ventimila ripetizioni del campionamento",
+        "La dispersione del gradiente stimato",
+        "Il costo di ripetere il passo",
+        "Le stringhe che non compaiono",
+        "La crescita dello spazio delle stringhe",
+        "Esercizio 5. La prima occorrenza",
+        "Soluzione 5. Il numero minimo di estrazioni",
+        "La legge di equilibrio di due spin",
+        "La funzione di partizione",
+        "La scelta dell’interazione",
+        "Il ruolo della temperatura",
+        "La correlazione come derivata",
+        "L’aggiornamento dell’interazione",
+        "La corrispondenza fra angolo e interazione",
+        "Uno spin nascosto fra i due visibili",
+        "La somma sulle configurazioni nascoste",
+        "L’interazione efficace fra i visibili",
+        "Esercizio 6. La previsione dello spin nascosto",
+        "Soluzione 6. Le quattro probabilità condizionate",
+        "Un campo trasverso su un qubit",
+        "Il quadrato dell’hamiltoniana",
+        "Le potenze pari e dispari",
+        "Lo stato nel piano di Bloch",
+        "Le due statistiche di misura",
+        "Una seconda preparazione con la stessa diagonale",
+        "Il campo trasverso nella coppia di spin",
+        "La legge visibile in presenza del campo",
+        "Le probabilità di una macchina di Boltzmann quantistica",
+        "La derivata dell’esponenziale",
+        "La formula integrale",
+        "La semplificazione nella traccia",
+        "Il proiettore fra i due esponenziali",
+        "La risposta al campo longitudinale",
+        "Il confronto con la varianza di Pauli",
+        "Il gradiente della perdita visibile",
+        "Il costo di una valutazione termica",
+        "Esercizio 7. La risposta nel campo trasverso puro",
+        "Soluzione 7. Una media nulla con risposta finita",
+        "La decisione sulla sorgente",
+        "Il successo del discriminatore ottimo",
+        "La variazione totale e il successo",
+        "La difficoltà del compito durante l’apprendimento",
+        "Il gioco fra generatore e discriminatore",
+        "La probabilità ottima di autenticità",
+        "Un discriminatore con due risposte",
+        "Il valore del gioco",
+        "La divergenza di Jensen e Shannon",
+        "Un aggiornamento con discriminatore fisso",
+        "La perdita di varietà dei campioni",
+        "Il limite imposto dalla base di misura",
+        "La distribuzione con due letture in base X",
+        "Il confronto con la miscela diagonale",
+        "Il limite di Helstrom su una copia",
+        "Le simmetrie della matrice differenza",
+        "Lo spettro e la decisione ottima",
+        "La direzione del proiettore ottimo",
+        "Esercizio 8. Il limite senza inversioni",
+        "Soluzione 8. Il passaggio alle misure su più copie",
+        "Guida alla lettura",
+        "Esercizi e soluzioni",
+        "Fonti e approfondimenti"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "La distribuzione delle coppie di bit",
+          "codice": "01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Un generatore di Born a due qubit",
+          "codice": "02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "La verosimiglianza del campione",
+          "codice": "03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "Il confronto fra generatori impliciti",
+          "codice": "04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Le frequenze di una simulazione",
+          "codice": "05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "La legge di equilibrio di due spin",
+          "codice": "06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Un campo trasverso su un qubit",
+          "codice": "07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "La decisione sulla sorgente",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Le frequenze delle coppie",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Il generatore di Born",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "La verosimiglianza",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "Il confronto fra distribuzioni",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Il campionamento",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "I modelli termici",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Il campo trasverso",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "La discriminazione",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e approfondimenti"
     }
   ],
   "libri": {

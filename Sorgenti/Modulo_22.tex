@@ -1,0 +1,1901 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+% Mantieni in memoria solo i disegni di questo modulo dopo la lettura dell'archivio.
+% Keep only this module's graphics in memory after reading the shared archive.
+\begingroup
+\def\ACQGraficiVentidue{}
+\input{comune/grafici.tex}
+\def\ConservaComando#1{\global\let#1#1}
+\ConservaComando\Lingua
+\ConservaComando\Virgola
+\ConservaComando\Grafico
+\foreach \chiave in {square,matrix,tree,transport,parity,simplex,circuit,rotation,swap,qangle,purity,xx,loss,kl,se,means,witness,collisions,kernel,cost,shift,sample,pairs,gradse,rare,energy,thermal,thermalgrad,hidden,field,bloch,readout,pair,response,source,success,posterior,collapse,xlaw,spectrum}{%
+  \expandafter\ConservaComando\csname grafico@m22:\chiave\endcsname}
+\endgroup
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{22}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell’angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULO \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{805}{677}{18}{azzurro}{\hyperlink{m22-003}{Indice}\qquad\hyperlink{m22-118}{Guida}}
+  \Scrivi[center]{1018}{677}{18}{azzurro}{\hyperlink{m22-119}{Esercizi}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{m22-120}{Fonti}}}
+\newcommand{\TitoloACQ}[1]{%
+  \Scrivi{50}{125}{48}{chiaro}{\TitoliACQ\adjustbox{max width=1170\ACQu}{\insertframetitle}}
+  \Scrivi{51}{183}{26}{secondario}{\adjustbox{max width=1170\ACQu}{#1}}}
+% Ogni riga ha uno strut di altezza esplicita, in unità della griglia.
+\newcolumntype{K}[1]{w{c}{#1\ACQu}}
+\newcommand{\Riga}[1]{\rule[-\dimexpr#1\ACQu/2-0.34em\relax]{0pt}{#1\ACQu}}
+\newcommand{\Voce}[1]{\textbf{\textcolor{chiaro}{#1}}}
+\newcommand{\Valore}[1]{\cellcolor{fondoA}\textcolor{azzurro}{#1}}
+\newcommand{\ValoreB}[1]{\cellcolor{fondoB}\textcolor{ambra}{#1}}
+\newcommand{\Colonna}[1]{{\Corpo{22.33}\bfseries\color{secondario}#1}}
+% \Tabella{x}{y}{corpo}{specifica colonne}{righe}
+\newcommand{\Tabella}[5]{%
+  \node[anchor=north west,font={\sffamily\Corpo{#3}},text=testo] at (#1,#2) {%
+    \setlength{\tabcolsep}{0pt}\setlength{\arrayrulewidth}{1.4\ACQu}%
+    \arrayrulecolor{griglia}\renewcommand{\arraystretch}{0.5}%
+    \begin{tabular}{#4}\hline #5\end{tabular}};}
+
+\newcommand{\TestoACQ}[3]{%
+  \node[anchor=center] at (#1,380) {\adjustbox{max totalheight=313\ACQu,max width=#2\ACQu}{%
+  \begin{minipage}{#2\ACQu}\raggedright\sffamily\color{testo}\Corpo{26}%
+  \setlength{\parskip}{1.7pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}\setlength{\arraycolsep}{3pt}%
+  #3\end{minipage}}};}
+\setbeameroption{hide notes}
+
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\tr}{\operatorname{Tr}}
+\newcommand{\blu}[1]{\textcolor{azzurro}{#1}}
+\newcommand{\oro}[1]{\textcolor{ambra}{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Damp}{\mathcal A}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\HH}{h_2}
+\newcommand{\lgd}{\log_2}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\Bell}{\Phi^+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\td}{\tfrac12\!}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Modelli generativi quantistici},pdfauthor={Marzio De Corato, Danilo Bruschi},pdfsubject={Ars Computandi Quantica / Modulo 22},pdflang={it-IT}}
+\begin{document}
+% SLIDE [m22-001] — Modelli generativi quantistici
+\pdfbookmark[0]{Modelli generativi quantistici}{m22.book1}
+\begin{frame}[label=m22-001]{Modelli generativi quantistici}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULO 22\quad/\quad QUANTUM MACHINE LEARNING}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{870}{181}{345}
+\Scrivi{51}{275}{42}{chiaro}{\TitoliACQ Modelli generativi\\\TitoliACQ \textcolor{azzurro}{quantistici}}
+\Scrivi{55}{442}{30}{testo}{Dalle frequenze alla misura della sorgente}
+\Scrivi{55}{504}{24}{secondario}{Quantum e post-quantum computing}
+\Scrivi{55}{555}{22}{azzurro}{\hyperlink{m22-003}{Indice del modulo}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\note{Modelli generativi quantistici}
+\end{frame}
+
+
+
+
+
+
+
+% CAPITOLO 01 — LE FREQUENZE DELLE COPPIE
+% SLIDE [m22-002] — La distribuzione delle coppie di bit
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[0]{La distribuzione delle coppie di bit}{m22.book2}
+\begin{frame}[label=m22-002]{La distribuzione delle coppie di bit}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\TitoloACQ{Nel Modulo 21 assegnavamo una classe a ciascun ingresso. Ora vogliamo produrre nuovi esempi.}
+\TestoACQ{373}{640}{Immaginiamo un archivio di mille coppie di bit. Se rappresentiamo ciascuna coppia con un vertice del quadrato, due vertici opposti raccolgono nove decimi delle osservazioni.}
+\Grafico{m22:square}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un generatore deve riprodurre la frequenza con cui si visita ciascun vertice.}}
+\end{PaginaACQ}
+\note{Nel Modulo 21 assegnavamo una classe a ciascun ingresso. Ora vogliamo produrre nuovi esempi.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-003] — Indice del modulo
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{Indice del modulo}{m22.book3}
+\begin{frame}[label=m22-003]{Indice del modulo}
+\begin{PaginaACQ}
+\IntestazioneACQ{3}
+\TitoloACQ{Seguiamo le stesse mille coppie dalla prima tabella di frequenze alla scelta della misura.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m22-002}{\mbox{\blu{02  Le frequenze delle coppie}}}\par\smallskip \strut \hyperlink{m22-016}{\mbox{\blu{16  Il generatore di Born}}}\par\smallskip \strut \hyperlink{m22-028}{\mbox{\blu{28  La verosimiglianza}}}\par\smallskip \strut \hyperlink{m22-040}{\mbox{\blu{40  Il confronto fra distribuzioni}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m22-055}{\mbox{\blu{55  Il campionamento}}}\par\smallskip \strut \hyperlink{m22-067}{\mbox{\blu{67  I modelli termici}}}\par\smallskip \strut \hyperlink{m22-079}{\mbox{\blu{79  Il campo trasverso}}}\par\smallskip \strut \hyperlink{m22-098}{\mbox{\blu{98  La discriminazione}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m22-118}{\mbox{\blu{Guida alla lettura}}}\qquad \hyperlink{m22-119}{\mbox{\blu{Esercizi e soluzioni}}}\qquad \hyperlink{m22-120}{\mbox{\blu{Fonti}}}}}
+\end{PaginaACQ}
+\note{Seguiamo le stesse mille coppie dalla prima tabella di frequenze alla scelta della misura.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-004] — Dai conteggi alla legge empirica
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{Dai conteggi alla legge empirica}{m22.book4}
+\begin{frame}[label=m22-004]{Dai conteggi alla legge empirica}
+\begin{PaginaACQ}
+\IntestazioneACQ{4}
+\TitoloACQ{Indichiamo con $A$ il bit di sinistra e con $B$ quello di destra. Leggeremo sempre le stringhe nell’ordine $00,01,10,11$.}
+\TestoACQ{334.5}{563}{Dividendo il numero $n_x$ di occorrenze della stringa $x$ per $N=1000$ otteniamo la frequenza $P(x)$. La somma dei quattro conteggi è $450+50+50+450=1000$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$x$} & \blu{$n_x$} & \blu{$P(x)$}\\\midrule
+$00$ & $450$ & $0{,}45$\\
+$01$ & $50$ & $0{,}05$\\
+$10$ & $50$ & $0{,}05$\\
+$11$ & $450$ & $0{,}45$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Trattiamo queste frequenze come bersaglio fissato. Una popolazione da cui provengano resta ignota.}}
+\end{PaginaACQ}
+\note{Indichiamo con $A$ il bit di sinistra e con $B$ quello di destra. Leggeremo sempre le stringhe nell’ordine $00,01,10,11$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-005] — Le frequenze di ciascun bit
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{Le frequenze di ciascun bit}{m22.book5}
+\begin{frame}[label=m22-005]{Le frequenze di ciascun bit}
+\begin{PaginaACQ}
+\IntestazioneACQ{5}
+\TitoloACQ{Disponiamo le probabilità in una matrice, con $A$ sulle righe e $B$ sulle colonne, a partire da zero.}
+\TestoACQ{373}{640}{La somma della prima riga dà $P(A=0)=0{,}45+0{,}05=0{,}50$. La seconda dà $P(A=1)=0{,}05+0{,}45=0{,}50$.}
+\Grafico{m22:matrix}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Anche le colonne sommano entrambe a $0{,}50$. Preso da solo, ciascun bit si comporta come una moneta equa.}}
+\end{PaginaACQ}
+\note{Disponiamo le probabilità in una matrice, con $A$ sulle righe e $B$ sulle colonne, a partire da zero.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-006] — Le frequenze condizionate
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{Le frequenze condizionate}{m22.book6}
+\begin{frame}[label=m22-006]{Le frequenze condizionate}
+\begin{PaginaACQ}
+\IntestazioneACQ{6}
+\TitoloACQ{Sapere che il primo bit è zero restringe il confronto alle cinquecento righe che cominciano con zero.}
+\TestoACQ{373}{640}{Fra queste righe, $450/500=0{,}9$ terminano con zero e $50/500=0{,}1$ con uno. Fra le cinquecento che cominciano con uno, le proporzioni si invertono.}
+\Grafico{m22:tree}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Conoscendo il primo bit possiamo prevedere il secondo copiandolo, con successo $900/1000=0{,}9$.}}
+\end{PaginaACQ}
+\note{Sapere che il primo bit è zero restringe il confronto alle cinquecento righe che cominciano con zero.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-007] — Il generatore indipendente
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{Il generatore indipendente}{m22.book7}
+\begin{frame}[label=m22-007]{Il generatore indipendente}
+\begin{PaginaACQ}
+\IntestazioneACQ{7}
+\TitoloACQ{Proviamo a generare le due colonne separatamente, rispettando le frequenze appena calcolate.}
+\TestoACQ{334.5}{563}{Il primo bit è equo e il secondo rimane equo qualunque sia il primo. Per la stringa $01$ abbiamo $U(01)=(1/2)(1/2)=1/4$. Lo stesso prodotto vale per ciascuna delle altre tre.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$x$} & \blu{$P$} & \blu{$U$} & \blu{$P-U$}\\\midrule
+$00$ & $0{,}45$ & $0{,}25$ & $+0{,}20$\\
+$01$ & $0{,}05$ & $0{,}25$ & $-0{,}20$\\
+$10$ & $0{,}05$ & $0{,}25$ & $-0{,}20$\\
+$11$ & $0{,}45$ & $0{,}25$ & $+0{,}20$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La massa che manca sui due vertici della diagonale ricompare sui due vertici opposti.}}
+\end{PaginaACQ}
+\note{Proviamo a generare le due colonne separatamente, rispettando le frequenze appena calcolate.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-008] — La distanza di variazione totale
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{La distanza di variazione totale}{m22.book8}
+\begin{frame}[label=m22-008]{La distanza di variazione totale}
+\begin{PaginaACQ}
+\IntestazioneACQ{8}
+\TitoloACQ{La somma degli scarti assoluti conta due volte la massa che dobbiamo spostare per passare da una legge all’altra.}
+\TestoACQ{373}{640}{Definiamo $\mathrm{TV}(P,U)=\tfrac12\sum_x\lvert P(x)-U(x)\rvert$. Ognuno dei quattro termini vale $0{,}20$, quindi la distanza è $4(0{,}20)/2=0{,}40$.}
+\Grafico{m22:transport}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Possiamo trasferire $0{,}20$ da $01$ a $00$ e altrettanto da $10$ a $11$, lasciando inalterato il primo bit.}}
+\end{PaginaACQ}
+\note{La somma degli scarti assoluti conta due volte la massa che dobbiamo spostare per passare da una legge all’altra.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-009] — L’evento che distingue le due leggi
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{L’evento che distingue le due leggi}{m22.book9}
+\begin{frame}[label=m22-009]{L’evento che distingue le due leggi}
+\begin{PaginaACQ}
+\IntestazioneACQ{9}
+\TitoloACQ{Chiamiamo $E$ l’evento di accordo, formato dalle stringhe $00$ e $11$.}
+\TestoACQ{334.5}{563}{La sua probabilità passa da $U(E)=0{,}25+0{,}25=0{,}50$ a $P(E)=0{,}45+0{,}45=0{,}90$. La differenza è esattamente la distanza di pagina 8.}
+\TestoACQ{943.5}{565}{Per qualunque evento sommiamo alcuni degli scarti con segno. Il massimo si raggiunge includendo tutti gli scarti positivi. La somma di quelli negativi ha uguale valore assoluto perché il totale è zero.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La variazione totale coincide con la massima differenza di probabilità su un evento.}}
+\end{PaginaACQ}
+\note{Chiamiamo $E$ l’evento di accordo, formato dalle stringhe $00$ e $11$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-010] — La parità come osservabile
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{La parità come osservabile}{m22.book10}
+\begin{frame}[label=m22-010]{La parità come osservabile}
+\begin{PaginaACQ}
+\IntestazioneACQ{10}
+\TitoloACQ{Ai bit $A,B$ associamo i segni $z_A=(-1)^A$ e $z_B=(-1)^B$, come per le misure di Pauli.}
+\TestoACQ{373}{640}{Il prodotto vale $+1$ quando i bit concordano e $-1$ altrimenti. Sotto $P$ la media è $0{,}9-0{,}1=0{,}8$. Sotto $U$ troviamo $0{,}5-0{,}5=0$.}
+\Grafico{m22:parity}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I due segni hanno media zero e varianza uno. La media del prodotto è quindi anche la loro correlazione.}}
+\end{PaginaACQ}
+\note{Ai bit $A,B$ associamo i segni $z_A=(-1)^A$ e $z_B=(-1)^B$, come per le misure di Pauli.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-011] — La probabilità di inversione
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{La probabilità di inversione}{m22.book11}
+\begin{frame}[label=m22-011]{La probabilità di inversione}
+\begin{PaginaACQ}
+\IntestazioneACQ{11}
+\TitoloACQ{Per rendere regolabile la correlazione introduciamo un secondo bit $F$, indipendente da $A$, con probabilità $q$ di valere uno.}
+\TestoACQ{334.5}{563}{Estraiamo $A$ con probabilità uguali e poniamo $B=A\oplus F$, dove $\oplus$ indica la somma modulo due. Se $F=0$ copiamo il primo bit, se $F=1$ lo invertiamo.}
+\TestoACQ{943.5}{565}{Le due stringhe concordi richiedono $F=0$, ciascuna con un diverso valore di $A$. Perciò la legge è \[Q_q=\tfrac12(1-q,q,q,1-q).\] La somma vale $(1-q)+q=1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il generatore classico richiede un bit equo e una decisione indipendente di inversione.}}
+\end{PaginaACQ}
+\note{Per rendere regolabile la correlazione introduciamo un secondo bit $F$, indipendente da $A$, con probabilità $q$ di valere uno.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-012] — Una famiglia di distribuzioni
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{Una famiglia di distribuzioni}{m22.book12}
+\begin{frame}[label=m22-012]{Una famiglia di distribuzioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{12}
+\TitoloACQ{Al variare di $q$ fra zero e uno, la massa complessiva sulle stringhe discordi cresce da zero a uno.}
+\TestoACQ{373}{640}{Rappresentiamo ogni legge della famiglia con le coordinate $Q_q(E)=1-q$ e $Q_q(E^c)=q$. Ogni punto del segmento ha marginali eque. Il bersaglio corrisponde a $q=0{,}1$, il modello indipendente a $q=0{,}5$.}
+\Grafico{m22:simplex}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In queste coordinate riuniamo stringhe equiprobabili. Per una legge arbitraria perderemmo informazione.}}
+\end{PaginaACQ}
+\note{Al variare di $q$ fra zero e uno, la massa complessiva sulle stringhe discordi cresce da zero a uno.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-013] — La distanza lungo il segmento
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{La distanza lungo il segmento}{m22.book13}
+\begin{frame}[label=m22-013]{La distanza lungo il segmento}
+\begin{PaginaACQ}
+\IntestazioneACQ{13}
+\TitoloACQ{Confrontiamo ora $Q_q$ e $P=Q_{0{,}1}$ senza fissare in anticipo il valore di $q$.}
+\TestoACQ{334.5}{563}{In ogni casella la differenza assoluta vale $\lvert q-0{,}1\rvert/2$. Sommando le quattro differenze e dividendo per due otteniamo $\mathrm{TV}(P,Q_q)=\lvert q-0{,}1\rvert$.}
+\TestoACQ{943.5}{565}{La correlazione vale $(1-q)-q=1-2q$. Per $q=0{,}25$ troviamo correlazione $0{,}5$ e distanza $0{,}15$. La correlazione bersaglio differisce di $0{,}8-0{,}5=0{,}3$, il doppio della distanza.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Misurando la frequenza di disaccordo conosciamo tutta la legge, purché valga la simmetria assunta.}}
+\end{PaginaACQ}
+\note{Confrontiamo ora $Q_q$ e $P=Q_{0{,}1}$ senza fissare in anticipo il valore di $q$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-014] — Esercizio 1. Due accordi di frequenza diversa
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{Esercizio 1. Due accordi di frequenza diversa}{m22.book14}
+\begin{frame}[label=m22-014]{Esercizio 1. Due accordi di frequenza diversa}
+\begin{PaginaACQ}
+\IntestazioneACQ{14}
+\TitoloACQ{Consideriamo un secondo archivio di mille coppie, con conteggi $500,50,50,400$ nell’ordine consueto.}
+\TestoACQ{334.5}{563}{Calcolare le due probabilità marginali di leggere zero e la probabilità complessiva di disaccordo. Stabilire se una scelta di $q$ consenta al generatore di pagina 11 di riprodurre l’intero archivio.}
+\TestoACQ{943.5}{565}{Confrontare la nuova legge $R$ con $P$, prima attraverso l’evento di accordo e poi attraverso la variazione totale. Individuare un evento che realizzi il massimo scarto.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il confronto riguarda l’intera distribuzione delle quattro stringhe.\quad \hyperlink{m22-015}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Consideriamo un secondo archivio di mille coppie, con conteggi $500,50,50,400$ nell’ordine consueto.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-015] — Soluzione 1. L’informazione persa sommando
+\renewcommand{\ParteCorrente}{LE FREQUENZE DELLE COPPIE}
+\pdfbookmark[1]{Soluzione 1. L’informazione persa sommando}{m22.book15}
+\begin{frame}[label=m22-015]{Soluzione 1. L’informazione persa sommando}
+\begin{PaginaACQ}
+\IntestazioneACQ{15}
+\TitoloACQ{Le due marginali valgono $R(A=0)=0{,}50+0{,}05=0{,}55$ e $R(B=0)=0{,}50+0{,}05=0{,}55$.}
+\TestoACQ{334.5}{563}{I disaccordi hanno frequenza $0{,}05+0{,}05=0{,}10$. Il modello con $q=0{,}10$ riproduce questo dato, ma assegna a $00$ e $11$ la stessa probabilità. Nessun valore del parametro elimina tale vincolo.}
+\TestoACQ{943.5}{565}{L’accordo ha probabilità $0{,}90$ in entrambi gli archivi. Gli scarti sono $(0{,}05,0,0,-0{,}05)$, quindi la distanza è $0{,}05$. L’evento formato dal solo $00$ la realizza.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Costruiamo ora un circuito che abbia esattamente la simmetria della prima legge.\quad \hyperlink{m22-014}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Le due marginali valgono $R(A=0)=0{,}50+0{,}05=0{,}55$ e $R(B=0)=0{,}50+0{,}05=0{,}55$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% CAPITOLO 02 — IL GENERATORE DI BORN
+% SLIDE [m22-016] — Un generatore di Born a due qubit
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[0]{Un generatore di Born a due qubit}{m22.book16}
+\begin{frame}[label=m22-016]{Un generatore di Born a due qubit}
+\begin{PaginaACQ}
+\IntestazioneACQ{16}
+\TitoloACQ{Prepariamo ogni volta $\ket{00}$ e leggiamo il filo superiore come bit più significativo.}
+\TestoACQ{373}{640}{La porta di Hadamard sul primo filo prepara le due alternative di $A$. Sul secondo, una rotazione attorno a $Y$ regola il peso dell’inversione. La CNOT usa il primo filo come controllo.}
+\Grafico{m22:circuit}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La regola di Born assegna a ciascuna stringa il modulo quadrato della sua ampiezza finale.}}
+\end{PaginaACQ}
+\note{Prepariamo ogni volta $\ket{00}$ e leggiamo il filo superiore come bit più significativo.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-017] — La rotazione del secondo filo
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{La rotazione del secondo filo}{m22.book17}
+\begin{frame}[label=m22-017]{La rotazione del secondo filo}
+\begin{PaginaACQ}
+\IntestazioneACQ{17}
+\TitoloACQ{Scegliamo l’angolo $\varphi$ in radianti e scriviamo $c=\cos(\varphi/2)$ e $s=\sin(\varphi/2)$.}
+\TestoACQ{373}{640}{Nella base $\ket0,\ket1$ la porta è \[R_y(\varphi)=\mat{c&-s\\s&c}.\] Le colonne hanno norma uno e prodotto interno $-cs+sc=0$.}
+\Grafico{m22:rotation}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Sul vettore iniziale $\ket0$ agisce la prima colonna, perciò la probabilità di inversione è $q=s^2$.}}
+\end{PaginaACQ}
+\note{Scegliamo l’angolo $\varphi$ in radianti e scriviamo $c=\cos(\varphi/2)$ e $s=\sin(\varphi/2)$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-018] — Le quattro ampiezze prima del controllo
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{Le quattro ampiezze prima del controllo}{m22.book18}
+\begin{frame}[label=m22-018]{Le quattro ampiezze prima del controllo}
+\begin{PaginaACQ}
+\IntestazioneACQ{18}
+\TitoloACQ{Il primo filo si trova in $\ket+= (\ket0+\ket1)/\sqrt2$ e il secondo in $c\ket0+s\ket1$.}
+\TestoACQ{334.5}{563}{Distribuendo il prodotto tensoriale, dal primo termine di $\ket+$ provengono $c\ket{00}/\sqrt2$ e $s\ket{01}/\sqrt2$. Dal secondo provengono $c\ket{10}/\sqrt2$ e $s\ket{11}/\sqrt2$.}
+\TestoACQ{943.5}{565}{Il vettore colonna ha componenti $(c,s,c,s)^{\mathsf T}/\sqrt2$. La somma dei moduli quadrati vale $(c^2+s^2+c^2+s^2)/2=1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una lettura in questa fase produrrebbe due bit indipendenti con probabilità di uno pari a $1/2$ e $q$.}}
+\end{PaginaACQ}
+\note{Il primo filo si trova in $\ket+= (\ket0+\ket1)/\sqrt2$ e il secondo in $c\ket0+s\ket1$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-019] — L’azione della CNOT su ciascun ramo
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{L’azione della CNOT su ciascun ramo}{m22.book19}
+\begin{frame}[label=m22-019]{L’azione della CNOT su ciascun ramo}
+\begin{PaginaACQ}
+\IntestazioneACQ{19}
+\TitoloACQ{La porta trasforma $\ket{a,b}$ in $\ket{a,a\oplus b}$ e conserva le ampiezze associate ai rami.}
+\TestoACQ{373}{640}{Con controllo zero i primi due termini restano fermi. Con controllo uno, $\ket{10}$ passa a $\ket{11}$ e $\ket{11}$ passa a $\ket{10}$. La permutazione è la propria inversa e conserva i prodotti interni.}
+\Grafico{m22:swap}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Dopo lo scambio il vettore è $(c,s,s,c)^{\mathsf T}/\sqrt2$.}}
+\end{PaginaACQ}
+\note{La porta trasforma $\ket{a,b}$ in $\ket{a,a\oplus b}$ e conserva le ampiezze associate ai rami.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-020] — La legge delle letture
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{La legge delle letture}{m22.book20}
+\begin{frame}[label=m22-020]{La legge delle letture}
+\begin{PaginaACQ}
+\IntestazioneACQ{20}
+\TitoloACQ{Applichiamo la regola di Born allo stato $\ket{\psi_\varphi}=(c\ket{00}+s\ket{01}+s\ket{10}+c\ket{11})/\sqrt2$.}
+\TestoACQ{334.5}{563}{Le probabilità esterne sono $c^2/2=(1-q)/2$. Quelle interne sono $s^2/2=q/2$. Ritroviamo la legge $Q_q$ simulabile con una moneta e un’inversione indipendente.}
+\TestoACQ{943.5}{565}{Per $\varphi=\pi/3$ abbiamo $s=1/2$ e $c=\sqrt3/2$. La legge è $(3/8,1/8,1/8,3/8)$. I disaccordi pesano $1/4$, come nell’esempio di pagina 13.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un circuito che consente di estrarre campioni può avere una descrizione classica altrettanto semplice.}}
+\end{PaginaACQ}
+\note{Applichiamo la regola di Born allo stato $\ket{\psi_\varphi}=(c\ket{00}+s\ket{01}+s\ket{10}+c\ket{11})/\sqrt2$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-021] — L’angolo che riproduce l’archivio
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{L’angolo che riproduce l’archivio}{m22.book21}
+\begin{frame}[label=m22-021]{L’angolo che riproduce l’archivio}
+\begin{PaginaACQ}
+\IntestazioneACQ{21}
+\TitoloACQ{Sul tratto $0\leq\varphi\leq\pi$ la funzione $q=\sin^2(\varphi/2)$ cresce da zero a uno.}
+\TestoACQ{373}{640}{Vogliamo $s^2=0{,}1$. Su questo intervallo $s$ è positivo all’interno, dunque $\varphi_*=2\arcsin\sqrt{0{,}1}\simeq0{,}64350$. Ne segue $c=\sqrt{0{,}9}=3/\sqrt{10}$.}
+\Grafico{m22:qangle}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le ampiezze sono $(3,1,1,3)^{\mathsf T}/\sqrt{20}$. Elevandole al quadrato riotteniamo i quattro pesi.}}
+\end{PaginaACQ}
+\note{Sul tratto $0\leq\varphi\leq\pi$ la funzione $q=\sin^2(\varphi/2)$ cresce da zero a uno.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-022] — Lo stato ridotto del primo filo
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{Lo stato ridotto del primo filo}{m22.book22}
+\begin{frame}[label=m22-022]{Lo stato ridotto del primo filo}
+\begin{PaginaACQ}
+\IntestazioneACQ{22}
+\TitoloACQ{Per distinguere la preparazione coerente dal sorteggio classico esaminiamo anche gli elementi fuori diagonale.}
+\TestoACQ{334.5}{563}{Raccogliamo le ampiezze in $M=\mat{c&s\\s&c}/\sqrt2$, con righe indicizzate da $A$. La traccia sul secondo filo dà $\rho_A=MM^\dagger$. La diagonale vale $(c^2+s^2)/2=1/2$.}
+\TestoACQ{943.5}{565}{Il prodotto della prima riga con la seconda coniugata vale $(cs+sc)/2=cs$. Anche l’elemento simmetrico vale $cs$ perché le ampiezze sono reali. Al bersaglio $cs=3/10$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le probabilità del primo bit restano uguali anche quando cambia la coerenza $cs$.}}
+\end{PaginaACQ}
+\note{Per distinguere la preparazione coerente dal sorteggio classico esaminiamo anche gli elementi fuori diagonale.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-023] — L’entanglement della preparazione
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{L’entanglement della preparazione}{m22.book23}
+\begin{frame}[label=m22-023]{L’entanglement della preparazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{23}
+\TitoloACQ{La matrice $\rho_A$ agisce sui vettori $(1,\pm1)^{\mathsf T}/\sqrt2$ con autovalori $1/2\pm cs$.}
+\TestoACQ{373}{640}{Al bersaglio gli autovalori valgono $0{,}8$ e $0{,}2$. La purezza è $0{,}8^2+0{,}2^2=0{,}68$. Poiché lo stato congiunto è puro, il rango due dello stato ridotto dimostra che i fili sono entangled.}
+\Grafico{m22:purity}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $\varphi=\pi/2$ il rango scende a uno e la CNOT lascia invariato lo stato prodotto $\ket{++}$.}}
+\end{PaginaACQ}
+\note{La matrice $\rho_A$ agisce sui vettori $(1,\pm1)^{\mathsf T}/\sqrt2$ con autovalori $1/2\pm cs$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-024] — Una fase invisibile nella base di calcolo
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{Una fase invisibile nella base di calcolo}{m22.book24}
+\begin{frame}[label=m22-024]{Una fase invisibile nella base di calcolo}
+\begin{PaginaACQ}
+\IntestazioneACQ{24}
+\TitoloACQ{Applichiamo $Z$ al primo qubit dopo la CNOT. Le ultime due ampiezze cambiano segno.}
+\TestoACQ{334.5}{563}{I vettori $(3,1,1,3)^{\mathsf T}/\sqrt{20}$ e $(3,1,-1,-3)^{\mathsf T}/\sqrt{20}$ danno le stesse frequenze. Il loro prodotto interno è $(9+1-1-9)/20=0$.}
+\TestoACQ{943.5}{565}{Una fase globale avrebbe moltiplicato tutte le componenti per lo stesso numero di modulo uno. Qui le prime due restano intatte, mentre le altre acquistano una fase relativa di $\pi$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La stessa distribuzione di stringhe è compatibile perfino con due stati puri ortogonali.}}
+\end{PaginaACQ}
+\note{Applichiamo $Z$ al primo qubit dopo la CNOT. Le ultime due ampiezze cambiano segno.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-025] — La lettura del prodotto di due operatori X
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{La lettura del prodotto di due operatori X}{m22.book25}
+\begin{frame}[label=m22-025]{La lettura del prodotto di due operatori X}
+\begin{PaginaACQ}
+\IntestazioneACQ{25}
+\TitoloACQ{L’operatore $X\otimes X$ scambia $00$ con $11$ e $01$ con $10$.}
+\TestoACQ{373}{640}{Sul vettore iniziale di pagina 24 le ampiezze scambiate sono uguali. Lo stato resta invariato e l’autovalore è $+1$. Dopo la porta $Z$ gli scambi restituiscono l’opposto del vettore e l’autovalore è $-1$.}
+\Grafico{m22:xx}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per leggere il prodotto basta misurare ciascun qubit in base $X$ e moltiplicare i due segni.}}
+\end{PaginaACQ}
+\note{L’operatore $X\otimes X$ scambia $00$ con $11$ e $01$ con $10$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-026] — Esercizio 2. Il circuito inverso
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{Esercizio 2. Il circuito inverso}{m22.book26}
+\begin{frame}[label=m22-026]{Esercizio 2. Il circuito inverso}
+\begin{PaginaACQ}
+\IntestazioneACQ{26}
+\TitoloACQ{Due sorgenti sono equiprobabili. Una prepara $\ket{\psi_{\varphi_*}}$, l’altra prepara i vettori della base con legge $P$.}
+\TestoACQ{334.5}{563}{Applichiamo l’inverso del circuito di pagina 16 e annunciamo la prima sorgente se leggiamo $00$. Calcolare la probabilità di questa lettura per ciascuna sorgente.}
+\TestoACQ{943.5}{565}{Nella seconda preparazione occorre mediare le probabilità condizionate alle quattro stringhe. Determinare il successo della regola e confrontarlo con una scelta casuale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le preparazioni hanno la stessa diagonale nella base di calcolo.\quad \hyperlink{m22-027}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Due sorgenti sono equiprobabili. Una prepara $\ket{\psi_{\varphi_*}}$, l’altra prepara i vettori della base con legge $P$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-027] — Soluzione 2. La probabilità di ritorno
+\renewcommand{\ParteCorrente}{IL GENERATORE DI BORN}
+\pdfbookmark[1]{Soluzione 2. La probabilità di ritorno}{m22.book27}
+\begin{frame}[label=m22-027]{Soluzione 2. La probabilità di ritorno}
+\begin{PaginaACQ}
+\IntestazioneACQ{27}
+\TitoloACQ{L’inverso applica prima la CNOT, poi $H$ e $R_y(-\varphi_*)$ sui due fili. Lo stato puro torna a $\ket{00}$ con certezza.}
+\TestoACQ{334.5}{563}{Per un ingresso $\ket x$ il ritorno ha probabilità $\lvert\ip{\psi_{\varphi_*}}{x}\rvert^2=P(x)$. Pesando con la probabilità di preparare $x$ troviamo $2(0{,}45)^2+2(0{,}05)^2=0{,}41$.}
+\TestoACQ{943.5}{565}{Con la miscela indoviniamo quando il ritorno manca, cioè con probabilità $0{,}59$. Il successo medio è $(1+0{,}59)/2=0{,}795$, superiore a $0{,}5$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Al termine del modulo confronteremo questa misura con la migliore consentita dalla meccanica quantistica.\quad \hyperlink{m22-026}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{L’inverso applica prima la CNOT, poi $H$ e $R_y(-\varphi_*)$ sui due fili. Lo stato puro torna a $\ket{00}$ con certezza.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% CAPITOLO 03 — LA VEROSIMIGLIANZA
+% SLIDE [m22-028] — La verosimiglianza del campione
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[0]{La verosimiglianza del campione}{m22.book28}
+\begin{frame}[label=m22-028]{La verosimiglianza del campione}
+\begin{PaginaACQ}
+\IntestazioneACQ{28}
+\TitoloACQ{Torniamo alle mille osservazioni e supponiamo che siano estrazioni indipendenti dalla stessa legge $Q_q$.}
+\TestoACQ{334.5}{563}{Ciascuna delle $900$ coppie concordi contribuisce con $(1-q)/2$ alla probabilità della sequenza. Ciascuna delle $100$ discordi contribuisce con $q/2$. Moltiplicando troviamo $L(q)=2^{-1000}(1-q)^{900}q^{100}$.}
+\TestoACQ{943.5}{565}{Se conserviamo soltanto i conteggi, dobbiamo ancora moltiplicare per il numero degli ordinamenti possibili, $1000!/(450!^2\,50!^2)$. Questo fattore è indipendente da $q$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La verosimiglianza confronta valori del parametro tenendo fisso il campione osservato.}}
+\end{PaginaACQ}
+\note{Torniamo alle mille osservazioni e supponiamo che siano estrazioni indipendenti dalla stessa legge $Q_q$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-029] — La perdita logaritmica
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{La perdita logaritmica}{m22.book29}
+\begin{frame}[label=m22-029]{La perdita logaritmica}
+\begin{PaginaACQ}
+\IntestazioneACQ{29}
+\TitoloACQ{Per evitare prodotti molto piccoli usiamo il logaritmo naturale e dividiamo per il numero di osservazioni.}
+\TestoACQ{334.5}{563}{La perdita media della sequenza è $\ell(q)=-\ln L(q)/1000$. Raccogliendo i termini otteniamo \[\ell(q)=\ln2-0{,}9\ln(1-q)-0{,}1\ln q.\]}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cc}\toprule
+\blu{$q$} & \blu{$\ell(q)$}\\\midrule
+$0{,}01$ & $1{,}16271$\\
+$0{,}10$ & $1{,}01823$\\
+$0{,}25$ & $1{,}09069$\\
+$0{,}50$ & $1{,}38629$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il termine $\ln2$ è il costo medio, in nat, di specificare il primo bit equo.}}
+\end{PaginaACQ}
+\note{Per evitare prodotti molto piccoli usiamo il logaritmo naturale e dividiamo per il numero di osservazioni.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-030] — Il minimo interno
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{Il minimo interno}{m22.book30}
+\begin{frame}[label=m22-030]{Il minimo interno}
+\begin{PaginaACQ}
+\IntestazioneACQ{30}
+\TitoloACQ{Per $0<q<1$ la derivata è $\ell'(q)=0{,}9/(1-q)-0{,}1/q$.}
+\TestoACQ{373}{640}{Portando a denominatore comune, il numeratore diventa $0{,}9q-0{,}1(1-q)=q-0{,}1$. La pendenza è negativa prima di $0{,}1$ e positiva dopo. Agli estremi la perdita diverge.}
+\Grafico{m22:loss}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il minimo è unico in $q$. Per l’angolo scegliamo il rappresentante di pagina 21 nell’intervallo $[0,\pi]$.}}
+\end{PaginaACQ}
+\note{Per $0<q<1$ la derivata è $\ell'(q)=0{,}9/(1-q)-0{,}1/q$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-031] — La perdita come costo di una codifica
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{La perdita come costo di una codifica}{m22.book31}
+\begin{frame}[label=m22-031]{La perdita come costo di una codifica}
+\begin{PaginaACQ}
+\IntestazioneACQ{31}
+\TitoloACQ{Per una legge $P$ definiamo l’entropia in nat come $H(P)=-\sum_xP(x)\ln P(x)$, con $0\ln0=0$.}
+\TestoACQ{334.5}{563}{Il valore minimo di pagina 30 è $-0{,}9\ln0{,}45-0{,}1\ln0{,}05\simeq1{,}01823$. La legge uniforme assegna a ogni coppia un costo $-\ln0{,}25=\ln4\simeq1{,}38629$.}
+\TestoACQ{943.5}{565}{La differenza media vale $1{,}38629-1{,}01823\simeq0{,}36806$ nat per coppia. Qui usiamo lunghezze ideali di informazione, che diventano bit dividendo per $\ln2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Questo costo in eccesso misura quanto si perde ignorando la dipendenza fra i due bit.}}
+\end{PaginaACQ}
+\note{Per una legge $P$ definiamo l’entropia in nat come $H(P)=-\sum_xP(x)\ln P(x)$, con $0\ln0=0$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-032] — La divergenza di Kullback e Leibler
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{La divergenza di Kullback e Leibler}{m22.book32}
+\begin{frame}[label=m22-032]{La divergenza di Kullback e Leibler}
+\begin{PaginaACQ}
+\IntestazioneACQ{32}
+\TitoloACQ{Sottraiamo l’entropia dalla perdita media calcolata con una legge candidata $Q$.}
+\TestoACQ{373}{640}{Per ogni stringa di peso positivo resta $P(x)\ln[P(x)/Q(x)]$. La somma è $\rel{P}{Q}$. Per $Q=U$ i rapporti sono $1{,}8$ sui due accordi e $0{,}2$ sui due disaccordi.}
+\Grafico{m22:kl}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La somma è $0{,}9\ln1{,}8+0{,}1\ln0{,}2\simeq0{,}36806$. Un singolo contributo può essere negativo.}}
+\end{PaginaACQ}
+\note{Sottraiamo l’entropia dalla perdita media calcolata con una legge candidata $Q$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-033] — L’ordine delle distribuzioni
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{L’ordine delle distribuzioni}{m22.book33}
+\begin{frame}[label=m22-033]{L’ordine delle distribuzioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{33}
+\TitoloACQ{La disuguaglianza $\ln t\leq t-1$ per $t>0$ discende dalla concavità del logaritmo e dalla tangente in uno.}
+\TestoACQ{334.5}{563}{Sostituendo $t=Q(x)/P(x)$ e sommando su $P(x)>0$ otteniamo $\rel{P}{Q}\geq1-\sum_{P(x)>0}Q(x)\geq0$. Se $Q$ annulla una stringa osservabile sotto $P$, la divergenza è infinita.}
+\TestoACQ{943.5}{565}{Invertendo le leggi dell’esempio troviamo $\rel{U}{P}=0{,}5\ln(5/9)+0{,}5\ln5\simeq0{,}51083$. Ora accordi e disaccordi hanno lo stesso peso nel calcolo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il verso della divergenza dipende dalla sorgente che fornisce gli esempi.}}
+\end{PaginaACQ}
+\note{La disuguaglianza $\ln t\leq t-1$ per $t>0$ discende dalla concavità del logaritmo e dalla tangente in uno.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-034] — L’incertezza sul parametro appreso
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{L’incertezza sul parametro appreso}{m22.book34}
+\begin{frame}[label=m22-034]{L’incertezza sul parametro appreso}
+\begin{PaginaACQ}
+\IntestazioneACQ{34}
+\TitoloACQ{Se il vero parametro è $q_0$, il numero $K$ di disaccordi su $N$ coppie indipendenti è binomiale.}
+\TestoACQ{373}{640}{La stima di massima verosimiglianza è $\hat q=K/N$. Ha media $q_0$ e varianza $q_0(1-q_0)/N$. Con $q_0=0{,}1$ e $N=1000$ lo scarto tipo è $\sqrt{0{,}09/1000}\simeq0{,}00949$.}
+\Grafico{m22:se}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Lo stesso archivio può essere un bersaglio fissato oppure un campione casuale, secondo la domanda statistica.}}
+\end{PaginaACQ}
+\note{Se il vero parametro è $q_0$, il numero $K$ di disaccordi su $N$ coppie indipendenti è binomiale.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-035] — La sensibilità dell’angolo
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{La sensibilità dell’angolo}{m22.book35}
+\begin{frame}[label=m22-035]{La sensibilità dell’angolo}
+\begin{PaginaACQ}
+\IntestazioneACQ{35}
+\TitoloACQ{La funzione inversa $\varphi(q)=2\arcsin\sqrt q$ trasforma l’errore sulla frequenza in un errore angolare.}
+\TestoACQ{334.5}{563}{Per $0<q<1$ la derivata è $1/\sqrt{q(1-q)}$. Vicino a $0{,}1$ vale $1/0{,}3$. Uno scarto di $0{,}00949$ si traduce al primo ordine in circa $0{,}03162$ radianti.}
+\TestoACQ{943.5}{565}{Moltiplicando la derivata per lo scarto tipo di pagina 34 si semplificano i fattori dipendenti da $q_0$. Rimane $1/\sqrt N$, purché l’approssimazione lineare sia adeguata.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Vicino a zero o a uno la derivata cresce senza limite e il campione può cadere proprio sul bordo.}}
+\end{PaginaACQ}
+\note{La funzione inversa $\varphi(q)=2\arcsin\sqrt q$ trasforma l’errore sulla frequenza in un errore angolare.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-036] — L’assenza di un evento nel campione
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{L’assenza di un evento nel campione}{m22.book36}
+\begin{frame}[label=m22-036]{L’assenza di un evento nel campione}
+\begin{PaginaACQ}
+\IntestazioneACQ{36}
+\TitoloACQ{Con appena dieci coppie e $q_0=0{,}1$ la probabilità di non vedere alcun disaccordo è $0{,}9^{10}\simeq0{,}34868$.}
+\TestoACQ{334.5}{563}{In quel caso la massima verosimiglianza sceglie $\hat q=0$. Sul campione la perdita vale $\ln2$, ma alla prima coppia discorde di prova il modello assegna probabilità zero.}
+\TestoACQ{943.5}{565}{Una scelta possibile assegna un conteggio aggiuntivo a ciascuno dei due eventi, accordo e disaccordo. La frequenza regolarizzata diventa $(0+1)/(10+2)=1/12$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La regolarizzazione modifica il criterio di stima e deve essere stabilita prima di osservare il test.}}
+\end{PaginaACQ}
+\note{Con appena dieci coppie e $q_0=0{,}1$ la probabilità di non vedere alcun disaccordo è $0{,}9^{10}\simeq0{,}34868$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-037] — La perdita su nuove coppie
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{La perdita su nuove coppie}{m22.book37}
+\begin{frame}[label=m22-037]{La perdita su nuove coppie}
+\begin{PaginaACQ}
+\IntestazioneACQ{37}
+\TitoloACQ{Supponiamo che un campione indipendente di cento coppie contenga quattordici disaccordi.}
+\TestoACQ{334.5}{563}{Per il modello già scelto, con $q=0{,}1$, la perdita di prova è $\ln2-0{,}86\ln0{,}9-0{,}14\ln0{,}1\simeq1{,}10612$. Il generatore indipendente paga ancora $\ln4\simeq1{,}38629$.}
+\TestoACQ{943.5}{565}{Se adattassimo il parametro alle nuove frequenze, con $q=0{,}14$ la perdita scenderebbe a circa $1{,}09811$. Avremmo usato le stesse osservazioni per scegliere e valutare la regola.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Conserviamo il primo valore per il confronto sul test, come nel protocollo del Modulo 21.}}
+\end{PaginaACQ}
+\note{Supponiamo che un campione indipendente di cento coppie contenga quattordici disaccordi.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-038] — Esercizio 3. La curvatura al minimo
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{Esercizio 3. La curvatura al minimo}{m22.book38}
+\begin{frame}[label=m22-038]{Esercizio 3. La curvatura al minimo}
+\begin{PaginaACQ}
+\IntestazioneACQ{38}
+\TitoloACQ{Nel campione iniziale la frequenza di disaccordo è $0{,}1$.}
+\TestoACQ{334.5}{563}{Derivare una seconda volta la perdita di pagina 30 e valutarne la curvatura rispetto a $q$ nel minimo. Trasformare poi la derivata seconda passando a $\varphi$ con $q=\sin^2(\varphi/2)$.}
+\TestoACQ{943.5}{565}{Usare lo sviluppo quadratico per prevedere di quanto aumenta la perdita media se spostiamo l’angolo di $0{,}02$ radianti. Verificare la previsione sostituendo nella funzione originale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La curvatura dipende dalla coordinata scelta.\quad \hyperlink{m22-039}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Nel campione iniziale la frequenza di disaccordo è $0{,}1$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-039] — Soluzione 3. La curvatura in radianti
+\renewcommand{\ParteCorrente}{LA VEROSIMIGLIANZA}
+\pdfbookmark[1]{Soluzione 3. La curvatura in radianti}{m22.book39}
+\begin{frame}[label=m22-039]{Soluzione 3. La curvatura in radianti}
+\begin{PaginaACQ}
+\IntestazioneACQ{39}
+\TitoloACQ{La derivata seconda è $0{,}9/(1-q)^2+0{,}1/q^2$. Nel minimo vale $1/0{,}9+1/0{,}1=100/9$.}
+\TestoACQ{334.5}{563}{Poiché $dq/d\varphi=\sin\varphi/2$ vale $0{,}3$ e $\ell'(0{,}1)=0$, la regola della catena dà $(100/9)(0{,}3)^2+0=1$ come derivata seconda rispetto all’angolo.}
+\TestoACQ{943.5}{565}{L’aumento previsto è $(0{,}02)^2/2=0{,}00020$. Con $q=\sin^2[(\varphi_*+0{,}02)/2]$ la differenza rispetto al minimo è circa $0{,}000198$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per calcolare la perdita abbiamo usato probabilità note. Un generatore implicito offre anzitutto campioni.\quad \hyperlink{m22-038}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{La derivata seconda è $0{,}9/(1-q)^2+0{,}1/q^2$. Nel minimo vale $1/0{,}9+1/0{,}1=100/9$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% CAPITOLO 04 — IL CONFRONTO FRA DISTRIBUZIONI
+% SLIDE [m22-040] — Il confronto fra generatori impliciti
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[0]{Il confronto fra generatori impliciti}{m22.book40}
+\begin{frame}[label=m22-040]{Il confronto fra generatori impliciti}
+\begin{PaginaACQ}
+\IntestazioneACQ{40}
+\TitoloACQ{Un modello implicito genera campioni. La probabilità di una data stringa può essere difficile da calcolare.}
+\TestoACQ{373}{640}{Per ogni $x$ scegliamo un vettore di caratteristiche $\Phi(x)$ e confrontiamo le medie $\mu_P=\sum_xP(x)\Phi(x)$ e $\mu_Q=\sum_xQ(x)\Phi(x)$. Il disegno usa soltanto i due eventi accordo e disaccordo.}
+\Grafico{m22:means}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La distanza fra le medie dipende dalle caratteristiche scelte per rappresentare le stringhe.}}
+\end{PaginaACQ}
+\note{Un modello implicito genera campioni. La probabilità di una data stringa può essere difficile da calcolare.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-041] — Il massimo scarto fra medie
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{Il massimo scarto fra medie}{m22.book41}
+\begin{frame}[label=m22-041]{Il massimo scarto fra medie}
+\begin{PaginaACQ}
+\IntestazioneACQ{41}
+\TitoloACQ{A ogni versore $w$ associamo la funzione reale $f_w(x)=w^{\mathsf T}\Phi(x)$.}
+\TestoACQ{373}{640}{La differenza fra le sue due attese è $w^{\mathsf T}(\mu_P-\mu_Q)$. Per Cauchy e Schwarz il valore assoluto è al più $\norm{\mu_P-\mu_Q}$. Se la differenza è diversa da zero, basta orientare $w$ nella sua direzione per raggiungere il limite.}
+\Grafico{m22:witness}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La massima discrepanza fra medie, o MMD, è questa norma. Se le medie coincidono ogni proiezione dà zero.}}
+\end{PaginaACQ}
+\note{A ogni versore $w$ associamo la funzione reale $f_w(x)=w^{\mathsf T}\Phi(x)$.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-042] — Un kernel per confrontare le stringhe
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{Un kernel per confrontare le stringhe}{m22.book42}
+\begin{frame}[label=m22-042]{Un kernel per confrontare le stringhe}
+\begin{PaginaACQ}
+\IntestazioneACQ{42}
+\TitoloACQ{Il prodotto interno $k(x,y)=\Phi(x)^{\mathsf T}\Phi(y)$ consente di calcolare la norma senza scrivere le coordinate.}
+\TestoACQ{334.5}{563}{Espandendo il quadrato otteniamo $\mu_P^{\mathsf T}\mu_P+\mu_Q^{\mathsf T}\mu_Q-2\mu_P^{\mathsf T}\mu_Q$. Per il primo termine la somma è $\sum_{x,y}P(x)P(y)k(x,y)$.}
+\TestoACQ{943.5}{565}{Con $X,X'$ indipendenti di legge $P$ e $Y,Y'$ indipendenti di legge $Q$, tutti indipendenti fra loro, la MMD al quadrato vale \[E k(X,X')+E k(Y,Y')-2E k(X,Y).\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per stimare ciascun termine possiamo campionare coppie e valutarne il kernel.}}
+\end{PaginaACQ}
+\note{Il prodotto interno $k(x,y)=\Phi(x)^{\mathsf T}\Phi(y)$ consente di calcolare la norma senza scrivere le coordinate.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-043] — Il kernel di uguaglianza
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{Il kernel di uguaglianza}{m22.book43}
+\begin{frame}[label=m22-043]{Il kernel di uguaglianza}
+\begin{PaginaACQ}
+\IntestazioneACQ{43}
+\TitoloACQ{Associamo a ciascuna delle quattro stringhe un diverso vettore della base canonica di $\mathbb R^4$.}
+\TestoACQ{334.5}{563}{I prodotti interni valgono uno per stringhe uguali e zero altrimenti. La matrice del kernel è l’identità, le medie sono i vettori delle probabilità e la MMD al quadrato vale $\sum_x(P(x)-Q(x))^2$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$x$} & \blu{$P-U$} & \blu{$(P-U)^2$}\\\midrule
+$00$ & $0{,}20$ & $0{,}04$\\
+$01$ & $-0{,}20$ & $0{,}04$\\
+$10$ & $-0{,}20$ & $0{,}04$\\
+$11$ & $0{,}20$ & $0{,}04$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $Q=U$ il risultato è $4(0{,}20)^2=0{,}16$. La MMD vale $0{,}40$, qui uguale alla variazione totale.}}
+\end{PaginaACQ}
+\note{Associamo a ciascuna delle quattro stringhe un diverso vettore della base canonica di $\mathbb R^4$.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-044] — Le collisioni fra estrazioni
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{Le collisioni fra estrazioni}{m22.book44}
+\begin{frame}[label=m22-044]{Le collisioni fra estrazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{44}
+\TitoloACQ{Il kernel di uguaglianza vale uno quando due estrazioni producono la stessa stringa, ossia quando si verifica una collisione.}
+\TestoACQ{373}{640}{Per due campioni da $P$ la probabilità è $2(0{,}45)^2+2(0{,}05)^2=0{,}41$. Per due da $U$ è $4(0{,}25)^2=0{,}25$. Per una coppia mista è $\sum_xP(x)/4=0{,}25$.}
+\Grafico{m22:collisions}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La combinazione $0{,}41+0{,}25-2(0{,}25)=0{,}16$ verifica il conto di pagina 43.}}
+\end{PaginaACQ}
+\note{Il kernel di uguaglianza vale uno quando due estrazioni producono la stessa stringa, ossia quando si verifica una collisione.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-045] — Un kernel insensibile alla correlazione
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{Un kernel insensibile alla correlazione}{m22.book45}
+\begin{frame}[label=m22-045]{Un kernel insensibile alla correlazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{45}
+\TitoloACQ{Prendiamo come caratteristiche i due segni $(z_A,z_B)$ e come kernel il loro prodotto scalare fra esempi.}
+\TestoACQ{334.5}{563}{Ciascuna coordinata ha media zero sia sotto $P$ sia sotto $U$. I due vettori medi sono nulli, perciò la MMD è zero anche se la variazione totale è $0{,}40$.}
+\TestoACQ{943.5}{565}{Se aggiungiamo il prodotto $z_Az_B$ come terza coordinata, le medie diventano $(0,0,0{,}8)$ e $(0,0,0)$. Il quadrato della distanza sale a $0{,}64$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un kernel è caratteristico se due leggi con la stessa media delle caratteristiche devono coincidere.}}
+\end{PaginaACQ}
+\note{Prendiamo come caratteristiche i due segni $(z_A,z_B)$ e come kernel il loro prodotto scalare fra esempi.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-046] — Il peso della distanza di Hamming
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{Il peso della distanza di Hamming}{m22.book46}
+\begin{frame}[label=m22-046]{Il peso della distanza di Hamming}
+\begin{PaginaACQ}
+\IntestazioneACQ{46}
+\TitoloACQ{Sia $d(x,y)$ il numero di posizioni diverse. Definiamo $k_a(x,y)=a^{d(x,y)}$ per $0<a<1$.}
+\TestoACQ{373}{640}{Un singolo bit contribuisce con uno se coincide e con $a$ altrimenti. Per due bit si moltiplicano i due pesi, quindi $K_a=B\otimes B$ con $B=\mat{1&a\\a&1}$.}
+\Grafico{m22:kernel}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $a=1/2$ la prima riga è $(1,1/2,1/2,1/4)$. Cambiare entrambi i bit pesa meno che cambiarne uno.}}
+\end{PaginaACQ}
+\note{Sia $d(x,y)$ il numero di posizioni diverse. Definiamo $k_a(x,y)=a^{d(x,y)}$ per $0<a<1$.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-047] — La direzione che misura la parità
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{La direzione che misura la parità}{m22.book47}
+\begin{frame}[label=m22-047]{La direzione che misura la parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{47}
+\TitoloACQ{I vettori $(1,1)^{\mathsf T}$ e $(1,-1)^{\mathsf T}$ hanno autovalori $1+a$ e $1-a$ per la matrice $B$.}
+\TestoACQ{334.5}{563}{I quattro prodotti tensoriali danno autovettori di $K_a$ con autovalori positivi. In particolare $v=(1,-1,-1,1)^{\mathsf T}$ ha autovalore $(1-a)^2$.}
+\TestoACQ{943.5}{565}{Poiché $P-U=0{,}2v$ e $v^{\mathsf T}v=4$, il quadrato della MMD è $0{,}16(1-a)^2$. Per $a=1/2$ troviamo $0{,}04$, mentre per $a=0{,}9$ rimane $0{,}0016$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La positività stretta distingue ancora tutte le leggi, anche quando una direzione riceve un peso piccolo.}}
+\end{PaginaACQ}
+\note{I vettori $(1,1)^{\mathsf T}$ e $(1,-1)^{\mathsf T}$ hanno autovalori $1+a$ e $1-a$ per la matrice $B$.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-048] — La perdita del circuito di Born
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{La perdita del circuito di Born}{m22.book48}
+\begin{frame}[label=m22-048]{La perdita del circuito di Born}
+\begin{PaginaACQ}
+\IntestazioneACQ{48}
+\TitoloACQ{Torniamo al kernel di uguaglianza. Ciascuno dei quattro scarti vale in modulo $\lvert q-0{,}1\rvert/2$.}
+\TestoACQ{373}{640}{La perdita $F(\varphi)=\mathrm{MMD}^2(P,Q_q)$ diventa $4(q-0{,}1)^2/4=(q-0{,}1)^2$. Il minimo coincide con quello di verosimiglianza perché la famiglia contiene esattamente il bersaglio.}
+\Grafico{m22:cost}
+\Conclusione{\adjustbox{max width=1138\ACQu}{All’angolo zero la derivata si annulla anche se la perdita è $0{,}01$. Il minimo desiderato è interno.}}
+\end{PaginaACQ}
+\note{Torniamo al kernel di uguaglianza. Ciascuno dei quattro scarti vale in modulo $\lvert q-0{,}1\rvert/2$.\par\medskip J.-G. Liu, L. Wang. Generatori di Born. https://arxiv.org/abs/1804.04168}
+\end{frame}
+
+% SLIDE [m22-049] — La derivata rispetto all’angolo
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{La derivata rispetto all’angolo}{m22.book49}
+\begin{frame}[label=m22-049]{La derivata rispetto all’angolo}
+\begin{PaginaACQ}
+\IntestazioneACQ{49}
+\TitoloACQ{La regola della catena dà $F'(\varphi)=2(q-0{,}1)(\sin\varphi/2)=(q-0{,}1)\sin\varphi$.}
+\TestoACQ{334.5}{563}{Per $\varphi=\pi/3$ abbiamo $q=0{,}25$, quindi la pendenza è $(0{,}25-0{,}1)\sqrt3/2\simeq0{,}12990$. Per $\varphi=\pi/2$ otteniamo invece $(0{,}5-0{,}1)1=0{,}4$.}
+\TestoACQ{943.5}{565}{Se conosciamo il circuito solo attraverso le letture, possiamo misurare la frequenza dei disaccordi a tre angoli. Il primo serve per il fattore $q-0{,}1$, gli altri due per la derivata di $q$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La traslazione agisce sulle probabilità da cui dipende la perdita.}}
+\end{PaginaACQ}
+\note{La regola della catena dà $F'(\varphi)=2(q-0{,}1)(\sin\varphi/2)=(q-0{,}1)\sin\varphi$.\par\medskip M. Schuld et al. Regole di traslazione. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m22-050] — Le due traslazioni del circuito
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{Le due traslazioni del circuito}{m22.book50}
+\begin{frame}[label=m22-050]{Le due traslazioni del circuito}
+\begin{PaginaACQ}
+\IntestazioneACQ{50}
+\TitoloACQ{Poniamo $q_\pm=q(\varphi\pm\pi/2)$. Usando $q=(1-\cos\varphi)/2$ troviamo $q_\pm=(1\pm\sin\varphi)/2$.}
+\TestoACQ{373}{640}{A $\pi/3$ i due valori sono circa $0{,}93301$ e $0{,}06699$. La semidifferenza vale $0{,}43301$ circa. Moltiplicandola per $2(0{,}25-0{,}1)$ ritroviamo la pendenza di pagina 49.}
+\Grafico{m22:shift}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La semidifferenza delle perdite darebbe invece circa $0{,}34641$, perché il quadrato introduce un’altra frequenza.}}
+\end{PaginaACQ}
+\note{Poniamo $q_\pm=q(\varphi\pm\pi/2)$. Usando $q=(1-\cos\varphi)/2$ troviamo $q_\pm=(1\pm\sin\varphi)/2$.\par\medskip M. Schuld et al. Regole di traslazione. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m22-051] — La derivata con un kernel generale
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{La derivata con un kernel generale}{m22.book51}
+\begin{frame}[label=m22-051]{La derivata con un kernel generale}
+\begin{PaginaACQ}
+\IntestazioneACQ{51}
+\TitoloACQ{Indichiamo con $b$ il vettore colonna delle probabilità del circuito e con $K$ una matrice simmetrica fissata.}
+\TestoACQ{334.5}{563}{Derivando $(b-P)^{\mathsf T}K(b-P)$ compaiono due termini uguali per simmetria. La derivata è $2(b-P)^{\mathsf T}Kb'$. Per l’unica rotazione di pagina 16 vale $b'=(b_+-b_-)/2$.}
+\TestoACQ{943.5}{565}{Rimane $(b-P)^{\mathsf T}K(b_+-b_-)$. Per stimarlo senza distorsione basta usare campioni indipendenti per i fattori che si moltiplicano e conservare fisso il bersaglio.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La formula richiede la regola di traslazione appropriata al generatore della porta.}}
+\end{PaginaACQ}
+\note{Indichiamo con $b$ il vettore colonna delle probabilità del circuito e con $K$ una matrice simmetrica fissata.\par\medskip M. Schuld et al. Regole di traslazione. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m22-052] — La discesa a partire dal modello indipendente
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{La discesa a partire dal modello indipendente}{m22.book52}
+\begin{frame}[label=m22-052]{La discesa a partire dal modello indipendente}
+\begin{PaginaACQ}
+\IntestazioneACQ{52}
+\TitoloACQ{Scegliamo passo unitario in radianti e aggiorniamo $\varphi_{t+1}=\varphi_t-F'(\varphi_t)$ con la derivata esatta.}
+\TestoACQ{334.5}{563}{Da $\varphi_0=\pi/2$ sottraiamo $0{,}4$ e troviamo $\varphi_1\simeq1{,}17080$. La nuova probabilità è $0{,}30529$ circa e la perdita scende da $0{,}16$ a $0{,}04214$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$t$} & \blu{$\varphi_t$} & \blu{$q_t$}\\\midrule
+$0$ & $1{,}57080$ & $0{,}50000$\\
+$1$ & $1{,}17080$ & $0{,}30529$\\
+$2$ & $0{,}98171$ & $0{,}22220$\\
+$5$ & $0{,}77508$ & $0{,}14282$\\
+$10$ & $0{,}68375$ & $0{,}11240$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Al decimo passo la perdita è circa $0{,}000154$. L’angolo è ancora maggiore di $\varphi_*$.}}
+\end{PaginaACQ}
+\note{Scegliamo passo unitario in radianti e aggiorniamo $\varphi_{t+1}=\varphi_t-F'(\varphi_t)$ con la derivata esatta.\par\medskip M. Schuld et al. Regole di traslazione. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m22-053] — Esercizio 4. Un passo con tre serie di misure
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{Esercizio 4. Un passo con tre serie di misure}{m22.book53}
+\begin{frame}[label=m22-053]{Esercizio 4. Un passo con tre serie di misure}
+\begin{PaginaACQ}
+\IntestazioneACQ{53}
+\TitoloACQ{All’angolo $\pi/3$ immaginiamo di contare $104$, $370$ e $30$ disaccordi su $400$ prove per circuito.}
+\TestoACQ{334.5}{563}{I conteggi riguardano nell’ordine il circuito centrale, quello traslato in avanti e quello traslato indietro. Stimare la derivata della perdita con il kernel di uguaglianza.}
+\TestoACQ{943.5}{565}{Con passo unitario calcolare il nuovo angolo e confrontarlo con quello che si sarebbe ottenuto usando le probabilità esatte. Contare le preparazioni impiegate.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Consideriamo tre serie indipendenti e la legge bersaglio fissata.\quad \hyperlink{m22-054}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{All’angolo $\pi/3$ immaginiamo di contare $104$, $370$ e $30$ disaccordi su $400$ prove per circuito.\par\medskip M. Schuld et al. Regole di traslazione. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m22-054] — Soluzione 4. Il passo ricavato dai conteggi
+\renewcommand{\ParteCorrente}{IL CONFRONTO FRA DISTRIBUZIONI}
+\pdfbookmark[1]{Soluzione 4. Il passo ricavato dai conteggi}{m22.book54}
+\begin{frame}[label=m22-054]{Soluzione 4. Il passo ricavato dai conteggi}
+\begin{PaginaACQ}
+\IntestazioneACQ{54}
+\TitoloACQ{Le frequenze sono $104/400=0{,}26$, $370/400=0{,}925$ e $30/400=0{,}075$.}
+\TestoACQ{334.5}{563}{La stima è $(0{,}26-0{,}1)(0{,}925-0{,}075)=0{,}136$. L’angolo passa da $\pi/3$ a circa $0{,}91120$ radianti. Con la derivata esatta avremmo $\pi/3-0{,}12990\simeq0{,}91730$.}
+\TestoACQ{943.5}{565}{Le tre serie richiedono $3\cdot400=1200$ preparazioni. In questa realizzazione il passo è più lungo di circa $0{,}00610$ radianti. Per giudicare la stima occorre ripetere l’esperimento.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Passiamo dai conteggi ipotetici a campioni simulati con un generatore riproducibile.\quad \hyperlink{m22-053}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Le frequenze sono $104/400=0{,}26$, $370/400=0{,}925$ e $30/400=0{,}075$.\par\medskip M. Schuld et al. Regole di traslazione. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 05 — IL CAMPIONAMENTO
+% SLIDE [m22-055] — Le frequenze di una simulazione
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[0]{Le frequenze di una simulazione}{m22.book55}
+\begin{frame}[label=m22-055]{Le frequenze di una simulazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{55}
+\TitoloACQ{Fissiamo l’angolo ottimo, così che la legge esatta sia $P$. Simuliamo $400$ preparazioni indipendenti.}
+\TestoACQ{373}{640}{Usiamo la multinomiale di NumPy con generatore PCG64 e seme $2200$. Nell’ordine consueto i conteggi attesi sono $180,20,20,180$. I conteggi simulati sono $170,18,25,187$, la cui somma è $400$.}
+\Grafico{m22:sample}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le letture sono simulate su un computer classico. In questo esperimento il parametro resta fisso.}}
+\end{PaginaACQ}
+\note{Fissiamo l’angolo ottimo, così che la legge esatta sia $P$. Simuliamo $400$ preparazioni indipendenti.\par\medskip M. De Corato, D. Bruschi. Stime da misure ripetute. https://marzione00.github.io/Ars\_Computandi\_Quantica\_Lectiones/Slide/Modulo\_21/Modulo\_21.pdf}
+\end{frame}
+
+% SLIDE [m22-056] — Lo scarto che rimane all’ottimo
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{Lo scarto che rimane all’ottimo}{m22.book56}
+\begin{frame}[label=m22-056]{Lo scarto che rimane all’ottimo}
+\begin{PaginaACQ}
+\IntestazioneACQ{56}
+\TitoloACQ{Dividendo i conteggi per $400$ troviamo $\hat Q=(0{,}425,0{,}045,0{,}0625,0{,}4675)$.}
+\TestoACQ{334.5}{563}{Gli scarti rispetto a $P$ sono $(-0{,}025,-0{,}005,0{,}0125,0{,}0175)$. La somma dei moduli è $0{,}060$, perciò la variazione totale osservata vale $0{,}030$.}
+\TestoACQ{943.5}{565}{La somma dei quadrati è $0{,}000625+0{,}000025+0{,}00015625+0{,}00030625=0{,}0011125$. Per il kernel di uguaglianza questo è il valore ottenuto sostituendo le frequenze alle probabilità.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un valore positivo di questa stima è compatibile con un generatore perfettamente adattato.}}
+\end{PaginaACQ}
+\note{Dividendo i conteggi per $400$ troviamo $\hat Q=(0{,}425,0{,}045,0{,}0625,0{,}4675)$.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-057] — La distorsione della stima per sostituzione
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{La distorsione della stima per sostituzione}{m22.book57}
+\begin{frame}[label=m22-057]{La distorsione della stima per sostituzione}
+\begin{PaginaACQ}
+\IntestazioneACQ{57}
+\TitoloACQ{Per una legge generata $Q$ e un bersaglio fisso $P$, ogni frequenza $\hat Q_x$ su $S$ prove ha media $Q_x$.}
+\TestoACQ{334.5}{563}{Espandendo il quadrato intorno a $Q_x$, il termine misto ha media zero. Rimane $E[(\hat Q_x-P_x)^2]=(Q_x-P_x)^2+Q_x(1-Q_x)/S$.}
+\TestoACQ{943.5}{565}{Sommando le varianze otteniamo $(1-\sum_xQ_x^2)/S$. All’ottimo, con $S=400$, il contributo è $(1-0{,}41)/400=0{,}001475$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La dipendenza fra le frequenze non interviene perché sommiamo quadrati delle singole coordinate.}}
+\end{PaginaACQ}
+\note{Per una legge generata $Q$ e un bersaglio fisso $P$, ogni frequenza $\hat Q_x$ su $S$ prove ha media $Q_x$.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-058] — Le coppie di indici distinti
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{Le coppie di indici distinti}{m22.book58}
+\begin{frame}[label=m22-058]{Le coppie di indici distinti}
+\begin{PaginaACQ}
+\IntestazioneACQ{58}
+\TitoloACQ{Per stimare $\sum_x Q_x^2$ scegliamo due estrazioni diverse fra quelle già raccolte.}
+\TestoACQ{373}{640}{Se una stringa compare $n_x$ volte, le coppie ordinate di indici distinti che la producono sono $n_x(n_x-1)$. Le coppie possibili sono $S(S-1)$. Con $S\geq2$ il rapporto dei conteggi totali stima la probabilità di collisione.}
+\Grafico{m22:pairs}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Gli indici devono essere diversi. Le stringhe corrispondenti possono coincidere, come richiede il kernel.}}
+\end{PaginaACQ}
+\note{Per stimare $\sum_x Q_x^2$ scegliamo due estrazioni diverse fra quelle già raccolte.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-059] — Una stima corretta anche in campioni piccoli
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{Una stima corretta anche in campioni piccoli}{m22.book59}
+\begin{frame}[label=m22-059]{Una stima corretta anche in campioni piccoli}
+\begin{PaginaACQ}
+\IntestazioneACQ{59}
+\TitoloACQ{Nel campione di pagina 55 la somma dei quadrati dei conteggi è $170^2+18^2+25^2+187^2=64818$.}
+\TestoACQ{334.5}{563}{La collisione stimata vale $(64818-400)/(400\cdot399)\simeq0{,}403622$. Il doppio del termine misto è $2(0{,}45\cdot357+0{,}05\cdot43)/400=0{,}814$.}
+\TestoACQ{943.5}{565}{Aggiungendo il termine del bersaglio troviamo $0{,}403622-0{,}814+0{,}41\simeq-0{,}000378$. La correzione è esatta in media, mentre un singolo valore può essere negativo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Imporre zero alle stime negative introdurrebbe una nuova distorsione.}}
+\end{PaginaACQ}
+\note{Nel campione di pagina 55 la somma dei quadrati dei conteggi è $170^2+18^2+25^2+187^2=64818$.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-060] — Ventimila ripetizioni del campionamento
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{Ventimila ripetizioni del campionamento}{m22.book60}
+\begin{frame}[label=m22-060]{Ventimila ripetizioni del campionamento}
+\begin{PaginaACQ}
+\IntestazioneACQ{60}
+\TitoloACQ{Con seme $2201$ estraiamo $20000$ istogrammi indipendenti, ciascuno di $400$ letture dalla legge $P$.}
+\TestoACQ{334.5}{563}{La frequenza media di disaccordo è circa $0{,}100021$, con scarto tipo campionario $0{,}015003$. La previsione binomiale è $\sqrt{0{,}1(0{,}9)/400}=0{,}015$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$\mathrm{MMD}^2$} & \blu{Teoria} & \blu{Media}\\\midrule
+Diretta & $0{,}001475$ & $0{,}001485$\\
+Corretta & $0$ & $0{,}000010$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La stima corretta risulta negativa nel $66{,}635\%$ delle repliche. La sua media è vicina a zero.}}
+\end{PaginaACQ}
+\note{Con seme $2201$ estraiamo $20000$ istogrammi indipendenti, ciascuno di $400$ letture dalla legge $P$.\par\medskip A. Gretton et al. Il confronto con la MMD. https://jmlr.org/papers/v13/gretton12a.html}
+\end{frame}
+
+% SLIDE [m22-061] — La dispersione del gradiente stimato
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{La dispersione del gradiente stimato}{m22.book61}
+\begin{frame}[label=m22-061]{La dispersione del gradiente stimato}
+\begin{PaginaACQ}
+\IntestazioneACQ{61}
+\TitoloACQ{All’angolo $\pi/3$ poniamo $A=\hat q-0{,}1$ e $B=\hat q_+-\hat q_-$. Qui le lettere designano due statistiche.}
+\TestoACQ{334.5}{563}{Con serie indipendenti, $E[A]=0{,}15$ ed $E[B]=\sqrt3/2$. Le varianze sono $v_A=0{,}25(0{,}75)/400$ e $v_B=2(1/16)/400$, poiché $q_\pm(1-q_\pm)=1/16$.}
+\TestoACQ{943.5}{565}{Dal prodotto dei secondi momenti sottraiamo $E[A]^2E[B]^2$. La varianza di $AB$ è $v_Av_B+0{,}15^2v_B+(3/4)v_A\simeq0{,}00035874$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Lo scarto tipo previsto è $0{,}01894$ circa, a fronte di una derivata di circa $0{,}12990$.}}
+\end{PaginaACQ}
+\note{All’angolo $\pi/3$ poniamo $A=\hat q-0{,}1$ e $B=\hat q_+-\hat q_-$. Qui le lettere designano due statistiche.\par\medskip M. Schuld et al. Regole di traslazione. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m22-062] — Il costo di ripetere il passo
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{Il costo di ripetere il passo}{m22.book62}
+\begin{frame}[label=m22-062]{Il costo di ripetere il passo}
+\begin{PaginaACQ}
+\IntestazioneACQ{62}
+\TitoloACQ{Con PCG64 e seme $2202$ simuliamo $20000$ terne di conteggi binomiali, sempre all’angolo $\pi/3$.}
+\TestoACQ{373}{640}{Ogni terna comprende tre serie da $400$ prove. La media dei prodotti è circa $0{,}130025$ e lo scarto tipo campionario è $0{,}018802$. Il calcolo di pagina 61 usa le stesse tre probabilità.}
+\Grafico{m22:gradse}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le terne rappresentano $24000000$ preparazioni simulate. Si tratta sempre di tre configurazioni distinte.}}
+\end{PaginaACQ}
+\note{Con PCG64 e seme $2202$ simuliamo $20000$ terne di conteggi binomiali, sempre all’angolo $\pi/3$.\par\medskip M. Schuld et al. Regole di traslazione. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m22-063] — Le stringhe che non compaiono
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{Le stringhe che non compaiono}{m22.book63}
+\begin{frame}[label=m22-063]{Le stringhe che non compaiono}
+\begin{PaginaACQ}
+\IntestazioneACQ{63}
+\TitoloACQ{Per una stringa di probabilità $p$ l’assenza in $S$ estrazioni indipendenti ha probabilità $(1-p)^S$.}
+\TestoACQ{373}{640}{La stringa $01$ del nostro archivio ha peso $0{,}05$. In quaranta letture manca con probabilità $0{,}95^{40}\simeq0{,}12851$. Con $59$ letture la probabilità di osservarla almeno una volta sale a circa $0{,}95151$.}
+\Grafico{m22:rare}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’assenza di una stringa da un istogramma finito lascia aperta la possibilità che il modello la generi.}}
+\end{PaginaACQ}
+\note{Per una stringa di probabilità $p$ l’assenza in $S$ estrazioni indipendenti ha probabilità $(1-p)^S$.\par\medskip M. De Corato, D. Bruschi. Stime da misure ripetute. https://marzione00.github.io/Ars\_Computandi\_Quantica\_Lectiones/Slide/Modulo\_21/Modulo\_21.pdf}
+\end{frame}
+
+% SLIDE [m22-064] — La crescita dello spazio delle stringhe
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{La crescita dello spazio delle stringhe}{m22.book64}
+\begin{frame}[label=m22-064]{La crescita dello spazio delle stringhe}
+\begin{PaginaACQ}
+\IntestazioneACQ{64}
+\TitoloACQ{Per $n$ bit equi indipendenti ci sono $2^n$ stringhe e ciascuna ha probabilità $2^{-n}$.}
+\TestoACQ{334.5}{563}{Se scegliamo una stringa prima delle misure, con $400$ prove la probabilità di non vederla è circa $0{,}67650$ per dieci bit. Per venti bit sale a circa $0{,}99962$.}
+\TestoACQ{943.5}{565}{Il kernel di uguaglianza richiede collisioni. Anche in due estrazioni uniformi indipendenti la probabilità di una collisione vale $2^n(2^{-n})^2=2^{-n}$. Un kernel che confronta singole posizioni usa anche coppie diverse.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La scelta delle caratteristiche determina quali differenze sono visibili con poche estrazioni.}}
+\end{PaginaACQ}
+\note{Per $n$ bit equi indipendenti ci sono $2^n$ stringhe e ciascuna ha probabilità $2^{-n}$.\par\medskip M. De Corato, D. Bruschi. Stime da misure ripetute. https://marzione00.github.io/Ars\_Computandi\_Quantica\_Lectiones/Slide/Modulo\_21/Modulo\_21.pdf}
+\end{frame}
+
+% SLIDE [m22-065] — Esercizio 5. La prima occorrenza
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{Esercizio 5. La prima occorrenza}{m22.book65}
+\begin{frame}[label=m22-065]{Esercizio 5. La prima occorrenza}
+\begin{PaginaACQ}
+\IntestazioneACQ{65}
+\TitoloACQ{Scegliamo in anticipo una stringa di dieci bit ed estraiamo stringhe uniformi indipendenti.}
+\TestoACQ{334.5}{563}{Trovare il minimo intero $S$ per il quale la probabilità di vedere almeno una volta la stringa scelta raggiunge il $95\%$. Ripetere il calcolo per la stringa $01$ di probabilità $0{,}05$.}
+\TestoACQ{943.5}{565}{Precisare come cambia l’affermazione se il nostro obiettivo è osservare tutte le stringhe almeno una volta.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Verificare il verso della disuguaglianza quando si divide per un logaritmo negativo.\quad \hyperlink{m22-066}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Scegliamo in anticipo una stringa di dieci bit ed estraiamo stringhe uniformi indipendenti.\par\medskip M. De Corato, D. Bruschi. Stime da misure ripetute. https://marzione00.github.io/Ars\_Computandi\_Quantica\_Lectiones/Slide/Modulo\_21/Modulo\_21.pdf}
+\end{frame}
+
+% SLIDE [m22-066] — Soluzione 5. Il numero minimo di estrazioni
+\renewcommand{\ParteCorrente}{IL CAMPIONAMENTO}
+\pdfbookmark[1]{Soluzione 5. Il numero minimo di estrazioni}{m22.book66}
+\begin{frame}[label=m22-066]{Soluzione 5. Il numero minimo di estrazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{66}
+\TitoloACQ{Dalla condizione $(1-p)^S\leq0{,}05$ ricaviamo $S\geq\ln(0{,}05)/\ln(1-p)$ per $0<p<1$.}
+\TestoACQ{334.5}{563}{Per $p=1/1024$ arrotondiamo il rapporto per eccesso a $3067$. Per $p=0{,}05$ servono $59$ prove. A $58$ la probabilità di almeno un successo è solo $0{,}94895$ circa.}
+\TestoACQ{943.5}{565}{Per coprire tutte le $1024$ stringhe basta imporre $1024(1-1/1024)^S\leq0{,}05$, sommando i limiti sugli eventi di assenza. Questa condizione è sufficiente e può essere conservativa.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un modello che assegna pesi alle configurazioni affronta anche il problema di normalizzarli.\quad \hyperlink{m22-065}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Dalla condizione $(1-p)^S\leq0{,}05$ ricaviamo $S\geq\ln(0{,}05)/\ln(1-p)$ per $0<p<1$.\par\medskip M. De Corato, D. Bruschi. Stime da misure ripetute. https://marzione00.github.io/Ars\_Computandi\_Quantica\_Lectiones/Slide/Modulo\_21/Modulo\_21.pdf}
+\end{frame}
+
+% CAPITOLO 06 — I MODELLI TERMICI
+% SLIDE [m22-067] — La legge di equilibrio di due spin
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[0]{La legge di equilibrio di due spin}{m22.book67}
+\begin{frame}[label=m22-067]{La legge di equilibrio di due spin}
+\begin{PaginaACQ}
+\IntestazioneACQ{67}
+\TitoloACQ{Associamo alle stringhe i segni $z_A,z_B$ di pagina 10 e attribuiamo energia $E=-Jz_Az_B$.}
+\TestoACQ{373}{640}{L’operatore corrispondente è $H=-JZ\otimes Z$. Se $J>0$ le stringhe concordi hanno energia $-J$ e le discordi energia $+J$. Ciascun livello contiene due stati.}
+\Grafico{m22:energy}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Misuriamo le energie in una stessa unità. La temperatura inversa $\beta=1/(k_BT)$ ha unità reciproche.}}
+\end{PaginaACQ}
+\note{Associamo alle stringhe i segni $z_A,z_B$ di pagina 10 e attribuiamo energia $E=-Jz_Az_B$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-068] — La funzione di partizione
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{La funzione di partizione}{m22.book68}
+\begin{frame}[label=m22-068]{La funzione di partizione}
+\begin{PaginaACQ}
+\IntestazioneACQ{68}
+\TitoloACQ{All’equilibrio termico il peso della configurazione $x$ è $e^{-\beta E(x)}$. L’esponente è adimensionale.}
+\TestoACQ{334.5}{563}{Scriviamo $u=\beta J$. I pesi sono $e^u,e^{-u},e^{-u},e^u$. La somma, detta funzione di partizione, vale $\mathcal Z=2e^u+2e^{-u}=4\cosh u$.}
+\TestoACQ{943.5}{565}{Dividendo per $\mathcal Z$ otteniamo la distribuzione di Gibbs. Il rapporto fra i pesi di una stringa concorde e di una discorde è $e^u/e^{-u}=e^{2u}$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La normalizzazione dipende dall’interazione e va inclusa quando si deriva la verosimiglianza.}}
+\end{PaginaACQ}
+\note{All’equilibrio termico il peso della configurazione $x$ è $e^{-\beta E(x)}$. L’esponente è adimensionale.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-069] — La scelta dell’interazione
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{La scelta dell’interazione}{m22.book69}
+\begin{frame}[label=m22-069]{La scelta dell’interazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{69}
+\TitoloACQ{Nell’archivio il rapporto fra le frequenze di $00$ e $01$ è $450/50=9$. Impostiamo $e^{2u}=9$.}
+\TestoACQ{334.5}{563}{Ne segue $u=(\ln9)/2=\ln3$. Con $\beta=1$ nelle unità scelte si ha $J=\ln3$. I pesi sono $3,1/3,1/3,3$ e $\mathcal Z=6+2/3=20/3$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$x$} & \blu{$E(x)$} & \blu{$e^{-E(x)}$} & \blu{$P(x)$}\\\midrule
+$00$ & $-\ln3$ & $3$ & $0{,}45$\\
+$01$ & $\ln3$ & $1/3$ & $0{,}05$\\
+$10$ & $\ln3$ & $1/3$ & $0{,}05$\\
+$11$ & $-\ln3$ & $3$ & $0{,}45$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Dividendo ciascun peso per $20/3$ ritroviamo la legge del circuito di pagina 21.}}
+\end{PaginaACQ}
+\note{Nell’archivio il rapporto fra le frequenze di $00$ e $01$ è $450/50=9$. Impostiamo $e^{2u}=9$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-070] — Il ruolo della temperatura
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{Il ruolo della temperatura}{m22.book70}
+\begin{frame}[label=m22-070]{Il ruolo della temperatura}
+\begin{PaginaACQ}
+\IntestazioneACQ{70}
+\TitoloACQ{La probabilità complessiva di accordo vale $2e^u/\mathcal Z=1/(1+e^{-2u})$.}
+\TestoACQ{373}{640}{A interazione fissata $J=\ln3$, passando da $\beta=1$ a $\beta=1/2$ il rapporto dei pesi scende da nove a tre. L’accordo passa da $9/10$ a $3/4$. Per $\beta\to0$ le quattro stringhe diventano equiprobabili.}
+\Grafico{m22:thermal}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le sole frequenze identificano il prodotto $\beta J$. Per separare i due fattori occorre un’informazione esterna.}}
+\end{PaginaACQ}
+\note{La probabilità complessiva di accordo vale $2e^u/\mathcal Z=1/(1+e^{-2u})$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-071] — La correlazione come derivata
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{La correlazione come derivata}{m22.book71}
+\begin{frame}[label=m22-071]{La correlazione come derivata}
+\begin{PaginaACQ}
+\IntestazioneACQ{71}
+\TitoloACQ{Ogni termine di $\mathcal Z=\sum_x e^{u z_Az_B}$ acquista il fattore $z_Az_B$ quando deriviamo rispetto a $u$.}
+\TestoACQ{334.5}{563}{Dividendo la derivata per $\mathcal Z$ otteniamo la media termica del prodotto. Poiché $\mathcal Z=4\cosh u$, segue $d\ln\mathcal Z/du=\sinh u/\cosh u=\tanh u$.}
+\TestoACQ{943.5}{565}{Per $u=\ln3$ il rapporto è $(3-1/3)/(3+1/3)=0{,}8$. La derivata successiva vale $1-\tanh^2 u=0{,}36$, la varianza del prodotto dei segni.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La statistica usata per confrontare i modelli è anche la quantità che regola l’apprendimento termico.}}
+\end{PaginaACQ}
+\note{Ogni termine di $\mathcal Z=\sum_x e^{u z_Az_B}$ acquista il fattore $z_Az_B$ quando deriviamo rispetto a $u$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-072] — L’aggiornamento dell’interazione
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{L’aggiornamento dell’interazione}{m22.book72}
+\begin{frame}[label=m22-072]{L’aggiornamento dell’interazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{72}
+\TitoloACQ{Per una coppia il costo è $\ln\mathcal Z-u z_Az_B$. Sul campione il prodotto medio è $0{,}8$.}
+\TestoACQ{373}{640}{La perdita media è $\ell(u)=\ln(4\cosh u)-0{,}8u$. La derivata è $\tanh u-0{,}8$, cioè la correlazione prevista meno quella osservata. Al minimo vale $\tanh u=0{,}8$.}
+\Grafico{m22:thermalgrad}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Da $u=0$, con passo $0{,}5$, arriviamo a $0{,}4$. Ora la correlazione è circa $0{,}37995$ e il gradiente resta negativo.}}
+\end{PaginaACQ}
+\note{Per una coppia il costo è $\ln\mathcal Z-u z_Az_B$. Sul campione il prodotto medio è $0{,}8$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-073] — La corrispondenza fra angolo e interazione
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{La corrispondenza fra angolo e interazione}{m22.book73}
+\begin{frame}[label=m22-073]{La corrispondenza fra angolo e interazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{73}
+\TitoloACQ{Per il circuito la correlazione è $1-2q=\cos\varphi$. All’equilibrio vale $\tanh u$.}
+\TestoACQ{334.5}{563}{Uguagliando le due espressioni ricaviamo $q=1/(1+e^{2u})$ e, per $0<q<1$, $u=\tfrac12\ln[(1-q)/q]$. Per $q=1/4$ otteniamo $u=(\ln3)/2$.}
+\TestoACQ{943.5}{565}{Alla probabilità $q=0$ corrisponde il limite $u\to+\infty$. Il circuito la raggiunge con $\varphi=0$. Per $q=1$ servono invece $u\to-\infty$ oppure $\varphi=\pi$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La stessa famiglia di leggi interne può avere comportamenti diversi al bordo dello spazio dei parametri.}}
+\end{PaginaACQ}
+\note{Per il circuito la correlazione è $1-2q=\cos\varphi$. All’equilibrio vale $\tanh u$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-074] — Uno spin nascosto fra i due visibili
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{Uno spin nascosto fra i due visibili}{m22.book74}
+\begin{frame}[label=m22-074]{Uno spin nascosto fra i due visibili}
+\begin{PaginaACQ}
+\IntestazioneACQ{74}
+\TitoloACQ{Introduciamo un segno $h=\pm1$ che non registriamo. Poniamo $\beta=1$ e scegliamo energia $-wh(z_A+z_B)$.}
+\TestoACQ{373}{640}{I due spin visibili non interagiscono direttamente. Fissato $h$, il peso congiunto si fattorizza in $e^{whz_A}e^{whz_B}$. Sommando su $h$ otteniamo una miscela di due leggi prodotto.}
+\Grafico{m22:hidden}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un’interazione mediata può produrre dipendenza fra le due variabili osservate.}}
+\end{PaginaACQ}
+\note{Introduciamo un segno $h=\pm1$ che non registriamo. Poniamo $\beta=1$ e scegliamo energia $-wh(z_A+z_B)$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-075] — La somma sulle configurazioni nascoste
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{La somma sulle configurazioni nascoste}{m22.book75}
+\begin{frame}[label=m22-075]{La somma sulle configurazioni nascoste}
+\begin{PaginaACQ}
+\IntestazioneACQ{75}
+\TitoloACQ{Per $00$ la somma dei segni vale due. I pesi dei due rami sono $e^{2w}$ ed $e^{-2w}$.}
+\TestoACQ{334.5}{563}{La loro somma è $2\cosh(2w)$. Per $11$ i due pesi si scambiano e la somma resta uguale. Nei casi $01$ e $10$ entrambi gli esponenti sono nulli e il peso totale è due per ciascuna stringa.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$x$} & \blu{$h=+1$} & \blu{$h=-1$} & \blu{$\sum_h$}\\\midrule
+$00$ & $e^{2w}$ & $e^{-2w}$ & $2\cosh(2w)$\\
+$01$ & $1$ & $1$ & $2$\\
+$10$ & $1$ & $1$ & $2$\\
+$11$ & $e^{-2w}$ & $e^{2w}$ & $2\cosh(2w)$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Sommando le quattro righe troviamo $\mathcal Z=4\cosh(2w)+4$.}}
+\end{PaginaACQ}
+\note{Per $00$ la somma dei segni vale due. I pesi dei due rami sono $e^{2w}$ ed $e^{-2w}$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-076] — L’interazione efficace fra i visibili
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{L’interazione efficace fra i visibili}{m22.book76}
+\begin{frame}[label=m22-076]{L’interazione efficace fra i visibili}
+\begin{PaginaACQ}
+\IntestazioneACQ{76}
+\TitoloACQ{Il rapporto fra i pesi di un accordo e di un disaccordo è $\cosh(2w)$. Vogliamo che sia nove.}
+\TestoACQ{334.5}{563}{Ponendo $y=e^{2w}$ troviamo $y+1/y=18$, cioè $y^2-18y+1=0$. Per $w\geq0$ scegliamo $y=9+\sqrt{80}$, da cui $w=\ln(9+\sqrt{80})/2\simeq1{,}44364$.}
+\TestoACQ{943.5}{565}{I pesi marginali sono $18,2,2,18$ e sommano a $40$. La probabilità di $00$ è $18/40=0{,}45$. Cambiare il segno di $w$ scambia solo i nomi dei due valori nascosti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La distribuzione visibile non identifica in modo univoco la struttura interna del generatore.}}
+\end{PaginaACQ}
+\note{Il rapporto fra i pesi di un accordo e di un disaccordo è $\cosh(2w)$. Vogliamo che sia nove.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-077] — Esercizio 6. La previsione dello spin nascosto
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{Esercizio 6. La previsione dello spin nascosto}{m22.book77}
+\begin{frame}[label=m22-077]{Esercizio 6. La previsione dello spin nascosto}
+\begin{PaginaACQ}
+\IntestazioneACQ{77}
+\TitoloACQ{Usiamo il valore positivo di $w$ determinato a pagina 76.}
+\TestoACQ{334.5}{563}{Calcolare la probabilità di $h=+1$ sapendo che è stata osservata la stringa $00$. Ripetere il calcolo per $11$ e per ciascuna delle due stringhe discordi.}
+\TestoACQ{943.5}{565}{Mediare le quattro probabilità condizionate con i pesi visibili e controllare che il risultato sia compatibile con la simmetria del modello.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I pesi vanno normalizzati separatamente per ciascuna osservazione.\quad \hyperlink{m22-078}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Usiamo il valore positivo di $w$ determinato a pagina 76.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-078] — Soluzione 6. Le quattro probabilità condizionate
+\renewcommand{\ParteCorrente}{I MODELLI TERMICI}
+\pdfbookmark[1]{Soluzione 6. Le quattro probabilità condizionate}{m22.book78}
+\begin{frame}[label=m22-078]{Soluzione 6. Le quattro probabilità condizionate}
+\begin{PaginaACQ}
+\IntestazioneACQ{78}
+\TitoloACQ{Per $00$ dividiamo il peso del ramo positivo per la somma dei due pesi, ottenendo $(9+\sqrt{80})/18\simeq0{,}99690$.}
+\TestoACQ{334.5}{563}{Per $11$ il numeratore è $9-\sqrt{80}$ e la probabilità è circa $0{,}00310$. Per $01$ e $10$ il rapporto è sempre $1/(1+1)=0{,}5$.}
+\TestoACQ{943.5}{565}{Le prime due probabilità calcolate sommano a uno. La media vale dunque $0{,}45(1)+0{,}05(0{,}5)+0{,}05(0{,}5)=0{,}5$. La variabile nascosta è marginalmente equa.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Finora le energie erano diagonali nella base di lettura. Un campo trasverso cambia questa proprietà.\quad \hyperlink{m22-077}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Per $00$ dividiamo il peso del ramo positivo per la somma dei due pesi, ottenendo $(9+\sqrt{80})/18\simeq0{,}99690$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% CAPITOLO 07 — IL CAMPO TRASVERSO
+% SLIDE [m22-079] — Un campo trasverso su un qubit
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[0]{Un campo trasverso su un qubit}{m22.book79}
+\begin{frame}[label=m22-079]{Un campo trasverso su un qubit}
+\begin{PaginaACQ}
+\IntestazioneACQ{79}
+\TitoloACQ{Per isolare l’effetto della non commutatività consideriamo $H=-0{,}8Z-0{,}6X$ con $\beta=1$ nelle unità scelte.}
+\TestoACQ{373}{640}{Nella base di lettura $Z$ il termine longitudinale determina gli elementi diagonali, mentre $X$ collega i due vettori della base. Il vettore dei coefficienti nel piano $XZ$ è $(0{,}6,0{,}8)$ e ha norma uno.}
+\Grafico{m22:field}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Lo stato termico è $\rho=e^{-H}/\mathcal Z$, dove $\mathcal Z=\tr(e^{-H})$.}}
+\end{PaginaACQ}
+\note{Per isolare l’effetto della non commutatività consideriamo $H=-0{,}8Z-0{,}6X$ con $\beta=1$ nelle unità scelte.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-080] — Il quadrato dell’hamiltoniana
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Il quadrato dell’hamiltoniana}{m22.book80}
+\begin{frame}[label=m22-080]{Il quadrato dell’hamiltoniana}
+\begin{PaginaACQ}
+\IntestazioneACQ{80}
+\TitoloACQ{Calcoliamo il prodotto nella base $\ket0,\ket1$, esplicitando le quattro combinazioni di righe e colonne.}
+\TestoACQ{334.5}{563}{Usiamo $H=\mat{-0{,}8&-0{,}6\\-0{,}6&0{,}8}$. Ciascun elemento diagonale di $H^2$ vale $0{,}8^2+0{,}6^2=1$. In alto a destra troviamo $0{,}48-0{,}48=0$, in basso a sinistra ancora $0{,}48-0{,}48=0$.}
+\TestoACQ{943.5}{565}{Lo stesso calcolo con le matrici di Pauli usa $X^2=Z^2=I$ e $XZ+ZX=0$. I termini misti si cancellano nel quadrato, benché $XZ$ e $ZX$ siano diversi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Da $H^2=I$ e $\tr H=0$ seguono i due autovalori $-1$ e $+1$.}}
+\end{PaginaACQ}
+\note{Calcoliamo il prodotto nella base $\ket0,\ket1$, esplicitando le quattro combinazioni di righe e colonne.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-081] — Le potenze pari e dispari
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Le potenze pari e dispari}{m22.book81}
+\begin{frame}[label=m22-081]{Le potenze pari e dispari}
+\begin{PaginaACQ}
+\IntestazioneACQ{81}
+\TitoloACQ{L’espansione di $e^{-H}$ in serie contiene solo due tipi di matrici, dato che $H^{2k}=I$ e $H^{2k+1}=H$.}
+\TestoACQ{334.5}{563}{Le potenze pari contribuiscono con $I(1+1/2!+1/4!+\cdots)=I\cosh1$. Le dispari contribuiscono con $-H(1+1/3!+1/5!+\cdots)=-H\sinh1$.}
+\TestoACQ{943.5}{565}{Prendendo la traccia, il termine con $H$ scompare e rimane $\mathcal Z=2\cosh1\simeq3{,}08616$. Dividendo troviamo $\rho=(I-H\tanh1)/2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’esponenziale è stato calcolato sull’intera matrice, comprese le componenti che collegano i livelli.}}
+\end{PaginaACQ}
+\note{L’espansione di $e^{-H}$ in serie contiene solo due tipi di matrici, dato che $H^{2k}=I$ e $H^{2k+1}=H$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-082] — Lo stato nel piano di Bloch
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Lo stato nel piano di Bloch}{m22.book82}
+\begin{frame}[label=m22-082]{Lo stato nel piano di Bloch}
+\begin{PaginaACQ}
+\IntestazioneACQ{82}
+\TitoloACQ{Scriviamo $\rho=(I+r_xX+r_zZ)/2$. Il confronto con pagina 81 dà $r_x=0{,}6\tanh1$ e $r_z=0{,}8\tanh1$.}
+\TestoACQ{373}{640}{Poiché $\tanh1\simeq0{,}761594$, il vettore ha componenti circa $0{,}45696$ e $0{,}60928$. La norma è minore di uno, come richiede uno stato misto nel disco di Bloch.}
+\Grafico{m22:bloch}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Gli autovalori sono $(1\pm\tanh1)/2$, positivi e di somma uno.}}
+\end{PaginaACQ}
+\note{Scriviamo $\rho=(I+r_xX+r_zZ)/2$. Il confronto con pagina 81 dà $r_x=0{,}6\tanh1$ e $r_z=0{,}8\tanh1$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-083] — Le due statistiche di misura
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Le due statistiche di misura}{m22.book83}
+\begin{frame}[label=m22-083]{Le due statistiche di misura}
+\begin{PaginaACQ}
+\IntestazioneACQ{83}
+\TitoloACQ{La diagonale determina le frequenze nella base di calcolo. Le coerenze entrano nella seconda misura.}
+\TestoACQ{334.5}{563}{Otteniamo $\rho\simeq\mat{0{,}80464&0{,}22848\\0{,}22848&0{,}19536}$. Nella base $Z$ la probabilità di zero vale $(1+0{,}60928)/2\simeq0{,}80464$. Quella di uno vale circa $0{,}19536$. La differenza restituisce la media di $Z$.}
+\TestoACQ{943.5}{565}{Nella base $X$ sommiamo i due elementi fuori diagonale per trovare $\tr(\rho X)\simeq0{,}45696$. Le probabilità dei due segni valgono circa $0{,}72848$ e $0{,}27152$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le due distribuzioni si misurano su preparazioni distinte dello stesso stato.}}
+\end{PaginaACQ}
+\note{La diagonale determina le frequenze nella base di calcolo. Le coerenze entrano nella seconda misura.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-084] — Una seconda preparazione con la stessa diagonale
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Una seconda preparazione con la stessa diagonale}{m22.book84}
+\begin{frame}[label=m22-084]{Una seconda preparazione con la stessa diagonale}
+\begin{PaginaACQ}
+\IntestazioneACQ{84}
+\TitoloACQ{Consideriamo ora un modello diagonale $H_0=-uZ$ alla stessa temperatura inversa.}
+\TestoACQ{373}{640}{Per ottenere la stessa media $m=0{,}8\tanh1$ basta risolvere $\tanh u=m$. Troviamo $u=\tfrac12\ln[(1+m)/(1-m)]\simeq0{,}70777$.}
+\Grafico{m22:readout}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le frequenze in base $Z$ coincidono. In base $X$ il secondo modello assegna probabilità $1/2$ a ciascun segno.}}
+\end{PaginaACQ}
+\note{Consideriamo ora un modello diagonale $H_0=-uZ$ alla stessa temperatura inversa.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-085] — Il campo trasverso nella coppia di spin
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Il campo trasverso nella coppia di spin}{m22.book85}
+\begin{frame}[label=m22-085]{Il campo trasverso nella coppia di spin}
+\begin{PaginaACQ}
+\IntestazioneACQ{85}
+\TitoloACQ{Torniamo ai due spin e poniamo $H=-JZ\otimes Z-hX\otimes I$. Qui $h$ è l’intensità del campo sul primo spin.}
+\TestoACQ{334.5}{563}{Scriviamo $A=Z\otimes Z$ e $B=X\otimes I$. Entrambi hanno quadrato $I_4$. Nel prodotto $AB+BA$ compare $(ZX+XZ)\otimes Z=0$.}
+\TestoACQ{943.5}{565}{Perciò $H^2=(J^2+h^2)I_4$. Posto $r=\sqrt{J^2+h^2}>0$ e mantenendo $\beta=1$, la serie di pagina 81 dà $\rho=[I_4+(\tanh r)(JA+hB)/r]/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La traccia di ciascun termine di Pauli è nulla. La funzione di partizione è $4\cosh r$.}}
+\end{PaginaACQ}
+\note{Torniamo ai due spin e poniamo $H=-JZ\otimes Z-hX\otimes I$. Qui $h$ è l’intensità del campo sul primo spin.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-086] — La legge visibile in presenza del campo
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{La legge visibile in presenza del campo}{m22.book86}
+\begin{frame}[label=m22-086]{La legge visibile in presenza del campo}
+\begin{PaginaACQ}
+\IntestazioneACQ{86}
+\TitoloACQ{Scegliamo $J=0{,}8$ e $h=0{,}6$, così $r=1$. Nella diagonale contribuisce solo il prodotto $A$.}
+\TestoACQ{373}{640}{Per ogni stringa concorde la probabilità è $(1+0{,}8\tanh1)/4\simeq0{,}40232$. Per ciascuna discorde vale $(1-0{,}8\tanh1)/4\simeq0{,}09768$.}
+\Grafico{m22:pair}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il campo crea anche gli elementi fra $00$ e $10$ e fra $01$ e $11$, pari a $0{,}6\tanh(1)/4\simeq0{,}11424$.}}
+\end{PaginaACQ}
+\note{Scegliamo $J=0{,}8$ e $h=0{,}6$, così $r=1$. Nella diagonale contribuisce solo il prodotto $A$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-087] — Le probabilità di una macchina di Boltzmann quantistica
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Le probabilità di una macchina di Boltzmann quantistica}{m22.book87}
+\begin{frame}[label=m22-087]{Le probabilità di una macchina di Boltzmann quantistica}
+\begin{PaginaACQ}
+\IntestazioneACQ{87}
+\TitoloACQ{Una configurazione visibile $v$ definisce il proiettore $\Pi_v=\proj v\otimes I_{\mathrm{hid}}$ sul registro completo.}
+\TestoACQ{334.5}{563}{In uno stato di Gibbs la probabilità è $p_v=\tr(\Pi_v e^{-\beta H})/\mathcal Z$. La traccia somma gli elementi diagonali sui valori nascosti. I proiettori sommano all’identità, quindi $\sum_v p_v=1$.}
+\TestoACQ{943.5}{565}{Nel modello diagonale di pagina 75 il numeratore era una somma di pesi scalari. In presenza di un campo trasverso dobbiamo prima esponenziare l’operatore completo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una macchina di Boltzmann quantistica può produrre dati classici pur contenendo termini non commutanti.}}
+\end{PaginaACQ}
+\note{Una configurazione visibile $v$ definisce il proiettore $\Pi_v=\proj v\otimes I_{\mathrm{hid}}$ sul registro completo.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-088] — La derivata dell’esponenziale
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{La derivata dell’esponenziale}{m22.book88}
+\begin{frame}[label=m22-088]{La derivata dell’esponenziale}
+\begin{PaginaACQ}
+\IntestazioneACQ{88}
+\TitoloACQ{Sia $G(t)=-\beta H(t)$ una matrice finita differenziabile. Indichiamo con $G'$ la sua derivata.}
+\TestoACQ{334.5}{563}{Per la regola del prodotto $(G^2)'=G'G+GG'$. Già al secondo ordine, sostituire questa somma con $2GG'$ richiede che $G$ e $G'$ commutino.}
+\TestoACQ{943.5}{565}{Per la potenza $m$ la derivata è $\sum_{k=0}^{m-1}G^kG'G^{m-1-k}$. Nel caso $G=aZ+bX$ e $G'=Z$ la derivata di $G^2$ è $2aI$, mentre $2GZ=2aI+2bXZ$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La posizione del fattore derivato diventa essenziale quando il campo trasverso è presente.}}
+\end{PaginaACQ}
+\note{Sia $G(t)=-\beta H(t)$ una matrice finita differenziabile. Indichiamo con $G'$ la sua derivata.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-089] — La formula integrale
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{La formula integrale}{m22.book89}
+\begin{frame}[label=m22-089]{La formula integrale}
+\begin{PaginaACQ}
+\IntestazioneACQ{89}
+\TitoloACQ{L’ordine dei fattori nella derivata è conservato da $\frac{d}{dt}e^G=\int_0^1 e^{(1-s)G}G'e^{sG}\,ds$.}
+\TestoACQ{334.5}{563}{Espandendo i due esponenziali, il coefficiente di $G^jG'G^k$ è l’integrale di $(1-s)^j s^k/(j!k!)$. Per interi non negativi l’integrazione per parti dà $1/(j+k+1)!$.}
+\TestoACQ{943.5}{565}{Infatti per $j=0$ l’integrale vale $1/(k+1)!$. Per $j>0$ l’integrazione di $s^k$ trasferisce un’unità da $j$ a $k$, mantenendo i fattoriali. Ripetendo si arriva al caso iniziale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il coefficiente coincide con quello della potenza $m=j+k+1$ nella serie derivata a pagina 88.}}
+\end{PaginaACQ}
+\note{L’ordine dei fattori nella derivata è conservato da $\frac{d}{dt}e^G=\int_0^1 e^{(1-s)G}G'e^{sG}\,ds$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-090] — La semplificazione nella traccia
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{La semplificazione nella traccia}{m22.book90}
+\begin{frame}[label=m22-090]{La semplificazione nella traccia}
+\begin{PaginaACQ}
+\IntestazioneACQ{90}
+\TitoloACQ{Per la funzione di partizione $\mathcal Z=\tr e^G$ la ciclicità della traccia elimina l’integrale.}
+\TestoACQ{334.5}{563}{Spostiamo il primo esponenziale dopo l’ultimo. Otteniamo $\tr(G'e^{sG}e^{(1-s)G})=\tr(G'e^G)$ perché le due potenze dipendono dalla stessa matrice. L’integrando è costante in $s$.}
+\TestoACQ{943.5}{565}{Dividendo per $\mathcal Z$ segue $(\ln\mathcal Z)'=\tr(\rho G')$. Se $G=aZ+bX$ e deriviamo rispetto ad $a$, il risultato è la media di $Z$ anche per $b\ne0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La derivata del numeratore di una probabilità visibile contiene invece un proiettore aggiuntivo.}}
+\end{PaginaACQ}
+\note{Per la funzione di partizione $\mathcal Z=\tr e^G$ la ciclicità della traccia elimina l’integrale.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-091] — Il proiettore fra i due esponenziali
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Il proiettore fra i due esponenziali}{m22.book91}
+\begin{frame}[label=m22-091]{Il proiettore fra i due esponenziali}
+\begin{PaginaACQ}
+\IntestazioneACQ{91}
+\TitoloACQ{Poniamo $N_v=\tr(\Pi_v e^G)$, così che $\ln p_v=\ln N_v-\ln\mathcal Z$ per $p_v>0$.}
+\TestoACQ{334.5}{563}{La permutazione ciclica porta il numeratore derivato nella forma \[N_v'=\int_0^1\tr(G'e^{sG}\Pi_v e^{(1-s)G})\,ds.\] Il proiettore separa i due esponenziali.}
+\TestoACQ{943.5}{565}{Se $\Pi_v$ commuta con $G$ possiamo riunirli. Con $\Pi_0=(I+Z)/2$ e $G=aZ+bX$ il commutatore è $b(ZX-XZ)/2$, diverso da zero quando $b\ne0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per addestrare il modello occorre valutare $N_v'/N_v-\tr(\rho G')$ oppure giustificare un’approssimazione.}}
+\end{PaginaACQ}
+\note{Poniamo $N_v=\tr(\Pi_v e^G)$, così che $\ln p_v=\ln N_v-\ln\mathcal Z$ per $p_v>0$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-092] — La risposta al campo longitudinale
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{La risposta al campo longitudinale}{m22.book92}
+\begin{frame}[label=m22-092]{La risposta al campo longitudinale}
+\begin{PaginaACQ}
+\IntestazioneACQ{92}
+\TitoloACQ{Nel modello a un qubit fissiamo $b$ e variamo $a$ in $G=aZ+bX$. Scriviamo $r=\sqrt{a^2+b^2}$.}
+\TestoACQ{334.5}{563}{Per $r>0$ la media longitudinale è $m(a)=(a/r)\tanh r$. Dato che $r'=a/r$, la derivata di $a/r$ vale $1/r-a^2/r^3=b^2/r^3$.}
+\TestoACQ{943.5}{565}{Applicando la regola del prodotto ricaviamo \[m'(a)=\frac{b^2}{r^3}\tanh r+\frac{a^2}{r^2\cosh^2 r}.\] Per $b=0$ la risposta si riduce a $1-\tanh^2 a$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Al punto $a=b=0$ la funzione longitudinale si prolunga con derivata uno rispetto ad $a$.}}
+\end{PaginaACQ}
+\note{Nel modello a un qubit fissiamo $b$ e variamo $a$ in $G=aZ+bX$. Scriviamo $r=\sqrt{a^2+b^2}$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-093] — Il confronto con la varianza di Pauli
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Il confronto con la varianza di Pauli}{m22.book93}
+\begin{frame}[label=m22-093]{Il confronto con la varianza di Pauli}
+\begin{PaginaACQ}
+\IntestazioneACQ{93}
+\TitoloACQ{Riprendiamo $a=0{,}8$, $b=0{,}6$ e $r=1$. Il contributo della variazione di direzione è $0{,}36\tanh1\simeq0{,}27417$.}
+\TestoACQ{373}{640}{Il contributo della variazione di lunghezza è $0{,}64/\cosh^2 1\simeq0{,}26878$. Sommando prima di arrotondare troviamo $m'\simeq0{,}54296$. La varianza di $Z$ vale $1-m^2\simeq0{,}62878$.}
+\Grafico{m22:response}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Sostituire la risposta con la varianza classica sovrastimerebbe la pendenza di circa $0{,}08583$.}}
+\end{PaginaACQ}
+\note{Riprendiamo $a=0{,}8$, $b=0{,}6$ e $r=1$. Il contributo della variazione di direzione è $0{,}36\tanh1\simeq0{,}27417$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-094] — Il gradiente della perdita visibile
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Il gradiente della perdita visibile}{m22.book94}
+\begin{frame}[label=m22-094]{Il gradiente della perdita visibile}
+\begin{PaginaACQ}
+\IntestazioneACQ{94}
+\TitoloACQ{Immaginiamo di osservare $90$ zeri e $10$ uni su cento letture di un qubit. Il modello assegna allo zero probabilità $p=(1+m)/2$.}
+\TestoACQ{334.5}{563}{La perdita è $-0{,}9\ln p-0{,}1\ln(1-p)$. La sua derivata rispetto ad $a$ è $(p-0{,}9)p'/[p(1-p)]$, con $p'=m'/2$.}
+\TestoACQ{943.5}{565}{Per i parametri di pagina 93 usiamo $p\simeq0{,}80464$ e $p'\simeq0{,}27148$. La derivata è circa $-0{,}1647$. Un passo di discesa aumenta il campo longitudinale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il segno è coerente con il fatto che il modello prevede meno zeri di quelli osservati.}}
+\end{PaginaACQ}
+\note{Immaginiamo di osservare $90$ zeri e $10$ uni su cento letture di un qubit. Il modello assegna allo zero probabilità $p=(1+m)/2$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-095] — Il costo di una valutazione termica
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Il costo di una valutazione termica}{m22.book95}
+\begin{frame}[label=m22-095]{Il costo di una valutazione termica}
+\begin{PaginaACQ}
+\IntestazioneACQ{95}
+\TitoloACQ{Gli esempi precedenti ammettono formule chiuse perché il quadrato dell’hamiltoniana è proporzionale all’identità.}
+\TestoACQ{334.5}{563}{Per $n$ qubit una rappresentazione matriciale densa ha $2^n$ righe e $2^n$ colonne. Già con $n=15$ gli elementi sono $4^{15}=1073741824$. A sedici byte per elemento complesso occorrono $16$ GiB per una sola matrice.}
+\TestoACQ{943.5}{565}{Un algoritmo che prepara stati termici deve rendere espliciti il metodo di preparazione, la precisione, le osservabili lette e il numero di ripetizioni. Il costo della matrice densa riguarda una specifica rappresentazione.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il campionamento termico e la stima del gradiente sono due operazioni distinte.}}
+\end{PaginaACQ}
+\note{Gli esempi precedenti ammettono formule chiuse perché il quadrato dell’hamiltoniana è proporzionale all’identità.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-096] — Esercizio 7. La risposta nel campo trasverso puro
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Esercizio 7. La risposta nel campo trasverso puro}{m22.book96}
+\begin{frame}[label=m22-096]{Esercizio 7. La risposta nel campo trasverso puro}
+\begin{PaginaACQ}
+\IntestazioneACQ{96}
+\TitoloACQ{Poniamo $a=0$ e $b=1$ nel modello di pagina 92, sempre con $\beta=1$.}
+\TestoACQ{334.5}{563}{Calcolare le due probabilità di lettura in base $Z$, la varianza e la derivata della media rispetto ad $a$. Per la frequenza di zeri $0{,}9$ di pagina 94, calcolare il gradiente della perdita.}
+\TestoACQ{943.5}{565}{Confrontare il risultato con il gradiente che si troverebbe usando la varianza al posto della risposta.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La sola diagonale dello stato può nascondere la sensibilità del modello.\quad \hyperlink{m22-097}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Poniamo $a=0$ e $b=1$ nel modello di pagina 92, sempre con $\beta=1$.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% SLIDE [m22-097] — Soluzione 7. Una media nulla con risposta finita
+\renewcommand{\ParteCorrente}{IL CAMPO TRASVERSO}
+\pdfbookmark[1]{Soluzione 7. Una media nulla con risposta finita}{m22.book97}
+\begin{frame}[label=m22-097]{Soluzione 7. Una media nulla con risposta finita}
+\begin{PaginaACQ}
+\IntestazioneACQ{97}
+\TitoloACQ{Con $r=1$ e $a=0$ la media $m$ è nulla. I due esiti hanno probabilità $1/2$ e la varianza vale uno.}
+\TestoACQ{334.5}{563}{Nella formula per $m'$ sopravvive soltanto $\tanh1\simeq0{,}76159$. Pertanto $p'=\tanh(1)/2$ e il gradiente è $(0{,}5-0{,}9)\tanh(1)/(2\cdot0{,}25)\simeq-0{,}60928$.}
+\TestoACQ{943.5}{565}{Usando la varianza troveremmo $-0{,}8$. Le due stime concordano nel segno e differiscono di circa $0{,}19072$ in modulo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Passiamo dalla stima delle probabilità alla decisione sulla sorgente che ha generato una lettura.\quad \hyperlink{m22-096}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Con $r=1$ e $a=0$ la media $m$ è nulla. I due esiti hanno probabilità $1/2$ e la varianza vale uno.\par\medskip M. H. Amin et al. Modelli termici. https://arxiv.org/abs/1601.02036}
+\end{frame}
+
+% CAPITOLO 08 — LA DISCRIMINAZIONE
+% SLIDE [m22-098] — La decisione sulla sorgente
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[0]{La decisione sulla sorgente}{m22.book98}
+\begin{frame}[label=m22-098]{La decisione sulla sorgente}
+\begin{PaginaACQ}
+\IntestazioneACQ{98}
+\TitoloACQ{Una moneta equa sceglie fra l’archivio di legge $P$ e il generatore indipendente di legge $U$. Osserviamo una sola coppia.}
+\TestoACQ{373}{640}{Se leggiamo $00$, la probabilità congiunta di aver scelto l’archivio e letto questa stringa è $0{,}5(0{,}45)=0{,}225$. Per il generatore è $0{,}5(0{,}25)=0{,}125$. Conviene scegliere l’archivio.}
+\Grafico{m22:source}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per ciascuna stringa scegliamo il ramo di probabilità congiunta maggiore.}}
+\end{PaginaACQ}
+\note{Una moneta equa sceglie fra l’archivio di legge $P$ e il generatore indipendente di legge $U$. Osserviamo una sola coppia.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-099] — Il successo del discriminatore ottimo
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Il successo del discriminatore ottimo}{m22.book99}
+\begin{frame}[label=m22-099]{Il successo del discriminatore ottimo}
+\begin{PaginaACQ}
+\IntestazioneACQ{99}
+\TitoloACQ{Scegliamo l’archivio sui due accordi e il generatore sui due disaccordi.}
+\TestoACQ{334.5}{563}{Quando la sorgente è l’archivio vinciamo con probabilità $0{,}90$. Quando è il generatore vinciamo con probabilità $0{,}50$. Il successo complessivo è $0{,}5(0{,}90)+0{,}5(0{,}50)=0{,}70$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$x$} & \blu{$P/2$} & \blu{$U/2$} & \blu{$\max$}\\\midrule
+$00$ & $0{,}225$ & $0{,}125$ & $0{,}225$\\
+$01$ & $0{,}025$ & $0{,}125$ & $0{,}125$\\
+$10$ & $0{,}025$ & $0{,}125$ & $0{,}125$\\
+$11$ & $0{,}225$ & $0{,}125$ & $0{,}225$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un solo bit avrebbe legge uniforme sotto entrambe le ipotesi e consentirebbe un successo di appena $0{,}50$.}}
+\end{PaginaACQ}
+\note{Scegliamo l’archivio sui due accordi e il generatore sui due disaccordi.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-100] — La variazione totale e il successo
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{La variazione totale e il successo}{m22.book100}
+\begin{frame}[label=m22-100]{La variazione totale e il successo}
+\begin{PaginaACQ}
+\IntestazioneACQ{100}
+\TitoloACQ{Per due leggi qualsiasi $P,Q$ su un insieme finito e sorgenti equiprobabili, il successo ottimo è $\tfrac12\sum_x\max(P_x,Q_x)$.}
+\TestoACQ{334.5}{563}{Usiamo $\max(a,b)=(a+b+\lvert a-b\rvert)/2$. Sommando le parti lineari otteniamo due. La somma dei moduli vale $2\mathrm{TV}(P,Q)$.}
+\TestoACQ{943.5}{565}{Sostituendo troviamo $p_{\rm ok}=(1+\mathrm{TV}(P,Q))/2$. Con distanza $0{,}40$ abbiamo $1{,}40/2=0{,}70$. Con distanza zero resta soltanto la probabilità di indovinare a caso.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il risultato presuppone che la regola possa dipendere dall’intera stringa osservata.}}
+\end{PaginaACQ}
+\note{Per due leggi qualsiasi $P,Q$ su un insieme finito e sorgenti equiprobabili, il successo ottimo è $\tfrac12\sum_x\max(P_x,Q_x)$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-101] — La difficoltà del compito durante l’apprendimento
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{La difficoltà del compito durante l’apprendimento}{m22.book101}
+\begin{frame}[label=m22-101]{La difficoltà del compito durante l’apprendimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{101}
+\TitoloACQ{Per la famiglia di pagina 11 il successo ottimo è $(1+\lvert q-0{,}1\rvert)/2$.}
+\TestoACQ{373}{640}{Con $q=0{,}5$ partiamo da $0{,}70$. Al primo passo di pagina 52, con $q\simeq0{,}30529$, scendiamo a circa $0{,}60265$. Al decimo, con $q\simeq0{,}11240$, restano circa $0{,}50620$.}
+\Grafico{m22:success}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un discriminatore debole può ottenere lo stesso successo anche lontano dal bersaglio.}}
+\end{PaginaACQ}
+\note{Per la famiglia di pagina 11 il successo ottimo è $(1+\lvert q-0{,}1\rvert)/2$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-102] — Il gioco fra generatore e discriminatore
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Il gioco fra generatore e discriminatore}{m22.book102}
+\begin{frame}[label=m22-102]{Il gioco fra generatore e discriminatore}
+\begin{PaginaACQ}
+\IntestazioneACQ{102}
+\TitoloACQ{Il generatore produce esempi da $Q$. Il discriminatore restituisce $D(x)$, probabilità attribuita all’origine autentica.}
+\TestoACQ{334.5}{563}{Nel gioco logaritmico di Goodfellow e collaboratori il discriminatore massimizza \[V=E_P\ln D(X)+E_Q\ln(1-D(X)).\] Il generatore cerca di ridurre questo valore.}
+\TestoACQ{943.5}{565}{I due termini sono somme distinte, ciascuna con peso uno. Con sorgenti equiprobabili la media per singola decisione è $V/2$. Questa convenzione fissa la scala dei gradienti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una previsione probabilistica permette di penalizzare in modo diverso errori più o meno sicuri.}}
+\end{PaginaACQ}
+\note{Il generatore produce esempi da $Q$. Il discriminatore restituisce $D(x)$, probabilità attribuita all’origine autentica.\par\medskip I. Goodfellow et al. Il gioco avversario. https://arxiv.org/abs/1406.2661}
+\end{frame}
+
+% SLIDE [m22-103] — La probabilità ottima di autenticità
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{La probabilità ottima di autenticità}{m22.book103}
+\begin{frame}[label=m22-103]{La probabilità ottima di autenticità}
+\begin{PaginaACQ}
+\IntestazioneACQ{103}
+\TitoloACQ{Per una stringa fissata scriviamo $p=P(x)$, $r=Q(x)$ e $d=D(x)$.}
+\TestoACQ{334.5}{563}{Se $p,r>0$ massimizziamo $p\ln d+r\ln(1-d)$. La derivata $p/d-r/(1-d)$ si annulla quando $p(1-d)=rd$. La derivata seconda è negativa, dunque $d_*=p/(p+r)$.}
+\TestoACQ{943.5}{565}{Se $p=0<r$ prendiamo $d_*=0$. Se $r=0<p$ prendiamo $d_*=1$. Quando entrambi i pesi sono nulli la scelta è irrilevante, perché nessuna sorgente produce la stringa.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con probabilità a priori uguali la soluzione coincide con la probabilità a posteriori ottenuta dalla regola di Bayes.}}
+\end{PaginaACQ}
+\note{Per una stringa fissata scriviamo $p=P(x)$, $r=Q(x)$ e $d=D(x)$.\par\medskip I. Goodfellow et al. Il gioco avversario. https://arxiv.org/abs/1406.2661}
+\end{frame}
+
+% SLIDE [m22-104] — Un discriminatore con due risposte
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Un discriminatore con due risposte}{m22.book104}
+\begin{frame}[label=m22-104]{Un discriminatore con due risposte}
+\begin{PaginaACQ}
+\IntestazioneACQ{104}
+\TitoloACQ{Per distinguere $P$ da $U$ basta conoscere la parità della stringa.}
+\TestoACQ{373}{640}{Su un accordo la probabilità di autenticità è $0{,}45/(0{,}45+0{,}25)=9/14\simeq0{,}64286$. Su un disaccordo è $0{,}05/(0{,}05+0{,}25)=1/6\simeq0{,}16667$.}
+\Grafico{m22:posterior}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La soglia $1/2$ restituisce la regola di pagina 99. I valori prima della soglia entrano nella perdita logaritmica.}}
+\end{PaginaACQ}
+\note{Per distinguere $P$ da $U$ basta conoscere la parità della stringa.\par\medskip I. Goodfellow et al. Il gioco avversario. https://arxiv.org/abs/1406.2661}
+\end{frame}
+
+% SLIDE [m22-105] — Il valore del gioco
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Il valore del gioco}{m22.book105}
+\begin{frame}[label=m22-105]{Il valore del gioco}
+\begin{PaginaACQ}
+\IntestazioneACQ{105}
+\TitoloACQ{Calcoliamo i due contributi con il discriminatore ottimo di pagina 104.}
+\TestoACQ{334.5}{563}{Per l’archivio troviamo $0{,}9\ln(9/14)+0{,}1\ln(1/6)\simeq-0{,}57683$. Per il generatore otteniamo $0{,}5\ln(5/14)+0{,}5\ln(5/6)\simeq-0{,}60597$.}
+\TestoACQ{943.5}{565}{Il totale vale circa $-1{,}18280$. Se $Q=P$, ogni stringa possibile ha $D=1/2$ e la somma dei due termini è $2\ln(1/2)=-\ln4\simeq-1{,}38629$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La diminuzione del valore esprime la perdita di informazione sull’origine delle stringhe.}}
+\end{PaginaACQ}
+\note{Calcoliamo i due contributi con il discriminatore ottimo di pagina 104.\par\medskip I. Goodfellow et al. Il gioco avversario. https://arxiv.org/abs/1406.2661}
+\end{frame}
+
+% SLIDE [m22-106] — La divergenza di Jensen e Shannon
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{La divergenza di Jensen e Shannon}{m22.book106}
+\begin{frame}[label=m22-106]{La divergenza di Jensen e Shannon}
+\begin{PaginaACQ}
+\IntestazioneACQ{106}
+\TitoloACQ{Poniamo $M=(P+Q)/2$. La risposta ottima può essere scritta come $D_*(x)=P(x)/(2M(x))$ sul supporto di $M$.}
+\TestoACQ{334.5}{563}{Separando il fattore due nei logaritmi, il primo termine del gioco diventa $\rel{P}{M}-\ln2$ e il secondo $\rel{Q}{M}-\ln2$. La semisomma delle divergenze definisce $\mathrm{JS}(P,Q)$.}
+\TestoACQ{943.5}{565}{Perciò $\max_D V=-\ln4+2\mathrm{JS}(P,Q)$. A pagina 105 la divergenza è circa $(-1{,}18280+1{,}38629)/2\simeq0{,}10175$ nat. Il minimo teorico si raggiunge per $P=Q$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Questo risultato assume la disponibilità del discriminatore ottimo per ogni legge candidata.}}
+\end{PaginaACQ}
+\note{Poniamo $M=(P+Q)/2$. La risposta ottima può essere scritta come $D_*(x)=P(x)/(2M(x))$ sul supporto di $M$.\par\medskip I. Goodfellow et al. Il gioco avversario. https://arxiv.org/abs/1406.2661}
+\end{frame}
+
+% SLIDE [m22-107] — Un aggiornamento con discriminatore fisso
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Un aggiornamento con discriminatore fisso}{m22.book107}
+\begin{frame}[label=m22-107]{Un aggiornamento con discriminatore fisso}
+\begin{PaginaACQ}
+\IntestazioneACQ{107}
+\TitoloACQ{Durante un passo del generatore teniamo ferme le due risposte $9/14$ e $1/6$.}
+\TestoACQ{334.5}{563}{Il termine dipendente da $q$ è $(1-q)\ln(5/14)+q\ln(5/6)$. La derivata rispetto a $q$ è $\ln[(5/6)/(5/14)]=\ln(7/3)\simeq0{,}84730$.}
+\TestoACQ{943.5}{565}{A $\varphi=\pi/2$ la derivata angolare è $\ln(7/3)/2\simeq0{,}42365$. Con passo uno l’angolo diventa circa $1{,}14715$. Per il passo successivo dobbiamo decidere quando aggiornare il discriminatore.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La derivata dipende dalla risposta attuale del discriminatore e dal criterio scelto per il generatore.}}
+\end{PaginaACQ}
+\note{Durante un passo del generatore teniamo ferme le due risposte $9/14$ e $1/6$.\par\medskip I. Goodfellow et al. Il gioco avversario. https://arxiv.org/abs/1406.2661}
+\end{frame}
+
+% SLIDE [m22-108] — La perdita di varietà dei campioni
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{La perdita di varietà dei campioni}{m22.book108}
+\begin{frame}[label=m22-108]{La perdita di varietà dei campioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{108}
+\TitoloACQ{Se lasciassimo invariato il discriminatore di pagina 104, la funzione lineare di pagina 107 avrebbe minimo in $q=0$.}
+\TestoACQ{373}{640}{Il circuito genererebbe solo $00$ e $11$, ciascuna con probabilità $1/2$. Scomparirebbero entrambe le stringhe discordi anche se rappresentano il $10\%$ dell’archivio.}
+\Grafico{m22:collapse}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un nuovo discriminatore assegnerebbe autenticità uno a ogni disaccordo, perché solo l’archivio può produrlo.}}
+\end{PaginaACQ}
+\note{Se lasciassimo invariato il discriminatore di pagina 104, la funzione lineare di pagina 107 avrebbe minimo in $q=0$.\par\medskip I. Goodfellow et al. Il gioco avversario. https://arxiv.org/abs/1406.2661}
+\end{frame}
+
+% SLIDE [m22-109] — Il limite imposto dalla base di misura
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Il limite imposto dalla base di misura}{m22.book109}
+\begin{frame}[label=m22-109]{Il limite imposto dalla base di misura}
+\begin{PaginaACQ}
+\IntestazioneACQ{109}
+\TitoloACQ{Mettiamo ora a confronto due sorgenti quantistiche, una coerente e una diagonale, come nell’esercizio 2.}
+\TestoACQ{334.5}{563}{La prima prepara $\rho=\proj{\psi_{\varphi_*}}$. La seconda prepara $\sigma=\sum_xP(x)\proj x$. Entrambe danno $P$ in base di calcolo. Qualunque trattamento classico della stessa stringa conserva l’uguaglianza delle leggi.}
+\TestoACQ{943.5}{565}{L’apprendimento avversario quantistico permette di includere una misura nella strategia del discriminatore. Occorre allora specificare quali operazioni esso possa eseguire prima di restituire la decisione.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’indistinguibilità nella base di calcolo riguarda il canale di osservazione adottato.}}
+\end{PaginaACQ}
+\note{Mettiamo ora a confronto due sorgenti quantistiche, una coerente e una diagonale, come nell’esercizio 2.\par\medskip S. Lloyd, C. Weedbrook. Discriminatori quantistici. https://arxiv.org/abs/1804.09139}
+\end{frame}
+
+% SLIDE [m22-110] — La distribuzione con due letture in base X
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{La distribuzione con due letture in base X}{m22.book110}
+\begin{frame}[label=m22-110]{La distribuzione con due letture in base X}
+\begin{PaginaACQ}
+\IntestazioneACQ{110}
+\TitoloACQ{Per misurare entrambi i fili in base $X$ applichiamo $H\otimes H$ e leggiamo poi nella base di calcolo.}
+\TestoACQ{334.5}{563}{Qui $H$ indica Hadamard. Per lo stato puro le somme con i segni delle quattro righe sono $3+1+1+3=8$, $3-1+1-3=0$, $3+1-1-3=0$ e $3-1-1+3=4$.}
+\TestoACQ{943.5}{565}{Ciascuna somma va divisa per $2\sqrt{20}$. I quadrati sono $64/80,0,0,16/80$. La distribuzione nell’ordine $++,+-,-+,--$ è quindi $(0{,}8,0,0,0{,}2)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La parità dei due segni è sempre positiva, come previsto a pagina 25.}}
+\end{PaginaACQ}
+\note{Per misurare entrambi i fili in base $X$ applichiamo $H\otimes H$ e leggiamo poi nella base di calcolo.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-111] — Il confronto con la miscela diagonale
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Il confronto con la miscela diagonale}{m22.book111}
+\begin{frame}[label=m22-111]{Il confronto con la miscela diagonale}
+\begin{PaginaACQ}
+\IntestazioneACQ{111}
+\TitoloACQ{Ogni vettore della base di calcolo, misurato sui due assi $X$, dà quattro risultati equiprobabili.}
+\TestoACQ{373}{640}{La miscela conserva questa uniformità. Per $++$ il confronto è $0{,}8$ contro $0{,}25$ e scegliamo lo stato puro. Per $--$ è $0{,}2$ contro $0{,}25$ e scegliamo la miscela, come per i due segni discordi.}
+\Grafico{m22:xlaw}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il successo è $(0{,}8+0{,}75)/2=0{,}775$. Conservare solo la parità darebbe $(1+0{,}5)/2=0{,}75$.}}
+\end{PaginaACQ}
+\note{Ogni vettore della base di calcolo, misurato sui due assi $X$, dà quattro risultati equiprobabili.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-112] — Il limite di Helstrom su una copia
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Il limite di Helstrom su una copia}{m22.book112}
+\begin{frame}[label=m22-112]{Il limite di Helstrom su una copia}
+\begin{PaginaACQ}
+\IntestazioneACQ{112}
+\TitoloACQ{Una decisione binaria è descritta da un effetto $0\leq M\leq I$ per lo stato puro e dall’effetto $I-M$ per la miscela.}
+\TestoACQ{334.5}{563}{Con probabilità a priori uguali il successo è $\tfrac12[\tr(M\rho)+\tr((I-M)\sigma)]=(1+\tr(M\Delta))/2$, dove $\Delta=\rho-\sigma$.}
+\TestoACQ{943.5}{565}{Nella base degli autovettori di $\Delta$ sommiamo $\lambda_i\bra i M\ket i$. I coefficienti diagonali sono fra zero e uno. Il massimo si raggiunge proiettando sugli autospazi con autovalore positivo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La somma degli autovalori positivi è metà della norma di traccia di $\Delta$, perché la traccia è zero.}}
+\end{PaginaACQ}
+\note{Una decisione binaria è descritta da un effetto $0\leq M\leq I$ per lo stato puro e dall’effetto $I-M$ per la miscela.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-113] — Le simmetrie della matrice differenza
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Le simmetrie della matrice differenza}{m22.book113}
+\begin{frame}[label=m22-113]{Le simmetrie della matrice differenza}
+\begin{PaginaACQ}
+\IntestazioneACQ{113}
+\TitoloACQ{Usiamo la base ortonormale $e_\pm=(\ket{00}\pm\ket{11})/\sqrt2$ e $o_\pm=(\ket{01}\pm\ket{10})/\sqrt2$.}
+\TestoACQ{334.5}{563}{Lo stato puro è $\sqrt{0{,}9}\,e_++\sqrt{0{,}1}\,o_+$. Sui due vettori con segno meno la parte pura si annulla. La miscela ha pesi $0{,}45$ su ciascun $e_\pm$ e $0{,}05$ su ciascun $o_\pm$.}
+\TestoACQ{943.5}{565}{Otteniamo così due autovalori $-0{,}45,-0{,}05$. Sul piano di $e_+,o_+$ resta il blocco \[\mat{0{,}9-0{,}45&0{,}3\\0{,}3&0{,}1-0{,}05}.\] Il termine misto è $\sqrt{0{,}9\cdot0{,}1}=0{,}3$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La simmetria riduce il problema spettrale a un solo blocco di ordine due.}}
+\end{PaginaACQ}
+\note{Usiamo la base ortonormale $e_\pm=(\ket{00}\pm\ket{11})/\sqrt2$ e $o_\pm=(\ket{01}\pm\ket{10})/\sqrt2$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-114] — Lo spettro e la decisione ottima
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Lo spettro e la decisione ottima}{m22.book114}
+\begin{frame}[label=m22-114]{Lo spettro e la decisione ottima}
+\begin{PaginaACQ}
+\IntestazioneACQ{114}
+\TitoloACQ{Il blocco ha traccia $0{,}50$ e determinante $0{,}45(0{,}05)-0{,}3^2=-0{,}0675$.}
+\TestoACQ{373}{640}{Le radici di $\lambda^2-0{,}50\lambda-0{,}0675=0$ sono $(0{,}5\pm\sqrt{0{,}52})/2$. Una sola è positiva, circa $0{,}610555$. La somma delle altre tre è il suo opposto.}
+\Grafico{m22:spectrum}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La probabilità massima di successo è $(1+0{,}610555)/2\simeq0{,}80528$.}}
+\end{PaginaACQ}
+\note{Il blocco ha traccia $0{,}50$ e determinante $0{,}45(0{,}05)-0{,}3^2=-0{,}0675$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-115] — La direzione del proiettore ottimo
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{La direzione del proiettore ottimo}{m22.book115}
+\begin{frame}[label=m22-115]{La direzione del proiettore ottimo}
+\begin{PaginaACQ}
+\IntestazioneACQ{115}
+\TitoloACQ{Per l’autovalore positivo $\lambda_+$ la prima riga del blocco dà il rapporto $t=(\lambda_+-0{,}45)/0{,}3\simeq0{,}53518$.}
+\TestoACQ{334.5}{563}{Proiettiamo su $(e_++t o_+)/\sqrt{1+t^2}$ e annunciamo lo stato puro in caso di successo. Il circuito inverso di pagina 27 proiettava invece lungo la direzione con rapporto $\sqrt{0{,}1/0{,}9}=1/3$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cc}\toprule
+\blu{Misura} & \blu{$p_{\rm ok}$}\\\midrule
+$Z,Z$ & $0{,}50000$\\
+$X,X$ & $0{,}77500$\\
+Inversa & $0{,}79500$\\
+Ottima & $0{,}80528$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ogni riga della tabella riguarda una copia, probabilità a priori uguali e la stessa coppia di sorgenti.}}
+\end{PaginaACQ}
+\note{Per l’autovalore positivo $\lambda_+$ la prima riga del blocco dà il rapporto $t=(\lambda_+-0{,}45)/0{,}3\simeq0{,}53518$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-116] — Esercizio 8. Il limite senza inversioni
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Esercizio 8. Il limite senza inversioni}{m22.book116}
+\begin{frame}[label=m22-116]{Esercizio 8. Il limite senza inversioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{116}
+\TitoloACQ{Portiamo $q$ a zero. La sorgente coerente prepara $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$.}
+\TestoACQ{334.5}{563}{La seconda sorgente prepara $00$ e $11$ con probabilità uguali, senza coerenza fra i due rami. Calcolare lo spettro della differenza e il successo ottimo con probabilità a priori uguali.}
+\TestoACQ{943.5}{565}{Verificare se la sola parità delle due misure in base $X$ basta ora per raggiungere il limite. Confrontare il risultato con quello di pagina 111.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In questo esercizio cambiano gli stati, mentre resta disponibile una sola copia.\quad \hyperlink{m22-117}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Portiamo $q$ a zero. La sorgente coerente prepara $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m22-117] — Soluzione 8. Il passaggio alle misure su più copie
+\renewcommand{\ParteCorrente}{LA DISCRIMINAZIONE}
+\pdfbookmark[1]{Soluzione 8. Il passaggio alle misure su più copie}{m22.book117}
+\begin{frame}[label=m22-117]{Soluzione 8. Il passaggio alle misure su più copie}
+\begin{PaginaACQ}
+\IntestazioneACQ{117}
+\TitoloACQ{Sottraendo la miscela rimangono soltanto gli elementi $1/2$ fra $00$ e $11$ nelle due direzioni.}
+\TestoACQ{334.5}{563}{Sul sottospazio degli accordi la differenza è $\mat{0&1/2\\1/2&0}$. Gli autovalori sono $1/2$ e $-1/2$. Gli altri due autovalori sono nulli. Il successo ottimo vale $(1+1/2)/2=3/4$.}
+\TestoACQ{943.5}{565}{Lo stato puro dà sempre parità positiva in base $X$. La miscela la dà con probabilità $1/2$. Scegliendo il puro sui segni concordi raggiungiamo $(1+1/2)/2=3/4$, senza conservare i singoli segni.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel Modulo 23 studieremo quali proprietà della sorgente si possono stimare disponendo di più copie.\quad \hyperlink{m22-116}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Sottraendo la miscela rimangono soltanto gli elementi $1/2$ fra $00$ e $11$ nelle due direzioni.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% CAPITOLO 09 — CONSULTAZIONE
+% SLIDE [m22-118] — Guida alla lettura
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[0]{Guida alla lettura}{m22.book118}
+\begin{frame}[label=m22-118]{Guida alla lettura}
+\begin{PaginaACQ}
+\IntestazioneACQ{118}
+\TitoloACQ{Gli angoli sono in radianti e i logaritmi sono naturali. I calcoli precedono gli arrotondamenti.}
+\TestoACQ{334.5}{563}{\hyperlink{m22-011}{\mbox{\blu{Il generatore classico}}} e il \hyperlink{m22-016}{\mbox{\blu{circuito}}} riproducono la stessa legge. La \hyperlink{m22-048}{\mbox{\blu{perdita}}} si può stimare con sole letture.}
+\TestoACQ{943.5}{565}{\hyperlink{m22-069}{\mbox{\blu{Il modello termico}}} conserva le frequenze. Il \hyperlink{m22-079}{\mbox{\blu{campo trasverso}}} cambia il calcolo. La \hyperlink{m22-115}{\mbox{\blu{misura ottima}}} distingue due preparazioni.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’archivio è un esempio didattico. Le repliche del capitolo 5 sono simulazioni classiche.}}
+\end{PaginaACQ}
+\note{Gli angoli sono in radianti e i logaritmi sono naturali. I calcoli precedono gli arrotondamenti.\par\medskip Modelli generativi quantistici}
+\end{frame}
+
+% SLIDE [m22-119] — Esercizi e soluzioni
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Esercizi e soluzioni}{m22.book119}
+\begin{frame}[label=m22-119]{Esercizi e soluzioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{119}
+\TitoloACQ{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m22-014}{\mbox{\blu{Esercizio 1}}}\hfill \hyperlink{m22-015}{\mbox{\blu{Soluzione p. 15}}}\par\smallskip \strut \hyperlink{m22-026}{\mbox{\blu{Esercizio 2}}}\hfill \hyperlink{m22-027}{\mbox{\blu{Soluzione p. 27}}}\par\smallskip \strut \hyperlink{m22-038}{\mbox{\blu{Esercizio 3}}}\hfill \hyperlink{m22-039}{\mbox{\blu{Soluzione p. 39}}}\par\smallskip \strut \hyperlink{m22-053}{\mbox{\blu{Esercizio 4}}}\hfill \hyperlink{m22-054}{\mbox{\blu{Soluzione p. 54}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m22-065}{\mbox{\blu{Esercizio 5}}}\hfill \hyperlink{m22-066}{\mbox{\blu{Soluzione p. 66}}}\par\smallskip \strut \hyperlink{m22-077}{\mbox{\blu{Esercizio 6}}}\hfill \hyperlink{m22-078}{\mbox{\blu{Soluzione p. 78}}}\par\smallskip \strut \hyperlink{m22-096}{\mbox{\blu{Esercizio 7}}}\hfill \hyperlink{m22-097}{\mbox{\blu{Soluzione p. 97}}}\par\smallskip \strut \hyperlink{m22-116}{\mbox{\blu{Esercizio 8}}}\hfill \hyperlink{m22-117}{\mbox{\blu{Soluzione p. 117}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m22-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.\par\medskip Modelli generativi quantistici}
+\end{frame}
+
+% SLIDE [m22-120] — Fonti e approfondimenti
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Fonti e approfondimenti}{m22.book120}
+\begin{frame}[label=m22-120]{Fonti e approfondimenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{120}
+\TitoloACQ{I collegamenti aprono gli articoli e il modulo precedente. Il quaderno di calcolo riproduce gli esperimenti.}
+\TestoACQ{334.5}{563}{{\Corpo{23}J.-G. Liu, L. Wang\par\href{https://arxiv.org/abs/1804.04168}{\blu{Generatori di Born}}}\par\smallskip {\Corpo{23}A. Gretton et al.\par\href{https://jmlr.org/papers/v13/gretton12a.html}{\blu{Il confronto con la MMD}}}\par\smallskip {\Corpo{23}M. Schuld et al.\par\href{https://arxiv.org/abs/1811.11184}{\blu{Regole di traslazione}}}\par\smallskip {\Corpo{23}M. H. Amin et al.\par\href{https://arxiv.org/abs/1601.02036}{\blu{Modelli termici}}}}
+\TestoACQ{943.5}{565}{{\Corpo{23}I. Goodfellow et al.\par\href{https://arxiv.org/abs/1406.2661}{\blu{Il gioco avversario}}}\par\smallskip {\Corpo{23}S. Lloyd, C. Weedbrook\par\href{https://arxiv.org/abs/1804.09139}{\blu{Discriminatori quantistici}}}\par\smallskip {\Corpo{23}S. M. Barnett, S. Croke\par\href{https://arxiv.org/abs/0810.1970}{\blu{Discriminazione di stati}}}\par\smallskip {\Corpo{23}M. De Corato, D. Bruschi\par\href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_21/Modulo_21.pdf}{\blu{Stime da misure ripetute}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m22-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{I collegamenti aprono gli articoli e il modulo precedente. Il quaderno di calcolo riproduce gli esperimenti.\par\medskip Modelli generativi quantistici}
+\end{frame}
+
+\end{document}

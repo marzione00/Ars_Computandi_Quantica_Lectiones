@@ -46,7 +46,8 @@ Il titolo di ogni modulo apre il relativo percorso di lettura, con l’indice de
 | 19 | [Kernel quantistici e apprendimento non supervisionato](Slide/Modulo_19/README.md) | [IT](Slide/Modulo_19/Modulo_19.pdf)&nbsp;[EN](Slide/Modulo_19/Modulo_19_en.pdf) | Kernel di fedeltà, regressione, SVM, clustering, PCA e q-means | 24 | 120 |
 | 20 | [Reti neurali quantistiche e apprendimento per rinforzo](Slide/Modulo_20/README.md) | [IT](Slide/Modulo_20/Modulo_20.pdf)&nbsp;[EN](Slide/Modulo_20/Modulo_20_en.pdf) | Circuiti variazionali, gradienti, REINFORCE e Q-learning | 24 | 120 |
 | 21 | [Addestrabilità e generalizzazione](Slide/Modulo_21/README.md) | [IT](Slide/Modulo_21/Modulo_21.pdf)&nbsp;[EN](Slide/Modulo_21/Modulo_21_en.pdf) | Concentrazione dei gradienti e dei kernel, rischio e confronto su Iris | 24 | 120 |
-| | **Totale** | | | **494** | **3824** |
+| 22 | [Modelli generativi quantistici](Slide/Modulo_22/README.md) | [IT](Slide/Modulo_22/Modulo_22.pdf)&nbsp;[EN](Slide/Modulo_22/Modulo_22_en.pdf) | Generatori di Born, MMD, macchine di Boltzmann e apprendimento avversario | 24 | 120 |
+| | **Totale** | | | **518** | **3944** |
 
 ## Laboratorio
 

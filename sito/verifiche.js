@@ -1975,5 +1975,101 @@ window.VERIFICHE = {
   "M21.24": [
     "Con soglia zero, quale precisione e quale richiamo ottiene il kernel per la specie virginica?",
     "Nove virginica superano la soglia e una rimane sotto. Nessuna versicolor la supera. La precisione è 9/9 = 1 e il richiamo è 9/10 = 0,9. Una soglia ricavata da questi risultati andrebbe valutata su nuovi fiori."
+  ],
+  "M22.01": [
+    "Su mille coppie osserviamo 450 volte 00 e 50 volte 01. Qual è la frequenza di zero sul primo filo?",
+    "I due conteggi comprendono tutte le coppie che iniziano per zero. La somma è 500, quindi la frequenza è 500/1000 = 0,5."
+  ],
+  "M22.02": [
+    "Quale evento distingue l’archivio dal generatore indipendente con lo scarto più grande?",
+    "L’accordo riunisce i due scarti positivi. Ha probabilità 0,90 nell’archivio e 0,50 nel modello indipendente. La differenza di 0,40 coincide con la variazione totale."
+  ],
+  "M22.03": [
+    "Se il secondo bit viene invertito rispetto al primo con probabilità 0,25, quanto vale la media del prodotto dei segni?",
+    "I segni concordano con probabilità 0,75 e discordano con probabilità 0,25. La media è 0,75 − 0,25 = 0,50. Le probabilità delle stringhe sono 0,375, 0,125, 0,125 e 0,375."
+  ],
+  "M22.04": [
+    "Come agisce la CNOT sulle quattro ampiezze prima del controllo?",
+    "Nell’ordine 00, 01, 10, 11 i primi due termini restano fermi e gli ultimi due si scambiano. Da (c, s, c, s)/√2 si passa a (c, s, s, c)/√2."
+  ],
+  "M22.05": [
+    "Quale angolo produce una probabilità di disaccordo di 0,10?",
+    "Nell’intervallo da zero a π, il seno del semiangolo è √0,10. L’angolo è circa 0,64350 radianti. Le probabilità delle singole stringhe discordi sono entrambe 0,05."
+  ],
+  "M22.06": [
+    "Perché il circuito inverso riporta la miscela a 00 solo nel 41% dei casi?",
+    "La probabilità di partire da x è P(x) e quella di ritorno condizionata a x è ancora P(x). La media è la somma dei quadrati, cioè 2 × 0,45² + 2 × 0,05² = 0,41."
+  ],
+  "M22.07": [
+    "Perché contare i disaccordi è sufficiente per stimare q in questa famiglia?",
+    "La probabilità della sequenza contiene q elevato al numero di disaccordi e 1 − q elevato al numero di accordi. Gli altri fattori sono costanti. Il massimo interno è in q = 100/1000 = 0,10."
+  ],
+  "M22.08": [
+    "Quanto costa usare la legge uniforme per codificare esempi estratti dall’archivio?",
+    "La perdita uniforme è ln 4, circa 1,38629 nat. Sottraendo l’entropia di 1,01823 nat restano circa 0,36806 nat per coppia."
+  ],
+  "M22.09": [
+    "Con dieci osservazioni e probabilità di inversione 0,10, quanto è probabile che la stima di massima verosimiglianza sia zero?",
+    "Devono concordare tutte le coppie. Per indipendenza la probabilità è 0,9 elevato alla decima, circa 0,34868. Uno zero campionario può quindi comparire anche se le inversioni sono possibili."
+  ],
+  "M22.10": [
+    "In quale direzione bisogna proiettare le due medie per ottenere la MMD?",
+    "Se le medie sono diverse si normalizza il loro vettore differenza. Il prodotto scalare con questo versore raggiunge la norma della differenza. Se coincidono ogni direzione dà zero."
+  ],
+  "M22.11": [
+    "Quanto vale la MMD al quadrato fra l’archivio e il modello uniforme con il kernel di uguaglianza?",
+    "Le collisioni interne valgono 0,41 e 0,25. La collisione mista vale 0,25. Combinandole si trova 0,41 + 0,25 − 2 × 0,25 = 0,16."
+  ],
+  "M22.12": [
+    "Perché la semidifferenza delle perdite non restituisce la derivata a π/3?",
+    "Il quadrato introduce una seconda frequenza. Si traslano le probabilità e si moltiplica la loro semidifferenza per 2(q − 0,1). Il risultato è circa 0,12990. La traslazione diretta della perdita darebbe 0,34641."
+  ],
+  "M22.13": [
+    "Quanto vale in media la stima diretta della MMD al quadrato all’ottimo con 400 preparazioni?",
+    "Il bersaglio resta fisso. La somma delle varianze delle frequenze è (1 − 0,41)/400 = 0,001475, anche se la discrepanza esatta è nulla."
+  ],
+  "M22.14": [
+    "Con quattro letture, quante coppie ordinate di indici diversi entrano nella stima corretta?",
+    "Ci sono quattro scelte per la prima lettura e tre per la seconda, dunque dodici. Gli indici devono differire anche quando le due stringhe sono uguali."
+  ],
+  "M22.15": [
+    "Quante prove servono per vedere almeno una volta una stringa di probabilità 0,05 con probabilità almeno 0,95?",
+    "La probabilità di assenza è 0,95 elevato al numero di prove. A 58 il successo è circa 0,94895, a 59 circa 0,95151. Il minimo è 59."
+  ],
+  "M22.16": [
+    "Quale valore di βJ dà un rapporto di nove fra i pesi di 00 e 01?",
+    "Il rapporto è exp(2βJ). Prendendo il logaritmo si ricava βJ = ln(9)/2 = ln 3. Le frequenze determinano il prodotto dei parametri."
+  ],
+  "M22.17": [
+    "Quanto vale il primo aggiornamento di u partendo da zero con passo 0,5?",
+    "La derivata è tanh(u) − 0,8. A zero vale −0,8. Sottraendo metà della derivata si arriva a u = 0,4 e la correlazione prevista sale a circa 0,37995."
+  ],
+  "M22.18": [
+    "Perché una coppia discorde lascia equiprobabili i due valori dello spin nascosto?",
+    "I segni visibili sommano a zero. Entrambi gli esponenti si annullano e i pesi sono uno e uno. Normalizzando si ottiene 1/2 per ciascuno."
+  ],
+  "M22.19": [
+    "Quanto vale la probabilità di zero per il campo con coefficienti 0,8 lungo Z e 0,6 lungo X a β = 1?",
+    "La norma del campo è uno. La media di Z vale 0,8 tanh(1), circa 0,60928. La probabilità di zero è (1 + 0,60928)/2, circa 0,80464."
+  ],
+  "M22.20": [
+    "Due modelli con la stessa diagonale possono dare medie diverse di X?",
+    "Sì. Il modello trasverso ha due elementi fuori diagonale di circa 0,22848 ciascuno. Sommandoli si ottiene circa 0,45696. Nel modello diagonale entrambi sono nulli."
+  ],
+  "M22.21": [
+    "Perché la traccia semplifica la derivata della funzione di partizione?",
+    "La ciclicità permette di accostare i due esponenziali della stessa matrice. Il prodotto è indipendente dalla variabile di integrazione. Nel numeratore di una probabilità visibile può esserci un proiettore che li separa."
+  ],
+  "M22.22": [
+    "Con sorgenti equiprobabili e distanza di variazione totale 0,40, quale successo è raggiungibile?",
+    "Il successo ottimo è (1 + 0,40)/2 = 0,70. Si sceglie l’archivio quando i bit concordano e il modello indipendente quando discordano."
+  ],
+  "M22.23": [
+    "Quale probabilità di origine autentica assegna il discriminatore ottimo alla coppia 01 nel confronto con il modello uniforme?",
+    "La stringa ha probabilità 0,05 nell’archivio e 0,25 nel generatore. Con sorgenti equiprobabili la probabilità a posteriori è 0,05/(0,05 + 0,25) = 1/6."
+  ],
+  "M22.24": [
+    "Perché sui due esiti negativi in base X conviene scegliere la miscela per q = 0,1?",
+    "Il risultato −− ha probabilità 0,20 nello stato puro e 0,25 nella miscela. Con probabilità a priori uguali si sceglie la seconda. Usando i due segni si arriva a 0,775 di successo, contro 0,75 con la sola parità."
   ]
 };

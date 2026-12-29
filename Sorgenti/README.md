@@ -44,7 +44,7 @@ Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il
 
 ```text
 Sorgenti/
-├── Modulo_01.tex … Modulo_21.tex   un file per modulo
+├── Modulo_01.tex … Modulo_22.tex   un file per modulo
 ├── Modulo_01_en.tex … _16_en.tex   gli stessi moduli in inglese
 ├── Lab_01.tex … Lab_04.tex         laboratori in italiano
 ├── Lab_01_en.tex … Lab_04_en.tex   laboratori in inglese
@@ -111,6 +111,7 @@ Sorgenti/
 | 19 | [Modulo_19.tex](Modulo_19.tex) · [en](Modulo_19_en.tex) | [Kernel quantistici e apprendimento non supervisionato](../Slide/Modulo_19/Modulo_19.pdf) · [Quantum kernels and unsupervised learning](../Slide/Modulo_19/Modulo_19_en.pdf) | 120 | `m19:` |
 | 20 | [Modulo_20.tex](Modulo_20.tex) · [en](Modulo_20_en.tex) | [Reti neurali quantistiche e apprendimento per rinforzo](../Slide/Modulo_20/Modulo_20.pdf) · [Quantum neural networks and reinforcement learning](../Slide/Modulo_20/Modulo_20_en.pdf) | 120 | `m20:` |
 | 21 | [Modulo_21.tex](Modulo_21.tex) · [en](Modulo_21_en.tex) | [Addestrabilità e generalizzazione](../Slide/Modulo_21/Modulo_21.pdf) · [Trainability and generalization](../Slide/Modulo_21/Modulo_21_en.pdf) | 120 | `m21:` |
+| 22 | [Modulo_22.tex](Modulo_22.tex) · [en](Modulo_22_en.tex) | [Modelli generativi quantistici](../Slide/Modulo_22/Modulo_22.pdf) · [Quantum generative models](../Slide/Modulo_22/Modulo_22_en.pdf) | 120 | `m22:` |
 
 ## Compilare
 

@@ -1014,6 +1014,54 @@
     update();
   }
 
+
+  function bornPanel(compare) {
+    const names=compare?['Base Z','Parità X','Base X','Inversa','Ottima']:['00','01','10','11'];
+    return '<figure id="bm-panel" class="wave codice rumore">'+
+      '<div class="stat"><span class="blue">M22 / '+(compare?'MISURA':'GENERATORE')+'</span>'+
+      '<button type="button" id="bm-reset">Ripristina ↺</button></div>'+
+      (compare?'<h2>Lo stato puro e la miscela</h2><p>Le sorgenti sono equiprobabili e si dispone di una copia. Il circuito prepara lo stato puro con ampiezze reali non negative. La miscela estrae una stringa con le stesse probabilità nella base di calcolo.</p>':
+      '<h2>Le quattro probabilità del circuito</h2><p>Il primo bit è equo. La CNOT copia il primo bit sul secondo se il secondo era zero, lo inverte altrimenti. Varia la probabilità di inversione e confronta le frequenze con quelle dell’archivio.</p>')+
+      '<label for="bm-q">Probabilità di inversione q<output id="bm-out" for="bm-q"></output></label>'+
+      '<input type="range" id="bm-q" min="0" max="1000" step="1" value="'+(compare?100:500)+'">'+
+      '<div class="actions"><button type="button" id="bm-first" class="btn ghost">'+(compare?'Stato di Bell':'Primo passo di discesa')+'</button>'+
+      '<button type="button" id="bm-target" class="btn">Archivio con q = 0,10</button></div>'+
+      '<p class="scala">'+(compare?'Probabilità di riconoscere la sorgente, da 0 a 100%.':'Probabilità di ciascuna stringa, da 0 a 100%.')+'</p>'+
+      names.map((name,i)=>'<div class="barra-errore" style="grid-template-columns:5em minmax(0,1fr) 5.5em"><span>'+name+'</span>'+
+        '<div><i id="bm-bar'+i+'" style="background:var(--'+(compare?['blue','blue','gold','gold','mint'][i]:['blue','gold','gold','blue'][i])+')"></i></div>'+
+        '<b style="grid-column:3" id="bm-val'+i+'"></b></div>').join('')+
+      '<p id="bm-result" class="risposta" role="status"></p><figcaption>'+
+      (compare?'La parità conserva il solo prodotto dei segni, mentre la lettura completa in base X conserva entrambi i segni. Il circuito inverso riconosce lo stato puro al ritorno in 00. La misura ottima usa il limite di Helstrom.':
+      'La MMD² usa il kernel di uguaglianza. Il primo passo parte sempre da π/2, con passo unitario e derivata esatta. Il cursore arrotonda q al millesimo più vicino.')+'</figcaption></figure>';
+  }
+  function bindBorn() {
+    const g=id=>document.getElementById('bm-'+id), compare=!!g('bar4');
+    const fmt=(v,k=5)=>v.toLocaleString('it-IT',{maximumFractionDigits:k});
+    function update() {
+      const q=Number(g('q').value)/1000, phi=2*Math.asin(Math.sqrt(q));
+      g('out').value=fmt(q);
+      g('q').setAttribute('aria-valuetext',fmt(q));
+      const cross=Math.sqrt(q*(1-q)), plus=.5+cross, minus=.5-cross;
+      const px=(plus+.5+Math.max(minus,.25))/2;
+      const inv=1-((1-q)**2+q*q)/4;
+      const optimum=.5+(1+Math.sqrt(1+12*q*(1-q)))/8;
+      const values=compare?[.5,.75,px,inv,optimum]:[(1-q)/2,q/2,q/2,(1-q)/2];
+      values.forEach((v,i)=>{
+        g('bar'+i).style.width=(100*v)+'%';
+        g('val'+i).textContent=fmt(v*100,3)+'%';
+      });
+      g('result').textContent='Angolo φ = '+fmt(phi)+' rad. '+(compare?
+        'Per lo stato puro, ++ ha probabilità '+fmt(plus)+' e −− ha probabilità '+fmt(minus)+'. Per la miscela ciascuna coppia ha probabilità 0,25 in base X. Alla lettura −− conviene scegliere '+(minus>.25?'lo stato puro.':'la miscela.'):
+        'Correlazione '+fmt(1-2*q)+'. Distanza di variazione totale '+fmt(Math.abs(q-.1))+'. MMD² = '+fmt((q-.1)**2,6)+'. Il successo ottimo nel distinguere queste stringhe dall’archivio con sorgenti equiprobabili è '+fmt(50*(1+Math.abs(q-.1)))+'%.');
+    }
+    function set(v){g('q').value=v;update()}
+    g('q').oninput=update;
+    g('reset').onclick=()=>set(compare?100:500);
+    g('target').onclick=()=>set(100);
+    g('first').onclick=()=>set(compare?0:Math.round(1000*Math.sin((Math.PI/2-.4)/2)**2));
+    update();
+  }
+
   function encodingPanel(inverse) {
     const slider=(key,title,lo,hi,value)=>'<label for="enc-'+key+'">'+title+
       '<output id="enc-'+key+'-out" for="enc-'+key+'"></output></label>'+
@@ -1202,7 +1250,7 @@
   function home() {
     return `<div class="hero"><div><p class="kicker">Università degli Studi di Milano</p>
       <h1>Quantum e<br><span>post-quantum</span><br>computing</h1>
-      <p class="lead">Dalla previsione del moto di una particella alla misura di un qubit. Ventuno moduli con esempi svolti, esercizi e letture.</p>
+      <p class="lead">Dalla previsione del moto di una particella alla misura di un qubit. Ventidue moduli con esempi svolti, esercizi e letture.</p>
       <div class="actions"><a class="btn" href="#modulo/1">Inizia dal modulo 01 →</a>
       ${link(pdf(moduli[0]),'Apri le slide','btn ghost')}</div>
       ${saved?`<p class="actions"><a href="${lesson(saved.l)}">Riprendi · ${saved.l.titolo} →</a></p>`:''}
@@ -1212,7 +1260,7 @@
   }
   function syllabus() {
     return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">I ventuno moduli includono slide Ars Computandi Quantica e verifiche con soluzione.</p></div>
+      <p class="lead">I ventidue moduli includono slide Ars Computandi Quantica e verifiche con soluzione.</p></div>
       ${moduli.map(row).join('')}`;
   }
   function modulePage(m) {
@@ -1225,12 +1273,12 @@
     return `${crumb('<a href="#moduli">Moduli</a>','<b>'+pad(n)+'</b>')}
       <div class="intro"><p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>
       <h1>${m.titolo}</h1>
-      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Come si può passare da 820 a 900 risposte corrette su mille invii degli stessi qubit? Segui le proiezioni, il limite di Helstrom e la scelta della sonda per riconoscere un canale.':n===10?'Quando un qubit perde energia, che cosa rimane a Bob e che cosa arriva al campo? Segui il decadimento dalla misura dei singoli fili fino al test di Bell.':n===11?'Con un errore ogni dieci bit Bob legge correttamente il 90% dei segnali. Quanta informazione riceve? Il percorso va dalle monete di Shannon alle correlazioni quantistiche e al recupero di Petz.':n===12?'Quanti qubit bastano per memorizzare un blocco di segnali? Dai conteggi su quattro simboli arriviamo al teorema di Schumacher e al test con un riferimento.':n===13?'Da due coppie parzialmente entangled, con quale probabilità possiamo ricavare una coppia di Bell? Confrontiamo tre misure e calcoliamo quanto costa il percorso inverso.':n===14?'Bob riconosce nove lettere su dieci. Quanti bit riceve? Confrontiamo la misura di un qubit, la lettura congiunta di tre segnali e il limite dei codici lunghi.':n===15?'Che cosa riceve l’ambiente quando Bob perde un segnale? Seguiamo la parità di un messaggio, il recupero di un qubit e i limiti di trasmissione.':n===16?'Cento usi del canale ideale e quaranta coppie di Bell bastano per 120 bit e 30 qubit? Costruiamo il protocollo e calcoliamo il limite.':n===17?'Dalle letture di una coppia di Bell ricaviamo un problema di classificazione. Seguiamo la stessa regola su quattro vertici, poi su campioni indipendenti e infine su un circuito a due qubit.':n===18?'Un vettore di norma cinque permette di confrontare le codifiche e il costo di preparazione. Lo stesso problema di scala riappare nella lettura dei coefficienti di una regressione.':n===19?'Confrontiamo i quattro vertici con il circuito di ritorno. Dalla matrice di Gram ricaviamo le previsioni, poi togliamo le etichette per studiare la geometria dei gruppi e delle componenti principali.':n===20?'Sul quadrato seguiamo come varia la previsione dopo un passo di discesa. Quando al posto delle etichette riceviamo un premio, il circuito diventa una politica per scegliere le azioni.':n===21?'Partiamo da una derivata vicina a zero e calcoliamo quante misure occorrono per stabilirne il segno. Sul quadrato e sui fiori di Iris confrontiamo poi le decisioni dei modelli su dati nuovi.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
+      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Come si può passare da 820 a 900 risposte corrette su mille invii degli stessi qubit? Segui le proiezioni, il limite di Helstrom e la scelta della sonda per riconoscere un canale.':n===10?'Quando un qubit perde energia, che cosa rimane a Bob e che cosa arriva al campo? Segui il decadimento dalla misura dei singoli fili fino al test di Bell.':n===11?'Con un errore ogni dieci bit Bob legge correttamente il 90% dei segnali. Quanta informazione riceve? Il percorso va dalle monete di Shannon alle correlazioni quantistiche e al recupero di Petz.':n===12?'Quanti qubit bastano per memorizzare un blocco di segnali? Dai conteggi su quattro simboli arriviamo al teorema di Schumacher e al test con un riferimento.':n===13?'Da due coppie parzialmente entangled, con quale probabilità possiamo ricavare una coppia di Bell? Confrontiamo tre misure e calcoliamo quanto costa il percorso inverso.':n===14?'Bob riconosce nove lettere su dieci. Quanti bit riceve? Confrontiamo la misura di un qubit, la lettura congiunta di tre segnali e il limite dei codici lunghi.':n===15?'Che cosa riceve l’ambiente quando Bob perde un segnale? Seguiamo la parità di un messaggio, il recupero di un qubit e i limiti di trasmissione.':n===16?'Cento usi del canale ideale e quaranta coppie di Bell bastano per 120 bit e 30 qubit? Costruiamo il protocollo e calcoliamo il limite.':n===17?'Dalle letture di una coppia di Bell ricaviamo un problema di classificazione. Seguiamo la stessa regola su quattro vertici, poi su campioni indipendenti e infine su un circuito a due qubit.':n===18?'Un vettore di norma cinque permette di confrontare le codifiche e il costo di preparazione. Lo stesso problema di scala riappare nella lettura dei coefficienti di una regressione.':n===19?'Confrontiamo i quattro vertici con il circuito di ritorno. Dalla matrice di Gram ricaviamo le previsioni, poi togliamo le etichette per studiare la geometria dei gruppi e delle componenti principali.':n===20?'Sul quadrato seguiamo come varia la previsione dopo un passo di discesa. Quando al posto delle etichette riceviamo un premio, il circuito diventa una politica per scegliere le azioni.':n===21?'Partiamo da una derivata vicina a zero e calcoliamo quante misure occorrono per stabilirne il segno. Sul quadrato e sui fiori di Iris confrontiamo poi le decisioni dei modelli su dati nuovi.':n===22?'In un archivio di mille coppie, i due bit concordano nove volte su dieci. Riproduciamo le frequenze con un circuito e con un modello termico, poi scegliamo la misura con cui riconoscere la sorgente.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
       ${slides(m,1,'English slides','btn ghost')}
       ${link(tex(m),'Sorgente TeX','btn ghost')}
       <a href="${lesson(m.lezioni[0])}">Primo argomento →</a>
-      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':n===6?'<a href="#lezione/M6.05">Confronta le iterazioni →</a>':n===7?'<a href="#lezione/M7.08">Codifica due bit →</a><a href="#lezione/M7.10">Misura la sindrome →</a>':n===8?'<a href="#lezione/M8.03">Visibilità e fase →</a><a href="#lezione/M8.11">Confronta le maggioranze →</a>':n===9?'<a href="#lezione/M9.04">Ruota la base →</a>':n===10?'<a href="#lezione/M10.03">Segui il decadimento →</a>':n===11?'<a href="#lezione/M11.05">Prova il canale binario →</a>':n===12?'<a href="#lezione/M12.17">Simula la compressione →</a>':n===13?'<a href="#lezione/M13.14">Simula la concentrazione →</a>':n===14?'<a href="#lezione/M14.09">Confronta le letture →</a>':n===15?'<a href="#lezione/M15.04">Simula le perdite →</a>':n===16?'<a href="#lezione/M16.08">Progetta la consegna →</a>':n===17?'<a href="#lezione/M17.04">Prova la soglia →</a>'+link(path('Slide/Modulo_17/Modulo_17.ipynb'),'Notebook IT')+link(path('Slide/Modulo_17/Modulo_17_en.ipynb'),'Notebook EN'):n===18?'<a href="#lezione/M18.05">Fase e misura →</a><a href="#lezione/M18.20">Simula HHL →</a>'+link(path('Slide/Modulo_18/Modulo_18.ipynb'),'Notebook IT')+link(path('Slide/Modulo_18/Modulo_18_en.ipynb'),'Notebook EN'):n===19?'<a href="#lezione/M19.09">Confronta le previsioni →</a><a href="#lezione/M19.18">Esplora i gruppi →</a>'+link(path('Slide/Modulo_19/Modulo_19.ipynb'),'Notebook IT')+link(path('Slide/Modulo_19/Modulo_19_en.ipynb'),'Notebook EN'):n===20?'<a href="#lezione/M20.05">Confronta i gradienti →</a><a href="#lezione/M20.20">Simula le due azioni →</a>'+link(path('Slide/Modulo_20/Modulo_20.ipynb'),'Notebook IT')+link(path('Slide/Modulo_20/Modulo_20_en.ipynb'),'Notebook EN'):n===21?'<a href="#lezione/M21.07">Esplora la varianza →</a><a href="#lezione/M21.24">Varia la soglia su Iris →</a>'+link(path('Slide/Modulo_21/Modulo_21.ipynb'),'Notebook IT')+link(path('Slide/Modulo_21/Modulo_21_en.ipynb'),'Notebook EN'):''}</div>
+      ${n===2?'<a href="#lezione/M2.29">Misure di Pauli →</a>':n===3?'<a href="#lezione/M3.09">Circuito di Deutsch →</a>':n===4?'<a href="#lezione/M4.14">Confronta le probabilità →</a>':n===6?'<a href="#lezione/M6.05">Confronta le iterazioni →</a>':n===7?'<a href="#lezione/M7.08">Codifica due bit →</a><a href="#lezione/M7.10">Misura la sindrome →</a>':n===8?'<a href="#lezione/M8.03">Visibilità e fase →</a><a href="#lezione/M8.11">Confronta le maggioranze →</a>':n===9?'<a href="#lezione/M9.04">Ruota la base →</a>':n===10?'<a href="#lezione/M10.03">Segui il decadimento →</a>':n===11?'<a href="#lezione/M11.05">Prova il canale binario →</a>':n===12?'<a href="#lezione/M12.17">Simula la compressione →</a>':n===13?'<a href="#lezione/M13.14">Simula la concentrazione →</a>':n===14?'<a href="#lezione/M14.09">Confronta le letture →</a>':n===15?'<a href="#lezione/M15.04">Simula le perdite →</a>':n===16?'<a href="#lezione/M16.08">Progetta la consegna →</a>':n===17?'<a href="#lezione/M17.04">Prova la soglia →</a>'+link(path('Slide/Modulo_17/Modulo_17.ipynb'),'Notebook IT')+link(path('Slide/Modulo_17/Modulo_17_en.ipynb'),'Notebook EN'):n===18?'<a href="#lezione/M18.05">Fase e misura →</a><a href="#lezione/M18.20">Simula HHL →</a>'+link(path('Slide/Modulo_18/Modulo_18.ipynb'),'Notebook IT')+link(path('Slide/Modulo_18/Modulo_18_en.ipynb'),'Notebook EN'):n===19?'<a href="#lezione/M19.09">Confronta le previsioni →</a><a href="#lezione/M19.18">Esplora i gruppi →</a>'+link(path('Slide/Modulo_19/Modulo_19.ipynb'),'Notebook IT')+link(path('Slide/Modulo_19/Modulo_19_en.ipynb'),'Notebook EN'):n===20?'<a href="#lezione/M20.05">Confronta i gradienti →</a><a href="#lezione/M20.20">Simula le due azioni →</a>'+link(path('Slide/Modulo_20/Modulo_20.ipynb'),'Notebook IT')+link(path('Slide/Modulo_20/Modulo_20_en.ipynb'),'Notebook EN'):n===21?'<a href="#lezione/M21.07">Esplora la varianza →</a><a href="#lezione/M21.24">Varia la soglia su Iris →</a>'+link(path('Slide/Modulo_21/Modulo_21.ipynb'),'Notebook IT')+link(path('Slide/Modulo_21/Modulo_21_en.ipynb'),'Notebook EN'):n===22?'<a href="#lezione/M22.05">Varia il generatore →</a><a href="#lezione/M22.24">Confronta le misure →</a>'+link(path('Slide/Modulo_22/Modulo_22.ipynb'),'Notebook IT')+link(path('Slide/Modulo_22/Modulo_22_en.ipynb'),'Notebook EN'):''}</div>
       ${m.capitoli?`<details class="indice-pdf"><summary>${m.titoloIndice || ('Indice dei '+m.capitoli.length+' capitoli della dispensa')}</summary>
       ${m.capitoli.map((c,i)=>`<a class="topic" href="${pdf(m,c.inizio)}" target="_blank" rel="noopener"><span class="num">${c.codice || pad(i+1)}</span><strong>${c.titolo}</strong><small>p. ${c.inizio}</small>${arrow}</a>`).join('')}
       <p>${link(pdf(m,m.pagine),(m.ultimaVoce || 'Collegamenti fra fenomeni, calcoli e misure')+' · p. '+m.pagine)}</p></details>`:''}</div>
@@ -1287,6 +1335,8 @@
       ${['M20.16','M20.17','M20.19','M20.20'].includes(l.id) ? variationalPanel(true):''}
       ${['M21.06','M21.07','M21.08','M21.09'].includes(l.id) ? trainabilityPanel(false):''}
       ${['M21.23','M21.24'].includes(l.id) ? trainabilityPanel(true):''}
+      ${['M22.03','M22.04','M22.05','M22.07','M22.11','M22.12','M22.22'].includes(l.id) ? bornPanel(false):''}
+      ${['M22.06','M22.24'].includes(l.id) ? bornPanel(true):''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
       </div><aside><section><h2>Letture</h2>
@@ -1343,7 +1393,7 @@
   function sources() {
     return `${crumb('<b>Sorgenti</b>')}<div class="intro"><p class="kicker">LaTeX Beamer</p>
       <h1>Sorgenti delle dispense</h1>
-      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene i ventuno file in italiano, le ventuno versioni inglesi, le dispense bilingui di laboratorio, le guide a Qiskit e Q#, i quaderni avanzati da 00 a 11, i problemi e il soluzionario QK15 in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
+      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene i ventidue file in italiano, le ventidue versioni inglesi, le dispense bilingui di laboratorio, le guide a Qiskit e Q#, i quaderni avanzati da 00 a 11, i problemi e il soluzionario QK15 in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
       <div class="actions">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti','Apri la cartella','btn')}
       ${link(repoURL+'Sorgenti/README.md','Guida alla compilazione','btn ghost')}</div></div>
       ${section('Dispense in italiano',moduli.length+' file')}
@@ -1447,6 +1497,7 @@ latexmk</code></pre>
     if($('#trade-panel')) bindTrade();
     if($('#parity-panel')) bindParity();
     if($('#enc-panel')) bindEncoding();
+    if($('#bm-panel')) bindBorn();
     if($('#gp-panel')) bindTrainability();
     if($('#vq-panel')) bindVariational();
     if($('#km-panel')) bindKernel();

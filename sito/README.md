@@ -15,7 +15,7 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i ventuno file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i ventidue file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -139,3 +139,11 @@ Le 24 lezioni di [Addestrabilità e generalizzazione](../Slide/Modulo_21/README.
 Nella lezione M21.07 il simulatore scompone la varianza della derivata della parità per rotazioni indipendenti e uniformi su un periodo. A 8 qubit con 400 misure per lato, il rapporto fra il contributo delle misure e quello degli angoli è 0,31875. A 12 qubit sale a 5,11875. Servono almeno 2048 misure per lato per riportarlo sotto uno.
 
 La lezione M21.24 usa i venti punteggi del test prodotti da `verifica.py`. Con soglia zero il kernel riconosce 9 virginica su 10 e tutte le versicolor. Il valore −0,30 corregge l’unico errore su questi dati. Il valore −0,40 introduce due falsi positivi. Il confronto esplorativo richiede un altro campione per la valutazione di una nuova soglia.
+
+## Modulo 22
+
+Le 24 lezioni di [Modelli generativi quantistici](../Slide/Modulo_22/README.md) seguono una distribuzione di quattro stringhe. L’archivio didattico contiene 450 coppie 00, 50 coppie 01, 50 coppie 10 e 450 coppie 11.
+
+In M22.05 il parametro q indica la probabilità di invertire il primo bit. Con q = 0,5 il modello indipendente ha distanza di variazione totale 0,40 e MMD al quadrato 0,16 rispetto all’archivio. Il primo passo di discesa usa la derivata esatta e riporta il risultato alla risoluzione del cursore, pari a 0,001. Con q = 0,1 le due distanze si annullano.
+
+In M22.24 si confrontano due sorgenti equiprobabili con la stessa distribuzione nella base di calcolo, una coerente e una diagonale. Con q = 0,1 la misura completa in base X raggiunge il 77,5%, il circuito inverso il 79,5% e la misura ottima circa l’80,53%. Con q = 0 la sola parità in base X raggiunge il limite di Helstrom del 75%.
