@@ -1,0 +1,1905 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+% Mantieni in memoria solo i disegni di questo modulo dopo la lettura dell'archivio.
+% Keep only this module's graphics in memory after reading the shared archive.
+\begingroup
+\def\ACQGraficiVentuno{}
+\input{comune/grafici.tex}
+\def\ConservaComando#1{\global\let#1#1}
+\ConservaComando\Lingua
+\ConservaComando\Virgola
+\ConservaComando\Grafico
+\foreach \chiave in {plane,precision,signal,signs,circle,profiles,squares,scale,floor,parts,narrow,cone,noise,return,kernel,zero,gram,square,errors,binom,hoeff,cover,sharing,split,cnot,counts,paired,interval,calib,budget,iris,encoding,flower,cancel,threshold,pr}{%
+  \expandafter\ConservaComando\csname grafico@m21:\chiave\endcsname}
+\endgroup
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{21}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell’angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULO \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{805}{677}{18}{azzurro}{\hyperlink{m21-003}{Indice}\qquad\hyperlink{m21-118}{Guida}}
+  \Scrivi[center]{1018}{677}{18}{azzurro}{\hyperlink{m21-119}{Esercizi}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{m21-120}{Fonti}}}
+\newcommand{\TitoloACQ}[1]{%
+  \Scrivi{50}{125}{48}{chiaro}{\TitoliACQ\adjustbox{max width=1170\ACQu}{\insertframetitle}}
+  \Scrivi{51}{183}{26}{secondario}{\adjustbox{max width=1170\ACQu}{#1}}}
+% Ogni riga ha uno strut di altezza esplicita, in unità della griglia.
+\newcolumntype{K}[1]{w{c}{#1\ACQu}}
+\newcommand{\Riga}[1]{\rule[-\dimexpr#1\ACQu/2-0.34em\relax]{0pt}{#1\ACQu}}
+\newcommand{\Voce}[1]{\textbf{\textcolor{chiaro}{#1}}}
+\newcommand{\Valore}[1]{\cellcolor{fondoA}\textcolor{azzurro}{#1}}
+\newcommand{\ValoreB}[1]{\cellcolor{fondoB}\textcolor{ambra}{#1}}
+\newcommand{\Colonna}[1]{{\Corpo{22.33}\bfseries\color{secondario}#1}}
+% \Tabella{x}{y}{corpo}{specifica colonne}{righe}
+\newcommand{\Tabella}[5]{%
+  \node[anchor=north west,font={\sffamily\Corpo{#3}},text=testo] at (#1,#2) {%
+    \setlength{\tabcolsep}{0pt}\setlength{\arrayrulewidth}{1.4\ACQu}%
+    \arrayrulecolor{griglia}\renewcommand{\arraystretch}{0.5}%
+    \begin{tabular}{#4}\hline #5\end{tabular}};}
+
+\newcommand{\TestoACQ}[3]{%
+  \node[anchor=center] at (#1,380) {\adjustbox{max totalheight=313\ACQu,max width=#2\ACQu}{%
+  \begin{minipage}{#2\ACQu}\raggedright\sffamily\color{testo}\Corpo{26}%
+  \setlength{\parskip}{1.7pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}\setlength{\arraycolsep}{3pt}%
+  #3\end{minipage}}};}
+\setbeameroption{hide notes}
+
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\tr}{\operatorname{Tr}}
+\newcommand{\blu}[1]{\textcolor{azzurro}{#1}}
+\newcommand{\oro}[1]{\textcolor{ambra}{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Damp}{\mathcal A}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\HH}{h_2}
+\newcommand{\lgd}{\log_2}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\Bell}{\Phi^+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\td}{\tfrac12\!}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Addestrabilità e generalizzazione},pdfauthor={Marzio De Corato, Danilo Bruschi},pdfsubject={Ars Computandi Quantica / Modulo 21},pdflang={it-IT}}
+\begin{document}
+% SLIDE [m21-001] — Addestrabilità e generalizzazione
+\pdfbookmark[0]{Addestrabilità e generalizzazione}{m21.book1}
+\begin{frame}[label=m21-001]{Addestrabilità e generalizzazione}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULO 21\quad/\quad QUANTUM MACHINE LEARNING}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{870}{181}{345}
+\Scrivi{51}{275}{42}{chiaro}{\TitoliACQ Addestrabilità\\\TitoliACQ \textcolor{azzurro}{e generalizzazione}}
+\Scrivi{55}{442}{30}{testo}{Dalla misura del gradiente alla prova su dati nuovi}
+\Scrivi{55}{504}{24}{secondario}{Quantum e post-quantum computing}
+\Scrivi{55}{555}{22}{azzurro}{\hyperlink{m21-003}{Indice del modulo}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\note{Addestrabilità e generalizzazione}
+\end{frame}
+
+
+
+
+
+
+% CAPITOLO 01 — LA PRECISIONE DELLE MISURE
+% SLIDE [m21-002] — La pendenza e la precisione della misura
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[0]{La pendenza e la precisione della misura}{m21.book2}
+\begin{frame}[label=m21-002]{La pendenza e la precisione della misura}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\TitoloACQ{Nell’ultimo esercizio del Modulo 20 due medie, $0{,}51$ e $0{,}49$, davano una derivata pari a $0{,}01$.}
+\TestoACQ{373}{640}{Rappresentiamo ogni coppia nel piano delle medie traslate. Sulla diagonale la derivata è nulla. Il nostro punto si trova appena sotto la retta e basta un piccolo errore di misura per portarlo dalla parte opposta.}
+\Grafico{m21:plane}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La distanza dalla diagonale dipende dal circuito. La precisione con cui localizziamo il punto dipende dalle prove.}}
+\end{PaginaACQ}
+\note{Nell’ultimo esercizio del Modulo 20 due medie, $0{,}51$ e $0{,}49$, davano una derivata pari a $0{,}01$.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-003] — Indice del modulo
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{Indice del modulo}{m21.book3}
+\begin{frame}[label=m21-003]{Indice del modulo}
+\begin{PaginaACQ}
+\IntestazioneACQ{3}
+\TitoloACQ{Separiamo la variabilità delle misure, quella delle inizializzazioni e quella dei campioni di dati.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m21-002}{\mbox{\blu{02  La precisione delle misure}}}\par\smallskip \strut \hyperlink{m21-016}{\mbox{\blu{16  La concentrazione dei gradienti}}}\par\smallskip \strut \hyperlink{m21-028}{\mbox{\blu{28  La variabilità delle stime}}}\par\smallskip \strut \hyperlink{m21-040}{\mbox{\blu{40  La concentrazione dei kernel}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m21-055}{\mbox{\blu{55  Il rischio su dati nuovi}}}\par\smallskip \strut \hyperlink{m21-067}{\mbox{\blu{67  Il confronto sul quadrato}}}\par\smallskip \strut \hyperlink{m21-079}{\mbox{\blu{79  Le differenze fra modelli}}}\par\smallskip \strut \hyperlink{m21-098}{\mbox{\blu{98  La prova su Iris}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m21-118}{\mbox{\blu{Guida alla lettura}}}\qquad \hyperlink{m21-119}{\mbox{\blu{Esercizi e soluzioni}}}\qquad \hyperlink{m21-120}{\mbox{\blu{Fonti}}}}}
+\end{PaginaACQ}
+\note{Separiamo la variabilità delle misure, quella delle inizializzazioni e quella dei campioni di dati.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-004] — Il segno di una misura
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{Il segno di una misura}{m21.book4}
+\begin{frame}[label=m21-004]{Il segno di una misura}
+\begin{PaginaACQ}
+\IntestazioneACQ{4}
+\TitoloACQ{Fissiamo l’ingresso e gli angoli del circuito. Ripetiamo la preparazione prima di ogni misura.}
+\TestoACQ{334.5}{563}{Se $X$ vale $+1$ con probabilità $p$ e $-1$ con probabilità $1-p$, la sua media è $f=p-(1-p)=2p-1$. Per $f=0{,}5$ troviamo $p=(1+0{,}5)/2=0{,}75$.}
+\TestoACQ{943.5}{565}{Ogni esito ha quadrato uno. Pertanto $\operatorname{Var}(X)=E[X^2]-f^2=1-f^2$. Nel nostro caso i due scarti dalla media sono $0{,}5$ e $-1{,}5$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La verifica diretta dà $0{,}75(0{,}5)^2+0{,}25(-1{,}5)^2=0{,}75$.}}
+\end{PaginaACQ}
+\note{Fissiamo l’ingresso e gli angoli del circuito. Ripetiamo la preparazione prima di ogni misura.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-005] — L’errore standard della media
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{L’errore standard della media}{m21.book5}
+\begin{frame}[label=m21-005]{L’errore standard della media}
+\begin{PaginaACQ}
+\IntestazioneACQ{5}
+\TitoloACQ{Con $S$ preparazioni indipendenti e identiche, la media osservata è $\hat f=(X_1+\cdots+X_S)/S$.}
+\TestoACQ{373}{640}{Nella varianza della somma le covarianze sono nulle. Il numeratore contribuisce dunque $S(1-f^2)$ e il denominatore introduce il fattore $1/S^2$. Chiamiamo errore standard la radice della varianza risultante.}
+\Grafico{m21:precision}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $f=0{,}5$ e $S=100$ abbiamo $\sqrt{0{,}75/100}\simeq0{,}08660$.}}
+\end{PaginaACQ}
+\note{Con $S$ preparazioni indipendenti e identiche, la media osservata è $\hat f=(X_1+\cdots+X_S)/S$.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-006] — Il costo di dimezzare l’incertezza
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{Il costo di dimezzare l’incertezza}{m21.book6}
+\begin{frame}[label=m21-006]{Il costo di dimezzare l’incertezza}
+\begin{PaginaACQ}
+\IntestazioneACQ{6}
+\TitoloACQ{Manteniamo la media a $0{,}5$ e confrontiamo tre bilanci di misura sul medesimo stato.}
+\TestoACQ{334.5}{563}{Passando da $100$ a $400$ preparazioni la varianza scende da $0{,}0075$ a $0{,}001875$. L’errore standard si dimezza. Per dimezzarlo ancora occorrono $1600$ prove.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$S$} & \blu{$0{,}75/S$} & \blu{$\mathrm{SE}$}\\\midrule
+$100$ & $0{,}0075$ & $0{,}08660$\\
+$400$ & $0{,}001875$ & $0{,}04330$\\
+$1600$ & $0{,}00046875$ & $0{,}02165$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un errore standard inferiore a $0{,}05$ richiede $S>0{,}75/0{,}05^2=300$.}}
+\end{PaginaACQ}
+\note{Manteniamo la media a $0{,}5$ e confrontiamo tre bilanci di misura sul medesimo stato.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-007] — La differenza fra due letture
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{La differenza fra due letture}{m21.book7}
+\begin{frame}[label=m21-007]{La differenza fra due letture}
+\begin{PaginaACQ}
+\IntestazioneACQ{7}
+\TitoloACQ{Per una rotazione $e^{-i\theta P/2}$ con $P=P^\dagger$ e $P^2=I$ riprendiamo la regola di traslazione.}
+\TestoACQ{334.5}{563}{Se l’angolo, in radianti, compare in una sola porta, le medie $f_\pm$ agli angoli $\theta\pm\pi/2$ danno la derivata $g=(f_+-f_-)/2$. Usiamo $S$ prove indipendenti per ciascuna media.}
+\TestoACQ{943.5}{565}{Nella differenza le varianze si sommano. Il divisore due diventa quattro nella varianza, perciò \[\operatorname{Var}(\hat g)=\frac{2-f_+^2-f_-^2}{4S}.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se si riusano dati correlati occorre aggiungere il termine $-\operatorname{Cov}(\hat f_+,\hat f_-)/2$.}}
+\end{PaginaACQ}
+\note{Per una rotazione $e^{-i\theta P/2}$ con $P=P^\dagger$ e $P^2=I$ riprendiamo la regola di traslazione.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-008] — Due medie uguali
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{Due medie uguali}{m21.book8}
+\begin{frame}[label=m21-008]{Due medie uguali}
+\begin{PaginaACQ}
+\IntestazioneACQ{8}
+\TitoloACQ{Mettiamoci sulla diagonale di pagina 2, nel punto $f_+=f_-=0{,}5$.}
+\TestoACQ{334.5}{563}{Il gradiente esatto è zero. Ogni lettura ha varianza $0{,}75$ per singola prova. Con $400$ misure per lato l’errore standard del gradiente è $\sqrt{0{,}75/800}\simeq0{,}03062$.}
+\TestoACQ{943.5}{565}{Per portarlo a $0{,}01$ risolviamo $0{,}75/(2S)\leq0{,}01^2$. Dividendo per $0{,}0002$ otteniamo $S\geq3750$. Il costo complessivo è di $7500$ preparazioni.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Lo zero della media lascia una dispersione osservabile nelle stime ripetute.}}
+\end{PaginaACQ}
+\note{Mettiamoci sulla diagonale di pagina 2, nel punto $f_+=f_-=0{,}5$.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-009] — Un punto vicino alla diagonale
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{Un punto vicino alla diagonale}{m21.book9}
+\begin{frame}[label=m21-009]{Un punto vicino alla diagonale}
+\begin{PaginaACQ}
+\IntestazioneACQ{9}
+\TitoloACQ{Torniamo alla coppia del Modulo 20 con $f_+=0{,}51$ e $f_-=0{,}49$.}
+\TestoACQ{373}{640}{Per $400$ prove per lato il numeratore vale $2-0{,}2601-0{,}2401=1{,}4998$. L’errore standard è $\sqrt{1{,}4998/1600}\simeq0{,}03062$, quasi lo stesso del caso precedente.}
+\Grafico{m21:signal}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il gradiente è solo un terzo circa dell’errore standard. Una singola stima può avere segno negativo.}}
+\end{PaginaACQ}
+\note{Torniamo alla coppia del Modulo 20 con $f_+=0{,}51$ e $f_-=0{,}49$.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-010] — Il segno ricavato dai conteggi
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{Il segno ricavato dai conteggi}{m21.book10}
+\begin{frame}[label=m21-010]{Il segno ricavato dai conteggi}
+\begin{PaginaACQ}
+\IntestazioneACQ{10}
+\TitoloACQ{Indichiamo con $K_+$ e $K_-$ i conteggi degli esiti positivi nei due circuiti.}
+\TestoACQ{334.5}{563}{Poiché $\hat f_\pm=2K_\pm/S-1$, sottraendo e dividendo per due rimane $\hat g=(K_+-K_-)/S$. A pagina 9 i conteggi attesi sono $400(0{,}755)=302$ e $400(0{,}745)=298$.}
+\TestoACQ{943.5}{565}{Immaginiamo invece di aver contato $297$ e $301$ esiti positivi. Le medie stimate sono $0{,}485$ e $0{,}505$. La pendenza stimata è $(297-301)/400=-0{,}01$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Questi conteggi ipotetici invertirebbero il verso del primo passo di discesa.}}
+\end{PaginaACQ}
+\note{Indichiamo con $K_+$ e $K_-$ i conteggi degli esiti positivi nei due circuiti.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-011] — La probabilità di sbagliare verso
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{La probabilità di sbagliare verso}{m21.book11}
+\begin{frame}[label=m21-011]{La probabilità di sbagliare verso}
+\begin{PaginaACQ}
+\IntestazioneACQ{11}
+\TitoloACQ{Per calcolare la probabilità di un segno errato teniamo distinti il pareggio e l’inversione.}
+\TestoACQ{373}{640}{I conteggi sono binomiali indipendenti di parametri $(400,0{,}755)$ e $(400,0{,}745)$. Fissato $K_+=k$, il segno è negativo se $K_-\geq k+1$. Moltiplichiamo questa probabilità per $P(K_+=k)$ e sommiamo su $k$.}
+\Grafico{m21:signs}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per il pareggio sostituiamo la coda con $P(K_-=k)$. Il terzo caso completa la somma a uno.}}
+\end{PaginaACQ}
+\note{Per calcolare la probabilità di un segno errato teniamo distinti il pareggio e l’inversione.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-012] — Il bilancio di una misura
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{Il bilancio di una misura}{m21.book12}
+\begin{frame}[label=m21-012]{Il bilancio di una misura}
+\begin{PaginaACQ}
+\IntestazioneACQ{12}
+\TitoloACQ{Il criterio usato nel Modulo 20 richiedeva che l’errore standard fosse al più metà del segnale.}
+\TestoACQ{334.5}{563}{Per $g=0{,}01$ la soglia è $0{,}005$. Dalla varianza di pagina 7 segue $S\geq1{,}4998/(4\cdot0{,}005^2)=14998$. Le due serie richiedono quindi $29996$ preparazioni.}
+\TestoACQ{943.5}{565}{Questo criterio fissa un rapporto fra segnale e rumore. La probabilità effettiva di scegliere il verso errato dipende dalla distribuzione e si può calcolare come a pagina 11.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un requisito sulla varianza e uno sulla probabilità di inversione descrivono precisioni diverse.}}
+\end{PaginaACQ}
+\note{Il criterio usato nel Modulo 20 richiedeva che l’errore standard fosse al più metà del segnale.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-013] — Tre esperimenti da tenere distinti
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{Tre esperimenti da tenere distinti}{m21.book13}
+\begin{frame}[label=m21-013]{Tre esperimenti da tenere distinti}
+\begin{PaginaACQ}
+\IntestazioneACQ{13}
+\TitoloACQ{Finora abbiamo variato solo gli esiti delle misure. Possiamo anche cambiare il circuito o i dati.}
+\TestoACQ{334.5}{563}{Se ripetiamo la preparazione a parametri fissi, stimiamo l’incertezza della lettura. Se estraiamo nuovi angoli iniziali e calcoliamo le medie esatte, misuriamo quanto variano le pendenze nella famiglia dei circuiti.}
+\TestoACQ{943.5}{565}{Se invece generiamo un nuovo insieme di esempi e ripetiamo l’addestramento, studiamo quanto le prestazioni dipendano dai dati disponibili. Ogni confronto richiede di dichiarare che cosa viene estratto di nuovo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un milione di copie dello stesso stato documenta ancora un solo ingresso e una sola scelta dei parametri.}}
+\end{PaginaACQ}
+\note{Finora abbiamo variato solo gli esiti delle misure. Possiamo anche cambiare il circuito o i dati.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-014] — Esercizio 1. Due serie di lunghezze diverse
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{Esercizio 1. Due serie di lunghezze diverse}{m21.book14}
+\begin{frame}[label=m21-014]{Esercizio 1. Due serie di lunghezze diverse}
+\begin{PaginaACQ}
+\IntestazioneACQ{14}
+\TitoloACQ{Il circuito positivo ha media $0{,}8$, quello negativo media zero. Il bilancio totale è di $800$ preparazioni.}
+\TestoACQ{334.5}{563}{Calcolare la varianza della semidifferenza usando $400$ prove per circuito. Ripetere il calcolo con $300$ prove sul primo e $500$ sul secondo.}
+\TestoACQ{943.5}{565}{Posto $S_+=u$ e $S_-=800-u$, derivare la varianza rispetto a $u$ e trovare la ripartizione ottima per serie indipendenti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Si assumano note le due varianze per singola prova.\quad \hyperlink{m21-015}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Il circuito positivo ha media $0{,}8$, quello negativo media zero. Il bilancio totale è di $800$ preparazioni.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-015] — Soluzione 1. La ripartizione ottima
+\renewcommand{\ParteCorrente}{LA PRECISIONE DELLE MISURE}
+\pdfbookmark[1]{Soluzione 1. La ripartizione ottima}{m21.book15}
+\begin{frame}[label=m21-015]{Soluzione 1. La ripartizione ottima}
+\begin{PaginaACQ}
+\IntestazioneACQ{15}
+\TitoloACQ{Le varianze dei due esiti valgono $1-0{,}8^2=0{,}36$ e $1-0^2=1$.}
+\TestoACQ{334.5}{563}{In parti uguali troviamo $(0{,}36+1)/1600=0{,}00085$. Con la seconda ripartizione la varianza scende a $(0{,}36/300+1/500)/4=0{,}0008$.}
+\TestoACQ{943.5}{565}{Annullando la derivata si trova $0{,}36/u^2=1/(800-u)^2$. Con denominatori positivi segue $u=0{,}6(800-u)$, dunque $u=300$. La derivata seconda è positiva.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le prove ottimali sono proporzionali agli scarti tipo dei singoli esiti.\quad \hyperlink{m21-014}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Le varianze dei due esiti valgono $1-0{,}8^2=0{,}36$ e $1-0^2=1$.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 02 — LA CONCENTRAZIONE DEI GRADIENTI
+% SLIDE [m21-016] — Una famiglia di circuiti di taglia crescente
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[0]{Una famiglia di circuiti di taglia crescente}{m21.book16}
+\begin{frame}[label=m21-016]{Una famiglia di circuiti di taglia crescente}
+\begin{PaginaACQ}
+\IntestazioneACQ{16}
+\TitoloACQ{Per far variare le pendenze manteniamo fisso l’ingresso $\ket0^{\otimes n}$ ed estraiamo gli angoli.}
+\TestoACQ{373}{640}{Sul filo $j$ applichiamo $R_y(\theta_j)$. Gli angoli sono indipendenti e uniformi in $[-\pi,\pi]$. Ogni vettore di Bloch percorre la circonferenza nel piano $XZ$ e la sua quota è $\cos\theta_j$.}
+\Grafico{m21:circle}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Numeriamo i fili dall’alto e leggiamo la base computazionale con il primo bit a sinistra.}}
+\end{PaginaACQ}
+\note{Per far variare le pendenze manteniamo fisso l’ingresso $\ket0^{\otimes n}$ ed estraiamo gli angoli.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-017] — Due osservabili sullo stesso stato
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{Due osservabili sullo stesso stato}{m21.book17}
+\begin{frame}[label=m21-017]{Due osservabili sullo stesso stato}
+\begin{PaginaACQ}
+\IntestazioneACQ{17}
+\TitoloACQ{Su ogni filo misuriamo $Z_j$, con esiti $+1$ per zero e $-1$ per uno.}
+\TestoACQ{334.5}{563}{La lettura locale usa il primo segno e ha media $C_L=\cos\theta_1$. La lettura globale moltiplica tutti i segni. Poiché lo stato è un prodotto, i risultati sono indipendenti e $C_G=\prod_j\cos\theta_j$.}
+\TestoACQ{943.5}{565}{Per $n=2$ e angoli $\pi/3,\pi/4$ la media locale vale $1/2$. La seconda quota vale $\sqrt2/2$, perciò la media della parità è $\sqrt2/4\simeq0{,}35355$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Lo stesso registro di bit consente entrambe le letture. Cambia la funzione di cui studiamo la pendenza.}}
+\end{PaginaACQ}
+\note{Su ogni filo misuriamo $Z_j$, con esiti $+1$ per zero e $-1$ per uno.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-018] — Il contributo degli altri fili
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{Il contributo degli altri fili}{m21.book18}
+\begin{frame}[label=m21-018]{Il contributo degli altri fili}
+\begin{PaginaACQ}
+\IntestazioneACQ{18}
+\TitoloACQ{Deriviamo entrambe le medie rispetto a $\theta_1$ senza modificare gli altri angoli.}
+\TestoACQ{373}{640}{La derivata locale è $g_L=-\sin\theta_1$. Per la parità ogni altro filo aggiunge un fattore, così che $g_G=g_L\prod_{j=2}^n\cos\theta_j$. Se una sola delle quote aggiuntive si annulla, anche la derivata globale è nulla.}
+\Grafico{m21:profiles}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con gli angoli di pagina 17 le derivate sono $-\sqrt3/2$ e $-\sqrt6/4$.}}
+\end{PaginaACQ}
+\note{Deriviamo entrambe le medie rispetto a $\theta_1$ senza modificare gli altri angoli.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-019] — La media sulle inizializzazioni
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{La media sulle inizializzazioni}{m21.book19}
+\begin{frame}[label=m21-019]{La media sulle inizializzazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{19}
+\TitoloACQ{Indichiamo con $E_\theta$ la media sulle scelte casuali degli angoli prima dell’addestramento.}
+\TestoACQ{334.5}{563}{A ogni angolo iniziale $\theta_1$ corrisponde l’opposto $-\theta_1$, con la stessa densità. Il seno cambia segno, mentre le altre quote restano fisse. Ne segue $E_\theta[g_L]=E_\theta[g_G]=0$.}
+\TestoACQ{943.5}{565}{La cancellazione avverrebbe anche se tutte le pendenze avessero modulo uno e segno equiprobabile. Per misurare quanto siano grandi dobbiamo esaminarne il quadrato.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Quando la media è nulla, la varianza coincide con il secondo momento.}}
+\end{PaginaACQ}
+\note{Indichiamo con $E_\theta$ la media sulle scelte casuali degli angoli prima dell’addestramento.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-020] — Il secondo momento di una quota
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{Il secondo momento di una quota}{m21.book20}
+\begin{frame}[label=m21-020]{Il secondo momento di una quota}
+\begin{PaginaACQ}
+\IntestazioneACQ{20}
+\TitoloACQ{Per un angolo uniforme su un periodo la media di $\cos(2\theta)$ è zero.}
+\TestoACQ{373}{640}{Le identità $\sin^2\theta=(1-\cos 2\theta)/2$ e $\cos^2\theta=(1+\cos 2\theta)/2$ danno entrambe media $1/2$. Ritroviamo il risultato confrontando le aree sotto le curve.}
+\Grafico{m21:squares}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La varianza di $g_L$ vale $1/2$ per ogni numero di fili.}}
+\end{PaginaACQ}
+\note{Per un angolo uniforme su un periodo la media di $\cos(2\theta)$ è zero.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-021] — La varianza della derivata globale
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{La varianza della derivata globale}{m21.book21}
+\begin{frame}[label=m21-021]{La varianza della derivata globale}
+\begin{PaginaACQ}
+\IntestazioneACQ{21}
+\TitoloACQ{L’indipendenza degli angoli ci permette di scomporre la media del prodotto dei quadrati.}
+\TestoACQ{334.5}{563}{Al primo filo spetta $E[\sin^2\theta_1]=1/2$. Per gli altri $n-1$ fattori compare la media del coseno al quadrato. In tutto \[\operatorname{Var}_\theta(g_G)=\tfrac12(1/2)^{n-1}=2^{-n}.\]}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$n$} & \blu{$2^{-n}$} & \blu{$2^{-n/2}$}\\\midrule
+$2$ & $1/4$ & $1/2$\\
+$4$ & $1/16$ & $1/4$\\
+$6$ & $1/64$ & $1/8$\\
+$8$ & $1/256$ & $1/16$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Due fili in più dividono per quattro la varianza e dimezzano lo scarto tipo.}}
+\end{PaginaACQ}
+\note{L’indipendenza degli angoli ci permette di scomporre la media del prodotto dei quadrati.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-022] — La concentrazione intorno allo zero
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{La concentrazione intorno allo zero}{m21.book22}
+\begin{frame}[label=m21-022]{La concentrazione intorno allo zero}
+\begin{PaginaACQ}
+\IntestazioneACQ{22}
+\TitoloACQ{La varianza permette di limitare la frazione di inizializzazioni che danno una pendenza apprezzabile.}
+\TestoACQ{334.5}{563}{Nell’evento $\lvert g_G\rvert\geq a>0$ il quadrato vale almeno $a^2$. Dunque $E[g_G^2]\geq a^2 P(\lvert g_G\rvert\geq a)$. Dividendo ricaviamo la disuguaglianza di Chebyshev per questa variabile centrata.}
+\TestoACQ{943.5}{565}{Con $n=8$ e $a=1/4$ il limite superiore è $(1/256)/(1/16)=1/16$. Al massimo il $6{,}25\%$ delle inizializzazioni raggiunge quella soglia in modulo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il limite controlla la probabilità della coda. La sua ampiezza effettiva può essere assai minore.}}
+\end{PaginaACQ}
+\note{La varianza permette di limitare la frazione di inizializzazioni che danno una pendenza apprezzabile.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-023] — Il significato di barren plateau
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{Il significato di barren plateau}{m21.book23}
+\begin{frame}[label=m21-023]{Il significato di barren plateau}
+\begin{PaginaACQ}
+\IntestazioneACQ{23}
+\TitoloACQ{In questa famiglia la varianza decresce esponenzialmente per ogni componente del gradiente globale.}
+\TestoACQ{373}{640}{Per simmetria la dimostrazione di pagina 21 vale per ogni filo. Sommando i secondi momenti abbiamo $E[\lVert\nabla C_G\rVert^2]=n/2^n$. La probabilità di osservare una norma grande si riduce al crescere di $n$.}
+\Grafico{m21:scale}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il fenomeno riguarda un’intera famiglia e una legge di inizializzazione, anche in assenza di rumore.}}
+\end{PaginaACQ}
+\note{In questa famiglia la varianza decresce esponenzialmente per ogni componente del gradiente globale.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-024] — La media di costi locali
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{La media di costi locali}{m21.book24}
+\begin{frame}[label=m21-024]{La media di costi locali}
+\begin{PaginaACQ}
+\IntestazioneACQ{24}
+\TitoloACQ{Il primo filo da solo ignora tutti gli altri. Usiamo invece $\bar C_L=\sum_j\cos\theta_j/n$.}
+\TestoACQ{334.5}{563}{La derivata rispetto al primo angolo è $-\sin\theta_1/n$. Elevando al quadrato e mediando troviamo $1/(2n^2)$. Con otto qubit questo valore è $1/128$, il doppio della varianza globale.}
+\TestoACQ{943.5}{565}{Per quattro qubit il confronto si inverte. La media locale dà $1/32$, la parità $1/16$. Una legge polinomiale può stare sotto quella esponenziale per piccoli valori di $n$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La media locale e la parità rispondono a domande diverse sui dati. La sostituzione va giustificata.}}
+\end{PaginaACQ}
+\note{Il primo filo da solo ignora tutti gli altri. Usiamo invece $\bar C_L=\sum_j\cos\theta_j/n$.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-025] — I circuiti casuali e i momenti di Haar
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{I circuiti casuali e i momenti di Haar}{m21.book25}
+\begin{frame}[label=m21-025]{I circuiti casuali e i momenti di Haar}
+\begin{PaginaACQ}
+\IntestazioneACQ{25}
+\TitoloACQ{Il prodotto di rotazioni permette di vedere la concentrazione senza introdurre porte fra i fili.}
+\TestoACQ{334.5}{563}{McClean e collaboratori studiano circuiti casuali collegati ai disegni unitari di ordine due. Questi insiemi riproducono le medie di Haar dei prodotti con due elementi di matrice dell’unitaria e due coniugati.}
+\TestoACQ{943.5}{565}{Una derivata di un valore atteso contiene l’ampiezza e la sua coniugata. Il quadrato richiede momenti di ordine superiore. Nella nostra famiglia il calcolo si riduce invece a integrali di una sola variabile per filo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Non abbiamo supposto che il prodotto di rotazioni sia un disegno unitario globale.}}
+\end{PaginaACQ}
+\note{Il prodotto di rotazioni permette di vedere la concentrazione senza introdurre porte fra i fili.\par\medskip J. R. McClean et al. Circuiti casuali. https://arxiv.org/abs/1803.11173}
+\end{frame}
+
+% SLIDE [m21-026] — Esercizio 2. La norma del gradiente
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{Esercizio 2. La norma del gradiente}{m21.book26}
+\begin{frame}[label=m21-026]{Esercizio 2. La norma del gradiente}
+\begin{PaginaACQ}
+\IntestazioneACQ{26}
+\TitoloACQ{Consideriamo otto angoli indipendenti e uniformi come a pagina 16.}
+\TestoACQ{334.5}{563}{Calcolare la media della norma al quadrato per la parità globale e per la media dei costi locali. Confrontare poi le radici di queste due medie.}
+\TestoACQ{943.5}{565}{Determinare il fattore di riduzione di ciascuna media raddoppiando il numero di qubit. Usare il fatto che le componenti entrano come somma di quadrati.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Non occorre assumere indipendenti le componenti del gradiente.\quad \hyperlink{m21-027}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Consideriamo otto angoli indipendenti e uniformi come a pagina 16.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-027] — Soluzione 2. La somma dei quadrati
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI GRADIENTI}
+\pdfbookmark[1]{Soluzione 2. La somma dei quadrati}{m21.book27}
+\begin{frame}[label=m21-027]{Soluzione 2. La somma dei quadrati}
+\begin{PaginaACQ}
+\IntestazioneACQ{27}
+\TitoloACQ{La norma al quadrato contiene otto contributi con la stessa media.}
+\TestoACQ{334.5}{563}{Per la parità otteniamo $8/256=1/32$. Per la media locale troviamo $8/128=1/16$. Le radici valgono rispettivamente $0{,}17678$ circa e $0{,}25$.}
+\TestoACQ{943.5}{565}{Con sedici qubit la parità dà $16/65536=1/4096$ e la media locale $1/(2\cdot16)=1/32$. Il primo valore si è ridotto di un fattore $128$, il secondo di un fattore $2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Confrontiamo ora queste leggi esatte con pendenze stimate da misure finite.\quad \hyperlink{m21-026}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{La norma al quadrato contiene otto contributi con la stessa media.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% CAPITOLO 03 — LA VARIABILITÀ DELLE STIME
+% SLIDE [m21-028] — La dispersione fra circuiti e fra misure
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[0]{La dispersione fra circuiti e fra misure}{m21.book28}
+\begin{frame}[label=m21-028]{La dispersione fra circuiti e fra misure}
+\begin{PaginaACQ}
+\IntestazioneACQ{28}
+\TitoloACQ{Per ogni scelta di $\theta$ scriviamo $\hat g=g(\theta)+e$, dove $e$ è l’errore casuale della stima.}
+\TestoACQ{334.5}{563}{La regola delle traslazioni è esatta e le medie campionarie sono corrette, perciò $E[e\mid\theta]=0$. Mediando prima a parametri fissi troviamo $E[g(\theta)e]=E[g(\theta)E[e\mid\theta]]=0$.}
+\TestoACQ{943.5}{565}{Sviluppando il quadrato e sottraendo la media al quadrato rimangono due termini \[\operatorname{Var}(\hat g)=\operatorname{Var}_\theta(g)+E_\theta[\operatorname{Var}(\hat g\mid\theta)].\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il secondo termine misura la dispersione che osserveremmo ripetendo le letture sullo stesso circuito.}}
+\end{PaginaACQ}
+\note{Per ogni scelta di $\theta$ scriviamo $\hat g=g(\theta)+e$, dove $e$ è l’errore casuale della stima.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-029] — La varianza residua delle letture
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{La varianza residua delle letture}{m21.book29}
+\begin{frame}[label=m21-029]{La varianza residua delle letture}
+\begin{PaginaACQ}
+\IntestazioneACQ{29}
+\TitoloACQ{Per il prodotto di rotazioni la prima quota traslata vale $\cos(\theta_1\pm\pi/2)=\mp\sin\theta_1$.}
+\TestoACQ{373}{640}{Segue $f_+=g_G$ e $f_-=-g_G$. La varianza a parametri fissi diventa $(1-g_G^2)/(2S)$. Mediando sulle inizializzazioni otteniamo $(1-2^{-n})/(2S)$.}
+\Grafico{m21:floor}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A $S$ fisso la varianza osservata tende a $1/(2S)$ anche se la varianza esatta tende a zero.}}
+\end{PaginaACQ}
+\note{Per il prodotto di rotazioni la prima quota traslata vale $\cos(\theta_1\pm\pi/2)=\mp\sin\theta_1$.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-030] — Una prova con otto qubit
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{Una prova con otto qubit}{m21.book30}
+\begin{frame}[label=m21-030]{Una prova con otto qubit}
+\begin{PaginaACQ}
+\IntestazioneACQ{30}
+\TitoloACQ{Poniamo $\theta_1=\pi/6$ e gli altri sette angoli uguali a $\pi/4$.}
+\TestoACQ{334.5}{563}{La pendenza esatta è $-(1/2)(\sqrt2/2)^7\simeq-0{,}04419$. Con $400$ prove per lato la varianza condizionata è $(1-1/512)/800\simeq0{,}001248$.}
+\TestoACQ{943.5}{565}{Ripetiamo $50000$ volte le due serie di conteggi binomiali, con generatore PCG64 e seme $2121$. La media simulata è $-0{,}04417$ circa e la varianza campionaria è circa $0{,}001236$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In questa prova gli angoli non cambiano mai. L’intera variabilità deriva dai conteggi.}}
+\end{PaginaACQ}
+\note{Poniamo $\theta_1=\pi/6$ e gli altri sette angoli uguali a $\pi/4$.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-031] — La simulazione delle inizializzazioni
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{La simulazione delle inizializzazioni}{m21.book31}
+\begin{frame}[label=m21-031]{La simulazione delle inizializzazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{31}
+\TitoloACQ{Per ogni taglia $n$ estraiamo $65536$ vettori di angoli con PCG64 e seme $2100+n$.}
+\TestoACQ{334.5}{563}{Per ogni vettore calcoliamo la derivata esatta e una stima con $400$ misure per lato. Nella tabella $V$ è la varianza campionaria delle derivate esatte e $W$ quella delle stime, entrambe con divisore $65535$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$n$} & \blu{$V$} & \blu{$W$}\\\midrule
+$2$ & $0{,}247646$ & $0{,}248510$\\
+$4$ & $0{,}062846$ & $0{,}064087$\\
+$6$ & $0{,}015436$ & $0{,}016675$\\
+$8$ & $0{,}003857$ & $0{,}005117$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per la derivata del solo primo filo le quattro varianze simulate restano fra $0{,}498$ e $0{,}501$.}}
+\end{PaginaACQ}
+\note{Per ogni taglia $n$ estraiamo $65536$ vettori di angoli con PCG64 e seme $2100+n$.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-032] — Il confronto con la formula esatta
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{Il confronto con la formula esatta}{m21.book32}
+\begin{frame}[label=m21-032]{Il confronto con la formula esatta}
+\begin{PaginaACQ}
+\IntestazioneACQ{32}
+\TitoloACQ{Per otto fili il contributo delle inizializzazioni è $1/256$ e quello delle misure è $(255/256)/800$.}
+\TestoACQ{373}{640}{La somma è $0{,}00390625+0{,}00124512\simeq0{,}00515137$. Nella simulazione la varianza osservata è circa $0{,}005117$. Il contributo delle misure si può stimare anche mediando gli errori al quadrato.}
+\Grafico{m21:parts}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La media simulata di $(\hat g-g_G)^2$ vale circa $0{,}001250$, vicina al valore teorico $0{,}001245$.}}
+\end{PaginaACQ}
+\note{Per otto fili il contributo delle inizializzazioni è $1/256$ e quello delle misure è $(255/256)/800$.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-033] — La scelta dell’intervallo iniziale
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{La scelta dell’intervallo iniziale}{m21.book33}
+\begin{frame}[label=m21-033]{La scelta dell’intervallo iniziale}
+\begin{PaginaACQ}
+\IntestazioneACQ{33}
+\TitoloACQ{Estraiamo ora ogni angolo uniformemente in $[-a,a]$ con $a>0$.}
+\TestoACQ{334.5}{563}{Integrando $(1-\cos 2t)/2$ fra $-a$ e $a$ e dividendo per $2a$ troviamo $v=E[\sin^2t]=1/2-\sin(2a)/(4a)$. Il secondo momento del coseno è $1-v$.}
+\TestoACQ{943.5}{565}{Il seno conserva media nulla per simmetria. L’indipendenza dà ancora un prodotto, questa volta $\operatorname{Var}(g_G)=v(1-v)^{n-1}$. Per $a=\pi$ ritroviamo $2^{-n}$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Restringere l’intervallo riduce il primo fattore, mentre aumenta il peso dei rimanenti.}}
+\end{PaginaACQ}
+\note{Estraiamo ora ogni angolo uniformemente in $[-a,a]$ con $a>0$.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-034] — Una larghezza che dipende dalla taglia
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{Una larghezza che dipende dalla taglia}{m21.book34}
+\begin{frame}[label=m21-034]{Una larghezza che dipende dalla taglia}
+\begin{PaginaACQ}
+\IntestazioneACQ{34}
+\TitoloACQ{Poniamo $a=1/\sqrt n$. Per otto qubit la varianza passa da $0{,}003906$ circa a $0{,}030395$ circa.}
+\TestoACQ{373}{640}{Dallo sviluppo $\sin(2a)=2a-(2a)^3/6+O(a^5)$ segue $v=a^2/3+O(a^4)$. Quindi $nv\to1/3$ e $(1-v)^{n-1}\to e^{-1/3}$.}
+\Grafico{m21:narrow}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La varianza è asintotica a $e^{-1/3}/(3n)$. Con tutti gli angoli a zero anche il gradiente si annulla.}}
+\end{PaginaACQ}
+\note{Poniamo $a=1/\sqrt n$. Per otto qubit la varianza passa da $0{,}003906$ circa a $0{,}030395$ circa.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-035] — La regione che influenza una misura
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{La regione che influenza una misura}{m21.book35}
+\begin{frame}[label=m21-035]{La regione che influenza una misura}
+\begin{PaginaACQ}
+\IntestazioneACQ{35}
+\TitoloACQ{Una porta a due qubit può estendere la regione da cui dipende un’osservabile locale.}
+\TestoACQ{373}{640}{Numeriamo quattro fili. Prima applichiamo in parallelo le CNOT $1\to2$ e $3\to4$, poi $2\to4$. Risaliamo il circuito da $Z_4$. L’ultima porta lo trasforma in $Z_2Z_4$ e le prime due in $Z_1Z_2Z_3Z_4$.}
+\Grafico{m21:cone}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il cono causale all’indietro comprende tutti i fili. Il singolo bit finale misura qui una parità globale.}}
+\end{PaginaACQ}
+\note{Una porta a due qubit può estendere la regione da cui dipende un’osservabile locale.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-036] — Le ipotesi sulla profondità
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{Le ipotesi sulla profondità}{m21.book36}
+\begin{frame}[label=m21-036]{Le ipotesi sulla profondità}
+\begin{PaginaACQ}
+\IntestazioneACQ{36}
+\TitoloACQ{Il numero dei fili letti in uscita, preso da solo, non determina il comportamento del gradiente.}
+\TestoACQ{334.5}{563}{Cerezo e collaboratori analizzano strati alternati con blocchi casuali che realizzano disegni locali di ordine due. Per le osservabili globali considerate trovano una soppressione esponenziale anche a piccola profondità.}
+\TestoACQ{943.5}{565}{Per costi locali, sotto le ipotesi del loro limite inferiore e con profondità $O(\log n)$, la varianza può essere garantita almeno dell’ordine di un inverso polinomiale. Contano i termini nel cono causale e lo stato iniziale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le CNOT deterministiche di pagina 35 illustrano il supporto di un operatore. Il teorema riguarda blocchi casuali.}}
+\end{PaginaACQ}
+\note{Il numero dei fili letti in uscita, preso da solo, non determina il comportamento del gradiente.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-037] — L’attenuazione dovuta al rumore
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{L’attenuazione dovuta al rumore}{m21.book37}
+\begin{frame}[label=m21-037]{L’attenuazione dovuta al rumore}
+\begin{PaginaACQ}
+\IntestazioneACQ{37}
+\TitoloACQ{Su un solo qubit applichiamo dopo la rotazione $d$ volte il canale $\rho\mapsto q\rho+(1-q)I/2$, con $0<q<1$.}
+\TestoACQ{373}{640}{Poiché $\tr Z=0$, a ogni passaggio la media di $Z$ si moltiplica per $q$. Anche la derivata è moltiplicata per $q^d$. Per $q=0{,}95$ e $d=16$ rimane circa il $44{,}01\%$ del segnale iniziale.}
+\Grafico{m21:noise}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Wang e collaboratori studiano la soppressione con rumore locale di Pauli e profondità lineare nel numero di qubit.}}
+\end{PaginaACQ}
+\note{Su un solo qubit applichiamo dopo la rotazione $d$ volte il canale $\rho\mapsto q\rho+(1-q)I/2$, con $0<q<1$.\par\medskip S. Wang et al. Rumore e profondità. https://arxiv.org/abs/2007.14384}
+\end{frame}
+
+% SLIDE [m21-038] — Esercizio 3. La dispersione nascosta
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{Esercizio 3. La dispersione nascosta}{m21.book38}
+\begin{frame}[label=m21-038]{Esercizio 3. La dispersione nascosta}
+\begin{PaginaACQ}
+\IntestazioneACQ{38}
+\TitoloACQ{Nel circuito a prodotto di pagina 29 chiediamo che la varianza media dovuta alle misure non superi quella dei gradienti esatti.}
+\TestoACQ{334.5}{563}{Ricavare il minimo numero intero $S$ di prove per lato in funzione di $n$. Calcolarlo per $n=8$ e $n=12$.}
+\TestoACQ{943.5}{565}{Se manteniamo invece $S=400$, stabilire per quale delle due taglie prevale il contributo delle misure. Esplicitare il rapporto fra i due termini.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le osservazioni nei due circuiti sono indipendenti.\quad \hyperlink{m21-039}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Nel circuito a prodotto di pagina 29 chiediamo che la varianza media dovuta alle misure non superi quella dei gradienti esatti.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-039] — Soluzione 3. Le prove per ogni traslazione
+\renewcommand{\ParteCorrente}{LA VARIABILITÀ DELLE STIME}
+\pdfbookmark[1]{Soluzione 3. Le prove per ogni traslazione}{m21.book39}
+\begin{frame}[label=m21-039]{Soluzione 3. Le prove per ogni traslazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{39}
+\TitoloACQ{Dividendo $(1-2^{-n})/(2S)$ per $2^{-n}$ troviamo il rapporto $(2^n-1)/(2S)$.}
+\TestoACQ{334.5}{563}{Perché il rapporto non superi uno serve $S\geq(2^n-1)/2$. Con otto qubit arrotondiamo $127{,}5$ a $128$. Con dodici passiamo da $2047{,}5$ a $2048$.}
+\TestoACQ{943.5}{565}{Se $S=400$, a otto qubit il rapporto è $255/800=0{,}31875$. A dodici è $4095/800=5{,}11875$ e la variabilità dei conteggi supera quella delle inizializzazioni.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un problema analogo si presenta quando cerchiamo di distinguere due valori di un kernel.\quad \hyperlink{m21-038}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Dividendo $(1-2^{-n})/(2S)$ per $2^{-n}$ troviamo il rapporto $(2^n-1)/(2S)$.\par\medskip M. Cerezo et al. Costi locali e globali. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% CAPITOLO 04 — LA CONCENTRAZIONE DEI KERNEL
+% SLIDE [m21-040] — Il ritorno allo stato iniziale
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[0]{Il ritorno allo stato iniziale}{m21.book40}
+\begin{frame}[label=m21-040]{Il ritorno allo stato iniziale}
+\begin{PaginaACQ}
+\IntestazioneACQ{40}
+\TitoloACQ{Riprendiamo il kernel di fedeltà del Modulo 19, usando per ora gli angoli stessi come dati.}
+\TestoACQ{373}{640}{Prepariamo $\ket{\psi(x)}=U(x)\ket{0^n}$ e applichiamo $U(z)^\dagger$, dove il pugnale indica la trasposta coniugata. L’ampiezza di ritorno è $\ip{\psi(z)}{\psi(x)}$. Il quadrato del modulo è la probabilità $K(x,z)$ di leggere tutti zeri.}
+\Grafico{m21:return}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $x=z$ il circuito ideale torna allo stato iniziale con probabilità uno.}}
+\end{PaginaACQ}
+\note{Riprendiamo il kernel di fedeltà del Modulo 19, usando per ora gli angoli stessi come dati.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-041] — La fedeltà come prodotto
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{La fedeltà come prodotto}{m21.book41}
+\begin{frame}[label=m21-041]{La fedeltà come prodotto}
+\begin{PaginaACQ}
+\IntestazioneACQ{41}
+\TitoloACQ{Su ciascun filo usiamo una rotazione attorno a $Y$. Le due rotazioni consecutive combinano gli angoli per differenza.}
+\TestoACQ{334.5}{563}{Poiché $R_y(-z_j)R_y(x_j)=R_y(x_j-z_j)$, ponendo $\delta_j=x_j-z_j$ troviamo \[K(x,z)=\prod_j\cos^2(\delta_j/2).\]}
+\TestoACQ{943.5}{565}{Se le differenze sono $\pi/2$ e $\pi/3$, il primo filo torna a zero con probabilità $1/2$ e il secondo con probabilità $3/4$. La probabilità congiunta è $3/8$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con differenze uguali a $\pi/2$ su tutti i fili la probabilità scende a $2^{-n}$.}}
+\end{PaginaACQ}
+\note{Su ciascun filo usiamo una rotazione attorno a $Y$. Le due rotazioni consecutive combinano gli angoli per differenza.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-042] — La statistica delle coppie casuali
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{La statistica delle coppie casuali}{m21.book42}
+\begin{frame}[label=m21-042]{La statistica delle coppie casuali}
+\begin{PaginaACQ}
+\IntestazioneACQ{42}
+\TitoloACQ{Supponiamo che tutti gli angoli di $x$ e $z$ siano indipendenti e uniformi su un periodo.}
+\TestoACQ{334.5}{563}{Anche la differenza modulo $2\pi$ è uniforme. Infatti, fissato $z_j$, traslare l’angolo uniforme $x_j$ lascia invariata la distribuzione sulla circonferenza. Poniamo $B_j=(1+\cos\delta_j)/2$.}
+\TestoACQ{943.5}{565}{La sua media è $1/2$. Per il quadrato troviamo $E[B_j^2]=(1+2E[\cos\delta_j]+E[\cos^2\delta_j])/4$. I due momenti del coseno sono zero e $1/2$, perciò risulta $3/8$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ogni fattore ha varianza $3/8-1/4=1/8$.}}
+\end{PaginaACQ}
+\note{Supponiamo che tutti gli angoli di $x$ e $z$ siano indipendenti e uniformi su un periodo.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-043] — La concentrazione delle fedeltà
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{La concentrazione delle fedeltà}{m21.book43}
+\begin{frame}[label=m21-043]{La concentrazione delle fedeltà}
+\begin{PaginaACQ}
+\IntestazioneACQ{43}
+\TitoloACQ{L’indipendenza fra fili permette di moltiplicare le medie dei singoli fattori e dei loro quadrati.}
+\TestoACQ{373}{640}{Abbiamo $E[K]=2^{-n}$ ed $E[K^2]=(3/8)^n$. Sottraendo il quadrato della media si ottiene $\operatorname{Var}(K)=(3/8)^n-4^{-n}$. Per due fili la varianza è $9/64-4/64=5/64$.}
+\Grafico{m21:kernel}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A otto fili la media vale $0{,}00390625$ e la varianza è circa $0{,}000376$.}}
+\end{PaginaACQ}
+\note{L’indipendenza fra fili permette di moltiplicare le medie dei singoli fattori e dei loro quadrati.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-044] — La dispersione relativa
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{La dispersione relativa}{m21.book44}
+\begin{frame}[label=m21-044]{La dispersione relativa}
+\begin{PaginaACQ}
+\IntestazioneACQ{44}
+\TitoloACQ{Una distribuzione sempre più vicina a zero può mantenere differenze relative considerevoli.}
+\TestoACQ{334.5}{563}{Dividendo la varianza di pagina 43 per $E[K]^2$ troviamo $(3/2)^n-1$. A otto fili questo rapporto è circa $24{,}63$, perciò lo scarto tipo è quasi cinque volte la media.}
+\TestoACQ{943.5}{565}{Per ogni soglia fissa $\epsilon>0$ vale però $P(K\geq\epsilon)\leq E[K]/\epsilon$, poiché $K$ è non negativo. Con $n=10$ e $\epsilon=0{,}1$ la probabilità non supera $10/1024$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La concentrazione assoluta lascia aperta la possibilità di distinguere valori piccoli con precisione sufficiente.}}
+\end{PaginaACQ}
+\note{Una distribuzione sempre più vicina a zero può mantenere differenze relative considerevoli.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-045] — La probabilità di non osservare ritorni
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{La probabilità di non osservare ritorni}{m21.book45}
+\begin{frame}[label=m21-045]{La probabilità di non osservare ritorni}
+\begin{PaginaACQ}
+\IntestazioneACQ{45}
+\TitoloACQ{Fissiamo ora una coppia con tutte le differenze pari a $\pi/2$. Il kernel vale esattamente $2^{-n}$.}
+\TestoACQ{373}{640}{Il numero $H$ di ritorni in $S$ prove segue una binomiale. In ciascuna prova la probabilità di mancare il ritorno è $1-K$, quindi $P(H=0)=(1-K)^S$.}
+\Grafico{m21:zero}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $S=400$ tale probabilità sale da circa $0{,}209$ a otto qubit a circa $0{,}907$ a dodici.}}
+\end{PaginaACQ}
+\note{Fissiamo ora una coppia con tutte le differenze pari a $\pi/2$. Il kernel vale esattamente $2^{-n}$.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-046] — La distinzione fra due coppie
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{La distinzione fra due coppie}{m21.book46}
+\begin{frame}[label=m21-046]{La distinzione fra due coppie}
+\begin{PaginaACQ}
+\IntestazioneACQ{46}
+\TitoloACQ{Per due coppie con probabilità $K_1=1/256$ e $K_2=1/512$ confrontiamo le frequenze di ritorno.}
+\TestoACQ{334.5}{563}{Il divario esatto è $\Delta=1/512$. Con $S$ prove indipendenti per coppia la varianza della differenza è $[K_1(1-K_1)+K_2(1-K_2)]/S$.}
+\TestoACQ{943.5}{565}{A $S=400$ lo scarto tipo è circa $0{,}00382$, mentre il divario è circa $0{,}00195$. Perché lo scarto tipo non lo superi serve $S\geq1020+511=1531$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I due addendi si ricavano dividendo le rispettive varianze per $\Delta^2$.}}
+\end{PaginaACQ}
+\note{Per due coppie con probabilità $K_1=1/256$ e $K_2=1/512$ confrontiamo le frequenze di ritorno.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-047] — La matrice di Gram di un campione
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{La matrice di Gram di un campione}{m21.book47}
+\begin{frame}[label=m21-047]{La matrice di Gram di un campione}
+\begin{PaginaACQ}
+\IntestazioneACQ{47}
+\TitoloACQ{Torniamo ai $240$ ingressi di addestramento sul quadrato, con due coordinate per punto.}
+\TestoACQ{373}{640}{La simmetria $K(x,z)=K(z,x)$ permette di misurare una volta sola ciascuna coppia. Poiché la diagonale ideale vale uno, nella riga iniziale restano $239$ elementi, nella seconda $238$ e nell’ultima zero.}
+\Grafico{m21:gram}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La somma è $240\cdot239/2=28680$ coppie. Con $400$ prove per coppia il costo è $11472000$ preparazioni.}}
+\end{PaginaACQ}
+\note{Torniamo ai $240$ ingressi di addestramento sul quadrato, con due coordinate per punto.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-048] — Lo stesso kernel su dati limitati
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{Lo stesso kernel su dati limitati}{m21.book48}
+\begin{frame}[label=m21-048]{Lo stesso kernel su dati limitati}
+\begin{PaginaACQ}
+\IntestazioneACQ{48}
+\TitoloACQ{Nel quadrato del Modulo 19 l’angolo di ogni coordinata è $\pi/2-(\pi/4)x_j$ con $-1\leq x_j\leq1$.}
+\TestoACQ{373}{640}{Nella differenza il termine costante scompare. Ogni fattore è $\cos^2[\pi(x_j-z_j)/8]$. Poiché il valore assoluto dell’argomento non supera $\pi/4$, il fattore è almeno $1/2$.}
+\Grafico{m21:square}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con due fili $K\geq1/4$. Il modello ad angoli uniformi su tutto il periodo non descrive questi dati.}}
+\end{PaginaACQ}
+\note{Nel quadrato del Modulo 19 l’angolo di ogni coordinata è $\pi/2-(\pi/4)x_j$ con $-1\leq x_j\leq1$.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-049] — Un sottoinsieme dichiarato di coppie
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{Un sottoinsieme dichiarato di coppie}{m21.book49}
+\begin{frame}[label=m21-049]{Un sottoinsieme dichiarato di coppie}
+\begin{PaginaACQ}
+\IntestazioneACQ{49}
+\TitoloACQ{Generiamo le coordinate con PCG64 e seme $2026$ come nel Modulo 17. Usiamo solo le prime $240$ righe.}
+\TestoACQ{334.5}{563}{Ordiniamo le coppie per primo indice crescente e poi per secondo, prendendo $i<j$. Con un nuovo generatore PCG64 di seme $2120$ estraiamo $256$ coppie senza reinserimento e simuliamo $400$ misure per ciascuna.}
+\TestoACQ{943.5}{565}{La prima coppia estratta contiene le righe $132$ e $229$, contando da uno. Le coordinate arrotondate sono $(-0{,}12052,\,0{,}57087)$ e $(0{,}79074,\,0{,}46295)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il campione richiede $102400$ prove simulate. La stima del costo integrale di pagina 47 rimane invariata.}}
+\end{PaginaACQ}
+\note{Generiamo le coordinate con PCG64 e seme $2026$ come nel Modulo 17. Usiamo solo le prime $240$ righe.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-050] — Il calcolo della prima fedeltà
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{Il calcolo della prima fedeltà}{m21.book50}
+\begin{frame}[label=m21-050]{Il calcolo della prima fedeltà}
+\begin{PaginaACQ}
+\IntestazioneACQ{50}
+\TitoloACQ{Le due differenze di coordinate sono circa $-0{,}91126$ e $0{,}10792$.}
+\TestoACQ{334.5}{563}{Moltiplicando per $\pi/8$ e calcolando i coseni al quadrato troviamo circa $0{,}87732$ e $0{,}99821$. Il prodotto, calcolato prima degli arrotondamenti, è $0{,}87574$ circa.}
+\TestoACQ{943.5}{565}{Il simulatore registra $344$ ritorni su $400$ e stima il kernel con $344/400=0{,}86$. L’errore è circa $-0{,}01574$. Lo scarto tipo teorico è $\sqrt{K(1-K)/400}\simeq0{,}01649$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per questa coppia lo scarto osservato è inferiore a un errore standard.}}
+\end{PaginaACQ}
+\note{Le due differenze di coordinate sono circa $-0{,}91126$ e $0{,}10792$.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-051] — L’errore sulle altre coppie
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{L’errore sulle altre coppie}{m21.book51}
+\begin{frame}[label=m21-051]{L’errore sulle altre coppie}
+\begin{PaginaACQ}
+\IntestazioneACQ{51}
+\TitoloACQ{Estendiamo il confronto a tutte le $256$ coppie e indichiamo con $e_i$ la frequenza osservata meno il kernel esatto.}
+\TestoACQ{373}{640}{La radice della media degli errori al quadrato vale $\sqrt{\sum_i e_i^2/256}\simeq0{,}01697$. Sostituendo a ciascun quadrato il suo valore atteso $K_i(1-K_i)/400$ otteniamo $0{,}01788$ circa.}
+\Grafico{m21:errors}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I punti rappresentano le singole coppie. La dispersione delle frequenze si riduce quando la fedeltà si avvicina a uno.}}
+\end{PaginaACQ}
+\note{Estendiamo il confronto a tutte le $256$ coppie e indichiamo con $e_i$ la frequenza osservata meno il kernel esatto.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-052] — Le valutazioni sui nuovi ingressi
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{Le valutazioni sui nuovi ingressi}{m21.book52}
+\begin{frame}[label=m21-052]{Le valutazioni sui nuovi ingressi}
+\begin{PaginaACQ}
+\IntestazioneACQ{52}
+\TitoloACQ{Per prevedere su un punto nuovo occorrono i kernel fra quel punto e gli ingressi di addestramento con peso non nullo.}
+\TestoACQ{334.5}{563}{Con $240$ coefficienti e $80$ esempi di validazione contiamo $19200$ coppie. Le stesse letture servono a tutte le penalità che condividono la codifica. Altre $19200$ coppie coprono la prova finale.}
+\TestoACQ{943.5}{565}{Per la regressione densa il conto completo è $(28680+19200+19200)400=26832000$ preparazioni. Negli esperimenti successivi calcoliamo le fedeltà con la formula classica esatta.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un costo ipotetico in preparazioni quantistiche va distinto dal tempo impiegato per calcolare i prodotti di coseni.}}
+\end{PaginaACQ}
+\note{Per prevedere su un punto nuovo occorrono i kernel fra quel punto e gli ingressi di addestramento con peso non nullo.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-053] — Esercizio 4. Almeno un ritorno
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{Esercizio 4. Almeno un ritorno}{m21.book53}
+\begin{frame}[label=m21-053]{Esercizio 4. Almeno un ritorno}
+\begin{PaginaACQ}
+\IntestazioneACQ{53}
+\TitoloACQ{Fissata una coppia con $K=1/256$, vogliamo osservare almeno un ritorno con probabilità non inferiore a $0{,}95$.}
+\TestoACQ{334.5}{563}{Calcolare il minimo numero di prove indipendenti necessarie. Confrontarlo con la richiesta di pagina 46, dove si dovevano distinguere due probabilità vicine.}
+\TestoACQ{943.5}{565}{Se invece la coppia è estratta a caso e conosciamo solo $E[K]=1/256$, stabilire se lo stesso numero di prove dia ancora quella garanzia.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Esaminare la convessità di $(1-K)^S$.\quad \hyperlink{m21-054}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Fissata una coppia con $K=1/256$, vogliamo osservare almeno un ritorno con probabilità non inferiore a $0{,}95$.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-054] — Soluzione 4. Una coppia fissa e una casuale
+\renewcommand{\ParteCorrente}{LA CONCENTRAZIONE DEI KERNEL}
+\pdfbookmark[1]{Soluzione 4. Una coppia fissa e una casuale}{m21.book54}
+\begin{frame}[label=m21-054]{Soluzione 4. Una coppia fissa e una casuale}
+\begin{PaginaACQ}
+\IntestazioneACQ{54}
+\TitoloACQ{Per una coppia fissa imponiamo $(255/256)^S\leq0{,}05$.}
+\TestoACQ{334.5}{563}{Dividendo per il logaritmo negativo si inverte il verso della disuguaglianza. Serve $S\geq\log(0{,}05)/\log(255/256)\simeq765{,}41$. Bastano $766$ prove, contro le $1531$ per lato di pagina 46.}
+\TestoACQ{943.5}{565}{Per $S>1$ la funzione è convessa e $E[(1-K)^S]\geq(1-E[K])^S$. Se $K$ vale uno con probabilità $1/256$ e zero altrimenti, il mancato ritorno ha probabilità $255/256$ per ogni $S\geq1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La sola fedeltà media non basta per dimensionare l’esperimento su coppie casuali.\quad \hyperlink{m21-053}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Per una coppia fissa imponiamo $(255/256)^S\leq0{,}05$.\par\medskip S. Thanasilp et al. Concentrazione dei kernel. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% CAPITOLO 05 — IL RISCHIO SU DATI NUOVI
+% SLIDE [m21-055] — Il rischio su esempi nuovi
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[0]{Il rischio su esempi nuovi}{m21.book55}
+\begin{frame}[label=m21-055]{Il rischio su esempi nuovi}
+\begin{PaginaACQ}
+\IntestazioneACQ{55}
+\TitoloACQ{Supponiamo di conoscere esattamente ogni valore del kernel. Rimane l’incertezza dovuta agli esempi disponibili.}
+\TestoACQ{334.5}{563}{Indichiamo con $D$ la distribuzione delle coppie $(x,y)$ e con $h$ la regola di previsione. Il rischio atteso è $R(h)=E_D[\ell(h;x,y)]$. Su $N$ coppie indipendenti di legge $D$ misuriamo $\hat R(h)=\sum_i\ell(h;x_i,y_i)/N$.}
+\TestoACQ{943.5}{565}{Per la perdita che vale uno in caso di errore e zero altrimenti, il rischio è la probabilità di sbagliare e la media empirica è la frazione di errori. Chiamiamo divario di generalizzazione $R(h)-\hat R(h)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il rischio atteso resta in genere ignoto. Anche un insieme di prova indipendente ne dà soltanto una stima.}}
+\end{PaginaACQ}
+\note{Supponiamo di conoscere esattamente ogni valore del kernel. Rimane l’incertezza dovuta agli esempi disponibili.\par\medskip W. Hoeffding. Somme di variabili limitate. https://doi.org/10.1080/01621459.1963.10500830}
+\end{frame}
+
+% SLIDE [m21-056] — Una regola fissata prima della prova
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{Una regola fissata prima della prova}{m21.book56}
+\begin{frame}[label=m21-056]{Una regola fissata prima della prova}
+\begin{PaginaACQ}
+\IntestazioneACQ{56}
+\TitoloACQ{Per la parità del quadrato invertiamo ciascuna etichetta con probabilità $0{,}1$, indipendentemente dal punto.}
+\TestoACQ{373}{640}{La regola del segno del prodotto sbaglia esattamente quando l’etichetta è invertita. Su $80$ punti nuovi il numero di errori ha media $80(0{,}1)=8$ e varianza $80(0{,}1)(0{,}9)=7{,}2$.}
+\Grafico{m21:binom}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Lo scarto tipo della frazione di errori è $\sqrt{7{,}2}/80\simeq0{,}03354$, anche se la regola è nota.}}
+\end{PaginaACQ}
+\note{Per la parità del quadrato invertiamo ciascuna etichetta con probabilità $0{,}1$, indipendentemente dal punto.\par\medskip W. Hoeffding. Somme di variabili limitate. https://doi.org/10.1080/01621459.1963.10500830}
+\end{frame}
+
+% SLIDE [m21-057] — La regola scelta dopo aver visto i dati
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{La regola scelta dopo aver visto i dati}{m21.book57}
+\begin{frame}[label=m21-057]{La regola scelta dopo aver visto i dati}
+\begin{PaginaACQ}
+\IntestazioneACQ{57}
+\TitoloACQ{Se $h$ è fissata in anticipo, la linearità dell’attesa dà $E[\hat R(h)]=R(h)$. La selezione cambia il calcolo.}
+\TestoACQ{334.5}{563}{Immaginiamo due regole di rischio $1/2$ e un solo punto di validazione. Le due regole danno sempre risposte opposte. Quella che sbaglia meno sul punto disponibile ha necessariamente zero errori su quel punto.}
+\TestoACQ{943.5}{565}{Su un nuovo esempio indipendente entrambe le regole hanno ancora probabilità $1/2$ di sbagliare. Usando il minimo osservato come stima del rischio abbiamo introdotto un ottimismo di $1/2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La validazione serve alla scelta. Per misurare la prestazione della scelta conserviamo altri dati.}}
+\end{PaginaACQ}
+\note{Se $h$ è fissata in anticipo, la linearità dell’attesa dà $E[\hat R(h)]=R(h)$. La selezione cambia il calcolo.\par\medskip W. Hoeffding. Somme di variabili limitate. https://doi.org/10.1080/01621459.1963.10500830}
+\end{frame}
+
+% SLIDE [m21-058] — Un limite per perdite comprese fra zero e uno
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{Un limite per perdite comprese fra zero e uno}{m21.book58}
+\begin{frame}[label=m21-058]{Un limite per perdite comprese fra zero e uno}
+\begin{PaginaACQ}
+\IntestazioneACQ{58}
+\TitoloACQ{Per una regola fissata indipendentemente dal campione usiamo la disuguaglianza di Hoeffding.}
+\TestoACQ{373}{640}{Su $N$ esempi indipendenti della stessa legge, con perdita in $[0,1]$, vale \[P(\lvert\hat R-R\rvert\geq u)\leq2e^{-2Nu^2}.\] Per portare il limite a $\delta$ risolviamo $2Nu^2=\log(2/\delta)$.}
+\Grafico{m21:hoeff}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $N=80$ e $\delta=0{,}05$ la semilarghezza è $\sqrt{\log(40)/160}\simeq0{,}15184$.}}
+\end{PaginaACQ}
+\note{Per una regola fissata indipendentemente dal campione usiamo la disuguaglianza di Hoeffding.\par\medskip W. Hoeffding. Somme di variabili limitate. https://doi.org/10.1080/01621459.1963.10500830}
+\end{frame}
+
+% SLIDE [m21-059] — La selezione fra dieci candidati
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{La selezione fra dieci candidati}{m21.book59}
+\begin{frame}[label=m21-059]{La selezione fra dieci candidati}
+\begin{PaginaACQ}
+\IntestazioneACQ{59}
+\TitoloACQ{Condizioniamo sui dati di addestramento e fissiamo $m$ regole prima di osservare la validazione.}
+\TestoACQ{334.5}{563}{La probabilità che almeno una regola superi lo scarto $u$ è limitata dalla somma delle probabilità, al più $2m e^{-2Nu^2}$. La dipendenza fra previsioni sul medesimo esempio è ammessa.}
+\TestoACQ{943.5}{565}{Con $m=10$ e $N=80$ il limite simultaneo al $95\%$ ha semilarghezza $\sqrt{\log(400)/160}\simeq0{,}19351$. Quando tutte le regole rispettano il limite, lo rispetta anche quella scelta.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se si inventano nuovi candidati guardando la validazione, la famiglia iniziale non copre più tutte le scelte.}}
+\end{PaginaACQ}
+\note{Condizioniamo sui dati di addestramento e fissiamo $m$ regole prima di osservare la validazione.\par\medskip W. Hoeffding. Somme di variabili limitate. https://doi.org/10.1080/01621459.1963.10500830}
+\end{frame}
+
+% SLIDE [m21-060] — Le famiglie continue di circuiti
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{Le famiglie continue di circuiti}{m21.book60}
+\begin{frame}[label=m21-060]{Le famiglie continue di circuiti}
+\begin{PaginaACQ}
+\IntestazioneACQ{60}
+\TitoloACQ{Per angoli continui la somma sulle regole di pagina 59 non è direttamente utilizzabile.}
+\TestoACQ{373}{640}{Immaginiamo di coprire lo spazio dei circuiti con un insieme finito di rappresentanti. Se per ogni dato la perdita cambia al massimo di $\epsilon$ passando al rappresentante, anche il rischio atteso cambia al massimo di $\epsilon$.}
+\Grafico{m21:cover}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La stessa stima vale sulla media empirica. Il passaggio al rappresentante costa quindi al più $2\epsilon$ nel divario.}}
+\end{PaginaACQ}
+\note{Per angoli continui la somma sulle regole di pagina 59 non è direttamente utilizzabile.\par\medskip M. C. Caro et al. Generalizzazione. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-061] — La perdita come valore atteso
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{La perdita come valore atteso}{m21.book61}
+\begin{frame}[label=m21-061]{La perdita come valore atteso}
+\begin{PaginaACQ}
+\IntestazioneACQ{61}
+\TitoloACQ{Per applicare i risultati di Caro e collaboratori specifichiamo il modello e la perdita.}
+\TestoACQ{334.5}{563}{Una codifica fissata prepara $\rho(x)$. Il canale addestrabile $\mathcal E_w$ produce lo stato su cui misuriamo un’osservabile hermitiana $O_{x,y}$ di norma uniformemente limitata. La perdita è $\tr[O_{x,y}\mathcal E_w(\rho(x))]$.}
+\TestoACQ{943.5}{565}{Per un bit con esito $X=\pm1$ e classe $y=\pm1$, il proiettore sull’esito errato è $(I-yZ)/2$. Se $y=1$ e $\langle Z\rangle=0{,}6$, il rischio di una singola lettura è $(1-0{,}6)/2=0{,}2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Classificare dal segno della media esatta darebbe qui errore zero. Il protocollo di decisione fa parte della perdita.}}
+\end{PaginaACQ}
+\note{Per applicare i risultati di Caro e collaboratori specifichiamo il modello e la perdita.\par\medskip M. C. Caro et al. Generalizzazione. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-062] — Il numero di porte addestrabili
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{Il numero di porte addestrabili}{m21.book62}
+\begin{frame}[label=m21-062]{Il numero di porte addestrabili}
+\begin{PaginaACQ}
+\IntestazioneACQ{62}
+\TitoloACQ{Consideriamo un’architettura fissa con $T$ canali locali addestrabili indipendentemente e usati una volta ciascuno.}
+\TestoACQ{334.5}{563}{Sotto le ipotesi di pagina 61, su $N$ esempi indipendenti, il teorema 1 di Caro e collaboratori limita con alta probabilità il divario dopo l’addestramento all’ordine di $\sqrt{T\log T/N}$. La località di ciascun canale resta limitata al crescere dei qubit.}
+\TestoACQ{943.5}{565}{Per $T=4$ e $N=240$ il solo fattore di scala vale $\sqrt{4\log 4/240}\simeq0{,}1520$. Quadruplicando gli esempi scende a $0{,}0760$. Usiamo logaritmi naturali.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le costanti e la dipendenza dalla confidenza sono omesse. Il fattore numerico da solo non è una garanzia.}}
+\end{PaginaACQ}
+\note{Consideriamo un’architettura fissa con $T$ canali locali addestrabili indipendentemente e usati una volta ciascuno.\par\medskip M. C. Caro et al. Generalizzazione. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-063] — Il riuso delle porte
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{Il riuso delle porte}{m21.book63}
+\begin{frame}[label=m21-063]{Il riuso delle porte}
+\begin{PaginaACQ}
+\IntestazioneACQ{63}
+\TitoloACQ{Se ciascun canale viene riutilizzato al massimo $M$ volte, contare tutte le occorrenze può sovrastimare la libertà del modello.}
+\TestoACQ{373}{640}{Nel teorema 2 il fattore diventa $\sqrt{T\log(MT)/N}$. Con $T=4$, $M=2$ e $N=240$ troviamo $\sqrt{4\log 8/240}\simeq0{,}18616$.}
+\Grafico{m21:sharing}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Trattando le otto porte come indipendenti il fattore salirebbe a $\sqrt{8\log 8/240}\simeq0{,}26328$.}}
+\end{PaginaACQ}
+\note{Se ciascun canale viene riutilizzato al massimo $M$ volte, contare tutte le occorrenze può sovrastimare la libertà del modello.\par\medskip M. C. Caro et al. Generalizzazione. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-064] — La distanza dal circuito iniziale
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{La distanza dal circuito iniziale}{m21.book64}
+\begin{frame}[label=m21-064]{La distanza dal circuito iniziale}
+\begin{PaginaACQ}
+\IntestazioneACQ{64}
+\TitoloACQ{Ordiniamo le variazioni dei canali in norma diamante, dalla maggiore alla minore, e indichiamole con $\Delta_j$.}
+\TestoACQ{334.5}{563}{La norma diamante considera anche ingressi correlati a un registro ausiliario. Nel teorema 3 si tengono separati i primi $k$ canali e si limita il contributo degli altri con le loro variazioni complessive.}
+\TestoACQ{943.5}{565}{Per ogni $k=0,\ldots,T$ il termine da confrontare è \[B_k=\sqrt{\frac{k\log(MT)}{N}}+M\sum_{j>k}\Delta_j.\] Si prende il minimo, mantenendo le ipotesi e le costanti del risultato teorico.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una piccola variazione di un canale va valutata come trasformazione fisica, non dalla sola differenza dei parametri.}}
+\end{PaginaACQ}
+\note{Ordiniamo le variazioni dei canali in norma diamante, dalla maggiore alla minore, e indichiamole con $\Delta_j$.\par\medskip M. C. Caro et al. Generalizzazione. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-065] — Esercizio 5. Quattro porte e due variazioni piccole
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{Esercizio 5. Quattro porte e due variazioni piccole}{m21.book65}
+\begin{frame}[label=m21-065]{Esercizio 5. Quattro porte e due variazioni piccole}
+\begin{PaginaACQ}
+\IntestazioneACQ{65}
+\TitoloACQ{Manteniamo $T=4$, $M=2$, $N=240$ e assumiamo variazioni $0{,}2$, $0{,}1$, $0{,}005$, $0{,}001$.}
+\TestoACQ{334.5}{563}{Calcolare $B_k$ per tutti e cinque i valori di $k$. Individuare il minimo e confrontarlo con il fattore di pagina 63.}
+\TestoACQ{943.5}{565}{Spiegare perché questo calcolo non consenta di affermare che l’accuratezza sui dati nuovi sarà almeno $1-\min_k B_k$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Usare $\log 8\simeq2{,}07944$.\quad \hyperlink{m21-066}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Manteniamo $T=4$, $M=2$, $N=240$ e assumiamo variazioni $0{,}2$, $0{,}1$, $0{,}005$, $0{,}001$.\par\medskip M. C. Caro et al. Generalizzazione. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-066] — Soluzione 5. Il minimo fra i cinque termini
+\renewcommand{\ParteCorrente}{IL RISCHIO SU DATI NUOVI}
+\pdfbookmark[1]{Soluzione 5. Il minimo fra i cinque termini}{m21.book66}
+\begin{frame}[label=m21-066]{Soluzione 5. Il minimo fra i cinque termini}
+\begin{PaginaACQ}
+\IntestazioneACQ{66}
+\TitoloACQ{Per $k=2$ restano due variazioni con somma $0{,}006$. Il loro contributo è $2(0{,}006)=0{,}012$.}
+\TestoACQ{334.5}{563}{La radice vale $\sqrt{2\log 8/240}\simeq0{,}13164$. Sommando otteniamo $0{,}14364$ circa, il più piccolo dei cinque valori. Il termine con $k=4$ coincide con il fattore di pagina 63.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cc}\toprule
+\blu{$k$} & \blu{$B_k$}\\\midrule
+$0$ & $0{,}61200$\\
+$1$ & $0{,}30508$\\
+$2$ & $0{,}14364$\\
+$3$ & $0{,}16322$\\
+$4$ & $0{,}18616$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per stimare il rischio servono anche la perdita empirica, le costanti del limite e il livello di confidenza.\quad \hyperlink{m21-065}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Per $k=2$ restano due variazioni con somma $0{,}006$. Il loro contributo è $2(0{,}006)=0{,}012$.\par\medskip M. C. Caro et al. Generalizzazione. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% CAPITOLO 06 — IL CONFRONTO SUL QUADRATO
+% SLIDE [m21-067] — Il campione del quadrato
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[0]{Il campione del quadrato}{m21.book67}
+\begin{frame}[label=m21-067]{Il campione del quadrato}
+\begin{PaginaACQ}
+\IntestazioneACQ{67}
+\TitoloACQ{Passiamo dai limiti teorici a un confronto riproducibile con gli ingressi del Modulo 17.}
+\TestoACQ{373}{640}{Per ciascun seme intero da $2026$ a $2045$ il generatore PCG64 di NumPy estrae $400$ punti uniformi indipendenti in $[-1,1]^2$. L’etichetta vera è positiva se $x_1x_2>0$ e negativa altrimenti.}
+\Grafico{m21:split}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Tutti i metodi ricevono gli stessi punti nello stesso ordine. Ogni seme identifica una replica completa.}}
+\end{PaginaACQ}
+\note{Passiamo dai limiti teorici a un confronto riproducibile con gli ingressi del Modulo 17.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-068] — Le etichette pulite e quelle alterate
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{Le etichette pulite e quelle alterate}{m21.book68}
+\begin{frame}[label=m21-068]{Le etichette pulite e quelle alterate}
+\begin{PaginaACQ}
+\IntestazioneACQ{68}
+\TitoloACQ{Su ciascun campione addestriamo i modelli due volte. Nella seconda prova introduciamo errori nelle etichette.}
+\TestoACQ{334.5}{563}{Dallo stesso generatore estraiamo altri $400$ numeri uniformi in $[0,1)$. Se il numero associato a una riga è minore di $0{,}1$, invertiamo l’etichetta. Il rumore agisce anche sulle righe riservate alla prova.}
+\TestoACQ{943.5}{565}{Per il seme $2026$ troviamo $24$ inversioni nelle prime $240$ righe, $10$ nelle successive $80$ e $11$ nelle ultime $80$. La regola esatta della parità commette quindi $11$ errori sul test.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’accuratezza sul test è $69/80=0{,}8625$. Sul campione successivo sarà in genere diversa.}}
+\end{PaginaACQ}
+\note{Su ciascun campione addestriamo i modelli due volte. Nella seconda prova introduciamo errori nelle etichette.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-069] — La separazione dei dati
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{La separazione dei dati}{m21.book69}
+\begin{frame}[label=m21-069]{La separazione dei dati}
+\begin{PaginaACQ}
+\IntestazioneACQ{69}
+\TitoloACQ{Le righe da 1 a 240 determinano i parametri. Le successive 80 scelgono la configurazione entro ciascuna famiglia.}
+\TestoACQ{334.5}{563}{Prima di aprire il test fissiamo le griglie e il criterio di selezione. Ogni famiglia ha al massimo dieci candidati. In caso di parità resta il primo nella sequenza dichiarata. Conserviamo il modello già adattato sulle prime $240$ righe.}
+\TestoACQ{943.5}{565}{Sulle ultime $80$ righe misuriamo accuratezza e perdita $L=\sum_i(f_i-y_i)^2/(2\cdot80)$. Classifichiamo come positivo un punteggio strettamente maggiore di zero. Le etichette sono $\pm1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Come nei moduli precedenti, valutiamo ogni metodo insieme alla procedura di selezione.}}
+\end{PaginaACQ}
+\note{Le righe da 1 a 240 determinano i parametri. Le successive 80 scelgono la configurazione entro ciascuna famiglia.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-070] — Le due regressioni logistiche
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{Le due regressioni logistiche}{m21.book70}
+\begin{frame}[label=m21-070]{Le due regressioni logistiche}
+\begin{PaginaACQ}
+\IntestazioneACQ{70}
+\TitoloACQ{La prima regola, indicata con $A$, usa il vettore $(1,x_1,x_2)$. La seconda, $B$, usa il solo prodotto $x_1x_2$.}
+\TestoACQ{334.5}{563}{Chiamato $z$ il prodotto scalare fra pesi e caratteristiche, minimizziamo la media di $\log(1+e^{-yz})$ più $\lambda\lVert w\rVert^2/2$. Come nel Modulo 17 penalizziamo anche l’intercetta, quando presente.}
+\TestoACQ{943.5}{565}{Proviamo $\lambda=0{,}001,\,0{,}01,\,0{,}1$ in quest’ordine e scegliamo la minore perdita logistica di validazione senza penalità. La probabilità è $p=1/(1+e^{-z})$ e il punteggio è $f=2p-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il prodotto incorpora già la geometria dei quattro quadranti. È un’informazione fornita da chi progetta il modello.}}
+\end{PaginaACQ}
+\note{La prima regola, indicata con $A$, usa il vettore $(1,x_1,x_2)$. La seconda, $B$, usa il solo prodotto $x_1x_2$.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-071] — La macchina a vettori di supporto
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{La macchina a vettori di supporto}{m21.book71}
+\begin{frame}[label=m21-071]{La macchina a vettori di supporto}
+\begin{PaginaACQ}
+\IntestazioneACQ{71}
+\TitoloACQ{Indichiamo con $S$ il classificatore con kernel gaussiano $K(x,z)=e^{-\gamma\lVert x-z\rVert^2}$.}
+\TestoACQ{334.5}{563}{Il parametro $C$ pesa la somma delle violazioni del margine rispetto a $\lVert w\rVert^2/2$. Per ogni $C=1,10,100$ proviamo in ordine $\gamma=0{,}25,1,4$. Le nove coppie sono ordinate prima per $C$ crescente.}
+\TestoACQ{943.5}{565}{Usiamo SVC di scikit-learn con tolleranza $10^{-6}$ e scegliamo la massima accuratezza di validazione. Come punteggio conserviamo la funzione di decisione con il suo segno e la sua scala originale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un margine può superare uno in modulo. La sua distanza dall’etichetta va interpretata tenendo conto della scala.}}
+\end{PaginaACQ}
+\note{Indichiamo con $S$ il classificatore con kernel gaussiano $K(x,z)=e^{-\gamma\lVert x-z\rVert^2}$.\par\medskip scikit-learn. SVC. https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html}
+\end{frame}
+
+% SLIDE [m21-072] — La regressione con kernel di fedeltà
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{La regressione con kernel di fedeltà}{m21.book72}
+\begin{frame}[label=m21-072]{La regressione con kernel di fedeltà}
+\begin{PaginaACQ}
+\IntestazioneACQ{72}
+\TitoloACQ{Per il modello $K$ calcoliamo la matrice di Gram con la formula di pagina 48.}
+\TestoACQ{334.5}{563}{Risolviamo $(K+\lambda I)c=y$ per $\lambda=0{,}001,\,0{,}01,\,0{,}1,\,1,\,10$. La penalità è riferita alla somma dei quadrati. Per ogni nuovo punto calcoliamo $f(x)=\sum_i c_i K(x_i,x)$.}
+\TestoACQ{943.5}{565}{Come nel Modulo 19 scegliamo la massima accuratezza in validazione, preferendo la penalità più piccola a parità di risultato. I conteggi simulati sulle $256$ coppie non entrano nel sistema lineare.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il confronto misura la qualità del kernel esatto. L’effetto di stimare tutta la matrice resta un problema distinto.}}
+\end{PaginaACQ}
+\note{Per il modello $K$ calcoliamo la matrice di Gram con la formula di pagina 48.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-073] — La scala addestrabile del circuito
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{La scala addestrabile del circuito}{m21.book73}
+\begin{frame}[label=m21-073]{La scala addestrabile del circuito}
+\begin{PaginaACQ}
+\IntestazioneACQ{73}
+\TitoloACQ{Il modello $V$ parte da $\theta=\pi/4$ e usa $f_\theta(x)=\sin(\theta x_1)\sin(\theta x_2)$.}
+\TestoACQ{334.5}{563}{La derivata rispetto alla scala somma due termini. Il primo è $x_1\cos(\theta x_1)\sin(\theta x_2)$ e il secondo si ricava scambiando gli indici. Moltiplichiamo per $f-y$ e mediamo sui dati di addestramento.}
+\TestoACQ{943.5}{565}{Sottraiamo $0{,}2$ volte il gradiente a ogni passo. Conserviamo le previsioni dopo $0,1,5,20,60$ passi e scegliamo il minimo della perdita quadratica dimezzata in validazione, come nel Modulo 20.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il circuito ha un solo parametro libero, che compare in entrambe le rotazioni.}}
+\end{PaginaACQ}
+\note{Il modello $V$ parte da $\theta=\pi/4$ e usa $f_\theta(x)=\sin(\theta x_1)\sin(\theta x_2)$.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-074] — La prova con e senza CNOT
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{La prova con e senza CNOT}{m21.book74}
+\begin{frame}[label=m21-074]{La prova con e senza CNOT}
+\begin{PaginaACQ}
+\IntestazioneACQ{74}
+\TitoloACQ{Il modello $C$ inserisce una CNOT dal primo filo al secondo e misura $Z$ sul bersaglio.}
+\TestoACQ{373}{640}{Nella base $00,01,10,11$ la porta scambia le ultime due ampiezze. Il segno del secondo bit diventa il prodotto dei segni iniziali. Ricalcoliamo le quattro ampiezze a ogni passo e confrontiamo le previsioni con $V$.}
+\Grafico{m21:cnot}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A parità di scala, la CNOT e la lettura del bersaglio realizzano esattamente la parità del circuito senza CNOT.}}
+\end{PaginaACQ}
+\note{Il modello $C$ inserisce una CNOT dal primo filo al secondo e misura $Z$ sul bersaglio.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-075] — Le scelte per la prima replica rumorosa
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{Le scelte per la prima replica rumorosa}{m21.book75}
+\begin{frame}[label=m21-075]{Le scelte per la prima replica rumorosa}
+\begin{PaginaACQ}
+\IntestazioneACQ{75}
+\TitoloACQ{Per il seme $2026$ raccogliamo i risultati della selezione prima di leggere le etichette di prova.}
+\TestoACQ{334.5}{563}{Per $A$ la penalità scelta è $0{,}1$ con perdita logistica $0{,}69453$ circa. Per $B$ è $0{,}01$ con perdita $0{,}55461$ circa. La diversa penalità dipende anche dalla scala delle caratteristiche.}
+\TestoACQ{943.5}{565}{Il modello $S$ sceglie $(C,\gamma)=(1,4)$ con $63$ successi su $80$. Per $K$ la penalità è $0{,}001$ con $60$ successi. Per $V$ e $C$ prevale il passo $60$ con perdita circa $0{,}34467$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Uno stesso valore numerico della penalità non ha lo stesso significato per una somma e per una media.}}
+\end{PaginaACQ}
+\note{Per il seme $2026$ raccogliamo i risultati della selezione prima di leggere le etichette di prova.\par\medskip scikit-learn. SVC. https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html}
+\end{frame}
+
+% SLIDE [m21-076] — Il primo punto di prova
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{Il primo punto di prova}{m21.book76}
+\begin{frame}[label=m21-076]{Il primo punto di prova}
+\begin{PaginaACQ}
+\IntestazioneACQ{76}
+\TitoloACQ{La riga $321$ ha coordinate circa $(0{,}62029,\,-0{,}19909)$ e mantiene l’etichetta negativa.}
+\TestoACQ{334.5}{563}{Il prodotto delle coordinate è circa $-0{,}12349$. Tutti i metodi danno un punteggio negativo. Per $V$, con scala $1{,}92423$ circa, il prodotto dei seni vale circa $-0{,}34751$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cc}\toprule
+\blu{$h$} & \blu{$f$}\\\midrule
+$A$ & $-0{,}08011$\\
+$B$ & $-0{,}19264$\\
+$S$ & $-1{,}50505$\\
+$K$ & $-0{,}37363$\\
+$V,C$ & $-0{,}34751$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il margine di $S$ supera uno in modulo. Convertirlo direttamente con $(1+f)/2$ darebbe una probabilità negativa.}}
+\end{PaginaACQ}
+\note{La riga $321$ ha coordinate circa $(0{,}62029,\,-0{,}19909)$ e mantiene l’etichetta negativa.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-077] — Esercizio 6. Una decisione e tre perdite
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{Esercizio 6. Una decisione e tre perdite}{m21.book77}
+\begin{frame}[label=m21-077]{Esercizio 6. Una decisione e tre perdite}
+\begin{PaginaACQ}
+\IntestazioneACQ{77}
+\TitoloACQ{Usare l’etichetta $-1$ della riga precedente con i punteggi di $A$, $B$ e $V$ arrotondati a cinque decimali.}
+\TestoACQ{334.5}{563}{Calcolare per ogni modello la perdita di classificazione e metà dello scarto quadratico. Stabilire quale previsione è più vicina all’etichetta.}
+\TestoACQ{943.5}{565}{Per $B$ ricavare anche la probabilità della classe positiva. Confrontare il suo quadrato con la perdita quadratica dimezzata.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La perdita di classificazione vale zero per ogni decisione corretta.\quad \hyperlink{m21-078}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Usare l’etichetta $-1$ della riga precedente con i punteggi di $A$, $B$ e $V$ arrotondati a cinque decimali.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-078] — Soluzione 6. Gli scarti per la classe negativa
+\renewcommand{\ParteCorrente}{IL CONFRONTO SUL QUADRATO}
+\pdfbookmark[1]{Soluzione 6. Gli scarti per la classe negativa}{m21.book78}
+\begin{frame}[label=m21-078]{Soluzione 6. Gli scarti per la classe negativa}
+\begin{PaginaACQ}
+\IntestazioneACQ{78}
+\TitoloACQ{I tre segni sono corretti e la perdita di classificazione vale zero in ogni caso.}
+\TestoACQ{334.5}{563}{Gli scarti per $A,B,V$ sono $0{,}91989$, $0{,}80736$ e $0{,}65249$. Elevandoli al quadrato e dividendo per due troviamo circa $0{,}42310$, $0{,}32592$ e $0{,}21287$. Su questa riga $V$ è più vicino al bersaglio.}
+\TestoACQ{943.5}{565}{Per $B$ la probabilità positiva è $(1-0{,}19264)/2=0{,}40368$. Il suo quadrato è circa $0{,}16296$, metà della perdita precedente, perché $f+1=2p$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per confrontare i modelli estendiamo i calcoli a tutte le righe e a tutte le repliche.\quad \hyperlink{m21-077}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{I tre segni sono corretti e la perdita di classificazione vale zero in ogni caso.\par\medskip M. Schuld et al. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 07 — LE DIFFERENZE FRA MODELLI
+% SLIDE [m21-079] — Le ottanta decisioni della prima prova
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[0]{Le ottanta decisioni della prima prova}{m21.book79}
+\begin{frame}[label=m21-079]{Le ottanta decisioni della prima prova}
+\begin{PaginaACQ}
+\IntestazioneACQ{79}
+\TitoloACQ{Nel campione rumoroso di seme $2026$ ogni decisione vale $1/80=0{,}0125$ nell’accuratezza finale.}
+\TestoACQ{373}{640}{Il modello affine riconosce $42$ punti, la logistica sul prodotto $69$, la macchina a vettori di supporto $60$ e il kernel di fedeltà $58$. Entrambe le versioni del circuito ne riconoscono $69$.}
+\Grafico{m21:counts}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il vantaggio di $V$ rispetto a $K$ è $(69-58)/80=0{,}1375$ su questo campione.}}
+\end{PaginaACQ}
+\note{Nel campione rumoroso di seme $2026$ ogni decisione vale $1/80=0{,}0125$ nell’accuratezza finale.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-080] — La prova senza inversioni
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{La prova senza inversioni}{m21.book80}
+\begin{frame}[label=m21-080]{La prova senza inversioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{80}
+\TitoloACQ{Estendiamo il confronto ai venti semi e cominciamo dalle etichette pulite, ripetendo anche la selezione.}
+\TestoACQ{334.5}{563}{Ogni replica pesa un ventesimo. Poiché i test hanno la stessa dimensione, la media delle accuratezze coincide con la frazione complessiva di decisioni corrette su $20\cdot80=1600$ esempi.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$h$} & \blu{$N_{\rm ok}$} & \blu{$N_{\rm ok}/1600$}\\\midrule
+$A$ & $788$ & $0{,}492500$\\
+$B$ & $1600$ & $1$\\
+$S$ & $1550$ & $0{,}968750$\\
+$K$ & $1495$ & $0{,}934375$\\
+$V,C$ & $1600$ & $1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La frontiera affine è una retta. Il prodotto e il circuito ammettono cambi di segno su entrambi gli assi.}}
+\end{PaginaACQ}
+\note{Estendiamo il confronto ai venti semi e cominciamo dalle etichette pulite, ripetendo anche la selezione.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-081] — La prova con etichette rumorose
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{La prova con etichette rumorose}{m21.book81}
+\begin{frame}[label=m21-081]{La prova con etichette rumorose}
+\begin{PaginaACQ}
+\IntestazioneACQ{81}
+\TitoloACQ{Ripetiamo l’esperimento con le inversioni indipendenti di pagina 68. Le coordinate rimangono identiche.}
+\TestoACQ{334.5}{563}{Nei venti test contiamo $141$ etichette invertite. Il classificatore del segno del prodotto indovina dunque $1600-141=1459$ volte. La sua accuratezza osservata supera di poco il valore atteso $0{,}9$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$h$} & \blu{$N_{\rm ok}$} & \blu{$N_{\rm ok}/1600$}\\\midrule
+$A$ & $800$ & $0{,}500000$\\
+$B$ & $1459$ & $0{,}911875$\\
+$S$ & $1387$ & $0{,}866875$\\
+$K$ & $1328$ & $0{,}830000$\\
+$V,C$ & $1459$ & $0{,}911875$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il risultato $1459/1600=0{,}911875$ è compatibile con una frequenza di inversione casualmente inferiore a $0{,}1$.}}
+\end{PaginaACQ}
+\note{Ripetiamo l’esperimento con le inversioni indipendenti di pagina 68. Le coordinate rimangono identiche.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-082] — Il confronto dei punteggi
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Il confronto dei punteggi}{m21.book82}
+\begin{frame}[label=m21-082]{Il confronto dei punteggi}
+\begin{PaginaACQ}
+\IntestazioneACQ{82}
+\TitoloACQ{Accanto all’accuratezza riportiamo la media della perdita quadratica dimezzata sulle righe di prova.}
+\TestoACQ{334.5}{563}{Per $B$ e $V$ le decisioni coincidono. Con etichette pulite i punteggi di $B$ sono in media più vicini ai bersagli. Con rumore la differenza di perdita è piccola e cambia segno.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$h$} & \blu{$L_{\nu=0}$} & \blu{$L_{\nu=0{,}1}$}\\\midrule
+$A$ & $0{,}50154$ & $0{,}50273$\\
+$B$ & $0{,}11477$ & $0{,}27339$\\
+$S$ & $8{,}82920$ & $0{,}75162$\\
+$K$ & $0{,}22722$ & $0{,}34306$\\
+$V,C$ & $0{,}16491$ & $0{,}27100$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il margine grezzo della SVM ha scala libera. La colonna delle perdite non costituisce una graduatoria di probabilità.}}
+\end{PaginaACQ}
+\note{Accanto all’accuratezza riportiamo la media della perdita quadratica dimezzata sulle righe di prova.\par\medskip scikit-learn. SVC. https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html}
+\end{frame}
+
+% SLIDE [m21-083] — Il controllo dell’identità fra i circuiti
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Il controllo dell’identità fra i circuiti}{m21.book83}
+\begin{frame}[label=m21-083]{Il controllo dell’identità fra i circuiti}
+\begin{PaginaACQ}
+\IntestazioneACQ{83}
+\TitoloACQ{Per ogni seme verifichiamo il passo scelto e le ottanta previsioni con e senza CNOT.}
+\TestoACQ{334.5}{563}{I passi selezionati coincidono e ciascuna coppia di punteggi concorda entro $10^{-10}$. Con $0<\theta<\pi$ il seno di $\theta x_j$ ha il segno di $x_j$ nel quadrato. In tutte le iterazioni la scala resta in questo intervallo.}
+\TestoACQ{943.5}{565}{Ne segue che i due circuiti riproducono il segno del prodotto in ogni prova. Nel modello $B$ anche il coefficiente del prodotto appreso nelle repliche è positivo. L’accordo deriva dalla forma delle funzioni.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In condizioni ideali, la CNOT cambia il modo di leggere il risultato e conserva l’informazione disponibile.}}
+\end{PaginaACQ}
+\note{Per ogni seme verifichiamo il passo scelto e le ottanta previsioni con e senza CNOT.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-084] — La differenza fra due metodi sulla stessa replica
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{La differenza fra due metodi sulla stessa replica}{m21.book84}
+\begin{frame}[label=m21-084]{La differenza fra due metodi sulla stessa replica}
+\begin{PaginaACQ}
+\IntestazioneACQ{84}
+\TitoloACQ{Per confrontare $V$ e $K$ sottraiamo le accuratezze ottenute sugli stessi ottanta punti rumorosi.}
+\TestoACQ{373}{640}{Sia $c_i$ il numero di decisioni corrette in più per il circuito nella replica $i$ e sia $d_i=c_i/80$. Le prime tre differenze di conteggio sono $11,8,6$. Sommandole tutte troviamo $131$.}
+\Grafico{m21:paired}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La media è $\bar d=131/(20\cdot80)=0{,}081875$, cioè circa $8{,}19$ punti percentuali.}}
+\end{PaginaACQ}
+\note{Per confrontare $V$ e $K$ sottraiamo le accuratezze ottenute sugli stessi ottanta punti rumorosi.\par\medskip NIST. Intervalli di confidenza. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% SLIDE [m21-085] — La variabilità delle differenze
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{La variabilità delle differenze}{m21.book85}
+\begin{frame}[label=m21-085]{La variabilità delle differenze}
+\begin{PaginaACQ}
+\IntestazioneACQ{85}
+\TitoloACQ{Per lo scarto tipo campionario usiamo i venti valori $d_i$ anziché trattare le singole decisioni come repliche del metodo.}
+\TestoACQ{334.5}{563}{La somma dei quadrati dei conteggi è $\sum_i c_i^2=1071$. Sottraiamo il termine dovuto alla media e dividiamo per $19$ e per il quadrato della dimensione del test.}
+\TestoACQ{943.5}{565}{Si ottiene \[s_d^2=\frac{1071-131^2/20}{19\cdot80^2}\simeq0{,}00175123.\] La radice è $0{,}04185$ circa. L’errore standard della media è $s_d/\sqrt{20}\simeq0{,}00936$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il calcolo appaiato conserva la dipendenza dovuta al fatto che due modelli affrontano lo stesso campione.}}
+\end{PaginaACQ}
+\note{Per lo scarto tipo campionario usiamo i venti valori $d_i$ anziché trattare le singole decisioni come repliche del metodo.\par\medskip NIST. Intervalli di confidenza. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% SLIDE [m21-086] — L’intervallo sulla differenza media
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{L’intervallo sulla differenza media}{m21.book86}
+\begin{frame}[label=m21-086]{L’intervallo sulla differenza media}
+\begin{PaginaACQ}
+\IntestazioneACQ{86}
+\TitoloACQ{Per un intervallo bilaterale al $95\%$ usiamo il quantile $t_{0{,}975,19}\simeq2{,}09302$ della distribuzione di Student.}
+\TestoACQ{373}{640}{La semilarghezza è $2{,}09302\,s_d/\sqrt{20}\simeq0{,}01959$. Aggiungendola e sottraendola a $0{,}081875$ otteniamo circa $[0{,}06229,\,0{,}10146]$.}
+\Grafico{m21:interval}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La procedura è esatta per differenze indipendenti normali. Con venti differenze discrete l’intervallo è approssimato.}}
+\end{PaginaACQ}
+\note{Per un intervallo bilaterale al $95\%$ usiamo il quantile $t_{0{,}975,19}\simeq2{,}09302$ della distribuzione di Student.\par\medskip NIST. Intervalli di confidenza. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% SLIDE [m21-087] — Il confronto con le altre famiglie
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Il confronto con le altre famiglie}{m21.book87}
+\begin{frame}[label=m21-087]{Il confronto con le altre famiglie}
+\begin{PaginaACQ}
+\IntestazioneACQ{87}
+\TitoloACQ{Con le stesse repliche rumorose confrontiamo ora la logistica sul prodotto con la SVM gaussiana.}
+\TestoACQ{334.5}{563}{La differenza media $B-S$ è $0{,}045$. Con $s_d=0{,}03403$ circa la semilarghezza è circa $0{,}01593$. L’intervallo va da $0{,}02907$ a $0{,}06093$ circa.}
+\TestoACQ{943.5}{565}{Per $B-V$ tutte le differenze osservate sono zero. Una stima nulla della dispersione fra repliche non dimostra l’equivalenza su altre distribuzioni. Qui l’accordo è spiegato dal segno del prodotto.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Gli intervalli riguardano confronti singoli. La copertura simultanea di tutti i confronti richiederebbe una correzione.}}
+\end{PaginaACQ}
+\note{Con le stesse repliche rumorose confrontiamo ora la logistica sul prodotto con la SVM gaussiana.\par\medskip NIST. Intervalli di confidenza. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% SLIDE [m21-088] — La probabilità e il punteggio di Brier
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{La probabilità e il punteggio di Brier}{m21.book88}
+\begin{frame}[label=m21-088]{La probabilità e il punteggio di Brier}
+\begin{PaginaACQ}
+\IntestazioneACQ{88}
+\TitoloACQ{Torniamo alla regressione logistica sul prodotto. La probabilità positiva è $p$ e l’indicatore della classe positiva è $z=(y+1)/2$.}
+\TestoACQ{334.5}{563}{Con $f=2p-1$ abbiamo $f-y=2(p-z)$. Il punteggio di Brier binario è la media di $(p-z)^2$. La nostra perdita sui punteggi con segno vale dunque il doppio del Brier.}
+\TestoACQ{943.5}{565}{Nelle repliche rumorose il modello $B$ ha perdita circa $0{,}273394$. Dividendo per due troviamo $0{,}136697$. Con etichette pulite lo stesso calcolo dà circa $0{,}057386$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una probabilità può assegnare la classe giusta e risultare comunque troppo prudente o troppo estrema.}}
+\end{PaginaACQ}
+\note{Torniamo alla regressione logistica sul prodotto. La probabilità positiva è $p$ e l’indicatore della classe positiva è $z=(y+1)/2$.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-089] — La frequenza osservata a parità di previsione
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{La frequenza osservata a parità di previsione}{m21.book89}
+\begin{frame}[label=m21-089]{La frequenza osservata a parità di previsione}
+\begin{PaginaACQ}
+\IntestazioneACQ{89}
+\TitoloACQ{Una previsione è calibrata se, condizionatamente al valore $p$, la frequenza teorica della classe positiva è $p$.}
+\TestoACQ{373}{640}{Raggruppiamo le $1600$ probabilità di prova del modello $B$ in cinque intervalli di ampiezza $0{,}2$, chiusi a sinistra. L’ultimo comprende anche uno. In ogni gruppo confrontiamo la probabilità media e la frazione positiva.}
+\Grafico{m21:calib}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel secondo gruppo la previsione media è circa $0{,}30504$, ma soltanto $24$ etichette su $239$ sono positive.}}
+\end{PaginaACQ}
+\note{Una previsione è calibrata se, condizionatamente al valore $p$, la frequenza teorica della classe positiva è $p$.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-090] — Un riassunto degli scarti di calibrazione
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Un riassunto degli scarti di calibrazione}{m21.book90}
+\begin{frame}[label=m21-090]{Un riassunto degli scarti di calibrazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{90}
+\TitoloACQ{Per ogni gruppo calcoliamo lo scarto assoluto fra la frequenza positiva $r_j$ e la probabilità media $p_j$.}
+\TestoACQ{334.5}{563}{Nel secondo gruppo $r_2=24/239\simeq0{,}10042$. Il suo contributo pesato è $(239/1600)\lvert24/239-0{,}30503575\rvert\simeq0{,}03056$.}
+\TestoACQ{943.5}{565}{Sommando $n_j\lvert r_j-p_j\rvert/1600$ sui cinque gruppi troviamo un errore di calibrazione empirico di circa $0{,}06490$. Cambiando i confini dei gruppi può cambiare anche la stima.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il riepilogo descrive previsioni aggregate da venti modelli addestrati separatamente.}}
+\end{PaginaACQ}
+\note{Per ogni gruppo calcoliamo lo scarto assoluto fra la frequenza positiva $r_j$ e la probabilità media $p_j$.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-091] — Il costo di una previsione
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Il costo di una previsione}{m21.book91}
+\begin{frame}[label=m21-091]{Il costo di una previsione}
+\begin{PaginaACQ}
+\IntestazioneACQ{91}
+\TitoloACQ{Calcoliamo la profondità logica prima di adattare il circuito alla macchina, escludendo la misura finale.}
+\TestoACQ{334.5}{563}{Per $V$ due rotazioni agiscono in parallelo. La profondità è uno e le porte a due qubit sono zero. Per $C$ la CNOT porta la profondità a due e il conteggio delle porte a due qubit a uno.}
+\TestoACQ{943.5}{565}{Per il kernel sul quadrato, preparazione e inversione occupano due strati di rotazioni locali. Se si fondono le rotazioni sullo stesso asse, ne basta uno. Non servono qubit ausiliari in questi tre esempi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una preparazione di $V$ richiede due bit di lettura per la parità. Per $C$ basta il bit del bersaglio.}}
+\end{PaginaACQ}
+\note{Calcoliamo la profondità logica prima di adattare il circuito alla macchina, escludendo la misura finale.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-092] — Le configurazioni per addestrare la scala
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Le configurazioni per addestrare la scala}{m21.book92}
+\begin{frame}[label=m21-092]{Le configurazioni per addestrare la scala}
+\begin{PaginaACQ}
+\IntestazioneACQ{92}
+\TitoloACQ{Valutiamo un’ipotetica esecuzione per traslazioni, con serie indipendenti e senza riutilizzare letture fra le fasi.}
+\TestoACQ{373}{640}{Ogni gradiente per dato richiede una media iniziale e quattro traslate. Per $60$ passi su $240$ esempi contiamo $60\cdot240\cdot5=72000$ configurazioni. In validazione ne aggiungiamo $5\cdot80$ e sul test altre $80$.}
+\Grafico{m21:budget}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $400$ ripetizioni per configurazione, il totale per una versione del circuito è $72480\cdot400=28992000$.}}
+\end{PaginaACQ}
+\note{Valutiamo un’ipotetica esecuzione per traslazioni, con serie indipendenti e senza riutilizzare letture fra le fasi.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-093] — Il tempo misurato e il costo stimato
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Il tempo misurato e il costo stimato}{m21.book93}
+\begin{frame}[label=m21-093]{Il tempo misurato e il costo stimato}
+\begin{PaginaACQ}
+\IntestazioneACQ{93}
+\TitoloACQ{I risultati delle pagine 80 e 81 sono calcolati con formule classiche esatte e con ampiezze simulate.}
+\TestoACQ{334.5}{563}{In un’esecuzione di riferimento con un solo thread per le librerie algebriche, le venti repliche richiedono complessivamente circa $1{,}82$ secondi per i dati puliti e $2{,}78$ secondi per i dati rumorosi.}
+\TestoACQ{943.5}{565}{Il cronometro include selezione, adattamento e previsione dei sei modelli. Sono esclusi il caricamento delle librerie e la generazione dei dati. Il quaderno ripete la misura sul computer di chi legge.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Questi tempi dipendono dalla macchina e dal software. I conteggi di pagina 92 riguardano un protocollo diverso.}}
+\end{PaginaACQ}
+\note{I risultati delle pagine 80 e 81 sono calcolati con formule classiche esatte e con ampiezze simulate.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-094] — Il divario osservato su una replica
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Il divario osservato su una replica}{m21.book94}
+\begin{frame}[label=m21-094]{Il divario osservato su una replica}
+\begin{PaginaACQ}
+\IntestazioneACQ{94}
+\TitoloACQ{Per la logistica sul prodotto, nel campione rumoroso di seme $2026$ gli errori di addestramento sono $24$ su $240$.}
+\TestoACQ{334.5}{563}{Il rischio empirico vale $0{,}1$. Sul test la frazione di errori è $11/80=0{,}1375$. La differenza osservata è $0{,}0375$. Conosciamo però anche il rischio atteso della regola del prodotto, pari a $0{,}1$.}
+\TestoACQ{943.5}{565}{Il divario vero rispetto all’addestramento è dunque $0{,}1-0{,}1=0$. L’intero scarto osservato di $0{,}0375$ proviene in questa replica dalla fluttuazione del test.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel prossimo esempio, con dati botanici, la legge che genera le etichette sarà ignota.}}
+\end{PaginaACQ}
+\note{Per la logistica sul prodotto, nel campione rumoroso di seme $2026$ gli errori di addestramento sono $24$ su $240$.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-095] — Il peso delle ipotesi sul problema
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Il peso delle ipotesi sul problema}{m21.book95}
+\begin{frame}[label=m21-095]{Il peso delle ipotesi sul problema}
+\begin{PaginaACQ}
+\IntestazioneACQ{95}
+\TitoloACQ{Nel quadrato conoscevamo fin dall’inizio una caratteristica capace di separare le due classi pulite.}
+\TestoACQ{334.5}{563}{Sia $q$ la probabilità che una regola fissata sbagli rispetto alle etichette pulite. Un’inversione indipendente con probabilità $\nu$ cancella un errore con probabilità $q\nu$ e ne crea uno con probabilità $(1-q)\nu$.}
+\TestoACQ{943.5}{565}{L’errore sulla popolazione rumorosa è $q(1-\nu)+(1-q)\nu=\nu+(1-2\nu)q$. Per $\nu=0{,}1$ e $q=0{,}05$ si ottiene $0{,}1+0{,}8(0{,}05)=0{,}14$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Questa relazione vale sulla stessa regola. Se la riaddestriamo con etichette alterate può cambiare anche $q$.}}
+\end{PaginaACQ}
+\note{Nel quadrato conoscevamo fin dall’inizio una caratteristica capace di separare le due classi pulite.\par\medskip scikit-learn. Calibrazione. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-096] — Esercizio 7. Una differenza appaiata
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Esercizio 7. Una differenza appaiata}{m21.book96}
+\begin{frame}[label=m21-096]{Esercizio 7. Una differenza appaiata}
+\begin{PaginaACQ}
+\IntestazioneACQ{96}
+\TitoloACQ{Senza inversioni il modello $B$ riconosce tutti i $1600$ punti e la SVM gaussiana ne riconosce $1550$.}
+\TestoACQ{334.5}{563}{Sapendo che lo scarto tipo campionario delle venti differenze di accuratezza è $0{,}02795085$, calcolare differenza media e intervallo approssimato al $95\%$ come a pagina 86.}
+\TestoACQ{943.5}{565}{Se congeliamo le regole e introduciamo inversioni indipendenti con probabilità $0{,}1$, calcolare il divario medio atteso sugli stessi punti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Distinguere il congelamento dei modelli dal nuovo addestramento.\quad \hyperlink{m21-097}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Senza inversioni il modello $B$ riconosce tutti i $1600$ punti e la SVM gaussiana ne riconosce $1550$.\par\medskip NIST. Intervalli di confidenza. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% SLIDE [m21-097] — Soluzione 7. L’effetto delle inversioni
+\renewcommand{\ParteCorrente}{LE DIFFERENZE FRA MODELLI}
+\pdfbookmark[1]{Soluzione 7. L’effetto delle inversioni}{m21.book97}
+\begin{frame}[label=m21-097]{Soluzione 7. L’effetto delle inversioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{97}
+\TitoloACQ{Il divario medio di accuratezza è $50/1600=0{,}03125$, pari a $3{,}125$ punti percentuali.}
+\TestoACQ{334.5}{563}{La semilarghezza vale $2{,}09302(0{,}02795085)/\sqrt{20}\simeq0{,}01308$. Gli estremi sono circa $0{,}01817$ e $0{,}04433$.}
+\TestoACQ{943.5}{565}{Per i modelli congelati il divario atteso diventa $(1-2\cdot0{,}1)0{,}03125=0{,}025$. A pagina 87 avevamo invece $0{,}045$ dopo aver addestrato di nuovo e realizzato le inversioni.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una media sulle possibili alterazioni si distingue dal risultato di una particolare estrazione.\quad \hyperlink{m21-096}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Il divario medio di accuratezza è $50/1600=0{,}03125$, pari a $3{,}125$ punti percentuali.\par\medskip NIST. Intervalli di confidenza. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% CAPITOLO 08 — LA PROVA SU IRIS
+% SLIDE [m21-098] — Due specie di Iris
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[0]{Due specie di Iris}{m21.book98}
+\begin{frame}[label=m21-098]{Due specie di Iris}
+\begin{PaginaACQ}
+\IntestazioneACQ{98}
+\TitoloACQ{Lasciamo il quadrato e prendiamo le osservazioni di Iris distribuite con scikit-learn, dal campione di Fisher.}
+\TestoACQ{373}{640}{Conserviamo i $50$ esemplari di Iris versicolor e i $50$ di Iris virginica. Assegniamo alla prima specie l’etichetta $-1$ e alla seconda $+1$. Ogni riga riporta in centimetri lunghezza e larghezza del sepalo, poi lunghezza e larghezza del petalo.}
+\Grafico{m21:iris}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La figura mostra solo le due misure del petalo. I classificatori ricevono tutte e quattro le coordinate.}}
+\end{PaginaACQ}
+\note{Lasciamo il quadrato e prendiamo le osservazioni di Iris distribuite con scikit-learn, dal campione di Fisher.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-099] — La suddivisione stratificata
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La suddivisione stratificata}{m21.book99}
+\begin{frame}[label=m21-099]{La suddivisione stratificata}
+\begin{PaginaACQ}
+\IntestazioneACQ{99}
+\TitoloACQ{Separiamo gli indici per specie e usiamo PCG64 con seme $2026$ per permutare prima versicolor e poi virginica.}
+\TestoACQ{334.5}{563}{Per ciascuna specie prendiamo i primi $30$ indici per l’addestramento, i successivi $10$ per la validazione e gli ultimi $10$ per il test. Otteniamo tre insiemi bilanciati di $60$, $20$ e $20$ righe.}
+\TestoACQ{943.5}{565}{Verifichiamo che nessun indice si ripeta. Le righe $102$ e $143$ del campione completo, numerato da uno, hanno le stesse quattro misure. Entrambe appartengono all’addestramento.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nessun vettore di misure del test compare nell’addestramento di questa suddivisione.}}
+\end{PaginaACQ}
+\note{Separiamo gli indici per specie e usiamo PCG64 con seme $2026$ per permutare prima versicolor e poi virginica.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-100] — La scala delle quattro misure
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La scala delle quattro misure}{m21.book100}
+\begin{frame}[label=m21-100]{La scala delle quattro misure}
+\begin{PaginaACQ}
+\IntestazioneACQ{100}
+\TitoloACQ{Per ciascuna colonna calcoliamo la media $\mu_j$ e lo scarto tipo $\sigma_j$ sulle sole sessanta righe iniziali.}
+\TestoACQ{334.5}{563}{Dividiamo per $60$ la somma degli scarti al quadrato prima di estrarre la radice. Poi trasformiamo ogni riga con $z_j=(x_j-\mu_j)/\sigma_j$. I valori in tabella sono in centimetri e seguono l’ordine di pagina 98.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$j$} & \blu{$\mu_j$} & \blu{$\sigma_j$}\\\midrule
+$1$ & $6{,}20500$ & $0{,}65280$\\
+$2$ & $2{,}87333$ & $0{,}36142$\\
+$3$ & $4{,}82500$ & $0{,}78986$\\
+$4$ & $1{,}67333$ & $0{,}43006$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Usiamo le stesse otto costanti in validazione e nel test. Le coordinate trasformate sono adimensionali.}}
+\end{PaginaACQ}
+\note{Per ciascuna colonna calcoliamo la media $\mu_j$ e lo scarto tipo $\sigma_j$ sulle sole sessanta righe iniziali.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-101] — Il fiore numero 79
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{Il fiore numero 79}{m21.book101}
+\begin{frame}[label=m21-101]{Il fiore numero 79}
+\begin{PaginaACQ}
+\IntestazioneACQ{101}
+\TitoloACQ{Il primo esemplare del test è una versicolor di misure $(6{,}0,\,2{,}9,\,4{,}5,\,1{,}5)$ centimetri.}
+\TestoACQ{334.5}{563}{Per la lunghezza del sepalo calcoliamo $(6-6{,}205)/0{,}65280\simeq-0{,}31403$. Per la larghezza abbiamo $(2{,}9-2{,}87333)/0{,}36142\simeq0{,}0738$.}
+\TestoACQ{943.5}{565}{Per il petalo troviamo $(4{,}5-4{,}825)/0{,}78986\simeq-0{,}41147$ e $(1{,}5-1{,}67333)/0{,}43006\simeq-0{,}40304$. Nei calcoli successivi conserviamo la precisione originale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Tre coordinate sono sotto la media dell’addestramento. La larghezza del sepalo la supera di poco.}}
+\end{PaginaACQ}
+\note{Il primo esemplare del test è una versicolor di misure $(6{,}0,\,2{,}9,\,4{,}5,\,1{,}5)$ centimetri.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-102] — Le quattro regole di previsione
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{Le quattro regole di previsione}{m21.book102}
+\begin{frame}[label=m21-102]{Le quattro regole di previsione}
+\begin{PaginaACQ}
+\IntestazioneACQ{102}
+\TitoloACQ{Conserviamo $A$, $S$ e $K$ con le griglie delle pagine 70–72, ora sulle quattro coordinate standardizzate.}
+\TestoACQ{373}{640}{Aggiungiamo il modello $Z$, che prepara quattro qubit indipendenti con angoli $\pi/2-\arctan z_j$. Lo strato logistico riceve le quattro medie di Pauli e l’intercetta, con le stesse penalità di $A$.}
+\Grafico{m21:encoding}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La caratteristica misurata è $\sin(\arctan z)=z/\sqrt{1+z^2}$. La si può valutare esattamente anche per via classica.}}
+\end{PaginaACQ}
+\note{Conserviamo $A$, $S$ e $K$ con le griglie delle pagine 70–72, ora sulle quattro coordinate standardizzate.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-103] — La scelta sulle venti righe di validazione
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La scelta sulle venti righe di validazione}{m21.book103}
+\begin{frame}[label=m21-103]{La scelta sulle venti righe di validazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{103}
+\TitoloACQ{I criteri di selezione restano quelli del quadrato. Cambiano le dimensioni degli insiemi e le caratteristiche.}
+\TestoACQ{334.5}{563}{Per $A$ e $Z$ la minore perdita logistica si ha con $\lambda=0{,}01$. Le perdite di validazione sono rispettivamente circa $0{,}21209$ e $0{,}22824$. Entrambi classificano correttamente $17$ righe su $20$.}
+\TestoACQ{943.5}{565}{Per la SVM prevale la coppia $(1,4)$ con $18$ risposte corrette. Per il kernel di fedeltà scegliamo $\lambda=0{,}001$ con $17$ risposte corrette. Congeliamo le quattro regole prima di leggere il test.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le differenze di una sola risposta corrispondono già a cinque punti percentuali.}}
+\end{PaginaACQ}
+\note{I criteri di selezione restano quelli del quadrato. Cambiano le dimensioni degli insiemi e le caratteristiche.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-104] — Il punteggio logistico del primo fiore
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{Il punteggio logistico del primo fiore}{m21.book104}
+\begin{frame}[label=m21-104]{Il punteggio logistico del primo fiore}
+\begin{PaginaACQ}
+\IntestazioneACQ{104}
+\TitoloACQ{Per $A$ il vettore dei pesi, a partire dall’intercetta, è circa $(-0{,}03783,\,-0{,}59703,\,-0{,}55180,\,2{,}31454,\,2{,}46374)$.}
+\TestoACQ{334.5}{563}{Moltiplicando per le coordinate di pagina 101, i contributi del sepalo sono $0{,}18749$ e $-0{,}04071$. Quelli del petalo sono $-0{,}95236$ e $-0{,}99299$.}
+\TestoACQ{943.5}{565}{Aggiungendo l’intercetta la somma vale circa $-1{,}83639$. La probabilità di virginica è $1/(1+e^{1{,}83639})\simeq0{,}13748$. Il punteggio con segno vale circa $-0{,}72504$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il punteggio negativo assegna il fiore alla specie versicolor.}}
+\end{PaginaACQ}
+\note{Per $A$ il vettore dei pesi, a partire dall’intercetta, è circa $(-0{,}03783,\,-0{,}59703,\,-0{,}55180,\,2{,}31454,\,2{,}46374)$.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-105] — Il risultato sui venti fiori accantonati
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{Il risultato sui venti fiori accantonati}{m21.book105}
+\begin{frame}[label=m21-105]{Il risultato sui venti fiori accantonati}
+\begin{PaginaACQ}
+\IntestazioneACQ{105}
+\TitoloACQ{Calcoliamo accuratezza e perdita $L$ come a pagina 69 senza modificare i parametri selezionati.}
+\TestoACQ{334.5}{563}{I modelli $A,S,Z$ riconoscono tutti i fiori del test. I punteggi restano diversi, come già accadeva per il quadrato. Il kernel $K$ sbaglia una sola riga, che esamineremo nel dettaglio.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$h$} & \blu{$N_{\rm ok}/20$} & \blu{$L$}\\\midrule
+$A$ & $20/20$ & $0{,}02005$\\
+$S$ & $20/20$ & $0{,}15072$\\
+$K$ & $19/20$ & $0{,}23758$\\
+$Z$ & $20/20$ & $0{,}02248$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Venti risposte corrette su venti descrivono questa suddivisione. Su altri fiori il rischio può essere positivo.}}
+\end{PaginaACQ}
+\note{Calcoliamo accuratezza e perdita $L$ come a pagina 69 senza modificare i parametri selezionati.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-106] — La riga in cui i modelli divergono
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La riga in cui i modelli divergono}{m21.book106}
+\begin{frame}[label=m21-106]{La riga in cui i modelli divergono}
+\begin{PaginaACQ}
+\IntestazioneACQ{106}
+\TitoloACQ{Il fiore numero $101$ è una virginica con misure $(6{,}3,\,3{,}3,\,6{,}0,\,2{,}5)$ centimetri.}
+\TestoACQ{373}{640}{Le coordinate standardizzate sono circa $(0{,}14553,\,1{,}18054,\,1{,}48761,\,1{,}92219)$. Per $A$ e $Z$ i punteggi valgono circa $0{,}99878$ e $0{,}96830$. La SVM dà margine positivo $0{,}18109$ circa.}
+\Grafico{m21:flower}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il solo punteggio negativo è quello di $K$, pari a circa $-0{,}27429$.}}
+\end{PaginaACQ}
+\note{Il fiore numero $101$ è una virginica con misure $(6{,}3,\,3{,}3,\,6{,}0,\,2{,}5)$ centimetri.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-107] — Il primo termine della regressione
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{Il primo termine della regressione}{m21.book107}
+\begin{frame}[label=m21-107]{Il primo termine della regressione}
+\begin{PaginaACQ}
+\IntestazioneACQ{107}
+\TitoloACQ{La prima riga di addestramento, la $83$, ha coordinate standardizzate circa $(-0{,}62041,\,-0{,}47959,\,-1{,}17110,\,-1{,}10061)$.}
+\TestoACQ{334.5}{563}{Sottraiamo le sue quattro coordinate da quelle del fiore $101$ e moltiplichiamo le differenze per $\pi/8$. I coseni al quadrato valgono circa $0{,}91223$, $0{,}63189$, $0{,}25271$ e $0{,}14017$.}
+\TestoACQ{943.5}{565}{Il prodotto è circa $0{,}0204187$. Dal sistema lineare di pagina 72 il primo coefficiente vale circa $131{,}883$. Questa singola riga contribuisce quindi $131{,}883(0{,}0204187)\simeq2{,}69288$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il segno della previsione dipende dalla somma di tutti i sessanta contributi.}}
+\end{PaginaACQ}
+\note{La prima riga di addestramento, la $83$, ha coordinate standardizzate circa $(-0{,}62041,\,-0{,}47959,\,-1{,}17110,\,-1{,}10061)$.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-108] — La cancellazione nella somma
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La cancellazione nella somma}{m21.book108}
+\begin{frame}[label=m21-108]{La cancellazione nella somma}
+\begin{PaginaACQ}
+\IntestazioneACQ{108}
+\TitoloACQ{Separiamo i prodotti $c_i K(x_i,x)$ positivi dai negativi per il fiore numero 101.}
+\TestoACQ{373}{640}{La somma dei termini positivi vale circa $945{,}21944$. Quella dei negativi è circa $-945{,}49372$. Sommando prima di arrotondare troviamo $-0{,}27429$ circa. È una differenza piccola rispetto ai due totali.}
+\Grafico{m21:cancel}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il segno negativo compare già con il kernel esatto. L’errore di classificazione non è prodotto dai conteggi.}}
+\end{PaginaACQ}
+\note{Separiamo i prodotti $c_i K(x_i,x)$ positivi dai negativi per il fiore numero 101.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-109] — La sensibilità a un singolo elemento
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La sensibilità a un singolo elemento}{m21.book109}
+\begin{frame}[label=m21-109]{La sensibilità a un singolo elemento}
+\begin{PaginaACQ}
+\IntestazioneACQ{109}
+\TitoloACQ{Manteniamo fissi i coefficienti appresi e modifichiamo solo la prima fedeltà del fiore 101.}
+\TestoACQ{334.5}{563}{Se la stima del primo kernel aumenta di $\epsilon$, il punteggio aumenta di $c_1\epsilon$. Per raggiungere lo zero basta $\epsilon\simeq0{,}27429/131{,}883\simeq0{,}00208$. Con $400$ prove un solo ritorno in più vale $0{,}0025$.}
+\TestoACQ{943.5}{565}{Due stime adiacenti $8/400=0{,}0200$ e $9/400=0{,}0225$ differiscono di un conteggio. Usandole al posto del valore esatto, il segno cambia. Gli altri cinquantanove termini rimangono invariati.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Qui varia solo il test. Stimando anche la matrice di addestramento cambierebbero i coefficienti.}}
+\end{PaginaACQ}
+\note{Manteniamo fissi i coefficienti appresi e modifichiamo solo la prima fedeltà del fiore 101.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-110] — La matrice di confusione
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La matrice di confusione}{m21.book110}
+\begin{frame}[label=m21-110]{La matrice di confusione}
+\begin{PaginaACQ}
+\IntestazioneACQ{110}
+\TitoloACQ{Usiamo virginica come classe positiva, disponiamo le specie vere sulle righe e le previsioni sulle colonne.}
+\TestoACQ{334.5}{563}{Con la classe negativa per prima, il kernel di fedeltà dà \[\mat{10&0\\1&9}.\] I dieci esemplari di versicolor sono riconosciuti. Dei dieci di virginica uno è assegnato alla specie sbagliata.}
+\TestoACQ{943.5}{565}{La sensibilità è la frazione di positivi riconosciuti, $9/(9+1)=0{,}9$. La specificità è la frazione di negativi riconosciuti, $10/(10+0)=1$. L’accuratezza è $(10+9)/20=0{,}95$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La precisione dei positivi vale $9/(9+0)=1$. È diversa dalla sensibilità, detta anche richiamo.}}
+\end{PaginaACQ}
+\note{Usiamo virginica come classe positiva, disponiamo le specie vere sulle righe e le previsioni sulle colonne.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-111] — La soglia di classificazione
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La soglia di classificazione}{m21.book111}
+\begin{frame}[label=m21-111]{La soglia di classificazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{111}
+\TitoloACQ{Il fiore 101 riceve $-0{,}27429$ circa. Il punteggio più alto fra le versicolor è circa $-0{,}33297$.}
+\TestoACQ{373}{640}{Con soglia zero il kernel commette l’errore descritto. Se scegliessimo ora una soglia di $-0{,}3$, il fiore 101 passerebbe alla classe positiva e tutte le versicolor resterebbero negative.}
+\Grafico{m21:threshold}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La soglia è stata individuata guardando il test. Per valutarla senza questo vantaggio occorrerebbero altri dati.}}
+\end{PaginaACQ}
+\note{Il fiore 101 riceve $-0{,}27429$ circa. Il punteggio più alto fra le versicolor è circa $-0{,}33297$.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-112] — Il peso di un test piccolo
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{Il peso di un test piccolo}{m21.book112}
+\begin{frame}[label=m21-112]{Il peso di un test piccolo}
+\begin{PaginaACQ}
+\IntestazioneACQ{112}
+\TitoloACQ{Con rischio $0{,}1$ e venti prove indipendenti di uguale rischio può accadere di non commettere errori.}
+\TestoACQ{334.5}{563}{In questa ipotesi la probabilità di venti successi è $0{,}9^{20}\simeq0{,}12158$. La probabilità di un solo errore è $20(0{,}1)0{,}9^{19}\simeq0{,}27017$, poiché l’errore può cadere in una qualunque delle venti posizioni.}
+\TestoACQ{943.5}{565}{Nel test stratificato le due specie potrebbero avere probabilità di errore diverse, $q_-$ e $q_+$. In caso di indipendenza la probabilità di nessun errore diventa $(1-q_-)^{10}(1-q_+)^{10}$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’esempio binomiale richiede ipotesi esplicite. Un solo test bilanciato non identifica i due rischi di classe.}}
+\end{PaginaACQ}
+\note{Con rischio $0{,}1$ e venti prove indipendenti di uguale rischio può accadere di non commettere errori.\par\medskip R. A. Fisher, UCI. Il campione Iris. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-113] — La prevalenza e la precisione
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La prevalenza e la precisione}{m21.book113}
+\begin{frame}[label=m21-113]{La prevalenza e la precisione}
+\begin{PaginaACQ}
+\IntestazioneACQ{113}
+\TitoloACQ{Per studiare classi sbilanciate consideriamo una popolazione ipotetica distinta dal campione Iris.}
+\TestoACQ{334.5}{563}{Su $1000$ casi supponiamo $100$ positivi, sensibilità $0{,}9$ e specificità $0{,}95$. Contiamo $90$ veri positivi e $10$ falsi negativi. Fra i $900$ negativi abbiamo $855$ veri negativi e $45$ falsi positivi.}
+\TestoACQ{943.5}{565}{La precisione è $90/(90+45)=2/3$. Con le stesse prestazioni per classe ma $500$ positivi troveremmo $450$ veri positivi e $25$ falsi positivi. La precisione salirebbe a $450/475\simeq0{,}94737$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Anche mantenendo sensibilità e specificità, la composizione della popolazione modifica la precisione.}}
+\end{PaginaACQ}
+\note{Per studiare classi sbilanciate consideriamo una popolazione ipotetica distinta dal campione Iris.\par\medskip scikit-learn. Precisione media. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html}
+\end{frame}
+
+% SLIDE [m21-114] — La curva precisione e richiamo
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La curva precisione e richiamo}{m21.book114}
+\begin{frame}[label=m21-114]{La curva precisione e richiamo}
+\begin{PaginaACQ}
+\IntestazioneACQ{114}
+\TitoloACQ{Ordiniamo dieci esempi ipotetici per punteggio decrescente, da $1$ a $0{,}1$ con passo $0{,}1$. Solo il secondo e il quinto sono positivi.}
+\TestoACQ{373}{640}{Includiamo i punteggi maggiori o uguali alla soglia. Dopo due esempi abbiamo un vero positivo su due previsioni positive, quindi precisione $1/2$ e richiamo $1/2$. Dopo quattro la precisione è $1/4$ allo stesso richiamo.}
+\Grafico{m21:pr}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Al quinto esempio troviamo il secondo positivo. Il richiamo sale a uno e la precisione a $2/5$.}}
+\end{PaginaACQ}
+\note{Ordiniamo dieci esempi ipotetici per punteggio decrescente, da $1$ a $0{,}1$ con passo $0{,}1$. Solo il secondo e il quinto sono positivi.\par\medskip scikit-learn. Precisione media. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html}
+\end{frame}
+
+% SLIDE [m21-115] — La precisione media lungo l’ordinamento
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{La precisione media lungo l’ordinamento}{m21.book115}
+\begin{frame}[label=m21-115]{La precisione media lungo l’ordinamento}
+\begin{PaginaACQ}
+\IntestazioneACQ{115}
+\TitoloACQ{La precisione media, o average precision, pesa ogni precisione $P_k$ con l’aumento del richiamo $R_k-R_{k-1}$.}
+\TestoACQ{334.5}{563}{Con $R_0=0$ sommiamo $P_k(R_k-R_{k-1})$. Solo due posizioni fanno crescere il richiamo. Il secondo esempio contribuisce $(1/2)(1/2)=0{,}25$ e il quinto $(2/5)(1/2)=0{,}20$.}
+\TestoACQ{943.5}{565}{Il totale è $0{,}45$. Le altre soglie hanno incremento nullo del richiamo. Perciò in questo calcolo non abbiamo interpolato linearmente i punti della curva. Il risultato dipende dall’ordine dei punteggi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel Modulo 22 passeremo dalla valutazione di una classe alla distribuzione intera delle stringhe generate.}}
+\end{PaginaACQ}
+\note{La precisione media, o average precision, pesa ogni precisione $P_k$ con l’aumento del richiamo $R_k-R_{k-1}$.\par\medskip scikit-learn. Precisione media. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html}
+\end{frame}
+
+% SLIDE [m21-116] — Esercizio 8. Un’inversione nell’ordinamento
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{Esercizio 8. Un’inversione nell’ordinamento}{m21.book116}
+\begin{frame}[label=m21-116]{Esercizio 8. Un’inversione nell’ordinamento}
+\begin{PaginaACQ}
+\IntestazioneACQ{116}
+\TitoloACQ{A pagina 114 scambiamo le posizioni del primo e del quinto esempio lasciando fissi i dieci punteggi ordinati.}
+\TestoACQ{334.5}{563}{Individuare le nuove posizioni positive. Calcolare la precisione media e la matrice di confusione alla soglia inclusiva $0{,}7$, con la classe negativa per prima.}
+\TestoACQ{943.5}{565}{Confrontare l’accuratezza ottenuta con quella della regola che assegna sempre la classe negativa. Calcolare il richiamo in entrambi i casi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La composizione del campione resta di due positivi e otto negativi.\quad \hyperlink{m21-117}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{A pagina 114 scambiamo le posizioni del primo e del quinto esempio lasciando fissi i dieci punteggi ordinati.\par\medskip scikit-learn. Precisione media. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html}
+\end{frame}
+
+% SLIDE [m21-117] — Soluzione 8. Due accuratezze identiche
+\renewcommand{\ParteCorrente}{LA PROVA SU IRIS}
+\pdfbookmark[1]{Soluzione 8. Due accuratezze identiche}{m21.book117}
+\begin{frame}[label=m21-117]{Soluzione 8. Due accuratezze identiche}
+\begin{PaginaACQ}
+\IntestazioneACQ{117}
+\TitoloACQ{I positivi occupano ora le prime due posizioni. Il richiamo aumenta due volte di $1/2$ e la precisione in entrambi i punti è uno.}
+\TestoACQ{334.5}{563}{La precisione media è $1(1/2)+1(1/2)=1$. Alla soglia $0{,}7$ selezioniamo quattro esempi. Due sono veri positivi e due falsi positivi. Restano sei veri negativi, con matrice $\mat{6&2\\0&2}$.}
+\TestoACQ{943.5}{565}{L’accuratezza è $(6+2)/10=0{,}8$ e il richiamo $2/2=1$. Prevedendo sempre la classe negativa troviamo ancora $8/10=0{,}8$ di accuratezza, ma il richiamo è $0/2=0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La misura scelta per valutare l’apprendimento determina quali conseguenze degli errori rendiamo visibili.\quad \hyperlink{m21-116}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{I positivi occupano ora le prime due posizioni. Il richiamo aumenta due volte di $1/2$ e la precisione in entrambi i punti è uno.\par\medskip scikit-learn. Precisione media. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html}
+\end{frame}
+
+% CAPITOLO 09 — CONSULTAZIONE
+% SLIDE [m21-118] — Guida alla lettura
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[0]{Guida alla lettura}{m21.book118}
+\begin{frame}[label=m21-118]{Guida alla lettura}
+\begin{PaginaACQ}
+\IntestazioneACQ{118}
+\TitoloACQ{Gli angoli sono in radianti e i logaritmi sono naturali. I calcoli precedono gli arrotondamenti.}
+\TestoACQ{334.5}{563}{\hyperlink{m21-008}{\mbox{\blu{La semidifferenza}}} misura una pendenza. La \hyperlink{m21-028}{\mbox{\blu{varianza totale}}} separa i contributi degli angoli e delle misure. Il \hyperlink{m21-049}{\mbox{\blu{campione di coppie}}} usa la stessa codifica del Modulo 19.}
+\TestoACQ{943.5}{565}{\hyperlink{m21-069}{\mbox{\blu{Il protocollo}}} riprende i semi del Modulo 17. Le \hyperlink{m21-084}{\mbox{\blu{differenze appaiate}}} riguardano il quadrato. Per \hyperlink{m21-098}{\mbox{\blu{Iris}}} usiamo un solo test stratificato.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I conteggi quantistici sono simulati. I dati botanici e gli esempi ipotetici sono indicati separatamente.}}
+\end{PaginaACQ}
+\note{Gli angoli sono in radianti e i logaritmi sono naturali. I calcoli precedono gli arrotondamenti.\par\medskip Addestrabilità e generalizzazione}
+\end{frame}
+
+% SLIDE [m21-119] — Esercizi e soluzioni
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Esercizi e soluzioni}{m21.book119}
+\begin{frame}[label=m21-119]{Esercizi e soluzioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{119}
+\TitoloACQ{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m21-014}{\mbox{\blu{Esercizio 1}}}\hfill \hyperlink{m21-015}{\mbox{\blu{Soluzione p. 15}}}\par\smallskip \strut \hyperlink{m21-026}{\mbox{\blu{Esercizio 2}}}\hfill \hyperlink{m21-027}{\mbox{\blu{Soluzione p. 27}}}\par\smallskip \strut \hyperlink{m21-038}{\mbox{\blu{Esercizio 3}}}\hfill \hyperlink{m21-039}{\mbox{\blu{Soluzione p. 39}}}\par\smallskip \strut \hyperlink{m21-053}{\mbox{\blu{Esercizio 4}}}\hfill \hyperlink{m21-054}{\mbox{\blu{Soluzione p. 54}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m21-065}{\mbox{\blu{Esercizio 5}}}\hfill \hyperlink{m21-066}{\mbox{\blu{Soluzione p. 66}}}\par\smallskip \strut \hyperlink{m21-077}{\mbox{\blu{Esercizio 6}}}\hfill \hyperlink{m21-078}{\mbox{\blu{Soluzione p. 78}}}\par\smallskip \strut \hyperlink{m21-096}{\mbox{\blu{Esercizio 7}}}\hfill \hyperlink{m21-097}{\mbox{\blu{Soluzione p. 97}}}\par\smallskip \strut \hyperlink{m21-116}{\mbox{\blu{Esercizio 8}}}\hfill \hyperlink{m21-117}{\mbox{\blu{Soluzione p. 117}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m21-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.\par\medskip Addestrabilità e generalizzazione}
+\end{frame}
+
+% SLIDE [m21-120] — Fonti e approfondimenti
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Fonti e approfondimenti}{m21.book120}
+\begin{frame}[label=m21-120]{Fonti e approfondimenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{120}
+\TitoloACQ{I collegamenti aprono gli articoli e i dati. Il quaderno di calcolo riproduce gli esperimenti.}
+\TestoACQ{334.5}{563}{{\Corpo{23}M. Schuld et al.\par\href{https://arxiv.org/abs/1811.11184}{\blu{Derivate delle medie}}}\par\smallskip {\Corpo{23}J. R. McClean et al.\par\href{https://arxiv.org/abs/1803.11173}{\blu{Circuiti casuali}}}\par\smallskip {\Corpo{23}M. Cerezo et al.\par\href{https://arxiv.org/abs/2001.00550}{\blu{Costi locali e globali}}}\par\smallskip {\Corpo{23}S. Wang et al.\par\href{https://arxiv.org/abs/2007.14384}{\blu{Rumore e profondità}}}}
+\TestoACQ{943.5}{565}{{\Corpo{23}S. Thanasilp et al.\par\href{https://arxiv.org/abs/2208.11060}{\blu{Concentrazione dei kernel}}}\par\smallskip {\Corpo{23}W. Hoeffding\par\href{https://doi.org/10.1080/01621459.1963.10500830}{\blu{Somme di variabili limitate}}}\par\smallskip {\Corpo{23}M. C. Caro et al.\par\href{https://arxiv.org/abs/2111.05292}{\blu{Generalizzazione}}}\par\smallskip {\Corpo{23}R. A. Fisher, UCI\par\href{https://archive.ics.uci.edu/dataset/53/iris}{\blu{Il campione Iris}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m21-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{I collegamenti aprono gli articoli e i dati. Il quaderno di calcolo riproduce gli esperimenti.\par\medskip Addestrabilità e generalizzazione}
+\end{frame}
+
+\end{document}

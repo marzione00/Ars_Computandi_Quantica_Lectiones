@@ -11699,6 +11699,559 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e approfondimenti"
+    },
+    {
+      "numero": 21,
+      "titolo": "Addestrabilità e generalizzazione",
+      "pdf": "Slide/Modulo_21/Modulo_21.pdf",
+      "inglese": {
+        "titolo": "Trainability and generalization",
+        "pdf": "Slide/Modulo_21/Modulo_21_en.pdf"
+      },
+      "pagine": 120,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M21.01",
+          "titolo": "La stima di una media di Pauli",
+          "da": 1,
+          "a": 5,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M21.02",
+          "titolo": "La precisione delle due letture traslate",
+          "da": 6,
+          "a": 9,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M21.03",
+          "titolo": "La probabilità di invertire il passo",
+          "da": 10,
+          "a": 15,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M21.04",
+          "titolo": "Il supporto dell’osservabile",
+          "da": 16,
+          "a": 19,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. Cerezo et al.",
+            "url": "https://arxiv.org/abs/2001.00550"
+          }
+        },
+        {
+          "id": "M21.05",
+          "titolo": "Il secondo momento di un prodotto",
+          "da": 20,
+          "a": 22,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. Cerezo et al.",
+            "url": "https://arxiv.org/abs/2001.00550"
+          }
+        },
+        {
+          "id": "M21.06",
+          "titolo": "La concentrazione e la norma del gradiente",
+          "da": 23,
+          "a": 27,
+          "letture": [
+            "tensor"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J. R. McClean et al.",
+            "url": "https://arxiv.org/abs/1803.11173"
+          }
+        },
+        {
+          "id": "M21.07",
+          "titolo": "Le due componenti della varianza",
+          "da": 28,
+          "a": 30,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. Cerezo et al.",
+            "url": "https://arxiv.org/abs/2001.00550"
+          }
+        },
+        {
+          "id": "M21.08",
+          "titolo": "La distribuzione degli angoli iniziali",
+          "da": 31,
+          "a": 34,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J. R. McClean et al.",
+            "url": "https://arxiv.org/abs/1803.11173"
+          }
+        },
+        {
+          "id": "M21.09",
+          "titolo": "Profondità, rumore e numero di misure",
+          "da": 35,
+          "a": 39,
+          "letture": [
+            "ctrl"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Wang et al.",
+            "url": "https://arxiv.org/abs/2007.14384"
+          }
+        },
+        {
+          "id": "M21.10",
+          "titolo": "La fedeltà nel circuito inverso",
+          "da": 40,
+          "a": 44,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Thanasilp et al.",
+            "url": "https://arxiv.org/abs/2208.11060"
+          }
+        },
+        {
+          "id": "M21.11",
+          "titolo": "I conteggi nulli e la matrice di Gram",
+          "da": 45,
+          "a": 48,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Thanasilp et al.",
+            "url": "https://arxiv.org/abs/2208.11060"
+          }
+        },
+        {
+          "id": "M21.12",
+          "titolo": "La stima su un campione di coppie",
+          "da": 49,
+          "a": 54,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Thanasilp et al.",
+            "url": "https://arxiv.org/abs/2208.11060"
+          }
+        },
+        {
+          "id": "M21.13",
+          "titolo": "Il rischio della regola selezionata",
+          "da": 55,
+          "a": 57,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "W. Hoeffding",
+            "url": "https://doi.org/10.1080/01621459.1963.10500830"
+          }
+        },
+        {
+          "id": "M21.14",
+          "titolo": "La selezione fra candidati e il limite uniforme",
+          "da": 58,
+          "a": 61,
+          "letture": [],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "W. Hoeffding",
+            "url": "https://doi.org/10.1080/01621459.1963.10500830"
+          }
+        },
+        {
+          "id": "M21.15",
+          "titolo": "Il riuso delle porte e la distanza iniziale",
+          "da": 62,
+          "a": 66,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. C. Caro et al.",
+            "url": "https://arxiv.org/abs/2111.05292"
+          }
+        },
+        {
+          "id": "M21.16",
+          "titolo": "Le tre parti di ogni campione",
+          "da": 67,
+          "a": 69,
+          "letture": [],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "W. Hoeffding",
+            "url": "https://doi.org/10.1080/01621459.1963.10500830"
+          }
+        },
+        {
+          "id": "M21.17",
+          "titolo": "Dalla regressione al circuito variazionale",
+          "da": 70,
+          "a": 73,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "scikit-learn",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html"
+          }
+        },
+        {
+          "id": "M21.18",
+          "titolo": "Due letture equivalenti della parità",
+          "da": 74,
+          "a": 78,
+          "letture": [
+            "ctrl"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M21.19",
+          "titolo": "Le decisioni e la scala dei punteggi",
+          "da": 79,
+          "a": 83,
+          "letture": [],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "scikit-learn",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html"
+          }
+        },
+        {
+          "id": "M21.20",
+          "titolo": "L’intervallo sulle differenze appaiate",
+          "da": 84,
+          "a": 88,
+          "letture": [],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "NIST",
+            "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
+          }
+        },
+        {
+          "id": "M21.21",
+          "titolo": "Calibrazione e costo delle previsioni",
+          "da": 89,
+          "a": 97,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "scikit-learn",
+            "url": "https://scikit-learn.org/stable/modules/calibration.html"
+          }
+        },
+        {
+          "id": "M21.22",
+          "titolo": "Le quattro misure di Iris",
+          "da": 98,
+          "a": 103,
+          "letture": [],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "R. A. Fisher, UCI",
+            "url": "https://archive.ics.uci.edu/dataset/53/iris"
+          }
+        },
+        {
+          "id": "M21.23",
+          "titolo": "Il contributo dei singoli fiori al punteggio",
+          "da": 104,
+          "a": 109,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "R. A. Fisher, UCI",
+            "url": "https://archive.ics.uci.edu/dataset/53/iris"
+          }
+        },
+        {
+          "id": "M21.24",
+          "titolo": "La soglia, la precisione e il richiamo",
+          "da": 110,
+          "a": 120,
+          "letture": [],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "scikit-learn",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html"
+          }
+        }
+      ],
+      "titoli": [
+        "Addestrabilità e generalizzazione",
+        "La pendenza e la precisione della misura",
+        "Indice del modulo",
+        "Il segno di una misura",
+        "L’errore standard della media",
+        "Il costo di dimezzare l’incertezza",
+        "La differenza fra due letture",
+        "Due medie uguali",
+        "Un punto vicino alla diagonale",
+        "Il segno ricavato dai conteggi",
+        "La probabilità di sbagliare verso",
+        "Il bilancio di una misura",
+        "Tre esperimenti da tenere distinti",
+        "Esercizio 1. Due serie di lunghezze diverse",
+        "Soluzione 1. La ripartizione ottima",
+        "Una famiglia di circuiti di taglia crescente",
+        "Due osservabili sullo stesso stato",
+        "Il contributo degli altri fili",
+        "La media sulle inizializzazioni",
+        "Il secondo momento di una quota",
+        "La varianza della derivata globale",
+        "La concentrazione intorno allo zero",
+        "Il significato di barren plateau",
+        "La media di costi locali",
+        "I circuiti casuali e i momenti di Haar",
+        "Esercizio 2. La norma del gradiente",
+        "Soluzione 2. La somma dei quadrati",
+        "La dispersione fra circuiti e fra misure",
+        "La varianza residua delle letture",
+        "Una prova con otto qubit",
+        "La simulazione delle inizializzazioni",
+        "Il confronto con la formula esatta",
+        "La scelta dell’intervallo iniziale",
+        "Una larghezza che dipende dalla taglia",
+        "La regione che influenza una misura",
+        "Le ipotesi sulla profondità",
+        "L’attenuazione dovuta al rumore",
+        "Esercizio 3. La dispersione nascosta",
+        "Soluzione 3. Le prove per ogni traslazione",
+        "Il ritorno allo stato iniziale",
+        "La fedeltà come prodotto",
+        "La statistica delle coppie casuali",
+        "La concentrazione delle fedeltà",
+        "La dispersione relativa",
+        "La probabilità di non osservare ritorni",
+        "La distinzione fra due coppie",
+        "La matrice di Gram di un campione",
+        "Lo stesso kernel su dati limitati",
+        "Un sottoinsieme dichiarato di coppie",
+        "Il calcolo della prima fedeltà",
+        "L’errore sulle altre coppie",
+        "Le valutazioni sui nuovi ingressi",
+        "Esercizio 4. Almeno un ritorno",
+        "Soluzione 4. Una coppia fissa e una casuale",
+        "Il rischio su esempi nuovi",
+        "Una regola fissata prima della prova",
+        "La regola scelta dopo aver visto i dati",
+        "Un limite per perdite comprese fra zero e uno",
+        "La selezione fra dieci candidati",
+        "Le famiglie continue di circuiti",
+        "La perdita come valore atteso",
+        "Il numero di porte addestrabili",
+        "Il riuso delle porte",
+        "La distanza dal circuito iniziale",
+        "Esercizio 5. Quattro porte e due variazioni piccole",
+        "Soluzione 5. Il minimo fra i cinque termini",
+        "Il campione del quadrato",
+        "Le etichette pulite e quelle alterate",
+        "La separazione dei dati",
+        "Le due regressioni logistiche",
+        "La macchina a vettori di supporto",
+        "La regressione con kernel di fedeltà",
+        "La scala addestrabile del circuito",
+        "La prova con e senza CNOT",
+        "Le scelte per la prima replica rumorosa",
+        "Il primo punto di prova",
+        "Esercizio 6. Una decisione e tre perdite",
+        "Soluzione 6. Gli scarti per la classe negativa",
+        "Le ottanta decisioni della prima prova",
+        "La prova senza inversioni",
+        "La prova con etichette rumorose",
+        "Il confronto dei punteggi",
+        "Il controllo dell’identità fra i circuiti",
+        "La differenza fra due metodi sulla stessa replica",
+        "La variabilità delle differenze",
+        "L’intervallo sulla differenza media",
+        "Il confronto con le altre famiglie",
+        "La probabilità e il punteggio di Brier",
+        "La frequenza osservata a parità di previsione",
+        "Un riassunto degli scarti di calibrazione",
+        "Il costo di una previsione",
+        "Le configurazioni per addestrare la scala",
+        "Il tempo misurato e il costo stimato",
+        "Il divario osservato su una replica",
+        "Il peso delle ipotesi sul problema",
+        "Esercizio 7. Una differenza appaiata",
+        "Soluzione 7. L’effetto delle inversioni",
+        "Due specie di Iris",
+        "La suddivisione stratificata",
+        "La scala delle quattro misure",
+        "Il fiore numero 79",
+        "Le quattro regole di previsione",
+        "La scelta sulle venti righe di validazione",
+        "Il punteggio logistico del primo fiore",
+        "Il risultato sui venti fiori accantonati",
+        "La riga in cui i modelli divergono",
+        "Il primo termine della regressione",
+        "La cancellazione nella somma",
+        "La sensibilità a un singolo elemento",
+        "La matrice di confusione",
+        "La soglia di classificazione",
+        "Il peso di un test piccolo",
+        "La prevalenza e la precisione",
+        "La curva precisione e richiamo",
+        "La precisione media lungo l’ordinamento",
+        "Esercizio 8. Un’inversione nell’ordinamento",
+        "Soluzione 8. Due accuratezze identiche",
+        "Guida alla lettura",
+        "Esercizi e soluzioni",
+        "Fonti e approfondimenti"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "La pendenza e la precisione della misura",
+          "codice": "01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Una famiglia di circuiti di taglia crescente",
+          "codice": "02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "La dispersione fra circuiti e fra misure",
+          "codice": "03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "Il ritorno allo stato iniziale",
+          "codice": "04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Il rischio su esempi nuovi",
+          "codice": "05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "Il campione del quadrato",
+          "codice": "06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Le ottanta decisioni della prima prova",
+          "codice": "07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "Due specie di Iris",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "La precisione delle misure",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "La concentrazione dei gradienti",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "La variabilità delle stime",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "La concentrazione dei kernel",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Il rischio su dati nuovi",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "Il confronto sul quadrato",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Le differenze fra modelli",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "La prova su Iris",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e approfondimenti"
     }
   ],
   "libri": {

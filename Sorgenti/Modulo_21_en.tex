@@ -1,0 +1,1906 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+% Mantieni in memoria solo i disegni di questo modulo dopo la lettura dell'archivio.
+% Keep only this module's graphics in memory after reading the shared archive.
+\begingroup
+\def\ACQGraficiVentuno{}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\def\ConservaComando#1{\global\let#1#1}
+\ConservaComando\Lingua
+\ConservaComando\Virgola
+\ConservaComando\Grafico
+\foreach \chiave in {plane,precision,signal,signs,circle,profiles,squares,scale,floor,parts,narrow,cone,noise,return,kernel,zero,gram,square,errors,binom,hoeff,cover,sharing,split,cnot,counts,paired,interval,calib,budget,iris,encoding,flower,cancel,threshold,pr}{%
+  \expandafter\ConservaComando\csname grafico@m21:\chiave\endcsname}
+\endgroup
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{21}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell’angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{805}{677}{18}{azzurro}{\hyperlink{m21-003}{Contents}\qquad\hyperlink{m21-118}{Guide}}
+  \Scrivi[center]{1018}{677}{18}{azzurro}{\hyperlink{m21-119}{Exercises}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{m21-120}{Sources}}}
+\newcommand{\TitoloACQ}[1]{%
+  \Scrivi{50}{125}{48}{chiaro}{\TitoliACQ\adjustbox{max width=1170\ACQu}{\insertframetitle}}
+  \Scrivi{51}{183}{26}{secondario}{\adjustbox{max width=1170\ACQu}{#1}}}
+% Ogni riga ha uno strut di altezza esplicita, in unità della griglia.
+\newcolumntype{K}[1]{w{c}{#1\ACQu}}
+\newcommand{\Riga}[1]{\rule[-\dimexpr#1\ACQu/2-0.34em\relax]{0pt}{#1\ACQu}}
+\newcommand{\Voce}[1]{\textbf{\textcolor{chiaro}{#1}}}
+\newcommand{\Valore}[1]{\cellcolor{fondoA}\textcolor{azzurro}{#1}}
+\newcommand{\ValoreB}[1]{\cellcolor{fondoB}\textcolor{ambra}{#1}}
+\newcommand{\Colonna}[1]{{\Corpo{22.33}\bfseries\color{secondario}#1}}
+% \Tabella{x}{y}{corpo}{specifica colonne}{righe}
+\newcommand{\Tabella}[5]{%
+  \node[anchor=north west,font={\sffamily\Corpo{#3}},text=testo] at (#1,#2) {%
+    \setlength{\tabcolsep}{0pt}\setlength{\arrayrulewidth}{1.4\ACQu}%
+    \arrayrulecolor{griglia}\renewcommand{\arraystretch}{0.5}%
+    \begin{tabular}{#4}\hline #5\end{tabular}};}
+
+\newcommand{\TestoACQ}[3]{%
+  \node[anchor=center] at (#1,380) {\adjustbox{max totalheight=313\ACQu,max width=#2\ACQu}{%
+  \begin{minipage}{#2\ACQu}\raggedright\sffamily\color{testo}\Corpo{26}%
+  \setlength{\parskip}{1.7pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}\setlength{\arraycolsep}{3pt}%
+  #3\end{minipage}}};}
+\setbeameroption{hide notes}
+
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\tr}{\operatorname{Tr}}
+\newcommand{\blu}[1]{\textcolor{azzurro}{#1}}
+\newcommand{\oro}[1]{\textcolor{ambra}{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Damp}{\mathcal A}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\HH}{h_2}
+\newcommand{\lgd}{\log_2}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\Bell}{\Phi^+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\td}{\tfrac12\!}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Trainability and generalization},pdfauthor={Marzio De Corato, Danilo Bruschi},pdfsubject={Ars Computandi Quantica / Module 21},pdflang={en-US}}
+\begin{document}
+% SLIDE [m21-001] — Trainability and generalization
+\pdfbookmark[0]{Trainability and generalization}{m21.book1}
+\begin{frame}[label=m21-001]{Trainability and generalization}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 21\quad/\quad QUANTUM MACHINE LEARNING}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{870}{181}{345}
+\Scrivi{51}{275}{42}{chiaro}{\TitoliACQ Trainability\\\TitoliACQ \textcolor{azzurro}{and generalization}}
+\Scrivi{55}{442}{30}{testo}{From gradient measurements to new data}
+\Scrivi{55}{504}{24}{secondario}{Quantum and Post-Quantum Computing}
+\Scrivi{55}{555}{22}{azzurro}{\hyperlink{m21-003}{Module contents}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\note{Trainability and generalization}
+\end{frame}
+
+
+
+
+
+
+% CAPITOLO 01 — MEASUREMENT PRECISION
+% SLIDE [m21-002] — Slope and measurement precision
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[0]{Slope and measurement precision}{m21.book2}
+\begin{frame}[label=m21-002]{Slope and measurement precision}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\TitoloACQ{In the last exercise of Module 20 two means, $0.51$ and $0.49$, gave a derivative of $0.01$.}
+\TestoACQ{373}{640}{Plot each pair in the plane of shifted expectations. On the diagonal the derivative vanishes. Our point lies just below the line, so a small measurement error could move it to the other side.}
+\Grafico{m21:plane}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The circuit sets the distance to the diagonal. Sampling determines how precisely we locate the point.}}
+\end{PaginaACQ}
+\note{In the last exercise of Module 20 two means, $0.51$ and $0.49$, gave a derivative of $0.01$.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-003] — Module contents
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{Module contents}{m21.book3}
+\begin{frame}[label=m21-003]{Module contents}
+\begin{PaginaACQ}
+\IntestazioneACQ{3}
+\TitoloACQ{We separate variability from measurements, initializations and data samples.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m21-002}{\mbox{\blu{02  Measurement precision}}}\par\smallskip \strut \hyperlink{m21-016}{\mbox{\blu{16  Gradient concentration}}}\par\smallskip \strut \hyperlink{m21-028}{\mbox{\blu{28  Variability of estimates}}}\par\smallskip \strut \hyperlink{m21-040}{\mbox{\blu{40  Kernel concentration}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m21-055}{\mbox{\blu{55  Risk on new data}}}\par\smallskip \strut \hyperlink{m21-067}{\mbox{\blu{67  Comparing models on the square}}}\par\smallskip \strut \hyperlink{m21-079}{\mbox{\blu{79  Differences between models}}}\par\smallskip \strut \hyperlink{m21-098}{\mbox{\blu{98  Testing on Iris}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m21-118}{\mbox{\blu{Reading guide}}}\qquad \hyperlink{m21-119}{\mbox{\blu{Exercises and solutions}}}\qquad \hyperlink{m21-120}{\mbox{\blu{References}}}}}
+\end{PaginaACQ}
+\note{We separate variability from measurements, initializations and data samples.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-004] — The sign of a measurement
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{The sign of a measurement}{m21.book4}
+\begin{frame}[label=m21-004]{The sign of a measurement}
+\begin{PaginaACQ}
+\IntestazioneACQ{4}
+\TitoloACQ{Fix the input and circuit angles. Prepare a fresh state before every measurement.}
+\TestoACQ{334.5}{563}{If $X$ equals $+1$ with probability $p$ and $-1$ with probability $1-p$, its mean is $f=p-(1-p)=2p-1$. For $f=0.5$ we find $p=(1+0.5)/2=0.75$.}
+\TestoACQ{943.5}{565}{Every outcome squares to one. Hence $\operatorname{Var}(X)=E[X^2]-f^2=1-f^2$. In our example the two deviations from the mean are $0.5$ and $-1.5$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A direct check gives $0.75(0.5)^2+0.25(-1.5)^2=0.75$.}}
+\end{PaginaACQ}
+\note{Fix the input and circuit angles. Prepare a fresh state before every measurement.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-005] — Standard error of the mean
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{Standard error of the mean}{m21.book5}
+\begin{frame}[label=m21-005]{Standard error of the mean}
+\begin{PaginaACQ}
+\IntestazioneACQ{5}
+\TitoloACQ{For $S$ independent identical preparations the observed mean is $\hat f=(X_1+\cdots+X_S)/S$.}
+\TestoACQ{373}{640}{All covariances in the variance of the sum vanish. The numerator thus contributes $S(1-f^2)$ and the denominator introduces the factor $1/S^2$. The standard error is the square root of the resulting variance.}
+\Grafico{m21:precision}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With $f=0.5$ and $S=100$ we have $\sqrt{0.75/100}\simeq0.08660$.}}
+\end{PaginaACQ}
+\note{For $S$ independent identical preparations the observed mean is $\hat f=(X_1+\cdots+X_S)/S$.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-006] — The cost of halving uncertainty
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{The cost of halving uncertainty}{m21.book6}
+\begin{frame}[label=m21-006]{The cost of halving uncertainty}
+\begin{PaginaACQ}
+\IntestazioneACQ{6}
+\TitoloACQ{Keep the mean at $0.5$ and compare three measurement budgets on the same state.}
+\TestoACQ{334.5}{563}{Going from $100$ to $400$ preparations reduces the variance from $0.0075$ to $0.001875$. This halves the standard error. Halving it once more takes $1600$ trials.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$S$} & \blu{$0.75/S$} & \blu{$\mathrm{SE}$}\\\midrule
+$100$ & $0.0075$ & $0.08660$\\
+$400$ & $0.001875$ & $0.04330$\\
+$1600$ & $0.00046875$ & $0.02165$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A standard error below $0.05$ requires $S>0.75/0.05^2=300$.}}
+\end{PaginaACQ}
+\note{Keep the mean at $0.5$ and compare three measurement budgets on the same state.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-007] — The difference between two readings
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{The difference between two readings}{m21.book7}
+\begin{frame}[label=m21-007]{The difference between two readings}
+\begin{PaginaACQ}
+\IntestazioneACQ{7}
+\TitoloACQ{For a rotation $e^{-i\theta P/2}$ with $P=P^\dagger$ and $P^2=I$ recall the parameter-shift rule.}
+\TestoACQ{334.5}{563}{If the angle in radians occurs in one gate only, the expectations $f_\pm$ at angles $\theta\pm\pi/2$ give the derivative $g=(f_+-f_-)/2$. Use $S$ independent trials for each mean.}
+\TestoACQ{943.5}{565}{The variances add in the difference. Dividing by two divides the variance by four, so \[\operatorname{Var}(\hat g)=\frac{2-f_+^2-f_-^2}{4S}.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Reusing correlated data requires the extra term $-\operatorname{Cov}(\hat f_+,\hat f_-)/2$.}}
+\end{PaginaACQ}
+\note{For a rotation $e^{-i\theta P/2}$ with $P=P^\dagger$ and $P^2=I$ recall the parameter-shift rule.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-008] — Two equal expectations
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{Two equal expectations}{m21.book8}
+\begin{frame}[label=m21-008]{Two equal expectations}
+\begin{PaginaACQ}
+\IntestazioneACQ{8}
+\TitoloACQ{On the diagonal from page 2 take the point $f_+=f_-=0.5$.}
+\TestoACQ{334.5}{563}{The exact gradient is zero. Each reading has variance $0.75$ per trial. With $400$ measurements per side the gradient standard error is $\sqrt{0.75/800}\simeq0.03062$.}
+\TestoACQ{943.5}{565}{To reduce it to $0.01$ solve $0.75/(2S)\leq0.01^2$. Dividing by $0.0002$ gives $S\geq3750$. The total cost is $7500$ preparations.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Even at zero mean, repeated estimates have a measurable spread.}}
+\end{PaginaACQ}
+\note{On the diagonal from page 2 take the point $f_+=f_-=0.5$.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-009] — A point near the diagonal
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{A point near the diagonal}{m21.book9}
+\begin{frame}[label=m21-009]{A point near the diagonal}
+\begin{PaginaACQ}
+\IntestazioneACQ{9}
+\TitoloACQ{Return to the pair from Module 20 with $f_+=0.51$ and $f_-=0.49$.}
+\TestoACQ{373}{640}{For $400$ trials per side the numerator is $2-0.2601-0.2401=1.4998$. The standard error is $\sqrt{1.4998/1600}\simeq0.03062$, nearly the same as before.}
+\Grafico{m21:signal}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The gradient is about one third of the standard error. A single estimate can be negative.}}
+\end{PaginaACQ}
+\note{Return to the pair from Module 20 with $f_+=0.51$ and $f_-=0.49$.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-010] — Inferring the sign from counts
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{Inferring the sign from counts}{m21.book10}
+\begin{frame}[label=m21-010]{Inferring the sign from counts}
+\begin{PaginaACQ}
+\IntestazioneACQ{10}
+\TitoloACQ{Let $K_+$ and $K_-$ count positive outcomes in the two circuits.}
+\TestoACQ{334.5}{563}{Since $\hat f_\pm=2K_\pm/S-1$, subtracting and dividing by two leaves $\hat g=(K_+-K_-)/S$. The expected counts on page 9 are $400(0.755)=302$ and $400(0.745)=298$.}
+\TestoACQ{943.5}{565}{Suppose we counted $297$ and $301$ positive outcomes instead. The estimated means are $0.485$ and $0.505$. The estimated slope is $(297-301)/400=-0.01$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{These hypothetical counts would reverse the direction of the first descent step.}}
+\end{PaginaACQ}
+\note{Let $K_+$ and $K_-$ count positive outcomes in the two circuits.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-011] — Probability of a wrong direction
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{Probability of a wrong direction}{m21.book11}
+\begin{frame}[label=m21-011]{Probability of a wrong direction}
+\begin{PaginaACQ}
+\IntestazioneACQ{11}
+\TitoloACQ{To compute the probability of a wrong sign we distinguish a tie from a reversal.}
+\TestoACQ{373}{640}{The independent counts are binomial with parameters $(400,0.755)$ and $(400,0.745)$. Given $K_+=k$, the sign is negative if $K_-\geq k+1$. Multiply this probability by $P(K_+=k)$ and sum over $k$.}
+\Grafico{m21:signs}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For a tie replace the tail by $P(K_-=k)$. The third case brings the sum to one.}}
+\end{PaginaACQ}
+\note{To compute the probability of a wrong sign we distinguish a tie from a reversal.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-012] — A measurement budget
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{A measurement budget}{m21.book12}
+\begin{frame}[label=m21-012]{A measurement budget}
+\begin{PaginaACQ}
+\IntestazioneACQ{12}
+\TitoloACQ{The criterion in Module 20 required standard error at most half the signal.}
+\TestoACQ{334.5}{563}{For $g=0.01$ the threshold is $0.005$. The variance on page 7 implies $S\geq1.4998/(4\cdot0.005^2)=14998$. The two batches thus require $29996$ preparations.}
+\TestoACQ{943.5}{565}{This criterion fixes a signal-to-noise ratio. The actual probability of taking the wrong direction depends on the distribution and can be computed as on page 11.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A variance target and a reversal probability target describe different kinds of precision.}}
+\end{PaginaACQ}
+\note{The criterion in Module 20 required standard error at most half the signal.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-013] — Three distinct experiments
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{Three distinct experiments}{m21.book13}
+\begin{frame}[label=m21-013]{Three distinct experiments}
+\begin{PaginaACQ}
+\IntestazioneACQ{13}
+\TitoloACQ{So far only measurement outcomes have varied. We can also change the circuit or the data.}
+\TestoACQ{334.5}{563}{Repeating a preparation at fixed parameters estimates readout uncertainty. Drawing new initial angles and computing exact expectations measures how slopes vary across the circuit family.}
+\TestoACQ{943.5}{565}{Drawing a new dataset and training again reveals how performance depends on the available data. Every comparison requires a clear account of what we resample.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A million copies of the same state still describe one input and one choice of parameters.}}
+\end{PaginaACQ}
+\note{So far only measurement outcomes have varied. We can also change the circuit or the data.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-014] — Exercise 1. Unequal batch sizes
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{Exercise 1. Unequal batch sizes}{m21.book14}
+\begin{frame}[label=m21-014]{Exercise 1. Unequal batch sizes}
+\begin{PaginaACQ}
+\IntestazioneACQ{14}
+\TitoloACQ{The positive shift has mean $0.8$ and the negative shift has mean zero. The total budget is $800$ preparations.}
+\TestoACQ{334.5}{563}{Compute the variance of half the difference with $400$ trials per circuit. Repeat with $300$ trials on the first and $500$ on the second.}
+\TestoACQ{943.5}{565}{Set $S_+=u$ and $S_-=800-u$. Differentiate the variance with respect to $u$ and find the optimal split for independent batches.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Assume the two single-trial variances are known.\quad \hyperlink{m21-015}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{The positive shift has mean $0.8$ and the negative shift has mean zero. The total budget is $800$ preparations.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-015] — Solution 1. The optimal split
+\renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
+\pdfbookmark[1]{Solution 1. The optimal split}{m21.book15}
+\begin{frame}[label=m21-015]{Solution 1. The optimal split}
+\begin{PaginaACQ}
+\IntestazioneACQ{15}
+\TitoloACQ{The two outcome variances are $1-0.8^2=0.36$ and $1-0^2=1$.}
+\TestoACQ{334.5}{563}{Splitting equally gives $(0.36+1)/1600=0.00085$. With the second allocation the variance falls to $(0.36/300+1/500)/4=0.0008$.}
+\TestoACQ{943.5}{565}{Setting the derivative to zero gives $0.36/u^2=1/(800-u)^2$. Positive denominators imply $u=0.6(800-u)$ and hence $u=300$. The second derivative is positive.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Optimal trial counts are proportional to the single-outcome standard deviations.\quad \hyperlink{m21-014}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The two outcome variances are $1-0.8^2=0.36$ and $1-0^2=1$.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 02 — GRADIENT CONCENTRATION
+% SLIDE [m21-016] — A growing family of circuits
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[0]{A growing family of circuits}{m21.book16}
+\begin{frame}[label=m21-016]{A growing family of circuits}
+\begin{PaginaACQ}
+\IntestazioneACQ{16}
+\TitoloACQ{To vary the slopes we keep the input $\ket0^{\otimes n}$ fixed and draw the angles.}
+\TestoACQ{373}{640}{Apply $j$ on wire $R_y(\theta_j)$. The angles are independent and uniform on $[-\pi,\pi]$. Each Bloch vector traces a circle in the $XZ$ plane and its height is $\cos\theta_j$.}
+\Grafico{m21:circle}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Number wires from the top and read the computational basis with the first bit on the left.}}
+\end{PaginaACQ}
+\note{To vary the slopes we keep the input $\ket0^{\otimes n}$ fixed and draw the angles.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-017] — Two observables on one state
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{Two observables on one state}{m21.book17}
+\begin{frame}[label=m21-017]{Two observables on one state}
+\begin{PaginaACQ}
+\IntestazioneACQ{17}
+\TitoloACQ{Measure $Z_j$ on every wire, assigning $+1$ to zero and $-1$ to one.}
+\TestoACQ{334.5}{563}{The local readout uses the first sign and has mean $C_L=\cos\theta_1$. The global readout multiplies all signs. Since the state is a product, the outcomes are independent and $C_G=\prod_j\cos\theta_j$.}
+\TestoACQ{943.5}{565}{For $n=2$ and angles $\pi/3,\pi/4$ the local expectation is $1/2$. The second height is $\sqrt2/2$, so mean parity is $\sqrt2/4\simeq0.35355$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{One bit record supports both readouts. We are changing the function whose slope we study.}}
+\end{PaginaACQ}
+\note{Measure $Z_j$ on every wire, assigning $+1$ to zero and $-1$ to one.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-018] — The contribution of the remaining wires
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{The contribution of the remaining wires}{m21.book18}
+\begin{frame}[label=m21-018]{The contribution of the remaining wires}
+\begin{PaginaACQ}
+\IntestazioneACQ{18}
+\TitoloACQ{Differentiate both means with respect to $\theta_1$ while holding all other angles fixed.}
+\TestoACQ{373}{640}{The local derivative is $g_L=-\sin\theta_1$. For parity each additional wire supplies a factor, giving $g_G=g_L\prod_{j=2}^n\cos\theta_j$. If any additional height vanishes, so does the global derivative.}
+\Grafico{m21:profiles}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At the angles on page 17 the derivatives are $-\sqrt3/2$ and $-\sqrt6/4$.}}
+\end{PaginaACQ}
+\note{Differentiate both means with respect to $\theta_1$ while holding all other angles fixed.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-019] — Averaging over initializations
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{Averaging over initializations}{m21.book19}
+\begin{frame}[label=m21-019]{Averaging over initializations}
+\begin{PaginaACQ}
+\IntestazioneACQ{19}
+\TitoloACQ{Let $E_\theta$ denote the average over random angle choices before training.}
+\TestoACQ{334.5}{563}{Every initial angle $\theta_1$ has a counterpart $-\theta_1$ of equal density. The sine changes sign while the other heights stay fixed. Thus $E_\theta[g_L]=E_\theta[g_G]=0$.}
+\TestoACQ{943.5}{565}{Cancellation would also occur if every slope had magnitude one and equally likely signs. To measure their size, examine their squares.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At zero mean the variance equals the second moment.}}
+\end{PaginaACQ}
+\note{Let $E_\theta$ denote the average over random angle choices before training.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-020] — Second moment of a height
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{Second moment of a height}{m21.book20}
+\begin{frame}[label=m21-020]{Second moment of a height}
+\begin{PaginaACQ}
+\IntestazioneACQ{20}
+\TitoloACQ{For an angle uniform over one period the mean of $\cos(2\theta)$ vanishes.}
+\TestoACQ{373}{640}{The identities $\sin^2\theta=(1-\cos 2\theta)/2$ and $\cos^2\theta=(1+\cos 2\theta)/2$ both yield mean $1/2$. The areas under the curves give the same result.}
+\Grafico{m21:squares}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The variance of $g_L$ is $1/2$ for any wire count.}}
+\end{PaginaACQ}
+\note{For an angle uniform over one period the mean of $\cos(2\theta)$ vanishes.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-021] — Variance of the global derivative
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{Variance of the global derivative}{m21.book21}
+\begin{frame}[label=m21-021]{Variance of the global derivative}
+\begin{PaginaACQ}
+\IntestazioneACQ{21}
+\TitoloACQ{Independent angles let us factor the expectation of the product of squares.}
+\TestoACQ{334.5}{563}{The first wire contributes $E[\sin^2\theta_1]=1/2$. Each of the remaining $n-1$ factors contributes the expected squared cosine. Altogether \[\operatorname{Var}_\theta(g_G)=\tfrac12(1/2)^{n-1}=2^{-n}.\]}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$n$} & \blu{$2^{-n}$} & \blu{$2^{-n/2}$}\\\midrule
+$2$ & $1/4$ & $1/2$\\
+$4$ & $1/16$ & $1/4$\\
+$6$ & $1/64$ & $1/8$\\
+$8$ & $1/256$ & $1/16$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Two more wires divide the variance by four and halve the standard deviation.}}
+\end{PaginaACQ}
+\note{Independent angles let us factor the expectation of the product of squares.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-022] — Concentration around zero
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{Concentration around zero}{m21.book22}
+\begin{frame}[label=m21-022]{Concentration around zero}
+\begin{PaginaACQ}
+\IntestazioneACQ{22}
+\TitoloACQ{Variance bounds the fraction of initializations giving a substantial slope.}
+\TestoACQ{334.5}{563}{On the event $\lvert g_G\rvert\geq a>0$ the square is at least $a^2$. Thus $E[g_G^2]\geq a^2 P(\lvert g_G\rvert\geq a)$. Dividing gives Chebyshev’s inequality for this centered variable.}
+\TestoACQ{943.5}{565}{For $n=8$ and $a=1/4$ the upper bound is $(1/256)/(1/16)=1/16$. At most $6.25\%$ of initializations reach this magnitude.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The bound controls the tail probability. Its actual value may be much smaller.}}
+\end{PaginaACQ}
+\note{Variance bounds the fraction of initializations giving a substantial slope.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-023] — The meaning of a barren plateau
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{The meaning of a barren plateau}{m21.book23}
+\begin{frame}[label=m21-023]{The meaning of a barren plateau}
+\begin{PaginaACQ}
+\IntestazioneACQ{23}
+\TitoloACQ{In this family the variance of every global gradient component decreases exponentially.}
+\TestoACQ{373}{640}{By symmetry the argument on page 21 applies to every wire. Summing second moments gives $E[\lVert\nabla C_G\rVert^2]=n/2^n$. A large gradient norm becomes less likely as $n$ grows.}
+\Grafico{m21:scale}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This phenomenon concerns a family and an initialization law, even without noise.}}
+\end{PaginaACQ}
+\note{In this family the variance of every global gradient component decreases exponentially.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-024] — Averaging local costs
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{Averaging local costs}{m21.book24}
+\begin{frame}[label=m21-024]{Averaging local costs}
+\begin{PaginaACQ}
+\IntestazioneACQ{24}
+\TitoloACQ{The first wire alone ignores all the others. Consider $\bar C_L=\sum_j\cos\theta_j/n$ instead.}
+\TestoACQ{334.5}{563}{The first angle derivative is $-\sin\theta_1/n$. Squaring and averaging gives $1/(2n^2)$. At eight qubits this is $1/128$, twice the global variance.}
+\TestoACQ{943.5}{565}{For four qubits the comparison reverses. The local average gives $1/32$ and parity gives $1/16$. A polynomial law can lie below an exponential one for small $n$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Mean local signs and parity describe different properties of the data. A substitution needs justification.}}
+\end{PaginaACQ}
+\note{The first wire alone ignores all the others. Consider $\bar C_L=\sum_j\cos\theta_j/n$ instead.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-025] — Random circuits and Haar moments
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{Random circuits and Haar moments}{m21.book25}
+\begin{frame}[label=m21-025]{Random circuits and Haar moments}
+\begin{PaginaACQ}
+\IntestazioneACQ{25}
+\TitoloACQ{A product of rotations exhibits concentration without gates between wires.}
+\TestoACQ{334.5}{563}{McClean and colleagues study random circuits related to unitary two-designs. These ensembles match Haar averages of products of two unitary matrix entries and two conjugated entries.}
+\TestoACQ{943.5}{565}{An expectation derivative involves an amplitude and its conjugate. Squaring calls for higher moments. In our family the calculation reduces to single-variable integrals on each wire.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Our argument does not assume the product rotations form a global unitary design.}}
+\end{PaginaACQ}
+\note{A product of rotations exhibits concentration without gates between wires.\par\medskip J. R. McClean et al. Random circuits. https://arxiv.org/abs/1803.11173}
+\end{frame}
+
+% SLIDE [m21-026] — Exercise 2. The gradient norm
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{Exercise 2. The gradient norm}{m21.book26}
+\begin{frame}[label=m21-026]{Exercise 2. The gradient norm}
+\begin{PaginaACQ}
+\IntestazioneACQ{26}
+\TitoloACQ{Consider eight independent uniform angles as on page 16.}
+\TestoACQ{334.5}{563}{Compute the expected squared norm for global parity and for the local average. Then compare the square roots of these expectations.}
+\TestoACQ{943.5}{565}{Find the reduction factor for each expectation when the qubit count doubles. The components enter as a sum of squares.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The gradient components need not be independent.\quad \hyperlink{m21-027}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Consider eight independent uniform angles as on page 16.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-027] — Solution 2. Summing the squares
+\renewcommand{\ParteCorrente}{GRADIENT CONCENTRATION}
+\pdfbookmark[1]{Solution 2. Summing the squares}{m21.book27}
+\begin{frame}[label=m21-027]{Solution 2. Summing the squares}
+\begin{PaginaACQ}
+\IntestazioneACQ{27}
+\TitoloACQ{The squared norm contains eight contributions with the same expectation.}
+\TestoACQ{334.5}{563}{For parity we have $8/256=1/32$. For the local average we get $8/128=1/16$. Their square roots are approximately $0.17678$ and exactly $0.25$, respectively.}
+\TestoACQ{943.5}{565}{At sixteen qubits parity gives $16/65536=1/4096$ and the local average gives $1/(2\cdot16)=1/32$. The former fell by a factor of $128$ and the latter by a factor of $2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We now compare the exact laws with slopes estimated from finite measurements.\quad \hyperlink{m21-026}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The squared norm contains eight contributions with the same expectation.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% CAPITOLO 03 — VARIABILITY OF ESTIMATES
+% SLIDE [m21-028] — Variation across circuits and measurements
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[0]{Variation across circuits and measurements}{m21.book28}
+\begin{frame}[label=m21-028]{Variation across circuits and measurements}
+\begin{PaginaACQ}
+\IntestazioneACQ{28}
+\TitoloACQ{For each choice of $\theta$ write $\hat g=g(\theta)+e$, where $e$ is the random estimation error.}
+\TestoACQ{334.5}{563}{The shift rule is exact and the sample means are unbiased, so $E[e\mid\theta]=0$. Averaging at fixed parameters first gives $E[g(\theta)e]=E[g(\theta)E[e\mid\theta]]=0$.}
+\TestoACQ{943.5}{565}{Expanding the square and subtracting the squared mean leaves two terms \[\operatorname{Var}(\hat g)=\operatorname{Var}_\theta(g)+E_\theta[\operatorname{Var}(\hat g\mid\theta)].\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The second term averages the spread we would see by repeating measurements on each fixed circuit.}}
+\end{PaginaACQ}
+\note{For each choice of $\theta$ write $\hat g=g(\theta)+e$, where $e$ is the random estimation error.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-029] — Residual measurement variance
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{Residual measurement variance}{m21.book29}
+\begin{frame}[label=m21-029]{Residual measurement variance}
+\begin{PaginaACQ}
+\IntestazioneACQ{29}
+\TitoloACQ{For the product rotations the first shifted height is $\cos(\theta_1\pm\pi/2)=\mp\sin\theta_1$.}
+\TestoACQ{373}{640}{Hence $f_+=g_G$ and $f_-=-g_G$. The variance at fixed parameters becomes $(1-g_G^2)/(2S)$. Averaging over initializations gives $(1-2^{-n})/(2S)$.}
+\Grafico{m21:floor}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At fixed $S$ the observed variance tends to $1/(2S)$ even though the exact variance tends to zero.}}
+\end{PaginaACQ}
+\note{For the product rotations the first shifted height is $\cos(\theta_1\pm\pi/2)=\mp\sin\theta_1$.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-030] — A trial with eight qubits
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{A trial with eight qubits}{m21.book30}
+\begin{frame}[label=m21-030]{A trial with eight qubits}
+\begin{PaginaACQ}
+\IntestazioneACQ{30}
+\TitoloACQ{Set $\theta_1=\pi/6$ and all seven remaining angles to $\pi/4$.}
+\TestoACQ{334.5}{563}{The exact slope is $-(1/2)(\sqrt2/2)^7\simeq-0.04419$. With $400$ trials per side the conditional variance is $(1-1/512)/800\simeq0.001248$.}
+\TestoACQ{943.5}{565}{Repeat both batches of binomial counts $50000$ times using PCG64 with seed $2121$. The simulated mean is about $-0.04417$ and the sample variance is about $0.001236$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The angles never change in this trial. All variability comes from the counts.}}
+\end{PaginaACQ}
+\note{Set $\theta_1=\pi/6$ and all seven remaining angles to $\pi/4$.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-031] — Simulating initializations
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{Simulating initializations}{m21.book31}
+\begin{frame}[label=m21-031]{Simulating initializations}
+\begin{PaginaACQ}
+\IntestazioneACQ{31}
+\TitoloACQ{For each size $n$ draw $65536$ angle vectors with PCG64 seed $2100+n$.}
+\TestoACQ{334.5}{563}{For each vector compute the exact derivative and an estimate with $400$ measurements per side. In the table $V$ is the sample variance of exact derivatives and $W$ that of estimates, both with divisor $65535$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$n$} & \blu{$V$} & \blu{$W$}\\\midrule
+$2$ & $0.247646$ & $0.248510$\\
+$4$ & $0.062846$ & $0.064087$\\
+$6$ & $0.015436$ & $0.016675$\\
+$8$ & $0.003857$ & $0.005117$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For the first wire alone all four simulated variances lie between $0.498$ and $0.501$.}}
+\end{PaginaACQ}
+\note{For each size $n$ draw $65536$ angle vectors with PCG64 seed $2100+n$.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-032] — Comparing with the exact formula
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{Comparing with the exact formula}{m21.book32}
+\begin{frame}[label=m21-032]{Comparing with the exact formula}
+\begin{PaginaACQ}
+\IntestazioneACQ{32}
+\TitoloACQ{For eight wires the initialization contribution is $1/256$ and the measurement contribution is $(255/256)/800$.}
+\TestoACQ{373}{640}{The sum is $0.00390625+0.00124512\simeq0.00515137$. The observed variance in simulation is about $0.005117$. We can also estimate the measurement contribution by averaging squared errors.}
+\Grafico{m21:parts}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The simulated mean of $(\hat g-g_G)^2$ is about $0.001250$, close to the theoretical value $0.001245$.}}
+\end{PaginaACQ}
+\note{For eight wires the initialization contribution is $1/256$ and the measurement contribution is $(255/256)/800$.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-033] — Choosing the initialization range
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{Choosing the initialization range}{m21.book33}
+\begin{frame}[label=m21-033]{Choosing the initialization range}
+\begin{PaginaACQ}
+\IntestazioneACQ{33}
+\TitoloACQ{Now draw each angle uniformly from $[-a,a]$ with $a>0$.}
+\TestoACQ{334.5}{563}{Integrate $(1-\cos 2t)/2$ from $-a$ to $a$ and divide by $2a$ to obtain $v=E[\sin^2t]=1/2-\sin(2a)/(4a)$. The second moment of the cosine is $1-v$.}
+\TestoACQ{943.5}{565}{By symmetry the sine still has zero mean. Independence again gives a product, now $\operatorname{Var}(g_G)=v(1-v)^{n-1}$. At $a=\pi$ we recover $2^{-n}$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Narrowing the interval reduces the first factor while increasing the weight of the others.}}
+\end{PaginaACQ}
+\note{Now draw each angle uniformly from $[-a,a]$ with $a>0$.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-034] — A width that depends on size
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{A width that depends on size}{m21.book34}
+\begin{frame}[label=m21-034]{A width that depends on size}
+\begin{PaginaACQ}
+\IntestazioneACQ{34}
+\TitoloACQ{Set $a=1/\sqrt n$. At eight qubits the variance rises from about $0.003906$ to about $0.030395$.}
+\TestoACQ{373}{640}{The expansion $\sin(2a)=2a-(2a)^3/6+O(a^5)$ gives $v=a^2/3+O(a^4)$. Thus $nv\to1/3$ and $(1-v)^{n-1}\to e^{-1/3}$.}
+\Grafico{m21:narrow}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In this family the variance is asymptotic to $e^{-1/3}/(3n)$. Setting every angle to zero would give zero gradient.}}
+\end{PaginaACQ}
+\note{Set $a=1/\sqrt n$. At eight qubits the variance rises from about $0.003906$ to about $0.030395$.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-035] — The region influencing a measurement
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{The region influencing a measurement}{m21.book35}
+\begin{frame}[label=m21-035]{The region influencing a measurement}
+\begin{PaginaACQ}
+\IntestazioneACQ{35}
+\TitoloACQ{A two-qubit gate can extend the region on which a local observable depends.}
+\TestoACQ{373}{640}{Number four wires. First apply CNOTs $1\to2$ and $3\to4$ in parallel, then $2\to4$. Trace $Z_4$ backward. The last gate maps it to $Z_2Z_4$ and the first two map that to $Z_1Z_2Z_3Z_4$.}
+\Grafico{m21:cone}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The backward light cone contains every wire. The single final bit measures global parity here.}}
+\end{PaginaACQ}
+\note{A two-qubit gate can extend the region on which a local observable depends.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-036] — Assumptions on depth
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{Assumptions on depth}{m21.book36}
+\begin{frame}[label=m21-036]{Assumptions on depth}
+\begin{PaginaACQ}
+\IntestazioneACQ{36}
+\TitoloACQ{The number of output wires read does not by itself determine gradient behavior.}
+\TestoACQ{334.5}{563}{Cerezo and colleagues analyze alternating layers of random blocks forming local two-designs. For the global observables they study, suppression can be exponential even at shallow depth.}
+\TestoACQ{943.5}{565}{For local costs under the hypotheses of their lower bound and at depth $O(\log n)$, the variance can be guaranteed at least inverse polynomial. Terms inside the light cone and the input state matter.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The fixed CNOTs on page 35 illustrate operator support. The theorem concerns random blocks.}}
+\end{PaginaACQ}
+\note{The number of output wires read does not by itself determine gradient behavior.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-037] — Attenuation due to noise
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{Attenuation due to noise}{m21.book37}
+\begin{frame}[label=m21-037]{Attenuation due to noise}
+\begin{PaginaACQ}
+\IntestazioneACQ{37}
+\TitoloACQ{After a single-qubit rotation apply $d$ rounds of the channel $\rho\mapsto q\rho+(1-q)I/2$ with $0<q<1$.}
+\TestoACQ{373}{640}{Since $\tr Z=0$, each round multiplies the expectation of $Z$ by $q$. The derivative also acquires a factor $q^d$. At $q=0.95$ and $d=16$ about $44.01\%$ of the original signal remains.}
+\Grafico{m21:noise}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Wang and colleagues study suppression under local Pauli noise at depth linear in the qubit count.}}
+\end{PaginaACQ}
+\note{After a single-qubit rotation apply $d$ rounds of the channel $\rho\mapsto q\rho+(1-q)I/2$ with $0<q<1$.\par\medskip S. Wang et al. Noise and depth. https://arxiv.org/abs/2007.14384}
+\end{frame}
+
+% SLIDE [m21-038] — Exercise 3. Hidden dispersion
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{Exercise 3. Hidden dispersion}{m21.book38}
+\begin{frame}[label=m21-038]{Exercise 3. Hidden dispersion}
+\begin{PaginaACQ}
+\IntestazioneACQ{38}
+\TitoloACQ{For the product circuit on page 29 require that mean measurement variance be at most the exact gradient variance.}
+\TestoACQ{334.5}{563}{Derive the minimum integer $S$ of trials per side as a function of $n$. Compute it for $n=8$ and $n=12$.}
+\TestoACQ{943.5}{565}{If we keep $S=400$ instead, determine at which size measurement noise dominates. Give the ratio of the two terms.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Observations in the two circuits are independent.\quad \hyperlink{m21-039}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{For the product circuit on page 29 require that mean measurement variance be at most the exact gradient variance.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% SLIDE [m21-039] — Solution 3. Trials per shift
+\renewcommand{\ParteCorrente}{VARIABILITY OF ESTIMATES}
+\pdfbookmark[1]{Solution 3. Trials per shift}{m21.book39}
+\begin{frame}[label=m21-039]{Solution 3. Trials per shift}
+\begin{PaginaACQ}
+\IntestazioneACQ{39}
+\TitoloACQ{Dividing $(1-2^{-n})/(2S)$ by $2^{-n}$ gives the ratio $(2^n-1)/(2S)$.}
+\TestoACQ{334.5}{563}{For a ratio at most one we need $S\geq(2^n-1)/2$. At eight qubits round $127.5$ up to $128$. At twelve round $2047.5$ up to $2048$.}
+\TestoACQ{943.5}{565}{With $S=400$ the ratio at eight qubits is $255/800=0.31875$. At twelve it is $4095/800=5.11875$ and count variability exceeds initialization variability.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A similar problem arises when we try to distinguish two kernel values.\quad \hyperlink{m21-038}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{Dividing $(1-2^{-n})/(2S)$ by $2^{-n}$ gives the ratio $(2^n-1)/(2S)$.\par\medskip M. Cerezo et al. Local and global costs. https://arxiv.org/abs/2001.00550}
+\end{frame}
+
+% CAPITOLO 04 — KERNEL CONCENTRATION
+% SLIDE [m21-040] — Return to the initial state
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[0]{Return to the initial state}{m21.book40}
+\begin{frame}[label=m21-040]{Return to the initial state}
+\begin{PaginaACQ}
+\IntestazioneACQ{40}
+\TitoloACQ{We revisit the fidelity kernel from Module 19, using angles themselves as the data for now.}
+\TestoACQ{373}{640}{Prepare $\ket{\psi(x)}=U(x)\ket{0^n}$ and apply $U(z)^\dagger$, where the dagger denotes the conjugate transpose. The return amplitude is $\ip{\psi(z)}{\psi(x)}$. Its squared modulus is the probability $K(x,z)$ of reading all zeros.}
+\Grafico{m21:return}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For $x=z$ the ideal circuit returns to its initial state with probability one.}}
+\end{PaginaACQ}
+\note{We revisit the fidelity kernel from Module 19, using angles themselves as the data for now.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-041] — Fidelity as a product
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Fidelity as a product}{m21.book41}
+\begin{frame}[label=m21-041]{Fidelity as a product}
+\begin{PaginaACQ}
+\IntestazioneACQ{41}
+\TitoloACQ{On each wire use a rotation about $Y$. The two successive rotations combine by subtraction of their angles.}
+\TestoACQ{334.5}{563}{Since $R_y(-z_j)R_y(x_j)=R_y(x_j-z_j)$, writing $\delta_j=x_j-z_j$ gives \[K(x,z)=\prod_j\cos^2(\delta_j/2).\]}
+\TestoACQ{943.5}{565}{For differences $\pi/2$ and $\pi/3$, the first wire returns to zero with probability $1/2$ and the second with probability $3/4$. Their joint probability is $3/8$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With differences of $\pi/2$ on every wire the probability falls to $2^{-n}$.}}
+\end{PaginaACQ}
+\note{On each wire use a rotation about $Y$. The two successive rotations combine by subtraction of their angles.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-042] — Statistics of random pairs
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Statistics of random pairs}{m21.book42}
+\begin{frame}[label=m21-042]{Statistics of random pairs}
+\begin{PaginaACQ}
+\IntestazioneACQ{42}
+\TitoloACQ{Suppose all angles in $x$ and $z$ are independent and uniform over one period.}
+\TestoACQ{334.5}{563}{The difference modulo $2\pi$ is also uniform. Indeed, holding $z_j$ fixed and shifting the uniform angle $x_j$ preserves the distribution on the circle. Write $B_j=(1+\cos\delta_j)/2$.}
+\TestoACQ{943.5}{565}{Its mean is $1/2$. Squaring gives $E[B_j^2]=(1+2E[\cos\delta_j]+E[\cos^2\delta_j])/4$. The two cosine moments are zero and $1/2$, yielding $3/8$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Each factor has variance $3/8-1/4=1/8$.}}
+\end{PaginaACQ}
+\note{Suppose all angles in $x$ and $z$ are independent and uniform over one period.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-043] — Concentration of fidelities
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Concentration of fidelities}{m21.book43}
+\begin{frame}[label=m21-043]{Concentration of fidelities}
+\begin{PaginaACQ}
+\IntestazioneACQ{43}
+\TitoloACQ{Independence across wires lets us multiply the individual means and second moments.}
+\TestoACQ{373}{640}{We have $E[K]=2^{-n}$ and $E[K^2]=(3/8)^n$. Subtracting the squared mean yields $\operatorname{Var}(K)=(3/8)^n-4^{-n}$. At two wires the variance is $9/64-4/64=5/64$.}
+\Grafico{m21:kernel}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At eight wires the mean is $0.00390625$ and the variance is about $0.000376$.}}
+\end{PaginaACQ}
+\note{Independence across wires lets us multiply the individual means and second moments.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-044] — Relative spread
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Relative spread}{m21.book44}
+\begin{frame}[label=m21-044]{Relative spread}
+\begin{PaginaACQ}
+\IntestazioneACQ{44}
+\TitoloACQ{A distribution moving closer to zero can retain substantial relative differences.}
+\TestoACQ{334.5}{563}{Dividing the variance on page 43 by $E[K]^2$ gives $(3/2)^n-1$. At eight wires the ratio is about $24.63$, so the standard deviation is nearly five times the mean.}
+\TestoACQ{943.5}{565}{For each fixed threshold $\epsilon>0$ we still have $P(K\geq\epsilon)\leq E[K]/\epsilon$ because $K$ is nonnegative. At $n=10$ and $\epsilon=0.1$ the probability is at most $10/1024$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Absolute concentration can still leave small values distinguishable given sufficient precision.}}
+\end{PaginaACQ}
+\note{A distribution moving closer to zero can retain substantial relative differences.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-045] — Probability of seeing no returns
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Probability of seeing no returns}{m21.book45}
+\begin{frame}[label=m21-045]{Probability of seeing no returns}
+\begin{PaginaACQ}
+\IntestazioneACQ{45}
+\TitoloACQ{Now fix a pair with all differences equal to $\pi/2$. Its kernel is exactly $2^{-n}$.}
+\TestoACQ{373}{640}{The number $H$ of returns in $S$ trials is binomial. Each trial misses with probability $1-K$, so $P(H=0)=(1-K)^S$.}
+\Grafico{m21:zero}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For $S=400$ this probability rises from about $0.209$ at eight qubits to about $0.907$ at twelve.}}
+\end{PaginaACQ}
+\note{Now fix a pair with all differences equal to $\pi/2$. Its kernel is exactly $2^{-n}$.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-046] — Distinguishing two pairs
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Distinguishing two pairs}{m21.book46}
+\begin{frame}[label=m21-046]{Distinguishing two pairs}
+\begin{PaginaACQ}
+\IntestazioneACQ{46}
+\TitoloACQ{For two pairs with probabilities $K_1=1/256$ and $K_2=1/512$ compare their return frequencies.}
+\TestoACQ{334.5}{563}{The exact gap is $\Delta=1/512$. With $S$ independent trials per pair the difference has variance $[K_1(1-K_1)+K_2(1-K_2)]/S$.}
+\TestoACQ{943.5}{565}{At $S=400$ the standard deviation is about $0.00382$ while the gap is about $0.00195$. Keeping the standard deviation within the gap requires $S\geq1020+511=1531$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Divide each variance by $\Delta^2$ to recover the two contributions.}}
+\end{PaginaACQ}
+\note{For two pairs with probabilities $K_1=1/256$ and $K_2=1/512$ compare their return frequencies.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-047] — The Gram matrix of a sample
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{The Gram matrix of a sample}{m21.book47}
+\begin{frame}[label=m21-047]{The Gram matrix of a sample}
+\begin{PaginaACQ}
+\IntestazioneACQ{47}
+\TitoloACQ{Return to the $240$ training inputs on the square, each with two coordinates.}
+\TestoACQ{373}{640}{Symmetry $K(x,z)=K(z,x)$ lets us measure each pair only once. Since the ideal diagonal equals one, the first row contributes $239$ entries, the second $238$ and the last zero.}
+\Grafico{m21:gram}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The sum is $240\cdot239/2=28680$ pairs. At $400$ trials per pair the cost is $11472000$ preparations.}}
+\end{PaginaACQ}
+\note{Return to the $240$ training inputs on the square, each with two coordinates.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-048] — The same kernel on bounded data
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{The same kernel on bounded data}{m21.book48}
+\begin{frame}[label=m21-048]{The same kernel on bounded data}
+\begin{PaginaACQ}
+\IntestazioneACQ{48}
+\TitoloACQ{On the square from Module 19 each coordinate angle is $\pi/2-(\pi/4)x_j$ with $-1\leq x_j\leq1$.}
+\TestoACQ{373}{640}{The constant cancels in the difference. Each factor is $\cos^2[\pi(x_j-z_j)/8]$. Since the absolute argument is at most $\pi/4$, the factor is at least $1/2$.}
+\Grafico{m21:square}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With two wires $K\geq1/4$. The full-period uniform angle model does not describe these data.}}
+\end{PaginaACQ}
+\note{On the square from Module 19 each coordinate angle is $\pi/2-(\pi/4)x_j$ with $-1\leq x_j\leq1$.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-049] — A specified subset of pairs
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{A specified subset of pairs}{m21.book49}
+\begin{frame}[label=m21-049]{A specified subset of pairs}
+\begin{PaginaACQ}
+\IntestazioneACQ{49}
+\TitoloACQ{Generate coordinates with PCG64 seed $2026$ as in Module 17. Use only the first $240$ rows.}
+\TestoACQ{334.5}{563}{Order pairs by increasing first index and then by second index, with $i<j$. With a fresh PCG64 generator seeded at $2120$ draw $256$ pairs without replacement and simulate $400$ measurements per pair.}
+\TestoACQ{943.5}{565}{The first pair contains rows $132$ and $229$, counting from one. The rounded coordinates are $(-0.12052,\,0.57087)$ and $(0.79074,\,0.46295)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The subset uses $102400$ simulated trials. The full cost estimate on page 47 still applies.}}
+\end{PaginaACQ}
+\note{Generate coordinates with PCG64 seed $2026$ as in Module 17. Use only the first $240$ rows.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-050] — Computing the first fidelity
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Computing the first fidelity}{m21.book50}
+\begin{frame}[label=m21-050]{Computing the first fidelity}
+\begin{PaginaACQ}
+\IntestazioneACQ{50}
+\TitoloACQ{The two coordinate differences are approximately $-0.91126$ and $0.10792$.}
+\TestoACQ{334.5}{563}{Multiply by $\pi/8$ and square the cosines to get about $0.87732$ and $0.99821$. Before rounding, their product is about $0.87574$.}
+\TestoACQ{943.5}{565}{The simulator records $344$ returns in $400$ trials and estimates the kernel as $344/400=0.86$. The error is about $-0.01574$. The theoretical standard deviation is $\sqrt{K(1-K)/400}\simeq0.01649$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For this pair the observed deviation is less than one standard error.}}
+\end{PaginaACQ}
+\note{The two coordinate differences are approximately $-0.91126$ and $0.10792$.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-051] — Error across the remaining pairs
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Error across the remaining pairs}{m21.book51}
+\begin{frame}[label=m21-051]{Error across the remaining pairs}
+\begin{PaginaACQ}
+\IntestazioneACQ{51}
+\TitoloACQ{Extend the comparison to all $256$ pairs and write $e_i$ for the observed frequency minus the exact kernel.}
+\TestoACQ{373}{640}{The root mean squared error is $\sqrt{\sum_i e_i^2/256}\simeq0.01697$. Replacing each square by its expectation $K_i(1-K_i)/400$ gives about $0.01788$.}
+\Grafico{m21:errors}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Each point represents one pair. Frequencies become less dispersed as fidelity approaches one.}}
+\end{PaginaACQ}
+\note{Extend the comparison to all $256$ pairs and write $e_i$ for the observed frequency minus the exact kernel.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-052] — Evaluations on new inputs
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Evaluations on new inputs}{m21.book52}
+\begin{frame}[label=m21-052]{Evaluations on new inputs}
+\begin{PaginaACQ}
+\IntestazioneACQ{52}
+\TitoloACQ{Prediction on a new point requires kernels against training inputs whose weights are nonzero.}
+\TestoACQ{334.5}{563}{With $240$ coefficients and $80$ validation examples we count $19200$ pairs. All penalties sharing this encoding can reuse the readings. Another $19200$ pairs cover the final test.}
+\TestoACQ{943.5}{565}{For dense regression the full count is $(28680+19200+19200)400=26832000$ preparations. In subsequent experiments we compute fidelities using the exact classical formula.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A hypothetical preparation count differs from the time spent evaluating products of cosines.}}
+\end{PaginaACQ}
+\note{Prediction on a new point requires kernels against training inputs whose weights are nonzero.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-053] — Exercise 4. At least one return
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Exercise 4. At least one return}{m21.book53}
+\begin{frame}[label=m21-053]{Exercise 4. At least one return}
+\begin{PaginaACQ}
+\IntestazioneACQ{53}
+\TitoloACQ{For a fixed pair with $K=1/256$ we want at least one return with probability at least $0.95$.}
+\TestoACQ{334.5}{563}{Find the smallest number of independent trials. Compare it with the requirement on page 46 for separating two nearby probabilities.}
+\TestoACQ{943.5}{565}{If the pair is drawn at random and all we know is $E[K]=1/256$, determine whether the same number of trials still gives that guarantee.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Examine the convexity of $(1-K)^S$.\quad \hyperlink{m21-054}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{For a fixed pair with $K=1/256$ we want at least one return with probability at least $0.95$.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m21-054] — Solution 4. A fixed pair and a random pair
+\renewcommand{\ParteCorrente}{KERNEL CONCENTRATION}
+\pdfbookmark[1]{Solution 4. A fixed pair and a random pair}{m21.book54}
+\begin{frame}[label=m21-054]{Solution 4. A fixed pair and a random pair}
+\begin{PaginaACQ}
+\IntestazioneACQ{54}
+\TitoloACQ{For a fixed pair require $(255/256)^S\leq0.05$.}
+\TestoACQ{334.5}{563}{Dividing by a negative logarithm reverses the inequality. We need $S\geq\log(0.05)/\log(255/256)\simeq765.41$. Thus $766$ trials suffice, compared with $1531$ per side on page 46.}
+\TestoACQ{943.5}{565}{For $S>1$ the function is convex and $E[(1-K)^S]\geq(1-E[K])^S$. If $K$ equals one with probability $1/256$ and zero otherwise, no return occurs with probability $255/256$ for every $S\geq1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Mean fidelity alone does not determine the required experiment size for random pairs.\quad \hyperlink{m21-053}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{For a fixed pair require $(255/256)^S\leq0.05$.\par\medskip S. Thanasilp et al. Kernel concentration. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% CAPITOLO 05 — RISK ON NEW DATA
+% SLIDE [m21-055] — Risk on new examples
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[0]{Risk on new examples}{m21.book55}
+\begin{frame}[label=m21-055]{Risk on new examples}
+\begin{PaginaACQ}
+\IntestazioneACQ{55}
+\TitoloACQ{Suppose every kernel value is known exactly. Uncertainty due to the available examples remains.}
+\TestoACQ{334.5}{563}{Let $D$ denote the distribution of pairs $(x,y)$ and $h$ the prediction rule. Expected risk is $R(h)=E_D[\ell(h;x,y)]$. On $N$ independent pairs with law $D$ we measure $\hat R(h)=\sum_i\ell(h;x_i,y_i)/N$.}
+\TestoACQ{943.5}{565}{With a loss of one for an error and zero otherwise, risk is the probability of error and empirical risk is the observed error fraction. The generalization gap is $R(h)-\hat R(h)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Expected risk usually remains unknown. Even an independent test set gives only an estimate.}}
+\end{PaginaACQ}
+\note{Suppose every kernel value is known exactly. Uncertainty due to the available examples remains.\par\medskip W. Hoeffding. Bounded sums. https://doi.org/10.1080/01621459.1963.10500830}
+\end{frame}
+
+% SLIDE [m21-056] — A rule fixed before testing
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{A rule fixed before testing}{m21.book56}
+\begin{frame}[label=m21-056]{A rule fixed before testing}
+\begin{PaginaACQ}
+\IntestazioneACQ{56}
+\TitoloACQ{For parity on the square flip each label with probability $0.1$ independently of the point.}
+\TestoACQ{373}{640}{The sign of the product is wrong exactly when the label is flipped. Over $80$ new points the error count has mean $80(0.1)=8$ and variance $80(0.1)(0.9)=7.2$.}
+\Grafico{m21:binom}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The standard deviation of the error fraction is $\sqrt{7.2}/80\simeq0.03354$ even when the rule is known.}}
+\end{PaginaACQ}
+\note{For parity on the square flip each label with probability $0.1$ independently of the point.\par\medskip W. Hoeffding. Bounded sums. https://doi.org/10.1080/01621459.1963.10500830}
+\end{frame}
+
+% SLIDE [m21-057] — Choosing after seeing data
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{Choosing after seeing data}{m21.book57}
+\begin{frame}[label=m21-057]{Choosing after seeing data}
+\begin{PaginaACQ}
+\IntestazioneACQ{57}
+\TitoloACQ{For a rule $h$ fixed in advance, linearity gives $E[\hat R(h)]=R(h)$. Selection changes the calculation.}
+\TestoACQ{334.5}{563}{Consider two rules with risk $1/2$ and one validation point. They always make opposite predictions. The rule making fewer mistakes on the available point necessarily makes zero mistakes on it.}
+\TestoACQ{943.5}{565}{On an independent new example both rules still have error probability $1/2$. Reporting the observed minimum as risk introduces optimism of $1/2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Validation supports selection. We reserve other data for evaluating the selected rule.}}
+\end{PaginaACQ}
+\note{For a rule $h$ fixed in advance, linearity gives $E[\hat R(h)]=R(h)$. Selection changes the calculation.\par\medskip W. Hoeffding. Bounded sums. https://doi.org/10.1080/01621459.1963.10500830}
+\end{frame}
+
+% SLIDE [m21-058] — A bound for losses between zero and one
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{A bound for losses between zero and one}{m21.book58}
+\begin{frame}[label=m21-058]{A bound for losses between zero and one}
+\begin{PaginaACQ}
+\IntestazioneACQ{58}
+\TitoloACQ{For a rule fixed independently of the sample we use Hoeffding’s inequality.}
+\TestoACQ{373}{640}{On $N$ independent examples from one distribution with loss in $[0,1]$ we have \[P(\lvert\hat R-R\rvert\geq u)\leq2e^{-2Nu^2}.\] To set the bound to $\delta$ solve $2Nu^2=\log(2/\delta)$.}
+\Grafico{m21:hoeff}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For $N=80$ and $\delta=0.05$ the half-width is $\sqrt{\log(40)/160}\simeq0.15184$.}}
+\end{PaginaACQ}
+\note{For a rule fixed independently of the sample we use Hoeffding’s inequality.\par\medskip W. Hoeffding. Bounded sums. https://doi.org/10.1080/01621459.1963.10500830}
+\end{frame}
+
+% SLIDE [m21-059] — Selecting among ten candidates
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{Selecting among ten candidates}{m21.book59}
+\begin{frame}[label=m21-059]{Selecting among ten candidates}
+\begin{PaginaACQ}
+\IntestazioneACQ{59}
+\TitoloACQ{Condition on training data and fix $m$ rules before examining validation data.}
+\TestoACQ{334.5}{563}{The probability that at least one deviation exceeds $u$ is bounded by the sum of the probabilities, at most $2m e^{-2Nu^2}$. Predictions on the same example can be dependent.}
+\TestoACQ{943.5}{565}{With $m=10$ and $N=80$ the simultaneous $95\%$ bound has half-width $\sqrt{\log(400)/160}\simeq0.19351$. Whenever all rules meet the bound, the selected one does too.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{New candidates designed after seeing validation data can lie outside the original family.}}
+\end{PaginaACQ}
+\note{Condition on training data and fix $m$ rules before examining validation data.\par\medskip W. Hoeffding. Bounded sums. https://doi.org/10.1080/01621459.1963.10500830}
+\end{frame}
+
+% SLIDE [m21-060] — Continuous circuit families
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{Continuous circuit families}{m21.book60}
+\begin{frame}[label=m21-060]{Continuous circuit families}
+\begin{PaginaACQ}
+\IntestazioneACQ{60}
+\TitoloACQ{For continuous angles we cannot directly sum over the rules as on page 59.}
+\TestoACQ{373}{640}{Cover the circuit space with finitely many representatives. If replacing a circuit by its representative changes the loss on every example by at most $\epsilon$, expected risk changes by at most $\epsilon$.}
+\Grafico{m21:cover}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The empirical average satisfies the same estimate. Replacing the circuit thus costs at most $2\epsilon$ in the gap.}}
+\end{PaginaACQ}
+\note{For continuous angles we cannot directly sum over the rules as on page 59.\par\medskip M. C. Caro et al. Generalization. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-061] — Loss as an expectation
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{Loss as an expectation}{m21.book61}
+\begin{frame}[label=m21-061]{Loss as an expectation}
+\begin{PaginaACQ}
+\IntestazioneACQ{61}
+\TitoloACQ{To apply the results of Caro and colleagues we specify the model and loss.}
+\TestoACQ{334.5}{563}{A fixed encoding prepares $\rho(x)$. A trainable channel $\mathcal E_w$ produces the state on which we measure a Hermitian observable $O_{x,y}$ of uniformly bounded norm. The loss is $\tr[O_{x,y}\mathcal E_w(\rho(x))]$.}
+\TestoACQ{943.5}{565}{For bit outcome $X=\pm1$ and class $y=\pm1$ the projector onto the wrong outcome is $(I-yZ)/2$. At $y=1$ and $\langle Z\rangle=0.6$ a single reading has error probability $(1-0.6)/2=0.2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Classifying by the sign of the exact mean would give zero error here. The decision protocol is part of the loss.}}
+\end{PaginaACQ}
+\note{To apply the results of Caro and colleagues we specify the model and loss.\par\medskip M. C. Caro et al. Generalization. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-062] — Counting trainable gates
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{Counting trainable gates}{m21.book62}
+\begin{frame}[label=m21-062]{Counting trainable gates}
+\begin{PaginaACQ}
+\IntestazioneACQ{62}
+\TitoloACQ{Consider a fixed architecture with $T$ independently trainable local channels, each used once.}
+\TestoACQ{334.5}{563}{Under the assumptions on page 61 and for $N$ independent examples, Theorem 1 of Caro and colleagues bounds the trained generalization gap with high probability on the scale $\sqrt{T\log T/N}$. Channel locality stays bounded as the qubit count grows.}
+\TestoACQ{943.5}{565}{For $T=4$ and $N=240$ the scaling factor alone is $\sqrt{4\log 4/240}\simeq0.1520$. Quadrupling the sample reduces it to $0.0760$. We use natural logarithms.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The constants and confidence dependence are suppressed. The numerical factor alone is not a guarantee.}}
+\end{PaginaACQ}
+\note{Consider a fixed architecture with $T$ independently trainable local channels, each used once.\par\medskip M. C. Caro et al. Generalization. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-063] — Reusing gates
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{Reusing gates}{m21.book63}
+\begin{frame}[label=m21-063]{Reusing gates}
+\begin{PaginaACQ}
+\IntestazioneACQ{63}
+\TitoloACQ{When each channel is reused at most $M$ times, counting occurrences can overstate the freedom of the model.}
+\TestoACQ{373}{640}{In Theorem 2 the factor becomes $\sqrt{T\log(MT)/N}$. With $T=4$, $M=2$ and $N=240$ we obtain $\sqrt{4\log 8/240}\simeq0.18616$.}
+\Grafico{m21:sharing}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Treating all eight gates as independent would increase the factor to $\sqrt{8\log 8/240}\simeq0.26328$.}}
+\end{PaginaACQ}
+\note{When each channel is reused at most $M$ times, counting occurrences can overstate the freedom of the model.\par\medskip M. C. Caro et al. Generalization. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-064] — Distance from the initial circuit
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{Distance from the initial circuit}{m21.book64}
+\begin{frame}[label=m21-064]{Distance from the initial circuit}
+\begin{PaginaACQ}
+\IntestazioneACQ{64}
+\TitoloACQ{Order the changes of the channels in diamond norm from largest to smallest and denote them by $\Delta_j$.}
+\TestoACQ{334.5}{563}{The diamond norm also considers inputs correlated with an auxiliary register. Theorem 3 treats the first $k$ channels separately and bounds the rest using their combined changes.}
+\TestoACQ{943.5}{565}{For each $k=0,\ldots,T$ compare the term \[B_k=\sqrt{\frac{k\log(MT)}{N}}+M\sum_{j>k}\Delta_j.\] Take the minimum, retaining the assumptions and constants of the theoretical result.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Channel changes are assessed as physical transformations. Parameter differences alone may be misleading.}}
+\end{PaginaACQ}
+\note{Order the changes of the channels in diamond norm from largest to smallest and denote them by $\Delta_j$.\par\medskip M. C. Caro et al. Generalization. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-065] — Exercise 5. Four gates and two small changes
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{Exercise 5. Four gates and two small changes}{m21.book65}
+\begin{frame}[label=m21-065]{Exercise 5. Four gates and two small changes}
+\begin{PaginaACQ}
+\IntestazioneACQ{65}
+\TitoloACQ{Keep $T=4$, $M=2$, $N=240$ and assume changes $0.2$, $0.1$, $0.005$, $0.001$.}
+\TestoACQ{334.5}{563}{Calculate $B_k$ for all five values of $k$. Locate the minimum and compare it with the factor on page 63.}
+\TestoACQ{943.5}{565}{Explain why this calculation cannot establish that accuracy on new data will be at least $1-\min_k B_k$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Use $\log 8\simeq2.07944$.\quad \hyperlink{m21-066}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Keep $T=4$, $M=2$, $N=240$ and assume changes $0.2$, $0.1$, $0.005$, $0.001$.\par\medskip M. C. Caro et al. Generalization. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% SLIDE [m21-066] — Solution 5. The smallest of five terms
+\renewcommand{\ParteCorrente}{RISK ON NEW DATA}
+\pdfbookmark[1]{Solution 5. The smallest of five terms}{m21.book66}
+\begin{frame}[label=m21-066]{Solution 5. The smallest of five terms}
+\begin{PaginaACQ}
+\IntestazioneACQ{66}
+\TitoloACQ{At $k=2$ the two remaining changes sum to $0.006$. Their contribution is $2(0.006)=0.012$.}
+\TestoACQ{334.5}{563}{The square root equals $\sqrt{2\log 8/240}\simeq0.13164$. Adding gives about $0.14364$, the smallest of the five values. The term for $k=4$ equals the factor on page 63.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cc}\toprule
+\blu{$k$} & \blu{$B_k$}\\\midrule
+$0$ & $0.61200$\\
+$1$ & $0.30508$\\
+$2$ & $0.14364$\\
+$3$ & $0.16322$\\
+$4$ & $0.18616$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The theorem bounds a gap with constants and a confidence level. Risk also depends on empirical loss.\quad \hyperlink{m21-065}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{At $k=2$ the two remaining changes sum to $0.006$. Their contribution is $2(0.006)=0.012$.\par\medskip M. C. Caro et al. Generalization. https://arxiv.org/abs/2111.05292}
+\end{frame}
+
+% CAPITOLO 06 — COMPARING MODELS ON THE SQUARE
+% SLIDE [m21-067] — The square dataset
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[0]{The square dataset}{m21.book67}
+\begin{frame}[label=m21-067]{The square dataset}
+\begin{PaginaACQ}
+\IntestazioneACQ{67}
+\TitoloACQ{We move from theoretical bounds to a reproducible comparison using the inputs from Module 17.}
+\TestoACQ{373}{640}{For each integer seed from $2026$ to $2045$ NumPy’s PCG64 draws $400$ independent uniform points in $[-1,1]^2$. The true label is positive if $x_1x_2>0$ and negative otherwise.}
+\Grafico{m21:split}
+\Conclusione{\adjustbox{max width=1138\ACQu}{All methods receive the same points in the same order. Each seed identifies one complete run.}}
+\end{PaginaACQ}
+\note{We move from theoretical bounds to a reproducible comparison using the inputs from Module 17.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-068] — Clean and corrupted labels
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{Clean and corrupted labels}{m21.book68}
+\begin{frame}[label=m21-068]{Clean and corrupted labels}
+\begin{PaginaACQ}
+\IntestazioneACQ{68}
+\TitoloACQ{We train twice on each sample. In the second experiment we introduce label errors.}
+\TestoACQ{334.5}{563}{Draw another $400$ uniform numbers in $[0,1)$ from the same generator. Flip the label whenever the draw for a row is below $0.1$. Noise also affects test labels.}
+\TestoACQ{943.5}{565}{For seed $2026$ we find $24$ flips in the first $240$ rows, $10$ in the next $80$ and $11$ in the final $80$. The exact parity rule therefore makes $11$ test errors.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Test accuracy is $69/80=0.8625$. It will generally differ on the next sample.}}
+\end{PaginaACQ}
+\note{We train twice on each sample. In the second experiment we introduce label errors.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-069] — Separating the data
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{Separating the data}{m21.book69}
+\begin{frame}[label=m21-069]{Separating the data}
+\begin{PaginaACQ}
+\IntestazioneACQ{69}
+\TitoloACQ{Rows 1 through 240 determine the parameters. The next 80 select a configuration within each family.}
+\TestoACQ{334.5}{563}{Before opening the test set we fix grids and selection criteria. Each family has at most ten candidates. Ties favor the first listed. We keep the model already fitted on the first $240$ rows.}
+\TestoACQ{943.5}{565}{On the final $80$ rows we measure accuracy and loss $L=\sum_i(f_i-y_i)^2/(2\cdot80)$. Only strictly positive scores predict the positive class. Labels are $\pm1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We retain the criteria from earlier modules. Each method is evaluated together with its selection procedure.}}
+\end{PaginaACQ}
+\note{Rows 1 through 240 determine the parameters. The next 80 select a configuration within each family.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-070] — Two logistic regressions
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{Two logistic regressions}{m21.book70}
+\begin{frame}[label=m21-070]{Two logistic regressions}
+\begin{PaginaACQ}
+\IntestazioneACQ{70}
+\TitoloACQ{The first rule, $A$, uses the vector $(1,x_1,x_2)$. The second, $B$, uses only the product $x_1x_2$.}
+\TestoACQ{334.5}{563}{Let $z$ be the inner product of weights and features. We minimize the mean of $\log(1+e^{-yz})$ plus $\lambda\lVert w\rVert^2/2$. As in Module 17 we also penalize the intercept when present.}
+\TestoACQ{943.5}{565}{Try $\lambda=0.001,\,0.01,\,0.1$ in this order and minimize unpenalized validation log loss. The probability is $p=1/(1+e^{-z})$ and the score is $f=2p-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The product already encodes the geometry of the quadrants. The model designer supplies this information.}}
+\end{PaginaACQ}
+\note{The first rule, $A$, uses the vector $(1,x_1,x_2)$. The second, $B$, uses only the product $x_1x_2$.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-071] — The support vector machine
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{The support vector machine}{m21.book71}
+\begin{frame}[label=m21-071]{The support vector machine}
+\begin{PaginaACQ}
+\IntestazioneACQ{71}
+\TitoloACQ{Let $S$ denote the classifier with Gaussian kernel $K(x,z)=e^{-\gamma\lVert x-z\rVert^2}$.}
+\TestoACQ{334.5}{563}{The parameter $C$ weights the sum of margin violations relative to $\lVert w\rVert^2/2$. For each $C=1,10,100$ we try $\gamma=0.25,1,4$ in order. The nine pairs are ordered by increasing $C$ first.}
+\TestoACQ{943.5}{565}{We use scikit-learn SVC with tolerance $10^{-6}$ and maximize validation accuracy. We keep the decision function as the score with its original sign and scale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A margin can exceed one in magnitude. Its distance from a label depends on the scale.}}
+\end{PaginaACQ}
+\note{Let $S$ denote the classifier with Gaussian kernel $K(x,z)=e^{-\gamma\lVert x-z\rVert^2}$.\par\medskip scikit-learn. SVC. https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html}
+\end{frame}
+
+% SLIDE [m21-072] — Fidelity kernel regression
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{Fidelity kernel regression}{m21.book72}
+\begin{frame}[label=m21-072]{Fidelity kernel regression}
+\begin{PaginaACQ}
+\IntestazioneACQ{72}
+\TitoloACQ{For model $K$ compute the Gram matrix using the formula on page 48.}
+\TestoACQ{334.5}{563}{Solve $(K+\lambda I)c=y$ for $\lambda=0.001,\,0.01,\,0.1,\,1,\,10$. The penalty uses the sum of squares convention. For each new point compute $f(x)=\sum_i c_i K(x_i,x)$.}
+\TestoACQ{943.5}{565}{As in Module 19 we maximize validation accuracy, favoring the smaller penalty in a tie. Simulated counts for the $256$ pairs are excluded from the linear system.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The comparison measures exact kernel performance. Estimating the entire matrix raises a separate question.}}
+\end{PaginaACQ}
+\note{For model $K$ compute the Gram matrix using the formula on page 48.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-073] — Training the circuit scale
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{Training the circuit scale}{m21.book73}
+\begin{frame}[label=m21-073]{Training the circuit scale}
+\begin{PaginaACQ}
+\IntestazioneACQ{73}
+\TitoloACQ{Model $V$ starts at $\theta=\pi/4$ and uses $f_\theta(x)=\sin(\theta x_1)\sin(\theta x_2)$.}
+\TestoACQ{334.5}{563}{The derivative with respect to the scale sums two terms. The first is $x_1\cos(\theta x_1)\sin(\theta x_2)$ and the second exchanges the indices. Multiply by $f-y$ and average over training inputs.}
+\TestoACQ{943.5}{565}{Subtract $0.2$ times the gradient at each step. Retain predictions after $0,1,5,20,60$ steps and minimize half the validation mean squared error, as in Module 20.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The circuit has a single free parameter appearing in both rotations.}}
+\end{PaginaACQ}
+\note{Model $V$ starts at $\theta=\pi/4$ and uses $f_\theta(x)=\sin(\theta x_1)\sin(\theta x_2)$.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-074] — Testing with and without a CNOT
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{Testing with and without a CNOT}{m21.book74}
+\begin{frame}[label=m21-074]{Testing with and without a CNOT}
+\begin{PaginaACQ}
+\IntestazioneACQ{74}
+\TitoloACQ{Model $C$ inserts a CNOT from the first wire to the second and measures $Z$ on the target.}
+\TestoACQ{373}{640}{In basis order $00,01,10,11$ the gate exchanges the last two amplitudes. The sign of the second bit becomes the product of the original signs. Recompute the four amplitudes at each step and compare predictions with $V$.}
+\Grafico{m21:cnot}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At the same scale a CNOT followed by target readout exactly implements parity of the circuit without a CNOT.}}
+\end{PaginaACQ}
+\note{Model $C$ inserts a CNOT from the first wire to the second and measures $Z$ on the target.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-075] — Choices for the first noisy run
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{Choices for the first noisy run}{m21.book75}
+\begin{frame}[label=m21-075]{Choices for the first noisy run}
+\begin{PaginaACQ}
+\IntestazioneACQ{75}
+\TitoloACQ{For seed $2026$ collect the selection results before reading the test labels.}
+\TestoACQ{334.5}{563}{For $A$ the selected penalty is $0.1$ with log loss about $0.69453$. For $B$ it is $0.01$ with loss about $0.55461$. Feature scales also affect the selected penalty.}
+\TestoACQ{943.5}{565}{Model $S$ chooses $(C,\gamma)=(1,4)$ with $63$ successes out of $80$. For $K$ the penalty is $0.001$ with $60$ successes. For $V$ and $C$ step $60$ wins with loss about $0.34467$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A numerical penalty has different meanings under a sum and under an average.}}
+\end{PaginaACQ}
+\note{For seed $2026$ collect the selection results before reading the test labels.\par\medskip scikit-learn. SVC. https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html}
+\end{frame}
+
+% SLIDE [m21-076] — The first test point
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{The first test point}{m21.book76}
+\begin{frame}[label=m21-076]{The first test point}
+\begin{PaginaACQ}
+\IntestazioneACQ{76}
+\TitoloACQ{Row $321$ has coordinates approximately $(0.62029,\,-0.19909)$ and keeps its negative label.}
+\TestoACQ{334.5}{563}{The product of coordinates is about $-0.12349$. Every method gives a negative score. For $V$, at a scale of about $1.92423$, the sine product is about $-0.34751$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cc}\toprule
+\blu{$h$} & \blu{$f$}\\\midrule
+$A$ & $-0.08011$\\
+$B$ & $-0.19264$\\
+$S$ & $-1.50505$\\
+$K$ & $-0.37363$\\
+$V,C$ & $-0.34751$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The margin of $S$ exceeds one in magnitude. Direct conversion with $(1+f)/2$ would yield a negative probability.}}
+\end{PaginaACQ}
+\note{Row $321$ has coordinates approximately $(0.62029,\,-0.19909)$ and keeps its negative label.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-077] — Exercise 6. One decision and three losses
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{Exercise 6. One decision and three losses}{m21.book77}
+\begin{frame}[label=m21-077]{Exercise 6. One decision and three losses}
+\begin{PaginaACQ}
+\IntestazioneACQ{77}
+\TitoloACQ{Use the previous label $-1$ with the scores from $A$, $B$ and $V$ rounded to five decimal places.}
+\TestoACQ{334.5}{563}{For each model compute the classification loss and half the squared error. Find the prediction closest to the label.}
+\TestoACQ{943.5}{565}{For $B$ also recover the positive class probability. Compare its square with half the squared error.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{All three correct decisions receive the same credit.\quad \hyperlink{m21-078}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Use the previous label $-1$ with the scores from $A$, $B$ and $V$ rounded to five decimal places.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m21-078] — Solution 6. Residuals for a negative label
+\renewcommand{\ParteCorrente}{COMPARING MODELS ON THE SQUARE}
+\pdfbookmark[1]{Solution 6. Residuals for a negative label}{m21.book78}
+\begin{frame}[label=m21-078]{Solution 6. Residuals for a negative label}
+\begin{PaginaACQ}
+\IntestazioneACQ{78}
+\TitoloACQ{All three signs are correct and classification loss is zero throughout.}
+\TestoACQ{334.5}{563}{The residuals for $A,B,V$ are $0.91989$, $0.80736$ and $0.65249$. Squaring and dividing by two gives about $0.42310$, $0.32592$ and $0.21287$. On this row $V$ is closest to the target.}
+\TestoACQ{943.5}{565}{For $B$ the positive probability is $(1-0.19264)/2=0.40368$. Its square is about $0.16296$, half the previous loss, since $f+1=2p$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{To compare models we extend the calculations to every row and every run.\quad \hyperlink{m21-077}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{All three signs are correct and classification loss is zero throughout.\par\medskip M. Schuld et al. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 07 — DIFFERENCES BETWEEN MODELS
+% SLIDE [m21-079] — Eighty decisions in the first test
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[0]{Eighty decisions in the first test}{m21.book79}
+\begin{frame}[label=m21-079]{Eighty decisions in the first test}
+\begin{PaginaACQ}
+\IntestazioneACQ{79}
+\TitoloACQ{In the noisy sample with seed $2026$ each decision contributes $1/80=0.0125$ to final accuracy.}
+\TestoACQ{373}{640}{The affine model gets $42$ points right, product logistic regression $69$, the support vector machine $60$ and the fidelity kernel $58$. Both circuit versions get $69$ right.}
+\Grafico{m21:counts}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The advantage of $V$ over $K$ is $(69-58)/80=0.1375$ on this sample.}}
+\end{PaginaACQ}
+\note{In the noisy sample with seed $2026$ each decision contributes $1/80=0.0125$ to final accuracy.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-080] — Testing without label flips
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Testing without label flips}{m21.book80}
+\begin{frame}[label=m21-080]{Testing without label flips}
+\begin{PaginaACQ}
+\IntestazioneACQ{80}
+\TitoloACQ{Extend the comparison to all twenty seeds, starting with clean labels and repeating model selection.}
+\TestoACQ{334.5}{563}{Each run carries weight one twentieth. Since all test sets have equal size, mean accuracy equals the overall fraction correct on $20\cdot80=1600$ examples.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$h$} & \blu{$N_{\rm ok}$} & \blu{$N_{\rm ok}/1600$}\\\midrule
+$A$ & $788$ & $0.492500$\\
+$B$ & $1600$ & $1$\\
+$S$ & $1550$ & $0.968750$\\
+$K$ & $1495$ & $0.934375$\\
+$V,C$ & $1600$ & $1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The affine boundary is a straight line. The product and circuit already allow sign changes on both axes.}}
+\end{PaginaACQ}
+\note{Extend the comparison to all twenty seeds, starting with clean labels and repeating model selection.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-081] — Testing with noisy labels
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Testing with noisy labels}{m21.book81}
+\begin{frame}[label=m21-081]{Testing with noisy labels}
+\begin{PaginaACQ}
+\IntestazioneACQ{81}
+\TitoloACQ{Repeat the experiment with independent flips as on page 68. Coordinates stay the same.}
+\TestoACQ{334.5}{563}{Across the twenty tests we count $141$ flipped labels. The product sign classifier is therefore correct $1600-141=1459$ times. Observed accuracy slightly exceeds the expected value $0.9$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$h$} & \blu{$N_{\rm ok}$} & \blu{$N_{\rm ok}/1600$}\\\midrule
+$A$ & $800$ & $0.500000$\\
+$B$ & $1459$ & $0.911875$\\
+$S$ & $1387$ & $0.866875$\\
+$K$ & $1328$ & $0.830000$\\
+$V,C$ & $1459$ & $0.911875$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The result $1459/1600=0.911875$ is consistent with a realized flip rate below $0.1$.}}
+\end{PaginaACQ}
+\note{Repeat the experiment with independent flips as on page 68. Coordinates stay the same.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-082] — Comparing scores
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Comparing scores}{m21.book82}
+\begin{frame}[label=m21-082]{Comparing scores}
+\begin{PaginaACQ}
+\IntestazioneACQ{82}
+\TitoloACQ{Alongside accuracy we report the mean half squared error over test rows.}
+\TestoACQ{334.5}{563}{For $B$ and $V$ the decisions agree. With clean labels the scores of $B$ are closer to the targets on average. With noise the loss difference is small and changes sign.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$h$} & \blu{$L_{\nu=0}$} & \blu{$L_{\nu=0.1}$}\\\midrule
+$A$ & $0.50154$ & $0.50273$\\
+$B$ & $0.11477$ & $0.27339$\\
+$S$ & $8.82920$ & $0.75162$\\
+$K$ & $0.22722$ & $0.34306$\\
+$V,C$ & $0.16491$ & $0.27100$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A raw SVM margin has a different scale. The losses do not rank probability estimates.}}
+\end{PaginaACQ}
+\note{Alongside accuracy we report the mean half squared error over test rows.\par\medskip scikit-learn. SVC. https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html}
+\end{frame}
+
+% SLIDE [m21-083] — Checking the circuit identity
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Checking the circuit identity}{m21.book83}
+\begin{frame}[label=m21-083]{Checking the circuit identity}
+\begin{PaginaACQ}
+\IntestazioneACQ{83}
+\TitoloACQ{For each seed check the selected step and all eighty predictions with and without a CNOT.}
+\TestoACQ{334.5}{563}{The selected steps agree and every score pair matches within $10^{-10}$. For $0<\theta<\pi$ the sine of $\theta x_j$ has the sign of $x_j$ on the square. The scale stays in this range at every iteration.}
+\TestoACQ{943.5}{565}{Thus both circuits reproduce the sign of the product on every test. In model $B$ the fitted product coefficient is also positive in all runs. Agreement follows from the form of the functions.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The CNOT changes how the readout is implemented. In this ideal comparison it preserves the available information.}}
+\end{PaginaACQ}
+\note{For each seed check the selected step and all eighty predictions with and without a CNOT.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-084] — Comparing two methods within each run
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Comparing two methods within each run}{m21.book84}
+\begin{frame}[label=m21-084]{Comparing two methods within each run}
+\begin{PaginaACQ}
+\IntestazioneACQ{84}
+\TitoloACQ{To compare $V$ and $K$ subtract accuracies on the same eighty noisy points.}
+\TestoACQ{373}{640}{Let $c_i$ count extra correct circuit decisions in run $i$ and let $d_i=c_i/80$. The first three count differences are $11,8,6$. All count differences sum to $131$.}
+\Grafico{m21:paired}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The mean is $\bar d=131/(20\cdot80)=0.081875$, about $8.19$ percentage points.}}
+\end{PaginaACQ}
+\note{To compare $V$ and $K$ subtract accuracies on the same eighty noisy points.\par\medskip NIST. Confidence intervals. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% SLIDE [m21-085] — Variability of the differences
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Variability of the differences}{m21.book85}
+\begin{frame}[label=m21-085]{Variability of the differences}
+\begin{PaginaACQ}
+\IntestazioneACQ{85}
+\TitoloACQ{For the sample standard deviation use the twenty values $d_i$ rather than treating each decision as a new run.}
+\TestoACQ{334.5}{563}{The count sum of squares is $\sum_i c_i^2=1071$. Subtract the contribution of the mean and divide by $19$ and by the square of the test size.}
+\TestoACQ{943.5}{565}{This gives \[s_d^2=\frac{1071-131^2/20}{19\cdot80^2}\simeq0.00175123.\] Its square root is about $0.04185$. The standard error of the mean is $s_d/\sqrt{20}\simeq0.00936$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Pairing preserves dependence from evaluating two models on the same sample.}}
+\end{PaginaACQ}
+\note{For the sample standard deviation use the twenty values $d_i$ rather than treating each decision as a new run.\par\medskip NIST. Confidence intervals. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% SLIDE [m21-086] — An interval for the mean difference
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{An interval for the mean difference}{m21.book86}
+\begin{frame}[label=m21-086]{An interval for the mean difference}
+\begin{PaginaACQ}
+\IntestazioneACQ{86}
+\TitoloACQ{For a two-sided $95\%$ interval use the Student quantile $t_{0.975,19}\simeq2.09302$.}
+\TestoACQ{373}{640}{The half-width is $2.09302\,s_d/\sqrt{20}\simeq0.01959$. Adding it to and subtracting it from $0.081875$ gives approximately $[0.06229,\,0.10146]$.}
+\Grafico{m21:interval}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The interval is exact for independent normal differences and approximate for our twenty discrete differences.}}
+\end{PaginaACQ}
+\note{For a two-sided $95\%$ interval use the Student quantile $t_{0.975,19}\simeq2.09302$.\par\medskip NIST. Confidence intervals. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% SLIDE [m21-087] — Comparing the other families
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Comparing the other families}{m21.book87}
+\begin{frame}[label=m21-087]{Comparing the other families}
+\begin{PaginaACQ}
+\IntestazioneACQ{87}
+\TitoloACQ{Use the same noisy runs to compare product logistic regression with the Gaussian SVM.}
+\TestoACQ{334.5}{563}{The mean difference $B-S$ is $0.045$. With $s_d=0.03403$ approximately, the half-width is about $0.01593$. The interval runs from $0.02907$ to about $0.06093$.}
+\TestoACQ{943.5}{565}{For $B-V$ every observed difference is zero. Zero estimated spread across runs cannot establish equivalence on other distributions. Here the product sign explains the agreement.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Each interval concerns one contrast. Simultaneous coverage for all contrasts would require adjustment.}}
+\end{PaginaACQ}
+\note{Use the same noisy runs to compare product logistic regression with the Gaussian SVM.\par\medskip NIST. Confidence intervals. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% SLIDE [m21-088] — Probabilities and the Brier score
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Probabilities and the Brier score}{m21.book88}
+\begin{frame}[label=m21-088]{Probabilities and the Brier score}
+\begin{PaginaACQ}
+\IntestazioneACQ{88}
+\TitoloACQ{Return to product logistic regression. The positive probability is $p$ and the positive label indicator is $z=(y+1)/2$.}
+\TestoACQ{334.5}{563}{With $f=2p-1$ we have $f-y=2(p-z)$. The binary Brier score averages $(p-z)^2$. Our signed score loss is therefore twice the Brier score.}
+\TestoACQ{943.5}{565}{In noisy runs model $B$ has loss about $0.273394$. Dividing by two gives $0.136697$. With clean labels the analogous result is about $0.057386$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A probability can give the correct class and still be too cautious or too extreme.}}
+\end{PaginaACQ}
+\note{Return to product logistic regression. The positive probability is $p$ and the positive label indicator is $z=(y+1)/2$.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-089] — Observed frequency at a given prediction
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Observed frequency at a given prediction}{m21.book89}
+\begin{frame}[label=m21-089]{Observed frequency at a given prediction}
+\begin{PaginaACQ}
+\IntestazioneACQ{89}
+\TitoloACQ{A forecast is calibrated if conditional on value $p$ the population frequency of the positive class equals $p$.}
+\TestoACQ{373}{640}{Group the $1600$ test probabilities from $B$ into five left-closed bins of width $0.2$. The last includes one. Compare mean forecast and positive fraction in each bin.}
+\Grafico{m21:calib}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In the second bin the mean forecast is about $0.30504$, yet only $24$ out of $239$ labels are positive.}}
+\end{PaginaACQ}
+\note{A forecast is calibrated if conditional on value $p$ the population frequency of the positive class equals $p$.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-090] — Summarizing calibration gaps
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Summarizing calibration gaps}{m21.book90}
+\begin{frame}[label=m21-090]{Summarizing calibration gaps}
+\begin{PaginaACQ}
+\IntestazioneACQ{90}
+\TitoloACQ{Within each bin compute the absolute difference between positive frequency $r_j$ and mean predicted probability $p_j$.}
+\TestoACQ{334.5}{563}{In the second bin $r_2=24/239\simeq0.10042$. Its weighted contribution is $(239/1600)\lvert24/239-0.30503575\rvert\simeq0.03056$.}
+\TestoACQ{943.5}{565}{Summing $n_j\lvert r_j-p_j\rvert/1600$ over all five bins gives an empirical calibration error of about $0.06490$. Changing the bin boundaries can change the estimate.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This summary pools predictions from twenty separately trained models.}}
+\end{PaginaACQ}
+\note{Within each bin compute the absolute difference between positive frequency $r_j$ and mean predicted probability $p_j$.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-091] — Cost of one prediction
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Cost of one prediction}{m21.book91}
+\begin{frame}[label=m21-091]{Cost of one prediction}
+\begin{PaginaACQ}
+\IntestazioneACQ{91}
+\TitoloACQ{Consider logical circuits before mapping to physical hardware. Exclude final measurement from depth.}
+\TestoACQ{334.5}{563}{For $V$ two rotations run in parallel. Depth is one with no two-qubit gates. For $C$ the CNOT raises depth to two and the two-qubit count to one.}
+\TestoACQ{943.5}{565}{For the square kernel, preparation and inversion take two layers of local rotations. Fusing rotations about the same axis reduces this to one. None of the three examples needs ancillas.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A preparation of $V$ requires two readout bits for parity. For $C$ the target bit suffices.}}
+\end{PaginaACQ}
+\note{Consider logical circuits before mapping to physical hardware. Exclude final measurement from depth.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-092] — Settings for training the scale
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Settings for training the scale}{m21.book92}
+\begin{frame}[label=m21-092]{Settings for training the scale}
+\begin{PaginaACQ}
+\IntestazioneACQ{92}
+\TitoloACQ{Budget a hypothetical parameter-shift run using independent batches and no reuse between stages.}
+\TestoACQ{373}{640}{One gradient per example needs a base mean and four shifts. For $60$ steps on $240$ examples we count $60\cdot240\cdot5=72000$ settings. Add $5\cdot80$ for validation and $80$ for testing.}
+\Grafico{m21:budget}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With $400$ repetitions per setting the total for one circuit version is $72480\cdot400=28992000$.}}
+\end{PaginaACQ}
+\note{Budget a hypothetical parameter-shift run using independent batches and no reuse between stages.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-093] — Measured time and estimated cost
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Measured time and estimated cost}{m21.book93}
+\begin{frame}[label=m21-093]{Measured time and estimated cost}
+\begin{PaginaACQ}
+\IntestazioneACQ{93}
+\TitoloACQ{The results on pages 80 and 81 use exact classical formulas and simulated amplitudes.}
+\TestoACQ{334.5}{563}{In one reference run with one thread for the linear algebra libraries, the twenty runs together took about $1.82$ seconds on clean data and $2.78$ seconds on noisy data.}
+\TestoACQ{943.5}{565}{Timing includes selection, fitting and prediction for all six models. Library loading and data generation are excluded. The notebook repeats the timing on the reader’s computer.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{These times depend on hardware and software. The counts on page 92 concern a different protocol.}}
+\end{PaginaACQ}
+\note{The results on pages 80 and 81 use exact classical formulas and simulated amplitudes.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-094] — Observed gap in one run
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Observed gap in one run}{m21.book94}
+\begin{frame}[label=m21-094]{Observed gap in one run}
+\begin{PaginaACQ}
+\IntestazioneACQ{94}
+\TitoloACQ{For product logistic regression the noisy sample with seed $2026$ gives $24$ training errors out of $240$.}
+\TestoACQ{334.5}{563}{Empirical risk is $0.1$. The test error fraction is $11/80=0.1375$. The observed difference is $0.0375$. Here we also know the expected risk of the product rule, $0.1$.}
+\TestoACQ{943.5}{565}{The actual generalization gap is thus $0.1-0.1=0$. In this run the entire observed difference $0.0375$ comes from test sampling.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In the next example the label distribution for botanical observations will be unknown.}}
+\end{PaginaACQ}
+\note{For product logistic regression the noisy sample with seed $2026$ gives $24$ training errors out of $240$.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-095] — The role of assumptions about the task
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{The role of assumptions about the task}{m21.book95}
+\begin{frame}[label=m21-095]{The role of assumptions about the task}
+\begin{PaginaACQ}
+\IntestazioneACQ{95}
+\TitoloACQ{On the square we knew a feature that could separate the clean classes from the outset.}
+\TestoACQ{334.5}{563}{Let $q$ be the probability that a fixed rule misclassifies a clean label. An independent flip with probability $\nu$ removes an error with probability $q\nu$ and introduces one with probability $(1-q)\nu$.}
+\TestoACQ{943.5}{565}{Population error on noisy labels is $q(1-\nu)+(1-q)\nu=\nu+(1-2\nu)q$. For $\nu=0.1$ and $q=0.05$ we get $0.1+0.8(0.05)=0.14$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This relation holds for the same rule. Retraining on corrupted labels may change $q$ as well.}}
+\end{PaginaACQ}
+\note{On the square we knew a feature that could separate the clean classes from the outset.\par\medskip scikit-learn. Calibration. https://scikit-learn.org/stable/modules/calibration.html}
+\end{frame}
+
+% SLIDE [m21-096] — Exercise 7. A paired difference
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Exercise 7. A paired difference}{m21.book96}
+\begin{frame}[label=m21-096]{Exercise 7. A paired difference}
+\begin{PaginaACQ}
+\IntestazioneACQ{96}
+\TitoloACQ{Without flips model $B$ gets all $1600$ points right and the Gaussian SVM gets $1550$ right.}
+\TestoACQ{334.5}{563}{The sample standard deviation of the twenty accuracy differences is $0.02795085$. Compute their mean and an approximate $95\%$ interval as on page 86.}
+\TestoACQ{943.5}{565}{If the rules are frozen and labels are independently flipped with probability $0.1$, find the expected mean gap on these same points.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Distinguish freezing the models from training again.\quad \hyperlink{m21-097}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Without flips model $B$ gets all $1600$ points right and the Gaussian SVM gets $1550$ right.\par\medskip NIST. Confidence intervals. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% SLIDE [m21-097] — Solution 7. Effect of label flips
+\renewcommand{\ParteCorrente}{DIFFERENCES BETWEEN MODELS}
+\pdfbookmark[1]{Solution 7. Effect of label flips}{m21.book97}
+\begin{frame}[label=m21-097]{Solution 7. Effect of label flips}
+\begin{PaginaACQ}
+\IntestazioneACQ{97}
+\TitoloACQ{The mean accuracy gap is $50/1600=0.03125$, or $3.125$ percentage points.}
+\TestoACQ{334.5}{563}{The half-width is $2.09302(0.02795085)/\sqrt{20}\simeq0.01308$. The endpoints are about $0.01817$ and $0.04433$.}
+\TestoACQ{943.5}{565}{With frozen models the expected gap becomes $(1-2\cdot0.1)0.03125=0.025$. On page 87 we found $0.045$ after retraining and realizing the flips.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{An average over possible label changes differs from one particular draw.\quad \hyperlink{m21-096}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The mean accuracy gap is $50/1600=0.03125$, or $3.125$ percentage points.\par\medskip NIST. Confidence intervals. https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm}
+\end{frame}
+
+% CAPITOLO 08 — TESTING ON IRIS
+% SLIDE [m21-098] — Two species of Iris
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[0]{Two species of Iris}{m21.book98}
+\begin{frame}[label=m21-098]{Two species of Iris}
+\begin{PaginaACQ}
+\IntestazioneACQ{98}
+\TitoloACQ{We leave the square and use the Iris observations distributed with scikit-learn from Fisher’s sample.}
+\TestoACQ{373}{640}{Keep $50$ Iris versicolor and $50$ Iris virginica specimens. Assign class $-1$ to the first species and $+1$ to the second. Each row gives sepal length and width followed by petal length and width, all in centimeters.}
+\Grafico{m21:iris}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The figure shows only petal measurements. Classifiers receive all four coordinates.}}
+\end{PaginaACQ}
+\note{We leave the square and use the Iris observations distributed with scikit-learn from Fisher’s sample.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-099] — A stratified split
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{A stratified split}{m21.book99}
+\begin{frame}[label=m21-099]{A stratified split}
+\begin{PaginaACQ}
+\IntestazioneACQ{99}
+\TitoloACQ{Separate indices by species and use PCG64 seed $2026$ to permute versicolor first and virginica second.}
+\TestoACQ{334.5}{563}{For each species use the first $30$ indices for training, the next $10$ for validation and the last $10$ for testing. The three balanced sets have $60$, $20$ and $20$ rows.}
+\TestoACQ{943.5}{565}{Verify that no index occurs twice. Rows $102$ and $143$ in the full one-based sample have identical measurements. Both belong to the training set.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{No test measurement vector occurs in this training split.}}
+\end{PaginaACQ}
+\note{Separate indices by species and use PCG64 seed $2026$ to permute versicolor first and virginica second.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-100] — Scaling the four measurements
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Scaling the four measurements}{m21.book100}
+\begin{frame}[label=m21-100]{Scaling the four measurements}
+\begin{PaginaACQ}
+\IntestazioneACQ{100}
+\TitoloACQ{For each column calculate the mean $\mu_j$ and standard deviation $\sigma_j$ on the sixty training rows alone.}
+\TestoACQ{334.5}{563}{Divide the sum of squared deviations by $60$ before taking its square root. Transform each row with $z_j=(x_j-\mu_j)/\sigma_j$. Table entries are in centimeters and follow the order on page 98.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$j$} & \blu{$\mu_j$} & \blu{$\sigma_j$}\\\midrule
+$1$ & $6.20500$ & $0.65280$\\
+$2$ & $2.87333$ & $0.36142$\\
+$3$ & $4.82500$ & $0.78986$\\
+$4$ & $1.67333$ & $0.43006$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Use the same eight constants for validation and testing. The transformed coordinates are dimensionless.}}
+\end{PaginaACQ}
+\note{For each column calculate the mean $\mu_j$ and standard deviation $\sigma_j$ on the sixty training rows alone.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-101] — Flower number 79
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Flower number 79}{m21.book101}
+\begin{frame}[label=m21-101]{Flower number 79}
+\begin{PaginaACQ}
+\IntestazioneACQ{101}
+\TitoloACQ{The first test specimen is a versicolor measuring $(6.0,\,2.9,\,4.5,\,1.5)$ centimeters.}
+\TestoACQ{334.5}{563}{For sepal length we compute $(6-6.205)/0.65280\simeq-0.31403$. For sepal width we have $(2.9-2.87333)/0.36142\simeq0.0738$.}
+\TestoACQ{943.5}{565}{For the petal we obtain $(4.5-4.825)/0.78986\simeq-0.41147$ and $(1.5-1.67333)/0.43006\simeq-0.40304$. We retain full precision in the calculations that follow.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Three coordinates are below the training mean. Sepal width is slightly above it.}}
+\end{PaginaACQ}
+\note{The first test specimen is a versicolor measuring $(6.0,\,2.9,\,4.5,\,1.5)$ centimeters.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-102] — Four prediction rules
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Four prediction rules}{m21.book102}
+\begin{frame}[label=m21-102]{Four prediction rules}
+\begin{PaginaACQ}
+\IntestazioneACQ{102}
+\TitoloACQ{Keep $A$, $S$ and $K$ with the grids from pages 70–72, now on the four standardized coordinates.}
+\TestoACQ{373}{640}{Add model $Z$, which prepares four independent qubits with angles $\pi/2-\arctan z_j$. The logistic layer receives four Pauli expectations and an intercept, using the same penalties as $A$.}
+\Grafico{m21:encoding}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The measured feature is $\sin(\arctan z)=z/\sqrt{1+z^2}$. It also has an exact classical evaluation.}}
+\end{PaginaACQ}
+\note{Keep $A$, $S$ and $K$ with the grids from pages 70–72, now on the four standardized coordinates.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-103] — Selection on twenty validation rows
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Selection on twenty validation rows}{m21.book103}
+\begin{frame}[label=m21-103]{Selection on twenty validation rows}
+\begin{PaginaACQ}
+\IntestazioneACQ{103}
+\TitoloACQ{Keep the selection criteria from the square. Sample sizes and features change.}
+\TestoACQ{334.5}{563}{For $A$ and $Z$ the lowest log loss occurs at $\lambda=0.01$. Validation losses are about $0.21209$ and $0.22824$, respectively. Both classify $17$ rows out of $20$ correctly.}
+\TestoACQ{943.5}{565}{The SVM selects $(1,4)$ with $18$ correct predictions. For fidelity regression we choose $\lambda=0.001$ with $17$ correct predictions. Freeze all four rules before examining the test set.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{One answer already accounts for five percentage points.}}
+\end{PaginaACQ}
+\note{Keep the selection criteria from the square. Sample sizes and features change.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-104] — Logistic score of the first flower
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Logistic score of the first flower}{m21.book104}
+\begin{frame}[label=m21-104]{Logistic score of the first flower}
+\begin{PaginaACQ}
+\IntestazioneACQ{104}
+\TitoloACQ{For $A$ the weight vector starting with the intercept is approximately $(-0.03783,\,-0.59703,\,-0.55180,\,2.31454,\,2.46374)$.}
+\TestoACQ{334.5}{563}{Multiplying by the coordinates on page 101 gives sepal contributions $0.18749$ and $-0.04071$. Petal contributions are $-0.95236$ and $-0.99299$.}
+\TestoACQ{943.5}{565}{Including the intercept gives about $-1.83639$. The probability of virginica is $1/(1+e^{1.83639})\simeq0.13748$. The signed score is about $-0.72504$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The negative score assigns the flower to versicolor.}}
+\end{PaginaACQ}
+\note{For $A$ the weight vector starting with the intercept is approximately $(-0.03783,\,-0.59703,\,-0.55180,\,2.31454,\,2.46374)$.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-105] — Results on the twenty held-out flowers
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Results on the twenty held-out flowers}{m21.book105}
+\begin{frame}[label=m21-105]{Results on the twenty held-out flowers}
+\begin{PaginaACQ}
+\IntestazioneACQ{105}
+\TitoloACQ{Compute accuracy and loss $L$ as on page 69 without changing the selected parameters.}
+\TestoACQ{334.5}{563}{Models $A,S,Z$ classify every test flower correctly. Scores still differ, just as on the square. Kernel $K$ makes one error, which we will examine in detail.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$h$} & \blu{$N_{\rm ok}/20$} & \blu{$L$}\\\midrule
+$A$ & $20/20$ & $0.02005$\\
+$S$ & $20/20$ & $0.15072$\\
+$K$ & $19/20$ & $0.23758$\\
+$Z$ & $20/20$ & $0.02248$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Twenty correct answers out of twenty describe this split. Risk on other flowers may be positive.}}
+\end{PaginaACQ}
+\note{Compute accuracy and loss $L$ as on page 69 without changing the selected parameters.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-106] — The row where the models disagree
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{The row where the models disagree}{m21.book106}
+\begin{frame}[label=m21-106]{The row where the models disagree}
+\begin{PaginaACQ}
+\IntestazioneACQ{106}
+\TitoloACQ{Flower $101$ is a virginica measuring $(6.3,\,3.3,\,6.0,\,2.5)$ centimeters.}
+\TestoACQ{373}{640}{The standardized coordinates are approximately $(0.14553,\,1.18054,\,1.48761,\,1.92219)$. For $A$ and $Z$ the scores are about $0.99878$ and $0.96830$. The SVM gives a positive margin of about $0.18109$.}
+\Grafico{m21:flower}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The only negative score comes from $K$, at about $-0.27429$.}}
+\end{PaginaACQ}
+\note{Flower $101$ is a virginica measuring $(6.3,\,3.3,\,6.0,\,2.5)$ centimeters.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-107] — First term in the regression
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{First term in the regression}{m21.book107}
+\begin{frame}[label=m21-107]{First term in the regression}
+\begin{PaginaACQ}
+\IntestazioneACQ{107}
+\TitoloACQ{Training begins with row $83$. Its standardized coordinates are approximately $(-0.62041,\,-0.47959,\,-1.17110,\,-1.10061)$.}
+\TestoACQ{334.5}{563}{Subtract its four coordinates from those of flower $101$ and multiply the differences by $\pi/8$. The squared cosines are about $0.91223$, $0.63189$, $0.25271$ and $0.14017$.}
+\TestoACQ{943.5}{565}{Their product is about $0.0204187$. The first coefficient in the system on page 72 is about $131.883$. This row alone contributes $131.883(0.0204187)\simeq2.69288$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The sign of the prediction depends on the sum of all sixty contributions.}}
+\end{PaginaACQ}
+\note{Training begins with row $83$. Its standardized coordinates are approximately $(-0.62041,\,-0.47959,\,-1.17110,\,-1.10061)$.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-108] — Cancellation in the sum
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Cancellation in the sum}{m21.book108}
+\begin{frame}[label=m21-108]{Cancellation in the sum}
+\begin{PaginaACQ}
+\IntestazioneACQ{108}
+\TitoloACQ{Separate the positive and negative products $c_i K(x_i,x)$ for flower 101.}
+\TestoACQ{373}{640}{Positive terms sum to about $945.21944$. Negative terms sum to about $-945.49372$. Adding before rounding gives about $-0.27429$, small relative to both totals.}
+\Grafico{m21:cancel}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The negative sign already occurs with the exact kernel. Measurement counts did not cause this classification error.}}
+\end{PaginaACQ}
+\note{Separate the positive and negative products $c_i K(x_i,x)$ for flower 101.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-109] — Sensitivity to one entry
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Sensitivity to one entry}{m21.book109}
+\begin{frame}[label=m21-109]{Sensitivity to one entry}
+\begin{PaginaACQ}
+\IntestazioneACQ{109}
+\TitoloACQ{Hold the fitted coefficients fixed and change only the first fidelity for flower 101.}
+\TestoACQ{334.5}{563}{If the first kernel estimate rises by $\epsilon$, the score rises by $c_1\epsilon$. To reach zero we need only $\epsilon\simeq0.27429/131.883\simeq0.00208$. With $400$ trials one additional return is worth $0.0025$.}
+\TestoACQ{943.5}{565}{Adjacent estimates $8/400=0.0200$ and $9/400=0.0225$ differ by one count. Substituting them for the exact value produces opposite signs. The other fifty-nine terms stay fixed.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Only one test kernel value changes. Estimating the training matrix would also change the coefficients.}}
+\end{PaginaACQ}
+\note{Hold the fitted coefficients fixed and change only the first fidelity for flower 101.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-110] — The confusion matrix
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{The confusion matrix}{m21.book110}
+\begin{frame}[label=m21-110]{The confusion matrix}
+\begin{PaginaACQ}
+\IntestazioneACQ{110}
+\TitoloACQ{Treat virginica as positive, placing true species in rows and predictions in columns.}
+\TestoACQ{334.5}{563}{With the negative class first, the fidelity kernel gives \[\mat{10&0\\1&9}.\] All ten versicolor specimens are recognized. One of the ten virginica flowers is assigned to the wrong species.}
+\TestoACQ{943.5}{565}{Sensitivity is the fraction of positives detected, $9/(9+1)=0.9$. Specificity is the fraction of negatives recognized, $10/(10+0)=1$. Accuracy is $(10+9)/20=0.95$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Precision among predicted positives is $9/(9+0)=1$. It differs from sensitivity, also called recall.}}
+\end{PaginaACQ}
+\note{Treat virginica as positive, placing true species in rows and predictions in columns.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-111] — Classification threshold
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Classification threshold}{m21.book111}
+\begin{frame}[label=m21-111]{Classification threshold}
+\begin{PaginaACQ}
+\IntestazioneACQ{111}
+\TitoloACQ{Flower 101 scores about $-0.27429$. The highest versicolor score is about $-0.33297$.}
+\TestoACQ{373}{640}{At threshold zero the kernel makes the error described above. If we now chose $-0.3$ as threshold, flower 101 would become positive and every versicolor would remain negative.}
+\Grafico{m21:threshold}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The test data suggested this threshold. Evaluating it without this advantage would require fresh data.}}
+\end{PaginaACQ}
+\note{Flower 101 scores about $-0.27429$. The highest versicolor score is about $-0.33297$.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-112] — The weight of a small test set
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{The weight of a small test set}{m21.book112}
+\begin{frame}[label=m21-112]{The weight of a small test set}
+\begin{PaginaACQ}
+\IntestazioneACQ{112}
+\TitoloACQ{Even with risk $0.1$, twenty independent examples with equal error probabilities might yield no mistakes.}
+\TestoACQ{334.5}{563}{Under this assumption the chance of twenty successes is $0.9^{20}\simeq0.12158$. The probability of a single error is $20(0.1)0.9^{19}\simeq0.27017$, since it can occur in any of twenty positions.}
+\TestoACQ{943.5}{565}{In a stratified test the species may have different error probabilities $q_-$ and $q_+$. Under independence the probability of no errors becomes $(1-q_-)^{10}(1-q_+)^{10}$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The binomial example needs explicit assumptions. A single balanced test cannot identify both class risks.}}
+\end{PaginaACQ}
+\note{Even with risk $0.1$, twenty independent examples with equal error probabilities might yield no mistakes.\par\medskip R. A. Fisher, UCI. Iris dataset. https://archive.ics.uci.edu/dataset/53/iris}
+\end{frame}
+
+% SLIDE [m21-113] — Prevalence and precision
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Prevalence and precision}{m21.book113}
+\begin{frame}[label=m21-113]{Prevalence and precision}
+\begin{PaginaACQ}
+\IntestazioneACQ{113}
+\TitoloACQ{To study class imbalance consider a hypothetical population separate from the Iris sample.}
+\TestoACQ{334.5}{563}{Among $1000$ cases suppose $100$ are positive, sensitivity is $0.9$ and specificity is $0.95$. We have $90$ true positives and $10$ false negatives. The $900$ negatives give $855$ true negatives and $45$ false positives.}
+\TestoACQ{943.5}{565}{Precision is $90/(90+45)=2/3$. With the same class performance but $500$ positives we would have $450$ true positives and $25$ false positives. Precision would rise to $450/475\simeq0.94737$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Even with fixed sensitivity and specificity, population composition changes precision.}}
+\end{PaginaACQ}
+\note{To study class imbalance consider a hypothetical population separate from the Iris sample.\par\medskip scikit-learn. Average precision. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html}
+\end{frame}
+
+% SLIDE [m21-114] — The precision–recall curve
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{The precision–recall curve}{m21.book114}
+\begin{frame}[label=m21-114]{The precision–recall curve}
+\begin{PaginaACQ}
+\IntestazioneACQ{114}
+\TitoloACQ{Rank ten hypothetical examples by scores descending from $1$ to $0.1$ in steps of $0.1$. Only the second and fifth are positive.}
+\TestoACQ{373}{640}{Include scores at or above the threshold. After two examples we have one true positive in two positive predictions, so precision is $1/2$ and recall $1/2$. After four, precision is $1/4$ at the same recall.}
+\Grafico{m21:pr}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The fifth example supplies the second positive. Recall rises to one and precision to $2/5$.}}
+\end{PaginaACQ}
+\note{Rank ten hypothetical examples by scores descending from $1$ to $0.1$ in steps of $0.1$. Only the second and fifth are positive.\par\medskip scikit-learn. Average precision. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html}
+\end{frame}
+
+% SLIDE [m21-115] — Average precision over a ranking
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Average precision over a ranking}{m21.book115}
+\begin{frame}[label=m21-115]{Average precision over a ranking}
+\begin{PaginaACQ}
+\IntestazioneACQ{115}
+\TitoloACQ{Average precision weights each precision $P_k$ by the increase in recall $R_k-R_{k-1}$.}
+\TestoACQ{334.5}{563}{With $R_0=0$ sum $P_k(R_k-R_{k-1})$. Only two positions increase recall. The second example contributes $(1/2)(1/2)=0.25$ and the fifth contributes $(2/5)(1/2)=0.20$.}
+\TestoACQ{943.5}{565}{The total is $0.45$. Other thresholds give no recall increment. This calculation uses no linear interpolation between curve points. The result depends on the score ordering.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Module 22 moves from class predictions to the full distribution of generated bit strings.}}
+\end{PaginaACQ}
+\note{Average precision weights each precision $P_k$ by the increase in recall $R_k-R_{k-1}$.\par\medskip scikit-learn. Average precision. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html}
+\end{frame}
+
+% SLIDE [m21-116] — Exercise 8. A change in the ranking
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Exercise 8. A change in the ranking}{m21.book116}
+\begin{frame}[label=m21-116]{Exercise 8. A change in the ranking}
+\begin{PaginaACQ}
+\IntestazioneACQ{116}
+\TitoloACQ{On page 114 exchange the first and fifth examples while keeping all ten score positions fixed.}
+\TestoACQ{334.5}{563}{Find the new positive positions. Compute average precision and the confusion matrix at the inclusive threshold $0.7$ with the negative class first.}
+\TestoACQ{943.5}{565}{Compare accuracy with the rule that always predicts negative. Compute recall for both rules.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The sample still contains two positives and eight negatives.\quad \hyperlink{m21-117}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{On page 114 exchange the first and fifth examples while keeping all ten score positions fixed.\par\medskip scikit-learn. Average precision. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html}
+\end{frame}
+
+% SLIDE [m21-117] — Solution 8. Two identical accuracies
+\renewcommand{\ParteCorrente}{TESTING ON IRIS}
+\pdfbookmark[1]{Solution 8. Two identical accuracies}{m21.book117}
+\begin{frame}[label=m21-117]{Solution 8. Two identical accuracies}
+\begin{PaginaACQ}
+\IntestazioneACQ{117}
+\TitoloACQ{The positives now rank first and second. Recall increases twice by $1/2$ and precision is one at both positions.}
+\TestoACQ{334.5}{563}{Average precision is $1(1/2)+1(1/2)=1$. At threshold $0.7$ we select four examples. Two are true positives and two false positives. Six true negatives remain, giving matrix $\mat{6&2\\0&2}$.}
+\TestoACQ{943.5}{565}{Accuracy is $(6+2)/10=0.8$ and recall $2/2=1$. Always predicting negative still gives accuracy $8/10=0.8$, yet recall is $0/2=0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The metric we use to evaluate learning determines which consequences of errors become visible.\quad \hyperlink{m21-116}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The positives now rank first and second. Recall increases twice by $1/2$ and precision is one at both positions.\par\medskip scikit-learn. Average precision. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html}
+\end{frame}
+
+% CAPITOLO 09 — REFERENCE
+% SLIDE [m21-118] — Reading guide
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[0]{Reading guide}{m21.book118}
+\begin{frame}[label=m21-118]{Reading guide}
+\begin{PaginaACQ}
+\IntestazioneACQ{118}
+\TitoloACQ{Angles are in radians and logarithms are natural. Calculations precede rounding.}
+\TestoACQ{334.5}{563}{\hyperlink{m21-008}{\mbox{\blu{The half difference}}} measures a slope. \hyperlink{m21-028}{\mbox{\blu{Total variance}}} separates angle and measurement effects. The \hyperlink{m21-049}{\mbox{\blu{sample of pairs}}} uses the Module 19 encoding.}
+\TestoACQ{943.5}{565}{\hyperlink{m21-069}{\mbox{\blu{The protocol}}} reuses Module 17 seeds. \hyperlink{m21-084}{\mbox{\blu{Paired differences}}} apply to the square. For \hyperlink{m21-098}{\mbox{\blu{Iris}}} we use one stratified test.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Quantum counts are simulated. Botanical data and hypothetical examples are identified separately.}}
+\end{PaginaACQ}
+\note{Angles are in radians and logarithms are natural. Calculations precede rounding.\par\medskip Trainability and generalization}
+\end{frame}
+
+% SLIDE [m21-119] — Exercises and solutions
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[1]{Exercises and solutions}{m21.book119}
+\begin{frame}[label=m21-119]{Exercises and solutions}
+\begin{PaginaACQ}
+\IntestazioneACQ{119}
+\TitoloACQ{Each exercise uses the data from its chapter to check one step of the analysis.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m21-014}{\mbox{\blu{Exercise 1}}}\hfill \hyperlink{m21-015}{\mbox{\blu{Solution p. 15}}}\par\smallskip \strut \hyperlink{m21-026}{\mbox{\blu{Exercise 2}}}\hfill \hyperlink{m21-027}{\mbox{\blu{Solution p. 27}}}\par\smallskip \strut \hyperlink{m21-038}{\mbox{\blu{Exercise 3}}}\hfill \hyperlink{m21-039}{\mbox{\blu{Solution p. 39}}}\par\smallskip \strut \hyperlink{m21-053}{\mbox{\blu{Exercise 4}}}\hfill \hyperlink{m21-054}{\mbox{\blu{Solution p. 54}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m21-065}{\mbox{\blu{Exercise 5}}}\hfill \hyperlink{m21-066}{\mbox{\blu{Solution p. 66}}}\par\smallskip \strut \hyperlink{m21-077}{\mbox{\blu{Exercise 6}}}\hfill \hyperlink{m21-078}{\mbox{\blu{Solution p. 78}}}\par\smallskip \strut \hyperlink{m21-096}{\mbox{\blu{Exercise 7}}}\hfill \hyperlink{m21-097}{\mbox{\blu{Solution p. 97}}}\par\smallskip \strut \hyperlink{m21-116}{\mbox{\blu{Exercise 8}}}\hfill \hyperlink{m21-117}{\mbox{\blu{Solution p. 117}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m21-003}{\mbox{\blu{Module contents}}}}}
+\end{PaginaACQ}
+\note{Each exercise uses the data from its chapter to check one step of the analysis.\par\medskip Trainability and generalization}
+\end{frame}
+
+% SLIDE [m21-120] — References and further reading
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[1]{References and further reading}{m21.book120}
+\begin{frame}[label=m21-120]{References and further reading}
+\begin{PaginaACQ}
+\IntestazioneACQ{120}
+\TitoloACQ{Links open the papers and data. The companion notebook reproduces the experiments.}
+\TestoACQ{334.5}{563}{{\Corpo{23}M. Schuld et al.\par\href{https://arxiv.org/abs/1811.11184}{\blu{Expectation derivatives}}}\par\smallskip {\Corpo{23}J. R. McClean et al.\par\href{https://arxiv.org/abs/1803.11173}{\blu{Random circuits}}}\par\smallskip {\Corpo{23}M. Cerezo et al.\par\href{https://arxiv.org/abs/2001.00550}{\blu{Local and global costs}}}\par\smallskip {\Corpo{23}S. Wang et al.\par\href{https://arxiv.org/abs/2007.14384}{\blu{Noise and depth}}}}
+\TestoACQ{943.5}{565}{{\Corpo{23}S. Thanasilp et al.\par\href{https://arxiv.org/abs/2208.11060}{\blu{Kernel concentration}}}\par\smallskip {\Corpo{23}W. Hoeffding\par\href{https://doi.org/10.1080/01621459.1963.10500830}{\blu{Bounded sums}}}\par\smallskip {\Corpo{23}M. C. Caro et al.\par\href{https://arxiv.org/abs/2111.05292}{\blu{Generalization}}}\par\smallskip {\Corpo{23}R. A. Fisher, UCI\par\href{https://archive.ics.uci.edu/dataset/53/iris}{\blu{Iris dataset}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m21-003}{\mbox{\blu{Module contents}}}}}
+\end{PaginaACQ}
+\note{Links open the papers and data. The companion notebook reproduces the experiments.\par\medskip Trainability and generalization}
+\end{frame}
+
+\end{document}

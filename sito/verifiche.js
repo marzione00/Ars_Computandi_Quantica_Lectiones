@@ -1879,5 +1879,101 @@ window.VERIFICHE = {
   "M20.24": [
     "Quante preparazioni occorrono per stimare la derivata di pagina 115 con scarto tipo 0,005?",
     "La varianza è 1,4998 diviso 4S. Servono almeno 14 998 misure per ciascuna delle due configurazioni, ossia 29 996 preparazioni."
+  ],
+  "M21.01": [
+    "La media di una misura con esiti +1 e −1 vale 0,5. Qual è la probabilità di leggere +1?",
+    "Se p è la probabilità di +1, la media è p − (1 − p) = 2p − 1. Risolvendo 2p − 1 = 0,5 troviamo p = 0,75. La varianza della singola lettura è 1 − 0,5² = 0,75."
+  ],
+  "M21.02": [
+    "Per una media pari a 0,5, quante prove indipendenti servono per portare l’errore standard strettamente sotto 0,05?",
+    "La varianza della media è 0,75/S. Richiedere 0,75/S < 0,0025 equivale a S > 300. Il primo intero ammesso è 301."
+  ],
+  "M21.03": [
+    "Con 297 e 301 esiti positivi su 400 prove per lato, quale derivata si stima?",
+    "La differenza fra le due medie va divisa per due. In termini di conteggi rimane (297 − 301)/400 = −0,01. Rispetto alla derivata esatta di +0,01 il verso si è invertito."
+  ],
+  "M21.04": [
+    "Per due rotazioni di angoli π/6 e π/4, quanto vale la derivata del prodotto delle due quote rispetto al primo angolo?",
+    "La prima quota contribuisce con −sin(π/6) = −1/2, la seconda con cos(π/4) = 1/√2. Il prodotto vale −1/(2√2), circa −0,354. Misurando solo il primo filo avremmo −0,5."
+  ],
+  "M21.05": [
+    "Con sei angoli uniformi indipendenti su un periodo, quale varianza ha la prima componente del gradiente globale?",
+    "La media è nulla. Il quadrato del seno e ciascuno dei cinque coseni al quadrato hanno media 1/2. L’indipendenza dà (1/2)⁶ = 1/64."
+  ],
+  "M21.06": [
+    "Con otto qubit, quanto vale la media del quadrato della norma del gradiente globale nell’esempio a rotazioni indipendenti?",
+    "La norma al quadrato è una somma di otto quadrati, ciascuno con media 1/256. La somma vale 8/256 = 1/32. Per sommare le medie non occorre che le componenti siano indipendenti."
+  ],
+  "M21.07": [
+    "Come si scompone la varianza della derivata stimata a otto qubit con 400 prove per traslazione?",
+    "La variabilità delle inizializzazioni vale 1/256. La componente dovuta alle misure vale (1 − 1/256)/800. La somma è circa 0,005151. Ripetendo le letture a circuito fisso si osserva soltanto la variabilità condizionata a quel circuito."
+  ],
+  "M21.08": [
+    "Nel modello a prodotto, che cosa accade se si inizializzano tutti gli angoli a zero?",
+    "Ogni derivata contiene il seno dell’angolo del filo differenziato. Con tutti gli angoli nulli ogni seno è zero e anche il gradiente è nullo. Un intervallo stretto di ampiezza positiva lascia invece fluttuare le derivate."
+  ],
+  "M21.09": [
+    "Con dodici qubit, qual è il minimo numero di prove per lato affinché la varianza di misura media non superi quella delle inizializzazioni nell’esempio a prodotto?",
+    "Il rapporto è 4095/(2S). Perché sia al più uno occorre S almeno pari a 2047,5. Servono quindi 2048 preparazioni per lato, 4096 in totale."
+  ],
+  "M21.10": [
+    "Se in ogni filo la differenza degli angoli è π/2, quanto vale la probabilità di ritorno su quattro fili indipendenti?",
+    "Su ciascun filo vale cos²(π/4) = 1/2. Il ritorno dell’intero registro richiede quattro successi e ha probabilità 1/16."
+  ],
+  "M21.11": [
+    "Quante coppie distinte vanno stimate fuori dalla diagonale per 240 ingressi?",
+    "La matrice è simmetrica. Per ogni coppia basta uno dei due ordini, quindi le coppie sono 240 × 239 / 2 = 28.680. A 400 prove ciascuna servirebbero 11.472.000 preparazioni."
+  ],
+  "M21.12": [
+    "Nella prima coppia estratta si osservano 344 ritorni su 400. Qual è lo scarto dalla fedeltà esatta di circa 0,875743?",
+    "La stima è 344/400 = 0,86. Lo scarto con segno è circa −0,015743. Per le 256 coppie del campione sono state simulate in tutto 102.400 prove."
+  ],
+  "M21.13": [
+    "Una regola ha perso su 8 casi di un test indipendente di 80 esempi. Quale quantità stima 8/80?",
+    "Per la perdita di classificazione, 8/80 = 0,1 stima il rischio della regola già scelta. Se si confrontano più regole sullo stesso test per scegliere quella con meno errori, la stima del vincitore risente della selezione."
+  ],
+  "M21.14": [
+    "Dove compare il numero di candidati quando si controllano simultaneamente dieci regole già fissate su 80 esempi di validazione?",
+    "Si sommano dieci limiti di probabilità. Imponendo 20 exp(−160u²) = 0,05 si ricava u = √(log(400)/160), circa 0,1935. Le dieci regole possono sbagliare sugli stessi esempi."
+  ],
+  "M21.15": [
+    "Nel termine di scala con quattro porte usate una volta, che cosa cambia passando da 240 a 960 esempi?",
+    "Il numero di esempi è al denominatore sotto radice. Il termine scende da circa 0,152 a 0,076. Per un limite sul rischio servono anche le costanti, la confidenza e la perdita empirica."
+  ],
+  "M21.16": [
+    "Nella prima replica quale uso si fa della riga 321?",
+    "Le prime 240 righe servono per l’addestramento e le successive 80 per la validazione. La riga 321 apre il test. Il suo esito entra nella valutazione dopo che le scelte sono state fissate."
+  ],
+  "M21.17": [
+    "Perché il prodotto delle coordinate è una caratteristica informativa sul quadrato?",
+    "Il segno del prodotto cambia attraversando ciascun asse. Il modello logistico con quella caratteristica dispone quindi della geometria della regola pulita già prima di stimare il coefficiente."
+  ],
+  "M21.18": [
+    "Come si può ottenere lo stesso punteggio leggendo un solo qubit dopo una CNOT?",
+    "Sul bersaglio si legge la somma modulo due dei due bit. Il suo segno di Pauli vale +1 se i bit coincidevano e −1 altrimenti. L’attesa è quella del prodotto dei due segni prima della CNOT."
+  ],
+  "M21.19": [
+    "Nel caso rumoroso, quanti errori hanno commesso i circuiti su 1600 esempi e come si confrontano con la regressione sul prodotto?",
+    "Ogni circuito classifica correttamente 1459 esempi. Gli errori sono 1600 − 1459 = 141. La regressione sul prodotto ha lo stesso numero di errori, con valori diversi della perdita sui punteggi."
+  ],
+  "M21.20": [
+    "Perché nell’intervallo di Student si usano 19 gradi di libertà?",
+    "In ciascuna delle 20 repliche si sottraggono le accuratezze calcolate sugli stessi 80 punti. Si stima la media di queste 20 differenze e rimangono 19 gradi di libertà. L’intervallo è approssimato per differenze discrete."
+  ],
+  "M21.21": [
+    "Nel secondo gruppo di probabilità la media prevista è 0,30504. Come si confronta con le 24 etichette positive fra 239 esempi?",
+    "La frequenza osservata è 24/239, circa 0,10042. La previsione media la supera di circa 0,20462. Per il divario medio assoluto questo gruppo pesa 239/1600."
+  ],
+  "M21.22": [
+    "Come viene standardizzata la lunghezza del sepalo del fiore 79?",
+    "Si sottrae la media 6,205 cm alla misura 6 cm e si divide per lo scarto tipo di addestramento 0,65280 cm. Il risultato è circa −0,314, senza unità. Entrambi i riferimenti provengono dai 60 fiori di addestramento."
+  ],
+  "M21.23": [
+    "Nel calcolo del kernel per il fiore 101, come può un contributo iniziale di circa +2,69 accompagnarsi a un punteggio negativo?",
+    "Il primo termine appartiene a una somma di sessanta. I termini positivi sommano a circa 945,21944 e quelli negativi a −945,49372. Usando i valori prima dell’arrotondamento resta circa −0,27429."
+  ],
+  "M21.24": [
+    "Con soglia zero, quale precisione e quale richiamo ottiene il kernel per la specie virginica?",
+    "Nove virginica superano la soglia e una rimane sotto. Nessuna versicolor la supera. La precisione è 9/9 = 1 e il richiamo è 9/10 = 0,9. Una soglia ricavata da questi risultati andrebbe valutata su nuovi fiori."
   ]
 };

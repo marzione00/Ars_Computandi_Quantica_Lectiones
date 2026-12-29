@@ -45,7 +45,8 @@ Il titolo di ogni modulo apre il relativo percorso di lettura, con l’indice de
 | 18 | [Rappresentazione dei dati e algebra lineare](Slide/Modulo_18/README.md) | [IT](Slide/Modulo_18/Modulo_18.pdf)&nbsp;[EN](Slide/Modulo_18/Modulo_18_en.pdf) | Codifiche, accesso coerente, stima di ampiezza, regressione, HHL e QSVT | 24 | 120 |
 | 19 | [Kernel quantistici e apprendimento non supervisionato](Slide/Modulo_19/README.md) | [IT](Slide/Modulo_19/Modulo_19.pdf)&nbsp;[EN](Slide/Modulo_19/Modulo_19_en.pdf) | Kernel di fedeltà, regressione, SVM, clustering, PCA e q-means | 24 | 120 |
 | 20 | [Reti neurali quantistiche e apprendimento per rinforzo](Slide/Modulo_20/README.md) | [IT](Slide/Modulo_20/Modulo_20.pdf)&nbsp;[EN](Slide/Modulo_20/Modulo_20_en.pdf) | Circuiti variazionali, gradienti, REINFORCE e Q-learning | 24 | 120 |
-| | **Totale** | | | **470** | **3704** |
+| 21 | [Addestrabilità e generalizzazione](Slide/Modulo_21/README.md) | [IT](Slide/Modulo_21/Modulo_21.pdf)&nbsp;[EN](Slide/Modulo_21/Modulo_21_en.pdf) | Concentrazione dei gradienti e dei kernel, rischio e confronto su Iris | 24 | 120 |
+| | **Totale** | | | **494** | **3824** |
 
 ## Laboratorio
 

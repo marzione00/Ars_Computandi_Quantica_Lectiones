@@ -15,7 +15,7 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i venti file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i ventuno file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -131,3 +131,11 @@ Le 24 lezioni di [Reti neurali quantistiche e apprendimento per rinforzo](../Sli
 In M20.05, con θ = 45° e η = 0,2, la perdita scende da 0,125 a circa 0,08027 con il passo ordinario e a 0,04660 con quello naturale. Con η = 4 il passo ordinario supera il minimo.
 
 In M20.20, con θ = 60° e senza esplorazione, il premio medio è 0,35 e il gradiente è circa 0,25981. La varianza è 0,25 per b = 0,35 e scende a 0,16 per b = 0,65. A supporto ridotto il pannello segnala che il rapporto logaritmico per l’azione mancante è indefinito.
+
+## Modulo 21
+
+Le 24 lezioni di [Addestrabilità e generalizzazione](../Slide/Modulo_21/README.md) riprendono il gradiente del Modulo 20 e seguono il confronto statistico fino ai dati di Iris.
+
+Nella lezione M21.07 il simulatore scompone la varianza della derivata della parità per rotazioni indipendenti e uniformi su un periodo. A 8 qubit con 400 misure per lato, il rapporto fra il contributo delle misure e quello degli angoli è 0,31875. A 12 qubit sale a 5,11875. Servono almeno 2048 misure per lato per riportarlo sotto uno.
+
+La lezione M21.24 usa i venti punteggi del test prodotti da `verifica.py`. Con soglia zero il kernel riconosce 9 virginica su 10 e tutte le versicolor. Il valore −0,30 corregge l’unico errore su questi dati. Il valore −0,40 introduce due falsi positivi. Il confronto esplorativo richiede un altro campione per la valutazione di una nuova soglia.
