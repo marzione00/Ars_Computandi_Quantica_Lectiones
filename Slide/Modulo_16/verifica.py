@@ -172,7 +172,89 @@ def contracts():
     print("08  Contratti / Contracts  OK")
 
 
+def nested_teleportation():
+    """P. 20. Quattro messaggi e quattro esiti / Four messages and four outcomes."""
+    eye = np.eye(2)
+    x, z = eye[::-1], np.diag([1, -1])
+    bell = np.array([1, 0, 0, 1]) / sqrt(2)
+    pauli = [(x if b else eye) @ (z if a else eye)
+             for a, b in product(range(2), repeat=2)]
+    basis = np.array([np.kron(op, eye) @ bell for op in pauli])
+    check(basis @ basis.conj().T, np.eye(4))
+    for msg, encoded in enumerate(basis):
+        # Coppie 3 e 2, ordinate per la misura / Pairs 3 and 2 in measurement order.
+        state = np.kron(encoded, bell).reshape(2, 2, 2, 2)
+        state = state.transpose(0, 2, 3, 1).reshape(4, 4)  # A3 A2 B2 B3
+        for outcome, branch in enumerate(basis.conj() @ state):
+            check(np.vdot(branch, branch), .25)
+            # La prima coppia trasmette l'esito / Pair 1 carries the outcome.
+            signal = np.kron(pauli[outcome], eye) @ bell
+            received = np.abs(basis.conj() @ signal)**2
+            check(received, np.eye(4)[outcome])
+            undo = pauli[np.argmax(received)].conj().T
+            corrected = np.kron(undo, eye) @ (2 * branch)
+            check(np.abs(basis.conj() @ corrected)**2, np.eye(4)[msg])
+    print("09  Teletrasporto della metà codificata / Teleporting the encoded half  OK")
+
+
+def erasure_optima():
+    """Pp. 72–80. Massimo di Q a C fissato / Maximize Q at fixed C."""
+    for p, c, budget, q, witness in [
+        (.25, .30, 0, .30, .60), (.25, .30, .15, .45, .60),
+        (.25, .30, .25, .51, .76), (.25, .30, .40, .60, 1),
+        (.25, .30, .55, .60, 1), (.20, .32, 0, .36, .60),
+        (.50, 0, 0, 0, 0), (.50, 0, .5, .5, 1), (0, 0, 0, 1, 1),
+    ]:
+        # E = -budget. Ogni riga limita Q / Each row bounds Q by slope*lambda + offset.
+        lines = [((1-p)/2, (1-p-c)/2), (1-2*p, budget), (-p, 1-p-c+budget)]
+
+        def upper(lam):
+            return min(slope*lam + offset for slope, offset in lines)
+
+        # Il massimo del minimo cade a un estremo o a un incrocio.
+        # The lower envelope attains its maximum at an endpoint or a crossing.
+        candidates = [0, 1]
+        for i, (a, b) in enumerate(lines):
+            for d, e in lines[:i]:
+                if abs(a-d) > 1e-14:
+                    lam = (e-b)/(a-d)
+                    if 0 < lam < 1:
+                        candidates.append(lam)
+        check(max(map(upper, candidates)), q)
+        check(upper(witness), q)
+    print("10  Frontiera di cancellazione / Erasure boundary  OK")
+
+
+def spectra_and_rates():
+    """Pp. 83–96, 103–112. Dalle matrici ai tassi / From matrices to rates."""
+    for a, c, time, joint in [
+        (0, 1, 0, 0), (.1, .53100, .24904, .25723), (.2, .27807, .38335, .38909),
+        (.3, .11871, .46797, .47075), (.5, 0, .53100, .53100),
+    ]:
+        for t in (0, .1, .5):
+            vectors = np.array([[sqrt(1-t), sqrt(t)], [sqrt(1-t), -sqrt(t)]])
+            for weights in ([1-a, a], [a, 1-a]):
+                rho = vectors.T @ np.diag(weights) @ vectors
+                eig = np.linalg.eigvalsh(rho)
+                check(eig.sum(), 1)
+                check(eig.prod(), 4*t*(1-t)*a*(1-a))
+                rate = h(a) - entropy(eig)
+                if t == .1:
+                    check([1-h(a), h(a)*(1-h(t)), rate], [c, time, joint], 5e-6)
+                    if a == .1:
+                        check([abs(rho[0, 1]), eig[0], entropy(eig)],
+                              [.24, .033524, .211767], 5e-7)
+                else:
+                    check(rate, h(a) if t == 0 else 0)
+    local = h(.2)
+    check([local, 2*local], [.721928, 1.443856], 5e-7)
+    check([2-h(.1), h(.1)-1], [1.531004, -.531004], 5e-7)
+    print("11  Spettri, tassi e consumo netto / Spectra, rates and net consumption  OK")
+
+
+
 if __name__ == "__main__":
-    for run in (circuits, conversions, ideal, assisted, erasure, dephasing, transfer, contracts):
+    for run in (circuits, conversions, ideal, assisted, erasure, dephasing, transfer, contracts,
+                nested_teleportation, erasure_optima, spectra_and_rates):
         run()
 
