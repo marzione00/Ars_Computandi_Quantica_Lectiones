@@ -163,5 +163,125 @@ two=np.kron(state,state).reshape(2,2,2,2).transpose(0,2,1,3).reshape(4,4)
 branch=np.diag([0,1,1,0])@two
 close(np.linalg.norm(branch)**2,.32)
 close(branch[1:3,1:3]/sqrt(.32),np.eye(2)/sqrt(2))
-print("Modulo 12 · 8/8 OK · 146 slide · 24 lezioni")
 
+# Pp. 2–18. Reconstruct the second toss and distinguish the two error rates.
+pair_law = np.kron([.8, .2], [.8, .2])
+pairs = list(product((0, 1), repeat=2))
+decoded = [(0, y) for x, y in pairs]
+block_errors = [word != guess for word, guess in zip(pairs, decoded)]
+symbol_errors = [sum(x != y for x, y in zip(word, guess))
+                 for word, guess in zip(pairs, decoded)]
+close([np.dot(pair_law, block_errors), np.dot(pair_law, symbol_errors)/2],
+      [.20, .10])
+close([comb(4, k)*.8**(4-k)*.2**k for k in range(5)],
+      [.4096, .4096, .1536, .0256, .0016])
+close([top(4, 8)-top(4, 5), top(4, 8)-top(4, 4)], [.0768, .1792])
+
+# Pp. 19–54. Integer numerators for p = 1/5 avoid rounding the class weights.
+def exact_band(n, lo, hi):
+    numerator = sum(comb(n, k)*4**(n-k) for k in range(lo, hi+1))
+    return numerator / 5**n
+
+close([.8**10, .8**20], [.10737, .01153], 5e-6)
+close(.8**50, .0000143, 5e-8)
+close(-log2(.2)+log2(.8), 2)
+close([exact_band(10, k, k) for k in (1, 2, 3)],
+      [.268435, .301990, .201327], 5e-7)
+close(sum([.268435, .301990, .201327]), .771751936, 5e-7)
+printed(exact_band(10, 1, 3)-exact_band(10, 2, 2), .46976)
+printed([exact_band(n, n//10, 3*n//10) for n in (20, 50, 100)],
+        [.84413, .95070, .99161])
+printed(exact_band(20, 2, 6)-exact_band(20, 3, 5), .24601)
+words = sorted((x for x in range(1024) if 1 <= bin(x).count("1") <= 3),
+               key=lambda x: (bin(x).count("1"), x))
+assert len(words) == 175 and words[12] == int("0000000110", 2)
+assert format(words.index(6), "08b") == "00001100"
+assert format(len(words), "08b") == "10101111"
+close(1-exact_band(10, 1, 3), .228248064)
+close(top(10, 256), exact_band(10, 0, 3) + 80*4**6/5**10)
+close(top(10, 128), .7985954816)
+close(top(10, 256), .9126805504)
+close([.64/(n*.04**2) for n in (10000, 40000, 80000)], [.04, .01, .005])
+assert 10000*(h(.2)-.60-.08) > 419
+printed(log2(band(100, 10, 30)[0]), 85.36308)
+
+# Pp. 55–90. Compare the signal basis, eigenbasis and the projected state.
+close(rho, [[.68, .24], [.24, .32]])
+close(np.linalg.det(rho), .16)
+close((U.T@a)**2, (U.T@b)**2)
+close([.8**2+.2**2, 2*.8*.2, (.8**2+.2**2)**2], [.68, .32, .4624])
+printed([h(.32), h(.2)-h(.1)], [.90438, .25293])
+eig_rho = U.T@rho@U
+close(np.diag(np.kron(eig_rho, eig_rho)), pair_law)
+q_pair = np.trace(P@np.diag(pair_law))
+close(q_pair, .96)
+kept = P@phi
+close(np.vdot(kept, kept), q_pair)
+conditioned = kept/sqrt(q_pair)
+close(abs(conditioned)**2, [2/3, 1/6, 1/6, 0])
+close(abs(np.vdot(phi, conditioned))**2, q_pair)
+antisymmetric = np.array([0., 1., -1., 0.])/sqrt(2)
+close(P@antisymmetric, antisymmetric)
+close(antisymmetric@np.diag(antisymmetric**2)@antisymmetric, .5)
+printed([2**(-2*(h(.2)+.6)), 2**(-2*(h(.2)-.6))], [.16, .84449])
+for angle, expected in [(0, .8), (30, .65), (45, .5)]:
+    theta = np.deg2rad(angle)
+    direction = np.array([np.cos(theta), np.sin(theta)])
+    close(direction@eig_rho@direction, expected)
+
+# Pp. 91–108. Keep the phases, then compare the two fidelity tests.
+V4 = np.zeros((8, 16))
+V4[np.arange(5), [0, 1, 2, 4, 8]] = 1
+example = (np.eye(16)[1]+1j*np.eye(16)[8])/sqrt(2)
+close(V4@example, (np.eye(8)[1]+1j*np.eye(8)[4])/sqrt(2))
+close(V4.T@V4@example, example)
+close(V4.T@np.eye(8)[7], np.zeros(16))
+local_fidelities = []
+for x, y in product([a, b], repeat=2):
+    block = np.kron(U.T@x, U.T@y)
+    returned = P@projector(block)@P + abs(block[-1])**2*projector(np.eye(4)[0])
+    close(np.trace(returned), 1)
+    local_fidelities.append(np.vdot(block, returned@block).real)
+close(local_fidelities, [.9472]*4)
+close(np.mean(local_fidelities)-check_code(2, 3, 2), .04*.64)
+printed(top(4, 8)**2-top(4, 5)**2, .13173)
+close([1-sqrt(.9216), sqrt(1-.9216)], [.04, .28])
+assert top(4, 10)**2 < .90 <= top(4, 11)**2
+printed([top(4, 11)**2, top(5, 8)**2, .90-top(5, 16)**2],
+        [.94634, .60566, .01249])
+
+# Pp. 109–126. Finite block bounds and the distinction between the two tests.
+close(.995**2, .990025)
+assert 60955 < .8*80000
+for lo, hi, bits, log_dim, target in [(20, 60, 174, 173.01631, .999677),
+                                      (30, 50, 159, 158.88412, .937227)]:
+    dim, mass = band(200, lo, hi)
+    close(mass, exact_band(200, lo, hi))
+    printed(log2(dim), log_dim)
+    close(mass, target, 5e-7)
+    assert ceil(log2(dim)) == bits
+assert top(4, 8) < .90
+q16 = top(5, 16)
+assert .88 < q16**2 < .90 < q16 < .95
+close(.64/sqrt(10000), .0064)
+
+# Pp. 127–143. Independent diagonalization and count of available directions.
+plus = np.ones(2)/sqrt(2)
+source = (projector(a)+projector(plus))/2
+lam = np.linalg.eigvalsh(source)
+close(lam, [p, 1-p])
+close(-lam*np.log2(lam), [.405885, .194991], 5e-7)
+printed(h(.2)-h(p), .12105)
+printed(top(4, 8, p), .94194)
+qutrit = np.array([.5, .25, .25])
+close(np.sort(np.kron(qutrit, qutrit))[1:].sum(), 15/16)
+n_complete = sum(comb(20, k) for k in range(7))
+assert n_complete == 60460
+for m, extra in [(16, 5076), (17, 70612)]:
+    assert 2**m-n_complete == extra
+    close(top(20, 2**m), exact_band(20, 0, 6)+extra*4**13/5**20)
+assert top(20, 2**16)**2 < .90 < top(20, 2**17)**2
+close([abs(two[0, 0])**2, np.linalg.norm(branch)**2, abs(two[3, 3])**2],
+      [.64, .32, .04])
+
+print("Modulo 12 · 8/8 OK · 146 slide · 24 lezioni")
