@@ -135,8 +135,115 @@ def blocks():
     print("n=1000 -> 843 | P = %.8f | F = %.8f | P F = %.8f" % (p, f, p*f))
 
 
+def local_states():
+    """Pp. 10–17, 43–48. Check spectra, phases and the two deterministic branches."""
+    C = np.array([[2, 2], [1, -1]])/sqrt(10)
+    check(C.T @ C, np.array([[5, 3], [3, 5]])/10)
+    check(np.linalg.eigvalsh(C.T @ C), [.2, .8])
+    check([h(.01), h(.25), h(.25)-h(.2), 2*h(.2)],
+          [.08079, .81128, .08935, 1.44386], .000005)
+    eta = np.array([[0, sqrt(3)], [1j, 0]])/2
+    X = np.eye(2)[::-1]
+    check(eta @ eta.conj().T, np.diag([.75, .25]))
+    check(np.diag([1, -1j]) @ eta @ X.T, np.diag(np.sqrt([.75, .25])))
+    pair = np.diag(np.sqrt([.8, .2]))
+    swapped = X @ pair @ X
+    check(pair.T @ pair + swapped.T @ swapped, np.eye(2))
+    for op, correction in [(pair, np.eye(2)), (swapped, X)]:
+        branch = op / sqrt(2)
+        check(np.linalg.norm(branch)**2, .5)
+        check(correction @ branch @ correction.T / sqrt(.5), pair)
+    check(.4*np.eye(2)/2 + .6*np.diag([1, 0]), pair.T @ pair)
+    check(np.cumsum([.50, .25, .25])-np.cumsum([.45, .40, .15]), [.05, -.10, 0])
+    check(np.array([.8*.375, .2])/.5, [.6, .4])
+
+
+def coherent_branches():
+    """Pp. 27–32 and 51–68. Check relative phases and the conditional state."""
+    # The message register is retained. A minus sign only on 11 is observable.
+    decoder = np.kron(np.array([[1, 1], [1, -1]])/sqrt(2), np.eye(2))
+    decoder = decoder @ np.eye(4)[[0, 1, 3, 2]]
+    X, Z = np.eye(2)[::-1], np.diag([1, -1])
+    bell = np.array([1., 0, 0, 1])/sqrt(2)
+    coherent = sum(np.kron(np.eye(4)[i], decoder @ np.kron(U, np.eye(2)) @ bell)
+                   for i, U in [(0, np.eye(2)), (3, Z @ X)])/sqrt(2)
+    check(coherent, (np.eye(16)[0]+np.eye(16)[15])/sqrt(2))
+    s = np.array([.6, .8])
+    corrected = np.zeros((4, 4, 2))
+    for x in range(2):
+        for y in range(2):
+            A, B = (Z if x else np.eye(2)), (X if y else np.eye(2))
+            corrected[2*x+y, 2*x+y] = A @ B @ B @ A @ s/2
+    reordered = corrected.reshape(2, 2, 2, 2, 2).transpose(0, 2, 1, 3, 4)
+    check(reordered.ravel(), np.kron(np.kron(bell, bell), s))
+    attempts = np.array([.6**2, 2*.4*.6, .4**2])
+    check([sum(attempts[1:]), attempts @ np.arange(3)], [.64, .8])
+    amplitudes = np.kron(np.sqrt([.8, .2]), np.sqrt([.8, .2]))
+    middle = np.diag([0, 1, 1, 0]) @ np.diag(amplitudes)
+    check(np.linalg.norm(middle)**2, .32)
+    cnot = np.eye(4)[[0, 1, 3, 2]]
+    decoded = cnot @ middle @ cnot.T / sqrt(.32)
+    check(decoded, np.kron(np.eye(2)/sqrt(2), np.diag([0, 1])))
+    check(bell @ np.diag([.5, 0, 0, .5]) @ bell, .5)
+    check(log2(6)-log2(4), .58496, .000005)
+
+
+def finite_blocks():
+    """Pp. 71–119. Compare yields, exact costs, thresholds and fidelity."""
+    pk = np.array([comb(4, k)*.2**k*.8**(4-k) for k in range(5)])
+    after = pk @ [log2(comb(4, k)) for k in range(5)]
+    count_loss = -pk @ np.log2(pk)
+    check(after+count_loss, 4*h(.2))
+    check([after, count_loss, after-stats(4, 2)[0]],
+          [1.26745, 1.62026, .08985], .000005)
+    check([stats(5, 3)[1], stats(1000, 1)[0]/1000], [.256, .71556], .000005)
+    for m, target in [(50, .97467), (55, .95309), (56, .91956),
+                      (60, .87149), (65, .63791)]:
+        check(stats(100, m)[1], target, .000005)
+    for m, first in [(40, 9), (55, 14), (56, 15)]:
+        assert comb(100, first-1) < 2**m <= comb(100, first)
+        mass = sum(comb(100, k)*4**(100-k) for k in range(first, 101-first))
+        check(stats(100, m)[1], mass/5**100)
+    assert stats(100, 55)[1] >= .95 > stats(100, 56)[1]
+    assert 2**32 * 4**100 <= 5**100 < 2**33 * 4**100
+    # Same retained mass, different operational tasks (pp. 91–96).
+    psi = np.array([.8, .4, .4, .2])
+    truncated = np.array([.8, .4, 0., 0.])
+    q = truncated @ truncated
+    check([(psi @ (truncated/sqrt(q)))**2, (psi @ truncated)**2], [.8, .64])
+    check(np.array([.4096, .1024, .0256])/.896, np.array([16, 4, 1])/35)
+    assert sum(comb(20, k) for k in range(7)) == 60460
+    added = (2**16-60460)*.8**13*.2**7
+    check([stats(20, 16)[2]-added, added], [.91331, .00357], .000005)
+    assert stats(100, 84)[2] < .99 <= stats(100, 85)[2]
+    assert stats(10, 8)[2] < .95 <= stats(10, 9)[2]
+    check([.16/(10000*.05**2), .32+.68/2, .99*75-h(.99)-100*h(.2)],
+          [.0064, .66, 1.97640], .000005)
+
+
+def communication():
+    """Pp. 123–133. Resource costs, noisy dense coding and flagged erasures."""
+    assert 843*83 <= 700*100 < 844*83
+    check(np.array([842, 843, 844])*.83, [698.86, 699.69, 700.52])
+    terms = [-p*log2(p) for p in (.1, .9)]
+    check(terms, [.332193, .136803], .0000005)
+    channel = .9*np.eye(4) + .1*np.eye(4)[[2, 3, 0, 1]]
+    joint = channel/4
+    rows, cols = np.nonzero(joint)
+    independent = np.outer(joint.sum(axis=1), joint.sum(axis=0))
+    check(sum(joint[i,j]*log2(joint[i,j]/independent[i,j])
+              for i,j in zip(rows, cols)), 2-sum(terms))
+    arrivals = np.array([comb(4, k)*.75**k*.25**(4-k) for k in range(5)])
+    check([arrivals[3], 2*np.arange(5) @ arrivals, arrivals[4]], [.421875, 6, 81/256])
+
+
+
 if __name__ == "__main__":
     protocols()
     measurements()
     blocks()
-    print("Modulo 13 / Module 13 · OK")
+    local_states()
+    coherent_branches()
+    finite_blocks()
+    communication()
+    print("Modulo 13 / Module 13 · 7/7 OK · 136 slide · 24 lezioni")
