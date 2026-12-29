@@ -1,0 +1,1889 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+% Mantieni in memoria solo i disegni di questo modulo dopo la lettura dell'archivio.
+% Keep only this module's graphics in memory after reading the shared archive.
+\begingroup
+\def\ACQGraficiDiciassette{}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\def\ConservaComando#1{\global\let#1#1}
+\ConservaComando\Lingua
+\ConservaComando\Virgola
+\ConservaComando\Grafico
+\foreach \chiave in {square,parity,line,reverse,segments,quadrants,triangle,lift,three,cloud,bayes,costs,logloss,sigmoid,marginloss,ridge,pac,slice,split}{%
+  \expandafter\ConservaComando\csname grafico@m17:\chiave\endcsname}
+\endgroup
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{17}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell’angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{805}{677}{18}{azzurro}{\hyperlink{m17-003}{Contents}\qquad\hyperlink{m17-118}{Guide}}
+  \Scrivi[center]{1018}{677}{18}{azzurro}{\hyperlink{m17-119}{Exercises}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{m17-120}{Sources}}}
+\newcommand{\TitoloACQ}[1]{%
+  \Scrivi{50}{125}{48}{chiaro}{\TitoliACQ\adjustbox{max width=1170\ACQu}{\insertframetitle}}
+  \Scrivi{51}{183}{26}{secondario}{\adjustbox{max width=1170\ACQu}{#1}}}
+% Ogni riga ha uno strut di altezza esplicita, in unità della griglia.
+\newcolumntype{K}[1]{w{c}{#1\ACQu}}
+\newcommand{\Riga}[1]{\rule[-\dimexpr#1\ACQu/2-0.34em\relax]{0pt}{#1\ACQu}}
+\newcommand{\Voce}[1]{\textbf{\textcolor{chiaro}{#1}}}
+\newcommand{\Valore}[1]{\cellcolor{fondoA}\textcolor{azzurro}{#1}}
+\newcommand{\ValoreB}[1]{\cellcolor{fondoB}\textcolor{ambra}{#1}}
+\newcommand{\Colonna}[1]{{\Corpo{22.33}\bfseries\color{secondario}#1}}
+% \Tabella{x}{y}{corpo}{specifica colonne}{righe}
+\newcommand{\Tabella}[5]{%
+  \node[anchor=north west,font={\sffamily\Corpo{#3}},text=testo] at (#1,#2) {%
+    \setlength{\tabcolsep}{0pt}\setlength{\arrayrulewidth}{1.4\ACQu}%
+    \arrayrulecolor{griglia}\renewcommand{\arraystretch}{0.5}%
+    \begin{tabular}{#4}\hline #5\end{tabular}};}
+
+\newcommand{\TestoACQ}[3]{%
+  \node[anchor=center] at (#1,380) {\adjustbox{max totalheight=313\ACQu,max width=#2\ACQu}{%
+  \begin{minipage}{#2\ACQu}\raggedright\sffamily\color{testo}\Corpo{26}%
+  \setlength{\parskip}{1.7pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}\setlength{\arraycolsep}{3pt}%
+  #3\end{minipage}}};}
+\setbeameroption{hide notes}
+
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\tr}{\operatorname{Tr}}
+\newcommand{\blu}[1]{\textcolor{azzurro}{#1}}
+\newcommand{\oro}[1]{\textcolor{ambra}{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Damp}{\mathcal A}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\HH}{h_2}
+\newcommand{\lgd}{\log_2}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\Bell}{\Phi^+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\td}{\tfrac12\!}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Statistical learning and decision making},pdfauthor={Marzio De Corato, Danilo Bruschi},pdfsubject={Ars Computandi Quantica / Module 17},pdflang={en-US}}
+\begin{document}
+% SLIDE [m17-001] — Statistical learning and decision making
+\pdfbookmark[0]{Statistical learning and decision making}{m17.book1}
+\begin{frame}[label=m17-001]{Statistical learning and decision making}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 17\quad/\quad QUANTUM MACHINE LEARNING}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{870}{181}{345}
+\Scrivi{51}{275}{58}{chiaro}{\TitoliACQ Statistical learning\\\TitoliACQ \textcolor{azzurro}{and decision making}}
+\Scrivi{55}{442}{30}{testo}{From Bell pairs to predictions on new data}
+\Scrivi{55}{504}{24}{secondario}{Quantum and Post-Quantum Computing}
+\Scrivi{55}{555}{22}{azzurro}{\hyperlink{m17-003}{Module contents}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\note{Statistical learning and decision making}
+\end{frame}
+
+
+% CAPITOLO 01 — MEASUREMENTS AND LABELS
+% SLIDE [m17-002] — Two readings from a Bell pair
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[0]{Two readings from a Bell pair}{m17.book2}
+\begin{frame}[label=m17-002]{Two readings from a Bell pair}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\TitoloACQ{On page 105 of Module 16, a source distributed Bell pairs with two possible relative phases.}
+\TestoACQ{373}{640}{Suppose the source now records the phase of each pair. Alice and Bob both measure $X$ and plot the two outcomes $x_1,x_2$ as coordinates in a plane. Each trial lands at one of four vertices, even if the source prepares thousands of pairs.}
+\Grafico{m17:square}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We seek a rule that recovers the recorded sign from the two readings alone.}}
+\end{PaginaACQ}
+\note{On page 105 of Module 16, a source distributed Bell pairs with two possible relative phases.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-003] — Module contents
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{Module contents}{m17.book3}
+\begin{frame}[label=m17-003]{Module contents}
+\begin{PaginaACQ}
+\IntestazioneACQ{3}
+\TitoloACQ{A pair of signs connects the definition of a training example to the measurement of a circuit.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m17-002}{\mbox{\blu{02  Measurements and labels}}}\par\smallskip \strut \hyperlink{m17-016}{\mbox{\blu{16  Affine thresholds}}}\par\smallskip \strut \hyperlink{m17-028}{\mbox{\blu{28  Measuring errors}}}\par\smallskip \strut \hyperlink{m17-040}{\mbox{\blu{40  Bayes decisions}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m17-055}{\mbox{\blu{55  Logistic regression}}}\par\smallskip \strut \hyperlink{m17-067}{\mbox{\blu{67  The interaction term}}}\par\smallskip \strut \hyperlink{m17-079}{\mbox{\blu{79  Generalization}}}\par\smallskip \strut \hyperlink{m17-098}{\mbox{\blu{98  Independent testing}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m17-118}{\mbox{\blu{Reading guide}}}\qquad \hyperlink{m17-119}{\mbox{\blu{Exercises and solutions}}}\qquad \hyperlink{m17-120}{\mbox{\blu{References}}}}}
+\end{PaginaACQ}
+\note{A pair of signs connects the definition of a training example to the measurement of a circuit.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-004] — The preparation record
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{The preparation record}{m17.book4}
+\begin{frame}[label=m17-004]{The preparation record}
+\begin{PaginaACQ}
+\IntestazioneACQ{4}
+\TitoloACQ{Two orthogonal states with the same local statistics differ in the sign of their relative phase.}
+\TestoACQ{334.5}{563}{In the ordered basis $00,01,10,11$, with Alice’s qubit on the left, the source chooses a sign $y$ and prepares \[\ket{\Phi_y}=\frac{\ket{00}+y\ket{11}}{\sqrt2}.\] Each term has probability $1/2$ in the computational basis.}
+\TestoACQ{943.5}{565}{At each emission the source selects $+1$ with probability $0.9$ and $-1$ with probability $0.1$. Ignoring the record leaves the mixture \[\rho=0.9\proj{\Phi_+}+0.1\proj{\Phi_-}.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The record retains information that is lost when we observe only the computational basis outcomes.}}
+\end{PaginaACQ}
+\note{Two orthogonal states with the same local statistics differ in the sign of their relative phase.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-005] — Computational basis readings
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{Computational basis readings}{m17.book5}
+\begin{frame}[label=m17-005]{Computational basis readings}
+\begin{PaginaACQ}
+\IntestazioneACQ{5}
+\TitoloACQ{When both parties measure $Z$, the frequency of $00$ illustrates the meaning of a marginal probability.}
+\TestoACQ{334.5}{563}{We weight each preparation by its frequency and add the contributions. \[P(00)=0.9\cdot0.5+0.1\cdot0.5=0.5.\] Likewise $P(11)=0.5$, whereas $P(01)=P(10)=0$.}
+\TestoACQ{943.5}{565}{Among pairs that yield $00$, the expected fraction of positive preparations is \[P(+\mid00)=\frac{0.9\cdot0.5}{0.5}=0.9.\] The ratio is identical for $11$. For $01$ and $10$ the denominator vanishes and the ratio is undefined.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{After either possible outcome, the probability of a positive sign remains equal to its prior value.}}
+\end{PaginaACQ}
+\note{When both parties measure $Z$, the frequency of $00$ illustrates the meaning of a marginal probability.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-006] — Changing the measurement basis
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{Changing the measurement basis}{m17.book6}
+\begin{frame}[label=m17-006]{Changing the measurement basis}
+\begin{PaginaACQ}
+\IntestazioneACQ{6}
+\TitoloACQ{To measure $X$ we use eigenstates $\ket{+}$ and $\ket{-}$ with eigenvalues $+1$ and $-1$.}
+\TestoACQ{334.5}{563}{The two identities \[\ket0=\frac{\ket+ +\ket-}{\sqrt2},\qquad\ket1=\frac{\ket+ -\ket-}{\sqrt2}\] allow us to expand the tensor products in detector order.}
+\TestoACQ{943.5}{565}{The terms with exactly one minus sign change sign when we go from $00$ to $11$. \[\begin{aligned}2\ket{00}&=\ket{++}+\ket{+-}\\&\quad+\ket{-+}+\ket{--},\\2\ket{11}&=\ket{++}-\ket{+-}\\&\quad-\ket{-+}+\ket{--}.\end{aligned}\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Adding or subtracting these rows selects two outcomes at a time.}}
+\end{PaginaACQ}
+\note{To measure $X$ we use eigenstates $\ket{+}$ and $\ket{-}$ with eigenvalues $+1$ and $-1$.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-007] — The signs that survive addition
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{The signs that survive addition}{m17.book7}
+\begin{frame}[label=m17-007]{The signs that survive addition}
+\begin{PaginaACQ}
+\IntestazioneACQ{7}
+\TitoloACQ{The positive preparation cancels opposite signs, while the negative preparation cancels equal signs.}
+\TestoACQ{334.5}{563}{Adding the rows and dividing by $2\sqrt2$ gives \[\ket{\Phi_+}=\frac{\ket{++}+\ket{--}}{\sqrt2}.\] Outcomes $++$ and $--$ each have probability $1/2$ and product $+1$.}
+\TestoACQ{943.5}{565}{Subtracting the second row from the first and dividing by the same factor gives \[\ket{\Phi_-}=\frac{\ket{+-}+\ket{-+}}{\sqrt2}.\] Outcomes $+-$ and $-+$ each have probability $1/2$ and product $-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Both preparations satisfy $y=x_1x_2$. The product of the readings reveals the relative phase.}}
+\end{PaginaACQ}
+\note{The positive preparation cancels opposite signs, while the negative preparation cancels equal signs.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-008] — Probabilities of the four vertices
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{Probabilities of the four vertices}{m17.book8}
+\begin{frame}[label=m17-008]{Probabilities of the four vertices}
+\begin{PaginaACQ}
+\IntestazioneACQ{8}
+\TitoloACQ{We use letters A through D for the four pairs of readings and keep this order throughout.}
+\TestoACQ{334.5}{563}{To observe A, the source must prepare the positive sign and both readings must be positive. \[P(A)=0.9\cdot0.5=0.45.\] B requires the negative preparation, so $P(B)=0.1\cdot0.5=0.05$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccccc}\toprule
+\blu{$$} & \blu{$x_1$} & \blu{$x_2$} & \blu{$y$} & \blu{$P$}\\\midrule
+$A$ & $+1$ & $+1$ & $+1$ & $0.45$\\
+$B$ & $+1$ & $-1$ & $-1$ & $0.05$\\
+$C$ & $-1$ & $+1$ & $-1$ & $0.05$\\
+$D$ & $-1$ & $-1$ & $+1$ & $0.45$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A and D have total weight $0.90$, while B and C have weight $0.10$. Together they exhaust the possibilities.}}
+\end{PaginaACQ}
+\note{We use letters A through D for the four pairs of readings and keep this order throughout.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-009] — The limits of a single detector
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{The limits of a single detector}{m17.book9}
+\begin{frame}[label=m17-009]{The limits of a single detector}
+\begin{PaginaACQ}
+\IntestazioneACQ{9}
+\TitoloACQ{If communication with Bob stops, Alice retains the first coordinate of each point.}
+\TestoACQ{334.5}{563}{When $x_1=+1$, the possibilities are A and B. The probability of this reading is \[P(x_1=+1)=0.45+0.05=0.50.\] Within this group the positive fraction is $0.45/0.50=0.90$.}
+\TestoACQ{943.5}{565}{When $x_1=-1$, the possibilities are C and D. The positive case is now D and the fraction is again \[\frac{0.45}{0.05+0.45}=0.90.\] By symmetry between B and C, the same result holds for Bob’s reading alone.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The relationship between the two readings contains all the information needed to distinguish the preparations.}}
+\end{PaginaACQ}
+\note{If communication with Bob stops, Alice retains the first coordinate of each point.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-010] — A balanced sample for calculation
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{A balanced sample for calculation}{m17.book10}
+\begin{frame}[label=m17-010]{A balanced sample for calculation}
+\begin{PaginaACQ}
+\IntestazioneACQ{10}
+\TitoloACQ{To give equal weight to all four possible errors we construct a table with one row per vertex.}
+\TestoACQ{373}{640}{There are two positive and two negative examples. With weight $1/4$ per row, each class has mass $2/4=1/2$. This deliberate choice changes the evaluation problem.}
+\Grafico{m17:parity}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We will return to the source probabilities to see how much the assessment of the same rule can change.}}
+\end{PaginaACQ}
+\note{To give equal weight to all four possible errors we construct a table with one row per vertex.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-011] — Information available at prediction time
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{Information available at prediction time}{m17.book11}
+\begin{frame}[label=m17-011]{Information available at prediction time}
+\begin{PaginaACQ}
+\IntestazioneACQ{11}
+\TitoloACQ{During training the record supplies the correct answer for each pair of readings.}
+\TestoACQ{334.5}{563}{A \blu{labeled example} is a pair $(x,y)$ with $x=(x_1,x_2)$. A learning procedure uses a collection of examples to select a function $h$ from a family $\mathcal H$.}
+\TestoACQ{943.5}{565}{When a new $x$ arrives, the function returns $h(x)\in\{-1,+1\}$. Supplying the row of the record that contains $y$ would let the function read the very answer we want to evaluate.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The physical derivation gives us a reference rule against which to compare learned rules.}}
+\end{PaginaACQ}
+\note{During training the record supplies the correct answer for each pair of readings.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-012] — A constant prediction
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{A constant prediction}{m17.book12}
+\begin{frame}[label=m17-012]{A constant prediction}
+\begin{PaginaACQ}
+\IntestazioneACQ{12}
+\TitoloACQ{Before estimating any parameters we can assess how well a prediction works when it ignores both readings.}
+\TestoACQ{334.5}{563}{Consider $h_+(x)=+1$ for every input. On the balanced table this rule gets A and D right and misses B and C. Its error rate is \[\frac{0+1+1+0}{4}=\frac12.\]}
+\TestoACQ{943.5}{565}{For the source in Module 16, the same two mistakes have combined weight \[P(B)+P(C)=0.05+0.05=0.10.\] The rule correctly identifies nine out of ten preparations on average.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The constant rule misses every negative preparation, however rare those preparations may be.}}
+\end{PaginaACQ}
+\note{Before estimating any parameters we can assess how well a prediction works when it ignores both readings.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-013] — Expected frequency and observed count
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{Expected frequency and observed count}{m17.book13}
+\begin{frame}[label=m17-013]{Expected frequency and observed count}
+\begin{PaginaACQ}
+\IntestazioneACQ{13}
+\TitoloACQ{In a hundred independent emissions, the number of errors of the constant rule varies across trials.}
+\TestoACQ{334.5}{563}{The indicator $I_i$ equals one for a negative emission and zero otherwise. Since $I_i^2=I_i$, its variance is \[0.1-(0.1)^2=0.09.\]}
+\TestoACQ{943.5}{565}{For $K=\sum_{i=1}^{100}I_i$ we add the means and, by independence, the variances. \[\mathbb E K=100\cdot0.1=10,\qquad \mathrm{Var}(K)=9.\] The standard deviation is $\sqrt9=3$ emissions.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ten is the center of the count distribution. A particular block might contain thirteen.}}
+\end{PaginaACQ}
+\note{In a hundred independent emissions, the number of errors of the constant rule varies across trials.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-014] — Exercise 1. A different source
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{Exercise 1. A different source}{m17.book14}
+\begin{frame}[label=m17-014]{Exercise 1. A different source}
+\begin{PaginaACQ}
+\IntestazioneACQ{14}
+\TitoloACQ{The source now prepares the negative sign with probability $0.30$ and the positive sign with probability $0.70$.}
+\TestoACQ{334.5}{563}{Alice and Bob still measure $X$. Find the mass of each vertex and the probability of a negative phase when Alice reads $-1$ and Bob remains silent.}
+\TestoACQ{943.5}{565}{Compare the error rates of the always-positive rule and the product rule under ideal readings. Distinguish the emission weights from those of the four balanced rows.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{To compute the conditional probability, restrict the plane to the left column.\quad \hyperlink{m17-015}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{The source now prepares the negative sign with probability $0.30$ and the positive sign with probability $0.70$.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% SLIDE [m17-015] — Solution 1. The two outcomes in the left column
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND LABELS}
+\pdfbookmark[1]{Solution 1. The two outcomes in the left column}{m17.book15}
+\begin{frame}[label=m17-015]{Solution 1. The two outcomes in the left column}
+\begin{PaginaACQ}
+\IntestazioneACQ{15}
+\TitoloACQ{The preparation changes the relative frequencies of the diagonals and keeps both vertices on each diagonal equally likely.}
+\TestoACQ{334.5}{563}{From $0.70/2=0.35$ and $0.30/2=0.15$ we obtain \[P(A)=P(D)=0.35,\quad P(B)=P(C)=0.15.\] Conditioning on C or D gives $P(C\mid x_1=-1)=0.15/0.50=0.30$.}
+\TestoACQ{943.5}{565}{The constant rule misses B and C, so its error is $0.15+0.15=0.30$ on the source and $2/4=0.50$ on the table. The product agrees with the sign at every vertex and has zero error in both cases.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We next seek a family of rules that combines the readings with adjustable weights.\quad \hyperlink{m17-014}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The preparation changes the relative frequencies of the diagonals and keeps both vertices on each diagonal equally likely.\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.}
+\end{frame}
+
+% CAPITOLO 02 — AFFINE THRESHOLDS
+% SLIDE [m17-016] — A line as a decision boundary
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[0]{A line as a decision boundary}{m17.book16}
+\begin{frame}[label=m17-016]{A line as a decision boundary}
+\begin{PaginaACQ}
+\IntestazioneACQ{16}
+\TitoloACQ{A weighted sum of the readings represents a decision by two half-planes.}
+\TestoACQ{373}{640}{Assign point $x$ the affine score \[s(x)=w_1x_1+w_2x_2+b.\] Choose $+1$ for $s>0$ and $-1$ for $s\leq0$. With $w=(1,1)$ and $b=-1$ the boundary has equation $x_2=1-x_1$.}
+\Grafico{m17:line}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The line intercepts both axes at one and isolates A from the other three vertices.}}
+\end{PaginaACQ}
+\note{A weighted sum of the readings represents a decision by two half-planes.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-017] — Evaluating the four scores
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{Evaluating the four scores}{m17.book17}
+\begin{frame}[label=m17-017]{Evaluating the four scores}
+\begin{PaginaACQ}
+\IntestazioneACQ{17}
+\TitoloACQ{We keep the order of the balanced table to examine each decision separately.}
+\TestoACQ{334.5}{563}{In the first two cases $x_1=1$ and the constant term cancels it. \[\begin{aligned}s(A)&=1+1-1=1,\\s(B)&=1-1-1=-1.\end{aligned}\] The answers are positive for A and negative for B.}
+\TestoACQ{943.5}{565}{In the other two cases $x_1=-1$. \[\begin{aligned}s(C)&=-1+1-1=-1,\\s(D)&=-1-1-1=-3.\end{aligned}\] Both receive a negative prediction, although D belongs to the positive class.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The only error occurs at D, the point with the lowest score.}}
+\end{PaginaACQ}
+\note{We keep the order of the balanced table to examine each decision separately.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-018] — The intercept
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{The intercept}{m17.book18}
+\begin{frame}[label=m17-018]{The intercept}
+\begin{PaginaACQ}
+\IntestazioneACQ{18}
+\TitoloACQ{Writing $s=x_1+x_2-t$ lets us move the boundary without changing its slope.}
+\TestoACQ{334.5}{563}{The coordinate sums are $2,0,0,-2$. A threshold just below zero includes B and C among the positives. At exactly zero the two ties revert to the negative class.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccccc}\toprule
+\blu{$t$} & \blu{$h(A)$} & \blu{$h(B)$} & \blu{$h(C)$} & \blu{$h(D)$}\\\midrule
+$-3$ & $+$ & $+$ & $+$ & $+$\\
+$-1$ & $+$ & $+$ & $+$ & $-$\\
+$0$ & $+$ & $-$ & $-$ & $-$\\
+$2$ & $-$ & $-$ & $-$ & $-$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With equal weights, moving the threshold never reduces the number of errors below one.}}
+\end{PaginaACQ}
+\note{Writing $s=x_1+x_2-t$ lets us move the boundary without changing its slope.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-019] — Signed distance from the line
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{Signed distance from the line}{m17.book19}
+\begin{frame}[label=m17-019]{Signed distance from the line}
+\begin{PaginaACQ}
+\IntestazioneACQ{19}
+\TitoloACQ{The numerical value of a score also depends on the length of the weight vector.}
+\TestoACQ{334.5}{563}{The perpendicular projection is $x'=x-\alpha w$. Imposing $s(x')=0$ gives \[0=s(x)-\alpha w^\top w,\qquad \alpha=\frac{s(x)}{\norm w^2}.\] For $w\ne0$ the signed distance is $s(x)/\norm w$.}
+\TestoACQ{943.5}{565}{Here $\norm w=\sqrt{1^2+1^2}=\sqrt2$. A lies $1/\sqrt2\simeq0.7071$ from the line. The signed distance for D is $-3/\sqrt2\simeq-2.1213$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Doubling the weights and intercept doubles the score and leaves the distance unchanged.}}
+\end{PaginaACQ}
+\note{The numerical value of a score also depends on the length of the weight vector.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-020] — The margin of a labeled example
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{The margin of a labeled example}{m17.book20}
+\begin{frame}[label=m17-020]{The margin of a labeled example}
+\begin{PaginaACQ}
+\IntestazioneACQ{20}
+\TitoloACQ{Multiplying the score by $y$ relates the location of a point to its true class.}
+\TestoACQ{334.5}{563}{The functional margin is $m=ys$. A positive margin indicates agreement. A negative margin indicates an error. For $m=0$ the decision follows our tie convention.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$$} & \blu{$y$} & \blu{$s$} & \blu{ys}\\\midrule
+$A$ & $+1$ & $1$ & $1$\\
+$B$ & $-1$ & $-1$ & $1$\\
+$C$ & $-1$ & $-1$ & $1$\\
+$D$ & $+1$ & $-3$ & $-3$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At D the margin is negative and its magnitude is three times that of each positive margin.}}
+\end{PaginaACQ}
+\note{Multiplying the score by $y$ relates the location of a point to its true class.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-021] — A boundary that recovers D
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{A boundary that recovers D}{m17.book21}
+\begin{frame}[label=m17-021]{A boundary that recovers D}
+\begin{PaginaACQ}
+\IntestazioneACQ{21}
+\TitoloACQ{We can include D by selecting the opposite orientation of the normal vector.}
+\TestoACQ{373}{640}{Reverse the coordinate weights and retain $b=-1$. The new score is \[s'(x)=-x_1-x_2-1.\] The scores become $-3,-1,-1,1$.}
+\Grafico{m17:reverse}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The error moves from D to A. Their equal frequencies leave the risk unchanged.}}
+\end{PaginaACQ}
+\note{We can include D by selecting the opposite orientation of the normal vector.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-022] — The midpoint of two examples
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{The midpoint of two examples}{m17.book22}
+\begin{frame}[label=m17-022]{The midpoint of two examples}
+\begin{PaginaACQ}
+\IntestazioneACQ{22}
+\TitoloACQ{To see whether a different line can succeed, consider how an affine score behaves along a segment.}
+\TestoACQ{373}{640}{For $0\leq t\leq1$ and $u,v$ in the plane we expand \[s(tu+(1-t)v)=tw^\top u+(1-t)w^\top v+b.\] Splitting $b=tb+(1-t)b$ yields $t\,s(u)+(1-t)s(v)$.}
+\Grafico{m17:segments}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At $t=1/2$ the score of the midpoint is the arithmetic mean of the endpoint scores.}}
+\end{PaginaACQ}
+\note{To see whether a different line can succeed, consider how an affine score behaves along a segment.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-023] — Two diagonals and a common origin
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{Two diagonals and a common origin}{m17.book23}
+\begin{frame}[label=m17-023]{Two diagonals and a common origin}
+\begin{PaginaACQ}
+\IntestazioneACQ{23}
+\TitoloACQ{Both pairs of points in the same class have midpoint $O=(0,0)$.}
+\TestoACQ{334.5}{563}{To classify A and D correctly we need $s(A)>0$ and $s(D)>0$. Hence \[s(O)=\frac{s(A)+s(D)}2>0.\]}
+\TestoACQ{943.5}{565}{For B and C we need $s(B)\leq0$ and $s(C)\leq0$. Thus \[s(O)=\frac{s(B)+s(C)}2\leq0.\] A single value $s(O)=b$ would have to meet both conditions.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Every affine classifier makes at least one error. We have already constructed a rule that makes exactly one.}}
+\end{PaginaACQ}
+\note{Both pairs of points in the same class have midpoint $O=(0,0)$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-024] — The minimum error depends on the weights
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{The minimum error depends on the weights}{m17.book24}
+\begin{frame}[label=m17-024]{The minimum error depends on the weights}
+\begin{PaginaACQ}
+\IntestazioneACQ{24}
+\TitoloACQ{The diagonal argument forces at least one error while leaving the choice of vertex open.}
+\TestoACQ{334.5}{563}{Under the source weights each error costs at least $0.05$. To miss only B, assign a negative sign only to C. Choose $s=x_1-x_2+1$.}
+\TestoACQ{943.5}{565}{Substituting A, B, C, and D gives \[1-1+1=1,\quad 1+1+1=3,\] \[-1-1+1=-1,\quad -1+1+1=1.\] The positive prediction for B is the only mistake.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The minimum affine error is $0.05$ on the source and $0.25$ on the balanced table.}}
+\end{PaginaACQ}
+\note{The diagonal argument forces at least one error while leaving the choice of vertex open.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-025] — Selecting a rule from data
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{Selecting a rule from data}{m17.book25}
+\begin{frame}[label=m17-025]{Selecting a rule from data}
+\begin{PaginaACQ}
+\IntestazioneACQ{25}
+\TitoloACQ{Empirical risk minimization selects a rule with the smallest average loss on the sample.}
+\TestoACQ{334.5}{563}{With one example per vertex, the two lines that isolate A or D and the line that excludes C all score $1/4$. An algorithm that must return a single rule needs a way to resolve ties.}
+\TestoACQ{943.5}{565}{With 45 copies of A, 5 of B, 5 of C, and 45 of D, isolating A costs $45/100$. Excluding C costs $5/100$. The same distinct points lead to a different choice.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Counting repetitions gives each vertex its empirical weight.}}
+\end{PaginaACQ}
+\note{Empirical risk minimization selects a rule with the smallest average loss on the sample.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-026] — Exercise 2. Distance from the threshold
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{Exercise 2. Distance from the threshold}{m17.book26}
+\begin{frame}[label=m17-026]{Exercise 2. Distance from the threshold}
+\begin{PaginaACQ}
+\IntestazioneACQ{26}
+\TitoloACQ{On the balanced sample we use the score $s=2x_1-2x_2+2$.}
+\TestoACQ{334.5}{563}{Compute the four decisions and the signed distance of B from the boundary. Also determine the class of input $x=(0,1)$, which lies outside the training table.}
+\TestoACQ{943.5}{565}{Compare the result with the score on page 24. Determine which quantities change if we divide all coefficients by two.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Only the coordinate weights enter the norm.\quad \hyperlink{m17-027}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{On the balanced sample we use the score $s=2x_1-2x_2+2$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-027] — Solution 2. Rescaling the coefficients
+\renewcommand{\ParteCorrente}{AFFINE THRESHOLDS}
+\pdfbookmark[1]{Solution 2. Rescaling the coefficients}{m17.book27}
+\begin{frame}[label=m17-027]{Solution 2. Rescaling the coefficients}
+\begin{PaginaACQ}
+\IntestazioneACQ{27}
+\TitoloACQ{Substitution yields exactly twice the four values on page 24.}
+\TestoACQ{334.5}{563}{The scores $2,6,-2,2$ assign a positive sign to A, B, and D and a negative sign to C. For B we have \[d_B=\frac6{\sqrt{4+4}}=\frac3{\sqrt2}\simeq2.1213.\]}
+\TestoACQ{943.5}{565}{At $(0,1)$ the score is $0-2+2=0$, so we choose $-1$. Halving the coefficients takes us from $6/\sqrt8$ to $3/\sqrt2$ at B and from zero to zero on the boundary.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The decisions agree. To evaluate them we will distinguish errors by the class they affect.\quad \hyperlink{m17-026}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{Substitution yields exactly twice the four values on page 24.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% CAPITOLO 03 — MEASURING ERRORS
+% SLIDE [m17-028] — The confusion matrix
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[0]{The confusion matrix}{m17.book28}
+\begin{frame}[label=m17-028]{The confusion matrix}
+\begin{PaginaACQ}
+\IntestazioneACQ{28}
+\TitoloACQ{Return to $s=x_1+x_2-1$ and count the cases by true class and prediction.}
+\TestoACQ{334.5}{563}{Rows represent true classes and columns represent predictions. A falls in the first cell and D in the second. The lower left cell stays empty. B and C both fall in the lower right cell.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$y\backslash h$} & \blu{$+1$} & \blu{$-1$}\\\midrule
+$+1$ & $1\ (A)$ & $1\ (D)$\\
+$-1$ & $0$ & $2\ (B,C)$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The diagonal entries count correct predictions. Their sum is three.}}
+\end{PaginaACQ}
+\note{Return to $s=x_1+x_2-1$ and count the cases by true class and prediction.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-029] — Sample accuracy
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{Sample accuracy}{m17.book29}
+\begin{frame}[label=m17-029]{Sample accuracy}
+\begin{PaginaACQ}
+\IntestazioneACQ{29}
+\TitoloACQ{TP and TN count correctly identified positives and negatives. FP and FN count false positives and false negatives.}
+\TestoACQ{334.5}{563}{With $n=TP+TN+FP+FN$, accuracy is the fraction of correct answers. \[\frac{TP+TN}{n}=\frac{1+2}{4}=0.75.\]}
+\TestoACQ{943.5}{565}{The complementary fraction counts errors. \[\frac{FP+FN}{n}=\frac{0+1}{4}=0.25.\] The check $0.75+0.25=1$ uses the fact that we always assign a class.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Accuracy alone leaves the two off-diagonal cells indistinguishable.}}
+\end{PaginaACQ}
+\note{TP and TN count correctly identified positives and negatives. FP and FN count false positives and false negatives.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-030] — Precision and recall
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{Precision and recall}{m17.book30}
+\begin{frame}[label=m17-030]{Precision and recall}
+\begin{PaginaACQ}
+\IntestazioneACQ{30}
+\TitoloACQ{The two fractions share a numerator and refer to different populations.}
+\TestoACQ{334.5}{563}{Precision is computed among examples predicted positive. A is the only one, and its prediction is correct. \[P=\frac{TP}{TP+FP}=\frac1{1+0}=1.\]}
+\TestoACQ{943.5}{565}{Recall is computed among all actual positives. These are A and D, of which we identify the first. \[R=\frac{TP}{TP+FN}=\frac1{1+1}=0.5.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Every positive alert may be correct even when half of the cases escape detection.}}
+\end{PaginaACQ}
+\note{The two fractions share a numerator and refer to different populations.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-031] — Specificity and averaging across classes
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{Specificity and averaging across classes}{m17.book31}
+\begin{frame}[label=m17-031]{Specificity and averaging across classes}
+\begin{PaginaACQ}
+\IntestazioneACQ{31}
+\TitoloACQ{We assess recognition of negatives by the fraction of actual negatives that receive the correct class.}
+\TestoACQ{334.5}{563}{Specificity is \[T=\frac{TN}{TN+FP}=\frac2{2+0}=1.\] The false positive rate is its complement $1-T=0$.}
+\TestoACQ{943.5}{565}{Balanced accuracy gives equal weight to the recall of each class. \[\frac{R+T}2=\frac{0.5+1}2=0.75.\] It equals accuracy here because the two classes are equally likely.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This average also lets us compare performance when one class becomes rare.}}
+\end{PaginaACQ}
+\note{We assess recognition of negatives by the fraction of actual negatives that receive the correct class.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-032] — The F1 score
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{The F1 score}{m17.book32}
+\begin{frame}[label=m17-032]{The F1 score}
+\begin{PaginaACQ}
+\IntestazioneACQ{32}
+\TitoloACQ{When both precision and recall matter, their harmonic mean provides one possible summary.}
+\TestoACQ{334.5}{563}{For $P,R>0$, average the reciprocals and invert the result. \[F_1=\frac2{1/P+1/R}=\frac{2PR}{P+R}.\] Substitution gives $2/(1+2)=2/3$.}
+\TestoACQ{943.5}{565}{Expressing the reciprocals as counts and multiplying through by TP yields \[F_1=\frac{2TP}{2TP+FP+FN}=\frac{2}{2+0+1}.\] Correctly identified negatives do not enter this formula.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The metric we select determines which aspects of the prediction we retain for comparison.}}
+\end{PaginaACQ}
+\note{When both precision and recall matter, their harmonic mean provides one possible summary.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-033] — Fractions with zero denominators
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{Fractions with zero denominators}{m17.book33}
+\begin{frame}[label=m17-033]{Fractions with zero denominators}
+\begin{PaginaACQ}
+\IntestazioneACQ{33}
+\TitoloACQ{An always-negative classifier leaves us unable to estimate precision from the table.}
+\TestoACQ{334.5}{563}{Here $TP=FP=0$ and $TN=FN=2$. Precision would require $0/0$. We mark it as undefined and report the number of positive predictions alongside it.}
+\TestoACQ{943.5}{565}{Recall is $0/2=0$. The count definition of F1 yields $0/(0+0+2)=0$. If there were also no actual positives, that denominator would vanish as well.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{When software returns zero by convention, report how it handles undefined cases.}}
+\end{PaginaACQ}
+\note{An always-negative classifier leaves us unable to estimate precision from the table.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-034] — A rare class in the population
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{A rare class in the population}{m17.book34}
+\begin{frame}[label=m17-034]{A rare class in the population}
+\begin{PaginaACQ}
+\IntestazioneACQ{34}
+\TitoloACQ{Compare two rules on the source with ten percent negative preparations.}
+\TestoACQ{334.5}{563}{The positive constant has accuracy $0.90$, recall $1$, and specificity $0$. Balanced accuracy drops to $(1+0)/2=0.50$.}
+\TestoACQ{943.5}{565}{The line that isolates A misses D. Its accuracy is $1-0.45=0.55$. It identifies half of the positives and all negatives, with mean $(0.5+1)/2=0.75$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The metrics rank the rules in opposite order because they weight negatives differently.}}
+\end{PaginaACQ}
+\note{Compare two rules on the source with ten percent negative preparations.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-035] — Loss on a single prediction
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{Loss on a single prediction}{m17.book35}
+\begin{frame}[label=m17-035]{Loss on a single prediction}
+\begin{PaginaACQ}
+\IntestazioneACQ{35}
+\TitoloACQ{Loss is the number assigned to a pair consisting of a prediction and its true value.}
+\TestoACQ{334.5}{563}{Zero-one loss charges one unit per mistake. \[\ell(a,y)=\mathbf1\{a\ne y\}.\] For the line that isolates A the vector of losses is $(0,0,0,1)$.}
+\TestoACQ{943.5}{565}{Empirical risk is the sample mean \[\widehat L_n(h)=\frac1n\sum_{i=1}^n\ell(h(x_i),y_i).\] On the four vertices it equals $1/4$. This definition extends to other losses.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Loss refers to a single example, while risk averages losses.}}
+\end{PaginaACQ}
+\note{Loss is the number assigned to a pair consisting of a prediction and its true value.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-036] — Population risk
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{Population risk}{m17.book36}
+\begin{frame}[label=m17-036]{Population risk}
+\begin{PaginaACQ}
+\IntestazioneACQ{36}
+\TitoloACQ{A new example $(X,Y)$ follows a joint distribution denoted by $\mathcal D$.}
+\TestoACQ{334.5}{563}{For a fixed rule we define \[L(h)=\mathbb E_{\mathcal D}[\ell(h(X),Y)].\] Under zero-one loss this mean is the probability of misclassifying a new observation.}
+\TestoACQ{943.5}{565}{On a finite set we sum the weighted losses. For the line that isolates A, under the source, this gives \[0.45\cdot0+0.05\cdot0+0.05\cdot0+0.45\cdot1=0.45.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The balanced table targets a different objective when future data follow the source distribution.}}
+\end{PaginaACQ}
+\note{A new example $(X,Y)$ follows a joint distribution denoted by $\mathcal D$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-037] — The cost of missing a preparation
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{The cost of missing a preparation}{m17.book37}
+\begin{frame}[label=m17-037]{The cost of missing a preparation}
+\begin{PaginaACQ}
+\IntestazioneACQ{37}
+\TitoloACQ{Suppose a false positive costs three units and a false negative costs one.}
+\TestoACQ{334.5}{563}{The rule that excludes C misses B, with average cost $3\cdot0.05=0.15$. The rule that isolates A misses D, with average cost $1\cdot0.45=0.45$.}
+\TestoACQ{943.5}{565}{The positive constant misses B and C. Its cost is $3(0.05+0.05)=0.30$. Both the frequency and severity of an error contribute to the cost.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{All three costs are measured in units of loss per emission.}}
+\end{PaginaACQ}
+\note{Suppose a false positive costs three units and a false negative costs one.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-038] — Exercise 3. Twenty cases to assess
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{Exercise 3. Twenty cases to assess}{m17.book38}
+\begin{frame}[label=m17-038]{Exercise 3. Twenty cases to assess}
+\begin{PaginaACQ}
+\IntestazioneACQ{38}
+\TitoloACQ{Of twenty cases, eight are actual positives. A classifier issues ten positive alerts, six of which are correct.}
+\TestoACQ{334.5}{563}{Reconstruct the four cells of the matrix. Compute accuracy, precision, recall, and F1.}
+\TestoACQ{943.5}{565}{Assign cost three to a false positive and one to a false negative. Compute the average cost and compare it with the always-negative rule.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The number of actual positives determines the number of missed cases.\quad \hyperlink{m17-039}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Of twenty cases, eight are actual positives. A classifier issues ten positive alerts, six of which are correct.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-039] — Solution 3. An error that costs three times as much
+\renewcommand{\ParteCorrente}{MEASURING ERRORS}
+\pdfbookmark[1]{Solution 3. An error that costs three times as much}{m17.book39}
+\begin{frame}[label=m17-039]{Solution 3. An error that costs three times as much}
+\begin{PaginaACQ}
+\IntestazioneACQ{39}
+\TitoloACQ{The ten alerts give $TP=6$ and $FP=10-6=4$.}
+\TestoACQ{334.5}{563}{Of eight positives the rule misses $FN=8-6=2$. This leaves $TN=20-6-4-2=8$. Thus \[\frac{6+8}{20}=0.70,\quad P=\frac6{10},\quad R=\frac68,\] \[F_1=\frac{12}{12+4+2}=\frac23.\]}
+\TestoACQ{943.5}{565}{Cost per case is $(3\cdot4+2)/20=0.70$. Declaring all cases negative would cost eight missed cases, or $8/20=0.40$, with accuracy $12/20=0.60$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{To choose the least costly decision we will use the class probabilities for each input.\quad \hyperlink{m17-038}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The ten alerts give $TP=6$ and $FP=10-6=4$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% CAPITOLO 04 — BAYES DECISIONS
+% SLIDE [m17-040] — A continuous input distribution
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[0]{A continuous input distribution}{m17.book40}
+\begin{frame}[label=m17-040]{A continuous input distribution}
+\begin{PaginaACQ}
+\IntestazioneACQ{40}
+\TitoloACQ{Extend the parity problem to two independent, dimensionless real readings uniformly distributed between $-1$ and $1$.}
+\TestoACQ{373}{640}{The square has area four. Each quadrant has area one and therefore probability $1/4$. The ideal sign $y_*$ equals $+1$ if $x_1x_2>0$ and $-1$ otherwise. The axes have probability zero.}
+\Grafico{m17:quadrants}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The square is a statistical model for this study. Each Pauli measurement had only two possible readings.}}
+\end{PaginaACQ}
+\note{Extend the parity problem to two independent, dimensionless real readings uniformly distributed between $-1$ and $1$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-041] — Noise in the label record
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{Noise in the label record}{m17.book41}
+\begin{frame}[label=m17-041]{Noise in the label record}
+\begin{PaginaACQ}
+\IntestazioneACQ{41}
+\TitoloACQ{Introduce a transcription error independent of the coordinates.}
+\TestoACQ{334.5}{563}{For each example draw a sign $F$ with $P(F=-1)=0.10$ and $P(F=1)=0.90$. The record contains $Y=F y_*$. Write $p(x)$ for the conditional probability $P(Y=+1\mid X=x)$.}
+\TestoACQ{943.5}{565}{If $y_*=+1$, we need $F=1$, so $p=0.90$. If $y_*=-1$, we need $F=-1$ and $p=0.10$. Averaging gives \[P(Y=+1)=0.5\cdot0.9+0.5\cdot0.1=0.5.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The same flip probability in both classes preserves the balance of the population.}}
+\end{PaginaACQ}
+\note{Introduce a transcription error independent of the coordinates.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-042] — The Bayes decision
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{The Bayes decision}{m17.book42}
+\begin{frame}[label=m17-042]{The Bayes decision}
+\begin{PaginaACQ}
+\IntestazioneACQ{42}
+\TitoloACQ{For a given input we can compare the average costs of the two answers before observing the label.}
+\TestoACQ{373}{640}{Under zero-one loss a positive decision costs $1-p$ on average, while a negative decision costs $p$. The first cost is smaller when $1-p<p$, or $p>1/2$.}
+\Grafico{m17:bayes}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With equal costs the Bayes rule chooses the more likely class and breaks ties in favor of the negative class.}}
+\end{PaginaACQ}
+\note{For a given input we can compare the average costs of the two answers before observing the label.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-043] — Irreducible risk
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{Irreducible risk}{m17.book43}
+\begin{frame}[label=m17-043]{Irreducible risk}
+\begin{PaginaACQ}
+\IntestazioneACQ{43}
+\TitoloACQ{The minimum conditional loss is $\min(p,1-p)$. Its average over the inputs is the Bayes risk.}
+\TestoACQ{334.5}{563}{In the positive quadrants the minimum is $1-0.90=0.10$. In the negative quadrants it is $0.10$. Weighting both regions gives \[L^*=0.5\cdot0.1+0.5\cdot0.1=0.1.\]}
+\TestoACQ{943.5}{565}{If a different rule chooses the opposite sign on a region of mass $r$, it pays $0.9$ there instead of $0.1$. Thus \[L=0.1(1-r)+0.9r=0.1+0.8r.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Even exact knowledge of the ideal sign leaves uncertainty about transcription.}}
+\end{PaginaACQ}
+\note{The minimum conditional loss is $\min(p,1-p)$. Its average over the inputs is the Bayes risk.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-044] — The error area of the linear boundary
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{The error area of the linear boundary}{m17.book44}
+\begin{frame}[label=m17-044]{The error area of the linear boundary}
+\begin{PaginaACQ}
+\IntestazioneACQ{44}
+\TitoloACQ{In the continuous square, the rule $x_1+x_2>1$ selects a triangle in the first quadrant.}
+\TestoACQ{373}{640}{The triangle has unit legs and area $1/2$. The positive quadrants have total area two. The boundary misses area $2-1/2=3/2$ and produces no false positives relative to the ideal sign.}
+\Grafico{m17:triangle}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Dividing by four gives $r=3/8$. Against noisy labels the risk rises to $0.1+0.8(3/8)=0.4$.}}
+\end{PaginaACQ}
+\note{In the continuous square, the rule $x_1+x_2>1$ selects a triangle in the first quadrant.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-045] — The threshold under asymmetric costs
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{The threshold under asymmetric costs}{m17.book45}
+\begin{frame}[label=m17-045]{The threshold under asymmetric costs}
+\begin{PaginaACQ}
+\IntestazioneACQ{45}
+\TitoloACQ{Let $c_+$ be the cost of a false positive and $c_-$ the cost of a false negative, both strictly positive.}
+\TestoACQ{373}{640}{A positive decision is preferable when \[c_+(1-p)<c_-p.\] Rearranging gives $c_+<(c_++c_-)p$, so the threshold is $c_+/(c_++c_-)$.}
+\Grafico{m17:costs}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With costs three and one, the threshold is $3/4$. The values $0.1$ and $0.9$ remain on opposite sides.}}
+\end{PaginaACQ}
+\note{Let $c_+$ be the cost of a false positive and $c_-$ the cost of a false negative, both strictly positive.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-046] — An intermediate probability
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{An intermediate probability}{m17.book46}
+\begin{frame}[label=m17-046]{An intermediate probability}
+\begin{PaginaACQ}
+\IntestazioneACQ{46}
+\TitoloACQ{Consider another measurement region where seven records out of ten are positive on average.}
+\TestoACQ{334.5}{563}{With unit costs, a positive answer costs $1-0.70=0.30$ and a negative one costs $0.70$. The positive decision is preferable.}
+\TestoACQ{943.5}{565}{If a false positive costs three, the first mean rises to $3\cdot0.30=0.90$. The second remains $0.70$. The negative decision saves an average of $0.90-0.70=0.20$ units per case.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This example requires an intermediate probability that does not occur in the uniform flip model.}}
+\end{PaginaACQ}
+\note{Consider another measurement region where seven records out of ten are positive on average.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-047] — Predicting a real quantity
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{Predicting a real quantity}{m17.book47}
+\begin{frame}[label=m17-047]{Predicting a real quantity}
+\begin{PaginaACQ}
+\IntestazioneACQ{47}
+\TitoloACQ{So far we have asked the model to choose a sign. We can also ask it to estimate the mean of $Y$.}
+\TestoACQ{334.5}{563}{For a real prediction $f$ we use squared loss $\ell=(f-Y)^2/2$. If $Y=+1$ and $f=0.6$, the cost is $(0.6-1)^2/2=0.08$.}
+\TestoACQ{943.5}{565}{At the same input, if $Y=-1$ the cost is $(0.6+1)^2/2=1.28$. For $p=0.9$ the expected cost is \[0.9\cdot0.08+0.1\cdot1.28=0.20.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The factor of one half simplifies differentiation and leaves the optimal prediction unchanged.}}
+\end{PaginaACQ}
+\note{So far we have asked the model to choose a sign. We can also ask it to estimate the mean of $Y$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-048] — The conditional mean as a minimizer
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{The conditional mean as a minimizer}{m17.book48}
+\begin{frame}[label=m17-048]{The conditional mean as a minimizer}
+\begin{PaginaACQ}
+\IntestazioneACQ{48}
+\TitoloACQ{At a fixed input, let $\mu=\mathbb E[Y\mid X=x]=p-(1-p)=2p-1$.}
+\TestoACQ{334.5}{563}{Since $Y^2=1$, expanding the square gives \[\begin{aligned}2L_x(f)&=f^2-2f\mu+1\\&=(f-\mu)^2+1-\mu^2.\end{aligned}\] The first term vanishes only at $f=\mu$.}
+\TestoACQ{943.5}{565}{For $p=0.9$ we obtain $\mu=0.8$ and minimum loss $(1-0.64)/2=0.18$. Returning to $f=0.6$ increases the loss by \[(0.6-0.8)^2/2=0.02.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The total $0.18+0.02=0.20$ agrees with the calculation over the two outcomes.}}
+\end{PaginaACQ}
+\note{At a fixed input, let $\mu=\mathbb E[Y\mid X=x]=p-(1-p)=2p-1$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-049] — Logarithmic loss
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{Logarithmic loss}{m17.book49}
+\begin{frame}[label=m17-049]{Logarithmic loss}
+\begin{PaginaACQ}
+\IntestazioneACQ{49}
+\TitoloACQ{A probability forecast $q$ assigns probability $q$ to the positive sign and $1-q$ to the negative sign.}
+\TestoACQ{334.5}{563}{Measure the cost of an outcome in nats by the negative natural logarithm of its assigned probability. For $Y=+1$ we find \[-\ln0.9\simeq0.10536,\quad -\ln0.6\simeq0.51083.\]}
+\TestoACQ{943.5}{565}{For $Y=-1$ the costs become \[-\ln0.1\simeq2.30259,\quad -\ln0.4\simeq0.91629.\] Giving zero probability to an outcome that occurs incurs infinite loss.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Very different probability forecasts can lead to the same positive decision.}}
+\end{PaginaACQ}
+\note{A probability forecast $q$ assigns probability $q$ to the positive sign and $1-q$ to the negative sign.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-050] — Minimizing logarithmic loss
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{Minimizing logarithmic loss}{m17.book50}
+\begin{frame}[label=m17-050]{Minimizing logarithmic loss}
+\begin{PaginaACQ}
+\IntestazioneACQ{50}
+\TitoloACQ{For $0<p,q<1$ the conditional mean is $C(q)=-p\ln q-(1-p)\ln(1-q)$.}
+\TestoACQ{373}{640}{Differentiating both terms yields \[C'(q)=-\frac pq+\frac{1-p}{1-q}=\frac{q-p}{q(1-q)}.\] The denominator is positive, so the cost decreases up to $p$ and then increases.}
+\Grafico{m17:logloss}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The minimum occurs at $q=p$. For $p=0$ or $1$ the corresponding minimum lies at the endpoint.}}
+\end{PaginaACQ}
+\note{For $0<p,q<1$ the conditional mean is $C(q)=-p\ln q-(1-p)\ln(1-q)$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-051] — The cost of an inaccurate probability
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{The cost of an inaccurate probability}{m17.book51}
+\begin{frame}[label=m17-051]{The cost of an inaccurate probability}
+\begin{PaginaACQ}
+\IntestazioneACQ{51}
+\TitoloACQ{In the positive quadrant the true probability is $0.9$. Compare the forecasts from page 49.}
+\TestoACQ{334.5}{563}{The accurate forecast costs, on average, \[C(0.9)\simeq0.9\cdot0.10536+0.1\cdot2.30259\] \[\simeq0.32508\ \mathrm{nat}.\]}
+\TestoACQ{943.5}{565}{The second forecast costs \[C(0.6)\simeq0.9\cdot0.51083+0.1\cdot0.91629\] \[\simeq0.55137\ \mathrm{nat}.\] The difference, calculated before rounding, is about $0.22629$ nats.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Both decisions have zero-one risk $0.1$. Logarithmic loss distinguishes the two estimates.}}
+\end{PaginaACQ}
+\note{In the positive quadrant the true probability is $0.9$. Compare the forecasts from page 49.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-052] — The connection with relative entropy
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{The connection with relative entropy}{m17.book52}
+\begin{frame}[label=m17-052]{The connection with relative entropy}
+\begin{PaginaACQ}
+\IntestazioneACQ{52}
+\TitoloACQ{Subtract the optimal cost $C(p)$ from $C(q)$ and collect terms with the same weight.}
+\TestoACQ{334.5}{563}{Using the logarithm of a quotient yields \[C(q)-C(p)=p\ln\frac pq+(1-p)\ln\frac{1-p}{1-q}.\] This is the relative entropy between the two Bernoulli distributions in nats.}
+\TestoACQ{943.5}{565}{To convert it to bits divide by $\ln2$. In our example the excess is \[\frac{0.22629}{0.69315}\simeq0.32647\ \mathrm{bit}.\] Nonnegativity also follows from the minimum established on page 50.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The discrepancy between predictions now has a quantitative interpretation in terms of information.}}
+\end{PaginaACQ}
+\note{Subtract the optimal cost $C(p)$ from $C(q)$ and collect terms with the same weight.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-053] — Exercise 4. Decisions and probabilities
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{Exercise 4. Decisions and probabilities}{m17.book53}
+\begin{frame}[label=m17-053]{Exercise 4. Decisions and probabilities}
+\begin{PaginaACQ}
+\IntestazioneACQ{53}
+\TitoloACQ{At a fixed input the probability of the positive class is $0.75$.}
+\TestoACQ{334.5}{563}{A false positive costs three units and a false negative costs one. Compute the conditional costs of both decisions and apply our tie convention.}
+\TestoACQ{943.5}{565}{Find the best real prediction of the signs under squared loss and the best probability under logarithmic loss. Explain why the answers differ.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The first prediction is a sign, the second is a mean, and the third is a probability.\quad \hyperlink{m17-054}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{At a fixed input the probability of the positive class is $0.75$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-054] — Solution 4. A threshold of three quarters
+\renewcommand{\ParteCorrente}{BAYES DECISIONS}
+\pdfbookmark[1]{Solution 4. A threshold of three quarters}{m17.book54}
+\begin{frame}[label=m17-054]{Solution 4. A threshold of three quarters}
+\begin{PaginaACQ}
+\IntestazioneACQ{54}
+\TitoloACQ{Given $p=0.75$, $c_+=3$, and $c_-=1$, determine the decision and the two optimal forecasts.}
+\TestoACQ{334.5}{563}{A positive answer costs $3(1-0.75)=0.75$ and a negative answer costs $1\cdot0.75=0.75$. We choose the negative sign by convention, at the same risk as the other choice.}
+\TestoACQ{943.5}{565}{Under squared loss on signs the minimum occurs at $2\cdot0.75-1=0.50$. Under logarithmic loss the optimal probability is $q=0.75$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A negative decision is compatible with a positive class probability above one half.\quad \hyperlink{m17-053}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{Given $p=0.75$, $c_+=3$, and $c_-=1$, determine the decision and the two optimal forecasts.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% CAPITOLO 05 — LOGISTIC REGRESSION
+% SLIDE [m17-055] — From score to probability
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[0]{From score to probability}{m17.book55}
+\begin{frame}[label=m17-055]{From score to probability}
+\begin{PaginaACQ}
+\IntestazioneACQ{55}
+\TitoloACQ{Logistic regression equates a real score to the logarithm of the odds of the two signs.}
+\TestoACQ{373}{640}{Set $s=\ln(q/(1-q))$. Exponentiating and rearranging gives \[e^s(1-q)=q,\qquad q=\frac{e^s}{1+e^s}.\] Dividing by $e^s$ yields the sigmoid $\sigma(s)=1/(1+e^{-s})$.}
+\Grafico{m17:sigmoid}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A zero score corresponds to probability one half. Reversing the sign exchanges the two probabilities.}}
+\end{PaginaACQ}
+\note{Logistic regression equates a real score to the logarithm of the odds of the two signs.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-056] — Three values of the sigmoid
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{Three values of the sigmoid}{m17.book56}
+\begin{frame}[label=m17-056]{Three values of the sigmoid}
+\begin{PaginaACQ}
+\IntestazioneACQ{56}
+\TitoloACQ{The positive and negative probabilities sum to one for any finite score.}
+\TestoACQ{334.5}{563}{For $s=\ln9$ we have $e^{-s}=1/9$, so $\sigma(s)=9/10$. For $s=0$ we obtain $1/(1+1)=1/2$. For $s=-\ln9$ we obtain $1/(1+9)=1/10$.}
+\TestoACQ{943.5}{565}{In general \[1-\sigma(s)=\frac{e^{-s}}{1+e^{-s}}=\frac1{1+e^s}=\sigma(-s).\] Thus the probability assigned to the observed sign $y$ can be written as $\sigma(ys)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The margin $ys$ combines both cases of the probability forecast.}}
+\end{PaginaACQ}
+\note{The positive and negative probabilities sum to one for any finite score.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-057] — Logistic loss as a function of the margin
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{Logistic loss as a function of the margin}{m17.book57}
+\begin{frame}[label=m17-057]{Logistic loss as a function of the margin}
+\begin{PaginaACQ}
+\IntestazioneACQ{57}
+\TitoloACQ{Substitute the sigmoid into the logarithmic loss of the observed outcome.}
+\TestoACQ{373}{640}{For $m=ys$ we obtain \[\ell(m)=-\ln\sigma(m)=\ln(1+e^{-m}).\] At zero margin the cost is $\ln2\simeq0.69315$ nats for either sign.}
+\Grafico{m17:marginloss}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A large negative margin incurs a large loss even though classification counts a single error.}}
+\end{PaginaACQ}
+\note{Substitute the sigmoid into the logarithmic loss of the observed outcome.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-058] — The cost of the line on the four vertices
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{The cost of the line on the four vertices}{m17.book58}
+\begin{frame}[label=m17-058]{The cost of the line on the four vertices}
+\begin{PaginaACQ}
+\IntestazioneACQ{58}
+\TitoloACQ{The margins are $1,1,1,-3$. The fourth vertex contributes heavily to the average loss.}
+\TestoACQ{334.5}{563}{For each of the first three vertices the cost is $\ln(1+e^{-1})\simeq0.31326$. For D it is $\ln(1+e^3)\simeq3.04859$.}
+\TestoACQ{943.5}{565}{Adding before rounding gives \[\frac{3\ln(1+e^{-1})+\ln(1+e^3)}4\simeq0.99709.\] A constant zero score would cost $0.69315$ nats.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Improving accuracy from fifty to seventy-five percent can increase logarithmic loss.}}
+\end{PaginaACQ}
+\note{The margins are $1,1,1,-3$. The fourth vertex contributes heavily to the average loss.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-059] — A parameter for the product of the readings
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{A parameter for the product of the readings}{m17.book59}
+\begin{frame}[label=m17-059]{A parameter for the product of the readings}
+\begin{PaginaACQ}
+\IntestazioneACQ{59}
+\TitoloACQ{Use the product $z=x_1x_2$ suggested by the Bell measurements as the input to the regression.}
+\TestoACQ{334.5}{563}{On the clean sample each vertex satisfies $z=y$. For $s=wz$ the margin is $ywz=wy^2=w$. The mean over the four vertices reduces to \[J(w)=\ln(1+e^{-w}).\]}
+\TestoACQ{943.5}{565}{For $w=0$ all points receive probability $1/2$. For $w=1$ each receives correct-class probability $\sigma(1)\simeq0.73106$. The decision is already correct for every $w>0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The parameter determines confidence in the answer even after every sign is correct.}}
+\end{PaginaACQ}
+\note{Use the product $z=x_1x_2$ suggested by the Bell measurements as the input to the regression.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-060] — The derivative of the average loss
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{The derivative of the average loss}{m17.book60}
+\begin{frame}[label=m17-060]{The derivative of the average loss}
+\begin{PaginaACQ}
+\IntestazioneACQ{60}
+\TitoloACQ{To work through one update by hand we keep the dependence on $z$ explicit.}
+\TestoACQ{334.5}{563}{The derivative of $e^{-ywz}$ with respect to $w$ is $-yz\,e^{-ywz}$. By the chain rule \[\frac{d\ell}{dw}=\frac{-yz\,e^{-ywz}}{1+e^{-ywz}}=\frac{-yz}{1+e^{ywz}}.\]}
+\TestoACQ{943.5}{565}{At $w=0$ the denominator is two. Each of the four examples satisfies $yz=1$, so \[J'(0)=\frac14\left(-\frac12-\frac12-\frac12-\frac12\right)=-\frac12.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The negative derivative indicates that a small increase in weight reduces the loss.}}
+\end{PaginaACQ}
+\note{To work through one update by hand we keep the dependence on $z$ explicit.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-061] — The first descent step
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{The first descent step}{m17.book61}
+\begin{frame}[label=m17-061]{The first descent step}
+\begin{PaginaACQ}
+\IntestazioneACQ{61}
+\TitoloACQ{Gradient descent updates the weight by subtracting the derivative times a positive step size $\eta$.}
+\TestoACQ{334.5}{563}{With $\eta=0.4$ and $w_0=0$ we obtain \[w_1=w_0-\eta J'(w_0)=0-0.4(-0.5)=0.2.\] The correct-class probability becomes $1/(1+e^{-0.2})\simeq0.54983$.}
+\TestoACQ{943.5}{565}{The new objective value is \[J(0.2)=\ln(1+e^{-0.2})\simeq0.59814.\] The decrease is about $0.69315-0.59814=0.09501$ nats per example.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The positive class probability drops to $0.45017$ at B and C, where the correct sign is negative.}}
+\end{PaginaACQ}
+\note{Gradient descent updates the weight by subtracting the derivative times a positive step size $\eta$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-062] — The second step and the limiting weight
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{The second step and the limiting weight}{m17.book62}
+\begin{frame}[label=m17-062]{The second step and the limiting weight}
+\begin{PaginaACQ}
+\IntestazioneACQ{62}
+\TitoloACQ{The magnitude of the gradient decreases as the common margin grows.}
+\TestoACQ{334.5}{563}{At $w_1=0.2$ we have $J'(w_1)=-1/(1+e^{0.2})\simeq-0.45017$. The next step gives \[w_2\simeq0.2+0.4\cdot0.45017\simeq0.38007.\]}
+\TestoACQ{943.5}{565}{For every finite $w$ we have $J'(w)<0$. As $w$ tends to positive infinity, $e^{-w}$ tends to zero and $J(w)$ tends to $\ln1=0$. No finite weight attains that value.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For perfectly separable examples, loss can keep decreasing after the last mistake has been corrected.}}
+\end{PaginaACQ}
+\note{The magnitude of the gradient decreases as the common margin grows.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-063] — A finite minimum on noisy vertices
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{A finite minimum on noisy vertices}{m17.book63}
+\begin{frame}[label=m17-063]{A finite minimum on noisy vertices}
+\begin{PaginaACQ}
+\IntestazioneACQ{63}
+\TitoloACQ{Keep the four vertices and flip the recorded sign with probability $0.1$.}
+\TestoACQ{334.5}{563}{The margin becomes $w$ with probability $0.9$ and $-w$ with probability $0.1$. Expected loss is \[J_r(w)=0.9\ln(1+e^{-w})+0.1\ln(1+e^w).\]}
+\TestoACQ{943.5}{565}{Differentiating gives \[J_r'(w)=-0.9(1-\sigma(w))+0.1\sigma(w)\] \[=\sigma(w)-0.9.\] The derivative increases and vanishes at $w=\ln9\simeq2.19722$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The optimal parameter assigns the ideal sign exactly the probability of a correct transcription.}}
+\end{PaginaACQ}
+\note{Keep the four vertices and flip the recorded sign with probability $0.1$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-064] — The product in the continuous square
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{The product in the continuous square}{m17.book64}
+\begin{frame}[label=m17-064]{The product in the continuous square}
+\begin{PaginaACQ}
+\IntestazioneACQ{64}
+\TitoloACQ{In the square the magnitude of $z$ varies even when the flip probability stays fixed.}
+\TestoACQ{334.5}{563}{At $x=(0.5,\;0.2)$ we have $z=0.1$. Using $w=\ln9$ yields \[q=\sigma(0.1\ln9)\simeq0.55471.\] The true probability is still $0.9$.}
+\TestoACQ{943.5}{565}{The model chooses the correct ideal class. Matching the conditional probability here would require $w=(\ln9)/0.1$, ten times the value required at A.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A single product weight distinguishes the quadrants but cannot calibrate probabilities at all inputs.}}
+\end{PaginaACQ}
+\note{In the square the magnitude of $z$ varies even when the flip probability stays fixed.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-065] — Exercise 5. A single flipped label
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{Exercise 5. A single flipped label}{m17.book65}
+\begin{frame}[label=m17-065]{Exercise 5. A single flipped label}
+\begin{PaginaACQ}
+\IntestazioneACQ{65}
+\TitoloACQ{In the vertex table, change only the observed sign at D while retaining the variable $z=x_1x_2$.}
+\TestoACQ{334.5}{563}{Compute the mean derivative at zero and the first step with $\eta=0.4$. Find the weight that minimizes average logistic loss on these four observations.}
+\TestoACQ{943.5}{565}{Compare the probability assigned to the ideal sign with the fraction of rows in which the record is correct.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The product $yz$ equals one in three rows and negative one in the fourth.\quad \hyperlink{m17-066}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{In the vertex table, change only the observed sign at D while retaining the variable $z=x_1x_2$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-066] — Solution 5. The weight of three confirmations
+\renewcommand{\ParteCorrente}{LOGISTIC REGRESSION}
+\pdfbookmark[1]{Solution 5. The weight of three confirmations}{m17.book66}
+\begin{frame}[label=m17-066]{Solution 5. The weight of three confirmations}
+\begin{PaginaACQ}
+\IntestazioneACQ{66}
+\TitoloACQ{The individual derivatives at zero are $-1/2,-1/2,-1/2,+1/2$.}
+\TestoACQ{334.5}{563}{Their sum is $-1$ and their mean is $-1/4$. Updating gives \[w_1=0-0.4(-1/4)=0.1.\]}
+\TestoACQ{943.5}{565}{Using $3/4$ in place of $0.9$ on page 63 gives $J'(w)=\sigma(w)-3/4$. The minimum satisfies \[w=\ln\frac{3/4}{1/4}=\ln3\simeq1.09861.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The model assigns probability $3/4$ to the ideal sign, exactly the observed frequency.\quad \hyperlink{m17-065}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The individual derivatives at zero are $-1/2,-1/2,-1/2,+1/2$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% CAPITOLO 06 — THE INTERACTION TERM
+% SLIDE [m17-067] — A coordinate for the interaction
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[0]{A coordinate for the interaction}{m17.book67}
+\begin{frame}[label=m17-067]{A coordinate for the interaction}
+\begin{PaginaACQ}
+\IntestazioneACQ{67}
+\TitoloACQ{Keep the plane of readings and add a coordinate that describes the relationship between the signs.}
+\TestoACQ{373}{640}{The map $\phi(x)=(x_1,x_2,x_1x_2)$ sends A and D to the plane $z=1$ and B and C to the plane $z=-1$. Projecting onto the $(x_1,z)$ plane reveals the two levels.}
+\Grafico{m17:lift}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The plane $z=0$ separates the four transformed points. Its preimage is the union of the axes.}}
+\end{PaginaACQ}
+\note{Keep the plane of readings and add a coordinate that describes the relationship between the signs.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-068] — Absence of linear correlation
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{Absence of linear correlation}{m17.book68}
+\begin{frame}[label=m17-068]{Absence of linear correlation}
+\begin{PaginaACQ}
+\IntestazioneACQ{68}
+\TitoloACQ{On the balanced table the target is orthogonal to the constant and to both individual coordinates.}
+\TestoACQ{334.5}{563}{Write the inner products as sums over the vertices. \[\begin{aligned}\sum y&=1-1-1+1=0,\\ \sum x_1y&=1-1+1-1=0,\\ \sum x_2y&=1+1-1-1=0.\end{aligned}\]}
+\TestoACQ{943.5}{565}{For the added coordinate we obtain \[\sum zy=\sum y^2=1+1+1+1=4.\] The product is perfectly correlated with the target even though each factor has zero correlation with it.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We can quantify the benefit of this representation by solving a least squares problem.}}
+\end{PaginaACQ}
+\note{On the balanced table the target is orthogonal to the constant and to both individual coordinates.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-069] — The least squares affine score
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{The least squares affine score}{m17.book69}
+\begin{frame}[label=m17-069]{The least squares affine score}
+\begin{PaginaACQ}
+\IntestazioneACQ{69}
+\TitoloACQ{Find the coefficients that minimize the sum of squared deviations from the four signs.}
+\TestoACQ{334.5}{563}{Let $B$ have columns $1,x_1,x_2$. These columns are mutually orthogonal and have norm two. From the previous page $B^\top y=0$, while $B^\top B=4I_3$.}
+\TestoACQ{943.5}{565}{For $v=(b,w_1,w_2)^\top$ we expand \[\norm{Bv-y}^2=4\norm v^2-2v^\top B^\top y+4.\] The minimum occurs at $v=0$. Our tie convention makes every prediction negative.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The line on page 16 missed fewer signs. Here we minimized squared distances.}}
+\end{PaginaACQ}
+\note{Find the coefficients that minimize the sum of squared deviations from the four signs.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-070] — The transformed data matrix
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{The transformed data matrix}{m17.book70}
+\begin{frame}[label=m17-070]{The transformed data matrix}
+\begin{PaginaACQ}
+\IntestazioneACQ{70}
+\TitoloACQ{Use only the columns $1$ and $z/2$. The factor of one half will help us compare the result with a quantum measurement.}
+\TestoACQ{334.5}{563}{In the usual order the matrix and target are \[A=\mat{1&1/2\\1&-1/2\\1&-1/2\\1&1/2},\qquad y=\mat{1\\-1\\-1\\1}.\]}
+\TestoACQ{943.5}{565}{The coefficient vector $u=(b,w)^\top$ produces the prediction $b+wz/2$. For example $u=(0,1)^\top$ gives $(1/2,-1/2,-1/2,1/2)^\top$, or $y/2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The matrix has four rows for the observations and two columns for the coefficients.}}
+\end{PaginaACQ}
+\note{Use only the columns $1$ and $z/2$. The factor of one half will help us compare the result with a quantum measurement.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-071] — The normal equations
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{The normal equations}{m17.book71}
+\begin{frame}[label=m17-071]{The normal equations}
+\begin{PaginaACQ}
+\IntestazioneACQ{71}
+\TitoloACQ{For simplicity choose the objective $J(u)=\norm{Au-y}^2/2$ without dividing by four.}
+\TestoACQ{334.5}{563}{Expanding the product gives \[2J=u^\top A^\top Au-2u^\top A^\top y+y^\top y.\] Since $A^\top A$ is symmetric, the two contributions to the derivative of the quadratic term coincide.}
+\TestoACQ{943.5}{565}{The gradient is $A^\top Au-A^\top y$. Setting it to zero yields \[A^\top Au=A^\top y.\] At a solution the residual $Au-y$ is orthogonal to both columns of $A$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Four observations lead to a system of two equations.}}
+\end{PaginaACQ}
+\note{For simplicity choose the objective $J(u)=\norm{Au-y}^2/2$ without dividing by four.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-072] — Row by column products
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{Row by column products}{m17.book72}
+\begin{frame}[label=m17-072]{Row by column products}
+\begin{PaginaACQ}
+\IntestazioneACQ{72}
+\TitoloACQ{Compute the diagonal and mixed entries of the column Gram matrix separately.}
+\TestoACQ{334.5}{563}{The first column gives $1+1+1+1=4$ and the second gives $4(1/2)^2=1$. The mixed entry is $1/2-1/2-1/2+1/2=0$. \[A^\top A=\mat{4&0\\0&1}.\]}
+\TestoACQ{943.5}{565}{For the right-hand side, first sum the signs and then the four products with $z/2$. \[A^\top y=\mat{1-1-1+1\\1/2+1/2+1/2+1/2}=\mat{0\\2}.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Both eigenvalues are positive, so the minimum is unique.}}
+\end{PaginaACQ}
+\note{Compute the diagonal and mixed entries of the column Gram matrix separately.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-073] — The solution and its residual
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{The solution and its residual}{m17.book73}
+\begin{frame}[label=m17-073]{The solution and its residual}
+\begin{PaginaACQ}
+\IntestazioneACQ{73}
+\TitoloACQ{The separate equations are $4b=0$ and $w=2$.}
+\TestoACQ{334.5}{563}{With $u=(0,2)^\top$ the first and fourth rows yield $0+2/2=1$, and the second and third yield $0-2/2=-1$. Hence $Au=y$.}
+\TestoACQ{943.5}{565}{The residual is the zero vector and $J=0$. Substituting $w=1$ instead gives four deviations of magnitude $1/2$, with \[J=\tfrac12\cdot4\cdot(1/2)^2=1/2.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Both weights yield identical signs. Squared loss distinguishes their amplitudes.}}
+\end{PaginaACQ}
+\note{The separate equations are $4b=0$ and $w=2$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-074] — Regression with a quadratic penalty
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{Regression with a quadratic penalty}{m17.book74}
+\begin{frame}[label=m17-074]{Regression with a quadratic penalty}
+\begin{PaginaACQ}
+\IntestazioneACQ{74}
+\TitoloACQ{Add a cost term that penalizes the norm of both coefficients, including the intercept.}
+\TestoACQ{334.5}{563}{For $\lambda\geq0$ define \[J_\lambda=J+\frac{\lambda}{2}\norm u^2.\] The derivative of the added term is $\lambda u$. The system becomes $(A^\top A+\lambda I)u=A^\top y$.}
+\TestoACQ{943.5}{565}{Here $(4+\lambda)b=0$ and $(1+\lambda)w=2$. Therefore \[b=0,\quad w=\frac2{1+\lambda},\quad Au=\frac{y}{1+\lambda}.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The penalty reduces the amplitude of the predictions according to a law that we can plot exactly.}}
+\end{PaginaACQ}
+\note{Add a cost term that penalizes the norm of both coefficients, including the intercept.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-075] — Total cost with a unit penalty
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{Total cost with a unit penalty}{m17.book75}
+\begin{frame}[label=m17-075]{Total cost with a unit penalty}
+\begin{PaginaACQ}
+\IntestazioneACQ{75}
+\TitoloACQ{Set $\lambda=1$ and compare the regularized minimum with the interpolating solution.}
+\TestoACQ{373}{640}{For $w=1$ the residual cost is $1/2$ and the penalty is $1^2/2=1/2$. Their sum is one. For $w=2$ the residuals vanish and the penalty is $2^2/2=2$.}
+\Grafico{m17:ridge}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The rule selected with a unit penalty returns $y/2$, a value we will recover with a two-qubit circuit.}}
+\end{PaginaACQ}
+\note{Set $\lambda=1$ and compare the regularized minimum with the interpolating solution.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-076] — Feature scale and the penalty
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{Feature scale and the penalty}{m17.book76}
+\begin{frame}[label=m17-076]{Feature scale and the penalty}
+\begin{PaginaACQ}
+\IntestazioneACQ{76}
+\TitoloACQ{Replacing $z/2$ with $z$ lets us represent the same functions with half the weight.}
+\TestoACQ{334.5}{563}{With column $z$ the second diagonal entry is four and the right-hand side is four. With a unit penalty the weight becomes $4/(4+1)=0.8$. The prediction is $0.8y$.}
+\TestoACQ{943.5}{565}{To recover $0.5y$ we impose $4/(4+\lambda')=0.5$. Hence $4+\lambda'=8$, or $\lambda'=4$. The factor four is the square of the change in scale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A comparison of regularized models must specify how the features and objective are normalized.}}
+\end{PaginaACQ}
+\note{Replacing $z/2$ with $z$ lets us represent the same functions with half the weight.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-077] — Exercise 6. Averaging instead of summing
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{Exercise 6. Averaging instead of summing}{m17.book77}
+\begin{frame}[label=m17-077]{Exercise 6. Averaging instead of summing}
+\begin{PaginaACQ}
+\IntestazioneACQ{77}
+\TitoloACQ{Keep $A$ with second column $z/2$. Divide only the residual term by four.}
+\TestoACQ{334.5}{563}{Find the coefficient $\alpha$ in $J/4+\alpha\norm u^2/2$ that preserves the solution on page 75.}
+\TestoACQ{943.5}{565}{Compute the weight and prediction that would result from inadvertently leaving $\alpha=1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Multiplying the entire objective by a positive factor leaves its minimizer unchanged.\quad \hyperlink{m17-078}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Keep $A$ with second column $z/2$. Divide only the residual term by four.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-078] — Solution 6. The factor of four
+\renewcommand{\ParteCorrente}{THE INTERACTION TERM}
+\pdfbookmark[1]{Solution 6. The factor of four}{m17.book78}
+\begin{frame}[label=m17-078]{Solution 6. The factor of four}
+\begin{PaginaACQ}
+\IntestazioneACQ{78}
+\TitoloACQ{Multiplying the objective by four makes the effective penalty coefficient $4\alpha$.}
+\TestoACQ{334.5}{563}{To recover $\lambda=1$ impose $4\alpha=1$, so $\alpha=1/4$. The solution remains $w=1$ and the prediction $y/2$.}
+\TestoACQ{943.5}{565}{Keeping $\alpha=1$ makes the system equivalent to the one with $\lambda=4$. We obtain \[w=2/(1+4)=0.4,\quad Au=0.2y.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{To choose a penalty from data we must evaluate predictions on independent observations.\quad \hyperlink{m17-077}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{Multiplying the objective by four makes the effective penalty coefficient $4\alpha$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% CAPITOLO 07 — GENERALIZATION
+% SLIDE [m17-079] — The risk of a rule selected from data
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[0]{The risk of a rule selected from data}{m17.book79}
+\begin{frame}[label=m17-079]{The risk of a rule selected from data}
+\begin{PaginaACQ}
+\IntestazioneACQ{79}
+\TitoloACQ{Consider a sample $S$ of $n$ independent examples with the same distribution $\mathcal D$.}
+\TestoACQ{334.5}{563}{For a rule fixed before observing $S$, each loss has mean $L(h)$. By linearity \[\mathbb E_S\widehat L_n(h)=\frac{nL(h)}n=L(h).\]}
+\TestoACQ{943.5}{565}{If we choose $\hat h$ by minimizing loss on $S$ itself, the rule depends on the very observations used to evaluate it. The previous equality alone cannot justify that evaluation.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{An independent test separates rule selection from risk estimation.}}
+\end{PaginaACQ}
+\note{Consider a sample $S$ of $n$ independent examples with the same distribution $\mathcal D$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-080] — Two rules competing on a single example
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{Two rules competing on a single example}{m17.book80}
+\begin{frame}[label=m17-080]{Two rules competing on a single example}
+\begin{PaginaACQ}
+\IntestazioneACQ{80}
+\TitoloACQ{A fair coin assigns the label independently of $x$. The possible rules are the positive and negative constants.}
+\TestoACQ{334.5}{563}{If the first sign is positive, the first rule wins. Otherwise the second wins. In either case the loss on the one-example sample is zero.}
+\TestoACQ{943.5}{565}{On a fresh draw, whichever rule won, the probability of error is $1/2$. Hence \[\mathbb E_S\widehat L_1(\hat h)=0,\qquad \mathbb E_S L(\hat h)=1/2.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Selection creates a gap of one half even though each rule separately has an unbiased estimate.}}
+\end{PaginaACQ}
+\note{A fair coin assigns the label independently of $x$. The possible rules are the positive and negative constants.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-081] — The PAC guarantee in the realizable case
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{The PAC guarantee in the realizable case}{m17.book81}
+\begin{frame}[label=m17-081]{The PAC guarantee in the realizable case}
+\begin{PaginaACQ}
+\IntestazioneACQ{81}
+\TitoloACQ{Suppose the family $\mathcal H$ contains a rule with zero risk under zero-one loss.}
+\TestoACQ{334.5}{563}{A consistent algorithm returns a rule with zero errors on $S$. The guarantee of probably approximately correct learning, abbreviated PAC, requires \[P_S\{L(\hat h)>\varepsilon\}\leq\delta.\]}
+\TestoACQ{943.5}{565}{The parameter $\varepsilon$ limits the risk we are willing to accept. The parameter $\delta$ bounds the probability over samples that we exceed this risk.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With $\varepsilon=0.10$ and $\delta=0.05$ we allow ten percent risk except on at most five percent of samples.}}
+\end{PaginaACQ}
+\note{Suppose the family $\mathcal H$ contains a rule with zero risk under zero-one loss.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-082] — The probability of escaping detection
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{The probability of escaping detection}{m17.book82}
+\begin{frame}[label=m17-082]{The probability of escaping detection}
+\begin{PaginaACQ}
+\IntestazioneACQ{82}
+\TitoloACQ{Take a fixed rule $h$ with risk $r>\varepsilon$.}
+\TestoACQ{334.5}{563}{On a single example the probability of avoiding an error is $1-r$. By independence the probability of passing every test is \[(1-r)^n\leq(1-\varepsilon)^n\leq e^{-n\varepsilon}.\]}
+\TestoACQ{943.5}{565}{The final inequality follows from $1+t\leq e^t$ with $t=-\varepsilon$. For instance, with risk $0.2$ and ten trials the exact probability is $0.8^{10}\simeq0.10737$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We still need to account for the possibility that any one of the rules under consideration passes the test.}}
+\end{PaginaACQ}
+\note{Take a fixed rule $h$ with risk $r>\varepsilon$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-083] — A bound for finite families
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{A bound for finite families}{m17.book83}
+\begin{frame}[label=m17-083]{A bound for finite families}
+\begin{PaginaACQ}
+\IntestazioneACQ{83}
+\TitoloACQ{Choosing a consistent rule with excessive risk requires at least one such rule to pass every test.}
+\TestoACQ{334.5}{563}{By the union bound we sum the probabilities of the individual events. For $M$ rules we obtain \[P_S\{L(\hat h)>\varepsilon\}\leq M e^{-n\varepsilon}.\]}
+\TestoACQ{943.5}{565}{To make the bound at most $\delta$ impose $\ln M-n\varepsilon\leq\ln\delta$. Rearranging and dividing by $\varepsilon>0$ yields \[n\geq\frac{\ln(M/\delta)}{\varepsilon}.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Events corresponding to different rules can be dependent. Their probability sum remains an upper bound.}}
+\end{PaginaACQ}
+\note{Choosing a consistent rule with excessive risk requires at least one such rule to pass every test.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-084] — Eight hypotheses and fifty-one observations
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{Eight hypotheses and fifty-one observations}{m17.book84}
+\begin{frame}[label=m17-084]{Eight hypotheses and fifty-one observations}
+\begin{PaginaACQ}
+\IntestazioneACQ{84}
+\TitoloACQ{Fix $M=8$, $\varepsilon=0.10$, and $\delta=0.05$ before sampling.}
+\TestoACQ{373}{640}{The ratio is $8/0.05=160$. The exponential bound calls for at least $\ln(160)/0.10\simeq50.752$ examples. Rounding up gives 51 and we verify $8e^{-5.1}\simeq0.04877$.}
+\Grafico{m17:pac}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Fifty-one examples suffice by this estimate. The minimum required may be smaller.}}
+\end{PaginaACQ}
+\note{Fix $M=8$, $\varepsilon=0.10$, and $\delta=0.05$ before sampling.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-085] — A sharper estimate
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{A sharper estimate}{m17.book85}
+\begin{frame}[label=m17-085]{A sharper estimate}
+\begin{PaginaACQ}
+\IntestazioneACQ{85}
+\TitoloACQ{We can avoid the exponential relaxation by retaining the power $(1-\varepsilon)^n$.}
+\TestoACQ{334.5}{563}{The condition $8(0.9)^n\leq0.05$ gives \[n\geq\frac{\ln(160)}{-\ln(0.9)}\simeq48.17.\] The inequality reverses when we divide by the negative logarithm of $0.9$.}
+\TestoACQ{943.5}{565}{At $n=48$ the bound is about $0.05090$, still above the threshold. At $n=49$ it drops to about $0.04581$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We have saved two examples in the guarantee without changing the learning procedure.}}
+\end{PaginaACQ}
+\note{We can avoid the exponential relaxation by retaining the power $(1-\varepsilon)^n$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-086] — Agnostic learning with noisy labels
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{Agnostic learning with noisy labels}{m17.book86}
+\begin{frame}[label=m17-086]{Agnostic learning with noisy labels}
+\begin{PaginaACQ}
+\IntestazioneACQ{86}
+\TitoloACQ{Independent sign flips preclude zero risk for any rule based on $x$ alone.}
+\TestoACQ{334.5}{563}{Take $L_{\mathcal H}^*=\inf_{h\in\mathcal H}L(h)$ as the reference. We require that with probability at least $1-\delta$, \[L(\hat h)\leq L_{\mathcal H}^*+\varepsilon.\]}
+\TestoACQ{943.5}{565}{If the class contains parity and labels flip with probability $0.1$, the best risk is $0.1$. With $\varepsilon=0.10$ we then accept risk up to $0.20$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Excess risk measures the gap from the best rule available in the chosen family.}}
+\end{PaginaACQ}
+\note{Independent sign flips preclude zero risk for any rule based on $x$ alone.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-087] — A uniform estimate for bounded losses
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{A uniform estimate for bounded losses}{m17.book87}
+\begin{frame}[label=m17-087]{A uniform estimate for bounded losses}
+\begin{PaginaACQ}
+\IntestazioneACQ{87}
+\TitoloACQ{For a fixed rule and independent losses in $[0,1]$ we apply Hoeffding’s inequality.}
+\TestoACQ{334.5}{563}{The two tails of the sample mean together satisfy \[P\{\lvert\widehat L_n(h)-L(h)\rvert>\eta\}\leq2e^{-2n\eta^2}.\] For $M$ rules, the probability that at least one violates the estimate is at most $2Me^{-2n\eta^2}$.}
+\TestoACQ{943.5}{565}{Outside this adverse event the estimate holds simultaneously for all rules, including one selected after observing the data. Unrestricted logarithmic loss may be unbounded and requires other assumptions.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The guarantee applies to zero-one loss, which always lies between zero and one.}}
+\end{PaginaACQ}
+\note{For a fixed rule and independent losses in $[0,1]$ we apply Hoeffding’s inequality.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-088] — Two approximations in the excess risk
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{Two approximations in the excess risk}{m17.book88}
+\begin{frame}[label=m17-088]{Two approximations in the excess risk}
+\begin{PaginaACQ}
+\IntestazioneACQ{88}
+\TitoloACQ{Let $h^*$ minimize true risk in a finite family and let $\hat h$ minimize empirical risk.}
+\TestoACQ{334.5}{563}{On the uniform approximation event \[\begin{aligned}L(\hat h)&\leq\widehat L_n(\hat h)+\eta\\&\leq\widehat L_n(h^*)+\eta\\&\leq L(h^*)+2\eta.\end{aligned}\]}
+\TestoACQ{943.5}{565}{The first bound concerns the selected rule. The middle line uses empirical optimality and the final bound concerns the optimal rule. For excess at most $\varepsilon$ we can set $\eta=\varepsilon/2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The factor of two comes from the two transitions between empirical averages and true risk.}}
+\end{PaginaACQ}
+\note{Let $h^*$ minimize true risk in a finite family and let $\hat h$ minimize empirical risk.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-089] — An agnostic guarantee for eight rules
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{An agnostic guarantee for eight rules}{m17.book89}
+\begin{frame}[label=m17-089]{An agnostic guarantee for eight rules}
+\begin{PaginaACQ}
+\IntestazioneACQ{89}
+\TitoloACQ{With $\varepsilon=0.10$ the uniform tolerance is $\eta=0.05$.}
+\TestoACQ{334.5}{563}{Imposing $2Me^{-2n\eta^2}\leq\delta$ and substituting the values gives \[n\geq\frac{\ln(16/0.05)}{2(0.05)^2}=\frac{\ln320}{0.005}.\]}
+\TestoACQ{943.5}{565}{The quotient is about $1153.66$. The sufficient bound rises to 1,154 samples. Compared with page 84, both the assumptions and the meaning of tolerance have changed.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The dependence on $1/\varepsilon^2$ makes a very small excess risk costly.}}
+\end{PaginaACQ}
+\note{With $\varepsilon=0.10$ the uniform tolerance is $\eta=0.05$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-090] — The Vapnik and Chervonenkis dimension
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{The Vapnik and Chervonenkis dimension}{m17.book90}
+\begin{frame}[label=m17-090]{The Vapnik and Chervonenkis dimension}
+\begin{PaginaACQ}
+\IntestazioneACQ{90}
+\TitoloACQ{Lines in the plane have real coefficients and form an infinite family. Only sign patterns matter on a finite set.}
+\TestoACQ{373}{640}{A family shatters $k$ points if it realizes all $2^k$ sign assignments. Its VC dimension is the largest size of a shattered set, or infinity if these sizes are unbounded.}
+\Grafico{m17:three}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Three points require eight assignments. One suitable triple suffices to establish the lower bound.}}
+\end{PaginaACQ}
+\note{Lines in the plane have real coefficients and form an infinite family. Only sign patterns matter on a finite set.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-091] — The eight labelings of a triangle
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{The eight labelings of a triangle}{m17.book91}
+\begin{frame}[label=m17-091]{The eight labelings of a triangle}
+\begin{PaginaACQ}
+\IntestazioneACQ{91}
+\TitoloACQ{Use points $O=(0,0)$, $U=(1,0)$, and $V=(0,1)$ from the plot.}
+\TestoACQ{334.5}{563}{For desired signs $a,b,c$ choose \[s(x)=a+(b-a)x_1+(c-a)x_2.\] Substitution gives $s(O)=a$, $s(U)=b$, and $s(V)=c$.}
+\TestoACQ{943.5}{565}{For example, $a=-1,b=c=1$ yields $s=-1+2x_1+2x_2$. The values are $-1,1,1$. The same construction works for each of the eight triples.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Affine thresholds in the plane have VC dimension at least three.}}
+\end{PaginaACQ}
+\note{Use points $O=(0,0)$, $U=(1,0)$, and $V=(0,1)$ from the plot.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-092] — Four arbitrary points in the plane
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{Four arbitrary points in the plane}{m17.book92}
+\begin{frame}[label=m17-092]{Four arbitrary points in the plane}
+\begin{PaginaACQ}
+\IntestazioneACQ{92}
+\TitoloACQ{The failure on the square concerns one configuration. An upper bound requires four arbitrary points.}
+\TestoACQ{334.5}{563}{Associate each point $x_i$ with a vector $(x_i,1)$ in three dimensions. Four vectors are linearly dependent, so there are coefficients, not all zero, such that \[\sum_i a_i x_i=0,\qquad \sum_i a_i=0.\]}
+\TestoACQ{943.5}{565}{Both positive and negative coefficients must occur. Move the negative terms to the right and call the sum of positive coefficients $T$. The absolute values of the negative coefficients also sum to $T>0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Dividing by the same quantity will express one point in two different ways.}}
+\end{PaginaACQ}
+\note{The failure on the square concerns one configuration. An upper bound requires four arbitrary points.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-093] — The Radon partition
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{The Radon partition}{m17.book93}
+\begin{frame}[label=m17-093]{The Radon partition}
+\begin{PaginaACQ}
+\IntestazioneACQ{93}
+\TitoloACQ{The normalized coefficients are nonnegative and sum to one within each group.}
+\TestoACQ{334.5}{563}{The two convex combinations satisfy \[\sum_{a_i>0}\frac{a_i}{T}x_i=\sum_{a_i<0}\frac{-a_i}{T}x_i.\] Give the first group positive labels and the second negative labels. Points with zero coefficients can have either label.}
+\TestoACQ{943.5}{565}{At the common point the affine score would have to be strictly positive by the first combination and at most zero by the second. This is the same contradiction we saw on the diagonals.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{No set of four points is shattered. Together with the previous triple this proves that the VC dimension is three.}}
+\end{PaginaACQ}
+\note{The normalized coefficients are nonnegative and sum to one within each group.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-094] — Coherent quantum examples
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{Coherent quantum examples}{m17.book94}
+\begin{frame}[label=m17-094]{Coherent quantum examples}
+\begin{PaginaACQ}
+\IntestazioneACQ{94}
+\TitoloACQ{On a finite domain a distribution $D$ and a deterministic rule $h$ define a quantum example.}
+\TestoACQ{334.5}{563}{Encoding the signs as distinct bits gives \[\ket{\psi}=\sum_x\sqrt{D(x)}\ket x\ket{h(x)}.\] Its squared norm is $\sum_xD(x)=1$. A computational basis measurement returns a classical example.}
+\TestoACQ{943.5}{565}{For four equally likely vertices each amplitude is $1/2$. A joint measurement on several copies can also use coherences. In the agnostic case the amplitudes encode the joint distribution of inputs and labels.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The resource we count here is the number of independent copies of the example state.}}
+\end{PaginaACQ}
+\note{On a finite domain a distribution $D$ and a deterministic rule $h$ define a quantum example.\par\medskip S. Arunachalam, R. de Wolf, \emph{Optimal Quantum Sample Complexity of Learning Algorithms}, arXiv:1607.00932v3, 2017.}
+\end{frame}
+
+% SLIDE [m17-095] — The order of sample complexity
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{The order of sample complexity}{m17.book95}
+\begin{frame}[label=m17-095]{The order of sample complexity}
+\begin{PaginaACQ}
+\IntestazioneACQ{95}
+\TitoloACQ{Arunachalam and de Wolf compare classical and quantum examples in the worst case over distributions.}
+\TestoACQ{334.5}{563}{For a binary class of VC dimension $d$ and sufficiently small parameters, the optimal order in the realizable case is \[\Theta\!\left(\frac{d+\ln(1/\delta)}{\varepsilon}\right).\]}
+\TestoACQ{943.5}{565}{In the agnostic model the order is \[\Theta\!\left(\frac{d+\ln(1/\delta)}{\varepsilon^2}\right).\] Within each model the two types of access have the same order up to constant factors.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This result concerns samples. Processing time, preparation cost, and measurement complexity remain separate.}}
+\end{PaginaACQ}
+\note{Arunachalam and de Wolf compare classical and quantum examples in the worst case over distributions.\par\medskip S. Arunachalam, R. de Wolf, \emph{Optimal Quantum Sample Complexity of Learning Algorithms}, arXiv:1607.00932v3, 2017.}
+\end{frame}
+
+% SLIDE [m17-096] — Exercise 7. A tighter guarantee
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{Exercise 7. A tighter guarantee}{m17.book96}
+\begin{frame}[label=m17-096]{Exercise 7. A tighter guarantee}
+\begin{PaginaACQ}
+\IntestazioneACQ{96}
+\TitoloACQ{Keep eight hypotheses and failure probability $0.05$. Reduce the tolerance from $0.10$ to $0.05$.}
+\TestoACQ{334.5}{563}{Compute the new sufficient bound in the realizable case using the exponential estimate. Repeat in the agnostic case using the uniform Hoeffding estimate.}
+\TestoACQ{943.5}{565}{Compare the two growth factors before and after rounding. Distinguish sufficient bounds from predictions of the actual number of examples required.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In the second calculation the uniform tolerance is half the allowed excess risk.\quad \hyperlink{m17-097}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Keep eight hypotheses and failure probability $0.05$. Reduce the tolerance from $0.10$ to $0.05$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% SLIDE [m17-097] — Solution 7. Halving the tolerance
+\renewcommand{\ParteCorrente}{GENERALIZATION}
+\pdfbookmark[1]{Solution 7. Halving the tolerance}{m17.book97}
+\begin{frame}[label=m17-097]{Solution 7. Halving the tolerance}
+\begin{PaginaACQ}
+\IntestazioneACQ{97}
+\TitoloACQ{At fixed dimension and confidence, compare leading terms when $\varepsilon=0.10$ changes to $0.05$.}
+\TestoACQ{334.5}{563}{In the realizable case the factor $1/\varepsilon$ goes from $10$ to $20$. The finite estimate on page 84 goes from 51 to $\lceil\ln(160)/0.05\rceil=102$ examples.}
+\TestoACQ{943.5}{565}{In the agnostic case $1/\varepsilon^2$ goes from $100$ to $400$. The bound on page 89 becomes $\lceil\ln(320)/0.00125\rceil=4615$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Round only at the end. Asymptotic orders alone do not specify exact counts.\quad \hyperlink{m17-096}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{At fixed dimension and confidence, compare leading terms when $\varepsilon=0.10$ changes to $0.05$.\par\medskip S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.}
+\end{frame}
+
+% CAPITOLO 08 — INDEPENDENT TESTING
+% SLIDE [m17-098] — The independent test protocol
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[0]{The independent test protocol}{m17.book98}
+\begin{frame}[label=m17-098]{The independent test protocol}
+\begin{PaginaACQ}
+\IntestazioneACQ{98}
+\TitoloACQ{Generate 400 uniform points in the square and retain both ideal labels and labels with independent flips.}
+\TestoACQ{373}{640}{Use the first 240 to estimate weights, the next 80 to select the penalty, and the final 80 for testing. Both models receive the same rows in the same order at every stage.}
+\Grafico{m17:split}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This chapter uses analytic calculations and simulations throughout. No hardware measurements were taken.}}
+\end{PaginaACQ}
+\note{Generate 400 uniform points in the square and retain both ideal labels and labels with independent flips.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-099] — Generating a reproducible sample
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Generating a reproducible sample}{m17.book99}
+\begin{frame}[label=m17-099]{Generating a reproducible sample}
+\begin{PaginaACQ}
+\IntestazioneACQ{99}
+\TitoloACQ{For the first run, initialize PCG64 with seed 2026 in NumPy 2.3.5.}
+\TestoACQ{334.5}{563}{First draw 800 coordinates, two per row, then 400 uniform numbers between zero and one. If the number associated with a row is smaller than $0.1$, flip the sign of the product.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{Subset} & \blu{Rows} & \blu{Flips}\\\midrule
+Fit & $1\!-\!240$ & $24$\\
+Validation & $241\!-\!320$ & $10$\\
+Test & $321\!-\!400$ & $11$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We observe $24+10+11=45$ flips, giving a frequency of $45/400=0.1125$.}}
+\end{PaginaACQ}
+\note{For the first run, initialize PCG64 with seed 2026 in NumPy 2.3.5.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-100] — Two regressions with different inputs
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Two regressions with different inputs}{m17.book100}
+\begin{frame}[label=m17-100]{Two regressions with different inputs}
+\begin{PaginaACQ}
+\IntestazioneACQ{100}
+\TitoloACQ{The first model uses $a=(1,x_1,x_2)^\top$ and the second uses only the product $a=x_1x_2$.}
+\TestoACQ{334.5}{563}{With score $s=w^\top a$ minimize the following objective on the training set. \[J_\lambda(w)=\frac1n\sum_i\ln(1+e^{-y_i s_i})+\frac\lambda2\norm w^2.\] The penalty covers every weight in the model.}
+\TestoACQ{943.5}{565}{For each model try $\lambda\in\{0.001,0.01,0.1\}$. Select the value with the lowest mean unpenalized logarithmic loss on validation. Break ties in favor of the first.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We fix the criterion before examining the test labels.}}
+\end{PaginaACQ}
+\note{The first model uses $a=(1,x_1,x_2)^\top$ and the second uses only the product $a=x_1x_2$.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-101] — Newton’s method for regression
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Newton’s method for regression}{m17.book101}
+\begin{frame}[label=m17-101]{Newton’s method for regression}
+\begin{PaginaACQ}
+\IntestazioneACQ{101}
+\TitoloACQ{To make the estimates reproducible we describe the weight calculation used in the program.}
+\TestoACQ{334.5}{563}{Let $b_i=y_i a_i$ and $p_i=1/(1+e^{w^\top b_i})$. The logistic derivative gives \[g=-\frac1n\sum_i p_i b_i+\lambda w.\] Differentiating $p_i$ introduces the factor $-p_i(1-p_i)$.}
+\TestoACQ{943.5}{565}{The matrix of second derivatives is \[H=\frac1n\sum_i p_i(1-p_i)b_ib_i^\top+\lambda I.\] Solve $H\Delta=g$ and set $w'=w-\Delta$. For $\lambda>0$ the matrix is positive definite.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The step sets the linear approximation $g+H(w'-w)$ of the gradient to zero.}}
+\end{PaginaACQ}
+\note{To make the estimates reproducible we describe the weight calculation used in the program.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-102] — A numerical step on the first 240 rows
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{A numerical step on the first 240 rows}{m17.book102}
+\begin{frame}[label=m17-102]{A numerical step on the first 240 rows}
+\begin{PaginaACQ}
+\IntestazioneACQ{102}
+\TitoloACQ{Use noisy labels, the product as the only variable, and $\lambda=0.01$.}
+\TestoACQ{334.5}{563}{At $w=0$ all $p_i$ equal $1/2$. With $z_i=x_{i1}x_{i2}$ the two sample averages give \[g=-\frac{\sum y_i z_i}{480}\simeq-0.0951433,\] \[H=\frac{\sum z_i^2}{960}+0.01\simeq0.0348701.\]}
+\TestoACQ{943.5}{565}{One dimension requires only division. The first update is \[w'=0-\frac{-0.0951433}{0.0348701}\simeq2.72851.\] Repeat until the largest absolute gradient component drops below $10^{-11}$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The final weight is about $3.15933$. We keep it among the three candidates to compare on validation.}}
+\end{PaginaACQ}
+\note{Use noisy labels, the product as the only variable, and $\lambda=0.01$.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-103] — Selection on the validation set
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Selection on the validation set}{m17.book103}
+\begin{frame}[label=m17-103]{Selection on the validation set}
+\begin{PaginaACQ}
+\IntestazioneACQ{103}
+\TitoloACQ{The six average losses in nats per example come from rows 241 through 320 with noisy labels.}
+\TestoACQ{334.5}{563}{For the affine model the minimum is $0.694530$ at $\lambda=0.1$. For the product the minimum is $0.554607$ at $\lambda=0.01$. We retain the weights already estimated on the first 240 rows.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$\lambda$} & \blu{Affine} & \blu{Product}\\\midrule
+$0.001$ & $0.696328$ & $0.557967$\\
+$0.01$ & $0.696022$ & $0.554607$\\
+$0.1$ & $0.694530$ & $0.639035$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The two models reach the final test with different penalties selected by the same criterion.}}
+\end{PaginaACQ}
+\note{The six average losses in nats per example come from rows 241 through 320 with noisy labels.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-104] — The first test prediction
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{The first test prediction}{m17.book104}
+\begin{frame}[label=m17-104]{The first test prediction}
+\begin{PaginaACQ}
+\IntestazioneACQ{104}
+\TitoloACQ{Row 321 contains $x\simeq(0.620291,\;-0.199087)$ and a negative recorded sign.}
+\TestoACQ{334.5}{563}{The affine coefficients are approximately $(-0.130775,\;-0.022510,\;0.079454)$. The score is \[-0.130775-0.022510(0.620291)\] \[+0.079454(-0.199087)\simeq-0.16056.\]}
+\TestoACQ{943.5}{565}{For the second model first compute $z\simeq-0.12349$ and then \[s\simeq3.15933(-0.12349)\simeq-0.39015.\] Both models assign the negative sign.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The decisions agree on this row. We compare them by counting correct predictions across all eighty.}}
+\end{PaginaACQ}
+\note{Row 321 contains $x\simeq(0.620291,\;-0.199087)$ and a negative recorded sign.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-105] — Eighty decisions in the first run
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Eighty decisions in the first run}{m17.book105}
+\begin{frame}[label=m17-105]{Eighty decisions in the first run}
+\begin{PaginaACQ}
+\IntestazioneACQ{105}
+\TitoloACQ{Alongside the noisy test we repeat the entire procedure on the same points with ideal labels.}
+\TestoACQ{334.5}{563}{With noise the affine regression gets 42 cases right and the product regression gets 69. The accuracy difference is \[\frac{69-42}{80}=0.3375.\] With no flips the difference is $(80-53)/80=0.3375$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{Labels} & \blu{Affine} & \blu{Product}\\\midrule
+Clean & $53/80$ & $80/80$\\
+Noisy & $42/80$ & $69/80$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The two differences happen to agree in this run. Other samples yield different gaps.}}
+\end{PaginaACQ}
+\note{Alongside the noisy test we repeat the entire procedure on the same points with ideal labels.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-106] — Observations near the axes
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Observations near the axes}{m17.book106}
+\begin{frame}[label=m17-106]{Observations near the axes}
+\begin{PaginaACQ}
+\IntestazioneACQ{106}
+\TitoloACQ{Define the band $\lvert x_1x_2\rvert<0.05$. In the first test, 19 of 80 points lie in this band.}
+\TestoACQ{373}{640}{Row 327 contains $x\simeq(0.005121,\;-0.090450)$. The product is about $-0.0004632$ and the score is $-0.0014634$. The model chooses the negative sign with an estimated probability just above one half for that class.}
+\Grafico{m17:cloud}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In this test all 11 flips fall outside the band. The mechanism generating them is uniform.}}
+\end{PaginaACQ}
+\note{Define the band $\lvert x_1x_2\rvert<0.05$. In the first test, 19 of 80 points lie in this band.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-107] — A paired comparison across twenty runs
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{A paired comparison across twenty runs}{m17.book107}
+\begin{frame}[label=m17-107]{A paired comparison across twenty runs}
+\begin{PaginaACQ}
+\IntestazioneACQ{107}
+\TitoloACQ{Repeat the entire protocol with seeds 2026 through 2045 and compute the difference in accuracy in each run.}
+\TestoACQ{334.5}{563}{For run $j$ let $d_j=A_{z,j}-A_{\mathrm{aff},j}$. The mean is $\bar d=\sum_j d_j/20$. With noise we find $0.911875-0.500000=0.411875$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{Labels} & \blu{Affine} & \blu{Product}\\\midrule
+Clean & $0.492500$ & $1.000000$\\
+Noisy & $0.500000$ & $0.911875$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A full run is the unit of comparison. Models tested on the same eighty rows share the difficulty of that sample.}}
+\end{PaginaACQ}
+\note{Repeat the entire protocol with seeds 2026 through 2045 and compute the difference in accuracy in each run.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-108] — Uncertainty in the mean difference
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Uncertainty in the mean difference}{m17.book108}
+\begin{frame}[label=m17-108]{Uncertainty in the mean difference}
+\begin{PaginaACQ}
+\IntestazioneACQ{108}
+\TitoloACQ{Use the twenty noisy differences to estimate variability across independent runs.}
+\TestoACQ{334.5}{563}{The sample standard deviation is \[s_d=\sqrt{\frac{\sum_j(d_j-\bar d)^2}{19}}\simeq0.06533.\] The standard error of the mean is $s_d/\sqrt{20}\simeq0.01461$.}
+\TestoACQ{943.5}{565}{Use the $0.975$ quantile of the t distribution with 19 degrees of freedom, about $2.093$. The 95 percent interval is \[0.411875\pm2.093\cdot0.01461\] \[\simeq[0.3813,0.4424].\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This interval estimates the mean difference approximately. With twenty runs the shape of the distribution matters.}}
+\end{PaginaACQ}
+\note{Use the twenty noisy differences to estimate variability across independent runs.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-109] — Computing the product with two rotations
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Computing the product with two rotations}{m17.book109}
+\begin{frame}[label=m17-109]{Computing the product with two rotations}
+\begin{PaginaACQ}
+\IntestazioneACQ{109}
+\TitoloACQ{Seek a circuit that returns the same score as regularized regression on the four vertices.}
+\TestoACQ{334.5}{563}{Start from $\ket{00}$ with no ancillas. Apply $R_y(\alpha_i)$ to each qubit with $\alpha_i=\pi/2-\theta x_i$ in radians. For $c=\cos(\alpha/2)$ and $s=\sin(\alpha/2)$ the matrix is \[R_y(\alpha)=\mat{c&-s\\s&c}.\]}
+\TestoACQ{943.5}{565}{The columns have unit norm since $c^2+s^2=1$ and inner product $-cs+sc=0$. The first column gives the state $c\ket0+s\ket1$. A measurement of $Z$ has mean $c^2-s^2=\cos\alpha$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Substituting the chosen angle makes the mean of each sign $\sin(\theta x_i)$.}}
+\end{PaginaACQ}
+\note{Seek a circuit that returns the same score as regularized regression on the four vertices.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-110] — Four amplitudes and a joint measurement
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Four amplitudes and a joint measurement}{m17.book110}
+\begin{frame}[label=m17-110]{Four amplitudes and a joint measurement}
+\begin{PaginaACQ}
+\IntestazioneACQ{110}
+\TitoloACQ{Write $c_i,s_i$ for the cosine and sine of half the angle on wire $i$.}
+\TestoACQ{334.5}{563}{In the basis $00,01,10,11$ the two states have product amplitudes \[(c_1c_2,c_1s_2,s_1c_2,s_1s_2)^\top.\] The sum of their squares is $(c_1^2+s_1^2)(c_2^2+s_2^2)=1$.}
+\TestoACQ{943.5}{565}{The observable $Z\otimes Z$ is diagonal with signs $+,-,-,+$. Weighting all four outcomes gives \[c_1^2c_2^2-c_1^2s_2^2-s_1^2c_2^2+s_1^2s_2^2\] \[=(c_1^2-s_1^2)(c_2^2-s_2^2).\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The expectation is $f_\theta(x)=\sin(\theta x_1)\sin(\theta x_2)$. The two rotations produce a separable state.}}
+\end{PaginaACQ}
+\note{Write $c_i,s_i$ for the cosine and sine of half the angle on wire $i$.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-111] — Agreement at the four vertices
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Agreement at the four vertices}{m17.book111}
+\begin{frame}[label=m17-111]{Agreement at the four vertices}
+\begin{PaginaACQ}
+\IntestazioneACQ{111}
+\TitoloACQ{Take $\theta=\pi/4$. At the vertices the sine takes only the values $\pm1/\sqrt2$.}
+\TestoACQ{334.5}{563}{For A the product is $(1/\sqrt2)^2=1/2$. For B and C only one factor changes sign and we obtain $-1/2$. At D both factors are negative and the product returns to $1/2$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$$} & \blu{$z/2$} & \blu{$f_{\pi/4}$}\\\midrule
+$A$ & $+0.5$ & $+0.5$\\
+$B$ & $-0.5$ & $-0.5$\\
+$C$ & $-0.5$ & $-0.5$\\
+$D$ & $+0.5$ & $+0.5$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The score vector is $y/2$ for both models. An elementary classical calculation reproduces these values.}}
+\end{PaginaACQ}
+\note{Take $\theta=\pi/4$. At the vertices the sine takes only the values $\pm1/\sqrt2$.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-112] — The difference inside the square
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{The difference inside the square}{m17.book112}
+\begin{frame}[label=m17-112]{The difference inside the square}
+\begin{PaginaACQ}
+\IntestazioneACQ{112}
+\TitoloACQ{Compare the formulas at $(0.5,\;0.2)$, the point already used in logistic regression.}
+\TestoACQ{373}{640}{Regularized least squares fitted to the vertices with $\lambda=1$ predicts $x_1x_2/2=0.05$. The circuit yields \[\sin(\pi/8)\sin(\pi/20)\simeq0.059865.\]}
+\Grafico{m17:slice}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At this point the scores differ by about $0.009865$. At the vertices the difference was zero.}}
+\end{PaginaACQ}
+\note{Compare the formulas at $(0.5,\;0.2)$, the point already used in logistic regression.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-113] — A single measurement outcome
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{A single measurement outcome}{m17.book113}
+\begin{frame}[label=m17-113]{A single measurement outcome}
+\begin{PaginaACQ}
+\IntestazioneACQ{113}
+\TitoloACQ{Each execution produces a sign $M$ equal to the product of the two computational basis readings.}
+\TestoACQ{334.5}{563}{Let $p_+=P(M=+1)$. Then $f=\mathbb E M=2p_+-1$, so $p_+=(1+f)/2$. At A, where $f=1/2$, the probabilities are $0.75$ and $0.25$.}
+\TestoACQ{943.5}{565}{In a hundred repetitions, if we observe 73 positive and 27 negative products, their mean is \[\bar M=(73-27)/100=0.46.\] The deviation from the exact value is $-0.04$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{These counts are hypothetical. Label flips and circuit outcomes are distinct sources of randomness.}}
+\end{PaginaACQ}
+\note{Each execution produces a sign $M$ equal to the product of the two computational basis readings.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-114] — Precision as the number of repetitions increases
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Precision as the number of repetitions increases}{m17.book114}
+\begin{frame}[label=m17-114]{Precision as the number of repetitions increases}
+\begin{PaginaACQ}
+\IntestazioneACQ{114}
+\TitoloACQ{Since $M^2=1$, the variance of one measurement is $1-f^2$. At the vertices it is $1-1/4=3/4$.}
+\TestoACQ{334.5}{563}{For $S$ independent preparations of the same input, the variance of the mean is $3/(4S)$. Its standard deviation is therefore $\sqrt{3/(4S)}$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$S$} & \blu{$3/(4S)$} & \blu{$\sigma_{\bar M}$}\\\midrule
+$100$ & $0.0075$ & $0.08660$\\
+$400$ & $0.001875$ & $0.04330$\\
+$1600$ & $0.00046875$ & $0.02165$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Quadrupling the number of executions halves the standard deviation without adding any new inputs.}}
+\end{PaginaACQ}
+\note{Since $M^2=1$, the variance of one measurement is $1-f^2$. At the vertices it is $1-1/4=3/4$.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-115] — A small score near an axis
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{A small score near an axis}{m17.book115}
+\begin{frame}[label=m17-115]{A small score near an axis}
+\begin{PaginaACQ}
+\IntestazioneACQ{115}
+\TitoloACQ{For row 327 the circuit returns a mean of about $-0.00028549$.}
+\TestoACQ{334.5}{563}{With 400 repetitions the standard deviation is $\sqrt{(1-f^2)/400}\simeq0.05$. This is about 175 times the magnitude of the desired value. The sign of an observed average may therefore be unstable.}
+\TestoACQ{943.5}{565}{To make the standard deviation smaller than $\lvert f\rvert$ we need $S>(1-f^2)/f^2$, about $1.23\cdot10^7$ repetitions here. This criterion compares two scales and by itself provides no specified confidence level.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The cost of estimating the sign depends on the location of the point in the square.}}
+\end{PaginaACQ}
+\note{For row 327 the circuit returns a mean of about $-0.00028549$.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-116] — Exercise 8. An execution budget
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Exercise 8. An execution budget}{m17.book116}
+\begin{frame}[label=m17-116]{Exercise 8. An execution budget}
+\begin{PaginaACQ}
+\IntestazioneACQ{116}
+\TitoloACQ{We want the standard deviation of each of the four mean vertex scores to be at most $0.025$.}
+\TestoACQ{334.5}{563}{Compute the number of independent preparations needed per vertex and in total. Repeat for an input with zero mean.}
+\TestoACQ{943.5}{565}{Compare the first total with the number of distinct examples. Explain which source of uncertainty diminishes when we repeat the circuit.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A sign has its greatest variance when the two outcomes are equally likely.\quad \hyperlink{m17-117}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{We want the standard deviation of each of the four mean vertex scores to be at most $0.025$.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% SLIDE [m17-117] — Solution 8. Four inputs and many measurements
+\renewcommand{\ParteCorrente}{INDEPENDENT TESTING}
+\pdfbookmark[1]{Solution 8. Four inputs and many measurements}{m17.book117}
+\begin{frame}[label=m17-117]{Solution 8. Four inputs and many measurements}
+\begin{PaginaACQ}
+\IntestazioneACQ{117}
+\TitoloACQ{For each vertex require $0.75/S\leq0.025^2$.}
+\TestoACQ{334.5}{563}{Since $0.025^2=0.000625$, we need $0.75/0.000625=1200$ repetitions per vertex. The total is $4\cdot1200=4800$ preparations.}
+\TestoACQ{943.5}{565}{When $f=0$ the variance equals one and we need $1/0.000625=1600$ repetitions. The first experiment still has just four distinct inputs, regardless of the precision of their averages.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Module 18 will use these rotations to explore how the input encoding determines the measured function.\quad \hyperlink{m17-116}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{For each vertex require $0.75/S\leq0.025^2$.\par\medskip Original calculations and simulation with NumPy 2.3.5.}
+\end{frame}
+
+% CAPITOLO 09 — REFERENCE
+% SLIDE [m17-118] — Reading guide
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[0]{Reading guide}{m17.book118}
+\begin{frame}[label=m17-118]{Reading guide}
+\begin{PaginaACQ}
+\IntestazioneACQ{118}
+\TitoloACQ{The letters A, B, C, and D denote the same four inputs throughout.}
+\TestoACQ{334.5}{563}{To recover the physical setting, start with the \hyperlink{m17-006}{\mbox{\blu{measurement bases}}}. For the statistical argument, begin with the \hyperlink{m17-017}{\mbox{\blu{four scores}}} and revisit the \hyperlink{m17-023}{\mbox{\blu{geometric proof}}}.}
+\TestoACQ{943.5}{565}{Logarithmic losses use natural logarithms. Angles are in radians and values are rounded after computation. The data in the \hyperlink{m17-098}{\mbox{\blu{final study}}} are simulated.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The footer of each content page links to this guide and the exercises.}}
+\end{PaginaACQ}
+\note{The letters A, B, C, and D denote the same four inputs throughout.\par\medskip Statistical learning and decision making}
+\end{frame}
+
+% SLIDE [m17-119] — Exercises and solutions
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[1]{Exercises and solutions}{m17.book119}
+\begin{frame}[label=m17-119]{Exercises and solutions}
+\begin{PaginaACQ}
+\IntestazioneACQ{119}
+\TitoloACQ{Each exercise uses the data from its chapter to check one step of the analysis.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m17-014}{\mbox{\blu{Exercise 1}}}\hfill \hyperlink{m17-015}{\mbox{\blu{Solution p. 15}}}\par\smallskip \strut \hyperlink{m17-026}{\mbox{\blu{Exercise 2}}}\hfill \hyperlink{m17-027}{\mbox{\blu{Solution p. 27}}}\par\smallskip \strut \hyperlink{m17-038}{\mbox{\blu{Exercise 3}}}\hfill \hyperlink{m17-039}{\mbox{\blu{Solution p. 39}}}\par\smallskip \strut \hyperlink{m17-053}{\mbox{\blu{Exercise 4}}}\hfill \hyperlink{m17-054}{\mbox{\blu{Solution p. 54}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m17-065}{\mbox{\blu{Exercise 5}}}\hfill \hyperlink{m17-066}{\mbox{\blu{Solution p. 66}}}\par\smallskip \strut \hyperlink{m17-077}{\mbox{\blu{Exercise 6}}}\hfill \hyperlink{m17-078}{\mbox{\blu{Solution p. 78}}}\par\smallskip \strut \hyperlink{m17-096}{\mbox{\blu{Exercise 7}}}\hfill \hyperlink{m17-097}{\mbox{\blu{Solution p. 97}}}\par\smallskip \strut \hyperlink{m17-116}{\mbox{\blu{Exercise 8}}}\hfill \hyperlink{m17-117}{\mbox{\blu{Solution p. 117}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m17-003}{\mbox{\blu{Module contents}}}}}
+\end{PaginaACQ}
+\note{Each exercise uses the data from its chapter to check one step of the analysis.\par\medskip Statistical learning and decision making}
+\end{frame}
+
+% SLIDE [m17-120] — References and data sources
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[1]{References and data sources}{m17.book120}
+\begin{frame}[label=m17-120]{References and data sources}
+\begin{PaginaACQ}
+\IntestazioneACQ{120}
+\TitoloACQ{The links lead to the authors’ textbook, the sample complexity paper, and the quantum learning text.}
+\TestoACQ{334.5}{563}{S. Shalev-Shwartz, S. Ben-David, \emph{Understanding Machine Learning}, Cambridge University Press, 2014.\par \href{https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf}{\blu{Chapters 2, 3, 4, 6, 9, and 13}}\par\medskip M. Schuld, F. Petruccione, \emph{Machine Learning with Quantum Computers}, Springer, 2021.\par \href{https://doi.org/10.1007/978-3-030-83098-4}{\blu{Chapter 2}}}
+\TestoACQ{943.5}{565}{S. Arunachalam, R. de Wolf, \emph{Optimal Quantum Sample Complexity of Learning Algorithms}, arXiv:1607.00932v3, 2017.\par \href{https://arxiv.org/abs/1607.00932}{\blu{Authors’ manuscript}}\par\medskip The numerical examples were designed for this module. The verification program uses NumPy 2.3.5 and PCG64.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m17-003}{\mbox{\blu{Module contents}}}}}
+\end{PaginaACQ}
+\note{The links lead to the authors’ textbook, the sample complexity paper, and the quantum learning text.\par\medskip Statistical learning and decision making}
+\end{frame}
+
+\end{document}

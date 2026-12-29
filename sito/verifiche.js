@@ -1495,5 +1495,101 @@ window.VERIFICHE = {
   "M16.24": [
     "Con peso 1,5 e un minimo di 105 bit, qual è l’ottimo nel progetto iniziale?",
     "Restano al massimo 35 qubit. Con 40 usi densi, 25 ordinari e 35 quantistici il valore è 105 + 52,5 = 157,5."
+  ],
+  "M17.01": [
+    "Se Alice e Bob misurano Z e leggono 11, calcola la probabilità della preparazione positiva.",
+    "Entrambi i segni producono 11 con probabilità 1/2. Si divide 0,9 × 0,5 per 0,5 e si ritrova 0,9."
+  ],
+  "M17.02": [
+    "Calcola la probabilità di due letture negative nella base di X.",
+    "Soltanto la preparazione positiva produce due meno. Il peso di D è 0,9 × 1/2 = 0,45."
+  ],
+  "M17.03": [
+    "Per 400 emissioni indipendenti, stima media e deviazione standard degli errori della costante positiva.",
+    "Con probabilità di errore 0,1 la media vale 40. La varianza è 400 × 0,1 × 0,9 = 36, quindi la deviazione standard è 6."
+  ],
+  "M17.04": [
+    "Assegna le classi con la regola x₁ + x₂ > 0.",
+    "Solo A supera zero. B e C sono sulla frontiera e ricevono il segno negativo, come D."
+  ],
+  "M17.05": [
+    "Determina il margine di D per la retta che isola A.",
+    "Il punteggio vale −1 − 1 − 1 = −3 e la classe vera è +1. Il margine vale −3."
+  ],
+  "M17.06": [
+    "Spiega perché la retta che sbaglia soltanto B è ottima per la sorgente.",
+    "Almeno un vertice deve essere errato per la contraddizione nell’origine. Il peso minimo è 0,05, proprio il peso di B."
+  ],
+  "M17.07": [
+    "Un classificatore segnala solo A. Calcola precisione e richiamo sulla tabella bilanciata.",
+    "A è un positivo vero, D è mancato. La precisione vale 1/1, il richiamo 1/2."
+  ],
+  "M17.08": [
+    "Calcola la specificità della costante positiva se i negativi sono il dieci per cento.",
+    "Nessun negativo è riconosciuto. Il rapporto 0/0,1 vale zero. Il denominatore è positivo."
+  ],
+  "M17.09": [
+    "Con costi tre e uno, valuta la regola sempre positiva sulla sorgente.",
+    "I soli errori sono falsi positivi e pesano 0,1. Il costo atteso per emissione è 3 × 0,1 = 0,3."
+  ],
+  "M17.10": [
+    "Un classificatore sbaglia il segno ideale su un quarto del quadrato. Valutane il rischio dopo inversioni al 10%.",
+    "Sui tre quarti corretti paga 0,1 e sul quarto restante 0,9. La media è 0,075 + 0,225 = 0,30."
+  ],
+  "M17.11": [
+    "Un falso positivo costa due e un falso negativo costa tre. Determina la soglia.",
+    "Si confrontano 2(1 − p) e 3p. La prima quantità è inferiore per p > 2/5, quindi la soglia è 0,4."
+  ],
+  "M17.12": [
+    "Se p = 0,9 e si annuncia sempre q = 0,5, calcola il costo medio.",
+    "Entrambi gli esiti costano −ln(0,5), quindi la media è ln 2, circa 0,69315 nat."
+  ],
+  "M17.13": [
+    "Trova il punteggio che assegna probabilità positiva 0,8.",
+    "Il rapporto fra le probabilità è 0,8/0,2 = 4. Il punteggio vale ln 4, circa 1,38629."
+  ],
+  "M17.14": [
+    "Ripeti il primo passo con ampiezza 0,2.",
+    "La derivata in zero è −0,5. Il peso aggiornato è 0 − 0,2 × (−0,5) = 0,1."
+  ],
+  "M17.15": [
+    "Con inversioni al 20% calcola il peso ottimale sul prodotto dei segni ai vertici.",
+    "La sigmoide deve valere 0,8. Il peso è ln(0,8/0,2) = ln 4."
+  ],
+  "M17.16": [
+    "Verifica il prodotto scalare fra la prima coordinata e il bersaglio.",
+    "Nell’ordine A, B, C, D i contributi sono 1, −1, 1, −1. La somma è nulla."
+  ],
+  "M17.17": [
+    "Calcola il termine misto della matrice di Gram delle colonne 1 e z/2.",
+    "Sommiamo 1/2 − 1/2 − 1/2 + 1/2 = 0. Le colonne sono ortogonali."
+  ],
+  "M17.18": [
+    "Per λ = 3 e colonna z/2 trova peso e punteggio in D.",
+    "Il peso è 2/(1+3) = 1/2. In D la coordinata è 1/2, quindi il punteggio vale 1/4."
+  ],
+  "M17.19": [
+    "Con quattro regole, ε = 0,1 e δ = 0,05, applica il limite esponenziale.",
+    "Occorre arrotondare ln(80)/0,1 per eccesso. Basta quindi un campione di 44 esempi."
+  ],
+  "M17.20": [
+    "Stabilisci la tolleranza uniforme necessaria per garantire eccesso di rischio al più 0,06.",
+    "Il confronto usa due volte la tolleranza. Basta scegliere 0,06/2 = 0,03."
+  ],
+  "M17.21": [
+    "Realizza sui punti O, U, V i segni +, −, +.",
+    "Con a = 1, b = −1 e c = 1 il punteggio è 1 − 2x₁. Valutato nei tre punti restituisce 1, −1, 1."
+  ],
+  "M17.22": [
+    "Per il modello sul prodotto scegli la penalità della prima replica rumorosa.",
+    "Fra 0,557967, 0,554607 e 0,639035 il costo minore è il secondo. La penalità selezionata è 0,01."
+  ],
+  "M17.23": [
+    "Determina il vantaggio osservato del prodotto sulla prima prova rumorosa.",
+    "Su ottanta righe il prodotto ne riconosce 69 e la regola affine 42. Lo scarto è 27/80 = 33,75 punti percentuali."
+  ],
+  "M17.24": [
+    "Calcola la probabilità di un prodotto positivo nel vertice B per θ = π/4.",
+    "La media vale −1/2. La probabilità cercata è (1 − 1/2)/2 = 1/4."
   ]
 };

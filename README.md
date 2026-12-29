@@ -10,7 +10,7 @@
 
 Questo repository raccoglie il materiale didattico del corso: le slide dei moduli in italiano e in inglese, le dispense di laboratorio con il codice, gli esercizi svolti, una pagina di studio interattiva e tutti i sorgenti LaTeX. Le lezioni accompagnano il libro online [Ars Computandi Quantica](https://marzione00.github.io/Ars_Computandi_Quantica/).
 
-Il corso si rivolge a studenti di informatica e costruisce gradualmente la fisica e la matematica necessarie. Il percorso comincia dalla simulazione del moto di una particella, introduce ampiezze, stati e misura, sviluppa i circuiti e gli algoritmi principali, affronta il rumore e la correzione degli errori e si conclude con la teoria quantistica dell’informazione. Le slide sono pensate anche per lo studio individuale: i passaggi di calcolo sono riportati per esteso e accompagnati da esempi numerici.
+Il corso si rivolge a studenti di informatica e costruisce gradualmente la fisica e la matematica necessarie. Il percorso comincia dalla simulazione del moto di una particella, introduce ampiezze, stati e misura, sviluppa i circuiti e gli algoritmi principali, affronta il rumore e la correzione degli errori e prosegue con la teoria quantistica dell’informazione e il Quantum Machine Learning. Le slide sono pensate anche per lo studio individuale: i passaggi di calcolo sono riportati per esteso e accompagnati da esempi numerici.
 
 <p align="center"><img src="sito/anteprima.png" width="100%" alt="Quattro slide del corso: interferenza di Young, potenze di 2 modulo 21, codifica superdensa e concentrazione dell’entanglement"></p>
 
@@ -40,7 +40,9 @@ Il titolo di ogni modulo apre il relativo percorso di lettura, con l’indice de
 | 14 | [Messaggi classici su canali quantistici](Slide/Modulo_14/README.md) | [IT](Slide/Modulo_14/Modulo_14.pdf)&nbsp;[EN](Slide/Modulo_14/Modulo_14_en.pdf) | Quantità di Holevo, teorema HSW, capacità classica, contributo dell’entanglement condiviso | 24 | 154 |
 | 15 | [Comunicazione privata e quantistica](Slide/Modulo_15/README.md) | [IT](Slide/Modulo_15/Modulo_15.pdf)&nbsp;[EN](Slide/Modulo_15/Modulo_15_en.pdf) | Copertura, capacità privata, disaccoppiamento, recupero di un qubit e capacità quantistica | 24 | 174 |
 | 16 | [Scambi fra risorse di comunicazione](Slide/Modulo_16/README.md) | [IT](Slide/Modulo_16/Modulo_16.pdf)&nbsp;[EN](Slide/Modulo_16/Modulo_16_en.pdf) | Bit, qubit ed ebit, regione di capacità dinamica, canali rumorosi e progetto di un protocollo | 24 | 128 |
-| | **Totale** | | | **374** | **3224** |
+| | **Quantum Machine Learning** | | | | |
+| 17 | [Apprendimento statistico e decisione](Slide/Modulo_17/README.md) | [IT](Slide/Modulo_17/Modulo_17.pdf)&nbsp;[EN](Slide/Modulo_17/Modulo_17_en.pdf) | Parità, decisione di Bayes, regressione, generalizzazione e classificazione con due qubit | 24 | 120 |
+| | **Totale** | | | **398** | **3344** |
 
 ## Laboratorio
 

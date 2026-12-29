@@ -38,7 +38,7 @@
 
 [Avanzati 11 · Il codice di Shor a nove qubit](Avanzati_11/README.md) · [PDF italiano](Avanzati_11/Avanzati_11.pdf) · [English PDF](Avanzati_11/Avanzati_11_en.pdf) · [Notebook IT/EN](Avanzati_11/Avanzati_11_Notebook.zip)
 
-[Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Indice del Modulo 09](Modulo_09/README.md) · [Indice del Modulo 10](Modulo_10/README.md) · [Indice del Modulo 11](Modulo_11/README.md) · [Indice del Modulo 12](Modulo_12/README.md) · [Indice del Modulo 13](Modulo_13/README.md) · [Indice del Modulo 14](Modulo_14/README.md) · [Indice del Modulo 15](Modulo_15/README.md) · [Indice del Modulo 16](Modulo_16/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
+[Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Indice del Modulo 09](Modulo_09/README.md) · [Indice del Modulo 10](Modulo_10/README.md) · [Indice del Modulo 11](Modulo_11/README.md) · [Indice del Modulo 12](Modulo_12/README.md) · [Indice del Modulo 13](Modulo_13/README.md) · [Indice del Modulo 14](Modulo_14/README.md) · [Indice del Modulo 15](Modulo_15/README.md) · [Indice del Modulo 16](Modulo_16/README.md) · [Indice del Modulo 17](Modulo_17/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |
 | --- | --- | --- | ---: | ---: | --- |
@@ -58,10 +58,11 @@
 | 14 | [Messaggi classici su canali quantistici](Modulo_14/Modulo_14.pdf) | [Classical messages over quantum channels](Modulo_14/Modulo_14_en.pdf) | 24 | 154 | Ars Computandi Quantica |
 | 15 | [Comunicazione privata e quantistica](Modulo_15/Modulo_15.pdf) | [Private and quantum communication](Modulo_15/Modulo_15_en.pdf) | 24 | 174 | Ars Computandi Quantica |
 | 16 | [Scambi fra risorse di comunicazione](Modulo_16/Modulo_16.pdf) | [Communication resource trade-offs](Modulo_16/Modulo_16_en.pdf) | 24 | 128 | Ars Computandi Quantica |
+| 17 | [Apprendimento statistico e decisione](Modulo_17/Modulo_17.pdf) | [Statistical learning and decision making](Modulo_17/Modulo_17_en.pdf) | 24 | 120 | Ars Computandi Quantica |
 
 ## Compilare i moduli
 
-I sorgenti LaTeX Beamer dei sedici moduli si trovano nella cartella [Sorgenti](../Sorgenti/), insieme ai disegni, ai caratteri e al marchio. La [guida ai sorgenti](../Sorgenti/README.md) indica i pacchetti necessari e i comandi. Questa cartella contiene i PDF pubblicati e i materiali di studio di ciascun modulo.
+I sorgenti LaTeX Beamer dei diciassette moduli si trovano nella cartella [Sorgenti](../Sorgenti/), insieme ai disegni, ai caratteri e al marchio. La [guida ai sorgenti](../Sorgenti/README.md) indica i pacchetti necessari e i comandi. Questa cartella contiene i PDF pubblicati e i materiali di studio di ciascun modulo.
 
 Per aggiornare un PDF pubblicato si usa, dalla radice della repository, il programma seguente. La compilazione avviene in una cartella temporanea e il PDF viene sostituito dopo i controlli.
 

@@ -44,7 +44,7 @@ Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il
 
 ```text
 Sorgenti/
-├── Modulo_01.tex … Modulo_16.tex   un file per modulo
+├── Modulo_01.tex … Modulo_17.tex   un file per modulo
 ├── Modulo_01_en.tex … _16_en.tex   gli stessi moduli in inglese
 ├── Lab_01.tex … Lab_04.tex         laboratori in italiano
 ├── Lab_01_en.tex … Lab_04_en.tex   laboratori in inglese
@@ -106,6 +106,7 @@ Sorgenti/
 | 14 | [Modulo_14.tex](Modulo_14.tex) · [en](Modulo_14_en.tex) | [Messaggi classici su canali quantistici](../Slide/Modulo_14/Modulo_14.pdf) · [Classical messages over quantum channels](../Slide/Modulo_14/Modulo_14_en.pdf) | 154 | `m14:` |
 | 15 | [Modulo_15.tex](Modulo_15.tex) · [en](Modulo_15_en.tex) | [Comunicazione privata e quantistica](../Slide/Modulo_15/Modulo_15.pdf) · [Private and quantum communication](../Slide/Modulo_15/Modulo_15_en.pdf) | 174 | `m15:` |
 | 16 | [Modulo_16.tex](Modulo_16.tex) · [en](Modulo_16_en.tex) | [Scambi fra risorse di comunicazione](../Slide/Modulo_16/Modulo_16.pdf) · [Communication resource trade-offs](../Slide/Modulo_16/Modulo_16_en.pdf) | 128 | `m16:` |
+| 17 | [Modulo_17.tex](Modulo_17.tex) · [en](Modulo_17_en.tex) | [Apprendimento statistico e decisione](../Slide/Modulo_17/Modulo_17.pdf) · [Statistical learning and decision making](../Slide/Modulo_17/Modulo_17_en.pdf) | 120 | `m17:` |
 
 ## Compilare
 

@@ -9563,6 +9563,475 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e convenzioni"
+    },
+    {
+      "numero": 17,
+      "titolo": "Apprendimento statistico e decisione",
+      "pdf": "Slide/Modulo_17/Modulo_17.pdf",
+      "inglese": {
+        "titolo": "Statistical learning and decision making",
+        "pdf": "Slide/Modulo_17/Modulo_17_en.pdf"
+      },
+      "pagine": 120,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M17.01",
+          "titolo": "La fase nel registro",
+          "da": 1,
+          "a": 6,
+          "letture": [
+            "sb2.1"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.02",
+          "titolo": "Le correlazioni delle letture",
+          "da": 7,
+          "a": 10,
+          "letture": [
+            "sb2.1"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.03",
+          "titolo": "Una previsione senza dati",
+          "da": 11,
+          "a": 15,
+          "letture": [
+            "sb2.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.04",
+          "titolo": "Punteggi e soglie",
+          "da": 16,
+          "a": 19,
+          "letture": [
+            "sb9.1"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.05",
+          "titolo": "Il margine e i segmenti",
+          "da": 20,
+          "a": 22,
+          "letture": [
+            "sb9.1"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.06",
+          "titolo": "Il minimo fra le regole affini",
+          "da": 23,
+          "a": 27,
+          "letture": [
+            "sb9.1"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.07",
+          "titolo": "I conteggi della classificazione",
+          "da": 28,
+          "a": 31,
+          "letture": [
+            "sb3.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.08",
+          "titolo": "Classi rare e frazioni indefinite",
+          "da": 32,
+          "a": 34,
+          "letture": [
+            "sb3.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.09",
+          "titolo": "Il rischio come media di perdite",
+          "da": 35,
+          "a": 39,
+          "letture": [
+            "sb2.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.10",
+          "titolo": "La parità nel quadrato continuo",
+          "da": 40,
+          "a": 44,
+          "letture": [
+            "sb3.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.11",
+          "titolo": "Costi asimmetrici e media condizionata",
+          "da": 45,
+          "a": 48,
+          "letture": [
+            "sb3.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.12",
+          "titolo": "La perdita logaritmica",
+          "da": 49,
+          "a": 54,
+          "letture": [
+            "sb9.3"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.13",
+          "titolo": "La trasformazione logistica",
+          "da": 55,
+          "a": 58,
+          "letture": [
+            "sb9.3"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.14",
+          "titolo": "Due passi di gradiente",
+          "da": 59,
+          "a": 62,
+          "letture": [
+            "sb9.3"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.15",
+          "titolo": "Le etichette invertite",
+          "da": 63,
+          "a": 66,
+          "letture": [
+            "sb9.3"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.16",
+          "titolo": "L’interazione fra le coordinate",
+          "da": 67,
+          "a": 70,
+          "letture": [
+            "sb9.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.17",
+          "titolo": "Le equazioni normali",
+          "da": 71,
+          "a": 73,
+          "letture": [
+            "sb9.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.18",
+          "titolo": "La normalizzazione della penalità",
+          "da": 74,
+          "a": 78,
+          "letture": [
+            "sb13"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.19",
+          "titolo": "Una garanzia nel caso realizzabile",
+          "da": 79,
+          "a": 85,
+          "letture": [
+            "sb2.3"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.20",
+          "titolo": "La garanzia agnostica",
+          "da": 86,
+          "a": 89,
+          "letture": [
+            "sb4.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.21",
+          "titolo": "Dimensione VC ed esempi coerenti",
+          "da": 90,
+          "a": 97,
+          "letture": [
+            "sb6.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.22",
+          "titolo": "La stima dei pesi e la validazione",
+          "da": 98,
+          "a": 103,
+          "letture": [
+            "sb13"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.23",
+          "titolo": "Il confronto sulle repliche",
+          "da": 104,
+          "a": 108,
+          "letture": [
+            "sb2.2"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M17.24",
+          "titolo": "Due rotazioni e una misura di parità",
+          "da": 109,
+          "a": 120,
+          "letture": [
+            "sb9.2"
+          ],
+          "approfondimenti": []
+        }
+      ],
+      "titoli": [
+        "Apprendimento statistico e decisione",
+        "Le due letture di una coppia di Bell",
+        "Indice del modulo",
+        "Il registro delle preparazioni",
+        "Le letture in base di calcolo",
+        "Il cambio di base dei due rivelatori",
+        "I segni che sopravvivono alla somma",
+        "Le probabilità dei quattro vertici",
+        "Il limite di un solo rivelatore",
+        "Un campione bilanciato per il calcolo",
+        "Le informazioni disponibili alla previsione",
+        "Una previsione costante",
+        "La frequenza attesa e il conteggio osservato",
+        "Esercizio 1. Una diversa sorgente",
+        "Soluzione 1. I due esiti della colonna sinistra",
+        "Una retta come frontiera di decisione",
+        "Le quattro sostituzioni",
+        "Il ruolo del termine costante",
+        "La distanza con segno dalla retta",
+        "Il margine di un esempio etichettato",
+        "Una retta che isola D",
+        "Il punto medio di due esempi",
+        "Due diagonali e un’unica origine",
+        "L’errore minimo dipende dai pesi",
+        "La scelta di una regola dai dati",
+        "Esercizio 2. La distanza dalla soglia",
+        "Soluzione 2. Il riscalamento dei coefficienti",
+        "La matrice di confusione",
+        "L’accuratezza sul campione",
+        "Precisione e richiamo",
+        "La specificità e la media fra classi",
+        "Il punteggio F1",
+        "Le frazioni con denominatore nullo",
+        "Una classe rara nella popolazione",
+        "La perdita per una singola previsione",
+        "Il rischio sulla popolazione",
+        "Il costo di mancare una preparazione",
+        "Esercizio 3. Venti casi da esaminare",
+        "Soluzione 3. Un errore che pesa tre volte",
+        "Una distribuzione continua di ingressi",
+        "Il rumore nel registro delle etichette",
+        "La decisione di Bayes",
+        "Il rischio irriducibile",
+        "L’area degli errori della retta",
+        "La soglia con costi asimmetrici",
+        "Una probabilità intermedia",
+        "La previsione di una quantità reale",
+        "La media condizionata come minimo",
+        "La perdita logaritmica",
+        "Il minimo della perdita logaritmica",
+        "Il prezzo di una probabilità imprecisa",
+        "Il legame con l’entropia relativa",
+        "Esercizio 4. Decisioni e probabilità",
+        "Soluzione 4. Una soglia di tre quarti",
+        "Dal punteggio alla probabilità",
+        "Tre valori della sigmoide",
+        "La perdita logistica in funzione del margine",
+        "Il costo della retta sui quattro vertici",
+        "Un parametro per il prodotto delle letture",
+        "La derivata della perdita media",
+        "Il primo passo di discesa",
+        "Il secondo passo e il limite dei pesi",
+        "Un minimo finito sui vertici rumorosi",
+        "Il prodotto nel quadrato continuo",
+        "Esercizio 5. Una sola etichetta invertita",
+        "Soluzione 5. Il peso di tre conferme",
+        "Una coordinata per l’interazione",
+        "L’assenza di correlazione lineare",
+        "Il miglior punteggio affine ai minimi quadrati",
+        "La matrice dei dati trasformati",
+        "Le equazioni normali",
+        "I prodotti riga per colonna",
+        "La soluzione e il controllo del residuo",
+        "La regressione con penalità quadratica",
+        "Il costo totale con penalità unitaria",
+        "La scala di una variabile e la penalità",
+        "Esercizio 6. La media al posto della somma",
+        "Soluzione 6. Il fattore quattro",
+        "Il rischio di una regola scelta dai dati",
+        "Due regole in gara su un solo esempio",
+        "La garanzia PAC nel caso realizzabile",
+        "La probabilità di sfuggire al controllo",
+        "Il limite per una famiglia finita",
+        "Otto ipotesi e cinquantuno osservazioni",
+        "Il guadagno di una stima più precisa",
+        "Il caso agnostico con etichette rumorose",
+        "Una stima uniforme per le perdite limitate",
+        "Le due approssimazioni nell’eccesso di rischio",
+        "Una garanzia agnostica per otto regole",
+        "La dimensione di Vapnik e Chervonenkis",
+        "Le otto etichette di un triangolo",
+        "Quattro punti arbitrari nel piano",
+        "La partizione di Radon",
+        "Gli esempi quantistici coerenti",
+        "L’ordine del numero di esempi",
+        "Esercizio 7. Una garanzia più stringente",
+        "Soluzione 7. Dimezzare la tolleranza",
+        "Il protocollo della prova indipendente",
+        "La generazione di un campione riproducibile",
+        "Due regressioni con ingressi diversi",
+        "Il metodo di Newton per la regressione",
+        "Un passo numerico sulle prime 240 righe",
+        "La scelta sulla validazione",
+        "La prima previsione sulla prova finale",
+        "Le ottanta decisioni della prima replica",
+        "Le osservazioni vicine agli assi",
+        "Il confronto appaiato su venti repliche",
+        "L’incertezza della differenza media",
+        "Il prodotto realizzato con due rotazioni",
+        "Le quattro ampiezze e la misura congiunta",
+        "La coincidenza sui quattro vertici",
+        "La differenza all’interno del quadrato",
+        "Il risultato di una singola misura",
+        "La precisione al crescere delle ripetizioni",
+        "Un punteggio piccolo vicino a un asse",
+        "Esercizio 8. Un bilancio di esecuzioni",
+        "Soluzione 8. Quattro ingressi e molte misure",
+        "Guida alla lettura",
+        "Esercizi e soluzioni",
+        "Fonti e provenienza dei dati"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Le due letture di una coppia di Bell",
+          "codice": "01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Una retta come frontiera di decisione",
+          "codice": "02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "La matrice di confusione",
+          "codice": "03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "Una distribuzione continua di ingressi",
+          "codice": "04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Dal punteggio alla probabilità",
+          "codice": "05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "Una coordinata per l’interazione",
+          "codice": "06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Il rischio di una regola scelta dai dati",
+          "codice": "07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "Il protocollo della prova indipendente",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Le misure e le etichette",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Le soglie affini",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "La misura degli errori",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "La decisione di Bayes",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "La regressione logistica",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "La variabile di interazione",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "La generalizzazione",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "La prova indipendente",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e provenienza dei dati"
     }
   ],
   "libri": {
@@ -9595,6 +10064,12 @@ window.CORSO = {
       "autori": "Mark M. Wilde",
       "titolo": "Quantum Information Theory",
       "edizione": "Seconda edizione, Cambridge University Press, 2017"
+    },
+    "SB": {
+      "sigla": "SB",
+      "autori": "Shai Shalev-Shwartz e Shai Ben-David",
+      "titolo": "Understanding Machine Learning",
+      "edizione": "From Theory to Algorithms · Cambridge University Press, 2014"
     }
   },
   "letture": {
@@ -11884,6 +12359,86 @@ window.CORSO = {
       "stampa": [
         719,
         722
+      ]
+    },
+    "sb2.1": {
+      "libro": "SB",
+      "sezione": "2.1",
+      "stampa": [
+        33,
+        35
+      ]
+    },
+    "sb2.2": {
+      "libro": "SB",
+      "sezione": "2.2",
+      "stampa": [
+        35,
+        36
+      ]
+    },
+    "sb2.3": {
+      "libro": "SB",
+      "sezione": "2.3",
+      "stampa": [
+        36,
+        40
+      ]
+    },
+    "sb3.2": {
+      "libro": "SB",
+      "sezione": "3.2",
+      "stampa": [
+        44,
+        49
+      ]
+    },
+    "sb4.2": {
+      "libro": "SB",
+      "sezione": "4.2",
+      "stampa": [
+        55,
+        58
+      ]
+    },
+    "sb6.2": {
+      "libro": "SB",
+      "sezione": "6.2",
+      "stampa": [
+        68,
+        70
+      ]
+    },
+    "sb9.1": {
+      "libro": "SB",
+      "sezione": "9.1",
+      "stampa": [
+        118,
+        122
+      ]
+    },
+    "sb9.2": {
+      "libro": "SB",
+      "sezione": "9.2",
+      "stampa": [
+        123,
+        125
+      ]
+    },
+    "sb9.3": {
+      "libro": "SB",
+      "sezione": "9.3",
+      "stampa": [
+        126,
+        127
+      ]
+    },
+    "sb13": {
+      "libro": "SB",
+      "sezione": "13",
+      "stampa": [
+        171,
+        183
       ]
     }
   },

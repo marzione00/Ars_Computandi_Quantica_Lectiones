@@ -15,7 +15,7 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i sedici file della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i diciassette file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -107,3 +107,7 @@ Il simulatore è nelle lezioni M16.01, M16.03, M16.06–M16.09 e M16.22–M16.24
 Per una prova locale via HTTP si può usare `python3 -m http.server 8000 --bind 127.0.0.1` nella radice e aprire [il corso in locale](http://127.0.0.1:8000/). Il segnalibro resta nel browser. Nessun dato di studio viene inviato a un server dal codice del sito.
 
 La repository contiene anche archivi storici e materiale di lavoro. Per una distribuzione separata usare solo gli asset e le dispense indicati nel catalogo, rispettando le condizioni di accesso del corso.
+
+## Modulo 17
+
+Le 24 lezioni di [Apprendimento statistico e decisione](../Slide/Modulo_17/README.md) coprono le 120 pagine di entrambe le edizioni. La pagina del modulo collega anche i due notebook. In M17.04 la soglia iniziale è 1 e i quattro vertici sono equiprobabili. Il classificatore affine sbaglia soltanto D, con rischio 25%. La sorgente del Modulo 16 porta il peso di D al 45%. Con vertici bilanciati e inversioni al 10%, il rischio atteso è 30% per la retta e 10% per la regola del prodotto. Il comando Ripristina riporta allo stato iniziale. La simulazione è analitica e funziona anche senza rete.
