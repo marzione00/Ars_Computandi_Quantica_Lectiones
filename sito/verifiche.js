@@ -1591,5 +1591,101 @@ window.VERIFICHE = {
   "M17.24": [
     "Calcola la probabilità di un prodotto positivo nel vertice B per θ = π/4.",
     "La media vale −1/2. La probabilità cercata è (1 − 1/2)/2 = 1/4."
+  ],
+  "M18.01": [
+    "Scrivi 3 e 4 in due registri senza segno di tre bit, nell’ordine indicato.",
+    "Il primo registro contiene 011 e il secondo 100. La stringa complessiva è 011100, da leggere in due blocchi."
+  ],
+  "M18.02": [
+    "Confronta gli stati ottenuti dai vettori (3, 4) e (9, 12).",
+    "Le norme sono 5 e 15. Entrambi danno le ampiezze 3/5 e 4/5. Per distinguere le scale bisogna conservare la norma."
+  ],
+  "M18.03": [
+    "Calcola la probabilità dell’indice zero a partire dalla media di Z pari a −0,28.",
+    "Se p è la probabilità di zero, 2p − 1 = −0,28. Quindi p = 0,72/2 = 0,36."
+  ],
+  "M18.04": [
+    "Con le ampiezze 0,6 e −0,8 trova la probabilità dell’esito positivo di X.",
+    "La somma delle ampiezze è −0,2. Dopo Hadamard il quadrato della prima componente è 0,04/2 = 0,02."
+  ],
+  "M18.05": [
+    "Per fase −π/2 determina le tre medie di Pauli.",
+    "Il coseno si annulla e il seno vale −1. Le medie di X, Y, Z sono 0, −0,96 e −0,28."
+  ],
+  "M18.06": [
+    "Con 400 copie e probabilità positiva 0,98 calcola la deviazione standard della media dei segni.",
+    "La deviazione della frequenza è √(0,98 × 0,02 / 400) = 0,007. La media dei segni ha deviazione doppia, pari a 0,014."
+  ],
+  "M18.07": [
+    "Nell’intervallo da 10 a 30 °C trova l’angolo di 25 °C e la media di Z.",
+    "Il rapporto è 15/20 = 3/4. L’angolo è 3π/4 e il coseno è −√2/2."
+  ],
+  "M18.08": [
+    "Per x = π/2 e β = π/2 calcola la media dopo la sequenza di tre porte.",
+    "Il peso della seconda armonica è 1/2. Poiché cos π = −1, la media è 1/2 − 1/2 = 0."
+  ],
+  "M18.09": [
+    "Determina il massimo valore assoluto della frequenza con tre codifiche generate da Y/2.",
+    "Ogni differenza di autovalori ha modulo al più uno. La somma di tre differenze ha modulo al più tre. Alcuni coefficienti possono annullarsi."
+  ],
+  "M18.10": [
+    "Applica due volte la lettura del valore 011 alla parola 110.",
+    "La prima applicazione produce 101. La seconda ripristina 110. Lo stesso vale per ogni parola iniziale."
+  ],
+  "M18.11": [
+    "Calcola la probabilità di successo per il vettore (3, 4) con limite B = 5.",
+    "Il quadrato della norma è 25 e il denominatore è 2 × 25. Il rapporto vale 1/2."
+  ],
+  "M18.12": [
+    "Per il vettore (3, 4, 0, 12) trova la probabilità del primo bit zero.",
+    "Il blocco sinistro ha norma 5. Dividiamo 25 per la norma totale al quadrato, 169, ottenendo circa 0,14793."
+  ],
+  "M18.13": [
+    "Con probabilità iniziale 1/4 calcola quella dopo tre iterazioni.",
+    "L’angolo iniziale è π/6. Dopo tre iterazioni vale 7π/6 e il quadrato del seno è 1/4."
+  ],
+  "M18.14": [
+    "Per p = 1/2 individua le due fasi in giri e gli esiti esatti su otto punti.",
+    "L’angolo è π/4. Le fasi sono 1/4 e 3/4, che corrispondono agli indici 2 e 6."
+  ],
+  "M18.15": [
+    "Per M = 128 conta le applicazioni elementari controllate di Q.",
+    "Le potenze richieste vanno da 1 a 64 per raddoppi successivi. La somma è 127. Restano da contare la preparazione e la trasformata inversa."
+  ],
+  "M18.16": [
+    "Ricalcola la seconda componente del termine noto con la colonna z/2.",
+    "Ogni prodotto con il segno ideale vale z²/2 = 1/2. Quattro contributi danno due."
+  ],
+  "M18.17": [
+    "Con λ = 3 determina condizionamento e perdita sui dati.",
+    "Gli autovalori sono 7 e 4. Il rapporto vale 1,75. La perdita è (3/4)²/2 = 9/32."
+  ],
+  "M18.18": [
+    "Confronta le probabilità di zero nel test interferometrico per z = 1 e z = −1.",
+    "I prodotti interni hanno valore ±1/√5. Le probabilità sono circa 0,72361 e 0,27639. Il valore comune della fedeltà è 1/5."
+  ],
+  "M18.19": [
+    "Per gli autovalori 4 e 1 e scala otto scrivi le due parole di fase su tre bit.",
+    "Le fasi sono 4/8 e 1/8. Con gli scambi finali della trasformata le parole sono 100 e 001."
+  ],
+  "M18.20": [
+    "Per la soluzione proporzionale a (1, 4) calcola la media di X dopo aver cancellato il registro di fase.",
+    "Il prodotto delle ampiezze normalizzate è 4/17. Il doppio della parte reale vale 8/17. Scartando prematuramente il registro si troverebbe zero."
+  ],
+  "M18.21": [
+    "Con C = 1/2 e probabilità di successo 17/128 ricostruisci la norma della soluzione per b = (1, 1).",
+    "La norma vale √2 × √(17/128) diviso 1/2. Si ritrova √17/4, la stessa del caso C = 1."
+  ],
+  "M18.22": [
+    "Controlla la norma della colonna ottenuta applicando W allo stato 01.",
+    "I due coefficienti sono 1/4 e √15/4. La somma dei quadrati è 1/16 + 15/16 = 1."
+  ],
+  "M18.23": [
+    "Per t = 1/2 determina lo scarto fra il cubico e il reciproco riscalato.",
+    "Il cubico dà 13/16, mentre il reciproco vale 1/4. Lo scarto è 9/16. L’interpolazione esatta sui due valori assegnati non si estende all’intervallo."
+  ],
+  "M18.24": [
+    "Trova la seconda riga della matrice di Gram nei quattro vertici e moltiplicala per le etichette.",
+    "Per B la riga è (1/2, 1, 1/4, 1/2). La somma con segni alternati secondo le etichette è 1/2 − 1 − 1/4 + 1/2 = −1/4."
   ]
 };

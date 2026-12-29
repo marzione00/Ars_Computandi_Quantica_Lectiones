@@ -42,7 +42,8 @@ Il titolo di ogni modulo apre il relativo percorso di lettura, con l’indice de
 | 16 | [Scambi fra risorse di comunicazione](Slide/Modulo_16/README.md) | [IT](Slide/Modulo_16/Modulo_16.pdf)&nbsp;[EN](Slide/Modulo_16/Modulo_16_en.pdf) | Bit, qubit ed ebit, regione di capacità dinamica, canali rumorosi e progetto di un protocollo | 24 | 128 |
 | | **Quantum Machine Learning** | | | | |
 | 17 | [Apprendimento statistico e decisione](Slide/Modulo_17/README.md) | [IT](Slide/Modulo_17/Modulo_17.pdf)&nbsp;[EN](Slide/Modulo_17/Modulo_17_en.pdf) | Parità, decisione di Bayes, regressione, generalizzazione e classificazione con due qubit | 24 | 120 |
-| | **Totale** | | | **398** | **3344** |
+| 18 | [Rappresentazione dei dati e algebra lineare](Slide/Modulo_18/README.md) | [IT](Slide/Modulo_18/Modulo_18.pdf)&nbsp;[EN](Slide/Modulo_18/Modulo_18_en.pdf) | Codifiche, accesso coerente, stima di ampiezza, regressione, HHL e QSVT | 24 | 120 |
+| | **Totale** | | | **422** | **3464** |
 
 ## Laboratorio
 

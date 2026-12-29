@@ -15,7 +15,7 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i diciassette file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i diciotto file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -111,3 +111,9 @@ La repository contiene anche archivi storici e materiale di lavoro. Per una dist
 ## Modulo 17
 
 Le 24 lezioni di [Apprendimento statistico e decisione](../Slide/Modulo_17/README.md) coprono le 120 pagine di entrambe le edizioni. La pagina del modulo collega anche i due notebook. In M17.04 la soglia iniziale è 1 e i quattro vertici sono equiprobabili. Il classificatore affine sbaglia soltanto D, con rischio 25%. La sorgente del Modulo 16 porta il peso di D al 45%. Con vertici bilanciati e inversioni al 10%, il rischio atteso è 30% per la retta e 10% per la regola del prodotto. Il comando Ripristina riporta allo stato iniziale. La simulazione è analitica e funziona anche senza rete.
+
+## Modulo 18
+
+Le 24 lezioni di [Rappresentazione dei dati e algebra lineare](../Slide/Modulo_18/README.md) coprono le 120 pagine delle due edizioni. Gli esperimenti mostrano probabilità teoriche. In M18.05, a fase zero, gli esiti positivi di X, Y e Z hanno probabilità 98%, 50% e 36%. Una fase di 90° porta le prime due al 50% e al 98%. La scala cambia la norma iniziale e lascia fisse le probabilità.
+
+In M18.20, con termine noto (1, 1) e C = 1, il successo ha probabilità 17/32. Impostando C = 0,5 si passa a 17/128. Invertendo il segno della seconda componente del termine noto si inverte la media di X nello stato accettato. Le probabilità condizionate dei due indici rimangono 1/17 e 16/17.

@@ -10032,6 +10032,547 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e provenienza dei dati"
+    },
+    {
+      "numero": 18,
+      "titolo": "Rappresentazione dei dati e algebra lineare",
+      "pdf": "Slide/Modulo_18/Modulo_18.pdf",
+      "inglese": {
+        "titolo": "Data representation and linear algebra",
+        "pdf": "Slide/Modulo_18/Modulo_18_en.pdf"
+      },
+      "pagine": 120,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M18.01",
+          "titolo": "La codifica dei due interi",
+          "da": 1,
+          "a": 5,
+          "letture": [
+            "one"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M18.02",
+          "titolo": "Direzione e lunghezza",
+          "da": 6,
+          "a": 9,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M18.03",
+          "titolo": "Dal versore alla porta di rotazione",
+          "da": 10,
+          "a": 15,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M18.04",
+          "titolo": "Il segno rivelato dall’interferenza",
+          "da": 16,
+          "a": 19,
+          "letture": [
+            "w9.1"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M18.05",
+          "titolo": "La fase complessa sulla sfera di Bloch",
+          "da": 20,
+          "a": 23,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M18.06",
+          "titolo": "Fluttuazioni e perdita di coerenza",
+          "da": 24,
+          "a": 27,
+          "letture": [
+            "w4.1"
+          ],
+          "approfondimenti": []
+        },
+        {
+          "id": "M18.07",
+          "titolo": "Periodicità e unità di misura",
+          "da": 28,
+          "a": 30,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Schuld, Sweke e Meyer",
+            "arxiv": "2008.08605"
+          }
+        },
+        {
+          "id": "M18.08",
+          "titolo": "La codifica ripetuta",
+          "da": 31,
+          "a": 34,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Schuld, Sweke e Meyer",
+            "arxiv": "2008.08605"
+          }
+        },
+        {
+          "id": "M18.09",
+          "titolo": "Lo spettro delle frequenze accessibili",
+          "da": 35,
+          "a": 39,
+          "letture": [
+            "adj"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Schuld, Sweke e Meyer",
+            "arxiv": "2008.08605"
+          }
+        },
+        {
+          "id": "M18.10",
+          "titolo": "La tabella come operazione reversibile",
+          "da": 40,
+          "a": 42,
+          "letture": [
+            "comp"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Giovannetti, Lloyd e Maccone",
+            "arxiv": "0708.1879"
+          }
+        },
+        {
+          "id": "M18.11",
+          "titolo": "Il trasferimento del dato alle ampiezze",
+          "da": 43,
+          "a": 47,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Giovannetti, Lloyd e Maccone",
+            "arxiv": "0708.1879"
+          }
+        },
+        {
+          "id": "M18.12",
+          "titolo": "Preparazione ad albero e memoria",
+          "da": 48,
+          "a": 54,
+          "letture": [
+            "comp"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Giovannetti, Lloyd e Maccone",
+            "arxiv": "0708.1879"
+          }
+        },
+        {
+          "id": "M18.13",
+          "titolo": "La rotazione di Grover",
+          "da": 55,
+          "a": 58,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Brassard et al.",
+            "arxiv": "quant-ph/0005055"
+          }
+        },
+        {
+          "id": "M18.14",
+          "titolo": "Dalla probabilità alle fasi coniugate",
+          "da": 59,
+          "a": 61,
+          "letture": [
+            "adj"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Brassard et al.",
+            "arxiv": "quant-ph/0005055"
+          }
+        },
+        {
+          "id": "M18.15",
+          "titolo": "Le garanzie della stima di ampiezza",
+          "da": 62,
+          "a": 66,
+          "letture": [
+            "proj"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Brassard et al.",
+            "arxiv": "quant-ph/0005055"
+          }
+        },
+        {
+          "id": "M18.16",
+          "titolo": "Il sistema della regressione",
+          "da": 67,
+          "a": 70,
+          "letture": [
+            "sb9.2"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Wang",
+            "arxiv": "1402.0660"
+          }
+        },
+        {
+          "id": "M18.17",
+          "titolo": "La sensibilità del sistema",
+          "da": 71,
+          "a": 73,
+          "letture": [
+            "sb13"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Wang",
+            "arxiv": "1402.0660"
+          }
+        },
+        {
+          "id": "M18.18",
+          "titolo": "Il recupero del punteggio con segno",
+          "da": 74,
+          "a": 78,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Wang",
+            "arxiv": "1402.0660"
+          }
+        },
+        {
+          "id": "M18.19",
+          "titolo": "Le fasi del sistema diagonale",
+          "da": 79,
+          "a": 85,
+          "letture": [
+            "adj"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Harrow, Hassidim e Lloyd",
+            "arxiv": "0811.3171"
+          }
+        },
+        {
+          "id": "M18.20",
+          "titolo": "Il reciproco e la cancellazione",
+          "da": 86,
+          "a": 90,
+          "letture": [
+            "proj"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Harrow, Hassidim e Lloyd",
+            "arxiv": "0811.3171"
+          }
+        },
+        {
+          "id": "M18.21",
+          "titolo": "La scala e il costo della soluzione",
+          "da": 91,
+          "a": 97,
+          "letture": [
+            "proj"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Harrow, Hassidim e Lloyd",
+            "arxiv": "0811.3171"
+          }
+        },
+        {
+          "id": "M18.22",
+          "titolo": "La codifica a blocchi",
+          "da": 98,
+          "a": 102,
+          "letture": [
+            "adj"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Gilyén et al.",
+            "arxiv": "1806.01838"
+          }
+        },
+        {
+          "id": "M18.23",
+          "titolo": "La trasformazione dei valori singolari",
+          "da": 103,
+          "a": 108,
+          "letture": [
+            "adj"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Gilyén et al.",
+            "arxiv": "1806.01838"
+          }
+        },
+        {
+          "id": "M18.24",
+          "titolo": "Il confronto classico e la matrice di Gram",
+          "da": 109,
+          "a": 120,
+          "letture": [
+            "sb9.2"
+          ],
+          "approfondimenti": [],
+          "articolo": {
+            "autori": "Chia, Lin e Wang",
+            "arxiv": "1811.04852"
+          }
+        }
+      ],
+      "titoli": [
+        "Rappresentazione dei dati e algebra lineare",
+        "Una misura che dipende dalla codifica",
+        "Indice del modulo",
+        "La coppia di interi nel registro",
+        "La preparazione in base di calcolo",
+        "La direzione del vettore",
+        "Le componenti diventano ampiezze",
+        "La scala che scompare",
+        "Il vettore nullo e il segno globale",
+        "La rotazione che prepara il versore",
+        "Due angoli in due spazi diversi",
+        "La media delle letture di Pauli",
+        "La scelta fra tre rappresentazioni",
+        "Esercizio 1. Lo scambio delle coordinate",
+        "Soluzione 1. La permutazione degli indici",
+        "Il segno relativo delle componenti",
+        "La misura nella base di X",
+        "Le due distribuzioni di probabilità",
+        "Una lettura e una decisione",
+        "La fase continua fra i due estremi",
+        "Il parallelo della sfera di Bloch",
+        "Un’ampiezza puramente immaginaria",
+        "La ricostruzione delle ampiezze",
+        "Le fluttuazioni di cento misure",
+        "Una miscela con gli stessi pesi diagonali",
+        "Esercizio 2. La fase di un terzo di giro",
+        "Soluzione 2. Il segno della coordinata Y",
+        "L’ingresso come angolo di rotazione",
+        "La periodicità della rappresentazione",
+        "Una scala per i dati del sensore",
+        "Due passaggi sullo stesso asse",
+        "Il confronto in tre punti",
+        "Una porta intermedia regolabile",
+        "I coefficienti della funzione misurata",
+        "Le frequenze accessibili a una porta",
+        "Lo spettro dopo più codifiche",
+        "Il ritorno alle due letture",
+        "Esercizio 3. Una costante e una seconda armonica",
+        "Soluzione 3. Il limite inferiore della risposta",
+        "Il dato disponibile all’ingresso",
+        "La lettura coerente di una tabella",
+        "La sovrapposizione degli indirizzi",
+        "Una rotazione condizionata dal valore",
+        "La cancellazione del registro dei valori",
+        "La probabilità di preparazione",
+        "Il costo dei tentativi indipendenti",
+        "Il costo di un limite poco preciso",
+        "Una preparazione diretta su due qubit",
+        "Le due rotazioni del secondo filo",
+        "I dati da elaborare prima della preparazione",
+        "Una memoria a indirizzamento quantistico",
+        "Il riuso della struttura dati",
+        "Esercizio 4. Quattro indirizzi e un indicatore",
+        "Soluzione 4. La distribuzione condizionata",
+        "Il piano dei rami accettati e scartati",
+        "Due riflessioni producono una rotazione",
+        "Un quarto di probabilità iniziale",
+        "La verifica con il prodotto matriciale",
+        "Le chiamate necessarie alla riflessione",
+        "La probabilità ignota come fase",
+        "La lettura su una griglia di otto punti",
+        "La distribuzione della stima",
+        "Le probabilità dei risultati della stima",
+        "L’errore della stima di ampiezza",
+        "Esercizio 5. Due garanzie di precisione",
+        "Soluzione 5. Interrogazioni e prove indipendenti",
+        "La regressione sui quattro vertici",
+        "La funzione obiettivo e il gradiente",
+        "I prodotti che determinano il sistema",
+        "La soluzione per ogni penalità",
+        "La perdita media senza la penalità",
+        "Il condizionamento del sistema",
+        "La sensibilità a una perturbazione",
+        "La normalizzazione dei coefficienti",
+        "La scala nella previsione finale",
+        "Una lettura interferometrica del segno",
+        "Esercizio 6. Una diversa penalità",
+        "Soluzione 6. Un condizionamento pari a due",
+        "Due autovalori nella stessa preparazione",
+        "Il risultato di riferimento",
+        "La scomposizione spettrale dell’inversa",
+        "L’ordine dei registri del circuito HHL",
+        "La scelta dell’evoluzione unitaria",
+        "Le potenze controllate dell’evoluzione",
+        "La trasformata inversa separa i due rami",
+        "Una rotazione proporzionale al reciproco",
+        "Lo stato prima della cancellazione",
+        "Il costo di scartare il registro di fase",
+        "L’inversa della stima di fase",
+        "Il ramo che contiene la soluzione",
+        "La norma ricavata dai successi",
+        "La scelta della costante di rotazione",
+        "La precisione degli autovalori",
+        "Le risorse del circuito ideale",
+        "Gli zeri dello spettro e la troncatura",
+        "Esercizio 7. Un termine noto con segni opposti",
+        "Soluzione 7. La coerenza del segno",
+        "Una matrice nel blocco di un’unitaria",
+        "Il blocco complementare",
+        "L’azione sui due stati di base",
+        "I valori singolari del blocco",
+        "Le condizioni per la trasformazione polinomiale",
+        "Un polinomio per due soli valori singolari",
+        "Il massimo del polinomio cubico",
+        "Il risultato sui due modi e il limite dell’esempio",
+        "La probabilità del blocco trasformato",
+        "Un intervallo di autovalori possibili",
+        "L’effetto della normalizzazione sull’errore",
+        "La sparsità e il rango",
+        "L’accesso classico con campionamento pesato",
+        "Una stima classica del prodotto interno",
+        "Il numero di campioni della stima classica",
+        "Il formato della risposta",
+        "Il bilancio di una previsione",
+        "La sovrapposizione fra due ingressi",
+        "Esercizio 8. Quattro confronti con il vertice A",
+        "Soluzione 8. La prima riga della matrice di Gram",
+        "Guida alla lettura",
+        "Esercizi e soluzioni",
+        "Fonti e approfondimenti"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Una misura che dipende dalla codifica",
+          "codice": "01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Il segno relativo delle componenti",
+          "codice": "02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "L’ingresso come angolo di rotazione",
+          "codice": "03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "Il dato disponibile all’ingresso",
+          "codice": "04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Il piano dei rami accettati e scartati",
+          "codice": "05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "La regressione sui quattro vertici",
+          "codice": "06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Due autovalori nella stessa preparazione",
+          "codice": "07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "Una matrice nel blocco di un’unitaria",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Le rappresentazioni del dato",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "La fase relativa",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "Le frequenze della codifica",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "L’accesso ai dati",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "La stima di ampiezza",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "La regressione",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Il metodo HHL",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "La trasformazione spettrale",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e approfondimenti"
     }
   ],
   "libri": {
