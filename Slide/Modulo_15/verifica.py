@@ -161,8 +161,122 @@ def check_channels():
     assert 300/450<.75 and 250/550<.5
     print('Damping optimum',q,'rate',f(q))
 
+def check_information():
+    """Pages 11–42. Reconstruct the statistics from the two output distributions."""
+    bob = np.array([[375, 0, 125], [0, 375, 125]], dtype=float)/1000
+    eve = np.array([[125, 0, 375], [0, 125, 375]], dtype=float)/1000
+    for table, info, guess in ((bob, .75, .875), (eve, .25, .625)):
+        check(table.sum(axis=1), [.5, .5])
+        check(entropy(table.sum(axis=0))+1-entropy(table.ravel()), info)
+        check(table.max(axis=0).sum(), guess)
+    s = h(.2)
+    check([.75*s, .25*s, .5*s], [.541446, .180482, .360964], 5e-7)
+    a, b = np.array([1., 0.]), np.array([.6, .8])
+    avg = (np.outer(a, a)+np.outer(b, b))/2
+    check(np.linalg.eigvalsh(avg), [.2, .8])
+    check(.75*(1-h(.1)), .39825, 5e-6)
+    check([1-.75**3, .25**3, 3*.25, 3*.75], [.578125, .015625, .75, 2.25])
+    check([(1-.75**2)/2, (1+.75**2)/2, (1+.25**2)/2],
+          [.21875, .78125, .53125])
+    check([.75**2-.25**2, (1-.25**2)-(1-.75**2)], [.5, .5])
+    check([.75**8, (1-.75**8)/2], [.10011, .44994], 5e-6)
+    hadamard = np.array([[1., 1.], [1., -1.]])/sqrt(2)
+    for q in (0., .4, .5, .6, 1.):
+        z = np.diag([q, 1-q])
+        d = trace_distance(z, hadamard@z@hadamard.T)
+        check(d, sqrt(2)*abs(q-.5))
+        if q == .6:
+            check((1+d)/2, .57071, 5e-6)
+
+
+def check_rows():
+    """Pages 43–84. Enumerate the actual rows, then average the sampled distances."""
+    rows = (("0000", "1111", "0011", "1100"),
+            ("0101", "1010", "0110", "1001"),
+            ("0001", "1110", "0100", "1011"))
+    for width, distance in ((1, 0.), (2, 1.)):
+        def distribution(row):
+            indices = [int(w[:width], 2) for w in row]
+            return np.diag(np.bincount(indices, minlength=2**width)/4)
+        states = [distribution(row) for row in rows]
+        check(trace_distance(states[0], states[1]), distance)
+        if width == 1:
+            for state in states:
+                check(state, np.eye(2)/2)
+    zero = np.diag([1., 0.])
+    for one, factor in ((np.diag([0., 1.]), 1.), (np.ones((2, 2))/2, 1/sqrt(2))):
+        target = (zero+one)/2
+        samples = [np.mean(words, axis=0) for words in product((zero, one), repeat=4)]
+        check(np.mean(samples, axis=0), target)
+        check(np.mean([trace_distance(r, target) for r in samples]), 3*factor/16)
+    check([.5*sqrt(256/(4*k)) for k in (64, 256, 1024, 4096)], [.5, .25, .125, .0625])
+    check(.04+.0625, .1025)
+    check(.5*sqrt(2**(1000*(.25+.02-.30))), 2**-16)
+    check([30-25, 75-40-30, 64-60, 140-72-64], [5, 5, 4, 4])
+    g = 1.01*h(.01/1.01)
+    assert .0809374-5e-8 < g < .0809374+5e-8 < .08094
+    check([entropy([3/8, 3/8, 1/4]), entropy([1/8, 1/8, 3/4])],
+          [1.56128, 1.06128], 5e-6)
+    check([.5*(1-h(.2)), 1-9/16+1/16], [.13904, .5], 5e-6)
+    for p in (0., .25, .3, .4, .5):
+        check((1-p)*(p/(1-p)), p)
+
+
+def check_reference():
+    """Pages 85–126. Project the states and compare two recovery rules."""
+    psi = np.array([.6, .8])
+    dephased = np.diag(psi**2)
+    plus = np.ones(2)/sqrt(2)
+    check([(plus@psi)**2, plus@dephased@plus, psi@dephased@psi], [.98, .5, .5392])
+    plus_i = np.array([1., 1j])/sqrt(2)
+    check(abs(np.vdot(plus_i, [.6, .8j]))**2, .98)
+    check([1.5*h(.2), .5*h(.2), 2*h(.2)], [1.08289, .36096, 1.44386], 5e-6)
+    check(1-h(3/16)-3*log2(3)/16, .00661, 5e-6)
+    for p, pure, direct, coded in [(.1, .95, .925, .960775), (.2, .9, .85, .8644),
+                                    (.25, .875, .8125, .8037109375)]:
+        check(psi@((1-p)*np.outer(psi, psi)+p*np.eye(2)/2)@psi, pure)
+        check(1-p+p/4, direct)
+        # Weight all sixteen distinct erasure patterns with their physical probabilities.
+        total = 0.
+        for pattern in product((0, 1), repeat=4):
+            lost = sum(pattern)
+            mass = p**lost*(1-p)**(4-lost)
+            total += mass*(1 if lost < 2 else .25)
+        check(total, coded)
+        assert (total > direct) == (p < .25)
+
+
+def check_rate_examples():
+    """Pages 129–171. Independent bounds, derivatives and resource accounting."""
+    check([.98*520-.08094, (500+.08094)/.98], [509.51906, 510.29], .005)
+    check([2**(2+2*j-10) for j in (2, 3, 4, 5)], [1/16, 1/4, 1, 4])
+    check([(4+2)/(4*2+1), (2-2/3)/7], [2/3, 4/21])
+    check(.25*.75/(1000*.04**2), .1171875)
+    check(.5*sqrt(2.**(400+2*290-1000)), 2**-11)
+    check([2**(j-15) for j in (10, 11, 12)], [1/32, 1/16, 1/8])
+    def f(q):
+        return h(.64*q)-h(.36*q)
+    check([f(q) for q in (.30, .40, .44, .50, .60)],
+          [.211783, .226031, .227154, .224304, .208022], 5e-7)
+    def derivative(q):
+        return .64*log2((1-.64*q)/(.64*q))-.36*log2((1-.36*q)/(.36*q))
+    check([derivative(.438), derivative(.439)], [.000327, -.001194], 5e-7)
+    lo, hi = .438, .439
+    for _ in range(45):
+        mid = (lo+hi)/2
+        if derivative(mid) > 0:
+            lo = mid
+        else:
+            hi = mid
+    check([mid, f(mid), f(mid)-f(.5)], [.438215, .227156, .002852], 5e-7)
+    check([.6*.75, .4*.50, .30/.75, .25/.50], [.45, .2, .4, .5])
+    check([40*2+60, 40*2+20, 40*2+30], [140, 100, 110])
+
+
+
 if __name__=='__main__':
     for test in (check_outputs,check_parity,check_covering,check_fidelity,
-                 check_recovery,check_long_blocks,check_channels):
+                 check_recovery,check_long_blocks,check_channels,
+                 check_information,check_rows,check_reference,check_rate_examples):
         test()
         print(test.__name__,'OK')
