@@ -15,7 +15,7 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i diciotto file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i diciannove file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -117,3 +117,9 @@ Le 24 lezioni di [Apprendimento statistico e decisione](../Slide/Modulo_17/READM
 Le 24 lezioni di [Rappresentazione dei dati e algebra lineare](../Slide/Modulo_18/README.md) coprono le 120 pagine delle due edizioni. Gli esperimenti mostrano probabilità teoriche. In M18.05, a fase zero, gli esiti positivi di X, Y e Z hanno probabilità 98%, 50% e 36%. Una fase di 90° porta le prime due al 50% e al 98%. La scala cambia la norma iniziale e lascia fisse le probabilità.
 
 In M18.20, con termine noto (1, 1) e C = 1, il successo ha probabilità 17/32. Impostando C = 0,5 si passa a 17/128. Invertendo il segno della seconda componente del termine noto si inverte la media di X nello stato accettato. Le probabilità condizionate dei due indici rimangono 1/17 e 16/17.
+
+## Modulo 19
+
+Le 24 lezioni di [Kernel quantistici e apprendimento non supervisionato](../Slide/Modulo_19/README.md) coprono le 120 pagine di entrambe le edizioni. I due simulatori mostrano valori analitici del modello ideale. In M19.09, con θ = 45°, t = 0,5 e λ = 0,25, il kernel e il circuito danno circa 0,14645 e la regressione sul prodotto dà 0,125. A 30° sul vertice A i primi due valori diventano 0,2 per il kernel e 0,25 per il circuito.
+
+In M19.18, a 45° i costi della divisione per lati, per diagonali e con un punto isolato sono rispettivamente 1, 3/2 e 7/6. A zero gradi i tre costi sono nulli e la quota di varianza spiegata è indefinita. A 90° i tre costi valgono due e la quota della parità è un terzo.

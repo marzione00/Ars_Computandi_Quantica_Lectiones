@@ -1687,5 +1687,101 @@ window.VERIFICHE = {
   "M18.24": [
     "Trova la seconda riga della matrice di Gram nei quattro vertici e moltiplicala per le etichette.",
     "Per B la riga è (1/2, 1, 1/4, 1/2). La somma con segni alternati secondo le etichette è 1/2 − 1 − 1/4 + 1/2 = −1/4."
+  ],
+  "M19.01": [
+    "Con θ = π/6 calcola il punteggio del circuito in B e D.",
+    "I seni dei due estremi valgono ±1/2. In B i segni sono opposti e il prodotto è −1/4, in D sono entrambi negativi e il prodotto è 1/4."
+  ],
+  "M19.02": [
+    "Con θ = π/3 calcola i pesi di 00, 01, 10 e 11 confrontando A e D.",
+    "Su ogni filo il peso di zero è 1/4. Moltiplicando i due pesi si ottengono 1/16, 3/16, 3/16 e 9/16, che sommano a uno."
+  ],
+  "M19.03": [
+    "Trova la distanza fra le caratteristiche di A e D quando θ = π/4.",
+    "Il kernel è 1/4. Il quadrato della distanza fra i due vettori unitari è 2 − 2/4 = 3/2. La distanza è la radice di 3/2."
+  ],
+  "M19.04": [
+    "Calcola la riga di C per q = 3/4.",
+    "C ha A e D come vicini lungo i lati e B sulla diagonale. In ordine A, B, C, D la riga è (3/4, 9/16, 1, 3/4)."
+  ],
+  "M19.05": [
+    "Quale parte della traccia di K spetta alla parità a θ = π/4?",
+    "Prima del centraggio il peso è 1/4 su una traccia pari a quattro. La frazione è 1/16. Dopo il centraggio la traccia scende a 7/4 e la frazione sale a 1/7."
+  ],
+  "M19.06": [
+    "A θ = π/3 trova il rapporto fra autovalore massimo e minimo.",
+    "Con q = 1/4 i due autovalori estremi sono 25/16 e 9/16. Il loro rapporto è 25/9, circa 2,78."
+  ],
+  "M19.07": [
+    "Con 240 osservazioni trasforma la penalità λ = 0,24 dalla somma alla media degli errori quadratici.",
+    "Dividendo tutto il criterio per 240 si porta il coefficiente a 0,24/240 = 0,001. La soluzione resta invariata."
+  ],
+  "M19.08": [
+    "Con θ = π/4 e λ = 3/4 determina il punteggio in A.",
+    "L’autovalore di parità è 1/4. La somma con la penalità vale uno, quindi i coefficienti sono y. Moltiplicando per K il punteggio in A è 1/4."
+  ],
+  "M19.09": [
+    "Per θ = π/4 e λ = 1/4 confronta la previsione del kernel e quella sul prodotto nel punto (1/2, −1/2).",
+    "Il kernel dà −sin²(π/8), circa −0,14645. Il prodotto diviso per due dà −1/8 = −0,125. Entrambe le previsioni hanno segno negativo."
+  ],
+  "M19.10": [
+    "Calcola il margine geometrico per una normale di norma cinque e minimo prodotto fra classe e punteggio pari a due.",
+    "La distanza minima è 2/5 = 0,4. Dividendo normale e intercetta per due si ottiene la stessa distanza, ora con livello minimo uno."
+  ],
+  "M19.11": [
+    "Nel caso a margine rigido verifica il valore del duale per quattro moltiplicatori pari a quattro.",
+    "La somma dei moltiplicatori è sedici. Il termine quadratico è 16 volte yᵀKy, cioè sedici. Il duale vale 16 − 16/2 = 8, come il costo primale."
+  ],
+  "M19.12": [
+    "Con C = 2 e punteggio y/2 calcola la somma degli scarti e la sua penalità.",
+    "Ciascun prodotto di classe e punteggio è 1/2. I quattro scarti sommano a due e la penalità vale quattro. Sommando metà della norma al quadrato il costo totale sale a sei."
+  ],
+  "M19.13": [
+    "Con 1600 esecuzioni per coppia calcola la deviazione standard della differenza fra lato e diagonale.",
+    "Le due serie sono indipendenti. La varianza vale (1/4 + 3/16)/1600 e la deviazione standard è √7/160, circa 0,01654."
+  ],
+  "M19.14": [
+    "Aggiungendo 0,2 alla diagonale dell’esempio di pagina 59, di quanto cambia il minimo autovalore?",
+    "Tutti gli autovalori aumentano di 0,2. Il minimo passa da circa −0,177 a 0,023. La nuova diagonale vale 1,2."
+  ],
+  "M19.15": [
+    "Due stringhe differiscono in dodici posizioni. Con θ = π/4 determina il numero medio di ritorni in 4096 prove.",
+    "Ciascuna differenza introduce un fattore 1/2. La probabilità è 1/4096, quindi il conteggio atteso è uno. La probabilità di zero ritorni resta circa 0,368."
+  ],
+  "M19.16": [
+    "Calcola il costo della divisione per lati se si usano come centri A e C invece dei centroidi.",
+    "I due centri hanno costo zero e i punti B e D contribuiscono con quattro ciascuno. Il totale è otto. Aggiornando i centri alle medie scende a quattro."
+  ],
+  "M19.17": [
+    "Conta le partizioni di quattro punti distinti in due gruppi non vuoti senza ordine.",
+    "Si può fissare A nel primo gruppo. Ciascuno degli altri tre punti ha due scelte e va escluso il caso in cui tutti siano con A. Restano 2³ − 1 = 7 partizioni."
+  ],
+  "M19.18": [
+    "Con q = 1/4 confronta i costi per lati e diagonali nello spazio del kernel.",
+    "Per lati il costo è 2(1 − 1/4) = 3/2. Per diagonali è 2(1 − 1/16) = 15/8. La differenza fra i costi è 3/8."
+  ],
+  "M19.19": [
+    "Triplicando la prima coordinata del quadrato determina la varianza spiegata dalla prima componente.",
+    "La covarianza ha diagonale 9 e 1. La prima componente spiega 9/10, ossia il 90% della varianza totale."
+  ],
+  "M19.20": [
+    "Sul rettangolo di pagina 82 calcola l’errore quadratico totale conservando solo la seconda componente.",
+    "Si scarta il primo valore singolare, pari a quattro. Il costo è il suo quadrato, sedici, contro quattro della soluzione ottima."
+  ],
+  "M19.21": [
+    "Per θ = π/4 ricava il prodotto scalare centrato fra A e B.",
+    "Dalla voce 1/2 si tolgono due medie di 9/16 e si riaggiunge la media globale di 9/16. Il risultato è −1/16."
+  ],
+  "M19.22": [
+    "Per il rettangolo triplicato lungo il primo asse calcola le popolazioni dello stato di covarianza.",
+    "La covarianza ha traccia dieci. Dividendola per dieci si trovano le popolazioni 0,9 e 0,1. La normalizzazione conserva gli autovettori."
+  ],
+  "M19.23": [
+    "Per una popolazione iniziale 1/2 e lo stato del rettangolo calcola la popolazione dopo uno scambio con δ = π/4.",
+    "Il commutatore ha diagonale nulla. Seno e coseno al quadrato valgono entrambi 1/2. La nuova popolazione è (0,5 + 0,8)/2 = 0,65."
+  ],
+  "M19.24": [
+    "Con centri in (±1, 0) e t = 0,02 determina se un errore assoluto di 0,03 per distanza al quadrato può invertire l’ordine.",
+    "Il divario è 4 × 0,02 = 0,08. La somma degli errori massimi è 0,06. Poiché 0,08 è maggiore di 0,06, il centro di destra rimane il più vicino."
   ]
 };

@@ -10573,6 +10573,571 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e approfondimenti"
+    },
+    {
+      "numero": 19,
+      "titolo": "Kernel quantistici e apprendimento non supervisionato",
+      "pdf": "Slide/Modulo_19/Modulo_19.pdf",
+      "inglese": {
+        "titolo": "Quantum kernels and unsupervised learning",
+        "pdf": "Slide/Modulo_19/Modulo_19_en.pdf"
+      },
+      "pagine": 120,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M19.01",
+          "titolo": "La codifica dei quattro vertici",
+          "da": 1,
+          "a": 6,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Havlíček et al.",
+            "url": "https://arxiv.org/abs/1804.11326"
+          }
+        },
+        {
+          "id": "M19.02",
+          "titolo": "La probabilità di ritorno",
+          "da": 7,
+          "a": 9,
+          "letture": [
+            "adj"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Havlíček et al.",
+            "url": "https://arxiv.org/abs/1804.11326"
+          }
+        },
+        {
+          "id": "M19.03",
+          "titolo": "Proiettori e caratteristiche reali",
+          "da": 10,
+          "a": 15,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld",
+            "url": "https://arxiv.org/abs/2101.11020"
+          }
+        },
+        {
+          "id": "M19.04",
+          "titolo": "La struttura della matrice di Gram",
+          "da": 16,
+          "a": 18,
+          "letture": [
+            "tensor"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld",
+            "url": "https://arxiv.org/abs/2101.11020"
+          }
+        },
+        {
+          "id": "M19.05",
+          "titolo": "Le direzioni proprie della parità",
+          "da": 19,
+          "a": 22,
+          "letture": [
+            "eig"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld",
+            "url": "https://arxiv.org/abs/2101.11020"
+          }
+        },
+        {
+          "id": "M19.06",
+          "titolo": "Il condizionamento e la norma",
+          "da": 23,
+          "a": 27,
+          "letture": [
+            "svd"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld",
+            "url": "https://arxiv.org/abs/2101.11020"
+          }
+        },
+        {
+          "id": "M19.07",
+          "titolo": "Il problema di regressione",
+          "da": 28,
+          "a": 31,
+          "letture": [
+            "sb9.2"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld",
+            "url": "https://arxiv.org/abs/2101.11020"
+          }
+        },
+        {
+          "id": "M19.08",
+          "titolo": "Il filtro spettrale",
+          "da": 32,
+          "a": 34,
+          "letture": [
+            "sb13"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld",
+            "url": "https://arxiv.org/abs/2101.11020"
+          }
+        },
+        {
+          "id": "M19.09",
+          "titolo": "La previsione sul quadrato",
+          "da": 35,
+          "a": 39,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld",
+            "url": "https://arxiv.org/abs/2101.11020"
+          }
+        },
+        {
+          "id": "M19.10",
+          "titolo": "L’iperpiano e i vincoli",
+          "da": 40,
+          "a": 43,
+          "letture": [
+            "sb9.1"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Cortes e Vapnik",
+            "url": "https://doi.org/10.1007/BF00994018"
+          }
+        },
+        {
+          "id": "M19.11",
+          "titolo": "Il certificato della SVM",
+          "da": 44,
+          "a": 47,
+          "letture": [
+            "sb9.1"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Cortes e Vapnik",
+            "url": "https://doi.org/10.1007/BF00994018"
+          }
+        },
+        {
+          "id": "M19.12",
+          "titolo": "La penalità e il kernel gaussiano",
+          "da": 48,
+          "a": 54,
+          "letture": [
+            "sb13"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Cortes e Vapnik",
+            "url": "https://doi.org/10.1007/BF00994018"
+          }
+        },
+        {
+          "id": "M19.13",
+          "titolo": "La precisione dei confronti",
+          "da": 55,
+          "a": 58,
+          "letture": [
+            "sb4.2"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Thanasilp et al.",
+            "url": "https://arxiv.org/abs/2208.11060"
+          }
+        },
+        {
+          "id": "M19.14",
+          "titolo": "La positività delle stime",
+          "da": 59,
+          "a": 62,
+          "letture": [
+            "eig"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Thanasilp et al.",
+            "url": "https://arxiv.org/abs/2208.11060"
+          }
+        },
+        {
+          "id": "M19.15",
+          "titolo": "La concentrazione del kernel",
+          "da": 63,
+          "a": 66,
+          "letture": [
+            "sb4.2"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Thanasilp et al.",
+            "url": "https://arxiv.org/abs/2208.11060"
+          }
+        },
+        {
+          "id": "M19.16",
+          "titolo": "Il costo dei raggruppamenti",
+          "da": 67,
+          "a": 70,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Lloyd",
+            "url": "https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf"
+          }
+        },
+        {
+          "id": "M19.17",
+          "titolo": "Le sette partizioni del quadrato",
+          "da": 71,
+          "a": 73,
+          "letture": [
+            "sb2.1"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Lloyd",
+            "url": "https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf"
+          }
+        },
+        {
+          "id": "M19.18",
+          "titolo": "La distanza dal centro nello spazio del kernel",
+          "da": 74,
+          "a": 78,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Lloyd",
+            "url": "https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf"
+          }
+        },
+        {
+          "id": "M19.19",
+          "titolo": "Le direzioni principali",
+          "da": 79,
+          "a": 83,
+          "letture": [
+            "eig"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schölkopf, Smola e Müller",
+            "url": "https://alex.smola.org/papers/1998/SchSmoMul98.pdf"
+          }
+        },
+        {
+          "id": "M19.20",
+          "titolo": "L’approssimazione di rango ridotto",
+          "da": 84,
+          "a": 86,
+          "letture": [
+            "svd"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schölkopf, Smola e Müller",
+            "url": "https://alex.smola.org/papers/1998/SchSmoMul98.pdf"
+          }
+        },
+        {
+          "id": "M19.21",
+          "titolo": "Il centraggio e la kernel PCA",
+          "da": 87,
+          "a": 97,
+          "letture": [
+            "mat"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schölkopf, Smola e Müller",
+            "url": "https://alex.smola.org/papers/1998/SchSmoMul98.pdf"
+          }
+        },
+        {
+          "id": "M19.22",
+          "titolo": "La preparazione della matrice densità",
+          "da": 98,
+          "a": 101,
+          "letture": [
+            "rho"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Lloyd, Mohseni e Rebentrost",
+            "url": "https://arxiv.org/abs/1307.0401"
+          }
+        },
+        {
+          "id": "M19.23",
+          "titolo": "Lo scambio parziale e la stima di fase",
+          "da": 102,
+          "a": 109,
+          "letture": [
+            "red"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Lloyd, Mohseni e Rebentrost",
+            "url": "https://arxiv.org/abs/1307.0401"
+          }
+        },
+        {
+          "id": "M19.24",
+          "titolo": "Le distanze in q-means e il parametro del circuito",
+          "da": 110,
+          "a": 120,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Kerenidis et al.",
+            "url": "https://arxiv.org/abs/1812.03584"
+          }
+        }
+      ],
+      "titoli": [
+        "Kernel quantistici e apprendimento non supervisionato",
+        "Il quadrato e la prima riga della matrice",
+        "Indice del modulo",
+        "Le coordinate e la parità",
+        "Il meridiano percorso da un qubit",
+        "Il punteggio del circuito",
+        "La misura di ritorno",
+        "La differenza fra due angoli",
+        "I quattro esiti della prova",
+        "Il proiettore come caratteristica",
+        "Una fase complessa nella verifica",
+        "Una rappresentazione reale esplicita",
+        "La distanza nello spazio delle caratteristiche",
+        "Esercizio 1. Il centro del quadrato",
+        "Soluzione 1. Quattro distanze uguali",
+        "La matrice dei confronti",
+        "La positività della matrice di Gram",
+        "I due fattori della matrice",
+        "La somma e la differenza",
+        "Le quattro direzioni ortogonali",
+        "L’azione sulla parità",
+        "La scala angolare e lo spettro",
+        "Due geometrie limite",
+        "La sensibilità dell’inversione",
+        "Una metrica costruita con il kernel",
+        "Esercizio 2. Un angolo di sessanta gradi",
+        "Soluzione 2. Una parità meno penalizzata",
+        "La regressione nello spazio delle caratteristiche",
+        "La proiezione sui dati osservati",
+        "Le funzioni generate dal kernel",
+        "Il sistema per i coefficienti",
+        "I coefficienti della parità",
+        "Il valore del criterio al minimo",
+        "Il filtro sulle direzioni proprie",
+        "La previsione in un punto nuovo",
+        "L’identità su tutto il quadrato",
+        "Il confronto sulla diagonale",
+        "Esercizio 3. La penalità che conserva il punteggio",
+        "Soluzione 3. La relazione fra angolo e penalità",
+        "L’iperpiano di separazione",
+        "La normalizzazione dei vincoli",
+        "Il problema duale",
+        "Il ruolo dei prodotti scalari",
+        "La soluzione simmetrica",
+        "Un certificato di ottimalità",
+        "I vettori di supporto",
+        "La frontiera nel piano degli ingressi",
+        "La perdita a cerniera",
+        "Il limite sui moltiplicatori",
+        "Lo stesso punteggio con due perdite",
+        "Un confronto con il kernel gaussiano",
+        "Due estensioni della stessa matrice",
+        "Esercizio 4. Una fascia più larga",
+        "Soluzione 4. I vertici interni alla fascia",
+        "La frequenza dei ritorni",
+        "La risoluzione di due confronti",
+        "L’errore simultaneo sulla matrice",
+        "Il costo di una matrice più grande",
+        "Una stima che perde la positività",
+        "La correzione dello spettro",
+        "La propagazione al sistema regolarizzato",
+        "L’incertezza su una previsione",
+        "La concentrazione dei confronti",
+        "Un evento raro in venti dimensioni",
+        "Esercizio 5. Almeno un ritorno",
+        "Soluzione 5. Due criteri di precisione",
+        "Il quadrato senza etichette",
+        "Il centroide di un gruppo",
+        "La divisione secondo la prima coordinata",
+        "La divisione secondo la parità",
+        "Le partizioni con un vertice isolato",
+        "La scelta di una sola caratteristica",
+        "L’aggiornamento delle assegnazioni",
+        "La media nello spazio delle caratteristiche",
+        "Il costo con il kernel di fedeltà",
+        "L’identità della dispersione",
+        "Esercizio 6. Il gruppo di tre caratteristiche",
+        "Soluzione 6. Il confronto fra le sette partizioni",
+        "Le direzioni di massima varianza",
+        "Il criterio di Rayleigh",
+        "La covarianza del quadrato",
+        "La dilatazione del primo asse",
+        "La classe dopo la proiezione",
+        "I valori singolari della matrice dei dati",
+        "La ricostruzione di rango uno",
+        "Il limite inferiore per la ricostruzione",
+        "Il ritorno alla matrice di Gram",
+        "Le medie da sottrarre",
+        "Lo spettro dopo il centraggio",
+        "Dalla matrice centrata alla covarianza",
+        "Le coordinate principali dei quattro vertici",
+        "La perdita della direzione di parità",
+        "Il centraggio di un nuovo confronto",
+        "Il centro dopo la trasformazione",
+        "La coordinata che restituisce il punteggio",
+        "Esercizio 7. La varianza con un altro angolo",
+        "Soluzione 7. Il peso relativo della parità",
+        "La matrice densità associata ai dati",
+        "Una preparazione a partire dalle righe",
+        "La traccia sul registro degli indici",
+        "Due problemi spettrali distinti",
+        "Lo scambio parziale fra due registri",
+        "La traccia dopo lo scambio",
+        "Un passo numerico dello scambio",
+        "L’esponenziale di una matrice densità",
+        "Il controllo dell’errore sulle popolazioni",
+        "La lettura delle fasi proprie",
+        "La griglia di otto valori",
+        "La distribuzione della misura spettrale",
+        "La distanza dai centri e il modello di accesso",
+        "Una prova di interferenza per la distanza",
+        "La stabilità dell’assegnazione",
+        "Un’assegnazione che cambia il centroide",
+        "Il costo di ottenere centri classici",
+        "La scelta dell’angolo come problema di apprendimento",
+        "Esercizio 8. Un aggiornamento dell’angolo",
+        "Soluzione 8. La variazione di tre quantità",
+        "Guida alla lettura",
+        "Esercizi e soluzioni",
+        "Fonti e approfondimenti"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Il quadrato e la prima riga della matrice",
+          "codice": "01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "La matrice dei confronti",
+          "codice": "02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "La regressione nello spazio delle caratteristiche",
+          "codice": "03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "L’iperpiano di separazione",
+          "codice": "04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "La frequenza dei ritorni",
+          "codice": "05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "Il quadrato senza etichette",
+          "codice": "06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Le direzioni di massima varianza",
+          "codice": "07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "La matrice densità associata ai dati",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Il kernel di fedeltà",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Lo spettro della matrice di Gram",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "La regressione con kernel",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "Il margine di separazione",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Le misure finite",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "La geometria dei gruppi",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Le componenti principali",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "L’accesso quantistico ai dati",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e approfondimenti"
     }
   ],
   "libri": {

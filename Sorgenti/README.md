@@ -44,7 +44,7 @@ Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il
 
 ```text
 Sorgenti/
-├── Modulo_01.tex … Modulo_18.tex   un file per modulo
+├── Modulo_01.tex … Modulo_19.tex   un file per modulo
 ├── Modulo_01_en.tex … _16_en.tex   gli stessi moduli in inglese
 ├── Lab_01.tex … Lab_04.tex         laboratori in italiano
 ├── Lab_01_en.tex … Lab_04_en.tex   laboratori in inglese
@@ -108,6 +108,7 @@ Sorgenti/
 | 16 | [Modulo_16.tex](Modulo_16.tex) · [en](Modulo_16_en.tex) | [Scambi fra risorse di comunicazione](../Slide/Modulo_16/Modulo_16.pdf) · [Communication resource trade-offs](../Slide/Modulo_16/Modulo_16_en.pdf) | 128 | `m16:` |
 | 17 | [Modulo_17.tex](Modulo_17.tex) · [en](Modulo_17_en.tex) | [Apprendimento statistico e decisione](../Slide/Modulo_17/Modulo_17.pdf) · [Statistical learning and decision making](../Slide/Modulo_17/Modulo_17_en.pdf) | 120 | `m17:` |
 | 18 | [Modulo_18.tex](Modulo_18.tex) · [en](Modulo_18_en.tex) | [Rappresentazione dei dati e algebra lineare](../Slide/Modulo_18/Modulo_18.pdf) · [Data representation and linear algebra](../Slide/Modulo_18/Modulo_18_en.pdf) | 120 | `m18:` |
+| 19 | [Modulo_19.tex](Modulo_19.tex) · [en](Modulo_19_en.tex) | [Kernel quantistici e apprendimento non supervisionato](../Slide/Modulo_19/Modulo_19.pdf) · [Quantum kernels and unsupervised learning](../Slide/Modulo_19/Modulo_19_en.pdf) | 120 | `m19:` |
 
 ## Compilare
 

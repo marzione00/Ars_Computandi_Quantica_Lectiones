@@ -1,0 +1,1864 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+% Mantieni in memoria solo i disegni di questo modulo dopo la lettura dell'archivio.
+% Keep only this module's graphics in memory after reading the shared archive.
+\begingroup
+\def\ACQGraficiDiciannove{}
+\input{comune/grafici.tex}
+\def\ConservaComando#1{\global\let#1#1}
+\ConservaComando\Lingua
+\ConservaComando\Virgola
+\ConservaComando\Grafico
+\foreach \chiave in {square,groups,vertical,diagonal,regions,axis,rectangle,resid,bloch,compare,chord,gram,centered,projection,margin,spectrum,filter,diag,gaussian,dual,hinge,shots,decay,rare,variance,density,swap,phase,gap,loss}{%
+  \expandafter\ConservaComando\csname grafico@m19:\chiave\endcsname}
+\endgroup
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{19}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell’angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULO \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{805}{677}{18}{azzurro}{\hyperlink{m19-003}{Indice}\qquad\hyperlink{m19-118}{Guida}}
+  \Scrivi[center]{1018}{677}{18}{azzurro}{\hyperlink{m19-119}{Esercizi}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{m19-120}{Fonti}}}
+\newcommand{\TitoloACQ}[1]{%
+  \Scrivi{50}{125}{48}{chiaro}{\TitoliACQ\adjustbox{max width=1170\ACQu}{\insertframetitle}}
+  \Scrivi{51}{183}{26}{secondario}{\adjustbox{max width=1170\ACQu}{#1}}}
+% Ogni riga ha uno strut di altezza esplicita, in unità della griglia.
+\newcolumntype{K}[1]{w{c}{#1\ACQu}}
+\newcommand{\Riga}[1]{\rule[-\dimexpr#1\ACQu/2-0.34em\relax]{0pt}{#1\ACQu}}
+\newcommand{\Voce}[1]{\textbf{\textcolor{chiaro}{#1}}}
+\newcommand{\Valore}[1]{\cellcolor{fondoA}\textcolor{azzurro}{#1}}
+\newcommand{\ValoreB}[1]{\cellcolor{fondoB}\textcolor{ambra}{#1}}
+\newcommand{\Colonna}[1]{{\Corpo{22.33}\bfseries\color{secondario}#1}}
+% \Tabella{x}{y}{corpo}{specifica colonne}{righe}
+\newcommand{\Tabella}[5]{%
+  \node[anchor=north west,font={\sffamily\Corpo{#3}},text=testo] at (#1,#2) {%
+    \setlength{\tabcolsep}{0pt}\setlength{\arrayrulewidth}{1.4\ACQu}%
+    \arrayrulecolor{griglia}\renewcommand{\arraystretch}{0.5}%
+    \begin{tabular}{#4}\hline #5\end{tabular}};}
+
+\newcommand{\TestoACQ}[3]{%
+  \node[anchor=center] at (#1,380) {\adjustbox{max totalheight=313\ACQu,max width=#2\ACQu}{%
+  \begin{minipage}{#2\ACQu}\raggedright\sffamily\color{testo}\Corpo{26}%
+  \setlength{\parskip}{1.7pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}\setlength{\arraycolsep}{3pt}%
+  #3\end{minipage}}};}
+\setbeameroption{hide notes}
+
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\tr}{\operatorname{Tr}}
+\newcommand{\blu}[1]{\textcolor{azzurro}{#1}}
+\newcommand{\oro}[1]{\textcolor{ambra}{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Damp}{\mathcal A}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\HH}{h_2}
+\newcommand{\lgd}{\log_2}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\Bell}{\Phi^+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\td}{\tfrac12\!}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Kernel quantistici e apprendimento non supervisionato},pdfauthor={Marzio De Corato, Danilo Bruschi},pdfsubject={Ars Computandi Quantica / Modulo 19},pdflang={it-IT}}
+\begin{document}
+% SLIDE [m19-001] — Kernel quantistici e apprendimento non supervisionato
+\pdfbookmark[0]{Kernel quantistici e apprendimento non supervisionato}{m19.book1}
+\begin{frame}[label=m19-001]{Kernel quantistici e apprendimento non supervisionato}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULO 19\quad/\quad QUANTUM MACHINE LEARNING}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{870}{181}{345}
+\Scrivi{51}{275}{42}{chiaro}{\TitoliACQ Kernel quantistici\\\TitoliACQ \textcolor{azzurro}{e apprendimento non supervisionato}}
+\Scrivi{55}{442}{30}{testo}{Dalla fedeltà alla geometria dei dati}
+\Scrivi{55}{504}{24}{secondario}{Quantum e post-quantum computing}
+\Scrivi{55}{555}{22}{azzurro}{\hyperlink{m19-003}{Indice del modulo}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\note{Kernel quantistici e apprendimento non supervisionato}
+\end{frame}
+
+
+
+
+% CAPITOLO 01 — IL KERNEL DI FEDELTÀ
+% SLIDE [m19-002] — Il quadrato e la prima riga della matrice
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[0]{Il quadrato e la prima riga della matrice}{m19.book2}
+\begin{frame}[label=m19-002]{Il quadrato e la prima riga della matrice}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\TitoloACQ{A pagina 117 del Modulo 18 avevamo confrontato il vertice $A$ con ciascuno dei quattro punti.}
+\TestoACQ{373}{640}{Nel piano dei dati ogni lato ha lunghezza due. Nel circuito la probabilità di ritrovare $00$ scende da $1$ a $1/2$ lungo un lato e a $1/4$ lungo la diagonale. Conserviamo l’ordine $A,B,C,D$ anche per i confronti che seguono.}
+\Grafico{m19:square}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La prima riga $(1,1/2,1/2,1/4)$ descrive il quadrato dal punto di vista di $A$.}}
+\end{PaginaACQ}
+\note{A pagina 117 del Modulo 18 avevamo confrontato il vertice $A$ con ciascuno dei quattro punti.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-003] — Indice del modulo
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{Indice del modulo}{m19.book3}
+\begin{frame}[label=m19-003]{Indice del modulo}
+\begin{PaginaACQ}
+\IntestazioneACQ{3}
+\TitoloACQ{Conserviamo il quadrato mentre cambiano la rappresentazione dei punti e il criterio di apprendimento.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m19-002}{\mbox{\blu{02  Il kernel di fedeltà}}}\par\smallskip \strut \hyperlink{m19-016}{\mbox{\blu{16  Lo spettro della matrice di Gram}}}\par\smallskip \strut \hyperlink{m19-028}{\mbox{\blu{28  La regressione con kernel}}}\par\smallskip \strut \hyperlink{m19-040}{\mbox{\blu{40  Il margine di separazione}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m19-055}{\mbox{\blu{55  Le misure finite}}}\par\smallskip \strut \hyperlink{m19-067}{\mbox{\blu{67  La geometria dei gruppi}}}\par\smallskip \strut \hyperlink{m19-079}{\mbox{\blu{79  Le componenti principali}}}\par\smallskip \strut \hyperlink{m19-098}{\mbox{\blu{98  L’accesso quantistico ai dati}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m19-118}{\mbox{\blu{Guida alla lettura}}}\qquad \hyperlink{m19-119}{\mbox{\blu{Esercizi e soluzioni}}}\qquad \hyperlink{m19-120}{\mbox{\blu{Fonti}}}}}
+\end{PaginaACQ}
+\note{Conserviamo il quadrato mentre cambiano la rappresentazione dei punti e il criterio di apprendimento.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-004] — Le coordinate e la parità
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{Le coordinate e la parità}{m19.book4}
+\begin{frame}[label=m19-004]{Le coordinate e la parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{4}
+\TitoloACQ{Ogni ingresso $x=(x_1,x_2)$ appartiene al quadrato $[-1,1]^2$ e ha coordinate adimensionali.}
+\TestoACQ{334.5}{563}{Per i quattro punti di addestramento scriviamo $y_i=x_{i1}x_{i2}$. I due vertici di una diagonale portano entrambi il segno positivo, gli altri il segno negativo. L’ordine delle righe fissa anche quello del vettore $y$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$i$} & \blu{$x_1$} & \blu{$x_2$} & \blu{$y$}\\\midrule
+$A$ & $1$ & $1$ & $1$\\
+$B$ & $1$ & $-1$ & $-1$\\
+$C$ & $-1$ & $1$ & $-1$\\
+$D$ & $-1$ & $-1$ & $1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nell’interno del quadrato useremo il segno del prodotto per la classe e terremo distinto il punteggio reale.}}
+\end{PaginaACQ}
+\note{Ogni ingresso $x=(x_1,x_2)$ appartiene al quadrato $[-1,1]^2$ e ha coordinate adimensionali.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-005] — Il meridiano percorso da un qubit
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{Il meridiano percorso da un qubit}{m19.book5}
+\begin{frame}[label=m19-005]{Il meridiano percorso da un qubit}
+\begin{PaginaACQ}
+\IntestazioneACQ{5}
+\TitoloACQ{Scegliamo un angolo $\theta$ fra $0$ e $\pi/2$ e misuriamo gli angoli in radianti.}
+\TestoACQ{373}{640}{Alla coordinata $u$ associamo $\alpha(u)=\pi/2-\theta u$. La rotazione $R_y(\alpha)$ porta $\ket0$ in \[\ket{\psi(u)}=\cos(\alpha/2)\ket0+\sin(\alpha/2)\ket1.\] Sulla sfera di Bloch la quota vale $\cos\alpha=\sin(\theta u)$.}
+\Grafico{m19:bloch}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $\theta=\pi/4$ le quote dei punti estremi sono opposte e valgono $\pm1/\sqrt2$.}}
+\end{PaginaACQ}
+\note{Scegliamo un angolo $\theta$ fra $0$ e $\pi/2$ e misuriamo gli angoli in radianti.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-006] — Il punteggio del circuito
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{Il punteggio del circuito}{m19.book6}
+\begin{frame}[label=m19-006]{Il punteggio del circuito}
+\begin{PaginaACQ}
+\IntestazioneACQ{6}
+\TitoloACQ{Il primo qubit corrisponde alla prima coordinata e occupa il posto di sinistra nella base $00,01,10,11$.}
+\TestoACQ{334.5}{563}{Scriviamo $U(x)=R_y(\alpha_1)\otimes R_y(\alpha_2)$ con $\alpha_i=\alpha(x_i)$. Il vettore $\ket{\phi(x)}=U(x)\ket{00}$ è un prodotto, per cui le probabilità congiunte si fattorizzano.}
+\TestoACQ{943.5}{565}{Poiché $Z$ assegna $+1$ a zero e $-1$ a uno, la sua media sul primo filo è $\cos^2(\alpha_1/2)-\sin^2(\alpha_1/2)$. Moltiplicando per quella del secondo si trova \[g_\theta(x)=\sin(\theta x_1)\sin(\theta x_2).\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ai vertici $g_\theta(x_i)=y_i\sin^2\theta$, che per $\theta=\pi/4$ restituisce $y_i/2$.}}
+\end{PaginaACQ}
+\note{Il primo qubit corrisponde alla prima coordinata e occupa il posto di sinistra nella base $00,01,10,11$.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-007] — La misura di ritorno
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{La misura di ritorno}{m19.book7}
+\begin{frame}[label=m19-007]{La misura di ritorno}
+\begin{PaginaACQ}
+\IntestazioneACQ{7}
+\TitoloACQ{Per confrontare $x$ con un secondo ingresso $v$ sostituiamo la misura del prodotto con una prova di ritorno.}
+\TestoACQ{373}{640}{Dopo $U(x)$ applichiamo $U(v)^\dagger$. Il prodotto interno è coniugato nel primo argomento, quindi l’ampiezza di $00$ è $\ip{\phi(v)}{\phi(x)}$. Chiamiamo kernel di fedeltà la probabilità \[k(x,v)=\lvert\ip{\phi(v)}{\phi(x)}\rvert^2.\]}
+\Grafico{m19:compare}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I due circuiti hanno la preparazione in comune. Nel secondo occorre conoscere anche la preparazione di $v$.}}
+\end{PaginaACQ}
+\note{Per confrontare $x$ con un secondo ingresso $v$ sostituiamo la misura del prodotto con una prova di ritorno.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-008] — La differenza fra due angoli
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{La differenza fra due angoli}{m19.book8}
+\begin{frame}[label=m19-008]{La differenza fra due angoli}
+\begin{PaginaACQ}
+\IntestazioneACQ{8}
+\TitoloACQ{L’inversa di una rotazione attorno a $Y$ cambia il segno del suo angolo.}
+\TestoACQ{334.5}{563}{Su un filo rimane una rotazione di $\alpha(u)-\alpha(w)=\theta(w-u)$. Elevando al quadrato l’ampiezza di zero troviamo \[h(u,w)=\cos^2\!\left(\frac{\theta(u-w)}2\right).\]}
+\TestoACQ{943.5}{565}{La probabilità di uno è $1-h(u,w)$. Per i due fili, la probabilità di due zeri diventa \[k(x,v)=h(x_1,v_1)h(x_2,v_2).\] Lo scambio degli ingressi lascia invariato il prodotto.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A coordinate uguali il fattore vale uno. A segni opposti fra due estremi vale $q=\cos^2\theta$.}}
+\end{PaginaACQ}
+\note{L’inversa di una rotazione attorno a $Y$ cambia il segno del suo angolo.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-009] — I quattro esiti della prova
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{I quattro esiti della prova}{m19.book9}
+\begin{frame}[label=m19-009]{I quattro esiti della prova}
+\begin{PaginaACQ}
+\IntestazioneACQ{9}
+\TitoloACQ{Confrontiamo $A=(1,1)$ e $D=(-1,-1)$ scegliendo $\theta=\pi/4$.}
+\TestoACQ{334.5}{563}{Su ciascun filo la differenza degli angoli è $-\pi/2$. Il vettore finale si scrive \[\frac{\ket{00}-\ket{01}-\ket{10}+\ket{11}}2.\] I quattro pesi valgono $1/4$ e la loro somma è uno.}
+\TestoACQ{943.5}{565}{Nel confronto con $B=(1,-1)$ il primo filo torna invece con certezza a zero. Si ha $(\ket{00}-\ket{01})/\sqrt2$, con pesi $1/2,1/2,0,0$. La probabilità di ritorno raddoppia.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In entrambi i confronti il kernel registra soltanto il peso di $00$. Gli altri esiti completano la distribuzione.}}
+\end{PaginaACQ}
+\note{Confrontiamo $A=(1,1)$ e $D=(-1,-1)$ scegliendo $\theta=\pi/4$.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-010] — Il proiettore come caratteristica
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{Il proiettore come caratteristica}{m19.book10}
+\begin{frame}[label=m19-010]{Il proiettore come caratteristica}
+\begin{PaginaACQ}
+\IntestazioneACQ{10}
+\TitoloACQ{Per conservare la fedeltà in un prodotto scalare associamo al punto $x$ l’operatore $\rho_x=\proj{\phi(x)}$.}
+\TestoACQ{334.5}{563}{Nello spazio delle matrici usiamo $\langle P,Q\rangle=\tr(P^\dagger Q)$. Poiché il proiettore è hermitiano, \[\rho_v\rho_x=\ip{\phi(v)}{\phi(x)}\ket{\phi(v)}\!\bra{\phi(x)}.\]}
+\TestoACQ{943.5}{565}{Prendendo la traccia compare il secondo fattore $\ip{\phi(x)}{\phi(v)}$, coniugato del primo. Pertanto $\langle\rho_v,\rho_x\rangle=k(x,v)$. Da $\rho_x^2=\rho_x$ segue inoltre $\norm{\rho_x}^2=1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il prodotto di Hilbert e Schmidt permette di trattare le matrici densità come vettori di caratteristiche.}}
+\end{PaginaACQ}
+\note{Per conservare la fedeltà in un prodotto scalare associamo al punto $x$ l’operatore $\rho_x=\proj{\phi(x)}$.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-011] — Una fase complessa nella verifica
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{Una fase complessa nella verifica}{m19.book11}
+\begin{frame}[label=m19-011]{Una fase complessa nella verifica}
+\begin{PaginaACQ}
+\IntestazioneACQ{11}
+\TitoloACQ{Un esempio a un qubit rende visibile il ruolo della coniugazione.}
+\TestoACQ{334.5}{563}{Per $\ket u=(\ket0+i\ket1)/\sqrt2$ e $\ket v=(\ket0+\ket1)/\sqrt2$ troviamo $\ip{u}{v}=(1-i)/2$. Il modulo quadro è $(1-i)(1+i)/4=1/2$.}
+\TestoACQ{943.5}{565}{Con i proiettori lo stesso calcolo diventa \[\frac14\tr\left[\mat{1&-i\\i&1}\mat{1&1\\1&1}\right].\] I due elementi diagonali prima del fattore comune sono $1-i$ e $1+i$, la cui somma è due.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una fase globale applicata a $\ket u$ si cancella già nel proiettore. La fase relativa entra negli elementi fuori diagonale.}}
+\end{PaginaACQ}
+\note{Un esempio a un qubit rende visibile il ruolo della coniugazione.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-012] — Una rappresentazione reale esplicita
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{Una rappresentazione reale esplicita}{m19.book12}
+\begin{frame}[label=m19-012]{Una rappresentazione reale esplicita}
+\begin{PaginaACQ}
+\IntestazioneACQ{12}
+\TitoloACQ{Nel nostro circuito la trigonometria fornisce anche una rappresentazione con tre numeri reali per filo.}
+\TestoACQ{334.5}{563}{L’identità del coseno della differenza dà \[2h(u,w)=1+\cos(\theta u)\cos(\theta w)\]\[\hspace{24mm}+\sin(\theta u)\sin(\theta w).\] Basta dunque dividere il vettore $(1,\cos(\theta u),\sin(\theta u))$ per $\sqrt2$.}
+\TestoACQ{943.5}{565}{Indicando questo vettore con $r(u)$, poniamo $\Phi(x)=r(x_1)\otimes r(x_2)$. Il prodotto scalare dei due tensori moltiplica i prodotti dei singoli fili e vale esattamente $k(x,v)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le nove coordinate di $\Phi$ offrono un confronto classico esatto per ogni coppia di ingressi.}}
+\end{PaginaACQ}
+\note{Nel nostro circuito la trigonometria fornisce anche una rappresentazione con tre numeri reali per filo.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-013] — La distanza nello spazio delle caratteristiche
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{La distanza nello spazio delle caratteristiche}{m19.book13}
+\begin{frame}[label=m19-013]{La distanza nello spazio delle caratteristiche}
+\begin{PaginaACQ}
+\IntestazioneACQ{13}
+\TitoloACQ{Due caratteristiche di norma unitaria delimitano una corda la cui lunghezza dipende dal loro prodotto scalare.}
+\TestoACQ{373}{640}{Sviluppando il quadrato si trova \[\norm{\Phi(x)-\Phi(v)}^2=2-2k(x,v).\] Per $A,B$ il risultato è $1$, per $A,D$ è $3/2$. Le distanze sono quindi $1$ e $\sqrt{3/2}$, rispettivamente.}
+\Grafico{m19:chord}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il rapporto fra diagonale e lato passa da $\sqrt2$ nel piano dei dati a $\sqrt{3/2}$ nello spazio delle caratteristiche.}}
+\end{PaginaACQ}
+\note{Due caratteristiche di norma unitaria delimitano una corda la cui lunghezza dipende dal loro prodotto scalare.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-014] — Esercizio 1. Il centro del quadrato
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{Esercizio 1. Il centro del quadrato}{m19.book14}
+\begin{frame}[label=m19-014]{Esercizio 1. Il centro del quadrato}
+\begin{PaginaACQ}
+\IntestazioneACQ{14}
+\TitoloACQ{Conserviamo $\theta=\pi/4$ e aggiungiamo il punto $O=(0,0)$ senza attribuirgli un’etichetta.}
+\TestoACQ{334.5}{563}{Calcolare $h(0,1)$ con la formula di bisezione, poi $k(O,A)$ e il quadrato della distanza fra le due caratteristiche. Ripetere il confronto con $D$.}
+\TestoACQ{943.5}{565}{Se si eseguono 400 prove indipendenti per ciascuna coppia, calcolare il numero medio di ritorni e confrontarlo con il conteggio atteso per $A,B$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La media può essere frazionaria. In una singola serie il conteggio è sempre intero.\quad \hyperlink{m19-015}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Conserviamo $\theta=\pi/4$ e aggiungiamo il punto $O=(0,0)$ senza attribuirgli un’etichetta.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% SLIDE [m19-015] — Soluzione 1. Quattro distanze uguali
+\renewcommand{\ParteCorrente}{IL KERNEL DI FEDELTÀ}
+\pdfbookmark[1]{Soluzione 1. Quattro distanze uguali}{m19.book15}
+\begin{frame}[label=m19-015]{Soluzione 1. Quattro distanze uguali}
+\begin{PaginaACQ}
+\IntestazioneACQ{15}
+\TitoloACQ{Il coseno è pari, dunque per il centro la scelta del segno del vertice è irrilevante.}
+\TestoACQ{334.5}{563}{Dalla bisezione $h(0,\pm1)=(2+\sqrt2)/4$. Per ogni vertice $v$ segue \[k(O,v)=\frac{3+2\sqrt2}{8}\simeq0{,}72855.\] Il quadrato della distanza è circa $2-1{,}45711=0{,}54289$.}
+\TestoACQ{943.5}{565}{Per ogni confronto col centro attendiamo $400(3+2\sqrt2)/8\simeq291{,}42$ ritorni. Per il confronto lungo il lato ne attendiamo $400/2=200$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I confronti col centro sono uguali. Con pesi di somma nulla il punteggio è zero.\quad \hyperlink{m19-014}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Il coseno è pari, dunque per il centro la scelta del segno del vertice è irrilevante.\par\medskip V. Havlí$\check{\mathrm c}$ek et al.. Spazi delle caratteristiche. https://arxiv.org/abs/1804.11326}
+\end{frame}
+
+% CAPITOLO 02 — LO SPETTRO DELLA MATRICE DI GRAM
+% SLIDE [m19-016] — La matrice dei confronti
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[0]{La matrice dei confronti}{m19.book16}
+\begin{frame}[label=m19-016]{La matrice dei confronti}
+\begin{PaginaACQ}
+\IntestazioneACQ{16}
+\TitoloACQ{Raccogliamo in una matrice di Gram i prodotti scalari delle quattro caratteristiche, con $K_{ij}=k(x_i,x_j)$.}
+\TestoACQ{373}{640}{Ogni punto ha due vicini lungo i lati e un solo vicino lungo la diagonale. Con $q=1/2$ la riga di $B$ è quindi $(q,1,q^2,q)$. Le righe di $C$ e $D$ si leggono nello stesso ordine delle colonne.}
+\Grafico{m19:gram}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La simmetria riduce a sei le coppie distinte fuori diagonale. Gli elementi diagonali valgono uno.}}
+\end{PaginaACQ}
+\note{Raccogliamo in una matrice di Gram i prodotti scalari delle quattro caratteristiche, con $K_{ij}=k(x_i,x_j)$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-017] — La positività della matrice di Gram
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{La positività della matrice di Gram}{m19.book17}
+\begin{frame}[label=m19-017]{La positività della matrice di Gram}
+\begin{PaginaACQ}
+\IntestazioneACQ{17}
+\TitoloACQ{Per usare un kernel su un campione arbitrario occorre controllare la forma quadratica per ogni scelta dei coefficienti.}
+\TestoACQ{334.5}{563}{Per $c\in\mathbb C^n$ sviluppiamo la norma della combinazione dei proiettori \[\Big\Vert\sum_i c_i\rho_i\Big\Vert^2=\sum_{i,j}\bar c_i c_j\tr(\rho_i\rho_j).\] Il membro destro è $c^\dagger Kc$.}
+\TestoACQ{943.5}{565}{La norma al quadrato è non negativa. Inoltre si annulla esattamente quando la combinazione è nulla. Due ingressi identici, per esempio, consentono di scegliere coefficienti opposti che si cancellano.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La matrice è semidefinita positiva. È definita positiva quando le caratteristiche del campione sono indipendenti.}}
+\end{PaginaACQ}
+\note{Per usare un kernel su un campione arbitrario occorre controllare la forma quadratica per ogni scelta dei coefficienti.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-018] — I due fattori della matrice
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{I due fattori della matrice}{m19.book18}
+\begin{frame}[label=m19-018]{I due fattori della matrice}
+\begin{PaginaACQ}
+\IntestazioneACQ{18}
+\TitoloACQ{Ordinando i segni come $+1,-1$ per ciascuna coordinata, il secondo indice varia più rapidamente del primo.}
+\TestoACQ{334.5}{563}{Il confronto di una coordinata produce la matrice \[T=\mat{1&q\\q&1}.\] Per ciascun elemento del primo fattore moltiplichiamo il secondo per quel numero.}
+\TestoACQ{943.5}{565}{Con l’ordine fissato risulta \[K=T\otimes T=\mat{T&qT\\qT&T}.\] La prima riga del blocco in alto a destra vale $(q,q^2)$, come nei confronti di $A$ con $C$ e $D$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La fattorizzazione permette di ricavare lo spettro di una matrice di ordine quattro da quello di una di ordine due.}}
+\end{PaginaACQ}
+\note{Ordinando i segni come $+1,-1$ per ciascuna coordinata, il secondo indice varia più rapidamente del primo.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-019] — La somma e la differenza
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{La somma e la differenza}{m19.book19}
+\begin{frame}[label=m19-019]{La somma e la differenza}
+\begin{PaginaACQ}
+\IntestazioneACQ{19}
+\TitoloACQ{Sul singolo asse scegliamo $s=(1,1)^\top/\sqrt2$ e $d=(1,-1)^\top/\sqrt2$.}
+\TestoACQ{334.5}{563}{Il prodotto con $s$ somma le colonne di $T$ e divide per $\sqrt2$. Le due componenti coincidono e valgono $(1+q)/\sqrt2$, per cui $Ts=(1+q)s$.}
+\TestoACQ{943.5}{565}{Sottraendo le colonne compaiono $1-q$ e $q-1$. Segue $Td=(1-q)d$. I vettori hanno norma unitaria e prodotto scalare $(1-1)/2=0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $q=1/2$ i fattori di scala sono $3/2$ per la somma e $1/2$ per la differenza.}}
+\end{PaginaACQ}
+\note{Sul singolo asse scegliamo $s=(1,1)^\top/\sqrt2$ e $d=(1,-1)^\top/\sqrt2$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-020] — Le quattro direzioni ortogonali
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{Le quattro direzioni ortogonali}{m19.book20}
+\begin{frame}[label=m19-020]{Le quattro direzioni ortogonali}
+\begin{PaginaACQ}
+\IntestazioneACQ{20}
+\TitoloACQ{Poiché $(T\otimes T)(u\otimes v)=Tu\otimes Tv$, gli autovalori si moltiplicano.}
+\TestoACQ{334.5}{563}{I prodotti $s\otimes d$ e $d\otimes s$ registrano rispettivamente il segno della seconda e della prima coordinata. Il prodotto $d\otimes d$ assegna segni uguali ai vertici opposti e coincide con $y/2$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$u$} & \blu{$\mu(q)$} & \blu{$\mu(1/2)$}\\\midrule
+$s\otimes s$ & $(1+q)^2$ & $9/4$\\
+$s\otimes d$ & $1-q^2$ & $3/4$\\
+$d\otimes s$ & $1-q^2$ & $3/4$\\
+$d\otimes d$ & $(1-q)^2$ & $1/4$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ciascuna colonna della base ha norma uno. Gli autovalori sommano a quattro, come gli elementi diagonali di $K$.}}
+\end{PaginaACQ}
+\note{Poiché $(T\otimes T)(u\otimes v)=Tu\otimes Tv$, gli autovalori si moltiplicano.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-021] — L’azione sulla parità
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{L’azione sulla parità}{m19.book21}
+\begin{frame}[label=m19-021]{L’azione sulla parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{21}
+\TitoloACQ{Verifichiamo l’autovalore più piccolo moltiplicando la matrice per le etichette senza normalizzarle.}
+\TestoACQ{334.5}{563}{Le prime due righe danno \[(Ky)_A=1-1/2-1/2+1/4=1/4,\]\[(Ky)_B=1/2-1-1/4+1/2=-1/4.\]}
+\TestoACQ{943.5}{565}{Le altre due danno \[(Ky)_C=1/2-1/4-1+1/2=-1/4,\]\[(Ky)_D=1/4-1/2-1/2+1=1/4.\] L’ordine dei segni è quello iniziale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Poiché $Ky=y/4$, pesando le quattro righe con $2y$ ritroviamo il punteggio $y/2$ del circuito.}}
+\end{PaginaACQ}
+\note{Verifichiamo l’autovalore più piccolo moltiplicando la matrice per le etichette senza normalizzarle.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-022] — La scala angolare e lo spettro
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{La scala angolare e lo spettro}{m19.book22}
+\begin{frame}[label=m19-022]{La scala angolare e lo spettro}
+\begin{PaginaACQ}
+\IntestazioneACQ{22}
+\TitoloACQ{Al variare di $\theta$ le direzioni rimangono fisse, mentre i pesi dipendono da $q=\cos^2\theta$.}
+\TestoACQ{373}{640}{La componente costante ha peso $(1+q)^2$, ciascuna coordinata ha peso $1-q^2$ e la parità ha peso $(1-q)^2=\sin^4\theta$. Vicino a zero la quarta potenza riduce rapidamente il contributo della parità.}
+\Grafico{m19:spectrum}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La traccia rimane quattro perché $(1+q)^2+2(1-q^2)+(1-q)^2=4$.}}
+\end{PaginaACQ}
+\note{Al variare di $\theta$ le direzioni rimangono fisse, mentre i pesi dipendono da $q=\cos^2\theta$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-023] — Due geometrie limite
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{Due geometrie limite}{m19.book23}
+\begin{frame}[label=m19-023]{Due geometrie limite}
+\begin{PaginaACQ}
+\IntestazioneACQ{23}
+\TitoloACQ{Agli estremi dell’intervallo angolare si possono leggere le distanze senza diagonalizzare alcuna matrice.}
+\TestoACQ{334.5}{563}{Per $\theta=0$ tutte le preparazioni coincidono. Ne segue $K=\mathbf1\mathbf1^\top$, di rango uno. Il punteggio di qualunque combinazione delle colonne è costante.}
+\TestoACQ{943.5}{565}{Per $\theta=\pi/2$ i quattro ingressi preparano i quattro vettori della base di calcolo. Risulta $K=I_4$, con distanze $\sqrt2$ per qualunque coppia distinta di vertici.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel secondo caso si interpolano etichette arbitrarie. Resta da estendere la previsione oltre i vertici.}}
+\end{PaginaACQ}
+\note{Agli estremi dell’intervallo angolare si possono leggere le distanze senza diagonalizzare alcuna matrice.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-024] — La sensibilità dell’inversione
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{La sensibilità dell’inversione}{m19.book24}
+\begin{frame}[label=m19-024]{La sensibilità dell’inversione}
+\begin{PaginaACQ}
+\IntestazioneACQ{24}
+\TitoloACQ{Quando $0<\theta\leq\pi/2$ il rapporto fra autovalore massimo e minimo dà il condizionamento in norma due.}
+\TestoACQ{334.5}{563}{Per $\theta=\pi/4$ si trova $\kappa(K)=(9/4)/(1/4)=9$. Per $\theta=\pi/6$ si ha $q=3/4$, e il rapporto sale a $(7/4)^2/(1/4)^2=49$.}
+\TestoACQ{943.5}{565}{Se il termine noto cambia di $\varepsilon y$, la soluzione del sistema con matrice $K$ cambia di $\varepsilon y/(1-q)^2$. Nei due esempi il fattore che moltiplica la perturbazione passa da $4$ a $16$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il condizionamento misura la sensibilità relativa peggiore. Qui abbiamo misurato un effetto assoluto su una direzione.}}
+\end{PaginaACQ}
+\note{Quando $0<\theta\leq\pi/2$ il rapporto fra autovalore massimo e minimo dà il condizionamento in norma due.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-025] — Una metrica costruita con il kernel
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{Una metrica costruita con il kernel}{m19.book25}
+\begin{frame}[label=m19-025]{Una metrica costruita con il kernel}
+\begin{PaginaACQ}
+\IntestazioneACQ{25}
+\TitoloACQ{Separiamo il vettore delle etichette dalle coordinate che occorrono per rappresentarlo.}
+\TestoACQ{334.5}{563}{Per interpolare $y$ con $Ka=y$ scegliamo $a=4y$. La caratteristica pesata $w=\sum_i a_i\Phi(x_i)$ ha norma al quadrato \[\norm w^2=a^\top Ka=a^\top y=16.\]}
+\TestoACQ{943.5}{565}{Per interpolare il vettore costante $\mathbf1$ bastano coefficienti $4\mathbf1/9$. La norma al quadrato è $16/9$, benché i due vettori di valori abbiano entrambi norma due.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La penalizzazione della norma incide maggiormente sulla parità. Nella regressione ne misureremo l’effetto.}}
+\end{PaginaACQ}
+\note{Separiamo il vettore delle etichette dalle coordinate che occorrono per rappresentarlo.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-026] — Esercizio 2. Un angolo di sessanta gradi
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{Esercizio 2. Un angolo di sessanta gradi}{m19.book26}
+\begin{frame}[label=m19-026]{Esercizio 2. Un angolo di sessanta gradi}
+\begin{PaginaACQ}
+\IntestazioneACQ{26}
+\TitoloACQ{Poniamo $\theta=\pi/3$ e manteniamo l’ordine dei vertici già adottato.}
+\TestoACQ{334.5}{563}{Calcolare il peso di un lato e quello di una diagonale, ricostruire la prima riga e ricavare i quattro autovalori. Verificare la traccia.}
+\TestoACQ{943.5}{565}{Determinare il fattore necessario per interpolare le etichette con coefficienti proporzionali a $y$. Calcolare la norma al quadrato della caratteristica pesata.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Usare il prodotto di Kronecker per ottenere i pesi prima di passare al sistema di interpolazione.\quad \hyperlink{m19-027}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Poniamo $\theta=\pi/3$ e manteniamo l’ordine dei vertici già adottato.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-027] — Soluzione 2. Una parità meno penalizzata
+\renewcommand{\ParteCorrente}{LO SPETTRO DELLA MATRICE DI GRAM}
+\pdfbookmark[1]{Soluzione 2. Una parità meno penalizzata}{m19.book27}
+\begin{frame}[label=m19-027]{Soluzione 2. Una parità meno penalizzata}
+\begin{PaginaACQ}
+\IntestazioneACQ{27}
+\TitoloACQ{Poiché $\cos(\pi/3)=1/2$, troviamo $q=1/4$ e $q^2=1/16$.}
+\TestoACQ{334.5}{563}{La prima riga è $(1,1/4,1/4,1/16)$. I fattori $5/4$ e $3/4$ danno i pesi $25/16,15/16,15/16,9/16$. La somma è $64/16=4$.}
+\TestoACQ{943.5}{565}{Dall’identità $Ky=(9/16)y$ ricaviamo $a=(16/9)y$. Pertanto $\norm w^2=a^\top y=64/9$, inferiore a $16$ per l’angolo precedente.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{È cambiata la geometria. Le etichette e l’esattezza sui quattro punti restano invariate.\quad \hyperlink{m19-026}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Poiché $\cos(\pi/3)=1/2$, troviamo $q=1/4$ e $q^2=1/16$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% CAPITOLO 03 — LA REGRESSIONE CON KERNEL
+% SLIDE [m19-028] — La regressione nello spazio delle caratteristiche
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[0]{La regressione nello spazio delle caratteristiche}{m19.book28}
+\begin{frame}[label=m19-028]{La regressione nello spazio delle caratteristiche}
+\begin{PaginaACQ}
+\IntestazioneACQ{28}
+\TitoloACQ{Cerchiamo una funzione $f(x)=\langle w,\Phi(x)\rangle$ che approssimi i valori osservati.}
+\TestoACQ{334.5}{563}{Lavoriamo nello spazio reale e includiamo nel criterio sia gli scarti sia la norma di $w$. Per $\lambda>0$ minimizziamo \[J(w)=\sum_i(f(x_i)-y_i)^2+\lambda\norm w^2.\]}
+\TestoACQ{943.5}{565}{Non introduciamo un’intercetta separata. Se nella definizione si usa lo scarto quadratico medio, occorre dividere l’intera espressione per $n$, portando il coefficiente della norma a $\lambda/n$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con quattro dati, $\lambda=1/4$ nella somma corrisponde a $1/16$ nella convenzione della media.}}
+\end{PaginaACQ}
+\note{Cerchiamo una funzione $f(x)=\langle w,\Phi(x)\rangle$ che approssimi i valori osservati.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-029] — La proiezione sui dati osservati
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{La proiezione sui dati osservati}{m19.book29}
+\begin{frame}[label=m19-029]{La proiezione sui dati osservati}
+\begin{PaginaACQ}
+\IntestazioneACQ{29}
+\TitoloACQ{Una componente di $w$ ortogonale a tutte le caratteristiche del campione lascia invariate le previsioni sul campione.}
+\TestoACQ{373}{640}{Scriviamo $w=w_\parallel+w_\perp$, dove il primo termine appartiene allo spazio generato dalle caratteristiche osservate. Per Pitagora \[J(w)=J(w_\parallel)+\lambda\norm{w_\perp}^2.\] Il minimo richiede $w_\perp=0$.}
+\Grafico{m19:projection}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Basta quindi cercare il minimo fra le combinazioni $w=\sum_i a_i\Phi(x_i)$.}}
+\end{PaginaACQ}
+\note{Una componente di $w$ ortogonale a tutte le caratteristiche del campione lascia invariate le previsioni sul campione.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-030] — Le funzioni generate dal kernel
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{Le funzioni generate dal kernel}{m19.book30}
+\begin{frame}[label=m19-030]{Le funzioni generate dal kernel}
+\begin{PaginaACQ}
+\IntestazioneACQ{30}
+\TitoloACQ{A ogni ingresso $v$ corrisponde la funzione $k_v$ che assegna a $x$ il valore $k(v,x)$.}
+\TestoACQ{334.5}{563}{Identificando $k_v$ con $\Phi(v)$, il prodotto interno fra due di queste funzioni vale $k(v,x)$. Per linearità, se $f=\sum_i a_i k_{x_i}$, allora \[\langle f,k_v\rangle=\sum_i a_i k(x_i,v)=f(v).\]}
+\TestoACQ{943.5}{565}{Questa identità si chiama proprietà riproducente. Nello spazio generato da $\Phi$ le funzioni sono rappresentate da vettori e la valutazione in un punto è un prodotto scalare. Inoltre $\lvert f(v)\rvert\leq\norm f$ perché $k(v,v)=1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel nostro esempio lo spazio ha dimensione finita. Nel caso generale si completa lo spazio delle combinazioni finite.}}
+\end{PaginaACQ}
+\note{A ogni ingresso $v$ corrisponde la funzione $k_v$ che assegna a $x$ il valore $k(v,x)$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-031] — Il sistema per i coefficienti
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{Il sistema per i coefficienti}{m19.book31}
+\begin{frame}[label=m19-031]{Il sistema per i coefficienti}
+\begin{PaginaACQ}
+\IntestazioneACQ{31}
+\TitoloACQ{Raccogliamo le caratteristiche nelle righe di una matrice $F$, così che $K=FF^\top$.}
+\TestoACQ{334.5}{563}{Derivando il criterio rispetto a $w$ e dividendo per due si ottiene \[(F^\top F+\lambda I)w=F^\top y.\] La matrice a sinistra è definita positiva poiché $\norm{Fu}^2+\lambda\norm u^2>0$ per $u\ne0$.}
+\TestoACQ{943.5}{565}{Sostituiamo $w=F^\top a$. Il primo membro diventa $F^\top(K+\lambda I)a$. È dunque sufficiente risolvere \[(K+\lambda I)a=y.\] Questo sistema ammette una soluzione unica anche quando $K$ è singolare.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Abbiamo verificato la soluzione per sostituzione, senza cancellare un fattore che potrebbe avere un nucleo.}}
+\end{PaginaACQ}
+\note{Raccogliamo le caratteristiche nelle righe di una matrice $F$, così che $K=FF^\top$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-032] — I coefficienti della parità
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{I coefficienti della parità}{m19.book32}
+\begin{frame}[label=m19-032]{I coefficienti della parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{32}
+\TitoloACQ{Scegliamo $\theta=\pi/4$ e $\lambda=1/4$. Il termine noto coincide con una direzione propria di $K$.}
+\TestoACQ{334.5}{563}{Ponendo $a=cy$ si ricava \[(K+I/4)cy=c(1/4+1/4)y.\] La condizione $c/2=1$ dà $c=2$. I coefficienti sono $(2,-2,-2,2)^\top$.}
+\TestoACQ{943.5}{565}{Per la prima previsione sommiamo $2-1-1+1/2=1/2$. Per tutte le righe vale $Ka=2Ky=y/2$. Il residuo $y-Ka=y/2$ coincide con $\lambda a$, come richiede il sistema.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il fattore due, suggerito dall’esercizio finale del Modulo 18, discende ora dalla scelta della penalità.}}
+\end{PaginaACQ}
+\note{Scegliamo $\theta=\pi/4$ e $\lambda=1/4$. Il termine noto coincide con una direzione propria di $K$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-033] — Il valore del criterio al minimo
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{Il valore del criterio al minimo}{m19.book33}
+\begin{frame}[label=m19-033]{Il valore del criterio al minimo}
+\begin{PaginaACQ}
+\IntestazioneACQ{33}
+\TitoloACQ{Possiamo controllare i coefficienti confrontando la soluzione con due scelte estreme per $w$.}
+\TestoACQ{334.5}{563}{Con $a=2y$ i quattro residui hanno modulo $1/2$. La loro somma quadratica vale uno. D’altra parte $\norm w^2=a^\top Ka=4$, quindi la penalità vale uno e $J=2$.}
+\TestoACQ{943.5}{565}{Con $w=0$ resta la somma dei quadrati delle etichette, pari a quattro. L’interpolante $a=4y$ annulla i residui, ma la sua norma al quadrato è $16$ e il criterio vale ancora quattro.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel minimo la riduzione della norma rispetto all’interpolante compensa il costo dei quattro errori.}}
+\end{PaginaACQ}
+\note{Possiamo controllare i coefficienti confrontando la soluzione con due scelte estreme per $w$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-034] — Il filtro sulle direzioni proprie
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{Il filtro sulle direzioni proprie}{m19.book34}
+\begin{frame}[label=m19-034]{Il filtro sulle direzioni proprie}
+\begin{PaginaACQ}
+\IntestazioneACQ{34}
+\TitoloACQ{Sia $u$ un autovettore unitario di $K$ con autovalore $\mu$ e sia $\beta=u^\top y$.}
+\TestoACQ{373}{640}{Proiettando il sistema su $u$ ricaviamo $u^\top a=\beta/(\mu+\lambda)$. La previsione sul campione contiene perciò la componente $\beta\mu/(\mu+\lambda)$. Con $\lambda=1/4$ i tre fattori distinti sono $1/2,3/4,9/10$.}
+\Grafico{m19:filter}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per le etichette di parità l’unica componente presente è proprio quella che si riduce della metà.}}
+\end{PaginaACQ}
+\note{Sia $u$ un autovettore unitario di $K$ con autovalore $\mu$ e sia $\beta=u^\top y$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-035] — La previsione in un punto nuovo
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{La previsione in un punto nuovo}{m19.book35}
+\begin{frame}[label=m19-035]{La previsione in un punto nuovo}
+\begin{PaginaACQ}
+\IntestazioneACQ{35}
+\TitoloACQ{Per $x$ esterno al campione costruiamo il vettore $k_x$ dei quattro confronti con i vertici.}
+\TestoACQ{334.5}{563}{Il prodotto $k_x^\top a$ alterna i segni. Ponendo $p_i=h(x_i,1)$ e $m_i=h(x_i,-1)$ troviamo \[f(x)/2=p_1p_2-p_1m_2-m_1p_2+m_1m_2.\]}
+\TestoACQ{943.5}{565}{Raccogliendo prima $p_1$ e poi $m_1$ risulta \[f(x)=2(p_1-m_1)(p_2-m_2).\] La fattorizzazione usa sia la forma del kernel sia l’ordine dei coefficienti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il calcolo in due dimensioni si è ridotto alla differenza fra due confronti lungo uno stesso asse.}}
+\end{PaginaACQ}
+\note{Per $x$ esterno al campione costruiamo il vettore $k_x$ dei quattro confronti con i vertici.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-036] — L’identità su tutto il quadrato
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{L’identità su tutto il quadrato}{m19.book36}
+\begin{frame}[label=m19-036]{L’identità su tutto il quadrato}
+\begin{PaginaACQ}
+\IntestazioneACQ{36}
+\TitoloACQ{Calcoliamo la differenza $h(u,1)-h(u,-1)$ prima di fissare il valore dell’angolo.}
+\TestoACQ{334.5}{563}{La bisezione elimina la parte costante e lascia \[\tfrac12[\cos(\theta u-\theta)-\cos(\theta u+\theta)].\] I due termini con il coseno di $\theta u$ si cancellano. Rimane $\sin(\theta u)\sin\theta$.}
+\TestoACQ{943.5}{565}{Sostituendo nelle due parentesi della pagina precedente troviamo, per $a=2y$, \[f(x)=2\sin^2\theta\,g_\theta(x).\] Con $\theta=\pi/4$ il prefattore vale esattamente uno.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’accordo fra la regressione con kernel e la misura di $Z\otimes Z$ si estende a ogni punto del quadrato.}}
+\end{PaginaACQ}
+\note{Calcoliamo la differenza $h(u,1)-h(u,-1)$ prima di fissare il valore dell’angolo.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-037] — Il confronto sulla diagonale
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{Il confronto sulla diagonale}{m19.book37}
+\begin{frame}[label=m19-037]{Il confronto sulla diagonale}
+\begin{PaginaACQ}
+\IntestazioneACQ{37}
+\TitoloACQ{Seguiamo il segmento $x=(t,t)$, dall’origine al vertice $A$.}
+\TestoACQ{373}{640}{Per $t=1/2$ il kernel e il circuito danno $\sin^2(\pi/8)=(2-\sqrt2)/4\simeq0{,}14645$. La regressione sul prodotto del Modulo 18 dà invece $t^2/2=0{,}125$. Le curve hanno gli stessi estremi e si separano all’interno.}
+\Grafico{m19:diag}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Anche per $x=(0{,}5,0{,}2)$ si ritrovano i valori della pagina 2 del Modulo 18, circa $0{,}059865$ contro $0{,}05$.}}
+\end{PaginaACQ}
+\note{Seguiamo il segmento $x=(t,t)$, dall’origine al vertice $A$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-038] — Esercizio 3. La penalità che conserva il punteggio
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{Esercizio 3. La penalità che conserva il punteggio}{m19.book38}
+\begin{frame}[label=m19-038]{Esercizio 3. La penalità che conserva il punteggio}
+\begin{PaginaACQ}
+\IntestazioneACQ{38}
+\TitoloACQ{Cambiamo l’angolo di preparazione e stimiamo nuovamente i coefficienti della regressione.}
+\TestoACQ{334.5}{563}{Posto $s=\sin^2\theta$ con $0<s<1$, esprimere $a$ in funzione di $s$ e $\lambda$. Determinare la penalità per la quale $f(x)=g_\theta(x)$ su tutto il quadrato.}
+\TestoACQ{943.5}{565}{Applicare il risultato a $\theta=\pi/6$ e confrontarlo con la previsione che si ricava lasciando $\lambda=1/4$. Usare il vertice $A$ come verifica.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Occorre aggiornare sia l’autovalore di parità sia la differenza fra i due confronti lungo ogni asse.\quad \hyperlink{m19-039}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Cambiamo l’angolo di preparazione e stimiamo nuovamente i coefficienti della regressione.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-039] — Soluzione 3. La relazione fra angolo e penalità
+\renewcommand{\ParteCorrente}{LA REGRESSIONE CON KERNEL}
+\pdfbookmark[1]{Soluzione 3. La relazione fra angolo e penalità}{m19.book39}
+\begin{frame}[label=m19-039]{Soluzione 3. La relazione fra angolo e penalità}
+\begin{PaginaACQ}
+\IntestazioneACQ{39}
+\TitoloACQ{Poiché l’autovalore della parità è $s^2$, la soluzione è $a=y/(s^2+\lambda)$.}
+\TestoACQ{334.5}{563}{La fattorizzazione dà $f(x)=s\,g_\theta(x)/(s^2+\lambda)$. L’uguaglianza richiesta impone $s^2+\lambda=s$, ossia $\lambda=s(1-s)$.}
+\TestoACQ{943.5}{565}{Per $\theta=\pi/6$ si ha $s=1/4$ e $\lambda=3/16$. Al vertice $A$ risulta $f(A)=1/4$. Mantenendo invece la penalità iniziale il punteggio è $(1/16)/(1/16+1/4)=1/5$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le due scelte conservano la classe di $A$ pur assegnandole punteggi diversi.\quad \hyperlink{m19-038}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Poiché l’autovalore della parità è $s^2$, la soluzione è $a=y/(s^2+\lambda)$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% CAPITOLO 04 — IL MARGINE DI SEPARAZIONE
+% SLIDE [m19-040] — L’iperpiano di separazione
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[0]{L’iperpiano di separazione}{m19.book40}
+\begin{frame}[label=m19-040]{L’iperpiano di separazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{40}
+\TitoloACQ{Ora chiediamo che ciascun vertice cada dalla parte corretta di un iperpiano nello spazio delle caratteristiche.}
+\TestoACQ{373}{640}{Consideriamo il punteggio $s_i=\langle w,\Phi(x_i)\rangle+b$ con $w\ne0$. La proiezione sulla normale unitaria $w/\norm w$ misura la distanza con segno. Per un dato etichettato il margine geometrico è $y_i s_i/\norm w$.}
+\Grafico{m19:margin}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Moltiplicando $w$ e $b$ per la stessa costante positiva si conserva il margine geometrico.}}
+\end{PaginaACQ}
+\note{Ora chiediamo che ciascun vertice cada dalla parte corretta di un iperpiano nello spazio delle caratteristiche.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-041] — La normalizzazione dei vincoli
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{La normalizzazione dei vincoli}{m19.book41}
+\begin{frame}[label=m19-041]{La normalizzazione dei vincoli}
+\begin{PaginaACQ}
+\IntestazioneACQ{41}
+\TitoloACQ{In un campione strettamente separabile il minimo dei prodotti $y_i s_i$ è positivo.}
+\TestoACQ{334.5}{563}{Dividiamo $w$ e $b$ per questo minimo. Tutti i vincoli diventano $y_i s_i\geq1$ e almeno uno è raggiunto con uguaglianza. Il margine minimo vale così $1/\norm w$.}
+\TestoACQ{943.5}{565}{La macchina a vettori di supporto, o SVM, a margine rigido cerca \[\min_{w,b}\tfrac12\norm w^2\quad\text{con }y_i s_i\geq1.\] I piani di livello $-1$ e $1$ distano fra loro $2/\norm w$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La norma che prima entrava nella penalità determina ora la larghezza della fascia di separazione.}}
+\end{PaginaACQ}
+\note{In un campione strettamente separabile il minimo dei prodotti $y_i s_i$ è positivo.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-042] — Il problema duale
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{Il problema duale}{m19.book42}
+\begin{frame}[label=m19-042]{Il problema duale}
+\begin{PaginaACQ}
+\IntestazioneACQ{42}
+\TitoloACQ{Introduciamo un moltiplicatore $\alpha_i\geq0$ per ogni vincolo scritto come $1-y_i s_i\leq0$.}
+\TestoACQ{334.5}{563}{La lagrangiana è \[L=\tfrac12\norm w^2+\sum_i\alpha_i(1-y_i s_i).\] L’annullamento della derivata rispetto a $w$ richiede $w=\sum_i\alpha_i y_i\Phi(x_i)$.}
+\TestoACQ{943.5}{565}{Il termine in $b$ è $-b\sum_i\alpha_i y_i$. Se il coefficiente è diverso da zero, l’estremo inferiore è illimitato verso il basso. Rimane perciò il vincolo $\sum_i\alpha_i y_i=0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le etichette entrano nella combinazione con il loro segno, mentre i moltiplicatori sono non negativi.}}
+\end{PaginaACQ}
+\note{Introduciamo un moltiplicatore $\alpha_i\geq0$ per ogni vincolo scritto come $1-y_i s_i\leq0$.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-043] — Il ruolo dei prodotti scalari
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{Il ruolo dei prodotti scalari}{m19.book43}
+\begin{frame}[label=m19-043]{Il ruolo dei prodotti scalari}
+\begin{PaginaACQ}
+\IntestazioneACQ{43}
+\TitoloACQ{Scriviamo $Y=\diag(y)$ e $Q=YKY$. La norma al quadrato della combinazione vale $\alpha^\top Q\alpha$.}
+\TestoACQ{334.5}{563}{All’ottimo rispetto a $w$ il termine lineare in $w$ vale $-\norm w^2$. Sommando la metà della norma otteniamo la funzione duale \[D(\alpha)=\mathbf1^\top\alpha-\tfrac12\alpha^\top Q\alpha.\]}
+\TestoACQ{943.5}{565}{La massimizziamo con $\alpha\geq0$ e $y^\top\alpha=0$. Per ogni coppia ammissibile, il valore duale è un limite inferiore al costo primale, perché nella lagrangiana i termini di vincolo sono non positivi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Due soluzioni ammissibili con lo stesso valore certificano quindi l’ottimalità di entrambe.}}
+\end{PaginaACQ}
+\note{Scriviamo $Y=\diag(y)$ e $Q=YKY$. La norma al quadrato della combinazione vale $\alpha^\top Q\alpha$.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-044] — La soluzione simmetrica
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{La soluzione simmetrica}{m19.book44}
+\begin{frame}[label=m19-044]{La soluzione simmetrica}
+\begin{PaginaACQ}
+\IntestazioneACQ{44}
+\TitoloACQ{Torniamo alla matrice con $\theta=\pi/4$ e proviamo quattro moltiplicatori uguali a $c$.}
+\TestoACQ{373}{640}{Il vincolo di bilanciamento è soddisfatto perché $1-1-1+1=0$. Dato che $y^\top Ky=1$, la funzione duale lungo questa direzione vale $4c-c^2/2$. La derivata $4-c$ si annulla per $c=4$.}
+\Grafico{m19:dual}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il massimo lungo la retta vale otto. Per estendere il risultato all’intero problema costruiamo una soluzione primale.}}
+\end{PaginaACQ}
+\note{Torniamo alla matrice con $\theta=\pi/4$ e proviamo quattro moltiplicatori uguali a $c$.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-045] — Un certificato di ottimalità
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{Un certificato di ottimalità}{m19.book45}
+\begin{frame}[label=m19-045]{Un certificato di ottimalità}
+\begin{PaginaACQ}
+\IntestazioneACQ{45}
+\TitoloACQ{Scegliamo $w=\sum_i4y_i\Phi(x_i)$ e $b=0$.}
+\TestoACQ{334.5}{563}{Le quattro previsioni valgono $4Ky=y$. Ciascun prodotto $y_i s_i$ è dunque uno, così che i vincoli sono soddisfatti. La norma al quadrato è $16y^\top Ky=16$.}
+\TestoACQ{943.5}{565}{Il costo primale vale $16/2=8$. La soluzione duale ha costo $4\cdot4-16/2=8$. Poiché i due valori coincidono, nessun altro separatore ammissibile può avere norma inferiore.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La normale ha lunghezza quattro. Il margine geometrico vale $1/4$ e la fascia ha larghezza $1/2$.}}
+\end{PaginaACQ}
+\note{Scegliamo $w=\sum_i4y_i\Phi(x_i)$ e $b=0$.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-046] — I vettori di supporto
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{I vettori di supporto}{m19.book46}
+\begin{frame}[label=m19-046]{I vettori di supporto}
+\begin{PaginaACQ}
+\IntestazioneACQ{46}
+\TitoloACQ{All’ottimo la differenza fra i costi si annulla e con essa si annulla ciascun contributo $\alpha_i(y_i s_i-1)$.}
+\TestoACQ{334.5}{563}{Entrambi i fattori sono non negativi. Un punto con $\alpha_i>0$ deve quindi soddisfare $y_i s_i=1$. In questo esempio i quattro moltiplicatori valgono quattro e tutti i vertici sono vettori di supporto.}
+\TestoACQ{943.5}{565}{Per ritrovare l’intercetta scegliamo $B$. Il contributo del prodotto scalare vale $4(Ky)_B=-1$. Poiché anche $y_B=-1$, dall’uguaglianza $-1=-1+b$ segue $b=0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In generale un punto strettamente oltre la fascia ha moltiplicatore nullo e scompare dalla somma usata per predire.}}
+\end{PaginaACQ}
+\note{All’ottimo la differenza fra i costi si annulla e con essa si annulla ciascun contributo $\alpha_i(y_i s_i-1)$.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-047] — La frontiera nel piano degli ingressi
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{La frontiera nel piano degli ingressi}{m19.book47}
+\begin{frame}[label=m19-047]{La frontiera nel piano degli ingressi}
+\begin{PaginaACQ}
+\IntestazioneACQ{47}
+\TitoloACQ{Con $b=0$ la SVM pesa i confronti con $4y$, mentre la regressione regolarizzata li pesa con $2y$.}
+\TestoACQ{373}{640}{Il punteggio della SVM è $2g_{\pi/4}(x)$. Sul quadrato i seni hanno il segno delle rispettive coordinate e si annullano soltanto sugli assi. Decidendo per la classe positiva quando il punteggio è strettamente positivo, i due modelli concordano.}
+\Grafico{m19:regions}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I due assi del piano dei dati corrispondono a un solo iperpiano nello spazio delle caratteristiche.}}
+\end{PaginaACQ}
+\note{Con $b=0$ la SVM pesa i confronti con $4y$, mentre la regressione regolarizzata li pesa con $2y$.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-048] — La perdita a cerniera
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{La perdita a cerniera}{m19.book48}
+\begin{frame}[label=m19-048]{La perdita a cerniera}
+\begin{PaginaACQ}
+\IntestazioneACQ{48}
+\TitoloACQ{Se due osservazioni uguali hanno etichette opposte, i vincoli a margine rigido sono incompatibili.}
+\TestoACQ{373}{640}{Introduciamo scarti $\xi_i\geq0$ e chiediamo $y_i s_i\geq1-\xi_i$. Al costo della norma aggiungiamo $C\sum_i\xi_i$ con $C>0$. Per un punteggio fissato il minimo scarto è $\max(0,1-y_i s_i)$.}
+\Grafico{m19:hinge}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un prodotto $y_i s_i=0{,}6$ dà perdita $0{,}4$, mentre per $-0{,}6$ la perdita sale a $1{,}6$.}}
+\end{PaginaACQ}
+\note{Se due osservazioni uguali hanno etichette opposte, i vincoli a margine rigido sono incompatibili.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-049] — Il limite sui moltiplicatori
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{Il limite sui moltiplicatori}{m19.book49}
+\begin{frame}[label=m19-049]{Il limite sui moltiplicatori}
+\begin{PaginaACQ}
+\IntestazioneACQ{49}
+\TitoloACQ{Aggiungiamo alla lagrangiana anche i vincoli $-\xi_i\leq0$ con moltiplicatori $\eta_i\geq0$.}
+\TestoACQ{334.5}{563}{Il coefficiente di $\xi_i$ diventa $C-\alpha_i-\eta_i$. L’annullamento impone $\alpha_i=C-\eta_i$, da cui $0\leq\alpha_i\leq C$. Gli altri passaggi del duale restano invariati.}
+\TestoACQ{943.5}{565}{Nel nostro quadrato, con $C=2$, possiamo provare $\alpha_i=2$. Otteniamo il valore duale $8-2=6$. Nel primale scegliamo $w$ con coefficienti $2y$ e intercetta nulla.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I punteggi valgono $y/2$. Ogni scarto è $1/2$, quindi il costo è $4/2+2\cdot4/2=6$.}}
+\end{PaginaACQ}
+\note{Aggiungiamo alla lagrangiana anche i vincoli $-\xi_i\leq0$ con moltiplicatori $\eta_i\geq0$.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-050] — Lo stesso punteggio con due perdite
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{Lo stesso punteggio con due perdite}{m19.book50}
+\begin{frame}[label=m19-050]{Lo stesso punteggio con due perdite}
+\begin{PaginaACQ}
+\IntestazioneACQ{50}
+\TitoloACQ{Per $C=2$ la SVM a margine morbido e la regressione con $\lambda=1/4$ coincidono sull’intero dominio.}
+\TestoACQ{334.5}{563}{La coincidenza segue dai coefficienti $2y$ e dall’intercetta nulla. Il costo della SVM è sei, quello della regressione è due. Il valore di una funzione obiettivo dipende dalla definizione della perdita e dalla scala scelta.}
+\TestoACQ{943.5}{565}{Con $C\geq4$ i moltiplicatori del problema rigido restano ammissibili. Il valore otto è ancora raggiunto con scarti nulli. Il passaggio da $C=2$ a $C=4$ raddoppia così i punteggi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per distinguere le due stime occorre osservare anche i valori reali prima della decisione di classe.}}
+\end{PaginaACQ}
+\note{Per $C=2$ la SVM a margine morbido e la regressione con $\lambda=1/4$ coincidono sull’intero dominio.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-051] — Un confronto con il kernel gaussiano
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{Un confronto con il kernel gaussiano}{m19.book51}
+\begin{frame}[label=m19-051]{Un confronto con il kernel gaussiano}
+\begin{PaginaACQ}
+\IntestazioneACQ{51}
+\TitoloACQ{Sul medesimo quadrato introduciamo $k_\gamma(x,v)=\exp(-\gamma\norm{x-v}^2)$ con $\gamma>0$.}
+\TestoACQ{334.5}{563}{Le distanze al quadrato fra vertici distinti valgono quattro e otto. Ponendo $\gamma=\log(2)/4$, con logaritmo naturale, i pesi diventano $e^{-\log2}=1/2$ e $e^{-2\log2}=1/4$.}
+\TestoACQ{943.5}{565}{La matrice di addestramento coincide con quella del circuito, quindi coincide anche la soluzione del sistema regolarizzato. Per il centro, però, ogni peso è $e^{-2\gamma}=1/\sqrt2\simeq0{,}70711$ contro $0{,}72855$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I coefficienti hanno somma nulla. Per rendere visibile lo scarto nelle previsioni serve un punto lontano dagli assi.}}
+\end{PaginaACQ}
+\note{Sul medesimo quadrato introduciamo $k_\gamma(x,v)=\exp(-\gamma\norm{x-v}^2)$ con $\gamma>0$.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-052] — Due estensioni della stessa matrice
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{Due estensioni della stessa matrice}{m19.book52}
+\begin{frame}[label=m19-052]{Due estensioni della stessa matrice}
+\begin{PaginaACQ}
+\IntestazioneACQ{52}
+\TitoloACQ{Sul punto $x=(1/2,1/2)$ confrontiamo i due modelli usando in entrambi i casi $a=2y$.}
+\TestoACQ{373}{640}{Le distanze al quadrato dai vertici sono $1/2,5/2,5/2,9/2$. Il punteggio gaussiano è \[2(2^{-1/8}-2\cdot2^{-5/8}+2^{-9/8}).\] Il punteggio di fedeltà vale circa $0{,}14645$.}
+\Grafico{m19:gaussian}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il kernel gaussiano dà $0{,}15733$ circa. Due matrici uguali sul campione possono estendersi in modo diverso.}}
+\end{PaginaACQ}
+\note{Sul punto $x=(1/2,1/2)$ confrontiamo i due modelli usando in entrambi i casi $a=2y$.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-053] — Esercizio 4. Una fascia più larga
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{Esercizio 4. Una fascia più larga}{m19.book53}
+\begin{frame}[label=m19-053]{Esercizio 4. Una fascia più larga}
+\begin{PaginaACQ}
+\IntestazioneACQ{53}
+\TitoloACQ{Lasciamo invariato il kernel di fedeltà e scegliamo $C=1$ nella SVM a margine morbido.}
+\TestoACQ{334.5}{563}{Provare $\alpha_i=1$ per tutti i vertici. Ricavare i punteggi con $b=0$ e gli scarti minimi. Verificare che costo primale e valore duale coincidano.}
+\TestoACQ{943.5}{565}{Determinare la distanza dei vertici dall’iperpiano centrale e confrontarla con la distanza dei piani di livello $\pm1$ dall’iperpiano stesso.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Tenere distinti il margine effettivo dei punti e la scala fissata dai due piani di livello.\quad \hyperlink{m19-054}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Lasciamo invariato il kernel di fedeltà e scegliamo $C=1$ nella SVM a margine morbido.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% SLIDE [m19-054] — Soluzione 4. I vertici interni alla fascia
+\renewcommand{\ParteCorrente}{IL MARGINE DI SEPARAZIONE}
+\pdfbookmark[1]{Soluzione 4. I vertici interni alla fascia}{m19.book54}
+\begin{frame}[label=m19-054]{Soluzione 4. I vertici interni alla fascia}
+\begin{PaginaACQ}
+\IntestazioneACQ{54}
+\TitoloACQ{I moltiplicatori rispettano i limiti e il vincolo di bilanciamento. Il punteggio è $Ky=y/4$.}
+\TestoACQ{334.5}{563}{La norma al quadrato vale $y^\top Ky=1$. Ogni scarto è $3/4$, per cui il costo primale è $1/2+4\cdot3/4=7/2$. Anche il duale vale $4-1/2=7/2$.}
+\TestoACQ{943.5}{565}{La normale è unitaria. I vertici distano $1/4$ dal piano centrale e i due piani di livello distano uno da esso. I quattro punti sono classificati correttamente pur trovandosi all’interno della fascia.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Finora i confronti erano esatti. Stimando il kernel può cambiare anche la frontiera.\quad \hyperlink{m19-053}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{I moltiplicatori rispettano i limiti e il vincolo di bilanciamento. Il punteggio è $Ky=y/4$.\par\medskip C. Cortes, V. Vapnik. Vettori di supporto. https://doi.org/10.1007/BF00994018}
+\end{frame}
+
+% CAPITOLO 05 — LE MISURE FINITE
+% SLIDE [m19-055] — La frequenza dei ritorni
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[0]{La frequenza dei ritorni}{m19.book55}
+\begin{frame}[label=m19-055]{La frequenza dei ritorni}
+\begin{PaginaACQ}
+\IntestazioneACQ{55}
+\TitoloACQ{Ogni esecuzione del circuito di confronto produce un risultato che possiamo ridurre a due casi.}
+\TestoACQ{334.5}{563}{Assegniamo $R=1$ all’esito $00$ e $R=0$ a tutti gli altri. Con probabilità di ritorno $p=k(x,v)$, la media è $p$ e la varianza è $p-p^2$, perché $R^2=R$.}
+\TestoACQ{943.5}{565}{Per $S$ esecuzioni indipendenti, il conteggio $N$ ha legge binomiale. La stima $\hat p=N/S$ ha media $p$ e deviazione standard $\sqrt{p(1-p)/S}$. Con $S=400$ e $p=1/2$ troviamo $0{,}025$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $p=1/4$ la deviazione standard scende a $\sqrt3/80\simeq0{,}02165$. Il numero di ingressi rimane quattro.}}
+\end{PaginaACQ}
+\note{Ogni esecuzione del circuito di confronto produce un risultato che possiamo ridurre a due casi.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-056] — La risoluzione di due confronti
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{La risoluzione di due confronti}{m19.book56}
+\begin{frame}[label=m19-056]{La risoluzione di due confronti}
+\begin{PaginaACQ}
+\IntestazioneACQ{56}
+\TitoloACQ{Confrontiamo un lato e una diagonale usando due serie indipendenti di 400 esecuzioni.}
+\TestoACQ{373}{640}{La differenza attesa è $1/2-1/4=1/4$. Le varianze si sommano e la deviazione standard diventa $\sqrt{(1/4+3/16)/400}=\sqrt7/80\simeq0{,}03307$. La differenza media supera sette deviazioni standard.}
+\Grafico{m19:shots}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per dimezzare l’incertezza occorre quadruplicare le esecuzioni di entrambe le serie.}}
+\end{PaginaACQ}
+\note{Confrontiamo un lato e una diagonale usando due serie indipendenti di 400 esecuzioni.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-057] — L’errore simultaneo sulla matrice
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{L’errore simultaneo sulla matrice}{m19.book57}
+\begin{frame}[label=m19-057]{L’errore simultaneo sulla matrice}
+\begin{PaginaACQ}
+\IntestazioneACQ{57}
+\TitoloACQ{Per i sei confronti distinti fissiamo una tolleranza assoluta $\varepsilon$ e un rischio complessivo $\delta$.}
+\TestoACQ{334.5}{563}{Per la media di variabili indipendenti comprese fra zero e uno, la disuguaglianza di Hoeffding dà \[\Pr(\lvert\hat p-p\rvert>\varepsilon)\leq2e^{-2S\varepsilon^2}.\] Sommando i sei limiti troviamo $12e^{-2S\varepsilon^2}$.}
+\TestoACQ{943.5}{565}{Per $\varepsilon=0{,}05$ e $\delta=0{,}05$ basta imporre \[S\geq\frac{\log(12/0{,}05)}{2(0{,}05)^2}\simeq1096{,}13.\] Arrotondiamo per eccesso a $1097$ prove per coppia.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La garanzia riguarda l’intera matrice ideale con diagonale nota ed è sufficiente, perciò può essere conservativa.}}
+\end{PaginaACQ}
+\note{Per i sei confronti distinti fissiamo una tolleranza assoluta $\varepsilon$ e un rischio complessivo $\delta$.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-058] — Il costo di una matrice più grande
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{Il costo di una matrice più grande}{m19.book58}
+\begin{frame}[label=m19-058]{Il costo di una matrice più grande}
+\begin{PaginaACQ}
+\IntestazioneACQ{58}
+\TitoloACQ{Nel protocollo del Modulo 17 il campione di addestramento contiene 240 osservazioni.}
+\TestoACQ{334.5}{563}{Con diagonale fissata e simmetria imposta, occorrono $240\cdot239/2=28680$ coppie. A 400 prove per coppia sono $11472000$ esecuzioni. Ogni prova usa due rotazioni di preparazione e due inverse prima di eventuali semplificazioni.}
+\TestoACQ{943.5}{565}{Per altri 80 ingressi confrontati con tutti i 240 punti si aggiungono $80\cdot240\cdot400=7680000$ esecuzioni. Una SVM con pochi vettori di supporto può ridurre questa seconda spesa.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Distinguiamo coppie, esecuzioni e porte. Qui la formula classica del kernel evita il campionamento.}}
+\end{PaginaACQ}
+\note{Nel protocollo del Modulo 17 il campione di addestramento contiene 240 osservazioni.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-059] — Una stima che perde la positività
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{Una stima che perde la positività}{m19.book59}
+\begin{frame}[label=m19-059]{Una stima che perde la positività}
+\begin{PaginaACQ}
+\IntestazioneACQ{59}
+\TitoloACQ{Anche imponendo simmetria e diagonale unitaria, le frequenze di coppie diverse possono risultare incompatibili.}
+\TestoACQ{334.5}{563}{Supponiamo che dieci prove per coppia diano nove, nove e due ritorni. La matrice stimata e il vettore di controllo sono \[\widehat K=\mat{1&0{,}9&0{,}9\\0{,}9&1&0{,}2\\0{,}9&0{,}2&1},\quad c=\mat{-2\\1\\1}.\]}
+\TestoACQ{943.5}{565}{Moltiplicando per righe troviamo $\widehat Kc=(-0{,}2,-0{,}6,-0{,}6)^\top$. La forma quadratica vale $0{,}4-0{,}6-0{,}6=-0{,}8$. Queste frequenze ipotetiche non possono essere i prodotti scalari esatti di tre vettori.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le singole probabilità sono ammissibili. È la loro compatibilità come matrice di Gram a venire meno.}}
+\end{PaginaACQ}
+\note{Anche imponendo simmetria e diagonale unitaria, le frequenze di coppie diverse possono risultare incompatibili.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-060] — La correzione dello spettro
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{La correzione dello spettro}{m19.book60}
+\begin{frame}[label=m19-060]{La correzione dello spettro}
+\begin{PaginaACQ}
+\IntestazioneACQ{60}
+\TitoloACQ{La simmetria fra le ultime due righe permette di isolare l’autovalore associato alla loro differenza.}
+\TestoACQ{334.5}{563}{Il vettore $(0,1,-1)^\top$ ha autovalore $0{,}8$. Sul piano generato da $(1,0,0)^\top$ e $(0,1,1)^\top/\sqrt2$ rimane il blocco \[\mat{1&0{,}9\sqrt2\\0{,}9\sqrt2&1{,}2}.\]}
+\TestoACQ{943.5}{565}{I suoi autovalori sono $1{,}1\pm\sqrt{1{,}63}$, circa $2{,}377$ e $-0{,}177$. Possiamo sostituire il valore negativo con zero ricostruendo la matrice nella stessa base. La diagonale in generale cambia.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per ripristinare la diagonale unitaria si dividono le stime corrette per $\sqrt{K_{ii}K_{jj}}$ se le diagonali sono positive.}}
+\end{PaginaACQ}
+\note{La simmetria fra le ultime due righe permette di isolare l’autovalore associato alla loro differenza.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-061] — La propagazione al sistema regolarizzato
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{La propagazione al sistema regolarizzato}{m19.book61}
+\begin{frame}[label=m19-061]{La propagazione al sistema regolarizzato}
+\begin{PaginaACQ}
+\IntestazioneACQ{61}
+\TitoloACQ{Indichiamo con $E$ la differenza fra una matrice corretta semidefinita positiva $\widetilde K$ e quella ideale $K$.}
+\TestoACQ{334.5}{563}{Sottraendo i sistemi con lo stesso $y$ si ha \[(\widetilde K+\lambda I)(\tilde a-a)=-Ea.\] Poiché gli autovalori della matrice a sinistra sono almeno $\lambda$, la norma spettrale dell’inversa è al più $1/\lambda$.}
+\TestoACQ{943.5}{565}{Segue $\norm{\tilde a-a}\leq\norm{E}_2\norm a/\lambda$, dove $\norm{E}_2$ indica la norma spettrale. Se $\norm{E}_2=0{,}02$, $\lambda=1/4$ e $\norm a=4$, il limite sulla variazione è $0{,}32$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per stimare l’errore di previsione occorre inoltre tenere conto delle misure sul nuovo ingresso.}}
+\end{PaginaACQ}
+\note{Indichiamo con $E$ la differenza fra una matrice corretta semidefinita positiva $\widetilde K$ e quella ideale $K$.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-062] — L’incertezza su una previsione
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{L’incertezza su una previsione}{m19.book62}
+\begin{frame}[label=m19-062]{L’incertezza su una previsione}
+\begin{PaginaACQ}
+\IntestazioneACQ{62}
+\TitoloACQ{Fissiamo i coefficienti esatti $a=2y$ e stimiamo soltanto i quattro confronti fra il centro e i vertici.}
+\TestoACQ{334.5}{563}{La media del punteggio è nulla. Con serie indipendenti di $S$ misure e $p=(3+2\sqrt2)/8$ la varianza della somma è \[\sum_i a_i^2p(1-p)/S=16p(1-p)/S.\]}
+\TestoACQ{943.5}{565}{A $S=400$ la deviazione standard è circa $0{,}089$. Pur conoscendo esattamente i coefficienti, ci si aspetta una dispersione apprezzabile del punteggio vicino alla frontiera.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Più esecuzioni riducono la dispersione su un ingresso. Per studiare la generalizzazione servono anche dati nuovi.}}
+\end{PaginaACQ}
+\note{Fissiamo i coefficienti esatti $a=2y$ e stimiamo soltanto i quattro confronti fra il centro e i vertici.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-063] — La concentrazione dei confronti
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{La concentrazione dei confronti}{m19.book63}
+\begin{frame}[label=m19-063]{La concentrazione dei confronti}
+\begin{PaginaACQ}
+\IntestazioneACQ{63}
+\TitoloACQ{Estendiamo la mappa a $d$ coordinate indipendenti con segni equiprobabili e conserviamo $\theta=\pi/4$.}
+\TestoACQ{373}{640}{Per due stringhe casuali indipendenti, ogni fattore vale uno oppure $1/2$ con uguale probabilità. La sua media è $3/4$ e il secondo momento è $5/8$. Per il prodotto troviamo $\mathbb E k=(3/4)^d$ e $\mathbb E k^2=(5/8)^d$.}
+\Grafico{m19:decay}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Anche la varianza $(5/8)^d-(9/16)^d$ tende a zero. Il calcolo dipende sia dalla mappa sia dalla distribuzione.}}
+\end{PaginaACQ}
+\note{Estendiamo la mappa a $d$ coordinate indipendenti con segni equiprobabili e conserviamo $\theta=\pi/4$.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-064] — Un evento raro in venti dimensioni
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{Un evento raro in venti dimensioni}{m19.book64}
+\begin{frame}[label=m19-064]{Un evento raro in venti dimensioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{64}
+\TitoloACQ{Consideriamo ora una coppia fissata di stringhe che differiscono in dieci posizioni su venti.}
+\TestoACQ{373}{640}{Il kernel vale $2^{-10}=1/1024$. In 400 prove attendiamo $400/1024\simeq0{,}391$ ritorni. La probabilità di non osservarne alcuno è $(1-1/1024)^{400}\simeq0{,}6765$.}
+\Grafico{m19:rare}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un conteggio nullo è frequente anche con probabilità positiva. La formula classica usa il numero di differenze.}}
+\end{PaginaACQ}
+\note{Consideriamo ora una coppia fissata di stringhe che differiscono in dieci posizioni su venti.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-065] — Esercizio 5. Almeno un ritorno
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{Esercizio 5. Almeno un ritorno}{m19.book65}
+\begin{frame}[label=m19-065]{Esercizio 5. Almeno un ritorno}
+\begin{PaginaACQ}
+\IntestazioneACQ{65}
+\TitoloACQ{Per la coppia appena studiata richiediamo che la probabilità di zero ritorni sia al più $0{,}05$.}
+\TestoACQ{334.5}{563}{Calcolare il numero minimo di prove indipendenti e confrontarlo con 400. Determinare anche il numero di prove necessario per avere deviazione standard relativa al più $0{,}1$.}
+\TestoACQ{943.5}{565}{La deviazione standard relativa della stima è il rapporto fra la deviazione standard e il valore vero $p$. Il confronto ha senso per $p>0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Tenere distinte la rivelazione di un evento e la precisione con cui ne stimiamo la probabilità.\quad \hyperlink{m19-066}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Per la coppia appena studiata richiediamo che la probabilità di zero ritorni sia al più $0{,}05$.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% SLIDE [m19-066] — Soluzione 5. Due criteri di precisione
+\renewcommand{\ParteCorrente}{LE MISURE FINITE}
+\pdfbookmark[1]{Soluzione 5. Due criteri di precisione}{m19.book66}
+\begin{frame}[label=m19-066]{Soluzione 5. Due criteri di precisione}
+\begin{PaginaACQ}
+\IntestazioneACQ{66}
+\TitoloACQ{Prendendo i logaritmi in $(1023/1024)^S\leq0{,}05$ si divide per un numero negativo.}
+\TestoACQ{334.5}{563}{La disuguaglianza diventa \[S\geq\log(0{,}05)/\log(1023/1024).\] Il minimo intero è $3067$, circa $7{,}67$ volte il budget iniziale.}
+\TestoACQ{943.5}{565}{Il quadrato dell’incertezza relativa è $(1-p)/(Sp)=1023/S$. Richiedendo che sia al più $0{,}01$, troviamo $S\geq102300$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una volta fissata la precisione dei confronti, possiamo usare le distanze anche quando mancano le etichette.\quad \hyperlink{m19-065}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Prendendo i logaritmi in $(1023/1024)^S\leq0{,}05$ si divide per un numero negativo.\par\medskip S. Thanasilp et al.. Concentrazione. https://arxiv.org/abs/2208.11060}
+\end{frame}
+
+% CAPITOLO 06 — LA GEOMETRIA DEI GRUPPI
+% SLIDE [m19-067] — Il quadrato senza etichette
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[0]{Il quadrato senza etichette}{m19.book67}
+\begin{frame}[label=m19-067]{Il quadrato senza etichette}
+\begin{PaginaACQ}
+\IntestazioneACQ{67}
+\TitoloACQ{Togliamo la colonna delle classi e dividiamo i quattro punti in due gruppi non vuoti.}
+\TestoACQ{373}{640}{Nel metodo delle $k$ medie, o $k$-means, ogni gruppo $G$ ha un centro $m_G$. Per $k=2$ scegliamo i gruppi e i centri in modo da ridurre la somma \[W=\sum_G\sum_{i\in G}\norm{x_i-m_G}^2.\]}
+\Grafico{m19:groups}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il criterio dipende dalle coordinate impiegate per calcolare le distanze. Le classi di parità restano nascoste.}}
+\end{PaginaACQ}
+\note{Togliamo la colonna delle classi e dividiamo i quattro punti in due gruppi non vuoti.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-068] — Il centroide di un gruppo
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{Il centroide di un gruppo}{m19.book68}
+\begin{frame}[label=m19-068]{Il centroide di un gruppo}
+\begin{PaginaACQ}
+\IntestazioneACQ{68}
+\TitoloACQ{Fissato un gruppo $G$ di $r$ osservazioni, indichiamo con $\bar x$ la media dei suoi punti.}
+\TestoACQ{334.5}{563}{Nella differenza $x_i-m$ inseriamo e sottraiamo $\bar x$. Il termine misto nella somma dei quadrati contiene $\sum_{i\in G}(x_i-\bar x)$ e si annulla per la definizione di media.}
+\TestoACQ{943.5}{565}{Rimangono i due contributi \[\sum_{i\in G}\norm{x_i-\bar x}^2+r\norm{\bar x-m}^2.\] Il primo è fissato dal gruppo, il secondo è minimo soltanto per $m=\bar x$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per una partizione assegnata è sufficiente calcolare le medie. L’incognita restante è la partizione.}}
+\end{PaginaACQ}
+\note{Fissato un gruppo $G$ di $r$ osservazioni, indichiamo con $\bar x$ la media dei suoi punti.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-069] — La divisione secondo la prima coordinata
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{La divisione secondo la prima coordinata}{m19.book69}
+\begin{frame}[label=m19-069]{La divisione secondo la prima coordinata}
+\begin{PaginaACQ}
+\IntestazioneACQ{69}
+\TitoloACQ{Riuniamo $A,B$ nel gruppo di destra e $C,D$ nel gruppo di sinistra.}
+\TestoACQ{373}{640}{Nel primo gruppo la media è $((1+1)/2,(1-1)/2)=(1,0)$. Nel secondo è $(-1,0)$. Ogni scarto è verticale e ha lunghezza uno. Il costo totale è $1+1+1+1=4$.}
+\Grafico{m19:vertical}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Scambiando il ruolo degli assi si ottiene un’altra partizione di costo quattro. Il quadrato non distingue le due direzioni.}}
+\end{PaginaACQ}
+\note{Riuniamo $A,B$ nel gruppo di destra e $C,D$ nel gruppo di sinistra.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-070] — La divisione secondo la parità
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{La divisione secondo la parità}{m19.book70}
+\begin{frame}[label=m19-070]{La divisione secondo la parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{70}
+\TitoloACQ{Riuniamo invece i vertici opposti e confrontiamo il costo nello stesso piano degli ingressi.}
+\TestoACQ{373}{640}{La media di $A,D$ è $(0,0)$ e quella di $B,C$ coincide con la prima. Ogni punto dista $\sqrt2$ dal centro del proprio gruppo e contribuisce con due. La somma sale a otto.}
+\Grafico{m19:diagonal}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La partizione che ricostruisce perfettamente le etichette ha un costo doppio rispetto alla divisione per lati.}}
+\end{PaginaACQ}
+\note{Riuniamo invece i vertici opposti e confrontiamo il costo nello stesso piano degli ingressi.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-071] — Le partizioni con un vertice isolato
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{Le partizioni con un vertice isolato}{m19.book71}
+\begin{frame}[label=m19-071]{Le partizioni con un vertice isolato}
+\begin{PaginaACQ}
+\IntestazioneACQ{71}
+\TitoloACQ{Per accertare il minimo globale restano da esaminare le divisioni di un punto contro tre.}
+\TestoACQ{334.5}{563}{Isoliamo $A$. Il suo costo è zero e il centro dei tre punti restanti è $(-1/3,-1/3)$. Per $B$ lo scarto è $(4/3,-2/3)$ e il quadrato della distanza vale $20/9$.}
+\TestoACQ{943.5}{565}{Per $C$ le due componenti si scambiano, dando ancora $20/9$. Per $D$ il contributo è $8/9$. La somma è $48/9=16/3$. Le altre tre scelte del vertice isolato sono equivalenti per simmetria.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Abbiamo esaurito le sette partizioni senza ordine, tre bilanciate e quattro sbilanciate. Il minimo globale è quattro.}}
+\end{PaginaACQ}
+\note{Per accertare il minimo globale restano da esaminare le divisioni di un punto contro tre.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-072] — La scelta di una sola caratteristica
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{La scelta di una sola caratteristica}{m19.book72}
+\begin{frame}[label=m19-072]{La scelta di una sola caratteristica}
+\begin{PaginaACQ}
+\IntestazioneACQ{72}
+\TitoloACQ{Ripetiamo il calcolo conservando per ciascuna osservazione soltanto il prodotto $z=x_1x_2$.}
+\TestoACQ{334.5}{563}{I valori sono $1,-1,-1,1$. I gruppi $A,D$ e $B,C$ hanno centri $1$ e $-1$. Ogni osservazione coincide con il centro assegnato, quindi $W=0$.}
+\TestoACQ{943.5}{565}{Se si conservano i gruppi $A,B$ e $C,D$, entrambi i centri valgono zero e il costo è quattro. La trasformazione ha invertito l’ordine delle due partizioni.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se abbiamo scelto il prodotto osservando le etichette, la rappresentazione incorpora informazione supervisionata.}}
+\end{PaginaACQ}
+\note{Ripetiamo il calcolo conservando per ciascuna osservazione soltanto il prodotto $z=x_1x_2$.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-073] — L’aggiornamento delle assegnazioni
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{L’aggiornamento delle assegnazioni}{m19.book73}
+\begin{frame}[label=m19-073]{L’aggiornamento delle assegnazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{73}
+\TitoloACQ{L’algoritmo di Lloyd alterna la scelta del centro più vicino e il ricalcolo delle medie.}
+\TestoACQ{334.5}{563}{Con centri iniziali $A$ e $C$, le distanze al quadrato di $B$ sono quattro e otto. Per $D$ i valori si scambiano. Si formano $A,B$ e $C,D$, con costo iniziale $0+4+0+4=8$.}
+\TestoACQ{943.5}{565}{Aggiornando i centri a $(1,0)$ e $(-1,0)$ si scende a quattro. Ogni punto dista ora uno dal proprio centro e $\sqrt5$ dall’altro. L’assegnazione successiva resta invariata.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ciascun passo può soltanto ridurre o conservare il costo. In generale il risultato dipende dall’inizializzazione.}}
+\end{PaginaACQ}
+\note{L’algoritmo di Lloyd alterna la scelta del centro più vicino e il ricalcolo delle medie.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-074] — La media nello spazio delle caratteristiche
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{La media nello spazio delle caratteristiche}{m19.book74}
+\begin{frame}[label=m19-074]{La media nello spazio delle caratteristiche}
+\begin{PaginaACQ}
+\IntestazioneACQ{74}
+\TitoloACQ{Trasportiamo il centroide nello spazio in cui il prodotto scalare è il kernel di fedeltà.}
+\TestoACQ{334.5}{563}{Scriviamo $m_G=r^{-1}\sum_{j\in G}\Phi(x_j)$. Sviluppando $\norm{\Phi(x)-m_G}^2$ si trova \[k(x,x)-\frac2r\sum_{j\in G}k(x,x_j)+\norm{m_G}^2.\]}
+\TestoACQ{943.5}{565}{L’ultimo termine è la media dei confronti ordinati interni al gruppo \[\norm{m_G}^2=\frac1{r^2}\sum_{i,j\in G}K_{ij}.\] La formula include gli elementi diagonali e usa entrambi gli ordini di ogni coppia.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La distanza resta definita anche se nessun ingresso ha come caratteristica la media del gruppo.}}
+\end{PaginaACQ}
+\note{Trasportiamo il centroide nello spazio in cui il prodotto scalare è il kernel di fedeltà.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-075] — Il costo con il kernel di fedeltà
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{Il costo con il kernel di fedeltà}{m19.book75}
+\begin{frame}[label=m19-075]{Il costo con il kernel di fedeltà}
+\begin{PaginaACQ}
+\IntestazioneACQ{75}
+\TitoloACQ{Per due caratteristiche unitarie con prodotto scalare $p$ il centroide ha norma al quadrato $(1+p)/2$.}
+\TestoACQ{334.5}{563}{La distanza al quadrato di ciascuna dal centro è $1-(1+p)+(1+p)/2=(1-p)/2$. Il gruppo contribuisce in tutto con $1-p$. Sui due lati il costo totale vale $2(1-1/2)=1$.}
+\TestoACQ{943.5}{565}{Sulle due diagonali il risultato è $2(1-1/4)=3/2$. L’ordine delle partizioni rimane quello del piano originario, sebbene sia cambiato il rapporto fra i costi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il medesimo kernel che separava le classi con la SVM favorisce nel raggruppamento la divisione per lati.}}
+\end{PaginaACQ}
+\note{Per due caratteristiche unitarie con prodotto scalare $p$ il centroide ha norma al quadrato $(1+p)/2$.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-076] — L’identità della dispersione
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{L’identità della dispersione}{m19.book76}
+\begin{frame}[label=m19-076]{L’identità della dispersione}
+\begin{PaginaACQ}
+\IntestazioneACQ{76}
+\TitoloACQ{Per confrontare gruppi di dimensioni diverse conviene sommare le distanze fra coppie anziché quelle dai centri.}
+\TestoACQ{334.5}{563}{Per vettori $z_i$ con media $\bar z$, sviluppando i quadrati si trova \[\sum_{i<j}\norm{z_i-z_j}^2=r\sum_i\norm{z_i}^2-\Big\Vert\sum_i z_i\Big\Vert^2.\]}
+\TestoACQ{943.5}{565}{Dividendo per $r$ resta $\sum_i\norm{z_i}^2-r\norm{\bar z}^2$, che coincide con $\sum_i\norm{z_i-\bar z}^2$. Ogni coppia non ordinata è stata contata una sola volta.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La somma delle distanze al quadrato si divide per due nelle coppie e per tre nei gruppi di tre punti.}}
+\end{PaginaACQ}
+\note{Per confrontare gruppi di dimensioni diverse conviene sommare le distanze fra coppie anziché quelle dai centri.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-077] — Esercizio 6. Il gruppo di tre caratteristiche
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{Esercizio 6. Il gruppo di tre caratteristiche}{m19.book77}
+\begin{frame}[label=m19-077]{Esercizio 6. Il gruppo di tre caratteristiche}
+\begin{PaginaACQ}
+\IntestazioneACQ{77}
+\TitoloACQ{Con il kernel di fedeltà e $\theta=\pi/4$ isoliamo ancora una volta il punto $A$.}
+\TestoACQ{334.5}{563}{Determinare le tre distanze al quadrato nel gruppo $B,C,D$ e il costo della partizione. Confrontarlo con i valori uno e $3/2$ delle due partizioni bilanciate considerate.}
+\TestoACQ{943.5}{565}{Generalizzare ai pesi $q$ per un lato e $q^2$ per una diagonale. Individuare i valori di $q$ che danno lo stesso costo della divisione per lati.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Considerare l’intero intervallo $0\leq q\leq1$, compresi gli estremi.\quad \hyperlink{m19-078}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Con il kernel di fedeltà e $\theta=\pi/4$ isoliamo ancora una volta il punto $A$.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% SLIDE [m19-078] — Soluzione 6. Il confronto fra le sette partizioni
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEI GRUPPI}
+\pdfbookmark[1]{Soluzione 6. Il confronto fra le sette partizioni}{m19.book78}
+\begin{frame}[label=m19-078]{Soluzione 6. Il confronto fra le sette partizioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{78}
+\TitoloACQ{Fra $B,C,D$ si incontrano due lati e una diagonale. Il punto isolato ha costo nullo.}
+\TestoACQ{334.5}{563}{La somma delle distanze al quadrato è $1+1+3/2=7/2$. Il costo $7/6$ è compreso fra uno e $3/2$. Le quattro scelte del punto isolato danno lo stesso valore.}
+\TestoACQ{943.5}{565}{In generale la differenza rispetto ai lati è \[\frac{4(1-q)+2(1-q^2)}3-2(1-q)=\frac{2q(1-q)}3.\] È positiva all’interno e nulla per $q=0,1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La simmetria che rende equivalenti i due assi del quadrato ricompare nello studio della varianza.\quad \hyperlink{m19-077}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Fra $B,C,D$ si incontrano due lati e una diagonale. Il punto isolato ha costo nullo.\par\medskip S. P. Lloyd. Quantizzazione e centroidi. https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}
+\end{frame}
+
+% CAPITOLO 07 — LE COMPONENTI PRINCIPALI
+% SLIDE [m19-079] — Le direzioni di massima varianza
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[0]{Le direzioni di massima varianza}{m19.book79}
+\begin{frame}[label=m19-079]{Le direzioni di massima varianza}
+\begin{PaginaACQ}
+\IntestazioneACQ{79}
+\TitoloACQ{Cerchiamo una retta sulla quale proiettare il quadrato conservando la massima dispersione possibile.}
+\TestoACQ{373}{640}{Se $X$ contiene nelle righe i dati centrati e $u$ è un versore, la colonna delle proiezioni è $Xu$. Con divisore $n$ la sua varianza è \[\norm{Xu}^2/n=u^\top Su,\quad S=X^\top X/n.\]}
+\Grafico{m19:axis}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’analisi delle componenti principali, o PCA, cerca dapprima la direzione che massimizza questa forma quadratica.}}
+\end{PaginaACQ}
+\note{Cerchiamo una retta sulla quale proiettare il quadrato conservando la massima dispersione possibile.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-080] — Il criterio di Rayleigh
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Il criterio di Rayleigh}{m19.book80}
+\begin{frame}[label=m19-080]{Il criterio di Rayleigh}
+\begin{PaginaACQ}
+\IntestazioneACQ{80}
+\TitoloACQ{La matrice di covarianza $S$ è reale simmetrica e ammette una base ortonormale di autovettori $v_j$.}
+\TestoACQ{334.5}{563}{Ordiniamo gli autovalori come $\nu_1\geq\nu_2\geq\cdots\geq0$. Ponendo $u=\sum_j c_jv_j$ si ha $\sum_j c_j^2=1$ e \[u^\top Su=\sum_j\nu_j c_j^2\leq\nu_1.\]}
+\TestoACQ{943.5}{565}{Scegliendo $u=v_1$ si raggiunge il limite. Imponendo l’ortogonalità a $v_1$ si elimina il primo termine e si ottiene allo stesso modo la seconda direzione.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se l’autovalore massimo è multiplo, ogni versore del relativo autospazio risolve il primo problema.}}
+\end{PaginaACQ}
+\note{La matrice di covarianza $S$ è reale simmetrica e ammette una base ortonormale di autovettori $v_j$.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-081] — La covarianza del quadrato
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{La covarianza del quadrato}{m19.book81}
+\begin{frame}[label=m19-081]{La covarianza del quadrato}
+\begin{PaginaACQ}
+\IntestazioneACQ{81}
+\TitoloACQ{Le due colonne dei quattro vertici hanno entrambe media zero.}
+\TestoACQ{334.5}{563}{Ogni somma di quadrati vale quattro, mentre il prodotto fra colonne è $1-1-1+1=0$. Perciò \[S=\tfrac14\mat{4&0\\0&4}=I_2.\]}
+\TestoACQ{943.5}{565}{Per $u=(\cos\varphi,\sin\varphi)^\top$ la varianza vale $\cos^2\varphi+\sin^2\varphi=1$. L’asse orizzontale, quello verticale e le diagonali danno tutti lo stesso valore.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ogni componente spiega metà della varianza totale. La base numerica può ruotare senza cambiare il risultato.}}
+\end{PaginaACQ}
+\note{Le due colonne dei quattro vertici hanno entrambe media zero.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-082] — La dilatazione del primo asse
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{La dilatazione del primo asse}{m19.book82}
+\begin{frame}[label=m19-082]{La dilatazione del primo asse}
+\begin{PaginaACQ}
+\IntestazioneACQ{82}
+\TitoloACQ{Raddoppiamo la prima coordinata e lasciamo invariata la seconda, ottenendo il rettangolo con vertici $(\pm2,\pm1)$.}
+\TestoACQ{373}{640}{La prima somma di quadrati sale a sedici e il prodotto fra colonne resta zero. La covarianza diventa $\diag(4,1)$. Lungo il primo asse si conserva la frazione $4/(4+1)=0{,}8$ della varianza.}
+\Grafico{m19:rectangle}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Raddoppiare una coordinata ne quadruplica la varianza. Le unità di misura influiscono sulla scelta degli assi.}}
+\end{PaginaACQ}
+\note{Raddoppiamo la prima coordinata e lasciamo invariata la seconda, ottenendo il rettangolo con vertici $(\pm2,\pm1)$.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-083] — La classe dopo la proiezione
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{La classe dopo la proiezione}{m19.book83}
+\begin{frame}[label=m19-083]{La classe dopo la proiezione}
+\begin{PaginaACQ}
+\IntestazioneACQ{83}
+\TitoloACQ{Sul rettangolo proiettiamo ogni punto sull’asse orizzontale, conservando la componente di maggiore varianza.}
+\TestoACQ{334.5}{563}{I vertici $A,B$ producono entrambi $2$, ma le loro etichette sono $1,-1$. Anche $C,D$ coincidono dopo la proiezione in $-2$ e hanno segni opposti.}
+\TestoACQ{943.5}{565}{Per vertici equiprobabili, data ciascuna proiezione le due classi hanno probabilità $1/2$. Qualunque regola deterministica basata soltanto su questa coordinata sbaglia due volte su quattro.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il criterio di varianza conserva bene la posizione orizzontale. La parità richiede anche il segno verticale.}}
+\end{PaginaACQ}
+\note{Sul rettangolo proiettiamo ogni punto sull’asse orizzontale, conservando la componente di maggiore varianza.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-084] — I valori singolari della matrice dei dati
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{I valori singolari della matrice dei dati}{m19.book84}
+\begin{frame}[label=m19-084]{I valori singolari della matrice dei dati}
+\begin{PaginaACQ}
+\IntestazioneACQ{84}
+\TitoloACQ{Chiamiamo $X_R$ la matrice centrata del rettangolo, con quattro righe e due colonne.}
+\TestoACQ{334.5}{563}{Dalla relazione $X_R^\top X_R=4S$ ricaviamo gli autovalori $16,4$. Le radici positive danno i valori singolari $\sigma_1=4$ e $\sigma_2=2$. I vettori singolari destri sono i due assi coordinati.}
+\TestoACQ{943.5}{565}{Per ciascun valore positivo poniamo $u_j=X_Rv_j/\sigma_j$. Otteniamo \[u_1=\tfrac12(1,1,-1,-1)^\top,\]\[u_2=\tfrac12(1,-1,1,-1)^\top.\] Entrambi sono unitari e ortogonali fra loro.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La decomposizione ridotta è $X_R=4u_1v_1^\top+2u_2v_2^\top$. Ogni termine ha rango uno.}}
+\end{PaginaACQ}
+\note{Chiamiamo $X_R$ la matrice centrata del rettangolo, con quattro righe e due colonne.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-085] — La ricostruzione di rango uno
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{La ricostruzione di rango uno}{m19.book85}
+\begin{frame}[label=m19-085]{La ricostruzione di rango uno}
+\begin{PaginaACQ}
+\IntestazioneACQ{85}
+\TitoloACQ{Se conserviamo il primo termine della decomposizione, tutte le seconde coordinate vengono poste a zero.}
+\TestoACQ{373}{640}{La prima riga passa da $(2,1)$ a $(2,0)$ e la seconda da $(2,-1)$ a $(2,0)$. A sinistra si perdono ancora due scarti verticali unitari. L’errore quadratico totale è quattro.}
+\Grafico{m19:resid}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il quadrato della norma di Frobenius del residuo coincide con $\sigma_2^2=4$. L’errore medio per punto è uno.}}
+\end{PaginaACQ}
+\note{Se conserviamo il primo termine della decomposizione, tutte le seconde coordinate vengono poste a zero.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-086] — Il limite inferiore per la ricostruzione
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Il limite inferiore per la ricostruzione}{m19.book86}
+\begin{frame}[label=m19-086]{Il limite inferiore per la ricostruzione}
+\begin{PaginaACQ}
+\IntestazioneACQ{86}
+\TitoloACQ{Ogni matrice $B$ di rango uno ha le righe su una stessa retta per l’origine, generata da un versore $v$.}
+\TestoACQ{334.5}{563}{Fra tutte le matrici con righe su quella retta, la proiezione $X_Rvv^\top$ minimizza la distanza riga per riga. L’errore residuo vale \[\norm{X_R}_F^2-\norm{X_Rv}^2.\]}
+\TestoACQ{943.5}{565}{La norma iniziale al quadrato è $16+4=20$. Il massimo sottraibile è il primo autovalore di $X_R^\top X_R$, ossia sedici. Nessuna scelta di $B$ può quindi scendere sotto quattro.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il troncamento della decomposizione raggiunge questo limite e risolve il problema di approssimazione di rango uno.}}
+\end{PaginaACQ}
+\note{Ogni matrice $B$ di rango uno ha le righe su una stessa retta per l’origine, generata da un versore $v$.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-087] — Il ritorno alla matrice di Gram
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Il ritorno alla matrice di Gram}{m19.book87}
+\begin{frame}[label=m19-087]{Il ritorno alla matrice di Gram}
+\begin{PaginaACQ}
+\IntestazioneACQ{87}
+\TitoloACQ{Per la PCA con kernel torniamo al quadrato iniziale e alle caratteristiche $\Phi(x_i)$ di media $m$.}
+\TestoACQ{334.5}{563}{Introduciamo $H=I-\mathbf1\mathbf1^\top/n$. Sottrarre da ogni riga di $F$ la media delle righe equivale a formare $F_c=HF$. Poiché $H^\top=H$, \[K_c=F_cF_c^\top=HKH.\]}
+\TestoACQ{943.5}{565}{L’identità $\mathbf1^\top\mathbf1=n$ dà $H^2=H$ e $H\mathbf1=0$. La proiezione elimina la componente costante e conserva qualunque vettore la cui somma sia nulla.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Centrare prima le coordinate del quadrato non garantisce che la media delle caratteristiche trasformate sia nulla.}}
+\end{PaginaACQ}
+\note{Per la PCA con kernel torniamo al quadrato iniziale e alle caratteristiche $\Phi(x_i)$ di media $m$.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-088] — Le medie da sottrarre
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Le medie da sottrarre}{m19.book88}
+\begin{frame}[label=m19-088]{Le medie da sottrarre}
+\begin{PaginaACQ}
+\IntestazioneACQ{88}
+\TitoloACQ{A $\theta=\pi/4$ ogni riga della matrice di fedeltà ha somma $1+1/2+1/2+1/4=9/4$.}
+\TestoACQ{373}{640}{Le medie di riga e colonna e la media globale sono tutte $9/16$. Per ciascuna voce togliamo le prime due e riaggiungiamo l’ultima, ottenendo $(K_c)_{ij}=K_{ij}-9/16$.}
+\Grafico{m19:centered}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La prima riga è $(7,-1,-1,-5)/16$ e ha somma nulla. I valori negativi sono prodotti scalari fra vettori centrati.}}
+\end{PaginaACQ}
+\note{A $\theta=\pi/4$ ogni riga della matrice di fedeltà ha somma $1+1/2+1/2+1/4=9/4$.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-089] — Lo spettro dopo il centraggio
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Lo spettro dopo il centraggio}{m19.book89}
+\begin{frame}[label=m19-089]{Lo spettro dopo il centraggio}
+\begin{PaginaACQ}
+\IntestazioneACQ{89}
+\TitoloACQ{Le direzioni di segno e quella di parità hanno somma nulla, quindi il centraggio le lascia invariate.}
+\TestoACQ{373}{640}{Il peso $9/4$ della costante diventa zero. Gli altri pesi sono $3/4,3/4,1/4$, con somma $7/4$. Il controllo sulla diagonale dà $4\cdot7/16=7/4$.}
+\Grafico{m19:variance}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le due prime direzioni spiegano insieme $6/7$ della dispersione. L’ultimo settimo corrisponde esattamente alla parità.}}
+\end{PaginaACQ}
+\note{Le direzioni di segno e quella di parità hanno somma nulla, quindi il centraggio le lascia invariate.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-090] — Dalla matrice centrata alla covarianza
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Dalla matrice centrata alla covarianza}{m19.book90}
+\begin{frame}[label=m19-090]{Dalla matrice centrata alla covarianza}
+\begin{PaginaACQ}
+\IntestazioneACQ{90}
+\TitoloACQ{Sia $u$ un autovettore unitario di $K_c$ con autovalore $\mu>0$.}
+\TestoACQ{334.5}{563}{Nel nuovo spazio poniamo $v=F_c^\top u/\sqrt\mu$. Infatti $\norm v^2=u^\top K_cu/\mu=1$. La matrice di covarianza delle caratteristiche è $S_\Phi=F_c^\top F_c/n$.}
+\TestoACQ{943.5}{565}{Applicandola a $v$ si trova \[S_\Phi v=\frac{F_c^\top K_cu}{n\sqrt\mu}=\frac\mu n v.\] Le coordinate dei dati proiettati sono $F_cv=K_cu/\sqrt\mu=\sqrt\mu\,u$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il fattore $n$ distingue gli autovalori della matrice di Gram da quelli della covarianza. Le frazioni di varianza coincidono.}}
+\end{PaginaACQ}
+\note{Sia $u$ un autovettore unitario di $K_c$ con autovalore $\mu>0$.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-091] — Le coordinate principali dei quattro vertici
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Le coordinate principali dei quattro vertici}{m19.book91}
+\begin{frame}[label=m19-091]{Le coordinate principali dei quattro vertici}
+\begin{PaginaACQ}
+\IntestazioneACQ{91}
+\TitoloACQ{Come base del piano degenere scegliamo le due colonne dei segni divise per due.}
+\TestoACQ{334.5}{563}{Poiché $\sqrt{3/4}=\sqrt3/2$, le prime due coordinate del vertice $i$ sono $\sqrt3\,x_{i1}/4$ e $\sqrt3\,x_{i2}/4$. Per la parità la radice è $1/2$ e la coordinata è $y_i/4$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$i$} & \blu{$4z_1$} & \blu{$4z_2$} & \blu{$4z_3$}\\\midrule
+$A$ & $\sqrt3$ & $\sqrt3$ & $1$\\
+$B$ & $\sqrt3$ & $-\sqrt3$ & $-1$\\
+$C$ & $-\sqrt3$ & $\sqrt3$ & $-1$\\
+$D$ & $-\sqrt3$ & $-\sqrt3$ & $1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ogni norma al quadrato vale $3/16+3/16+1/16=7/16$, come sulla diagonale centrata.}}
+\end{PaginaACQ}
+\note{Come base del piano degenere scegliamo le due colonne dei segni divise per due.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-092] — La perdita della direzione di parità
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{La perdita della direzione di parità}{m19.book92}
+\begin{frame}[label=m19-092]{La perdita della direzione di parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{92}
+\TitoloACQ{Eliminando l’ultima componente rimane un quadrato ridotto di lato $\sqrt3/2$.}
+\TestoACQ{334.5}{563}{Le due classi occupano ancora le diagonali opposte. Qualunque funzione affine sul piano ha la stessa media sui due vertici di una diagonale e sui due dell’altra, poiché i due punti medi coincidono.}
+\TestoACQ{943.5}{565}{Una separazione strettamente lineare è quindi impossibile. Resta però possibile ricostruire la parità dal prodotto delle prime due coordinate. La terza coordinata la rendeva direttamente leggibile con una soglia.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il piano conserva l’identità dei vertici, diversamente dalla proiezione su un solo asse del rettangolo.}}
+\end{PaginaACQ}
+\note{Eliminando l’ultima componente rimane un quadrato ridotto di lato $\sqrt3/2$.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-093] — Il centraggio di un nuovo confronto
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Il centraggio di un nuovo confronto}{m19.book93}
+\begin{frame}[label=m19-093]{Il centraggio di un nuovo confronto}
+\begin{PaginaACQ}
+\IntestazioneACQ{93}
+\TitoloACQ{Una nuova osservazione deve essere riferita alla media di addestramento anche se viene valutata da sola.}
+\TestoACQ{334.5}{563}{Sia $r_i$ la media della riga $i$ di $K$, sia $g$ la media globale e sia $\bar k_x$ la media dei confronti del nuovo punto con il campione. Sviluppando $\langle\Phi(x_i)-m,\Phi(x)-m\rangle$ troviamo}
+\TestoACQ{943.5}{565}{$k_{c,i}(x)=k(x_i,x)-r_i-\bar k_x+g$. La coordinata lungo la direzione di pagina 90 è $u^\top k_c(x)/\sqrt\mu$. Nel nostro quadrato $r_i=g$, quindi basta sottrarre la media del nuovo vettore.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il campione di addestramento mantiene fissi sia l’origine sia gli assi della proiezione.}}
+\end{PaginaACQ}
+\note{Una nuova osservazione deve essere riferita alla media di addestramento anche se viene valutata da sola.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-094] — Il centro dopo la trasformazione
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Il centro dopo la trasformazione}{m19.book94}
+\begin{frame}[label=m19-094]{Il centro dopo la trasformazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{94}
+\TitoloACQ{Per $O=(0,0)$ tutti i confronti con i vertici valgono $p=(3+2\sqrt2)/8$.}
+\TestoACQ{334.5}{563}{La sottrazione della media dà $k_c(O)=0$. Le tre coordinate principali apprese sui vertici si annullano. La distanza al quadrato dalla media delle caratteristiche è però \[1-2p+9/16\simeq0{,}10539.\]}
+\TestoACQ{943.5}{565}{Per ottenere questa espressione abbiamo usato $\langle\Phi(O),m\rangle=p$ e $\norm m^2=9/16$. La caratteristica centrata del nuovo dato è ortogonale allo spazio generato dalle quattro righe centrate.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una proiezione nulla può corrispondere a un vettore non nullo fuori dallo spazio appreso.}}
+\end{PaginaACQ}
+\note{Per $O=(0,0)$ tutti i confronti con i vertici valgono $p=(3+2\sqrt2)/8$.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-095] — La coordinata che restituisce il punteggio
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{La coordinata che restituisce il punteggio}{m19.book95}
+\begin{frame}[label=m19-095]{La coordinata che restituisce il punteggio}
+\begin{PaginaACQ}
+\IntestazioneACQ{95}
+\TitoloACQ{Nella direzione di parità scegliamo $u=y/2$ e $\mu=1/4$.}
+\TestoACQ{334.5}{563}{La coordinata di un ingresso nuovo è $u^\top k_c(x)/\sqrt\mu=y^\top k_x$, poiché $y$ ha somma nulla e le medie di riga sono uguali. La regressione di pagina 32 le assegna peso due.}
+\TestoACQ{943.5}{565}{Per $A$ la coordinata è $1/4$ e il punteggio è $1/2$. Per $(1/2,1/2)$ la coordinata scende a circa $0{,}07322$, per cui il punteggio torna a circa $0{,}14645$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una direzione ricavata senza etichette coincide qui con il contrasto di classe. Per riconoscerla abbiamo usato $y$.}}
+\end{PaginaACQ}
+\note{Nella direzione di parità scegliamo $u=y/2$ e $\mu=1/4$.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-096] — Esercizio 7. La varianza con un altro angolo
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Esercizio 7. La varianza con un altro angolo}{m19.book96}
+\begin{frame}[label=m19-096]{Esercizio 7. La varianza con un altro angolo}
+\begin{PaginaACQ}
+\IntestazioneACQ{96}
+\TitoloACQ{Riprendiamo $\theta=\pi/3$ e i quattro autovalori calcolati nella soluzione di pagina 27.}
+\TestoACQ{334.5}{563}{Determinare lo spettro centrato, la traccia e la frazione di varianza spiegata dalla parità. Calcolare la coordinata di $A$ lungo questa direzione con l’orientamento $u=y/2$.}
+\TestoACQ{943.5}{565}{Ricalcolare gli autovalori della covarianza se il divisore passa da $n$ a $n-1$. Stabilire quali quantità della prima parte dipendano dal divisore.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La matrice di Gram centrata precede la scelta del divisore per la covarianza.\quad \hyperlink{m19-097}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Riprendiamo $\theta=\pi/3$ e i quattro autovalori calcolati nella soluzione di pagina 27.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% SLIDE [m19-097] — Soluzione 7. Il peso relativo della parità
+\renewcommand{\ParteCorrente}{LE COMPONENTI PRINCIPALI}
+\pdfbookmark[1]{Soluzione 7. Il peso relativo della parità}{m19.book97}
+\begin{frame}[label=m19-097]{Soluzione 7. Il peso relativo della parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{97}
+\TitoloACQ{Il centraggio elimina $25/16$ e conserva $15/16,15/16,9/16$.}
+\TestoACQ{334.5}{563}{La traccia vale $39/16$. La parità spiega $9/39=3/13$ della varianza e la coordinata di $A$ è $(3/4)(1/2)=3/8$. I pesi di covarianza con divisore quattro sono $15/64,15/64,9/64$.}
+\TestoACQ{943.5}{565}{Con divisore tre si trovano $5/16,5/16,3/16$. Tutti i pesi sono moltiplicati per $4/3$. La frazione spiegata, le coordinate e la matrice di Gram centrata restano invariate.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per ottenere uno stato divideremo i pesi per la traccia, eliminando il fattore comune.\quad \hyperlink{m19-096}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Il centraggio elimina $25/16$ e conserva $15/16,15/16,9/16$.\par\medskip B. Schölkopf, A. Smola, K.-R. Müller. PCA con kernel e centraggio. https://alex.smola.org/papers/1998/SchSmoMul98.pdf}
+\end{frame}
+
+% CAPITOLO 08 — L’ACCESSO QUANTISTICO AI DATI
+% SLIDE [m19-098] — La matrice densità associata ai dati
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[0]{La matrice densità associata ai dati}{m19.book98}
+\begin{frame}[label=m19-098]{La matrice densità associata ai dati}
+\begin{PaginaACQ}
+\IntestazioneACQ{98}
+\TitoloACQ{Se un operatore positivo ha traccia finita e strettamente positiva, dividendolo per la traccia si ottiene uno stato.}
+\TestoACQ{373}{640}{Per il rettangolo la covarianza è $\diag(4,1)$. La normalizzazione dà \[\rho=\mat{4/5&0\\0&1/5}.\] Gli autovettori sono gli assi e gli autovalori sommano a uno.}
+\Grafico{m19:density}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La matrice nulla non è normalizzabile. Anche con una matrice nota occorre specificare la preparazione delle copie.}}
+\end{PaginaACQ}
+\note{Se un operatore positivo ha traccia finita e strettamente positiva, dividendolo per la traccia si ottiene uno stato.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-099] — Una preparazione a partire dalle righe
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{Una preparazione a partire dalle righe}{m19.book99}
+\begin{frame}[label=m19-099]{Una preparazione a partire dalle righe}
+\begin{PaginaACQ}
+\IntestazioneACQ{99}
+\TitoloACQ{Per dati reali centrati $z_i$ scegliamo una riga con probabilità proporzionale alla norma al quadrato.}
+\TestoACQ{334.5}{563}{Escludiamo le righe nulle e poniamo $L=\sum_i\norm{z_i}^2>0$. Preparando $\ket{u_i}=z_i/\norm{z_i}$ con peso $\norm{z_i}^2/L$ la miscela è \[\rho=\sum_i z_i z_i^\top/L.\]}
+\TestoACQ{943.5}{565}{Nel rettangolo ciascuna norma al quadrato vale cinque. Le quattro probabilità sono $1/4$. I termini fuori diagonale $2/5,-2/5,-2/5,2/5$ si cancellano, mentre le diagonali restano $4/5,1/5$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per dati generali il campionamento uniforme delle righe normalizzate cambierebbe i pesi della covarianza.}}
+\end{PaginaACQ}
+\note{Per dati reali centrati $z_i$ scegliamo una riga con probabilità proporzionale alla norma al quadrato.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-100] — La traccia sul registro degli indici
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{La traccia sul registro degli indici}{m19.book100}
+\begin{frame}[label=m19-100]{La traccia sul registro degli indici}
+\begin{PaginaACQ}
+\IntestazioneACQ{100}
+\TitoloACQ{Lo stesso stato può essere ottenuto preparando una sovrapposizione coerente su due registri.}
+\TestoACQ{334.5}{563}{Alla riga $i$ associamo una base ortonormale $\ket i$ del primo registro e prepariamo \[\ket{\Psi}=\sum_i\sqrt{p_i}\ket i\ket{u_i},\quad p_i=\norm{z_i}^2/L.\]}
+\TestoACQ{943.5}{565}{Nella traccia parziale i termini incrociati contengono $\ip{j}{i}=\delta_{ij}$. Sul secondo registro rimane $\sum_i p_i\proj{u_i}$. Scambiando il registro conservato si ottiene la Gram delle righe divisa per $L$ nel caso reale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La preparazione delle ampiezze e l’accesso agli indici fanno parte del costo dell’algoritmo.}}
+\end{PaginaACQ}
+\note{Lo stesso stato può essere ottenuto preparando una sovrapposizione coerente su due registri.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-101] — Due problemi spettrali distinti
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{Due problemi spettrali distinti}{m19.book101}
+\begin{frame}[label=m19-101]{Due problemi spettrali distinti}
+\begin{PaginaACQ}
+\IntestazioneACQ{101}
+\TitoloACQ{La PCA con kernel parte dai confronti centrati. La PCA quantistica può invece partire da copie di uno stato ignoto.}
+\TestoACQ{334.5}{563}{Se abbiamo già costruito $K_c$ sui quattro vertici con $\theta=\pi/4$, lo stato $K_c/\tr K_c$ ha spettro $(3/7,3/7,1/7,0)$. La parità pesa $1/7$.}
+\TestoACQ{943.5}{565}{Se riceviamo copie di $\rho=\diag(4/5,1/5)$, possiamo studiarne lo spettro senza disporre delle righe che l’hanno generata. Questa disponibilità di copie è l’ipotesi di partenza della procedura che segue.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La matrice da analizzare, il modo di accedervi e il risultato richiesto determinano il confronto fra i metodi.}}
+\end{PaginaACQ}
+\note{La PCA con kernel parte dai confronti centrati. La PCA quantistica può invece partire da copie di uno stato ignoto.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-102] — Lo scambio parziale fra due registri
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{Lo scambio parziale fra due registri}{m19.book102}
+\begin{frame}[label=m19-102]{Lo scambio parziale fra due registri}
+\begin{PaginaACQ}
+\IntestazioneACQ{102}
+\TitoloACQ{Disponiamo una copia di $\rho$ sul primo registro e lo stato di lavoro $\sigma$ sul secondo, della stessa dimensione.}
+\TestoACQ{334.5}{563}{L’operatore $V$ scambia i fattori, $V\ket a\ket b=\ket b\ket a$. Dato che $V^\dagger=V$ e $V^2=I$, la serie esponenziale separa potenze pari e dispari \[e^{-i\delta V}=I\cos\delta-iV\sin\delta.\]}
+\TestoACQ{943.5}{565}{Ponendo $c=\cos\delta$ e $s=\sin\delta$, il prodotto dell’operatore per l’aggiunto vale $(c^2+s^2)I=I$. Per $\delta=0$ i registri restano fermi e per $\delta=\pi/2$ si scambiano a meno di fase globale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il parametro $\delta$ è un passo adimensionale dell’evoluzione simulata.}}
+\end{PaginaACQ}
+\note{Disponiamo una copia di $\rho$ sul primo registro e lo stato di lavoro $\sigma$ sul secondo, della stessa dimensione.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-103] — La traccia dopo lo scambio
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{La traccia dopo lo scambio}{m19.book103}
+\begin{frame}[label=m19-103]{La traccia dopo lo scambio}
+\begin{PaginaACQ}
+\IntestazioneACQ{103}
+\TitoloACQ{Scriviamo $R=\rho\otimes\sigma$. Il prodotto $(cI-isV)R(cI+isV)$ contiene quattro termini.}
+\TestoACQ{334.5}{563}{I termini diretti sono $c^2R$ e $s^2VRV$. Tracciando il primo registro danno $c^2\sigma$ e $s^2\rho$. Per i termini misti usiamo $\tr_1[V(A\otimes B)]=AB$ e $\tr_1[(A\otimes B)V]=BA$.}
+\TestoACQ{943.5}{565}{Le identità seguono inserendo $V=\sum_{ij}\ket i\!\bra j\otimes\ket j\!\bra i$. La mappa ridotta diventa \[\sigma'=c^2\sigma+s^2\rho-ics[\rho,\sigma],\] dove $[\rho,\sigma]=\rho\sigma-\sigma\rho$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La traccia resta uno perché il commutatore ha traccia nulla. L’ordine dei registri fissa il segno del termine misto.}}
+\end{PaginaACQ}
+\note{Scriviamo $R=\rho\otimes\sigma$. Il prodotto $(cI-isV)R(cI+isV)$ contiene quattro termini.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-104] — Un passo numerico dello scambio
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{Un passo numerico dello scambio}{m19.book104}
+\begin{frame}[label=m19-104]{Un passo numerico dello scambio}
+\begin{PaginaACQ}
+\IntestazioneACQ{104}
+\TitoloACQ{Poniamo $\sigma=\proj{+}$ con $\ket+=(\ket0+\ket1)/\sqrt2$ e usiamo lo stato del rettangolo.}
+\TestoACQ{334.5}{563}{Il commutatore ha diagonale nulla ed elementi fuori diagonale $0{,}3,-0{,}3$. Con $\delta=\pi/6$ si ha $c^2=3/4$, $s^2=1/4$, $cs=\sqrt3/4$.}
+\TestoACQ{943.5}{565}{Le popolazioni sono $3/8+0{,}8/4=0{,}575$ e $3/8+0{,}2/4=0{,}425$. L’elemento in alto a destra vale $0{,}375-0{,}075\sqrt3\,i$. L’altro è il coniugato.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La variazione è di ordine $\delta^2$. Un’evoluzione unitaria generata da una matrice diagonale conserverebbe le popolazioni.}}
+\end{PaginaACQ}
+\note{Poniamo $\sigma=\proj{+}$ con $\ket+=(\ket0+\ket1)/\sqrt2$ e usiamo lo stato del rettangolo.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-105] — L’esponenziale di una matrice densità
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{L’esponenziale di una matrice densità}{m19.book105}
+\begin{frame}[label=m19-105]{L’esponenziale di una matrice densità}
+\begin{PaginaACQ}
+\IntestazioneACQ{105}
+\TitoloACQ{Per piccoli passi si ha $s^2=O(\delta^2)$ e $cs=\delta+O(\delta^3)$.}
+\TestoACQ{334.5}{563}{La mappa dello scambio dà $\sigma-i\delta[\rho,\sigma]+O(\delta^2)$, lo stesso sviluppo al primo ordine di $e^{-i\delta\rho}\sigma e^{i\delta\rho}$. Per una durata $t$ usiamo $m$ copie fresche, con $\delta=t/m$.}
+\TestoACQ{943.5}{565}{La contrattività della distanza di traccia consente di sommare gli errori locali, ottenendo un errore $O(t^2/m)$ a passo piccolo. Si tratta del costo della simulazione elementare per copie.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La lettura delle fasi richiede inoltre evoluzioni controllate, precisione sufficiente e ripetizioni della misura.}}
+\end{PaginaACQ}
+\note{Per piccoli passi si ha $s^2=O(\delta^2)$ e $cs=\delta+O(\delta^3)$.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-106] — Il controllo dell’errore sulle popolazioni
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{Il controllo dell’errore sulle popolazioni}{m19.book106}
+\begin{frame}[label=m19-106]{Il controllo dell’errore sulle popolazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{106}
+\TitoloACQ{Nel nostro esempio $\rho$ è diagonale e la popolazione iniziale dello zero è $1/2$.}
+\TestoACQ{373}{640}{Se $p_j$ indica la popolazione dopo $j$ passi, la formula ridotta dà $p_{j+1}-0{,}8=c^2(p_j-0{,}8)$. Per $t=1$ si ricava $p_m=0{,}8-0{,}3\cos^{2m}(1/m)$. L’evoluzione unitaria ideale lascia invece $p_m=0{,}5$.}
+\Grafico{m19:swap}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $m=10$ lo scarto è circa $0{,}0286$. Con cento copie scende a circa $0{,}0030$.}}
+\end{PaginaACQ}
+\note{Nel nostro esempio $\rho$ è diagonale e la popolazione iniziale dello zero è $1/2$.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-107] — La lettura delle fasi proprie
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{La lettura delle fasi proprie}{m19.book107}
+\begin{frame}[label=m19-107]{La lettura delle fasi proprie}
+\begin{PaginaACQ}
+\IntestazioneACQ{107}
+\TitoloACQ{Per illustrare la stima di fase supponiamo ora di disporre delle potenze controllate ideali di $U=e^{2\pi i\rho}$.}
+\TestoACQ{334.5}{563}{Il segno positivo si realizza invertendo quello del tempo simulato. Su un autovettore di peso $r$ si ha $U\ket u=e^{2\pi i r}\ket u$. La fase letta è $r$ modulo uno. Per lo stato del rettangolo le fasi sono $0{,}8$ e $0{,}2$.}
+\TestoACQ{943.5}{565}{Se il bersaglio è la miscela $\rho$ stessa, la prima componente entra con probabilità $0{,}8$ e la seconda con $0{,}2$. Un autovalore esattamente uno si confonderebbe con zero, caso evitabile usando una scala più piccola.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La probabilità di incontrare una direzione dipende dal suo peso. La griglia di fase introduce un’ulteriore incertezza.}}
+\end{PaginaACQ}
+\note{Per illustrare la stima di fase supponiamo ora di disporre delle potenze controllate ideali di $U=e^{2\pi i\rho}$.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-108] — La griglia di otto valori
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{La griglia di otto valori}{m19.book108}
+\begin{frame}[label=m19-108]{La griglia di otto valori}
+\begin{PaginaACQ}
+\IntestazioneACQ{108}
+\TitoloACQ{Con tre qubit di fase prepariamo una sovrapposizione uniforme degli indici $j=0,\ldots,7$.}
+\TestoACQ{334.5}{563}{Dopo le potenze controllate e la Fourier inversa, con ordine binario ripristinato, l’ampiezza dell’indice $\ell$ è \[a_\ell(r)=\tfrac18\sum_{j=0}^7e^{2\pi i j(r-\ell/8)}.\] La formula include i casi in cui la differenza è zero.}
+\TestoACQ{943.5}{565}{Per $r=0{,}8$ l’indice più vicino è sei. Lo scarto è $0{,}05$ e la somma geometrica dà $\lvert a_6\rvert^2=[\sin(0{,}4\pi)/(8\sin(0{,}05\pi))]^2\simeq0{,}57752$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La stima $6/8=0{,}75$ è la più probabile su quel ramo. Anche gli altri sette indici hanno peso positivo.}}
+\end{PaginaACQ}
+\note{Con tre qubit di fase prepariamo una sovrapposizione uniforme degli indici $j=0,\ldots,7$.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-109] — La distribuzione della misura spettrale
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{La distribuzione della misura spettrale}{m19.book109}
+\begin{frame}[label=m19-109]{La distribuzione della misura spettrale}
+\begin{PaginaACQ}
+\IntestazioneACQ{109}
+\TitoloACQ{Per il bersaglio misto sommiamo le probabilità dei due rami con i rispettivi pesi.}
+\TestoACQ{373}{640}{Per ogni $\ell$ troviamo $P_\ell=0{,}8\lvert a_\ell(0{,}8)\rvert^2+0{,}2\lvert a_\ell(0{,}2)\rvert^2$. Ciascuna distribuzione condizionata somma a uno per unitarietà. Anche la miscela somma quindi a $0{,}8+0{,}2=1$.}
+\Grafico{m19:phase}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una lettura restituisce un indice. Ricostruire tutte le coordinate classiche di un autovettore richiede misure ulteriori.}}
+\end{PaginaACQ}
+\note{Per il bersaglio misto sommiamo le probabilità dei due rami con i rispettivi pesi.\par\medskip S. Lloyd, M. Mohseni, P. Rebentrost. PCA quantistica. https://arxiv.org/abs/1307.0401}
+\end{frame}
+
+% SLIDE [m19-110] — La distanza dai centri e il modello di accesso
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{La distanza dai centri e il modello di accesso}{m19.book110}
+\begin{frame}[label=m19-110]{La distanza dai centri e il modello di accesso}
+\begin{PaginaACQ}
+\IntestazioneACQ{110}
+\TitoloACQ{Nel metodo quantistico delle medie, o q-means, i dati tornano a essere vettori da confrontare con centri aggiornati.}
+\TestoACQ{334.5}{563}{Per vettori reali $x,m$ vale $\norm{x-m}^2=\norm x^2+\norm m^2-2x^\top m$. Se le norme sono positive, il prodotto è il prodotto delle norme per la sovrapposizione con segno dei vettori normalizzati.}
+\TestoACQ{943.5}{565}{I vettori $(1,0)$ e $(-1,0)$ hanno fedeltà uno. Le loro distanze al quadrato da $(1,0)$ sono però zero e quattro. Per mantenere il segno servono preparazioni coerenti con una convenzione di fase comune.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Quando una norma è nulla il prodotto scalare è zero e si usa direttamente la norma al quadrato dell’altro vettore.}}
+\end{PaginaACQ}
+\note{Nel metodo quantistico delle medie, o q-means, i dati tornano a essere vettori da confrontare con centri aggiornati.\par\medskip I. Kerenidis et al.. q-means. https://arxiv.org/abs/1812.03584}
+\end{frame}
+
+% SLIDE [m19-111] — Una prova di interferenza per la distanza
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{Una prova di interferenza per la distanza}{m19.book111}
+\begin{frame}[label=m19-111]{Una prova di interferenza per la distanza}
+\begin{PaginaACQ}
+\IntestazioneACQ{111}
+\TitoloACQ{Per $\norm x^2+\norm m^2=L>0$ prepariamo $(\ket0 x+\ket1 m)/\sqrt L$, usando i vettori come colonne di ampiezze.}
+\TestoACQ{334.5}{563}{Dopo una Hadamard sul primo registro le due colonne diventano $(x+m)/\sqrt{2L}$ e $(x-m)/\sqrt{2L}$. La probabilità di uno è $\norm{x-m}^2/(2L)$. I due pesi sommano a uno per l’identità del parallelogramma.}
+\TestoACQ{943.5}{565}{Per $x=(1,1)$ e $m=(1,0)$ vale $L=3$. La differenza è $(0,1)$ e il peso è $1/6$. Con $m=(-1,0)$ si ha $(2,1)$ e il peso sale a $5/6$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Moltiplicando per $2L=6$ ritroviamo le distanze al quadrato uno e cinque della pagina 73.}}
+\end{PaginaACQ}
+\note{Per $\norm x^2+\norm m^2=L>0$ prepariamo $(\ket0 x+\ket1 m)/\sqrt L$, usando i vettori come colonne di ampiezze.\par\medskip I. Kerenidis et al.. q-means. https://arxiv.org/abs/1812.03584}
+\end{frame}
+
+% SLIDE [m19-112] — La stabilità dell’assegnazione
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{La stabilità dell’assegnazione}{m19.book112}
+\begin{frame}[label=m19-112]{La stabilità dell’assegnazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{112}
+\TitoloACQ{Spostiamo il punto lungo l’asse orizzontale e teniamo fissi i due centri $(1,0)$ e $(-1,0)$.}
+\TestoACQ{373}{640}{Per $x=(t,0)$ le distanze al quadrato sono $(1-t)^2$ e $(1+t)^2$. La differenza fra la seconda e la prima è $4t$. Se ciascuna stima ha errore assoluto al più $\varepsilon$, la differenza può cambiare di $2\varepsilon$.}
+\Grafico{m19:gap}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La condizione $4\lvert t\rvert>2\varepsilon$ garantisce l’ordine corretto. Per $t=0$ occorre una regola per risolvere la parità.}}
+\end{PaginaACQ}
+\note{Spostiamo il punto lungo l’asse orizzontale e teniamo fissi i due centri $(1,0)$ e $(-1,0)$.\par\medskip I. Kerenidis et al.. q-means. https://arxiv.org/abs/1812.03584}
+\end{frame}
+
+% SLIDE [m19-113] — Un’assegnazione che cambia il centroide
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{Un’assegnazione che cambia il centroide}{m19.book113}
+\begin{frame}[label=m19-113]{Un’assegnazione che cambia il centroide}
+\begin{PaginaACQ}
+\IntestazioneACQ{113}
+\TitoloACQ{Per $t=0{,}01$ i valori esatti sono $0{,}9801$ e $1{,}0201$ e il punto appartiene al gruppo di destra.}
+\TestoACQ{334.5}{563}{Con errore ammesso $0{,}03$, le stime $1{,}0101$ e $0{,}9901$ invertono la decisione. Se il gruppo di destra conteneva $A,B$, aggiungendo il punto il suo centro passa da $(1,0)$ a $(2{,}01/3,0)=(0{,}67,0)$.}
+\TestoACQ{943.5}{565}{Se il punto viene assegnato a sinistra il centro destro resta $(1,0)$, mentre quello sinistro passa a $(-1{,}99/3,0)$. Alla prossima iterazione cambiano le distanze di tutti i punti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per valutare gli aggiornamenti occorre conoscere sia l’errore sulle distanze sia la separazione fra gruppi.}}
+\end{PaginaACQ}
+\note{Per $t=0{,}01$ i valori esatti sono $0{,}9801$ e $1{,}0201$ e il punto appartiene al gruppo di destra.\par\medskip I. Kerenidis et al.. q-means. https://arxiv.org/abs/1812.03584}
+\end{frame}
+
+% SLIDE [m19-114] — Il costo di ottenere centri classici
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{Il costo di ottenere centri classici}{m19.book114}
+\begin{frame}[label=m19-114]{Il costo di ottenere centri classici}
+\begin{PaginaACQ}
+\IntestazioneACQ{114}
+\TitoloACQ{Il metodo q-means usa un accesso strutturato ai dati e ammette assegnazioni approssimate.}
+\TestoACQ{334.5}{563}{Una preparazione controllata per indice deve poter caricare i vettori e rendere disponibili le norme. Il costo iniziale della struttura di memoria va ripartito sul numero di utilizzi. La prova di interferenza illustra una singola distanza.}
+\TestoACQ{943.5}{565}{Per restituire $k$ centri classici di dimensione $d$ occorre scrivere $kd$ coordinate. Per due centri nel piano sono quattro numeri. Se si dispone soltanto degli stati dei centri, anche la loro lettura ha un costo di precisione.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il confronto con Lloyd deve specificare la stessa forma di uscita, il criterio di arresto e la tolleranza sulle distanze.}}
+\end{PaginaACQ}
+\note{Il metodo q-means usa un accesso strutturato ai dati e ammette assegnazioni approssimate.\par\medskip I. Kerenidis et al.. q-means. https://arxiv.org/abs/1812.03584}
+\end{frame}
+
+% SLIDE [m19-115] — La scelta dell’angolo come problema di apprendimento
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{La scelta dell’angolo come problema di apprendimento}{m19.book115}
+\begin{frame}[label=m19-115]{La scelta dell’angolo come problema di apprendimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{115}
+\TitoloACQ{Finora abbiamo fissato $\theta$ prima di costruire il kernel. Lasciamolo variare nel circuito del primo capitolo.}
+\TestoACQ{373}{640}{Ai quattro vertici $g_\theta(x_i)=y_i\sin^2\theta$. Per la metà dell’errore quadratico medio vale \[L(\theta)=\tfrac18\sum_i(g_\theta(x_i)-y_i)^2=\tfrac12\cos^4\theta.\]}
+\Grafico{m19:loss}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $\theta=\pi/4$ la perdita è $1/8$. Il Modulo 20 studierà come stimarne il gradiente tramite il circuito.}}
+\end{PaginaACQ}
+\note{Finora abbiamo fissato $\theta$ prima di costruire il kernel. Lasciamolo variare nel circuito del primo capitolo.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-116] — Esercizio 8. Un aggiornamento dell’angolo
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{Esercizio 8. Un aggiornamento dell’angolo}{m19.book116}
+\begin{frame}[label=m19-116]{Esercizio 8. Un aggiornamento dell’angolo}
+\begin{PaginaACQ}
+\IntestazioneACQ{116}
+\TitoloACQ{Scegliamo $\theta_0=\pi/4$ e un passo di discesa $\eta=0{,}2$ per la perdita sui vertici.}
+\TestoACQ{334.5}{563}{Derivare $L(\theta)$ e calcolare $\theta_1=\theta_0-\eta L'(\theta_0)$. Valutare la nuova perdita e la previsione su $A$.}
+\TestoACQ{943.5}{565}{Determinare anche il nuovo autovalore di parità della matrice di fedeltà. Confrontarlo con la previsione e con la perdita ottenute dopo il passo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per il confronto usare l’angolo aggiornato in radianti e arrotondare soltanto i risultati finali.\quad \hyperlink{m19-117}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Scegliamo $\theta_0=\pi/4$ e un passo di discesa $\eta=0{,}2$ per la perdita sui vertici.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% SLIDE [m19-117] — Soluzione 8. La variazione di tre quantità
+\renewcommand{\ParteCorrente}{L’ACCESSO QUANTISTICO AI DATI}
+\pdfbookmark[1]{Soluzione 8. La variazione di tre quantità}{m19.book117}
+\begin{frame}[label=m19-117]{Soluzione 8. La variazione di tre quantità}
+\begin{PaginaACQ}
+\IntestazioneACQ{117}
+\TitoloACQ{Applicando la regola della catena troviamo $L'(\theta)=-2\cos^3\theta\sin\theta$.}
+\TestoACQ{334.5}{563}{In $\pi/4$ la derivata vale $-1/2$, quindi $\theta_1=\pi/4+0{,}1\simeq0{,}88540$. Il punteggio su $A$ diventa $\sin^2\theta_1=(1+\sin(0{,}2))/2\simeq0{,}59933$.}
+\TestoACQ{943.5}{565}{L’autovalore di parità è il quadrato del punteggio, circa $0{,}35920$. La perdita scende invece a $(1-0{,}59933)^2/2\simeq0{,}08027$. I tre numeri descrivono proprietà diverse dello stesso modello.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Su $A$ la derivata del punteggio era positiva, quella della perdita negativa. Da qui riparte il Modulo 20.\quad \hyperlink{m19-116}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Applicando la regola della catena troviamo $L'(\theta)=-2\cos^3\theta\sin\theta$.\par\medskip M. Schuld. Modelli e kernel. https://arxiv.org/abs/2101.11020}
+\end{frame}
+
+% CAPITOLO 09 — CONSULTAZIONE
+% SLIDE [m19-118] — Guida alla lettura
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[0]{Guida alla lettura}{m19.book118}
+\begin{frame}[label=m19-118]{Guida alla lettura}
+\begin{PaginaACQ}
+\IntestazioneACQ{118}
+\TitoloACQ{Le coordinate sono adimensionali. Gli angoli sono in radianti salvo indicazione esplicita.}
+\TestoACQ{334.5}{563}{\hyperlink{m19-016}{\mbox{\blu{La matrice di Gram}}} determina i pesi della \hyperlink{m19-032}{\mbox{\blu{regressione}}} e della \hyperlink{m19-045}{\mbox{\blu{SVM}}}. Il confronto fra le due estensioni è a \hyperlink{m19-052}{\mbox{\blu{pagina 52}}}.}
+\TestoACQ{943.5}{565}{\hyperlink{m19-067}{\mbox{\blu{I gruppi}}} e le \hyperlink{m19-079}{\mbox{\blu{componenti principali}}} si calcolano senza etichette. La \hyperlink{m19-101}{\mbox{\blu{matrice densità}}} dipende dalla preparazione scelta.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I dati numerici sono esempi analitici e simulazioni. I conteggi ipotetici sono indicati nel testo.}}
+\end{PaginaACQ}
+\note{Le coordinate sono adimensionali. Gli angoli sono in radianti salvo indicazione esplicita.\par\medskip Kernel quantistici e apprendimento non supervisionato}
+\end{frame}
+
+% SLIDE [m19-119] — Esercizi e soluzioni
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Esercizi e soluzioni}{m19.book119}
+\begin{frame}[label=m19-119]{Esercizi e soluzioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{119}
+\TitoloACQ{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m19-014}{\mbox{\blu{Esercizio 1}}}\hfill \hyperlink{m19-015}{\mbox{\blu{Soluzione p. 15}}}\par\smallskip \strut \hyperlink{m19-026}{\mbox{\blu{Esercizio 2}}}\hfill \hyperlink{m19-027}{\mbox{\blu{Soluzione p. 27}}}\par\smallskip \strut \hyperlink{m19-038}{\mbox{\blu{Esercizio 3}}}\hfill \hyperlink{m19-039}{\mbox{\blu{Soluzione p. 39}}}\par\smallskip \strut \hyperlink{m19-053}{\mbox{\blu{Esercizio 4}}}\hfill \hyperlink{m19-054}{\mbox{\blu{Soluzione p. 54}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m19-065}{\mbox{\blu{Esercizio 5}}}\hfill \hyperlink{m19-066}{\mbox{\blu{Soluzione p. 66}}}\par\smallskip \strut \hyperlink{m19-077}{\mbox{\blu{Esercizio 6}}}\hfill \hyperlink{m19-078}{\mbox{\blu{Soluzione p. 78}}}\par\smallskip \strut \hyperlink{m19-096}{\mbox{\blu{Esercizio 7}}}\hfill \hyperlink{m19-097}{\mbox{\blu{Soluzione p. 97}}}\par\smallskip \strut \hyperlink{m19-116}{\mbox{\blu{Esercizio 8}}}\hfill \hyperlink{m19-117}{\mbox{\blu{Soluzione p. 117}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m19-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.\par\medskip Kernel quantistici e apprendimento non supervisionato}
+\end{frame}
+
+% SLIDE [m19-120] — Fonti e approfondimenti
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Fonti e approfondimenti}{m19.book120}
+\begin{frame}[label=m19-120]{Fonti e approfondimenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{120}
+\TitoloACQ{I collegamenti aprono gli articoli originali. I calcoli sul quadrato proseguono quelli dei Moduli 17 e 18.}
+\TestoACQ{334.5}{563}{{\Corpo{23}M. Schuld\par\href{https://arxiv.org/abs/2101.11020}{\blu{Modelli e kernel}}}\par\smallskip {\Corpo{23}V. Havlí$\check{\mathrm c}$ek et al.\par\href{https://arxiv.org/abs/1804.11326}{\blu{Spazi delle caratteristiche}}}\par\smallskip {\Corpo{23}C. Cortes, V. Vapnik\par\href{https://doi.org/10.1007/BF00994018}{\blu{Vettori di supporto}}}\par\smallskip {\Corpo{23}S. Thanasilp et al.\par\href{https://arxiv.org/abs/2208.11060}{\blu{Concentrazione}}}}
+\TestoACQ{943.5}{565}{{\Corpo{23}B. Schölkopf, A. Smola, K.-R. Müller\par\href{https://alex.smola.org/papers/1998/SchSmoMul98.pdf}{\blu{PCA con kernel e centraggio}}}\par\smallskip {\Corpo{23}S. Lloyd, M. Mohseni, P. Rebentrost\par\href{https://arxiv.org/abs/1307.0401}{\blu{PCA quantistica}}}\par\smallskip {\Corpo{23}I. Kerenidis et al.\par\href{https://arxiv.org/abs/1812.03584}{\blu{q-means}}}\par\smallskip {\Corpo{23}S. P. Lloyd\par\href{https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/LloydKMeans.pdf}{\blu{Quantizzazione e centroidi}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m19-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{I collegamenti aprono gli articoli originali. I calcoli sul quadrato proseguono quelli dei Moduli 17 e 18.\par\medskip Kernel quantistici e apprendimento non supervisionato}
+\end{frame}
+
+\end{document}
