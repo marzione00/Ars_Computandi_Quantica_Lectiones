@@ -11138,6 +11138,567 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e approfondimenti"
+    },
+    {
+      "numero": 20,
+      "titolo": "Reti neurali quantistiche e apprendimento per rinforzo",
+      "pdf": "Slide/Modulo_20/Modulo_20.pdf",
+      "inglese": {
+        "titolo": "Quantum neural networks and reinforcement learning",
+        "pdf": "Slide/Modulo_20/Modulo_20_en.pdf"
+      },
+      "pagine": 120,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M20.01",
+          "titolo": "La previsione sui vertici del quadrato",
+          "da": 1,
+          "a": 5,
+          "letture": [
+            "sb2.1"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M20.02",
+          "titolo": "Le rotazioni e le quattro ampiezze",
+          "da": 6,
+          "a": 9,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M20.03",
+          "titolo": "La CNOT e lo strato classico",
+          "da": 10,
+          "a": 15,
+          "letture": [
+            "ctrl"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M20.04",
+          "titolo": "La derivata della perdita quadratica",
+          "da": 16,
+          "a": 18,
+          "letture": [
+            "sb2.3"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M20.05",
+          "titolo": "Le due occorrenze del parametro",
+          "da": 19,
+          "a": 22,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M20.06",
+          "titolo": "Le frequenze del circuito",
+          "da": 23,
+          "a": 27,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M20.07",
+          "titolo": "I conteggi e la varianza del gradiente",
+          "da": 28,
+          "a": 31,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M20.08",
+          "titolo": "La perdita stimata e la validazione",
+          "da": 32,
+          "a": 34,
+          "letture": [
+            "sb2.2"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M20.09",
+          "titolo": "La frontiera di decisione e la prova finale",
+          "da": 35,
+          "a": 39,
+          "letture": [
+            "sb2.3"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Schuld et al.",
+            "url": "https://arxiv.org/abs/1811.11184"
+          }
+        },
+        {
+          "id": "M20.10",
+          "titolo": "La discesa e il gradiente stocastico",
+          "da": 40,
+          "a": 44,
+          "letture": [
+            "sb2.1"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Kingma e Ba",
+            "url": "https://arxiv.org/abs/1412.6980"
+          }
+        },
+        {
+          "id": "M20.11",
+          "titolo": "La quantità di moto e Adam",
+          "da": 45,
+          "a": 48,
+          "letture": [
+            "sb2.3"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Kingma e Ba",
+            "url": "https://arxiv.org/abs/1412.6980"
+          }
+        },
+        {
+          "id": "M20.12",
+          "titolo": "La perturbazione simultanea",
+          "da": 49,
+          "a": 54,
+          "letture": [
+            "mat"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Spall",
+            "url": "https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf"
+          }
+        },
+        {
+          "id": "M20.13",
+          "titolo": "La distanza fra stati puri",
+          "da": 55,
+          "a": 58,
+          "letture": [
+            "inner"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Stokes et al.",
+            "url": "https://arxiv.org/abs/1909.02108"
+          }
+        },
+        {
+          "id": "M20.14",
+          "titolo": "La metrica del parametro condiviso",
+          "da": 59,
+          "a": 62,
+          "letture": [
+            "tensor"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Stokes et al.",
+            "url": "https://arxiv.org/abs/1909.02108"
+          }
+        },
+        {
+          "id": "M20.15",
+          "titolo": "Le direzioni ridondanti e la pseudoinversa",
+          "da": 63,
+          "a": 66,
+          "letture": [
+            "eig"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Stokes et al.",
+            "url": "https://arxiv.org/abs/1909.02108"
+          }
+        },
+        {
+          "id": "M20.16",
+          "titolo": "Una politica a due azioni",
+          "da": 67,
+          "a": 70,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Jerbi et al.",
+            "url": "https://arxiv.org/abs/2103.05577"
+          }
+        },
+        {
+          "id": "M20.17",
+          "titolo": "La derivata e l’esplorazione",
+          "da": 71,
+          "a": 74,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Jerbi et al.",
+            "url": "https://arxiv.org/abs/2103.05577"
+          }
+        },
+        {
+          "id": "M20.18",
+          "titolo": "Il rimpianto e le prove traslate",
+          "da": 75,
+          "a": 78,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Jerbi et al.",
+            "url": "https://arxiv.org/abs/2103.05577"
+          }
+        },
+        {
+          "id": "M20.19",
+          "titolo": "Le derivate logaritmiche e REINFORCE",
+          "da": 79,
+          "a": 82,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Williams",
+            "url": "https://doi.org/10.1007/BF00992696"
+          }
+        },
+        {
+          "id": "M20.20",
+          "titolo": "La scelta del riferimento",
+          "da": 83,
+          "a": 88,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Williams",
+            "url": "https://doi.org/10.1007/BF00992696"
+          }
+        },
+        {
+          "id": "M20.21",
+          "titolo": "Le traiettorie e il valore dello stato",
+          "da": 89,
+          "a": 97,
+          "letture": [],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Jerbi et al.",
+            "url": "https://arxiv.org/abs/2103.05577"
+          }
+        },
+        {
+          "id": "M20.22",
+          "titolo": "L’equazione di Bellman e Q-learning",
+          "da": 98,
+          "a": 105,
+          "letture": [],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Watkins e Dayan",
+            "url": "https://doi.org/10.1007/BF00992698"
+          }
+        },
+        {
+          "id": "M20.23",
+          "titolo": "Le reti per il valore delle azioni",
+          "da": 106,
+          "a": 112,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Skolik, Jerbi e Dunjko",
+            "url": "https://arxiv.org/abs/2103.15084"
+          }
+        },
+        {
+          "id": "M20.24",
+          "titolo": "Le ipotesi di accesso e la precisione delle misure",
+          "da": 113,
+          "a": 120,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "Jerbi et al.",
+            "url": "https://arxiv.org/abs/2212.09328"
+          }
+        }
+      ],
+      "titoli": [
+        "Reti neurali quantistiche e apprendimento per rinforzo",
+        "Il primo passo sul grafico della perdita",
+        "Indice del modulo",
+        "Le coordinate e il segno della parità",
+        "Lo stato e la previsione della rete",
+        "La rotazione di ciascun qubit",
+        "Le quattro ampiezze al vertice A",
+        "La misura della parità",
+        "Il prodotto delle due medie",
+        "La CNOT come lettura della parità",
+        "L’effetto della porta sullo stato",
+        "La scelta dell’osservabile",
+        "Uno strato classico dopo la misura",
+        "Esercizio 1. La previsione sul lato destro",
+        "Soluzione 1. Il secondo angolo",
+        "La perdita sui quattro vertici",
+        "La derivata della previsione e quella della perdita",
+        "Una sola rotazione variabile",
+        "La regola di traslazione del parametro",
+        "Il contributo del primo filo",
+        "La somma sui due fili",
+        "Una traslazione simultanea ingannevole",
+        "Una scorciatoia valida ai vertici",
+        "Due frequenze all’interno del quadrato",
+        "L’ordine delle operazioni nella perdita",
+        "Esercizio 2. Un punto della diagonale",
+        "Soluzione 2. La scala degli angoli",
+        "Una media stimata con misure ripetute",
+        "Cinque serie di conteggi",
+        "Dal registro di misura al gradiente",
+        "L’incertezza del prodotto",
+        "La distorsione nella stima della perdita",
+        "Il ritorno ai dati del Modulo 17",
+        "La scelta del numero di passi",
+        "La prova sugli ottanta punti accantonati",
+        "La frontiera di decisione rimane fissa",
+        "La media delle differenze appaiate",
+        "Esercizio 3. Una stima con quattrocento misure",
+        "Soluzione 3. Le due serie indipendenti",
+        "La discesa lungo la tangente",
+        "La seconda iterazione",
+        "Un passo oltre il minimo",
+        "Il gradiente stocastico su due dati",
+        "La dimensione del campione per passo",
+        "La memoria dei gradienti precedenti",
+        "Le due medie mobili di Adam",
+        "La normalizzazione del primo passo",
+        "Il secondo passo adattivo",
+        "Due parametri indipendenti",
+        "La perturbazione simultanea di SPSA",
+        "Le due direzioni di perturbazione",
+        "Il costo di ridurre la perturbazione",
+        "Esercizio 4. Il costo di un aggiornamento",
+        "Soluzione 4. Configurazioni e preparazioni",
+        "La distanza percorsa dallo stato",
+        "La componente ortogonale del differenziale",
+        "La matrice della metrica",
+        "La metrica delle rotazioni reali",
+        "Il vincolo di un parametro comune",
+        "Una metrica per più ingressi",
+        "Il gradiente naturale quantistico",
+        "Due passi a parità di coefficiente",
+        "Due parametri per una sola rotazione",
+        "La soluzione di norma minima",
+        "Esercizio 5. Una diagonale regolarizzata",
+        "Soluzione 5. L’errore nella direzione nulla",
+        "Una scelta con ricompensa incerta",
+        "La politica come distribuzione di Born",
+        "Le probabilità congiunte di azione e premio",
+        "La media delle ricompense",
+        "La salita del gradiente",
+        "Una derivata nulla nella scelta peggiore",
+        "L’esplorazione con una scelta casuale",
+        "Una moneta con la stessa probabilità",
+        "Il costo accumulato delle scelte",
+        "Un gradiente da due gruppi di prove",
+        "Esercizio 6. Il costo dell’esplorazione",
+        "Soluzione 6. I due estremi della politica",
+        "Il gradiente della politica corrente",
+        "Le due derivate logaritmiche",
+        "La media sui quattro rami",
+        "Un aggiornamento dopo un solo premio",
+        "La sottrazione di un riferimento",
+        "I quattro incrementi con riferimento",
+        "La varianza senza riferimento",
+        "Il riferimento di varianza minima",
+        "Una stima del riferimento dagli stessi dati",
+        "L’aggiornamento con il premio centrato",
+        "Una sequenza di decisioni",
+        "Il ritorno scontato di una traiettoria",
+        "La probabilità di un percorso",
+        "I premi successivi all’azione",
+        "Il contributo delle due decisioni",
+        "Il valore dello stato come riferimento",
+        "La separazione fra attore e critico",
+        "Esercizio 7. Un episodio senza premio finale",
+        "Soluzione 7. La correzione del secondo termine",
+        "Il valore della prima azione",
+        "Il valore sotto la politica corrente",
+        "L’equazione di ottimalità di Bellman",
+        "L’aggiornamento tabellare di Q-learning",
+        "La ripetizione dello stesso aggiornamento",
+        "Una transizione terminale",
+        "L’azione eseguita e quella nel bersaglio",
+        "L’errore introdotto dal massimo",
+        "Una rete per i valori delle azioni",
+        "Il calcolo delle due uscite",
+        "La rete bersaglio",
+        "L’effetto di un parametro condiviso",
+        "La differenza rispetto alla tabella",
+        "Il riuso delle transizioni osservate",
+        "Il numero di esecuzioni del circuito",
+        "Le condizioni del risultato tabellare",
+        "L’accesso coerente all’ambiente",
+        "La risoluzione di un segnale debole",
+        "Esercizio 8. La precisione della derivata",
+        "Soluzione 8. Le misure e la scala del problema",
+        "Guida alla lettura",
+        "Esercizi e soluzioni",
+        "Fonti e approfondimenti"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Il primo passo sul grafico della perdita",
+          "codice": "01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "La perdita sui quattro vertici",
+          "codice": "02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "Una media stimata con misure ripetute",
+          "codice": "03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "La discesa lungo la tangente",
+          "codice": "04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "La distanza percorsa dallo stato",
+          "codice": "05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "Una scelta con ricompensa incerta",
+          "codice": "06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Il gradiente della politica corrente",
+          "codice": "07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "Il valore della prima azione",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "La lettura del circuito",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Il gradiente della perdita",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "Le misure e i dati",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "I metodi di ottimizzazione",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "La geometria degli stati",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "Le azioni e le ricompense",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Il gradiente della politica",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "Il valore delle azioni",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e approfondimenti"
     }
   ],
   "libri": {

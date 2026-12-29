@@ -1,0 +1,1885 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+% Mantieni in memoria solo i disegni di questo modulo dopo la lettura dell'archivio.
+% Keep only this module's graphics in memory after reading the shared archive.
+\begingroup
+\def\ACQGraficiVenti{}
+\input{comune/grafici.tex}
+\def\ConservaComando#1{\global\let#1#1}
+\ConservaComando\Lingua
+\ConservaComando\Virgola
+\ConservaComando\Grafico
+\foreach \chiave in {first,bloch,probs,square,boundary,loss,shift,shared,freq,shots,split,pairs,tangent,overshoot,arrows,metric,null,spsa,dist,natural,reward,policy,return,regret,terms,variance,traj,tree,bell,repeat,head,compare,weak}{%
+  \expandafter\ConservaComando\csname grafico@m20:\chiave\endcsname}
+\endgroup
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{20}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell’angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULO \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{805}{677}{18}{azzurro}{\hyperlink{m20-003}{Indice}\qquad\hyperlink{m20-118}{Guida}}
+  \Scrivi[center]{1018}{677}{18}{azzurro}{\hyperlink{m20-119}{Esercizi}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{m20-120}{Fonti}}}
+\newcommand{\TitoloACQ}[1]{%
+  \Scrivi{50}{125}{48}{chiaro}{\TitoliACQ\adjustbox{max width=1170\ACQu}{\insertframetitle}}
+  \Scrivi{51}{183}{26}{secondario}{\adjustbox{max width=1170\ACQu}{#1}}}
+% Ogni riga ha uno strut di altezza esplicita, in unità della griglia.
+\newcolumntype{K}[1]{w{c}{#1\ACQu}}
+\newcommand{\Riga}[1]{\rule[-\dimexpr#1\ACQu/2-0.34em\relax]{0pt}{#1\ACQu}}
+\newcommand{\Voce}[1]{\textbf{\textcolor{chiaro}{#1}}}
+\newcommand{\Valore}[1]{\cellcolor{fondoA}\textcolor{azzurro}{#1}}
+\newcommand{\ValoreB}[1]{\cellcolor{fondoB}\textcolor{ambra}{#1}}
+\newcommand{\Colonna}[1]{{\Corpo{22.33}\bfseries\color{secondario}#1}}
+% \Tabella{x}{y}{corpo}{specifica colonne}{righe}
+\newcommand{\Tabella}[5]{%
+  \node[anchor=north west,font={\sffamily\Corpo{#3}},text=testo] at (#1,#2) {%
+    \setlength{\tabcolsep}{0pt}\setlength{\arrayrulewidth}{1.4\ACQu}%
+    \arrayrulecolor{griglia}\renewcommand{\arraystretch}{0.5}%
+    \begin{tabular}{#4}\hline #5\end{tabular}};}
+
+\newcommand{\TestoACQ}[3]{%
+  \node[anchor=center] at (#1,380) {\adjustbox{max totalheight=313\ACQu,max width=#2\ACQu}{%
+  \begin{minipage}{#2\ACQu}\raggedright\sffamily\color{testo}\Corpo{26}%
+  \setlength{\parskip}{1.7pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}\setlength{\arraycolsep}{3pt}%
+  #3\end{minipage}}};}
+\setbeameroption{hide notes}
+
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\tr}{\operatorname{Tr}}
+\newcommand{\blu}[1]{\textcolor{azzurro}{#1}}
+\newcommand{\oro}[1]{\textcolor{ambra}{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Damp}{\mathcal A}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\HH}{h_2}
+\newcommand{\lgd}{\log_2}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\Bell}{\Phi^+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\td}{\tfrac12\!}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Reti neurali quantistiche e apprendimento per rinforzo},pdfauthor={Marzio De Corato, Danilo Bruschi},pdfsubject={Ars Computandi Quantica / Modulo 20},pdflang={it-IT}}
+\begin{document}
+% SLIDE [m20-001] — Reti neurali quantistiche e apprendimento per rinforzo
+\pdfbookmark[0]{Reti neurali quantistiche e apprendimento per rinforzo}{m20.book1}
+\begin{frame}[label=m20-001]{Reti neurali quantistiche e apprendimento per rinforzo}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULO 20\quad/\quad QUANTUM MACHINE LEARNING}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{870}{181}{345}
+\Scrivi{51}{275}{42}{chiaro}{\TitoliACQ Reti neurali quantistiche\\\TitoliACQ \textcolor{azzurro}{e apprendimento per rinforzo}}
+\Scrivi{55}{442}{30}{testo}{Circuiti variazionali e discesa del gradiente}
+\Scrivi{55}{504}{24}{secondario}{Quantum e post-quantum computing}
+\Scrivi{55}{555}{22}{azzurro}{\hyperlink{m20-003}{Indice del modulo}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\note{Reti neurali quantistiche e apprendimento per rinforzo}
+\end{frame}
+
+
+
+
+
+% CAPITOLO 01 — LA LETTURA DEL CIRCUITO
+% SLIDE [m20-002] — Il primo passo sul grafico della perdita
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[0]{Il primo passo sul grafico della perdita}{m20.book2}
+\begin{frame}[label=m20-002]{Il primo passo sul grafico della perdita}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\TitoloACQ{Alla fine del Modulo 19 il circuito assegnava già a ciascun vertice il segno corretto.}
+\TestoACQ{373}{640}{In $\theta_0=\pi/4$ la tangente alla curva arancione ha pendenza $-0{,}5$. Se moltiplichiamo la pendenza per $-0{,}2$, ci spostiamo di $0{,}1$ radianti verso destra. Sul vertice $A$ il punteggio sale da $0{,}5$ a $0{,}59933$.}
+\Grafico{m20:first}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La perdita scende da $0{,}125$ a $0{,}08027$ mentre le quattro decisioni restano identiche.}}
+\end{PaginaACQ}
+\note{Alla fine del Modulo 19 il circuito assegnava già a ciascun vertice il segno corretto.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-003] — Indice del modulo
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{Indice del modulo}{m20.book3}
+\begin{frame}[label=m20-003]{Indice del modulo}
+\begin{PaginaACQ}
+\IntestazioneACQ{3}
+\TitoloACQ{Dalla previsione della parità passiamo alla scelta di un’azione e alla stima del suo valore.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m20-002}{\mbox{\blu{02  La lettura del circuito}}}\par\smallskip \strut \hyperlink{m20-016}{\mbox{\blu{16  Il gradiente della perdita}}}\par\smallskip \strut \hyperlink{m20-028}{\mbox{\blu{28  Le misure e i dati}}}\par\smallskip \strut \hyperlink{m20-040}{\mbox{\blu{40  I metodi di ottimizzazione}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m20-055}{\mbox{\blu{55  La geometria degli stati}}}\par\smallskip \strut \hyperlink{m20-067}{\mbox{\blu{67  Le azioni e le ricompense}}}\par\smallskip \strut \hyperlink{m20-079}{\mbox{\blu{79  Il gradiente della politica}}}\par\smallskip \strut \hyperlink{m20-098}{\mbox{\blu{98  Il valore delle azioni}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m20-118}{\mbox{\blu{Guida alla lettura}}}\qquad \hyperlink{m20-119}{\mbox{\blu{Esercizi e soluzioni}}}\qquad \hyperlink{m20-120}{\mbox{\blu{Fonti}}}}}
+\end{PaginaACQ}
+\note{Dalla previsione della parità passiamo alla scelta di un’azione e alla stima del suo valore.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-004] — Le coordinate e il segno della parità
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{Le coordinate e il segno della parità}{m20.book4}
+\begin{frame}[label=m20-004]{Le coordinate e il segno della parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{4}
+\TitoloACQ{Possiamo ricostruire quel passo a partire dai due numeri che descrivono ogni punto del quadrato.}
+\TestoACQ{334.5}{563}{Per $x\in[-1,1]^2$ prendiamo come etichetta $y=+1$ se $x_1x_2>0$ e $-1$ altrimenti. Ai vertici la regola si riduce al prodotto $y=x_1x_2$, poiché ciascun fattore vale $1$ oppure $-1$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$i$} & \blu{$x_1$} & \blu{$x_2$} & \blu{$y$}\\\midrule
+$A$ & $1$ & $1$ & $1$\\
+$B$ & $1$ & $-1$ & $-1$\\
+$C$ & $-1$ & $1$ & $-1$\\
+$D$ & $-1$ & $-1$ & $1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nell’interno del quadrato il prodotto può valere $0{,}25$ e l’etichetta resta $+1$.}}
+\end{PaginaACQ}
+\note{Possiamo ricostruire quel passo a partire dai due numeri che descrivono ogni punto del quadrato.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-005] — Lo stato e la previsione della rete
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{Lo stato e la previsione della rete}{m20.book5}
+\begin{frame}[label=m20-005]{Lo stato e la previsione della rete}
+\begin{PaginaACQ}
+\IntestazioneACQ{5}
+\TitoloACQ{In una rete neurale quantistica variazionale si scelgono le porte e si addestrano i loro parametri.}
+\TestoACQ{334.5}{563}{Indichiamo con $\rho(x)$ lo stato preparato. La sequenza $U=U_m\cdots U_1$ agisce da destra e produce $U\rho(x)U^\dagger$, dove il pugnale indica la trasposta coniugata. Anche le porte possono dipendere da $x$.}
+\TestoACQ{943.5}{565}{Misurando l’osservabile hermitiana $M$ prevediamo il valore medio \[f_\theta(x)=\tr[M U\rho(x)U^\dagger].\] Nel nostro circuito partiamo da $\proj{00}$ e inseriamo le coordinate nelle porte.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Si può addestrare la rete soltanto nelle direzioni in cui la lettura risente dei parametri.}}
+\end{PaginaACQ}
+\note{In una rete neurale quantistica variazionale si scelgono le porte e si addestrano i loro parametri.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-006] — La rotazione di ciascun qubit
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{La rotazione di ciascun qubit}{m20.book6}
+\begin{frame}[label=m20-006]{La rotazione di ciascun qubit}
+\begin{PaginaACQ}
+\IntestazioneACQ{6}
+\TitoloACQ{Indichiamo con $\alpha_i=\pi/2-\theta x_i$ l’angolo, in radianti, che il circuito assegna al filo $i$.}
+\TestoACQ{373}{640}{Ponendo $c_i=\cos(\alpha_i/2)$ e $s_i=\sin(\alpha_i/2)$, la prima colonna di \[R_y(\alpha_i)=\mat{c_i&-s_i\\s_i&c_i}\] dà le ampiezze dello stato preparato da $\ket0$.}
+\Grafico{m20:bloch}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel piano $XZ$ della sfera di Bloch la quota è $c_i^2-s_i^2=\cos\alpha_i=\sin(\theta x_i)$.}}
+\end{PaginaACQ}
+\note{Indichiamo con $\alpha_i=\pi/2-\theta x_i$ l’angolo, in radianti, che il circuito assegna al filo $i$.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-007] — Le quattro ampiezze al vertice A
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{Le quattro ampiezze al vertice A}{m20.book7}
+\begin{frame}[label=m20-007]{Le quattro ampiezze al vertice A}
+\begin{PaginaACQ}
+\IntestazioneACQ{7}
+\TitoloACQ{Ordiniamo la base come $\ket{00},\ket{01},\ket{10},\ket{11}$, con il primo filo a sinistra.}
+\TestoACQ{334.5}{563}{In $A$ entrambi gli angoli valgono $\pi/4$ per $\theta=\pi/4$. Scriviamo $c=\cos(\pi/8)$ e $s=\sin(\pi/8)$. Il prodotto dei due vettori colonna dà \[(c^2,cs,sc,s^2)^\mathsf T.\]}
+\TestoACQ{943.5}{565}{La prima ampiezza è $(2+\sqrt2)/4$, le due centrali sono $\sqrt2/4$ e l’ultima è $(2-\sqrt2)/4$. Sommando i quadrati ritroviamo $c^4+2c^2s^2+s^4=(c^2+s^2)^2=1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le ampiezze sono reali. Con ampiezze complesse useremmo i quadrati dei moduli.}}
+\end{PaginaACQ}
+\note{Ordiniamo la base come $\ket{00},\ket{01},\ket{10},\ket{11}$, con il primo filo a sinistra.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-008] — La misura della parità
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{La misura della parità}{m20.book8}
+\begin{frame}[label=m20-008]{La misura della parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{8}
+\TitoloACQ{A ogni bit $b$ associamo il valore $(-1)^b$ e moltiplichiamo i due valori osservati.}
+\TestoACQ{373}{640}{L’operatore $Z\otimes Z$, che abbrevieremo in $ZZ$, assegna $+1$ a $00,11$ e $-1$ a $01,10$. In $A$ ciascun esito dispari ha probabilità $c^2s^2=1/8$. La probabilità pari è dunque $1-2/8=3/4$.}
+\Grafico{m20:probs}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La variabile misurata vale $+1$ o $-1$. La sua media vale $3/4-1/4=1/2$.}}
+\end{PaginaACQ}
+\note{A ogni bit $b$ associamo il valore $(-1)^b$ e moltiplichiamo i due valori osservati.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-009] — Il prodotto delle due medie
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{Il prodotto delle due medie}{m20.book9}
+\begin{frame}[label=m20-009]{Il prodotto delle due medie}
+\begin{PaginaACQ}
+\IntestazioneACQ{9}
+\TitoloACQ{Prima di inserire porte fra i fili, lo stato è un prodotto e i due esiti sono indipendenti.}
+\TestoACQ{334.5}{563}{La media di $ZZ$ si fattorizza nelle due quote di Bloch. Perciò \[f_\theta(x)=\sin(\theta x_1)\sin(\theta x_2).\] Al vertice $B$ la seconda quota cambia segno e la prima rimane invariata.}
+\TestoACQ{943.5}{565}{Ripetendo il conto in $C$ cambia segno solo la prima quota. In $D$ i segni cambiano entrambi e si compensano. Ai quattro vertici vale quindi \[f_\theta(x)=y\sin^2\theta.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Imporre lo stesso angolo di scala sui due fili rende la previsione simmetrica nello scambio delle coordinate.}}
+\end{PaginaACQ}
+\note{Prima di inserire porte fra i fili, lo stato è un prodotto e i due esiti sono indipendenti.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-010] — La CNOT come lettura della parità
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{La CNOT come lettura della parità}{m20.book10}
+\begin{frame}[label=m20-010]{La CNOT come lettura della parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{10}
+\TitoloACQ{Inseriamo una CNOT con controllo sul primo filo e bersaglio sul secondo, dopo le rotazioni.}
+\TestoACQ{334.5}{563}{Sui bit di base la porta $V$ manda $(a,b)$ in $(a,a\oplus b)$. Il secondo bit conserva $b$ nelle prime due righe e lo inverte nelle altre due. Leggiamo solo quel filo.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{ab} & \blu{$V(ab)$} & \blu{$Z_2$}\\\midrule
+$00$ & $00$ & $+1$\\
+$01$ & $01$ & $-1$\\
+$10$ & $11$ & $-1$\\
+$11$ & $10$ & $+1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Poiché $(-1)^{a\oplus b}=(-1)^a(-1)^b$, gli esiti delle due letture coincidono ramo per ramo.}}
+\end{PaginaACQ}
+\note{Inseriamo una CNOT con controllo sul primo filo e bersaglio sul secondo, dopo le rotazioni.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-011] — L’effetto della porta sullo stato
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{L’effetto della porta sullo stato}{m20.book11}
+\begin{frame}[label=m20-011]{L’effetto della porta sullo stato}
+\begin{PaginaACQ}
+\IntestazioneACQ{11}
+\TitoloACQ{L’identità $V^\dagger(I\otimes Z)V=ZZ$ vale anche per le sovrapposizioni, per linearità.}
+\TestoACQ{334.5}{563}{In $A$ la CNOT scambia le ultime due ampiezze. Disponendole per riga secondo il primo bit troviamo \[T=\mat{c^2&cs\\s^2&sc}.\] Un prodotto darebbe righe proporzionali.}
+\TestoACQ{943.5}{565}{Invece $\det T=cs(c^2-s^2)$, che per i valori di pagina 7 è $(\sqrt2/4)(\sqrt2/2)=1/4$. Lo stato in uscita è entangled, benché la previsione coincida con quella del circuito a prodotto.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’entanglement dello stato, da solo, non stabilisce quali funzioni si possano apprendere.}}
+\end{PaginaACQ}
+\note{L’identità $V^\dagger(I\otimes Z)V=ZZ$ vale anche per le sovrapposizioni, per linearità.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-012] — La scelta dell’osservabile
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{La scelta dell’osservabile}{m20.book12}
+\begin{frame}[label=m20-012]{La scelta dell’osservabile}
+\begin{PaginaACQ}
+\IntestazioneACQ{12}
+\TitoloACQ{Lasciamo la CNOT al suo posto e misuriamo $ZZ$ anche in uscita.}
+\TestoACQ{373}{640}{Il prodotto dei segni ora è $(-1)^a(-1)^{a\oplus b}=(-1)^b$. La previsione si riduce a $\sin(\theta x_2)$. I vertici $A$ e $C$ hanno entrambi $x_2=1$, pur avendo etichette opposte.}
+\Grafico{m20:square}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ogni regola basata su questa sola media assegna la stessa classe ad almeno due punti di classe diversa.}}
+\end{PaginaACQ}
+\note{Lasciamo la CNOT al suo posto e misuriamo $ZZ$ anche in uscita.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-013] — Uno strato classico dopo la misura
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{Uno strato classico dopo la misura}{m20.book13}
+\begin{frame}[label=m20-013]{Uno strato classico dopo la misura}
+\begin{PaginaACQ}
+\IntestazioneACQ{13}
+\TitoloACQ{Torniamo alla lettura della parità e usiamo la media $f$ come ingresso di un neurone classico.}
+\TestoACQ{334.5}{563}{Con peso $w=2$ e intercetta $b=-0{,}5$ il neurone calcola $z=wf+b$. In $A$, dove $f=0{,}5$, risulta $z=2(0{,}5)-0{,}5=0{,}5$.}
+\TestoACQ{943.5}{565}{La sigmoide $\sigma(z)=1/(1+e^{-z})$ converte il numero in una probabilità di classe. In $A$ vale $0{,}62246$, mentre la probabilità di misurare parità pari era $0{,}75$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una probabilità prodotta dal classificatore ha un significato diverso dalla frequenza di un esito fisico.}}
+\end{PaginaACQ}
+\note{Torniamo alla lettura della parità e usiamo la media $f$ come ingresso di un neurone classico.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-014] — Esercizio 1. La previsione sul lato destro
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{Esercizio 1. La previsione sul lato destro}{m20.book14}
+\begin{frame}[label=m20-014]{Esercizio 1. La previsione sul lato destro}
+\begin{PaginaACQ}
+\IntestazioneACQ{14}
+\TitoloACQ{Scendiamo da $A$ a $B$ lungo il lato destro del quadrato, con $\theta=\pi/4$.}
+\TestoACQ{334.5}{563}{Calcolare in $B$ le medie di $Z$ sui fili prima della CNOT e la probabilità che il secondo bit valga $0$ dopo la porta.}
+\TestoACQ{943.5}{565}{Usare la stessa lettura di pagina 13 per trovare $z$ e $\sigma(z)$. Stabilire se la soglia $0{,}5$ sulla probabilità di classe porta alla decisione corretta.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Si distinguano il segno osservato e il suo valore medio.\quad \hyperlink{m20-015}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Scendiamo da $A$ a $B$ lungo il lato destro del quadrato, con $\theta=\pi/4$.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-015] — Soluzione 1. Il secondo angolo
+\renewcommand{\ParteCorrente}{LA LETTURA DEL CIRCUITO}
+\pdfbookmark[1]{Soluzione 1. Il secondo angolo}{m20.book15}
+\begin{frame}[label=m20-015]{Soluzione 1. Il secondo angolo}
+\begin{PaginaACQ}
+\IntestazioneACQ{15}
+\TitoloACQ{In $B$ la seconda coordinata è negativa e il secondo angolo cresce fino a $3\pi/4$.}
+\TestoACQ{334.5}{563}{Le quote sono $\sqrt2/2$ e $-\sqrt2/2$. Il prodotto vale $-1/2$. Se $p$ è la probabilità di leggere zero sul bersaglio, allora $2p-1=-1/2$ e $p=1/4$.}
+\TestoACQ{943.5}{565}{Lo strato classico calcola $z=2(-0{,}5)-0{,}5=-1{,}5$. Ne segue $\sigma(z)=1/(1+e^{1{,}5})\simeq0{,}18243$. Il classificatore sceglie la classe negativa, come richiede $y_B=-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per addestrare il solo circuito torniamo alla media della parità.\quad \hyperlink{m20-014}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{In $B$ la seconda coordinata è negativa e il secondo angolo cresce fino a $3\pi/4$.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 02 — IL GRADIENTE DELLA PERDITA
+% SLIDE [m20-016] — La perdita sui quattro vertici
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[0]{La perdita sui quattro vertici}{m20.book16}
+\begin{frame}[label=m20-016]{La perdita sui quattro vertici}
+\begin{PaginaACQ}
+\IntestazioneACQ{16}
+\TitoloACQ{Per penalizzare anche l’entità dello scarto introduciamo la perdita $\ell=(f-y)^2/2$.}
+\TestoACQ{373}{640}{A ogni vertice $f-y=y(\sin^2\theta-1)=-y\cos^2\theta$. Elevando al quadrato il fattore $y$ scompare, perciò la media sui quattro punti coincide con la perdita di ciascuno.\[L(\theta)=\tfrac12\cos^4\theta.\]}
+\Grafico{m20:loss}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il minimo si raggiunge per $\theta=\pi/2+k\pi$ con $k$ intero. La curva ha periodo $\pi$.}}
+\end{PaginaACQ}
+\note{Per penalizzare anche l’entità dello scarto introduciamo la perdita $\ell=(f-y)^2/2$.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-017] — La derivata della previsione e quella della perdita
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{La derivata della previsione e quella della perdita}{m20.book17}
+\begin{frame}[label=m20-017]{La derivata della previsione e quella della perdita}
+\begin{PaginaACQ}
+\IntestazioneACQ{17}
+\TitoloACQ{Distinguiamo il numero che leggiamo nel circuito dalla funzione di quel numero che minimizziamo.}
+\TestoACQ{334.5}{563}{In $A$ la derivata di $f=\sin^2\theta$ è $2\sin\theta\cos\theta=\sin(2\theta)$. In $B$ ha segno opposto. A $\pi/4$ le due derivate valgono quindi $1$ e $-1$.}
+\TestoACQ{943.5}{565}{Per la regola della catena $\ell'=(f-y)f'$. In $A$ il prodotto è $(-0{,}5)(1)$ e in $B$ è $(0{,}5)(-1)$. Le altre due righe ripetono gli stessi prodotti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In generale $L'=-\cos^2\theta\sin(2\theta)$. A $\pi/4$ vale $-0{,}5$.}}
+\end{PaginaACQ}
+\note{Distinguiamo il numero che leggiamo nel circuito dalla funzione di quel numero che minimizziamo.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-018] — Una sola rotazione variabile
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{Una sola rotazione variabile}{m20.book18}
+\begin{frame}[label=m20-018]{Una sola rotazione variabile}
+\begin{PaginaACQ}
+\IntestazioneACQ{18}
+\TitoloACQ{Per ricavare una derivata da misure, lasciamo variare l’angolo $\alpha$ di una sola porta.}
+\TestoACQ{334.5}{563}{Se $P=P^\dagger$ e $P^2=I$, i termini pari e dispari dell’esponenziale danno \[e^{-i\alpha P/2}=cI-isP,\] con $c=\cos(\alpha/2)$ e $s=\sin(\alpha/2)$.}
+\TestoACQ{943.5}{565}{Sia $\rho$ lo stato prima della porta. Moltiplicando a sinistra per la rotazione e a destra per l’aggiunta si trova \[c^2\rho+s^2P\rho P+ics(\rho P-P\rho).\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le porte successive sono fisse e la media finale dipende linearmente da questa matrice.}}
+\end{PaginaACQ}
+\note{Per ricavare una derivata da misure, lasciamo variare l’angolo $\alpha$ di una sola porta.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-019] — La regola di traslazione del parametro
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{La regola di traslazione del parametro}{m20.book19}
+\begin{frame}[label=m20-019]{La regola di traslazione del parametro}
+\begin{PaginaACQ}
+\IntestazioneACQ{19}
+\TitoloACQ{Poiché $2c^2=1+\cos\alpha$, $2s^2=1-\cos\alpha$ e $2cs=\sin\alpha$, compare una sola frequenza.}
+\TestoACQ{373}{640}{Scriviamo la media come $F=d+a\cos\alpha+b\sin\alpha$. Nei due punti $\alpha\pm\pi/2$ i termini variabili valgono rispettivamente $-a\sin\alpha+b\cos\alpha$ e il suo opposto.}
+\Grafico{m20:shift}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il termine costante si cancella e $F'(\alpha)=[F(\alpha+\pi/2)-F(\alpha-\pi/2)]/2$.}}
+\end{PaginaACQ}
+\note{Poiché $2c^2=1+\cos\alpha$, $2s^2=1-\cos\alpha$ e $2cs=\sin\alpha$, compare una sola frequenza.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-020] — Il contributo del primo filo
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{Il contributo del primo filo}{m20.book20}
+\begin{frame}[label=m20-020]{Il contributo del primo filo}
+\begin{PaginaACQ}
+\IntestazioneACQ{20}
+\TitoloACQ{In $A$ fissiamo $\alpha_2=\pi/4$ e trasliamo soltanto $\alpha_1=\pi/4$.}
+\TestoACQ{334.5}{563}{Con la traslazione positiva la media è $\cos(3\pi/4)\cos(\pi/4)=-0{,}5$. Con quella negativa diventa $\cos(-\pi/4)\cos(\pi/4)=0{,}5$.}
+\TestoACQ{943.5}{565}{La semidifferenza vale $(-0{,}5-0{,}5)/2=-0{,}5$. Per passare dall’angolo della porta a $\theta$ moltiplichiamo per $\partial_\theta\alpha_1=-x_1=-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il contributo alla derivata della previsione è $(-0{,}5)(-1)=0{,}5$.}}
+\end{PaginaACQ}
+\note{In $A$ fissiamo $\alpha_2=\pi/4$ e trasliamo soltanto $\alpha_1=\pi/4$.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-021] — La somma sui due fili
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{La somma sui due fili}{m20.book21}
+\begin{frame}[label=m20-021]{La somma sui due fili}
+\begin{PaginaACQ}
+\IntestazioneACQ{21}
+\TitoloACQ{Se un parametro compare in due porte, possiamo dapprima trattare i loro angoli come indipendenti.}
+\TestoACQ{334.5}{563}{Per la seconda porta di $A$ ritroviamo $-0{,}5$ rispetto all’angolo e $+0{,}5$ dopo la moltiplicazione per $-x_2$. Sommando i contributi risulta $f'=0{,}5+0{,}5=1$.}
+\TestoACQ{943.5}{565}{In $B$ la derivata rispetto al primo angolo vale $+0{,}5$, la seconda $-0{,}5$. I fattori $-x_i$ valgono $-1,+1$. La somma è ora $-0{,}5-0{,}5=-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La regola $f'=\sum_i(-x_i)\partial_{\alpha_i}F$ riproduce entrambe le derivate di pagina 17.}}
+\end{PaginaACQ}
+\note{Se un parametro compare in due porte, possiamo dapprima trattare i loro angoli come indipendenti.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-022] — Una traslazione simultanea ingannevole
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{Una traslazione simultanea ingannevole}{m20.book22}
+\begin{frame}[label=m20-022]{Una traslazione simultanea ingannevole}
+\begin{PaginaACQ}
+\IntestazioneACQ{22}
+\TitoloACQ{Consideriamo invece la differenza che si avrebbe cambiando $\theta$ direttamente nelle due porte.}
+\TestoACQ{373}{640}{In $A$ i due valori $\pi/4\pm\pi/2$ portano a $\sin^2(3\pi/4)=\sin^2(-\pi/4)=1/2$. I punti evidenziati hanno la stessa ordinata, benché la curva abbia pendenza unitaria nel centro.}
+\Grafico{m20:shared}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Qui $f=(1-\cos 2\theta)/2$ oscilla a frequenza doppia rispetto alla singola porta.}}
+\end{PaginaACQ}
+\note{Consideriamo invece la differenza che si avrebbe cambiando $\theta$ direttamente nelle due porte.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-023] — Una scorciatoia valida ai vertici
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{Una scorciatoia valida ai vertici}{m20.book23}
+\begin{frame}[label=m20-023]{Una scorciatoia valida ai vertici}
+\begin{PaginaACQ}
+\IntestazioneACQ{23}
+\TitoloACQ{Per la frequenza doppia, uno spostamento di $\pi/4$ nell’angolo cambia di $\pi/2$ l’argomento del coseno.}
+\TestoACQ{334.5}{563}{Sottraendo le due letture in $A$ si ricava \[f(\theta+\pi/4)-f(\theta-\pi/4)=\sin 2\theta.\] Il fattore due della derivata compensa il denominatore della regola usuale.}
+\TestoACQ{943.5}{565}{Nel punto di partenza le letture sono $1$ e $0$. Anche negli altri vertici funziona la medesima differenza, moltiplicata per il segno già presente nella previsione.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La riduzione a due letture sfrutta una proprietà delle coordinate scelte.}}
+\end{PaginaACQ}
+\note{Per la frequenza doppia, uno spostamento di $\pi/4$ nell’angolo cambia di $\pi/2$ l’argomento del coseno.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-024] — Due frequenze all’interno del quadrato
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{Due frequenze all’interno del quadrato}{m20.book24}
+\begin{frame}[label=m20-024]{Due frequenze all’interno del quadrato}
+\begin{PaginaACQ}
+\IntestazioneACQ{24}
+\TitoloACQ{Il prodotto di seni si può scrivere come differenza di coseni anche se le coordinate sono diverse.}
+\TestoACQ{373}{640}{Poniamo $u=x_1-x_2$ e $v=x_1+x_2$. Allora $2f=\cos(u\theta)-\cos(v\theta)$. Per $x=(1,1/2)$ troviamo $u=1/2$ e $v=3/2$.}
+\Grafico{m20:freq}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La traslazione porta per porta continua a valere anche quando le frequenze dipendono dal dato.}}
+\end{PaginaACQ}
+\note{Il prodotto di seni si può scrivere come differenza di coseni anche se le coordinate sono diverse.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-025] — L’ordine delle operazioni nella perdita
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{L’ordine delle operazioni nella perdita}{m20.book25}
+\begin{frame}[label=m20-025]{L’ordine delle operazioni nella perdita}
+\begin{PaginaACQ}
+\IntestazioneACQ{25}
+\TitoloACQ{La regola di pagina 19 si applica alla media misurata prima di elevarne lo scarto al quadrato.}
+\TestoACQ{334.5}{563}{Prendiamo $A$ con $\theta=\pi/6$. La previsione vale $1/4$ e la sua derivata $\sqrt3/2$. Ne segue $\ell'=(-3/4)(\sqrt3/2)=-3\sqrt3/8$.}
+\TestoACQ{943.5}{565}{Se traslassimo la perdita di $\pm\pi/4$, le previsioni sarebbero $(2\pm\sqrt3)/4$. La differenza fra le perdite varrebbe $[(2-\sqrt3)^2-(2+\sqrt3)^2]/32=-\sqrt3/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La trasformazione quadratica introduce una frequenza ulteriore, come conferma lo scarto fra i risultati.}}
+\end{PaginaACQ}
+\note{La regola di pagina 19 si applica alla media misurata prima di elevarne lo scarto al quadrato.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-026] — Esercizio 2. Un punto della diagonale
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{Esercizio 2. Un punto della diagonale}{m20.book26}
+\begin{frame}[label=m20-026]{Esercizio 2. Un punto della diagonale}
+\begin{PaginaACQ}
+\IntestazioneACQ{26}
+\TitoloACQ{Sul segmento fra l’origine e $A$ scegliamo $x=(1/2,1/2)$ e manteniamo $\theta=\pi/4$.}
+\TestoACQ{334.5}{563}{Calcolare previsione e derivata rispetto al parametro comune usando la forma del prodotto di seni. Ricavare poi la derivata della perdita per $y=1$.}
+\TestoACQ{943.5}{565}{Verificare il risultato sommando i due contributi delle porte e spiegare da dove venga il fattore $1/2$ nella derivata di ciascun angolo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Usare $\sin(\pi/4)=\sqrt2/2$.\quad \hyperlink{m20-027}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Sul segmento fra l’origine e $A$ scegliamo $x=(1/2,1/2)$ e manteniamo $\theta=\pi/4$.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-027] — Soluzione 2. La scala degli angoli
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA PERDITA}
+\pdfbookmark[1]{Soluzione 2. La scala degli angoli}{m20.book27}
+\begin{frame}[label=m20-027]{Soluzione 2. La scala degli angoli}
+\begin{PaginaACQ}
+\IntestazioneACQ{27}
+\TitoloACQ{Le coordinate dimezzate danno $f=\sin^2(\theta/2)=(1-\cos\theta)/2$.}
+\TestoACQ{334.5}{563}{Risultano $f=(2-\sqrt2)/4\simeq0{,}14645$ e $f'=\sin\theta/2=\sqrt2/4$. Il prodotto $(f-1)f'$ dà circa $-0{,}30178$.}
+\TestoACQ{943.5}{565}{Qui $\alpha_i=3\pi/8$ e $\partial_\theta\alpha_i=-1/2$. Ciascuna porta contribuisce $(1/2)\sin(3\pi/8)\cos(3\pi/8)=\sqrt2/8$. Due contributi danno $\sqrt2/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Sulla diagonale i gradienti cambiano anche quando l’etichetta rimane la stessa.\quad \hyperlink{m20-026}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Le coordinate dimezzate danno $f=\sin^2(\theta/2)=(1-\cos\theta)/2$.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 03 — LE MISURE E I DATI
+% SLIDE [m20-028] — Una media stimata con misure ripetute
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[0]{Una media stimata con misure ripetute}{m20.book28}
+\begin{frame}[label=m20-028]{Una media stimata con misure ripetute}
+\begin{PaginaACQ}
+\IntestazioneACQ{28}
+\TitoloACQ{Finora ogni media era nota esattamente. Prepariamo ora lo stato da capo per ciascuna delle $S$ misure.}
+\TestoACQ{373}{640}{Se $K$ degli esiti valgono $+1$, gli altri $S-K$ valgono $-1$. La media campionaria è $\hat f=2K/S-1$. Se le prove sono indipendenti e identiche, la sua varianza è $(1-f^2)/S$, poiché ogni quadrato vale uno.}
+\Grafico{m20:shots}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In $A$ con $f=0{,}5$ e $S=100$ lo scarto tipo della media è $\sqrt{0{,}75/100}\simeq0{,}0866$.}}
+\end{PaginaACQ}
+\note{Finora ogni media era nota esattamente. Prepariamo ora lo stato da capo per ciascuna delle $S$ misure.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-029] — Cinque serie di conteggi
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{Cinque serie di conteggi}{m20.book29}
+\begin{frame}[label=m20-029]{Cinque serie di conteggi}
+\begin{PaginaACQ}
+\IntestazioneACQ{29}
+\TitoloACQ{Immaginiamo cento misure per configurazione in $A$, sempre con $\theta=\pi/4$.}
+\TestoACQ{334.5}{563}{La riga $0$ riguarda il circuito iniziale. Nelle altre righe l’indice identifica la porta traslata e il segno indica il verso della traslazione del suo angolo. Contiamo le due parità separatamente.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$i$} & \blu{$K$} & \blu{$S-K$} & \blu{$\hat F$}\\\midrule
+$0$ & $77$ & $23$ & $0{,}54$\\
+$1+$ & $24$ & $76$ & $-0{,}52$\\
+$1-$ & $74$ & $26$ & $0{,}48$\\
+$2+$ & $28$ & $72$ & $-0{,}44$\\
+$2-$ & $78$ & $22$ & $0{,}56$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Sono conteggi ipotetici. Per esempio nella riga $1+$ la media è $(24-76)/100=-0{,}52$.}}
+\end{PaginaACQ}
+\note{Immaginiamo cento misure per configurazione in $A$, sempre con $\theta=\pi/4$.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-030] — Dal registro di misura al gradiente
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{Dal registro di misura al gradiente}{m20.book30}
+\begin{frame}[label=m20-030]{Dal registro di misura al gradiente}
+\begin{PaginaACQ}
+\IntestazioneACQ{30}
+\TitoloACQ{I coefficienti $-x_i$ cambiano il segno delle due semidifferenze.}
+\TestoACQ{334.5}{563}{Per la prima porta abbiamo $-(-0{,}52-0{,}48)/2=0{,}50$. Per la seconda, $-(-0{,}44-0{,}56)/2=0{,}50$. La somma è esattamente uno in questo campione.}
+\TestoACQ{943.5}{565}{La prima riga dà $\hat f=2(77/100)-1=0{,}54$. La stima del gradiente della perdita è dunque $(0{,}54-1)\cdot1=-0{,}46$. Con passo $0{,}2$ aumenteremmo l’angolo di $0{,}092$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le cinque serie richiedono $500$ preparazioni. Il calcolo analitico suggeriva un aumento di $0{,}1$.}}
+\end{PaginaACQ}
+\note{I coefficienti $-x_i$ cambiano il segno delle due semidifferenze.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-031] — L’incertezza del prodotto
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{L’incertezza del prodotto}{m20.book31}
+\begin{frame}[label=m20-031]{L’incertezza del prodotto}
+\begin{PaginaACQ}
+\IntestazioneACQ{31}
+\TitoloACQ{In questo esempio le quattro medie traslate hanno tutte varianza $v=0{,}75/100$.}
+\TestoACQ{334.5}{563}{Ciascuna entra con coefficiente di modulo $1/2$. Per serie indipendenti la varianza di $\hat f'$ vale $4v/4=v$. Anche $\hat f-1$ ha varianza $v$ e, usando nuove prove, è indipendente da $\hat f'$.}
+\TestoACQ{943.5}{565}{Per due variabili indipendenti $X,Y$, si ha $E[X^2Y^2]=E[X^2]E[Y^2]$. Togliendo il quadrato della media del prodotto, qui rimane $v^2+v(1^2+0{,}5^2)=0{,}00943125$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La stima del gradiente ha media $-0{,}5$ e scarto tipo circa $0{,}0971$.}}
+\end{PaginaACQ}
+\note{In questo esempio le quattro medie traslate hanno tutte varianza $v=0{,}75/100$.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-032] — La distorsione nella stima della perdita
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{La distorsione nella stima della perdita}{m20.book32}
+\begin{frame}[label=m20-032]{La distorsione nella stima della perdita}
+\begin{PaginaACQ}
+\IntestazioneACQ{32}
+\TitoloACQ{La stessa indipendenza spiega perché convenga fare attenzione al quadrato di una media stimata.}
+\TestoACQ{334.5}{563}{Scriviamo $\hat f=f+\epsilon$, con $E[\epsilon]=0$ e $E[\epsilon^2]=v$. Espandendo $(\hat f-y)^2/2$, il termine misto ha media nulla e rimane un eccesso medio pari a $v/2$.}
+\TestoACQ{943.5}{565}{Con cento misure la perdita attesa così calcolata è $0{,}125+0{,}00375=0{,}12875$. In alternativa, due medie indipendenti $F_1,F_2$ danno $E[(F_1-y)(F_2-y)]/2=\ell$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La correzione riguarda la media su molte ripetizioni. Un singolo prodotto può ancora discostarsi da $\ell$.}}
+\end{PaginaACQ}
+\note{La stessa indipendenza spiega perché convenga fare attenzione al quadrato di una media stimata.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-033] — Il ritorno ai dati del Modulo 17
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{Il ritorno ai dati del Modulo 17}{m20.book33}
+\begin{frame}[label=m20-033]{Il ritorno ai dati del Modulo 17}
+\begin{PaginaACQ}
+\IntestazioneACQ{33}
+\TitoloACQ{Separiamo ora la variabilità del campione da quella delle misure usando medie di circuito esatte.}
+\TestoACQ{373}{640}{Con PCG64 di NumPy, per ogni seme da $2026$ a $2045$ generiamo $400$ coppie indipendenti uniformi nel quadrato. Altri $400$ numeri uniformi in $[0,1)$ invertono il segno dell’etichetta quando sono inferiori a $0{,}1$.}
+\Grafico{m20:split}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’ordine di generazione fissa la divisione dei dati. Le ultime $80$ coppie restano escluse dalle scelte.}}
+\end{PaginaACQ}
+\note{Separiamo ora la variabilità del campione da quella delle misure usando medie di circuito esatte.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-034] — La scelta del numero di passi
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{La scelta del numero di passi}{m20.book34}
+\begin{frame}[label=m20-034]{La scelta del numero di passi}
+\begin{PaginaACQ}
+\IntestazioneACQ{34}
+\TitoloACQ{Sulle prime $240$ righe calcoliamo la media dei prodotti $(f-y)f'$ e sottraiamo $0{,}2$ volte questa media.}
+\TestoACQ{334.5}{563}{Partiamo da $\pi/4$ e conserviamo l’angolo dopo $0,1,5,20,60$ passi. Valutiamo i cinque candidati sulle $80$ righe successive scegliendo la perdita media più bassa e, a parità, il passo più precoce.}
+\TestoACQ{943.5}{565}{Per il seme $2026$ prevale il passo $60$, con $\theta\simeq1{,}92423$ e perdita di validazione $0{,}34467$. Anche le altre diciannove prove scelgono l’ultimo candidato.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Che il minimo cada all’estremo della griglia lascia aperta la possibilità di migliorare ancora.}}
+\end{PaginaACQ}
+\note{Sulle prime $240$ righe calcoliamo la media dei prodotti $(f-y)f'$ e sottraiamo $0{,}2$ volte questa media.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-035] — La prova sugli ottanta punti accantonati
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{La prova sugli ottanta punti accantonati}{m20.book35}
+\begin{frame}[label=m20-035]{La prova sugli ottanta punti accantonati}
+\begin{PaginaACQ}
+\IntestazioneACQ{35}
+\TitoloACQ{Confrontiamo il modello iniziale e quello scelto sugli stessi punti, senza ulteriori aggiornamenti.}
+\TestoACQ{373}{640}{Per il seme $2026$ la perdita passa da $0{,}43696$ a $0{,}39999$. Entrambi i modelli classificano correttamente $69$ punti su $80$, cioè l’$86{,}25\%$.}
+\Grafico{m20:pairs}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ciascun segmento unisce le perdite di prova prima e dopo l’addestramento per un singolo seme.}}
+\end{PaginaACQ}
+\note{Confrontiamo il modello iniziale e quello scelto sugli stessi punti, senza ulteriori aggiornamenti.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-036] — La frontiera di decisione rimane fissa
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{La frontiera di decisione rimane fissa}{m20.book36}
+\begin{frame}[label=m20-036]{La frontiera di decisione rimane fissa}
+\begin{PaginaACQ}
+\IntestazioneACQ{36}
+\TitoloACQ{Per tutte le traiettorie osservate vale $0<\theta<\pi$ dall’inizio alla fine.}
+\TestoACQ{373}{640}{Nell’intervallo $[-1,1]$ il seno di $\theta x_i$ ha il segno di $x_i$. Pertanto il segno del prodotto dei seni coincide con quello di $x_1x_2$. Sugli assi assegniamo lo zero alla classe negativa.}
+\Grafico{m20:boundary}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La rete modifica il valore assoluto del punteggio nei quadranti senza spostarne i confini.}}
+\end{PaginaACQ}
+\note{Per tutte le traiettorie osservate vale $0<\theta<\pi$ dall’inizio alla fine.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-037] — La media delle differenze appaiate
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{La media delle differenze appaiate}{m20.book37}
+\begin{frame}[label=m20-037]{La media delle differenze appaiate}
+\begin{PaginaACQ}
+\IntestazioneACQ{37}
+\TitoloACQ{In ciascuna prova sottraiamo alla perdita iniziale quella finale e poi facciamo la media sui venti semi.}
+\TestoACQ{334.5}{563}{Le medie sono $0{,}40254$ e $0{,}27100$. Dai valori prima dell’arrotondamento risulta una riduzione media di $0{,}13155$, con deviazione standard campionaria delle differenze pari a $0{,}03122$.}
+\TestoACQ{943.5}{565}{L’accuratezza media è in entrambi i casi $91{,}1875\%$. Una valutazione classica del prodotto di seni riproduce le stesse previsioni, così come la CNOT con lettura sul bersaglio.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il confronto misura l’effetto dell’addestramento della scala su questi dati simulati.}}
+\end{PaginaACQ}
+\note{In ciascuna prova sottraiamo alla perdita iniziale quella finale e poi facciamo la media sui venti semi.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-038] — Esercizio 3. Una stima con quattrocento misure
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{Esercizio 3. Una stima con quattrocento misure}{m20.book38}
+\begin{frame}[label=m20-038]{Esercizio 3. Una stima con quattrocento misure}
+\begin{PaginaACQ}
+\IntestazioneACQ{38}
+\TitoloACQ{Torniamo al vertice $A$ e quadruplichiamo il numero di misure di ciascuna delle cinque serie.}
+\TestoACQ{334.5}{563}{Con $f=0{,}5$ calcolare la nuova varianza della media e la distorsione della perdita calcolata con il quadrato di una sola stima.}
+\TestoACQ{943.5}{565}{Due serie indipendenti danno $K_1=308$ e $K_2=292$ esiti positivi su $400$ prove ciascuna. Stimare la perdita con il prodotto incrociato per $y=1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Confrontare con il valore analitico.\quad \hyperlink{m20-039}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Torniamo al vertice $A$ e quadruplichiamo il numero di misure di ciascuna delle cinque serie.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-039] — Soluzione 3. Le due serie indipendenti
+\renewcommand{\ParteCorrente}{LE MISURE E I DATI}
+\pdfbookmark[1]{Soluzione 3. Le due serie indipendenti}{m20.book39}
+\begin{frame}[label=m20-039]{Soluzione 3. Le due serie indipendenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{39}
+\TitoloACQ{Quadruplicare il numero di prove dimezza lo scarto tipo e divide per quattro la varianza.}
+\TestoACQ{334.5}{563}{La varianza vale $0{,}75/400=0{,}001875$. La distorsione media di pagina 32 scende a $0{,}001875/2=0{,}0009375$.}
+\TestoACQ{943.5}{565}{Le due medie sono $616/400-1=0{,}54$ e $584/400-1=0{,}46$. Il prodotto degli scarti diviso per due vale $(-0{,}46)(-0{,}54)/2=0{,}1242$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Lo scarto da $0{,}125$ è $-0{,}0008$ in questa coppia di serie.\quad \hyperlink{m20-038}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Quadruplicare il numero di prove dimezza lo scarto tipo e divide per quattro la varianza.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 04 — I METODI DI OTTIMIZZAZIONE
+% SLIDE [m20-040] — La discesa lungo la tangente
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[0]{La discesa lungo la tangente}{m20.book40}
+\begin{frame}[label=m20-040]{La discesa lungo la tangente}
+\begin{PaginaACQ}
+\IntestazioneACQ{40}
+\TitoloACQ{Per capire la scelta del passo torniamo alla perdita media sui soli vertici, senza rumore.}
+\TestoACQ{373}{640}{Per un incremento piccolo $h$ la variazione di perdita è circa $hL'(\theta)$. Scegliendo $h=-\eta L'(\theta)$ con $\eta>0$ prevediamo una variazione pari a $-\eta(L')^2$.}
+\Grafico{m20:tangent}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $\eta=0{,}2$ la tangente prevede $0{,}125-0{,}05=0{,}075$. La curva dà $0{,}08027$.}}
+\end{PaginaACQ}
+\note{Per capire la scelta del passo torniamo alla perdita media sui soli vertici, senza rumore.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-041] — La seconda iterazione
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{La seconda iterazione}{m20.book41}
+\begin{frame}[label=m20-041]{La seconda iterazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{41}
+\TitoloACQ{Dopo lo spostamento occorre calcolare la pendenza nel nuovo punto.}
+\TestoACQ{334.5}{563}{Con $\theta_1\simeq0{,}88540$ il residuo in $A$ vale $-0{,}40067$. La derivata della previsione è $\sin(2\theta_1)=\cos(0{,}2)\simeq0{,}98007$. Il prodotto dà $-0{,}39268$.}
+\TestoACQ{943.5}{565}{Sottraiamo $0{,}2(-0{,}39268)$ e arriviamo a $\theta_2\simeq0{,}96393$. Con i valori non arrotondati troviamo $f\simeq0{,}67477$ e $L\simeq0{,}05289$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La pendenza in valore assoluto è già minore che alla prima iterazione.}}
+\end{PaginaACQ}
+\note{Dopo lo spostamento occorre calcolare la pendenza nel nuovo punto.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-042] — Un passo oltre il minimo
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{Un passo oltre il minimo}{m20.book42}
+\begin{frame}[label=m20-042]{Un passo oltre il minimo}
+\begin{PaginaACQ}
+\IntestazioneACQ{42}
+\TitoloACQ{La tangente approssima la curva solo in un intorno del punto in cui si calcola la derivata.}
+\TestoACQ{373}{640}{Se alla prima iterazione avessimo scelto $\eta=4$, avremmo aggiunto $2$ radianti, raggiungendo $\theta\simeq2{,}78540$. La perdita sarebbe salita fino a $0{,}38579$.}
+\Grafico{m20:overshoot}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il segno della derivata indica un verso locale di discesa e non determina la lunghezza del passo.}}
+\end{PaginaACQ}
+\note{La tangente approssima la curva solo in un intorno del punto in cui si calcola la derivata.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-043] — Il gradiente stocastico su due dati
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{Il gradiente stocastico su due dati}{m20.book43}
+\begin{frame}[label=m20-043]{Il gradiente stocastico su due dati}
+\begin{PaginaACQ}
+\IntestazioneACQ{43}
+\TitoloACQ{Affianchiamo al vertice $A$ il punto $H=(1/2,1/2)$ di pagina 27, con uguale peso.}
+\TestoACQ{334.5}{563}{A $\pi/4$ i gradienti individuali sono $-0{,}5$ e $-0{,}30178$. Scegliendone uno a caso con probabilità $1/2$ stimiamo senza distorsione la loro media, pari a circa $-0{,}40089$.}
+\TestoACQ{943.5}{565}{Il passo con $\eta=0{,}2$ aumenta l’angolo di $0{,}10000$ o di $0{,}06036$. L’incremento medio $0{,}08018$ coincide con il passo sull’intera coppia.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’estrazione casuale dei dati introduce variabilità anche con medie quantistiche esatte.}}
+\end{PaginaACQ}
+\note{Affianchiamo al vertice $A$ il punto $H=(1/2,1/2)$ di pagina 27, con uguale peso.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-044] — La dimensione del campione per passo
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{La dimensione del campione per passo}{m20.book44}
+\begin{frame}[label=m20-044]{La dimensione del campione per passo}
+\begin{PaginaACQ}
+\IntestazioneACQ{44}
+\TitoloACQ{Con estrazioni indipendenti e con reinserimento, la media di $m$ gradienti divide per $m$ la varianza individuale.}
+\TestoACQ{334.5}{563}{Per i due dati di pagina 43 gli scarti dalla media sono circa $\pm0{,}09911$. La varianza è dunque $0{,}09911^2\simeq0{,}00982$. Con quattro estrazioni lo scarto tipo scende a $0{,}04956$.}
+\TestoACQ{943.5}{565}{Se invece includiamo una volta ciascuno dei due punti, la media coincide esattamente con quella cercata. L’eventuale incertezza della misura di ogni circuito resta da valutare separatamente.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel seguito indichiamo con $g_t$ il gradiente disponibile al passo $t$.}}
+\end{PaginaACQ}
+\note{Con estrazioni indipendenti e con reinserimento, la media di $m$ gradienti divide per $m$ la varianza individuale.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-045] — La memoria dei gradienti precedenti
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{La memoria dei gradienti precedenti}{m20.book45}
+\begin{frame}[label=m20-045]{La memoria dei gradienti precedenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{45}
+\TitoloACQ{Il metodo con quantità di moto conserva una parte della direzione accumulata nei passi precedenti.}
+\TestoACQ{334.5}{563}{Fissiamo $v_0=0$ e $v_t=0{,}9v_{t-1}+g_t$. Sui vertici $v_1=-0{,}5$, quindi con $\theta_t=\theta_{t-1}-0{,}2v_t$ ritroviamo $\theta_1\simeq0{,}88540$.}
+\TestoACQ{943.5}{565}{Poi $v_2=0{,}9(-0{,}5)-0{,}39268=-0{,}84268$. Il secondo incremento è circa $0{,}16854$ e l’angolo sale a $1{,}05393$, contro $0{,}96393$ senza memoria.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se il gradiente cambia segno, la componente accumulata può prolungare il moto nel verso precedente.}}
+\end{PaginaACQ}
+\note{Il metodo con quantità di moto conserva una parte della direzione accumulata nei passi precedenti.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-046] — Le due medie mobili di Adam
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{Le due medie mobili di Adam}{m20.book46}
+\begin{frame}[label=m20-046]{Le due medie mobili di Adam}
+\begin{PaginaACQ}
+\IntestazioneACQ{46}
+\TitoloACQ{Adam adatta la scala del passo a ogni coordinata usando anche i quadrati dei gradienti.}
+\TestoACQ{334.5}{563}{Con $m_0=v_0=0$ ridefiniamo $v_t$ come secondo momento grezzo e scegliamo \[m_t=0{,}9m_{t-1}+0{,}1g_t,\]\[v_t=0{,}99v_{t-1}+0{,}01g_t^2.\]}
+\TestoACQ{943.5}{565}{Al passo $t$ i pesi sommano a $1-0{,}9^t$ e $1-0{,}99^t$. Dividendo le rispettive medie per queste somme definiamo $\hat m_t$ e $\hat v_t$, correggendo l’effetto dell’avvio da zero.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il secondo momento grezzo include il quadrato della media.}}
+\end{PaginaACQ}
+\note{Adam adatta la scala del passo a ogni coordinata usando anche i quadrati dei gradienti.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-047] — La normalizzazione del primo passo
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{La normalizzazione del primo passo}{m20.book47}
+\begin{frame}[label=m20-047]{La normalizzazione del primo passo}
+\begin{PaginaACQ}
+\IntestazioneACQ{47}
+\TitoloACQ{Scegliamo per Adam un passo base $0{,}1$ affinché il primo spostamento sia confrontabile con quello di pagina 40.}
+\TestoACQ{334.5}{563}{Per $g_1=-0{,}5$ abbiamo $m_1=-0{,}05$ e $v_1=0{,}0025$. Dividendo per $0{,}1$ e $0{,}01$ ricaviamo $\hat m_1=-0{,}5$ e $\hat v_1=0{,}25$.}
+\TestoACQ{943.5}{565}{L’incremento è \[-0{,}1\frac{\hat m_1}{\sqrt{\hat v_1}+10^{-8}}\simeq0{,}1.\] Il piccolo addendo evita la divisione per zero quando tutti i gradienti sono nulli.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’angolo iniziale aumenta di circa un decimo di radiante.}}
+\end{PaginaACQ}
+\note{Scegliamo per Adam un passo base $0{,}1$ affinché il primo spostamento sia confrontabile con quello di pagina 40.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-048] — Il secondo passo adattivo
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{Il secondo passo adattivo}{m20.book48}
+\begin{frame}[label=m20-048]{Il secondo passo adattivo}
+\begin{PaginaACQ}
+\IntestazioneACQ{48}
+\TitoloACQ{A meno degli arrotondamenti ritroviamo $g_2=-0{,}39268$, ma ora contano entrambe le medie.}
+\TestoACQ{334.5}{563}{Il numeratore prima della correzione è $0{,}9(-0{,}05)+0{,}1g_2\simeq-0{,}08427$. Per il secondo momento ricaviamo $0{,}99(0{,}0025)+0{,}01g_2^2\simeq0{,}004017$.}
+\TestoACQ{943.5}{565}{Dividendo per $0{,}19$ e $0{,}0199$ troviamo $-0{,}44352$ e $0{,}20186$. La formula precedente dà $\theta_2\simeq0{,}98411$ e $L\simeq0{,}04696$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Due iterazioni sulla stessa curva illustrano il meccanismo e non bastano a ordinare i metodi.}}
+\end{PaginaACQ}
+\note{A meno degli arrotondamenti ritroviamo $g_2=-0{,}39268$, ma ora contano entrambe le medie.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-049] — Due parametri indipendenti
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{Due parametri indipendenti}{m20.book49}
+\begin{frame}[label=m20-049]{Due parametri indipendenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{49}
+\TitoloACQ{Assegniamo ai fili scale distinte $a,b$ e studiamo la perdita in $A$ attorno ad $a=b=\pi/4$.}
+\TestoACQ{373}{640}{Ora $f=\sin a\sin b$. La derivata rispetto ad $a$ vale $\cos a\sin b=1/2$. L’altra è $\sin a\cos b=1/2$. Moltiplicando per il residuo $-1/2$ troviamo $\nabla L=(-1/4,-1/4)$.}
+\Grafico{m20:arrows}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Lungo la direzione $(1,1)$ la derivata è la somma delle componenti, lungo $(1,-1)$ è nulla.}}
+\end{PaginaACQ}
+\note{Assegniamo ai fili scale distinte $a,b$ e studiamo la perdita in $A$ attorno ad $a=b=\pi/4$.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% SLIDE [m20-050] — La perturbazione simultanea di SPSA
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{La perturbazione simultanea di SPSA}{m20.book50}
+\begin{frame}[label=m20-050]{La perturbazione simultanea di SPSA}
+\begin{PaginaACQ}
+\IntestazioneACQ{50}
+\TitoloACQ{Per stimare tutte le componenti con due costi, SPSA estrae segni indipendenti ed equiprobabili $\Delta_i=\pm1$.}
+\TestoACQ{334.5}{563}{Scrivendo $w=(a,b)$ e scegliendo $c>0$ misuriamo $L_\pm=L(w\pm c\Delta)$. Per ciascuna componente usiamo \[\hat g_i=\frac{L_+-L_-}{2c\Delta_i}.\]}
+\TestoACQ{943.5}{565}{Al primo ordine il numeratore è $2c\sum_j g_j\Delta_j$. Dividendo, il termine cercato è $g_i$ e gli altri contengono $\Delta_i\Delta_j$, di media nulla per $i\ne j$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con derivate terze limitate l’errore nella media è dell’ordine di $c^2$.}}
+\end{PaginaACQ}
+\note{Per stimare tutte le componenti con due costi, SPSA estrae segni indipendenti ed equiprobabili $\Delta_i=\pm1$.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% SLIDE [m20-051] — Le due direzioni di perturbazione
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{Le due direzioni di perturbazione}{m20.book51}
+\begin{frame}[label=m20-051]{Le due direzioni di perturbazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{51}
+\TitoloACQ{Scegliamo $c=0{,}1$ e partiamo dalla coppia simmetrica di pagina 49.}
+\TestoACQ{334.5}{563}{Con $\Delta=(1,1)$ le perdite sono $0{,}08027$ e $0{,}17960$. La differenza divisa per $0{,}2$ dà circa $-0{,}49667$ per entrambe le componenti. Cambiando tutti e due i segni il rapporto resta uguale.}
+\TestoACQ{943.5}{565}{Con $\Delta=(1,-1)$ le due coppie di angoli sono scambiate. Per simmetria $L_+=L_-$ e la stima è nulla, come per $(-1,1)$. La media sui quattro casi è circa $-0{,}24834$ per componente.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il valore esatto è $-0{,}25$. La singola direzione può dare una stima assai lontana dalla media.}}
+\end{PaginaACQ}
+\note{Scegliamo $c=0{,}1$ e partiamo dalla coppia simmetrica di pagina 49.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% SLIDE [m20-052] — Il costo di ridurre la perturbazione
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{Il costo di ridurre la perturbazione}{m20.book52}
+\begin{frame}[label=m20-052]{Il costo di ridurre la perturbazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{52}
+\TitoloACQ{Supponiamo che ciascuna delle due perdite osservate abbia rumore indipendente di varianza $\sigma^2$.}
+\TestoACQ{373}{640}{La loro differenza ha varianza $2\sigma^2$. La divisione per $2c\Delta_i$ lascia un contributo $\sigma^2/(2c^2)$ alla varianza condizionata alla direzione.}
+\Grafico{m20:spsa}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $\sigma=0{,}01$, dimezzando $c$ da $0{,}1$ a $0{,}05$ la varianza passa da $0{,}005$ a $0{,}02$.}}
+\end{PaginaACQ}
+\note{Supponiamo che ciascuna delle due perdite osservate abbia rumore indipendente di varianza $\sigma^2$.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% SLIDE [m20-053] — Esercizio 4. Il costo di un aggiornamento
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{Esercizio 4. Il costo di un aggiornamento}{m20.book53}
+\begin{frame}[label=m20-053]{Esercizio 4. Il costo di un aggiornamento}
+\begin{PaginaACQ}
+\IntestazioneACQ{53}
+\TitoloACQ{Consideriamo dieci angoli indipendenti, ciascuno in una sola rotazione, e un solo dato.}
+\TestoACQ{334.5}{563}{Per il gradiente della perdita quadratica stimiamo la media iniziale e le due traslazioni di ogni porta. Ogni configurazione richiede $200$ preparazioni. Calcolare il totale.}
+\TestoACQ{943.5}{565}{Per SPSA usiamo invece cinque direzioni, con due perdite per direzione. Ogni perdita usa due serie da $200$ prove per il prodotto di pagina 32. Confrontare i costi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Contare le preparazioni effettive.\quad \hyperlink{m20-054}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Consideriamo dieci angoli indipendenti, ciascuno in una sola rotazione, e un solo dato.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% SLIDE [m20-054] — Soluzione 4. Configurazioni e preparazioni
+\renewcommand{\ParteCorrente}{I METODI DI OTTIMIZZAZIONE}
+\pdfbookmark[1]{Soluzione 4. Configurazioni e preparazioni}{m20.book54}
+\begin{frame}[label=m20-054]{Soluzione 4. Configurazioni e preparazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{54}
+\TitoloACQ{Il numero delle configurazioni e il numero delle copie dello stato rispondono a esigenze diverse.}
+\TestoACQ{334.5}{563}{Il metodo delle traslazioni richiede $1+2(10)=21$ configurazioni e $21(200)=4200$ preparazioni. La media iniziale serve a tutte le componenti.}
+\TestoACQ{943.5}{565}{Per SPSA calcoliamo $5(2)=10$ perdite per un totale di $10(2)(200)=4000$ preparazioni. Il risparmio è di $200$ preparazioni con queste scelte.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per confrontare la precisione occorre conoscere anche la dispersione delle stime.\quad \hyperlink{m20-053}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Il numero delle configurazioni e il numero delle copie dello stato rispondono a esigenze diverse.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% CAPITOLO 05 — LA GEOMETRIA DEGLI STATI
+% SLIDE [m20-055] — La distanza percorsa dallo stato
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[0]{La distanza percorsa dallo stato}{m20.book55}
+\begin{frame}[label=m20-055]{La distanza percorsa dallo stato}
+\begin{PaginaACQ}
+\IntestazioneACQ{55}
+\TitoloACQ{Finora abbiamo misurato un passo in radianti. Angoli diversi possono però produrre lo stesso stato fisico.}
+\TestoACQ{373}{640}{Per stati puri normalizzati confrontiamo i raggi mediante $d=\arccos\lvert\ip{\psi}{\phi}\rvert$. Se gli stati differiscono solo per una fase globale, il modulo è uno e la distanza è nulla.}
+\Grafico{m20:dist}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per due rotazioni reali separate da $h$ con $\lvert h\rvert\leq\pi$ si ha $d=\lvert h\rvert/2$.}}
+\end{PaginaACQ}
+\note{Finora abbiamo misurato un passo in radianti. Angoli diversi possono però produrre lo stesso stato fisico.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-056] — La componente ortogonale del differenziale
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{La componente ortogonale del differenziale}{m20.book56}
+\begin{frame}[label=m20-056]{La componente ortogonale del differenziale}
+\begin{PaginaACQ}
+\IntestazioneACQ{56}
+\TitoloACQ{Usiamo il prodotto interno $\ip{u}{v}=u^\dagger v$ e indichiamo con $d\psi$ la variazione al primo ordine.}
+\TestoACQ{334.5}{563}{La normalizzazione impone $2\operatorname{Re}\ip{\psi}{d\psi}=0$. La componente parallela $\ket\psi\ip{\psi}{d\psi}$ descrive dunque una variazione di fase.}
+\TestoACQ{943.5}{565}{Sottraendo la proiezione e calcolando la norma al quadrato otteniamo \[ds^2=\ip{d\psi}{d\psi}-\lvert\ip{\psi}{d\psi}\rvert^2.\] È la metrica di Fubini e Study nella convenzione di pagina 55.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Infatti la componente ortogonale ha norma $\sin d$, che al primo ordine coincide con $d$.}}
+\end{PaginaACQ}
+\note{Usiamo il prodotto interno $\ip{u}{v}=u^\dagger v$ e indichiamo con $d\psi$ la variazione al primo ordine.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-057] — La matrice della metrica
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{La matrice della metrica}{m20.book57}
+\begin{frame}[label=m20-057]{La matrice della metrica}
+\begin{PaginaACQ}
+\IntestazioneACQ{57}
+\TitoloACQ{Se $w$ raccoglie i parametri reali, scriviamo $\ket{d\psi}=\sum_i\ket{\partial_i\psi}\,dw_i$.}
+\TestoACQ{334.5}{563}{Sostituendo troviamo $ds^2=dw^\mathsf T G\,dw$. Il coefficiente $G_{ij}$ è la parte reale di \[\ip{\partial_i\psi}{\partial_j\psi}-\ip{\partial_i\psi}{\psi}\ip{\psi}{\partial_j\psi}.\]}
+\TestoACQ{943.5}{565}{Per una pura fase $\ket{\psi(t)}=e^{it}\ket{\psi_0}$ la derivata è $i\ket\psi$. I due termini diagonali valgono $1$ e $(-i)i=1$. La loro differenza è zero.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con questa convenzione, per stati puri la matrice di informazione quantistica di Fisher è $4G$.}}
+\end{PaginaACQ}
+\note{Se $w$ raccoglie i parametri reali, scriviamo $\ket{d\psi}=\sum_i\ket{\partial_i\psi}\,dw_i$.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-058] — La metrica delle rotazioni reali
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{La metrica delle rotazioni reali}{m20.book58}
+\begin{frame}[label=m20-058]{La metrica delle rotazioni reali}
+\begin{PaginaACQ}
+\IntestazioneACQ{58}
+\TitoloACQ{Deriviamo il vettore $\ket{u(\alpha)}=(\cos(\alpha/2),\sin(\alpha/2))^\mathsf T$.}
+\TestoACQ{334.5}{563}{Il vettore derivato è $(-s,c)^\mathsf T/2$. Il prodotto interno con lo stato vale $(-cs+sc)/2=0$. La norma al quadrato è $(s^2+c^2)/4=1/4$.}
+\TestoACQ{943.5}{565}{Per i due fattori indipendenti in $A$, il termine misto contiene $\ip{u'}{u}\ip{u}{u'}=0$. I due segni negativi delle derivate degli angoli scompaiono sulla diagonale. Segue $G=I_2/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una CNOT fissa conserva i prodotti interni e quindi anche questa metrica.}}
+\end{PaginaACQ}
+\note{Deriviamo il vettore $\ket{u(\alpha)}=(\cos(\alpha/2),\sin(\alpha/2))^\mathsf T$.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-059] — Il vincolo di un parametro comune
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{Il vincolo di un parametro comune}{m20.book59}
+\begin{frame}[label=m20-059]{Il vincolo di un parametro comune}
+\begin{PaginaACQ}
+\IntestazioneACQ{59}
+\TitoloACQ{Se $a=b=\theta$, i due incrementi sono uguali e il vettore tangente nei parametri è $(1,1)^\mathsf T$.}
+\TestoACQ{373}{640}{Sul vertice $A$ la forma quadratica vale $(d\theta)^2/4+(d\theta)^2/4$. Quindi $G_\theta=1/2$. In figura la diagonale incontra la circonferenza degli incrementi di uguale costo.}
+\Grafico{m20:metric}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In un punto generico i fattori $-x_i$ danno $G_\theta(x)=(x_1^2+x_2^2)/4$.}}
+\end{PaginaACQ}
+\note{Se $a=b=\theta$, i due incrementi sono uguali e il vettore tangente nei parametri è $(1,1)^\mathsf T$.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-060] — Una metrica per più ingressi
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{Una metrica per più ingressi}{m20.book60}
+\begin{frame}[label=m20-060]{Una metrica per più ingressi}
+\begin{PaginaACQ}
+\IntestazioneACQ{60}
+\TitoloACQ{Per assegnare lo stesso peso agli esempi possiamo mediare le metriche dei singoli stati preparati.}
+\TestoACQ{334.5}{563}{Per $A$ abbiamo $G_A=1/2$. In $H=(1/2,1/2)$ la metrica è $G_H=(1/4+1/4)/4=1/8$. La media è $\bar G=(1/2+1/8)/2=5/16$.}
+\TestoACQ{943.5}{565}{Con il gradiente medio di pagina 43, $-0{,}40089$, il rapporto fra gradiente e metrica è circa $-0{,}40089(16/5)=-1{,}28285$. Stiamo misurando la media delle distanze infinitesime al quadrato.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La metrica di una miscela di stati richiederebbe una costruzione distinta.}}
+\end{PaginaACQ}
+\note{Per assegnare lo stesso peso agli esempi possiamo mediare le metriche dei singoli stati preparati.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-061] — Il gradiente naturale quantistico
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{Il gradiente naturale quantistico}{m20.book61}
+\begin{frame}[label=m20-061]{Il gradiente naturale quantistico}
+\begin{PaginaACQ}
+\IntestazioneACQ{61}
+\TitoloACQ{Cerchiamo l’incremento $h$ che riduce la perdita lineare pagando un costo per la distanza fra gli stati.}
+\TestoACQ{334.5}{563}{Posto $g=\nabla L$ e scelto $\eta>0$, minimizziamo \[g^\mathsf T h+\frac{h^\mathsf T G h}{2\eta}.\] Poiché $G$ è simmetrica, la derivata rispetto a $h$ è $g+Gh/\eta$.}
+\TestoACQ{943.5}{565}{Se $G$ è definita positiva esiste un unico minimo, dato dalla soluzione di $Gh=-\eta g$. In una dimensione con $G=1/2$ l’incremento è $-2\eta g$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La metrica modifica il costo di uno spostamento in ciascuna direzione.}}
+\end{PaginaACQ}
+\note{Cerchiamo l’incremento $h$ che riduce la perdita lineare pagando un costo per la distanza fra gli stati.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-062] — Due passi a parità di coefficiente
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{Due passi a parità di coefficiente}{m20.book62}
+\begin{frame}[label=m20-062]{Due passi a parità di coefficiente}
+\begin{PaginaACQ}
+\IntestazioneACQ{62}
+\TitoloACQ{Confrontiamo sul quadrato la discesa ordinaria e quella naturale per $\eta=0{,}2$ e $g=-0{,}5$.}
+\TestoACQ{373}{640}{La prima aumenta l’angolo di $0{,}1$, la seconda di $0{,}1/(1/2)=0{,}2$. Sostituendo $\pi/4+0{,}2$ nella perdita troviamo $0{,}04660$, contro $0{,}08027$ del primo metodo.}
+\Grafico{m20:natural}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Qui la metrica è costante. Raddoppiare il passo ordinario produce esattamente lo stesso aggiornamento.}}
+\end{PaginaACQ}
+\note{Confrontiamo sul quadrato la discesa ordinaria e quella naturale per $\eta=0{,}2$ e $g=-0{,}5$.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-063] — Due parametri per una sola rotazione
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{Due parametri per una sola rotazione}{m20.book63}
+\begin{frame}[label=m20-063]{Due parametri per una sola rotazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{63}
+\TitoloACQ{Sostituiamo la rotazione di un filo con $R_y(b)R_y(a)=R_y(a+b)$ e poniamo $u=a+b$.}
+\TestoACQ{373}{640}{Le due derivate dello stato coincidono. Tutte le entrate della metrica valgono $1/4$ e \[G=\tfrac14\mat{1&1\\1&1}.\] Se aumentiamo $a$ e diminuiamo $b$ della stessa quantità, la somma resta fissa.}
+\Grafico{m20:null}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Gli autovalori nelle direzioni $(1,1)$ e $(1,-1)$ sono rispettivamente $1/2$ e $0$.}}
+\end{PaginaACQ}
+\note{Sostituiamo la rotazione di un filo con $R_y(b)R_y(a)=R_y(a+b)$ e poniamo $u=a+b$.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-064] — La soluzione di norma minima
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{La soluzione di norma minima}{m20.book64}
+\begin{frame}[label=m20-064]{La soluzione di norma minima}
+\begin{PaginaACQ}
+\IntestazioneACQ{64}
+\TitoloACQ{Supponiamo che la perdita dipenda solo da $u$ e che la sua derivata rispetto alla somma sia $-1/2$.}
+\TestoACQ{334.5}{563}{Per $\eta=0{,}2$ ciascuna riga di $Gh=-\eta g$ chiede $(h_a+h_b)/4=0{,}1$. Tutte le coppie con somma $0{,}4$ risolvono il sistema.}
+\TestoACQ{943.5}{565}{Scrivendo $h=(0{,}2+t,0{,}2-t)$ troviamo $\lVert h\rVert^2=0{,}08+2t^2$. La pseudoinversa sceglie $t=0$, annullando la componente nella direzione di autovalore nullo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’angolo totale cresce di $0{,}4$, come per una rotazione singola con metrica $1/4$.}}
+\end{PaginaACQ}
+\note{Supponiamo che la perdita dipenda solo da $u$ e che la sua derivata rispetto alla somma sia $-1/2$.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-065] — Esercizio 5. Una diagonale regolarizzata
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{Esercizio 5. Una diagonale regolarizzata}{m20.book65}
+\begin{frame}[label=m20-065]{Esercizio 5. Una diagonale regolarizzata}
+\begin{PaginaACQ}
+\IntestazioneACQ{65}
+\TitoloACQ{Aggiungiamo $\lambda I$ alla matrice di pagina 63 con $\lambda=0{,}1$.}
+\TestoACQ{334.5}{563}{Calcolare gli autovalori di $G+\lambda I$ e risolvere $(G+\lambda I)h=(0{,}1,0{,}1)^\mathsf T$. Confrontare lo spostamento di $u$ con quello di pagina 64.}
+\TestoACQ{943.5}{565}{Ripetere il calcolo aggiungendo al termine noto l’errore $(0{,}001,-0{,}001)^\mathsf T$. Stabilire quanto cambia la somma degli angoli.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Scomporre il termine noto nelle due direzioni ortogonali.\quad \hyperlink{m20-066}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Aggiungiamo $\lambda I$ alla matrice di pagina 63 con $\lambda=0{,}1$.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-066] — Soluzione 5. L’errore nella direzione nulla
+\renewcommand{\ParteCorrente}{LA GEOMETRIA DEGLI STATI}
+\pdfbookmark[1]{Soluzione 5. L’errore nella direzione nulla}{m20.book66}
+\begin{frame}[label=m20-066]{Soluzione 5. L’errore nella direzione nulla}
+\begin{PaginaACQ}
+\IntestazioneACQ{66}
+\TitoloACQ{L’aggiunta sposta gli autovalori a $0{,}5+0{,}1=0{,}6$ e $0+0{,}1=0{,}1$.}
+\TestoACQ{334.5}{563}{Il termine esatto è parallelo a $(1,1)$. Ciascuna componente di $h$ vale $0{,}1/0{,}6=1/6$. La somma aumenta di $1/3$ invece che di $0{,}4$.}
+\TestoACQ{943.5}{565}{L’errore è parallelo a $(1,-1)$ e viene diviso per $0{,}1$. I due incrementi cambiano di $+0{,}01$ e $-0{,}01$. La somma rimane $1/3$, benché i parametri si siano spostati.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Passiamo ora a un circuito la cui misura determina l’azione da compiere.\quad \hyperlink{m20-065}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{L’aggiunta sposta gli autovalori a $0{,}5+0{,}1=0{,}6$ e $0+0{,}1=0{,}1$.\par\medskip J. Stokes et al.. Gradiente naturale. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% CAPITOLO 06 — LE AZIONI E LE RICOMPENSE
+% SLIDE [m20-067] — Una scelta con ricompensa incerta
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[0]{Una scelta con ricompensa incerta}{m20.book67}
+\begin{frame}[label=m20-067]{Una scelta con ricompensa incerta}
+\begin{PaginaACQ}
+\IntestazioneACQ{67}
+\TitoloACQ{Nell’apprendimento per rinforzo l’agente osserva le conseguenze dell’azione che ha scelto.}
+\TestoACQ{373}{640}{In ogni prova sceglie $a=0$ oppure $a=1$. Il simulatore estrae una ricompensa $R$ pari a zero o uno, con probabilità di successo rispettivamente $0{,}2$ e $0{,}8$. Queste probabilità sono ignote all’agente.}
+\Grafico{m20:reward}
+\Conclusione{\adjustbox{max width=1138\ACQu}{È un problema a due alternative, detto bandit. La scelta non modifica le probabilità delle prove successive.}}
+\end{PaginaACQ}
+\note{Nell’apprendimento per rinforzo l’agente osserva le conseguenze dell’azione che ha scelto.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-068] — La politica come distribuzione di Born
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{La politica come distribuzione di Born}{m20.book68}
+\begin{frame}[label=m20-068]{La politica come distribuzione di Born}
+\begin{PaginaACQ}
+\IntestazioneACQ{68}
+\TitoloACQ{Chiamiamo politica la regola che assegna una probabilità a ogni azione disponibile.}
+\TestoACQ{373}{640}{Prepariamo un qubit in $R_y(\theta)\ket0$ e misuriamo nella base computazionale. Usiamo il bit come azione. Per $\theta\in[0,\pi]$ le probabilità sono $\pi_\theta(0)=\cos^2(\theta/2)$ e $\pi_\theta(1)=\sin^2(\theta/2)$.}
+\Grafico{m20:policy}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La somma è uno per ogni angolo. Indichiamo con $p$ la probabilità di scegliere l’azione 1.}}
+\end{PaginaACQ}
+\note{Chiamiamo politica la regola che assegna una probabilità a ogni azione disponibile.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-069] — Le probabilità congiunte di azione e premio
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{Le probabilità congiunte di azione e premio}{m20.book69}
+\begin{frame}[label=m20-069]{Le probabilità congiunte di azione e premio}
+\begin{PaginaACQ}
+\IntestazioneACQ{69}
+\TitoloACQ{A $\theta=\pi/3$ abbiamo $p=\sin^2(\pi/6)=1/4$.}
+\TestoACQ{334.5}{563}{Nel ramo $0$ il peso $3/4$ si divide in $(3/4)(0{,}8)=0{,}60$ e $(3/4)(0{,}2)=0{,}15$. Nel ramo $1$ i pesi diventano $(1/4)(0{,}2)=0{,}05$ e $(1/4)(0{,}8)=0{,}20$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$a$} & \blu{$R=0$} & \blu{$R=1$} & \blu{$P(a)$}\\\midrule
+$0$ & $0{,}60$ & $0{,}15$ & $0{,}75$\\
+$1$ & $0{,}05$ & $0{,}20$ & $0{,}25$\\
+$\Sigma$ & $0{,}65$ & $0{,}35$ & $1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La probabilità di ricevere uno è $0{,}15+0{,}20=0{,}35$. L’altra colonna completa la somma a uno.}}
+\end{PaginaACQ}
+\note{A $\theta=\pi/3$ abbiamo $p=\sin^2(\pi/6)=1/4$.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-070] — La media delle ricompense
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{La media delle ricompense}{m20.book70}
+\begin{frame}[label=m20-070]{La media delle ricompense}
+\begin{PaginaACQ}
+\IntestazioneACQ{70}
+\TitoloACQ{Indichiamo con $J$ il ritorno atteso, che in una singola prova coincide con la ricompensa media.}
+\TestoACQ{373}{640}{Pesando le medie condizionate troviamo $J=(1-p)0{,}2+p\,0{,}8=0{,}2+0{,}6p$. Sostituendo la probabilità di Born ricaviamo $J(\theta)=0{,}5-0{,}3\cos\theta$.}
+\Grafico{m20:return}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Al centro dell’intervallo le due azioni sono equiprobabili e $J(\pi/2)=0{,}5$.}}
+\end{PaginaACQ}
+\note{Indichiamo con $J$ il ritorno atteso, che in una singola prova coincide con la ricompensa media.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-071] — La salita del gradiente
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{La salita del gradiente}{m20.book71}
+\begin{frame}[label=m20-071]{La salita del gradiente}
+\begin{PaginaACQ}
+\IntestazioneACQ{71}
+\TitoloACQ{Poiché vogliamo aumentare il ritorno, sommiamo all’angolo un multiplo positivo della derivata.}
+\TestoACQ{334.5}{563}{Derivando la media otteniamo $J'(\theta)=0{,}3\sin\theta$. A $\pi/3$ vale $0{,}3\sqrt3/2\simeq0{,}25981$. Con passo $0{,}2$ l’angolo diventa $\pi/3+0{,}05196\simeq1{,}09916$.}
+\TestoACQ{943.5}{565}{La nuova probabilità è $\sin^2(1{,}09916/2)\simeq0{,}27283$. Il ritorno sale da $0{,}35$ a $0{,}2+0{,}6(0{,}27283)\simeq0{,}36370$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{È il passo ideale di chi conosce le due medie. L’agente dovrà stimarlo dall’esperienza.}}
+\end{PaginaACQ}
+\note{Poiché vogliamo aumentare il ritorno, sommiamo all’angolo un multiplo positivo della derivata.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-072] — Una derivata nulla nella scelta peggiore
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{Una derivata nulla nella scelta peggiore}{m20.book72}
+\begin{frame}[label=m20-072]{Una derivata nulla nella scelta peggiore}
+\begin{PaginaACQ}
+\IntestazioneACQ{72}
+\TitoloACQ{Alle estremità dell’intervallo la politica sceglie sempre la stessa azione.}
+\TestoACQ{334.5}{563}{A $\theta=0$ il ritorno è $0{,}2$ e la derivata è nulla. Per un angolo piccolo $\sin^2(\theta/2)\simeq\theta^2/4$, perciò l’aumento di ritorno è circa $0{,}15\theta^2$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$\theta$} & \blu{$p$} & \blu{$J$} & \blu{$J^\prime$}\\\midrule
+$0$ & $0$ & $0{,}2$ & $0$\\
+$\pi/3$ & $0{,}25$ & $0{,}35$ & $0{,}25981$\\
+$\pi/2$ & $0{,}5$ & $0{,}5$ & $0{,}3$\\
+$\pi$ & $1$ & $0{,}8$ & $0$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un punto stazionario può essere un minimo. Qui la causa si vede già con un qubit.}}
+\end{PaginaACQ}
+\note{Alle estremità dell’intervallo la politica sceglie sempre la stessa azione.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-073] — L’esplorazione con una scelta casuale
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{L’esplorazione con una scelta casuale}{m20.book73}
+\begin{frame}[label=m20-073]{L’esplorazione con una scelta casuale}
+\begin{PaginaACQ}
+\IntestazioneACQ{73}
+\TitoloACQ{Con probabilità $\epsilon$ estraiamo un’azione uniforme e con probabilità $1-\epsilon$ seguiamo il circuito.}
+\TestoACQ{334.5}{563}{La probabilità effettiva di scegliere uno è $p_\epsilon=(1-\epsilon)p+\epsilon/2$. Per $\epsilon=0{,}1$ e $\theta=0$ diventa $0{,}05$. In venti prove ci attendiamo una scelta di uno.}
+\TestoACQ{943.5}{565}{La probabilità di non sceglierlo mai è ancora $0{,}95^{20}\simeq0{,}35849$. Inoltre $J'_\epsilon=(1-\epsilon)J'$ resta nullo in zero. Osservare più azioni e uscire dal punto stazionario sono esigenze distinte.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una diversa inizializzazione, per esempio $\pi/2$, fornisce qui una pendenza iniziale positiva.}}
+\end{PaginaACQ}
+\note{Con probabilità $\epsilon$ estraiamo un’azione uniforme e con probabilità $1-\epsilon$ seguiamo il circuito.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-074] — Una moneta con la stessa probabilità
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{Una moneta con la stessa probabilità}{m20.book74}
+\begin{frame}[label=m20-074]{Una moneta con la stessa probabilità}
+\begin{PaginaACQ}
+\IntestazioneACQ{74}
+\TitoloACQ{Per un confronto classico estraiamo $U$ uniforme in $[0,1)$ e scegliamo uno se $U<p$.}
+\TestoACQ{334.5}{563}{Con $p=1/4$ i valori $0{,}12,0{,}70,0{,}24,0{,}90$ producono nell’ordine $1,0,1,0$. La frequenza in queste quattro prove può differire dalla probabilità impostata.}
+\TestoACQ{943.5}{565}{Usiamo poi la stessa legge condizionata delle ricompense. Per ogni coppia $(a,r)$ la probabilità congiunta è $\pi_\theta(a)P(r\mid a)$, esattamente quella di pagina 69.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La distribuzione dei dati osservati non distingue il qubit dalla moneta in questo esperimento.}}
+\end{PaginaACQ}
+\note{Per un confronto classico estraiamo $U$ uniforme in $[0,1)$ e scegliamo uno se $U<p$.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-075] — Il costo accumulato delle scelte
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{Il costo accumulato delle scelte}{m20.book75}
+\begin{frame}[label=m20-075]{Il costo accumulato delle scelte}
+\begin{PaginaACQ}
+\IntestazioneACQ{75}
+\TitoloACQ{Il rimpianto atteso misura quanto ritorno perdiamo rispetto a chi sceglie sempre l’azione migliore.}
+\TestoACQ{373}{640}{A politica fissa e per $T$ prove il divario è $T(0{,}8-J)=0{,}6T(1-p)$. Con $T=100$ e $p=1/4$ il valore atteso è $45$.}
+\Grafico{m20:regret}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se l’angolo cambia dopo ogni prova si sommano i divari delle singole politiche lungo il percorso.}}
+\end{PaginaACQ}
+\note{Il rimpianto atteso misura quanto ritorno perdiamo rispetto a chi sceglie sempre l’azione migliore.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-076] — Un gradiente da due gruppi di prove
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{Un gradiente da due gruppi di prove}{m20.book76}
+\begin{frame}[label=m20-076]{Un gradiente da due gruppi di prove}
+\begin{PaginaACQ}
+\IntestazioneACQ{76}
+\TitoloACQ{Poiché $J$ ha una sola frequenza, possiamo traslare l’angolo e interrogare l’ambiente in due gruppi distinti.}
+\TestoACQ{334.5}{563}{A $\pi/3$ gli angoli traslati sono $5\pi/6$ e $-\pi/6$. Estendiamo la rotazione a tutti i reali. I ritorni medi sono $0{,}5\pm0{,}15\sqrt3$ e la semidifferenza è $0{,}15\sqrt3$.}
+\TestoACQ{943.5}{565}{Per esempio, con $76$ e $25$ premi su cento prove per gruppo avremmo $(0{,}76-0{,}25)/2=0{,}255$. Sono dati ipotetici. Ogni misura richiede un’interazione con l’ambiente.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel prossimo capitolo useremo soltanto le azioni estratte dalla politica corrente.}}
+\end{PaginaACQ}
+\note{Poiché $J$ ha una sola frequenza, possiamo traslare l’angolo e interrogare l’ambiente in due gruppi distinti.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-077] — Esercizio 6. Il costo dell’esplorazione
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{Esercizio 6. Il costo dell’esplorazione}{m20.book77}
+\begin{frame}[label=m20-077]{Esercizio 6. Il costo dell’esplorazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{77}
+\TitoloACQ{Partiamo dalla politica che sceglie sempre l’azione migliore e introduciamo la scelta uniforme di pagina 73.}
+\TestoACQ{334.5}{563}{Con $\epsilon=0{,}2$ trovare la probabilità effettiva dell’azione 1 e il ritorno atteso. Calcolare il rimpianto atteso su cinquanta prove.}
+\TestoACQ{943.5}{565}{Ripetere il calcolo partendo dall’azione peggiore. Confrontare in entrambi i casi il ritorno con quello della politica iniziale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le medie condizionate restano $0{,}2$ e $0{,}8$.\quad \hyperlink{m20-078}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Partiamo dalla politica che sceglie sempre l’azione migliore e introduciamo la scelta uniforme di pagina 73.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-078] — Soluzione 6. I due estremi della politica
+\renewcommand{\ParteCorrente}{LE AZIONI E LE RICOMPENSE}
+\pdfbookmark[1]{Soluzione 6. I due estremi della politica}{m20.book78}
+\begin{frame}[label=m20-078]{Soluzione 6. I due estremi della politica}
+\begin{PaginaACQ}
+\IntestazioneACQ{78}
+\TitoloACQ{La parte uniforme assegna a ciascuna azione probabilità $0{,}2/2=0{,}1$.}
+\TestoACQ{334.5}{563}{Partendo da $p=1$ troviamo $p_\epsilon=0{,}8+0{,}1=0{,}9$. Il ritorno scende da $0{,}8$ a $0{,}2+0{,}6(0{,}9)=0{,}74$. Il rimpianto atteso vale $50(0{,}06)=3$.}
+\TestoACQ{943.5}{565}{Partendo da $p=0$ abbiamo $p_\epsilon=0{,}1$. Il ritorno sale da $0{,}2$ a $0{,}26$ e il rimpianto atteso è $50(0{,}8-0{,}26)=27$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’agente deve decidere come usare le ricompense senza conoscere in anticipo l’alternativa migliore.\quad \hyperlink{m20-077}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{La parte uniforme assegna a ciascuna azione probabilità $0{,}2/2=0{,}1$.\par\medskip S. Jerbi et al.. Politiche quantistiche. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% CAPITOLO 07 — IL GRADIENTE DELLA POLITICA
+% SLIDE [m20-079] — Il gradiente della politica corrente
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[0]{Il gradiente della politica corrente}{m20.book79}
+\begin{frame}[label=m20-079]{Il gradiente della politica corrente}
+\begin{PaginaACQ}
+\IntestazioneACQ{79}
+\TitoloACQ{Scriviamo $\mu_a=E[R\mid a]$. In questo ambiente le medie condizionate sono indipendenti da $\theta$.}
+\TestoACQ{334.5}{563}{Nell’intervallo aperto $0<\theta<\pi$ entrambe le probabilità sono positive. Perciò possiamo moltiplicare e dividere ciascun termine di $J'=\sum_a\pi'_\theta(a)\mu_a$ per $\pi_\theta(a)$.}
+\TestoACQ{943.5}{565}{Il rapporto $s_a=\pi'_\theta(a)/\pi_\theta(a)$ è la derivata del logaritmo naturale della probabilità. Risulta \[J'=\sum_a\pi_\theta(a)s_a\mu_a=E[s_aR].\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il prodotto $s_aR$ si calcola anche quando l’agente ignora le medie condizionate.}}
+\end{PaginaACQ}
+\note{Scriviamo $\mu_a=E[R\mid a]$. In questo ambiente le medie condizionate sono indipendenti da $\theta$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-080] — Le due derivate logaritmiche
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{Le due derivate logaritmiche}{m20.book80}
+\begin{frame}[label=m20-080]{Le due derivate logaritmiche}
+\begin{PaginaACQ}
+\IntestazioneACQ{80}
+\TitoloACQ{Il segno della derivata indica come varia la probabilità dell’azione osservata quando cresce l’angolo.}
+\TestoACQ{334.5}{563}{Ponendo $u=\theta/2$, la probabilità $\cos^2u$ ha derivata $-\sin u\cos u$ rispetto a $\theta$. Dividendo per $\cos^2u$ ricaviamo $s_0=-\tan u$.}
+\TestoACQ{943.5}{565}{Per l’altra azione la derivata è $\sin u\cos u$. Dividendo per $\sin^2u$ risulta $s_1=\cot u$. A $\theta=\pi/3$ le due quantità sono $-1/\sqrt3$ e $\sqrt3$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La formula richiede la probabilità dell’azione. Un singolo bit misurato da solo non la fornisce.}}
+\end{PaginaACQ}
+\note{Il segno della derivata indica come varia la probabilità dell’azione osservata quando cresce l’angolo.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-081] — La media sui quattro rami
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{La media sui quattro rami}{m20.book81}
+\begin{frame}[label=m20-081]{La media sui quattro rami}
+\begin{PaginaACQ}
+\IntestazioneACQ{81}
+\TitoloACQ{Riprendiamo le probabilità di pagina 69 e moltiplichiamo ogni premio per la derivata pertinente.}
+\TestoACQ{373}{640}{I due rami con $R=0$ danno zero. I contributi pesati degli altri due sono $-0{,}15/\sqrt3\simeq-0{,}08660$ e $0{,}20\sqrt3\simeq0{,}34641$.}
+\Grafico{m20:terms}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La somma è $0{,}15\sqrt3\simeq0{,}25981$, la stessa derivata calcolata dalla legge dei premi.}}
+\end{PaginaACQ}
+\note{Riprendiamo le probabilità di pagina 69 e moltiplichiamo ogni premio per la derivata pertinente.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-082] — Un aggiornamento dopo un solo premio
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{Un aggiornamento dopo un solo premio}{m20.book82}
+\begin{frame}[label=m20-082]{Un aggiornamento dopo un solo premio}
+\begin{PaginaACQ}
+\IntestazioneACQ{82}
+\TitoloACQ{Il metodo REINFORCE usa il prodotto osservato per compiere un passo di salita.}
+\TestoACQ{334.5}{563}{Se scegliamo l’azione $1$ e riceviamo uno, con passo $0{,}2$ aumentiamo $\theta$ di $0{,}2\sqrt3\simeq0{,}34641$. Se riceviamo uno dopo l’azione $0$, lo riduciamo di $0{,}2/\sqrt3\simeq0{,}11547$.}
+\TestoACQ{943.5}{565}{Con premio nullo l’angolo resta invariato. La probabilità di un passo nullo è $0{,}60+0{,}05=0{,}65$. Anche un passo nel verso sfavorevole ha probabilità positiva, pari a $0{,}15$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La direzione attesa di salita emerge dalla media di tutti i rami.}}
+\end{PaginaACQ}
+\note{Il metodo REINFORCE usa il prodotto osservato per compiere un passo di salita.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-083] — La sottrazione di un riferimento
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{La sottrazione di un riferimento}{m20.book83}
+\begin{frame}[label=m20-083]{La sottrazione di un riferimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{83}
+\TitoloACQ{Possiamo dare un significato anche al premio nullo confrontandolo con un valore di riferimento $b$.}
+\TestoACQ{334.5}{563}{La media di $s_a$ è $\sum_a\pi'_\theta(a)$, ossia la derivata della somma delle probabilità, che è costante. A $\pi/3$ abbiamo infatti $-0{,}75/\sqrt3+0{,}25\sqrt3=0$.}
+\TestoACQ{943.5}{565}{Se $b$ è fissato prima dell’estrazione, allora $E[(R-b)s_a]=E[Rs_a]-bE[s_a]=J'$. Un riferimento diverso per ciascuna azione in generale cambierebbe la media.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La scelta di $b$ influenza la dispersione delle stime.}}
+\end{PaginaACQ}
+\note{Possiamo dare un significato anche al premio nullo confrontandolo con un valore di riferimento $b$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-084] — I quattro incrementi con riferimento
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{I quattro incrementi con riferimento}{m20.book84}
+\begin{frame}[label=m20-084]{I quattro incrementi con riferimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{84}
+\TitoloACQ{Fissiamo $b=0{,}35$ e scriviamo $Z_b=(R-b)s_a$.}
+\TestoACQ{334.5}{563}{Se $a=0$, i premi zero e uno danno $0{,}35/\sqrt3$ e $-0{,}65/\sqrt3$. Se $a=1$, troviamo $-0{,}35\sqrt3$ e $0{,}65\sqrt3$. La tabella riporta i valori arrotondati.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$a$} & \blu{$R$} & \blu{$P(a,R)$} & \blu{$Z_b$}\\\midrule
+$0$ & $0$ & $0{,}60$ & $0{,}20207$\\
+$0$ & $1$ & $0{,}15$ & $-0{,}37528$\\
+$1$ & $0$ & $0{,}05$ & $-0{,}60622$\\
+$1$ & $1$ & $0{,}20$ & $1{,}12583$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un premio nullo dopo l’azione 0 aumenta la probabilità di scegliere 1 alla prova successiva.}}
+\end{PaginaACQ}
+\note{Fissiamo $b=0{,}35$ e scriviamo $Z_b=(R-b)s_a$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-085] — La varianza senza riferimento
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{La varianza senza riferimento}{m20.book85}
+\begin{frame}[label=m20-085]{La varianza senza riferimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{85}
+\TitoloACQ{Per calcolare la varianza sottraiamo al secondo momento il quadrato della media $J'^2=0{,}0675$.}
+\TestoACQ{334.5}{563}{Per $b=0$ sopravvivono solo i premi unitari. Il secondo momento è $0{,}15(1/3)+0{,}20(3)=0{,}65$. La varianza vale perciò $0{,}65-0{,}0675=0{,}5825$.}
+\TestoACQ{943.5}{565}{Con $b=0{,}35$ i rami a premio nullo pesano $(0{,}60/3+0{,}05\cdot3)0{,}35^2$. Gli altri pesano $0{,}65(0{,}65)^2$. La somma è $0{,}3175$ e la varianza $0{,}25$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il riferimento ha ridotto la dispersione pur lasciando invariata la media.}}
+\end{PaginaACQ}
+\note{Per calcolare la varianza sottraiamo al secondo momento il quadrato della media $J'^2=0{,}0675$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-086] — Il riferimento di varianza minima
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{Il riferimento di varianza minima}{m20.book86}
+\begin{frame}[label=m20-086]{Il riferimento di varianza minima}
+\begin{PaginaACQ}
+\IntestazioneACQ{86}
+\TitoloACQ{Poiché la media è fissa, minimizziamo $E[(R-b)^2s_a^2]$ rispetto a $b$.}
+\TestoACQ{373}{640}{La derivata è $2bE[s_a^2]-2E[Rs_a^2]$. Qui $E[s_a^2]=0{,}75/3+0{,}25(3)=1$ e $E[Rs_a^2]=0{,}65$. Il minimo è dunque in $b=0{,}65$.}
+\Grafico{m20:variance}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La varianza è $(b-0{,}65)^2+0{,}16$. Il riferimento ottimo pesa di più l’azione con derivata maggiore in modulo.}}
+\end{PaginaACQ}
+\note{Poiché la media è fissa, minimizziamo $E[(R-b)^2s_a^2]$ rispetto a $b$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-087] — Una stima del riferimento dagli stessi dati
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{Una stima del riferimento dagli stessi dati}{m20.book87}
+\begin{frame}[label=m20-087]{Una stima del riferimento dagli stessi dati}
+\begin{PaginaACQ}
+\IntestazioneACQ{87}
+\TitoloACQ{Nella pratica anche il riferimento può essere ignoto e occorre scegliere come stimarlo.}
+\TestoACQ{334.5}{563}{Con una sola prova, se mettessimo $b=R$, avremmo sempre $Z_b=0$. Su $n$ prove indipendenti alla stessa politica, la media $\bar R$ comprende anche il premio che stiamo correggendo.}
+\TestoACQ{943.5}{565}{Per la prova $i$ vale $E[\bar R s_i]=J'/n$, perché i restanti premi sono indipendenti da $s_i$ e $E[s_i]=0$. La media del gradiente così corretto diventa $(1-1/n)J'$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $n>1$ possiamo escludere la prova corrente dalla media dei premi usata come riferimento.}}
+\end{PaginaACQ}
+\note{Nella pratica anche il riferimento può essere ignoto e occorre scegliere come stimarlo.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-088] — L’aggiornamento con il premio centrato
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{L’aggiornamento con il premio centrato}{m20.book88}
+\begin{frame}[label=m20-088]{L’aggiornamento con il premio centrato}
+\begin{PaginaACQ}
+\IntestazioneACQ{88}
+\TitoloACQ{Consideriamo il ramo $a=1,R=1$ con il riferimento fissato a $0{,}35$.}
+\TestoACQ{334.5}{563}{L’incremento è $0{,}2(1-0{,}35)\sqrt3\simeq0{,}22517$. L’angolo sale da $\pi/3$ a $1{,}27236$ e la probabilità di scegliere di nuovo uno diventa circa $0{,}35299$.}
+\TestoACQ{943.5}{565}{Il nuovo ritorno è $0{,}2+0{,}6(0{,}35299)\simeq0{,}41179$. Il valore supera quello di pagina 71 perché abbiamo selezionato un ramo favorevole.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’attesa del gradiente coincide con la derivata, mentre il ritorno dipende in modo non lineare dall’angolo.}}
+\end{PaginaACQ}
+\note{Consideriamo il ramo $a=1,R=1$ con il riferimento fissato a $0{,}35$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-089] — Una sequenza di decisioni
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{Una sequenza di decisioni}{m20.book89}
+\begin{frame}[label=m20-089]{Una sequenza di decisioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{89}
+\TitoloACQ{Estendiamo l’esperimento introducendo uno stato osservato $s_t$ che può cambiare dopo ogni azione.}
+\TestoACQ{373}{640}{Al tempo $t$ l’agente sceglie $a_t$ secondo $\pi_\theta(a_t\mid s_t)$. L’ambiente estrae $r_{t+1},s_{t+1}$ secondo una legge che, dati stato e azione correnti, è indipendente dalla storia precedente.}
+\Grafico{m20:traj}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Questa è l’ipotesi di Markov. Una visita allo stato terminale conclude l’episodio.}}
+\end{PaginaACQ}
+\note{Estendiamo l’esperimento introducendo uno stato osservato $s_t$ che può cambiare dopo ogni azione.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-090] — Il ritorno scontato di una traiettoria
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{Il ritorno scontato di una traiettoria}{m20.book90}
+\begin{frame}[label=m20-090]{Il ritorno scontato di una traiettoria}
+\begin{PaginaACQ}
+\IntestazioneACQ{90}
+\TitoloACQ{In un episodio di $T$ passi poniamo $G_T=0$ e procediamo a ritroso con $G_t=r_{t+1}+\gamma G_{t+1}$.}
+\TestoACQ{334.5}{563}{Lo sconto $0\leq\gamma\leq1$ pesa i premi lontani. In un episodio con $r_1=0{,}2$, $r_2=1$ e $\gamma=0{,}9$ troviamo $G_1=1$ e $G_0=0{,}2+0{,}9(1)=1{,}1$.}
+\TestoACQ{943.5}{565}{Se il secondo premio fosse zero avremmo $G_1=0$ e $G_0=0{,}2$. Se valesse uno con probabilità $0{,}8$, il ritorno medio iniziale sarebbe $0{,}8(1{,}1)+0{,}2(0{,}2)=0{,}92$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un ritorno realizzato e la sua aspettativa condizionata possono differire anche con transizioni di stato certe.}}
+\end{PaginaACQ}
+\note{In un episodio di $T$ passi poniamo $G_T=0$ e procediamo a ritroso con $G_t=r_{t+1}+\gamma G_{t+1}$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-091] — La probabilità di un percorso
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{La probabilità di un percorso}{m20.book91}
+\begin{frame}[label=m20-091]{La probabilità di un percorso}
+\begin{PaginaACQ}
+\IntestazioneACQ{91}
+\TitoloACQ{Per una traiettoria finita $\tau$ moltiplichiamo la probabilità iniziale e le probabilità dei passaggi successivi.}
+\TestoACQ{334.5}{563}{A ogni passo il fattore è $\pi_\theta(a_t\mid s_t)P(r_{t+1},s_{t+1}\mid s_t,a_t)$. Supponiamo che né lo stato iniziale né la dinamica dipendano direttamente da $\theta$.}
+\TestoACQ{943.5}{565}{Sui percorsi di probabilità positiva il logaritmo trasforma il prodotto in somma. Se il supporto è fisso, la derivata logaritmica è $\sum_t h_t$, con $h_t=\partial_\theta\log\pi_\theta(a_t\mid s_t)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per un insieme finito di percorsi, derivando $J=E[G_0]$ troviamo $J'=E[G_0\sum_t h_t]$.}}
+\end{PaginaACQ}
+\note{Per una traiettoria finita $\tau$ moltiplichiamo la probabilità iniziale e le probabilità dei passaggi successivi.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-092] — I premi successivi all’azione
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{I premi successivi all’azione}{m20.book92}
+\begin{frame}[label=m20-092]{I premi successivi all’azione}
+\begin{PaginaACQ}
+\IntestazioneACQ{92}
+\TitoloACQ{Un premio già incassato prima della scelta di $a_t$ non contiene informazione sul suo effetto causale.}
+\TestoACQ{334.5}{563}{Fissata la storia fino a $s_t$, la media di $h_t$ è zero per la stessa ragione di pagina 83. Il prodotto con qualunque premio già osservato ha dunque media nulla.}
+\TestoACQ{943.5}{565}{In $G_0$ la parte che va dal tempo $t$ in poi è $\gamma^t G_t$. Eliminando i termini precedenti in media resta \[J'=E\big[\sum_t\gamma^tG_t h_t\big].\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il fattore esterno $\gamma^t$ conserva lo sconto rispetto all’inizio dell’episodio.}}
+\end{PaginaACQ}
+\note{Un premio già incassato prima della scelta di $a_t$ non contiene informazione sul suo effetto causale.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-093] — Il contributo delle due decisioni
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{Il contributo delle due decisioni}{m20.book93}
+\begin{frame}[label=m20-093]{Il contributo delle due decisioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{93}
+\TitoloACQ{Usiamo in entrambi gli stati la politica di pagina 80 a $\pi/3$ e osserviamo prima zero, poi uno.}
+\TestoACQ{334.5}{563}{Per l’episodio di pagina 90 con premi $0{,}2,1$ abbiamo $h_0=-1/\sqrt3$ e $h_1=\sqrt3$. Il primo termine è $-1{,}1/\sqrt3\simeq-0{,}63509$.}
+\TestoACQ{943.5}{565}{Il secondo è $0{,}9(1)\sqrt3\simeq1{,}55885$. La somma vale $1{,}6/\sqrt3\simeq0{,}92376$. Usando tutto il ritorno per entrambi avremmo $1{,}1(-1/\sqrt3+\sqrt3)\simeq1{,}27017$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Lo scarto per questo percorso viene dal premio già noto al secondo passo.}}
+\end{PaginaACQ}
+\note{Usiamo in entrambi gli stati la politica di pagina 80 a $\pi/3$ e osserviamo prima zero, poi uno.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-094] — Il valore dello stato come riferimento
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{Il valore dello stato come riferimento}{m20.book94}
+\begin{frame}[label=m20-094]{Il valore dello stato come riferimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{94}
+\TitoloACQ{Con una politica fissata definiamo $V^\pi(s)=E[G_t\mid s_t=s]$, includendo il tempo nello stato se necessario.}
+\TestoACQ{334.5}{563}{Condizionando anche sull’azione otteniamo $Q^\pi(s,a)$. La differenza $A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)$ è il vantaggio dell’azione rispetto alla media della politica.}
+\TestoACQ{943.5}{565}{Nell’ultimo stato con le due medie del bandit e $p=1/4$ abbiamo $V^\pi=0{,}35$. I vantaggi sono $0{,}2-0{,}35=-0{,}15$ e $0{,}8-0{,}35=0{,}45$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La loro media è $0{,}75(-0{,}15)+0{,}25(0{,}45)=0$. Il valore dello stato è un riferimento ammissibile.}}
+\end{PaginaACQ}
+\note{Con una politica fissata definiamo $V^\pi(s)=E[G_t\mid s_t=s]$, includendo il tempo nello stato se necessario.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-095] — La separazione fra attore e critico
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{La separazione fra attore e critico}{m20.book95}
+\begin{frame}[label=m20-095]{La separazione fra attore e critico}
+\begin{PaginaACQ}
+\IntestazioneACQ{95}
+\TitoloACQ{L’attore specifica la politica. Il critico approssima il valore usato per valutare l’azione.}
+\TestoACQ{334.5}{563}{Nell’ultimo stato il critico prevede $0{,}35$. Se l’attore sceglie uno e riceve uno, lo scarto osservato è $1-0{,}35=0{,}65$. Con premio nullo lo scarto diventa $-0{,}35$.}
+\TestoACQ{943.5}{565}{La media condizionata all’azione è $0{,}8(0{,}65)+0{,}2(-0{,}35)=0{,}45$, proprio il vantaggio di pagina 94. In uno stato precedente servirà anche una previsione sullo stato successivo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Usare valori successivi approssimati può introdurre un errore sistematico nella stima del vantaggio.}}
+\end{PaginaACQ}
+\note{L’attore specifica la politica. Il critico approssima il valore usato per valutare l’azione.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-096] — Esercizio 7. Un episodio senza premio finale
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{Esercizio 7. Un episodio senza premio finale}{m20.book96}
+\begin{frame}[label=m20-096]{Esercizio 7. Un episodio senza premio finale}
+\begin{PaginaACQ}
+\IntestazioneACQ{96}
+\TitoloACQ{Manteniamo le azioni $0,1$ e i parametri di pagina 93, sostituendo il secondo premio con zero.}
+\TestoACQ{334.5}{563}{Ricostruire $G_1$ e $G_0$. Calcolare la stima del gradiente usando per ogni azione i soli premi successivi e poi il ritorno completo.}
+\TestoACQ{943.5}{565}{Ripetere la prima stima con riferimento nullo al primo passo e $0{,}35$ al secondo. Tenere conto dello sconto esterno.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Usare $\gamma=0{,}9$ e $r_1=0{,}2$.\quad \hyperlink{m20-097}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Manteniamo le azioni $0,1$ e i parametri di pagina 93, sostituendo il secondo premio con zero.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-097] — Soluzione 7. La correzione del secondo termine
+\renewcommand{\ParteCorrente}{IL GRADIENTE DELLA POLITICA}
+\pdfbookmark[1]{Soluzione 7. La correzione del secondo termine}{m20.book97}
+\begin{frame}[label=m20-097]{Soluzione 7. La correzione del secondo termine}
+\begin{PaginaACQ}
+\IntestazioneACQ{97}
+\TitoloACQ{Il ritorno finale osservato è $G_1=0$. Risalendo di un passo troviamo $G_0=0{,}2+0{,}9(0)=0{,}2$.}
+\TestoACQ{334.5}{563}{Con i premi successivi si ha $-0{,}2/\sqrt3+0\simeq-0{,}11547$. Con il ritorno completo risulta $0{,}2(-1/\sqrt3+\sqrt3)\simeq0{,}23094$.}
+\TestoACQ{943.5}{565}{Sottraendo il riferimento al secondo passo si aggiunge $0{,}9(0-0{,}35)\sqrt3\simeq-0{,}54560$. Il totale diventa circa $-0{,}66107$. Il mancato premio pesa ora sulla seconda scelta.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Stime con la stessa attesa possono perfino avere segni opposti sul singolo episodio.\quad \hyperlink{m20-096}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Il ritorno finale osservato è $G_1=0$. Risalendo di un passo troviamo $G_0=0{,}2+0{,}9(0)=0{,}2$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% CAPITOLO 08 — IL VALORE DELLE AZIONI
+% SLIDE [m20-098] — Il valore della prima azione
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[0]{Il valore della prima azione}{m20.book98}
+\begin{frame}[label=m20-098]{Il valore della prima azione}
+\begin{PaginaACQ}
+\IntestazioneACQ{98}
+\TitoloACQ{Nel problema a due passi indichiamo con $s$ lo stato iniziale e con $u$ quello della seconda scelta.}
+\TestoACQ{373}{640}{L’azione $a$ in $s$ dà un premio certo di $0{,}2$ e conduce a $u$. Qui ritroviamo le azioni del bandit con medie $0{,}2,0{,}8$. Dopo la seconda scelta l’episodio termina.}
+\Grafico{m20:tree}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Rispetto al bandit cambia il ruolo del primo $0{,}2$, che qui è un premio certo.}}
+\end{PaginaACQ}
+\note{Nel problema a due passi indichiamo con $s$ lo stato iniziale e con $u$ quello della seconda scelta.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-099] — Il valore sotto la politica corrente
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{Il valore sotto la politica corrente}{m20.book99}
+\begin{frame}[label=m20-099]{Il valore sotto la politica corrente}
+\begin{PaginaACQ}
+\IntestazioneACQ{99}
+\TitoloACQ{Se in $u$ seguiamo la politica di pagina 69, scegliamo l’azione migliore con probabilità $1/4$.}
+\TestoACQ{334.5}{563}{Il valore atteso in $u$ è $V^\pi(u)=0{,}75(0{,}2)+0{,}25(0{,}8)=0{,}35$. Lo sconto riguarda solo il secondo premio, perciò $Q^\pi(s,a)=0{,}2+0{,}9(0{,}35)=0{,}515$.}
+\TestoACQ{943.5}{565}{Se in $u$ scegliessimo sempre uno, il valore salirebbe a $0{,}2+0{,}9(0{,}8)=0{,}92$. La differenza fra i due valori iniziali è $0{,}9(0{,}8-0{,}35)=0{,}405$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il valore iniziale cambia se, nello stato successivo, passiamo dalla politica corrente alla scelta ottima.}}
+\end{PaginaACQ}
+\note{Se in $u$ seguiamo la politica di pagina 69, scegliamo l’azione migliore con probabilità $1/4$.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-100] — L’equazione di ottimalità di Bellman
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{L’equazione di ottimalità di Bellman}{m20.book100}
+\begin{frame}[label=m20-100]{L’equazione di ottimalità di Bellman}
+\begin{PaginaACQ}
+\IntestazioneACQ{100}
+\TitoloACQ{Indichiamo con $Q^*(s,a)$ il valore atteso scegliendo prima $a$ e poi agendo in modo ottimo.}
+\TestoACQ{334.5}{563}{Separiamo il primo premio dal seguito. Se il prossimo stato è $u$, il miglior valore disponibile è $\max_b Q^*(u,b)$. Per uno stato terminale definiamo il valore successivo uguale a zero.}
+\TestoACQ{943.5}{565}{Mediando su premi e transizioni si trova \[Q^*(s,a)=E[r+\gamma\max_b Q^*(u,b)\mid s,a].\] Sul percorso di pagina 98 lo stato successivo è certo e il massimo è $0{,}8$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La scelta dipende dallo stato osservato. Per questo il massimo precede la media sulle transizioni.}}
+\end{PaginaACQ}
+\note{Indichiamo con $Q^*(s,a)$ il valore atteso scegliendo prima $a$ e poi agendo in modo ottimo.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-101] — L’aggiornamento tabellare di Q-learning
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{L’aggiornamento tabellare di Q-learning}{m20.book101}
+\begin{frame}[label=m20-101]{L’aggiornamento tabellare di Q-learning}
+\begin{PaginaACQ}
+\IntestazioneACQ{101}
+\TitoloACQ{Sostituiamo nell’equazione una transizione osservata e le stime correnti della tabella $Q$.}
+\TestoACQ{373}{640}{Con premio $0{,}2$, sconto $0{,}9$ e stime $0{,}2,0{,}8$ nello stato successivo, il bersaglio è $Y=0{,}2+0{,}9(0{,}8)=0{,}92$. La stima corrente $Q(s,a)=0{,}40$ ha scarto $\delta=Y-Q=0{,}52$.}
+\Grafico{m20:bell}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con passo $\alpha=0{,}25$ scriviamo nella cella $0{,}40+0{,}25(0{,}52)=0{,}53$.}}
+\end{PaginaACQ}
+\note{Sostituiamo nell’equazione una transizione osservata e le stime correnti della tabella $Q$.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-102] — La ripetizione dello stesso aggiornamento
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{La ripetizione dello stesso aggiornamento}{m20.book102}
+\begin{frame}[label=m20-102]{La ripetizione dello stesso aggiornamento}
+\begin{PaginaACQ}
+\IntestazioneACQ{102}
+\TitoloACQ{Per isolare l’effetto del passo teniamo fisso il bersaglio $Y=0{,}92$.}
+\TestoACQ{373}{640}{Dopo il primo aggiornamento resta uno scarto di $0{,}92-0{,}53=0{,}39$. Dopo il secondo la stima diventa $0{,}53+0{,}25(0{,}39)=0{,}6275$. In generale $Y-Q_{k+1}=0{,}75(Y-Q_k)$.}
+\Grafico{m20:repeat}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La legge $Q_k=0{,}92-0{,}52(0{,}75)^k$ presuppone che il bersaglio rimanga invariato.}}
+\end{PaginaACQ}
+\note{Per isolare l’effetto del passo teniamo fisso il bersaglio $Y=0{,}92$.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-103] — Una transizione terminale
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{Una transizione terminale}{m20.book103}
+\begin{frame}[label=m20-103]{Una transizione terminale}
+\begin{PaginaACQ}
+\IntestazioneACQ{103}
+\TitoloACQ{Ripercorriamo l’ultimo passo, in cui il premio è casuale e non rimane alcuna decisione.}
+\TestoACQ{334.5}{563}{Se in $u$ scegliamo uno e otteniamo $r=1$, il bersaglio vale uno. Da $0{,}8$ passiamo a $0{,}8+0{,}25(1-0{,}8)=0{,}85$. Se il premio è zero passiamo invece a $0{,}8+0{,}25(0-0{,}8)=0{,}60$.}
+\TestoACQ{943.5}{565}{La media delle nuove stime è $0{,}8(0{,}85)+0{,}2(0{,}60)=0{,}8$. Anche partendo dal valore esatto i singoli aggiornamenti oscillano, perché la ricompensa è casuale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per un indicatore terminale $d$ il bersaglio si scrive $Y=r+\gamma(1-d)\max_b Q(u,b)$.}}
+\end{PaginaACQ}
+\note{Ripercorriamo l’ultimo passo, in cui il premio è casuale e non rimane alcuna decisione.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-104] — L’azione eseguita e quella nel bersaglio
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{L’azione eseguita e quella nel bersaglio}{m20.book104}
+\begin{frame}[label=m20-104]{L’azione eseguita e quella nel bersaglio}
+\begin{PaginaACQ}
+\IntestazioneACQ{104}
+\TitoloACQ{Supponiamo di scegliere l’azione zero in $u$ per esplorare, anche se la stima maggiore è quella dell’azione uno.}
+\TestoACQ{334.5}{563}{Q-learning usa ancora il massimo $0{,}8$ e il bersaglio resta $0{,}92$. Un aggiornamento che usa l’azione successiva effettiva, come in SARSA, dà invece $0{,}2+0{,}9(0{,}2)=0{,}38$.}
+\TestoACQ{943.5}{565}{Con probabilità $1/4$ di scegliere uno, la media del secondo bersaglio vale $0{,}75(0{,}38)+0{,}25(0{,}92)=0{,}515$. Ritroviamo il valore della politica corrente.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Q-learning può apprendere da azioni esplorative pur mirando alla scelta migliore.}}
+\end{PaginaACQ}
+\note{Supponiamo di scegliere l’azione zero in $u$ per esplorare, anche se la stima maggiore è quella dell’azione uno.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-105] — L’errore introdotto dal massimo
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{L’errore introdotto dal massimo}{m20.book105}
+\begin{frame}[label=m20-105]{L’errore introdotto dal massimo}
+\begin{PaginaACQ}
+\IntestazioneACQ{105}
+\TitoloACQ{Immaginiamo che entrambe le azioni valgano $0{,}5$ e che ogni stima indipendente valga $0{,}4$ o $0{,}6$ con pari probabilità.}
+\TestoACQ{334.5}{563}{Ciascuna media è corretta. Il massimo vale $0{,}4$ solo quando entrambe le stime sono basse, con probabilità $1/4$. Negli altri tre casi vale $0{,}6$, perciò la media sale a $0{,}25(0{,}4)+0{,}75(0{,}6)=0{,}55$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$Q_0$} & \blu{$Q_1$} & \blu{$\max Q$}\\\midrule
+$0{,}4$ & $0{,}4$ & $0{,}4$\\
+$0{,}4$ & $0{,}6$ & $0{,}6$\\
+$0{,}6$ & $0{,}4$ & $0{,}6$\\
+$0{,}6$ & $0{,}6$ & $0{,}6$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $\gamma=0{,}9$ il bersaglio aumenta in media di $0{,}9(0{,}55-0{,}5)=0{,}045$.}}
+\end{PaginaACQ}
+\note{Immaginiamo che entrambe le azioni valgano $0{,}5$ e che ogni stima indipendente valga $0{,}4$ o $0{,}6$ con pari probabilità.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-106] — Una rete per i valori delle azioni
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{Una rete per i valori delle azioni}{m20.book106}
+\begin{frame}[label=m20-106]{Una rete per i valori delle azioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{106}
+\TitoloACQ{Quando gli stati sono numerosi sostituiamo la tabella con una funzione parametrica condivisa.}
+\TestoACQ{334.5}{563}{Codifichiamo lo stato osservato $s$ e misuriamo $z_j(s)=\langle Z_j\rangle$ nel circuito. Uno strato classico produce un valore per azione \[Q_w(s,a)=b_a+\sum_j W_{aj}z_j(s).\]}
+\TestoACQ{943.5}{565}{Ciascuna media sta fra $-1$ e $1$. Pesi e intercette permettono invece di rappresentare anche ritorni più grandi di uno, come $1{,}1$ nell’episodio di pagina 90.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Qui il circuito stima valori. Un’ulteriore regola trasforma quei valori in scelte.}}
+\end{PaginaACQ}
+\note{Quando gli stati sono numerosi sostituiamo la tabella con una funzione parametrica condivisa.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Reti per i valori. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-107] — Il calcolo delle due uscite
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{Il calcolo delle due uscite}{m20.book107}
+\begin{frame}[label=m20-107]{Il calcolo delle due uscite}
+\begin{PaginaACQ}
+\IntestazioneACQ{107}
+\TitoloACQ{Nello stato $u$ usiamo le medie $z=(0{,}6,-0{,}6)^\mathsf T$, ottenibili con rotazioni di angoli $\arccos z_j$.}
+\TestoACQ{373}{640}{Scegliamo $b=(0{,}5,0{,}5)^\mathsf T$ e \[W=\mat{-0{,}25&0{,}25\\0{,}25&-0{,}25}.\] La prima riga dà $0{,}5-0{,}15-0{,}15=0{,}2$. La seconda dà $0{,}5+0{,}15+0{,}15=0{,}8$.}
+\Grafico{m20:head}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I due operatori locali commutano. Una stessa coppia di bit misurati contribuisce a entrambe le medie.}}
+\end{PaginaACQ}
+\note{Nello stato $u$ usiamo le medie $z=(0{,}6,-0{,}6)^\mathsf T$, ottenibili con rotazioni di angoli $\arccos z_j$.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Reti per i valori. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-108] — La rete bersaglio
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{La rete bersaglio}{m20.book108}
+\begin{frame}[label=m20-108]{La rete bersaglio}
+\begin{PaginaACQ}
+\IntestazioneACQ{108}
+\TitoloACQ{In una rete profonda per il Q-learning, o DQN, la funzione che produce il bersaglio può essere una copia congelata.}
+\TestoACQ{334.5}{563}{Conserviamo i pesi $\bar w$ di una copia e calcoliamo $Y=r+\gamma(1-d)\max_b Q_{\bar w}(u,b)$. Il calcolo dello scarto usa invece $Q_w(s,a)$, che dipende dai pesi attuali.}
+\TestoACQ{943.5}{565}{Per $\ell=(Q_w-Y)^2/2$ e bersaglio fisso, il gradiente è $(Q_w-Y)\nabla_w Q_w$. Aggiornando la copia periodicamente possiamo ricalcolare i bersagli con stime più recenti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A $Q_w=0{,}4$ e $Y=0{,}92$ il fattore che moltiplica il gradiente della rete vale $-0{,}52$.}}
+\end{PaginaACQ}
+\note{In una rete profonda per il Q-learning, o DQN, la funzione che produce il bersaglio può essere una copia congelata.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Reti per i valori. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-109] — L’effetto di un parametro condiviso
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{L’effetto di un parametro condiviso}{m20.book109}
+\begin{frame}[label=m20-109]{L’effetto di un parametro condiviso}
+\begin{PaginaACQ}
+\IntestazioneACQ{109}
+\TitoloACQ{Per vedere come un solo aggiornamento possa cambiare due uscite prendiamo $Q_0=0{,}5-z/2$ e $Q_1=0{,}5+z/2$.}
+\TestoACQ{334.5}{563}{Con $z=\cos\alpha=0{,}2$ le stime sono $0{,}4$ e $0{,}6$. Per l’azione zero con bersaglio $0{,}92$ abbiamo $\partial_\alpha Q_0=\sin\alpha/2=\sqrt{0{,}96}/2$.}
+\TestoACQ{943.5}{565}{Il gradiente della perdita vale $-0{,}52\sqrt{0{,}96}/2\simeq-0{,}25475$. Con passo $0{,}25$ l’angolo aumenta di circa $0{,}06369$ a partire da $\arccos(0{,}2)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Poiché la somma delle uscite è vincolata a uno, migliorare la prima stima modifica anche la seconda.}}
+\end{PaginaACQ}
+\note{Per vedere come un solo aggiornamento possa cambiare due uscite prendiamo $Q_0=0{,}5-z/2$ e $Q_1=0{,}5+z/2$.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Reti per i valori. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-110] — La differenza rispetto alla tabella
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{La differenza rispetto alla tabella}{m20.book110}
+\begin{frame}[label=m20-110]{La differenza rispetto alla tabella}
+\begin{PaginaACQ}
+\IntestazioneACQ{110}
+\TitoloACQ{Valutiamo di nuovo il coseno dopo il passo di pagina 109, prima di modificare la rete bersaglio.}
+\TestoACQ{373}{640}{L’angolo passa da circa $1{,}36944$ a $1{,}43313$. La nuova media è $z\simeq0{,}13724$ e le stime diventano $0{,}43138$ e $0{,}56862$.}
+\Grafico{m20:compare}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nella tabella il medesimo coefficiente portava a $0{,}53$ e lasciava invariata l’altra cella.}}
+\end{PaginaACQ}
+\note{Valutiamo di nuovo il coseno dopo il passo di pagina 109, prima di modificare la rete bersaglio.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Reti per i valori. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-111] — Il riuso delle transizioni osservate
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{Il riuso delle transizioni osservate}{m20.book111}
+\begin{frame}[label=m20-111]{Il riuso delle transizioni osservate}
+\begin{PaginaACQ}
+\IntestazioneACQ{111}
+\TitoloACQ{Una memoria di esperienza conserva tuple $(s,a,r,u,d)$ da cui estrarre gruppi di transizioni.}
+\TestoACQ{334.5}{563}{Prendiamo la transizione iniziale di pagina 101 e quella terminale con premio uno di pagina 103. Prima di ogni aggiornamento gli scarti $Y-Q$ sono rispettivamente $0{,}52$ e $0{,}2$.}
+\TestoACQ{943.5}{565}{La perdita media della coppia è $(0{,}52^2+0{,}2^2)/4=0{,}0776$. Il gradiente è l’opposto della media degli scarti moltiplicati per le derivate delle rispettive uscite.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Riutilizzare una transizione evita un passo nell’ambiente. La rete può richiedere nuove misure.}}
+\end{PaginaACQ}
+\note{Una memoria di esperienza conserva tuple $(s,a,r,u,d)$ da cui estrarre gruppi di transizioni.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Reti per i valori. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-112] — Il numero di esecuzioni del circuito
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{Il numero di esecuzioni del circuito}{m20.book112}
+\begin{frame}[label=m20-112]{Il numero di esecuzioni del circuito}
+\begin{PaginaACQ}
+\IntestazioneACQ{112}
+\TitoloACQ{Consideriamo un gruppo di $16$ transizioni distinte, di cui quattro terminali, e due porte con angoli indipendenti.}
+\TestoACQ{334.5}{563}{Per la rete corrente servono una configurazione iniziale e quattro traslate per dato. Il totale è $16(1+4)=80$. Per la copia congelata bastano $12$ configurazioni, una per stato successivo non terminale.}
+\TestoACQ{943.5}{565}{Con osservabili compatibili e $200$ prove per configurazione contiamo $(80+12)200=18400$ preparazioni. Il conto presuppone che gli angoli compaiano una sola volta e che non si riusino misure precedenti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A questo costo si aggiungono la preparazione dei dati, le porte per prova e il calcolo classico.}}
+\end{PaginaACQ}
+\note{Consideriamo un gruppo di $16$ transizioni distinte, di cui quattro terminali, e due porte con angoli indipendenti.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Reti per i valori. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-113] — Le condizioni del risultato tabellare
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{Le condizioni del risultato tabellare}{m20.book113}
+\begin{frame}[label=m20-113]{Le condizioni del risultato tabellare}
+\begin{PaginaACQ}
+\IntestazioneACQ{113}
+\TitoloACQ{La convergenza di Q-learning dipende dalle ipotesi sul problema e sulla sequenza degli aggiornamenti.}
+\TestoACQ{334.5}{563}{Nel caso finito scontato con premi limitati e $\gamma<1$, consideriamo visite infinite a ogni coppia. Per ciascuna coppia i passi positivi devono avere somma infinita e somma dei quadrati finita.}
+\TestoACQ{943.5}{565}{La scelta $1/k$ alla visita $k$ soddisfa le due condizioni. Un passo costante $0{,}25$ dà invece una somma dei quadrati divergente. Nella rete, inoltre, un aggiornamento può cambiare più celle insieme.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La garanzia tabellare di Watkins e Dayan non si estende automaticamente a una rete variazionale.}}
+\end{PaginaACQ}
+\note{La convergenza di Q-learning dipende dalle ipotesi sul problema e sulla sequenza degli aggiornamenti.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-114] — L’accesso coerente all’ambiente
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{L’accesso coerente all’ambiente}{m20.book114}
+\begin{frame}[label=m20-114]{L’accesso coerente all’ambiente}
+\begin{PaginaACQ}
+\IntestazioneACQ{114}
+\TitoloACQ{Finora l’agente ha inviato un’azione classica e ha ricevuto un premio e uno stato osservati.}
+\TestoACQ{334.5}{563}{Un modello più forte può fornire un’unitaria che, da $\ket{s,a,0}$, prepara \[\sum_{u,r}\sqrt{P(u,r\mid s,a)}\ket{s,a,u,r}.\] I registri di uscita sono inizialmente azzerati.}
+\TestoACQ{943.5}{565}{Le probabilità sommano a uno e i registri di ingresso distinguono colonne diverse. Per disfare coerentemente la preparazione occorre poter applicare anche l’inversa, quando l’algoritmo la richiede.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una raccolta di traiettorie classiche da sola non fornisce l’unitaria né il costo della sua realizzazione.}}
+\end{PaginaACQ}
+\note{Finora l’agente ha inviato un’azione classica e ha ricevuto un premio e uno stato osservati.\par\medskip S. Jerbi et al.. Accesso coerente. https://arxiv.org/abs/2212.09328}
+\end{frame}
+
+% SLIDE [m20-115] — La risoluzione di un segnale debole
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{La risoluzione di un segnale debole}{m20.book115}
+\begin{frame}[label=m20-115]{La risoluzione di un segnale debole}
+\begin{PaginaACQ}
+\IntestazioneACQ{115}
+\TitoloACQ{Per studiare l’addestrabilità occorre distinguere una derivata piccola dall’incertezza con cui la misuriamo.}
+\TestoACQ{373}{640}{Per una singola porta immaginiamo due medie traslate pari a $0{,}51$ e $0{,}49$. Il gradiente è $0{,}01$. Con $S$ misure indipendenti per media la sua varianza è $(2-0{,}51^2-0{,}49^2)/(4S)$.}
+\Grafico{m20:weak}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $S=1000$ lo scarto tipo vale circa $0{,}01936$, quasi il doppio del segnale.}}
+\end{PaginaACQ}
+\note{Per studiare l’addestrabilità occorre distinguere una derivata piccola dall’incertezza con cui la misuriamo.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-116] — Esercizio 8. La precisione della derivata
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{Esercizio 8. La precisione della derivata}{m20.book116}
+\begin{frame}[label=m20-116]{Esercizio 8. La precisione della derivata}
+\begin{PaginaACQ}
+\IntestazioneACQ{116}
+\TitoloACQ{Per il circuito di pagina 115 chiediamo uno scarto tipo al più pari a metà del gradiente.}
+\TestoACQ{334.5}{563}{Determinare il numero minimo di misure per configurazione e il totale. Ripetere il conto dimezzando lo scarto tipo richiesto e lasciando invariate le medie.}
+\TestoACQ{943.5}{565}{Stabilire se questi conteggi, riferiti a un’unica porta e a un solo punto, permettano di concludere che le derivate si concentrano intorno a zero al crescere del numero di qubit.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Usare la varianza esatta, prima degli arrotondamenti.\quad \hyperlink{m20-117}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Per il circuito di pagina 115 chiediamo uno scarto tipo al più pari a metà del gradiente.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-117] — Soluzione 8. Le misure e la scala del problema
+\renewcommand{\ParteCorrente}{IL VALORE DELLE AZIONI}
+\pdfbookmark[1]{Soluzione 8. Le misure e la scala del problema}{m20.book117}
+\begin{frame}[label=m20-117]{Soluzione 8. Le misure e la scala del problema}
+\begin{PaginaACQ}
+\IntestazioneACQ{117}
+\TitoloACQ{Il numeratore della varianza è $2-0{,}2601-0{,}2401=1{,}4998$.}
+\TestoACQ{334.5}{563}{Richiediamo $1{,}4998/(4S)\leq0{,}005^2$, da cui $S\geq14998$. Le due configurazioni richiedono $29996$ preparazioni. Per $0{,}0025$ occorre quadruplicarle, arrivando a $119984$.}
+\TestoACQ{943.5}{565}{Il conto descrive l’incertezza a parametri fissi. Per studiare la concentrazione servono circuiti di taglia crescente e una distribuzione esplicita di inizializzazioni su cui valutare la dispersione delle derivate.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il Modulo 21 riparte da questa distinzione per studiare addestrabilità e generalizzazione.\quad \hyperlink{m20-116}{\mbox{\blu{Testo}}}}}
+\end{PaginaACQ}
+\note{Il numeratore della varianza è $2-0{,}2601-0{,}2401=1{,}4998$.\par\medskip M. Schuld et al.. Derivate delle medie. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 09 — CONSULTAZIONE
+% SLIDE [m20-118] — Guida alla lettura
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[0]{Guida alla lettura}{m20.book118}
+\begin{frame}[label=m20-118]{Guida alla lettura}
+\begin{PaginaACQ}
+\IntestazioneACQ{118}
+\TitoloACQ{Gli angoli sono in radianti. Le formule usano i valori non arrotondati, salvo indicazione esplicita.}
+\TestoACQ{334.5}{563}{\hyperlink{m20-006}{\mbox{\blu{Le rotazioni}}} codificano le coordinate del quadrato. Dal \hyperlink{m20-020}{\mbox{\blu{gradiente}}} di due porte si arriva al \hyperlink{m20-061}{\mbox{\blu{passo naturale}}}.}
+\TestoACQ{943.5}{565}{\hyperlink{m20-069}{\mbox{\blu{Le quattro probabilità}}} servono per calcolare il \hyperlink{m20-081}{\mbox{\blu{gradiente della politica}}} e il \hyperlink{m20-099}{\mbox{\blu{valore di un’azione}}}.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Gli esempi sono analitici o simulati. I conteggi ipotetici sono indicati nel testo.}}
+\end{PaginaACQ}
+\note{Gli angoli sono in radianti. Le formule usano i valori non arrotondati, salvo indicazione esplicita.\par\medskip Reti neurali quantistiche e apprendimento per rinforzo}
+\end{frame}
+
+% SLIDE [m20-119] — Esercizi e soluzioni
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Esercizi e soluzioni}{m20.book119}
+\begin{frame}[label=m20-119]{Esercizi e soluzioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{119}
+\TitoloACQ{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m20-014}{\mbox{\blu{Esercizio 1}}}\hfill \hyperlink{m20-015}{\mbox{\blu{Soluzione p. 15}}}\par\smallskip \strut \hyperlink{m20-026}{\mbox{\blu{Esercizio 2}}}\hfill \hyperlink{m20-027}{\mbox{\blu{Soluzione p. 27}}}\par\smallskip \strut \hyperlink{m20-038}{\mbox{\blu{Esercizio 3}}}\hfill \hyperlink{m20-039}{\mbox{\blu{Soluzione p. 39}}}\par\smallskip \strut \hyperlink{m20-053}{\mbox{\blu{Esercizio 4}}}\hfill \hyperlink{m20-054}{\mbox{\blu{Soluzione p. 54}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m20-065}{\mbox{\blu{Esercizio 5}}}\hfill \hyperlink{m20-066}{\mbox{\blu{Soluzione p. 66}}}\par\smallskip \strut \hyperlink{m20-077}{\mbox{\blu{Esercizio 6}}}\hfill \hyperlink{m20-078}{\mbox{\blu{Soluzione p. 78}}}\par\smallskip \strut \hyperlink{m20-096}{\mbox{\blu{Esercizio 7}}}\hfill \hyperlink{m20-097}{\mbox{\blu{Soluzione p. 97}}}\par\smallskip \strut \hyperlink{m20-116}{\mbox{\blu{Esercizio 8}}}\hfill \hyperlink{m20-117}{\mbox{\blu{Soluzione p. 117}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m20-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.\par\medskip Reti neurali quantistiche e apprendimento per rinforzo}
+\end{frame}
+
+% SLIDE [m20-120] — Fonti e approfondimenti
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Fonti e approfondimenti}{m20.book120}
+\begin{frame}[label=m20-120]{Fonti e approfondimenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{120}
+\TitoloACQ{Gli articoli originali sono collegati ai titoli tematici. Il quaderno di calcolo riproduce gli esempi.}
+\TestoACQ{334.5}{563}{{\Corpo{23}M. Schuld et al.\par\href{https://arxiv.org/abs/1811.11184}{\blu{Derivate delle medie}}}\par\smallskip {\Corpo{23}D. P. Kingma, J. Ba\par\href{https://arxiv.org/abs/1412.6980}{\blu{Adam}}}\par\smallskip {\Corpo{23}J. C. Spall\par\href{https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}{\blu{SPSA}}}\par\smallskip {\Corpo{23}J. Stokes et al.\par\href{https://arxiv.org/abs/1909.02108}{\blu{Gradiente naturale}}}}
+\TestoACQ{943.5}{565}{{\Corpo{23}S. Jerbi et al.\par\href{https://arxiv.org/abs/2103.05577}{\blu{Politiche quantistiche}}}\par\smallskip {\Corpo{23}C. Watkins, P. Dayan\par\href{https://doi.org/10.1007/BF00992698}{\blu{Q-learning}}}\par\smallskip {\Corpo{23}A. Skolik, S. Jerbi, V. Dunjko\par\href{https://arxiv.org/abs/2103.15084}{\blu{Reti per i valori}}}\par\smallskip {\Corpo{23}S. Jerbi et al.\par\href{https://arxiv.org/abs/2212.09328}{\blu{Accesso coerente}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m20-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{Gli articoli originali sono collegati ai titoli tematici. Il quaderno di calcolo riproduce gli esempi.\par\medskip Reti neurali quantistiche e apprendimento per rinforzo}
+\end{frame}
+
+\end{document}

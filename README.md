@@ -44,7 +44,8 @@ Il titolo di ogni modulo apre il relativo percorso di lettura, con l’indice de
 | 17 | [Apprendimento statistico e decisione](Slide/Modulo_17/README.md) | [IT](Slide/Modulo_17/Modulo_17.pdf)&nbsp;[EN](Slide/Modulo_17/Modulo_17_en.pdf) | Parità, decisione di Bayes, regressione, generalizzazione e classificazione con due qubit | 24 | 120 |
 | 18 | [Rappresentazione dei dati e algebra lineare](Slide/Modulo_18/README.md) | [IT](Slide/Modulo_18/Modulo_18.pdf)&nbsp;[EN](Slide/Modulo_18/Modulo_18_en.pdf) | Codifiche, accesso coerente, stima di ampiezza, regressione, HHL e QSVT | 24 | 120 |
 | 19 | [Kernel quantistici e apprendimento non supervisionato](Slide/Modulo_19/README.md) | [IT](Slide/Modulo_19/Modulo_19.pdf)&nbsp;[EN](Slide/Modulo_19/Modulo_19_en.pdf) | Kernel di fedeltà, regressione, SVM, clustering, PCA e q-means | 24 | 120 |
-| | **Totale** | | | **446** | **3584** |
+| 20 | [Reti neurali quantistiche e apprendimento per rinforzo](Slide/Modulo_20/README.md) | [IT](Slide/Modulo_20/Modulo_20.pdf)&nbsp;[EN](Slide/Modulo_20/Modulo_20_en.pdf) | Circuiti variazionali, gradienti, REINFORCE e Q-learning | 24 | 120 |
+| | **Totale** | | | **470** | **3704** |
 
 ## Laboratorio
 

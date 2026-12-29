@@ -15,7 +15,7 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i diciannove file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i venti file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -123,3 +123,11 @@ In M18.20, con termine noto (1, 1) e C = 1, il successo ha probabilità 17/32. I
 Le 24 lezioni di [Kernel quantistici e apprendimento non supervisionato](../Slide/Modulo_19/README.md) coprono le 120 pagine di entrambe le edizioni. I due simulatori mostrano valori analitici del modello ideale. In M19.09, con θ = 45°, t = 0,5 e λ = 0,25, il kernel e il circuito danno circa 0,14645 e la regressione sul prodotto dà 0,125. A 30° sul vertice A i primi due valori diventano 0,2 per il kernel e 0,25 per il circuito.
 
 In M19.18, a 45° i costi della divisione per lati, per diagonali e con un punto isolato sono rispettivamente 1, 3/2 e 7/6. A zero gradi i tre costi sono nulli e la quota di varianza spiegata è indefinita. A 90° i tre costi valgono due e la quota della parità è un terzo.
+
+## Modulo 20
+
+Le 24 lezioni di [Reti neurali quantistiche e apprendimento per rinforzo](../Slide/Modulo_20/README.md) seguono gli stessi intervalli nelle due edizioni. I simulatori calcolano attese ideali in funzione dell’angolo, impostato in gradi per facilitare la selezione dei punti notevoli.
+
+In M20.05, con θ = 45° e η = 0,2, la perdita scende da 0,125 a circa 0,08027 con il passo ordinario e a 0,04660 con quello naturale. Con η = 4 il passo ordinario supera il minimo.
+
+In M20.20, con θ = 60° e senza esplorazione, il premio medio è 0,35 e il gradiente è circa 0,25981. La varianza è 0,25 per b = 0,35 e scende a 0,16 per b = 0,65. A supporto ridotto il pannello segnala che il rapporto logaritmico per l’azione mancante è indefinito.

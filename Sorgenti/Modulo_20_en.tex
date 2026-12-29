@@ -1,0 +1,1886 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+% Mantieni in memoria solo i disegni di questo modulo dopo la lettura dell'archivio.
+% Keep only this module's graphics in memory after reading the shared archive.
+\begingroup
+\def\ACQGraficiVenti{}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\def\ConservaComando#1{\global\let#1#1}
+\ConservaComando\Lingua
+\ConservaComando\Virgola
+\ConservaComando\Grafico
+\foreach \chiave in {first,bloch,probs,square,boundary,loss,shift,shared,freq,shots,split,pairs,tangent,overshoot,arrows,metric,null,spsa,dist,natural,reward,policy,return,regret,terms,variance,traj,tree,bell,repeat,head,compare,weak}{%
+  \expandafter\ConservaComando\csname grafico@m20:\chiave\endcsname}
+\endgroup
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{20}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell’angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{805}{677}{18}{azzurro}{\hyperlink{m20-003}{Contents}\qquad\hyperlink{m20-118}{Guide}}
+  \Scrivi[center]{1018}{677}{18}{azzurro}{\hyperlink{m20-119}{Exercises}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{m20-120}{Sources}}}
+\newcommand{\TitoloACQ}[1]{%
+  \Scrivi{50}{125}{48}{chiaro}{\TitoliACQ\adjustbox{max width=1170\ACQu}{\insertframetitle}}
+  \Scrivi{51}{183}{26}{secondario}{\adjustbox{max width=1170\ACQu}{#1}}}
+% Ogni riga ha uno strut di altezza esplicita, in unità della griglia.
+\newcolumntype{K}[1]{w{c}{#1\ACQu}}
+\newcommand{\Riga}[1]{\rule[-\dimexpr#1\ACQu/2-0.34em\relax]{0pt}{#1\ACQu}}
+\newcommand{\Voce}[1]{\textbf{\textcolor{chiaro}{#1}}}
+\newcommand{\Valore}[1]{\cellcolor{fondoA}\textcolor{azzurro}{#1}}
+\newcommand{\ValoreB}[1]{\cellcolor{fondoB}\textcolor{ambra}{#1}}
+\newcommand{\Colonna}[1]{{\Corpo{22.33}\bfseries\color{secondario}#1}}
+% \Tabella{x}{y}{corpo}{specifica colonne}{righe}
+\newcommand{\Tabella}[5]{%
+  \node[anchor=north west,font={\sffamily\Corpo{#3}},text=testo] at (#1,#2) {%
+    \setlength{\tabcolsep}{0pt}\setlength{\arrayrulewidth}{1.4\ACQu}%
+    \arrayrulecolor{griglia}\renewcommand{\arraystretch}{0.5}%
+    \begin{tabular}{#4}\hline #5\end{tabular}};}
+
+\newcommand{\TestoACQ}[3]{%
+  \node[anchor=center] at (#1,380) {\adjustbox{max totalheight=313\ACQu,max width=#2\ACQu}{%
+  \begin{minipage}{#2\ACQu}\raggedright\sffamily\color{testo}\Corpo{26}%
+  \setlength{\parskip}{1.7pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}\setlength{\arraycolsep}{3pt}%
+  #3\end{minipage}}};}
+\setbeameroption{hide notes}
+
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\tr}{\operatorname{Tr}}
+\newcommand{\blu}[1]{\textcolor{azzurro}{#1}}
+\newcommand{\oro}[1]{\textcolor{ambra}{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Damp}{\mathcal A}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\HH}{h_2}
+\newcommand{\lgd}{\log_2}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\Bell}{\Phi^+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\td}{\tfrac12\!}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Quantum neural networks and reinforcement learning},pdfauthor={Marzio De Corato, Danilo Bruschi},pdfsubject={Ars Computandi Quantica / Module 20},pdflang={en-US}}
+\begin{document}
+% SLIDE [m20-001] — Quantum neural networks and reinforcement learning
+\pdfbookmark[0]{Quantum neural networks and reinforcement learning}{m20.book1}
+\begin{frame}[label=m20-001]{Quantum neural networks and reinforcement learning}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 20\quad/\quad QUANTUM MACHINE LEARNING}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{870}{181}{345}
+\Scrivi{51}{275}{42}{chiaro}{\TitoliACQ Quantum neural networks\\\TitoliACQ \textcolor{azzurro}{and reinforcement learning}}
+\Scrivi{55}{442}{30}{testo}{Variational circuits and gradient descent}
+\Scrivi{55}{504}{24}{secondario}{Quantum and Post-Quantum Computing}
+\Scrivi{55}{555}{22}{azzurro}{\hyperlink{m20-003}{Module contents}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\note{Quantum neural networks and reinforcement learning}
+\end{frame}
+
+
+
+
+
+% CAPITOLO 01 — CIRCUIT READOUT
+% SLIDE [m20-002] — The first step on the loss curve
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[0]{The first step on the loss curve}{m20.book2}
+\begin{frame}[label=m20-002]{The first step on the loss curve}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\TitoloACQ{By the end of Module 19 the circuit already gave every vertex the correct sign.}
+\TestoACQ{373}{640}{At $\theta_0=\pi/4$ the tangent to the orange curve has slope $-0.5$. Multiplying the slope by $-0.2$ moves us $0.1$ radians to the right. At vertex $A$ the score rises from $0.5$ to $0.59933$.}
+\Grafico{m20:first}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The loss falls from $0.125$ to $0.08027$ while all four decisions stay the same.}}
+\end{PaginaACQ}
+\note{By the end of Module 19 the circuit already gave every vertex the correct sign.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-003] — Module contents
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{Module contents}{m20.book3}
+\begin{frame}[label=m20-003]{Module contents}
+\begin{PaginaACQ}
+\IntestazioneACQ{3}
+\TitoloACQ{We move from predicting parity to choosing an action and estimating its value.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m20-002}{\mbox{\blu{02  Circuit readout}}}\par\smallskip \strut \hyperlink{m20-016}{\mbox{\blu{16  The loss gradient}}}\par\smallskip \strut \hyperlink{m20-028}{\mbox{\blu{28  Measurements and data}}}\par\smallskip \strut \hyperlink{m20-040}{\mbox{\blu{40  Optimization methods}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m20-055}{\mbox{\blu{55  State geometry}}}\par\smallskip \strut \hyperlink{m20-067}{\mbox{\blu{67  Actions and rewards}}}\par\smallskip \strut \hyperlink{m20-079}{\mbox{\blu{79  The policy gradient}}}\par\smallskip \strut \hyperlink{m20-098}{\mbox{\blu{98  Action values}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m20-118}{\mbox{\blu{Reading guide}}}\qquad \hyperlink{m20-119}{\mbox{\blu{Exercises and solutions}}}\qquad \hyperlink{m20-120}{\mbox{\blu{References}}}}}
+\end{PaginaACQ}
+\note{We move from predicting parity to choosing an action and estimating its value.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-004] — Coordinates and parity labels
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{Coordinates and parity labels}{m20.book4}
+\begin{frame}[label=m20-004]{Coordinates and parity labels}
+\begin{PaginaACQ}
+\IntestazioneACQ{4}
+\TitoloACQ{We can reconstruct the step from the two numbers that locate each point in the square.}
+\TestoACQ{334.5}{563}{For $x\in[-1,1]^2$ we set $y=+1$ if $x_1x_2>0$ and $-1$ otherwise. At a vertex this rule reduces to the product $y=x_1x_2$ since each factor is either $1$ or $-1$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$i$} & \blu{$x_1$} & \blu{$x_2$} & \blu{$y$}\\\midrule
+$A$ & $1$ & $1$ & $1$\\
+$B$ & $1$ & $-1$ & $-1$\\
+$C$ & $-1$ & $1$ & $-1$\\
+$D$ & $-1$ & $-1$ & $1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Inside the square the product may equal $0.25$ while the label is still $+1$.}}
+\end{PaginaACQ}
+\note{We can reconstruct the step from the two numbers that locate each point in the square.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-005] — State preparation and prediction
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{State preparation and prediction}{m20.book5}
+\begin{frame}[label=m20-005]{State preparation and prediction}
+\begin{PaginaACQ}
+\IntestazioneACQ{5}
+\TitoloACQ{In a variational quantum neural network we choose the gates and train their parameters.}
+\TestoACQ{334.5}{563}{Let $\rho(x)$ denote the input state. Reading from right to left, $U=U_m\cdots U_1$ produces $U\rho(x)U^\dagger$, where the dagger denotes the conjugate transpose. The gates may also depend on $x$.}
+\TestoACQ{943.5}{565}{The prediction is the expectation of the Hermitian observable $M$. \[f_\theta(x)=\tr[M U\rho(x)U^\dagger].\] Our circuit starts in $\proj{00}$ and encodes the coordinates in the gates.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Training requires a readout that responds to changes in the parameters.}}
+\end{PaginaACQ}
+\note{In a variational quantum neural network we choose the gates and train their parameters.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-006] — A rotation on each qubit
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{A rotation on each qubit}{m20.book6}
+\begin{frame}[label=m20-006]{A rotation on each qubit}
+\begin{PaginaACQ}
+\IntestazioneACQ{6}
+\TitoloACQ{The circuit assigns angle $\alpha_i=\pi/2-\theta x_i$ in radians to wire $i$.}
+\TestoACQ{373}{640}{With $c_i=\cos(\alpha_i/2)$ and $s_i=\sin(\alpha_i/2)$, the first column of \[R_y(\alpha_i)=\mat{c_i&-s_i\\s_i&c_i}\] gives the amplitudes of the state prepared from $\ket0$.}
+\Grafico{m20:bloch}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In the Bloch sphere’s $XZ$ plane the vertical coordinate is $c_i^2-s_i^2=\cos\alpha_i=\sin(\theta x_i)$.}}
+\end{PaginaACQ}
+\note{The circuit assigns angle $\alpha_i=\pi/2-\theta x_i$ in radians to wire $i$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-007] — The four amplitudes at vertex A
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{The four amplitudes at vertex A}{m20.book7}
+\begin{frame}[label=m20-007]{The four amplitudes at vertex A}
+\begin{PaginaACQ}
+\IntestazioneACQ{7}
+\TitoloACQ{We order the basis as $\ket{00},\ket{01},\ket{10},\ket{11}$ with the first wire on the left.}
+\TestoACQ{334.5}{563}{At $A$ both angles equal $\pi/4$ when $\theta=\pi/4$. Write $c=\cos(\pi/8)$ and $s=\sin(\pi/8)$. The tensor product of the column vectors is \[(c^2,cs,sc,s^2)^\mathsf T.\]}
+\TestoACQ{943.5}{565}{The first amplitude is $(2+\sqrt2)/4$, both middle amplitudes are $\sqrt2/4$, and the last is $(2-\sqrt2)/4$. Summing their squares gives $c^4+2c^2s^2+s^4=(c^2+s^2)^2=1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{These amplitudes are real. Complex amplitudes require squared moduli.}}
+\end{PaginaACQ}
+\note{We order the basis as $\ket{00},\ket{01},\ket{10},\ket{11}$ with the first wire on the left.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-008] — Measuring parity
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{Measuring parity}{m20.book8}
+\begin{frame}[label=m20-008]{Measuring parity}
+\begin{PaginaACQ}
+\IntestazioneACQ{8}
+\TitoloACQ{We assign the value $b$ to each bit $(-1)^b$ and multiply the two observed values.}
+\TestoACQ{373}{640}{The operator $Z\otimes Z$, abbreviated $ZZ$, assigns $+1$ to $00,11$ and $-1$ to $01,10$. At $A$ each odd outcome has probability $c^2s^2=1/8$. Even parity therefore has probability $1-2/8=3/4$.}
+\Grafico{m20:probs}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The measured variable is either $+1$ or $-1$. Its expectation is $3/4-1/4=1/2$.}}
+\end{PaginaACQ}
+\note{We assign the value $b$ to each bit $(-1)^b$ and multiply the two observed values.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-009] — A product of expectations
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{A product of expectations}{m20.book9}
+\begin{frame}[label=m20-009]{A product of expectations}
+\begin{PaginaACQ}
+\IntestazioneACQ{9}
+\TitoloACQ{Before any gate joins the wires the state is a product and the outcomes are independent.}
+\TestoACQ{334.5}{563}{The expectation of $ZZ$ factors into the two Bloch heights. Thus \[f_\theta(x)=\sin(\theta x_1)\sin(\theta x_2).\] At vertex $B$ the second height changes sign and the first stays fixed.}
+\TestoACQ{943.5}{565}{At $C$ only the first height changes sign. At $D$ both signs flip and cancel. At all four vertices we therefore have \[f_\theta(x)=y\sin^2\theta.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A shared scale makes the prediction invariant under exchange of the coordinates.}}
+\end{PaginaACQ}
+\note{Before any gate joins the wires the state is a product and the outcomes are independent.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-010] — Reading parity with a CNOT
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{Reading parity with a CNOT}{m20.book10}
+\begin{frame}[label=m20-010]{Reading parity with a CNOT}
+\begin{PaginaACQ}
+\IntestazioneACQ{10}
+\TitoloACQ{After the rotations we insert a CNOT controlled by the first wire and targeting the second.}
+\TestoACQ{334.5}{563}{On basis states the gate $V$ takes $(a,b)$ to $(a,a\oplus b)$. The second bit retains $b$ in the first two rows and flips it in the last two. We read only that wire.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{ab} & \blu{$V(ab)$} & \blu{$Z_2$}\\\midrule
+$00$ & $00$ & $+1$\\
+$01$ & $01$ & $-1$\\
+$10$ & $11$ & $-1$\\
+$11$ & $10$ & $+1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Since $(-1)^{a\oplus b}=(-1)^a(-1)^b$, both readouts agree on every branch.}}
+\end{PaginaACQ}
+\note{After the rotations we insert a CNOT controlled by the first wire and targeting the second.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-011] — How the gate changes the state
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{How the gate changes the state}{m20.book11}
+\begin{frame}[label=m20-011]{How the gate changes the state}
+\begin{PaginaACQ}
+\IntestazioneACQ{11}
+\TitoloACQ{By linearity $V^\dagger(I\otimes Z)V=ZZ$ also holds for superpositions.}
+\TestoACQ{334.5}{563}{At $A$ the CNOT exchanges the last two amplitudes. Arranging them in rows indexed by the first bit gives \[T=\mat{c^2&cs\\s^2&sc}.\] A product state would have proportional rows.}
+\TestoACQ{943.5}{565}{Here $\det T=cs(c^2-s^2)$, which evaluates to $(\sqrt2/4)(\sqrt2/2)=1/4$ using page 7. The output is entangled even though the prediction agrees with that of the product circuit.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Entanglement alone does not determine the family of functions a model can learn.}}
+\end{PaginaACQ}
+\note{By linearity $V^\dagger(I\otimes Z)V=ZZ$ also holds for superpositions.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-012] — Choosing an observable
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{Choosing an observable}{m20.book12}
+\begin{frame}[label=m20-012]{Choosing an observable}
+\begin{PaginaACQ}
+\IntestazioneACQ{12}
+\TitoloACQ{Keep the CNOT and now measure $ZZ$ at the output.}
+\TestoACQ{373}{640}{The product of signs is now $(-1)^a(-1)^{a\oplus b}=(-1)^b$. The prediction reduces to $\sin(\theta x_2)$. Vertices $A$ and $C$ both have $x_2=1$ despite having opposite labels.}
+\Grafico{m20:square}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A classifier using only this mean must assign the same class to points with different labels.}}
+\end{PaginaACQ}
+\note{Keep the CNOT and now measure $ZZ$ at the output.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-013] — A classical layer after measurement
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{A classical layer after measurement}{m20.book13}
+\begin{frame}[label=m20-013]{A classical layer after measurement}
+\begin{PaginaACQ}
+\IntestazioneACQ{13}
+\TitoloACQ{We return to parity and feed its expectation $f$ to a classical neuron.}
+\TestoACQ{334.5}{563}{For weight $w=2$ and bias $b=-0.5$ the neuron computes $z=wf+b$. At $A$, where $f=0.5$, this gives $z=2(0.5)-0.5=0.5$.}
+\TestoACQ{943.5}{565}{The sigmoid $\sigma(z)=1/(1+e^{-z})$ maps the number to a class probability. At $A$ it equals $0.62246$, whereas the probability of measuring even parity was $0.75$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The classifier’s probability and the frequency of a physical outcome have different meanings.}}
+\end{PaginaACQ}
+\note{We return to parity and feed its expectation $f$ to a classical neuron.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-014] — Exercise 1. Prediction on the right edge
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{Exercise 1. Prediction on the right edge}{m20.book14}
+\begin{frame}[label=m20-014]{Exercise 1. Prediction on the right edge}
+\begin{PaginaACQ}
+\IntestazioneACQ{14}
+\TitoloACQ{Move down from $A$ to $B$ along the right edge of the square with $\theta=\pi/4$.}
+\TestoACQ{334.5}{563}{At $B$ compute the expectations of $Z$ on the wires before the CNOT and the probability that the second bit is $0$ after the gate.}
+\TestoACQ{943.5}{565}{Use the readout on page 13 to find $z$ and $\sigma(z)$. Check whether a class probability threshold of $0.5$ yields the correct decision.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Distinguish the observed sign from its expectation.\quad \hyperlink{m20-015}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Move down from $A$ to $B$ along the right edge of the square with $\theta=\pi/4$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-015] — Solution 1. The second angle
+\renewcommand{\ParteCorrente}{CIRCUIT READOUT}
+\pdfbookmark[1]{Solution 1. The second angle}{m20.book15}
+\begin{frame}[label=m20-015]{Solution 1. The second angle}
+\begin{PaginaACQ}
+\IntestazioneACQ{15}
+\TitoloACQ{At $B$ the second coordinate is negative and the second angle increases to $3\pi/4$.}
+\TestoACQ{334.5}{563}{The heights are $\sqrt2/2$ and $-\sqrt2/2$. Their product is $-1/2$. If $p$ is the probability of reading zero on the target, then $2p-1=-1/2$ and $p=1/4$.}
+\TestoACQ{943.5}{565}{The classical layer computes $z=2(-0.5)-0.5=-1.5$. Hence $\sigma(z)=1/(1+e^{1.5})\simeq0.18243$. The classifier selects the negative class, consistent with $y_B=-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{To train the circuit alone we return to mean parity.\quad \hyperlink{m20-014}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{At $B$ the second coordinate is negative and the second angle increases to $3\pi/4$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 02 — THE LOSS GRADIENT
+% SLIDE [m20-016] — Loss on the four vertices
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[0]{Loss on the four vertices}{m20.book16}
+\begin{frame}[label=m20-016]{Loss on the four vertices}
+\begin{PaginaACQ}
+\IntestazioneACQ{16}
+\TitoloACQ{We use the loss $\ell=(f-y)^2/2$ to penalize the magnitude of the discrepancy.}
+\TestoACQ{373}{640}{At each vertex $f-y=y(\sin^2\theta-1)=-y\cos^2\theta$. Squaring removes the factor $y$, so the average over the four points equals each individual loss. \[L(\theta)=\tfrac12\cos^4\theta.\]}
+\Grafico{m20:loss}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The minimum occurs at $\theta=\pi/2+k\pi$ for integer $k$. The curve has period $\pi$.}}
+\end{PaginaACQ}
+\note{We use the loss $\ell=(f-y)^2/2$ to penalize the magnitude of the discrepancy.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-017] — Prediction and loss derivatives
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{Prediction and loss derivatives}{m20.book17}
+\begin{frame}[label=m20-017]{Prediction and loss derivatives}
+\begin{PaginaACQ}
+\IntestazioneACQ{17}
+\TitoloACQ{We distinguish the circuit output from the function of that output we minimize.}
+\TestoACQ{334.5}{563}{At $A$ the derivative of $f=\sin^2\theta$ is $2\sin\theta\cos\theta=\sin(2\theta)$. At $B$ it has the opposite sign. At $\pi/4$ the two derivatives are therefore $1$ and $-1$.}
+\TestoACQ{943.5}{565}{The chain rule gives $\ell'=(f-y)f'$. At $A$ the product is $(-0.5)(1)$ and at $B$ it is $(0.5)(-1)$. The other two rows repeat these products.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In general $L'=-\cos^2\theta\sin(2\theta)$. At $\pi/4$ it equals $-0.5$.}}
+\end{PaginaACQ}
+\note{We distinguish the circuit output from the function of that output we minimize.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-018] — Varying one rotation
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{Varying one rotation}{m20.book18}
+\begin{frame}[label=m20-018]{Varying one rotation}
+\begin{PaginaACQ}
+\IntestazioneACQ{18}
+\TitoloACQ{To recover a derivative from measurements, vary the angle $\alpha$ of just one gate.}
+\TestoACQ{334.5}{563}{When $P=P^\dagger$ and $P^2=I$, even and odd powers in the exponential give \[e^{-i\alpha P/2}=cI-isP,\] with $c=\cos(\alpha/2)$ and $s=\sin(\alpha/2)$.}
+\TestoACQ{943.5}{565}{Let $\rho$ be the state before the gate. Multiplying on the left by the rotation and on the right by its adjoint yields \[c^2\rho+s^2P\rho P+ics(\rho P-P\rho).\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{All subsequent gates are fixed and the final expectation depends linearly on this matrix.}}
+\end{PaginaACQ}
+\note{To recover a derivative from measurements, vary the angle $\alpha$ of just one gate.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-019] — The parameter-shift rule
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{The parameter-shift rule}{m20.book19}
+\begin{frame}[label=m20-019]{The parameter-shift rule}
+\begin{PaginaACQ}
+\IntestazioneACQ{19}
+\TitoloACQ{Since $2c^2=1+\cos\alpha$, $2s^2=1-\cos\alpha$ and $2cs=\sin\alpha$, only one nonzero frequency occurs.}
+\TestoACQ{373}{640}{Write the expectation as $F=d+a\cos\alpha+b\sin\alpha$. At $\alpha\pm\pi/2$ the oscillating terms are $-a\sin\alpha+b\cos\alpha$ and its negative, respectively.}
+\Grafico{m20:shift}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The constant cancels, leaving $F'(\alpha)=[F(\alpha+\pi/2)-F(\alpha-\pi/2)]/2$.}}
+\end{PaginaACQ}
+\note{Since $2c^2=1+\cos\alpha$, $2s^2=1-\cos\alpha$ and $2cs=\sin\alpha$, only one nonzero frequency occurs.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-020] — Contribution from the first wire
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{Contribution from the first wire}{m20.book20}
+\begin{frame}[label=m20-020]{Contribution from the first wire}
+\begin{PaginaACQ}
+\IntestazioneACQ{20}
+\TitoloACQ{At $A$ fix $\alpha_2=\pi/4$ and shift only $\alpha_1=\pi/4$.}
+\TestoACQ{334.5}{563}{The positive shift gives $\cos(3\pi/4)\cos(\pi/4)=-0.5$. The negative shift gives $\cos(-\pi/4)\cos(\pi/4)=0.5$.}
+\TestoACQ{943.5}{565}{Half the difference is $(-0.5-0.5)/2=-0.5$. To convert the gate derivative to a derivative with respect to $\theta$, multiply by $\partial_\theta\alpha_1=-x_1=-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The contribution to the prediction derivative is $(-0.5)(-1)=0.5$.}}
+\end{PaginaACQ}
+\note{At $A$ fix $\alpha_2=\pi/4$ and shift only $\alpha_1=\pi/4$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-021] — Adding the two contributions
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{Adding the two contributions}{m20.book21}
+\begin{frame}[label=m20-021]{Adding the two contributions}
+\begin{PaginaACQ}
+\IntestazioneACQ{21}
+\TitoloACQ{When a parameter appears in two gates, we can first treat their angles as independent.}
+\TestoACQ{334.5}{563}{The second gate at $A$ again gives $-0.5$ with respect to the angle and $+0.5$ after multiplication by $-x_2$. Adding gives $f'=0.5+0.5=1$.}
+\TestoACQ{943.5}{565}{At $B$ the first gate derivative is $+0.5$ and the second is $-0.5$. The factors $-x_i$ are $-1,+1$. The sum is now $-0.5-0.5=-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The rule $f'=\sum_i(-x_i)\partial_{\alpha_i}F$ reproduces both derivatives on page 17.}}
+\end{PaginaACQ}
+\note{When a parameter appears in two gates, we can first treat their angles as independent.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-022] — A misleading simultaneous shift
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{A misleading simultaneous shift}{m20.book22}
+\begin{frame}[label=m20-022]{A misleading simultaneous shift}
+\begin{PaginaACQ}
+\IntestazioneACQ{22}
+\TitoloACQ{Consider the difference obtained by changing $\theta$ directly in both gates.}
+\TestoACQ{373}{640}{At $A$ the two settings $\pi/4\pm\pi/2$ give $\sin^2(3\pi/4)=\sin^2(-\pi/4)=1/2$. The marked points have equal height even though the slope at the midpoint is one.}
+\Grafico{m20:shared}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Here $f=(1-\cos 2\theta)/2$ oscillates at twice the frequency of a single gate.}}
+\end{PaginaACQ}
+\note{Consider the difference obtained by changing $\theta$ directly in both gates.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-023] — A shortcut at the vertices
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{A shortcut at the vertices}{m20.book23}
+\begin{frame}[label=m20-023]{A shortcut at the vertices}
+\begin{PaginaACQ}
+\IntestazioneACQ{23}
+\TitoloACQ{For twice the frequency, shifting the angle by $\pi/4$ changes the cosine argument by $\pi/2$.}
+\TestoACQ{334.5}{563}{Subtracting the two readings at $A$ yields \[f(\theta+\pi/4)-f(\theta-\pi/4)=\sin 2\theta.\] The factor of two from differentiation cancels the usual denominator.}
+\TestoACQ{943.5}{565}{At the starting point the readings are $1$ and $0$. At the other vertices the same difference works because the prediction already carries the appropriate sign.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Reducing the calculation to two settings exploits a property of the chosen coordinates.}}
+\end{PaginaACQ}
+\note{For twice the frequency, shifting the angle by $\pi/4$ changes the cosine argument by $\pi/2$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-024] — Two frequencies inside the square
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{Two frequencies inside the square}{m20.book24}
+\begin{frame}[label=m20-024]{Two frequencies inside the square}
+\begin{PaginaACQ}
+\IntestazioneACQ{24}
+\TitoloACQ{A product of sines can be written as a difference of cosines even for unequal coordinates.}
+\TestoACQ{373}{640}{Set $u=x_1-x_2$ and $v=x_1+x_2$. Then $2f=\cos(u\theta)-\cos(v\theta)$. For $x=(1,1/2)$ we have $u=1/2$ and $v=3/2$.}
+\Grafico{m20:freq}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Gatewise shifts still work when the frequencies depend on the input.}}
+\end{PaginaACQ}
+\note{A product of sines can be written as a difference of cosines even for unequal coordinates.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-025] — Order of operations in the loss
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{Order of operations in the loss}{m20.book25}
+\begin{frame}[label=m20-025]{Order of operations in the loss}
+\begin{PaginaACQ}
+\IntestazioneACQ{25}
+\TitoloACQ{The shift rule on page 19 applies to the measured mean before squaring its residual.}
+\TestoACQ{334.5}{563}{Take $A$ at $\theta=\pi/6$. The prediction is $1/4$ and its derivative is $\sqrt3/2$. Hence $\ell'=(-3/4)(\sqrt3/2)=-3\sqrt3/8$.}
+\TestoACQ{943.5}{565}{Shifting the loss by $\pm\pi/4$ would give predictions $(2\pm\sqrt3)/4$. The loss difference would be $[(2-\sqrt3)^2-(2+\sqrt3)^2]/32=-\sqrt3/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Squaring introduces another frequency, which accounts for the discrepancy.}}
+\end{PaginaACQ}
+\note{The shift rule on page 19 applies to the measured mean before squaring its residual.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-026] — Exercise 2. A point on the diagonal
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{Exercise 2. A point on the diagonal}{m20.book26}
+\begin{frame}[label=m20-026]{Exercise 2. A point on the diagonal}
+\begin{PaginaACQ}
+\IntestazioneACQ{26}
+\TitoloACQ{On the segment from the origin to $A$ take $x=(1/2,1/2)$ and keep $\theta=\pi/4$.}
+\TestoACQ{334.5}{563}{Compute the prediction and its derivative with respect to the shared parameter using the product of sines. Find the loss derivative for $y=1$.}
+\TestoACQ{943.5}{565}{Check the result by adding the gate contributions and explain the factor $1/2$ in the derivative of each angle.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Use $\sin(\pi/4)=\sqrt2/2$.\quad \hyperlink{m20-027}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{On the segment from the origin to $A$ take $x=(1/2,1/2)$ and keep $\theta=\pi/4$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-027] — Solution 2. Scaling the angles
+\renewcommand{\ParteCorrente}{THE LOSS GRADIENT}
+\pdfbookmark[1]{Solution 2. Scaling the angles}{m20.book27}
+\begin{frame}[label=m20-027]{Solution 2. Scaling the angles}
+\begin{PaginaACQ}
+\IntestazioneACQ{27}
+\TitoloACQ{Halving the coordinates gives $f=\sin^2(\theta/2)=(1-\cos\theta)/2$.}
+\TestoACQ{334.5}{563}{We obtain $f=(2-\sqrt2)/4\simeq0.14645$ and $f'=\sin\theta/2=\sqrt2/4$. The product $(f-1)f'$ is approximately $-0.30178$.}
+\TestoACQ{943.5}{565}{Here $\alpha_i=3\pi/8$ and $\partial_\theta\alpha_i=-1/2$. Each gate contributes $(1/2)\sin(3\pi/8)\cos(3\pi/8)=\sqrt2/8$. Two contributions give $\sqrt2/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Along the diagonal gradients vary even when the label stays the same.\quad \hyperlink{m20-026}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{Halving the coordinates gives $f=\sin^2(\theta/2)=(1-\cos\theta)/2$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 03 — MEASUREMENTS AND DATA
+% SLIDE [m20-028] — Estimating a mean by repeated measurement
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[0]{Estimating a mean by repeated measurement}{m20.book28}
+\begin{frame}[label=m20-028]{Estimating a mean by repeated measurement}
+\begin{PaginaACQ}
+\IntestazioneACQ{28}
+\TitoloACQ{Until now each mean was known exactly. We prepare a fresh state for each of $S$ measurements.}
+\TestoACQ{373}{640}{If $K$ outcomes equal $+1$, the other $S-K$ equal $-1$. The sample mean is $\hat f=2K/S-1$. For independent identical trials its variance is $(1-f^2)/S$ because every squared outcome is one.}
+\Grafico{m20:shots}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At $A$ with $f=0.5$ and $S=100$ the standard deviation of the mean is $\sqrt{0.75/100}\simeq0.0866$.}}
+\end{PaginaACQ}
+\note{Until now each mean was known exactly. We prepare a fresh state for each of $S$ measurements.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-029] — Five sets of counts
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{Five sets of counts}{m20.book29}
+\begin{frame}[label=m20-029]{Five sets of counts}
+\begin{PaginaACQ}
+\IntestazioneACQ{29}
+\TitoloACQ{Suppose we make one hundred measurements per setting at $A$ with $\theta=\pi/4$.}
+\TestoACQ{334.5}{563}{Row $0$ represents the original circuit. In each remaining row the index identifies the shifted gate and the sign gives the direction of its angle shift. The counts refer to parity.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$i$} & \blu{$K$} & \blu{$S-K$} & \blu{$\hat F$}\\\midrule
+$0$ & $77$ & $23$ & $0.54$\\
+$1+$ & $24$ & $76$ & $-0.52$\\
+$1-$ & $74$ & $26$ & $0.48$\\
+$2+$ & $28$ & $72$ & $-0.44$\\
+$2-$ & $78$ & $22$ & $0.56$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{These counts are hypothetical. For example, the mean in row $1+$ is $(24-76)/100=-0.52$.}}
+\end{PaginaACQ}
+\note{Suppose we make one hundred measurements per setting at $A$ with $\theta=\pi/4$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-030] — From measurement records to a gradient
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{From measurement records to a gradient}{m20.book30}
+\begin{frame}[label=m20-030]{From measurement records to a gradient}
+\begin{PaginaACQ}
+\IntestazioneACQ{30}
+\TitoloACQ{The factors $-x_i$ reverse the signs of both half differences.}
+\TestoACQ{334.5}{563}{For the first gate we have $-(-0.52-0.48)/2=0.50$. For the second, $-(-0.44-0.56)/2=0.50$. In this sample the sum is exactly one.}
+\TestoACQ{943.5}{565}{The first row gives $\hat f=2(77/100)-1=0.54$. The estimated loss gradient is therefore $(0.54-1)\cdot1=-0.46$. With a step size of $0.2$ the angle would increase by $0.092$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The five sets require $500$ preparations. The analytic calculation suggested an increase of $0.1$.}}
+\end{PaginaACQ}
+\note{The factors $-x_i$ reverse the signs of both half differences.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-031] — Uncertainty in a product
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{Uncertainty in a product}{m20.book31}
+\begin{frame}[label=m20-031]{Uncertainty in a product}
+\begin{PaginaACQ}
+\IntestazioneACQ{31}
+\TitoloACQ{In this example all four shifted means have variance $v=0.75/100$.}
+\TestoACQ{334.5}{563}{Each has a coefficient of magnitude $1/2$. With independent batches the variance of $\hat f'$ is $4v/4=v$. The variance of $\hat f-1$ is also $v$, and fresh samples make it independent of $\hat f'$.}
+\TestoACQ{943.5}{565}{For independent variables $X,Y$ we have $E[X^2Y^2]=E[X^2]E[Y^2]$. Subtracting the squared expectation of the product leaves $v^2+v(1^2+0.5^2)=0.00943125$ in our example.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The gradient estimate has mean $-0.5$ and standard deviation about $0.0971$.}}
+\end{PaginaACQ}
+\note{In this example all four shifted means have variance $v=0.75/100$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-032] — Bias in estimating the loss
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{Bias in estimating the loss}{m20.book32}
+\begin{frame}[label=m20-032]{Bias in estimating the loss}
+\begin{PaginaACQ}
+\IntestazioneACQ{32}
+\TitoloACQ{Independence also explains why squaring a sample mean calls for care.}
+\TestoACQ{334.5}{563}{Write $\hat f=f+\epsilon$ with $E[\epsilon]=0$ and $E[\epsilon^2]=v$. Expanding $(\hat f-y)^2/2$ gives a cross term with zero expectation and an average excess of $v/2$.}
+\TestoACQ{943.5}{565}{With one hundred measurements the expected empirical loss is $0.125+0.00375=0.12875$. Alternatively, independent estimates $F_1,F_2$ give $E[(F_1-y)(F_2-y)]/2=\ell$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The correction holds in expectation. A single product can still differ from $\ell$.}}
+\end{PaginaACQ}
+\note{Independence also explains why squaring a sample mean calls for care.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-033] — Returning to the data from Module 17
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{Returning to the data from Module 17}{m20.book33}
+\begin{frame}[label=m20-033]{Returning to the data from Module 17}
+\begin{PaginaACQ}
+\IntestazioneACQ{33}
+\TitoloACQ{We isolate sampling variability in the data by using exact circuit expectations.}
+\TestoACQ{373}{640}{For each seed from $2026$ to $2045$ NumPy’s PCG64 generates $400$ independent uniform pairs in the square. Another $400$ uniform draws in $[0,1)$ flip each label when the draw is below $0.1$.}
+\Grafico{m20:split}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Generation order fixes the split. The last $80$ pairs play no role in model selection.}}
+\end{PaginaACQ}
+\note{We isolate sampling variability in the data by using exact circuit expectations.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-034] — Choosing the number of steps
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{Choosing the number of steps}{m20.book34}
+\begin{frame}[label=m20-034]{Choosing the number of steps}
+\begin{PaginaACQ}
+\IntestazioneACQ{34}
+\TitoloACQ{On the first $240$ rows we average the products $(f-y)f'$ and subtract $0.2$ times this average.}
+\TestoACQ{334.5}{563}{We start at $\pi/4$ and retain the angle after $0,1,5,20,60$ steps. We compare these five candidates on the next $80$ rows by mean loss, breaking ties in favor of the earlier step.}
+\TestoACQ{943.5}{565}{For seed $2026$ step $60$ wins, with $\theta\simeq1.92423$ and validation loss $0.34467$. All nineteen other trials also select the last candidate.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A minimum at the end of the grid leaves open the possibility of further improvement.}}
+\end{PaginaACQ}
+\note{On the first $240$ rows we average the products $(f-y)f'$ and subtract $0.2$ times this average.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-035] — Testing on the eighty held-out points
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{Testing on the eighty held-out points}{m20.book35}
+\begin{frame}[label=m20-035]{Testing on the eighty held-out points}
+\begin{PaginaACQ}
+\IntestazioneACQ{35}
+\TitoloACQ{We compare the initial and selected models on the same points with no further updates.}
+\TestoACQ{373}{640}{For seed $2026$ the loss falls from $0.43696$ to $0.39999$. Both models correctly classify $69$ points out of $80$, or $86.25\%$.}
+\Grafico{m20:pairs}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Each segment connects test losses before and after training for one seed.}}
+\end{PaginaACQ}
+\note{We compare the initial and selected models on the same points with no further updates.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-036] — The decision boundary stays fixed
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{The decision boundary stays fixed}{m20.book36}
+\begin{frame}[label=m20-036]{The decision boundary stays fixed}
+\begin{PaginaACQ}
+\IntestazioneACQ{36}
+\TitoloACQ{Throughout every observed trajectory we have $0<\theta<\pi$.}
+\TestoACQ{373}{640}{On $[-1,1]$ the sine of $\theta x_i$ has the sign of $x_i$. Thus the product of the sines has the same sign as $x_1x_2$. On the axes we assign zero to the negative class.}
+\Grafico{m20:boundary}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The network changes score magnitudes within quadrants while leaving the boundaries in place.}}
+\end{PaginaACQ}
+\note{Throughout every observed trajectory we have $0<\theta<\pi$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-037] — The mean paired difference
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{The mean paired difference}{m20.book37}
+\begin{frame}[label=m20-037]{The mean paired difference}
+\begin{PaginaACQ}
+\IntestazioneACQ{37}
+\TitoloACQ{For each trial we subtract the final loss from the initial loss and then average over the twenty seeds.}
+\TestoACQ{334.5}{563}{The means are $0.40254$ and $0.27100$. Before rounding, the average reduction is $0.13155$ and the sample standard deviation of the differences is $0.03122$.}
+\TestoACQ{943.5}{565}{Mean accuracy is $91.1875\%$ in both cases. Classical evaluation of the sine product gives identical predictions, as does a CNOT with target readout.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This comparison measures the effect of training the scale on these simulated data.}}
+\end{PaginaACQ}
+\note{For each trial we subtract the final loss from the initial loss and then average over the twenty seeds.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-038] — Exercise 3. Four hundred measurements
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{Exercise 3. Four hundred measurements}{m20.book38}
+\begin{frame}[label=m20-038]{Exercise 3. Four hundred measurements}
+\begin{PaginaACQ}
+\IntestazioneACQ{38}
+\TitoloACQ{Return to vertex $A$ and quadruple the number of measurements in each of the five batches.}
+\TestoACQ{334.5}{563}{For $f=0.5$ compute the new variance of the mean and the loss bias from squaring a single estimate.}
+\TestoACQ{943.5}{565}{Two independent batches give $K_1=308$ and $K_2=292$ positive outcomes out of $400$ trials each. Estimate the loss by the cross product for $y=1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Compare with the analytic value.\quad \hyperlink{m20-039}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Return to vertex $A$ and quadruple the number of measurements in each of the five batches.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-039] — Solution 3. Two independent batches
+\renewcommand{\ParteCorrente}{MEASUREMENTS AND DATA}
+\pdfbookmark[1]{Solution 3. Two independent batches}{m20.book39}
+\begin{frame}[label=m20-039]{Solution 3. Two independent batches}
+\begin{PaginaACQ}
+\IntestazioneACQ{39}
+\TitoloACQ{Quadrupling the trial count halves the standard deviation and divides the variance by four.}
+\TestoACQ{334.5}{563}{The variance is $0.75/400=0.001875$. The mean bias on page 32 falls to $0.001875/2=0.0009375$.}
+\TestoACQ{943.5}{565}{The two means are $616/400-1=0.54$ and $584/400-1=0.46$. Half the product of the residuals is $(-0.46)(-0.54)/2=0.1242$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The difference from $0.125$ is $-0.0008$ for this pair of batches.\quad \hyperlink{m20-038}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{Quadrupling the trial count halves the standard deviation and divides the variance by four.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 04 — OPTIMIZATION METHODS
+% SLIDE [m20-040] — Descent along the tangent
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[0]{Descent along the tangent}{m20.book40}
+\begin{frame}[label=m20-040]{Descent along the tangent}
+\begin{PaginaACQ}
+\IntestazioneACQ{40}
+\TitoloACQ{To understand step size we return to the noiseless mean loss on the vertices.}
+\TestoACQ{373}{640}{For a small increment $h$ the loss change is approximately $hL'(\theta)$. Choosing $h=-\eta L'(\theta)$ with $\eta>0$ predicts a change of $-\eta(L')^2$.}
+\Grafico{m20:tangent}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With $\eta=0.2$ the tangent predicts $0.125-0.05=0.075$. The curve gives $0.08027$.}}
+\end{PaginaACQ}
+\note{To understand step size we return to the noiseless mean loss on the vertices.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-041] — The second iteration
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{The second iteration}{m20.book41}
+\begin{frame}[label=m20-041]{The second iteration}
+\begin{PaginaACQ}
+\IntestazioneACQ{41}
+\TitoloACQ{After moving we must evaluate the slope at the new point.}
+\TestoACQ{334.5}{563}{At $\theta_1\simeq0.88540$ the residual at $A$ is $-0.40067$. The prediction derivative is $\sin(2\theta_1)=\cos(0.2)\simeq0.98007$. Their product is $-0.39268$.}
+\TestoACQ{943.5}{565}{Subtracting $0.2(-0.39268)$ gives $\theta_2\simeq0.96393$. Keeping full precision gives $f\simeq0.67477$ and $L\simeq0.05289$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The slope is already smaller in magnitude than at the first iteration.}}
+\end{PaginaACQ}
+\note{After moving we must evaluate the slope at the new point.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-042] — Overshooting the minimum
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Overshooting the minimum}{m20.book42}
+\begin{frame}[label=m20-042]{Overshooting the minimum}
+\begin{PaginaACQ}
+\IntestazioneACQ{42}
+\TitoloACQ{The tangent approximates the curve only in a neighborhood of the point of differentiation.}
+\TestoACQ{373}{640}{Choosing $\eta=4$ at the first iteration would add $2$ radians and take us to $\theta\simeq2.78540$. The loss would rise to $0.38579$.}
+\Grafico{m20:overshoot}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The sign of the derivative gives a local descent direction and leaves step size open.}}
+\end{PaginaACQ}
+\note{The tangent approximates the curve only in a neighborhood of the point of differentiation.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-043] — Stochastic gradients on two examples
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Stochastic gradients on two examples}{m20.book43}
+\begin{frame}[label=m20-043]{Stochastic gradients on two examples}
+\begin{PaginaACQ}
+\IntestazioneACQ{43}
+\TitoloACQ{Pair vertex $A$ with point $H=(1/2,1/2)$ from page 27 and give them equal weight.}
+\TestoACQ{334.5}{563}{At $\pi/4$ the individual gradients are $-0.5$ and $-0.30178$. Selecting one with probability $1/2$ gives an unbiased estimate of their mean, about $-0.40089$.}
+\TestoACQ{943.5}{565}{A step with $\eta=0.2$ increases the angle by $0.10000$ or $0.06036$. The expected increment $0.08018$ equals the full pair update.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Random data selection introduces variability even with exact quantum expectations.}}
+\end{PaginaACQ}
+\note{Pair vertex $A$ with point $H=(1/2,1/2)$ from page 27 and give them equal weight.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-044] — Batch size per step
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Batch size per step}{m20.book44}
+\begin{frame}[label=m20-044]{Batch size per step}
+\begin{PaginaACQ}
+\IntestazioneACQ{44}
+\TitoloACQ{For independent draws with replacement, averaging $m$ gradients divides the individual variance by $m$.}
+\TestoACQ{334.5}{563}{On the two examples from page 43 the deviations from the mean are about $\pm0.09911$. The variance is thus $0.09911^2\simeq0.00982$. Four draws reduce the standard deviation to $0.04956$.}
+\TestoACQ{943.5}{565}{If we include both points exactly once, their average equals the desired mean. Any uncertainty in the circuit measurements still needs separate treatment.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Let $g_t$ denote the gradient available at step $t$.}}
+\end{PaginaACQ}
+\note{For independent draws with replacement, averaging $m$ gradients divides the individual variance by $m$.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-045] — Remembering past gradients
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Remembering past gradients}{m20.book45}
+\begin{frame}[label=m20-045]{Remembering past gradients}
+\begin{PaginaACQ}
+\IntestazioneACQ{45}
+\TitoloACQ{Momentum retains part of the direction accumulated in earlier steps.}
+\TestoACQ{334.5}{563}{Set $v_0=0$ and $v_t=0.9v_{t-1}+g_t$. On the vertices $v_1=-0.5$, so $\theta_t=\theta_{t-1}-0.2v_t$ gives $\theta_1\simeq0.88540$ as before.}
+\TestoACQ{943.5}{565}{Then $v_2=0.9(-0.5)-0.39268=-0.84268$. The second increment is about $0.16854$ and the angle reaches $1.05393$, compared with $0.96393$ without momentum.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{If the gradient changes sign, accumulated momentum can prolong motion in the previous direction.}}
+\end{PaginaACQ}
+\note{Momentum retains part of the direction accumulated in earlier steps.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-046] — Adam’s two moving averages
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Adam’s two moving averages}{m20.book46}
+\begin{frame}[label=m20-046]{Adam’s two moving averages}
+\begin{PaginaACQ}
+\IntestazioneACQ{46}
+\TitoloACQ{Adam adjusts the step scale for each coordinate using squared gradients as well.}
+\TestoACQ{334.5}{563}{Starting with $m_0=v_0=0$ we now use $v_t$ for a raw second moment and set \[m_t=0.9m_{t-1}+0.1g_t,\] \[v_t=0.99v_{t-1}+0.01g_t^2.\]}
+\TestoACQ{943.5}{565}{At step $t$ the weights sum to $1-0.9^t$ and $1-0.99^t$. Dividing each average by its weight sum defines $\hat m_t$ and $\hat v_t$, correcting for initialization at zero.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The raw second moment includes the square of the mean.}}
+\end{PaginaACQ}
+\note{Adam adjusts the step scale for each coordinate using squared gradients as well.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-047] — Normalizing the first step
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Normalizing the first step}{m20.book47}
+\begin{frame}[label=m20-047]{Normalizing the first step}
+\begin{PaginaACQ}
+\IntestazioneACQ{47}
+\TitoloACQ{We choose an Adam learning rate of $0.1$ to match the first displacement on page 40.}
+\TestoACQ{334.5}{563}{For $g_1=-0.5$ we have $m_1=-0.05$ and $v_1=0.0025$. Dividing by $0.1$ and $0.01$ gives $\hat m_1=-0.5$ and $\hat v_1=0.25$.}
+\TestoACQ{943.5}{565}{The increment is \[-0.1\frac{\hat m_1}{\sqrt{\hat v_1}+10^{-8}}\simeq0.1.\] The small additive constant avoids division by zero when all gradients vanish.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The starting angle increases by about one tenth of a radian.}}
+\end{PaginaACQ}
+\note{We choose an Adam learning rate of $0.1$ to match the first displacement on page 40.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-048] — The second adaptive step
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{The second adaptive step}{m20.book48}
+\begin{frame}[label=m20-048]{The second adaptive step}
+\begin{PaginaACQ}
+\IntestazioneACQ{48}
+\TitoloACQ{Up to rounding we again have $g_2=-0.39268$, and now both moving averages matter.}
+\TestoACQ{334.5}{563}{Before correction the numerator is $0.9(-0.05)+0.1g_2\simeq-0.08427$. The second moment is $0.99(0.0025)+0.01g_2^2\simeq0.004017$.}
+\TestoACQ{943.5}{565}{Dividing by $0.19$ and $0.0199$ gives $-0.44352$ and $0.20186$. The previous formula yields $\theta_2\simeq0.98411$ and $L\simeq0.04696$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Two iterations on one curve illustrate the mechanism and cannot rank the methods.}}
+\end{PaginaACQ}
+\note{Up to rounding we again have $g_2=-0.39268$, and now both moving averages matter.\par\medskip D. P. Kingma, J. Ba. Adam. https://arxiv.org/abs/1412.6980}
+\end{frame}
+
+% SLIDE [m20-049] — Two independent parameters
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Two independent parameters}{m20.book49}
+\begin{frame}[label=m20-049]{Two independent parameters}
+\begin{PaginaACQ}
+\IntestazioneACQ{49}
+\TitoloACQ{Give the wires separate scales $a,b$ and study the loss at $A$ near $a=b=\pi/4$.}
+\TestoACQ{373}{640}{Now $f=\sin a\sin b$. The derivative with respect to $a$ is $\cos a\sin b=1/2$. The other derivative is $\sin a\cos b=1/2$. Multiplying by the residual $-1/2$ gives $\nabla L=(-1/4,-1/4)$.}
+\Grafico{m20:arrows}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Along $(1,1)$ the derivative is the sum of the components. Along $(1,-1)$ it vanishes.}}
+\end{PaginaACQ}
+\note{Give the wires separate scales $a,b$ and study the loss at $A$ near $a=b=\pi/4$.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% SLIDE [m20-050] — Simultaneous perturbation in SPSA
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Simultaneous perturbation in SPSA}{m20.book50}
+\begin{frame}[label=m20-050]{Simultaneous perturbation in SPSA}
+\begin{PaginaACQ}
+\IntestazioneACQ{50}
+\TitoloACQ{To estimate all components from two losses, SPSA draws independent equally likely signs $\Delta_i=\pm1$.}
+\TestoACQ{334.5}{563}{Writing $w=(a,b)$ and choosing $c>0$, evaluate $L_\pm=L(w\pm c\Delta)$. For each component use \[\hat g_i=\frac{L_+-L_-}{2c\Delta_i}.\]}
+\TestoACQ{943.5}{565}{To first order the numerator is $2c\sum_j g_j\Delta_j$. After division the desired term is $g_i$ and the others contain $\Delta_i\Delta_j$, with zero mean for $i\ne j$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With bounded third derivatives the error in expectation is of order $c^2$.}}
+\end{PaginaACQ}
+\note{To estimate all components from two losses, SPSA draws independent equally likely signs $\Delta_i=\pm1$.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% SLIDE [m20-051] — Two perturbation directions
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Two perturbation directions}{m20.book51}
+\begin{frame}[label=m20-051]{Two perturbation directions}
+\begin{PaginaACQ}
+\IntestazioneACQ{51}
+\TitoloACQ{Set $c=0.1$ and start at the symmetric pair on page 49.}
+\TestoACQ{334.5}{563}{With $\Delta=(1,1)$ the losses are $0.08027$ and $0.17960$. Dividing their difference by $0.2$ gives about $-0.49667$ for both components. Reversing both signs leaves the ratio unchanged.}
+\TestoACQ{943.5}{565}{For $\Delta=(1,-1)$ the two angle pairs are interchanged. Symmetry gives $L_+=L_-$ and the estimate vanishes, as it does for $(-1,1)$. The four cases average to about $-0.24834$ per component.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The exact value is $-0.25$. One direction can give an estimate far from the mean.}}
+\end{PaginaACQ}
+\note{Set $c=0.1$ and start at the symmetric pair on page 49.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% SLIDE [m20-052] — The cost of smaller perturbations
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{The cost of smaller perturbations}{m20.book52}
+\begin{frame}[label=m20-052]{The cost of smaller perturbations}
+\begin{PaginaACQ}
+\IntestazioneACQ{52}
+\TitoloACQ{Suppose each loss observation has independent noise with variance $\sigma^2$.}
+\TestoACQ{373}{640}{Their difference has variance $2\sigma^2$. Dividing by $2c\Delta_i$ leaves a contribution $\sigma^2/(2c^2)$ to the variance conditional on the direction.}
+\Grafico{m20:spsa}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For $\sigma=0.01$, halving $c$ from $0.1$ to $0.05$ increases the variance from $0.005$ to $0.02$.}}
+\end{PaginaACQ}
+\note{Suppose each loss observation has independent noise with variance $\sigma^2$.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% SLIDE [m20-053] — Exercise 4. The cost of an update
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Exercise 4. The cost of an update}{m20.book53}
+\begin{frame}[label=m20-053]{Exercise 4. The cost of an update}
+\begin{PaginaACQ}
+\IntestazioneACQ{53}
+\TitoloACQ{Consider ten independent angles, each in a single rotation, and one input.}
+\TestoACQ{334.5}{563}{To estimate the squared loss gradient we measure the initial expectation and two shifts per gate. Each setting takes $200$ preparations. Find the total.}
+\TestoACQ{943.5}{565}{For SPSA take five directions with two losses per direction. Each loss uses two batches of $200$ trials for the product on page 32. Compare costs.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Count actual preparations.\quad \hyperlink{m20-054}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Consider ten independent angles, each in a single rotation, and one input.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% SLIDE [m20-054] — Solution 4. Settings and preparations
+\renewcommand{\ParteCorrente}{OPTIMIZATION METHODS}
+\pdfbookmark[1]{Solution 4. Settings and preparations}{m20.book54}
+\begin{frame}[label=m20-054]{Solution 4. Settings and preparations}
+\begin{PaginaACQ}
+\IntestazioneACQ{54}
+\TitoloACQ{Counting settings and counting state copies answer different questions.}
+\TestoACQ{334.5}{563}{Parameter shifts require $1+2(10)=21$ settings and $21(200)=4200$ preparations. The initial expectation is shared by all components.}
+\TestoACQ{943.5}{565}{For SPSA we compute $5(2)=10$ losses for $10(2)(200)=4000$ preparations in all. These choices save $200$ preparations.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Comparing precision also requires the spread of the estimates.\quad \hyperlink{m20-053}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{Counting settings and counting state copies answer different questions.\par\medskip J. C. Spall. SPSA. https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}
+\end{frame}
+
+% CAPITOLO 05 — STATE GEOMETRY
+% SLIDE [m20-055] — Distance traveled by the state
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[0]{Distance traveled by the state}{m20.book55}
+\begin{frame}[label=m20-055]{Distance traveled by the state}
+\begin{PaginaACQ}
+\IntestazioneACQ{55}
+\TitoloACQ{So far we have measured a step in radians. Different angles can produce the same physical state.}
+\TestoACQ{373}{640}{For normalized pure states we compare rays using $d=\arccos\lvert\ip{\psi}{\phi}\rvert$. If the states differ only by a global phase, the modulus is one and the distance vanishes.}
+\Grafico{m20:dist}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For two real rotations separated by $h$ with $\lvert h\rvert\leq\pi$ the distance is $d=\lvert h\rvert/2$.}}
+\end{PaginaACQ}
+\note{So far we have measured a step in radians. Different angles can produce the same physical state.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-056] — Orthogonal component of the differential
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{Orthogonal component of the differential}{m20.book56}
+\begin{frame}[label=m20-056]{Orthogonal component of the differential}
+\begin{PaginaACQ}
+\IntestazioneACQ{56}
+\TitoloACQ{We use the inner product $\ip{u}{v}=u^\dagger v$ and write $d\psi$ for the first-order variation.}
+\TestoACQ{334.5}{563}{Normalization requires $2\operatorname{Re}\ip{\psi}{d\psi}=0$. The parallel component $\ket\psi\ip{\psi}{d\psi}$ thus describes a phase change.}
+\TestoACQ{943.5}{565}{Subtracting the projection and taking the squared norm gives \[ds^2=\ip{d\psi}{d\psi}-\lvert\ip{\psi}{d\psi}\rvert^2.\] This is the Fubini–Study metric in the convention of page 55.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Indeed, the orthogonal component has norm $\sin d$, which agrees with $d$ to first order.}}
+\end{PaginaACQ}
+\note{We use the inner product $\ip{u}{v}=u^\dagger v$ and write $d\psi$ for the first-order variation.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-057] — The metric matrix
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{The metric matrix}{m20.book57}
+\begin{frame}[label=m20-057]{The metric matrix}
+\begin{PaginaACQ}
+\IntestazioneACQ{57}
+\TitoloACQ{For real parameters collected in $w$ we write $\ket{d\psi}=\sum_i\ket{\partial_i\psi}\,dw_i$.}
+\TestoACQ{334.5}{563}{Substitution gives $ds^2=dw^\mathsf T G\,dw$. The entry $G_{ij}$ is the real part of \[\ip{\partial_i\psi}{\partial_j\psi}-\ip{\partial_i\psi}{\psi}\ip{\psi}{\partial_j\psi}.\]}
+\TestoACQ{943.5}{565}{For a pure phase $\ket{\psi(t)}=e^{it}\ket{\psi_0}$ the derivative is $i\ket\psi$. The two diagonal terms are $1$ and $(-i)i=1$. Their difference vanishes.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In this convention the quantum Fisher information matrix for pure states is $4G$.}}
+\end{PaginaACQ}
+\note{For real parameters collected in $w$ we write $\ket{d\psi}=\sum_i\ket{\partial_i\psi}\,dw_i$.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-058] — Metric for real rotations
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{Metric for real rotations}{m20.book58}
+\begin{frame}[label=m20-058]{Metric for real rotations}
+\begin{PaginaACQ}
+\IntestazioneACQ{58}
+\TitoloACQ{Differentiate the vector $\ket{u(\alpha)}=(\cos(\alpha/2),\sin(\alpha/2))^\mathsf T$.}
+\TestoACQ{334.5}{563}{The derivative is $(-s,c)^\mathsf T/2$. Its inner product with the state is $(-cs+sc)/2=0$. Its squared norm is $(s^2+c^2)/4=1/4$.}
+\TestoACQ{943.5}{565}{For the two independent factors at $A$ the cross term contains $\ip{u'}{u}\ip{u}{u'}=0$. The negative angle derivatives disappear on the diagonal. Thus $G=I_2/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A fixed CNOT preserves inner products and hence this metric.}}
+\end{PaginaACQ}
+\note{Differentiate the vector $\ket{u(\alpha)}=(\cos(\alpha/2),\sin(\alpha/2))^\mathsf T$.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-059] — Constraining the parameters to agree
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{Constraining the parameters to agree}{m20.book59}
+\begin{frame}[label=m20-059]{Constraining the parameters to agree}
+\begin{PaginaACQ}
+\IntestazioneACQ{59}
+\TitoloACQ{When $a=b=\theta$, the increments agree and the tangent vector in parameter space is $(1,1)^\mathsf T$.}
+\TestoACQ{373}{640}{At vertex $A$ the quadratic form is $(d\theta)^2/4+(d\theta)^2/4$. Thus $G_\theta=1/2$. In the figure the diagonal meets the circle of equal-cost increments.}
+\Grafico{m20:metric}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At a general point the factors $-x_i$ give $G_\theta(x)=(x_1^2+x_2^2)/4$.}}
+\end{PaginaACQ}
+\note{When $a=b=\theta$, the increments agree and the tangent vector in parameter space is $(1,1)^\mathsf T$.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-060] — A metric for multiple inputs
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{A metric for multiple inputs}{m20.book60}
+\begin{frame}[label=m20-060]{A metric for multiple inputs}
+\begin{PaginaACQ}
+\IntestazioneACQ{60}
+\TitoloACQ{To give equal weight to all examples we can average the metrics of their prepared states.}
+\TestoACQ{334.5}{563}{For $A$ we have $G_A=1/2$. At $H=(1/2,1/2)$ the metric is $G_H=(1/4+1/4)/4=1/8$. The average is $\bar G=(1/2+1/8)/2=5/16$.}
+\TestoACQ{943.5}{565}{With the mean gradient from page 43, $-0.40089$, the gradient divided by the metric is about $-0.40089(16/5)=-1.28285$. We are averaging squared infinitesimal distances.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A metric for a mixed state would require a separate construction.}}
+\end{PaginaACQ}
+\note{To give equal weight to all examples we can average the metrics of their prepared states.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-061] — The quantum natural gradient
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{The quantum natural gradient}{m20.book61}
+\begin{frame}[label=m20-061]{The quantum natural gradient}
+\begin{PaginaACQ}
+\IntestazioneACQ{61}
+\TitoloACQ{We seek an increment $h$ that reduces the linearized loss while penalizing state displacement.}
+\TestoACQ{334.5}{563}{Write $g=\nabla L$ and choose $\eta>0$. Minimize \[g^\mathsf T h+\frac{h^\mathsf T G h}{2\eta}.\] Since $G$ is symmetric, the derivative with respect to $h$ is $g+Gh/\eta$.}
+\TestoACQ{943.5}{565}{If $G$ is positive definite there is a unique minimum, obtained by solving $Gh=-\eta g$. In one dimension with $G=1/2$ the increment is $-2\eta g$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The metric changes the cost of displacements in each direction.}}
+\end{PaginaACQ}
+\note{We seek an increment $h$ that reduces the linearized loss while penalizing state displacement.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-062] — Two steps with the same coefficient
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{Two steps with the same coefficient}{m20.book62}
+\begin{frame}[label=m20-062]{Two steps with the same coefficient}
+\begin{PaginaACQ}
+\IntestazioneACQ{62}
+\TitoloACQ{Compare ordinary and natural descent on the square with $\eta=0.2$ and $g=-0.5$.}
+\TestoACQ{373}{640}{The first increases the angle by $0.1$ and the second by $0.1/(1/2)=0.2$. Evaluating the loss at $\pi/4+0.2$ gives $0.04660$, compared with $0.08027$ for ordinary descent.}
+\Grafico{m20:natural}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Here the metric is constant. Doubling the ordinary step size gives exactly the same update.}}
+\end{PaginaACQ}
+\note{Compare ordinary and natural descent on the square with $\eta=0.2$ and $g=-0.5$.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-063] — Two parameters for a single rotation
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{Two parameters for a single rotation}{m20.book63}
+\begin{frame}[label=m20-063]{Two parameters for a single rotation}
+\begin{PaginaACQ}
+\IntestazioneACQ{63}
+\TitoloACQ{Replace a single wire rotation by $R_y(b)R_y(a)=R_y(a+b)$ and set $u=a+b$.}
+\TestoACQ{373}{640}{Both state derivatives agree. Every metric entry is $1/4$ and \[G=\tfrac14\mat{1&1\\1&1}.\] Increasing $a$ and decreasing $b$ by equal amounts leaves their sum fixed.}
+\Grafico{m20:null}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The eigenvalues along $(1,1)$ and $(1,-1)$ are $1/2$ and $0$ respectively.}}
+\end{PaginaACQ}
+\note{Replace a single wire rotation by $R_y(b)R_y(a)=R_y(a+b)$ and set $u=a+b$.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-064] — The minimum norm solution
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{The minimum norm solution}{m20.book64}
+\begin{frame}[label=m20-064]{The minimum norm solution}
+\begin{PaginaACQ}
+\IntestazioneACQ{64}
+\TitoloACQ{Suppose the loss depends only on $u$ and its derivative with respect to the sum is $-1/2$.}
+\TestoACQ{334.5}{563}{With $\eta=0.2$ each row of $Gh=-\eta g$ requires $(h_a+h_b)/4=0.1$. Every pair with sum $0.4$ solves the system.}
+\TestoACQ{943.5}{565}{Writing $h=(0.2+t,0.2-t)$ gives $\lVert h\rVert^2=0.08+2t^2$. The pseudoinverse selects $t=0$ by removing the component along the zero eigenvalue direction.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The total angle increases by $0.4$, as for a single rotation with metric $1/4$.}}
+\end{PaginaACQ}
+\note{Suppose the loss depends only on $u$ and its derivative with respect to the sum is $-1/2$.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-065] — Exercise 5. Diagonal regularization
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{Exercise 5. Diagonal regularization}{m20.book65}
+\begin{frame}[label=m20-065]{Exercise 5. Diagonal regularization}
+\begin{PaginaACQ}
+\IntestazioneACQ{65}
+\TitoloACQ{Add $\lambda I$ to the matrix on page 63 with $\lambda=0.1$.}
+\TestoACQ{334.5}{563}{Compute the eigenvalues of $G+\lambda I$ and solve $(G+\lambda I)h=(0.1,0.1)^\mathsf T$. Compare the change in $u$ with that on page 64.}
+\TestoACQ{943.5}{565}{Repeat after adding the error $(0.001,-0.001)^\mathsf T$ to the right side. Determine how the sum of angles changes.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Resolve the right side into the two orthogonal directions.\quad \hyperlink{m20-066}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Add $\lambda I$ to the matrix on page 63 with $\lambda=0.1$.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% SLIDE [m20-066] — Solution 5. Error in the null direction
+\renewcommand{\ParteCorrente}{STATE GEOMETRY}
+\pdfbookmark[1]{Solution 5. Error in the null direction}{m20.book66}
+\begin{frame}[label=m20-066]{Solution 5. Error in the null direction}
+\begin{PaginaACQ}
+\IntestazioneACQ{66}
+\TitoloACQ{The eigenvalues shift to $0.5+0.1=0.6$ and $0+0.1=0.1$.}
+\TestoACQ{334.5}{563}{The exact right side is parallel to $(1,1)$. Each component of $h$ equals $0.1/0.6=1/6$. The sum increases by $1/3$ instead of $0.4$.}
+\TestoACQ{943.5}{565}{The error is parallel to $(1,-1)$ and is divided by $0.1$. The increments change by $+0.01$ and $-0.01$. Their sum remains $1/3$ even though the parameters have moved.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We now use a circuit whose measurement determines which action to take.\quad \hyperlink{m20-065}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The eigenvalues shift to $0.5+0.1=0.6$ and $0+0.1=0.1$.\par\medskip J. Stokes et al.. Natural gradient. https://arxiv.org/abs/1909.02108}
+\end{frame}
+
+% CAPITOLO 06 — ACTIONS AND REWARDS
+% SLIDE [m20-067] — Choosing under uncertain rewards
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[0]{Choosing under uncertain rewards}{m20.book67}
+\begin{frame}[label=m20-067]{Choosing under uncertain rewards}
+\begin{PaginaACQ}
+\IntestazioneACQ{67}
+\TitoloACQ{In reinforcement learning an agent observes the consequences of the action it selects.}
+\TestoACQ{373}{640}{On each trial it chooses $a=0$ or $a=1$. The simulator draws a reward $R$ of zero or one, with success probabilities $0.2$ and $0.8$ respectively. The agent does not know these probabilities.}
+\Grafico{m20:reward}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This is a two-armed bandit. The choice leaves the reward laws of subsequent trials unchanged.}}
+\end{PaginaACQ}
+\note{In reinforcement learning an agent observes the consequences of the action it selects.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-068] — A policy as a Born distribution
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{A policy as a Born distribution}{m20.book68}
+\begin{frame}[label=m20-068]{A policy as a Born distribution}
+\begin{PaginaACQ}
+\IntestazioneACQ{68}
+\TitoloACQ{A policy specifies a probability for each available action.}
+\TestoACQ{373}{640}{Prepare a qubit in $R_y(\theta)\ket0$ and measure in the computational basis. Use the resulting bit as the action. For $\theta\in[0,\pi]$ the probabilities are $\pi_\theta(0)=\cos^2(\theta/2)$ and $\pi_\theta(1)=\sin^2(\theta/2)$.}
+\Grafico{m20:policy}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The probabilities sum to one at every angle. Let $p$ denote the probability of choosing action 1.}}
+\end{PaginaACQ}
+\note{A policy specifies a probability for each available action.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-069] — Joint probabilities of action and reward
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{Joint probabilities of action and reward}{m20.book69}
+\begin{frame}[label=m20-069]{Joint probabilities of action and reward}
+\begin{PaginaACQ}
+\IntestazioneACQ{69}
+\TitoloACQ{At $\theta=\pi/3$ we have $p=\sin^2(\pi/6)=1/4$.}
+\TestoACQ{334.5}{563}{On branch $0$ the weight $3/4$ splits into $(3/4)(0.8)=0.60$ and $(3/4)(0.2)=0.15$. On branch $1$ the weights are $(1/4)(0.2)=0.05$ and $(1/4)(0.8)=0.20$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$a$} & \blu{$R=0$} & \blu{$R=1$} & \blu{$P(a)$}\\\midrule
+$0$ & $0.60$ & $0.15$ & $0.75$\\
+$1$ & $0.05$ & $0.20$ & $0.25$\\
+$\Sigma$ & $0.65$ & $0.35$ & $1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The probability of reward one is $0.15+0.20=0.35$. The other column brings the sum to one.}}
+\end{PaginaACQ}
+\note{At $\theta=\pi/3$ we have $p=\sin^2(\pi/6)=1/4$.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-070] — Expected reward
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{Expected reward}{m20.book70}
+\begin{frame}[label=m20-070]{Expected reward}
+\begin{PaginaACQ}
+\IntestazioneACQ{70}
+\TitoloACQ{For this one-step problem $J$ denotes the expected return under the current policy.}
+\TestoACQ{373}{640}{Weighting the conditional means gives $J=(1-p)0.2+p\,0.8=0.2+0.6p$. Substituting the Born probability yields $J(\theta)=0.5-0.3\cos\theta$.}
+\Grafico{m20:return}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At the midpoint the two actions are equally likely and $J(\pi/2)=0.5$.}}
+\end{PaginaACQ}
+\note{For this one-step problem $J$ denotes the expected return under the current policy.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-071] — Gradient ascent
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{Gradient ascent}{m20.book71}
+\begin{frame}[label=m20-071]{Gradient ascent}
+\begin{PaginaACQ}
+\IntestazioneACQ{71}
+\TitoloACQ{To increase the return we add a positive multiple of the derivative to the angle.}
+\TestoACQ{334.5}{563}{Differentiating gives $J'(\theta)=0.3\sin\theta$. At $\pi/3$ it equals $0.3\sqrt3/2\simeq0.25981$. With a step size of $0.2$ the angle becomes $\pi/3+0.05196\simeq1.09916$.}
+\TestoACQ{943.5}{565}{The new probability is $\sin^2(1.09916/2)\simeq0.27283$. The return rises from $0.35$ to $0.2+0.6(0.27283)\simeq0.36370$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This ideal step assumes both means are known. The agent must estimate it from experience.}}
+\end{PaginaACQ}
+\note{To increase the return we add a positive multiple of the derivative to the angle.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-072] — A vanishing derivative at the worst choice
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{A vanishing derivative at the worst choice}{m20.book72}
+\begin{frame}[label=m20-072]{A vanishing derivative at the worst choice}
+\begin{PaginaACQ}
+\IntestazioneACQ{72}
+\TitoloACQ{At either endpoint the policy always selects the same action.}
+\TestoACQ{334.5}{563}{At $\theta=0$ the return is $0.2$ and the derivative vanishes. For a small angle $\sin^2(\theta/2)\simeq\theta^2/4$, so the improvement in return is about $0.15\theta^2$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$\theta$} & \blu{$p$} & \blu{$J$} & \blu{$J^\prime$}\\\midrule
+$0$ & $0$ & $0.2$ & $0$\\
+$\pi/3$ & $0.25$ & $0.35$ & $0.25981$\\
+$\pi/2$ & $0.5$ & $0.5$ & $0.3$\\
+$\pi$ & $1$ & $0.8$ & $0$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A stationary point can be a minimum. This one occurs with just one qubit.}}
+\end{PaginaACQ}
+\note{At either endpoint the policy always selects the same action.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-073] — Exploring with a random choice
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{Exploring with a random choice}{m20.book73}
+\begin{frame}[label=m20-073]{Exploring with a random choice}
+\begin{PaginaACQ}
+\IntestazioneACQ{73}
+\TitoloACQ{With probability $\epsilon$ draw a uniform action and with probability $1-\epsilon$ follow the circuit.}
+\TestoACQ{334.5}{563}{The effective probability of action one is $p_\epsilon=(1-\epsilon)p+\epsilon/2$. For $\epsilon=0.1$ and $\theta=0$ it becomes $0.05$. We expect one selection of action one in twenty trials.}
+\TestoACQ{943.5}{565}{The chance of never selecting it is still $0.95^{20}\simeq0.35849$. Also $J'_\epsilon=(1-\epsilon)J'$ still vanishes at zero. Sampling more actions and leaving the stationary point are separate issues.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Another initialization such as $\pi/2$ gives a positive initial slope here.}}
+\end{PaginaACQ}
+\note{With probability $\epsilon$ draw a uniform action and with probability $1-\epsilon$ follow the circuit.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-074] — A coin with matching probability
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{A coin with matching probability}{m20.book74}
+\begin{frame}[label=m20-074]{A coin with matching probability}
+\begin{PaginaACQ}
+\IntestazioneACQ{74}
+\TitoloACQ{For a classical comparison draw $U$ uniformly in $[0,1)$ and choose one if $U<p$.}
+\TestoACQ{334.5}{563}{At $p=1/4$ the values $0.12,0.70,0.24,0.90$ produce $1,0,1,0$ in order. The frequency over these four trials can differ from the specified probability.}
+\TestoACQ{943.5}{565}{Now use the same conditional reward law. Each pair $(a,r)$ has probability $\pi_\theta(a)P(r\mid a)$, exactly as on page 69.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The observed distribution cannot distinguish the qubit from the coin in this experiment.}}
+\end{PaginaACQ}
+\note{For a classical comparison draw $U$ uniformly in $[0,1)$ and choose one if $U<p$.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-075] — Cumulative cost of decisions
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{Cumulative cost of decisions}{m20.book75}
+\begin{frame}[label=m20-075]{Cumulative cost of decisions}
+\begin{PaginaACQ}
+\IntestazioneACQ{75}
+\TitoloACQ{Expected regret measures the return forgone relative to always choosing the better action.}
+\TestoACQ{373}{640}{For a fixed policy over $T$ trials the gap is $T(0.8-J)=0.6T(1-p)$. With $T=100$ and $p=1/4$ its expected value is $45$.}
+\Grafico{m20:regret}
+\Conclusione{\adjustbox{max width=1138\ACQu}{If the angle changes after every trial, add the gaps for the successive policies along the path.}}
+\end{PaginaACQ}
+\note{Expected regret measures the return forgone relative to always choosing the better action.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-076] — A gradient from two batches of trials
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{A gradient from two batches of trials}{m20.book76}
+\begin{frame}[label=m20-076]{A gradient from two batches of trials}
+\begin{PaginaACQ}
+\IntestazioneACQ{76}
+\TitoloACQ{Since $J$ has one frequency, we can shift the angle and interact with the environment in two batches.}
+\TestoACQ{334.5}{563}{At $\pi/3$ the shifted angles are $5\pi/6$ and $-\pi/6$. Extend the rotation to all real angles. Mean returns are $0.5\pm0.15\sqrt3$ and half their difference is $0.15\sqrt3$.}
+\TestoACQ{943.5}{565}{For example, $76$ and $25$ successes in one hundred trials per batch would give $(0.76-0.25)/2=0.255$. These are hypothetical counts. Each measurement requires an environment interaction.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The next chapter uses only actions sampled from the current policy.}}
+\end{PaginaACQ}
+\note{Since $J$ has one frequency, we can shift the angle and interact with the environment in two batches.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-077] — Exercise 6. The cost of exploration
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{Exercise 6. The cost of exploration}{m20.book77}
+\begin{frame}[label=m20-077]{Exercise 6. The cost of exploration}
+\begin{PaginaACQ}
+\IntestazioneACQ{77}
+\TitoloACQ{Start with the policy that always picks the better action and add uniform exploration as on page 73.}
+\TestoACQ{334.5}{563}{With $\epsilon=0.2$ find the effective probability of action 1 and the expected return. Compute expected regret over fifty trials.}
+\TestoACQ{943.5}{565}{Repeat starting from the worse action. In each case compare the return with that of the initial policy.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The conditional means remain $0.2$ and $0.8$.\quad \hyperlink{m20-078}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Start with the policy that always picks the better action and add uniform exploration as on page 73.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% SLIDE [m20-078] — Solution 6. The two policy endpoints
+\renewcommand{\ParteCorrente}{ACTIONS AND REWARDS}
+\pdfbookmark[1]{Solution 6. The two policy endpoints}{m20.book78}
+\begin{frame}[label=m20-078]{Solution 6. The two policy endpoints}
+\begin{PaginaACQ}
+\IntestazioneACQ{78}
+\TitoloACQ{Uniform exploration contributes probability $0.2/2=0.1$ to each action.}
+\TestoACQ{334.5}{563}{Starting at $p=1$ gives $p_\epsilon=0.8+0.1=0.9$. The return drops from $0.8$ to $0.2+0.6(0.9)=0.74$. Expected regret is $50(0.06)=3$.}
+\TestoACQ{943.5}{565}{Starting at $p=0$ gives $p_\epsilon=0.1$. The return increases from $0.2$ to $0.26$ and expected regret is $50(0.8-0.26)=27$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The agent must decide how to use rewards without knowing which action is better.\quad \hyperlink{m20-077}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{Uniform exploration contributes probability $0.2/2=0.1$ to each action.\par\medskip S. Jerbi et al.. Quantum policies. https://arxiv.org/abs/2103.05577}
+\end{frame}
+
+% CAPITOLO 07 — THE POLICY GRADIENT
+% SLIDE [m20-079] — Gradient of the current policy
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[0]{Gradient of the current policy}{m20.book79}
+\begin{frame}[label=m20-079]{Gradient of the current policy}
+\begin{PaginaACQ}
+\IntestazioneACQ{79}
+\TitoloACQ{Write $\mu_a=E[R\mid a]$. In this environment the conditional means are independent of $\theta$.}
+\TestoACQ{334.5}{563}{On the open interval $0<\theta<\pi$ both probabilities are positive. We can multiply and divide each term of $J'=\sum_a\pi'_\theta(a)\mu_a$ by $\pi_\theta(a)$.}
+\TestoACQ{943.5}{565}{The ratio $s_a=\pi'_\theta(a)/\pi_\theta(a)$ is the derivative of the natural logarithm of the probability. This gives \[J'=\sum_a\pi_\theta(a)s_a\mu_a=E[s_aR].\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We can compute $s_aR$ even when the agent does not know the conditional means.}}
+\end{PaginaACQ}
+\note{Write $\mu_a=E[R\mid a]$. In this environment the conditional means are independent of $\theta$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-080] — The two log derivatives
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{The two log derivatives}{m20.book80}
+\begin{frame}[label=m20-080]{The two log derivatives}
+\begin{PaginaACQ}
+\IntestazioneACQ{80}
+\TitoloACQ{The derivative sign indicates how the probability of the observed action changes as the angle increases.}
+\TestoACQ{334.5}{563}{Set $u=\theta/2$. The derivative of $\cos^2u$ is $-\sin u\cos u$ with respect to $\theta$. Dividing by $\cos^2u$ gives $s_0=-\tan u$.}
+\TestoACQ{943.5}{565}{For the other action the derivative is $\sin u\cos u$. Dividing by $\sin^2u$ gives $s_1=\cot u$. At $\theta=\pi/3$ the two values are $-1/\sqrt3$ and $\sqrt3$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The formula requires the action probability. A single measured bit alone cannot supply it.}}
+\end{PaginaACQ}
+\note{The derivative sign indicates how the probability of the observed action changes as the angle increases.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-081] — Averaging over the four branches
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Averaging over the four branches}{m20.book81}
+\begin{frame}[label=m20-081]{Averaging over the four branches}
+\begin{PaginaACQ}
+\IntestazioneACQ{81}
+\TitoloACQ{Return to the probabilities on page 69 and multiply each reward by the corresponding derivative.}
+\TestoACQ{373}{640}{Both branches with $R=0$ give zero. The other weighted contributions are $-0.15/\sqrt3\simeq-0.08660$ and $0.20\sqrt3\simeq0.34641$.}
+\Grafico{m20:terms}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The sum is $0.15\sqrt3\simeq0.25981$, the derivative previously computed from the reward law.}}
+\end{PaginaACQ}
+\note{Return to the probabilities on page 69 and multiply each reward by the corresponding derivative.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-082] — Updating after one reward
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Updating after one reward}{m20.book82}
+\begin{frame}[label=m20-082]{Updating after one reward}
+\begin{PaginaACQ}
+\IntestazioneACQ{82}
+\TitoloACQ{REINFORCE uses the observed product to take an ascent step.}
+\TestoACQ{334.5}{563}{If we choose action $1$ and earn one, a step size of $0.2$ increases $\theta$ by $0.2\sqrt3\simeq0.34641$. If we earn one after action $0$, the angle decreases by $0.2/\sqrt3\simeq0.11547$.}
+\TestoACQ{943.5}{565}{A zero reward leaves the angle unchanged. The probability of no change is $0.60+0.05=0.65$. Even a step in the unfavorable direction has positive probability $0.15$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The expected ascent direction emerges by averaging over all branches.}}
+\end{PaginaACQ}
+\note{REINFORCE uses the observed product to take an ascent step.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-083] — Subtracting a baseline
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Subtracting a baseline}{m20.book83}
+\begin{frame}[label=m20-083]{Subtracting a baseline}
+\begin{PaginaACQ}
+\IntestazioneACQ{83}
+\TitoloACQ{We can make a zero reward informative by comparing it with a baseline $b$.}
+\TestoACQ{334.5}{563}{The expectation of $s_a$ is $\sum_a\pi'_\theta(a)$, the derivative of a constant sum of probabilities. At $\pi/3$ we indeed have $-0.75/\sqrt3+0.25\sqrt3=0$.}
+\TestoACQ{943.5}{565}{If $b$ is fixed before sampling, then $E[(R-b)s_a]=E[Rs_a]-bE[s_a]=J'$. In general an action-dependent baseline would change the expectation.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The choice of $b$ affects the spread of the estimates.}}
+\end{PaginaACQ}
+\note{We can make a zero reward informative by comparing it with a baseline $b$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-084] — Four updates with a baseline
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Four updates with a baseline}{m20.book84}
+\begin{frame}[label=m20-084]{Four updates with a baseline}
+\begin{PaginaACQ}
+\IntestazioneACQ{84}
+\TitoloACQ{Set $b=0.35$ and write $Z_b=(R-b)s_a$.}
+\TestoACQ{334.5}{563}{For $a=0$, rewards zero and one give $0.35/\sqrt3$ and $-0.65/\sqrt3$. For $a=1$ they give $-0.35\sqrt3$ and $0.65\sqrt3$. The table shows rounded values.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{cccc}\toprule
+\blu{$a$} & \blu{$R$} & \blu{$P(a,R)$} & \blu{$Z_b$}\\\midrule
+$0$ & $0$ & $0.60$ & $0.20207$\\
+$0$ & $1$ & $0.15$ & $-0.37528$\\
+$1$ & $0$ & $0.05$ & $-0.60622$\\
+$1$ & $1$ & $0.20$ & $1.12583$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A zero reward after action 0 increases the probability of choosing 1 on the next trial.}}
+\end{PaginaACQ}
+\note{Set $b=0.35$ and write $Z_b=(R-b)s_a$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-085] — Variance without a baseline
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Variance without a baseline}{m20.book85}
+\begin{frame}[label=m20-085]{Variance without a baseline}
+\begin{PaginaACQ}
+\IntestazioneACQ{85}
+\TitoloACQ{To find the variance subtract the squared mean $J'^2=0.0675$ from the second moment.}
+\TestoACQ{334.5}{563}{For $b=0$ only unit rewards survive. The second moment is $0.15(1/3)+0.20(3)=0.65$. Thus the variance is $0.65-0.0675=0.5825$.}
+\TestoACQ{943.5}{565}{For $b=0.35$ the zero reward branches contribute $(0.60/3+0.05\cdot3)0.35^2$. The others contribute $0.65(0.65)^2$. The sum is $0.3175$ and the variance is $0.25$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The baseline has reduced dispersion while preserving the mean.}}
+\end{PaginaACQ}
+\note{To find the variance subtract the squared mean $J'^2=0.0675$ from the second moment.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-086] — Minimum variance baseline
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Minimum variance baseline}{m20.book86}
+\begin{frame}[label=m20-086]{Minimum variance baseline}
+\begin{PaginaACQ}
+\IntestazioneACQ{86}
+\TitoloACQ{Since the mean is fixed, minimize $E[(R-b)^2s_a^2]$ over $b$.}
+\TestoACQ{373}{640}{The derivative is $2bE[s_a^2]-2E[Rs_a^2]$. Here $E[s_a^2]=0.75/3+0.25(3)=1$ and $E[Rs_a^2]=0.65$. The minimum occurs at $b=0.65$.}
+\Grafico{m20:variance}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The variance is $(b-0.65)^2+0.16$. The optimum gives more weight to the action with the larger absolute log derivative.}}
+\end{PaginaACQ}
+\note{Since the mean is fixed, minimize $E[(R-b)^2s_a^2]$ over $b$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-087] — Estimating a baseline from the same data
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Estimating a baseline from the same data}{m20.book87}
+\begin{frame}[label=m20-087]{Estimating a baseline from the same data}
+\begin{PaginaACQ}
+\IntestazioneACQ{87}
+\TitoloACQ{In practice the baseline may itself be unknown and require estimation.}
+\TestoACQ{334.5}{563}{For one trial, setting $b=R$ always gives $Z_b=0$. For $n$ independent trials under one policy, the mean $\bar R$ includes the very reward we are adjusting.}
+\TestoACQ{943.5}{565}{For trial $i$ we have $E[\bar R s_i]=J'/n$ because the other rewards are independent of $s_i$ and $E[s_i]=0$. The adjusted gradient then has expectation $(1-1/n)J'$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For $n>1$ we can exclude the current trial from the baseline average.}}
+\end{PaginaACQ}
+\note{In practice the baseline may itself be unknown and require estimation.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-088] — Updating with a centered reward
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Updating with a centered reward}{m20.book88}
+\begin{frame}[label=m20-088]{Updating with a centered reward}
+\begin{PaginaACQ}
+\IntestazioneACQ{88}
+\TitoloACQ{Consider the branch $a=1,R=1$ with baseline fixed at $0.35$.}
+\TestoACQ{334.5}{563}{The increment is $0.2(1-0.35)\sqrt3\simeq0.22517$. The angle increases from $\pi/3$ to $1.27236$ and the probability of choosing one again becomes about $0.35299$.}
+\TestoACQ{943.5}{565}{The new return is $0.2+0.6(0.35299)\simeq0.41179$. It exceeds the value on page 71 because we selected a favorable branch.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The expected gradient matches the derivative, whereas the return depends nonlinearly on the angle.}}
+\end{PaginaACQ}
+\note{Consider the branch $a=1,R=1$ with baseline fixed at $0.35$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-089] — A sequence of decisions
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{A sequence of decisions}{m20.book89}
+\begin{frame}[label=m20-089]{A sequence of decisions}
+\begin{PaginaACQ}
+\IntestazioneACQ{89}
+\TitoloACQ{We extend the experiment by introducing an observed state $s_t$ that can change after each action.}
+\TestoACQ{373}{640}{At time $t$ the agent chooses $a_t$ according to $\pi_\theta(a_t\mid s_t)$. The environment samples $r_{t+1},s_{t+1}$ from a law that is independent of the past given the current state and action.}
+\Grafico{m20:traj}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This is the Markov assumption. Reaching the terminal state ends the episode.}}
+\end{PaginaACQ}
+\note{We extend the experiment by introducing an observed state $s_t$ that can change after each action.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-090] — Discounted return along a trajectory
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Discounted return along a trajectory}{m20.book90}
+\begin{frame}[label=m20-090]{Discounted return along a trajectory}
+\begin{PaginaACQ}
+\IntestazioneACQ{90}
+\TitoloACQ{For an episode of $T$ steps set $G_T=0$ and work backward using $G_t=r_{t+1}+\gamma G_{t+1}$.}
+\TestoACQ{334.5}{563}{The discount $0\leq\gamma\leq1$ weights distant rewards. For an episode with $r_1=0.2$, $r_2=1$ and $\gamma=0.9$ we have $G_1=1$ and $G_0=0.2+0.9(1)=1.1$.}
+\TestoACQ{943.5}{565}{If the second reward were zero we would have $G_1=0$ and $G_0=0.2$. If it were one with probability $0.8$, the expected initial return would be $0.8(1.1)+0.2(0.2)=0.92$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A realized return and its conditional expectation can differ even with deterministic state transitions.}}
+\end{PaginaACQ}
+\note{For an episode of $T$ steps set $G_T=0$ and work backward using $G_t=r_{t+1}+\gamma G_{t+1}$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-091] — Probability of a trajectory
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Probability of a trajectory}{m20.book91}
+\begin{frame}[label=m20-091]{Probability of a trajectory}
+\begin{PaginaACQ}
+\IntestazioneACQ{91}
+\TitoloACQ{For a finite trajectory $\tau$ multiply the initial probability by the probabilities of successive steps.}
+\TestoACQ{334.5}{563}{Each factor is $\pi_\theta(a_t\mid s_t)P(r_{t+1},s_{t+1}\mid s_t,a_t)$. Assume that neither the initial state distribution nor the dynamics depend directly on $\theta$.}
+\TestoACQ{943.5}{565}{On paths of positive probability the logarithm turns the product into a sum. For fixed support the log derivative is $\sum_t h_t$, where $h_t=\partial_\theta\log\pi_\theta(a_t\mid s_t)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For finitely many paths, differentiating $J=E[G_0]$ gives $J'=E[G_0\sum_t h_t]$.}}
+\end{PaginaACQ}
+\note{For a finite trajectory $\tau$ multiply the initial probability by the probabilities of successive steps.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-092] — Rewards following an action
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Rewards following an action}{m20.book92}
+\begin{frame}[label=m20-092]{Rewards following an action}
+\begin{PaginaACQ}
+\IntestazioneACQ{92}
+\TitoloACQ{A reward collected before selecting $a_t$ carries no information about the causal effect of that choice.}
+\TestoACQ{334.5}{563}{Conditional on the history through $s_t$, the expectation of $h_t$ is zero by the argument on page 83. Its product with any past reward thus has zero expectation.}
+\TestoACQ{943.5}{565}{The part of $G_0$ from time $t$ onward equals $\gamma^t G_t$. Dropping earlier terms in expectation gives \[J'=E\big[\sum_t\gamma^tG_t h_t\big].\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The outer factor $\gamma^t$ preserves discounting relative to the start of the episode.}}
+\end{PaginaACQ}
+\note{A reward collected before selecting $a_t$ carries no information about the causal effect of that choice.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-093] — Contributions of two decisions
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Contributions of two decisions}{m20.book93}
+\begin{frame}[label=m20-093]{Contributions of two decisions}
+\begin{PaginaACQ}
+\IntestazioneACQ{93}
+\TitoloACQ{Use the policy on page 80 at $\pi/3$ in both states and observe zero followed by one.}
+\TestoACQ{334.5}{563}{For the episode on page 90 with rewards $0.2,1$ we have $h_0=-1/\sqrt3$ and $h_1=\sqrt3$. The first term is $-1.1/\sqrt3\simeq-0.63509$.}
+\TestoACQ{943.5}{565}{The second is $0.9(1)\sqrt3\simeq1.55885$. The sum is $1.6/\sqrt3\simeq0.92376$. Using the full return for both would give $1.1(-1/\sqrt3+\sqrt3)\simeq1.27017$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The difference on this path comes from the reward already known at the second step.}}
+\end{PaginaACQ}
+\note{Use the policy on page 80 at $\pi/3$ in both states and observe zero followed by one.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-094] — State value as a baseline
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{State value as a baseline}{m20.book94}
+\begin{frame}[label=m20-094]{State value as a baseline}
+\begin{PaginaACQ}
+\IntestazioneACQ{94}
+\TitoloACQ{For a fixed policy define $V^\pi(s)=E[G_t\mid s_t=s]$, including time in the state if needed.}
+\TestoACQ{334.5}{563}{Conditioning also on the action gives $Q^\pi(s,a)$. The difference $A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)$ is the advantage of that action over the policy average.}
+\TestoACQ{943.5}{565}{In the final decision state with the two bandit means and $p=1/4$ we have $V^\pi=0.35$. The advantages are $0.2-0.35=-0.15$ and $0.8-0.35=0.45$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Their average is $0.75(-0.15)+0.25(0.45)=0$. State value is a valid baseline.}}
+\end{PaginaACQ}
+\note{For a fixed policy define $V^\pi(s)=E[G_t\mid s_t=s]$, including time in the state if needed.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-095] — Separating actor and critic
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Separating actor and critic}{m20.book95}
+\begin{frame}[label=m20-095]{Separating actor and critic}
+\begin{PaginaACQ}
+\IntestazioneACQ{95}
+\TitoloACQ{The actor specifies the policy. The critic estimates the value used to assess the action.}
+\TestoACQ{334.5}{563}{In the last decision state the critic predicts $0.35$. If the actor chooses one and earns one, the observed residual is $1-0.35=0.65$. With zero reward it becomes $-0.35$.}
+\TestoACQ{943.5}{565}{Its conditional expectation given the action is $0.8(0.65)+0.2(-0.35)=0.45$, precisely the advantage on page 94. Earlier states also require a prediction for the next state.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Approximate successor values can introduce systematic error in the advantage estimate.}}
+\end{PaginaACQ}
+\note{The actor specifies the policy. The critic estimates the value used to assess the action.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-096] — Exercise 7. An episode without a final reward
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Exercise 7. An episode without a final reward}{m20.book96}
+\begin{frame}[label=m20-096]{Exercise 7. An episode without a final reward}
+\begin{PaginaACQ}
+\IntestazioneACQ{96}
+\TitoloACQ{Keep actions $0,1$ and the settings on page 93, replacing the second reward by zero.}
+\TestoACQ{334.5}{563}{Recover $G_1$ and $G_0$. Estimate the gradient using only subsequent rewards for each action and then using the full return.}
+\TestoACQ{943.5}{565}{Repeat the first estimate with zero baseline at the first step and $0.35$ at the second. Include the outer discount.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Use $\gamma=0.9$ and $r_1=0.2$.\quad \hyperlink{m20-097}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Keep actions $0,1$ and the settings on page 93, replacing the second reward by zero.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% SLIDE [m20-097] — Solution 7. Correcting the second term
+\renewcommand{\ParteCorrente}{THE POLICY GRADIENT}
+\pdfbookmark[1]{Solution 7. Correcting the second term}{m20.book97}
+\begin{frame}[label=m20-097]{Solution 7. Correcting the second term}
+\begin{PaginaACQ}
+\IntestazioneACQ{97}
+\TitoloACQ{The observed final return is $G_1=0$. One step earlier we have $G_0=0.2+0.9(0)=0.2$.}
+\TestoACQ{334.5}{563}{Using subsequent rewards gives $-0.2/\sqrt3+0\simeq-0.11547$. Using the full return gives $0.2(-1/\sqrt3+\sqrt3)\simeq0.23094$.}
+\TestoACQ{943.5}{565}{Subtracting the second baseline adds $0.9(0-0.35)\sqrt3\simeq-0.54560$. The total is about $-0.66107$. The missed reward now affects the second decision.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Estimates with the same expectation can even have opposite signs on one episode.\quad \hyperlink{m20-096}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The observed final return is $G_1=0$. One step earlier we have $G_0=0.2+0.9(0)=0.2$.\par\medskip R. J. Williams. REINFORCE. https://doi.org/10.1007/BF00992696}
+\end{frame}
+
+% CAPITOLO 08 — ACTION VALUES
+% SLIDE [m20-098] — Value of the first action
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[0]{Value of the first action}{m20.book98}
+\begin{frame}[label=m20-098]{Value of the first action}
+\begin{PaginaACQ}
+\IntestazioneACQ{98}
+\TitoloACQ{In the two-step problem let $s$ be the initial state and $u$ the state of the second choice.}
+\TestoACQ{373}{640}{Action $a$ in $s$ gives a certain reward of $0.2$ and leads to $u$. Here the bandit actions have means $0.2,0.8$. The episode ends after this second choice.}
+\Grafico{m20:tree}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Unlike the bandit success probability, the first $0.2$ here is a certain reward.}}
+\end{PaginaACQ}
+\note{In the two-step problem let $s$ be the initial state and $u$ the state of the second choice.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-099] — Value under the current policy
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Value under the current policy}{m20.book99}
+\begin{frame}[label=m20-099]{Value under the current policy}
+\begin{PaginaACQ}
+\IntestazioneACQ{99}
+\TitoloACQ{If we follow the policy on page 69 at $u$, we choose the better action with probability $1/4$.}
+\TestoACQ{334.5}{563}{The expected value at $u$ is $V^\pi(u)=0.75(0.2)+0.25(0.8)=0.35$. Only the second reward is discounted, so $Q^\pi(s,a)=0.2+0.9(0.35)=0.515$.}
+\TestoACQ{943.5}{565}{Always choosing one at $u$ would increase the value to $0.2+0.9(0.8)=0.92$. The gap between initial values is $0.9(0.8-0.35)=0.405$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The initial value changes when we switch from the current policy to the optimal choice at the next state.}}
+\end{PaginaACQ}
+\note{If we follow the policy on page 69 at $u$, we choose the better action with probability $1/4$.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-100] — Bellman optimality equation
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Bellman optimality equation}{m20.book100}
+\begin{frame}[label=m20-100]{Bellman optimality equation}
+\begin{PaginaACQ}
+\IntestazioneACQ{100}
+\TitoloACQ{Let $Q^*(s,a)$ be the expected return from taking $a$ first and acting optimally thereafter.}
+\TestoACQ{334.5}{563}{Separate the first reward from the rest. If the next state is $u$, the best available value is $\max_b Q^*(u,b)$. For a terminal state define the continuation value to be zero.}
+\TestoACQ{943.5}{565}{Taking the expectation over rewards and transitions gives \[Q^*(s,a)=E[r+\gamma\max_b Q^*(u,b)\mid s,a].\] On the path on page 98 the next state is certain and the maximum is $0.8$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The choice depends on the state observed. This places the maximum inside the transition expectation.}}
+\end{PaginaACQ}
+\note{Let $Q^*(s,a)$ be the expected return from taking $a$ first and acting optimally thereafter.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-101] — A tabular Q-learning update
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{A tabular Q-learning update}{m20.book101}
+\begin{frame}[label=m20-101]{A tabular Q-learning update}
+\begin{PaginaACQ}
+\IntestazioneACQ{101}
+\TitoloACQ{Replace the expectation by an observed transition and use current estimates in table $Q$.}
+\TestoACQ{373}{640}{With reward $0.2$, discount $0.9$ and next state estimates $0.2,0.8$, the target is $Y=0.2+0.9(0.8)=0.92$. For current estimate $Q(s,a)=0.40$ the temporal difference error is $\delta=Y-Q=0.52$.}
+\Grafico{m20:bell}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With step size $\alpha=0.25$ we write $0.40+0.25(0.52)=0.53$ into the cell.}}
+\end{PaginaACQ}
+\note{Replace the expectation by an observed transition and use current estimates in table $Q$.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-102] — Repeating the same update
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Repeating the same update}{m20.book102}
+\begin{frame}[label=m20-102]{Repeating the same update}
+\begin{PaginaACQ}
+\IntestazioneACQ{102}
+\TitoloACQ{To isolate the step size effect keep the target fixed at $Y=0.92$.}
+\TestoACQ{373}{640}{After one update the remaining gap is $0.92-0.53=0.39$. The second update gives $0.53+0.25(0.39)=0.6275$. In general $Y-Q_{k+1}=0.75(Y-Q_k)$.}
+\Grafico{m20:repeat}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The law $Q_k=0.92-0.52(0.75)^k$ assumes a fixed target.}}
+\end{PaginaACQ}
+\note{To isolate the step size effect keep the target fixed at $Y=0.92$.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-103] — A terminal transition
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{A terminal transition}{m20.book103}
+\begin{frame}[label=m20-103]{A terminal transition}
+\begin{PaginaACQ}
+\IntestazioneACQ{103}
+\TitoloACQ{Return to the last step, where the reward is random and there are no decisions left.}
+\TestoACQ{334.5}{563}{If action one at $u$ earns $r=1$, the target is one. From $0.8$ we move to $0.8+0.25(1-0.8)=0.85$. With zero reward the update gives $0.8+0.25(0-0.8)=0.60$ instead.}
+\TestoACQ{943.5}{565}{The expected new estimate is $0.8(0.85)+0.2(0.60)=0.8$. Even at the exact value, individual updates fluctuate because the reward is random.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With terminal indicator $d$ the target is $Y=r+\gamma(1-d)\max_b Q(u,b)$.}}
+\end{PaginaACQ}
+\note{Return to the last step, where the reward is random and there are no decisions left.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-104] — Observed action and target action
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Observed action and target action}{m20.book104}
+\begin{frame}[label=m20-104]{Observed action and target action}
+\begin{PaginaACQ}
+\IntestazioneACQ{104}
+\TitoloACQ{Suppose we explore by taking action zero at $u$ although action one has the higher estimate.}
+\TestoACQ{334.5}{563}{Q-learning still uses the maximum $0.8$ and the target remains $0.92$. An update using the actual next action, as in SARSA, gives $0.2+0.9(0.2)=0.38$ instead.}
+\TestoACQ{943.5}{565}{If action one has probability $1/4$, the second target averages to $0.75(0.38)+0.25(0.92)=0.515$. This recovers the value of the current policy.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Q-learning can learn from exploratory actions while targeting the best choice.}}
+\end{PaginaACQ}
+\note{Suppose we explore by taking action zero at $u$ although action one has the higher estimate.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-105] — Bias introduced by maximization
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Bias introduced by maximization}{m20.book105}
+\begin{frame}[label=m20-105]{Bias introduced by maximization}
+\begin{PaginaACQ}
+\IntestazioneACQ{105}
+\TitoloACQ{Suppose both actions are worth $0.5$ and each independent estimate is equally likely to be $0.4$ or $0.6$.}
+\TestoACQ{334.5}{563}{Each mean is correct. The maximum is $0.4$ only when both estimates are low, with probability $1/4$. In the other three cases it is $0.6$, so the mean rises to $0.25(0.4)+0.75(0.6)=0.55$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{13\ACQu}\renewcommand{\arraystretch}{1.54}\begin{tabular}{ccc}\toprule
+\blu{$Q_0$} & \blu{$Q_1$} & \blu{$\max Q$}\\\midrule
+$0.4$ & $0.4$ & $0.4$\\
+$0.4$ & $0.6$ & $0.6$\\
+$0.6$ & $0.4$ & $0.6$\\
+$0.6$ & $0.6$ & $0.6$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With $\gamma=0.9$ the expected target increases by $0.9(0.55-0.5)=0.045$.}}
+\end{PaginaACQ}
+\note{Suppose both actions are worth $0.5$ and each independent estimate is equally likely to be $0.4$ or $0.6$.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-106] — A network for action values
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{A network for action values}{m20.book106}
+\begin{frame}[label=m20-106]{A network for action values}
+\begin{PaginaACQ}
+\IntestazioneACQ{106}
+\TitoloACQ{With many states we can replace the table by a shared parametric function.}
+\TestoACQ{334.5}{563}{Encode the observed state $s$ and measure $z_j(s)=\langle Z_j\rangle$ in the circuit. A classical layer produces one value per action \[Q_w(s,a)=b_a+\sum_j W_{aj}z_j(s).\]}
+\TestoACQ{943.5}{565}{Each expectation lies between $-1$ and $1$. Weights and biases can represent returns above one, such as $1.1$ in the episode on page 90.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Here the circuit estimates values. A separate rule turns them into decisions.}}
+\end{PaginaACQ}
+\note{With many states we can replace the table by a shared parametric function.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Action value networks. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-107] — Computing the two outputs
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Computing the two outputs}{m20.book107}
+\begin{frame}[label=m20-107]{Computing the two outputs}
+\begin{PaginaACQ}
+\IntestazioneACQ{107}
+\TitoloACQ{At $u$ use expectations $z=(0.6,-0.6)^\mathsf T$, obtained with rotation angles $\arccos z_j$.}
+\TestoACQ{373}{640}{Choose $b=(0.5,0.5)^\mathsf T$ and \[W=\mat{-0.25&0.25\\0.25&-0.25}.\] The first row gives $0.5-0.15-0.15=0.2$. The second gives $0.5+0.15+0.15=0.8$.}
+\Grafico{m20:head}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Both local operators commute. The same measured bit pair contributes to both estimates.}}
+\end{PaginaACQ}
+\note{At $u$ use expectations $z=(0.6,-0.6)^\mathsf T$, obtained with rotation angles $\arccos z_j$.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Action value networks. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-108] — The target network
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{The target network}{m20.book108}
+\begin{frame}[label=m20-108]{The target network}
+\begin{PaginaACQ}
+\IntestazioneACQ{108}
+\TitoloACQ{In a deep Q-network, or DQN, a frozen copy can supply the target value.}
+\TestoACQ{334.5}{563}{Keep weights $\bar w$ for a copy and compute $Y=r+\gamma(1-d)\max_b Q_{\bar w}(u,b)$. The residual uses $Q_w(s,a)$, which depends on current weights.}
+\TestoACQ{943.5}{565}{With $\ell=(Q_w-Y)^2/2$ and a fixed target, the gradient is $(Q_w-Y)\nabla_w Q_w$. Periodically refreshing the copy lets us recompute targets from newer estimates.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At $Q_w=0.4$ and $Y=0.92$ the factor multiplying the network gradient is $-0.52$.}}
+\end{PaginaACQ}
+\note{In a deep Q-network, or DQN, a frozen copy can supply the target value.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Action value networks. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-109] — Effect of a shared parameter
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Effect of a shared parameter}{m20.book109}
+\begin{frame}[label=m20-109]{Effect of a shared parameter}
+\begin{PaginaACQ}
+\IntestazioneACQ{109}
+\TitoloACQ{To see how one update can affect two outputs take $Q_0=0.5-z/2$ and $Q_1=0.5+z/2$.}
+\TestoACQ{334.5}{563}{With $z=\cos\alpha=0.2$ the estimates are $0.4$ and $0.6$. For action zero with target $0.92$ we have $\partial_\alpha Q_0=\sin\alpha/2=\sqrt{0.96}/2$.}
+\TestoACQ{943.5}{565}{The loss gradient is $-0.52\sqrt{0.96}/2\simeq-0.25475$. A step size of $0.25$ increases the angle by about $0.06369$ starting from $\arccos(0.2)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The outputs sum to one by construction, so improving the first estimate changes the second as well.}}
+\end{PaginaACQ}
+\note{To see how one update can affect two outputs take $Q_0=0.5-z/2$ and $Q_1=0.5+z/2$.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Action value networks. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-110] — Comparing the network with the table
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Comparing the network with the table}{m20.book110}
+\begin{frame}[label=m20-110]{Comparing the network with the table}
+\begin{PaginaACQ}
+\IntestazioneACQ{110}
+\TitoloACQ{Evaluate the cosine again after the step on page 109, before changing the target network.}
+\TestoACQ{373}{640}{The angle moves from about $1.36944$ to $1.43313$. The new expectation is $z\simeq0.13724$ and the estimates become $0.43138$ and $0.56862$.}
+\Grafico{m20:compare}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In the table the same step size gave $0.53$ and left the other entry unchanged.}}
+\end{PaginaACQ}
+\note{Evaluate the cosine again after the step on page 109, before changing the target network.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Action value networks. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-111] — Reusing observed transitions
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Reusing observed transitions}{m20.book111}
+\begin{frame}[label=m20-111]{Reusing observed transitions}
+\begin{PaginaACQ}
+\IntestazioneACQ{111}
+\TitoloACQ{A replay buffer stores tuples $(s,a,r,u,d)$ from which we draw batches of transitions.}
+\TestoACQ{334.5}{563}{Take the initial transition on page 101 and the terminal transition with reward one on page 103. Before any updates the residuals $Y-Q$ are $0.52$ and $0.2$ respectively.}
+\TestoACQ{943.5}{565}{The mean loss is $(0.52^2+0.2^2)/4=0.0776$. The gradient is the negative average of the residuals multiplied by the derivatives of their respective outputs.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Replay saves an environment step. Evaluating the network may still require fresh measurements.}}
+\end{PaginaACQ}
+\note{A replay buffer stores tuples $(s,a,r,u,d)$ from which we draw batches of transitions.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Action value networks. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-112] — Counting circuit executions
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Counting circuit executions}{m20.book112}
+\begin{frame}[label=m20-112]{Counting circuit executions}
+\begin{PaginaACQ}
+\IntestazioneACQ{112}
+\TitoloACQ{Consider a batch of $16$ distinct transitions, four terminal, and two gates with independent angles.}
+\TestoACQ{334.5}{563}{The current network requires one original and four shifted settings per input. The total is $16(1+4)=80$. The frozen copy needs $12$ settings, one per nonterminal successor.}
+\TestoACQ{943.5}{565}{For compatible observables and $200$ trials per setting we count $(80+12)200=18400$ preparations. This assumes one occurrence of each angle and no reuse of prior measurements.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Data preparation, gates per trial and classical processing also enter the cost.}}
+\end{PaginaACQ}
+\note{Consider a batch of $16$ distinct transitions, four terminal, and two gates with independent angles.\par\medskip A. Skolik, S. Jerbi, V. Dunjko. Action value networks. https://arxiv.org/abs/2103.15084}
+\end{frame}
+
+% SLIDE [m20-113] — Conditions for the tabular result
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Conditions for the tabular result}{m20.book113}
+\begin{frame}[label=m20-113]{Conditions for the tabular result}
+\begin{PaginaACQ}
+\IntestazioneACQ{113}
+\TitoloACQ{Convergence of Q-learning depends on the problem assumptions and the update sequence.}
+\TestoACQ{334.5}{563}{In the finite discounted setting with bounded rewards and $\gamma<1$, assume every pair is visited infinitely often. For each pair positive step sizes must sum to infinity while their squares have a finite sum.}
+\TestoACQ{943.5}{565}{The choice $1/k$ at visit $k$ meets both conditions. A constant step size of $0.25$ gives a divergent sum of squares. A network update can also change several entries together.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The Watkins and Dayan tabular guarantee does not automatically extend to variational networks.}}
+\end{PaginaACQ}
+\note{Convergence of Q-learning depends on the problem assumptions and the update sequence.\par\medskip C. Watkins, P. Dayan. Q-learning. https://doi.org/10.1007/BF00992698}
+\end{frame}
+
+% SLIDE [m20-114] — Coherent access to the environment
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Coherent access to the environment}{m20.book114}
+\begin{frame}[label=m20-114]{Coherent access to the environment}
+\begin{PaginaACQ}
+\IntestazioneACQ{114}
+\TitoloACQ{So far the agent has sent a classical action and received an observed reward and state.}
+\TestoACQ{334.5}{563}{A stronger model may supply a unitary that maps $\ket{s,a,0}$ to \[\sum_{u,r}\sqrt{P(u,r\mid s,a)}\ket{s,a,u,r}.\] The output registers start at zero.}
+\TestoACQ{943.5}{565}{Probabilities sum to one and the input registers distinguish different columns. Coherently undoing preparation requires access to the inverse whenever the algorithm calls for it.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A collection of classical trajectories alone supplies neither the unitary nor its implementation cost.}}
+\end{PaginaACQ}
+\note{So far the agent has sent a classical action and received an observed reward and state.\par\medskip S. Jerbi et al.. Coherent access. https://arxiv.org/abs/2212.09328}
+\end{frame}
+
+% SLIDE [m20-115] — Resolving a weak signal
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Resolving a weak signal}{m20.book115}
+\begin{frame}[label=m20-115]{Resolving a weak signal}
+\begin{PaginaACQ}
+\IntestazioneACQ{115}
+\TitoloACQ{Studying trainability requires distinguishing a small derivative from uncertainty in its measurement.}
+\TestoACQ{373}{640}{For one gate suppose the shifted expectations are $0.51$ and $0.49$. The gradient is $0.01$. With $S$ independent measurements per mean its variance is $(2-0.51^2-0.49^2)/(4S)$.}
+\Grafico{m20:weak}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At $S=1000$ the standard deviation is about $0.01936$, almost twice the signal.}}
+\end{PaginaACQ}
+\note{Studying trainability requires distinguishing a small derivative from uncertainty in its measurement.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-116] — Exercise 8. Precision of the derivative
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Exercise 8. Precision of the derivative}{m20.book116}
+\begin{frame}[label=m20-116]{Exercise 8. Precision of the derivative}
+\begin{PaginaACQ}
+\IntestazioneACQ{116}
+\TitoloACQ{For the circuit on page 115 require a standard deviation at most half the gradient.}
+\TestoACQ{334.5}{563}{Find the minimum measurements per setting and the total. Repeat after halving the required standard deviation while keeping both means unchanged.}
+\TestoACQ{943.5}{565}{Determine whether counts for one gate and one point suffice to conclude that derivatives concentrate near zero as the qubit count grows.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Use the exact variance before rounding.\quad \hyperlink{m20-117}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{For the circuit on page 115 require a standard deviation at most half the gradient.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% SLIDE [m20-117] — Solution 8. Measurements and problem size
+\renewcommand{\ParteCorrente}{ACTION VALUES}
+\pdfbookmark[1]{Solution 8. Measurements and problem size}{m20.book117}
+\begin{frame}[label=m20-117]{Solution 8. Measurements and problem size}
+\begin{PaginaACQ}
+\IntestazioneACQ{117}
+\TitoloACQ{The variance numerator is $2-0.2601-0.2401=1.4998$.}
+\TestoACQ{334.5}{563}{We require $1.4998/(4S)\leq0.005^2$, giving $S\geq14998$. The two settings require $29996$ preparations. For $0.0025$ we must quadruple the total to $119984$.}
+\TestoACQ{943.5}{565}{This calculation describes uncertainty at fixed parameters. Studying concentration requires circuits of increasing size and a specified initialization distribution over which to evaluate derivative dispersion.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Module 21 builds on this distinction to study trainability and generalization.\quad \hyperlink{m20-116}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The variance numerator is $2-0.2601-0.2401=1.4998$.\par\medskip M. Schuld et al.. Expectation derivatives. https://arxiv.org/abs/1811.11184}
+\end{frame}
+
+% CAPITOLO 09 — REFERENCE
+% SLIDE [m20-118] — Reading guide
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[0]{Reading guide}{m20.book118}
+\begin{frame}[label=m20-118]{Reading guide}
+\begin{PaginaACQ}
+\IntestazioneACQ{118}
+\TitoloACQ{Angles are in radians. Calculations use unrounded values unless indicated otherwise.}
+\TestoACQ{334.5}{563}{\hyperlink{m20-006}{\mbox{\blu{Rotations}}} encode the square coordinates. From the \hyperlink{m20-020}{\mbox{\blu{gradient}}} of two gates we derive the \hyperlink{m20-061}{\mbox{\blu{natural step}}}.}
+\TestoACQ{943.5}{565}{\hyperlink{m20-069}{\mbox{\blu{The four probabilities}}} determine the \hyperlink{m20-081}{\mbox{\blu{policy gradient}}} and the \hyperlink{m20-099}{\mbox{\blu{action value}}}.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Examples are analytic or simulated. Hypothetical counts are identified in the text.}}
+\end{PaginaACQ}
+\note{Angles are in radians. Calculations use unrounded values unless indicated otherwise.\par\medskip Quantum neural networks and reinforcement learning}
+\end{frame}
+
+% SLIDE [m20-119] — Exercises and solutions
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[1]{Exercises and solutions}{m20.book119}
+\begin{frame}[label=m20-119]{Exercises and solutions}
+\begin{PaginaACQ}
+\IntestazioneACQ{119}
+\TitoloACQ{Each exercise uses the data from its chapter to check one step of the analysis.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m20-014}{\mbox{\blu{Exercise 1}}}\hfill \hyperlink{m20-015}{\mbox{\blu{Solution p. 15}}}\par\smallskip \strut \hyperlink{m20-026}{\mbox{\blu{Exercise 2}}}\hfill \hyperlink{m20-027}{\mbox{\blu{Solution p. 27}}}\par\smallskip \strut \hyperlink{m20-038}{\mbox{\blu{Exercise 3}}}\hfill \hyperlink{m20-039}{\mbox{\blu{Solution p. 39}}}\par\smallskip \strut \hyperlink{m20-053}{\mbox{\blu{Exercise 4}}}\hfill \hyperlink{m20-054}{\mbox{\blu{Solution p. 54}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m20-065}{\mbox{\blu{Exercise 5}}}\hfill \hyperlink{m20-066}{\mbox{\blu{Solution p. 66}}}\par\smallskip \strut \hyperlink{m20-077}{\mbox{\blu{Exercise 6}}}\hfill \hyperlink{m20-078}{\mbox{\blu{Solution p. 78}}}\par\smallskip \strut \hyperlink{m20-096}{\mbox{\blu{Exercise 7}}}\hfill \hyperlink{m20-097}{\mbox{\blu{Solution p. 97}}}\par\smallskip \strut \hyperlink{m20-116}{\mbox{\blu{Exercise 8}}}\hfill \hyperlink{m20-117}{\mbox{\blu{Solution p. 117}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m20-003}{\mbox{\blu{Module contents}}}}}
+\end{PaginaACQ}
+\note{Each exercise uses the data from its chapter to check one step of the analysis.\par\medskip Quantum neural networks and reinforcement learning}
+\end{frame}
+
+% SLIDE [m20-120] — References and further reading
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[1]{References and further reading}{m20.book120}
+\begin{frame}[label=m20-120]{References and further reading}
+\begin{PaginaACQ}
+\IntestazioneACQ{120}
+\TitoloACQ{Topic links open the original papers. The companion notebook reproduces the examples.}
+\TestoACQ{334.5}{563}{{\Corpo{23}M. Schuld et al.\par\href{https://arxiv.org/abs/1811.11184}{\blu{Expectation derivatives}}}\par\smallskip {\Corpo{23}D. P. Kingma, J. Ba\par\href{https://arxiv.org/abs/1412.6980}{\blu{Adam}}}\par\smallskip {\Corpo{23}J. C. Spall\par\href{https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf}{\blu{SPSA}}}\par\smallskip {\Corpo{23}J. Stokes et al.\par\href{https://arxiv.org/abs/1909.02108}{\blu{Natural gradient}}}}
+\TestoACQ{943.5}{565}{{\Corpo{23}S. Jerbi et al.\par\href{https://arxiv.org/abs/2103.05577}{\blu{Quantum policies}}}\par\smallskip {\Corpo{23}C. Watkins, P. Dayan\par\href{https://doi.org/10.1007/BF00992698}{\blu{Q-learning}}}\par\smallskip {\Corpo{23}A. Skolik, S. Jerbi, V. Dunjko\par\href{https://arxiv.org/abs/2103.15084}{\blu{Action value networks}}}\par\smallskip {\Corpo{23}S. Jerbi et al.\par\href{https://arxiv.org/abs/2212.09328}{\blu{Coherent access}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m20-003}{\mbox{\blu{Module contents}}}}}
+\end{PaginaACQ}
+\note{Topic links open the original papers. The companion notebook reproduces the examples.\par\medskip Quantum neural networks and reinforcement learning}
+\end{frame}
+
+\end{document}

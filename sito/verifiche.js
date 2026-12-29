@@ -1783,5 +1783,101 @@ window.VERIFICHE = {
   "M19.24": [
     "Con centri in (±1, 0) e t = 0,02 determina se un errore assoluto di 0,03 per distanza al quadrato può invertire l’ordine.",
     "Il divario è 4 × 0,02 = 0,08. La somma degli errori massimi è 0,06. Poiché 0,08 è maggiore di 0,06, il centro di destra rimane il più vicino."
+  ],
+  "M20.01": [
+    "Con quale segno viene classificato il punto (−1, 1) a θ = π/4?",
+    "Le due quote di Bloch hanno segni opposti. Il prodotto vale −1/2 e la classe è negativa."
+  ],
+  "M20.02": [
+    "Le probabilità dei due esiti dispari sono entrambe 1/8. Quanto vale la media di ZZ?",
+    "La parità dispari pesa 1/4 e quella pari 3/4. Sottraendo i due pesi si trova 1/2."
+  ],
+  "M20.03": [
+    "Dopo la CNOT si misura ZZ. Quale bit in ingresso determina il risultato?",
+    "La parità di a e a ⊕ b è b. La media dipende soltanto dal secondo ingresso."
+  ],
+  "M20.04": [
+    "Per f = −0,5, y = −1 e derivata di f pari a −1, quanto vale la derivata della perdita?",
+    "Lo scarto è 0,5. Moltiplicandolo per −1 si trova −0,5."
+  ],
+  "M20.05": [
+    "Perché in A i due contributi alla derivata valgono entrambi 0,5 a θ = π/4?",
+    "Ogni semidifferenza vale −0,5 e la derivata del relativo angolo vale −1. I due prodotti sommano a uno."
+  ],
+  "M20.06": [
+    "Per il punto (1, 1/2) quali frequenze compaiono nel prodotto di seni?",
+    "La formula del prodotto contiene i coseni della differenza e della somma degli argomenti. Le frequenze sono 1/2 e 3/2."
+  ],
+  "M20.07": [
+    "Quale media corrisponde a 77 parità positive su 100 misure?",
+    "Le parità negative sono 23. La differenza fra i conteggi è 54 e la media è 0,54."
+  ],
+  "M20.08": [
+    "Perché si scelgono i passi sulle 80 righe centrali del campione?",
+    "Le prime 240 alimentano l’addestramento e le ultime 80 servono a stimare la prestazione del modello dopo la selezione."
+  ],
+  "M20.09": [
+    "Perché la perdita può diminuire mentre le decisioni rimangono identiche?",
+    "Fra zero e π la scala conserva il segno delle due coordinate nel seno. Cambia la distanza del punteggio dall’etichetta."
+  ],
+  "M20.10": [
+    "Partendo da π/4, quale spostamento produce una derivata −0,5 con passo 0,2?",
+    "La variazione è −0,2 per −0,5, cioè 0,1 radianti. L’angolo arriva a circa 0,88540."
+  ],
+  "M20.11": [
+    "Al primo passo di Adam con g = −0,5, quali sono i momenti corretti?",
+    "Le medie grezze sono −0,05 e 0,0025. Dividendo per 0,1 e 0,01 si trovano −0,5 e 0,25."
+  ],
+  "M20.12": [
+    "Perché SPSA può dare zero nella direzione (1, −1) sul punto simmetrico?",
+    "Le due perturbazioni scambiano le coordinate. Il prodotto di seni rimane invariato e le due perdite coincidono."
+  ],
+  "M20.13": [
+    "Qual è la distanza fra uno stato e lo stesso stato moltiplicato per una fase globale?",
+    "Il modulo del prodotto interno è uno. Il suo arcocoseno vale zero."
+  ],
+  "M20.14": [
+    "Qual è la metrica sul punto di coordinate 1/2 e 1/2?",
+    "Si sommano i quadrati delle coordinate e si divide per quattro. Risulta 1/8."
+  ],
+  "M20.15": [
+    "Se il circuito dipende solo da a + b, quale incremento di norma minima aumenta la somma di 0,4?",
+    "Gli incrementi uguali di 0,2 eliminano la componente lungo (1, −1) e realizzano la somma richiesta."
+  ],
+  "M20.16": [
+    "Con probabilità 1/4 di scegliere uno, quanto vale la probabilità di un premio unitario?",
+    "I due rami pesano 0,75 per 0,2 e 0,25 per 0,8. La somma vale 0,35."
+  ],
+  "M20.17": [
+    "Con θ = 0 ed esplorazione uniforme nel 10% dei casi, qual è la probabilità effettiva di scegliere uno?",
+    "Il circuito sceglie sempre zero. Il solo contributo è metà di 0,1, cioè 0,05."
+  ],
+  "M20.18": [
+    "Quanto vale il rimpianto atteso in 100 prove a θ = π/3?",
+    "La scelta ottima rende in media 0,8, la politica 0,35. Il divario cumulato è 100 per 0,45, ossia 45."
+  ],
+  "M20.19": [
+    "Quale contributo dà l’azione 1 premiata con uno a θ = π/3 senza riferimento?",
+    "Il prodotto osservato è √3. Moltiplicando per il peso congiunto 0,2 si trova circa 0,34641 nella media."
+  ],
+  "M20.20": [
+    "Quale riferimento fisso minimizza la varianza del gradiente a θ = π/3?",
+    "La varianza vale (b − 0,65)² + 0,16. Il minimo è 0,16 per b = 0,65."
+  ],
+  "M20.21": [
+    "Con premi 0,2 e 1 e sconto 0,9 quali ritorni spettano alle due decisioni?",
+    "Il secondo ritorno è 1. Il primo è 0,2 + 0,9 per 1, cioè 1,1."
+  ],
+  "M20.22": [
+    "Una cella contiene 0,40, il bersaglio è 0,92 e il passo è 0,25. Qual è la nuova stima?",
+    "La differenza 0,52 viene moltiplicata per un quarto. Sommando 0,13 alla stima iniziale si trova 0,53."
+  ],
+  "M20.23": [
+    "Perché il passo sul parametro condiviso cambia anche l’uscita dell’azione scartata?",
+    "Le due uscite dipendono dallo stesso coseno con segni opposti. La loro somma è uno e ogni variazione della prima si ripercuote sulla seconda."
+  ],
+  "M20.24": [
+    "Quante preparazioni occorrono per stimare la derivata di pagina 115 con scarto tipo 0,005?",
+    "La varianza è 1,4998 diviso 4S. Servono almeno 14 998 misure per ciascuna delle due configurazioni, ossia 29 996 preparazioni."
   ]
 };
