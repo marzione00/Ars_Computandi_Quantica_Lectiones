@@ -1650,10 +1650,10 @@
   }
   function home() {
     return `<div class="hero"><div>
-      ${pageHeading(tr('Università degli Studi di Milano','University of Milan'),coursePage('corso',!english))}
+      ${pageHeading(tr('Pagina didattica non ufficiale','Unofficial course page'),coursePage('corso',!english))}
       <h1>Quantum ${tr('e','and')}<br><span>post-quantum</span><br>computing</h1>
-      <p class="lead">${tr('Dalla previsione del moto di una particella all’apprendimento di un processo quantistico, il corso si articola in tre percorsi con esempi svolti, esercizi e letture.',
-      'From predicting the motion of a particle to learning how a quantum process transforms a state, the three parts of the course combine worked examples, exercises and readings.')}</p>
+      <p class="lead">${tr('Il corso, tenuto all’Università degli Studi di Milano (UNIMI), si articola in tre percorsi. Attraverso esempi svolti, esercizi e letture si passa dalla previsione del moto di una particella all’apprendimento di un processo quantistico.',
+      'The course is taught at the University of Milan (UNIMI). Its three parts use worked examples, exercises and readings to take students from predicting the motion of a particle to learning how a quantum process transforms a state.')}</p>
       <div class="actions"><a class="btn" href="${moduleLink(moduli[0])}">${tr('Inizia dal modulo 01','Start with Module 01')} →</a>
       ${english?slides(moduli[0],1,'Open the slides','btn ghost'):link(pdf(moduli[0]),'Apri le slide','btn ghost')}</div>
       ${saved?`<p class="actions"><a href="${savedEN?enLesson(saved.l):lesson(saved.l)}">${tr('Riprendi','Resume')} · <span lang="${savedEN?'en':'it'}">${titleFor(saved.m,saved.l,savedEN)}</span> →</a></p>`:''}
@@ -2119,12 +2119,16 @@ latexmk</code></pre>
   function navigation() {
     const lang=tr('it','en');
     document.documentElement.lang=main.lang=dialog.lang=lang;
+    $('meta[name="description"]')?.setAttribute('content',tr(
+      'Pagina non ufficiale del corso Quantum e post-quantum computing, tenuto all’Università degli Studi di Milano (UNIMI). Slide, letture, verifiche ed esperimenti.',
+      'Unofficial page for the Quantum and Post-Quantum Computing course taught at the University of Milan (UNIMI). Slides, readings, self-checks and experiments.'));
     $('header .brand')?.setAttribute('href',coursePage('corso'));
     const labels=[
       ['.skip','Vai al contenuto','Skip to content'],['#cerca span','Cerca','Search'],
       ['#titolo-ricerca','Cerca nel corso','Search the course'],
       ['#docenti','Marzio De Corato e Danilo Bruschi','Marzio De Corato and Danilo Bruschi'],
-      ['#ateneo','Università degli Studi di Milano','University of Milan'],
+      ['#ateneo','Corso tenuto all’Università degli Studi di Milano (UNIMI).','Course taught at the University of Milan (UNIMI).'],
+      ['#avviso-sito','Questa non è una pagina ufficiale dell’Ateneo.','This is not an official university page.'],
       ['footer a:last-child','Repository del corso →','Course repository →'],
       ['footer a:first-child','Materiali didattici · CC BY-NC-SA 4.0','Teaching materials · CC BY-NC-SA 4.0']
     ];

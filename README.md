@@ -2,11 +2,15 @@
 
 # Quantum e post-quantum computing
 
-**Marzio De Corato e Danilo Bruschi**, Università degli Studi di Milano
+**Marzio De Corato e Danilo Bruschi**
+
+Il corso è tenuto all’Università degli Studi di Milano (UNIMI). La pagina di studio non è una pagina ufficiale dell’Ateneo.
 
 **[Apri la pagina di studio](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/)** · [Programma](#programma) · [Laboratorio](#laboratorio) · [Sorgenti](#sorgenti-tex) · [Libro online](https://marzione00.github.io/Ars_Computandi_Quantica/)
 
 **[English study site](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#corso/en)** · [Modules](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#moduli/en) · [Exercises and guides](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#esercizi/en) · [Reading lists](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#libri/en) · [Sources](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#sorgenti/en)
+
+The course is taught at the University of Milan (UNIMI). The study site is not an official university page.
 
 All 24 modules have English topic indexes, slides and reading lists. The English and Italian editions share the same page numbers. Follow the **EN** links in the tables below for the PDFs. The [English study site](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#moduli/en) includes interactive simulations and 562 self-checks with worked solutions. Four self-checks in Module 05 remain in Italian.
 
