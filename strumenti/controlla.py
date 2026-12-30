@@ -58,9 +58,7 @@ def check_qml(m):
     check(qml.get("it") and qml.get("en"), f"presentazione bilingue M{n}")
     lessons = {l["id"] for l in m["lezioni"]}
     en = m["inglese"]
-    check(len(en.get("parti", [])) == len(m["parti"]) and all(en["parti"]), f"capitoli web inglesi M{n}")
     check(len(en.get("titoli", [])) == m["pagine"] and all(en["titoli"]), f"pagine web inglesi M{n}")
-    check(set(en.get("lezioni", {})) == lessons, f"lezioni web inglesi M{n}")
     for key, entry in en["lezioni"].items():
         pair = entry.get("verifica", [])
         check(entry.get("titolo") and isinstance(pair, list) and len(pair) == 2
@@ -245,9 +243,46 @@ def check_module(m, ids, readings, tests):
     return len(m["lezioni"])
 
 
+def check_navigation(data):
+    """I due indici devono coprire le stesse sezioni, lezioni e dispense."""
+    def label(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    for module in data["moduli"]:
+        n, en = module["numero"], module["inglese"]
+        if not module.get("qml"):
+            check(label(en.get("introduzione")), f"presentazione inglese M{n}")
+        parts = en.get("parti", [])
+        check(len(parts) == len(module["parti"]) and all(map(label, parts)),
+              f"capitoli web inglesi M{n}")
+        lessons = en.get("lezioni", {})
+        check(set(lessons) == {item["id"] for item in module["lezioni"]},
+              f"lezioni web inglesi M{n}")
+        for key, entry in lessons.items():
+            check(label(entry.get("titolo")), f"titolo inglese {key}")
+
+    for task in data["esercizi"]:
+        check(label(task.get("en")), f"titolo inglese {task['id']}")
+    pairs = {"it": [], "en": []}
+    for item in data["guide"]:
+        if item.get("formato") == "A4":
+            check(label(item.get("en")), f"scheda A4 {item['pdf']}")
+            continue
+        lang = item.get("lingua")
+        check(lang in pairs and label(item.get("titolo")), f"edizione {item['pdf']}")
+        pairs[lang].append(item["pdf"])
+        for asset, field in (("programmi", "programTitle"), ("notebook", "activity")):
+            if item.get(asset):
+                check(label(item.get(field)), f"nome inglese {item[asset]}")
+    expected = [name.removesuffix(".pdf") + "_en.pdf" for name in pairs["it"]]
+    check(sorted(expected) == sorted(pairs["en"]) and len(set(expected)) == len(expected),
+          "corrispondenza fra dispense italiane e inglesi")
+
+
 def main():
     check(sys.version_info >= (3, 9), "richiesto Python 3.9 o successivo")
     data = load("catalogo.js", "CORSO")
+    check_navigation(data)
     tests = load("verifiche.js", "VERIFICHE")
     for x in re.findall(r'(?:src|href)="([^"]+)"', local("index.html").read_text(encoding="utf-8")):
         if not x.startswith(("#", "https:", "http:")):

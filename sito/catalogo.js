@@ -6,7 +6,151 @@ window.CORSO = {
       "pdf": "Slide/Modulo_01/Modulo_01.pdf",
       "inglese": {
         "titolo": "Phenomena and simulation",
-        "pdf": "Slide/Modulo_01/Modulo_01_en.pdf"
+        "pdf": "Slide/Modulo_01/Modulo_01_en.pdf",
+        "parti": [
+          "Introduction",
+          "Classical simulation",
+          "Statistical simulation",
+          "Waves and interference",
+          "Single-particle interference",
+          "Two-state systems",
+          "Quantum computation",
+          "Two qubits and joint states",
+          "The environment and loss of interference",
+          "Information and irreversibility",
+          "The simulation project",
+          "Building a quantum computer",
+          "From quantum mechanics to computation"
+        ],
+        "lezioni": {
+          "M1.01": {
+            "titolo": "Making a prediction"
+          },
+          "M1.02": {
+            "titolo": "State, position, velocity and Euler’s method"
+          },
+          "M1.03": {
+            "titolo": "Resuming a calculation and initial uncertainty"
+          },
+          "M1.04": {
+            "titolo": "Coins, molecules and outcome distributions"
+          },
+          "M1.05": {
+            "titolo": "Configurations, multiplicity and counts"
+          },
+          "M1.06": {
+            "titolo": "Entropy, motion reversal and mixing"
+          },
+          "M1.07": {
+            "titolo": "Waves, oscillations and fields"
+          },
+          "M1.08": {
+            "titolo": "Superposition and intensity"
+          },
+          "M1.09": {
+            "titolo": "Young’s experiment"
+          },
+          "M1.10": {
+            "titolo": "Single events in a double-slit experiment"
+          },
+          "M1.11": {
+            "titolo": "Visibility, complex amplitudes and probabilities"
+          },
+          "M1.12": {
+            "titolo": "Polarization and two output ports"
+          },
+          "M1.13": {
+            "titolo": "The Bloch sphere and measurement bases"
+          },
+          "M1.14": {
+            "titolo": "Wave plates and elliptical polarization"
+          },
+          "M1.15": {
+            "titolo": "An interferometer as a two-path computer"
+          },
+          "M1.16": {
+            "titolo": "Mixtures and superpositions"
+          },
+          "M1.17": {
+            "titolo": "Two qubits, joint distributions and local measurements"
+          },
+          "M1.18": {
+            "titolo": "Classical correlation and entanglement"
+          },
+          "M1.19": {
+            "titolo": "Which-path information in the environment"
+          },
+          "M1.20": {
+            "titolo": "Loss of coherence and its time scale"
+          },
+          "M1.21": {
+            "titolo": "Information, memory and irreversibility"
+          },
+          "M1.22": {
+            "titolo": "Testing predictions on a finite sample"
+          },
+          "M1.23": {
+            "titolo": "From software to devices"
+          },
+          "M1.24": {
+            "titolo": "Ion confinement and internal levels"
+          },
+          "M1.25": {
+            "titolo": "Pulses, phase and ion readout"
+          },
+          "M1.26": {
+            "titolo": "Collective motion and gates between ions"
+          },
+          "M1.27": {
+            "titolo": "Translating circuits into physical controls"
+          },
+          "M1.28": {
+            "titolo": "Superconducting chips and transmons"
+          },
+          "M1.29": {
+            "titolo": "Neutral atoms and Rydberg states"
+          },
+          "M1.30": {
+            "titolo": "Spin and electrical readout"
+          },
+          "M1.31": {
+            "titolo": "Pair sources and detection"
+          },
+          "M1.32": {
+            "titolo": "Pump light, polarization and mixtures"
+          },
+          "M1.33": {
+            "titolo": "Coherent pairs and measurements in two bases"
+          },
+          "M1.34": {
+            "titolo": "Relative phase and coincidences"
+          },
+          "M1.35": {
+            "titolo": "Crystals, parametric down-conversion and phase"
+          },
+          "M1.36": {
+            "titolo": "Delays, distinguishability and contrast"
+          },
+          "M1.37": {
+            "titolo": "Counts, background and accidental coincidences"
+          },
+          "M1.38": {
+            "titolo": "Control errors and the environment"
+          },
+          "M1.39": {
+            "titolo": "Redundancy and syndromes"
+          },
+          "M1.40": {
+            "titolo": "From quantum physics to the first algorithms"
+          },
+          "M1.41": {
+            "titolo": "Recent processors and open problems"
+          },
+          "M1.42": {
+            "titolo": "Connections, references and reading guide"
+          }
+        },
+        "introduzione": "Two waves of equal amplitude can reinforce each other or cancel out. We start with the motion of a particle and use simulations to compare the predictions we obtain by adding probabilities with those we obtain by adding amplitudes."
       },
       "pagine": 519,
       "edizione": "Ars Computandi Quantica",
@@ -1087,7 +1231,127 @@ window.CORSO = {
       "pdf": "Slide/Modulo_02/Modulo_02.pdf",
       "inglese": {
         "titolo": "Mathematical foundations",
-        "pdf": "Slide/Modulo_02/Modulo_02_en.pdf"
+        "pdf": "Slide/Modulo_02/Modulo_02_en.pdf",
+        "parti": [
+          "Introduction",
+          "Vectors and transformations",
+          "Probability and data",
+          "States and measurement"
+        ],
+        "lezioni": {
+          "M2.01": {
+            "titolo": "Prerequisites and module structure"
+          },
+          "M2.02": {
+            "titolo": "Complex numbers and polar form"
+          },
+          "M2.03": {
+            "titolo": "Vectors, bases and coordinates"
+          },
+          "M2.04": {
+            "titolo": "Inner products and orthogonality"
+          },
+          "M2.05": {
+            "titolo": "Matrices and linear transformations"
+          },
+          "M2.06": {
+            "titolo": "Adjoints, Hermitian matrices and unitaries"
+          },
+          "M2.07": {
+            "titolo": "Eigenvalues and eigenvectors"
+          },
+          "M2.08": {
+            "titolo": "Diagonalization and the spectrum"
+          },
+          "M2.09": {
+            "titolo": "Changes of basis and commutators"
+          },
+          "M2.10": {
+            "titolo": "Null space, range and rank"
+          },
+          "M2.11": {
+            "titolo": "Tensor products"
+          },
+          "M2.12": {
+            "titolo": "Matrix functions and time evolution"
+          },
+          "M2.13": {
+            "titolo": "A worked problem in linear algebra"
+          },
+          "M2.14": {
+            "titolo": "Outcomes, events and random variables"
+          },
+          "M2.15": {
+            "titolo": "Expectation, variance and spread"
+          },
+          "M2.16": {
+            "titolo": "The binomial distribution and repeated trials"
+          },
+          "M2.17": {
+            "titolo": "Relative frequencies and sampling precision"
+          },
+          "M2.18": {
+            "titolo": "Conditioning and Bayes’ rule"
+          },
+          "M2.19": {
+            "titolo": "Joint and marginal distributions"
+          },
+          "M2.20": {
+            "titolo": "Densities, derivatives and integrals"
+          },
+          "M2.21": {
+            "titolo": "Gaussian distributions, normalization and overlap"
+          },
+          "M2.22": {
+            "titolo": "Detection and Poisson counts"
+          },
+          "M2.23": {
+            "titolo": "From a vector to a ket"
+          },
+          "M2.24": {
+            "titolo": "Bras, inner products and the Bloch sphere"
+          },
+          "M2.25": {
+            "titolo": "Outer products and projectors"
+          },
+          "M2.26": {
+            "titolo": "Pauli, Hadamard and phase gates"
+          },
+          "M2.27": {
+            "titolo": "Rotations and Bloch coordinates"
+          },
+          "M2.28": {
+            "titolo": "Eigenstates and spectral projectors"
+          },
+          "M2.29": {
+            "titolo": "The Born rule"
+          },
+          "M2.30": {
+            "titolo": "Measurement and the conditional state"
+          },
+          "M2.31": {
+            "titolo": "Expectation and variance of an observable"
+          },
+          "M2.32": {
+            "titolo": "Incompatibility and successive measurements"
+          },
+          "M2.33": {
+            "titolo": "Composite systems and local readout"
+          },
+          "M2.34": {
+            "titolo": "Density matrices and mixed preparations"
+          },
+          "M2.35": {
+            "titolo": "Partial trace and purity"
+          },
+          "M2.36": {
+            "titolo": "A complete measurement experiment"
+          },
+          "M2.37": {
+            "titolo": "From measurements to circuits"
+          }
+        },
+        "introduzione": "A list of measurement counts gives us frequencies. To predict those frequencies for a different measurement, we need a description of the state and a way to express it in the new basis. Vectors, matrices and probability distributions supply the tools for that calculation."
       },
       "pagine": 514,
       "edizione": "Ars Computandi Quantica",
@@ -2193,7 +2457,62 @@ window.CORSO = {
       "pdf": "Slide/Modulo_03/Modulo_03.pdf",
       "inglese": {
         "titolo": "Quantum circuits",
-        "pdf": "Slide/Modulo_03/Modulo_03_en.pdf"
+        "pdf": "Slide/Modulo_03/Modulo_03_en.pdf",
+        "parti": [
+          "Gates and interference",
+          "Registers and reversible logic",
+          "Deutsch and Deutsch–Jozsa",
+          "Proofs and examples",
+          "References and conventions"
+        ],
+        "lezioni": {
+          "M3.01": {
+            "titolo": "Reading and running a circuit"
+          },
+          "M3.02": {
+            "titolo": "The X, Z and Hadamard gates"
+          },
+          "M3.03": {
+            "titolo": "Composition and inverse operations"
+          },
+          "M3.04": {
+            "titolo": "Global phase, relative phase and interference"
+          },
+          "M3.05": {
+            "titolo": "Two-qubit registers"
+          },
+          "M3.06": {
+            "titolo": "CNOT and Bell state preparation"
+          },
+          "M3.07": {
+            "titolo": "Toffoli and reversible AND"
+          },
+          "M3.08": {
+            "titolo": "Toffoli on a superposition"
+          },
+          "M3.09": {
+            "titolo": "Deutsch’s problem and the oracle"
+          },
+          "M3.10": {
+            "titolo": "The role of the ancilla"
+          },
+          "M3.11": {
+            "titolo": "Deutsch–Jozsa with several bits"
+          },
+          "M3.12": {
+            "titolo": "Checking reversibility"
+          },
+          "M3.13": {
+            "titolo": "Alternative preparations and phase kickback"
+          },
+          "M3.14": {
+            "titolo": "Computation, phase and uncomputation"
+          },
+          "M3.15": {
+            "titolo": "References and conventions"
+          }
+        },
+        "introduzione": "Following the amplitudes through a circuit makes it possible to trace a change in the final counts back to a particular gate. The examples build up from one qubit to registers, reversible logic and the circuits of Deutsch and Deutsch–Jozsa."
       },
       "pagine": 177,
       "edizione": "Ars Computandi Quantica",
@@ -2666,7 +2985,62 @@ window.CORSO = {
       "pdf": "Slide/Modulo_04/Modulo_04.pdf",
       "inglese": {
         "titolo": "Bernstein–Vazirani and Simon",
-        "pdf": "Slide/Modulo_04/Modulo_04_en.pdf"
+        "pdf": "Slide/Modulo_04/Modulo_04_en.pdf",
+        "parti": [
+          "Bernstein–Vazirani",
+          "Simon",
+          "Probabilities and resources",
+          "Comparing the algorithms",
+          "Calculations for Simon pairs"
+        ],
+        "lezioni": {
+          "M4.01": {
+            "titolo": "Hidden parity and query counts"
+          },
+          "M4.02": {
+            "titolo": "Two-bit Bernstein–Vazirani"
+          },
+          "M4.03": {
+            "titolo": "Three-bit Bernstein–Vazirani"
+          },
+          "M4.04": {
+            "titolo": "CNOT and Hadamard readout"
+          },
+          "M4.05": {
+            "titolo": "Limiting cases and the affine term"
+          },
+          "M4.06": {
+            "titolo": "Circuit cost and resources"
+          },
+          "M4.07": {
+            "titolo": "Simon’s promise on two bits"
+          },
+          "M4.08": {
+            "titolo": "The oracle and the two measurement registers"
+          },
+          "M4.09": {
+            "titolo": "An unobserved register and a second example"
+          },
+          "M4.10": {
+            "titolo": "Two three-bit examples of Simon’s problem"
+          },
+          "M4.11": {
+            "titolo": "Labels and the linear system"
+          },
+          "M4.12": {
+            "titolo": "Trial count and success probability"
+          },
+          "M4.13": {
+            "titolo": "Classical comparison and resources"
+          },
+          "M4.14": {
+            "titolo": "Comparing the two procedures"
+          },
+          "M4.15": {
+            "titolo": "Appendix of calculations"
+          }
+        },
+        "introduzione": "The examples use the same notation for bit strings throughout, so that the outcomes of the Bernstein–Vazirani and Simon experiments can be compared directly. The final sections bring the measurement probabilities and resource counts together."
       },
       "pagine": 179,
       "edizione": "Ars Computandi Quantica",
@@ -3135,7 +3509,44 @@ window.CORSO = {
       "pdf": "Slide/Modulo_05/Modulo_05.pdf",
       "inglese": {
         "titolo": "Shor’s algorithm",
-        "pdf": "Slide/Modulo_05/Modulo_05_en.pdf"
+        "pdf": "Slide/Modulo_05/Modulo_05_en.pdf",
+        "parti": [
+          "Introduction and terminology",
+          "RSA in context",
+          "Fourier analysis",
+          "Circuit implementation",
+          "Appendix and references"
+        ],
+        "lezioni": {
+          "M5.01": {
+            "titolo": "Introduction and lesson outline"
+          },
+          "M5.02": {
+            "titolo": "Divisors, coprimality and congruences"
+          },
+          "M5.03": {
+            "titolo": "Powers and order"
+          },
+          "M5.04": {
+            "titolo": "RSA and its context"
+          },
+          "M5.05": {
+            "titolo": "Periodicity and search cost"
+          },
+          "M5.06": {
+            "titolo": "Fourier series and the discrete Fourier transform"
+          },
+          "M5.07": {
+            "titolo": "Interpreting the results"
+          },
+          "M5.08": {
+            "titolo": "Circuits and work registers"
+          },
+          "M5.09": {
+            "titolo": "Appendix and references"
+          }
+        },
+        "introduzione": "This module introduces the terminology used in the lectures on Shor’s algorithm. The index follows the order of the slides and includes the appendix and references."
       },
       "pagine": 208,
       "edizione": "Ars Computandi Quantica",
@@ -3533,7 +3944,60 @@ window.CORSO = {
       "pdf": "Slide/Modulo_06/Modulo_06.pdf",
       "inglese": {
         "titolo": "Grover’s algorithm",
-        "pdf": "Slide/Modulo_06/Modulo_06_en.pdf"
+        "pdf": "Slide/Modulo_06/Modulo_06_en.pdf",
+        "parti": [
+          "Search, states and oracles",
+          "Four and eight candidates",
+          "The geometry of Grover’s algorithm",
+          "Circuits and ancillas",
+          "Multiple solutions and amplification",
+          "Cost and exercises"
+        ],
+        "lezioni": {
+          "M6.01": {
+            "titolo": "Search, predicates and data access"
+          },
+          "M6.02": {
+            "titolo": "States, normalization and probability"
+          },
+          "M6.03": {
+            "titolo": "Reversible oracles and phase"
+          },
+          "M6.04": {
+            "titolo": "Searching among four candidates"
+          },
+          "M6.05": {
+            "titolo": "Searching among eight candidates"
+          },
+          "M6.06": {
+            "titolo": "Reflections and subspaces"
+          },
+          "M6.07": {
+            "titolo": "Rotation and the first maximum"
+          },
+          "M6.08": {
+            "titolo": "Constructing the diffuser and the oracle"
+          },
+          "M6.09": {
+            "titolo": "Compound predicates and uncomputation"
+          },
+          "M6.10": {
+            "titolo": "Multiple solutions and limiting cases"
+          },
+          "M6.11": {
+            "titolo": "An unknown number of solutions and restarts"
+          },
+          "M6.12": {
+            "titolo": "Amplification with general state preparation"
+          },
+          "M6.13": {
+            "titolo": "Search costs and bounds"
+          },
+          "M6.14": {
+            "titolo": "Review and final exercises"
+          }
+        },
+        "introduzione": "With four candidates we can follow every amplitude through a complete iteration. Repeating the calculation with eight candidates shows why running an extra iteration can lower the probability of success."
       },
       "pagine": 253,
       "edizione": "Ars Computandi Quantica",
@@ -4071,7 +4535,72 @@ window.CORSO = {
       "pdf": "Slide/Modulo_07/Modulo_07.pdf",
       "inglese": {
         "titolo": "Quantum protocols",
-        "pdf": "Slide/Modulo_07/Modulo_07_en.pdf"
+        "pdf": "Slide/Modulo_07/Modulo_07_en.pdf",
+        "parti": [
+          "Registers, gates and measurements",
+          "BB84 and key distribution",
+          "QKD in networks",
+          "Superdense coding",
+          "Parity, noise and syndromes",
+          "Codes and logical operations"
+        ],
+        "lezioni": {
+          "M7.01": {
+            "titolo": "Registers, two bases and Bell states"
+          },
+          "M7.02": {
+            "titolo": "Shared keys and the one-time pad"
+          },
+          "M7.03": {
+            "titolo": "BB84, bases and sifting"
+          },
+          "M7.04": {
+            "titolo": "Disturbance and sampling"
+          },
+          "M7.05": {
+            "titolo": "The entangled-pair version"
+          },
+          "M7.06": {
+            "titolo": "QKD in a communication network"
+          },
+          "M7.07": {
+            "titolo": "Losses, networks and operational constraints"
+          },
+          "M7.08": {
+            "titolo": "Superdense coding"
+          },
+          "M7.09": {
+            "titolo": "Local states, joint states and information"
+          },
+          "M7.10": {
+            "titolo": "Three-qubit encoding and parity"
+          },
+          "M7.11": {
+            "titolo": "Phase errors, combined errors and continuous errors"
+          },
+          "M7.12": {
+            "titolo": "Check observables and syndromes"
+          },
+          "M7.13": {
+            "titolo": "The five-qubit code"
+          },
+          "M7.14": {
+            "titolo": "The Steane code and logical codewords"
+          },
+          "M7.15": {
+            "titolo": "Encoding and logical operations"
+          },
+          "M7.16": {
+            "titolo": "Error propagation and ancilla reset"
+          },
+          "M7.17": {
+            "titolo": "The nine-qubit code"
+          },
+          "M7.18": {
+            "titolo": "Comparing the codes"
+          }
+        },
+        "introduzione": "Alice and Bob use the same elementary gates in several communication experiments. Keeping track of who holds each qubit and which measurement results they exchange makes the role of the shared state explicit."
       },
       "pagine": 100,
       "edizione": "Ars Computandi Quantica",
@@ -4465,7 +4994,107 @@ window.CORSO = {
       "pdf": "Slide/Modulo_08/Modulo_08.pdf",
       "inglese": {
         "titolo": "Noise and error correction",
-        "pdf": "Slide/Modulo_08/Modulo_08_en.pdf"
+        "pdf": "Slide/Modulo_08/Modulo_08_en.pdf",
+        "parti": [
+          "States and noise channels",
+          "Size and depth",
+          "Circuits and measurements",
+          "Testing the models",
+          "Memory and characterization"
+        ],
+        "lezioni": {
+          "M8.01": {
+            "titolo": "From a state vector to a density matrix"
+          },
+          "M8.02": {
+            "titolo": "Noise channels"
+          },
+          "M8.03": {
+            "titolo": "Decoherence and visibility"
+          },
+          "M8.04": {
+            "titolo": "Encoding and the two parity checks"
+          },
+          "M8.05": {
+            "titolo": "The benefit of error correction"
+          },
+          "M8.06": {
+            "titolo": "Threshold and cost of concatenation"
+          },
+          "M8.07": {
+            "titolo": "Fidelity and purity"
+          },
+          "M8.08": {
+            "titolo": "Block size"
+          },
+          "M8.09": {
+            "titolo": "Number of levels"
+          },
+          "M8.10": {
+            "titolo": "Noise and useful depth"
+          },
+          "M8.11": {
+            "titolo": "Correlated errors"
+          },
+          "M8.12": {
+            "titolo": "Simulator memory and trajectories"
+          },
+          "M8.13": {
+            "titolo": "From prediction to sample"
+          },
+          "M8.14": {
+            "titolo": "The syndrome circuit"
+          },
+          "M8.15": {
+            "titolo": "Gate cost of error correction"
+          },
+          "M8.16": {
+            "titolo": "One measurement in three notations"
+          },
+          "M8.17": {
+            "titolo": "Resources for a logical memory"
+          },
+          "M8.18": {
+            "titolo": "Reporting simulation results"
+          },
+          "M8.19": {
+            "titolo": "The control branch"
+          },
+          "M8.20": {
+            "titolo": "Error-correcting codes and noise models"
+          },
+          "M8.21": {
+            "titolo": "A syndrome that reveals the data"
+          },
+          "M8.22": {
+            "titolo": "Channel normalization"
+          },
+          "M8.23": {
+            "titolo": "Interpreting a threshold"
+          },
+          "M8.24": {
+            "titolo": "Decoherence and the environment"
+          },
+          "M8.25": {
+            "titolo": "Shor’s nine-qubit code"
+          },
+          "M8.26": {
+            "titolo": "Measuring coherence time"
+          },
+          "M8.27": {
+            "titolo": "Ten measurement cycles"
+          },
+          "M8.28": {
+            "titolo": "Validating the simulator"
+          },
+          "M8.29": {
+            "titolo": "Computation, simulation and measurement"
+          },
+          "M8.30": {
+            "titolo": "The final report"
+          }
+        },
+        "introduzione": "A noise model makes predictions about the counts we should see at the end of a circuit. We compare these predictions with the effect of a recovery operation and examine what changes when errors are correlated."
       },
       "pagine": 68,
       "edizione": "Ars Computandi Quantica",
@@ -4991,7 +5620,98 @@ window.CORSO = {
       "pdf": "Slide/Modulo_09/Modulo_09.pdf",
       "inglese": {
         "titolo": "State discrimination and quantum measurements",
-        "pdf": "Slide/Modulo_09/Modulo_09_en.pdf"
+        "pdf": "Slide/Modulo_09/Modulo_09_en.pdf",
+        "parti": [
+          "Decision rules",
+          "Measurement bases",
+          "The Helstrom bound",
+          "Prior probabilities and mixed states",
+          "Distance and fidelity",
+          "Measurement and disturbance",
+          "Copies and noise",
+          "Distinguishing two channels"
+        ],
+        "lezioni": {
+          "M9.01": {
+            "titolo": "The source and state overlap"
+          },
+          "M9.02": {
+            "titolo": "From Born probabilities to a decision"
+          },
+          "M9.03": {
+            "titolo": "Phases, orthogonality and detector errors"
+          },
+          "M9.04": {
+            "titolo": "From the X basis to the optimal rotation"
+          },
+          "M9.05": {
+            "titolo": "Measurement vectors and the readout gate"
+          },
+          "M9.06": {
+            "titolo": "Complex phases and choice of basis"
+          },
+          "M9.07": {
+            "titolo": "Effects and measurements with several outcomes"
+          },
+          "M9.08": {
+            "titolo": "The trine measurement and its optimality"
+          },
+          "M9.09": {
+            "titolo": "The Holevo–Helstrom bound"
+          },
+          "M9.10": {
+            "titolo": "Total variation and coherences"
+          },
+          "M9.11": {
+            "titolo": "Rare letters and the weighted difference"
+          },
+          "M9.12": {
+            "titolo": "Computing the new optimal basis"
+          },
+          "M9.13": {
+            "titolo": "Mixed states and decision costs"
+          },
+          "M9.14": {
+            "titolo": "Error-free decisions and abstention"
+          },
+          "M9.15": {
+            "titolo": "Distance and fidelity for pure states"
+          },
+          "M9.16": {
+            "titolo": "Matrix square roots and mixed states"
+          },
+          "M9.17": {
+            "titolo": "The two Fuchs–van de Graaf inequalities"
+          },
+          "M9.18": {
+            "titolo": "Instruments, filters and conditional states"
+          },
+          "M9.19": {
+            "titolo": "The gentle measurement lemma"
+          },
+          "M9.20": {
+            "titolo": "Successive readings and loss of coherence"
+          },
+          "M9.21": {
+            "titolo": "Multiple copies, majority voting and joint measurements"
+          },
+          "M9.22": {
+            "titolo": "Noise and contractivity"
+          },
+          "M9.23": {
+            "titolo": "Mutual information, entropy and compression"
+          },
+          "M9.24": {
+            "titolo": "Designing a channel probe"
+          },
+          "M9.25": {
+            "titolo": "The benefit of an entangled reference"
+          },
+          "M9.26": {
+            "titolo": "Study guide and final review"
+          }
+        },
+        "introduzione": "A source prepares one of two states and the receiver has to decide which one was sent. We vary the prior probabilities and the measurement basis, then compare the resulting success probability with the Helstrom bound."
       },
       "pagine": 148,
       "edizione": "Ars Computandi Quantica",
@@ -5562,7 +6282,92 @@ window.CORSO = {
       "pdf": "Slide/Modulo_10/Modulo_10.pdf",
       "inglese": {
         "titolo": "Quantum channels, environment, and purification",
-        "pdf": "Slide/Modulo_10/Modulo_10_en.pdf"
+        "pdf": "Slide/Modulo_10/Modulo_10_en.pdf",
+        "parti": [
+          "System and environment",
+          "Kraus operators",
+          "Complete positivity",
+          "The Choi matrix",
+          "Purification",
+          "Isometric dilation",
+          "The complementary channel",
+          "Channel fidelity"
+        ],
+        "lezioni": {
+          "M10.01": {
+            "titolo": "The excitation and the two wires"
+          },
+          "M10.02": {
+            "titolo": "The partial trace"
+          },
+          "M10.03": {
+            "titolo": "An input in superposition"
+          },
+          "M10.04": {
+            "titolo": "From labels to Kraus matrices"
+          },
+          "M10.05": {
+            "titolo": "Coherence, the Bloch sphere and the adjoint map"
+          },
+          "M10.06": {
+            "titolo": "Phase errors and relaxation"
+          },
+          "M10.07": {
+            "titolo": "Mixtures and transposition"
+          },
+          "M10.08": {
+            "titolo": "The Bell pair test"
+          },
+          "M10.09": {
+            "titolo": "The uniform noise threshold"
+          },
+          "M10.10": {
+            "titolo": "Block structure and Choi normalization"
+          },
+          "M10.11": {
+            "titolo": "From the spectrum to the operators"
+          },
+          "M10.12": {
+            "titolo": "Tomography with four inputs"
+          },
+          "M10.13": {
+            "titolo": "A pair for a mixed state"
+          },
+          "M10.14": {
+            "titolo": "Schmidt decomposition and reference dimension"
+          },
+          "M10.15": {
+            "titolo": "Uhlmann’s theorem and state fidelity"
+          },
+          "M10.16": {
+            "titolo": "From the Kraus sum to an isometry"
+          },
+          "M10.17": {
+            "titolo": "Environmental bases and instruments"
+          },
+          "M10.18": {
+            "titolo": "Path marking and correction"
+          },
+          "M10.19": {
+            "titolo": "The complementary channel"
+          },
+          "M10.20": {
+            "titolo": "Degradability and simulation"
+          },
+          "M10.21": {
+            "titolo": "A flagged loss"
+          },
+          "M10.22": {
+            "titolo": "Entanglement fidelity"
+          },
+          "M10.23": {
+            "titolo": "Bell measurement and the uniform average"
+          },
+          "M10.24": {
+            "titolo": "Two errors with the same average"
+          }
+        },
+        "introduzione": "An excitation that leaves a qubit can appear in its environment. Following both systems through the same interaction gives us two descriptions of the experiment, one for the receiver and one for the environment."
       },
       "pagine": 144,
       "edizione": "Ars Computandi Quantica",
@@ -6127,7 +6932,92 @@ window.CORSO = {
       "pdf": "Slide/Modulo_11/Modulo_11.pdf",
       "inglese": {
         "titolo": "Entropy, correlations, and recovery",
-        "pdf": "Slide/Modulo_11/Modulo_11_en.pdf"
+        "pdf": "Slide/Modulo_11/Modulo_11_en.pdf",
+        "parti": [
+          "Shannon entropy",
+          "Classical information",
+          "Von Neumann entropy",
+          "Conditional entropy",
+          "Correlations and mutual information",
+          "Relative entropy",
+          "Strong subadditivity",
+          "Petz recovery"
+        ],
+        "lezioni": {
+          "M11.01": {
+            "titolo": "Information content of an event"
+          },
+          "M11.02": {
+            "titolo": "Expectation and binary uncertainty"
+          },
+          "M11.03": {
+            "titolo": "Prefix codes and blocks"
+          },
+          "M11.04": {
+            "titolo": "From counts to conditional probabilities"
+          },
+          "M11.05": {
+            "titolo": "Sources and the symmetric channel"
+          },
+          "M11.06": {
+            "titolo": "Cascaded channels and erasure"
+          },
+          "M11.07": {
+            "titolo": "Measurement entropy and state entropy"
+          },
+          "M11.08": {
+            "titolo": "Bloch radius and spectrum"
+          },
+          "M11.09": {
+            "titolo": "Phase loss and concavity"
+          },
+          "M11.10": {
+            "titolo": "Three sources with identical marginals"
+          },
+          "M11.11": {
+            "titolo": "The sign of conditional entropy"
+          },
+          "M11.12": {
+            "titolo": "Noise and entropy bounds"
+          },
+          "M11.13": {
+            "titolo": "Correlations and classical registers"
+          },
+          "M11.14": {
+            "titolo": "The Holevo quantity and readout"
+          },
+          "M11.15": {
+            "titolo": "Coherent information and the environment"
+          },
+          "M11.16": {
+            "titolo": "The cost of a misspecified model"
+          },
+          "M11.17": {
+            "titolo": "Coarse-graining and loss of information"
+          },
+          "M11.18": {
+            "titolo": "Quantum relative entropy"
+          },
+          "M11.19": {
+            "titolo": "Strong subadditivity"
+          },
+          "M11.20": {
+            "titolo": "Parity and the GHZ state"
+          },
+          "M11.21": {
+            "titolo": "Reconstructing correlations"
+          },
+          "M11.22": {
+            "titolo": "Classical recovery and Bayes’ rule"
+          },
+          "M11.23": {
+            "titolo": "The Petz map and its support"
+          },
+          "M11.24": {
+            "titolo": "Fidelity of approximate recovery"
+          }
+        },
+        "introduzione": "Starting with a table of joint counts, we calculate how much uncertainty remains about one outcome when the other is known. The quantum examples return to this calculation when we study correlations and recovery."
       },
       "pagine": 176,
       "edizione": "Ars Computandi Quantica",
@@ -6724,7 +7614,92 @@ window.CORSO = {
       "pdf": "Slide/Modulo_12/Modulo_12.pdf",
       "inglese": {
         "titolo": "Typicality and Schumacher compression",
-        "pdf": "Slide/Modulo_12/Modulo_12_en.pdf"
+        "pdf": "Slide/Modulo_12/Modulo_12_en.pdf",
+        "parti": [
+          "Block codes",
+          "Typicality",
+          "Classical compression",
+          "Quantum sources",
+          "Typical subspaces",
+          "Encoding and fidelity",
+          "Schumacher’s theorem",
+          "Case studies"
+        ],
+        "lezioni": {
+          "M12.01": {
+            "titolo": "From two coin tosses to a code"
+          },
+          "M12.02": {
+            "titolo": "Word weight and class probability"
+          },
+          "M12.03": {
+            "titolo": "Available indices and optimal selection"
+          },
+          "M12.04": {
+            "titolo": "Information per symbol"
+          },
+          "M12.05": {
+            "titolo": "The weakly typical set"
+          },
+          "M12.06": {
+            "titolo": "Concentration and strong typicality"
+          },
+          "M12.07": {
+            "titolo": "Dimensions and dictionary size"
+          },
+          "M12.08": {
+            "titolo": "Constructing the classical code"
+          },
+          "M12.09": {
+            "titolo": "The Shannon limit"
+          },
+          "M12.10": {
+            "titolo": "Preparations and the average state"
+          },
+          "M12.11": {
+            "titolo": "The spectral basis and phases"
+          },
+          "M12.12": {
+            "titolo": "Purification and signal blocks"
+          },
+          "M12.13": {
+            "titolo": "Projectors and coherence"
+          },
+          "M12.14": {
+            "titolo": "The typical region in state space"
+          },
+          "M12.15": {
+            "titolo": "Dimension and optimal retained probability"
+          },
+          "M12.16": {
+            "titolo": "A coherent index and the encoder"
+          },
+          "M12.17": {
+            "titolo": "Decoding and fidelity with the reference"
+          },
+          "M12.18": {
+            "titolo": "Two reconstruction tests"
+          },
+          "M12.19": {
+            "titolo": "The theorem and its construction"
+          },
+          "M12.20": {
+            "titolo": "A bound from each branch"
+          },
+          "M12.21": {
+            "titolo": "The strong converse and limiting cases"
+          },
+          "M12.22": {
+            "titolo": "The zero and plus states"
+          },
+          "M12.23": {
+            "titolo": "Superposition and fidelity criteria"
+          },
+          "M12.24": {
+            "titolo": "Simulation and logical pairs"
+          }
+        },
+        "introduzione": "A memory with a fixed number of qubits can store only a subspace of a given dimension. We compare the weight of the states that fit in that subspace with the fidelity of the recovered signal, first for short blocks and then in the asymptotic limit."
       },
       "pagine": 146,
       "edizione": "Ars Computandi Quantica",
@@ -7291,7 +8266,92 @@ window.CORSO = {
       "pdf": "Slide/Modulo_13/Modulo_13.pdf",
       "inglese": {
         "titolo": "Entanglement as a resource",
-        "pdf": "Slide/Modulo_13/Modulo_13_en.pdf"
+        "pdf": "Slide/Modulo_13/Modulo_13_en.pdf",
+        "parti": [
+          "Units of entanglement",
+          "Protocols",
+          "Local operations",
+          "Concentration",
+          "Yield",
+          "Dilution",
+          "Reversibility",
+          "Conversions"
+        ],
+        "lezioni": {
+          "M13.01": {
+            "titolo": "A shared Bell pair"
+          },
+          "M13.02": {
+            "titolo": "The basis that reveals coherence"
+          },
+          "M13.03": {
+            "titolo": "Schmidt weights and entropy"
+          },
+          "M13.04": {
+            "titolo": "The 11 branch of teleportation"
+          },
+          "M13.05": {
+            "titolo": "Two directions of communication"
+          },
+          "M13.06": {
+            "titolo": "Coherent labels and signs"
+          },
+          "M13.07": {
+            "titolo": "A filter on Alice’s qubit"
+          },
+          "M13.08": {
+            "titolo": "Majorization and exact conversions"
+          },
+          "M13.09": {
+            "titolo": "The success bound for two copies"
+          },
+          "M13.10": {
+            "titolo": "Counting ones without locating them"
+          },
+          "M13.11": {
+            "titolo": "The four-branch measurement"
+          },
+          "M13.12": {
+            "titolo": "From a qutrit to a Bell pair"
+          },
+          "M13.13": {
+            "titolo": "The yield of four pairs"
+          },
+          "M13.14": {
+            "titolo": "Losses due to counting and integer constraints"
+          },
+          "M13.15": {
+            "titolo": "The success threshold for ten copies"
+          },
+          "M13.16": {
+            "titolo": "Rank and exact preparation"
+          },
+          "M13.17": {
+            "titolo": "Retained probability and fidelity"
+          },
+          "M13.18": {
+            "titolo": "The cost of four and twenty pairs"
+          },
+          "M13.19": {
+            "titolo": "A lower bound for concentration"
+          },
+          "M13.20": {
+            "titolo": "Testing against a separable state"
+          },
+          "M13.21": {
+            "titolo": "Asymptotic cost and its converse"
+          },
+          "M13.22": {
+            "titolo": "A resource estimate for 843 targets"
+          },
+          "M13.23": {
+            "titolo": "Reverse conversion and phase noise"
+          },
+          "M13.24": {
+            "titolo": "Mutual information and erasures"
+          }
+        },
+        "introduzione": "A collection of partially entangled states can be converted into Bell pairs. By keeping track of the yield for each possible outcome, we can compare the finite experiment with the asymptotic rate and study the reverse conversion."
       },
       "pagine": 136,
       "edizione": "Ars Computandi Quantica",
@@ -7848,7 +8908,92 @@ window.CORSO = {
       "pdf": "Slide/Modulo_14/Modulo_14.pdf",
       "inglese": {
         "titolo": "Classical messages over quantum channels",
-        "pdf": "Slide/Modulo_14/Modulo_14_en.pdf"
+        "pdf": "Slide/Modulo_14/Modulo_14_en.pdf",
+        "parti": [
+          "Individual readout",
+          "The Holevo quantity",
+          "Block codes",
+          "Packing",
+          "The HSW theorem",
+          "Classical capacity",
+          "Shared entanglement",
+          "Case studies"
+        ],
+        "lezioni": {
+          "M14.01": {
+            "titolo": "Two signals and a receiver"
+          },
+          "M14.02": {
+            "titolo": "From the table to information"
+          },
+          "M14.03": {
+            "titolo": "Success probability and bits per use"
+          },
+          "M14.04": {
+            "titolo": "Spectrum of the average state"
+          },
+          "M14.05": {
+            "titolo": "The Holevo bound"
+          },
+          "M14.06": {
+            "titolo": "Probability, geometry and noise"
+          },
+          "M14.07": {
+            "titolo": "Repetition and cost per use"
+          },
+          "M14.08": {
+            "titolo": "The parity code and its Gram matrix"
+          },
+          "M14.09": {
+            "titolo": "A three-qubit measurement"
+          },
+          "M14.10": {
+            "titolo": "Tests with a shared direction"
+          },
+          "M14.11": {
+            "titolo": "The contribution of competing messages"
+          },
+          "M14.12": {
+            "titolo": "From the average to the worst message"
+          },
+          "M14.13": {
+            "titolo": "The two typical subspaces"
+          },
+          "M14.14": {
+            "titolo": "A code for a thousand channel uses"
+          },
+          "M14.15": {
+            "titolo": "Fano’s inequality and the converse"
+          },
+          "M14.16": {
+            "titolo": "Optimization over multiple uses"
+          },
+          "M14.17": {
+            "titolo": "Three noise models"
+          },
+          "M14.18": {
+            "titolo": "Recovering an erased bit"
+          },
+          "M14.19": {
+            "titolo": "Capacity with shared entanglement"
+          },
+          "M14.20": {
+            "titolo": "Two capacities of the erasure channel"
+          },
+          "M14.21": {
+            "titolo": "Proving the assisted rate"
+          },
+          "M14.22": {
+            "titolo": "Rank of the received rows"
+          },
+          "M14.23": {
+            "titolo": "Sending 120 bits with a hundred pairs"
+          },
+          "M14.24": {
+            "titolo": "Pauli noise and finite resources"
+          }
+        },
+        "introduzione": "The same alphabet can carry different amounts of accessible information depending on how the receiver measures a block of signals. We compare individual and collective measurements before turning to codes for a channel with erasures."
       },
       "pagine": 154,
       "edizione": "Ars Computandi Quantica",
@@ -8423,7 +9568,92 @@ window.CORSO = {
       "pdf": "Slide/Modulo_15/Modulo_15.pdf",
       "inglese": {
         "titolo": "Private and quantum communication",
-        "pdf": "Slide/Modulo_15/Modulo_15_en.pdf"
+        "pdf": "Slide/Modulo_15/Modulo_15_en.pdf",
+        "parti": [
+          "Bob and the environment",
+          "Private messages",
+          "Covering",
+          "Private capacity",
+          "Quantum transmission",
+          "Decoupling",
+          "Quantum capacity",
+          "Case studies"
+        ],
+        "lezioni": {
+          "M15.01": {
+            "titolo": "A lost qubit and the role of the environment"
+          },
+          "M15.02": {
+            "titolo": "Two complementary outputs"
+          },
+          "M15.03": {
+            "titolo": "The limit of direct transmission"
+          },
+          "M15.04": {
+            "titolo": "Encoding the message in the parity"
+          },
+          "M15.05": {
+            "titolo": "Distance and distinguishability"
+          },
+          "M15.06": {
+            "titolo": "Average states and rare messages"
+          },
+          "M15.07": {
+            "titolo": "Sampling a row"
+          },
+          "M15.08": {
+            "titolo": "The covering bound"
+          },
+          "M15.09": {
+            "titolo": "Two constraints on a code"
+          },
+          "M15.10": {
+            "titolo": "Regularization and the converse"
+          },
+          "M15.11": {
+            "titolo": "Degradability and coherent information"
+          },
+          "M15.12": {
+            "titolo": "Additivity and private capacity"
+          },
+          "M15.13": {
+            "titolo": "Testing with a reference"
+          },
+          "M15.14": {
+            "titolo": "Fidelity and flags"
+          },
+          "M15.15": {
+            "titolo": "From erasure to damping"
+          },
+          "M15.16": {
+            "titolo": "Decoupling the reference"
+          },
+          "M15.17": {
+            "titolo": "Recovery with three gates"
+          },
+          "M15.18": {
+            "titolo": "Probability of correctable cases"
+          },
+          "M15.19": {
+            "titolo": "The quantum converse"
+          },
+          "M15.20": {
+            "titolo": "The two-copy calculation"
+          },
+          "M15.21": {
+            "titolo": "A guarantee for a thousand uses"
+          },
+          "M15.22": {
+            "titolo": "Erasure and dephasing"
+          },
+          "M15.23": {
+            "titolo": "Optimizing the input for damping"
+          },
+          "M15.24": {
+            "titolo": "Allocating resources"
+          }
+        },
+        "introduzione": "A message that Bob can read may also leave a record in the environment. Comparing the two outputs of the channel gives us a way to discuss privacy and to introduce the stronger conditions required for quantum transmission."
       },
       "pagine": 174,
       "edizione": "Ars Computandi Quantica",
@@ -9021,7 +10251,92 @@ window.CORSO = {
       "pdf": "Slide/Modulo_16/Modulo_16.pdf",
       "inglese": {
         "titolo": "Communication resource trade-offs",
-        "pdf": "Slide/Modulo_16/Modulo_16_en.pdf"
+        "pdf": "Slide/Modulo_16/Modulo_16_en.pdf",
+        "parti": [
+          "Bits, qubits and ebits",
+          "Resource conversions",
+          "The ideal channel",
+          "Dynamic capacity",
+          "Erasure",
+          "Dephasing",
+          "Assisted protocols",
+          "Final project"
+        ],
+        "lezioni": {
+          "M16.01": {
+            "titolo": "An agreement for a hundred uses"
+          },
+          "M16.02": {
+            "titolo": "Two bits per pair"
+          },
+          "M16.03": {
+            "titolo": "Rates and signs"
+          },
+          "M16.04": {
+            "titolo": "Composing operations"
+          },
+          "M16.05": {
+            "titolo": "The three inequalities"
+          },
+          "M16.06": {
+            "titolo": "Intermediate resource profiles"
+          },
+          "M16.07": {
+            "titolo": "The boundary for the ideal channel"
+          },
+          "M16.08": {
+            "titolo": "From bounds to a protocol"
+          },
+          "M16.09": {
+            "titolo": "Rounding and returned resources"
+          },
+          "M16.10": {
+            "titolo": "The state with a classical letter"
+          },
+          "M16.11": {
+            "titolo": "Simultaneous conditions"
+          },
+          "M16.12": {
+            "titolo": "Blocks and regularization"
+          },
+          "M16.13": {
+            "titolo": "The erasure parameter"
+          },
+          "M16.14": {
+            "titolo": "Checking a point"
+          },
+          "M16.15": {
+            "titolo": "The cost of assistance"
+          },
+          "M16.16": {
+            "titolo": "Two letters on the dephasing channel"
+          },
+          "M16.17": {
+            "titolo": "From the spectrum to rates"
+          },
+          "M16.18": {
+            "titolo": "The gain from joint coding"
+          },
+          "M16.19": {
+            "titolo": "Assisted communication"
+          },
+          "M16.20": {
+            "titolo": "Imperfect pairs"
+          },
+          "M16.21": {
+            "titolo": "Transferring a state"
+          },
+          "M16.22": {
+            "titolo": "The hundred-use project"
+          },
+          "M16.23": {
+            "titolo": "Certifying optimality"
+          },
+          "M16.24": {
+            "titolo": "An additional condition"
+          }
+        },
+        "introduzione": "Suppose that Alice and Bob have a hundred uses of a channel and a fixed supply of Bell pairs. We calculate which combinations of classical bits and qubits they can send, then examine how noise changes the boundary of this region."
       },
       "pagine": 128,
       "edizione": "Ars Computandi Quantica",
@@ -16761,7 +18076,8 @@ window.CORSO = {
       "sigla": "NC",
       "autori": "Michael A. Nielsen e Isaac L. Chuang",
       "titolo": "Quantum Computation and Quantum Information",
-      "edizione": "10th Anniversary Edition"
+      "edizione": "10th Anniversary Edition",
+      "authors": "Michael A. Nielsen and Isaac L. Chuang"
     },
     "M": {
       "sigla": "M",
@@ -16773,25 +18089,29 @@ window.CORSO = {
       "sigla": "HR",
       "autori": "Serge Haroche e Jean-Michel Raimond",
       "titolo": "Exploring the Quantum",
-      "edizione": "Atoms, Cavities and Photons"
+      "edizione": "Atoms, Cavities and Photons",
+      "authors": "Serge Haroche and Jean-Michel Raimond"
     },
     "G": {
       "sigla": "GK",
       "autori": "Christopher Gerry e Peter Knight",
       "titolo": "Introductory Quantum Optics",
-      "edizione": ""
+      "edizione": "",
+      "authors": "Christopher Gerry and Peter Knight"
     },
     "W": {
       "sigla": "W",
       "autori": "Mark M. Wilde",
       "titolo": "Quantum Information Theory",
-      "edizione": "Seconda edizione, Cambridge University Press, 2017"
+      "edizione": "Seconda edizione, Cambridge University Press, 2017",
+      "edition": "Second edition, Cambridge University Press, 2017"
     },
     "SB": {
       "sigla": "SB",
       "autori": "Shai Shalev-Shwartz e Shai Ben-David",
       "titolo": "Understanding Machine Learning",
-      "edizione": "From Theory to Algorithms · Cambridge University Press, 2014"
+      "edizione": "From Theory to Algorithms · Cambridge University Press, 2014",
+      "authors": "Shai Shalev-Shwartz and Shai Ben-David"
     }
   },
   "letture": {
@@ -19171,7 +20491,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G01.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G01_soluzione.pdf",
       "paginaProblema": 4,
-      "paginaSoluzione": 4
+      "paginaSoluzione": 4,
+      "en": "Gates and probabilities"
     },
     {
       "id": "G02",
@@ -19179,7 +20500,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G02.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G02_soluzione.pdf",
       "paginaProblema": 7,
-      "paginaSoluzione": 8
+      "paginaSoluzione": 8,
+      "en": "CNOT and the Bell state"
     },
     {
       "id": "G03",
@@ -19187,7 +20509,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G03.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G03_soluzione.pdf",
       "paginaProblema": 10,
-      "paginaSoluzione": 12
+      "paginaSoluzione": 12,
+      "en": "Reversible computation and uncomputation"
     },
     {
       "id": "G04",
@@ -19195,7 +20518,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G04.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G04_soluzione.pdf",
       "paginaProblema": 13,
-      "paginaSoluzione": 16
+      "paginaSoluzione": 16,
+      "en": "Deutsch and Deutsch–Jozsa"
     },
     {
       "id": "G05",
@@ -19203,7 +20527,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/G05.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G05_soluzione.pdf",
       "paginaProblema": 16,
-      "paginaSoluzione": 19
+      "paginaSoluzione": 19,
+      "en": "Strings and binary constraints"
     },
     {
       "id": "L01",
@@ -19211,7 +20536,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L01.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L01_soluzione.pdf",
       "paginaProblema": 19,
-      "paginaSoluzione": 22
+      "paginaSoluzione": 22,
+      "en": "Gate order"
     },
     {
       "id": "L02",
@@ -19219,7 +20545,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L02.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L02_soluzione.pdf",
       "paginaProblema": 22,
-      "paginaSoluzione": 25
+      "paginaSoluzione": 25,
+      "en": "A variable-phase interferometer"
     },
     {
       "id": "L03",
@@ -19227,7 +20554,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L03.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L03_soluzione.pdf",
       "paginaProblema": 25,
-      "paginaSoluzione": 28
+      "paginaSoluzione": 28,
+      "en": "CNOT and correlations"
     },
     {
       "id": "L04",
@@ -19235,7 +20563,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L04.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L04_soluzione.pdf",
       "paginaProblema": 28,
-      "paginaSoluzione": 31
+      "paginaSoluzione": 31,
+      "en": "Phase and ancilla uncomputation"
     },
     {
       "id": "L05",
@@ -19243,7 +20572,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L05.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L05_soluzione.pdf",
       "paginaProblema": 31,
-      "paginaSoluzione": 35
+      "paginaSoluzione": 35,
+      "en": "Compilation, cost and equivalence"
     },
     {
       "id": "L06",
@@ -19251,7 +20581,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L06.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L06_soluzione.pdf",
       "paginaProblema": 34,
-      "paginaSoluzione": 39
+      "paginaSoluzione": 39,
+      "en": "The four Deutsch oracles"
     },
     {
       "id": "L07",
@@ -19259,7 +20590,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L07.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L07_soluzione.pdf",
       "paginaProblema": 37,
-      "paginaSoluzione": 42
+      "paginaSoluzione": 42,
+      "en": "Two families of Deutsch–Jozsa circuits"
     },
     {
       "id": "L08",
@@ -19267,7 +20599,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L08.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L08_soluzione.pdf",
       "paginaProblema": 40,
-      "paginaSoluzione": 45
+      "paginaSoluzione": 45,
+      "en": "Bernstein–Vazirani"
     },
     {
       "id": "L09",
@@ -19275,7 +20608,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L09.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L09_soluzione.pdf",
       "paginaProblema": 43,
-      "paginaSoluzione": 48
+      "paginaSoluzione": 48,
+      "en": "Simon on two bits"
     },
     {
       "id": "L10",
@@ -19283,7 +20617,8 @@ window.CORSO = {
       "testo": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/L10.pdf",
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L10_soluzione.pdf",
       "paginaProblema": 46,
-      "paginaSoluzione": 51
+      "paginaSoluzione": 51,
+      "en": "Three-bit Simon and rank"
     }
   ],
   "guide": [
@@ -19318,7 +20653,8 @@ window.CORSO = {
       "lab": "03",
       "attivita": "Sei esercizi svolti",
       "notebook": "Slide/Lab_03/Lab_03_Esercizi.ipynb",
-      "lingua": "it"
+      "lingua": "it",
+      "activity": "Six worked exercises"
     },
     {
       "titolo": "LAB 03 – C++ and measurement diagnostics (EN)",
@@ -19333,7 +20669,8 @@ window.CORSO = {
       "lab": "04",
       "attivita": "Cinque attività NumPy",
       "notebook": "Slide/Lab_04/lab01_21_primitive_algoritmi_espliciti.ipynb",
-      "lingua": "it"
+      "lingua": "it",
+      "activity": "Five NumPy activities"
     },
     {
       "titolo": "LAB 04 – Algorithmic primitives in code (EN)",
@@ -19354,7 +20691,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Guida_Qiskit/Guida_Qiskit_Esempi.zip",
       "titoloProgrammi": "Qiskit – 58 programmi Python",
-      "siglaProgrammi": "PY"
+      "siglaProgrammi": "PY",
+      "programTitle": "Qiskit – 58 Python programs"
     },
     {
       "titolo": "Q# – Linguaggio e algoritmi",
@@ -19369,7 +20707,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Guida_QSharp/Guida_QSharp_Esempi.zip",
       "titoloProgrammi": "Q# – 56 programmi e due errori intenzionali",
-      "siglaProgrammi": "QS"
+      "siglaProgrammi": "QS",
+      "programTitle": "Q# – 56 programs and two deliberate errors"
     },
     {
       "titolo": "Avanzati 00 – Stati, porte e lettura delle misure",
@@ -19384,7 +20723,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_00/Avanzati_00_Notebook.zip",
       "titoloProgrammi": "Avanzati 00 – Notebook IT/EN",
-      "siglaProgrammi": "A00"
+      "siglaProgrammi": "A00",
+      "programTitle": "Advanced 00 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 01 – Grover su due e tre qubit",
@@ -19399,7 +20739,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_01/Avanzati_01_Notebook.zip",
       "titoloProgrammi": "Avanzati 01 – Notebook IT/EN",
-      "siglaProgrammi": "A01"
+      "siglaProgrammi": "A01",
+      "programTitle": "Advanced 01 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 02 – Grover e il ripristino degli ausiliari",
@@ -19414,7 +20755,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_02/Avanzati_02_Notebook.zip",
       "titoloProgrammi": "Avanzati 02 – Notebook IT/EN",
-      "siglaProgrammi": "A02"
+      "siglaProgrammi": "A02",
+      "programTitle": "Advanced 02 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 03 – Fourier, periodicità e stima della fase",
@@ -19429,7 +20771,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_03/Avanzati_03_Notebook.zip",
       "titoloProgrammi": "Avanzati 03 – Notebook IT/EN",
-      "siglaProgrammi": "A03"
+      "siglaProgrammi": "A03",
+      "programTitle": "Advanced 03 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 04 – L’algoritmo di Shor per il numero 15",
@@ -19444,7 +20787,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_04/Avanzati_04_Notebook.zip",
       "titoloProgrammi": "Avanzati 04 – Notebook IT/EN",
-      "siglaProgrammi": "A04"
+      "siglaProgrammi": "A04",
+      "programTitle": "Advanced 04 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 05 – BB84 e la scelta delle basi",
@@ -19459,7 +20803,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_05/Avanzati_05_Notebook.zip",
       "titoloProgrammi": "Avanzati 05 – Notebook IT/EN",
-      "siglaProgrammi": "A05"
+      "siglaProgrammi": "A05",
+      "programTitle": "Advanced 05 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 06 – QKD e gestione delle chiavi",
@@ -19474,7 +20819,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_06/Avanzati_06_Notebook.zip",
       "titoloProgrammi": "Avanzati 06 – Notebook IT/EN",
-      "siglaProgrammi": "A06"
+      "siglaProgrammi": "A06",
+      "programTitle": "Advanced 06 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 07 – Codifica superdensa ed entropia condizionata",
@@ -19489,7 +20835,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_07/Avanzati_07_Notebook.zip",
       "titoloProgrammi": "Avanzati 07 – Notebook IT/EN",
-      "siglaProgrammi": "A07"
+      "siglaProgrammi": "A07",
+      "programTitle": "Advanced 07 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 08 – Il codice a tre qubit contro le inversioni",
@@ -19504,7 +20851,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_08/Avanzati_08_Notebook.zip",
       "titoloProgrammi": "Avanzati 08 – Notebook IT/EN",
-      "siglaProgrammi": "A08"
+      "siglaProgrammi": "A08",
+      "programTitle": "Advanced 08 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 09 – Il codice a cinque qubit e le sedici sindromi",
@@ -19519,7 +20867,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_09/Avanzati_09_Notebook.zip",
       "titoloProgrammi": "Avanzati 09 – Notebook IT/EN",
-      "siglaProgrammi": "A09"
+      "siglaProgrammi": "A09",
+      "programTitle": "Advanced 09 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 10 – Il codice di Steane a sette qubit",
@@ -19534,7 +20883,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_10/Avanzati_10_Notebook.zip",
       "titoloProgrammi": "Avanzati 10 – Notebook IT/EN",
-      "siglaProgrammi": "A10"
+      "siglaProgrammi": "A10",
+      "programTitle": "Advanced 10 – Notebook IT/EN"
     },
     {
       "titolo": "Avanzati 11 – Il codice di Shor a nove qubit",
@@ -19549,7 +20899,8 @@ window.CORSO = {
       "lingua": "en",
       "programmi": "Slide/Avanzati_11/Avanzati_11_Notebook.zip",
       "titoloProgrammi": "Avanzati 11 – Notebook IT/EN",
-      "siglaProgrammi": "A11"
+      "siglaProgrammi": "A11",
+      "programTitle": "Advanced 11 – Notebook IT/EN"
     },
     {
       "titolo": "QK15 – 15 problemi",
@@ -19559,7 +20910,8 @@ window.CORSO = {
       "raccolta": "Problemi",
       "programmi": "Slide/QK15/QK15_Problemi_Notebook.zip",
       "titoloProgrammi": "QK15 – 15 notebook da completare",
-      "siglaProgrammi": "QK"
+      "siglaProgrammi": "QK",
+      "programTitle": "QK15 – 15 starter notebooks"
     },
     {
       "titolo": "QK15 – 15 problems (EN)",
@@ -19576,7 +20928,8 @@ window.CORSO = {
       "raccolta": "Soluzioni",
       "programmi": "Slide/QK15/QK15_Soluzioni_Notebook.zip",
       "titoloProgrammi": "QK15 – 15 notebook commentati",
-      "siglaProgrammi": "Sol."
+      "siglaProgrammi": "Sol.",
+      "programTitle": "QK15 – 15 annotated notebooks"
     },
     {
       "titolo": "QK15 – Worked solutions (EN)",
@@ -19588,17 +20941,20 @@ window.CORSO = {
     {
       "titolo": "Problemi",
       "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/Raccolta_completa.pdf",
-      "formato": "A4"
+      "formato": "A4",
+      "en": "Problem set"
     },
     {
       "titolo": "Soluzionario",
       "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Soluzionario_completo.pdf",
-      "formato": "A4"
+      "formato": "A4",
+      "en": "Worked solutions"
     },
     {
       "titolo": "Domande e risposte",
       "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Appendice_domande.pdf",
-      "formato": "A4"
+      "formato": "A4",
+      "en": "Questions and answers"
     }
   ]
 };

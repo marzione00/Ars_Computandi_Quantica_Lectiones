@@ -6,7 +6,9 @@
 
 **[Apri la pagina di studio](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/)** · [Programma](#programma) · [Laboratorio](#laboratorio) · [Sorgenti](#sorgenti-tex) · [Libro online](https://marzione00.github.io/Ars_Computandi_Quantica/)
 
-*All slides and lab handouts are also available in English, with the same page numbering: follow the **EN** links in the tables below.*
+**[English study site](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#corso/en)** · [Modules](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#moduli/en) · [Exercises and guides](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#esercizi/en) · [Reading lists](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#libri/en) · [Sources](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#sorgenti/en)
+
+All 24 modules have English topic indexes, slides and reading lists. The English and Italian editions share the same page numbers. Follow the **EN** links in the tables below for the PDFs. Modules 17–24 also have English self-checks with worked solutions. For Modules 01–16, each topic links to the self-check in Italian.
 
 Questo repository raccoglie il materiale didattico del corso: le slide dei moduli in italiano e in inglese, le dispense di laboratorio con il codice, gli esercizi svolti, una pagina di studio interattiva e tutti i sorgenti LaTeX. Le lezioni accompagnano il libro online [Ars Computandi Quantica](https://marzione00.github.io/Ars_Computandi_Quantica/).
 

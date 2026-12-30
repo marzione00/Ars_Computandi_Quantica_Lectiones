@@ -26,10 +26,6 @@
   const link = (url,text,cls='') => `<a class="${cls}" target="_blank" rel="noopener" href="${url}">${text} →</a>`;
   const section = (title,extra='') => `<div class="section"><h2>${title}</h2><span class="count">${extra}</span></div>`;
   const crumb = (...pieces) => `<div class="crumb"><a href="#corso">Corso</a> / ${pieces.join(' / ')}</div>`;
-  const row = m => `<a class="row" href="${href(m)}">
-      <span class="num">${pad(m.numero)}</span><strong>${m.titolo}</strong>
-      <span class="stamp ${m.edizione==='Edizione precedente'?'':'live'}">${m.edizione}</span>
-      <span class="count">${m.lezioni.length} argomenti</span>${arrow}</a>`;
   const topics = moduli.flatMap(m => m.lezioni.map(l => ({m,l})));
   const findLesson = id => topics.find(r => r.l.id===id);
   const topic = (l,sub) => `<a class="topic" href="${lesson(l)}"><span class="num">${sub || l.id.split('.')[1]}</span>
@@ -39,7 +35,7 @@
 
   // Un unico segnalibro locale, salvato solo su richiesta.
   let saved, savedEN=false;
-  try { saved = findLesson(localStorage.getItem('acq.segnalibro')); savedEN=!!saved?.m.qml && localStorage.getItem('acq.lingua')==='en'; } catch {}
+  try { saved = findLesson(localStorage.getItem('acq.segnalibro')); savedEN=!!saved && localStorage.getItem('acq.lingua')==='en'; } catch {}
   function bookmark(l) {
     const button = $('#segnalibro');
     const sync = () => {
@@ -66,10 +62,10 @@
   }
   function waves() {
     return `<figure class="wave">
-      <div class="stat">${location.hash==='#lezione/M1.08' ? '<span class="blue">M01 / 08</span>' : '<a href="#lezione/M1.08">M01 / 08 →</a>'}<span class="gold">I / I<sub>max</sub> = <b id="intensita"></b></span></div>
-      <h2>Interferenza di due onde</h2>
+      <div class="stat">${location.hash.startsWith('#lezione/M1.08') ? '<span class="blue">M01 / 08</span>' : `<a href="#lezione/M1.08${english?'/en':''}">M01 / 08 →</a>`}<span class="gold">I / I<sub>max</sub> = <b id="intensita"></b></span></div>
+      <h2>${tr('Interferenza di due onde','Interference of two waves')}</h2>
       <svg viewBox="0 0 480 194" role="img" aria-labelledby="tracce">
-        <title id="tracce">Due onde di uguale ampiezza e frequenza e la loro somma in funzione del tempo</title>
+        <title id="tracce">${tr('Due onde di uguale ampiezza e frequenza e la loro somma in funzione del tempo','Two waves of equal amplitude and frequency and their sum over time')}</title>
         <defs><pattern id="grid" width="56" height="42" patternUnits="userSpaceOnUse" x="24" y="6"><path d="M56 0H0V42" stroke="#30434e" fill="none"/></pattern></defs>
         <path d="M24 6h448v168H24z" fill="url(#grid)"/>
         <path d="M24 6v168M24 90h448" fill="none" stroke="#59707f" stroke-width="1"/>
@@ -81,10 +77,10 @@
           <path id="a" stroke="#43bcff"/><path id="b" stroke="#72dec8" stroke-dasharray="6 5"/><path id="somma" stroke="#ffbf4a" stroke-width="3.3"/>
         </g>
       </svg>
-      <div class="links"><span class="blue">━ Onda A</span><span class="live">┄ Onda B</span><span class="gold">━ Somma</span></div>
-      <label for="fase">Sfasamento Δφ <output id="angolo" for="fase"></output></label>
+      <div class="links"><span class="blue">━ ${tr('Onda A','Wave A')}</span><span class="live">┄ ${tr('Onda B','Wave B')}</span><span class="gold">━ ${tr('Somma','Sum')}</span></div>
+      <label for="fase">${tr('Sfasamento Δφ','Phase difference Δφ')} <output id="angolo" for="fase"></output></label>
       <input type="range" min="0" max="360" step="1" value="60" id="fase" aria-describedby="modello">
-      <figcaption id="modello">Due onde coerenti di ampiezza unitaria e periodo T. Varia la fase di B e osserva la somma. L’intensità relativa vale cos²(Δφ/2).</figcaption>
+      <figcaption id="modello">${tr('Due onde coerenti di ampiezza unitaria e periodo T. Varia la fase di B e osserva la somma. L’intensità relativa vale cos²(Δφ/2).','Both waves have unit amplitude and period T. Change the phase of wave B to see how the sum changes. The relative intensity is cos²(Δφ/2).')}</figcaption>
     </figure>`;
   }
   function draw() {
@@ -94,9 +90,9 @@
     $('#a').setAttribute('d',curve(Math.sin));
     $('#b').setAttribute('d',curve(x => Math.sin(x+phi)));
     $('#somma').setAttribute('d',curve(x => Math.sin(x)+Math.sin(x+phi)));
-    $('#intensita').textContent = (Math.cos(phi/2)**2).toFixed(2).replace('.',',');
+    $('#intensita').textContent = (Math.cos(phi/2)**2).toFixed(2).replace('.',tr(',','.'));
     $('#angolo').textContent = deg+'°';
-    $('#fase').setAttribute('aria-valuetext',deg+' gradi');
+    $('#fase').setAttribute('aria-valuetext',deg+tr(' gradi',' degrees'));
   }
   function born() {
     return `<figure class="wave born">
@@ -457,7 +453,7 @@
     return `<figure class="wave codice rumore" id="qit-panel" lang="${en?'en':'it'}">
     <div class="stat"><span class="blue">M09 / ${t('MISURA','MEASUREMENT')}</span>
     <button id="qit-reset" type="button">${t('Ripristina','Reset')} ↺</button></div>
-    <h2>${t('Quale base conviene?','Which basis works best?')}</h2>
+    <h2>${t('Scelta della base di misura','Choosing a measurement basis')}</h2>
     <p>${t('A corrisponde a |0⟩ e B a (3|0⟩ + 4|1⟩)/5. Bob risponde A per la prima direzione della base, B per la seconda.','A means |0⟩ and B means (3|0⟩ + 4|1⟩)/5. Bob guesses A for the first basis direction and B for the second.')}</p>
     <label for="qit-prior">${t('Probabilità di A','Prior probability of A')} <output id="qit-p" for="qit-prior"></output></label>
     <input type="range" min="0" max="100" step="1" value="50" id="qit-prior">
@@ -499,7 +495,7 @@
     return `<figure class="wave codice rumore" id="decay-panel" lang="${en?'en':'it'}">
     <div class="stat"><span class="blue">M10 / ${t('DECADIMENTO','DAMPING')}</span>
     <button id="decay-reset" type="button">${t('Ripristina','Reset')} ↺</button></div>
-    <h2>${t('Dove va l’eccitazione?','Where does the excitation go?')}</h2>
+    <h2>${t('Decadimento dell’eccitazione','Excitation decay')}</h2>
     <p>${t('Prepara √(1 − p) |0⟩ + √p |1⟩. L’ambiente parte in zero.','Prepare √(1 − p) |0⟩ + √p |1⟩. The environment starts in zero.')}</p>
     <label for="decay-p">${t('Popolazione iniziale','Initial population')} p <output id="decay-po" for="decay-p"></output></label>
     <input type="range" min="0" max="100" step="1" value="50" id="decay-p">
@@ -531,7 +527,7 @@
     return `<figure class="wave codice rumore" id="entropy-panel" lang="${en?'en':'it'}">
     <div class="stat"><span class="blue">M11 / ${t('CANALE BINARIO','BINARY CHANNEL')}</span>
     <button id="entropy-reset" type="button">${t('Ripristina','Reset')} ↺</button></div>
-    <h2>${t('Quanto impara Bob?','How much does Bob learn?')}</h2>
+    <h2>${t('Informazione acquisita da Bob','Information gained by Bob')}</h2>
     <p>${t('Alice invia un bit X. Il canale lo inverte con probabilità q. Bob legge Y.','Alice sends a bit X. The channel flips it with probability q. Bob reads Y.')}</p>
     <label for="entropy-p">${t('Probabilità di inviare uno','Probability of sending one')} p <output id="entropy-po" for="entropy-p"></output></label>
     <input type="range" min="0" max="100" step="1" value="50" id="entropy-p">
@@ -566,7 +562,7 @@
     <input id="cmp-${id}" type="range" min="${lo}" max="${hi}" step="1" value="${x}">`;
     return `<figure class="wave codice rumore" id="cmp-panel" lang="${t('it','en')}">
     <div class="stat"><span class="blue">M12 / SCHUMACHER</span><button type="button" id="cmp-reset">${t('Ripristina','Reset')} ↺</button></div>
-    <h2>${t('Quanta memoria serve?','How much memory do we need?')}</h2>
+    <h2>${t('Memoria necessaria per la compressione','Memory requirements for compression')}</h2>
     ${slider('p',t('Peso spettrale minore p','Smaller spectral weight p'),0,50,20)}
     ${slider('n',t('Segnali nel blocco n','Signals per block n'),1,20,4)}
     ${slider('m',t('Qubit di memoria m','Memory qubits m'),0,4,3)}
@@ -624,7 +620,7 @@
     <input id="pairs-${id}" type="range" min="${lo}" max="${hi}" step="1" value="${x}">`;
     return `<figure class="wave codice rumore" id="pairs-panel" lang="${t('it','en')}">
     <div class="stat"><span class="blue">M13 / ENTANGLEMENT</span><button type="button" id="pairs-reset">${t('Ripristina','Reset')} ↺</button></div>
-    <h2>${t('Quante coppie di Bell?','How many Bell pairs?')}</h2>
+    <h2>${t('Numero di coppie di Bell','Number of Bell pairs')}</h2>
     ${slider('p',t('Peso di Schmidt minore p','Smaller Schmidt weight p'),0,50,20)}
     ${slider('n',t('Coppie nel blocco n','Pairs per block n'),1,50,4)}
     ${slider('m',t('Ebit richiesti o disponibili m','Ebits required or available m'),0,4,2)}
@@ -728,7 +724,7 @@
       for(const [id,on] of [['pure',!loss],['erase',loss]]){
         g(id).classList.toggle('ghost',!on);g(id).setAttribute('aria-pressed',String(on));
       }
-      g('title').textContent=loss?t('Quanti bit recuperiamo?','How many bits can we recover?'):t('Quale lettura conviene?','Which readout works better?');
+      g('title').textContent=loss?t('Recupero dei bit dopo le cancellazioni','Bit recovery after erasures'):t('Misure singole e collettive','Individual and collective measurements');
       const v=loss?cqLoss(n,k,e):cqLetters(c);
       const labels=loss?t(['Arrivi ≥ k','Recupero','Ambiguità'],['Arrivals ≥ k','Recovery','Ambiguity']):t(['Helstrom','Parità','Holevo χ'],['Helstrom','Parity','Holevo χ']);
       g('scale').textContent=loss?t('Probabilità su codici binari casuali','Probabilities over random binary codes'):t('Informazione in bit per uso','Information in bits per use');
@@ -762,7 +758,7 @@
     <input id="privacy-${id}" type="range" min="${lo}" max="${hi}" step="1" value="${x}">`;
     return `<figure class="wave codice rumore" id="privacy-panel" lang="${t('it','en')}">
     <div class="stat"><span class="blue">M15 / ${t('PARITÀ','PARITY')}</span><button type="button" id="privacy-reset">${t('Ripristina','Reset')} ↺</button></div>
-    <h2>${t('Chi può leggere la parità?','Who can read the parity?')}</h2>
+    <h2>${t('Accesso al bit di parità','Access to the parity bit')}</h2>
     ${slider('p',t('Probabilità di perdita p','Loss probability p'),0,100,25)}
     ${slider('n',t('Simboli per blocco n','Symbols per block n'),1,50,2)}
 
@@ -1356,7 +1352,7 @@
     const bar=(id,s)=>'<div class="barra-errore" style="grid-template-columns:6.5em minmax(0,1fr) 3.2em"><span>'+s+'</span><div><i style="background:var(--'+(id===2?'gold':'blue')+')" id="trade-bar'+id+'"></i></div><b style="grid-column:3" id="trade-val'+id+'"></b></div>';
     return '<figure class="wave codice rumore" id="trade-panel" lang="'+t('it','en')+'">'+
       '<div class="stat"><span class="blue">M16 / '+t('100 USI','100 USES')+'</span><button type="button" id="trade-reset">'+t('Ripristina','Reset')+' ↺</button></div>'+
-      '<h2>'+t('Bastano le coppie?','Are there enough pairs?')+'</h2>'+
+      '<h2>'+t('Bilancio delle coppie di Bell','Bell pair budget')+'</h2>'+
       slider('m',t('Coppie disponibili','Available pairs'),40,100)+
       slider('q',t('Qubit richiesti','Required qubits'),30,100)+
       slider('b',t('Bit richiesti','Required bits'),120,200)+
@@ -1396,18 +1392,17 @@
   }
 
   // Le due lingue condividono pagine, identificativi ed esperimenti.
-  // Solo il percorso QML ha pagine web in entrambe le lingue.
   let english=false;
   const tr=(it,en)=>english?en:it;
   const enModule=m=>href(m)+'/en';
   const enLesson=l=>lesson(l)+'/en';
   const enSlides=(m,p)=>path(m.inglese.pdf)+'#page='+p;
   const enTitle=({m,l})=>m.inglese.lezioni[l.id].titolo;
-  const englishCrumb=(...pieces)=>`<div class="crumb"><a href="#corso">Course (IT)</a> / ${pieces.join(' / ')}</div>`;
+  const englishCrumb=(...pieces)=>`<div class="crumb"><a href="#corso/en">Course</a> / ${pieces.join(' / ')}</div>`;
   const changeLang=(url,en)=>`<a class="lang-link" lang="${en?'en':'it'}" hreflang="${en?'en':'it'}" href="${url}">${en?'English':'Italiano'} →</a>`;
-  const qmlHeading=(text,url)=>`<div class="qml-head"><p class="kicker">${text}</p>${changeLang(url,!english)}</div>`;
+  const pageHeading=(text,url)=>`<div class="qml-head"><p class="kicker">${text}</p>${changeLang(url,!english)}</div>`;
   const escapeText=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-  function englishModule(m) {
+  function englishModule(m,anchor) {
     const n=m.numero, doc=m.inglese, url=enModule(m);
     const jump=(c,i)=>`<a href="${url}/${i}" title="${doc.parti[i]}" aria-label="${doc.parti[i]}">${c.codice}</a>`;
     const topicLink=l=>`<a class="topic" href="${enLesson(l)}"><span class="num">${l.id.split('.')[1]}</span>
@@ -1416,10 +1411,10 @@
       <h3><small>CHAPTER ${c.codice}</small>${doc.parti[i]}</h3>
       <div>${m.lezioni.filter(l=>l.da>=c.inizio && l.da<(m.parti[i+1]?.inizio || Infinity)).map(topicLink).join('')}</div>
     </section>`;
-    const position=qmlModules.indexOf(m);
+    const position=moduli.indexOf(m);
     const adjacent=item=>item ? [enModule(item),item.inglese.titolo] : ['#qml/en','QML study guide'];
     return `${englishCrumb('<a href="#qml/en/'+n+'">QML</a>','<b>'+n+'</b>')}
-      <div class="intro">${qmlHeading('Module '+n+' · '+m.edizione,href(m))}
+      <div class="intro">${pageHeading('Module '+n+' · '+m.edizione,href(m)+anchor)}
       <h1>${doc.titolo}</h1>
       <p class="lead">${m.qml.en}</p>
       <div class="actions">${slides(m,1,'English slides','btn')}
@@ -1437,19 +1432,19 @@
       </details></div>
       ${section('Lesson index',m.lezioni.length+' lessons · '+m.pagine+' pages')}
       <div class="tabs">${m.parti.map(jump).join('')}</div>${m.parti.map(chapter).join('')}
-      ${foot(adjacent(qmlModules[position-1]),adjacent(qmlModules[position+1]))}`;
+      ${foot(adjacent(moduli[position-1]),adjacent(moduli[position+1]))}`;
   }
 
   function englishLesson({m,l}) {
     const doc=m.inglese, entry=doc.lezioni[l.id], [prompt,answer]=entry.verifica;
     const pos=topics.findIndex(t=>t.l===l);
-    const neighbor=t=>t?.m.qml ? [enLesson(t.l),enTitle(t)] : null;
+    const neighbor=t=>t ? [enLesson(t.l),enTitle(t)] : null;
     const slidesList=doc.titoli.slice(l.da-1,l.a).map((t,i)=>
       `<a class="topic" target="_blank" rel="noopener" href="${enSlides(m,l.da+i)}">
         <span class="num">${l.da+i}</span><strong>${escapeText(t)}</strong>${arrow}</a>`).join('');
     const author=item=>item.autori.replace(' e ',' and ');
     return `${englishCrumb('<a href="#qml/en/'+m.numero+'">QML</a>','<a href="'+enModule(m)+'">Module '+m.numero+'</a>','<b>'+l.id+'</b>')}
-      <div class="intro">${qmlHeading(doc.titolo+' · '+range(l.da,l.a),lesson(l))}
+      <div class="intro">${pageHeading(doc.titolo+' · '+range(l.da,l.a),lesson(l))}
       <h1>${entry.titolo}</h1>
       <div class="actions">${slides(m,l.da,'Open at page '+l.da,'btn')}
         ${link(pdf(m,l.da),'Italian slides, p. '+l.da,'btn ghost')}
@@ -1461,11 +1456,11 @@
         ${qmlPanel(l)}
         <section><h2>Lesson slides</h2>${slidesList}</section>
       </div><aside><section><h2>Reading</h2>
-        ${citations('Core reading',l.letture)}${citations('Further reading',l.approfondimenti)}
+        ${citations('Core reading',l.letture,l)}${citations('Further reading',l.approfondimenti,l)}
         ${l.letture.length+l.approfondimenti.length ? '<p class="hint">Page numbers refer to the print editions.</p>':'<p>The course slides are the main reference for this lesson.</p>'}
         ${l.fonte?'<p class="cite">'+link(l.fonte.url,author(l.fonte)+' · Original source')+'</p>':''}
         ${l.articolo?'<p class="cite">'+link('https://arxiv.org/abs/'+l.articolo.arxiv,author(l.articolo)+' · arXiv '+l.articolo.arxiv)+'</p>':''}
-        <p class="actions"><a href="#libri">Bibliography (IT) →</a></p></section></aside></div>
+        <p class="actions"><a href="#libri/en">Bibliography →</a></p></section></aside></div>
       ${foot(neighbor(topics[pos-1]) || [enModule(m),doc.titolo],neighbor(topics[pos+1]) || ['#qml/en/exercises','Exercises and solutions'])}`;
   }
 
@@ -1508,7 +1503,7 @@
     const scores=en?['Product','Circuit','Fidelity kernel','Gaussian kernel']:
       ['Prodotto','Circuito','Kernel di fedeltà','Kernel gaussiano'];
     return `<div class="qml" lang="${lang}">
-      ${(en?englishCrumb:crumb)('<a href="#moduli">'+tr('Moduli','Modules (IT)')+'</a>','<b>17–24</b>')}
+      ${courseCrumb('<a href="'+coursePage('moduli')+'">'+tr('Moduli','Modules')+'</a>','<b>17–24</b>')}
       <div class="intro">
         <div class="qml-head"><span class="kicker">${tr('Percorso di studio','Study guide')}</span>
           <a href="#qml/${other}${target}" lang="${other}">${tr('English guide','Guida italiana')} →</a></div>
@@ -1602,27 +1597,104 @@
   }
 
 
+  const coursePage=(slug,en=english)=>'#'+slug+(en?'/en':'');
+  const courseCrumb=(...pieces)=>(english?englishCrumb:crumb)(...pieces);
+  const titleOf=(m,en=english)=>en?m.inglese.titolo:m.titolo;
+  const titleFor=(m,l,en=english)=>en?enTitle({m,l}):l.titolo;
+  const authors=(b,en=english)=>en && b.authors ? b.authors : b.autori;
+  const edition=b=>english && b.edition ? b.edition : b.edizione;
+  function courseList() {
+    return moduli.map(m=>`<a class="row" href="${english?enModule(m):href(m)}">
+      <span class="num">${pad(m.numero)}</span><strong>${titleOf(m)}</strong>
+      <span class="stamp ${m.edizione==='Edizione precedente'?'':'live'}">${m.edizione}</span>
+      <span class="count">${m.lezioni.length} ${tr('argomenti','topics')}</span>${arrow}</a>`).join('');
+  }
   function home() {
-    return `<div class="hero"><div><p class="kicker">Università degli Studi di Milano</p>
-      <h1>Quantum e<br><span>post-quantum</span><br>computing</h1>
-      <p class="lead">Dalla previsione del moto di una particella all’apprendimento di un processo quantistico. Il corso comprende ${moduli.length} moduli con esempi svolti, esercizi e letture.</p>
-      <div class="actions"><a class="btn" href="#modulo/1">Inizia dal modulo 01 →</a>
-      ${link(pdf(moduli[0]),'Apri le slide','btn ghost')}
-      <a href="#qml">Quantum Machine Learning →</a>
-      <a href="#qml/en" lang="en">QML in English →</a></div>
-      ${saved?`<p class="actions"><a href="${savedEN?enLesson(saved.l):lesson(saved.l)}">Riprendi · ${savedEN?enTitle(saved):saved.l.titolo} →</a></p>`:''}
+    return `<div class="hero"><div>
+      ${pageHeading(tr('Università degli Studi di Milano','University of Milan'),coursePage('corso',!english))}
+      <h1>Quantum ${tr('e','and')}<br><span>post-quantum</span><br>computing</h1>
+      <p class="lead">${tr('Dalla previsione del moto di una particella all’apprendimento di un processo quantistico. Il corso comprende '+moduli.length+' moduli con esempi svolti, esercizi e letture.',
+      'Across '+moduli.length+' modules, the course follows a sequence of experiments, from predicting the motion of a particle to learning how a quantum process transforms a state. Each module includes worked examples, exercises and readings.')}</p>
+      <div class="actions"><a class="btn" href="${english?enModule(moduli[0]):href(moduli[0])}">${tr('Inizia dal modulo 01','Start with Module 01')} →</a>
+      ${english?slides(moduli[0],1,'Open the slides','btn ghost'):link(pdf(moduli[0]),'Apri le slide','btn ghost')}
+      <a href="${coursePage('qml')}">Quantum Machine Learning →</a>
+      ${english?'<a href="#libri/en">Reading list →</a>':'<a href="#qml/en" lang="en">QML in English →</a>'}</div>
+      ${saved?`<p class="actions"><a href="${savedEN?enLesson(saved.l):lesson(saved.l)}">${tr('Riprendi','Resume')} · <span lang="${savedEN?'en':'it'}">${titleFor(saved.m,saved.l,savedEN)}</span> →</a></p>`:''}
       </div>${waves()}</div>
-      ${section('Programma del corso',topics.length+' argomenti')}
-      ${moduli.map(row).join('')}`;
+      ${section(tr('Programma del corso','Course outline'),topics.length+tr(' argomenti',' topics'))}
+      ${courseList()}`;
   }
   function syllabus() {
-    return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">I ${moduli.length} moduli includono slide Ars Computandi Quantica e verifiche con soluzione.</p>
-      <div class="links"><a href="#qml">Quantum Machine Learning · 17–24 →</a>
-      <a href="#qml/en" lang="en">QML study guide →</a></div></div>
-      ${moduli.map(row).join('')}`;
+    return `${courseCrumb('<b>'+tr('Moduli','Modules')+'</b>')}<div class="intro">
+      ${pageHeading(tr('Programma del corso','Course outline'),coursePage('moduli',!english))}
+      <h1>${tr('Moduli','Modules')}</h1>
+      <p class="lead">${tr('I '+moduli.length+' moduli includono slide Ars Computandi Quantica e verifiche con soluzione.',
+      'All '+moduli.length+' modules have English slides and reading lists. Modules 17–24 also have English self-checks with worked solutions. For the earlier modules, the self-checks are on the Italian lesson pages.')}</p>
+      <div class="links"><a href="${coursePage('qml')}">Quantum Machine Learning · 17–24 →</a>
+      <a href="${coursePage('qml',!english)}" lang="${tr('en','it')}">${tr('QML study guide','Guida QML in italiano')} →</a></div></div>
+      ${courseList()}`;
   }
-  function modulePage(m) {
+
+  // I numeri delle pagine e i riferimenti bibliografici sono comuni alle due lingue.
+  const simulations=[
+    ['M1.08','Interference of two waves'], ['M9.04','Measurement basis'],
+    ['M10.01','Excitation decay'], ['M11.04','Mutual information'],
+    ['M12.03','Compression'], ['M13.12','Bell pair yield'],
+    ['M14.03','Individual and collective measurements'], ['M14.18','Erasure channel'],
+    ['M15.02','Parity bit'], ['M16.01','Communication resources']
+  ];
+  function readingIndex(m,anchor) {
+    const doc=m.inglese, n=m.numero;
+    const adjacent=item=>item ? [enModule(item),item.inglese.titolo] : ['#moduli/en','Modules'];
+    const code=(c,i)=>c.codice==='Fonti'?'Refs':c.codice || (i?pad(i):'Intro');
+    const chapter=(c,i)=>`<section id="parte-${i}" class="chapter">
+      <h3><small>${code(c,i)} · p. ${c.inizio}</small>${doc.parti[i]}</h3>
+      <div>${m.lezioni.filter(l=>l.da>=c.inizio && l.da<(m.parti[i+1]?.inizio || Infinity)).map(l=>
+        `<a class="topic" href="${enLesson(l)}"><span class="num">${l.id.split('.')[1]}</span>
+        <strong>${titleFor(m,l)}</strong><small>${range(l.da,l.a)}</small>${arrow}</a>`).join('')}</div>
+    </section>`;
+    return `${englishCrumb('<a href="#moduli/en">Modules</a>','<b>'+pad(n)+'</b>')}
+      <div class="intro">${pageHeading('Module '+pad(n)+' · '+m.edizione,href(m)+anchor)}
+      <h1>${doc.titolo}</h1>
+      <p class="lead">${doc.introduzione}</p>
+      <div class="actions">${slides(m,1,'English slides','btn')}
+        ${link(pdf(m),'Italian slides','btn ghost')}${link(tex(m,'_en'),'TeX source','btn ghost')}
+        <a href="${enLesson(m.lezioni[0])}">First topic →</a>
+        ${simulations.filter(([id])=>id.startsWith('M'+n+'.')).map(([id,name])=>
+          `<a href="#lezione/${id}/en">${name} →</a>`).join('')}</div></div>
+      ${section('Topics and readings',m.lezioni.length+' topics · '+m.pagine+' pages')}
+      <div class="tabs">${m.parti.map((c,i)=>`<a href="${enModule(m)}/${i}" aria-label="${doc.parti[i]}" title="${doc.parti[i]}">${code(c,i)}</a>`).join('')}</div>
+      ${m.parti.map(chapter).join('')}
+      ${foot(adjacent(moduli[n-2]),adjacent(moduli[n]))}`;
+  }
+  function readingPage({m,l}) {
+    const pos=topics.findIndex(t=>t.l===l), n=m.numero;
+    const near=t=>t?[enLesson(t.l),enTitle(t)]:[enModule(m),m.inglese.titolo];
+    const unit=m.parti.findLastIndex(c=>c.inizio<=l.da);
+    const pages=Array.from({length:l.a-l.da+1},(_,i)=>l.da+i);
+    const experiment=l.id==='M1.08'?waves():informationPanel(l);
+    return `${englishCrumb('<a href="#moduli/en">Modules</a>','<a href="'+enModule(m)+'">Module '+pad(n)+'</a>','<b>'+l.id+'</b>')}
+      <div class="intro">${pageHeading(m.inglese.titolo+' · '+range(l.da,l.a),lesson(l))}
+      <h1>${titleFor(m,l)}</h1>
+      <div class="actions">${slides(m,l.da,'Open at page '+l.da,'btn')}
+        ${link(pdf(m,l.da),'Italian slides, p. '+l.da,'btn ghost')}
+        <button id="segnalibro" class="btn ghost"></button></div>
+      <span class="hint" id="conferma" role="status"></span></div>
+      <div class="split"><div>
+        <section><h2>Lesson slides</h2>
+          <p><a href="${enModule(m)}/${unit}">${m.inglese.parti[unit]} →</a></p>
+          <div class="tabs page-links">${pages.map(p=>`<a target="_blank" rel="noopener" aria-label="English slides, page ${p}" href="${enSlides(m,p)}">${p}</a>`).join('')}</div>
+          <p><a href="${lesson(l)}">Self-check and worked solution in Italian →</a></p>
+        </section>${experiment}
+      </div><aside><section><h2>Reading</h2>
+        ${citations('Core reading',l.letture,l)}${citations('Further reading',l.approfondimenti,l)}
+        <p class="hint">${l.letture.length+l.approfondimenti.length?'The page numbers in these references refer to the print editions.':'The course slides are the main reference for this topic.'}</p>
+        <p class="actions"><a href="#libri/en">Bibliography →</a></p>
+      </section></aside></div>
+      ${foot(near(topics[pos-1]),near(topics[pos+1]))}`;
+  }
+
+  function modulePage(m,anchor) {
     const n = m.numero;
     const chapters = m.parti ? `<div class="tabs">${m.parti.map((c,i) =>
       `<a href="#modulo/${n}/${i}" title="${c.titolo}" aria-label="${c.titolo}">${c.codice || (i?pad(i):'Intro')}</a>`).join('')}</div>` +
@@ -1630,7 +1702,7 @@
         <div>${m.lezioni.filter(l=>l.da>=c.inizio && l.da<(m.parti[i+1]?.inizio || Infinity)).map(l=>topic(l)).join('')}</div></section>`).join('')
       : m.lezioni.map(l=>topic(l)).join('');
     return `${crumb('<a href="#moduli">Moduli</a>',...qmlCrumb(m),'<b>'+pad(n)+'</b>')}
-      <div class="intro">${m.qml?qmlHeading('Modulo '+pad(n)+' · '+m.edizione,enModule(m)):`<p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>`}
+      <div class="intro">${pageHeading('Modulo '+pad(n)+' · '+m.edizione,enModule(m)+anchor)}
       <h1>${m.titolo}</h1>
       <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Come si può passare da 820 a 900 risposte corrette su mille invii degli stessi qubit? Segui le proiezioni, il limite di Helstrom e la scelta della sonda per riconoscere un canale.':n===10?'Quando un qubit perde energia, che cosa rimane a Bob e che cosa arriva al campo? Segui il decadimento dalla misura dei singoli fili fino al test di Bell.':n===11?'Con un errore ogni dieci bit Bob legge correttamente il 90% dei segnali. Quanta informazione riceve? Il percorso va dalle monete di Shannon alle correlazioni quantistiche e al recupero di Petz.':n===12?'Quanti qubit bastano per memorizzare un blocco di segnali? Dai conteggi su quattro simboli arriviamo al teorema di Schumacher e al test con un riferimento.':n===13?'Da due coppie parzialmente entangled, con quale probabilità possiamo ricavare una coppia di Bell? Confrontiamo tre misure e calcoliamo quanto costa il percorso inverso.':n===14?'Bob riconosce nove lettere su dieci. Quanti bit riceve? Confrontiamo la misura di un qubit, la lettura congiunta di tre segnali e il limite dei codici lunghi.':n===15?'Che cosa riceve l’ambiente quando Bob perde un segnale? Seguiamo la parità di un messaggio, il recupero di un qubit e i limiti di trasmissione.':n===16?'Cento usi del canale ideale e quaranta coppie di Bell bastano per 120 bit e 30 qubit? Costruiamo il protocollo e calcoliamo il limite.':n===17?'Dalle letture di una coppia di Bell ricaviamo un problema di classificazione. Seguiamo la stessa regola su quattro vertici, poi su campioni indipendenti e infine su un circuito a due qubit.':n===18?'Un vettore di norma cinque permette di confrontare le codifiche e il costo di preparazione. Lo stesso problema di scala riappare nella lettura dei coefficienti di una regressione.':n===19?'Confrontiamo i quattro vertici con il circuito di ritorno. Dalla matrice di Gram ricaviamo le previsioni, poi togliamo le etichette per studiare la geometria dei gruppi e delle componenti principali.':n===20?'Sul quadrato seguiamo come varia la previsione dopo un passo di discesa. Quando al posto delle etichette riceviamo un premio, il circuito diventa una politica per scegliere le azioni.':n===21?'Partiamo da una derivata vicina a zero e calcoliamo quante misure occorrono per stabilirne il segno. Sul quadrato e sui fiori di Iris confrontiamo poi le decisioni dei modelli su dati nuovi.':n===24?'Un errore di fase può avvenire sul qubit che attraversa il canale o su quello che resta in memoria. Dalle stesse letture ricaviamo stime diverse a seconda di quanto sappiamo sul rumore della memoria e di quanto tempo possiamo dedicare a misurarlo.':n===23?'Una coppia di Bell e una miscela producono le stesse stringhe nella base di calcolo. Cambiamo base per distinguerle, stimiamo le correlazioni e seguiamo la stessa idea fino alle catene di spin.':n===22?'In un archivio di mille coppie, i due bit concordano nove volte su dieci. Riproduciamo le frequenze con un circuito e con un modello termico, poi scegliamo la misura con cui riconoscere la sorgente.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
@@ -1646,14 +1718,25 @@
       n<moduli.length?[href(moduli[n]),moduli[n].titolo]:['#esercizi','Esercizi'])}`;
   }
 
-  function citations(label,keys) {
+  function citations(label,keys,l) {
     if (!keys.length) return '';
     const items = keys.map(k => {
       const r=letture[k], b=libri[r.libro];
-      return `<p class="cite"><a href="#libri/${r.libro}">${b.titolo}</a>
+      return `<p class="cite"><a href="${bookUrl(r.libro,english,l.id)}">${b.titolo}</a>
         <span>${b.sigla} · § ${r.sezione} · ${range(...r.stampa)}</span></p>`;
     });
     return `<div class="read"><h3>${label}</h3>${items.join('')}</div>`;
+  }
+  function informationPanel(l) {
+    if(['M9.04','M9.05','M9.11','M9.12'].includes(l.id)) return qitPanel(english);
+    if(['M10.01','M10.03','M10.05','M10.19','M10.20'].includes(l.id)) return decayPanel(english);
+    if(['M11.04','M11.05','M11.06','M11.14'].includes(l.id)) return entropyPanel(english);
+    if(['M12.03','M12.15','M12.17','M12.18','M12.20','M12.24'].includes(l.id)) return compressionPanel(english);
+    if(['M13.12','M13.13','M13.14','M13.15','M13.17','M13.18','M13.20'].includes(l.id)) return pairsPanel(english);
+    if(['M14.03','M14.05','M14.06','M14.08','M14.09','M14.14','M14.18','M14.20','M14.22','M14.23','M14.24'].includes(l.id)) return cqPanel(english,Number(l.id.split('.')[1])>=18);
+    if(['M15.02', 'M15.03', 'M15.04', 'M15.05', 'M15.06', 'M15.09', 'M15.11', 'M15.12', 'M15.14', 'M15.18', 'M15.21', 'M15.22'].includes(l.id)) return privacyPanel(english);
+    if(['M16.01', 'M16.03', 'M16.06', 'M16.07', 'M16.08', 'M16.09', 'M16.22', 'M16.23', 'M16.24'].includes(l.id)) return tradePanel(english);
+    return '';
   }
   function qmlPanel(l) {
     if(['M17.02','M17.04','M17.05','M17.06','M17.07','M17.09','M17.10','M17.15','M17.24'].includes(l.id)) return parityPanel(english);
@@ -1680,7 +1763,7 @@
     const list = m.titoli?.slice(l.da-1,l.a).map((t,i) =>
       `<a class="topic" href="${pdf(m,l.da+i)}" target="_blank" rel="noopener"><span class="num">${l.da+i}</span><strong>${t}</strong><i>→</i></a>`);
     return `${crumb(...qmlCrumb(m),'<a href="'+href(m)+'">Modulo '+pad(m.numero)+'</a>','<b>'+l.id+'</b>')}
-      <div class="intro">${m.qml?qmlHeading(m.titolo+' · '+range(l.da,l.a),enLesson(l)):`<p class="kicker">${m.titolo} · ${range(l.da,l.a)}</p>`}
+      <div class="intro">${pageHeading(m.titolo+' · '+range(l.da,l.a),enLesson(l))}
       <h1>${l.titolo}</h1>
       <div class="actions">${link(pdf(m,l.da),'Apri a pagina '+l.da,'btn')}
       ${slides(m,l.da,'English slides, p. '+l.da,'btn ghost')}
@@ -1696,97 +1779,146 @@
       ${['M7.08','M7.09'].includes(l.id) ? messaggi():''}
       ${['M7.10','M7.16'].includes(l.id) ? ripetizione(l.id):''}
       ${['M8.03','M8.05','M8.08','M8.11'].includes(l.id) ? rumore(l.id):''}
-      ${['M9.04','M9.05','M9.11','M9.12'].includes(l.id) ? qitPanel():''}
-      ${['M10.01','M10.03','M10.05','M10.19','M10.20'].includes(l.id) ? decayPanel():''}
-      ${['M11.04','M11.05','M11.06','M11.14'].includes(l.id) ? entropyPanel():''}
-      ${['M12.03','M12.15','M12.17','M12.18','M12.20','M12.24'].includes(l.id) ? compressionPanel():''}
-      ${['M13.12','M13.13','M13.14','M13.15','M13.17','M13.18','M13.20'].includes(l.id) ? pairsPanel():''}
-      ${['M14.03','M14.05','M14.06','M14.08','M14.09','M14.14','M14.18','M14.20','M14.22','M14.23','M14.24'].includes(l.id) ? cqPanel(false,Number(l.id.split('.')[1])>=18):''}
-      ${['M15.02', 'M15.03', 'M15.04', 'M15.05', 'M15.06', 'M15.09', 'M15.11', 'M15.12', 'M15.14', 'M15.18', 'M15.21', 'M15.22'].includes(l.id) ? privacyPanel(false):''}
-      ${['M16.01', 'M16.03', 'M16.06', 'M16.07', 'M16.08', 'M16.09', 'M16.22', 'M16.23', 'M16.24'].includes(l.id) ? tradePanel(false):''}
+      ${informationPanel(l)}
       ${m.qml?qmlPanel(l):''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
       </div><aside><section><h2>Letture</h2>
-      ${citations('Testi di riferimento',l.letture)}${citations('Approfondimenti',l.approfondimenti)}
+      ${citations('Testi di riferimento',l.letture,l)}${citations('Approfondimenti',l.approfondimenti,l)}
       ${l.letture.length+l.approfondimenti.length ? '<p class="hint">Le pagine si riferiscono alle edizioni a stampa.</p>':'<p>Per questo argomento il riferimento è la dispensa del corso.</p>'}
       ${l.fonte?'<p class="cite">'+link(l.fonte.url,l.fonte.autori+' · Articolo originale')+'</p>':''}
       ${l.articolo?'<p class="cite">'+link('https://arxiv.org/abs/'+l.articolo.arxiv,l.articolo.autori+' · arXiv '+l.articolo.arxiv)+'</p>':''}
       <p class="actions"><a href="#libri">Bibliografia →</a></p></section></aside></div>
       ${foot(entry(pos-1) || [href(m),m.titolo],entry(pos+1) || ['#esercizi','Esercizi'])}`;
   }
+  function bookUrl(key,en=english,target='') {
+    return '#libri/'+key+(en?'/en':target?'/it':'')+(target?'/'+target:'');
+  }
   function bibliography() {
-    return `${crumb('<b>Libri</b>')}<div class="intro"><p class="kicker">Bibliografia</p>
-      <h1>Libri di riferimento</h1>
-      <p class="lead">Scegli un volume per trovare gli argomenti del corso che lo richiamano. I numeri di pagina seguono le edizioni a stampa indicate qui.</p></div>
-      ${Object.entries(libri).map(([k,b])=>`<a href="#libri/${k}" class="book">
-        <span class="spine">${b.sigla}</span><div><h3>${b.titolo}</h3><span class="sub">${b.edizione}</span>${b.autori}</div>${arrow}</a>`).join('')}`;
+    return `${courseCrumb('<b>'+tr('Libri','Books')+'</b>')}<div class="intro">
+      ${pageHeading(tr('Bibliografia','Bibliography'),coursePage('libri',!english))}
+      <h1>${tr('Libri di riferimento','Reference books')}</h1>
+      <p class="lead">${tr('Scegli un volume per trovare gli argomenti del corso che lo richiamano. I numeri di pagina seguono le edizioni a stampa indicate qui.',
+      'Choose a book to see where each module uses it. Section and page numbers refer to the print editions listed here. Each entry leads back to the corresponding topic.')}</p></div>
+      ${Object.entries(libri).map(([k,b])=>`<a href="${bookUrl(k)}" class="book">
+        <span class="spine">${b.sigla}</span><div><h3 lang="en">${b.titolo}</h3>
+        <span class="sub">${edition(b)}</span>${authors(b)}</div>${arrow}</a>`).join('')}`;
   }
-  function book(key) {
+  const readingRef=r=>'§ '+r.sezione+' · '+range(...r.stampa);
+  function book(key,target) {
     const b=libri[key];
-    return `${crumb('<a href="#libri">Libri</a>',b.sigla)}
-      <div class="intro"><p class="kicker">${b.autori}</p><h1>${b.titolo}</h1>
-      <p class="lead">${b.edizione}</p><p class="hint">Pagine dell’edizione a stampa</p></div>`+
-      moduli.map(m=>{
-        const parts = m.lezioni.map(l=>{
-          const refs = [...l.letture,...l.approfondimenti].filter(k=>letture[k].libro===key);
-          if (!refs.length) return '';
-          const r = refs.map(k => '§ '+letture[k].sezione+' · '+range(...letture[k].stampa)).join(' / ');
-          return `<a class="topic" href="${lesson(l)}"><span class="num">${l.id}</span><strong>${l.titolo}<span class="sub">${r}</span></strong>${arrow}</a>`;
-        }).join('');
-        return parts ? section(pad(m.numero)+' · '+m.titolo)+parts : '';
-      }).join('');
+    const rows=moduli.map(m=>{
+      const lessons=m.lezioni.map(l=>{
+        const entries=keys=>keys.map(k=>letture[k]).filter(r=>r.libro===key);
+        return {l,core:entries(l.letture),extra:entries(l.approfondimenti)};
+      }).filter(t=>t.core.length+t.extra.length);
+      return {m,lessons};
+    }).filter(row=>row.lessons.length);
+    const valid=rows.some(({m,lessons})=>String(m.numero)===target || lessons.some(t=>t.l.id===target));
+    const list=(text,refs)=>refs.length?`<span class="sub">${text} · ${refs.map(readingRef).join(' / ')}</span>`:'';
+    const entry=(m,{l,core,extra})=>`<a id="ref-${l.id}" class="topic book-ref${l.id===target?' current':''}" href="${english?enLesson(l):lesson(l)}">
+      <span class="num">${l.id}</span><strong>${titleFor(m,l)}
+      ${list(tr('Letture','Core reading'),core)}
+      ${list(tr('Approfondimenti','Further reading'),extra)}</strong>${arrow}</a>`;
+    return `${courseCrumb('<a href="'+coursePage('libri')+'">'+tr('Libri','Books')+'</a>',b.sigla)}
+      <div class="intro">${pageHeading(authors(b),bookUrl(key,!english,valid?target:''))}
+      <h1 lang="en">${b.titolo}</h1>
+      ${edition(b)?'<p class="lead">'+edition(b)+'</p>':''}
+      <p class="hint">${tr('Pagine dell’edizione a stampa','Pages in the print edition')}</p></div>
+      ${section(tr('Moduli','Modules'),rows.reduce((n,x)=>n+x.lessons.length,0)+tr(' argomenti',' topics'))}
+      <div class="tabs">${rows.map(({m})=>`<a href="${bookUrl(key,english,m.numero)}" title="${titleOf(m)}" aria-label="${tr('Modulo ','Module ')}${pad(m.numero)} · ${titleOf(m)}">${pad(m.numero)}</a>`).join('')}</div>
+      ${rows.map(({m,lessons})=>`<section id="ref-${m.numero}" class="book-group">
+        ${section(pad(m.numero)+' · '+titleOf(m),'<a href="'+(english?enModule(m):href(m))+'">'+tr('Indice','Index')+' →</a>')}
+        ${lessons.map(t=>entry(m,t)).join('')}</section>`).join('')}`;
   }
-  function practice() {
-    const raccolte = guide.filter(g=>g.raccolta);
-    const scheda = (g,e) => {
-      const testo = g.raccolta==='Problemi';
-      const pagina = testo ? e.paginaProblema : e.paginaSoluzione;
-      const label = (testo ? 'Testo ' : 'Soluzione ')+g.lingua.toUpperCase();
-      return link(path(g.pdf)+'#page='+pagina,label);
+
+  // Le due edizioni di ogni dispensa usano la stessa cartella. I materiali
+  // aggiuntivi (quaderno, programmi) sono registrati su una sola delle due voci.
+  const editions=guide.filter(g=>g.lingua==='it').map(it=>{
+    const en=guide.find(h=>h.lingua==='en' && h.pdf===it.pdf.replace(/\.pdf$/,'_en.pdf'));
+    const extra=it.programmi||it.notebook?it:en;
+    return {it,en,extra};
+  });
+  const guideName=g=>g.titolo.replace(/ \((?:EN|IT)\)$/,'');
+  const programName=g=>tr(g.titoloProgrammi,g.programTitle);
+  const twoEditions=pair=>english?[pair.en,pair.it]:[pair.it,pair.en];
+  const sheets=guide.filter(g=>g.formato==='A4');
+  const activityUrl=(id,en=english)=>'#esercizi/'+id+(en?'/en':'');
+  function practice(selected) {
+    const collections=editions.filter(g=>g.it.raccolta);
+    const group=(title,rows)=>section(title)+rows.map(pair=>{
+      const g=pair.extra, label=guideName(english?pair.en:pair.it);
+      return `<div class="resource"><strong>${label}</strong><div class="links">
+        ${twoEditions(pair).map(h=>link(path(h.pdf),'PDF '+h.lingua.toUpperCase())).join('')}
+        ${g.notebook?link(path(g.notebook),'Notebook IT/EN'):''}
+        ${g.programmi?link(path(g.programmi),programName(g)+' (ZIP)'):''}
+      </div></div>`;
+    }).join('');
+    const task=e=>{
+      const sheet=pair=>{
+        const question=pair.it.raccolta==='Problemi';
+        const page=question?e.paginaProblema:e.paginaSoluzione;
+        return twoEditions(pair).map(g=>link(path(g.pdf)+'#page='+page,
+          (question?tr('Testo ','Problem '):tr('Soluzione ','Solution '))+g.lingua.toUpperCase())).join('');
+      };
+      return `<div id="es-${e.id}" class="row exercise${selected===e.id?' current':''}">
+        <span class="num">${e.id}</span><strong>${tr(e.titolo,e.en)}</strong>
+        <div class="links">${collections.map(sheet).join('')}
+        ${link(path(e.testo),tr('Testo A4','A4 problem (IT)'))}${link(path(e.soluzione),tr('Soluzione A4','A4 solution (IT)'))}
+        </div></div>`;
     };
-    return `${crumb('<b>Esercizi</b>')}<div class="intro"><p class="kicker">Materiali del corso</p>
-      <h1>Esercizi e guide</h1><p class="lead">Ogni problema ha un testo e una soluzione separati. Ogni argomento dei <a href="#moduli">moduli</a> include anche una verifica con soluzione.</p>
-      <div class="actions">${guide.filter(q=>!q.raccolta && q.formato!=='A4').map(q=>link(path(q.pdf),q.titolo,'btn ghost')+(q.notebook ? link(path(q.notebook),'LAB '+q.lab+' – Notebook IT/EN','btn ghost') : '')+(q.programmi ? link(path(q.programmi),q.titoloProgrammi+' (ZIP)','btn ghost') : '')).join('')}</div></div>
-      ${section('QK15 · Problemi e soluzioni','5 esercizi guidati e 10 esperimenti')}
-      ${raccolte.filter(g=>g.programmi).map(g=>`<div class="row exercise"><span class="num">QK</span>
-        <strong>${g.raccolta}</strong><div class="links">${raccolte.filter(h=>h.raccolta===g.raccolta).map(h=>link(path(h.pdf),'PDF '+h.lingua.toUpperCase())).join('')}${link(path(g.programmi),g.raccolta==='Problemi'?'15 tracce (ZIP)':'15 notebook commentati (ZIP)')}</div></div>`).join('')}
-      ${section('Schede da stampare','A4 · italiano')}
-      <div class="actions">${guide.filter(g=>g.formato==='A4').map(g=>link(path(g.pdf),g.titolo,'btn ghost')).join('')}</div>
-      ${section('Attività',esercizi.length+' esercizi')}
-      ${esercizi.map(e=>`<div id="es-${e.id}" class="row exercise"><span class="num">${e.id}</span>
-        <strong>${e.titolo}</strong><div class="links">${raccolte.map(g=>scheda(g,e)).join('')}${link(path(e.testo),'Testo A4')}${link(path(e.soluzione),'Soluzione A4')}</div></div>`).join('')}`;
+    return `${courseCrumb('<b>'+tr('Esercizi','Exercises')+'</b>')}<div class="intro">
+      ${pageHeading(tr('Materiali del corso','Course materials'),selected?activityUrl(selected,!english):coursePage('esercizi',!english))}
+      <h1>${tr('Esercizi e guide','Exercises and guides')}</h1>
+      <p class="lead">${tr('Ogni problema ha un testo e una soluzione separati. Le schede dei moduli collegano le slide alle letture e alle verifiche.',
+      'Each problem has a separate worked solution. The module pages link the slides to the readings and show where to find the self-checks.')}</p>
+      <div class="actions"><a href="${coursePage('moduli')}">${tr('Moduli','Modules')} →</a>
+      <a href="${activityUrl(esercizi[0].id)}">QK15 · ${tr('Attività','Activities')} →</a>
+      <a href="#qml/${tr('it','en')}/exercises">QML · ${tr('Esercizi e soluzioni','Exercises and solutions')} →</a></div></div>
+      ${group(tr('Laboratorio e linguaggi','Labs and programming languages'),editions.filter(p=>!p.it.raccolta&&!p.en.siglaProgrammi?.startsWith('A')))}
+      ${group(tr('Quaderni avanzati','Advanced notebooks'),editions.filter(p=>p.en.siglaProgrammi?.startsWith('A')))}
+      ${group(tr('QK15 · Problemi e soluzioni','QK15 · Problems and solutions'),collections)}
+      ${section(tr('Schede da stampare','Printable worksheets'),tr('A4 · italiano','A4 · Italian'))}
+      <div class="actions">${sheets.map(g=>link(path(g.pdf),tr(g.titolo,g.en),'btn ghost')).join('')}</div>
+      ${section(tr('Attività','Activities'),tr('5 esercizi guidati e 10 esperimenti','5 guided exercises and 10 experiments'))}
+      ${esercizi.map(task).join('')}`;
   }
 
   function sources() {
-    return `${crumb('<b>Sorgenti</b>')}<div class="intro"><p class="kicker">LaTeX Beamer</p>
-      <h1>Sorgenti delle dispense</h1>
-      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene i ${moduli.length} file in italiano, le ${moduli.length} versioni inglesi, le dispense bilingui di laboratorio, le guide a Qiskit e Q#, i quaderni avanzati da 00 a 11, i problemi e il soluzionario QK15 in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
-      <div class="actions">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti','Apri la cartella','btn')}
-      ${link(repoURL+'Sorgenti/README.md','Guida alla compilazione','btn ghost')}</div></div>
-      ${section('Dispense in italiano',moduli.length+' file')}
-      ${moduli.map(m=>`<div class="row exercise"><span class="num">${pad(m.numero)}</span>
-        <strong>${m.titolo}</strong><div class="links">${link(tex(m),'TeX')}${link(pdf(m),'PDF')}</div></div>`).join('')}
-      ${section('Dispense in inglese',moduli.length+' file')}
-      ${moduli.map(m=>`<div class="row exercise"><span class="num">${pad(m.numero)}</span>
-        <strong lang="en">${m.inglese.titolo}</strong><div class="links">${link(tex(m,'_en'),'TeX')}${slides(m,1,'PDF')}</div></div>`).join('')}
-      ${section('Laboratorio e problemi',guide.filter(g=>g.tex).length+' dispense')}
-      ${guide.filter(g=>g.tex).map(g=>`<div class="row exercise"><span class="num">${g.lingua.toUpperCase()}</span>
+    function listings(en) {
+      return section(en?tr('Dispense in inglese','English slides'):tr('Dispense in italiano','Italian slides'),moduli.length+tr(' file',' files'))+
+        moduli.map(m=>`<div class="row exercise"><span class="num">${pad(m.numero)}</span>
+        <strong lang="${en?'en':'it'}">${titleOf(m,en)}</strong><div class="links">${link(tex(m,en?'_en':''),'TeX')}${en?slides(m,1,'PDF'):link(pdf(m),'PDF')}</div></div>`).join('');
+    }
+    const example=english?'Modulo_08_en.tex':'Modulo_08.tex';
+    return `${courseCrumb('<b>'+tr('Sorgenti','Sources')+'</b>')}<div class="intro">
+      ${pageHeading('LaTeX Beamer',coursePage('sorgenti',!english))}
+      <h1>${tr('Sorgenti delle dispense','LaTeX source files')}</h1>
+      <p class="lead">${tr('Per ciascuno dei '+moduli.length+' moduli la cartella <b>Sorgenti</b> contiene un file TeX italiano e uno inglese. Vi si trovano anche i laboratori, le guide a Qiskit e Q#, i quaderni avanzati da 00 a 11 e la raccolta QK15 con le soluzioni. Tutte le dispense usano la stessa cartella per disegni, caratteri e marchio.',
+      'The <b>Sorgenti</b> folder contains one Italian and one English TeX file for each of the '+moduli.length+' modules. It also contains the labs, the Qiskit and Q# guides, advanced notebooks 00–11 and the QK15 problems and solutions. All editions share a folder for figures, fonts and the course logo.')}</p>
+      <div class="actions">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti',tr('Apri la cartella','Open folder'),'btn')}
+      ${link(repoURL+'Sorgenti/README.md',tr('Guida alla compilazione','Build instructions (IT)'),'btn ghost')}</div></div>
+      ${listings(english)}${listings(!english)}
+      ${section(tr('Laboratorio e problemi','Labs and problems'),guide.filter(g=>g.tex).length+tr(' dispense',' handouts'))}
+      ${editions.flatMap(twoEditions).map(g=>`<div class="row exercise"><span class="num">${g.lingua.toUpperCase()}</span>
         <strong lang="${g.lingua}">${g.titolo}</strong><div class="links">${link(path(g.tex),'TeX')}${link(path(g.pdf),'PDF')}</div></div>`).join('')}
       ${guide.filter(g=>g.notebook).map(g=>`<div class="row exercise"><span class="num">${g.lab}</span>
-        <strong>${g.attivita} · IT/EN</strong><div class="links">${link(path(g.notebook),'Notebook')}</div></div>`).join('')}
+        <strong>${tr(g.attivita,g.activity)} · IT/EN</strong><div class="links">${link(path(g.notebook),'Notebook')}</div></div>`).join('')}
       ${guide.filter(g=>g.programmi).map(g=>`<div class="row exercise"><span class="num">${g.siglaProgrammi}</span>
-        <strong>${g.titoloProgrammi}</strong><div class="links">${link(path(g.programmi),'ZIP')}</div></div>`).join('')}
-      ${section('File comuni','cartella comune')}
-      <div class="row exercise"><span class="num">TikZ</span><strong>Disegni di tutti i moduli</strong><div class="links">${link(path('Sorgenti/comune/grafici.tex'),'grafici.tex')}</div></div>
-      <div class="row exercise"><span class="num">PDF</span><strong>Marchio del corso</strong><div class="links">${link(path('Sorgenti/comune/marchio.pdf'),'marchio.pdf')}</div></div>
-      <div class="row exercise"><span class="num">TTF</span><strong>IBM Plex e Chakra Petch</strong><div class="links">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti/comune/fonts','fonts')}</div></div>
-      ${section('Compilare')}
-      <p>Servono XeLaTeX e latexmk, inclusi in TeX Live, MacTeX e MiKTeX. Dalla cartella Sorgenti si compila un modulo con il primo comando e l’intero corso con il secondo.</p>
-      <pre class="comandi"><code>latexmk Modulo_08.tex
+        <strong>${programName(g)}</strong><div class="links">${link(path(g.programmi),'ZIP')}</div></div>`).join('')}
+      ${section(tr('File comuni','Shared files'),tr('cartella comune','comune'))}
+      <div class="row exercise"><span class="num">TikZ</span><strong>${tr('Disegni di tutti i moduli','Figures for all modules')}</strong><div class="links">${link(path('Sorgenti/comune/grafici.tex'),'grafici.tex')}</div></div>
+      <div class="row exercise"><span class="num">PDF</span><strong>${tr('Marchio del corso','Course logo')}</strong><div class="links">${link(path('Sorgenti/comune/marchio.pdf'),'marchio.pdf')}</div></div>
+      <div class="row exercise"><span class="num">TTF</span><strong>IBM Plex ${tr('e','and')} Chakra Petch</strong><div class="links">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti/comune/fonts','fonts')}</div></div>
+      ${section(tr('Compilare','Compiling the slides'))}
+      <p>${tr('Servono XeLaTeX e latexmk, inclusi in TeX Live, MacTeX e MiKTeX. Dalla cartella Sorgenti si compila un modulo con il primo comando e l’intero corso con il secondo.',
+      'Use XeLaTeX and latexmk from TeX Live, MacTeX or MiKTeX. In the Sorgenti folder, the first command builds one module and the second builds the whole course.')}</p>
+      <pre class="comandi"><code>latexmk ${example}
 latexmk</code></pre>
-      <p>I file inglesi terminano con <b>_en</b> e si compilano allo stesso modo, per esempio <code>latexmk Modulo_08_en.tex</code>. I disegni sono gli stessi: ogni etichetta contiene le due lingue.</p>
-      <p>Per Overleaf si carica uno ZIP con il file del modulo e la cartella comune, poi si sceglie XeLaTeX come compilatore. Senza latexmk occorrono tre passate di XeLaTeX.</p>`;
+      <p>${tr('I file inglesi terminano con <b>_en</b> e si compilano allo stesso modo, per esempio <code>latexmk Modulo_08_en.tex</code>. Ogni disegno contiene le etichette in entrambe le lingue.',
+      'English source filenames end in <b>_en</b> before the extension. To build the Italian edition, run <code>latexmk Modulo_08.tex</code>. Each figure contains labels in both languages.')}</p>
+      <p>${tr('Per Overleaf si carica uno ZIP con il file del modulo e la cartella comune, poi si sceglie XeLaTeX come compilatore. Senza latexmk occorrono tre passate di XeLaTeX.',
+      'For Overleaf, upload a ZIP containing the module source and the comune folder, then select XeLaTeX. Without latexmk, run XeLaTeX three times.')}</p>`;
   }
 
   // Ricerca nei metadati locali. Nessuna richiesta a servizi esterni.
@@ -1795,33 +1927,53 @@ latexmk</code></pre>
     ...moduli.map(m=>[m.titolo,'Modulo '+pad(m.numero),href(m)]),
     ['Quantum Machine Learning','QML · Moduli 17–24 · esercizi e simulatori','#qml'],
     ['Quantum Machine Learning · Study guide','QML · English · exercises and solutions','#qml/en'],
-    ...topics.map(({m,l})=>[l.titolo,'Modulo '+pad(m.numero)+' · '+range(l.da,l.a),lesson(l)]),
+    ...topics.map(({m,l})=>[l.titolo,l.id+' · Modulo '+pad(m.numero)+' · '+range(l.da,l.a),lesson(l)]),
     ...qmlModules.flatMap(m=>m.lezioni.map(l=>[enTitle({m,l}),l.id+' · English · '+range(l.da,l.a),enLesson(l)])),
-    ...Object.entries(libri).map(([k,b])=>[b.titolo,b.autori,'#libri/'+k]),
+    ...Object.entries(libri).map(([k,b])=>[b.titolo,b.sigla+' · '+b.autori,bookUrl(k,false)]),
     ...esercizi.map(e=>[e.titolo,'Esercizio '+e.id,'#esercizi/'+e.id]),
     ...guide.map(g=>[g.titolo,'Guida o raccolta','#esercizi']),
     ['Sorgenti TeX delle dispense','LaTeX Beamer · compilazione','#sorgenti'],
     ...moduli.map(m=>[m.inglese.titolo,'Modulo '+pad(m.numero)+' · dispensa in inglese · English slides',path(m.inglese.pdf)]),
     ...moduli.flatMap(m=>(m.titoli || []).map((s,i)=>[s,'Modulo '+pad(m.numero)+' · pagina '+(i+1),pdf(m,i+1)]))
   ].map(([title,desc,url])=>({title,desc,url,key:norm(title+' '+desc)}));
-  // Le ricerche in inglese si limitano alle risorse del percorso QML.
   const englishIndex=[
-    ...qmlModules.map(m=>[m.inglese.titolo,'Module '+m.numero,enModule(m)]),
+    ...moduli.map(m=>[m.inglese.titolo,'Module '+pad(m.numero),enModule(m)]),
     ['Quantum Machine Learning','Study guide · exercises and solutions','#qml/en'],
-    ...qmlModules.flatMap(m=>m.lezioni.map(l=>[enTitle({m,l}),l.id+' · '+range(l.da,l.a),enLesson(l)])),
+    ['QML exercises and solutions','Modules 17–24','#qml/en/exercises'],
+    ...topics.map(({m,l})=>[enTitle({m,l}),l.id+' · Module '+pad(m.numero)+' · '+range(l.da,l.a),enLesson(l)]),
+    ...simulations.map(([id,name])=>[name,'Simulation · '+id,'#lezione/'+id+'/en']),
     ...qmlModules.flatMap(m=>m.qml.esperimenti.map(a=>[a.en,'Simulation · '+a.id,enLesson(a)])),
+    ['Bibliography','Reference books and reading lists','#libri/en'],
+    ...Object.entries(libri).map(([k,b])=>[b.titolo,b.sigla+' · '+authors(b,true),bookUrl(k,true)]),
+    ...esercizi.map(e=>[e.en,'QK15 · '+e.id,activityUrl(e.id,true)]),
+    ...editions.map(p=>[guideName(p.en),'Guide · English PDF',path(p.en.pdf)]),
+    ['Exercises and guides','Labs, programs and advanced notebooks','#esercizi/en'],
+    ['LaTeX source files','LaTeX Beamer · build instructions','#sorgenti/en'],
     ...qmlModules.flatMap(m=>m.inglese.titoli.map((s,i)=>[s,'Module '+m.numero+' · page '+(i+1),enSlides(m,i+1)]))
   ].map(([title,desc,url])=>({title,desc,url,key:norm(title+' '+desc)}));
+  // La ricerca per pagina usa l’intervallo della lezione anche quando manca
+  // l’indice delle singole diapositive nella lingua richiesta.
+  function pageResults(number,moduleNumber) {
+    return moduli.filter(m=>(!moduleNumber||m.numero===moduleNumber) && number>0 && number<=m.pagine).map(m=>{
+      const l=m.lezioni.find(l=>l.da<=number && number<=l.a);
+      const pageTitle=(english?m.inglese:m).titoli?.[number-1];
+      return {title:pageTitle || (l?titleFor(m,l):titleOf(m)),
+        desc:tr('Modulo ','Module ')+pad(m.numero)+tr(' · pagina ',' · page ')+number,
+        url:english?enSlides(m,number):pdf(m,number)};
+    });
+  }
   function results() {
     const q=norm(query.value.trim()), words=q.split(/\s+/);
-    const pageRef = q.match(/^m?0*([1-9]\d*)\s*:\s*(\d+)$/);
+    const pageRef=q.match(/^m?0*([1-9]\d*)\s*:\s*(\d+)$/);
+    const code=q.match(/^m0*([1-9]\d*)\.(\d{1,2})$/);
+    const lessonRef=code && findLesson('M'+code[1]+'.'+pad(code[2]));
     const data=english?englishIndex:index;
-    const page=tr('pagina ','page ');
-    const matches = pageRef
-      ? data.filter(r=>r.desc===tr('Modulo ','Module ')+pad(Number(pageRef[1]))+' · '+page+Number(pageRef[2]))
-      : !q ? data.slice(0,english?qmlModules.length:moduli.length) : /^\d+$/.test(q)
-      ? data.filter(r=>r.desc.endsWith(page+Number(q)))
+    const matches=pageRef ? pageResults(Number(pageRef[2]),Number(pageRef[1]))
+      : !q ? data.slice(0,moduli.length)
+      : /^\d+$/.test(q) ? pageResults(Number(q))
+      : lessonRef ? data.filter(r=>r.url===(english?enLesson(lessonRef.l):lesson(lessonRef.l))).slice(0,1)
       : data.filter(r=>words.every(w=>r.key.includes(w)));
+
     $('#conteggio').textContent = !q ? tr('Seleziona un modulo o scrivi per cercare.','Choose a module or type to search.') :
       matches.length===0?tr('Nessun risultato. Prova con un altro termine.','No results. Try another term.'):
       matches.length===1?tr('Un risultato','One result'):matches.length+tr(' risultati',' results');
@@ -1830,10 +1982,13 @@ latexmk</code></pre>
   }
   function navigation() {
     const lang=tr('it','en');
-    main.lang=dialog.lang=lang;
+    document.documentElement.lang=main.lang=dialog.lang=lang;
+    $('header .brand')?.setAttribute('href',coursePage('corso'));
     const labels=[
       ['.skip','Vai al contenuto','Skip to content'],['#cerca span','Cerca','Search'],
-      ['#titolo-ricerca','Cerca nel corso','Search Quantum Machine Learning'],
+      ['#titolo-ricerca','Cerca nel corso','Search the course'],
+      ['#docenti','Marzio De Corato e Danilo Bruschi','Marzio De Corato and Danilo Bruschi'],
+      ['#ateneo','Università degli Studi di Milano','University of Milan'],
       ['footer a:last-child','Repository del corso →','Course repository →'],
       ['footer a:first-child','Materiali didattici · CC BY-NC-SA 4.0','Teaching materials · CC BY-NC-SA 4.0']
     ];
@@ -1843,18 +1998,18 @@ latexmk</code></pre>
     });
     const license=$('footer a:first-child');
     if(license) license.href='https://creativecommons.org/licenses/by-nc-sa/4.0/deed.'+lang;
-    query.placeholder=tr('Argomento, libro o pagina (es. 2:321)','Topic, lesson or page (e.g. 19:36)');
+    query.placeholder=tr('Argomento, libro o pagina (es. 2:321)','Topic, book or page (e.g. 19:36)');
     $('#ricerca button')?.setAttribute('aria-label',tr('Chiudi','Close'));
     const nav=$('header nav');
     if(nav){
       nav.lang=lang;
-      nav.setAttribute('aria-label',tr('Navigazione del corso','QML navigation. Course, books and sources open the Italian site.'));
-      const urls=english?['#corso','#qml/en','#qml/en/exercises','#libri','#sorgenti']:['#corso','#moduli','#esercizi','#libri','#sorgenti'];
+      nav.setAttribute('aria-label',tr('Navigazione del corso','Course navigation'));
+      const urls=['corso','moduli','esercizi','libri','sorgenti'].map(slug=>coursePage(slug));
       const names=english?['Course','Modules','Exercises','Books','Sources']:['Corso','Moduli','Esercizi','Libri','Sorgenti'];
       nav.querySelectorAll('a').forEach((a,i)=>{
         a.textContent=names[i];
         a.setAttribute('href',urls[i]);
-        a.hreflang=urls[i].startsWith('#qml')?'en':'it';
+        a.hreflang=lang;
       });
     }
   }
@@ -1865,6 +2020,7 @@ latexmk</code></pre>
     return {
       open:main.querySelector('details')?.open,
       values:Array.from(document.querySelectorAll('main figure input[type="range"]'),el=>[el.id,el.value]),
+      cqMode:$('#cq-erase')?.getAttribute('aria-pressed'),
       axisX:$('#qp-axis')?.dataset.axis==='X'
     };
   }
@@ -1874,11 +2030,13 @@ latexmk</code></pre>
     if(solution) solution.open=state.open;
     for(const [id,value] of state.values){
       const input=document.getElementById(id);
-      if(input){input.value=value;input.oninput?.()}
+      if(input){input.value=value;input.dispatchEvent(new Event('input'))}
     }
+    if(state.cqMode) $(state.cqMode==='true'?'#cq-erase':'#cq-pure')?.click();
     if(state.axisX) $('#qp-axis')?.click();
   }
 
+  $('.skip')?.addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView()});
   $('#cerca').onclick=()=>{query.value='';results();dialog.showModal();query.focus();};
   query.oninput=results;
   $('#risultati').onclick=e=>{if(e.target.closest('a')) dialog.close();};
@@ -1894,11 +2052,14 @@ latexmk</code></pre>
     let [route,id,part,chapter]=location.hash.slice(1).split('/'), html, jump;
     const m=moduli.find(x=>String(x.numero)===id);
     const ref=findLesson(id);
-    const currentLesson=route==='lezione' && ref?.m.qml ? id : undefined;
+    const currentLesson=route==='corso'||!route?'home':route==='qml'?'qml':
+      route==='lezione' && ref ? id : undefined;
     const state=captureLesson(currentLesson);
     previousLesson=currentLesson;
-    english=!!((route==='qml' && id==='en') || (part==='en' && (
-       (route==='modulo' && m?.qml) || currentLesson)));
+    const selected=route==='esercizi' && esercizi.find(e=>e.id===id)?.id;
+    const hasBook=route==='libri' && Object.hasOwn(libri,id);
+    english=!!((id==='en' && ['corso','moduli','qml','esercizi','libri','sorgenti'].includes(route)) ||
+      (part==='en' && ((route==='modulo' && m) || (route==='lezione' && ref) || hasBook || selected)));
     navigation();
     if(route==='moduli') html=syllabus();
     else if(route==='qml') {
@@ -1906,24 +2067,28 @@ latexmk</code></pre>
       if(part==='exercises') jump='qml-17';
       if(['square','bell',...qmlModules.map(q=>String(q.numero))].includes(part)) jump='qml-'+part;
     } else if(route==='modulo' && m) {
-      html=english?englishModule(m):modulePage(m);
       if(english) part=chapter;
-      if (m.parti && m.parti.some((_,i)=>String(i)===part)) jump='parte-'+part;
-    } else if(route==='lezione' && ref) html=english?englishLesson(ref):lessonPage(ref);
-    else if(route==='libri') html=Object.hasOwn(libri,id) ? book(id) : bibliography();
+      if(m.parti.some((_,i)=>String(i)===part)) jump='parte-'+part;
+      const moduleView=english?(m.qml?englishModule:readingIndex):modulePage;
+      html=moduleView(m,jump?'/'+part:'');
+    } else if(route==='lezione' && ref) html=english?(ref.m.qml?englishLesson(ref):readingPage(ref)):lessonPage(ref);
+    else if(route==='libri') {
+      html=hasBook ? book(id,chapter) : bibliography();
+      if(hasBook && chapter && (findLesson(chapter) || moduli.some(m=>String(m.numero)===chapter))) jump='ref-'+chapter;
+    }
     else if(route==='sorgenti') html=sources();
     else if(route==='esercizi') {
-      html=practice();
-      if(esercizi.some(e=>e.id===id)) jump='es-'+id;
+      html=practice(selected);
+      if(selected) jump='es-'+selected;
     } else {route='corso';html=home();}
     main.innerHTML=html;
-    const active=english ? (route==='qml' && part==='exercises'?'qml/en/exercises':'qml/en') :
-      ['modulo','lezione','qml'].includes(route)?'moduli':route;
+    const active=coursePage(route==='qml' && part==='exercises'?'esercizi':
+      ['modulo','lezione','qml'].includes(route)?'moduli':route);
     document.querySelectorAll('nav a').forEach(el=>{
-      if(el.hash==='#'+active) el.setAttribute('aria-current','page');
+      if(el.hash===active) el.setAttribute('aria-current','page');
       else el.removeAttribute('aria-current');
     });
-    document.title=(route==='corso'?course:main.querySelector('h1').textContent)+' · Ars Computandi Quantica · Lectiones';
+    document.title=(route==='corso'?tr(course,'Quantum and post-quantum computing'):main.querySelector('h1').textContent)+' · Ars Computandi Quantica · Lectiones';
     if(route==='qml') bindQml(id==='en');
     if($('#fase')) {$('#fase').oninput=draw; draw();}
     if($('#pop')) bindBorn();
@@ -1952,7 +2117,7 @@ latexmk</code></pre>
     if($('#segnalibro')) bookmark(ref.l);
     restoreLesson(state);
     if(location.hash) main.focus({preventScroll:true});
-    if(jump) document.getElementById(jump)?.scrollIntoView();
+    if(jump && document.getElementById(jump)) document.getElementById(jump).scrollIntoView();
     else window.scrollTo(0,0);
   }
   if (localModule && !location.hash) location.replace('#modulo/'+localModule);
