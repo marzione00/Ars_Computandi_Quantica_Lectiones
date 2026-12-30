@@ -27,6 +27,8 @@ Nella [bibliografia](https://marzione00.github.io/Ars_Computandi_Quantica_Lectio
 
 La pagina `#esercizi/en` accosta le edizioni di ogni dispensa in base al suffisso `_en.pdf`. Per le raccolte A4 il campo `pdfEN` affianca il file italiano. Per ogni attività `problemPDF` e `solutionPDF` indicano i due fogli inglesi. La [procedura di compilazione](../Sorgenti/QK15_A4/) estrae le pagine delle raccolte. Il controllo di pubblicazione confronta i testi di ciascun foglio e dell’appendice con le pagine corrispondenti e verifica le dimensioni A4. Verifica inoltre che le edizioni corrispondano e che i titoli inglesi di sezioni, lezioni e attività siano presenti.
 
+Nei LAB 03 e 04 il campo `notebook` rimanda al quaderno bilingue. Le voci `starterEN` e `notebookEN` aprono rispettivamente la traccia e lo svolgimento in inglese dalle pagine Esercizi e Sorgenti e dalla ricerca. I collegamenti funzionano anche nella copia locale del repository. Prima della pubblicazione, `strumenti/controlla.py` confronta le consegne, i rimandi alle dispense e la struttura delle celle. La verifica numerica si esegue separatamente, con le dipendenze del laboratorio.
+
 I due archivi QK15 inglesi usano `programmiEN`. Le voci `problemNotebook` e `solutionNotebook` aprono i singoli notebook nella pagina dell’attività. Il controllo esegue [notebook_en.py](../Slide/QK15/notebook_en.py) e confronta i file distribuiti negli ZIP con quelli che si leggono su GitHub.
 
 Il campo `parti` raggruppa le lezioni nel sito. Nel Modulo 02 il campo `capitoli` elenca le 31 aperture del PDF. Ogni voce in `titoli` corrisponde a un segnalibro del PDF. La ricerca per numero di pagina accetta sia `321` per tutte le dispense indicizzate, sia `2:321` per il singolo modulo.

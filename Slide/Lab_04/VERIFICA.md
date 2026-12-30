@@ -38,3 +38,11 @@ La prova supplementare del teletrasporto usa sei stati degli assi di Bloch e 32 
 Tre passaggi XeLaTeX da cartelle pulite per lingua. Controllati i registri finali, i file di ingresso, le 52 pagine renderizzate, le destinazioni dell’indice e i cinque collegamenti dalla guida alle attività. Nessun errore di compilazione, testo eccedente, glifo mancante o riferimento irrisolto.
 
 Verificati il catalogo dei quattro laboratori e le viste Esercizi e Sorgenti in Chromium a 390 e 1.366 pixel. Il collaudo riguarda i laboratori e le parti del sito interessate. Le prove sono simulazioni locali. Non sono state eseguite misure su hardware quantistico né prove in aula.
+
+## Notebook inglesi
+
+Le cinque attività della pagina 25 sono state eseguite separatamente in IPython con Python 3.12.16 e NumPy 2.5.5. Ogni blocco definisce le matrici che usa. La verifica riguarda la normalizzazione e l’unitarietà, entrambe le marginali dell’esempio sulla copia, le otto identità vettoriali del ritorno di fase e i quattro casi di Deutsch.
+
+Per la codifica superdensa, tutte le parole sono state decodificate con probabilità unitaria. Nel teletrasporto dello stato preparato nel terzo esercizio del LAB 03, i quattro rami hanno peso 1/4 e fedeltà finale uno. Scambiando l’ordine della correzione nel ramo 11, il prodotto interno diventa −1 e la fedeltà rimane uno.
+
+I due file sono stati validati con `nbformat` e le celle di codice sono state eseguite in IPython nello stesso processo. La traccia per gli studenti è distribuita senza risultati. Lo svolgimento include le uscite. A ogni pubblicazione, `strumenti/controlla.py` confronta le consegne nelle due versioni inglesi, controlla la sintassi Python e verifica i numeri di pagina nei rimandi alla dispensa. L’esecuzione numerica rimane una prova locale.

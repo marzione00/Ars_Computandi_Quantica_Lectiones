@@ -22194,7 +22194,9 @@ window.CORSO = {
       "attivita": "Sei esercizi svolti",
       "notebook": "Slide/Lab_03/Lab_03_Esercizi.ipynb",
       "lingua": "it",
-      "activity": "Six worked exercises"
+      "activity": "Six worked exercises",
+      "starterEN": "Slide/Lab_03/Lab_03_Starter_en.ipynb",
+      "notebookEN": "Slide/Lab_03/Lab_03_Esercizi_en.ipynb"
     },
     {
       "titolo": "LAB 03 – C++ and measurement diagnostics (EN)",
@@ -22210,7 +22212,9 @@ window.CORSO = {
       "attivita": "Cinque attività NumPy",
       "notebook": "Slide/Lab_04/lab01_21_primitive_algoritmi_espliciti.ipynb",
       "lingua": "it",
-      "activity": "Five NumPy activities"
+      "activity": "Five NumPy activities",
+      "starterEN": "Slide/Lab_04/Lab_04_Starter_en.ipynb",
+      "notebookEN": "Slide/Lab_04/lab01_21_primitive_algoritmi_espliciti_en.ipynb"
     },
     {
       "titolo": "LAB 04 – Algorithmic primitives in code (EN)",

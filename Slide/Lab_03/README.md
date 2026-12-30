@@ -27,6 +27,12 @@ Le edizioni seguono lo [standard Ars Computandi Quantica](../STANDARD_ARS_COMPUT
 
 I commenti prima di ciascuna slide indicano le righe del [sorgente QA14](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14/sorgenti/moduli/LAB_03_cpp_diagnostica_misure.tex). I due testi riorganizzano le spiegazioni e conservano i 63 blocchi di codice e output, compresi commenti e stringhe in italiano. Le undici figure usano le chiavi `lab03:` nell’archivio comune.
 
+## Notebook in inglese
+
+[Traccia per gli studenti](Lab_03_Starter_en.ipynb) · [Svolgimento con risultati](Lab_03_Esercizi_en.ipynb) · [Originale bilingue](Lab_03_Esercizi.ipynb)
+
+La traccia lascia spazio per le previsioni, il codice e l’interpretazione dei risultati. Le consegne hanno la stessa numerazione nel quaderno svolto, che riporta anche i passaggi matematici e i riferimenti alle pagine della dispensa.
+
 ## Esecuzione
 
 Il quaderno bilingue contiene i sei svolgimenti. I riferimenti `lab01_01`, `lab01_02` e analoghi nelle consegne sono i nomi storici dei notebook del capitolo 1. Per i nuovi esercizi basta `Lab_03_Esercizi.ipynb`.
@@ -41,7 +47,11 @@ jupyter lab Slide/Lab_03/Lab_03_Esercizi.ipynb
 
 Il comando predefinito è `g++`. La variabile `CXX` permette di indicare un compilatore alternativo. Eseguire il notebook dall’inizio. Per l’esercizio 6 il budget iniziale di 256 MiB riguarda solo il vettore delle ampiezze. Ridurre `MiB` in caso di memoria limitata. Anche la verifica automatica alloca un vettore fino a 256 MiB.
 
-**English.** Open the English PDF and follow pages 85–92. Run the commands above from the project root using Python 3.12 and a GCC-compatible C++17 compiler. Run all cells in order. The last exercise reserves up to 256 MiB for the vector alone. Choose a lower value for `MiB` if needed.
+## English notebooks
+
+Use Python 3.12 and install the dependencies in the [requirements file](requirements.txt) as shown above. Open the [student notebook](Lab_03_Starter_en.ipynb) to record your predictions and complete the code. Use the [worked notebook](Lab_03_Esercizi_en.ipynb) to compare your calculations with the saved outputs. For all six exercises, run the setup cell first. The last exercise invokes a GCC-compatible C++17 compiler and allocates up to 256 MiB for the vector. Reduce `MiB` on a machine with limited free memory. Q# counts and C++ timings can vary between runs.
+
+From the repository root, open the student copy with `jupyter lab Slide/Lab_03/Lab_03_Starter_en.ipynb`.
 
 ## Compilazione
 

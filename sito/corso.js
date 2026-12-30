@@ -1859,6 +1859,25 @@
     return (english?[[en,'EN'],[it,'IT']]:[[it,'IT'],[en,'EN']])
       .map(([file,lang])=>link(path(file),label+' '+lang)).join('');
   }
+  function labNotebookLinks(g) {
+    const original=link(path(g.notebook),'Notebook IT/EN');
+    if(!g.notebookEN) return original;
+    const en=link(path(g.starterEN),tr('Notebook da completare EN','Starter notebook EN'))+
+      link(path(g.notebookEN),tr('Notebook svolto EN','Worked notebook EN'));
+    return english?en+original:original+en;
+  }
+  function labNotebookIndex(en) {
+    return editions.filter(pair=>pair.extra.notebookEN).flatMap(pair=>{
+      const g=pair.extra;
+      const lab='LAB '+g.lab+' · ';
+      const activity=guideName(en?pair.en:pair.it).replace(/^LAB \d+\s*[–-]\s*/,'');
+      return [
+        [lab+(en?'Starter notebook':'Notebook da completare'),activity+' · EN',path(g.starterEN)],
+        [lab+(en?'Worked notebook':'Notebook svolto'),activity+' · EN',path(g.notebookEN)],
+        [lab+'Notebook IT/EN',activity,path(g.notebook)]
+      ];
+    });
+  }
   function archiveLinks(g,compact=false) {
     if(!g.programmiEN) return link(path(g.programmi),compact?'ZIP':programName(g)+' (ZIP)');
     const label=compact?'ZIP':'Notebook ZIP';
@@ -1872,7 +1891,7 @@
       const g=pair.extra, label=guideName(english?pair.en:pair.it);
       return `<div class="resource"><strong>${label}</strong><div class="links">
         ${twoEditions(pair).map(h=>link(path(h.pdf),'PDF '+h.lingua.toUpperCase())).join('')}
-        ${g.notebook?link(path(g.notebook),'Notebook IT/EN'):''}
+        ${g.notebook?labNotebookLinks(g):''}
         ${g.programmi?archiveLinks(g):''}
       </div></div>`;
     }).join('');
@@ -1931,7 +1950,7 @@
       ${editions.flatMap(twoEditions).map(g=>`<div class="row exercise"><span class="num">${g.lingua.toUpperCase()}</span>
         <strong lang="${g.lingua}">${g.titolo}</strong><div class="links">${link(path(g.tex),'TeX')}${link(path(g.pdf),'PDF')}</div></div>`).join('')}
       ${guide.filter(g=>g.notebook).map(g=>`<div class="row exercise"><span class="num">${g.lab}</span>
-        <strong>${tr(g.attivita,g.activity)} · IT/EN</strong><div class="links">${link(path(g.notebook),'Notebook')}</div></div>`).join('')}
+        <strong>${tr(g.attivita,g.activity)}</strong><div class="links">${labNotebookLinks(g)}</div></div>`).join('')}
       ${guide.filter(g=>g.programmi).map(g=>`<div class="row exercise"><span class="num">${g.siglaProgrammi}</span>
         <strong>${programName(g)}</strong><div class="links">${archiveLinks(g,true)}</div></div>`).join('')}
       <div class="row exercise"><span class="num">A4</span><strong>${tr('QK15 · Schede stampabili in inglese','QK15 · Printable English worksheets')}</strong>
@@ -1960,6 +1979,7 @@ latexmk</code></pre>
     ...topics.map(({m,l})=>[l.titolo,l.id+' · Modulo '+pad(m.numero)+' · '+range(l.da,l.a),lesson(l)]),
     ...qmlModules.flatMap(m=>m.lezioni.map(l=>[enTitle({m,l}),l.id+' · English · '+range(l.da,l.a),enLesson(l)])),
     ...Object.entries(libri).map(([k,b])=>[b.titolo,b.sigla+' · '+b.autori,bookUrl(k,false)]),
+    ...labNotebookIndex(false),
     ...guide.filter(g=>g.programmiEN).map(g=>[g.titoloProgrammi+' in inglese','QK15 · Notebook EN · ZIP',path(g.programmiEN)]),
     ...sheets.map(g=>[g.titolo,'QK15 · A4 · PDF',path(g.pdf)]),
     ...esercizi.map(e=>[e.titolo,'Esercizio '+e.id,'#esercizi/'+e.id]),
@@ -1977,6 +1997,7 @@ latexmk</code></pre>
     ...qmlModules.flatMap(m=>m.qml.esperimenti.map(a=>[a.en,'Simulation · '+a.id,enLesson(a)])),
     ['Bibliography','Reference books and reading lists','#libri/en'],
     ...Object.entries(libri).map(([k,b])=>[b.titolo,b.sigla+' · '+authors(b,true),bookUrl(k,true)]),
+    ...labNotebookIndex(true),
     ...guide.filter(g=>g.programmiEN).map(g=>[g.programTitle,'QK15 · English notebooks · ZIP',path(g.programmiEN)]),
     ...sheets.map(g=>[g.en,'QK15 · Printable A4 · English PDF',path(g.pdfEN)]),
     ...esercizi.map(e=>[e.en,'QK15 · '+e.id+' · PDF & notebooks',activityUrl(e.id,true)]),

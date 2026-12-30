@@ -22,6 +22,12 @@ Le due dispense seguono lo [standard Ars Computandi Quantica](../STANDARD_ARS_CO
 
 I commenti prima delle slide indicano le righe del [sorgente QA14](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/03553f5c8b61220e43d9b907040907132b8babad/Slide/OLD/pacchetto_revisionato_QA14_1/pacchetto_revisionato_QA14/sorgenti/moduli/LAB_04_primitive_codice.tex). I quattro listati conservano l’originale, compreso il commento italiano nella correzione del teletrasporto. Il secondo listato continua a pagina 14 dopo la definizione dell’oracolo a pagina 9. Il quaderno mantiene il nome richiamato dalla dispensa e sviluppa le cinque attività in celle indipendenti. La copia storica rimane in `Slide/OLD`.
 
+## Notebook in inglese
+
+[Traccia per gli studenti](Lab_04_Starter_en.ipynb) · [Svolgimento con risultati](lab01_21_primitive_algoritmi_espliciti_en.ipynb) · [Originale bilingue](lab01_21_primitive_algoritmi_espliciti.ipynb)
+
+La traccia lascia spazio per le previsioni, il codice e l’interpretazione dei risultati. Le consegne hanno la stessa numerazione nel quaderno svolto, che riporta anche i passaggi matematici e i riferimenti alle pagine della dispensa.
+
 ## Uso del quaderno
 
 Dalla radice della repository, in un ambiente Python 3.12 dedicato, eseguire i comandi seguenti.
@@ -34,7 +40,11 @@ jupyter lab Slide/Lab_04/lab01_21_primitive_algoritmi_espliciti.ipynb
 
 Il quaderno contiene le uscite di un’esecuzione locale. Per ciascuna cella calcolare prima il risultato previsto e poi confrontarlo con gli esiti delle asserzioni. Il codice di calcolo richiede solo NumPy.
 
-**English.** Run the commands above from the project root using Python 3.12. The five notebook cells run independently. Work out the prediction before running each cell. The leftmost qubit is most significant and matrix products act from right to left.
+## English notebooks
+
+Use Python 3.12 and install the dependencies in the [requirements file](requirements.txt) as shown above. Open the [student notebook](Lab_04_Starter_en.ipynb) to record your predictions and complete the code. Use the [worked notebook](lab01_21_primitive_algoritmi_espliciti_en.ipynb) to compare your calculations with the saved outputs. The five NumPy activities run independently. Read matrix products from right to left, with the most significant qubit on the left. The last activity uses the same complex state as exercise 3 of LAB 03.
+
+From the repository root, open the student copy with `jupyter lab Slide/Lab_04/Lab_04_Starter_en.ipynb`.
 
 ## Compilazione
 

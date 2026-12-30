@@ -46,3 +46,20 @@ La QA14 consultata non contiene i dati grezzi della regressione fotoelettrica, u
 Tre passaggi XeLaTeX per lingua, controllo visivo delle 188 pagine e verifica delle destinazioni interne. Il registro finale non segnala testo eccedente, glifi mancanti o riferimenti irrisolti. XeLaTeX segnala la sostituzione del grassetto matematico non disponibile con il peso ordinario di Latin Modern Math.
 
 Verificate le sezioni Esercizi e Sorgenti del sito in Chromium con larghezze di 390 e 1.366 pixel, i percorsi dei materiali dei tre laboratori e la parte di `strumenti/controlla.py` dedicata ai laboratori. La verifica generale dell’intero corso richiede la repository completa. Le modifiche sono incluse nel pacchetto di integrazione locale.
+
+## Notebook inglesi
+
+La traccia e lo svolgimento riprendono le sei consegne delle pagine 85–86. Lo svolgimento collega ogni esercizio alla pagina pertinente fra 87 e 92. L’esecuzione locale con Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, Qiskit 2.6.3, QDK 1.35.0, Matplotlib 3.10.8 e GCC 14.2.0 ha dato i seguenti risultati.
+
+| Esercizio | Controllo |
+| --- | --- |
+| 1 | La pendenza misurata è −0,4956 su cinque taglie di campione, con 1.000 repliche per taglia. |
+| 2 | Per sette angoli le due probabilità di zero coincidono con il coseno al quadrato del semiangolo per Rz e con uno per Rx. |
+| 3 | Una simulazione Q# ha prodotto 1.041 uni su 4.000 misure. Lo scarto è +1,497 deviazioni standard. Le probabilità teoriche di +Y con segni opposti della fase relativa sono 0,933013 e 0,066987. |
+| 4 | Il prodotto delle tre rotazioni riproduce H a meno di fase globale. Il massimo residuo sugli elementi della matrice è inferiore a 10⁻⁶. |
+| 5 | Le trasmissioni a 23 e 24 passi sono 0,898201 e 0,902234. Con il polarizzatore di preparazione occorrono 25 elementi. |
+| 6 | Il codice C++17 compila e controlla tutte le ampiezze fino a 24 qubit con 256 MiB riservati al vettore. |
+
+I tempi C++ e i conteggi Q# possono variare tra esecuzioni. Le due figure sono state controllate anche nella resa grafica.
+
+I due file sono stati validati con `nbformat` e le celle di codice sono state eseguite in IPython nello stesso processo. La traccia per gli studenti è distribuita senza risultati. Lo svolgimento include le uscite. A ogni pubblicazione, `strumenti/controlla.py` confronta le consegne nelle due versioni inglesi, controlla la sintassi Python e verifica i numeri di pagina nei rimandi alla dispensa. L’esecuzione numerica rimane una prova locale.

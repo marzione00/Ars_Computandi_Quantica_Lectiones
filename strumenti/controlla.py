@@ -284,6 +284,57 @@ def check_navigation(data):
           "corrispondenza fra dispense italiane e inglesi")
 
 
+def check_lab_notebooks(data):
+    """Confronta le consegne LAB 03–04 con i quaderni svolti senza eseguire il codice."""
+    pages = {"03": ([85] * 3 + [86] * 3, [87, 88, 89, 90, 91, 92]),
+             "04": ([25] * 5, [3, 6, 8, 12, 17])}
+    labs = [g for g in data["guide"] if g.get("lab") in pages and g.get("notebook")]
+    check(sorted(g["lab"] for g in labs) == sorted(pages), "notebook dei LAB 03 e 04")
+    for lab in labs:
+        number = lab["lab"]
+        tasks, notes = pages[number]
+        pdf = lab["pdf"].removesuffix(".pdf") + "_en.pdf"
+        check(len({lab["notebook"], lab["starterEN"], lab["notebookEN"]}) == 3,
+              f"edizioni notebook LAB {number}")
+        prompts = []
+        for field in ("starterEN", "notebookEN"):
+            solved = field == "notebookEN"
+            name = lab[field]
+            nb = json.loads(local(name).read_text(encoding="utf-8"))
+            meta = nb["metadata"]
+            check(meta.get("lab") == number and meta.get("solution") is solved and
+                  meta.get("edition") == "en" and nb["nbformat"] == 4, name)
+            cells = nb["cells"]
+            by_id = {c["id"]: c for c in cells}
+            check(len(by_id) == len(cells), f"ID duplicati in {name}")
+            for cell in cells:
+                src = "".join(cell["source"])
+                if cell["cell_type"] == "code":
+                    compile(src, name, "exec")
+                    check(all(out["output_type"] != "error" for out in cell["outputs"]), name)
+                    if not solved:
+                        check(cell["execution_count"] is None and not cell["outputs"], name)
+                else:
+                    check(cell["cell_type"] == "markdown" and src.count("$") % 2 == 0, name)
+
+            def source(tag):
+                return "".join(by_id[f"lab{number}-{tag}"]["source"])
+
+            current = []
+            for i, (start, result) in enumerate(zip(tasks, notes), 1):
+                prompt = source(f"task-{i}")
+                check(f"{pdf}#page={start})" in prompt, f"esercizio {i} in {name}")
+                current.append(prompt)
+                if solved:
+                    check(f"{pdf}#page={result})" in source(f"notes-{i}"), name)
+                    check("assert " in source(f"run-{i}"), name)
+                else:
+                    check(source(f"work-{i}") and source(f"report-{i}") and
+                          f"lab{number}-notes-{i}" not in by_id, name)
+            prompts.append(current)
+        check(prompts[0] == prompts[1], f"consegne inglesi del LAB {number}")
+
+
 def check_print_edition(data):
     """Confronta ogni scheda con la pagina corrispondente della raccolta inglese."""
     local("Sorgenti/QK15_A4/QK15_A4_en.tex")
@@ -318,6 +369,7 @@ def main():
     check(sys.version_info >= (3, 9), "richiesto Python 3.9 o successivo")
     data = load("catalogo.js", "CORSO")
     check_navigation(data)
+    check_lab_notebooks(data)
     check_print_edition(data)
     subprocess.run([sys.executable, str(local("Slide/QK15/notebook_en.py"))], check=True)
     tests = load("verifiche.js", "VERIFICHE")
