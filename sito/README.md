@@ -163,3 +163,21 @@ Le 24 lezioni di [Processi quantistici e vantaggio computazionale](../Slide/Modu
 Nelle lezioni M24.08, M24.10, M24.11, M24.12 e M24.24 il primo simulatore calcola l’RMSE teorico della stima del peso di Z. Con 1.200 usi e rumore noto del 3% le barre danno 0,01723 per le sonde locali, 0,00866 per Bell ideale, 0,02027 per la lettura rumorosa diretta e 0,00985 dopo la correzione. La scala segue il valore massimo. La pagina 117 aggiunge il tempo necessario alla calibrazione.
 
 Nelle lezioni M24.19, M24.20 e M24.21 il secondo simulatore confronta una misura di X e una di Y. Il tempo è espresso nelle unità definite a pagina 79. Con peso iniziale 0,90 per A e tempo due, la lettura di X lascia invariato il peso. Quella di Y lo porta a 0,99209 oppure a 0,39253. Al tempo tre la lettura ideale di X identifica la frequenza in una sola prova.
+
+## Percorso di Quantum Machine Learning
+
+Le pagine [in italiano](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#qml) e [in inglese](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#qml/en) usano i dati della proprietà `qml` dei Moduli 17–24. I testi di presentazione e i nomi degli esperimenti sono bilingui. I collegamenti dei simulatori portano alle lezioni in italiano. Ogni esercizio usa il titolo italiano del catalogo, il titolo inglese dei segnalibri e la pagina successiva per la soluzione.
+
+Per aprire direttamente una sezione si usa `#qml/it/19` oppure `#qml/en/19`. Al posto del numero si può indicare `square` per le quattro previsioni sul quadrato oppure `bell` per i conteggi in due basi. La lezione e la pagina di modulo permettono di risalire al relativo capitolo della guida. Tutti i conteggi dipendono dai dati del catalogo.
+
+### Verifica degli esempi comuni
+
+Dalla radice della repository, in un ambiente con le dipendenze del Modulo 21, eseguire il comando seguente.
+
+~~~bash
+python3 strumenti/verifica_qml.py
+~~~
+
+Il [programma](../strumenti/verifica_qml.py) richiama le funzioni degli otto moduli. Controlla la matrice di Gram, i punteggi su 441 ingressi, la precisione della derivata, i test con semi da 2026 a 2045 e le correlazioni di 101 miscele di Bell. Confronta la perdita quadratica media del Modulo 19 con il doppio della perdita del Modulo 21, replica per replica. I tempi dipendono dalla macchina e sono esclusi dal confronto.
+
+Run `python3 strumenti/verifica_qml.py` from the repository root with the dependencies of Module 21. The program checks the Gram matrix, scores on 441 inputs, derivative precision, twenty paired tests and 101 Bell mixtures. It compares the mean squared error in Module 19 with twice the loss in Module 21 on each test set. Timings depend on the machine and are excluded.

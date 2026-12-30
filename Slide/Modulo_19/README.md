@@ -49,6 +49,10 @@ Riprendiamo i campioni rumorosi del [Modulo 17](../Modulo_17/README.md) con semi
 
 We reuse the noisy samples from [Module 17](../Modulo_17/README.md) with PCG64 seeds 2026 through 2045. Each run draws 400 uniform points in the square and flips labels independently with probability 0.1. With θ fixed at π/4, we fit on 240 points. We choose among penalties 0.001, 0.01, 0.1, 1, and 10 by maximizing accuracy on another 80 points, favoring the smaller penalty in a tie. On the final 80 held-out points, the twenty runs give mean accuracy of 83% and mean squared score error of approximately 0.68612. We compare the dual calculation with the nine explicit real features. The result depends on the distribution and model choice. For these data the kernel has an exact classical formula.
 
+> **Confronto fra i Moduli 19 e 21.** Il kernel di fedeltà riconosce 1.328 punti su 1.600. Sulle stesse previsioni il Modulo 19 calcola la media dei quadrati degli scarti, pari a circa 0,68612. La tabella di [pagina 82 del Modulo 21](../Modulo_21/Modulo_21.pdf#page=82) usa metà di quella media, cioè 0,34306. Il [controllo numerico](../../strumenti/verifica_qml.py) confronta le venti repliche singolarmente.
+>
+> **Comparing Modules 19 and 21.** The fidelity kernel correctly classifies 1,328 of 1,600 points. On the same predictions, Module 19 reports a mean squared error of about 0.68612. The table on [page 82 of Module 21](../Modulo_21/Modulo_21_en.pdf#page=82) uses half that mean, 0.34306. The [numerical check](../../strumenti/verifica_qml.py) compares all twenty runs individually.
+
 ## Riferimenti · References
 
 - M. Schuld, [Supervised quantum machine learning models are kernel methods](https://arxiv.org/abs/2101.11020).

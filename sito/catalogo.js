@@ -10031,7 +10031,52 @@ window.CORSO = {
         }
       ],
       "titoloIndice": "Indice degli otto capitoli",
-      "ultimaVoce": "Fonti e provenienza dei dati"
+      "ultimaVoce": "Fonti e provenienza dei dati",
+      "qml": {
+        "it": "Un registro conserva il segno con cui è stata preparata ogni coppia. Moltiplicando le due letture in base X possiamo recuperarlo, mentre chi osserva un solo rivelatore dispone di un bit equo. Il problema della parità nasce quando usiamo quelle letture per prevedere il segno nascosto.",
+        "en": "A register stores the sign used to prepare each pair. The product of two X readings recovers that sign, while either detector alone yields a fair bit. Predicting the hidden sign from the readings gives us the parity problem.",
+        "esperimenti": [
+          {
+            "id": "M17.04",
+            "it": "Soglie sul quadrato",
+            "en": "Thresholds on the square"
+          }
+        ],
+        "esercizi": [
+          {
+            "pagina": 14,
+            "en": "Exercise 1. A different source"
+          },
+          {
+            "pagina": 26,
+            "en": "Exercise 2. Distance from the threshold"
+          },
+          {
+            "pagina": 38,
+            "en": "Exercise 3. Twenty cases to assess"
+          },
+          {
+            "pagina": 53,
+            "en": "Exercise 4. Decisions and probabilities"
+          },
+          {
+            "pagina": 65,
+            "en": "Exercise 5. A single flipped label"
+          },
+          {
+            "pagina": 77,
+            "en": "Exercise 6. Averaging instead of summing"
+          },
+          {
+            "pagina": 96,
+            "en": "Exercise 7. A tighter guarantee"
+          },
+          {
+            "pagina": 116,
+            "en": "Exercise 8. An execution budget"
+          }
+        ]
+      }
     },
     {
       "numero": 18,
@@ -10572,7 +10617,57 @@ window.CORSO = {
         }
       ],
       "titoloIndice": "Indice degli otto capitoli",
-      "ultimaVoce": "Fonti e approfondimenti"
+      "ultimaVoce": "Fonti e approfondimenti",
+      "qml": {
+        "it": "I vettori (3, 4) e (6, 8) producono lo stesso stato normalizzato. Conserviamo anche la norma, seguiamo il ramo di successo di un sistema lineare e torniamo infine ai quattro vertici per calcolare le probabilità di sovrapposizione.",
+        "en": "The vectors (3, 4) and (6, 8) give the same normalized state. We keep track of the norm, follow the success branch of a linear solver, and return to the four vertices to compute their squared overlaps.",
+        "esperimenti": [
+          {
+            "id": "M18.05",
+            "it": "Fase e misura",
+            "en": "Phase and measurement"
+          },
+          {
+            "id": "M18.20",
+            "it": "Ramo di successo di HHL",
+            "en": "HHL success branch"
+          }
+        ],
+        "esercizi": [
+          {
+            "pagina": 14,
+            "en": "Exercise 1. Exchanging the coordinates"
+          },
+          {
+            "pagina": 26,
+            "en": "Exercise 2. A phase of one third of a turn"
+          },
+          {
+            "pagina": 38,
+            "en": "Exercise 3. A constant and a second harmonic"
+          },
+          {
+            "pagina": 53,
+            "en": "Exercise 4. Four addresses and a flag"
+          },
+          {
+            "pagina": 65,
+            "en": "Exercise 5. Two precision guarantees"
+          },
+          {
+            "pagina": 77,
+            "en": "Exercise 6. A different penalty"
+          },
+          {
+            "pagina": 96,
+            "en": "Exercise 7. A right-hand side with opposite signs"
+          },
+          {
+            "pagina": 116,
+            "en": "Exercise 8. Four comparisons with vertex A"
+          }
+        ]
+      }
     },
     {
       "numero": 19,
@@ -11137,7 +11232,57 @@ window.CORSO = {
         }
       ],
       "titoloIndice": "Indice degli otto capitoli",
-      "ultimaVoce": "Fonti e approfondimenti"
+      "ultimaVoce": "Fonti e approfondimenti",
+      "qml": {
+        "it": "Le sedici sovrapposizioni dei vertici formano la matrice di Gram. Due kernel possono avere la stessa matrice sui dati di addestramento e dare previsioni diverse su un punto interno. La stessa geometria permette di confrontare partizioni del quadrato.",
+        "en": "The sixteen squared overlaps form the Gram matrix. Two kernels can share the same training matrix and make different predictions at an interior point. The same geometry lets us compare partitions of the square.",
+        "esperimenti": [
+          {
+            "id": "M19.09",
+            "it": "Previsioni sul quadrato",
+            "en": "Predictions on the square"
+          },
+          {
+            "id": "M19.18",
+            "it": "Costo dei gruppi",
+            "en": "Clustering cost"
+          }
+        ],
+        "esercizi": [
+          {
+            "pagina": 14,
+            "en": "Exercise 1. The center of the square"
+          },
+          {
+            "pagina": 26,
+            "en": "Exercise 2. A sixty-degree angle"
+          },
+          {
+            "pagina": 38,
+            "en": "Exercise 3. A penalty that preserves the score"
+          },
+          {
+            "pagina": 53,
+            "en": "Exercise 4. A wider band"
+          },
+          {
+            "pagina": 65,
+            "en": "Exercise 5. At least one return"
+          },
+          {
+            "pagina": 77,
+            "en": "Exercise 6. A group of three features"
+          },
+          {
+            "pagina": 96,
+            "en": "Exercise 7. Variance at a different angle"
+          },
+          {
+            "pagina": 116,
+            "en": "Exercise 8. Updating the angle"
+          }
+        ]
+      }
     },
     {
       "numero": 20,
@@ -11698,7 +11843,57 @@ window.CORSO = {
         }
       ],
       "titoloIndice": "Indice degli otto capitoli",
-      "ultimaVoce": "Fonti e approfondimenti"
+      "ultimaVoce": "Fonti e approfondimenti",
+      "qml": {
+        "it": "Facendo variare l’angolo delle due rotazioni, troviamo che un passo di discesa riduce la perdita anche quando il segno delle quattro risposte resta invariato. La stima del gradiente torna nella scelta fra azioni con premi aleatori.",
+        "en": "Varying the angle of both rotations shows how a step of gradient descent can reduce loss while preserving all four predicted signs. Gradient estimation returns when we choose between actions with random rewards.",
+        "esperimenti": [
+          {
+            "id": "M20.05",
+            "it": "Discesa e gradiente naturale",
+            "en": "Ordinary and natural gradients"
+          },
+          {
+            "id": "M20.20",
+            "it": "Premi di due azioni",
+            "en": "Rewards for two actions"
+          }
+        ],
+        "esercizi": [
+          {
+            "pagina": 14,
+            "en": "Exercise 1. Prediction on the right edge"
+          },
+          {
+            "pagina": 26,
+            "en": "Exercise 2. A point on the diagonal"
+          },
+          {
+            "pagina": 38,
+            "en": "Exercise 3. Four hundred measurements"
+          },
+          {
+            "pagina": 53,
+            "en": "Exercise 4. The cost of an update"
+          },
+          {
+            "pagina": 65,
+            "en": "Exercise 5. Diagonal regularization"
+          },
+          {
+            "pagina": 77,
+            "en": "Exercise 6. The cost of exploration"
+          },
+          {
+            "pagina": 96,
+            "en": "Exercise 7. An episode without a final reward"
+          },
+          {
+            "pagina": 116,
+            "en": "Exercise 8. Precision of the derivative"
+          }
+        ]
+      }
     },
     {
       "numero": 21,
@@ -12251,7 +12446,57 @@ window.CORSO = {
         }
       ],
       "titoloIndice": "Indice degli otto capitoli",
-      "ultimaVoce": "Fonti e approfondimenti"
+      "ultimaVoce": "Fonti e approfondimenti",
+      "qml": {
+        "it": "Manteniamo gli stessi punti di prova per sei modelli, così da confrontare le decisioni una per una. Nello studio su Iris seguiamo il contributo di ciascun fiore alla previsione errata e valutiamo l’effetto della soglia.",
+        "en": "We keep the same test points for six models so we can compare individual decisions. In the Iris study we trace each flower’s contribution to a misclassification and examine the effect of moving the threshold.",
+        "esperimenti": [
+          {
+            "id": "M21.07",
+            "it": "Varianza del gradiente",
+            "en": "Gradient variance"
+          },
+          {
+            "id": "M21.24",
+            "it": "Soglia su Iris",
+            "en": "Iris threshold"
+          }
+        ],
+        "esercizi": [
+          {
+            "pagina": 14,
+            "en": "Exercise 1. Unequal batch sizes"
+          },
+          {
+            "pagina": 26,
+            "en": "Exercise 2. The gradient norm"
+          },
+          {
+            "pagina": 38,
+            "en": "Exercise 3. Hidden dispersion"
+          },
+          {
+            "pagina": 53,
+            "en": "Exercise 4. At least one return"
+          },
+          {
+            "pagina": 65,
+            "en": "Exercise 5. Four gates and two small changes"
+          },
+          {
+            "pagina": 77,
+            "en": "Exercise 6. One decision and three losses"
+          },
+          {
+            "pagina": 96,
+            "en": "Exercise 7. A paired difference"
+          },
+          {
+            "pagina": 116,
+            "en": "Exercise 8. A change in the ranking"
+          }
+        ]
+      }
     },
     {
       "numero": 22,
@@ -12812,7 +13057,57 @@ window.CORSO = {
         }
       ],
       "titoloIndice": "Indice degli otto capitoli",
-      "ultimaVoce": "Fonti e approfondimenti"
+      "ultimaVoce": "Fonti e approfondimenti",
+      "qml": {
+        "it": "Delle mille coppie osservate, novecento hanno bit uguali. Costruiamo un generatore che riproduca le frequenze congiunte e studiamo la misura necessaria per distinguere uno stato puro dalla miscela con la stessa diagonale.",
+        "en": "Nine hundred of the thousand observed pairs have matching bits. We build a generator of their joint frequencies and study which measurement can distinguish a pure state from the mixture with the same diagonal.",
+        "esperimenti": [
+          {
+            "id": "M22.05",
+            "it": "Generatore di Born",
+            "en": "Born generator"
+          },
+          {
+            "id": "M22.24",
+            "it": "Stato puro e miscela",
+            "en": "Pure state and mixture"
+          }
+        ],
+        "esercizi": [
+          {
+            "pagina": 14,
+            "en": "Exercise 1. Unequal frequencies of the matching pairs"
+          },
+          {
+            "pagina": 26,
+            "en": "Exercise 2. The inverse circuit"
+          },
+          {
+            "pagina": 38,
+            "en": "Exercise 3. Curvature at the minimum"
+          },
+          {
+            "pagina": 53,
+            "en": "Exercise 4. A step with three sets of shots"
+          },
+          {
+            "pagina": 65,
+            "en": "Exercise 5. The first occurrence"
+          },
+          {
+            "pagina": 77,
+            "en": "Exercise 6. Predicting the hidden spin"
+          },
+          {
+            "pagina": 96,
+            "en": "Exercise 7. Response in a purely transverse field"
+          },
+          {
+            "pagina": 116,
+            "en": "Exercise 8. The limit without flips"
+          }
+        ]
+      }
     },
     {
       "numero": 23,
@@ -13377,7 +13672,57 @@ window.CORSO = {
         }
       ],
       "titoloIndice": "Indice degli otto capitoli",
-      "ultimaVoce": "Fonti e approfondimenti"
+      "ultimaVoce": "Fonti e approfondimenti",
+      "qml": {
+        "it": "La scelta della base determina la precisione con cui stimiamo una correlazione. Dalle coppie di Bell passiamo a quattro spin e poi a una catena di Ising, dove usiamo configurazioni nuove per verificare la soglia appresa.",
+        "en": "The choice of basis determines how precisely we can estimate a correlation. We move from Bell pairs to four spins and then to an Ising chain, where fresh configurations test the learned threshold.",
+        "esperimenti": [
+          {
+            "id": "M23.14",
+            "it": "Stime di XX",
+            "en": "Estimating XX"
+          },
+          {
+            "id": "M23.21",
+            "it": "Quattro spin",
+            "en": "Four spins"
+          }
+        ],
+        "esercizi": [
+          {
+            "pagina": 14,
+            "en": "Exercise 1. Repeated observations of one source"
+          },
+          {
+            "pagina": 26,
+            "en": "Exercise 2. A phase outside the model"
+          },
+          {
+            "pagina": 38,
+            "en": "Exercise 3. Copies needed after correction"
+          },
+          {
+            "pagina": 53,
+            "en": "Exercise 4. Favoring one basis"
+          },
+          {
+            "pagina": 65,
+            "en": "Exercise 5. One hundred correlations"
+          },
+          {
+            "pagina": 77,
+            "en": "Exercise 6. A wire that remains correlated"
+          },
+          {
+            "pagina": 96,
+            "en": "Exercise 7. Four copies for the decision"
+          },
+          {
+            "pagina": 116,
+            "en": "Exercise 8. Uncertainty in the test"
+          }
+        ]
+      }
     },
     {
       "numero": 24,
@@ -13942,7 +14287,57 @@ window.CORSO = {
         }
       ],
       "titoloIndice": "Indice degli otto capitoli",
-      "ultimaVoce": "Fonti e approfondimenti"
+      "ultimaVoce": "Fonti e approfondimenti",
+      "qml": {
+        "it": "Trasmettiamo metà di una coppia nota e stimiamo la probabilità di un errore di fase. Prima di attribuire il risultato al canale occorre caratterizzare il rumore della memoria e includere nel confronto il tempo impiegato per la calibrazione.",
+        "en": "We send half of a known pair through a channel and estimate the probability of a phase flip. Attributing the result to the channel requires us to characterize the memory noise and account for calibration time.",
+        "esperimenti": [
+          {
+            "id": "M24.11",
+            "it": "Sonde locali e di Bell",
+            "en": "Local and Bell probes"
+          },
+          {
+            "id": "M24.20",
+            "it": "Stima della frequenza",
+            "en": "Frequency estimation"
+          }
+        ],
+        "esercizi": [
+          {
+            "pagina": 14,
+            "en": "Exercise 1. Two available axes"
+          },
+          {
+            "pagina": 26,
+            "en": "Exercise 2. A target precision"
+          },
+          {
+            "pagina": 38,
+            "en": "Exercise 3. The overall error rate"
+          },
+          {
+            "pagina": 53,
+            "en": "Exercise 4. Allocating an experimental budget"
+          },
+          {
+            "pagina": 65,
+            "en": "Exercise 5. Translation from output data"
+          },
+          {
+            "pagina": 77,
+            "en": "Exercise 6. A depth for validation"
+          },
+          {
+            "pagina": 96,
+            "en": "Exercise 7. A prediction for the control spin"
+          },
+          {
+            "pagina": 116,
+            "en": "Exercise 8. Calibration time"
+          }
+        ]
+      }
     }
   ],
   "libri": {

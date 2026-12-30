@@ -61,6 +61,10 @@ Le letture V e C sono equivalenti in condizioni ideali. Il modello B incorpora i
 
 V and C give equivalent ideal readouts. B uses the coordinate product as its only feature. With noisy labels, B and V agree on class assignments, yet their half mean squared errors are about 0.27339 and 0.27100. The raw SVM margin has no fixed scale.
 
+> **Confronto fra i Moduli 19 e 21.** Il kernel di fedeltà riconosce 1.328 punti su 1.600. Sulle stesse previsioni il Modulo 19 calcola la media dei quadrati degli scarti, pari a circa 0,68612. La tabella di [pagina 82 del Modulo 21](../Modulo_21/Modulo_21.pdf#page=82) usa metà di quella media, cioè 0,34306. Il [controllo numerico](../../strumenti/verifica_qml.py) confronta le venti repliche singolarmente.
+>
+> **Comparing Modules 19 and 21.** The fidelity kernel correctly classifies 1,328 of 1,600 points. On the same predictions, Module 19 reports a mean squared error of about 0.68612. The table on [page 82 of Module 21](../Modulo_21/Modulo_21_en.pdf#page=82) uses half that mean, 0.34306. The [numerical check](../../strumenti/verifica_qml.py) compares all twenty runs individually.
+
 ### Iris
 
 Il campione contiene 50 versicolor e 50 virginica. Usiamo la versione di [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) con le righe numerate da uno nell’insieme completo. Con seme 2026 scegliamo per specie 30 fiori per l’addestramento, 10 per la validazione e 10 per il test. Le medie e gli scarti tipo si calcolano solo sui 60 fiori di addestramento. Con soglia zero il kernel sbaglia sul fiore 101. Cambiare soglia guardando il test è un’analisi esplorativa. Per valutare tale scelta occorrono altri dati.

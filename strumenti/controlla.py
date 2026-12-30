@@ -51,6 +51,30 @@ def check_target(link):
         check(anchor[5:].isdigit() and 1 <= int(anchor[5:]) <= pages, url)
 
 
+def check_qml(m):
+    """Controlla i rimandi della guida QML prima della pubblicazione."""
+    n = m["numero"]
+    qml = m.get("qml", {})
+    check(qml.get("it") and qml.get("en"), f"presentazione bilingue M{n}")
+    lessons = {l["id"] for l in m["lezioni"]}
+    activities = qml.get("esperimenti", [])
+    check(activities and len({a["id"] for a in activities}) == len(activities),
+          f"esperimenti QML M{n}")
+    for a in activities:
+        check(a["id"] in lessons and a["it"] and a["en"], f"simulatore M{n}")
+    pairs = qml.get("esercizi", [])
+    check(len(pairs) == len(m["capitoli"]), f"esercizi QML M{n}")
+    for i, item in enumerate(pairs, 1):
+        p = item["pagina"]
+        check(1 <= p < m["pagine"] and m["titoli"][p-1].startswith(f"Esercizio {i}.")
+              and m["titoli"][p].startswith(f"Soluzione {i}.")
+              and item["en"].startswith(f"Exercise {i}."), f"coppia esercizio e soluzione M{n}, p. {p}")
+    for suffix in ("", "_en"):
+        local(f"Slide/Modulo_{n}/Modulo_{n}{suffix}.ipynb")
+    local(f"Slide/Modulo_{n}/verifica.py")
+    local("strumenti/verifica_qml.py")
+
+
 def check_english(m):
     """L’edizione inglese segue pagina per pagina quella italiana."""
     n = m["numero"]
@@ -69,6 +93,12 @@ def check_english(m):
     with fitz.open(path) as doc:
         check(len(doc) == m["pagine"], f"pagine del PDF inglese M{n}")
         check([x[2] for x in doc.get_toc()] == list(range(1, len(doc) + 1)), f"segnalibri inglesi M{n}")
+        if "qml" in m:
+            titles = [entry[1] for entry in doc.get_toc()]
+            for i, item in enumerate(m["qml"]["esercizi"], 1):
+                page = item["pagina"]
+                check(titles[page-1] == item["en"] and titles[page].startswith(f"Solution {i}."),
+                      f"esercizio e soluzione inglesi M{n}, p. {page}")
         for i, p in enumerate(doc, 1):
             text = p.get_text()
             check("ARS COMPUTANDI QUANTICA" in text and "MODULO" not in text, f"testata inglese M{n}, p. {i}")
@@ -132,6 +162,7 @@ def check_module(m, ids, readings, tests):
         check(len(m.get("capitoli", [])) == 8, "8 capitoli del Modulo 15")
         check(len(m["lezioni"]) == 24 and m["pagine"] == 174, "24 argomenti e 174 pagine del Modulo 15")
     if n in (17, 18, 19, 20, 21, 22, 23, 24):
+        check_qml(m)
         check(len(m.get("capitoli", [])) == 8, f"8 capitoli del Modulo {n}")
         check(len(m["lezioni"]) == 24 and m["pagine"] == 120, f"24 argomenti e 120 pagine del Modulo {n}")
     if n == 16:

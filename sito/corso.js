@@ -16,7 +16,7 @@
   // Online i sorgenti e i notebook si leggono su GitHub. Dalla copia locale si aprono nella cartella.
   const online = location.protocol.startsWith('http');
   function path(file) {
-    const github = localModule ? file !== moduli[localModule-1].pdf : online && /\.(tex|ipynb)$/.test(file);
+    const github = localModule ? file !== moduli[localModule-1].pdf : online && /\.(tex|ipynb|py)$/.test(file);
     return (github ? repoURL : '') + encodeURI(file);
   }
   function pdf(m,n=1) { return path(m.pdf)+'#page='+n; }
@@ -1384,12 +1384,146 @@
     update();
   }
 
+  // Le due lingue condividono pagine, identificativi ed esperimenti.
+  const qmlModules = moduli.filter(m=>m.qml);
+  const qmlCrumb = m=>m.qml ? ['<a href="#qml/it/'+m.numero+'">QML</a>'] : [];
+  function qmlPage(en) {
+    const lang=en?'en':'it', other=en?'it':'en';
+    const tr=(it,eng)=>en?eng:it;
+    const total=field=>qmlModules.reduce((sum,m)=>sum+field(m),0);
+    const jump=(id,text)=>`<a href="#qml/${lang}/${id}">${text}</a>`;
+    const source=(n,p)=> {
+      const m=qmlModules.find(item=>item.numero===n);
+      return link(en?path(m.inglese.pdf)+'#page='+p:pdf(m,p),'M'+n+' · p. '+p);
+    };
+    function entry(m) {
+      const n=m.numero, data=m.qml, doc=en?m.inglese:m;
+      const at=p=>path(doc.pdf)+'#page='+p;
+      const notebook=path('Slide/Modulo_'+n+'/Modulo_'+n+(en?'_en':'')+'.ipynb');
+      const exercises=data.esercizi.map(({pagina:p,en:title})=>`<li>
+        ${link(at(p),en?title:m.titoli[p-1])}
+        ${link(at(p+1),tr('Soluzione','Solution')+' · p. '+(p+1))}
+      </li>`).join('');
+      return `<article id="qml-${n}" class="qml-unit">
+        <div><small>${tr('Modulo','Module')} ${n}</small><h3>${doc.titolo}</h3>
+          <div class="links">${link(at(1),'PDF '+lang.toUpperCase())}${link(notebook,'Notebook '+lang.toUpperCase())}</div>
+          <a href="${href(m)}">${tr('Indice delle lezioni','Lesson index (IT)')} →</a>
+        </div>
+        <div><p>${data[lang]}</p>
+          <div class="links"><small>${tr('Simulatori','Simulations (IT)')}</small>
+          ${data.esperimenti.map(a=>`<a href="#lezione/${a.id}">${a[lang]} →</a>`).join('')}</div>
+          <details><summary>${data.esercizi.length} ${tr('esercizi con soluzione','exercises with solutions')}</summary>
+          <ul>${exercises}</ul></details>
+        </div></article>`;
+    }
+    function slider(id,title,min,max,start) {
+      return `<label for="qml-${id}">${title}<output id="qml-out-${id}" for="qml-${id}"></output></label>
+        <input type="range" min="${min}" max="${max}" step="1" value="${start}" id="qml-${id}">`;
+    }
+    const scores=en?['Product','Circuit','Fidelity kernel','Gaussian kernel']:
+      ['Prodotto','Circuito','Kernel di fedeltà','Kernel gaussiano'];
+    return `<div class="qml" lang="${lang}">
+      ${crumb('<a href="#moduli">'+tr('Moduli','Modules')+'</a>','<b>17–24</b>')}
+      <div class="intro">
+        <div class="qml-head"><span class="kicker">${tr('Percorso di studio','Study guide')}</span>
+          <a href="#qml/${other}" lang="${other}">${tr('English guide','Guida italiana')} →</a></div>
+        <h1>Quantum Machine Learning</h1>
+        <p class="lead">${tr('Partiamo da due segni, uno per ciascun rivelatore. Quando conosciamo la preparazione, usiamo il loro prodotto per addestrare un classificatore. Quando la preparazione è ignota, scegliamo la misura che ci permette di ricostruirla.',
+        'Start with two signs, one from each detector. When the preparation is known, their product gives us labels for a classifier. When the preparation is unknown, we choose a measurement that helps us reconstruct it.')}</p>
+        <div class="actions">
+          <a class="btn" href="#qml/${lang}/17">${tr('Inizia dal Modulo 17','Start with Module 17')} ↓</a>
+          ${jump('square',tr('La parità sul quadrato','Parity on the square'))}
+          ${jump('bell',tr('La miscela di Bell','The Bell mixture'))}
+        </div>
+      </div>
+      ${section(tr('Gli otto moduli','The eight modules'),
+      total(m=>m.lezioni.length)+tr(' lezioni · ',' lessons · ')+total(m=>m.pagine)+tr(' pagine per lingua · ',' pages per language · ')+
+      total(m=>m.qml.esercizi.length)+tr(' esercizi',' exercises'))}
+      <div class="tabs">${qmlModules.map(m=>jump(m.numero,pad(m.numero))).join('')}</div>
+      ${qmlModules.map(entry).join('')}
+      <section id="qml-square" class="qml-case">
+        <div><p class="kicker">17–21</p>
+        <h2>${tr('La parità sul quadrato','Parity on the square')}</h2>
+        <p>${tr('Ai quattro vertici il bersaglio è il prodotto dei segni. La regressione con penalità unitaria lo dimezza. Per il circuito con θ = π/4 moltiplichiamo invece sin(πx₁/4) e sin(πx₂/4). Al vertice (1, 1) ciascun seno vale 1/√2, quindi anche il circuito restituisce 1/2.',
+        'At each vertex the target is the product of the signs. Ridge regression with a unit penalty halves this product. The circuit with θ = π/4 multiplies sin(πx₁/4) by sin(πx₂/4). At (1, 1) each sine equals 1/√2, so the circuit also returns 1/2.')}</p>
+        <p>${tr('Per i due kernel la penalità vale 1/4 sulla somma dei quadrati. Otteniamo gli stessi coefficienti (2, −2, −2, 2). Il kernel di fedeltà riproduce il circuito su tutto il quadrato. Quello gaussiano, con γ = ln(2)/4, coincide ai vertici. Quando entrambe le coordinate valgono 0,5 le previsioni dei due kernel diventano 0,146447 e 0,157333.',
+        'For both kernels the penalty on the sum of squares is 1/4. Both yield the coefficients (2, −2, −2, 2). The fidelity kernel agrees with the circuit throughout the square. The Gaussian kernel with γ = ln(2)/4 agrees at the vertices. At (0.5, 0.5) the kernels give 0.146447 and 0.157333.')}</p>
+        <div class="links">${source(17,112)}${source(18,117)}${source(19,36)}${source(19,52)}${source(20,2)}</div></div>
+        <figure class="wave rumore"><div class="stat"><span class="blue">${tr('Quattro punteggi','Four scores')}</span>
+        <button id="qml-reset" type="button">${tr('Ripristina','Reset')} ↺</button></div>
+        ${slider('x','x₁',-100,100,50)}${slider('y','x₂',-100,100,20)}
+        <div class="actions"><button type="button" class="btn ghost" id="qml-vertex">${tr('Vertice','Vertex')} (1, 1)</button>
+        <button type="button" class="btn ghost" id="qml-middle">x₁ = x₂ = ½</button></div>
+        <div class="qml-output" role="status">${scores.map((a,i)=>`<div>${a}<b id="qml-v${i}"></b></div>`).join('')}</div>
+        <figcaption>${tr('Il segno del punteggio stabilisce la classe. Sugli assi tutti e quattro i punteggi valgono zero.','The sign of the score determines the class. On either axis all four scores vanish.')}</figcaption></figure>
+      </section>
+      <section class="qml-check"><h3>${tr('La scala della perdita sui dati di prova','The loss scale on test data')}</h3>
+      <p>${tr('Con venti campioni diversi di 400 punti, usiamo per ogni replica 240 righe per la stima, 80 per la validazione e 80 per la prova. Con probabilità di inversione 0,10, il kernel di fedeltà classifica correttamente 1.328 punti su 1.600. Sui medesimi punteggi il Modulo 19 calcola l’errore quadratico medio, circa 0,68612. Il Modulo 21 ne prende la metà, circa 0,34306. L’accuratezza resta dell’83%.',
+      'For each of twenty samples of 400 points we use 240 rows for fitting, 80 for validation, and 80 for testing. With a label flip probability of 0.10 the fidelity kernel classifies 1,328 of the 1,600 test points correctly. On the very same scores, Module 19 computes a mean squared error of about 0.68612. Module 21 uses half that value, about 0.34306. Accuracy stays at 83%.')}</p>
+      <div class="links">${source(21,81)}${source(21,82)}${link(path('strumenti/verifica_qml.py'),tr('Verifica numerica in Python','Python verification'))}</div></section>
+      <section id="qml-bell" class="qml-case">
+        <div><p class="kicker">17 · 22–24</p><h2>${tr('La miscela di Bell','The Bell mixture')}</h2>
+        <p>${tr('Prepariamo Φ⁺ con probabilità 1 − p e Φ⁻ con probabilità p. In base Z entrambi gli stati producono 00 e 11 con uguale probabilità. In base X i segni discordano soltanto per Φ⁻. Con p = 0,10 ci attendiamo quindi 450, 50, 50 e 450 occorrenze su mille coppie.',
+        'Prepare Φ⁺ with probability 1 − p and Φ⁻ with probability p. In the Z basis both states give 00 and 11 with equal probability. In the X basis the signs disagree only for Φ⁻. At p = 0.10 we therefore expect 450, 50, 50, and 450 occurrences in a thousand pairs.')}</p>
+        <p>${tr('Ritroviamo le frequenze del generatore del Modulo 22, dove q misura il disaccordo fra due bit. La scelta della base spiega perché q = p in questa lettura. Se invece il dispositivo può applicare anche Y, come nel Modulo 24, il disaccordo in X sale a p<sub>Y</sub> + p<sub>Z</sub> = 0,05 + 0,10 = 0,15.',
+        'These are the frequencies of the generator in Module 22, where q measures how often two bits differ. The choice of basis explains why q = p here. If the device can also apply Y, as in Module 24, the X disagreement probability rises to p<sub>Y</sub> + p<sub>Z</sub> = 0.05 + 0.10 = 0.15.')}</p>
+        <div class="links">${source(17,8)}${source(22,2)}${source(23,12)}${source(24,11)}</div></div>
+        <figure class="wave rumore"><div class="stat"><span class="blue">${tr('Mille coppie','One thousand pairs')}</span>
+        <button type="button" id="qml-phase-reset">${tr('Ripristina','Reset')} ↺</button></div>
+        ${slider('p',tr('Probabilità di Φ⁻','Probability of Φ⁻'),0,100,10)}
+        <table><caption>${tr('Conteggi attesi per base','Expected counts by basis')}</caption>
+        <thead><tr><th>${tr('Esiti','Outcomes')}</th><th>X</th><th>Z</th></tr></thead>
+        <tbody>${['++ / 00','+− / 01','−+ / 10','−− / 11'].map((l,i)=>`<tr><th scope="row">${l}</th><td id="qml-c${i}"></td><td>${[500,0,0,500][i]}</td></tr>`).join('')}</tbody></table>
+        <p id="qml-mean" role="status"></p><figcaption>${tr('Ogni colonna usa un campione di mille coppie nuove. I conteggi sono medie teoriche.','Each column uses a fresh sample of one thousand pairs. The counts are theoretical expectations.')}</figcaption></figure>
+      </section>
+      <div class="actions">${jump('17',tr('Torna ai moduli','Back to the modules'))}</div></div>`;
+  }
+
+
+  function bindQml(en) {
+    const g=key=>document.getElementById('qml-'+key);
+    const number=new Intl.NumberFormat(en?'en-US':'it-IT',{maximumFractionDigits:6});
+    const fmt=v=>number.format(Math.abs(v)<5e-12?0:v);
+    function input(id) {
+      const value=Number(g(id).value)/100;
+      g('out-'+id).value=fmt(value);
+      g(id).setAttribute('aria-valuetext',fmt(value));
+      return value;
+    }
+    function square() {
+      const x=input('x'), y=input('y'), a=Math.PI/4;
+      const fidelity=d=>Math.cos(a*d/2)**2;
+      const gaussian=d=>Math.exp(-Math.LN2*d*d/4);
+      // The four dual coefficients factor as 2 times the two vertex signs.
+      function predict(k) {
+        return 2*(k(x-1)-k(x+1))*(k(y-1)-k(y+1));
+      }
+      const scores=[x*y/2,Math.sin(a*x)*Math.sin(a*y),predict(fidelity),predict(gaussian)];
+      scores.forEach((v,i)=>{g('v'+i).textContent=fmt(v)});
+    }
+    function bell() {
+      const p=input('p');
+      [1-p,p,p,1-p].forEach((v,i)=>{g('c'+i).textContent=fmt(500*v)});
+      g('mean').textContent=`⟨XX⟩ = 1 − 2p = ${fmt(1-2*p)} · ⟨ZZ⟩ = 1`;
+    }
+    g('x').oninput=g('y').oninput=square;
+    g('p').oninput=bell;
+    for(const [id,x,y] of [['vertex',100,100],['middle',50,50],['reset',50,20]]) {
+      g(id).onclick=()=>{g('x').value=x;g('y').value=y;square()};
+    }
+    g('phase-reset').onclick=()=>{g('p').value=10;bell()};
+    square();
+    bell();
+  }
+
+
   function home() {
     return `<div class="hero"><div><p class="kicker">Università degli Studi di Milano</p>
       <h1>Quantum e<br><span>post-quantum</span><br>computing</h1>
-      <p class="lead">Dalla previsione del moto di una particella alla misura di un qubit. Ventidue moduli con esempi svolti, esercizi e letture.</p>
+      <p class="lead">Dalla previsione del moto di una particella all’apprendimento di un processo quantistico. Il corso comprende ${moduli.length} moduli con esempi svolti, esercizi e letture.</p>
       <div class="actions"><a class="btn" href="#modulo/1">Inizia dal modulo 01 →</a>
-      ${link(pdf(moduli[0]),'Apri le slide','btn ghost')}</div>
+      ${link(pdf(moduli[0]),'Apri le slide','btn ghost')}
+      <a href="#qml">Quantum Machine Learning →</a></div>
       ${saved?`<p class="actions"><a href="${lesson(saved.l)}">Riprendi · ${saved.l.titolo} →</a></p>`:''}
       </div>${waves()}</div>
       ${section('Programma del corso',topics.length+' argomenti')}
@@ -1397,7 +1531,9 @@
   }
   function syllabus() {
     return `${crumb('<b>Moduli</b>')}<div class="intro"><p class="kicker">Programma del corso</p><h1>Moduli</h1>
-      <p class="lead">I ventiquattro moduli includono slide Ars Computandi Quantica e verifiche con soluzione.</p></div>
+      <p class="lead">I ${moduli.length} moduli includono slide Ars Computandi Quantica e verifiche con soluzione.</p>
+      <div class="links"><a href="#qml">Quantum Machine Learning · 17–24 →</a>
+      <a href="#qml/en" lang="en">QML study guide →</a></div></div>
       ${moduli.map(row).join('')}`;
   }
   function modulePage(m) {
@@ -1407,7 +1543,7 @@
       m.parti.map((c,i) => `<section id="parte-${i}" class="chapter"><h3><small>${c.etichetta || (i?(n===2?'PARTE ':'CAPITOLO ')+pad(i):'APERTURA')}</small>${c.titolo}</h3>
         <div>${m.lezioni.filter(l=>l.da>=c.inizio && l.da<(m.parti[i+1]?.inizio || Infinity)).map(l=>topic(l)).join('')}</div></section>`).join('')
       : m.lezioni.map(l=>topic(l)).join('');
-    return `${crumb('<a href="#moduli">Moduli</a>','<b>'+pad(n)+'</b>')}
+    return `${crumb('<a href="#moduli">Moduli</a>',...qmlCrumb(m),'<b>'+pad(n)+'</b>')}
       <div class="intro"><p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>
       <h1>${m.titolo}</h1>
       <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Come si può passare da 820 a 900 risposte corrette su mille invii degli stessi qubit? Segui le proiezioni, il limite di Helstrom e la scelta della sonda per riconoscere un canale.':n===10?'Quando un qubit perde energia, che cosa rimane a Bob e che cosa arriva al campo? Segui il decadimento dalla misura dei singoli fili fino al test di Bell.':n===11?'Con un errore ogni dieci bit Bob legge correttamente il 90% dei segnali. Quanta informazione riceve? Il percorso va dalle monete di Shannon alle correlazioni quantistiche e al recupero di Petz.':n===12?'Quanti qubit bastano per memorizzare un blocco di segnali? Dai conteggi su quattro simboli arriviamo al teorema di Schumacher e al test con un riferimento.':n===13?'Da due coppie parzialmente entangled, con quale probabilità possiamo ricavare una coppia di Bell? Confrontiamo tre misure e calcoliamo quanto costa il percorso inverso.':n===14?'Bob riconosce nove lettere su dieci. Quanti bit riceve? Confrontiamo la misura di un qubit, la lettura congiunta di tre segnali e il limite dei codici lunghi.':n===15?'Che cosa riceve l’ambiente quando Bob perde un segnale? Seguiamo la parità di un messaggio, il recupero di un qubit e i limiti di trasmissione.':n===16?'Cento usi del canale ideale e quaranta coppie di Bell bastano per 120 bit e 30 qubit? Costruiamo il protocollo e calcoliamo il limite.':n===17?'Dalle letture di una coppia di Bell ricaviamo un problema di classificazione. Seguiamo la stessa regola su quattro vertici, poi su campioni indipendenti e infine su un circuito a due qubit.':n===18?'Un vettore di norma cinque permette di confrontare le codifiche e il costo di preparazione. Lo stesso problema di scala riappare nella lettura dei coefficienti di una regressione.':n===19?'Confrontiamo i quattro vertici con il circuito di ritorno. Dalla matrice di Gram ricaviamo le previsioni, poi togliamo le etichette per studiare la geometria dei gruppi e delle componenti principali.':n===20?'Sul quadrato seguiamo come varia la previsione dopo un passo di discesa. Quando al posto delle etichette riceviamo un premio, il circuito diventa una politica per scegliere le azioni.':n===21?'Partiamo da una derivata vicina a zero e calcoliamo quante misure occorrono per stabilirne il segno. Sul quadrato e sui fiori di Iris confrontiamo poi le decisioni dei modelli su dati nuovi.':n===24?'Un errore di fase può avvenire sul qubit che attraversa il canale o su quello che resta in memoria. Dalle stesse letture ricaviamo stime diverse a seconda di quanto sappiamo sul rumore della memoria e di quanto tempo possiamo dedicare a misurarlo.':n===23?'Una coppia di Bell e una miscela producono le stesse stringhe nella base di calcolo. Cambiamo base per distinguerle, stimiamo le correlazioni e seguiamo la stessa idea fino alle catene di spin.':n===22?'In un archivio di mille coppie, i due bit concordano nove volte su dieci. Riproduciamo le frequenze con un circuito e con un modello termico, poi scegliamo la misura con cui riconoscere la sorgente.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
@@ -1438,7 +1574,7 @@
     const exercise = window.VERIFICHE[l.id];
     const list = m.titoli?.slice(l.da-1,l.a).map((t,i) =>
       `<a class="topic" href="${pdf(m,l.da+i)}" target="_blank" rel="noopener"><span class="num">${l.da+i}</span><strong>${t}</strong><i>→</i></a>`);
-    return `${crumb('<a href="'+href(m)+'">Modulo '+pad(m.numero)+'</a>','<b>'+l.id+'</b>')}
+    return `${crumb(...qmlCrumb(m),'<a href="'+href(m)+'">Modulo '+pad(m.numero)+'</a>','<b>'+l.id+'</b>')}
       <div class="intro"><p class="kicker">${m.titolo} · ${range(l.da,l.a)}</p>
       <h1>${l.titolo}</h1>
       <div class="actions">${link(pdf(m,l.da),'Apri a pagina '+l.da,'btn')}
@@ -1534,7 +1670,7 @@
   function sources() {
     return `${crumb('<b>Sorgenti</b>')}<div class="intro"><p class="kicker">LaTeX Beamer</p>
       <h1>Sorgenti delle dispense</h1>
-      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene i ventiquattro file in italiano, le ventiquattro versioni inglesi, le dispense bilingui di laboratorio, le guide a Qiskit e Q#, i quaderni avanzati da 00 a 11, i problemi e il soluzionario QK15 in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
+      <p class="lead">Ogni modulo è un solo file TeX. La cartella <b>Sorgenti</b> contiene i ${moduli.length} file in italiano, le ${moduli.length} versioni inglesi, le dispense bilingui di laboratorio, le guide a Qiskit e Q#, i quaderni avanzati da 00 a 11, i problemi e il soluzionario QK15 in entrambe le lingue e una sottocartella comune con disegni, caratteri e marchio.</p>
       <div class="actions">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti','Apri la cartella','btn')}
       ${link(repoURL+'Sorgenti/README.md','Guida alla compilazione','btn ghost')}</div></div>
       ${section('Dispense in italiano',moduli.length+' file')}
@@ -1566,6 +1702,8 @@ latexmk</code></pre>
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ');
   const index = [
     ...moduli.map(m=>[m.titolo,'Modulo '+pad(m.numero),href(m)]),
+    ['Quantum Machine Learning','QML · Moduli 17–24 · esercizi e simulatori','#qml'],
+    ['Quantum Machine Learning · Study guide','QML · English · exercises and solutions','#qml/en'],
     ...topics.map(({m,l})=>[l.titolo,'Modulo '+pad(m.numero)+' · '+range(l.da,l.a),lesson(l)]),
     ...Object.entries(libri).map(([k,b])=>[b.titolo,b.autori,'#libri/'+k]),
     ...esercizi.map(e=>[e.titolo,'Esercizio '+e.id,'#esercizi/'+e.id]),
@@ -1603,7 +1741,10 @@ latexmk</code></pre>
     const m=moduli.find(x=>String(x.numero)===id);
     const ref=findLesson(id);
     if(route==='moduli') html=syllabus();
-    else if(route==='modulo' && m) {
+    else if(route==='qml') {
+      html=qmlPage(id==='en');
+      if(['square','bell',...qmlModules.map(q=>String(q.numero))].includes(part)) jump='qml-'+part;
+    } else if(route==='modulo' && m) {
       html=modulePage(m);
       if (m.parti && m.parti.some((_,i)=>String(i)===part)) jump='parte-'+part;
     } else if(route==='lezione' && ref) html=lessonPage(ref);
@@ -1614,12 +1755,13 @@ latexmk</code></pre>
       if(esercizi.some(e=>e.id===id)) jump='es-'+id;
     } else {route='corso';html=home();}
     main.innerHTML=html;
-    const active=['modulo','lezione'].includes(route)?'moduli':route;
+    const active=['modulo','lezione','qml'].includes(route)?'moduli':route;
     document.querySelectorAll('nav a').forEach(el=>{
       if(el.hash==='#'+active) el.setAttribute('aria-current','page');
       else el.removeAttribute('aria-current');
     });
     document.title=(route==='corso'?course:main.querySelector('h1').textContent)+' · Ars Computandi Quantica · Lectiones';
+    if(route==='qml') bindQml(id==='en');
     if($('#fase')) {$('#fase').oninput=draw; draw();}
     if($('#pop')) bindBorn();
     if($('#funzione')) bindDeutsch();
