@@ -48,7 +48,8 @@ Il titolo di ogni modulo apre il relativo percorso di lettura, con l’indice de
 | 21 | [Addestrabilità e generalizzazione](Slide/Modulo_21/README.md) | [IT](Slide/Modulo_21/Modulo_21.pdf)&nbsp;[EN](Slide/Modulo_21/Modulo_21_en.pdf) | Concentrazione dei gradienti e dei kernel, rischio e confronto su Iris | 24 | 120 |
 | 22 | [Modelli generativi quantistici](Slide/Modulo_22/README.md) | [IT](Slide/Modulo_22/Modulo_22.pdf)&nbsp;[EN](Slide/Modulo_22/Modulo_22_en.pdf) | Generatori di Born, MMD, macchine di Boltzmann e apprendimento avversario | 24 | 120 |
 | 23 | [Apprendimento da stati quantistici](Slide/Modulo_23/README.md) | [IT](Slide/Modulo_23/Modulo_23.pdf)&nbsp;[EN](Slide/Modulo_23/Modulo_23_en.pdf) | Tomografia, ombre classiche, compressione e classificazione di stati a molti corpi | 24 | 120 |
-| | **Totale** | | | **542** | **4064** |
+| 24 | [Processi quantistici e vantaggio computazionale](Slide/Modulo_24/README.md) | [IT](Slide/Modulo_24/Modulo_24.pdf)&nbsp;[EN](Slide/Modulo_24/Modulo_24_en.pdf) | Canali di Pauli, tomografia di processo, stima di Hamiltoniane e vantaggio quantistico | 24 | 120 |
+| | **Totale** | | | **566** | **4184** |
 
 ## Laboratorio
 

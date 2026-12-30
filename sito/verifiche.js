@@ -2167,5 +2167,101 @@ window.VERIFICHE = {
   "M23.24": [
     "A quattro siti i due campi di prova danno 723 e 611 allineamenti su mille. Qual è l’accuratezza bilanciata?",
     "La soglia uno riconosce 723 casi di campo basso e 389 di campo alto. L’accuratezza è 1.112/2.000 = 0,556. Questa prova da sola non localizza una transizione nel limite infinito."
+  ],
+  "M24.01": [
+    "Un errore casuale Z cambia le probabilità di 00 e 11 nella coppia di Bell?",
+    "No. Cambia il segno relativo delle due ampiezze. Ciascuna delle due stringhe mantiene probabilità 1/2."
+  ],
+  "M24.02": [
+    "Su mille coppie troviamo cento prodotti negativi in base X. Quale probabilità di errore di fase stimiamo?",
+    "La media dei prodotti è (900 − 100)/1.000 = 0,8. Nel modello con i soli errori Z questo dà p = (1 − 0,8)/2 = 0,10. Anche una sonda locale nello stato più fornisce la stessa precisione."
+  ],
+  "M24.03": [
+    "Le inversioni in base Z rivelano direttamente il peso dell’errore Z?",
+    "La probabilità osservata è pX + pY. Entrambe le operazioni invertono il segno di Z, mentre I e Z lo conservano."
+  ],
+  "M24.04": [
+    "Perché nella formula per il peso di Z compare una sottrazione?",
+    "La somma delle inversioni lungo X e Y conta due volte il peso di Z e una volta quelli di X e Y. Sottraendo l’inversione lungo Z rimane il doppio del peso cercato."
+  ],
+  "M24.05": [
+    "Qual è la varianza della stima locale con 400 preparazioni per asse e probabilità di inversione 0,15, 0,25 e 0,20?",
+    "Le varianze dei tre indicatori sommano a 0,475. La semisomma con segno richiede una divisione per quattro. La varianza è 0,475/1.600 = 0,000296875."
+  ],
+  "M24.06": [
+    "Come si assegnano le sonde ai tre assi per minimizzare la varianza dell’inversione lineare?",
+    "Le numerosità sono proporzionali agli scarti tipo dei singoli indicatori. Per 1.200 usi si possono scegliere 360, 437 e 403 sonde."
+  ],
+  "M24.07": [
+    "Come si riconosce l’errore Y nella misura di Bell?",
+    "Sul secondo filo Y porta Φ⁺ in iΨ⁻. La fase globale scompare nel proiettore. Il circuito di lettura restituisce 11."
+  ],
+  "M24.08": [
+    "Quanto vale la covarianza delle frequenze di I e Z su 1.200 usi con memoria ideale?",
+    "Le due categorie si escludono a ogni uso. La covarianza vale −0,70 × 0,10/1.200, circa −0,00005833."
+  ],
+  "M24.09": [
+    "Per stimare soltanto la contrazione lungo X, quale delle due sonde ha minore varianza a parità di usi ideali?",
+    "Le due strategie danno segni con la stessa distribuzione se tutte le sonde locali misurano X. Con 1.200 usi lo scarto tipo vale circa 0,02062 per entrambe."
+  ],
+  "M24.10": [
+    "Con rumore di fase del 3% in memoria, quanto spesso si legge Z?",
+    "Si sommano i casi di Z sul sistema con memoria intatta e di I sul sistema con errore in memoria. Si ottiene 0,97 × 0,10 + 0,03 × 0,70 = 0,118."
+  ],
+  "M24.11": [
+    "Che cosa si perde quando la memoria inverte la fase con probabilità 1/2?",
+    "Le frequenze attese di I e Z diventano uguali. Resta identificabile la somma dei pesi, mentre l’inversione della differenza richiederebbe una divisione per zero."
+  ],
+  "M24.12": [
+    "Come cambia la precisione se si stimano gli errori della memoria su un campione separato?",
+    "Al primo ordine la varianza include un termine aggiuntivo di circa 0,011856 diviso per il numero di prove di calibrazione. Con 1.200 usi e 400 calibrazioni lo scarto tipo è circa 0,01125."
+  ],
+  "M24.13": [
+    "Quale traccia parziale dello stato di Choi normalizzato deve essere I/2?",
+    "Si elimina il qubit in uscita e si conserva il riferimento. La condizione fissa quattro parametri reali sui sedici di una matrice hermitiana di ordine quattro."
+  ],
+  "M24.14": [
+    "Come si separano una rotazione di π/3 e un errore casuale Z di probabilità 1/4?",
+    "Preparando lo stato più e misurando Y si ha probabilità positiva circa 0,93301 per la rotazione e 0,5 per la miscela. La sola diagonale di Bell coincide."
+  ],
+  "M24.15": [
+    "Come si ricava la traslazione del vettore di Bloch dalle uscite dei poli Z?",
+    "Si calcola la semisomma dei due vettori di uscita. Nel decadimento di ampiezza dell’esempio la componente lungo Z risulta (1 − 0,28)/2 = 0,36."
+  ],
+  "M24.16": [
+    "Che cosa indica il peso −0,10 ricavato da 10, 10 e 40 inversioni su cento prove per asse?",
+    "Le frequenze empiriche sono fuori dalla regione fisica del modello di Pauli. Si deve adattare il modello imponendo probabilità non negative e somma unitaria."
+  ],
+  "M24.17": [
+    "Quale radice dell’equazione sul bordo è accettabile?",
+    "La radice (4 − √6)/10 è circa 0,155051. L’altra supera 1/2 e renderebbe la terza probabilità di inversione maggiore di uno."
+  ],
+  "M24.18": [
+    "Con medie 0,80 a profondità zero e 0,56 a profondità uno, quanto prevediamo a profondità due?",
+    "Il rapporto è 0,70. Con attenuazione esterna stabile e asse invariato la previsione è 0,80 × 0,70² = 0,392."
+  ],
+  "M24.19": [
+    "Come si aggiornano due ipotesi equiprobabili dopo tre segni positivi su quattro in X al tempo uno?",
+    "Le verosimiglianze sono 27/64 e 3/64. La probabilità della prima frequenza passa da 1/2 a 27/30 = 0,90."
+  ],
+  "M24.20": [
+    "Quale informazione offre una lettura in Y al tempo due rispetto a una lettura in X?",
+    "I coseni coincidono mentre i seni sono opposti. Un segno positivo in Y porta la probabilità della prima ipotesi da 0,90 a circa 0,99209."
+  ],
+  "M24.21": [
+    "Come si separano la frequenza locale e l’accoppiamento di due spin?",
+    "Preparando il secondo spin con segni opposti si osservano 1,4 e 0,6 radianti per unità di tempo. La semisomma dà la frequenza 1,0 e la semidifferenza l’accoppiamento 0,4."
+  ],
+  "M24.22": [
+    "Perché la parità sul quadrato richiede un riferimento classico oltre al modello lineare?",
+    "Il prodotto delle due coordinate restituisce esattamente la classe. Il fallimento di una frontiera lineare da solo dice poco sul costo della migliore strategia classica ammessa."
+  ],
+  "M24.23": [
+    "Quanti usi sono sufficienti con otto siti, tolleranza 0,10 e probabilità complessiva di fallimento 0,05?",
+    "Con memoria ideale il limite simultaneo dà 2.956 usi. La stessa stringa osservata permette di calcolare molti segni, sebbene elencare tutti i risultati richieda 65.535 numeri."
+  ],
+  "M24.24": [
+    "Con 2.400 unità di tempo, 300 calibrazioni e costo tre per coppia, quale strategia è più precisa?",
+    "Restano 700 coppie. Con la propagazione al primo ordine lo scarto tipo corretto è circa 0,01434, contro 0,01218 per le sonde locali. Con calibrazione già disponibile il confronto si inverte."
   ]
 };

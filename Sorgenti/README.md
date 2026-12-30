@@ -44,7 +44,7 @@ Ogni modulo è un documento LaTeX Beamer autonomo, contenuto in un solo file. Il
 
 ```text
 Sorgenti/
-├── Modulo_01.tex … Modulo_23.tex   un file per modulo
+├── Modulo_01.tex … Modulo_24.tex   un file per modulo
 ├── Modulo_01_en.tex … _16_en.tex   gli stessi moduli in inglese
 ├── Lab_01.tex … Lab_04.tex         laboratori in italiano
 ├── Lab_01_en.tex … Lab_04_en.tex   laboratori in inglese
@@ -113,6 +113,7 @@ Sorgenti/
 | 21 | [Modulo_21.tex](Modulo_21.tex) · [en](Modulo_21_en.tex) | [Addestrabilità e generalizzazione](../Slide/Modulo_21/Modulo_21.pdf) · [Trainability and generalization](../Slide/Modulo_21/Modulo_21_en.pdf) | 120 | `m21:` |
 | 22 | [Modulo_22.tex](Modulo_22.tex) · [en](Modulo_22_en.tex) | [Modelli generativi quantistici](../Slide/Modulo_22/Modulo_22.pdf) · [Quantum generative models](../Slide/Modulo_22/Modulo_22_en.pdf) | 120 | `m22:` |
 | 23 | [Modulo_23.tex](Modulo_23.tex) · [en](Modulo_23_en.tex) | [Apprendimento da stati quantistici](../Slide/Modulo_23/Modulo_23.pdf) · [Learning from quantum states](../Slide/Modulo_23/Modulo_23_en.pdf) | 120 | `m23:` |
+| 24 | [Modulo_24.tex](Modulo_24.tex) · [en](Modulo_24_en.tex) | [Processi quantistici e vantaggio computazionale](../Slide/Modulo_24/Modulo_24.pdf) · [Quantum processes and computational advantage](../Slide/Modulo_24/Modulo_24_en.pdf) | 120 | `m24:` |
 
 ## Compilare
 

@@ -13378,6 +13378,571 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e approfondimenti"
+    },
+    {
+      "numero": 24,
+      "titolo": "Processi quantistici e vantaggio computazionale",
+      "pdf": "Slide/Modulo_24/Modulo_24.pdf",
+      "inglese": {
+        "titolo": "Quantum processes and computational advantage",
+        "pdf": "Slide/Modulo_24/Modulo_24_en.pdf"
+      },
+      "pagine": 120,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M24.01",
+          "titolo": "La coppia di Bell come sonda del canale",
+          "da": 1,
+          "a": 6,
+          "letture": [
+            "bell"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Chen, S. Zhou, A. Seif, L. Jiang",
+            "url": "https://arxiv.org/abs/2108.08488"
+          }
+        },
+        {
+          "id": "M24.02",
+          "titolo": "La stima dell’errore di fase",
+          "da": 7,
+          "a": 9,
+          "letture": [
+            "phase"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Chen, S. Zhou, A. Seif, L. Jiang",
+            "url": "https://arxiv.org/abs/2108.08488"
+          }
+        },
+        {
+          "id": "M24.03",
+          "titolo": "Le inversioni lungo gli assi di Pauli",
+          "da": 10,
+          "a": 15,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Chen, S. Zhou, A. Seif, L. Jiang",
+            "url": "https://arxiv.org/abs/2108.08488"
+          }
+        },
+        {
+          "id": "M24.04",
+          "titolo": "La ricostruzione delle probabilità",
+          "da": 16,
+          "a": 19,
+          "letture": [
+            "prob"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Chen, S. Zhou, A. Seif, L. Jiang",
+            "url": "https://arxiv.org/abs/2108.08488"
+          }
+        },
+        {
+          "id": "M24.05",
+          "titolo": "La dispersione e gli intervalli",
+          "da": 20,
+          "a": 22,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Chen, S. Zhou, A. Seif, L. Jiang",
+            "url": "https://arxiv.org/abs/2108.08488"
+          }
+        },
+        {
+          "id": "M24.06",
+          "titolo": "La ripartizione delle sonde",
+          "da": 23,
+          "a": 27,
+          "letture": [
+            "prob"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Chen, S. Zhou, A. Seif, L. Jiang",
+            "url": "https://arxiv.org/abs/2108.08488"
+          }
+        },
+        {
+          "id": "M24.07",
+          "titolo": "I quattro stati di Bell in uscita",
+          "da": 28,
+          "a": 31,
+          "letture": [
+            "tensor"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Chen, S. Zhou, A. Seif, L. Jiang",
+            "url": "https://arxiv.org/abs/2108.08488"
+          }
+        },
+        {
+          "id": "M24.08",
+          "titolo": "Le frequenze congiunte e la precisione",
+          "da": 32,
+          "a": 34,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Chen, S. Zhou, A. Seif, L. Jiang",
+            "url": "https://arxiv.org/abs/2108.08488"
+          }
+        },
+        {
+          "id": "M24.09",
+          "titolo": "Il parametro richiesto e il costo della sonda",
+          "da": 35,
+          "a": 39,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Chen, S. Zhou, A. Seif, L. Jiang",
+            "url": "https://arxiv.org/abs/2108.08488"
+          }
+        },
+        {
+          "id": "M24.10",
+          "titolo": "Lo scambio di etichette dovuto alla memoria",
+          "da": 40,
+          "a": 44,
+          "letture": [
+            "bell"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "A. Seif et al.",
+            "url": "https://www.nature.com/articles/s41467-026-75553-0"
+          }
+        },
+        {
+          "id": "M24.11",
+          "titolo": "La correzione e la sua varianza",
+          "da": 45,
+          "a": 49,
+          "letture": [
+            "mix"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "A. Seif et al.",
+            "url": "https://www.nature.com/articles/s41467-026-75553-0"
+          }
+        },
+        {
+          "id": "M24.12",
+          "titolo": "Le repliche e il costo della calibrazione",
+          "da": 50,
+          "a": 54,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "A. Seif et al.",
+            "url": "https://www.nature.com/articles/s41467-026-75553-0"
+          }
+        },
+        {
+          "id": "M24.13",
+          "titolo": "Lo stato di Choi e i vincoli del canale",
+          "da": 55,
+          "a": 58,
+          "letture": [
+            "red"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J. B. Altepeter et al.",
+            "url": "https://arxiv.org/abs/quant-ph/0303038"
+          }
+        },
+        {
+          "id": "M24.14",
+          "titolo": "La coerenza che sfugge alla base di Bell",
+          "da": 59,
+          "a": 61,
+          "letture": [
+            "phase"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J. B. Altepeter et al.",
+            "url": "https://arxiv.org/abs/quant-ph/0303038"
+          }
+        },
+        {
+          "id": "M24.15",
+          "titolo": "Le quattro preparazioni della tomografia",
+          "da": 62,
+          "a": 66,
+          "letture": [
+            "rho"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J. B. Altepeter et al.",
+            "url": "https://arxiv.org/abs/quant-ph/0303038"
+          }
+        },
+        {
+          "id": "M24.16",
+          "titolo": "La verosimiglianza con dati finiti",
+          "da": 67,
+          "a": 69,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. F. Sacchi",
+            "url": "https://arxiv.org/abs/quant-ph/0009104"
+          }
+        },
+        {
+          "id": "M24.17",
+          "titolo": "Il massimo sul bordo della regione fisica",
+          "da": 70,
+          "a": 73,
+          "letture": [
+            "prob"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "M. F. Sacchi",
+            "url": "https://arxiv.org/abs/quant-ph/0009104"
+          }
+        },
+        {
+          "id": "M24.18",
+          "titolo": "Gli errori di preparazione e di misura",
+          "da": 74,
+          "a": 78,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "A. Seif et al.",
+            "url": "https://www.nature.com/articles/s41467-026-75553-0"
+          }
+        },
+        {
+          "id": "M24.19",
+          "titolo": "Le probabilità di due frequenze candidate",
+          "da": 79,
+          "a": 83,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "T. J. Evans, R. Harper, S. T. Flammia",
+            "url": "https://arxiv.org/abs/1912.07636"
+          }
+        },
+        {
+          "id": "M24.20",
+          "titolo": "La scelta adattiva della prossima lettura",
+          "da": 84,
+          "a": 89,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "T. J. Evans, R. Harper, S. T. Flammia",
+            "url": "https://arxiv.org/abs/1912.07636"
+          }
+        },
+        {
+          "id": "M24.21",
+          "titolo": "L’informazione di Fisher e le interazioni",
+          "da": 90,
+          "a": 97,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "T. J. Evans, R. Harper, S. T. Flammia",
+            "url": "https://arxiv.org/abs/1912.07636"
+          }
+        },
+        {
+          "id": "M24.22",
+          "titolo": "I criteri di confronto e gli esperimenti",
+          "da": 98,
+          "a": 104,
+          "letture": [
+            "tensor"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J. Bowles, S. Ahmed, M. Schuld",
+            "url": "https://arxiv.org/abs/2403.07059"
+          }
+        },
+        {
+          "id": "M24.23",
+          "titolo": "Gli autovalori e la complessità campionaria",
+          "da": 105,
+          "a": 112,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. Chen, S. Zhou, A. Seif, L. Jiang",
+            "url": "https://arxiv.org/abs/2108.08488"
+          }
+        },
+        {
+          "id": "M24.24",
+          "titolo": "La precisione a tempo fissato",
+          "da": 113,
+          "a": 120,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "A. Seif et al.",
+            "url": "https://www.nature.com/articles/s41467-026-75553-0"
+          }
+        }
+      ],
+      "titoli": [
+        "Processi quantistici e vantaggio computazionale",
+        "La fase perduta da una coppia di Bell",
+        "Indice del modulo",
+        "Il riferimento e il sistema trasmesso",
+        "Il canale di fase",
+        "Le due distribuzioni di lettura",
+        "Mille prodotti di segni",
+        "La stessa informazione con un solo qubit",
+        "Le quattro operazioni di Pauli",
+        "L’effetto di un errore sul segno",
+        "Le probabilità di inversione",
+        "I tre fattori di contrazione",
+        "Due canali con la stessa risposta lungo X",
+        "Esercizio 1. Due assi disponibili",
+        "Soluzione 1. Il segmento dei modelli compatibili",
+        "L’inversione delle tre misure locali",
+        "La regione delle frequenze fisiche",
+        "Un esperimento da milleduecento usi",
+        "La ricostruzione dell’intera distribuzione",
+        "Le fluttuazioni dei tre conteggi",
+        "La precisione delle sonde locali",
+        "L’intervallo ricavato dai dati",
+        "La ripartizione degli usi fra le basi",
+        "La ripartizione ottima nel modello locale",
+        "Il guadagno della ripartizione ottima",
+        "Esercizio 2. Una precisione assegnata",
+        "Soluzione 2. Il costo della garanzia uniforme",
+        "Una sonda entangled",
+        "L’azione dei quattro operatori",
+        "L’ortogonalità delle quattro uscite",
+        "La decodifica nella base di Bell",
+        "La frequenza dell’etichetta Z",
+        "La legge congiunta delle frequenze",
+        "La precisione della lettura congiunta",
+        "L’informazione contenuta in una singola etichetta",
+        "La precisione su un’altra quantità",
+        "Il costo fisico di una prova",
+        "Esercizio 3. La frequenza complessiva di errore",
+        "Soluzione 3. La probabilità di almeno un errore",
+        "Un errore sul riferimento",
+        "Lo scambio fra categorie",
+        "Il tre per cento di errori in memoria",
+        "La distorsione e la dispersione",
+        "Il limite delle ripetizioni",
+        "L’inversione della risposta della memoria",
+        "Un conteggio corretto a mano",
+        "La varianza dopo l’inversione",
+        "Il costo statistico della correzione",
+        "La perdita di identificabilità",
+        "Diecimila repliche dell’esperimento",
+        "Le medie e gli errori simulati",
+        "La calibrazione con un campione separato",
+        "Esercizio 4. La divisione del bilancio sperimentale",
+        "Soluzione 4. Le prove riservate alla memoria",
+        "Lo stato di Choi normalizzato",
+        "La ricostruzione dell’uscita dai blocchi",
+        "La conservazione della traccia",
+        "La positività completa",
+        "La trasposizione come controesempio",
+        "La diagonale di Bell e le coerenze",
+        "Una prova che distingue i due modelli",
+        "Quattro ingressi per la tomografia di processo",
+        "Le colonne della matrice di trasferimento",
+        "Un canale che sposta il centro",
+        "Esercizio 5. La traslazione ricavata dalle uscite",
+        "Soluzione 5. Una previsione fuori dal campione",
+        "La verosimiglianza di un processo",
+        "La stima con i vincoli fisici",
+        "Un campione incompatibile con il modello",
+        "La riduzione a due variabili",
+        "L’equazione sul bordo",
+        "Il massimo fisicamente ammissibile",
+        "Il confronto fra due correzioni",
+        "Gli errori di preparazione e di misura",
+        "Due spiegazioni della stessa attenuazione",
+        "La dipendenza dal numero di passaggi",
+        "Esercizio 6. Una profondità di controllo",
+        "Soluzione 6. Una previsione a due passaggi",
+        "La frequenza di una rotazione ignota",
+        "Le due componenti della precessione",
+        "Due ipotesi per la frequenza",
+        "Tre segni positivi su quattro",
+        "L’aggiornamento delle probabilità",
+        "Una previsione prima della nuova misura",
+        "La coincidenza delle proiezioni lungo X",
+        "La misura lungo Y a tempo due",
+        "I due rami della decisione aggiornata",
+        "La scelta adattiva dell’esperimento",
+        "L’informazione attesa e il tempo di attesa",
+        "Una frequenza continua e le sue repliche",
+        "La fase ricavata dalle due frequenze empiriche",
+        "L’informazione di Fisher per una lettura",
+        "Un limite locale alla precisione",
+        "La perdita di contrasto a tempi lunghi",
+        "Due spin accoppiati",
+        "Esercizio 7. Una previsione per lo spin di controllo",
+        "Soluzione 7. Il contrasto di uno spin accoppiato",
+        "Le condizioni del confronto",
+        "Un classificatore per la parità",
+        "Le prove comparative sui dati classici",
+        "Il costo dell’uscita richiesta",
+        "La memoria come risorsa di apprendimento",
+        "Un processo di spostamento bosonico",
+        "L’apprendimento con memoria rumorosa",
+        "Le stringhe di errore su più qubit",
+        "Gli autovalori del canale",
+        "Una distribuzione con errori correlati",
+        "L’inversione dei segni di commutazione",
+        "Una lettura con n coppie di Bell",
+        "Un limite di precisione simultaneo",
+        "Il numero di usi e il numero di risultati",
+        "Il limite per gli esperimenti senza ausiliari",
+        "La durata di una singola prova",
+        "Il tempo disponibile con memoria rumorosa",
+        "La verifica su dati indipendenti",
+        "Esercizio 8. Il tempo della calibrazione",
+        "Soluzione 8. Il confronto a tempo fissato",
+        "Guida alla lettura",
+        "Esercizi e soluzioni",
+        "Fonti e approfondimenti"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "La fase perduta da una coppia di Bell",
+          "codice": "01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "L’inversione delle tre misure locali",
+          "codice": "02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "Una sonda entangled",
+          "codice": "03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "Un errore sul riferimento",
+          "codice": "04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Lo stato di Choi normalizzato",
+          "codice": "05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "La verosimiglianza di un processo",
+          "codice": "06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "La frequenza di una rotazione ignota",
+          "codice": "07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "Le condizioni del confronto",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "Il canale di Pauli",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "Le sonde locali",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "Le sonde di Bell",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "Il rumore della memoria",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "La tomografia di processo",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "La stima con vincoli",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "La dinamica hamiltoniana",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "Il vantaggio quantistico",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e approfondimenti"
     }
   ],
   "libri": {

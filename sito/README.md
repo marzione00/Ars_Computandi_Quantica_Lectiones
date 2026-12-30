@@ -15,7 +15,7 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i ventitré file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i ventiquattro file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -155,3 +155,11 @@ Le 24 lezioni di [Apprendimento da stati quantistici](../Slide/Modulo_23/README.
 Nelle lezioni M23.07, M23.08, M23.11, M23.13 e M23.14 il primo simulatore calcola gli errori standard teorici per XX. Con 900 copie e p = 0,10 si trovano 0,02000, 0,03464 e 0,09638. L’ultima barra usa lo stimatore lineare con peso nove. I conteggi simulati si trovano nei due quaderni.
 
 Nelle lezioni M23.19 e M23.21 il secondo simulatore ripartisce le copie fra misure in Z e in X. La regola confronta tre sorgenti equiprobabili. Il pulsante di ottimizzazione prova tutte le ripartizioni per il numero di copie scelto. Con quattro copie il rischio minimo della regola è 1/12.
+
+## Modulo 24
+
+Le 24 lezioni di [Processi quantistici e vantaggio computazionale](../Slide/Modulo_24/README.md) seguono la stima di un errore di fase dalle prime misure fino al confronto a tempo fissato. I capitoli iniziano alle pagine 2, 16, 28, 40, 55, 67, 79 e 98.
+
+Nelle lezioni M24.08, M24.10, M24.11, M24.12 e M24.24 il primo simulatore calcola l’RMSE teorico della stima del peso di Z. Con 1.200 usi e rumore noto del 3% le barre danno 0,01723 per le sonde locali, 0,00866 per Bell ideale, 0,02027 per la lettura rumorosa diretta e 0,00985 dopo la correzione. La scala segue il valore massimo. La pagina 117 aggiunge il tempo necessario alla calibrazione.
+
+Nelle lezioni M24.19, M24.20 e M24.21 il secondo simulatore confronta una misura di X e una di Y. Il tempo è espresso nelle unità definite a pagina 79. Con peso iniziale 0,90 per A e tempo due, la lettura di X lascia invariato il peso. Quella di Y lo porta a 0,99209 oppure a 0,39253. Al tempo tre la lettura ideale di X identifica la frequenza in una sola prova.

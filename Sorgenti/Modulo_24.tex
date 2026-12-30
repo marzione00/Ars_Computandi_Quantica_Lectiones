@@ -1,0 +1,1855 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+% Mantieni in memoria solo i disegni di questo modulo dopo la lettura dell'archivio.
+% Keep only this module's graphics in memory after reading the shared archive.
+\begingroup
+\def\ACQGraficiVentiquattro{}
+\input{comune/grafici.tex}
+\def\ConservaComando#1{\global\let#1#1}
+\ConservaComando\Lingua
+\ConservaComando\Virgola
+\ConservaComando\Grafico
+\foreach \chiave in {plane,wires,counts,distribution,flips,ellipsoid,segment,estimate,parts,individual,allocation,pair,gram,decode,compare,oneaxis,swap,bias,floor,correction,risk,amplify,blocks,transpose,rotate,probes,loss,unphysical,boundary,spam,depth,orbit,likelihood,twopoints,contrast,angle,fisher,square,strings,parallel,timing}{%
+  \expandafter\ConservaComando\csname grafico@m24:\chiave\endcsname}
+\endgroup
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{24}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell’angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULO \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{805}{677}{18}{azzurro}{\hyperlink{m24-003}{Indice}\qquad\hyperlink{m24-118}{Guida}}
+  \Scrivi[center]{1018}{677}{18}{azzurro}{\hyperlink{m24-119}{Esercizi}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{m24-120}{Fonti}}}
+\newcommand{\TitoloACQ}[1]{%
+  \Scrivi{50}{125}{48}{chiaro}{\TitoliACQ\adjustbox{max width=1170\ACQu}{\insertframetitle}}
+  \Scrivi{51}{183}{26}{secondario}{\adjustbox{max width=1170\ACQu}{#1}}}
+% Ogni riga ha uno strut di altezza esplicita, in unità della griglia.
+\newcolumntype{K}[1]{w{c}{#1\ACQu}}
+\newcommand{\Riga}[1]{\rule[-\dimexpr#1\ACQu/2-0.34em\relax]{0pt}{#1\ACQu}}
+\newcommand{\Voce}[1]{\textbf{\textcolor{chiaro}{#1}}}
+\newcommand{\Valore}[1]{\cellcolor{fondoA}\textcolor{azzurro}{#1}}
+\newcommand{\ValoreB}[1]{\cellcolor{fondoB}\textcolor{ambra}{#1}}
+\newcommand{\Colonna}[1]{{\Corpo{22.33}\bfseries\color{secondario}#1}}
+% \Tabella{x}{y}{corpo}{specifica colonne}{righe}
+\newcommand{\Tabella}[5]{%
+  \node[anchor=north west,font={\sffamily\Corpo{#3}},text=testo] at (#1,#2) {%
+    \setlength{\tabcolsep}{0pt}\setlength{\arrayrulewidth}{1.4\ACQu}%
+    \arrayrulecolor{griglia}\renewcommand{\arraystretch}{0.5}%
+    \begin{tabular}{#4}\hline #5\end{tabular}};}
+
+\newcommand{\TestoACQ}[3]{%
+  \node[anchor=center] at (#1,380) {\adjustbox{max totalheight=313\ACQu,max width=#2\ACQu}{%
+  \begin{minipage}{#2\ACQu}\raggedright\sffamily\color{testo}\Corpo{26}%
+  \setlength{\parskip}{1.7pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}\setlength{\arraycolsep}{3pt}%
+  #3\end{minipage}}};}
+\setbeameroption{hide notes}
+
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\tr}{\operatorname{Tr}}
+\newcommand{\blu}[1]{\textcolor{azzurro}{#1}}
+\newcommand{\oro}[1]{\textcolor{ambra}{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Damp}{\mathcal A}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\HH}{h_2}
+\newcommand{\lgd}{\log_2}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\Bell}{\Phi^+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\td}{\tfrac12\!}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Processi quantistici e vantaggio computazionale},pdfauthor={Marzio De Corato, Danilo Bruschi},pdfsubject={Ars Computandi Quantica / Modulo 24},pdflang={it-IT}}
+\begin{document}
+% SLIDE [m24-001] — Processi quantistici e vantaggio computazionale
+\pdfbookmark[0]{Processi quantistici e vantaggio computazionale}{m24.book1}
+\begin{frame}[label=m24-001]{Processi quantistici e vantaggio computazionale}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULO 24\quad/\quad QUANTUM MACHINE LEARNING}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{870}{181}{345}
+\Scrivi{51}{275}{42}{chiaro}{\TitoliACQ Processi quantistici e\\\TitoliACQ \textcolor{azzurro}{vantaggio computazionale}}
+\Scrivi{55}{442}{30}{testo}{Dai canali di Pauli alla stima di una dinamica}
+\Scrivi{55}{504}{24}{secondario}{Quantum e post-quantum computing}
+\Scrivi{55}{555}{22}{azzurro}{\hyperlink{m24-003}{Indice del modulo}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\note{Processi quantistici e vantaggio computazionale}
+\end{frame}
+
+% CAPITOLO 01 — IL CANALE DI PAULI
+
+% SLIDE [m24-002] — La fase perduta da una coppia di Bell
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[0]{La fase perduta da una coppia di Bell}{m24.book2}
+\begin{frame}[label=m24-002]{La fase perduta da una coppia di Bell}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\TitoloACQ{Nel Modulo 23, a pagina 117, l’azione di $Z$ sul secondo qubit trasformava $\ket{\Phi^+}$ in $\ket{\Phi^-}$.}
+\TestoACQ{373}{640}{A ogni prova prepariamo una nuova coppia nello stesso stato e inviamo il secondo qubit al dispositivo, che applica $Z$ con probabilità $p$, indipendentemente dalle prove precedenti. Quando $p$ cresce, il punto che descrive le due correlazioni scende lungo la retta $\langle ZZ\rangle=1$.}
+\Grafico{m24:plane}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Dalle correlazioni delle coppie in uscita vogliamo risalire alla trasformazione subita dal qubit che ha attraversato il dispositivo.}}
+\end{PaginaACQ}
+\note{Nel Modulo 23, a pagina 117, l’azione di $Z$ sul secondo qubit trasformava $\ket{\Phi^+}$ in $\ket{\Phi^-}$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-003] — Indice del modulo
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{Indice del modulo}{m24.book3}
+\begin{frame}[label=m24-003]{Indice del modulo}
+\begin{PaginaACQ}
+\IntestazioneACQ{3}
+\TitoloACQ{Studiamo come la scelta delle sonde, della memoria e dei tempi di misura influenzi la precisione della stima.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m24-002}{\mbox{\blu{02  Il canale di Pauli}}}\par\smallskip \strut \hyperlink{m24-016}{\mbox{\blu{16  Le sonde locali}}}\par\smallskip \strut \hyperlink{m24-028}{\mbox{\blu{28  Le sonde di Bell}}}\par\smallskip \strut \hyperlink{m24-040}{\mbox{\blu{40  Il rumore della memoria}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m24-055}{\mbox{\blu{55  La tomografia di processo}}}\par\smallskip \strut \hyperlink{m24-067}{\mbox{\blu{67  La stima con vincoli}}}\par\smallskip \strut \hyperlink{m24-079}{\mbox{\blu{79  La dinamica hamiltoniana}}}\par\smallskip \strut \hyperlink{m24-098}{\mbox{\blu{98  Il vantaggio quantistico}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m24-118}{\mbox{\blu{Guida alla lettura}}}\qquad \hyperlink{m24-119}{\mbox{\blu{Esercizi e soluzioni}}}\qquad \hyperlink{m24-120}{\mbox{\blu{Fonti}}}}}
+\end{PaginaACQ}
+\note{Studiamo come la scelta delle sonde, della memoria e dei tempi di misura influenzi la precisione della stima.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-004] — Il riferimento e il sistema trasmesso
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{Il riferimento e il sistema trasmesso}{m24.book4}
+\begin{frame}[label=m24-004]{Il riferimento e il sistema trasmesso}
+\begin{PaginaACQ}
+\IntestazioneACQ{4}
+\TitoloACQ{Scriviamo i qubit nell’ordine $R,S$. Conserviamo il riferimento $R$ e inviamo soltanto il sistema $S$.}
+\TestoACQ{373}{640}{La sorgente prepara $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$. All’uscita il termine $\ket{00}$ conserva il suo segno. Il termine $\ket{11}$ lo cambia quando sul secondo filo agisce $Z$.}
+\Grafico{m24:wires}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La probabilità $p$ appartiene al modello del dispositivo. Per attribuirgliela dobbiamo conoscere la preparazione e la memoria.}}
+\end{PaginaACQ}
+\note{Scriviamo i qubit nell’ordine $R,S$. Conserviamo il riferimento $R$ e inviamo soltanto il sistema $S$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-005] — Il canale di fase
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{Il canale di fase}{m24.book5}
+\begin{frame}[label=m24-005]{Il canale di fase}
+\begin{PaginaACQ}
+\IntestazioneACQ{5}
+\TitoloACQ{Un canale quantistico descrive come cambiano gli stati quando non osserviamo tutti i gradi di libertà coinvolti.}
+\TestoACQ{334.5}{563}{Scriviamo $\mathcal E_p(\rho)=(1-p)\rho+pZ\rho Z$. Se la matrice di ingresso ha diagonale $a,1-a$ e coerenza $c$, la coniugazione con $Z$ cambia in $-c$ l’elemento in alto a destra e in $-c^*$ il suo coniugato.}
+\TestoACQ{943.5}{565}{La media conserva la diagonale e moltiplica le due coerenze per $1-2p$. Per $p=0{,}10$ e $c=0{,}5$ troviamo $(0{,}90-0{,}10)0{,}5=0{,}4$. La matrice ha ancora traccia uno.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una miscela di trasformazioni unitarie con pesi probabilistici definisce un canale fisico anche in presenza di un riferimento.}}
+\end{PaginaACQ}
+\note{Un canale quantistico descrive come cambiano gli stati quando non osserviamo tutti i gradi di libertà coinvolti.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-006] — Le due distribuzioni di lettura
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{Le due distribuzioni di lettura}{m24.book6}
+\begin{frame}[label=m24-006]{Le due distribuzioni di lettura}
+\begin{PaginaACQ}
+\IntestazioneACQ{6}
+\TitoloACQ{Riprendiamo l’esempio della coppia di Bell del Modulo 16, pagina 105, e indichiamo con $B_\pm$ i due proiettori.}
+\TestoACQ{334.5}{563}{Lo stato congiunto è $(1-p)B_++pB_-$. Nella base di calcolo entrambe le alternative danno $00$ o $11$ con uguale probabilità. Duplicare un bit equo genera la stessa distribuzione per ogni $p$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule &$P(00)$&$P(11)$&$\langle XX\rangle$\\\midrule $B_+$&$1/2$&$1/2$&$+1$\\$B_-$&$1/2$&$1/2$&$-1$\\$\rho_p$&$1/2$&$1/2$&$1-2p$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’operatore $X\otimes X$ scambia $\ket{00}$ e $\ket{11}$. La loro somma resta invariata, la differenza cambia segno.}}
+\end{PaginaACQ}
+\note{Riprendiamo l’esempio della coppia di Bell del Modulo 16, pagina 105, e indichiamo con $B_\pm$ i due proiettori.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-007] — Mille prodotti di segni
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{Mille prodotti di segni}{m24.book7}
+\begin{frame}[label=m24-007]{Mille prodotti di segni}
+\begin{PaginaACQ}
+\IntestazioneACQ{7}
+\TitoloACQ{Leggiamo $X$ su entrambi i fili e moltiplichiamo gli esiti. Sulle due coppie di Bell il prodotto vale rispettivamente $+1$ e $-1$.}
+\TestoACQ{373}{640}{Se su mille usi osserviamo $900$ prodotti positivi e $100$ negativi, la media è $(900-100)/1000=0{,}8$. Poiché il valore atteso è $(1-p)-p=1-2p$, ricaviamo $\hat p=(1-0{,}8)/2=0{,}10$.}
+\Grafico{m24:counts}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il denominatore conta gli usi del canale. Per ciascun uso abbiamo preparato due qubit e registrato due segni.}}
+\end{PaginaACQ}
+\note{Leggiamo $X$ su entrambi i fili e moltiplichiamo gli esiti. Sulle due coppie di Bell il prodotto vale rispettivamente $+1$ e $-1$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-008] — La stessa informazione con un solo qubit
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{La stessa informazione con un solo qubit}{m24.book8}
+\begin{frame}[label=m24-008]{La stessa informazione con un solo qubit}
+\begin{PaginaACQ}
+\IntestazioneACQ{8}
+\TitoloACQ{Prepariamo ora $\ket+=(\ket0+\ket1)/\sqrt2$ e misuriamo $X$ dopo il passaggio attraverso il dispositivo.}
+\TestoACQ{334.5}{563}{Se il canale applica l’identità otteniamo $+1$. Se applica $Z$ lo stato diventa $\ket-$ e otteniamo $-1$. Il numero di segni negativi in $N$ usi ha quindi la stessa legge binomiale del conteggio precedente.}
+\TestoACQ{943.5}{565}{Per $p=0{,}10$ e $N=1000$ la frequenza ha errore standard $\sqrt{0{,}10\cdot0{,}90/1000}\simeq0{,}00949$. Anche la misura sulla coppia raggiunge questa precisione. La memoria ideale qui non riduce la varianza.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il confronto cambia quando dobbiamo distinguere più operazioni che producono lo stesso segno su una singola sonda.}}
+\end{PaginaACQ}
+\note{Prepariamo ora $\ket+=(\ket0+\ket1)/\sqrt2$ e misuriamo $X$ dopo il passaggio attraverso il dispositivo.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-009] — Le quattro operazioni di Pauli
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{Le quattro operazioni di Pauli}{m24.book9}
+\begin{frame}[label=m24-009]{Le quattro operazioni di Pauli}
+\begin{PaginaACQ}
+\IntestazioneACQ{9}
+\TitoloACQ{A ogni uso, indipendentemente dai precedenti, il dispositivo sceglie una delle operazioni $I,X,Y,Z$ con probabilità $p_I,p_X,p_Y,p_Z$.}
+\TestoACQ{373}{640}{Fissiamo come esempio i pesi $(0{,}70,0{,}15,0{,}05,0{,}10)$, nell’ordine indicato. Chi simula li conosce e può quindi misurare gli errori di stima. Chi esegue l’inferenza vede le basi e i risultati delle letture.}
+\Grafico{m24:distribution}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per uno stato $\rho$ l’uscita è $\mathcal E(\rho)=\sum_P p_P P\rho P$, dove $P$ percorre le quattro matrici di Pauli, identità compresa.}}
+\end{PaginaACQ}
+\note{A ogni uso, indipendentemente dai precedenti, il dispositivo sceglie una delle operazioni $I,X,Y,Z$ con probabilità $p_I,p_X,p_Y,p_Z$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-010] — L’effetto di un errore sul segno
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{L’effetto di un errore sul segno}{m24.book10}
+\begin{frame}[label=m24-010]{L’effetto di un errore sul segno}
+\begin{PaginaACQ}
+\IntestazioneACQ{10}
+\TitoloACQ{Prepariamo l’autostato di autovalore $+1$ di un asse $A$ e misuriamo lo stesso asse all’uscita.}
+\TestoACQ{334.5}{563}{Quando $P$ commuta con $A$, abbiamo $AP\ket{a_+}=PA\ket{a_+}=P\ket{a_+}$. Quando anticommuta, compare un segno meno. Per esempio $ZX=-XZ$, dunque un errore $X$ inverte il risultato della misura di $Z$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccccc}\toprule $A\backslash P$&$I$&$X$&$Y$&$Z$\\\midrule $X$&$+1$&$+1$&$-1$&$-1$\\$Y$&$+1$&$-1$&$+1$&$-1$\\$Z$&$+1$&$-1$&$-1$&$+1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In ciascuna riga due operazioni danno il segno positivo e due quello negativo.}}
+\end{PaginaACQ}
+\note{Prepariamo l’autostato di autovalore $+1$ di un asse $A$ e misuriamo lo stesso asse all’uscita.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-011] — Le probabilità di inversione
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{Le probabilità di inversione}{m24.book11}
+\begin{frame}[label=m24-011]{Le probabilità di inversione}
+\begin{PaginaACQ}
+\IntestazioneACQ{11}
+\TitoloACQ{Indichiamo con $q_A$ la probabilità di leggere il segno negativo preparando e misurando lungo $A$.}
+\TestoACQ{373}{640}{Per $X$ sommiamo i pesi di $Y$ e $Z$ e troviamo $q_X=0{,}05+0{,}10=0{,}15$. Per $Y$ otteniamo $q_Y=0{,}15+0{,}10=0{,}25$. Per $Z$ si ha $q_Z=0{,}15+0{,}05=0{,}20$.}
+\Grafico{m24:flips}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il simbolo $q_Z$ indica una frequenza attesa di inversioni in base $Z$. L’errore fisico $Z$ lascia invariato quel segno.}}
+\end{PaginaACQ}
+\note{Indichiamo con $q_A$ la probabilità di leggere il segno negativo preparando e misurando lungo $A$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-012] — I tre fattori di contrazione
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{I tre fattori di contrazione}{m24.book12}
+\begin{frame}[label=m24-012]{I tre fattori di contrazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{12}
+\TitoloACQ{Alla probabilità di inversione $q_A$ corrisponde una media del segno $\lambda_A=1-2q_A$.}
+\TestoACQ{373}{640}{Per l’asse $X$ troviamo $1-2(0{,}15)=0{,}70$. Le altre due medie sono $0{,}50$ e $0{,}60$. Per linearità il canale manda le coordinate di Bloch $(x,y,z)$ in $(0{,}70x,0{,}50y,0{,}60z)$.}
+\Grafico{m24:ellipsoid}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La sfera unitaria diventa un ellissoide con il centro nell’origine. Il disegno ne mostra la sezione $z=0$.}}
+\end{PaginaACQ}
+\note{Alla probabilità di inversione $q_A$ corrisponde una media del segno $\lambda_A=1-2q_A$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-013] — Due canali con la stessa risposta lungo X
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{Due canali con la stessa risposta lungo X}{m24.book13}
+\begin{frame}[label=m24-013]{Due canali con la stessa risposta lungo X}
+\begin{PaginaACQ}
+\IntestazioneACQ{13}
+\TitoloACQ{Supponiamo che l’apparato permetta di preparare e leggere soltanto l’autostato positivo di $X$.}
+\TestoACQ{334.5}{563}{Consideriamo il canale di pagina 9 e un canale che applichi soltanto $I$ e $Z$ con pesi $0{,}85$ e $0{,}15$. In entrambi i casi il segno negativo ha probabilità $0{,}15$, mentre i pesi dell’errore $Z$ sono diversi.}
+\TestoACQ{943.5}{565}{Un qualunque conteggio di segni ha la stessa probabilità sotto le due ipotesi. Aumentando il numero di ripetizioni possiamo dunque precisare la somma $p_Y+p_Z$ senza distinguere i due addendi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un parametro è identificabile se due modelli con lo stesso insieme di leggi osservabili gli assegnano lo stesso valore.}}
+\end{PaginaACQ}
+\note{Supponiamo che l’apparato permetta di preparare e leggere soltanto l’autostato positivo di $X$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-014] — Esercizio 1. Due assi disponibili
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{Esercizio 1. Due assi disponibili}{m24.book14}
+\begin{frame}[label=m24-014]{Esercizio 1. Due assi disponibili}
+\begin{PaginaACQ}
+\IntestazioneACQ{14}
+\TitoloACQ{Supponiamo di conoscere esattamente $q_X=0{,}15$ e $q_Y=0{,}25$, senza poter preparare sonde lungo $Z$.}
+\TestoACQ{334.5}{563}{Esprimere i quattro pesi del canale in funzione di $t=p_Z$. Determinare l’intervallo di $t$ compatibile con la positività delle probabilità e con la loro somma unitaria.}
+\TestoACQ{943.5}{565}{Per i due estremi calcolare la probabilità di inversione lungo il terzo asse. Stabilire quale informazione introduce un’ulteriore misura di $Z$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ogni somma osservata impone un vincolo sui pesi.\quad \hyperlink{m24-015}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Supponiamo di conoscere esattamente $q_X=0{,}15$ e $q_Y=0{,}25$, senza poter preparare sonde lungo $Z$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-015] — Soluzione 1. Il segmento dei modelli compatibili
+\renewcommand{\ParteCorrente}{IL CANALE DI PAULI}
+\pdfbookmark[1]{Soluzione 1. Il segmento dei modelli compatibili}{m24.book15}
+\begin{frame}[label=m24-015]{Soluzione 1. Il segmento dei modelli compatibili}
+\begin{PaginaACQ}
+\IntestazioneACQ{15}
+\TitoloACQ{Dalle due somme si ricavano $p_Y=0{,}15-t$ e $p_X=0{,}25-t$. Per normalizzazione $p_I=0{,}60+t$.}
+\TestoACQ{373}{640}{Tutti i pesi sono non negativi quando $0\le t\le0{,}15$. Il terzo asse darebbe $q_Z=p_X+p_Y=0{,}40-2t$. Agli estremi troviamo rispettivamente $0{,}40$ e $0{,}10$.}
+\Grafico{m24:segment}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se la terza probabilità vale $0{,}20$, la soluzione di $0{,}40-2t=0{,}20$ è $t=0{,}10$.\quad \hyperlink{m24-014}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Dalle due somme si ricavano $p_Y=0{,}15-t$ e $p_X=0{,}25-t$. Per normalizzazione $p_I=0{,}60+t$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% CAPITOLO 02 — LE SONDE LOCALI
+
+% SLIDE [m24-016] — L’inversione delle tre misure locali
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[0]{L’inversione delle tre misure locali}{m24.book16}
+\begin{frame}[label=m24-016]{L’inversione delle tre misure locali}
+\begin{PaginaACQ}
+\IntestazioneACQ{16}
+\TitoloACQ{Disponendo dei tre assi possiamo risolvere il sistema di pagina 11 senza conoscere in anticipo alcun peso.}
+\TestoACQ{334.5}{563}{Sommiamo $q_X=p_Y+p_Z$ e $q_Y=p_X+p_Z$. La somma contiene una volta $p_X+p_Y$ e due volte $p_Z$. Sottraendo $q_Z$ restano due copie di $p_Z$. Dividendo per due otteniamo $p_Z=(q_X+q_Y-q_Z)/2$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cc}\toprule $P$&$2p_P$\\\midrule $I$&$2-q_X-q_Y-q_Z$\\$X$&$q_Y+q_Z-q_X$\\$Y$&$q_X+q_Z-q_Y$\\$Z$&$q_X+q_Y-q_Z$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con le probabilità dell’esempio si ottiene $(0{,}15+0{,}25-0{,}20)/2=0{,}10$.}}
+\end{PaginaACQ}
+\note{Disponendo dei tre assi possiamo risolvere il sistema di pagina 11 senza conoscere in anticipo alcun peso.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-017] — La regione delle frequenze fisiche
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{La regione delle frequenze fisiche}{m24.book17}
+\begin{frame}[label=m24-017]{La regione delle frequenze fisiche}
+\begin{PaginaACQ}
+\IntestazioneACQ{17}
+\TitoloACQ{Ogni scelta deterministica di una matrice di Pauli individua un vertice nello spazio delle tre probabilità di inversione.}
+\TestoACQ{334.5}{563}{Per l’identità il vertice è $(0,0,0)$. Per $X$ si trova $(0,1,1)$, per $Y$ si ha $(1,0,1)$ e per $Z$ si ha $(1,1,0)$. Le miscele riempiono il tetraedro avente questi vertici.}
+\TestoACQ{943.5}{565}{Affinché i pesi ricostruiti siano non negativi occorre che ciascuna frequenza sia al più la somma delle altre due. Infine il vincolo $p_I\ge0$ richiede $q_X+q_Y+q_Z\le2$. Queste quattro condizioni sono anche sufficienti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le frequenze ottenute su tre campioni separati possono cadere fuori dal tetraedro.}}
+\end{PaginaACQ}
+\note{Ogni scelta deterministica di una matrice di Pauli individua un vertice nello spazio delle tre probabilità di inversione.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-018] — Un esperimento da milleduecento usi
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{Un esperimento da milleduecento usi}{m24.book18}
+\begin{frame}[label=m24-018]{Un esperimento da milleduecento usi}
+\begin{PaginaACQ}
+\IntestazioneACQ{18}
+\TitoloACQ{Per ogni asse impieghiamo $400$ sonde nuove e contiamo le inversioni. Gli usi sono indipendenti.}
+\TestoACQ{334.5}{563}{Ai tre valori attesi $400(0{,}15)=60$, $400(0{,}25)=100$ e $400(0{,}20)=80$ affianchiamo un possibile risultato sperimentale di $64,104,76$ inversioni. Le rispettive frequenze si ottengono dividendo per $400$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $A$&$E[K_A]$&$K_A$&$\hat q_A$\\\midrule $X$&$60$&$64$&$0{,}16$\\$Y$&$100$&$104$&$0{,}26$\\$Z$&$80$&$76$&$0{,}19$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Inserendo i conteggi nella formula di pagina 16 troviamo $\hat p_Z=(64+104-76)/800=0{,}115$.}}
+\end{PaginaACQ}
+\note{Per ogni asse impieghiamo $400$ sonde nuove e contiamo le inversioni. Gli usi sono indipendenti.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-019] — La ricostruzione dell’intera distribuzione
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{La ricostruzione dell’intera distribuzione}{m24.book19}
+\begin{frame}[label=m24-019]{La ricostruzione dell’intera distribuzione}
+\begin{PaginaACQ}
+\IntestazioneACQ{19}
+\TitoloACQ{Usiamo gli stessi tre conteggi per verificare che la stima descriva un canale fisico.}
+\TestoACQ{373}{640}{Per $X$ troviamo $(104+76-64)/800=0{,}145$. Per $Y$ risulta $(64+76-104)/800=0{,}045$. La probabilità dell’identità è $1-(64+104+76)/800=0{,}695$.}
+\Grafico{m24:estimate}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I quattro pesi sono positivi e sommano a uno. La stima di $p_Z$ supera di $0{,}015$ il valore usato per costruire l’esempio.}}
+\end{PaginaACQ}
+\note{Usiamo gli stessi tre conteggi per verificare che la stima descriva un canale fisico.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-020] — Le fluttuazioni dei tre conteggi
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{Le fluttuazioni dei tre conteggi}{m24.book20}
+\begin{frame}[label=m24-020]{Le fluttuazioni dei tre conteggi}
+\begin{PaginaACQ}
+\IntestazioneACQ{20}
+\TitoloACQ{Un’inversione è un evento di Bernoulli. Il suo indicatore vale uno in caso di inversione e zero altrimenti.}
+\TestoACQ{334.5}{563}{L’indicatore ha media $q$ e secondo momento $q$, poiché il quadrato coincide con l’indicatore stesso. Si ottiene la varianza $q(1-q)$. Sommando $n$ indicatori indipendenti si ottiene $nq(1-q)$.}
+\TestoACQ{943.5}{565}{Dividendo il conteggio per $n$ la varianza viene divisa per $n^2$. Per la frequenza in base $X$ troviamo $0{,}15(0{,}85)/400=0{,}00031875$. Per $Y$ e $Z$ i risultati sono $0{,}00046875$ e $0{,}0004$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nell’espressione di $\hat p_Z$ il segno meno cambia la media della combinazione e scompare quando eleviamo al quadrato il coefficiente.}}
+\end{PaginaACQ}
+\note{Un’inversione è un evento di Bernoulli. Il suo indicatore vale uno in caso di inversione e zero altrimenti.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-021] — La precisione delle sonde locali
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{La precisione delle sonde locali}{m24.book21}
+\begin{frame}[label=m24-021]{La precisione delle sonde locali}
+\begin{PaginaACQ}
+\IntestazioneACQ{21}
+\TitoloACQ{Per indipendenza dei tre campioni sommiamo le tre varianze e dividiamo per quattro.}
+\TestoACQ{373}{640}{Scriviamo i contributi su un unico denominatore. Otteniamo $(0{,}1275+0{,}1875+0{,}16)/1600=0{,}000296875$. L’errore standard è la radice quadrata, circa $0{,}01723$.}
+\Grafico{m24:parts}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con le frequenze osservate di pagina 18, al posto delle probabilità esatte, la stima dell’errore standard vale $0{,}01733$.}}
+\end{PaginaACQ}
+\note{Per indipendenza dei tre campioni sommiamo le tre varianze e dividiamo per quattro.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-022] — L’intervallo ricavato dai dati
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{L’intervallo ricavato dai dati}{m24.book22}
+\begin{frame}[label=m24-022]{L’intervallo ricavato dai dati}
+\begin{PaginaACQ}
+\IntestazioneACQ{22}
+\TitoloACQ{La dispersione teorica serve a pianificare l’esperimento. Dopo la raccolta usiamo i tre valori osservati.}
+\TestoACQ{334.5}{563}{Con l’approssimazione normale al $95\%$ la semilarghezza stimata è $1{,}96(0{,}01733)\simeq0{,}03397$. Centrando l’intervallo sulla stima $0{,}115$ troviamo circa $[0{,}0810,0{,}1490]$.}
+\TestoACQ{943.5}{565}{La procedura è ragionevole per conteggi sufficientemente grandi e parametri lontani dai vincoli. Con pochi errori, la legge discreta e la possibilità di stime negative richiedono un’analisi specifica.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il valore di riferimento $0{,}10$ cade nell’intervallo. In una nuova raccolta cambierebbero entrambi gli estremi.}}
+\end{PaginaACQ}
+\note{La dispersione teorica serve a pianificare l’esperimento. Dopo la raccolta usiamo i tre valori osservati.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-023] — La ripartizione degli usi fra le basi
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{La ripartizione degli usi fra le basi}{m24.book23}
+\begin{frame}[label=m24-023]{La ripartizione degli usi fra le basi}
+\begin{PaginaACQ}
+\IntestazioneACQ{23}
+\TitoloACQ{Possiamo scegliere numeri diversi di sonde per i tre assi, con $n_X+n_Y+n_Z=N$.}
+\TestoACQ{373}{640}{Poniamo $v_A=q_A(1-q_A)$. La varianza della stima è $\tfrac14\sum_A v_A/n_A$. L’asse $Y$ ha la varianza individuale maggiore e beneficia maggiormente di una sonda in più quando le numerosità sono uguali.}
+\Grafico{m24:individual}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per effettuare questa scelta prima della raccolta occorre una previsione delle probabilità, per esempio da uno studio preliminare.}}
+\end{PaginaACQ}
+\note{Possiamo scegliere numeri diversi di sonde per i tre assi, con $n_X+n_Y+n_Z=N$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-024] — La ripartizione ottima nel modello locale
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{La ripartizione ottima nel modello locale}{m24.book24}
+\begin{frame}[label=m24-024]{La ripartizione ottima nel modello locale}
+\begin{PaginaACQ}
+\IntestazioneACQ{24}
+\TitoloACQ{Trattiamo per il momento le numerosità come variabili reali positive e supponiamo $v_A>0$.}
+\TestoACQ{334.5}{563}{Applichiamo la disuguaglianza di Cauchy e Schwarz ai vettori di componenti $\sqrt{v_A/n_A}$ e $\sqrt{n_A}$. Otteniamo $(\sum_A\sqrt{v_A})^2\le N\sum_A v_A/n_A$. L’uguaglianza richiede che i due vettori siano proporzionali.}
+\TestoACQ{943.5}{565}{Da $\sqrt{v_A/n_A}=c\sqrt{n_A}$ segue $n_A=\sqrt{v_A}/c$. Sommando su tutti gli assi ricaviamo $c=\sum_A\sqrt{v_A}/N$. I tre pesi sono quindi proporzionali agli scarti tipo dei singoli indicatori.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Questa ottimizzazione riguarda le tre preparazioni fissate e lo stimatore lineare di pagina 16.}}
+\end{PaginaACQ}
+\note{Trattiamo per il momento le numerosità come variabili reali positive e supponiamo $v_A>0$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-025] — Il guadagno della ripartizione ottima
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{Il guadagno della ripartizione ottima}{m24.book25}
+\begin{frame}[label=m24-025]{Il guadagno della ripartizione ottima}
+\begin{PaginaACQ}
+\IntestazioneACQ{25}
+\TitoloACQ{Le radici delle tre varianze individuali sono circa $0{,}35707$, $0{,}43301$ e $0{,}40000$.}
+\TestoACQ{373}{640}{La loro somma è circa $1{,}19008$. Moltiplicando ciascuna quota per $1200$ ricaviamo $360{,}05$, $436{,}62$ e $403{,}33$. Scegliamo i tre interi vicini che conservano il totale.}
+\Grafico{m24:allocation}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’errore standard scende da $0{,}01723$ a $0{,}01718$. In questo caso una ripartizione uniforme costa poco in precisione.}}
+\end{PaginaACQ}
+\note{Le radici delle tre varianze individuali sono circa $0{,}35707$, $0{,}43301$ e $0{,}40000$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-026] — Esercizio 2. Una precisione assegnata
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{Esercizio 2. Una precisione assegnata}{m24.book26}
+\begin{frame}[label=m24-026]{Esercizio 2. Una precisione assegnata}
+\begin{PaginaACQ}
+\IntestazioneACQ{26}
+\TitoloACQ{Vogliamo un errore standard teorico al più pari a $0{,}01$ con uguale numero di sonde per asse.}
+\TestoACQ{334.5}{563}{Ricavare il minimo numero intero di usi per ciascuna base e il totale. Mantenere le probabilità di pagina 11. Verificare che un uso in meno per asse non basti.}
+\TestoACQ{943.5}{565}{Ripetere il calcolo quando si desidera una garanzia per qualunque canale di Pauli. Usare il massimo possibile della varianza di un indicatore e verificare che i tre massimi siano raggiungibili insieme.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La garanzia riguarda la dispersione dello stimatore fra repliche.\quad \hyperlink{m24-027}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Vogliamo un errore standard teorico al più pari a $0{,}01$ con uguale numero di sonde per asse.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-027] — Soluzione 2. Il costo della garanzia uniforme
+\renewcommand{\ParteCorrente}{LE SONDE LOCALI}
+\pdfbookmark[1]{Soluzione 2. Il costo della garanzia uniforme}{m24.book27}
+\begin{frame}[label=m24-027]{Soluzione 2. Il costo della garanzia uniforme}
+\begin{PaginaACQ}
+\IntestazioneACQ{27}
+\TitoloACQ{Con $n$ usi per asse imponiamo $0{,}475/(4n)\le0{,}0001$, dunque $n\ge1187{,}5$.}
+\TestoACQ{334.5}{563}{Occorrono $1188$ usi per asse, cioè $3564$ in tutto. Con $1187$ il denominatore è $4748$ e $0{,}475/4748>0{,}0001$. Il vincolo fallisce anche se lo scarto è piccolo.}
+\TestoACQ{943.5}{565}{Per ogni asse vale $q(1-q)=1/4-(q-1/2)^2\le1/4$. Pesi uniformi sulle quattro operazioni danno tre inversioni di probabilità $1/2$. Servono allora $0{,}75/0{,}0004=1875$ usi per asse, in totale $5625$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Passiamo a una misura nella quale ogni uso fornisce direttamente un’etichetta di errore.\quad \hyperlink{m24-026}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Con $n$ usi per asse imponiamo $0{,}475/(4n)\le0{,}0001$, dunque $n\ge1187{,}5$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% CAPITOLO 03 — LE SONDE DI BELL
+
+% SLIDE [m24-028] — Una sonda entangled
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[0]{Una sonda entangled}{m24.book28}
+\begin{frame}[label=m24-028]{Una sonda entangled}
+\begin{PaginaACQ}
+\IntestazioneACQ{28}
+\TitoloACQ{Prepariamo $\ket{\Phi^+}$, conserviamo il primo qubit e facciamo agire il canale di Pauli sul secondo.}
+\TestoACQ{373}{640}{Scriviamo $\ket{\beta_P}=(I\otimes P)\ket{\Phi^+}$. A ogni scelta del dispositivo corrisponde ora un vettore nello spazio di due qubit. La possibilità di riconoscere l’errore da una sola coppia dipende dai prodotti interni fra questi vettori.}
+\Grafico{m24:pair}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La preparazione iniziale e la lettura finale restano le stesse per tutti gli usi, anche quando il tipo di errore cambia.}}
+\end{PaginaACQ}
+\note{Prepariamo $\ket{\Phi^+}$, conserviamo il primo qubit e facciamo agire il canale di Pauli sul secondo.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-029] — L’azione dei quattro operatori
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{L’azione dei quattro operatori}{m24.book29}
+\begin{frame}[label=m24-029]{L’azione dei quattro operatori}
+\begin{PaginaACQ}
+\IntestazioneACQ{29}
+\TitoloACQ{Definiamo $\ket{\Psi^\pm}=(\ket{01}\pm\ket{10})/\sqrt2$. L’ordine dei fili è ancora $R,S$.}
+\TestoACQ{334.5}{563}{Con $X$ il secondo bit si inverte e la somma iniziale diventa $\ket{\Psi^+}$. Con $Y$ usiamo $Y\ket0=i\ket1$ e $Y\ket1=-i\ket0$. La somma diventa $i(\ket{01}-\ket{10})/\sqrt2$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $P$&$\ket{\beta_P}$&$\langle XX\rangle$&$\langle ZZ\rangle$\\\midrule $I$&$\ket{\Phi^+}$&$+1$&$+1$\\$X$&$\ket{\Psi^+}$&$+1$&$-1$\\$Y$&$i\ket{\Psi^-}$&$-1$&$-1$\\$Z$&$\ket{\Phi^-}$&$-1$&$+1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La fase globale $i$ del ramo $Y$ scompare nel suo proiettore. Il segno relativo fra le stringhe determina invece la coppia osservata.}}
+\end{PaginaACQ}
+\note{Definiamo $\ket{\Psi^\pm}=(\ket{01}\pm\ket{10})/\sqrt2$. L’ordine dei fili è ancora $R,S$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-030] — L’ortogonalità delle quattro uscite
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{L’ortogonalità delle quattro uscite}{m24.book30}
+\begin{frame}[label=m24-030]{L’ortogonalità delle quattro uscite}
+\begin{PaginaACQ}
+\IntestazioneACQ{30}
+\TitoloACQ{Per ogni matrice $A$ di ordine due, lo stato ridotto del secondo qubit dà $\bra{\Phi^+}(I\otimes A)\ket{\Phi^+}=\tr(A)/2$.}
+\TestoACQ{373}{640}{Applicando la formula ad $A=P^\dagger Q$ si trova $\ip{\beta_P}{\beta_Q}=\tr(P^\dagger Q)/2$. Se le matrici coincidono, la traccia dell’identità vale due. Per matrici distinte il prodotto ha traccia nulla.}
+\Grafico{m24:gram}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Otteniamo quattro vettori ortonormali in dimensione quattro. I loro proiettori formano una misura completa.}}
+\end{PaginaACQ}
+\note{Per ogni matrice $A$ di ordine due, lo stato ridotto del secondo qubit dà $\bra{\Phi^+}(I\otimes A)\ket{\Phi^+}=\tr(A)/2$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-031] — La decodifica nella base di Bell
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{La decodifica nella base di Bell}{m24.book31}
+\begin{frame}[label=m24-031]{La decodifica nella base di Bell}
+\begin{PaginaACQ}
+\IntestazioneACQ{31}
+\TitoloACQ{Riprendiamo il circuito del Modulo 23, pagina 34. Una CNOT dal primo filo al secondo precede una Hadamard sul primo.}
+\TestoACQ{373}{640}{Le coppie $\Phi^\pm$ danno il secondo bit zero, le coppie $\Psi^\pm$ danno uno. Sul primo filo la Hadamard trasforma il segno più nel bit zero e il segno meno nel bit uno.}
+\Grafico{m24:decode}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le parole binarie in ordine crescente corrispondono a $I,X,Z,Y$. Per riportare i pesi nell’ordine $I,X,Y,Z$ scambiamo gli ultimi due conteggi.}}
+\end{PaginaACQ}
+\note{Riprendiamo il circuito del Modulo 23, pagina 34. Una CNOT dal primo filo al secondo precede una Hadamard sul primo.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-032] — La frequenza dell’etichetta Z
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{La frequenza dell’etichetta Z}{m24.book32}
+\begin{frame}[label=m24-032]{La frequenza dell’etichetta Z}
+\begin{PaginaACQ}
+\IntestazioneACQ{32}
+\TitoloACQ{Un esito $10$ indica $\Phi^-$, quindi l’operazione $Z$. Chiamiamo $K_Z$ il numero di questi esiti.}
+\TestoACQ{334.5}{563}{Con $1200$ usi il conteggio atteso è $1200(0{,}10)=120$. In un campione ipotetico leggiamo $126$ volte la parola $10$. La stima è $126/1200=0{,}105$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $uv$&$P$&$K_P$&$f_P$\\\midrule $00$&$I$&$834$&$0{,}695$\\$01$&$X$&$180$&$0{,}150$\\$10$&$Z$&$126$&$0{,}105$\\$11$&$Y$&$60$&$0{,}050$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Gli altri tre conteggi sommano a $1074$. Ciascuna prova contribuisce a una sola delle quattro categorie.}}
+\end{PaginaACQ}
+\note{Un esito $10$ indica $\Phi^-$, quindi l’operazione $Z$. Chiamiamo $K_Z$ il numero di questi esiti.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-033] — La legge congiunta delle frequenze
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{La legge congiunta delle frequenze}{m24.book33}
+\begin{frame}[label=m24-033]{La legge congiunta delle frequenze}
+\begin{PaginaACQ}
+\IntestazioneACQ{33}
+\TitoloACQ{Indichiamo con $f_P=K_P/N$ la frequenza dell’etichetta $P$. Il vettore dei conteggi è multinomiale.}
+\TestoACQ{334.5}{563}{L’indicatore della categoria $P$ ha varianza $p_P(1-p_P)$. Per due categorie distinte il prodotto dei rispettivi indicatori vale sempre zero. Sottraendo il prodotto delle medie troviamo covarianza $-p_Pp_Q$.}
+\TestoACQ{943.5}{565}{Per le frequenze dividiamo entrambe le espressioni per $N$. Nell’esempio la covarianza fra $f_I$ e $f_Z$ è $-0{,}70(0{,}10)/1200\simeq-0{,}00005833$. Un eccesso in una categoria lascia meno posti per le altre.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La somma delle frequenze è uno con certezza. La sua varianza si annulla proprio grazie alle covarianze negative.}}
+\end{PaginaACQ}
+\note{Indichiamo con $f_P=K_P/N$ la frequenza dell’etichetta $P$. Il vettore dei conteggi è multinomiale.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-034] — La precisione della lettura congiunta
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{La precisione della lettura congiunta}{m24.book34}
+\begin{frame}[label=m24-034]{La precisione della lettura congiunta}
+\begin{PaginaACQ}
+\IntestazioneACQ{34}
+\TitoloACQ{L’indicatore di $Z$ è disponibile in tutti i $1200$ usi, qualunque sia il risultato osservato.}
+\TestoACQ{373}{640}{La varianza di $f_Z$ è $0{,}10(0{,}90)/1200=0{,}000075$. La radice vale circa $0{,}00866$. Dividendo l’errore standard delle sonde locali per questo valore troviamo un fattore $1{,}99$ circa.}
+\Grafico{m24:compare}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il rapporto fra le varianze è $0{,}000296875/0{,}000075\simeq3{,}96$. La riduzione riguarda i due protocolli specificati.}}
+\end{PaginaACQ}
+\note{L’indicatore di $Z$ è disponibile in tutti i $1200$ usi, qualunque sia il risultato osservato.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-035] — L’informazione contenuta in una singola etichetta
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{L’informazione contenuta in una singola etichetta}{m24.book35}
+\begin{frame}[label=m24-035]{L’informazione contenuta in una singola etichetta}
+\begin{PaginaACQ}
+\IntestazioneACQ{35}
+\TitoloACQ{Anche le tre medie di Pauli si possono ricavare dalle etichette della lettura congiunta.}
+\TestoACQ{334.5}{563}{Associamo all’etichetta $P$ il valore $+1$ se $P$ commuta con $A$, il valore $-1$ altrimenti. Le tre righe della tabella di pagina 10 producono così tre segni dalla stessa prova. Sull’etichetta $Y$ otteniamo $(-1,+1,-1)$.}
+\TestoACQ{943.5}{565}{Con i conteggi di pagina 32 le inversioni lungo $X$ sono $K_Y+K_Z=60+126=186$. La media del segno è $1-2(186/1200)=0{,}69$. Si può effettuare lo stesso calcolo per gli altri due assi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I tre segni sono funzioni della stessa etichetta. Per combinarli occorre tener conto della loro dipendenza.}}
+\end{PaginaACQ}
+\note{Anche le tre medie di Pauli si possono ricavare dalle etichette della lettura congiunta.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-036] — La precisione su un’altra quantità
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{La precisione su un’altra quantità}{m24.book36}
+\begin{frame}[label=m24-036]{La precisione su un’altra quantità}
+\begin{PaginaACQ}
+\IntestazioneACQ{36}
+\TitoloACQ{Cambiamo obiettivo e stimiamo soltanto $\lambda_X$, che nella nostra sorgente di errori vale $0{,}70$.}
+\TestoACQ{373}{640}{Destinando tutti gli usi a preparazioni e misure locali in base $X$, ogni segno ha media $0{,}70$ e varianza $1-0{,}70^2=0{,}51$. Con la misura di Bell il segno ottenuto per commutazione ha la stessa legge.}
+\Grafico{m24:oneaxis}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In entrambi i casi l’errore standard è $\sqrt{0{,}51/1200}\simeq0{,}02062$. La misura congiunta conserva anche le altre etichette.}}
+\end{PaginaACQ}
+\note{Cambiamo obiettivo e stimiamo soltanto $\lambda_X$, che nella nostra sorgente di errori vale $0{,}70$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-037] — Il costo fisico di una prova
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{Il costo fisico di una prova}{m24.book37}
+\begin{frame}[label=m24-037]{Il costo fisico di una prova}
+\begin{PaginaACQ}
+\IntestazioneACQ{37}
+\TitoloACQ{Finora abbiamo fissato il numero di volte in cui il sistema attraversa il canale ignoto.}
+\TestoACQ{334.5}{563}{Una sonda locale richiede un qubit, la preparazione di un autostato e una lettura lungo l’asse scelto. Fra la preparazione e la misura nessun secondo qubit deve mantenere la coerenza.}
+\TestoACQ{943.5}{565}{La sonda di Bell richiede due qubit disponibili insieme. Nel circuito scelto si aggiungono una CNOT per la preparazione e una per la lettura, oltre a due Hadamard. Il riferimento deve conservarsi per l’intero intervallo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una memoria riutilizzabile richiede un solo qubit aggiuntivo alla volta e una nuova preparazione a ogni prova.}}
+\end{PaginaACQ}
+\note{Finora abbiamo fissato il numero di volte in cui il sistema attraversa il canale ignoto.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-038] — Esercizio 3. La frequenza complessiva di errore
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{Esercizio 3. La frequenza complessiva di errore}{m24.book38}
+\begin{frame}[label=m24-038]{Esercizio 3. La frequenza complessiva di errore}
+\begin{PaginaACQ}
+\IntestazioneACQ{38}
+\TitoloACQ{L’obiettivo diventa $p_{\rm err}=p_X+p_Y+p_Z$. Manteniamo il canale di pagina 9 e $1200$ usi.}
+\TestoACQ{334.5}{563}{Ricavare uno stimatore locale usando le tre frequenze di inversione e calcolarne la varianza con $400$ sonde per asse. Costruire poi lo stimatore corrispondente per le coppie di Bell.}
+\TestoACQ{943.5}{565}{Confrontare gli errori standard. Spiegare perché sommare le varianze delle tre frequenze di Bell come se fossero indipendenti porterebbe a un risultato diverso.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ogni errore diverso dall’identità inverte due assi.\quad \hyperlink{m24-039}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{L’obiettivo diventa $p_{\rm err}=p_X+p_Y+p_Z$. Manteniamo il canale di pagina 9 e $1200$ usi.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-039] — Soluzione 3. La probabilità di almeno un errore
+\renewcommand{\ParteCorrente}{LE SONDE DI BELL}
+\pdfbookmark[1]{Soluzione 3. La probabilità di almeno un errore}{m24.book39}
+\begin{frame}[label=m24-039]{Soluzione 3. La probabilità di almeno un errore}
+\begin{PaginaACQ}
+\IntestazioneACQ{39}
+\TitoloACQ{Dalla somma delle tre inversioni ricaviamo $p_{\rm err}=(q_X+q_Y+q_Z)/2=0{,}30$.}
+\TestoACQ{334.5}{563}{Nella stima locale i tre coefficienti valgono $1/2$. La varianza rimane $0{,}475/1600$ e lo scarto tipo vale $0{,}01723$. Per Bell usiamo $1-f_I$, con varianza $0{,}70(0{,}30)/1200=0{,}000175$ e scarto tipo $0{,}01323$.}
+\TestoACQ{943.5}{565}{Sommando le tre varianze senza covarianze si avrebbe $(0{,}1275+0{,}0475+0{,}09)/1200$. Il numeratore $0{,}265$ va ridotto di $2(0{,}15\cdot0{,}05+0{,}15\cdot0{,}10+0{,}05\cdot0{,}10)=0{,}055$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Resta da stabilire se l’etichetta osservata descriva un errore sul sistema o sulla memoria.\quad \hyperlink{m24-038}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Dalla somma delle tre inversioni ricaviamo $p_{\rm err}=(q_X+q_Y+q_Z)/2=0{,}30$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% CAPITOLO 04 — IL RUMORE DELLA MEMORIA
+
+% SLIDE [m24-040] — Un errore sul riferimento
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[0]{Un errore sul riferimento}{m24.book40}
+\begin{frame}[label=m24-040]{Un errore sul riferimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{40}
+\TitoloACQ{Supponiamo che il qubit in memoria subisca $Z$ con probabilità $r$, indipendentemente dal sistema trasmesso.}
+\TestoACQ{373}{640}{Su $\ket{\Phi^+}$ vale $(Z\otimes I)\ket{\Phi^+}=(I\otimes Z)\ket{\Phi^+}$. In entrambi i casi cambia il segno del termine $\ket{11}$. La lettura non permette quindi di localizzare l’inversione di fase.}
+\Grafico{m24:swap}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se ciascun qubit subisce $Z$, i due cambiamenti di segno si cancellano e osserviamo l’etichetta dell’identità.}}
+\end{PaginaACQ}
+\note{Supponiamo che il qubit in memoria subisca $Z$ con probabilità $r$, indipendentemente dal sistema trasmesso.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-041] — Lo scambio fra categorie
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{Lo scambio fra categorie}{m24.book41}
+\begin{frame}[label=m24-041]{Lo scambio fra categorie}
+\begin{PaginaACQ}
+\IntestazioneACQ{41}
+\TitoloACQ{Se sul sistema agisce $P$, un errore in memoria equivale a sostituire $P$ con $PZ$ nel secondo filo.}
+\TestoACQ{334.5}{563}{Per $P=I$ e $P=Z$ i due risultati si scambiano. Per $X$ e $Y$ usiamo $XZ=-iY$ e $YZ=iX$. Le fasi globali scompaiono nella misura, così anche queste due categorie si scambiano.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cc}\toprule $P$&$u_P$\\\midrule $I$&$(1-r)p_I+rp_Z$\\$X$&$(1-r)p_X+rp_Y$\\$Y$&$(1-r)p_Y+rp_X$\\$Z$&$(1-r)p_Z+rp_I$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Indichiamo con $u_P$ la probabilità dell’etichetta letta e con $p_P$ il peso dell’operazione applicata dal canale.}}
+\end{PaginaACQ}
+\note{Se sul sistema agisce $P$, un errore in memoria equivale a sostituire $P$ con $PZ$ nel secondo filo.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-042] — Il tre per cento di errori in memoria
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{Il tre per cento di errori in memoria}{m24.book42}
+\begin{frame}[label=m24-042]{Il tre per cento di errori in memoria}
+\begin{PaginaACQ}
+\IntestazioneACQ{42}
+\TitoloACQ{Poniamo $r=0{,}03$. L’etichetta $Z$ può provenire da due alternative che si escludono a vicenda.}
+\TestoACQ{373}{640}{Il sistema subisce $Z$ e il riferimento rimane intatto con probabilità $0{,}10(0{,}97)=0{,}097$. Il sistema rimane intatto e il riferimento subisce $Z$ con probabilità $0{,}70(0{,}03)=0{,}021$. La somma è $0{,}118$.}
+\Grafico{m24:bias}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per l’etichetta $I$ troviamo $u_I=0{,}97(0{,}70)+0{,}03(0{,}10)=0{,}682$. La somma $u_I+u_Z$ rimane $0{,}80$.}}
+\end{PaginaACQ}
+\note{Poniamo $r=0{,}03$. L’etichetta $Z$ può provenire da due alternative che si escludono a vicenda.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-043] — La distorsione e la dispersione
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{La distorsione e la dispersione}{m24.book43}
+\begin{frame}[label=m24-043]{La distorsione e la dispersione}
+\begin{PaginaACQ}
+\IntestazioneACQ{43}
+\TitoloACQ{Se usiamo ancora la frequenza $f_Z$ per stimare $p_Z$, la sua media supera il bersaglio di $0{,}118-0{,}10=0{,}018$.}
+\TestoACQ{334.5}{563}{Scrivendo $f_Z-p_Z=(f_Z-u_Z)+(u_Z-p_Z)$, il primo termine ha media nulla e il secondo è costante. Nel quadrato il termine incrociato ha media nulla, per cui l’errore quadratico medio è la varianza più la distorsione al quadrato.}
+\TestoACQ{943.5}{565}{Su $1200$ usi la varianza è $0{,}118(0{,}882)/1200=0{,}00008673$. Sommando $0{,}018^2=0{,}000324$ e prendendo la radice otteniamo $0{,}02027$ circa. Questa radice si indica con RMSE.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Lo scarto tipo intorno alla media osservata vale circa $0{,}00931$. Usarlo da solo nasconderebbe la distorsione.}}
+\end{PaginaACQ}
+\note{Se usiamo ancora la frequenza $f_Z$ per stimare $p_Z$, la sua media supera il bersaglio di $0{,}118-0{,}10=0{,}018$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-044] — Il limite delle ripetizioni
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{Il limite delle ripetizioni}{m24.book44}
+\begin{frame}[label=m24-044]{Il limite delle ripetizioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{44}
+\TitoloACQ{La varianza della frequenza diminuisce come $1/N$. La distorsione dipende dalla memoria e dai pesi del canale.}
+\TestoACQ{373}{640}{La radice dell’errore quadratico medio tende a $0{,}018$ anche con un numero arbitrariamente grande di prove. Il protocollo locale bilanciato è già sceso a $0{,}01723$ con soli $1200$ usi.}
+\Grafico{m24:floor}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In questo esempio conviene correggere il modello di lettura prima di raccogliere altre coppie.}}
+\end{PaginaACQ}
+\note{La varianza della frequenza diminuisce come $1/N$. La distorsione dipende dalla memoria e dai pesi del canale.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-045] — L’inversione della risposta della memoria
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{L’inversione della risposta della memoria}{m24.book45}
+\begin{frame}[label=m24-045]{L’inversione della risposta della memoria}
+\begin{PaginaACQ}
+\IntestazioneACQ{45}
+\TitoloACQ{Le equazioni per le due etichette sono $u_I=(1-r)p_I+rp_Z$ e $u_Z=rp_I+(1-r)p_Z$.}
+\TestoACQ{334.5}{563}{Moltiplichiamo la seconda equazione per $1-r$ e sottraiamo la prima moltiplicata per $r$. Il coefficiente di $p_I$ si annulla, mentre quello di $p_Z$ diventa $(1-r)^2-r^2=1-2r$.}
+\TestoACQ{943.5}{565}{Sostituendo le due frequenze osservate otteniamo \[\tilde p_Z=\frac{(1-r)f_Z-rf_I}{1-2r}.\] Per $r$ noto e diverso da $1/2$ la media della stima è $p_Z$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $r=0{,}03$ e le probabilità esatte, il numeratore vale $0{,}11446-0{,}02046=0{,}094$. Dividendo per $0{,}94$ troviamo $0{,}10$.}}
+\end{PaginaACQ}
+\note{Le equazioni per le due etichette sono $u_I=(1-r)p_I+rp_Z$ e $u_Z=rp_I+(1-r)p_Z$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-046] — Un conteggio corretto a mano
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{Un conteggio corretto a mano}{m24.book46}
+\begin{frame}[label=m24-046]{Un conteggio corretto a mano}
+\begin{PaginaACQ}
+\IntestazioneACQ{46}
+\TitoloACQ{Su $1200$ prove supponiamo di osservare $818$ etichette $I$, $177$ etichette $X$, $63$ etichette $Y$ e $142$ etichette $Z$.}
+\TestoACQ{373}{640}{La frequenza diretta è $142/1200\simeq0{,}11833$. Per la correzione sottraiamo $0{,}03(818)=24{,}54$ da $0{,}97(142)=137{,}74$. Otteniamo $113{,}20$, da dividere per $1200(0{,}94)=1128$.}
+\Grafico{m24:correction}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il risultato è circa $0{,}10035$. Anche conoscendo esattamente il rumore, la singola stima resta soggetta alle fluttuazioni dei conteggi.}}
+\end{PaginaACQ}
+\note{Su $1200$ prove supponiamo di osservare $818$ etichette $I$, $177$ etichette $X$, $63$ etichette $Y$ e $142$ etichette $Z$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-047] — La varianza dopo l’inversione
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{La varianza dopo l’inversione}{m24.book47}
+\begin{frame}[label=m24-047]{La varianza dopo l’inversione}
+\begin{PaginaACQ}
+\IntestazioneACQ{47}
+\TitoloACQ{Associamo a ogni lettura una variabile $W$ la cui media campionaria coincide con $\tilde p_Z$.}
+\TestoACQ{334.5}{563}{Il contributo vale $(1-r)/(1-2r)$ per $Z$, $-r/(1-2r)$ per $I$ e zero negli altri casi. In questo modo ogni prova ha un unico valore e la dipendenza fra i conteggi è già inclusa nel calcolo.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule $P$&$W$&$u_P$\\\midrule $I$&$-0{,}03/0{,}94$&$0{,}682$\\$X$&$0$&$0{,}147$\\$Y$&$0$&$0{,}053$\\$Z$&$0{,}97/0{,}94$&$0{,}118$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il secondo momento è $[(1-r)^2u_Z+r^2u_I]/(1-2r)^2$. Dobbiamo sottrarre il quadrato della media $p_Z$.}}
+\end{PaginaACQ}
+\note{Associamo a ogni lettura una variabile $W$ la cui media campionaria coincide con $\tilde p_Z$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-048] — Il costo statistico della correzione
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{Il costo statistico della correzione}{m24.book48}
+\begin{frame}[label=m24-048]{Il costo statistico della correzione}
+\begin{PaginaACQ}
+\IntestazioneACQ{48}
+\TitoloACQ{Con i pesi di pagina 42 il secondo momento vale circa $0{,}126347$.}
+\TestoACQ{373}{640}{Sottraiamo $0{,}10^2$ e dividiamo per $1200$. La varianza della media è circa $0{,}00009696$ e l’errore standard è $0{,}00985$. Poiché la stima corretta è priva di distorsione, questo è anche il suo RMSE.}
+\Grafico{m24:risk}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con questa memoria la correzione recupera una parte del guadagno della sonda ideale e rimane più precisa delle tre misure locali.}}
+\end{PaginaACQ}
+\note{Con i pesi di pagina 42 il secondo momento vale circa $0{,}126347$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-049] — La perdita di identificabilità
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{La perdita di identificabilità}{m24.book49}
+\begin{frame}[label=m24-049]{La perdita di identificabilità}
+\begin{PaginaACQ}
+\IntestazioneACQ{49}
+\TitoloACQ{Sottraendo le equazioni di pagina 45 otteniamo $u_I-u_Z=(1-2r)(p_I-p_Z)$.}
+\TestoACQ{373}{640}{Con $r=1/2$ le due etichette hanno la stessa probabilità, qualunque sia la differenza dei pesi del canale. Possiamo conoscere la loro somma e perdere del tutto la differenza. Lo stesso accade per $X,Y$.}
+\Grafico{m24:amplify}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $r=0{,}45$ l’inversione moltiplica per dieci le fluttuazioni della differenza. Al punto singolare il denominatore si annulla.}}
+\end{PaginaACQ}
+\note{Sottraendo le equazioni di pagina 45 otteniamo $u_I-u_Z=(1-2r)(p_I-p_Z)$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-050] — Diecimila repliche dell’esperimento
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{Diecimila repliche dell’esperimento}{m24.book50}
+\begin{frame}[label=m24-050]{Diecimila repliche dell’esperimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{50}
+\TitoloACQ{Nel quaderno usiamo NumPy 2.3.5, il generatore PCG64 e il seme $2026$. Ogni replica impiega $1200$ usi per protocollo.}
+\TestoACQ{334.5}{563}{Estraiamo prima i diecimila conteggi binomiali di $X$, poi quelli di $Y$ e infine quelli di $Z$. Generiamo quindi le quattro frequenze di Bell con una multinomiale per la memoria ideale e una per la memoria rumorosa.}
+\TestoACQ{943.5}{565}{Per entrambe le multinomiali l’ordine è $I,X,Y,Z$. I pesi rumorosi sono calcolati dai pesi iniziali. Le stime dirette e corrette usano gli stessi esiti rumorosi. Eleviamo al quadrato lo scarto da $0{,}10$ prima di mediare sulle repliche.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I conteggi sono simulati. I risultati numerici di questo esempio a un qubit sono distinti dai dati sperimentali di Seif e colleghi.}}
+\end{PaginaACQ}
+\note{Nel quaderno usiamo NumPy 2.3.5, il generatore PCG64 e il seme $2026$. Ogni replica impiega $1200$ usi per protocollo.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-051] — Le medie e gli errori simulati
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{Le medie e gli errori simulati}{m24.book51}
+\begin{frame}[label=m24-051]{Le medie e gli errori simulati}
+\begin{PaginaACQ}
+\IntestazioneACQ{51}
+\TitoloACQ{Nella tabella $L$ indica le sonde locali, $B$ la memoria ideale, $R$ la lettura rumorosa e $C$ la sua correzione.}
+\TestoACQ{334.5}{563}{Le ultime due colonne riportano il RMSE teorico e quello simulato. La media di $R$ si avvicina a $0{,}118$ e quella di $C$ torna vicino a $0{,}10$. Le piccole differenze fra teoria e simulazione sono compatibili con il numero finito di repliche.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule  &Media&Teoria&Simulazione\\\midrule $L$&$0{,}10023$&$0{,}01723$&$0{,}01721$\\$B$&$0{,}10000$&$0{,}00866$&$0{,}00858$\\$R$&$0{,}11802$&$0{,}02027$&$0{,}02029$\\$C$&$0{,}10002$&$0{,}00985$&$0{,}00987$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per il confronto la quantità decisiva è lo scarto dal bersaglio comune, che rimane $0{,}10$ anche quando la memoria è rumorosa.}}
+\end{PaginaACQ}
+\note{Nella tabella $L$ indica le sonde locali, $B$ la memoria ideale, $R$ la lettura rumorosa e $C$ la sua correzione.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-052] — La calibrazione con un campione separato
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{La calibrazione con un campione separato}{m24.book52}
+\begin{frame}[label=m24-052]{La calibrazione con un campione separato}
+\begin{PaginaACQ}
+\IntestazioneACQ{52}
+\TitoloACQ{Stimiamo ora $r$ su $M$ prove indipendenti, preparando $\ket+$ nella memoria e misurando $X$ dopo la stessa attesa.}
+\TestoACQ{334.5}{563}{A frequenze fissate la derivata della correzione rispetto a $r$ è $(f_Z-f_I)/(1-2r)^2$. Alle medie dell’esempio vale $(0{,}118-0{,}682)/0{,}94^2\simeq-0{,}63830$.}
+\TestoACQ{943.5}{565}{Al primo ordine sommiamo alla varianza di pagina 48 il termine $0{,}63830^2 r(1-r)/M\simeq0{,}011856/M$. Questa propagazione dell’incertezza presuppone che la calibrazione sia precisa e lontana dal punto singolare.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $M=400$ la radice della varianza totale è circa $0{,}01125$. Abbiamo aggiunto quattrocento prove alla misura del canale.}}
+\end{PaginaACQ}
+\note{Stimiamo ora $r$ su $M$ prove indipendenti, preparando $\ket+$ nella memoria e misurando $X$ dopo la stessa attesa.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-053] — Esercizio 4. La divisione del bilancio sperimentale
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{Esercizio 4. La divisione del bilancio sperimentale}{m24.book53}
+\begin{frame}[label=m24-053]{Esercizio 4. La divisione del bilancio sperimentale}
+\begin{PaginaACQ}
+\IntestazioneACQ{53}
+\TitoloACQ{Assegniamo lo stesso costo a una prova di memoria e a un uso congiunto. Il totale disponibile è $1200$.}
+\TestoACQ{334.5}{563}{Con $M$ prove di calibrazione e $1200-M$ usi del canale, minimizzare l’approssimazione $V(M)=a/(1200-M)+b/M$, con $a=0{,}116347$ e $b=0{,}011856$.}
+\TestoACQ{943.5}{565}{Confrontare la scelta arrotondata a $300$ calibrazioni con il caso di $600$. Spiegare perché questo confronto dipende dall’ipotesi sui costi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Usare la propagazione al primo ordine solo nella regione in cui la calibrazione è stabile.\quad \hyperlink{m24-054}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Assegniamo lo stesso costo a una prova di memoria e a un uso congiunto. Il totale disponibile è $1200$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-054] — Soluzione 4. Le prove riservate alla memoria
+\renewcommand{\ParteCorrente}{IL RUMORE DELLA MEMORIA}
+\pdfbookmark[1]{Soluzione 4. Le prove riservate alla memoria}{m24.book54}
+\begin{frame}[label=m24-054]{Soluzione 4. Le prove riservate alla memoria}
+\begin{PaginaACQ}
+\IntestazioneACQ{54}
+\TitoloACQ{La derivata si annulla per $a/(1200-M)^2=b/M^2$. La seconda derivata è positiva per $0<M<1200$.}
+\TestoACQ{334.5}{563}{Estraendo le radici positive troviamo $M=1200\sqrt b/(\sqrt a+\sqrt b)\simeq290{,}37$. Riservando $300$ prove alla memoria ne restano $900$ per il canale. Si ottiene $\sqrt{V(300)}\simeq0{,}01299$.}
+\TestoACQ{943.5}{565}{Dividendo a metà si avrebbe $\sqrt{V(600)}\simeq0{,}01462$. Se una prova di memoria costasse il doppio, nel primo denominatore comparirebbe $1200-2M$ e cambierebbe la ripartizione ottima.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Abbiamo stimato quattro pesi sotto un’ipotesi precisa. Passiamo ora alla ricostruzione di una trasformazione generale.\quad \hyperlink{m24-053}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{La derivata si annulla per $a/(1200-M)^2=b/M^2$. La seconda derivata è positiva per $0<M<1200$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% CAPITOLO 05 — LA TOMOGRAFIA DI PROCESSO
+
+% SLIDE [m24-055] — Lo stato di Choi normalizzato
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[0]{Lo stato di Choi normalizzato}{m24.book55}
+\begin{frame}[label=m24-055]{Lo stato di Choi normalizzato}
+\begin{PaginaACQ}
+\IntestazioneACQ{55}
+\TitoloACQ{Dal Modulo 10 riprendiamo la corrispondenza fra un canale e un operatore sul riferimento e sull’uscita.}
+\TestoACQ{373}{640}{Per un canale da un qubit a un qubit definiamo $J=(\Id\otimes\mathcal E)(B_+)$. Espandendo il proiettore di Bell troviamo $J=\tfrac12\sum_{i,j=0}^1\ket i\bra j\otimes\mathcal E(\ket i\bra j)$.}
+\Grafico{m24:blocks}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ciascuno dei quattro blocchi di $J$ è metà dell’immagine di un elemento della base delle matrici.}}
+\end{PaginaACQ}
+\note{Dal Modulo 10 riprendiamo la corrispondenza fra un canale e un operatore sul riferimento e sull’uscita.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-056] — La ricostruzione dell’uscita dai blocchi
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{La ricostruzione dell’uscita dai blocchi}{m24.book56}
+\begin{frame}[label=m24-056]{La ricostruzione dell’uscita dai blocchi}
+\begin{PaginaACQ}
+\IntestazioneACQ{56}
+\TitoloACQ{Scriviamo $\rho=\sum_{i,j}\rho_{ij}\ket i\bra j$. Per combinare i blocchi di $J$ dobbiamo pesarli con $\rho_{ij}$.}
+\TestoACQ{334.5}{563}{La traccia di $A\ket i\bra j$ è $A_{ji}$. Scegliendo $A=\rho^{\mathsf T}$ otteniamo proprio $\rho_{ij}$. La trasposizione è riferita alla base della coppia iniziale. Si ricava \[\mathcal E(\rho)=2\tr_R[(\rho^{\mathsf T}\otimes I)J].\]}
+\TestoACQ{943.5}{565}{Per l’ingresso $(I+Y)/2$ l’elemento in alto a destra vale $-i/2$. Se dimenticassimo la trasposizione, quel blocco riceverebbe $+i/2$. Perfino per il canale identità prediremmo l’autostato ortogonale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il fattore due compensa la normalizzazione della coppia di Bell.}}
+\end{PaginaACQ}
+\note{Scriviamo $\rho=\sum_{i,j}\rho_{ij}\ket i\bra j$. Per combinare i blocchi di $J$ dobbiamo pesarli con $\rho_{ij}$.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-057] — La conservazione della traccia
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{La conservazione della traccia}{m24.book57}
+\begin{frame}[label=m24-057]{La conservazione della traccia}
+\begin{PaginaACQ}
+\IntestazioneACQ{57}
+\TitoloACQ{Su una matrice di base il vincolo è $\tr[\mathcal E(\ket i\bra j)]=\delta_{ij}$.}
+\TestoACQ{334.5}{563}{Prendendo la traccia sull’uscita $S$ nella formula di pagina 55, i blocchi fuori diagonale danno zero e i due blocchi diagonali danno $1/2$. Si ottiene $\tr_S J=I_R/2$.}
+\TestoACQ{943.5}{565}{La relazione inversa segue leggendo i quattro elementi della matrice ridotta. Per linearità il vincolo vale quindi su tutti gli ingressi. La traccia totale di $J$ è uno, ma da sola non fissa la matrice ridotta.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una matrice hermitiana di ordine quattro ha sedici parametri reali. Il vincolo sulla ridotta ne fissa quattro e ne restano dodici.}}
+\end{PaginaACQ}
+\note{Su una matrice di base il vincolo è $\tr[\mathcal E(\ket i\bra j)]=\delta_{ij}$.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-058] — La positività completa
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{La positività completa}{m24.book58}
+\begin{frame}[label=m24-058]{La positività completa}
+\begin{PaginaACQ}
+\IntestazioneACQ{58}
+\TitoloACQ{Una trasformazione completamente positiva rimane positiva quando agisce su una parte di un sistema più grande.}
+\TestoACQ{334.5}{563}{Se il canale è completamente positivo, $J$ è positivo perché è l’immagine di $B_+$. Viceversa decomponiamo $J=\sum_k d_k\proj{v_k}$, con $d_k\ge0$. Definiamo $(K_k)_{si}=\sqrt{2d_k}(v_k)_{is}$.}
+\TestoACQ{943.5}{565}{Confrontando le componenti troviamo $2J_{is,jt}=\sum_k(K_k)_{si}(K_k)^*_{tj}$. Per la formula di inversione segue $\mathcal E(\rho)=\sum_k K_k\rho K_k^\dagger$. Con un riferimento basta sostituire ogni $K_k$ con $I\otimes K_k$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ogni termine conserva la positività. La condizione di pagina 57 equivale a $\sum_kK_k^\dagger K_k=I$.}}
+\end{PaginaACQ}
+\note{Una trasformazione completamente positiva rimane positiva quando agisce su una parte di un sistema più grande.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-059] — La trasposizione come controesempio
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{La trasposizione come controesempio}{m24.book59}
+\begin{frame}[label=m24-059]{La trasposizione come controesempio}
+\begin{PaginaACQ}
+\IntestazioneACQ{59}
+\TitoloACQ{La trasposizione conserva la traccia e lo spettro di una matrice densità isolata.}
+\TestoACQ{373}{640}{Applicata alla seconda metà di $B_+$ produce $\tfrac12\sum_{ij}\ket i\bra j\otimes\ket j\bra i$. Questo operatore scambia i due qubit e divide per due. Sul vettore antisimmetrico $\ket{\Psi^-}$ lo scambio cambia segno.}
+\Grafico{m24:transpose}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’autovalore $-1/2$ esclude la positività completa. Il controllo su un singolo qubit isolato non avrebbe rivelato il problema.}}
+\end{PaginaACQ}
+\note{La trasposizione conserva la traccia e lo spettro di una matrice densità isolata.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-060] — La diagonale di Bell e le coerenze
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{La diagonale di Bell e le coerenze}{m24.book60}
+\begin{frame}[label=m24-060]{La diagonale di Bell e le coerenze}
+\begin{PaginaACQ}
+\IntestazioneACQ{60}
+\TitoloACQ{Per il canale di Pauli lo stato di Choi è $\sum_P p_P\proj{\beta_P}$. La misura di Bell restituisce tutti i suoi pesi.}
+\TestoACQ{334.5}{563}{Consideriamo ora $U=\cos(\theta/2)I-i\sin(\theta/2)Z$. Lo stato di Choi è puro, con vettore $\cos(\theta/2)\ket{\Phi^+}-i\sin(\theta/2)\ket{\Phi^-}$.}
+\TestoACQ{943.5}{565}{La misura di Bell restituisce solo $\cos^2(\theta/2)$ e $\sin^2(\theta/2)$ per le etichette $I,Z$. Un canale che estragga casualmente le due operazioni con questi pesi ha la stessa diagonale e coerenze nulle nella base di Bell.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le due trasformazioni possono quindi dare gli stessi conteggi e produrre stati diversi su altri ingressi.}}
+\end{PaginaACQ}
+\note{Per il canale di Pauli lo stato di Choi è $\sum_P p_P\proj{\beta_P}$. La misura di Bell restituisce tutti i suoi pesi.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-061] — Una prova che distingue i due modelli
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{Una prova che distingue i due modelli}{m24.book61}
+\begin{frame}[label=m24-061]{Una prova che distingue i due modelli}
+\begin{PaginaACQ}
+\IntestazioneACQ{61}
+\TitoloACQ{Con $\theta=\pi/3$ la rotazione e il canale di fase con $p=1/4$ assegnano alle etichette di Bell i pesi $3/4$ e $1/4$.}
+\TestoACQ{373}{640}{Prepariamo $\ket+$. La miscela riduce la coordinata $x$ a $1/2$ e lascia $y=0$. Per la rotazione il vettore, a meno di una fase globale, è $(\ket0+e^{i\theta}\ket1)/\sqrt2$. La coordinata $y$ vale $\sin\theta$.}
+\Grafico{m24:rotate}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La probabilità del segno positivo in base $Y$ è $1/2$ per la miscela e $(2+\sqrt3)/4\simeq0{,}93301$ per la rotazione.}}
+\end{PaginaACQ}
+\note{Con $\theta=\pi/3$ la rotazione e il canale di fase con $p=1/4$ assegnano alle etichette di Bell i pesi $3/4$ e $1/4$.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-062] — Quattro ingressi per la tomografia di processo
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{Quattro ingressi per la tomografia di processo}{m24.book62}
+\begin{frame}[label=m24-062]{Quattro ingressi per la tomografia di processo}
+\begin{PaginaACQ}
+\IntestazioneACQ{62}
+\TitoloACQ{Sul vettore di Bloch una mappa lineare che conserva traccia ed hermiticità induce una trasformazione affine $r'=t+Tr$.}
+\TestoACQ{373}{640}{Prepariamo i due poli di $Z$, il polo positivo di $X$ e quello di $Y$. Dalla somma dei primi due stati ricaviamo $I$, dalla differenza $Z$. Raddoppiando ciascuno degli altri due e sottraendo $I$ troviamo $X$ e $Y$.}
+\Grafico{m24:probes}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I quattro ingressi generano lo spazio delle matrici. Per ciascuna uscita misuriamo i tre assi su preparazioni separate.}}
+\end{PaginaACQ}
+\note{Sul vettore di Bloch una mappa lineare che conserva traccia ed hermiticità induce una trasformazione affine $r'=t+Tr$.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-063] — Le colonne della matrice di trasferimento
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{Le colonne della matrice di trasferimento}{m24.book63}
+\begin{frame}[label=m24-063]{Le colonne della matrice di trasferimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{63}
+\TitoloACQ{Indichiamo con $a,b,c,d$ le uscite in coordinate di Bloch, nell’ordine $+Z,-Z,+X,+Y$.}
+\TestoACQ{334.5}{563}{Poiché $a=t+T_z$ e $b=t-T_z$, la semisomma dà $t$ e la semidifferenza dà $T_z$. Le altre colonne sono $T_x=c-t$ e $T_y=d-t$. Per il canale di Pauli la traslazione è nulla.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule &$x$&$y$&$z$\\\midrule $a$&$0$&$0$&$0{,}60$\\$b$&$0$&$0$&$-0{,}60$\\$c$&$0{,}70$&$0$&$0$\\$d$&$0$&$0{,}50$&$0$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per verificare le colonne possiamo usare l’ingresso $(0{,}6,0,0{,}8)$. La previsione è $(0{,}42,0,0{,}48)$.}}
+\end{PaginaACQ}
+\note{Indichiamo con $a,b,c,d$ le uscite in coordinate di Bloch, nell’ordine $+Z,-Z,+X,+Y$.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-064] — Un canale che sposta il centro
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{Un canale che sposta il centro}{m24.book64}
+\begin{frame}[label=m24-064]{Un canale che sposta il centro}
+\begin{PaginaACQ}
+\IntestazioneACQ{64}
+\TitoloACQ{Nel decadimento di ampiezza, l’eccitazione $\ket1$ passa a $\ket0$ con probabilità $\gamma=0{,}36$.}
+\TestoACQ{334.5}{563}{Gli operatori di Kraus sono $K_0=\diag(1,0{,}8)$ e $K_1=0{,}6\ket0\bra1$. Il primo moltiplica le coerenze per $0{,}8$ e la popolazione eccitata per $0{,}64$. Il secondo trasferisce allo stato fondamentale il restante $0{,}36$ della popolazione eccitata.}
+\TestoACQ{943.5}{565}{Con popolazione iniziale $(1-z)/2$, la coordinata finale è $1-0{,}64(1-z)=0{,}36+0{,}64z$. Il centro della sfera si sposta verso il polo positivo. Una miscela di Pauli lascerebbe invariato il centro.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’ingresso massimamente misto è una sonda utile per scoprire che il modello di Pauli è troppo restrittivo.}}
+\end{PaginaACQ}
+\note{Nel decadimento di ampiezza, l’eccitazione $\ket1$ passa a $\ket0$ con probabilità $\gamma=0{,}36$.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-065] — Esercizio 5. La traslazione ricavata dalle uscite
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{Esercizio 5. La traslazione ricavata dalle uscite}{m24.book65}
+\begin{frame}[label=m24-065]{Esercizio 5. La traslazione ricavata dalle uscite}
+\begin{PaginaACQ}
+\IntestazioneACQ{65}
+\TitoloACQ{Nell’ordine di pagina 63 osserviamo le quattro uscite ideali $(0,0,1)$, $(0,0,-0{,}28)$, $(0{,}8,0,0{,}36)$ e $(0,0{,}8,0{,}36)$.}
+\TestoACQ{334.5}{563}{Ricostruire la traslazione e la matrice del canale. Calcolare la previsione per il vettore $(0{,}6,0,0{,}8)$ e le probabilità di segno positivo sugli assi $X$ e $Z$.}
+\TestoACQ{943.5}{565}{Usare infine i due operatori di pagina 64 per controllare la conservazione della traccia. Indicare quale previsione permetta di distinguere il canale dalla miscela di pagina 63 su dati nuovi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Verificare che il vettore previsto resti nella sfera di Bloch.\quad \hyperlink{m24-066}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Nell’ordine di pagina 63 osserviamo le quattro uscite ideali $(0,0,1)$, $(0,0,-0{,}28)$, $(0{,}8,0,0{,}36)$ e $(0,0{,}8,0{,}36)$.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% SLIDE [m24-066] — Soluzione 5. Una previsione fuori dal campione
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI PROCESSO}
+\pdfbookmark[1]{Soluzione 5. Una previsione fuori dal campione}{m24.book66}
+\begin{frame}[label=m24-066]{Soluzione 5. Una previsione fuori dal campione}
+\begin{PaginaACQ}
+\IntestazioneACQ{66}
+\TitoloACQ{Dai due poli otteniamo $t_z=(1-0{,}28)/2=0{,}36$ e $(T_z)_z=(1+0{,}28)/2=0{,}64$.}
+\TestoACQ{334.5}{563}{Sottraendo $t$ dalle altre uscite troviamo $T=\diag(0{,}8,0{,}8,0{,}64)$. L’uscita prevista è $(0{,}48,0,0{,}872)$, di norma quadrata $0{,}990784$. I segni positivi hanno probabilità $0{,}74$ e $0{,}936$.}
+\TestoACQ{943.5}{565}{La somma dei prodotti $K_j^\dagger K_j$ è $\diag(1,0{,}64)+\diag(0,0{,}36)=I$. Per la miscela di pagina 63 la probabilità positiva in $Z$ sarebbe $(1+0{,}48)/2=0{,}74$, ben distinta da $0{,}936$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con frequenze finite dovremo imporre i vincoli fisici mentre adattiamo il modello ai dati.\quad \hyperlink{m24-065}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Dai due poli otteniamo $t_z=(1-0{,}28)/2=0{,}36$ e $(T_z)_z=(1+0{,}28)/2=0{,}64$.\par\medskip J. B. Altepeter et al.. Tomografia con un riferimento. https://arxiv.org/abs/quant-ph/0303038}
+\end{frame}
+
+% CAPITOLO 06 — LA STIMA CON VINCOLI
+
+% SLIDE [m24-067] — La verosimiglianza di un processo
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[0]{La verosimiglianza di un processo}{m24.book67}
+\begin{frame}[label=m24-067]{La verosimiglianza di un processo}
+\begin{PaginaACQ}
+\IntestazioneACQ{67}
+\TitoloACQ{In ogni configurazione $j$ prepariamo $\rho_j$, misuriamo un effetto $F_j$ e contiamo $k_j$ successi su $n_j$ prove.}
+\TestoACQ{334.5}{563}{La probabilità prevista è $s_j=\tr[F_j\mathcal E(\rho_j)]$. Usando lo stato di Choi e la formula di pagina 56 otteniamo $s_j=2\tr[(\rho_j^{\mathsf T}\otimes F_j)J]$, una funzione lineare di $J$.}
+\TestoACQ{943.5}{565}{Le prove indipendenti danno una verosimiglianza proporzionale a $\prod_j s_j^{k_j}(1-s_j)^{n_j-k_j}$. I coefficienti binomiali si possono omettere perché sono identici per tutti i canali confrontati sugli stessi dati.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un modello che assegni probabilità nulla a un esito osservato ha verosimiglianza nulla.}}
+\end{PaginaACQ}
+\note{In ogni configurazione $j$ prepariamo $\rho_j$, misuriamo un effetto $F_j$ e contiamo $k_j$ successi su $n_j$ prove.\par\medskip M. F. Sacchi. Massima verosimiglianza. https://arxiv.org/abs/quant-ph/0009104}
+\end{frame}
+
+% SLIDE [m24-068] — La stima con i vincoli fisici
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{La stima con i vincoli fisici}{m24.book68}
+\begin{frame}[label=m24-068]{La stima con i vincoli fisici}
+\begin{PaginaACQ}
+\IntestazioneACQ{68}
+\TitoloACQ{Minimizziamo il negativo del logaritmo naturale della verosimiglianza, a meno di una costante comune.}
+\TestoACQ{373}{640}{Il contributo di una configurazione è $\ell(s)=-k\ln s-(n-k)\ln(1-s)$. Nell’intervallo aperto la derivata è $(ns-k)/[s(1-s)]$. Quando $0<k<n$ il minimo libero cade in $s=k/n$.}
+\Grafico{m24:loss}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La seconda derivata è $k/s^2+(n-k)/(1-s)^2>0$. Con probabilità lineari e vincoli $J\ge0$, $\tr_S J=I/2$ si ha un problema convesso.}}
+\end{PaginaACQ}
+\note{Minimizziamo il negativo del logaritmo naturale della verosimiglianza, a meno di una costante comune.\par\medskip M. F. Sacchi. Massima verosimiglianza. https://arxiv.org/abs/quant-ph/0009104}
+\end{frame}
+
+% SLIDE [m24-069] — Un campione incompatibile con il modello
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{Un campione incompatibile con il modello}{m24.book69}
+\begin{frame}[label=m24-069]{Un campione incompatibile con il modello}
+\begin{PaginaACQ}
+\IntestazioneACQ{69}
+\TitoloACQ{Torniamo ai tre esperimenti locali. In cento prove per asse osserviamo $10,10,40$ inversioni.}
+\TestoACQ{373}{640}{L’inversione libera dà $\hat p_Z=(0{,}10+0{,}10-0{,}40)/2=-0{,}10$. Gli altri pesi sono $0{,}70,0{,}20,0{,}20$. Le frequenze sommano correttamente in ogni base, eppure il vettore dei pesi non è fisico.}
+\Grafico{m24:unphysical}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Azzerare il peso negativo lascerebbe una somma pari a $1{,}10$. Anche una successiva normalizzazione richiederebbe una giustificazione statistica.}}
+\end{PaginaACQ}
+\note{Torniamo ai tre esperimenti locali. In cento prove per asse osserviamo $10,10,40$ inversioni.\par\medskip M. F. Sacchi. Massima verosimiglianza. https://arxiv.org/abs/quant-ph/0009104}
+\end{frame}
+
+% SLIDE [m24-070] — La riduzione a due variabili
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{La riduzione a due variabili}{m24.book70}
+\begin{frame}[label=m24-070]{La riduzione a due variabili}
+\begin{PaginaACQ}
+\IntestazioneACQ{70}
+\TitoloACQ{Poiché i conteggi per $X$ e $Y$ coincidono, la funzione da minimizzare è simmetrica nello scambio dei due assi.}
+\TestoACQ{334.5}{563}{La stretta convessità implica che la soluzione è unica. Scambiando gli assi si ottiene ancora una soluzione, quindi le due inversioni previste devono coincidere. Poniamo $q_X=q_Y=s$ e $q_Z=u$.}
+\TestoACQ{943.5}{565}{I vincoli di pagina 17 diventano $0\le u$, $u\le2s$ e $2s+u\le2$, con $s\ge0$. Il minimo libero $(0{,}10,0{,}40)$ viola $u\le2s$. Il bordo rilevante ha equazione $u=2s$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il segmento che unisce un punto ammissibile al minimo libero incontra quel bordo. Fino a quel punto la perdita diminuisce per convessità.}}
+\end{PaginaACQ}
+\note{Poiché i conteggi per $X$ e $Y$ coincidono, la funzione da minimizzare è simmetrica nello scambio dei due assi.\par\medskip M. F. Sacchi. Massima verosimiglianza. https://arxiv.org/abs/quant-ph/0009104}
+\end{frame}
+
+% SLIDE [m24-071] — L’equazione sul bordo
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{L’equazione sul bordo}{m24.book71}
+\begin{frame}[label=m24-071]{L’equazione sul bordo}
+\begin{PaginaACQ}
+\IntestazioneACQ{71}
+\TitoloACQ{Sul tratto $u=2s$ e $0<s<1/2$ la perdita è la somma di due contributi con dieci inversioni e uno con quaranta.}
+\TestoACQ{334.5}{563}{Dividiamo per cento la derivata e imponiamo che sia nulla. Per la terza base la derivata di $2s$ introduce un fattore due. Dopo la semplificazione otteniamo \[\frac{2(s-0{,}10)}{s(1-s)}+\frac{2s-0{,}40}{s(1-2s)}=0.\]}
+\TestoACQ{943.5}{565}{Moltiplichiamo per $s(1-s)(1-2s)$. Il numeratore diventa $2(s-0{,}10)(1-2s)+(2s-0{,}40)(1-s)$. Riordinando e cambiando segno troviamo $6s^2-4{,}8s+0{,}6=0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La soluzione va cercata sul segmento consentito. Gli estremi attribuirebbero probabilità nulla a esiti osservati.}}
+\end{PaginaACQ}
+\note{Sul tratto $u=2s$ e $0<s<1/2$ la perdita è la somma di due contributi con dieci inversioni e uno con quaranta.\par\medskip M. F. Sacchi. Massima verosimiglianza. https://arxiv.org/abs/quant-ph/0009104}
+\end{frame}
+
+% SLIDE [m24-072] — Il massimo fisicamente ammissibile
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{Il massimo fisicamente ammissibile}{m24.book72}
+\begin{frame}[label=m24-072]{Il massimo fisicamente ammissibile}
+\begin{PaginaACQ}
+\IntestazioneACQ{72}
+\TitoloACQ{Le radici sono $(4\pm\sqrt6)/10$. Quella maggiore supera $1/2$ e lascia l’intervallo fisico.}
+\TestoACQ{373}{640}{La radice minore dà $s\simeq0{,}155051$ e $u\simeq0{,}310102$. Con la formula di inversione troviamo $p_X=p_Y=s$, $p_Z=0$ e $p_I=1-2s\simeq0{,}689898$.}
+\Grafico{m24:boundary}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il risultato si riferisce alla famiglia di Pauli. Con tre sole probabilità non si stimano tutti i dodici parametri di un canale generale.}}
+\end{PaginaACQ}
+\note{Le radici sono $(4\pm\sqrt6)/10$. Quella maggiore supera $1/2$ e lascia l’intervallo fisico.\par\medskip M. F. Sacchi. Massima verosimiglianza. https://arxiv.org/abs/quant-ph/0009104}
+\end{frame}
+
+% SLIDE [m24-073] — Il confronto fra due correzioni
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{Il confronto fra due correzioni}{m24.book73}
+\begin{frame}[label=m24-073]{Il confronto fra due correzioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{73}
+\TitoloACQ{Proviamo anche la scelta ammissibile $s=0{,}15$, che implica $u=0{,}30$ e pesi $(0{,}70,0{,}15,0{,}15,0)$.}
+\TestoACQ{334.5}{563}{Il contributo dei primi due campioni è $-20\ln(0{,}15)-180\ln(0{,}85)$. Per il terzo aggiungiamo $-40\ln(0{,}30)-60\ln(0{,}70)$. Il totale è circa $136{,}7552$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule $s$&$u$&$-\ln L+C$\\\midrule $0{,}100000$&$0{,}400000$&$132{,}3178$\\$0{,}150000$&$0{,}300000$&$136{,}7552$\\$0{,}155051$&$0{,}310102$&$136{,}7131$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il minimo vincolato è circa $136{,}7131$. Il minimo libero ha perdita inferiore, ma corrisponde al peso negativo di pagina 69.}}
+\end{PaginaACQ}
+\note{Proviamo anche la scelta ammissibile $s=0{,}15$, che implica $u=0{,}30$ e pesi $(0{,}70,0{,}15,0{,}15,0)$.\par\medskip M. F. Sacchi. Massima verosimiglianza. https://arxiv.org/abs/quant-ph/0009104}
+\end{frame}
+
+% SLIDE [m24-074] — Gli errori di preparazione e di misura
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{Gli errori di preparazione e di misura}{m24.book74}
+\begin{frame}[label=m24-074]{Gli errori di preparazione e di misura}
+\begin{PaginaACQ}
+\IntestazioneACQ{74}
+\TitoloACQ{Consideriamo un asse sul quale il canale moltiplica la media per $\lambda$. Anche la preparazione e la lettura possono ridurla.}
+\TestoACQ{373}{640}{Se il segno iniziale è invertito con probabilità $a$, la media preparata è $1-2a$. Con lettura simmetrica di errore $b$, la media registrata diventa $(1-2a)\lambda(1-2b)$. Supponiamo le due inversioni indipendenti.}
+\Grafico{m24:spam}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La sigla SPAM riunisce gli errori di preparazione dello stato e di misura. Un’unica media osservata contiene il prodotto dei tre fattori.}}
+\end{PaginaACQ}
+\note{Consideriamo un asse sul quale il canale moltiplica la media per $\lambda$. Anche la preparazione e la lettura possono ridurla.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-075] — Due spiegazioni della stessa attenuazione
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{Due spiegazioni della stessa attenuazione}{m24.book75}
+\begin{frame}[label=m24-075]{Due spiegazioni della stessa attenuazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{75}
+\TitoloACQ{Supponiamo che l’apparato registri una media di $0{,}56$ dopo un passaggio attraverso il canale.}
+\TestoACQ{334.5}{563}{La lettura può essere perfetta e il canale avere $\lambda=0{,}56$. Oppure la preparazione può essere perfetta, il canale avere $\lambda=0{,}70$ e la lettura invertire il segno con probabilità $0{,}10$. Si ottiene $0{,}70(0{,}80)=0{,}56$.}
+\TestoACQ{943.5}{565}{In entrambi i modelli il segno positivo ha probabilità $(1+0{,}56)/2=0{,}78$. Ripetere solo questa prova non permette di distinguere le due spiegazioni. Serve un cambiamento controllato dell’esperimento.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel primo modello assumiamo perfetta anche la preparazione. Il confronto isola così la confusione fra canale e lettura.}}
+\end{PaginaACQ}
+\note{Supponiamo che l’apparato registri una media di $0{,}56$ dopo un passaggio attraverso il canale.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-076] — La dipendenza dal numero di passaggi
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{La dipendenza dal numero di passaggi}{m24.book76}
+\begin{frame}[label=m24-076]{La dipendenza dal numero di passaggi}
+\begin{PaginaACQ}
+\IntestazioneACQ{76}
+\TitoloACQ{Ripetiamo $d$ volte lo stesso canale senza leggere il qubit fra i passaggi. Prepariamo e leggiamo una sola volta.}
+\TestoACQ{373}{640}{Se l’asse rimane un autovettore della trasformazione e i fattori esterni sono stabili, la media è $m_d=c\lambda^d$, con $c=(1-2a)(1-2b)$. A profondità zero misuriamo direttamente $c$.}
+\Grafico{m24:depth}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $m_0=0{,}80$ e $m_1=0{,}56$ si stima $\lambda=m_1/m_0=0{,}70$. Il rapporto richiede $m_0\ne0$.}}
+\end{PaginaACQ}
+\note{Ripetiamo $d$ volte lo stesso canale senza leggere il qubit fra i passaggi. Prepariamo e leggiamo una sola volta.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-077] — Esercizio 6. Una profondità di controllo
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{Esercizio 6. Una profondità di controllo}{m24.book77}
+\begin{frame}[label=m24-077]{Esercizio 6. Una profondità di controllo}
+\begin{PaginaACQ}
+\IntestazioneACQ{77}
+\TitoloACQ{Con mille prove indipendenti per profondità contiamo $900$ segni positivi per $d=0$ e $780$ per $d=1$.}
+\TestoACQ{334.5}{563}{Ricavare $c$ e $\lambda$ e prevedere il numero medio di segni positivi a profondità due. In una nuova serie di mille prove ne osserviamo $690$. Calcolare la distanza dalla previsione in unità di scarto tipo binomiale.}
+\TestoACQ{943.5}{565}{Spiegare perché questo confronto, trattando come esatti i parametri stimati, non equivale a un test completo di adeguatezza del modello.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Usare i dati a profondità due soltanto dopo aver formulato la previsione.\quad \hyperlink{m24-078}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Con mille prove indipendenti per profondità contiamo $900$ segni positivi per $d=0$ e $780$ per $d=1$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-078] — Soluzione 6. Una previsione a due passaggi
+\renewcommand{\ParteCorrente}{LA STIMA CON VINCOLI}
+\pdfbookmark[1]{Soluzione 6. Una previsione a due passaggi}{m24.book78}
+\begin{frame}[label=m24-078]{Soluzione 6. Una previsione a due passaggi}
+\begin{PaginaACQ}
+\IntestazioneACQ{78}
+\TitoloACQ{Le medie sono $2(0{,}90)-1=0{,}80$ e $2(0{,}78)-1=0{,}56$. Il rapporto vale $0{,}70$.}
+\TestoACQ{334.5}{563}{Si prevede $m_2=0{,}80(0{,}70)^2=0{,}392$. La probabilità del segno positivo è $0{,}696$, quindi ci attendiamo $696$ successi. Lo scarto tipo è $\sqrt{1000(0{,}696)(0{,}304)}\simeq14{,}55$.}
+\TestoACQ{943.5}{565}{Lo scarto standardizzato è $(690-696)/14{,}55\simeq-0{,}41$. I dati iniziali rendono incerta anche la previsione. Inoltre una rotazione coerente potrebbe cambiare l’asse a ogni passaggio e invalidare la semplice legge di potenza.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il tempo fra preparazione e lettura diventa una variabile sperimentale quando si vuole stimare la dinamica.\quad \hyperlink{m24-077}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Le medie sono $2(0{,}90)-1=0{,}80$ e $2(0{,}78)-1=0{,}56$. Il rapporto vale $0{,}70$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% CAPITOLO 07 — LA DINAMICA HAMILTONIANA
+
+% SLIDE [m24-079] — La frequenza di una rotazione ignota
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[0]{La frequenza di una rotazione ignota}{m24.book79}
+\begin{frame}[label=m24-079]{La frequenza di una rotazione ignota}
+\begin{PaginaACQ}
+\IntestazioneACQ{79}
+\TitoloACQ{Riprendiamo la rotazione di pagina 60 e lasciamo variare il tempo durante il quale il qubit evolve liberamente.}
+\TestoACQ{373}{640}{Scegliamo unità con $\hbar=1$ e poniamo $H=\omega Z/2$. L’evoluzione è $U(t)=\exp(-iHt)$. Le componenti di $\ket0$ e $\ket1$ acquistano rispettivamente le fasi $e^{-i\omega t/2}$ ed $e^{i\omega t/2}$.}
+\Grafico{m24:orbit}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La frequenza angolare $\omega$ si misura in radianti per unità di tempo. È la differenza di fase accumulata a determinare le letture.}}
+\end{PaginaACQ}
+\note{Riprendiamo la rotazione di pagina 60 e lasciamo variare il tempo durante il quale il qubit evolve liberamente.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-080] — Le due componenti della precessione
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{Le due componenti della precessione}{m24.book80}
+\begin{frame}[label=m24-080]{Le due componenti della precessione}
+\begin{PaginaACQ}
+\IntestazioneACQ{80}
+\TitoloACQ{Prepariamo $\ket+$ e raccogliamo la fase globale $e^{-i\omega t/2}$. Resta $(\ket0+e^{i\omega t}\ket1)/\sqrt2$.}
+\TestoACQ{334.5}{563}{La coerenza in alto a destra vale $e^{-i\omega t}/2$. Dalla rappresentazione di Bloch è anche $(x-iy)/2$. Uguagliando le parti reali e immaginarie ricaviamo $x=\cos(\omega t)$ e $y=\sin(\omega t)$.}
+\TestoACQ{943.5}{565}{Il proiettore del segno positivo lungo $X$ è $(I+X)/2$. La sua probabilità è $[1+\cos(\omega t)]/2$. Per $Y$ troviamo $[1+\sin(\omega t)]/2$. Per $Z$ resta $1/2$ in ogni istante.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le due componenti si stimano ripetendo la preparazione. Ogni qubit viene letto lungo un solo asse.}}
+\end{PaginaACQ}
+\note{Prepariamo $\ket+$ e raccogliamo la fase globale $e^{-i\omega t/2}$. Resta $(\ket0+e^{i\omega t}\ket1)/\sqrt2$.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-081] — Due ipotesi per la frequenza
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{Due ipotesi per la frequenza}{m24.book81}
+\begin{frame}[label=m24-081]{Due ipotesi per la frequenza}
+\begin{PaginaACQ}
+\IntestazioneACQ{81}
+\TitoloACQ{Confrontiamo $A$, con $\omega_A=\pi/3$, e $B$, con $\omega_B=2\pi/3$. Assegniamo probabilità iniziali uguali.}
+\TestoACQ{334.5}{563}{Dopo un’unità di tempo i coseni sono $1/2$ e $-1/2$, i seni coincidono. La base $X$ assegna al segno positivo le probabilità $3/4$ e $1/4$. Una misura lungo $Y$ a questo istante avrebbe la stessa legge sotto le due ipotesi.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule &$\omega$&$P(+\mid X)$&$P(+\mid Y)$\\\midrule $A$&$\pi/3$&$0{,}75$&$0{,}93301$\\$B$&$2\pi/3$&$0{,}25$&$0{,}93301$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’informazione ricavata da una misura dipende anche dal tempo al quale la eseguiamo.}}
+\end{PaginaACQ}
+\note{Confrontiamo $A$, con $\omega_A=\pi/3$, e $B$, con $\omega_B=2\pi/3$. Assegniamo probabilità iniziali uguali.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-082] — Tre segni positivi su quattro
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{Tre segni positivi su quattro}{m24.book82}
+\begin{frame}[label=m24-082]{Tre segni positivi su quattro}
+\begin{PaginaACQ}
+\IntestazioneACQ{82}
+\TitoloACQ{A tempo $t=1$ prepariamo quattro qubit indipendenti e li misuriamo lungo $X$. Tre danno segno positivo.}
+\TestoACQ{373}{640}{Sotto $A$ la probabilità del conteggio è $\binom43(3/4)^3(1/4)=27/64$. Sotto $B$ è $\binom43(1/4)^3(3/4)=3/64$. In entrambi i casi il segno negativo può trovarsi in quattro posizioni.}
+\Grafico{m24:likelihood}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il rapporto delle verosimiglianze è $27/3=9$. Conoscere anche l’ordine dei quattro segni non cambierebbe questo rapporto.}}
+\end{PaginaACQ}
+\note{A tempo $t=1$ prepariamo quattro qubit indipendenti e li misuriamo lungo $X$. Tre danno segno positivo.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-083] — L’aggiornamento delle probabilità
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{L’aggiornamento delle probabilità}{m24.book83}
+\begin{frame}[label=m24-083]{L’aggiornamento delle probabilità}
+\begin{PaginaACQ}
+\IntestazioneACQ{83}
+\TitoloACQ{La regola di Bayes moltiplica i pesi iniziali per le rispettive verosimiglianze e divide per la loro somma.}
+\TestoACQ{334.5}{563}{I pesi non normalizzati sono $27/128$ e $3/128$. La probabilità dei dati è $30/128$. Dividendo troviamo $P(A\mid D)=27/30=0{,}90$ e $P(B\mid D)=3/30=0{,}10$.}
+\TestoACQ{943.5}{565}{Se il peso iniziale di $A$ fosse stato solo $0{,}20$, i rapporti iniziali sarebbero stati $1:4$. Moltiplicando per nove otterremmo $9:4$, dunque probabilità finale $9/13\simeq0{,}69231$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per la prossima misura ripartiamo dai pesi $0{,}90$ e $0{,}10$ ottenuti con la scelta iniziale uniforme.}}
+\end{PaginaACQ}
+\note{La regola di Bayes moltiplica i pesi iniziali per le rispettive verosimiglianze e divide per la loro somma.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-084] — Una previsione prima della nuova misura
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{Una previsione prima della nuova misura}{m24.book84}
+\begin{frame}[label=m24-084]{Una previsione prima della nuova misura}
+\begin{PaginaACQ}
+\IntestazioneACQ{84}
+\TitoloACQ{Ripetendo subito l’esperimento in $X$ a tempo uno, il prossimo esito positivo ha probabilità $0{,}90(0{,}75)+0{,}10(0{,}25)=0{,}70$.}
+\TestoACQ{334.5}{563}{Un esito positivo darebbe a $A$ peso $0{,}675/0{,}70\simeq0{,}96429$. Un esito negativo darebbe invece $0{,}225/0{,}30=0{,}75$. In entrambi i casi $A$ rimarrebbe l’ipotesi più probabile.}
+\TestoACQ{943.5}{565}{Il nuovo dato può modificare la fiducia nella decisione lasciando invariata la decisione stessa. Se abbiamo libertà di scegliere la durata, conviene esaminare quali altre distribuzioni di esiti siano accessibili.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Consideriamo per prima cosa un’attesa doppia, mantenendo la base di lettura.}}
+\end{PaginaACQ}
+\note{Ripetendo subito l’esperimento in $X$ a tempo uno, il prossimo esito positivo ha probabilità $0{,}90(0{,}75)+0{,}10(0{,}25)=0{,}70$.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-085] — La coincidenza delle proiezioni lungo X
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{La coincidenza delle proiezioni lungo X}{m24.book85}
+\begin{frame}[label=m24-085]{La coincidenza delle proiezioni lungo X}
+\begin{PaginaACQ}
+\IntestazioneACQ{85}
+\TitoloACQ{A tempo due gli angoli sono $2\pi/3$ e $4\pi/3$. Entrambi hanno coseno $-1/2$.}
+\TestoACQ{373}{640}{Per entrambe le ipotesi il segno positivo in $X$ ha probabilità $1/4$. Un risultato positivo moltiplica entrambi i pesi per $1/4$, uno negativo li moltiplica per $3/4$. Normalizzando si ritrovano i pesi iniziali della prova.}
+\Grafico{m24:twopoints}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le due posizioni sull’equatore hanno la stessa ascissa e ordinate opposte. Basta cambiare la base di lettura.}}
+\end{PaginaACQ}
+\note{A tempo due gli angoli sono $2\pi/3$ e $4\pi/3$. Entrambi hanno coseno $-1/2$.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-086] — La misura lungo Y a tempo due
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{La misura lungo Y a tempo due}{m24.book86}
+\begin{frame}[label=m24-086]{La misura lungo Y a tempo due}
+\begin{PaginaACQ}
+\IntestazioneACQ{86}
+\TitoloACQ{Gli stessi due angoli hanno seni $+\sqrt3/2$ e $-\sqrt3/2$.}
+\TestoACQ{373}{640}{Per $A$ il segno positivo ha probabilità $a=(2+\sqrt3)/4\simeq0{,}93301$. Per $B$ la probabilità è $b=(2-\sqrt3)/4\simeq0{,}06699$. I due numeri sommano a uno.}
+\Grafico{m24:contrast}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con i pesi di pagina 83 il prossimo segno è positivo con probabilità $0{,}9a+0{,}1b\simeq0{,}84641$.}}
+\end{PaginaACQ}
+\note{Gli stessi due angoli hanno seni $+\sqrt3/2$ e $-\sqrt3/2$.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-087] — I due rami della decisione aggiornata
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{I due rami della decisione aggiornata}{m24.book87}
+\begin{frame}[label=m24-087]{I due rami della decisione aggiornata}
+\begin{PaginaACQ}
+\IntestazioneACQ{87}
+\TitoloACQ{Se osserviamo un segno positivo, il nuovo peso di $A$ è $0{,}9a/(0{,}9a+0{,}1b)\simeq0{,}99209$.}
+\TestoACQ{334.5}{563}{Un segno negativo ha invece probabilità $0{,}9b+0{,}1a\simeq0{,}15359$. Il corrispondente peso di $A$ è $0{,}9b/(0{,}9b+0{,}1a)\simeq0{,}39253$. In questo ramo la decisione passa a $B$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $s$&$P(s)$&$P(A\mid s)$&$P(B\mid s)$\\\midrule $+$&$0{,}84641$&$0{,}99209$&$0{,}00791$\\$-$&$0{,}15359$&$0{,}39253$&$0{,}60747$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Scegliendo il modello più probabile dopo ciascun esito, l’errore medio condizionato ai primi quattro dati è $0{,}1b+0{,}9b=b$.}}
+\end{PaginaACQ}
+\note{Se osserviamo un segno positivo, il nuovo peso di $A$ è $0{,}9a/(0{,}9a+0{,}1b)\simeq0{,}99209$.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-088] — La scelta adattiva dell’esperimento
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{La scelta adattiva dell’esperimento}{m24.book88}
+\begin{frame}[label=m24-088]{La scelta adattiva dell’esperimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{88}
+\TitoloACQ{Per programmare una misura prima di conoscerne l’esito dobbiamo considerare tutti i rami che potrebbe generare.}
+\TestoACQ{334.5}{563}{Con pesi $w_j$ e probabilità positive $a_j$, la probabilità predittiva è $\bar a=\sum_j w_j a_j$. L’entropia dell’esito è $h_2(\bar a)$. Se conoscessimo l’ipotesi, resterebbe in media $\sum_jw_j h_2(a_j)$.}
+\TestoACQ{943.5}{565}{La differenza è l’informazione mutua fra ipotesi ed esito. In bit usiamo $h_2(x)=-x\log_2x-(1-x)\log_2(1-x)$, con i valori agli estremi definiti per continuità.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Aggiornando i pesi dopo ogni lettura può cambiare anche la scelta della misura più informativa.}}
+\end{PaginaACQ}
+\note{Per programmare una misura prima di conoscerne l’esito dobbiamo considerare tutti i rami che potrebbe generare.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-089] — L’informazione attesa e il tempo di attesa
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{L’informazione attesa e il tempo di attesa}{m24.book89}
+\begin{frame}[label=m24-089]{L’informazione attesa e il tempo di attesa}
+\begin{PaginaACQ}
+\IntestazioneACQ{89}
+\TitoloACQ{Confrontiamo quattro esperimenti ideali. La probabilità corrente di $A$ è $0{,}90$, con entropia circa $0{,}46900$ bit.}
+\TestoACQ{334.5}{563}{Per $X$ a tempo uno il guadagno è $h_2(0{,}70)-h_2(0{,}75)\simeq0{,}07001$ bit. Per $Y$ a tempo due è $h_2(0{,}84641)-h_2(0{,}93301)\simeq0{,}26417$ bit. A tempo tre i coseni valgono $-1$ e $+1$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule $t$&$A_{\rm obs}$&$I\ (\rm bit)$\\\midrule $1$&$X$&$0{,}07001$\\$2$&$X$&$0$\\$2$&$Y$&$0{,}26417$\\$3$&$X$&$0{,}46900$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se è consentito attendere tre unità senza perdere coerenza, una sola misura di $X$ separa perfettamente queste due ipotesi.}}
+\end{PaginaACQ}
+\note{Confrontiamo quattro esperimenti ideali. La probabilità corrente di $A$ è $0{,}90$, con entropia circa $0{,}46900$ bit.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-090] — Una frequenza continua e le sue repliche
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{Una frequenza continua e le sue repliche}{m24.book90}
+\begin{frame}[label=m24-090]{Una frequenza continua e le sue repliche}
+\begin{PaginaACQ}
+\IntestazioneACQ{90}
+\TitoloACQ{Passiamo da due valori ammessi a un intervallo continuo. A tempo fissato le due medie determinano una fase modulo $2\pi$.}
+\TestoACQ{334.5}{563}{Per ogni intero $k$ e $t>0$, le frequenze $\omega$ e $\omega+2\pi k/t$ danno le stesse probabilità lungo tutti gli assi. A tempo due, per esempio, $\pi/3$ e $4\pi/3$ sono indistinguibili anche leggendo $Y$.}
+\TestoACQ{943.5}{565}{Scegliendo anche $t=1$ i due angoli differiscono di $\pi$ e le proiezioni cambiano segno. Per evitare altre repliche occorre specificare un intervallo iniziale per la frequenza oppure arricchire l’insieme dei tempi disponibili.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una misura può essere molto sensibile a piccole variazioni locali e lasciare intatte ambiguità fra valori lontani.}}
+\end{PaginaACQ}
+\note{Passiamo da due valori ammessi a un intervallo continuo. A tempo fissato le due medie determinano una fase modulo $2\pi$.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-091] — La fase ricavata dalle due frequenze empiriche
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{La fase ricavata dalle due frequenze empiriche}{m24.book91}
+\begin{frame}[label=m24-091]{La fase ricavata dalle due frequenze empiriche}
+\begin{PaginaACQ}
+\IntestazioneACQ{91}
+\TitoloACQ{A tempo uno osserviamo $300$ segni positivi in $400$ letture di $X$ e $372$ in altre $400$ letture di $Y$.}
+\TestoACQ{373}{640}{Dai conteggi otteniamo $x=2(300/400)-1=0{,}50$ e $y=2(372/400)-1=0{,}86$. La lunghezza osservata nel piano è $\sqrt{0{,}50^2+0{,}86^2}\simeq0{,}99479$.}
+\Grafico{m24:angle}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La funzione $\operatorname{atan2}(y,x)$ conserva il quadrante. Sul ramo $[0,2\pi)$ troviamo $\hat\omega\simeq1{,}04417$ radianti per unità di tempo.}}
+\end{PaginaACQ}
+\note{A tempo uno osserviamo $300$ segni positivi in $400$ letture di $X$ e $372$ in altre $400$ letture di $Y$.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-092] — L’informazione di Fisher per una lettura
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{L’informazione di Fisher per una lettura}{m24.book92}
+\begin{frame}[label=m24-092]{L’informazione di Fisher per una lettura}
+\begin{PaginaACQ}
+\IntestazioneACQ{92}
+\TitoloACQ{Sia $s(\omega)$ la probabilità del segno positivo, con $0<s<1$. Deriviamo il logaritmo della probabilità dell’esito.}
+\TestoACQ{334.5}{563}{Per il segno positivo la derivata è $s'/s$, per il negativo è $-s'/(1-s)$. La media del quadrato è $s(s'/s)^2+(1-s)[s'/(1-s)]^2$, che si riduce a $\mathcal I=(s')^2/[s(1-s)]$.}
+\TestoACQ{943.5}{565}{Per la lettura ideale di $X$ si ha $s'=-t\sin(\omega t)/2$ e $s(1-s)=\sin^2(\omega t)/4$. Dove il denominatore è positivo si ottiene $\mathcal I=t^2$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nei punti deterministici la frazione assume la forma $0/0$. Un limite per continuità non sostituisce le ipotesi di regolarità.}}
+\end{PaginaACQ}
+\note{Sia $s(\omega)$ la probabilità del segno positivo, con $0<s<1$. Deriviamo il logaritmo della probabilità dell’esito.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-093] — Un limite locale alla precisione
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{Un limite locale alla precisione}{m24.book93}
+\begin{frame}[label=m24-093]{Un limite locale alla precisione}
+\begin{PaginaACQ}
+\IntestazioneACQ{93}
+\TitoloACQ{Per $N$ prove indipendenti le derivate logaritmiche si sommano e hanno media nulla. L’informazione totale è $N\mathcal I$.}
+\TestoACQ{334.5}{563}{Per uno stimatore non distorto, derivando $E_\omega[\hat\omega]=\omega$ in condizioni regolari si trova $E[(\hat\omega-\omega)\partial_\omega\ln L]=1$. La disuguaglianza di Cauchy dà $\mathrm{Var}(\hat\omega)N\mathcal I\ge1$.}
+\TestoACQ{943.5}{565}{Con $N=100$ e $t=2$ il limite di Cramér e Rao sullo scarto tipo è $1/\sqrt{100\cdot4}=0{,}05$. Proprio a questo tempo le due ipotesi di pagina 85 davano probabilità identiche in base $X$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il limite riguarda una regione identificabile e uno stimatore regolare. La scelta del ramo della frequenza resta necessaria.}}
+\end{PaginaACQ}
+\note{Per $N$ prove indipendenti le derivate logaritmiche si sommano e hanno media nulla. L’informazione totale è $N\mathcal I$.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-094] — La perdita di contrasto a tempi lunghi
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{La perdita di contrasto a tempi lunghi}{m24.book94}
+\begin{frame}[label=m24-094]{La perdita di contrasto a tempi lunghi}
+\begin{PaginaACQ}
+\IntestazioneACQ{94}
+\TitoloACQ{Modelliamo la visibilità delle oscillazioni con $V(t)=e^{-t/T_2}$, assumendo noto il tempo di coerenza $T_2$.}
+\TestoACQ{373}{640}{Con $s=[1+V(t)\cos(\omega t)]/2$ si ottiene $\mathcal I=t^2V^2\sin^2(\omega t)/[1-V^2\cos^2(\omega t)]$. In quadratura, dove il coseno si annulla, resta $t^2e^{-2t/T_2}$.}
+\Grafico{m24:fisher}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La derivata logaritmica è $2/t-2/T_2$. Con fase di lettura regolabile e numero fisso di prove il massimo in quadratura cade a $t=T_2$.}}
+\end{PaginaACQ}
+\note{Modelliamo la visibilità delle oscillazioni con $V(t)=e^{-t/T_2}$, assumendo noto il tempo di coerenza $T_2$.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-095] — Due spin accoppiati
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{Due spin accoppiati}{m24.book95}
+\begin{frame}[label=m24-095]{Due spin accoppiati}
+\begin{PaginaACQ}
+\IntestazioneACQ{95}
+\TitoloACQ{Consideriamo $H=(\omega Z\otimes I+JZ\otimes Z)/2$ con due parametri ignoti espressi in frequenza angolare.}
+\TestoACQ{334.5}{563}{Prepariamo il primo spin in $\ket+$ e il secondo in un autostato di $Z$ con segno $s$. Poiché il secondo rimane in quello stato, il primo evolve sotto $(\omega+sJ)Z/2$. Misuriamo quindi la frequenza $\nu_s=\omega+sJ$.}
+\TestoACQ{943.5}{565}{Con il secondo spin sempre in $\ket0$ conosciamo solo $\omega+J$. Preparandolo anche in $\ket1$ otteniamo $\omega-J$. Le due configurazioni permettono di separare il termine locale dall’accoppiamento.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le frequenze inferite devono riferirsi a rami compatibili. La scelta dei tempi controlla l’ambiguità già vista a pagina 90.}}
+\end{PaginaACQ}
+\note{Consideriamo $H=(\omega Z\otimes I+JZ\otimes Z)/2$ con due parametri ignoti espressi in frequenza angolare.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-096] — Esercizio 7. Una previsione per lo spin di controllo
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{Esercizio 7. Una previsione per lo spin di controllo}{m24.book96}
+\begin{frame}[label=m24-096]{Esercizio 7. Una previsione per lo spin di controllo}
+\begin{PaginaACQ}
+\IntestazioneACQ{96}
+\TitoloACQ{Con le due preparazioni di pagina 95 stimiamo $\nu_+=1{,}4$ e $\nu_-=0{,}6$ radianti per unità di tempo.}
+\TestoACQ{334.5}{563}{Determinare $\omega$ e $J$. Preparare poi entrambi gli spin in $\ket+$, lasciare evolvere per $t=2$ e prevedere le medie di $X$ e $Y$ sul primo spin, ignorando il secondo.}
+\TestoACQ{943.5}{565}{Confrontare la lunghezza della proiezione equatoriale con quella di uno spin isolato che ruoti alla frequenza $\omega$. Considerare ideali la preparazione e le letture.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La traccia sul secondo spin elimina i termini incrociati fra i due rami ortogonali.\quad \hyperlink{m24-097}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Con le due preparazioni di pagina 95 stimiamo $\nu_+=1{,}4$ e $\nu_-=0{,}6$ radianti per unità di tempo.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% SLIDE [m24-097] — Soluzione 7. Il contrasto di uno spin accoppiato
+\renewcommand{\ParteCorrente}{LA DINAMICA HAMILTONIANA}
+\pdfbookmark[1]{Soluzione 7. Il contrasto di uno spin accoppiato}{m24.book97}
+\begin{frame}[label=m24-097]{Soluzione 7. Il contrasto di uno spin accoppiato}
+\begin{PaginaACQ}
+\IntestazioneACQ{97}
+\TitoloACQ{La semisomma dà $\omega=1{,}0$, mentre la semidifferenza dà $J=0{,}4$.}
+\TestoACQ{334.5}{563}{I due rami hanno peso $1/2$ e angoli $2{,}8$ e $1{,}2$. Mediando i coseni troviamo $x=\cos(2)\cos(0{,}8)\simeq-0{,}28993$. Per i seni si ha $y=\sin(2)\cos(0{,}8)\simeq0{,}63351$.}
+\TestoACQ{943.5}{565}{Il raggio è $\lvert\cos(0{,}8)\rvert\simeq0{,}69671$, mentre per lo spin isolato sarebbe uno. Il contrasto si riduce anche se l’evoluzione dei due spin è unitaria. Al tempo $\pi/J$ il modulo torna a uno.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per giudicare il modello occorrono nuove preparazioni o nuovi tempi che mettano alla prova le previsioni.\quad \hyperlink{m24-096}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{La semisomma dà $\omega=1{,}0$, mentre la semidifferenza dà $J=0{,}4$.\par\medskip T. J. Evans, R. Harper, S. T. Flammia. Stima bayesiana di Hamiltoniane. https://arxiv.org/abs/1912.07636}
+\end{frame}
+
+% CAPITOLO 08 — IL VANTAGGIO QUANTISTICO
+
+% SLIDE [m24-098] — Le condizioni del confronto
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[0]{Le condizioni del confronto}{m24.book98}
+\begin{frame}[label=m24-098]{Le condizioni del confronto}
+\begin{PaginaACQ}
+\IntestazioneACQ{98}
+\TitoloACQ{Nel percorso iniziato con il Modulo 17 abbiamo cambiato più volte sia la natura dei dati sia il risultato richiesto.}
+\TestoACQ{334.5}{563}{Se addestriamo un classificatore misuriamo gli errori su esempi nuovi. Se stimiamo $p_Z$ possiamo chiedere quanti usi servano per una precisione assegnata. Le due valutazioni hanno denominatori diversi e richiedono esperimenti diversi.}
+\TestoACQ{943.5}{565}{Quando il costo è computazionale contiamo le operazioni necessarie per fornire l’uscita richiesta. Quando il costo è fisico entrano anche preparazione, attese, memoria, porte, calibrazione e letture del dispositivo.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Prima di parlare di vantaggio fissiamo il compito, i dati accessibili, la tolleranza, la probabilità di successo e la risorsa misurata.}}
+\end{PaginaACQ}
+\note{Nel percorso iniziato con il Modulo 17 abbiamo cambiato più volte sia la natura dei dati sia il risultato richiesto.\par\medskip J. Bowles, S. Ahmed, M. Schuld. Confronti su dati classici. https://arxiv.org/abs/2403.07059}
+\end{frame}
+
+% SLIDE [m24-099] — Un classificatore per la parità
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Un classificatore per la parità}{m24.book99}
+\begin{frame}[label=m24-099]{Un classificatore per la parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{99}
+\TitoloACQ{Riprendiamo i quattro vertici del quadrato con coordinate $x_1,x_2\in\{-1,+1\}$. La classe è il prodotto $y=x_1x_2$.}
+\TestoACQ{373}{640}{La classe positiva occupa due vertici opposti e quella negativa gli altri due. Entrambi i segmenti che uniscono i punti della stessa classe passano per il centro. Una retta non può separarli strettamente.}
+\Grafico{m24:square}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una sola moltiplicazione classica classifica tutti i vertici. Battere il classificatore lineare lascia aperto il confronto con questa regola.}}
+\end{PaginaACQ}
+\note{Riprendiamo i quattro vertici del quadrato con coordinate $x_1,x_2\in\{-1,+1\}$. La classe è il prodotto $y=x_1x_2$.\par\medskip J. Bowles, S. Ahmed, M. Schuld. Confronti su dati classici. https://arxiv.org/abs/2403.07059}
+\end{frame}
+
+% SLIDE [m24-100] — Le prove comparative sui dati classici
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Le prove comparative sui dati classici}{m24.book100}
+\begin{frame}[label=m24-100]{Le prove comparative sui dati classici}
+\begin{PaginaACQ}
+\IntestazioneACQ{100}
+\TitoloACQ{Bowles, Ahmed e Schuld hanno confrontato dodici modelli quantistici su centosessanta insiemi di dati ricavati da sei problemi binari.}
+\TestoACQ{334.5}{563}{Nelle prove considerate i modelli classici di riferimento hanno ottenuto nel complesso risultati migliori. In molti casi eliminare dal circuito le porte capaci di generare entanglement ha lasciato invariata o migliorato la prestazione.}
+\TestoACQ{943.5}{565}{Per interpretare il confronto occorre conservare gli stessi esempi di prova e controllare il metodo di selezione degli iperparametri. Rimuovere una classe di porte aiuta a verificare quale parte della costruzione sia utile sui dati scelti.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il risultato riguarda i problemi e le dimensioni studiati. Un esperimento che fornisce direttamente stati quantistici cambia le condizioni di accesso.}}
+\end{PaginaACQ}
+\note{Bowles, Ahmed e Schuld hanno confrontato dodici modelli quantistici su centosessanta insiemi di dati ricavati da sei problemi binari.\par\medskip J. Bowles, S. Ahmed, M. Schuld. Confronti su dati classici. https://arxiv.org/abs/2403.07059}
+\end{frame}
+
+% SLIDE [m24-101] — Il costo dell’uscita richiesta
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Il costo dell’uscita richiesta}{m24.book101}
+\begin{frame}[label=m24-101]{Il costo dell’uscita richiesta}
+\begin{PaginaACQ}
+\IntestazioneACQ{101}
+\TitoloACQ{Nel Modulo 18 la soluzione di un sistema lineare poteva essere restituita come stato normalizzato.}
+\TestoACQ{334.5}{563}{Se il vettore soluzione è $(3,4)$, lo stato ha ampiezze $3/5$ e $4/5$. La probabilità del primo indice è $9/25=0{,}36$. Con mille letture lo scarto tipo della frequenza è $\sqrt{0{,}36(0{,}64)/1000}\simeq0{,}01518$.}
+\TestoACQ{943.5}{565}{Lo stesso stato si ottiene dal vettore $(6,8)$. Per recuperare il primo coefficiente in unità originali servono la norma e l’informazione sul segno. Per restituire esplicitamente $d$ coefficienti si devono scrivere almeno $d$ numeri.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Preparare uno stato, stimare una probabilità e stampare un intero vettore sono tre specifiche di uscita distinte.}}
+\end{PaginaACQ}
+\note{Nel Modulo 18 la soluzione di un sistema lineare poteva essere restituita come stato normalizzato.\par\medskip J. Bowles, S. Ahmed, M. Schuld. Confronti su dati classici. https://arxiv.org/abs/2403.07059}
+\end{frame}
+
+% SLIDE [m24-102] — La memoria come risorsa di apprendimento
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{La memoria come risorsa di apprendimento}{m24.book102}
+\begin{frame}[label=m24-102]{La memoria come risorsa di apprendimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{102}
+\TitoloACQ{Huang e colleghi studiano esperimenti nei quali il dato iniziale proviene da un sistema fisico.}
+\TestoACQ{334.5}{563}{Consideriamo due copie di uno stato $\rho$. Un apparato può misurarle singolarmente e conservare gli esiti classici. Un altro può conservare la prima copia fino all’arrivo della seconda e poi misurare un operatore sul sistema congiunto.}
+\TestoACQ{943.5}{565}{Per esempio, il valor medio dello scambio $S$ è $\tr[S(\rho\otimes\rho)]=\tr(\rho^2)$. Per autovalori $0{,}8,0{,}2$ si trova $0{,}64+0{,}04=0{,}68$. Questa semplice identità mostra quale dato diventi accessibile con una misura congiunta.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le separazioni di complessità campionaria dimostrate dagli autori richiedono compiti e classi di esperimenti precisati nel lavoro.}}
+\end{PaginaACQ}
+\note{Huang e colleghi studiano esperimenti nei quali il dato iniziale proviene da un sistema fisico.\par\medskip H.-Y. Huang et al.. Apprendimento da esperimenti. https://arxiv.org/abs/2112.00778}
+\end{frame}
+
+% SLIDE [m24-103] — Un processo di spostamento bosonico
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Un processo di spostamento bosonico}{m24.book103}
+\begin{frame}[label=m24-103]{Un processo di spostamento bosonico}
+\begin{PaginaACQ}
+\IntestazioneACQ{103}
+\TitoloACQ{Nell’esperimento fotonico di Liu e colleghi l’oggetto da apprendere è una distribuzione di spostamenti di modi bosonici.}
+\TestoACQ{334.5}{563}{Una quadratura del campo ottico può subire uno spostamento casuale. Confrontando il modo che attraversa il processo con un modo di riferimento correlato si può ridurre il contributo delle fluttuazioni alla lettura congiunta.}
+\TestoACQ{943.5}{565}{Gli autori studiano un processo su cento modi con circa cinque decibel di squeezing a due modi. Il confronto riguarda il numero di campioni richiesti per il compito di apprendimento definito nel lavoro e le operazioni ammesse senza entanglement.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il numero di modi ottici e il numero di qubit descrivono risorse fisiche differenti. Il modello di pagina 9 non fornisce una conversione fra i due.}}
+\end{PaginaACQ}
+\note{Nell’esperimento fotonico di Liu e colleghi l’oggetto da apprendere è una distribuzione di spostamenti di modi bosonici.\par\medskip Z.-H. Liu et al.. Spostamenti bosonici. https://arxiv.org/abs/2502.07770}
+\end{frame}
+
+% SLIDE [m24-104] — L’apprendimento con memoria rumorosa
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{L’apprendimento con memoria rumorosa}{m24.book104}
+\begin{frame}[label=m24-104]{L’apprendimento con memoria rumorosa}
+\begin{PaginaACQ}
+\IntestazioneACQ{104}
+\TitoloACQ{Seif e colleghi caratterizzano separatamente il rumore dei qubit ausiliari per mitigare gli errori della misura congiunta.}
+\TestoACQ{334.5}{563}{Nel loro studio distinguono una prova fra ipotesi, svolta fino a $64$ qubit, dalla caratterizzazione del rumore di strati di porte parallele, condotta fino a $16$ qubit di un processore superconduttore.}
+\TestoACQ{943.5}{565}{Il nostro scambio fra le etichette $I$ e $Z$ isola il meccanismo della correzione in un caso elementare. Per valutare l’esperimento su molti qubit occorre esaminare quali autovalori del processo siano accessibili e quanto rumore si amplifichi nel recuperarli.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le diecimila repliche di pagina 51 verificano un modello didattico. I risultati sull’hardware sono quelli riportati dagli autori.}}
+\end{PaginaACQ}
+\note{Seif e colleghi caratterizzano separatamente il rumore dei qubit ausiliari per mitigare gli errori della misura congiunta.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-105] — Le stringhe di errore su più qubit
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Le stringhe di errore su più qubit}{m24.book105}
+\begin{frame}[label=m24-105]{Le stringhe di errore su più qubit}
+\begin{PaginaACQ}
+\IntestazioneACQ{105}
+\TitoloACQ{Indichiamo con $P$ una stringa di $n$ matrici scelte fra $I,X,Y,Z$. Trascuriamo la fase globale.}
+\TestoACQ{373}{640}{Assegniamo alla stringa probabilità $p_P$. Il canale agisce secondo $\mathcal E(\rho)=\sum_Pp_P P\rho P$. Per due qubit ci sono $4^2=16$ etichette. Si possono assegnare pesi anche a errori correlati sui due siti.}
+\Grafico{m24:strings}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Assumiamo indipendenza fra usi successivi del canale. I fattori di una stessa stringa possono essere correlati fra loro.}}
+\end{PaginaACQ}
+\note{Indichiamo con $P$ una stringa di $n$ matrici scelte fra $I,X,Y,Z$. Trascuriamo la fase globale.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-106] — Gli autovalori del canale
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Gli autovalori del canale}{m24.book106}
+\begin{frame}[label=m24-106]{Gli autovalori del canale}
+\begin{PaginaACQ}
+\IntestazioneACQ{106}
+\TitoloACQ{Per una stringa di prova $Q$ definiamo $\chi_Q(P)=+1$ se le due stringhe commutano e $-1$ altrimenti.}
+\TestoACQ{334.5}{563}{Ogni coppia di fattori che anticommuta introduce un segno meno. Con $P=XZ$ e $Q=ZX$ i cambi di segno sono due, quindi $\chi_Q(P)=+1$. Con $Q=ZI$ ne rimane uno solo e il segno è negativo.}
+\TestoACQ{943.5}{565}{Poiché $P^2=I$, abbiamo $PQP=\chi_Q(P)Q$. Per linearità $\mathcal E(Q)=\lambda_Q Q$, con $\lambda_Q=\sum_Pp_P\chi_Q(P)$. Il canale è diagonale nella base degli operatori di Pauli.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’autovalore dell’identità è la somma di tutte le probabilità e vale uno.}}
+\end{PaginaACQ}
+\note{Per una stringa di prova $Q$ definiamo $\chi_Q(P)=+1$ se le due stringhe commutano e $-1$ altrimenti.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-107] — Una distribuzione con errori correlati
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Una distribuzione con errori correlati}{m24.book107}
+\begin{frame}[label=m24-107]{Una distribuzione con errori correlati}
+\begin{PaginaACQ}
+\IntestazioneACQ{107}
+\TitoloACQ{Su due siti prendiamo $p_{II}=0{,}80$, $p_{XI}=0{,}05$, $p_{IX}=0{,}05$ e $p_{XX}=0{,}10$, con gli altri pesi nulli.}
+\TestoACQ{334.5}{563}{Per $ZI$ si inverte il segno quando il primo fattore è $X$, con probabilità $0{,}15$. Anche per $IZ$ la probabilità è $0{,}15$. Per $ZZ$ i due errori simultanei si cancellano e rimangono i due errori singoli.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule $Q$&$P(-)$&$\lambda_Q$\\\midrule $ZI$&$0{,}15$&$0{,}70$\\$IZ$&$0{,}15$&$0{,}70$\\$ZZ$&$0{,}10$&$0{,}80$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il prodotto delle medie locali vale $0{,}70^2=0{,}49$, mentre la media del prodotto vale $0{,}80$. Il divario misura la dipendenza fra i segni.}}
+\end{PaginaACQ}
+\note{Su due siti prendiamo $p_{II}=0{,}80$, $p_{XI}=0{,}05$, $p_{IX}=0{,}05$ e $p_{XX}=0{,}10$, con gli altri pesi nulli.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-108] — L’inversione dei segni di commutazione
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{L’inversione dei segni di commutazione}{m24.book108}
+\begin{frame}[label=m24-108]{L’inversione dei segni di commutazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{108}
+\TitoloACQ{Per una sola posizione le quattro righe dei segni, compresa quella dell’identità, hanno norma quadrata quattro e sono ortogonali.}
+\TestoACQ{334.5}{563}{Su $n$ posizioni il prodotto interno delle righe si fattorizza. Perciò $\sum_Q\chi_Q(P)\chi_Q(P')=4^n\delta_{PP'}$. Moltiplicando la formula di pagina 106 per $\chi_Q(P')$ e sommando su $Q$ otteniamo l’inversa.}
+\TestoACQ{943.5}{565}{Il peso cercato è $p_{P'}=4^{-n}\sum_Q\chi_Q(P')\lambda_Q$. Per un qubit $p_Z=(1-\lambda_X-\lambda_Y+\lambda_Z)/4$. L’esempio dà $(1-0{,}70-0{,}50+0{,}60)/4=0{,}10$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La trasformazione è invertibile. Un limite sugli errori dei singoli autovalori richiede un ulteriore calcolo per controllare una distanza fra distribuzioni.}}
+\end{PaginaACQ}
+\note{Per una sola posizione le quattro righe dei segni, compresa quella dell’identità, hanno norma quadrata quattro e sono ortogonali.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-109] — Una lettura con n coppie di Bell
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Una lettura con n coppie di Bell}{m24.book109}
+\begin{frame}[label=m24-109]{Una lettura con n coppie di Bell}
+\begin{PaginaACQ}
+\IntestazioneACQ{109}
+\TitoloACQ{Prepariamo una coppia per ogni sito, tratteniamo $n$ riferimenti e inviamo insieme gli altri $n$ qubit attraverso il canale.}
+\TestoACQ{373}{640}{La stringa di Pauli agisce localmente su ciascuna coppia. Per il calcolo di pagina 29, le letture di Bell restituiscono l’intera stringa $P$ con probabilità $p_P$. Basta poi calcolare $\chi_Q(P)$ per ogni $Q$ di interesse.}
+\Grafico{m24:parallel}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Un solo uso di un canale a $n$ qubit fornisce un campione della stringa. Il circuito richiede anche $n$ qubit di memoria ideale.}}
+\end{PaginaACQ}
+\note{Prepariamo una coppia per ogni sito, tratteniamo $n$ riferimenti e inviamo insieme gli altri $n$ qubit attraverso il canale.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-110] — Un limite di precisione simultaneo
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Un limite di precisione simultaneo}{m24.book110}
+\begin{frame}[label=m24-110]{Un limite di precisione simultaneo}
+\begin{PaginaACQ}
+\IntestazioneACQ{110}
+\TitoloACQ{Per un $Q$ fissato, la media di $N$ segni indipendenti in $[-1,1]$ stima $\lambda_Q$ senza distorsione.}
+\TestoACQ{334.5}{563}{La disuguaglianza di Hoeffding limita la probabilità di errore assoluto maggiore di $\varepsilon$ con $2e^{-N\varepsilon^2/2}$. Il denominatore due deriva dall’ampiezza due dell’intervallo dei segni.}
+\TestoACQ{943.5}{565}{Sommando le probabilità di insuccesso per $4^n-1$ stringhe non banali otteniamo un limite valido anche se le stime sono dipendenti. Per restare sotto $\delta$ basta \[N\ge\frac{2}{\varepsilon^2}\ln\frac{2(4^n-1)}{\delta}.\]}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il numero di etichette compare dentro il logaritmo perché la stessa stringa osservata permette di calcolare molti segni.}}
+\end{PaginaACQ}
+\note{Per un $Q$ fissato, la media di $N$ segni indipendenti in $[-1,1]$ stima $\lambda_Q$ senza distorsione.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-111] — Il numero di usi e il numero di risultati
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Il numero di usi e il numero di risultati}{m24.book111}
+\begin{frame}[label=m24-111]{Il numero di usi e il numero di risultati}
+\begin{PaginaACQ}
+\IntestazioneACQ{111}
+\TitoloACQ{Fissiamo $\varepsilon=0{,}10$ e $\delta=0{,}05$. Per quattro siti il numero di autovalori da stimare è $4^4-1=255$.}
+\TestoACQ{334.5}{563}{La formula dà $200\ln(2\cdot255/0{,}05)=200\ln(10200)\simeq1846{,}03$. Arrotondando per eccesso scegliamo $1847$ usi. Su otto siti la stessa garanzia richiede $2956$ usi.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule $n$&$4^n-1$&$N$\\\midrule $1$&$3$&$958$\\$2$&$15$&$1280$\\$4$&$255$&$1847$\\$8$&$65535$&$2956$\\$16$&$4294967295$&$5174$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il conteggio riguarda un limite sufficiente sugli usi del canale. Elencare tutte le stime a otto siti richiede comunque $65535$ numeri.}}
+\end{PaginaACQ}
+\note{Fissiamo $\varepsilon=0{,}10$ e $\delta=0{,}05$. Per quattro siti il numero di autovalori da stimare è $4^4-1=255$.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-112] — Il limite per gli esperimenti senza ausiliari
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Il limite per gli esperimenti senza ausiliari}{m24.book112}
+\begin{frame}[label=m24-112]{Il limite per gli esperimenti senza ausiliari}
+\begin{PaginaACQ}
+\IntestazioneACQ{112}
+\TitoloACQ{Chen, Zhou, Seif e Jiang considerano la stima simultanea degli autovalori di un canale di Pauli arbitrario.}
+\TestoACQ{334.5}{563}{Il teorema 3 del lavoro richiede alta probabilità di successo per tutti gli autovalori con errore assoluto al più $1/2$. Per protocolli senza qubit ausiliari, anche adattivi e con più applicazioni fra le misure, fornisce un limite inferiore $\Omega(2^{n/3})$ sul numero di turni di misura.}
+\TestoACQ{943.5}{565}{Ogni turno richiede almeno un uso. Con $n$ ausiliari ideali, pagina 110 dà invece un numero di usi lineare in $n$ a precisione e confidenza fissate. Qui l’argomento comprende un vincolo valido per un’intera classe concorrente.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il limite inferiore è asintotico e riguarda un compito simultaneo. Non determina il numero minimo di prove per stimare il solo $p_Z$ di un qubit.}}
+\end{PaginaACQ}
+\note{Chen, Zhou, Seif e Jiang considerano la stima simultanea degli autovalori di un canale di Pauli arbitrario.\par\medskip S. Chen, S. Zhou, A. Seif, L. Jiang. Stima dei canali di Pauli. https://arxiv.org/abs/2108.08488}
+\end{frame}
+
+% SLIDE [m24-113] — La durata di una singola prova
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{La durata di una singola prova}{m24.book113}
+\begin{frame}[label=m24-113]{La durata di una singola prova}
+\begin{PaginaACQ}
+\IntestazioneACQ{113}
+\TitoloACQ{Torniamo al problema di pagina 34. Supponiamo che una prova locale costi un’unità di tempo e una prova di Bell ne costi $c$.}
+\TestoACQ{373}{640}{Con un tempo totale $T$ trascuriamo gli arrotondamenti e usiamo $T$ sonde locali oppure $T/c$ coppie. Per la ripartizione uniforme le varianze sono $0{,}35625/T$ e $0{,}09c/T$ con memoria ideale.}
+\Grafico{m24:timing}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A parità di tempo la misura ideale è più precisa quando $c<0{,}35625/0{,}09\simeq3{,}96$. Il costo relativo delle prove può cambiare la conclusione.}}
+\end{PaginaACQ}
+\note{Torniamo al problema di pagina 34. Supponiamo che una prova locale costi un’unità di tempo e una prova di Bell ne costi $c$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-114] — Il tempo disponibile con memoria rumorosa
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Il tempo disponibile con memoria rumorosa}{m24.book114}
+\begin{frame}[label=m24-114]{Il tempo disponibile con memoria rumorosa}
+\begin{PaginaACQ}
+\IntestazioneACQ{114}
+\TitoloACQ{Con rumore al tre per cento e calibrazione nota la varianza della stima corretta è circa $0{,}116347c/T$.}
+\TestoACQ{334.5}{563}{La soglia per il costo diventa $0{,}35625/0{,}116347\simeq3{,}06$. Con $T=2400$ e $c=3$ possiamo effettuare $800$ misure di Bell, con errore standard circa $0{,}01206$. Le $2400$ sonde locali danno $0{,}01218$.}
+\TestoACQ{943.5}{565}{Se $c=4$, restano $600$ coppie e l’errore standard corretto sale a $0{,}01393$. Il confronto si inverte. In entrambe le situazioni abbiamo supposto disponibile la calibrazione senza sottrarre tempo al bilancio.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per confrontare dispositivi reali occorre misurare le durate e stabilire quante volte si possa riutilizzare la stessa calibrazione.}}
+\end{PaginaACQ}
+\note{Con rumore al tre per cento e calibrazione nota la varianza della stima corretta è circa $0{,}116347c/T$.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-115] — La verifica su dati indipendenti
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{La verifica su dati indipendenti}{m24.book115}
+\begin{frame}[label=m24-115]{La verifica su dati indipendenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{115}
+\TitoloACQ{Per chiudere il confronto fissiamo prima della prova una quantità che ciascun modello dovrà prevedere.}
+\TestoACQ{334.5}{563}{Per il canale di Pauli stimato a pagina 19 la probabilità di inversione in base $X$ è $0{,}045+0{,}115=0{,}16$. Su cinquecento nuove preparazioni prevediamo $80$ inversioni, con scarto tipo condizionato $\sqrt{500(0{,}16)(0{,}84)}\simeq8{,}20$.}
+\TestoACQ{943.5}{565}{Questa prova verifica la stabilità del dato già misurato. Per controllare una coerenza trascurata conviene invece aggiungere una base diversa in uscita, come a pagina 61. La nuova osservazione deve poter smentire l’ipotesi fisica che si intende controllare.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Separare addestramento e prova protegge dalla selezione sui dati. La scelta di una sonda informativa protegge dalle ambiguità del modello.}}
+\end{PaginaACQ}
+\note{Per chiudere il confronto fissiamo prima della prova una quantità che ciascun modello dovrà prevedere.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-116] — Esercizio 8. Il tempo della calibrazione
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Esercizio 8. Il tempo della calibrazione}{m24.book116}
+\begin{frame}[label=m24-116]{Esercizio 8. Il tempo della calibrazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{116}
+\TitoloACQ{Disponiamo di $2400$ unità di tempo. Ogni misura locale costa uno, una coppia di Bell costa tre e una calibrazione costa uno.}
+\TestoACQ{334.5}{563}{Con memoria al tre per cento riserviamo $300$ unità alla calibrazione. Calcolare quante coppie rimangano e stimare l’errore standard complessivo con i coefficienti di pagina 53. Confrontarlo con la strategia locale bilanciata.}
+\TestoACQ{943.5}{565}{Ripetere il confronto se la calibrazione è già disponibile e stabile. Indicare quale osservazione indipendente potrebbe far dubitare della sua validità e precisare quale vantaggio si sta valutando.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Distinguere il costo per uso dal numero totale di usi.\quad \hyperlink{m24-117}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Disponiamo di $2400$ unità di tempo. Ogni misura locale costa uno, una coppia di Bell costa tre e una calibrazione costa uno.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% SLIDE [m24-117] — Soluzione 8. Il confronto a tempo fissato
+\renewcommand{\ParteCorrente}{IL VANTAGGIO QUANTISTICO}
+\pdfbookmark[1]{Soluzione 8. Il confronto a tempo fissato}{m24.book117}
+\begin{frame}[label=m24-117]{Soluzione 8. Il confronto a tempo fissato}
+\begin{PaginaACQ}
+\IntestazioneACQ{117}
+\TitoloACQ{Dopo la calibrazione rimangono $(2400-300)/3=700$ coppie. Per la stima corretta sommiamo due contributi alla varianza.}
+\TestoACQ{334.5}{563}{La radice di $0{,}116347/700+0{,}011856/300$ è circa $0{,}01434$. Il protocollo locale dà $0{,}01218$ e risulta più preciso. Con calibrazione già disponibile le coppie diventano $800$ e l’errore standard scende a $0{,}01206$.}
+\TestoACQ{943.5}{565}{Una nuova serie di misure sulla sola memoria, dopo lo stesso tempo di attesa, può rivelare una deriva di $r$. Il confronto riguarda la precisione ottenibile in un tempo stabilito, alle condizioni di costo e stabilità specificate.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Dalla parità sul quadrato all’apprendimento dei canali, la conclusione dipende dai dati accessibili e dalla previsione che chiediamo di verificare.\quad \hyperlink{m24-116}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Dopo la calibrazione rimangono $(2400-300)/3=700$ coppie. Per la stima corretta sommiamo due contributi alla varianza.\par\medskip A. Seif et al.. Memoria rumorosa. https://www.nature.com/articles/s41467-026-75553-0}
+\end{frame}
+
+% CAPITOLO 09 — CONSULTAZIONE
+
+% SLIDE [m24-118] — Guida alla lettura
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[0]{Guida alla lettura}{m24.book118}
+\begin{frame}[label=m24-118]{Guida alla lettura}
+\begin{PaginaACQ}
+\IntestazioneACQ{118}
+\TitoloACQ{Le probabilità sono arrotondate dopo i calcoli. Per la dinamica usiamo angoli in radianti e $\hbar=1$.}
+\TestoACQ{334.5}{563}{Con le \hyperlink{m24-016}{\mbox{\blu{sonde locali}}} stimiamo tre inversioni. La \hyperlink{m24-028}{\mbox{\blu{sonda di Bell}}} rivela una stringa di errore, purché teniamo conto del \hyperlink{m24-040}{\mbox{\blu{rumore della memoria}}}.}
+\TestoACQ{943.5}{565}{\hyperlink{m24-055}{\mbox{\blu{Lo stato di Choi}}} descrive il processo. La \hyperlink{m24-079}{\mbox{\blu{frequenza ignota}}} richiede una scelta dei tempi. Il \hyperlink{m24-098}{\mbox{\blu{confronto finale}}} collega la precisione alle risorse.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il quaderno riproduce le simulazioni di pagina 51. I dati sperimentali citati appartengono agli studi di pagina 120.}}
+\end{PaginaACQ}
+\note{Le probabilità sono arrotondate dopo i calcoli. Per la dinamica usiamo angoli in radianti e $\hbar=1$.\par\medskip Processi quantistici e vantaggio computazionale}
+\end{frame}
+
+% SLIDE [m24-119] — Esercizi e soluzioni
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Esercizi e soluzioni}{m24.book119}
+\begin{frame}[label=m24-119]{Esercizi e soluzioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{119}
+\TitoloACQ{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m24-014}{\mbox{\blu{Esercizio 1}}}\hfill \hyperlink{m24-015}{\mbox{\blu{Soluzione p. 15}}}\par\smallskip \strut \hyperlink{m24-026}{\mbox{\blu{Esercizio 2}}}\hfill \hyperlink{m24-027}{\mbox{\blu{Soluzione p. 27}}}\par\smallskip \strut \hyperlink{m24-038}{\mbox{\blu{Esercizio 3}}}\hfill \hyperlink{m24-039}{\mbox{\blu{Soluzione p. 39}}}\par\smallskip \strut \hyperlink{m24-053}{\mbox{\blu{Esercizio 4}}}\hfill \hyperlink{m24-054}{\mbox{\blu{Soluzione p. 54}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m24-065}{\mbox{\blu{Esercizio 5}}}\hfill \hyperlink{m24-066}{\mbox{\blu{Soluzione p. 66}}}\par\smallskip \strut \hyperlink{m24-077}{\mbox{\blu{Esercizio 6}}}\hfill \hyperlink{m24-078}{\mbox{\blu{Soluzione p. 78}}}\par\smallskip \strut \hyperlink{m24-096}{\mbox{\blu{Esercizio 7}}}\hfill \hyperlink{m24-097}{\mbox{\blu{Soluzione p. 97}}}\par\smallskip \strut \hyperlink{m24-116}{\mbox{\blu{Esercizio 8}}}\hfill \hyperlink{m24-117}{\mbox{\blu{Soluzione p. 117}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m24-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.\par\medskip Processi quantistici e vantaggio computazionale}
+\end{frame}
+
+% SLIDE [m24-120] — Fonti e approfondimenti
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Fonti e approfondimenti}{m24.book120}
+\begin{frame}[label=m24-120]{Fonti e approfondimenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{120}
+\TitoloACQ{I collegamenti rimandano agli articoli. I quaderni allegati riproducono i calcoli degli esempi.}
+\TestoACQ{334.5}{563}{{\Corpo{23}S. Chen, S. Zhou, A. Seif, L. Jiang\par\href{https://arxiv.org/abs/2108.08488}{\blu{Stima dei canali di Pauli}}}\par\smallskip {\Corpo{23}A. Seif et al.\par\href{https://www.nature.com/articles/s41467-026-75553-0}{\blu{Memoria rumorosa}}}\par\smallskip {\Corpo{23}J. B. Altepeter et al.\par\href{https://arxiv.org/abs/quant-ph/0303038}{\blu{Tomografia con un riferimento}}}\par\smallskip {\Corpo{23}M. F. Sacchi\par\href{https://arxiv.org/abs/quant-ph/0009104}{\blu{Massima verosimiglianza}}}}
+\TestoACQ{943.5}{565}{{\Corpo{23}T. J. Evans, R. Harper, S. T. Flammia\par\href{https://arxiv.org/abs/1912.07636}{\blu{Stima bayesiana di Hamiltoniane}}}\par\smallskip {\Corpo{23}J. Bowles, S. Ahmed, M. Schuld\par\href{https://arxiv.org/abs/2403.07059}{\blu{Confronti su dati classici}}}\par\smallskip {\Corpo{23}H.-Y. Huang et al.\par\href{https://arxiv.org/abs/2112.00778}{\blu{Apprendimento da esperimenti}}}\par\smallskip {\Corpo{23}Z.-H. Liu et al.\par\href{https://arxiv.org/abs/2502.07770}{\blu{Spostamenti bosonici}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m24-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{I collegamenti rimandano agli articoli. I quaderni allegati riproducono i calcoli degli esempi.\par\medskip Processi quantistici e vantaggio computazionale}
+\end{frame}
+
+\end{document}
