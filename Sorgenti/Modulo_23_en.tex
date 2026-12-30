@@ -1,0 +1,1856 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+% Mantieni in memoria solo i disegni di questo modulo dopo la lettura dell'archivio.
+% Keep only this module's graphics in memory after reading the shared archive.
+\begingroup
+\def\ACQGraficiVentitre{}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\def\ConservaComando#1{\global\let#1#1}
+\ConservaComando\Lingua
+\ConservaComando\Virgola
+\ConservaComando\Grafico
+\foreach \chiave in {plane,matrices,decide,many,mix,bloch,project,basis,settings,counts,zero,split,bellread,noise,random,invert,moments,weight,fidelity,threshold,errors,median,code,cnot,fout,encoder,curve,words,xpar,access,tree,angle,rule,ring,column,abs,second,binder,rates,test}{%
+  \expandafter\ConservaComando\csname grafico@m23:\chiave\endcsname}
+\endgroup
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{23}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell’angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{805}{677}{18}{azzurro}{\hyperlink{m23-003}{Contents}\qquad\hyperlink{m23-118}{Guide}}
+  \Scrivi[center]{1018}{677}{18}{azzurro}{\hyperlink{m23-119}{Exercises}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{m23-120}{Sources}}}
+\newcommand{\TitoloACQ}[1]{%
+  \Scrivi{50}{125}{48}{chiaro}{\TitoliACQ\adjustbox{max width=1170\ACQu}{\insertframetitle}}
+  \Scrivi{51}{183}{26}{secondario}{\adjustbox{max width=1170\ACQu}{#1}}}
+% Ogni riga ha uno strut di altezza esplicita, in unità della griglia.
+\newcolumntype{K}[1]{w{c}{#1\ACQu}}
+\newcommand{\Riga}[1]{\rule[-\dimexpr#1\ACQu/2-0.34em\relax]{0pt}{#1\ACQu}}
+\newcommand{\Voce}[1]{\textbf{\textcolor{chiaro}{#1}}}
+\newcommand{\Valore}[1]{\cellcolor{fondoA}\textcolor{azzurro}{#1}}
+\newcommand{\ValoreB}[1]{\cellcolor{fondoB}\textcolor{ambra}{#1}}
+\newcommand{\Colonna}[1]{{\Corpo{22.33}\bfseries\color{secondario}#1}}
+% \Tabella{x}{y}{corpo}{specifica colonne}{righe}
+\newcommand{\Tabella}[5]{%
+  \node[anchor=north west,font={\sffamily\Corpo{#3}},text=testo] at (#1,#2) {%
+    \setlength{\tabcolsep}{0pt}\setlength{\arrayrulewidth}{1.4\ACQu}%
+    \arrayrulecolor{griglia}\renewcommand{\arraystretch}{0.5}%
+    \begin{tabular}{#4}\hline #5\end{tabular}};}
+
+\newcommand{\TestoACQ}[3]{%
+  \node[anchor=center] at (#1,380) {\adjustbox{max totalheight=313\ACQu,max width=#2\ACQu}{%
+  \begin{minipage}{#2\ACQu}\raggedright\sffamily\color{testo}\Corpo{26}%
+  \setlength{\parskip}{1.7pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}\setlength{\arraycolsep}{3pt}%
+  #3\end{minipage}}};}
+\setbeameroption{hide notes}
+
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\tr}{\operatorname{Tr}}
+\newcommand{\blu}[1]{\textcolor{azzurro}{#1}}
+\newcommand{\oro}[1]{\textcolor{ambra}{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Damp}{\mathcal A}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\HH}{h_2}
+\newcommand{\lgd}{\log_2}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\Bell}{\Phi^+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\td}{\tfrac12\!}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Learning from quantum states},pdfauthor={Marzio De Corato, Danilo Bruschi},pdfsubject={Ars Computandi Quantica / Module 23},pdflang={en-US}}
+\begin{document}
+% SLIDE [m23-001] — Learning from quantum states
+\pdfbookmark[0]{Learning from quantum states}{m23.book1}
+\begin{frame}[label=m23-001]{Learning from quantum states}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 23\quad/\quad QUANTUM MACHINE LEARNING}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{870}{181}{345}
+\Scrivi{51}{275}{42}{chiaro}{\TitoliACQ Learning from\\\TitoliACQ \textcolor{azzurro}{quantum states}}
+\Scrivi{55}{442}{30}{testo}{From Bell pairs to spin chains}
+\Scrivi{55}{504}{24}{secondario}{Quantum and Post-Quantum Computing}
+\Scrivi{55}{555}{22}{azzurro}{\hyperlink{m23-003}{Module contents}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato and Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\note{Learning from quantum states}
+\end{frame}
+
+% CAPITOLO 01 — CHOOSING A SOURCE
+
+% SLIDE [m23-002] — Two sources with identical frequencies
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[0]{Two sources with identical frequencies}{m23.book2}
+\begin{frame}[label=m23-002]{Two sources with identical frequencies}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\TitoloACQ{At the end of Module 22 two sources gave the same bit pairs in the computational basis.}
+\TestoACQ{373}{640}{In the correlation plane the horizontal coordinate is the mean of $ZZ$ and the vertical coordinate is the mean of $XX$. The mixture and the Bell state share a horizontal coordinate. To separate them we need another measurement axis.}
+\Grafico{m23:plane}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We first choose between two known sources and then estimate a property whose value is unknown.}}
+\end{PaginaACQ}
+\note{At the end of Module 22 two sources gave the same bit pairs in the computational basis.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-003] — Module contents
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{Module contents}{m23.book3}
+\begin{frame}[label=m23-003]{Module contents}
+\begin{PaginaACQ}
+\IntestazioneACQ{3}
+\TitoloACQ{We start with two sources producing identical strings and work toward the classification of phases.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m23-002}{\mbox{\blu{02  Choosing a source}}}\par\smallskip \strut \hyperlink{m23-016}{\mbox{\blu{16  State tomography}}}\par\smallskip \strut \hyperlink{m23-028}{\mbox{\blu{28  Targeted measurements}}}\par\smallskip \strut \hyperlink{m23-040}{\mbox{\blu{40  Classical shadows}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m23-055}{\mbox{\blu{55  Estimation from samples}}}\par\smallskip \strut \hyperlink{m23-067}{\mbox{\blu{67  Compression}}}\par\smallskip \strut \hyperlink{m23-079}{\mbox{\blu{79  Many-spin correlations}}}\par\smallskip \strut \hyperlink{m23-098}{\mbox{\blu{98  Phases of matter}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m23-118}{\mbox{\blu{Reading guide}}}\qquad \hyperlink{m23-119}{\mbox{\blu{Exercises and solutions}}}\qquad \hyperlink{m23-120}{\mbox{\blu{References}}}}}
+\end{PaginaACQ}
+\note{We start with two sources producing identical strings and work toward the classification of phases.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-004] — The two preparations
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{The two preparations}{m23.book4}
+\begin{frame}[label=m23-004]{The two preparations}
+\begin{PaginaACQ}
+\IntestazioneACQ{4}
+\TitoloACQ{Order the basis as $\ket{00},\ket{01},\ket{10},\ket{11}$. The first bit corresponds to the top wire.}
+\TestoACQ{334.5}{563}{The first source emits $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$. Its projector $B_+$ contains two diagonal terms of weight $1/2$ and two cross terms of equal magnitude.}
+\TestoACQ{943.5}{565}{The other source selects a string by tossing a fair coin. Its state is $\sigma=(\proj{00}+\proj{11})/2$. Averaging over coin tosses produces no cross terms.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Assume independent copies of the same preparation and equal prior probabilities for the sources.}}
+\end{PaginaACQ}
+\note{Order the basis as $\ket{00},\ket{01},\ket{10},\ket{11}$. The first bit corresponds to the top wire.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-005] — Locating the coherences
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{Locating the coherences}{m23.book5}
+\begin{frame}[label=m23-005]{Locating the coherences}
+\begin{PaginaACQ}
+\IntestazioneACQ{5}
+\TitoloACQ{A measurement in the computational basis reads only diagonal entries of the density matrix.}
+\TestoACQ{373}{640}{Both sources give probabilities $1/2,0,0,1/2$. Colored cells equal $1/2$ and dark cells equal zero. Rows and columns follow the order on page 4.}
+\Grafico{m23:matrices}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Any number of readouts in this basis alone leaves the two data distributions identical.}}
+\end{PaginaACQ}
+\note{A measurement in the computational basis reads only diagonal entries of the density matrix.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-006] — The difference between the states
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{The difference between the states}{m23.book6}
+\begin{frame}[label=m23-006]{The difference between the states}
+\begin{PaginaACQ}
+\IntestazioneACQ{6}
+\TitoloACQ{Set $\Delta=B_+-\sigma$. The diagonal terms cancel, leaving the two entries connecting $00$ and $11$.}
+\TestoACQ{334.5}{563}{In the plane spanned by these vectors the matrix is $\mat{0&1/2\\1/2&0}$. Swapping the two components and halving them gives eigenvalues $1/2$ for the sum and $-1/2$ for the difference.}
+\TestoACQ{943.5}{565}{The matrix vanishes on the remaining two vectors. The trace distance is therefore $\tfrac12\tr\lvert\Delta\rvert=(0.5+0.5+0+0)/2=0.5$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The Helstrom bound from Module 09 gives success probability $(1+0.5)/2=0.75$ on one copy.}}
+\end{PaginaACQ}
+\note{Set $\Delta=B_+-\sigma$. The diagonal terms cancel, leaving the two entries connecting $00$ and $11$.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-007] — Signs in the X basis
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{Signs in the X basis}{m23.book7}
+\begin{frame}[label=m23-007]{Signs in the X basis}
+\begin{PaginaACQ}
+\IntestazioneACQ{7}
+\TitoloACQ{Write $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$. The symbol $XX$ denotes $X\otimes X$.}
+\TestoACQ{334.5}{563}{In the sum $\ket{00}+\ket{11}$ the contributions from $\ket{+-}$ and $\ket{-+}$ have opposite signs and cancel. This leaves $\ket{++}$ and $\ket{--}$, each with amplitude $1/\sqrt2$ after normalization.}
+\TestoACQ{943.5}{565}{Each string in the mixture gives four amplitudes of magnitude $1/2$. Squaring them and averaging the two alternatives always gives $1/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The product of signs is positive with probability one for the pure state and $1/2$ for the mixture.}}
+\end{PaginaACQ}
+\note{Write $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$. The symbol $XX$ denotes $X\otimes X$.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-008] — A decision based on parity
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{A decision based on parity}{m23.book8}
+\begin{frame}[label=m23-008]{A decision based on parity}
+\begin{PaginaACQ}
+\IntestazioneACQ{8}
+\TitoloACQ{Choose the pure state when the signs agree and the mixture when they differ.}
+\TestoACQ{373}{640}{We always win for the pure state. For the mixture we win in two of four equally likely cases. The overall success probability is $(1/2)1+(1/2)(1/2)=3/4$.}
+\Grafico{m23:decide}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Measuring both signs locally and multiplying them attains the bound on page 6 for this pair.}}
+\end{PaginaACQ}
+\note{Choose the pure state when the signs agree and the mixture when they differ.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-009] — Several copies from the same source
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{Several copies from the same source}{m23.book9}
+\begin{frame}[label=m23-009]{Several copies from the same source}
+\begin{PaginaACQ}
+\IntestazioneACQ{9}
+\TitoloACQ{The source is selected just once. The choice holds for all $N$ preparations.}
+\TestoACQ{373}{640}{A single negative product rules out the ideal pure state. If all products are positive, the event has probability one for the pure state and $2^{-N}$ for the mixture. In that case choose the pure state.}
+\Grafico{m23:many}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Mean error is $2^{-N}/2$. For four copies it is $1/32$ and for eight it is $1/512$.}}
+\end{PaginaACQ}
+\note{The source is selected just once. The choice holds for all $N$ preparations.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-010] — The collective decision bound
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{The collective decision bound}{m23.book10}
+\begin{frame}[label=m23-010]{The collective decision bound}
+\begin{PaginaACQ}
+\IntestazioneACQ{10}
+\TitoloACQ{Define $\ket{\Phi^-}=(\ket{00}-\ket{11})/\sqrt2$ and denote its projector by $B_-$.}
+\TestoACQ{334.5}{563}{Adding $B_+$ and $B_-$ cancels the cross terms. We get $\sigma=(B_++B_-)/2$. Both hypotheses are diagonal in the same Bell basis.}
+\TestoACQ{943.5}{565}{For $N$ copies the mixture distributes its weight over $2^N$ orthogonal sequences. The only positive eigenvalue of the state difference is $1-2^{-N}$, on the all-plus sequence.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Optimal success is $[1+(1-2^{-N})]/2$. The rule on page 9 attains it.}}
+\end{PaginaACQ}
+\note{Define $\ket{\Phi^-}=(\ket{00}-\ket{11})/\sqrt2$ and denote its projector by $B_-$.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-011] — A continuous family of sources
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{A continuous family of sources}{m23.book11}
+\begin{frame}[label=m23-011]{A continuous family of sources}
+\begin{PaginaACQ}
+\IntestazioneACQ{11}
+\TitoloACQ{Let the weight of the minus sign vary and set $\rho_p=(1-p)B_++pB_-$, with $0\leq p\leq1$.}
+\TestoACQ{373}{640}{The previous hypotheses correspond to $p=0$ and $p=1/2$. In the plane of $00,11$ the diagonal remains $1/2$ and each coherence equals $[(1-p)-p]/2=(1-2p)/2$.}
+\Grafico{m23:mix}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For $p=0.10$ the coherences equal $0.40$. We now estimate a number instead of choosing between two hypotheses.}}
+\end{PaginaACQ}
+\note{Let the weight of the minus sign vary and set $\rho_p=(1-p)B_++pB_-$, with $0\leq p\leq1$.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-012] — Three correlations in the family
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{Three correlations in the family}{m23.book12}
+\begin{frame}[label=m23-012]{Three correlations in the family}
+\begin{PaginaACQ}
+\IntestazioneACQ{12}
+\TitoloACQ{For both Bell states $ZZ$ always gives $+1$. The product $XX$ swaps the two strings.}
+\TestoACQ{334.5}{563}{The swap preserves the sum and negates the difference. For $YY$ use $Y\ket0=i\ket1$ and $Y\ket1=-i\ket0$. Since $i^2=(-i)^2=-1$, the swap carries a minus sign.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule &$ XX $&$ YY $&$ ZZ $\\\midrule $ \Phi^+$&$+1$&$-1$&$+1$\\$\Phi^-$&$-1$&$+1$&$+1$\\$\rho_p$&$1-2p$&$2p-1$&$1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In the mixture with $p=0.10$ the means of $XX,YY,ZZ$ are $0.8$, $-0.8$ and $1$, respectively.}}
+\end{PaginaACQ}
+\note{For both Bell states $ZZ$ always gives $+1$. The product $XX$ swaps the two strings.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-013] — Estimation under a model
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{Estimation under a model}{m23.book13}
+\begin{frame}[label=m23-013]{Estimation under a model}
+\begin{PaginaACQ}
+\IntestazioneACQ{13}
+\TitoloACQ{Let $m$ be the mean of $XX$. In the family on page 11 we have $m=1-2p$, so $p=(1-m)/2$.}
+\TestoACQ{334.5}{563}{A negative product has probability $p$. If it occurs $9$ times in $100$ trials, the mean product is $(91-9)/100=0.82$. The estimate of $p$ is $(1-0.82)/2=0.09$.}
+\TestoACQ{943.5}{565}{An arbitrary source with mean $0.82$ might have a different correlation along $Z$. Inferring that $ZZ$ always gives one uses our preparation assumption in addition to the data.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The number of quantities we must measure depends on what we are willing to assume.}}
+\end{PaginaACQ}
+\note{Let $m$ be the mean of $XX$. In the family on page 11 we have $m=1-2p$, so $p=(1-m)/2$.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-014] — Exercise 1. Repeated observations of one source
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{Exercise 1. Repeated observations of one source}{m23.book14}
+\begin{frame}[label=m23-014]{Exercise 1. Repeated observations of one source}
+\begin{PaginaACQ}
+\IntestazioneACQ{14}
+\TitoloACQ{For the decision on page 9 we want mean error below one percent.}
+\TestoACQ{334.5}{563}{Find the smallest number of copies needed. Then find the posterior probability of the mixture when all products are positive, using that number of copies.}
+\TestoACQ{943.5}{565}{Compare the two numbers and explain which events enter their denominators. Assume again that the source is selected only once with equal priors.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Mean risk is computed before we know the outcome sequence.\quad \hyperlink{m23-015}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{For the decision on page 9 we want mean error below one percent.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-015] — Solution 1. Risk and conditional probability
+\renewcommand{\ParteCorrente}{CHOOSING A SOURCE}
+\pdfbookmark[1]{Solution 1. Risk and conditional probability}{m23.book15}
+\begin{frame}[label=m23-015]{Solution 1. Risk and conditional probability}
+\begin{PaginaACQ}
+\IntestazioneACQ{15}
+\TitoloACQ{With five copies the error is $1/64\simeq0.01563$. With six it is $1/128\simeq0.00781$. Six is the minimum.}
+\TestoACQ{334.5}{563}{The joint probability of selecting the mixture and seeing six positive products is $1/128$. The corresponding weight for the pure state is $1/2=64/128$. Six positive products therefore have probability $65/128$.}
+\TestoACQ{943.5}{565}{Conditioning on this sequence gives $(1/128)/(65/128)=1/65\simeq0.01538$. Mean risk also covers sequences with a negative sign, for which the decision is certain.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Without a short list of possible sources we must reconstruct more properties of the state.\quad \hyperlink{m23-014}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{With five copies the error is $1/64\simeq0.01563$. With six it is $1/128\simeq0.00781$. Six is the minimum.\par\medskip S. M. Barnett, S. Croke. State discrimination. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% CAPITOLO 02 — STATE TOMOGRAPHY
+
+% SLIDE [m23-016] — Single-qubit tomography
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[0]{Single-qubit tomography}{m23.book16}
+\begin{frame}[label=m23-016]{Single-qubit tomography}
+\begin{PaginaACQ}
+\IntestazioneACQ{16}
+\TitoloACQ{For a qubit the three Pauli means are the coordinates of the Bloch vector $r=(x,y,z)$.}
+\TestoACQ{373}{640}{Write $\rho=(I+xX+yY+zZ)/2$. Its trace is one. Since the coefficients are real and the Pauli matrices are Hermitian, the matrix is Hermitian. The plot shows the $y=0$ section and the example vector $(0.4,0,0.6)$.}
+\Grafico{m23:bloch}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Positivity requires the length of $r$ to be at most one.}}
+\end{PaginaACQ}
+\note{For a qubit the three Pauli means are the coordinates of the Bloch vector $r=(x,y,z)$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-017] — The eigenvalue constraint
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{The eigenvalue constraint}{m23.book17}
+\begin{frame}[label=m23-017]{The eigenvalue constraint}
+\begin{PaginaACQ}
+\IntestazioneACQ{17}
+\TitoloACQ{Each Pauli matrix squares to the identity and the three anticommute in pairs.}
+\TestoACQ{334.5}{563}{For $R=xX+yY+zZ$ the cross terms of $R^2$ cancel, for example $xy(XY+YX)=0$. This leaves $R^2=(x^2+y^2+z^2)I$. Since the trace is zero the eigenvalues are $\pm\norm r$.}
+\TestoACQ{943.5}{565}{The density matrix eigenvalues become $(1\pm\norm r)/2$. If $\norm r>1$ the smaller one is negative. At the boundary the spectrum is $1,0$ and the state is pure.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Frequencies obtained on separate copies need not satisfy this constraint.}}
+\end{PaginaACQ}
+\note{Each Pauli matrix squares to the identity and the three anticommute in pairs.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-018] — Three sets of measurements
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{Three sets of measurements}{m23.book18}
+\begin{frame}[label=m23-018]{Three sets of measurements}
+\begin{PaginaACQ}
+\IntestazioneACQ{18}
+\TitoloACQ{Take one hundred copies per axis and suppose we count $70,40,80$ positive outcomes along $X,Y,Z$.}
+\TestoACQ{334.5}{563}{Each mean sign is the difference of the counts divided by one hundred. We obtain $(70-30)/100=0.4$, $(40-60)/100=-0.2$ and $(80-20)/100=0.6$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $A$&$N_+$&$N_-$&$\langle A\rangle$\\\midrule $X$&$70$&$30$&$0.4$\\$Y$&$40$&$60$&$-0.2$\\$Z$&$80$&$20$&$0.6$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The squared norm is $0.16+0.04+0.36=0.56$. The three estimates define a physical state.}}
+\end{PaginaACQ}
+\note{Take one hundred copies per axis and suppose we count $70,40,80$ positive outcomes along $X,Y,Z$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-019] — Reconstructing the coherences
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{Reconstructing the coherences}{m23.book19}
+\begin{frame}[label=m23-019]{Reconstructing the coherences}
+\begin{PaginaACQ}
+\IntestazioneACQ{19}
+\TitoloACQ{In the computational basis the upper right entry is $(x-iy)/2$. The lower entry is its conjugate.}
+\TestoACQ{334.5}{563}{Using page 18 gives $(0.4+0.2i)/2=0.2+0.1i$. The diagonal consists of $(1+0.6)/2=0.8$ and $(1-0.6)/2=0.2$.}
+\TestoACQ{943.5}{565}{The matrix is $\mat{0.8&0.2+0.1i\\0.2-0.1i&0.2}$. Its determinant is $0.16-(0.04+0.01)=0.11$. The eigenvalues are about $0.87417$ and $0.12583$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The sign of the imaginary part depends on our convention for $Y$.}}
+\end{PaginaACQ}
+\note{In the computational basis the upper right entry is $(x-iy)/2$. The lower entry is its conjugate.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-020] — Frequencies outside the Bloch ball
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{Frequencies outside the Bloch ball}{m23.book20}
+\begin{frame}[label=m23-020]{Frequencies outside the Bloch ball}
+\begin{PaginaACQ}
+\IntestazioneACQ{20}
+\TitoloACQ{With ten copies per axis we instead observe $9,9,8$ positive results. The estimated vector is $(0.8,0.8,0.6)$.}
+\TestoACQ{373}{640}{The norm is $\sqrt{1.64}\simeq1.28062$ and the smaller eigenvalue is about $-0.14031$. Euclidean projection onto the disk in the illustrated section divides all coordinates by that norm.}
+\Grafico{m23:project}
+\Conclusione{\adjustbox{max width=1138\ACQu}{This gives approximately $(0.62470,0.62470,0.46852)$. Euclidean projection and maximum likelihood use different criteria.}}
+\end{PaginaACQ}
+\note{With ten copies per axis we instead observe $9,9,8$ positive results. The estimated vector is $(0.8,0.8,0.6)$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-021] — Density matrix coefficients
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{Density matrix coefficients}{m23.book21}
+\begin{frame}[label=m23-021]{Density matrix coefficients}
+\begin{PaginaACQ}
+\IntestazioneACQ{21}
+\TitoloACQ{For $n$ qubits the dimension is $d=2^n$. Count the real coordinates of a Hermitian matrix.}
+\TestoACQ{334.5}{563}{The diagonal contains $d$ real numbers. Above the diagonal there are $d(d-1)/2$ complex numbers with two real components each. Conjugation fixes the lower half.}
+\TestoACQ{943.5}{565}{The trace fixes one parameter, leaving $d+d(d-1)-1=d^2-1=4^n-1$. This count holds in the interior of state space. Two qubits give $16-1=15$ parameters.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Assuming a mixture of the two Bell phases reduces fifteen coordinates to one.}}
+\end{PaginaACQ}
+\note{For $n$ qubits the dimension is $d=2^n$. Count the real coordinates of a Hermitian matrix.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-022] — Pauli products as a basis
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{Pauli products as a basis}{m23.book22}
+\begin{frame}[label=m23-022]{Pauli products as a basis}
+\begin{PaginaACQ}
+\IntestazioneACQ{22}
+\TitoloACQ{Let $P,Q$ be strings of $n$ factors drawn from $I,X,Y,Z$. The matrix inner product is $\tr(P^\dagger Q)$.}
+\TestoACQ{373}{640}{For one wire equal matrices give trace two and distinct matrices give zero. The trace of a tensor product factors. Consequently $\tr(P^\dagger Q)=2^n\delta_{PQ}$.}
+\Grafico{m23:basis}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The $4^n$ orthogonal strings form a basis. The trace fixes the identity coefficient.}}
+\end{PaginaACQ}
+\note{Let $P,Q$ be strings of $n$ factors drawn from $I,X,Y,Z$. The matrix inner product is $\tr(P^\dagger Q)$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-023] — The inversion formula
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{The inversion formula}{m23.book23}
+\begin{frame}[label=m23-023]{The inversion formula}
+\begin{PaginaACQ}
+\IntestazioneACQ{23}
+\TitoloACQ{Write $\rho=\sum_P a_P P$. Multiplying by $Q$ and taking the trace gives $2^n a_Q=\tr(Q\rho)$.}
+\TestoACQ{334.5}{563}{For two qubits the normalization factor is $1/4$. The states on page 11 have maximally mixed marginals. Products of different axes have zero mean by symmetry and the real coherences of this family.}
+\TestoACQ{943.5}{565}{The three products on page 12 remain. For $p=0.10$ we find \[\rho_p=(II+0.8XX-0.8YY+ZZ)/4.\] The entry between $00$ and $11$ is $(0.8+0.8)/4=0.4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Between $01$ and $10$ the contributions from $XX$ and $YY$ cancel.}}
+\end{PaginaACQ}
+\note{Write $\rho=\sum_P a_P P$. Multiplying by $Q$ and taking the trace gives $2^n a_Q=\tr(Q\rho)$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-024] — Nine local settings
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{Nine local settings}{m23.book24}
+\begin{frame}[label=m23-024]{Nine local settings}
+\begin{PaginaACQ}
+\IntestazioneACQ{24}
+\TitoloACQ{On each copy choose a basis for each wire and keep both outcomes.}
+\TestoACQ{373}{640}{For setting $XY$ and signs $s,t$ we can estimate the means of $XI,IY,XY$ together using $s,t,st$. Repeating for the nine pairs of axes covers six local terms and nine correlations.}
+\Grafico{m23:settings}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Fifteen coefficients do not require fifteen separate groups of copies.}}
+\end{PaginaACQ}
+\note{On each copy choose a basis for each wire and keep both outcomes.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-025] — A correlation from four outcomes
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{A correlation from four outcomes}{m23.book25}
+\begin{frame}[label=m23-025]{A correlation from four outcomes}
+\begin{PaginaACQ}
+\IntestazioneACQ{25}
+\TitoloACQ{The sign projectors are $(I+sA)/2$ and $(I+tB)/2$, with $A,B$ Pauli matrices on distinct wires.}
+\TestoACQ{334.5}{563}{Expanding their tensor product and taking the expectation gives $P(s,t)=[1+s\langle AI\rangle+t\langle IB\rangle+st\langle AB\rangle]/4$. The local terms vanish here.}
+\TestoACQ{943.5}{565}{For $XX$ and $p=0.10$ each matching pair has weight $(1+0.8)/4=0.45$ and each mismatch has weight $(1-0.8)/4=0.05$. For $YY$ the weights switch. For $ZZ$ they are $1/2$ and zero.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For distinct axes each of the four outcomes has weight $1/4$ in this family.}}
+\end{PaginaACQ}
+\note{The sign projectors are $(I+sA)/2$ and $(I+tB)/2$, with $A,B$ Pauli matrices on distinct wires.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-026] — Exercise 2. A phase outside the model
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{Exercise 2. A phase outside the model}{m23.book26}
+\begin{frame}[label=m23-026]{Exercise 2. A phase outside the model}
+\begin{PaginaACQ}
+\IntestazioneACQ{26}
+\TitoloACQ{Consider $\ket{\chi}=(\ket{00}+i\ket{11})/\sqrt2$ prepared with the same phase every time.}
+\TestoACQ{334.5}{563}{Compute the means of $XX,YY,ZZ$ and compare them with those of the mixture $\sigma$. Then compute the mean of $XY$ using the action of $Y$ on page 12.}
+\TestoACQ{943.5}{565}{Identify a measurement that can reveal the failure of the one-parameter model. Distinguish matching three means from matching states.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The bra conjugates the second branch coefficient.\quad \hyperlink{m23-027}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Consider $\ket{\chi}=(\ket{00}+i\ket{11})/\sqrt2$ prepared with the same phase every time.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-027] — Solution 2. The imaginary phase contribution
+\renewcommand{\ParteCorrente}{STATE TOMOGRAPHY}
+\pdfbookmark[1]{Solution 2. The imaginary phase contribution}{m23.book27}
+\begin{frame}[label=m23-027]{Solution 2. The imaginary phase contribution}
+\begin{PaginaACQ}
+\IntestazioneACQ{27}
+\TitoloACQ{The swap by $XX$ gives $(i\ket{00}+\ket{11})/\sqrt2$. The inner product is $(i-i)/2=0$.}
+\TestoACQ{334.5}{563}{On the agreement subspace $YY$ is the negative of $XX$, so its mean is zero. For $ZZ$ both vectors have positive sign and the mean is one. All three values match the mixture.}
+\TestoACQ{943.5}{565}{However, $XY\ket{00}=i\ket{11}$ and $XY(i\ket{11})=i(-i)\ket{00}=\ket{00}$. The state is an eigenvector of $XY$ with eigenvalue one. The mixture has zero mean for this measurement.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A cross-axis setting can detect a failure of the assumptions used for targeted estimation.\quad \hyperlink{m23-026}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The swap by $XX$ gives $(i\ket{00}+\ket{11})/\sqrt2$. The inner product is $(i-i)/2=0$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% CAPITOLO 03 — TARGETED MEASUREMENTS
+
+% SLIDE [m23-028] — Choosing a measurement in advance
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[0]{Choosing a measurement in advance}{m23.book28}
+\begin{frame}[label=m23-028]{Choosing a measurement in advance}
+\begin{PaginaACQ}
+\IntestazioneACQ{28}
+\TitoloACQ{Fix $p=0.10$ and use all $900$ copies to estimate $m=\langle XX\rangle=0.8$.}
+\TestoACQ{373}{640}{If $K$ counts negative products, the sum of signs is $(900-K)-K=900-2K$. The sample mean is $\hat m=1-2K/900$.}
+\Grafico{m23:counts}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The expected value of $K$ is $90$. The observed count changes when we repeat the experiment.}}
+\end{PaginaACQ}
+\note{Fix $p=0.10$ and use all $900$ copies to estimate $m=\langle XX\rangle=0.8$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-029] — Standard error of a mean sign
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{Standard error of a mean sign}{m23.book29}
+\begin{frame}[label=m23-029]{Standard error of a mean sign}
+\begin{PaginaACQ}
+\IntestazioneACQ{29}
+\TitoloACQ{Let $S$ be the product of outcomes for one pair. Since $S^2=1$, its variance is $1-m^2$.}
+\TestoACQ{334.5}{563}{For $m=0.8$ we obtain $1-0.64=0.36$. Independence makes the variance of the sum additive. Dividing by the squared number of copies gives $900(0.36)/900^2=0.0004$.}
+\TestoACQ{943.5}{565}{The square root is $0.02$. For $\hat p=(1-\hat m)/2$ the standard deviation is half as large, namely $0.01$. The binomial formula $\sqrt{0.1(0.9)/900}$ gives the same value.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Standard error describes variation across repetitions, distinct from the error in one trial.}}
+\end{PaginaACQ}
+\note{Let $S$ be the product of outcomes for one pair. Since $S^2=1$, its variance is $1-m^2$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-030] — An interval from counts
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{An interval from counts}{m23.book30}
+\begin{frame}[label=m23-030]{An interval from counts}
+\begin{PaginaACQ}
+\IntestazioneACQ{30}
+\TitoloACQ{Suppose we observe $90$ negative products in $900$ trials. We estimate $\hat p=0.10$ and hence $\hat m=0.80$.}
+\TestoACQ{334.5}{563}{Use the normal approximation with a plug-in standard deviation. The $95\%$ half-width is about $1.96(0.02)=0.0392$. The interval for the mean is $[0.7608,0.8392]$.}
+\TestoACQ{943.5}{565}{Transforming the endpoints in reverse order gives the interval $p$ for $[0.0804,0.1196]$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The approximation can fail with few counts of either outcome. Zero negative products would give zero width.}}
+\end{PaginaACQ}
+\note{Suppose we observe $90$ negative products in $900$ trials. We estimate $\hat p=0.10$ and hence $\hat m=0.80$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-031] — No observed mismatches
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{No observed mismatches}{m23.book31}
+\begin{frame}[label=m23-031]{No observed mismatches}
+\begin{PaginaACQ}
+\IntestazioneACQ{31}
+\TitoloACQ{If none of the $N$ pairs yields a negative product, this observation has probability $(1-p)^N$.}
+\TestoACQ{373}{640}{For a one-sided $95\%$ upper limit after zero events, solve $(1-p)^N=0.05$. This gives $p_{\rm sup}=1-0.05^{1/N}$.}
+\Grafico{m23:zero}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With $N=100$ the upper limit is about $0.02951$. Positive probabilities are also compatible with the data.}}
+\end{PaginaACQ}
+\note{If none of the $N$ pairs yields a negative product, this observation has probability $(1-p)^N$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-032] — Dividing the copies
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{Dividing the copies}{m23.book32}
+\begin{frame}[label=m23-032]{Dividing the copies}
+\begin{PaginaACQ}
+\IntestazioneACQ{32}
+\TitoloACQ{Suppose we want to check each of the three correlations independently of the model prediction.}
+\TestoACQ{373}{640}{Divide $900$ copies into three groups of $300$ and measure $XX,YY,ZZ$. The first two means have standard error $\sqrt{0.36/300}\simeq0.03464$. For the third the error is zero in the ideal model.}
+\Grafico{m23:split}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Compared with measuring only $XX$, we can also check the other two predictions.}}
+\end{PaginaACQ}
+\note{Suppose we want to check each of the three correlations independently of the model prediction.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-033] — Compatibility of the three products
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{Compatibility of the three products}{m23.book33}
+\begin{frame}[label=m23-033]{Compatibility of the three products}
+\begin{PaginaACQ}
+\IntestazioneACQ{33}
+\TitoloACQ{On each wire $X$ and $Y$ anticommute. Across two wires the two sign changes cancel.}
+\TestoACQ{334.5}{563}{Since $XY=iZ$ for matrices on the same wire, $(X\otimes X)(Y\otimes Y)=-Z\otimes Z$. Reversing the order introduces the factor $-i$ twice and produces the same result.}
+\TestoACQ{943.5}{565}{The three products have a common eigenbasis. If $XX$ and $ZZ$ have eigenvalues $a,b$, the eigenvalue of $YY$ must be $-ab$. A Bell measurement reads them together.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Compatibility concerns the two-qubit operators, while the three local bases remain distinct.}}
+\end{PaginaACQ}
+\note{On each wire $X$ and $Y$ anticommute. Across two wires the two sign changes cancel.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-034] — A circuit for Bell basis readout
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{A circuit for Bell basis readout}{m23.book34}
+\begin{frame}[label=m23-034]{A circuit for Bell basis readout}
+\begin{PaginaACQ}
+\IntestazioneACQ{34}
+\TitoloACQ{Apply a CNOT from the first wire to the second, a Hadamard on the first wire and finally two $Z$ readouts.}
+\TestoACQ{373}{640}{The CNOT maps $\ket{\Phi^\pm}$ to $\ket{\pm}\ket0$. It maps $(\ket{01}\pm\ket{10})/\sqrt2$ to $\ket{\pm}\ket1$. The Hadamard maps $\ket+$ to $\ket0$ and $\ket-$ to $\ket1$.}
+\Grafico{m23:bellread}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For output bits $u,v$ the signs of $XX$ and $ZZ$ are $(-1)^u$ and $(-1)^v$.}}
+\end{PaginaACQ}
+\note{Apply a CNOT from the first wire to the second, a Hadamard on the first wire and finally two $Z$ readouts.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-035] — Dependence among simultaneous estimates
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{Dependence among simultaneous estimates}{m23.book35}
+\begin{frame}[label=m23-035]{Dependence among simultaneous estimates}
+\begin{PaginaACQ}
+\IntestazioneACQ{35}
+\TitoloACQ{For $\rho_{0.1}$ the Bell readout gives $00$ with probability $0.9$ and $10$ with probability $0.1$.}
+\TestoACQ{334.5}{563}{Each copy gives the sign of $XX$, its opposite for $YY$ and one for $ZZ$. Both of the first two means have standard error $0.02$ on $900$ copies. Their covariance is $-0.36/900=-0.0004$.}
+\TestoACQ{943.5}{565}{The sum of the two estimates is exactly zero. Mistakenly treating them as independent would assign it variance $0.0004+0.0004=0.0008$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{When comparing protocols specify whether a two-qubit gate is available before readout.}}
+\end{PaginaACQ}
+\note{For $\rho_{0.1}$ the Bell readout gives $00$ with probability $0.9$ and $10$ with probability $0.1$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-036] — Sensitivity to readout errors
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{Sensitivity to readout errors}{m23.book36}
+\begin{frame}[label=m23-036]{Sensitivity to readout errors}
+\begin{PaginaACQ}
+\IntestazioneACQ{36}
+\TitoloACQ{Return to the two local $X$ signs. Assume each flips independently with probability $e=0.05$.}
+\TestoACQ{373}{640}{The product keeps its sign when neither or both readouts are wrong. The probability is $0.95^2+0.05^2=0.905$. A single flip has weight $2(0.05)(0.95)=0.095$.}
+\Grafico{m23:noise}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The observed mean is $(0.905-0.095)0.8=0.648$. More copies reduce variation around this value.}}
+\end{PaginaACQ}
+\note{Return to the two local $X$ signs. Assume each flips independently with probability $e=0.05$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-037] — Correcting the mean
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{Correcting the mean}{m23.book37}
+\begin{frame}[label=m23-037]{Correcting the mean}
+\begin{PaginaACQ}
+\IntestazioneACQ{37}
+\TitoloACQ{For known symmetric error $e$, independent of the state and across wires, the attenuation factor is $(1-2e)^2$.}
+\TestoACQ{334.5}{563}{When $e=0.05$ divide the observed mean by $0.81$. The ratio $0.648/0.81=0.8$ recovers the expected value. To correct the variance divide by $0.81^2$.}
+\TestoACQ{943.5}{565}{On $900$ copies the corrected standard error is $\sqrt{(1-0.648^2)/900}/0.81\simeq0.03134$. We have treated the error probability as known exactly.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At $e=1/2$ the observed signs are random and division is undefined.}}
+\end{PaginaACQ}
+\note{For known symmetric error $e$, independent of the state and across wires, the attenuation factor is $(1-2e)^2$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-038] — Exercise 3. Copies needed after correction
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{Exercise 3. Copies needed after correction}{m23.book38}
+\begin{frame}[label=m23-038]{Exercise 3. Copies needed after correction}
+\begin{PaginaACQ}
+\IntestazioneACQ{38}
+\TitoloACQ{We want the standard error of the corrected $0.02$ estimate to be $XX$ or less.}
+\TestoACQ{334.5}{563}{Find the smallest number of copies under the model on page 37. Compare it with the $900$ copies for ideal readout and identify the assumption that changes if another experiment estimates the flip probability.}
+\TestoACQ{943.5}{565}{Use theoretical values $m=0.8$ and $e=0.05$ to plan the experiment. Check the limiting case $e=0$ as well.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Separate readout precision from calibration precision.\quad \hyperlink{m23-039}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{We want the standard error of the corrected $0.02$ estimate to be $XX$ or less.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-039] — Solution 3. Cost of correction
+\renewcommand{\ParteCorrente}{TARGETED MEASUREMENTS}
+\pdfbookmark[1]{Solution 3. Cost of correction}{m23.book39}
+\begin{frame}[label=m23-039]{Solution 3. Cost of correction}
+\begin{PaginaACQ}
+\IntestazioneACQ{39}
+\TitoloACQ{Solve the inequality $(1-0.648^2)/(N\cdot0.81^2)\leq0.02^2$ for $N$.}
+\TestoACQ{334.5}{563}{The numerator is $0.580096$. The denominator is $0.6561(0.0004)=0.00026244$. The ratio is about $2210.39$, so we need $2211$ copies, around $2.46$ times the ideal number.}
+\TestoACQ{943.5}{565}{For $e=0$ we recover $0.36/0.0004=900$. If $e$ is also estimated, the denominator is random and the fixed-calibration formula describes only part of the uncertainty.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We now leave the choice of observables open until after data collection.\quad \hyperlink{m23-038}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{Solve the inequality $(1-0.648^2)/(N\cdot0.81^2)\leq0.02^2$ for $N$.\par\medskip D. F. V. James et al.. Qubit tomography. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% CAPITOLO 04 — CLASSICAL SHADOWS
+
+% SLIDE [m23-040] — An archive of random measurements
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[0]{An archive of random measurements}{m23.book40}
+\begin{frame}[label=m23-040]{An archive of random measurements}
+\begin{PaginaACQ}
+\IntestazioneACQ{40}
+\TitoloACQ{For each qubit independently choose one of the bases $1/3$ with probability $X,Y,Z$ each.}
+\TestoACQ{373}{640}{Choose again for every new copy and keep both bases and signs. For two qubits the nine settings are equally likely. The diagram highlights the only setting that reads $XX$ directly.}
+\Grafico{m23:random}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The archive lets us decide later which functions of the outcomes to compute.}}
+\end{PaginaACQ}
+\note{For each qubit independently choose one of the bases $1/3$ with probability $X,Y,Z$ each.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-041] — Information loss on one wire
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Information loss on one wire}{m23.book41}
+\begin{frame}[label=m23-041]{Information loss on one wire}
+\begin{PaginaACQ}
+\IntestazioneACQ{41}
+\TitoloACQ{Measure a qubit with vector $r=(x,y,z)$ and assign outcome $s$ in basis $A$ the projector $P_{A,s}=(I+sA)/2$.}
+\TestoACQ{334.5}{563}{At fixed basis the mean of $s$ equals coordinate $r_A$. Averaging the two projectors with their probabilities gives $(I+r_AA)/2$. The other coordinates disappear.}
+\TestoACQ{943.5}{565}{Averaging over bases leaves $\mathcal M(\rho)=I/2+(xX+yY+zZ)/6$. Each Bloch coordinate has been divided by three.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Knowing the basis selection rule lets us invert this contraction on average.}}
+\end{PaginaACQ}
+\note{Measure a qubit with vector $r=(x,y,z)$ and assign outcome $s$ in basis $A$ the projector $P_{A,s}=(I+sA)/2$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-042] — Inverting the measurement channel
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Inverting the measurement channel}{m23.book42}
+\begin{frame}[label=m23-042]{Inverting the measurement channel}
+\begin{PaginaACQ}
+\IntestazioneACQ{42}
+\TitoloACQ{For an operator $T$ of trace one the inverse is $\mathcal M^{-1}(T)=3T-I$.}
+\TestoACQ{373}{640}{Applying it to the observed projector defines a single estimate $\hat\rho=3P_{A,s}-I=(I+3sA)/2$. Its expectation is $3\mathcal M(\rho)-I=\rho$.}
+\Grafico{m23:invert}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A single estimate has eigenvalues $2$ and $-1$. Inversion can produce an estimate outside state space.}}
+\end{PaginaACQ}
+\note{For an operator $T$ of trace one the inverse is $\mathcal M^{-1}(T)=3T-I$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-043] — Estimating one coordinate
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Estimating one coordinate}{m23.book43}
+\begin{frame}[label=m23-043]{Estimating one coordinate}
+\begin{PaginaACQ}
+\IntestazioneACQ{43}
+\TitoloACQ{To estimate the mean of $X$ compute $\tr(X\hat\rho)$.}
+\TestoACQ{334.5}{563}{The identity term vanishes. For $A=X$ the second term is $3s\tr(X^2)/2=3s$. For $A=Y$ or $A=Z$ Pauli orthogonality makes it zero.}
+\TestoACQ{943.5}{565}{The chance of choosing $X$ is $1/3$. The estimate has mean $(1/3)3x=x$ and second moment $(1/3)9=3$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Zero in the estimate indicates that this record does not have the requested basis.}}
+\end{PaginaACQ}
+\note{To estimate the mean of $X$ compute $\tr(X\hat\rho)$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-044] — Inversion on two qubits
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Inversion on two qubits}{m23.book44}
+\begin{frame}[label=m23-044]{Inversion on two qubits}
+\begin{PaginaACQ}
+\IntestazioneACQ{44}
+\TitoloACQ{Let $A,B$ denote the chosen bases and $s,t$ the signs recorded on the same trial.}
+\TestoACQ{334.5}{563}{The average local measurement channel is $\mathcal M\otimes\mathcal M$. By linearity we only need to verify this on Pauli products, which also span the operators describing entangled states.}
+\TestoACQ{943.5}{565}{Apply the two local inverses and store $\hat\rho=(3P_{A,s}-I)\otimes(3P_{B,t}-I)$. The basis choices are independent. The outcomes may be correlated because they come from the same state.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The collection of estimates represented by the bases and signs is a classical shadow of the state.}}
+\end{PaginaACQ}
+\note{Let $A,B$ denote the chosen bases and $s,t$ the signs recorded on the same trial.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-045] — Weight nine for the XX correlation
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Weight nine for the XX correlation}{m23.book45}
+\begin{frame}[label=m23-045]{Weight nine for the XX correlation}
+\begin{PaginaACQ}
+\IntestazioneACQ{45}
+\TitoloACQ{The product of local traces is nonzero only when $A=B=X$.}
+\TestoACQ{334.5}{563}{If both bases match the request, the estimate is $(3s)(3t)=9st$. In the other eight cases it is zero. At $p=0.10$ a positive product has conditional probability $0.9$ and a negative one $0.1$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $A B$&$st$&$W$&$P$\\\midrule $XX$&$+1$&$+9$&$0.9/9$\\$XX$&$-1$&$-9$&$0.1/9$\\$\ne XX$&$\pm1$&$0$&$8/9$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The weights of $+9,-9,0$ sum to $0.9/9+0.1/9+8/9=1$.}}
+\end{PaginaACQ}
+\note{The product of local traces is nonzero only when $A=B=X$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-046] — Two moments of the random estimate
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Two moments of the random estimate}{m23.book46}
+\begin{frame}[label=m23-046]{Two moments of the random estimate}
+\begin{PaginaACQ}
+\IntestazioneACQ{46}
+\TitoloACQ{Let $W$ be the value assigned to one record for estimating $XX$.}
+\TestoACQ{373}{640}{The mean is $9(0.9/9)-9(0.1/9)=0.8$. The second moment is $81(0.9/9)+81(0.1/9)=9$. Subtracting the squared mean gives $9-0.64=8.36$.}
+\Grafico{m23:moments}
+\Conclusione{\adjustbox{max width=1138\ACQu}{On $900$ independent copies the standard error is $\sqrt{8.36/900}\simeq0.09638$.}}
+\end{PaginaACQ}
+\note{Let $W$ be the value assigned to one record for estimating $XX$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-047] — Weight of a Pauli string
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Weight of a Pauli string}{m23.book47}
+\begin{frame}[label=m23-047]{Weight of a Pauli string}
+\begin{PaginaACQ}
+\IntestazioneACQ{47}
+\TitoloACQ{Weight $w$ counts nonidentity factors in the string. For $XIZI$ it equals two.}
+\TestoACQ{373}{640}{On an identity wire the local estimate always has trace one. All other $w$ wires must have matching bases. The probability is $3^{-w}$ and the correction factors multiply to $3^w$.}
+\Grafico{m23:weight}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For a string with mean $m$ the second moment is $3^{2w}3^{-w}=3^w$ and the variance is $3^w-m^2$.}}
+\end{PaginaACQ}
+\note{Weight $w$ counts nonidentity factors in the string. For $XIZI$ it equals two.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-048] — Several queries on the same record
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Several queries on the same record}{m23.book48}
+\begin{frame}[label=m23-048]{Several queries on the same record}
+\begin{PaginaACQ}
+\IntestazioneACQ{48}
+\TitoloACQ{Consider a record with bases $X,Z$ and signs $-1,+1$.}
+\TestoACQ{334.5}{563}{For $XI$ the second wire contributes one, yielding $-3$. For $IZ$ the first wire contributes one, giving $+3$. For $XZ$ multiply the two to obtain $-9$.}
+\TestoACQ{943.5}{565}{For $XX$ the second wire is incompatible, giving zero. For $II$ both traces are one and we obtain one. All these values come from the same two signs.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Reusing a record gives dependent estimates, as in the joint Bell readout.}}
+\end{PaginaACQ}
+\note{Consider a record with bases $X,Z$ and signs $-1,+1$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-049] — Covariance across incompatible settings
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Covariance across incompatible settings}{m23.book49}
+\begin{frame}[label=m23-049]{Covariance across incompatible settings}
+\begin{PaginaACQ}
+\IntestazioneACQ{49}
+\TitoloACQ{Let $W_X,W_Y$ denote estimates on the same copies for $XX$ and $YY$.}
+\TestoACQ{334.5}{563}{At most one of the two can be nonzero on any trial. Hence $E[W_XW_Y]=0$. Since the means are $0.8$ and $-0.8$, the covariance is $0-(0.8)(-0.8)=0.64$.}
+\TestoACQ{943.5}{565}{For the difference $W_X-W_Y$ the variance is $8.36+8.36-2(0.64)=15.44$. For the sum it would be $8.36+8.36+1.28=18$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Divide the covariance by the number of copies when passing to sample means.}}
+\end{PaginaACQ}
+\note{Let $W_X,W_Y$ denote estimates on the same copies for $XX$ and $YY$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-050] — Fidelity with the Bell state
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Fidelity with the Bell state}{m23.book50}
+\begin{frame}[label=m23-050]{Fidelity with the Bell state}
+\begin{PaginaACQ}
+\IntestazioneACQ{50}
+\TitoloACQ{Use squared fidelity to a pure target, $F_+=\bra{\Phi^+}\rho\ket{\Phi^+}$.}
+\TestoACQ{373}{640}{The formula on page 23 for $p=0$ gives $B_+=(II+XX-YY+ZZ)/4$. Thus for any two-qubit state we can estimate fidelity from three correlations.}
+\Grafico{m23:fidelity}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For our known source the exact value is $(1+0.8+0.8+1)/4=0.9$.}}
+\end{PaginaACQ}
+\note{Use squared fidelity to a pure target, $F_+=\bra{\Phi^+}\rho\ket{\Phi^+}$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-051] — Variability of estimated fidelity
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Variability of estimated fidelity}{m23.book51}
+\begin{frame}[label=m23-051]{Variability of estimated fidelity}
+\begin{PaginaACQ}
+\IntestazioneACQ{51}
+\TitoloACQ{Set $T=W_X-W_Y+W_Z$, where the last contribution estimates $ZZ$.}
+\TestoACQ{334.5}{563}{The three settings are mutually exclusive. The mean is $0.8+0.8+1=2.6$ and the second moment is $9+9+9=27$. The variance is therefore $27-2.6^2=20.24$.}
+\TestoACQ{943.5}{565}{The fidelity estimate is $(1+\bar T)/4$. With $900$ trials its standard deviation is $\sqrt{20.24/(16\cdot900)}\simeq0.03749$. The constant one contributes no variance.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{True fidelity lies in $[0,1]$. A finite-sample linear estimate may exceed these limits.}}
+\end{PaginaACQ}
+\note{Set $T=W_X-W_Y+W_Z$, where the last contribution estimates $ZZ$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-052] — Choice after data collection
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Choice after data collection}{m23.book52}
+\begin{frame}[label=m23-052]{Choice after data collection}
+\begin{PaginaACQ}
+\IntestazioneACQ{52}
+\TitoloACQ{The same shadow gives the fidelity to $\ket{\Phi^-}$ by reversing the signs of the first two correlations.}
+\TestoACQ{334.5}{563}{Its theoretical value is $(1-0.8-0.8+1)/4=0.1$. No new copies are needed for this second calculation. We still need the signs and bases used in the first.}
+\TestoACQ{943.5}{565}{Choosing the largest among many noisy fidelity estimates may favor a fluctuation. We can control the selection by bounding a fixed family simultaneously or reserving fresh data.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The ability to query the archive later calls for care with selection uncertainty.}}
+\end{PaginaACQ}
+\note{The same shadow gives the fidelity to $\ket{\Phi^-}$ by reversing the signs of the first two correlations.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-053] — Exercise 4. Favoring one basis
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Exercise 4. Favoring one basis}{m23.book53}
+\begin{frame}[label=m23-053]{Exercise 4. Favoring one basis}
+\begin{PaginaACQ}
+\IntestazioneACQ{53}
+\TitoloACQ{On each wire independently choose $X$ with probability $1/2$ and $Y$ and $Z$ with probability $1/4$ each.}
+\TestoACQ{334.5}{563}{Find correction weights for $XX$ and $YY$. Compute their standard errors on $900$ copies of the source with $p=0.10$ and compare with uniform sampling.}
+\TestoACQ{943.5}{565}{Finally suppose we never choose $Y$. Can the same procedure still estimate $YY$ for an arbitrary source?}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The weight must compensate for the probability of the setting actually used.\quad \hyperlink{m23-054}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{On each wire independently choose $X$ with probability $1/2$ and $Y$ and $Z$ with probability $1/4$ each.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-054] — Solution 4. Cost of less frequent bases
+\renewcommand{\ParteCorrente}{CLASSICAL SHADOWS}
+\pdfbookmark[1]{Solution 4. Cost of less frequent bases}{m23.book54}
+\begin{frame}[label=m23-054]{Solution 4. Cost of less frequent bases}
+\begin{PaginaACQ}
+\IntestazioneACQ{54}
+\TitoloACQ{The pair $XX$ occurs with probability $1/4$ and gets weight four. The pair $YY$ occurs with probability $1/16$ and gets weight sixteen.}
+\TestoACQ{334.5}{563}{The second moments are $4^2/4=4$ and $16^2/16=16$. Standard errors become $\sqrt{3.36/900}\simeq0.06110$ and $\sqrt{15.36/900}\simeq0.13064$, compared with $0.09638$ for both under uniform sampling.}
+\TestoACQ{943.5}{565}{If the probability of $Y$ is zero, direction $YY$ is missing and the inverse weight is undefined. Inferring that mean from $XX$ would require additional model information.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We now compare the formulas with frequencies in a simulated archive.\quad \hyperlink{m23-053}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The pair $XX$ occurs with probability $1/4$ and gets weight four. The pair $YY$ occurs with probability $1/16$ and gets weight sixteen.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% CAPITOLO 05 — ESTIMATION FROM SAMPLES
+
+% SLIDE [m23-055] — Nine hundred simulated pairs
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[0]{Nine hundred simulated pairs}{m23.book55}
+\begin{frame}[label=m23-055]{Nine hundred simulated pairs}
+\begin{PaginaACQ}
+\IntestazioneACQ{55}
+\TitoloACQ{We return to $\rho_p$ with $p=0.10$. Each record contains two settings and two outcomes.}
+\TestoACQ{334.5}{563}{In the notebook we use the PCG64 generator with seed $2300$. We first draw all pairs of settings and then toss a fair coin for the first sign in each record. We still need to draw the product of the signs.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $A B$&$s$&$t$&$st$\\\midrule $YZ$&$+1$&$-1$&$-1$\\$ZY$&$+1$&$+1$&$+1$\\$XY$&$-1$&$+1$&$-1$\\$YZ$&$+1$&$-1$&$-1$\\$XX$&$-1$&$-1$&$+1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Multiplying the first sign by the sampled product gives the second sign.}}
+\end{PaginaACQ}
+\note{We return to $\rho_p$ with $p=0.10$. Each record contains two settings and two outcomes.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-056] — The probabilities used in the simulation
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{The probabilities used in the simulation}{m23.book56}
+\begin{frame}[label=m23-056]{The probabilities used in the simulation}
+\begin{PaginaACQ}
+\IntestazioneACQ{56}
+\TitoloACQ{For two fixed axes, let $c$ be the mean of the product, whose only possible values are $+1$ and $-1$.}
+\TestoACQ{373}{640}{Writing $q=P(st=+1)$ gives $c=q-(1-q)$ and hence $q=(1+c)/2$. For $XX$ the threshold is $0.9$, for $YY$ it drops to $0.1$, and for $ZZ$ it is one. With different axes it is $0.5$.}
+\Grafico{m23:threshold}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For $YZ$ the first record has opposite signs. The reversed pair also has probability $1/4$.}}
+\end{PaginaACQ}
+\note{For two fixed axes, let $c$ be the mean of the product, whose only possible values are $+1$ and $-1$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-057] — Counting matching settings
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{Counting matching settings}{m23.book57}
+\begin{frame}[label=m23-057]{Counting matching settings}
+\begin{PaginaACQ}
+\IntestazioneACQ{57}
+\TitoloACQ{We find $121$ pairs of $XX$ settings among the nine hundred records, although the expected count is $900/9=100$.}
+\TestoACQ{334.5}{563}{Among the $XX$ records we count $111$ positive products and $10$ negative ones. The weighted sum is $9(111-10)=909$. Dividing by the total number of copies gives $1.01$, just beyond the physical limit.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $AB$&$N_+$&$N_-$&$\hat m_{AB}$\\\midrule $XX$&$111$&$10$&$1.01$\\$YY$&$7$&$82$&$-0.75$\\$ZZ$&$84$&$0$&$0.84$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{There are $900-121-89-84=606$ records with different axes. They contribute zero to all three means.}}
+\end{PaginaACQ}
+\note{We find $121$ pairs of $XX$ settings among the nine hundred records, although the expected count is $900/9=100$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-058] — Two fidelities from the same sample
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{Two fidelities from the same sample}{m23.book58}
+\begin{frame}[label=m23-058]{Two fidelities from the same sample}
+\begin{PaginaACQ}
+\IntestazioneACQ{58}
+\TitoloACQ{We repeat the calculation for the other two settings, still dividing by $900$.}
+\TestoACQ{334.5}{563}{For $YY$ we obtain $9(7-82)/900=-0.75$. All $ZZ$ products are positive, yet this setting occurred only $84$ times, so the linear estimate is $9(84)/900=0.84$.}
+\TestoACQ{943.5}{565}{The estimated fidelities are $(1+1.01+0.75+0.84)/4=0.90$ and $(1-1.01-0.75+0.84)/4=0.02$. They add up to $0.92$, whereas the sum is one for the exact source.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The first fidelity agrees with its exact value because three errors cancel.}}
+\end{PaginaACQ}
+\note{We repeat the calculation for the other two settings, still dividing by $900$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-059] — Averaging over matching records
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{Averaging over matching records}{m23.book59}
+\begin{frame}[label=m23-059]{Averaging over matching records}
+\begin{PaginaACQ}
+\IntestazioneACQ{59}
+\TitoloACQ{We can also condition on the number $h$ of $XX$ records, provided it is positive.}
+\TestoACQ{334.5}{563}{Given the $121$ matches, the mean product is $101/121\simeq0.83471$. The variance under the model is $0.36$, so the conditional standard deviation is $0.6/11\simeq0.05455$.}
+\TestoACQ{943.5}{565}{Our earlier estimator multiplied this mean by $9h/900=1.21$. The factor varies with the count. When $h=0$ the conditional mean is unavailable, whereas the linear estimate is zero.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The probability of no matches is $(8/9)^{900}$. For long strings this can become a practical problem.}}
+\end{PaginaACQ}
+\note{We can also condition on the number $h$ of $XX$ records, provided it is positive.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-060] — Precision for a fixed number of copies
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{Precision for a fixed number of copies}{m23.book60}
+\begin{frame}[label=m23-060]{Precision for a fixed number of copies}
+\begin{PaginaACQ}
+\IntestazioneACQ{60}
+\TitoloACQ{We compare three ways of estimating $XX$ from a total of $900$ independent copies.}
+\TestoACQ{373}{640}{Measuring $XX$ every time lets us use all the products. An equal split across $XX,YY,ZZ$ gives us $300$ of them. With random local settings and a weight of nine the variance per copy rises to $9-0.64=8.36$.}
+\Grafico{m23:errors}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The standard errors are $\sqrt{0.36/900}$, $\sqrt{0.36/300}$ and $\sqrt{8.36/900}$.}}
+\end{PaginaACQ}
+\note{We compare three ways of estimating $XX$ from a total of $900$ independent copies.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-061] — Twenty thousand repetitions of the experiment
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{Twenty thousand repetitions of the experiment}{m23.book61}
+\begin{frame}[label=m23-061]{Twenty thousand repetitions of the experiment}
+\begin{PaginaACQ}
+\IntestazioneACQ{61}
+\TitoloACQ{With seed $2301$ we simulate counts for each protocol and measure the spread across repetitions.}
+\TestoACQ{334.5}{563}{Three categories suffice for the random records, with probabilities $0.9/9$, $0.1/9$ and $8/9$. The first two counts give us both the linear and conditional estimates on the same repetitions.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule Protocol&Mean&Std. dev.\\\midrule Only $XX$&$0.80006$&$0.01992$\\Three bases&$0.79970$&$0.03455$\\Linear&$0.80011$&$0.09630$\\Conditional&$0.79958$&$0.06020$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The final row includes fluctuations in the number of matches across samples.}}
+\end{PaginaACQ}
+\note{With seed $2301$ we simulate counts for each protocol and measure the spread across repetitions.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-062] — The probability of a large error
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{The probability of a large error}{m23.book62}
+\begin{frame}[label=m23-062]{The probability of a large error}
+\begin{PaginaACQ}
+\IntestazioneACQ{62}
+\TitoloACQ{We count repetitions where the absolute difference from the exact value is strictly greater than $0.10$.}
+\TestoACQ{334.5}{563}{We observe $0$, $60$, $5476$ and $1874$ exceedances in $20000$ repetitions, in table order. The zero in the first series means that our simulation is too short to measure such a rare tail accurately.}
+\TestoACQ{943.5}{565}{A simultaneous guarantee must account for the possibility that any of the chosen observables misses the tolerance. Suppose we specify $L$ strings of weight at most $w$ in advance.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A conservative guarantee follows from the variance bound on page 47 alone.}}
+\end{PaginaACQ}
+\note{We count repetitions where the absolute difference from the exact value is strictly greater than $0.10$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-063] — The median of means
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{The median of means}{m23.book63}
+\begin{frame}[label=m23-063]{The median of means}
+\begin{PaginaACQ}
+\IntestazioneACQ{63}
+\TitoloACQ{We split the copies into $k$ independent blocks of $b$ records each, with $k$ odd.}
+\TestoACQ{373}{640}{For one string, each block mean has variance at most $3^w/b$. By Chebyshev’s inequality the probability of an error larger than $\varepsilon$ is at most $3^w/(b\varepsilon^2)$. Taking $b\ge4\cdot3^w/\varepsilon^2$ makes this at most $1/4$.}
+\Grafico{m23:median}
+\Conclusione{\adjustbox{max width=1138\ACQu}{If more than half of the means fall in the required interval, so does the median.}}
+\end{PaginaACQ}
+\note{We split the copies into $k$ independent blocks of $b$ records each, with $k$ odd.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-064] — A bound for the whole family
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{A bound for the whole family}{m23.book64}
+\begin{frame}[label=m23-064]{A bound for the whole family}
+\begin{PaginaACQ}
+\IntestazioneACQ{64}
+\TitoloACQ{For a fixed string let $D$ count the blocks that miss the target precision.}
+\TestoACQ{334.5}{563}{Each block multiplies $3^D$ by either one or three. The expected factor is at most $1+2/4=1.5$. Independence gives $E[3^D]\le1.5^k$. If the median fails, $3^D\ge3^{k/2}$.}
+\TestoACQ{943.5}{565}{By Markov’s inequality the probability is at most $1.5^k/3^{k/2}=(\sqrt3/2)^k$. Summing over the $L$ strings gives $L(\sqrt3/2)^k$, even when the estimates share the same records.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For a bound of $\delta$ it suffices to choose an odd $k$ with $k\ge2\ln(L/\delta)/\ln(4/3)$.}}
+\end{PaginaACQ}
+\note{For a fixed string let $D$ count the blocks that miss the target precision.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-065] — Exercise 5. One hundred correlations
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{Exercise 5. One hundred correlations}{m23.book65}
+\begin{frame}[label=m23-065]{Exercise 5. One hundred correlations}
+\begin{PaginaACQ}
+\IntestazioneACQ{65}
+\TitoloACQ{On five qubits we choose a hundred distinct strings of weight at most two before collecting any data.}
+\TestoACQ{334.5}{563}{Check that enough strings exist without counting the identity. Set $\varepsilon=0.10$ and $\delta=0.05$. Find the block size, the odd number of blocks and the total number of copies.}
+\TestoACQ{943.5}{565}{Repeat the calculation allowing weights up to four. Does this result imply that no procedure could succeed with fewer copies?}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Use the simultaneous bound from the previous two pages.\quad \hyperlink{m23-066}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{On five qubits we choose a hundred distinct strings of weight at most two before collecting any data.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-066] — Solution 5. The cost of the maximum weight
+\renewcommand{\ParteCorrente}{ESTIMATION FROM SAMPLES}
+\pdfbookmark[1]{Solution 5. The cost of the maximum weight}{m23.book66}
+\begin{frame}[label=m23-066]{Solution 5. The cost of the maximum weight}
+\begin{PaginaACQ}
+\IntestazioneACQ{66}
+\TitoloACQ{There are $5\cdot3=15$ local terms and $\binom52 3^2=90$ two-site products, giving $105$ in total.}
+\TestoACQ{334.5}{563}{Our calculation requires $b=\lceil4\cdot9/0.01\rceil=3600$ records per block. The bound on $k$ is about $52.84$, so we take $53$ blocks. We need $3600\cdot53=190800$ copies in all.}
+\TestoACQ{943.5}{565}{For weight four the ratio is $3^4/3^2=9$. This brings us to $1717200$ copies. The inequalities give sufficient conditions. Measurements designed for a particular list can need far fewer copies.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{So far we have stored classical data. We now turn to preserving a quantum input.\quad \hyperlink{m23-065}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{There are $5\cdot3=15$ local terms and $\binom52 3^2=90$ two-site products, giving $105$ in total.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Classical shadows. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% CAPITOLO 06 — COMPRESSION
+
+% SLIDE [m23-067] — Compressing a source
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[0]{Compressing a source}{m23.book67}
+\begin{frame}[label=m23-067]{Compressing a source}
+\begin{PaginaACQ}
+\IntestazioneACQ{67}
+\TitoloACQ{In Module 12 the memory cost depended on which states the source could emit.}
+\TestoACQ{373}{640}{Suppose every input lies in the span of $\ket{00}$ and $\ket{11}$. Although the device supplies two qubits, the amplitudes $\alpha,\beta$ in $\ket\psi=\alpha\ket{00}+\beta\ket{11}$ describe a single logical qubit.}
+\Grafico{m23:code}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We want to preserve the relative phase as well. A record of computational basis bits alone would lose it.}}
+\end{PaginaACQ}
+\note{In Module 12 the memory cost depended on which states the source could emit.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-068] — The second wire after the CNOT
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{The second wire after the CNOT}{m23.book68}
+\begin{frame}[label=m23-068]{The second wire after the CNOT}
+\begin{PaginaACQ}
+\IntestazioneACQ{68}
+\TitoloACQ{Gate $C$ uses the first qubit as control and the second as target.}
+\TestoACQ{373}{640}{For $\ket{00}$ the control is zero, so both bits remain unchanged. For $\ket{11}$ we flip the second bit and obtain $\ket{10}$. By linearity the result is $(\alpha\ket0+\beta\ket1)\otimes\ket0$.}
+\Grafico{m23:cnot}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The second wire is always in the same state and can be discarded. The first carries both amplitudes.}}
+\end{PaginaACQ}
+\note{Gate $C$ uses the first qubit as control and the second as target.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-069] — Recovering complex amplitudes
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{Recovering complex amplitudes}{m23.book69}
+\begin{frame}[label=m23-069]{Recovering complex amplitudes}
+\begin{PaginaACQ}
+\IntestazioneACQ{69}
+\TitoloACQ{Take $\alpha=\sqrt3/2$ and $\beta=i/2$. Their squared moduli add up to $3/4+1/4=1$.}
+\TestoACQ{334.5}{563}{We append a fresh qubit in $\ket0$ to the memory. Before decoding we have $(\sqrt3\ket{00}+i\ket{10})/2$. Since $C^2=I$, a second CNOT returns $(\sqrt3\ket{00}+i\ket{11})/2$.}
+\TestoACQ{943.5}{565}{The squared fidelity is the squared modulus of the inner product. The conjugate of $i$ is $-i$, so we obtain $\lvert3/4+(-i)i/4\rvert^2=1$. Measuring the wire in memory would destroy the coherence.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Discarding a wire is harmless here because it has factored out from the others.}}
+\end{PaginaACQ}
+\note{Take $\alpha=\sqrt3/2$ and $\beta=i/2$. Their squared moduli add up to $3/4+1/4=1$.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-070] — A reference outside the memory
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{A reference outside the memory}{m23.book70}
+\begin{frame}[label=m23-070]{A reference outside the memory}
+\begin{PaginaACQ}
+\IntestazioneACQ{70}
+\TitoloACQ{The logical qubit may be correlated with a system $R$ that never enters the circuit.}
+\TestoACQ{334.5}{563}{Write the joint input as $\ket{r_0}\ket{00}+\ket{r_1}\ket{11}$, where $\norm{r_0}^2+\norm{r_1}^2=1$. The reference vectors need not be orthogonal.}
+\TestoACQ{943.5}{565}{The CNOT produces $(\ket{r_0}\ket0+\ket{r_1}\ket1)\ket0$. Discarding and replacing the last wire leaves the factor in parentheses intact. Applying the gate again recovers the original joint state.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For $\ket{r_j}=\ket j/\sqrt2$ the qubit in memory remains entangled with the reference.}}
+\end{PaginaACQ}
+\note{The logical qubit may be correlated with a system $R$ that never enters the circuit.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-071] — An input outside the subspace
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{An input outside the subspace}{m23.book71}
+\begin{frame}[label=m23-071]{An input outside the subspace}
+\begin{PaginaACQ}
+\IntestazioneACQ{71}
+\TitoloACQ{The source now emits $\ket{01}$ one time in ten and otherwise stays within the original plane.}
+\TestoACQ{373}{640}{The CNOT leaves $\ket{01}$ unchanged. When we discard the second qubit we lose the one. Appending a zero and reversing the circuit gives $\ket{00}$, orthogonal to the input.}
+\Grafico{m23:fout}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Averaging the fidelities of the individual pure inputs gives $0.9\cdot1+0.1\cdot0=0.9$.}}
+\end{PaginaACQ}
+\note{The source now emits $\ket{01}$ one time in ten and otherwise stays within the original plane.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-072] — A rotated source
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{A rotated source}{m23.book72}
+\begin{frame}[label=m23-072]{A rotated source}
+\begin{PaginaACQ}
+\IntestazioneACQ{72}
+\TitoloACQ{We specify three pure inputs, $\ket{\Phi^+},\ket{\Phi^-},\ket{01}$, with respective frequencies $0.6,0.3,0.1$.}
+\TestoACQ{334.5}{563}{Before delivery the source applies $W_a=C(I\otimes R_y(a))C$, read from right to left. The rotation takes $\ket0$ to $\cos(a/2)\ket0+\sin(a/2)\ket1$.}
+\TestoACQ{943.5}{565}{The first CNOT separates the parity bit, the rotation changes its basis and the second CNOT restores the input format. In the simulator we set $a=\pi/3$ and withhold it from the learner.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The transformation to be learned depends on the source we actually receive.}}
+\end{PaginaACQ}
+\note{We specify three pure inputs, $\ket{\Phi^+},\ket{\Phi^-},\ket{01}$, with respective frequencies $0.6,0.3,0.1$.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-073] — A one-parameter autoencoder
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{A one-parameter autoencoder}{m23.book73}
+\begin{frame}[label=m23-073]{A one-parameter autoencoder}
+\begin{PaginaACQ}
+\IntestazioneACQ{73}
+\TitoloACQ{We use encoder $E_\theta=(I\otimes R_y(-\theta))C$ and decoder $E_\theta^\dagger$.}
+\TestoACQ{373}{640}{In the product $E_\theta W_a$ two adjacent CNOT gates cancel. Rotations around the same axis add, leaving $(I\otimes R_y(a-\theta))C$.}
+\Grafico{m23:encoder}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The discarded wire holds $R_y(a-\theta)\ket b$, where $b=0$ for both Bell pairs and $b=1$ for the third input.}}
+\end{PaginaACQ}
+\note{We use encoder $E_\theta=(I\otimes R_y(-\theta))C$ and decoder $E_\theta^\dagger$.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-074] — The measurement used for training
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{The measurement used for training}{m23.book74}
+\begin{frame}[label=m23-074]{The measurement used for training}
+\begin{PaginaACQ}
+\IntestazioneACQ{74}
+\TitoloACQ{Write $d=a-\theta$. In all three examples the retained and discarded wires are in a product state.}
+\TestoACQ{334.5}{563}{For $b=0$ the probability of reading zero on the second wire is $\cos^2(d/2)$. For $b=1$ the amplitude of zero is $-\sin(d/2)$ and the probability is $\sin^2(d/2)$.}
+\TestoACQ{943.5}{565}{Compare input and output in the encoded basis. The first wire is unchanged, while the second is replaced with $\ket0$. The squared modulus of the inner product equals the probability we have just calculated.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For this ensemble the frequency of zeros on training copies estimates the mean fidelity.}}
+\end{PaginaACQ}
+\note{Write $d=a-\theta$. In all three examples the retained and discarded wires are in a product state.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-075] — The maximum mean fidelity
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{The maximum mean fidelity}{m23.book75}
+\begin{frame}[label=m23-075]{The maximum mean fidelity}
+\begin{PaginaACQ}
+\IntestazioneACQ{75}
+\TitoloACQ{Adding the contributions of the inputs gives $F(\theta)=0.9\cos^2(d/2)+0.1\sin^2(d/2)$.}
+\TestoACQ{373}{640}{The half-angle identities yield $F(\theta)=0.5+0.4\cos(a-\theta)$. With $a=\pi/3$ and $\theta=0$ it equals $0.7$. Setting $\theta=\pi/3$ brings it back to $0.9$.}
+\Grafico{m23:curve}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Within this circuit family the maximum repeats every $2\pi$. The third input still has zero fidelity at the optimum.}}
+\end{PaginaACQ}
+\note{Adding the contributions of the inputs gives $F(\theta)=0.9\cos^2(d/2)+0.1\sin^2(d/2)$.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-076] — An update from counts alone
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{An update from counts alone}{m23.book76}
+\begin{frame}[label=m23-076]{An update from counts alone}
+\begin{PaginaACQ}
+\IntestazioneACQ{76}
+\TitoloACQ{The derivative of $F$ is half the difference between the values at $\theta+\pi/2$ and $\theta-\pi/2$.}
+\TestoACQ{334.5}{563}{Indeed, $\cos(d-\pi/2)-\cos(d+\pi/2)=2\sin d$. At $\theta=0$ the two means are $0.84641$ and $0.15359$. The derivative is approximately $0.34641$.}
+\TestoACQ{943.5}{565}{If we count $842$ and $162$ zeros in a thousand copies per setting, the gradient estimate is $(0.842-0.162)/2=0.34$. With unit step size we ascend to $\theta=0.34$, where the model gives $F\simeq0.80407$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The two counts are hypothetical. Computing the gradient requires no knowledge of the source angle.}}
+\end{PaginaACQ}
+\note{The derivative of $F$ is half the difference between the values at $\theta+\pi/2$ and $\theta-\pi/2$.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-077] — Exercise 6. A wire that remains correlated
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{Exercise 6. A wire that remains correlated}{m23.book77}
+\begin{frame}[label=m23-077]{Exercise 6. A wire that remains correlated}
+\begin{PaginaACQ}
+\IntestazioneACQ{77}
+\TitoloACQ{Return to the circuit without rotations, $E_0=C$, and the input $(\ket{00}+\ket{10})/\sqrt2$.}
+\TestoACQ{334.5}{563}{Find the state after the CNOT and the probability of reading zero on the second wire. Derive the first qubit’s density matrix after discarding its partner, append a zero and decode.}
+\TestoACQ{943.5}{565}{Use the squared fidelity between the pure input and the mixed output. Compare it with the probability measured on the second wire and identify which step on page 74 breaks down.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Use the partial trace to find the state left in memory.\quad \hyperlink{m23-078}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Return to the circuit without rotations, $E_0=C$, and the input $(\ket{00}+\ket{10})/\sqrt2$.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-078] — Solution 6. Two different criteria
+\renewcommand{\ParteCorrente}{COMPRESSION}
+\pdfbookmark[1]{Solution 6. Two different criteria}{m23.book78}
+\begin{frame}[label=m23-078]{Solution 6. Two different criteria}
+\begin{PaginaACQ}
+\IntestazioneACQ{78}
+\TitoloACQ{The CNOT takes the input to $\ket{\Phi^+}$. The probability of zero on the second wire is $1/2$.}
+\TestoACQ{334.5}{563}{The cross terms vanish under the partial trace, leaving the first qubit in $I/2$. Appending zero gives a uniform mixture of $\ket{00}$ and $\ket{10}$. Decoding replaces $10$ with $11$.}
+\TestoACQ{943.5}{565}{In the final mixture only $\ket{00}$ overlaps the input. The fidelity is $(1/2)(1/2)+(1/2)0=1/4$. The encoded wires were entangled and discarding one destroyed the coherence.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For many spins we will again need to distinguish a mixture from a superposition.\quad \hyperlink{m23-077}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The CNOT takes the input to $\ket{\Phi^+}$. The probability of zero on the second wire is $1/2$.\par\medskip J. Romero et al.. Quantum compression. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% CAPITOLO 07 — MANY-SPIN CORRELATIONS
+
+% SLIDE [m23-079] — Correlations of four spins
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[0]{Correlations of four spins}{m23.book79}
+\begin{frame}[label=m23-079]{Correlations of four spins}
+\begin{PaginaACQ}
+\IntestazioneACQ{79}
+\TitoloACQ{Extend the Bell pair to four sites by setting $\ket G=(\ket{0000}+\ket{1111})/\sqrt2$.}
+\TestoACQ{373}{640}{We compare the projector of this GHZ state with the mixture $D=(\proj{0000}+\proj{1111})/2$ and the product $\ket P=\ket+^{\otimes4}$. The product has amplitude $1/4$ on each of the sixteen strings.}
+\Grafico{m23:words}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In the computational basis the first two sources occupy only the extremes. The third also visits every intermediate configuration.}}
+\end{PaginaACQ}
+\note{Extend the Bell pair to four sites by setting $\ket G=(\ket{0000}+\ket{1111})/\sqrt2$.\par\medskip G. Tóth, O. Gühne. Multipartite entanglement. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-080] — The magnetization of a configuration
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{The magnetization of a configuration}{m23.book80}
+\begin{frame}[label=m23-080]{The magnetization of a configuration}
+\begin{PaginaACQ}
+\IntestazioneACQ{80}
+\TitoloACQ{Assign $z_i=+1$ to a zero bit and $z_i=-1$ to a one bit.}
+\TestoACQ{334.5}{563}{For the mean magnetization $M=(Z_1+Z_2+Z_3+Z_4)/4$, a string with $j$ ones has value $(4-2j)/4$. For instance, $0010$ gives $(1+1-1+1)/4=1/2$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $j$&$M$&$M^2$&$P_P(j)$\\\midrule $0$&$1$&$1$&$1/16$\\$1$&$1/2$&$1/4$&$4/16$\\$2$&$0$&$0$&$6/16$\\$3$&$-1/2$&$1/4$&$4/16$\\$4$&$-1$&$1$&$1/16$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{All three sources give $\langle M\rangle=0$ because every string has the same weight as its complement.}}
+\end{PaginaACQ}
+\note{Assign $z_i=+1$ to a zero bit and $z_i=-1$ to a one bit.\par\medskip G. Tóth, O. Gühne. Multipartite entanglement. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-081] — The second moment of magnetization
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{The second moment of magnetization}{m23.book81}
+\begin{frame}[label=m23-081]{The second moment of magnetization}
+\begin{PaginaACQ}
+\IntestazioneACQ{81}
+\TitoloACQ{After squaring, opposite orientations contribute with the same sign.}
+\TestoACQ{334.5}{563}{Expanding the square yields $16M^2=\sum_i Z_i^2+2\sum_{i<j}Z_iZ_j$. The first four terms equal the identity. Each of the six pairs occurs twice because factors on different sites commute.}
+\TestoACQ{943.5}{565}{For $G$ and $D$ every pair agrees, giving a mean of $(4+12)/16=1$. For $P$ the signs are independent and centered. Each of the six means factors into $0\cdot0$, leaving $4/16=1/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For the product state we also recover $1/4$ by averaging the squared values in the previous table with binomial weights.}}
+\end{PaginaACQ}
+\note{After squaring, opposite orientations contribute with the same sign.\par\medskip G. Tóth, O. Gühne. Multipartite entanglement. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-082] — Coherence between the two orientations
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{Coherence between the two orientations}{m23.book82}
+\begin{frame}[label=m23-082]{Coherence between the two orientations}
+\begin{PaginaACQ}
+\IntestazioneACQ{82}
+\TitoloACQ{The product $Q=X_1X_2X_3X_4$ flips all bits and exchanges $0000$ with $1111$.}
+\TestoACQ{334.5}{563}{The symmetric sum is unchanged, so $\langle Q\rangle_G=1$. In the mixture both diagonal entries of $Q$ vanish. For the product, each $\ket+$ is a positive eigenstate of $X$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule &$\langle M\rangle$&$\langle M^2\rangle$&$\langle Q\rangle$\\\midrule $G$&$0$&$1$&$1$\\$D$&$0$&$1$&$0$\\$P$&$0$&$1/4$&$1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The three points in the plane of the last two columns are distinct. Neither column alone separates all three.}}
+\end{PaginaACQ}
+\note{The product $Q=X_1X_2X_3X_4$ flips all bits and exchanges $0000$ with $1111$.\par\medskip G. Tóth, O. Gühne. Multipartite entanglement. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-083] — Configurations in the X basis
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{Configurations in the X basis}{m23.book83}
+\begin{frame}[label=m23-083]{Configurations in the X basis}
+\begin{PaginaACQ}
+\IntestazioneACQ{83}
+\TitoloACQ{Let $s_i$ be the outcome of $X_i$ and $q=s_1s_2s_3s_4$ the parity of the signs.}
+\TestoACQ{373}{640}{In the $X$ basis the contribution of $0000$ to the amplitude of $G$ is $1/(4\sqrt2)$ and that of $1111$ is $q/(4\sqrt2)$. Squaring gives $(1+q)^2/32$.}
+\Grafico{m23:xpar}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For $G$ each of the eight even strings has probability $1/8$. For $D$ each of the sixteen strings has probability $1/16$.}}
+\end{PaginaACQ}
+\note{Let $s_i$ be the outcome of $X_i$ and $q=s_1s_2s_3s_4$ the parity of the signs.\par\medskip G. Tóth, O. Gühne. Multipartite entanglement. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-084] — An estimate of weight four
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{An estimate of weight four}{m23.book84}
+\begin{frame}[label=m23-084]{An estimate of weight four}
+\begin{PaginaACQ}
+\IntestazioneACQ{84}
+\TitoloACQ{Suppose we receive $900$ copies of $G$ to estimate the mean of $Q$.}
+\TestoACQ{334.5}{563}{Random local measurements require four choices of $X$. We expect $900/81\simeq11.11$ matching records. The linear estimator has standard error $\sqrt{(81-1)/900}\simeq0.29814$.}
+\TestoACQ{943.5}{565}{If we always choose $X$, every product is one and there is no spread for ideal $G$. Even then, after $900$ positive products the one-sided $95\%$ upper bound on the error probability is about $0.00332$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The cost of retrieving a correlation from the records depends on how many local settings must match.}}
+\end{PaginaACQ}
+\note{Suppose we receive $900$ copies of $G$ to estimate the mean of $Q$.\par\medskip G. Tóth, O. Gühne. Multipartite entanglement. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-085] — A lower bound on GHZ fidelity
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{A lower bound on GHZ fidelity}{m23.book85}
+\begin{frame}[label=m23-085]{A lower bound on GHZ fidelity}
+\begin{PaginaACQ}
+\IntestazioneACQ{85}
+\TitoloACQ{Let $A$ project onto the span of the aligned strings and $B=(I+Q)/2$ onto positive parity.}
+\TestoACQ{334.5}{563}{Since $Q$ exchanges the two strings and preserves their orthogonal complement, $A$ and $B$ commute. Within the aligned subspace only the symmetric sum has positive parity. Thus $AB=\proj G$.}
+\TestoACQ{943.5}{565}{The product of commuting projectors $(I-A)(I-B)$ is positive. Expanding it gives $AB\ge A+B-I$. Taking expectations yields $F_G\ge\langle A\rangle+\langle B\rangle-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Two measurement settings suffice for this bound, even for a state outside our three hypotheses.}}
+\end{PaginaACQ}
+\note{Let $A$ project onto the span of the aligned strings and $B=(I+Q)/2$ onto positive parity.\par\medskip G. Tóth, O. Gühne. Multipartite entanglement. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-086] — An example with finite counts
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{An example with finite counts}{m23.book86}
+\begin{frame}[label=m23-086]{An example with finite counts}
+\begin{PaginaACQ}
+\IntestazioneACQ{86}
+\TitoloACQ{Suppose we observe $470$ aligned strings in $500$ copies and $460$ positive parities in another $500$.}
+\TestoACQ{334.5}{563}{Substituting frequencies into the bound gives $0.94+0.92-1=0.86$. For two indicator averages with independent copies, the one-sided Hoeffding inequality bounds each overestimate larger than $t$ by $e^{-1000t^2}$.}
+\TestoACQ{943.5}{565}{Choose $t=\sqrt{\ln(40)/1000}\simeq0.06074$. The probability that either estimate exceeds its mean by more than $t$ is at most $2/40$. The lower bound becomes $0.86-2t\simeq0.73853$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Coverage is at least $95\%$ over independent repetitions of the procedure with the same preparation.}}
+\end{PaginaACQ}
+\note{Suppose we observe $470$ aligned strings in $500$ copies and $460$ positive parities in another $500$.\par\medskip G. Tóth, O. Gühne. Multipartite entanglement. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-087] — The threshold for genuine entanglement
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{The threshold for genuine entanglement}{m23.book87}
+\begin{frame}[label=m23-087]{The threshold for genuine entanglement}
+\begin{PaginaACQ}
+\IntestazioneACQ{87}
+\TitoloACQ{For every nontrivial bipartition, $G$ has two equal Schmidt coefficients of $1/\sqrt2$.}
+\TestoACQ{334.5}{563}{The squared overlap of $G$ with a product across the two blocks is at most $1/2$. Factoring $1/\sqrt2$ out of the sum of two amplitude products, the Cauchy inequality bounds the remaining modulus by one.}
+\TestoACQ{943.5}{565}{A mixture of products, even across different bipartitions, obeys the same threshold by linearity of fidelity with a pure target. A lower bound above $1/2$ therefore rules out all biseparable states.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The value on page 86 would exceed the threshold even after the statistical correction, assuming ideal measurements.}}
+\end{PaginaACQ}
+\note{For every nontrivial bipartition, $G$ has two equal Schmidt coefficients of $1/\sqrt2$.\par\medskip G. Tóth, O. Gühne. Multipartite entanglement. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-088] — Input data for a classical network
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{Input data for a classical network}{m23.book88}
+\begin{frame}[label=m23-088]{Input data for a classical network}
+\begin{PaginaACQ}
+\IntestazioneACQ{88}
+\TitoloACQ{A classifier given measured strings can extract the number of ones, pairs of bits and parity.}
+\TestoACQ{373}{640}{With $Z$ measurements alone, every function of the strings has the same distribution for $G$ and $D$. Even a network with many parameters would receive samples from the same law under these two hypotheses.}
+\Grafico{m23:access}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Adding a second series of measurements in the $X$ basis gives the network a feature sensitive to coherence.}}
+\end{PaginaACQ}
+\note{A classifier given measured strings can extract the number of ones, pairs of bits and parity.\par\medskip J. Carrasquilla, R. G. Melko. Classifying phases. https://arxiv.org/abs/1605.01735}
+\end{frame}
+
+% SLIDE [m23-089] — Pairwise reduction in a quantum network
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{Pairwise reduction in a quantum network}{m23.book89}
+\begin{frame}[label=m23-089]{Pairwise reduction in a quantum network}
+\begin{PaginaACQ}
+\IntestazioneACQ{89}
+\TitoloACQ{A quantum convolutional neural network, or QCNN, receives qubits on which it can still act.}
+\TestoACQ{373}{640}{Consider a small example with pairs $(1,2)$ and $(3,4)$. The same local block acts on both. We retain one wire from each pair and apply a second block to the remaining wires.}
+\Grafico{m23:tree}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Sharing parameters makes the local transformation identical at both positions of a given layer.}}
+\end{PaginaACQ}
+\note{A quantum convolutional neural network, or QCNN, receives qubits on which it can still act.\par\medskip I. Cong, S. Choi, M. D. Lukin. Quantum convolutional networks. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-090] — A circuit for extracting parity
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{A circuit for extracting parity}{m23.book90}
+\begin{frame}[label=m23-090]{A circuit for extracting parity}
+\begin{PaginaACQ}
+\IntestazioneACQ{90}
+\TitoloACQ{Apply a Hadamard to each input and use a CNOT from the first to the second wire of each pair.}
+\TestoACQ{334.5}{563}{For a string $b_1b_2b_3b_4$ in the rotated basis we retain $b_1\oplus b_2$ and $b_3\oplus b_4$. The final CNOT gives their sum modulo two. For $1011$ we first obtain $1,0$ and then $1$.}
+\TestoACQ{943.5}{565}{Measuring $Z$ on the final target is equivalent to measuring $ZZ$ before the CNOT. Tracing back through the remaining gates gives four $Z$ operators and then four $X$ operators through the Hadamards.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We could also compute the same parity after four local readouts. The circuit implements a reduction we can verify exactly.}}
+\end{PaginaACQ}
+\note{Apply a Hadamard to each input and use a CNOT from the first to the second wire of each pair.\par\medskip I. Cong, S. Choi, M. D. Lukin. Quantum convolutional networks. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-091] — A shared angle across pairs
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{A shared angle across pairs}{m23.book91}
+\begin{frame}[label=m23-091]{A shared angle across pairs}
+\begin{PaginaACQ}
+\IntestazioneACQ{91}
+\TitoloACQ{Replace the initial Hadamards with $R_y(-\theta)$ on every wire and keep all three CNOT gates.}
+\TestoACQ{334.5}{563}{Pulling the measurement back gives $R_y(\theta)ZR_y(-\theta)=Z\cos\theta+X\sin\theta$. The product of four factors contains an all-$Z$ term, an all-$X$ term and fourteen mixed terms.}
+\TestoACQ{943.5}{565}{For $G$ and $D$ a mixed term flips only some bits and takes both strings outside the original plane. For $P$ a single $Z$ factor suffices to make the mean product vanish.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The three means are $\cos^4\theta+\sin^4\theta$, $\cos^4\theta$ and $\sin^4\theta$, in the order $G,D,P$.}}
+\end{PaginaACQ}
+\note{Replace the initial Hadamards with $R_y(-\theta)$ on every wire and keep all three CNOT gates.\par\medskip I. Cong, S. Choi, M. D. Lukin. Quantum convolutional networks. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-092] — Choosing the readout angle
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{Choosing the readout angle}{m23.book92}
+\begin{frame}[label=m23-092]{Choosing the readout angle}
+\begin{PaginaACQ}
+\IntestazioneACQ{92}
+\TitoloACQ{Consider just the task of separating $G$ from $D$ using the last bit of the circuit.}
+\TestoACQ{373}{640}{The difference in means is $\sin^4\theta$. At $\theta=\pi/4$ the means are $1/2$ and $1/4$, giving positive sign probabilities of $3/4$ and $5/8$.}
+\Grafico{m23:angle}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With equal priors the success probability is $1/2+\sin^4\theta/4$. At $\theta=\pi/2$ we recover $3/4$.}}
+\end{PaginaACQ}
+\note{Consider just the task of separating $G$ from $D$ using the last bit of the circuit.\par\medskip I. Cong, S. Choi, M. D. Lukin. Quantum convolutional networks. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-093] — Resources for the comparison
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{Resources for the comparison}{m23.book93}
+\begin{frame}[label=m23-093]{Resources for the comparison}
+\begin{PaginaACQ}
+\IntestazioneACQ{93}
+\TitoloACQ{Our circuit uses four rotations, three CNOT gates and one final readout per copy.}
+\TestoACQ{334.5}{563}{For this product alone, four local measurements along the chosen axis and classical multiplication give the same output law. With only bits already measured along $Z$, the choice of axis is lost.}
+\TestoACQ{943.5}{565}{To assess a more general network we must specify who prepares the copies, which bases are available, which gates connect the sites and how many repetitions training and evaluation require.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For the three-class decision we will use an explicit classical baseline with access to two bases.}}
+\end{PaginaACQ}
+\note{Our circuit uses four rotations, three CNOT gates and one final readout per copy.\par\medskip I. Cong, S. Choi, M. D. Lukin. Quantum convolutional networks. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-094] — A rule for three sources
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{A rule for three sources}{m23.book94}
+\begin{frame}[label=m23-094]{A rule for three sources}
+\begin{PaginaACQ}
+\IntestazioneACQ{94}
+\TitoloACQ{Collect $k$ strings in the $Z$ basis and $\ell$ parities in the $X$ basis from independent copies of one source.}
+\TestoACQ{373}{640}{If any string is unaligned, choose $P$. Otherwise, if any parity is negative, choose $D$. When neither event occurs, choose $G$.}
+\Grafico{m23:rule}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Under the three ideal hypotheses the two decisive events cannot occur together.}}
+\end{PaginaACQ}
+\note{Collect $k$ strings in the $Z$ basis and $\ell$ parities in the $X$ basis from independent copies of one source.\par\medskip I. Cong, S. Choi, M. D. Lukin. Quantum convolutional networks. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-095] — Confusion probabilities
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{Confusion probabilities}{m23.book95}
+\begin{frame}[label=m23-095]{Confusion probabilities}
+\begin{PaginaACQ}
+\IntestazioneACQ{95}
+\TitoloACQ{Rows correspond to true sources and columns to decisions, in the order $G,D,P$.}
+\TestoACQ{334.5}{563}{For $D$ we err only when all $\ell$ parities are positive, with probability $2^{-\ell}$. For $P$ a string is aligned with probability $2/16=1/8$, so all are aligned with probability $8^{-k}$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule &$G$&$D$&$P$\\\midrule $G$&$1$&$0$&$0$\\$D$&$2^{-\ell}$&$1-2^{-\ell}$&$0$\\$P$&$8^{-k}$&$0$&$1-8^{-k}$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With equally likely sources the mean risk of this rule is $(2^{-\ell}+8^{-k})/3$.}}
+\end{PaginaACQ}
+\note{Rows correspond to true sources and columns to decisions, in the order $G,D,P$.\par\medskip I. Cong, S. Choi, M. D. Lukin. Quantum convolutional networks. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-096] — Exercise 7. Four copies for the decision
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{Exercise 7. Four copies for the decision}{m23.book96}
+\begin{frame}[label=m23-096]{Exercise 7. Four copies for the decision}
+\begin{PaginaACQ}
+\IntestazioneACQ{96}
+\TitoloACQ{The device allows four preparations. We choose the allocation to each basis before the experiment.}
+\TestoACQ{334.5}{563}{Calculate the risk on page 95 for $k=0,1,2,3,4$ with $\ell=4-k$. Find its minimum and compare it with an equal split. Write the confusion matrix for the best allocation.}
+\TestoACQ{943.5}{565}{For that allocation, find the posterior probability of $G$ when the rule chooses $G$. Keep the three sources equally likely.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{With no trials in a basis, the condition on all its outcomes holds automatically.\quad \hyperlink{m23-097}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{The device allows four preparations. We choose the allocation to each basis before the experiment.\par\medskip I. Cong, S. Choi, M. D. Lukin. Quantum convolutional networks. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-097] — Solution 7. One copy in Z and three in X
+\renewcommand{\ParteCorrente}{MANY-SPIN CORRELATIONS}
+\pdfbookmark[1]{Solution 7. One copy in Z and three in X}{m23.book97}
+\begin{frame}[label=m23-097]{Solution 7. One copy in Z and three in X}
+\begin{PaginaACQ}
+\IntestazioneACQ{97}
+\TitoloACQ{For $k=0,1,2,3,4$ the risks are approximately $0.35417,0.08333,0.08854,0.16732,0.33341$.}
+\TestoACQ{334.5}{563}{With $k=1$ both confusion probabilities equal $1/8$. The rows are $(1,0,0)$, $(1/8,7/8,0)$ and $(1/8,0,7/8)$. The risk is $1/12$, compared with $17/192$ for two copies in each basis.}
+\TestoACQ{943.5}{565}{Among cases classified as $G$ the relative weights of the three sources are $1,1/8,1/8$. The first has share $1/(1+1/8+1/8)=0.8$. The confidence in a specific decision therefore depends on the outcome.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We turn from three isolated preparations to a family of states that varies with an external field.\quad \hyperlink{m23-096}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{For $k=0,1,2,3,4$ the risks are approximately $0.35417,0.08333,0.08854,0.16732,0.33341$.\par\medskip I. Cong, S. Choi, M. D. Lukin. Quantum convolutional networks. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% CAPITOLO 08 — PHASES OF MATTER
+
+% SLIDE [m23-098] — A spin chain in a transverse field
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[0]{A spin chain in a transverse field}{m23.book98}
+\begin{frame}[label=m23-098]{A spin chain in a transverse field}
+\begin{PaginaACQ}
+\IntestazioneACQ{98}
+\TitoloACQ{Nearest-neighbor interactions favor alignment along $Z$. A perpendicular field favors $\ket+$ at each site.}
+\TestoACQ{373}{640}{Close the chain into a ring with $Z_{n+1}=Z_1$. For coupling energy $J>0$ and field energy $h$, set $g=h/J$. In units of $J$ we write \[H/J=-\sum_{i=1}^n Z_iZ_{i+1}-g\sum_{i=1}^n X_i.\]}
+\Grafico{m23:ring}
+\Conclusione{\adjustbox{max width=1138\ACQu}{We study the ground state at zero temperature for $g>0$ and compare rings of four, six and eight sites.}}
+\end{PaginaACQ}
+\note{Nearest-neighbor interactions favor alignment along $Z$. A perpendicular field favors $\ket+$ at each site.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-099] — The two limits of the Ising model
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{The two limits of the Ising model}{m23.book99}
+\begin{frame}[label=m23-099]{The two limits of the Ising model}
+\begin{PaginaACQ}
+\IntestazioneACQ{99}
+\TitoloACQ{At zero field the two aligned configurations have energy $-nJ$. Each disagreeing pair costs an extra $2J$.}
+\TestoACQ{334.5}{563}{The interaction alone therefore has a two-dimensional ground space. It contains the symmetric sum used in the previous chapter. Selecting a state at $g=0$ requires a preparation prescription.}
+\TestoACQ{943.5}{565}{For very large $g$ we can divide by $g$. The dominant term becomes $-\sum_i X_i$ and the ground state approaches the product of $\ket+$ states. Both limits suggest looking at magnetization along $Z$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For the infinite uniform chain, Pfeuty’s solution places the critical point at $g=1$ in our conventions.}}
+\end{PaginaACQ}
+\note{At zero field the two aligned configurations have energy $-nJ$. Each disagreeing pair costs an extra $2J$.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-100] — Symmetry of the finite ring
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Symmetry of the finite ring}{m23.book100}
+\begin{frame}[label=m23-100]{Symmetry of the finite ring}
+\begin{PaginaACQ}
+\IntestazioneACQ{100}
+\TitoloACQ{The global flip $Q_n=X_1\cdots X_n$ preserves the field term and changes two signs on every bond.}
+\TestoACQ{334.5}{563}{Since $Q_n$ commutes with $H$, a nondegenerate ground state is also an eigenstate of $Q_n$. For $g>0$ the matrix $cI-H/J$ with $c>n$ is nonnegative and irreducible because single flips connect all strings.}
+\TestoACQ{943.5}{565}{By the Perron–Frobenius theorem the ground state is unique and can be chosen strictly positive. The flip permutes amplitudes, so its eigenvalue is positive. Yet $Q_n M Q_n=-M$ for $M=\sum_i Z_i/n$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Mean magnetization vanishes even when alignment is very likely. We use its square or absolute value.}}
+\end{PaginaACQ}
+\note{The global flip $Q_n=X_1\cdots X_n$ preserves the field term and changes two signs on every bond.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-101] — The diagonal in the computational basis
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{The diagonal in the computational basis}{m23.book101}
+\begin{frame}[label=m23-101]{The diagonal in the computational basis}
+\begin{PaginaACQ}
+\IntestazioneACQ{101}
+\TitoloACQ{For each string $b$ we calculate $z_i=1-2b_i$ and sum products over bonds, including the closing bond.}
+\TestoACQ{334.5}{563}{On four sites $0000$ gives four agreements and diagonal energy $-4$ in units of $J$. For $0011$ we obtain the products $+1,-1,+1,-1$, giving zero. For $0101$ all products are negative and we obtain $+4$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule $b$&$M$&$(H/J)_{bb}$\\\midrule $0000$&$1$&$-4$\\$0011$&$0$&$0$\\$0101$&$0$&$4$\\$1111$&$-1$&$-4$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Two configurations with zero magnetization can have different diagonal energies.}}
+\end{PaginaACQ}
+\note{For each string $b$ we calculate $z_i=1-2b_i$ and sum products over bonds, including the closing bond.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-102] — One column of the matrix
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{One column of the matrix}{m23.book102}
+\begin{frame}[label=m23-102]{One column of the matrix}
+\begin{PaginaACQ}
+\IntestazioneACQ{102}
+\TitoloACQ{The term $-gX_i$ connects a string to the one that differs only in bit $i$.}
+\TestoACQ{373}{640}{The column for $0000$ contains $-4$ on the diagonal and four entries $-g$ in rows $1000,0100,0010,0001$. All other entries in this column vanish.}
+\Grafico{m23:column}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The matrix is real and symmetric since each flip also takes the second configuration back to the first.}}
+\end{PaginaACQ}
+\note{The term $-gX_i$ connects a string to the one that differs only in bit $i$.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-103] — Computing the ground state
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Computing the ground state}{m23.book103}
+\begin{frame}[label=m23-103]{Computing the ground state}
+\begin{PaginaACQ}
+\IntestazioneACQ{103}
+\TitoloACQ{The notebook builds the matrix of order $2^n$ and calculates its eigenvalues and orthonormal eigenvectors.}
+\TestoACQ{334.5}{563}{For $n=4$ and $g=1$ the lowest eigenvalue of $H/J$ is about $-5.226252$. This lies below $-4$, the mean energy of the aligned configuration. For every ground state we compute we check normalization and the eigenvalue equation.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $n$&$2^n$&$4^n$&$E_0/J\ (g=1)$\\\midrule $4$&$16$&$256$&$-5.22625$\\$6$&$64$&$4096$&$-7.72741$\\$8$&$256$&$65536$&$-10.25166$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{At eight sites the dense matrix already has $65536$ entries. Doubling the number of sites from four to eight multiplies memory by $256$.}}
+\end{PaginaACQ}
+\note{The notebook builds the matrix of order $2^n$ and calculates its eigenvalues and orthonormal eigenvectors.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-104] — Configuration probabilities
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Configuration probabilities}{m23.book104}
+\begin{frame}[label=m23-104]{Configuration probabilities}
+\begin{PaginaACQ}
+\IntestazioneACQ{104}
+\TitoloACQ{Order the strings from $0000$ to $1111$. If $v$ is the first eigenvector, the Born rule gives $p_b=\lvert v_b\rvert^2$.}
+\TestoACQ{334.5}{563}{For four sites at $g=1$ the two aligned strings each carry approximately $0.33251454$. The eight with only one spin differing from the others each carry $0.03125$, giving $0.25$ in total.}
+\TestoACQ{943.5}{565}{Four strings with two adjacent equal spins and two alternating strings remain. Adding gives $4(0.01830583)+2(0.00587380)\simeq0.08497092$. All six have zero magnetization.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Small discrepancies in the last digit result from rounding individual probabilities.}}
+\end{PaginaACQ}
+\note{Order the strings from $0000$ to $1111$. If $v$ is the first eigenvector, the Born rule gives $p_b=\lvert v_b\rvert^2$.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-105] — Absolute magnetization
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Absolute magnetization}{m23.book105}
+\begin{frame}[label=m23-105]{Absolute magnetization}
+\begin{PaginaACQ}
+\IntestazioneACQ{105}
+\TitoloACQ{Group the probabilities on page 104 by $u=\lvert M\rvert$.}
+\TestoACQ{373}{640}{The group $u=1$ carries about $0.66502909$. The group $u=1/2$ carries $0.25$. By subtraction the group $u=0$ carries about $0.08497091$. This reduction discards the ordering of sites.}
+\Grafico{m23:abs}
+\Conclusione{\adjustbox{max width=1138\ACQu}{A rule given only $u$ treats $0011$ and $0101$ identically.}}
+\end{PaginaACQ}
+\note{Group the probabilities on page 104 by $u=\lvert M\rvert$.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-106] — Two moments from the same distribution
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Two moments from the same distribution}{m23.book106}
+\begin{frame}[label=m23-106]{Two moments from the same distribution}
+\begin{PaginaACQ}
+\IntestazioneACQ{106}
+\TitoloACQ{Let $m_j$ be the expectation of $M^j$. For even powers we can use the distribution of $u$.}
+\TestoACQ{334.5}{563}{The central group in the plot contributes $(1/2)^2\cdot0.25=0.0625$ to the second moment. Adding the aligned group gives $m_2\simeq0.0625+0.66502909=0.72752909$.}
+\TestoACQ{943.5}{565}{For the fourth moment the contribution is $(1/2)^4\cdot0.25=0.015625$. This gives $m_4\simeq0.015625+0.66502909=0.68065409$. The group at zero drops out of both sums.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Take the power of the magnetization of each configuration before averaging over configurations.}}
+\end{PaginaACQ}
+\note{Let $m_j$ be the expectation of $M^j$. For even powers we can use the distribution of $u$.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-107] — The effect of size on the second moment
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{The effect of size on the second moment}{m23.book107}
+\begin{frame}[label=m23-107]{The effect of size on the second moment}
+\begin{PaginaACQ}
+\IntestazioneACQ{107}
+\TitoloACQ{Keep the relative field $g$ and the intensive definition $M=\sum_i Z_i/n$ fixed.}
+\TestoACQ{373}{640}{At $g=0.5$ we obtain values of $m_2$ close to $0.94$ for all three rings. At $g=1.5$ the value drops from $0.53955$ to $0.31526$ as we go from four to eight sites.}
+\Grafico{m23:second}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For independent spins in $\ket+$ the reference is $1/n$. At finite field correlations remain between spins.}}
+\end{PaginaACQ}
+\note{Keep the relative field $g$ and the intensive definition $M=\sum_i Z_i/n$ fixed.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-108] — The Binder cumulant
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{The Binder cumulant}{m23.book108}
+\begin{frame}[label=m23-108]{The Binder cumulant}
+\begin{PaginaACQ}
+\IntestazioneACQ{108}
+\TitoloACQ{We use the dimensionless convention $U_n=1-m_4/(3m_2^2)$ for $m_2>0$.}
+\TestoACQ{334.5}{563}{For four sites at $g=1$ we obtain $1-0.68065409/[3(0.72752909)^2]\simeq0.57135$. For perfectly aligned orientations both moments equal one and the cumulant is $2/3$.}
+\TestoACQ{943.5}{565}{For independent fair signs the fourth moment of the sum retains $n$ terms with a single index and $6\binom n2$ with two pairs. Thus $m_4=(3n^2-2n)/n^4$. With $m_2=1/n$ this gives $U_n=2/(3n)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The independent reference at four sites is still $1/6$. Its limit for many sites is zero.}}
+\end{PaginaACQ}
+\note{We use the dimensionless convention $U_n=1-m_4/(3m_2^2)$ for $m_2>0$.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-109] — Crossings of finite-size curves
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Crossings of finite-size curves}{m23.book109}
+\begin{frame}[label=m23-109]{Crossings of finite-size curves}
+\begin{PaginaACQ}
+\IntestazioneACQ{109}
+\TitoloACQ{We compare the cumulant at the same field without requiring the curves to pass through a common point.}
+\TestoACQ{373}{640}{At $g=0.5$ the difference $U_8-U_4$ is about $0.00625$. At $g=1$ it becomes $0.54877-0.57135\simeq-0.02258$. There must therefore be at least one crossing between these fields.}
+\Grafico{m23:binder}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Crossings may drift with size. Extrapolation requires more sizes and control of scaling corrections.}}
+\end{PaginaACQ}
+\note{We compare the cumulant at the same field without requiring the curves to pass through a common point.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-110] — Classifying a single string
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Classifying a single string}{m23.book110}
+\begin{frame}[label=m23-110]{Classifying a single string}
+\begin{PaginaACQ}
+\IntestazioneACQ{110}
+\TitoloACQ{Choose a low field $g_L=0.5$ or a high field $g_H=1.5$ with equal probability. Give the model only a measured string.}
+\TestoACQ{334.5}{563}{Calculate $u$ and choose the low class when $u\ge t$. For the even sizes considered, it suffices to try $t=0,2/n,\ldots,1$. Let $s_n(g,t)$ denote the probability of choosing the low field.}
+\TestoACQ{943.5}{565}{The probability of a correct answer is $A_n(t)=[s_n(g_L,t)+1-s_n(g_H,t)]/2$. To train the rule we maximize this quantity using the exact input distribution.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The field generates and labels the configurations and is excluded from the classifier’s features.}}
+\end{PaginaACQ}
+\note{Choose a low field $g_L=0.5$ or a high field $g_H=1.5$ with equal probability. Give the model only a measured string.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-111] — Selecting a threshold on four sites
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Selecting a threshold on four sites}{m23.book111}
+\begin{frame}[label=m23-111]{Selecting a threshold on four sites}
+\begin{PaginaACQ}
+\IntestazioneACQ{111}
+\TitoloACQ{With four sites the only possible values of $u$ are $0,1/2,1$.}
+\TestoACQ{334.5}{563}{At threshold one we count only aligned configurations. Their probability at low field is $0.923442$. At high field it is $0.445317$. Accuracy is approximately $(0.923442+1-0.445317)/2=0.73906$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $t$&$s_4(0.5,t)$&$s_4(1.5,t)$&$A_4(t)$\\\midrule $0$&$1$&$1$&$0.50000$\\$1/2$&$0.99154$&$0.82223$&$0.58465$\\$1$&$0.92344$&$0.44532$&$0.73906$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Threshold one maximizes accuracy among the three candidates. We fix it before changing the fields.}}
+\end{PaginaACQ}
+\note{With four sites the only possible values of $u$ are $0,1/2,1$.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-112] — Testing on intermediate fields
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Testing on intermediate fields}{m23.book112}
+\begin{frame}[label=m23-112]{Testing on intermediate fields}
+\begin{PaginaACQ}
+\IntestazioneACQ{112}
+\TitoloACQ{We now use $g_L'=0.9$ and $g_H'=1.1$, keeping equal class probabilities and the selected threshold.}
+\TestoACQ{373}{640}{In the first case alignment has probability $0.722610$. In the second it is $0.610612$, so the probability of correctly identifying the high field is $1-0.610612=0.389388$.}
+\Grafico{m23:test}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Mean accuracy is $(0.722610+0.389388)/2\simeq0.55600$. Nearby fields are harder to distinguish.}}
+\end{PaginaACQ}
+\note{We now use $g_L'=0.9$ and $g_H'=1.1$, keeping equal class probabilities and the selected threshold.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-113] — Training on the other two sizes
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Training on the other two sizes}{m23.book113}
+\begin{frame}[label=m23-113]{Training on the other two sizes}
+\begin{PaginaACQ}
+\IntestazioneACQ{113}
+\TitoloACQ{For each ring we select the threshold using only the outer fields and then evaluate it on the two inner fields.}
+\TestoACQ{334.5}{563}{At six sites the best accuracy on the outer fields is $0.83076$. At eight sites it is $0.87466$. Both again select $t=1$. The table shows rounded exact probabilities.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule Sites&Training&Test\\\midrule $4$&$0.73906$&$0.55600$\\$6$&$0.83076$&$0.58626$\\$8$&$0.87466$&$0.60606$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{For eight sites the test gives $(0.534477+1-0.322364)/2\simeq0.60606$. A substantial gap between the two evaluations remains.}}
+\end{PaginaACQ}
+\note{For each ring we select the threshold using only the outer fields and then evaluate it on the two inner fields.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-114] — Interpreting the class probability
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Interpreting the class probability}{m23.book114}
+\begin{frame}[label=m23-114]{Interpreting the class probability}
+\begin{PaginaACQ}
+\IntestazioneACQ{114}
+\TitoloACQ{At threshold one the frequency of low-field predictions measures the probability that all spins align.}
+\TestoACQ{373}{640}{At the known critical value of the infinite chain the probabilities are approximately $0.66503$, $0.52808$ and $0.42151$ for $n=4,6,8$. The same rule crosses the $1/2$ level in different places.}
+\Grafico{m23:rates}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The probability of complete alignment is sensitive to the number of sites even when local physics changes little.}}
+\end{PaginaACQ}
+\note{At threshold one the frequency of low-field predictions measures the probability that all spins align.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-115] — A protocol for experimental data
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{A protocol for experimental data}{m23.book115}
+\begin{frame}[label=m23-115]{A protocol for experimental data}
+\begin{PaginaACQ}
+\IntestazioneACQ{115}
+\TitoloACQ{So far we have summed Born probabilities. With a finite number of readouts even the chosen threshold may change.}
+\TestoACQ{334.5}{563}{Prepare independent samples for each size and field. For every candidate replace probabilities on page 110 with frequencies. Fix the rule before opening the test sample.}
+\TestoACQ{943.5}{565}{To estimate uncertainty in the cumulant, resample entire configurations and recompute both moments in the same sample. For a correlated sequence we must also account for temporal dependence.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Comparing a prediction with independent measurements requires specifying preparation, noise and the readout protocol.}}
+\end{PaginaACQ}
+\note{So far we have summed Born probabilities. With a finite number of readouts even the chosen threshold may change.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-116] — Exercise 8. Uncertainty in the test
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Exercise 8. Uncertainty in the test}{m23.book116}
+\begin{frame}[label=m23-116]{Exercise 8. Uncertainty in the test}
+\begin{PaginaACQ}
+\IntestazioneACQ{116}
+\TitoloACQ{Keep threshold one and prepare a thousand independent copies for each of the two test fields on four sites.}
+\TestoACQ{334.5}{563}{Suppose we observe $723$ aligned strings for $g=0.9$ and $611$ for $g=1.1$. Find balanced accuracy and estimate its standard error using two independent binomial models.}
+\TestoACQ{943.5}{565}{Construct an approximate $95\%$ normal interval and compare it with the prediction on page 112. Identify the physical quantity that this test leaves undetermined.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{The second class is correctly recognized when complete alignment is absent.\quad \hyperlink{m23-117}{\mbox{\blu{Solution}}}}}
+\end{PaginaACQ}
+\note{Keep threshold one and prepare a thousand independent copies for each of the two test fields on four sites.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-117] — Solution 8. A test at two fields
+\renewcommand{\ParteCorrente}{PHASES OF MATTER}
+\pdfbookmark[1]{Solution 8. A test at two fields}{m23.book117}
+\begin{frame}[label=m23-117]{Solution 8. A test at two fields}
+\begin{PaginaACQ}
+\IntestazioneACQ{117}
+\TitoloACQ{The two success frequencies are $0.723$ and $1-0.611=0.389$. Their average gives $0.556$.}
+\TestoACQ{334.5}{563}{The estimated variance is $[0.723(0.277)+0.389(0.611)]/4000\simeq0.0001095$. Its square root is about $0.01046$. The interval is $0.556\pm1.96(0.01046)$, or approximately $[0.5355,0.5765]$.}
+\TestoACQ{943.5}{565}{The interval includes the prediction for this ring. The location of the transition in the infinite limit remains undetermined. Return to our original source. Applying $Z$ to the second qubit of $\ket{\Phi^+}$ gives $\ket{\Phi^-}$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{In Module 24 the mixture weight $p$ becomes the probability of a channel error.\quad \hyperlink{m23-116}{\mbox{\blu{Exercise}}}}}
+\end{PaginaACQ}
+\note{The two success frequencies are $0.723$ and $1-0.611=0.389$. Their average gives $0.556$.\par\medskip P. Pfeuty. Ising chain. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% CAPITOLO 09 — REFERENCE
+
+% SLIDE [m23-118] — Reading guide
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[0]{Reading guide}{m23.book118}
+\begin{frame}[label=m23-118]{Reading guide}
+\begin{PaginaACQ}
+\IntestazioneACQ{118}
+\TitoloACQ{Angles are in radians. Probabilities are rounded only after calculations.}
+\TestoACQ{334.5}{563}{From \hyperlink{m23-011}{\mbox{\blu{the Bell mixture}}} we derive three correlations. \hyperlink{m23-023}{\mbox{\blu{Tomography}}} uses them to recover the state. \hyperlink{m23-040}{\mbox{\blu{Classical shadows}}} let us choose later which ones to estimate.}
+\TestoACQ{943.5}{565}{\hyperlink{m23-068}{\mbox{\blu{The CNOT}}} isolates the logical qubit. For \hyperlink{m23-079}{\mbox{\blu{four spins}}} parity detects coherence. In the \hyperlink{m23-098}{\mbox{\blu{Ising chain}}} we compare different sizes and fields.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Chapter 5 uses simulated counts. Chapter 8 derives probabilities by numerical diagonalization.}}
+\end{PaginaACQ}
+\note{Angles are in radians. Probabilities are rounded only after calculations.\par\medskip Learning from quantum states}
+\end{frame}
+
+% SLIDE [m23-119] — Exercises and solutions
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[1]{Exercises and solutions}{m23.book119}
+\begin{frame}[label=m23-119]{Exercises and solutions}
+\begin{PaginaACQ}
+\IntestazioneACQ{119}
+\TitoloACQ{Each exercise uses the data from its chapter to check one step of the analysis.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m23-014}{\mbox{\blu{Exercise 1}}}\hfill \hyperlink{m23-015}{\mbox{\blu{Solution p. 15}}}\par\smallskip \strut \hyperlink{m23-026}{\mbox{\blu{Exercise 2}}}\hfill \hyperlink{m23-027}{\mbox{\blu{Solution p. 27}}}\par\smallskip \strut \hyperlink{m23-038}{\mbox{\blu{Exercise 3}}}\hfill \hyperlink{m23-039}{\mbox{\blu{Solution p. 39}}}\par\smallskip \strut \hyperlink{m23-053}{\mbox{\blu{Exercise 4}}}\hfill \hyperlink{m23-054}{\mbox{\blu{Solution p. 54}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m23-065}{\mbox{\blu{Exercise 5}}}\hfill \hyperlink{m23-066}{\mbox{\blu{Solution p. 66}}}\par\smallskip \strut \hyperlink{m23-077}{\mbox{\blu{Exercise 6}}}\hfill \hyperlink{m23-078}{\mbox{\blu{Solution p. 78}}}\par\smallskip \strut \hyperlink{m23-096}{\mbox{\blu{Exercise 7}}}\hfill \hyperlink{m23-097}{\mbox{\blu{Solution p. 97}}}\par\smallskip \strut \hyperlink{m23-116}{\mbox{\blu{Exercise 8}}}\hfill \hyperlink{m23-117}{\mbox{\blu{Solution p. 117}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m23-003}{\mbox{\blu{Module contents}}}}}
+\end{PaginaACQ}
+\note{Each exercise uses the data from its chapter to check one step of the analysis.\par\medskip Learning from quantum states}
+\end{frame}
+
+% SLIDE [m23-120] — References and further reading
+\renewcommand{\ParteCorrente}{REFERENCE}
+\pdfbookmark[1]{References and further reading}{m23.book120}
+\begin{frame}[label=m23-120]{References and further reading}
+\begin{PaginaACQ}
+\IntestazioneACQ{120}
+\TitoloACQ{Links lead to the articles. The companion notebooks reproduce the calculations in the examples.}
+\TestoACQ{334.5}{563}{{\Corpo{23}S. M. Barnett, S. Croke\par\href{https://arxiv.org/abs/0810.1970}{\blu{State discrimination}}}\par\smallskip {\Corpo{23}D. F. V. James et al.\par\href{https://arxiv.org/abs/quant-ph/0103121}{\blu{Qubit tomography}}}\par\smallskip {\Corpo{23}H.-Y. Huang, R. Kueng, J. Preskill\par\href{https://arxiv.org/abs/2002.08953}{\blu{Classical shadows}}}\par\smallskip {\Corpo{23}J. Romero et al.\par\href{https://arxiv.org/abs/1612.02806}{\blu{Quantum compression}}}}
+\TestoACQ{943.5}{565}{{\Corpo{23}G. Tóth, O. Gühne\par\href{https://arxiv.org/abs/quant-ph/0405165}{\blu{Multipartite entanglement}}}\par\smallskip {\Corpo{23}J. Carrasquilla, R. G. Melko\par\href{https://arxiv.org/abs/1605.01735}{\blu{Classifying phases}}}\par\smallskip {\Corpo{23}I. Cong, S. Choi, M. D. Lukin\par\href{https://arxiv.org/abs/1810.03787}{\blu{Quantum convolutional networks}}}\par\smallskip {\Corpo{23}P. Pfeuty\par\href{https://www.sciencedirect.com/science/article/pii/0003491670902708}{\blu{Ising chain}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m23-003}{\mbox{\blu{Module contents}}}}}
+\end{PaginaACQ}
+\note{Links lead to the articles. The companion notebooks reproduce the calculations in the examples.\par\medskip Learning from quantum states}
+\end{frame}
+
+\end{document}

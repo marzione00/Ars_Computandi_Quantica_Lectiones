@@ -2071,5 +2071,101 @@ window.VERIFICHE = {
   "M22.24": [
     "Perché sui due esiti negativi in base X conviene scegliere la miscela per q = 0,1?",
     "Il risultato −− ha probabilità 0,20 nello stato puro e 0,25 nella miscela. Con probabilità a priori uguali si sceglie la seconda. Usando i due segni si arriva a 0,775 di successo, contro 0,75 con la sola parità."
+  ],
+  "M23.01": [
+    "Quali elementi della matrice distinguono le preparazioni nella base di calcolo?",
+    "I due elementi che collegano 00 a 11 valgono 1/2 per la coppia di Bell e zero per la miscela. La diagonale è identica."
+  ],
+  "M23.02": [
+    "Qual è il successo se la sorgente è equiprobabile e si riceve una sola copia?",
+    "Per lo stato puro i segni in X concordano sempre, per la miscela nella metà dei casi. Scegliendo il puro in caso di accordo si ottiene 1/2 + 1/4 = 3/4."
+  ],
+  "M23.03": [
+    "Con sei parità positive, quanto pesa a posteriori la miscela iniziale?",
+    "Il rapporto di verosimiglianza fra miscela e puro è 1/64. Con probabilità iniziali uguali la probabilità della miscela diventa 1/65."
+  ],
+  "M23.04": [
+    "Qual è il determinante della matrice con vettore (0,4  −0,2  0,6)?",
+    "Il quadrato della norma vale 0,56. Il determinante è (1 − 0,56)/4 = 0,11 e i due autovalori sono positivi."
+  ],
+  "M23.05": [
+    "Quanti coefficienti reali liberi ha uno stato generico di tre qubit?",
+    "Ci sono 4³ prodotti di Pauli. Il coefficiente dell’identità è fissato, per cui rimangono 63 parametri."
+  ],
+  "M23.06": [
+    "Come si distingue la sovrapposizione di 00 e i volte 11 dalla miscela uniforme delle stesse stringhe?",
+    "Il prodotto XY ha media uno sulla sovrapposizione normalizzata e zero sulla miscela. I tre prodotti con assi uguali non bastano."
+  ],
+  "M23.07": [
+    "Se non compare alcun disaccordo in 100 copie, qual è il limite superiore unilaterale al 95%?",
+    "Con probabilità p di disaccordo, la probabilità di zero casi è (1 − p)¹⁰⁰. Uguagliandola a 0,05 si ottiene p = 1 − 0,05^(1/100), circa 0,02951."
+  ],
+  "M23.08": [
+    "Se la misura di Bell restituisce 10, quali segni hanno XX, YY e ZZ?",
+    "Il primo bit indica XX negativo e il secondo ZZ positivo. Il prodotto dei due segni cambiato di segno dà YY positivo."
+  ],
+  "M23.09": [
+    "Quale media di XX si osserva se ogni segno si inverte indipendentemente con probabilità 0,05 e la media ideale è 0,8?",
+    "Il fattore su ogni filo è 0,9. La media del prodotto scende a 0,9² × 0,8 = 0,648."
+  ],
+  "M23.10": [
+    "Quali autovalori ha la singola stima 3P − I per un proiettore puro su un qubit?",
+    "Sull’immagine del proiettore vale 3 − 1 = 2 e sul complemento vale −1. La stima media restituisce lo stato."
+  ],
+  "M23.11": [
+    "Quante volte ci aspettiamo di poter stimare direttamente XIZI in 900 prove con basi casuali indipendenti?",
+    "Occorrono due coincidenze. La probabilità è 1/9 e il numero atteso è 100. La scelta degli altri due assi è libera."
+  ],
+  "M23.12": [
+    "Quanto vale la fedeltà quadratica con Φ⁺ per medie 0,8, −0,8 e 1 di XX, YY e ZZ?",
+    "Il proiettore di Φ⁺ è (II + XX − YY + ZZ)/4. Inserendo i dati si ottiene (1 + 0,8 + 0,8 + 1)/4 = 0,9."
+  ],
+  "M23.13": [
+    "Perché 111 prodotti positivi e 10 negativi nelle righe XX danno due stime diverse?",
+    "La stima lineare divide 9 × 101 per tutte le 900 copie e dà 1,01. Quella condizionata divide 101 per i 121 casi utili e dà circa 0,83471."
+  ],
+  "M23.14": [
+    "Quanto costa dividere in parti uguali 900 copie fra tre basi quando la sola quantità d’interesse è XX?",
+    "Si passa da 900 a 300 prodotti utili. Con media 0,8 l’errore standard cresce di un fattore √3, da 0,02 a circa 0,03464."
+  ],
+  "M23.15": [
+    "Come cambia la dimensione del blocco se il peso massimo sale da due a quattro?",
+    "A precisione fissata il limite usato è proporzionale a 3 elevato al peso. Si passa da 3.600 a 32.400 righe per blocco, un fattore nove."
+  ],
+  "M23.16": [
+    "Quale stato si conserva per l’ingresso con ampiezze √3/2 su 00 e i/2 su 11?",
+    "La CNOT porta 11 in 10 e lascia 00 invariato. Si conserva il primo qubit con le stesse ampiezze e la fase relativa intatta."
+  ],
+  "M23.17": [
+    "Come si sceglie l’angolo del codificatore per cancellare la rotazione della sorgente?",
+    "Dopo le due CNOT adiacenti rimane una rotazione di angolo a − θ. Si sceglie θ = a modulo 2π per avere fedeltà media 0,9."
+  ],
+  "M23.18": [
+    "In quale esempio la frequenza degli zeri sovrastima la fedeltà di ricostruzione?",
+    "L’ingresso uniforme su 00 e 10 diventa entangled dopo la CNOT. La probabilità dello zero è 1/2 e la fedeltà dopo scarto e decodifica è 1/4."
+  ],
+  "M23.19": [
+    "Quali coppie di valori di M² medio e XXXX medio distinguono le tre sorgenti?",
+    "Per GHZ si ottiene (1, 1), per la miscela (1, 0), per il prodotto di quattro stati più (1/4, 1). La sola magnetizzazione media è sempre zero."
+  ],
+  "M23.20": [
+    "Con probabilità esatte di allineamento 0,94 e di parità positiva 0,92, quale limite inferiore segue per la fedeltà?",
+    "I due proiettori commutano e il loro prodotto proietta sullo stato GHZ. La fedeltà è almeno 0,94 + 0,92 − 1 = 0,86. Per frequenze finite occorre correggere il limite."
+  ],
+  "M23.21": [
+    "Come si ripartiscono quattro copie fra Z e X per minimizzare l’errore della regola a tre classi?",
+    "Con una copia in Z e tre in X le due probabilità di confusione valgono 1/8 ciascuna. Con pesi uguali il rischio è 1/12."
+  ],
+  "M23.22": [
+    "Quanto valgono le energie diagonali di 0011 e 0101 nell’anello di quattro siti?",
+    "La prima stringa ha due coppie discordi, la seconda quattro. In unità di J i contributi sono zero e quattro, benché entrambe abbiano magnetizzazione nulla."
+  ],
+  "M23.23": [
+    "Per quattro siti e campo relativo uno, come si ottiene il secondo momento?",
+    "La probabilità di allineamento contribuisce con 0,66502909. Il gruppo con magnetizzazione assoluta 1/2 aggiunge 0,25 × 1/4. Si ottiene circa 0,72752909."
+  ],
+  "M23.24": [
+    "A quattro siti i due campi di prova danno 723 e 611 allineamenti su mille. Qual è l’accuratezza bilanciata?",
+    "La soglia uno riconosce 723 casi di campo basso e 389 di campo alto. L’accuratezza è 1.112/2.000 = 0,556. Questa prova da sola non localizza una transizione nel limite infinito."
   ]
 };

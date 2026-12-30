@@ -1,0 +1,1855 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilare tre volte con XeLaTeX. La prima passata fissa i riferimenti.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+% Mantieni in memoria solo i disegni di questo modulo dopo la lettura dell'archivio.
+% Keep only this module's graphics in memory after reading the shared archive.
+\begingroup
+\def\ACQGraficiVentitre{}
+\input{comune/grafici.tex}
+\def\ConservaComando#1{\global\let#1#1}
+\ConservaComando\Lingua
+\ConservaComando\Virgola
+\ConservaComando\Grafico
+\foreach \chiave in {plane,matrices,decide,many,mix,bloch,project,basis,settings,counts,zero,split,bellread,noise,random,invert,moments,weight,fidelity,threshold,errors,median,code,cnot,fout,encoder,curve,words,xpar,access,tree,angle,rule,ring,column,abs,second,binder,rates,test}{%
+  \expandafter\ConservaComando\csname grafico@m23:\chiave\endcsname}
+\endgroup
+
+% TEMA — Ars Computandi Quantica
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% I caratteri sono distribuiti con il progetto.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\par\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+\newcommand{\SitoACQ}{https://marzione00.github.io/Ars_Computandi_Quantica/}
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it}
+\providecommand{\NumeroModulo}{23}
+\providecommand{\ParteCorrente}{}
+\providecommand{\Dispensa}{\SitoACQ}
+\providecommand{\AutoriBrevi}{De Corato, Bruschi}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Sistema di coordinate tipografiche. Origine nell’angolo superiore sinistro.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[ancora]{x}{y}{corpo}{colore}{testo}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% Il logo è il disegno vettoriale originale di Ars Computandi Quantica.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULO \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{805}{677}{18}{azzurro}{\hyperlink{m23-003}{Indice}\qquad\hyperlink{m23-118}{Guida}}
+  \Scrivi[center]{1018}{677}{18}{azzurro}{\hyperlink{m23-119}{Esercizi}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily\hyperlink{m23-120}{Fonti}}}
+\newcommand{\TitoloACQ}[1]{%
+  \Scrivi{50}{125}{48}{chiaro}{\TitoliACQ\adjustbox{max width=1170\ACQu}{\insertframetitle}}
+  \Scrivi{51}{183}{26}{secondario}{\adjustbox{max width=1170\ACQu}{#1}}}
+% Ogni riga ha uno strut di altezza esplicita, in unità della griglia.
+\newcolumntype{K}[1]{w{c}{#1\ACQu}}
+\newcommand{\Riga}[1]{\rule[-\dimexpr#1\ACQu/2-0.34em\relax]{0pt}{#1\ACQu}}
+\newcommand{\Voce}[1]{\textbf{\textcolor{chiaro}{#1}}}
+\newcommand{\Valore}[1]{\cellcolor{fondoA}\textcolor{azzurro}{#1}}
+\newcommand{\ValoreB}[1]{\cellcolor{fondoB}\textcolor{ambra}{#1}}
+\newcommand{\Colonna}[1]{{\Corpo{22.33}\bfseries\color{secondario}#1}}
+% \Tabella{x}{y}{corpo}{specifica colonne}{righe}
+\newcommand{\Tabella}[5]{%
+  \node[anchor=north west,font={\sffamily\Corpo{#3}},text=testo] at (#1,#2) {%
+    \setlength{\tabcolsep}{0pt}\setlength{\arrayrulewidth}{1.4\ACQu}%
+    \arrayrulecolor{griglia}\renewcommand{\arraystretch}{0.5}%
+    \begin{tabular}{#4}\hline #5\end{tabular}};}
+
+\newcommand{\TestoACQ}[3]{%
+  \node[anchor=center] at (#1,380) {\adjustbox{max totalheight=313\ACQu,max width=#2\ACQu}{%
+  \begin{minipage}{#2\ACQu}\raggedright\sffamily\color{testo}\Corpo{26}%
+  \setlength{\parskip}{1.7pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}\setlength{\arraycolsep}{3pt}%
+  #3\end{minipage}}};}
+\setbeameroption{hide notes}
+
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\tr}{\operatorname{Tr}}
+\newcommand{\blu}[1]{\textcolor{azzurro}{#1}}
+\newcommand{\oro}[1]{\textcolor{ambra}{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Damp}{\mathcal A}
+\newcommand{\Id}{\mathcal I}
+\newcommand{\HH}{h_2}
+\newcommand{\lgd}{\log_2}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\Bell}{\Phi^+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ic}{I_{\mathrm c}}
+\newcommand{\td}{\tfrac12\!}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{pdftitle={Apprendimento da stati quantistici},pdfauthor={Marzio De Corato, Danilo Bruschi},pdfsubject={Ars Computandi Quantica / Modulo 23},pdflang={it-IT}}
+\begin{document}
+% SLIDE [m23-001] — Apprendimento da stati quantistici
+\pdfbookmark[0]{Apprendimento da stati quantistici}{m23.book1}
+\begin{frame}[label=m23-001]{Apprendimento da stati quantistici}
+\begin{PaginaACQ}
+\Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \href{\SitoACQ}{ARS COMPUTANDI QUANTICA}}
+\Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULO 23\quad/\quad QUANTUM MACHINE LEARNING}
+\Linea[griglia]{54}{105}{1226}{105}{2}
+\Marchio{870}{181}{345}
+\Scrivi{51}{275}{42}{chiaro}{\TitoliACQ Apprendimento da\\\TitoliACQ \textcolor{azzurro}{stati quantistici}}
+\Scrivi{55}{442}{30}{testo}{Dalle coppie di Bell alle catene di spin}
+\Scrivi{55}{504}{24}{secondario}{Quantum e post-quantum computing}
+\Scrivi{55}{555}{22}{azzurro}{\hyperlink{m23-003}{Indice del modulo}}
+\Linea[griglia]{54}{613}{1226}{613}{2}
+\Scrivi{55}{654.5}{23.33}{testo}{\bfseries Marzio De Corato e Danilo Bruschi}
+\Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNIVERSITÀ DEGLI STUDI DI MILANO\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\note{Apprendimento da stati quantistici}
+\end{frame}
+
+% CAPITOLO 01 — LA SCELTA DELLA SORGENTE
+
+% SLIDE [m23-002] — Due sorgenti con le stesse frequenze
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[0]{Due sorgenti con le stesse frequenze}{m23.book2}
+\begin{frame}[label=m23-002]{Due sorgenti con le stesse frequenze}
+\begin{PaginaACQ}
+\IntestazioneACQ{2}
+\TitoloACQ{Al termine del Modulo 22 due sorgenti davano le stesse coppie di bit nella base di calcolo.}
+\TestoACQ{373}{640}{Nel piano delle correlazioni riportiamo in ascissa la media di $ZZ$ e in ordinata quella di $XX$. Il punto della miscela e quello dello stato di Bell hanno la stessa ascissa. Per separarli dobbiamo misurare anche lungo un altro asse.}
+\Grafico{m23:plane}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Studiamo prima la scelta fra due sorgenti note, poi la stima di una proprietà ancora ignota.}}
+\end{PaginaACQ}
+\note{Al termine del Modulo 22 due sorgenti davano le stesse coppie di bit nella base di calcolo.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-003] — Indice del modulo
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{Indice del modulo}{m23.book3}
+\begin{frame}[label=m23-003]{Indice del modulo}
+\begin{PaginaACQ}
+\IntestazioneACQ{3}
+\TitoloACQ{Partiamo da due sorgenti che producono le stesse stringhe per arrivare alla classificazione delle fasi.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m23-002}{\mbox{\blu{02  La scelta della sorgente}}}\par\smallskip \strut \hyperlink{m23-016}{\mbox{\blu{16  La tomografia di stato}}}\par\smallskip \strut \hyperlink{m23-028}{\mbox{\blu{28  Le misure mirate}}}\par\smallskip \strut \hyperlink{m23-040}{\mbox{\blu{40  Le ombre classiche}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m23-055}{\mbox{\blu{55  Le stime da campioni}}}\par\smallskip \strut \hyperlink{m23-067}{\mbox{\blu{67  La compressione}}}\par\smallskip \strut \hyperlink{m23-079}{\mbox{\blu{79  Le correlazioni di molti spin}}}\par\smallskip \strut \hyperlink{m23-098}{\mbox{\blu{98  Le fasi della materia}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m23-118}{\mbox{\blu{Guida alla lettura}}}\qquad \hyperlink{m23-119}{\mbox{\blu{Esercizi e soluzioni}}}\qquad \hyperlink{m23-120}{\mbox{\blu{Fonti}}}}}
+\end{PaginaACQ}
+\note{Partiamo da due sorgenti che producono le stesse stringhe per arrivare alla classificazione delle fasi.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-004] — Le due preparazioni
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{Le due preparazioni}{m23.book4}
+\begin{frame}[label=m23-004]{Le due preparazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{4}
+\TitoloACQ{Ordiniamo la base come $\ket{00},\ket{01},\ket{10},\ket{11}$. Il primo bit corrisponde al filo superiore.}
+\TestoACQ{334.5}{563}{La prima sorgente emette $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$. Il suo proiettore $B_+$ contiene i due termini diagonali di peso $1/2$ e i due termini incrociati di uguale ampiezza.}
+\TestoACQ{943.5}{565}{L’altra sorgente sceglie una delle due stringhe con una moneta equa. Il suo stato è $\sigma=(\proj{00}+\proj{11})/2$. Nel calcolare la media sui lanci non compaiono termini incrociati.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Assumiamo copie indipendenti della stessa preparazione e probabilità iniziali uguali per le due sorgenti.}}
+\end{PaginaACQ}
+\note{Ordiniamo la base come $\ket{00},\ket{01},\ket{10},\ket{11}$. Il primo bit corrisponde al filo superiore.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-005] — La posizione delle coerenze
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{La posizione delle coerenze}{m23.book5}
+\begin{frame}[label=m23-005]{La posizione delle coerenze}
+\begin{PaginaACQ}
+\IntestazioneACQ{5}
+\TitoloACQ{Una misura nella base di calcolo legge soltanto gli elementi diagonali della matrice densità.}
+\TestoACQ{373}{640}{Per entrambe le sorgenti le probabilità sono $1/2,0,0,1/2$. Nel disegno le celle colorate valgono $1/2$ e quelle scure valgono zero. Le righe e le colonne seguono l’ordine di pagina 4.}
+\Grafico{m23:matrices}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Qualunque numero di letture in questa sola base lascia identiche le due leggi dei dati.}}
+\end{PaginaACQ}
+\note{Una misura nella base di calcolo legge soltanto gli elementi diagonali della matrice densità.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-006] — La differenza fra gli stati
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{La differenza fra gli stati}{m23.book6}
+\begin{frame}[label=m23-006]{La differenza fra gli stati}
+\begin{PaginaACQ}
+\IntestazioneACQ{6}
+\TitoloACQ{Poniamo $\Delta=B_+-\sigma$. I termini diagonali si cancellano e rimangono i due elementi fra $00$ e $11$.}
+\TestoACQ{334.5}{563}{Sul piano generato da questi vettori la matrice è $\mat{0&1/2\\1/2&0}$. Scambiando le due componenti e dividendole per due si ottengono gli autovalori $1/2$ per la somma e $-1/2$ per la differenza.}
+\TestoACQ{943.5}{565}{Sugli altri due vettori la matrice è nulla. La distanza di traccia è quindi $\tfrac12\tr\lvert\Delta\rvert=(0{,}5+0{,}5+0+0)/2=0{,}5$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il limite di Helstrom del Modulo 09 dà successo $(1+0{,}5)/2=0{,}75$ su una copia.}}
+\end{PaginaACQ}
+\note{Poniamo $\Delta=B_+-\sigma$. I termini diagonali si cancellano e rimangono i due elementi fra $00$ e $11$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-007] — I segni nella base X
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{I segni nella base X}{m23.book7}
+\begin{frame}[label=m23-007]{I segni nella base X}
+\begin{PaginaACQ}
+\IntestazioneACQ{7}
+\TitoloACQ{Scriviamo $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$. Il simbolo $XX$ indica $X\otimes X$.}
+\TestoACQ{334.5}{563}{Nella somma $\ket{00}+\ket{11}$ i contributi di $\ket{+-}$ e $\ket{-+}$ hanno segni opposti e si cancellano. Restano $\ket{++}$ e $\ket{--}$, ciascuno con ampiezza $1/\sqrt2$ dopo la normalizzazione.}
+\TestoACQ{943.5}{565}{Ogni stringa della miscela dà invece quattro ampiezze di modulo $1/2$. Elevandole al quadrato e mediando sulle due possibilità troviamo sempre $1/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il prodotto dei segni è positivo con probabilità uno per lo stato puro e con probabilità $1/2$ per la miscela.}}
+\end{PaginaACQ}
+\note{Scriviamo $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$. Il simbolo $XX$ indica $X\otimes X$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-008] — Una decisione a partire dalla parità
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{Una decisione a partire dalla parità}{m23.book8}
+\begin{frame}[label=m23-008]{Una decisione a partire dalla parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{8}
+\TitoloACQ{Scegliamo lo stato puro quando i segni coincidono e la miscela quando differiscono.}
+\TestoACQ{373}{640}{Se arriva lo stato puro vinciamo sempre. Se arriva la miscela vinciamo in due dei quattro casi equiprobabili. Il successo complessivo è $(1/2)1+(1/2)(1/2)=3/4$.}
+\Grafico{m23:decide}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La misura locale dei due segni seguita da un prodotto raggiunge il limite di pagina 6 per questa coppia.}}
+\end{PaginaACQ}
+\note{Scegliamo lo stato puro quando i segni coincidono e la miscela quando differiscono.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-009] — Più copie della stessa sorgente
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{Più copie della stessa sorgente}{m23.book9}
+\begin{frame}[label=m23-009]{Più copie della stessa sorgente}
+\begin{PaginaACQ}
+\IntestazioneACQ{9}
+\TitoloACQ{La sorgente viene scelta una volta sola. Conserviamo la scelta per tutte le $N$ preparazioni.}
+\TestoACQ{373}{640}{Un solo prodotto negativo esclude lo stato puro ideale. Se invece tutti i prodotti sono positivi, l’evento ha probabilità uno per il puro e $2^{-N}$ per la miscela. In questo caso scegliamo il puro.}
+\Grafico{m23:many}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’errore medio è $2^{-N}/2$. Per quattro copie vale $1/32$, per otto $1/512$.}}
+\end{PaginaACQ}
+\note{La sorgente viene scelta una volta sola. Conserviamo la scelta per tutte le $N$ preparazioni.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-010] — Il limite della decisione collettiva
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{Il limite della decisione collettiva}{m23.book10}
+\begin{frame}[label=m23-010]{Il limite della decisione collettiva}
+\begin{PaginaACQ}
+\IntestazioneACQ{10}
+\TitoloACQ{Definiamo $\ket{\Phi^-}=(\ket{00}-\ket{11})/\sqrt2$ e indichiamo il suo proiettore con $B_-$.}
+\TestoACQ{334.5}{563}{Sommando $B_+$ e $B_-$ i termini incrociati si cancellano. Otteniamo $\sigma=(B_++B_-)/2$. Le due ipotesi sono diagonali nella stessa base di Bell.}
+\TestoACQ{943.5}{565}{Per $N$ copie la miscela distribuisce il peso su $2^N$ sequenze ortogonali. Nella differenza degli stati l’unico autovalore positivo è $1-2^{-N}$, sulla sequenza di soli segni più.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il successo ottimo è $[1+(1-2^{-N})]/2$. La decisione di pagina 9 lo raggiunge.}}
+\end{PaginaACQ}
+\note{Definiamo $\ket{\Phi^-}=(\ket{00}-\ket{11})/\sqrt2$ e indichiamo il suo proiettore con $B_-$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-011] — Una famiglia continua di sorgenti
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{Una famiglia continua di sorgenti}{m23.book11}
+\begin{frame}[label=m23-011]{Una famiglia continua di sorgenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{11}
+\TitoloACQ{Lasciamo variare il peso del segno meno e poniamo $\rho_p=(1-p)B_++pB_-$, con $0\leq p\leq1$.}
+\TestoACQ{373}{640}{Le due ipotesi precedenti corrispondono a $p=0$ e $p=1/2$. Sul piano di $00,11$ la diagonale resta $1/2$ e ciascuna coerenza vale $[(1-p)-p]/2=(1-2p)/2$.}
+\Grafico{m23:mix}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $p=0{,}10$ le coerenze valgono $0{,}40$. Ora dobbiamo stimare un numero, anziché scegliere fra due ipotesi.}}
+\end{PaginaACQ}
+\note{Lasciamo variare il peso del segno meno e poniamo $\rho_p=(1-p)B_++pB_-$, con $0\leq p\leq1$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-012] — Le tre correlazioni della famiglia
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{Le tre correlazioni della famiglia}{m23.book12}
+\begin{frame}[label=m23-012]{Le tre correlazioni della famiglia}
+\begin{PaginaACQ}
+\IntestazioneACQ{12}
+\TitoloACQ{Sui due stati di Bell il prodotto $ZZ$ vale sempre $+1$. Il prodotto $XX$ scambia le due stringhe.}
+\TestoACQ{334.5}{563}{Lo scambio lascia invariata la somma e cambia segno alla differenza. Per $YY$ usiamo $Y\ket0=i\ket1$ e $Y\ket1=-i\ket0$. Poiché $i^2=(-i)^2=-1$, lo scambio porta un segno meno.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule &$ XX $&$ YY $&$ ZZ $\\\midrule $ \Phi^+$&$+1$&$-1$&$+1$\\$\Phi^-$&$-1$&$+1$&$+1$\\$\rho_p$&$1-2p$&$2p-1$&$1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nella miscela con $p=0{,}10$ le medie di $XX,YY,ZZ$ sono rispettivamente $0{,}8$, $-0{,}8$ e $1$.}}
+\end{PaginaACQ}
+\note{Sui due stati di Bell il prodotto $ZZ$ vale sempre $+1$. Il prodotto $XX$ scambia le due stringhe.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-013] — La stima che usa il modello
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{La stima che usa il modello}{m23.book13}
+\begin{frame}[label=m23-013]{La stima che usa il modello}
+\begin{PaginaACQ}
+\IntestazioneACQ{13}
+\TitoloACQ{Indichiamo con $m$ la media di $XX$. Nella famiglia di pagina 11 vale $m=1-2p$, da cui $p=(1-m)/2$.}
+\TestoACQ{334.5}{563}{Un prodotto negativo ha probabilità $p$. Se lo osserviamo $9$ volte su $100$, la media dei prodotti è $(91-9)/100=0{,}82$. La stima di $p$ è $(1-0{,}82)/2=0{,}09$.}
+\TestoACQ{943.5}{565}{Una sorgente arbitraria con media $0{,}82$ potrebbe avere una diversa correlazione lungo $Z$. Deducendo che $ZZ$ vale sempre uno usiamo l’ipotesi sulla preparazione, oltre alle misure.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il numero di grandezze da misurare dipende dalle informazioni che siamo disposti ad assumere.}}
+\end{PaginaACQ}
+\note{Indichiamo con $m$ la media di $XX$. Nella famiglia di pagina 11 vale $m=1-2p$, da cui $p=(1-m)/2$.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-014] — Esercizio 1. Più osservazioni della stessa sorgente
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{Esercizio 1. Più osservazioni della stessa sorgente}{m23.book14}
+\begin{frame}[label=m23-014]{Esercizio 1. Più osservazioni della stessa sorgente}
+\begin{PaginaACQ}
+\IntestazioneACQ{14}
+\TitoloACQ{Nella decisione di pagina 9 vogliamo portare l’errore medio sotto l’uno per cento.}
+\TestoACQ{334.5}{563}{Trovare il minimo numero di copie necessario. Calcolare poi la probabilità a posteriori della miscela quando tutti i prodotti sono positivi, usando quel numero di copie.}
+\TestoACQ{943.5}{565}{Confrontare i due numeri e spiegare quali eventi entrano nei rispettivi denominatori. Assumere ancora che la sorgente venga scelta una sola volta con probabilità uguali.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il rischio medio si calcola prima di sapere quale sequenza di esiti si presenterà.\quad \hyperlink{m23-015}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Nella decisione di pagina 9 vogliamo portare l’errore medio sotto l’uno per cento.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% SLIDE [m23-015] — Soluzione 1. Il rischio e la probabilità condizionata
+\renewcommand{\ParteCorrente}{LA SCELTA DELLA SORGENTE}
+\pdfbookmark[1]{Soluzione 1. Il rischio e la probabilità condizionata}{m23.book15}
+\begin{frame}[label=m23-015]{Soluzione 1. Il rischio e la probabilità condizionata}
+\begin{PaginaACQ}
+\IntestazioneACQ{15}
+\TitoloACQ{Con cinque copie l’errore è $1/64\simeq0{,}01563$. Con sei è $1/128\simeq0{,}00781$. Sei è il minimo.}
+\TestoACQ{334.5}{563}{La probabilità congiunta di aver scelto la miscela e visto sei prodotti positivi è $1/128$. Per il puro il peso corrispondente è $1/2=64/128$. La probabilità dei sei prodotti positivi è quindi $65/128$.}
+\TestoACQ{943.5}{565}{Condizionando su questa sequenza troviamo $(1/128)/(65/128)=1/65\simeq0{,}01538$. Il rischio medio comprende anche le sequenze con un segno negativo, per le quali la decisione è certa.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Senza un elenco ristretto di sorgenti possibili dobbiamo ricostruire più proprietà dello stato.\quad \hyperlink{m23-014}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Con cinque copie l’errore è $1/64\simeq0{,}01563$. Con sei è $1/128\simeq0{,}00781$. Sei è il minimo.\par\medskip S. M. Barnett, S. Croke. Discriminazione di stati. https://arxiv.org/abs/0810.1970}
+\end{frame}
+
+% CAPITOLO 02 — LA TOMOGRAFIA DI STATO
+
+% SLIDE [m23-016] — La tomografia di un qubit
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[0]{La tomografia di un qubit}{m23.book16}
+\begin{frame}[label=m23-016]{La tomografia di un qubit}
+\begin{PaginaACQ}
+\IntestazioneACQ{16}
+\TitoloACQ{Per un qubit le tre medie di Pauli sono le coordinate del vettore di Bloch $r=(x,y,z)$.}
+\TestoACQ{373}{640}{Scriviamo $\rho=(I+xX+yY+zZ)/2$. La traccia vale uno. Dato che i coefficienti sono reali e le matrici di Pauli sono hermitiane, la matrice è hermitiana. Il disegno mostra la sezione $y=0$ con il vettore di esempio $(0{,}4,0,0{,}6)$.}
+\Grafico{m23:bloch}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La positività impone che la lunghezza di $r$ sia al più uno.}}
+\end{PaginaACQ}
+\note{Per un qubit le tre medie di Pauli sono le coordinate del vettore di Bloch $r=(x,y,z)$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-017] — Il vincolo sugli autovalori
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{Il vincolo sugli autovalori}{m23.book17}
+\begin{frame}[label=m23-017]{Il vincolo sugli autovalori}
+\begin{PaginaACQ}
+\IntestazioneACQ{17}
+\TitoloACQ{Le tre matrici di Pauli hanno quadrato identità e anticommutano a coppie.}
+\TestoACQ{334.5}{563}{Per $R=xX+yY+zZ$ i termini misti di $R^2$ si cancellano, per esempio $xy(XY+YX)=0$. Rimane $R^2=(x^2+y^2+z^2)I$. Poiché la traccia è nulla, gli autovalori sono $\pm\norm r$.}
+\TestoACQ{943.5}{565}{Per la matrice densità gli autovalori diventano $(1\pm\norm r)/2$. Se $\norm r>1$ il minore è negativo. Sul bordo lo spettro è $1,0$ e lo stato è puro.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le frequenze ottenute con copie diverse non soddisfano automaticamente il vincolo.}}
+\end{PaginaACQ}
+\note{Le tre matrici di Pauli hanno quadrato identità e anticommutano a coppie.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-018] — Tre serie di letture
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{Tre serie di letture}{m23.book18}
+\begin{frame}[label=m23-018]{Tre serie di letture}
+\begin{PaginaACQ}
+\IntestazioneACQ{18}
+\TitoloACQ{Prendiamo cento copie per asse e supponiamo di contare $70,40,80$ esiti positivi lungo $X,Y,Z$.}
+\TestoACQ{334.5}{563}{La media di ciascun segno è la differenza fra i conteggi divisa per cento. Troviamo $(70-30)/100=0{,}4$, $(40-60)/100=-0{,}2$ e $(80-20)/100=0{,}6$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $A$&$N_+$&$N_-$&$\langle A\rangle$\\\midrule $X$&$70$&$30$&$0{,}4$\\$Y$&$40$&$60$&$-0{,}2$\\$Z$&$80$&$20$&$0{,}6$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il quadrato della norma è $0{,}16+0{,}04+0{,}36=0{,}56$. Le tre stime definiscono uno stato fisico.}}
+\end{PaginaACQ}
+\note{Prendiamo cento copie per asse e supponiamo di contare $70,40,80$ esiti positivi lungo $X,Y,Z$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-019] — La ricostruzione delle coerenze
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{La ricostruzione delle coerenze}{m23.book19}
+\begin{frame}[label=m23-019]{La ricostruzione delle coerenze}
+\begin{PaginaACQ}
+\IntestazioneACQ{19}
+\TitoloACQ{Nella base di calcolo l’elemento in alto a destra vale $(x-iy)/2$. Quello in basso è il suo coniugato.}
+\TestoACQ{334.5}{563}{Con i valori di pagina 18 troviamo $(0{,}4+0{,}2i)/2=0{,}2+0{,}1i$. La diagonale è formata da $(1+0{,}6)/2=0{,}8$ e $(1-0{,}6)/2=0{,}2$.}
+\TestoACQ{943.5}{565}{La matrice è $\mat{0{,}8&0{,}2+0{,}1i\\0{,}2-0{,}1i&0{,}2}$. Il determinante vale $0{,}16-(0{,}04+0{,}01)=0{,}11$. Gli autovalori sono circa $0{,}87417$ e $0{,}12583$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il segno della parte immaginaria dipende dalla convenzione adottata per $Y$.}}
+\end{PaginaACQ}
+\note{Nella base di calcolo l’elemento in alto a destra vale $(x-iy)/2$. Quello in basso è il suo coniugato.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-020] — Frequenze fuori dalla sfera
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{Frequenze fuori dalla sfera}{m23.book20}
+\begin{frame}[label=m23-020]{Frequenze fuori dalla sfera}
+\begin{PaginaACQ}
+\IntestazioneACQ{20}
+\TitoloACQ{Con dieci copie per asse osserviamo invece $9,9,8$ esiti positivi. Il vettore stimato è $(0{,}8,0{,}8,0{,}6)$.}
+\TestoACQ{373}{640}{La norma vale $\sqrt{1{,}64}\simeq1{,}28062$ e il minore autovalore è circa $-0{,}14031$. La proiezione euclidea sul disco nella sezione disegnata divide tutte le coordinate per la stessa norma.}
+\Grafico{m23:project}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Si ottiene circa $(0{,}62470,0{,}62470,0{,}46852)$. La proiezione euclidea e la massima verosimiglianza sono criteri diversi.}}
+\end{PaginaACQ}
+\note{Con dieci copie per asse osserviamo invece $9,9,8$ esiti positivi. Il vettore stimato è $(0{,}8,0{,}8,0{,}6)$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-021] — I coefficienti della matrice densità
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{I coefficienti della matrice densità}{m23.book21}
+\begin{frame}[label=m23-021]{I coefficienti della matrice densità}
+\begin{PaginaACQ}
+\IntestazioneACQ{21}
+\TitoloACQ{Per $n$ qubit lo spazio ha dimensione $d=2^n$. Contiamo le coordinate reali di una matrice hermitiana.}
+\TestoACQ{334.5}{563}{La diagonale contiene $d$ numeri reali. Sopra la diagonale ci sono $d(d-1)/2$ numeri complessi, ciascuno con due componenti reali. La parte inferiore è determinata per coniugazione.}
+\TestoACQ{943.5}{565}{La traccia fissa un parametro, lasciando $d+d(d-1)-1=d^2-1=4^n-1$. Il conto vale nell’interno dell’insieme degli stati. A due qubit si trovano $16-1=15$ parametri.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’ipotesi di una miscela delle due fasi di Bell riduce quindici coordinate a una sola.}}
+\end{PaginaACQ}
+\note{Per $n$ qubit lo spazio ha dimensione $d=2^n$. Contiamo le coordinate reali di una matrice hermitiana.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-022] — I prodotti di Pauli come base
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{I prodotti di Pauli come base}{m23.book22}
+\begin{frame}[label=m23-022]{I prodotti di Pauli come base}
+\begin{PaginaACQ}
+\IntestazioneACQ{22}
+\TitoloACQ{Siano $P,Q$ stringhe di $n$ fattori scelti fra $I,X,Y,Z$. Il prodotto interno fra matrici è $\tr(P^\dagger Q)$.}
+\TestoACQ{373}{640}{Su un filo, matrici uguali danno traccia due e matrici distinte danno zero. La traccia di un prodotto tensoriale si fattorizza. Di conseguenza $\tr(P^\dagger Q)=2^n\delta_{PQ}$.}
+\Grafico{m23:basis}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le $4^n$ stringhe ortogonali formano una base. Il coefficiente dell’identità è fissato dalla traccia.}}
+\end{PaginaACQ}
+\note{Siano $P,Q$ stringhe di $n$ fattori scelti fra $I,X,Y,Z$. Il prodotto interno fra matrici è $\tr(P^\dagger Q)$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-023] — La formula di inversione
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{La formula di inversione}{m23.book23}
+\begin{frame}[label=m23-023]{La formula di inversione}
+\begin{PaginaACQ}
+\IntestazioneACQ{23}
+\TitoloACQ{Scriviamo $\rho=\sum_P a_P P$. Moltiplicando per $Q$ e prendendo la traccia otteniamo $2^n a_Q=\tr(Q\rho)$.}
+\TestoACQ{334.5}{563}{Per due qubit il fattore di normalizzazione è $1/4$. Gli stati di pagina 11 hanno marginali massimamente miste. I prodotti di assi diversi hanno media nulla per la simmetria e le coerenze reali della famiglia.}
+\TestoACQ{943.5}{565}{Restano i tre prodotti di pagina 12. Per $p=0{,}10$ troviamo \[\rho_p=(II+0{,}8XX-0{,}8YY+ZZ)/4.\] Tra $00$ e $11$ il contributo è $(0{,}8+0{,}8)/4=0{,}4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Tra $01$ e $10$ i contributi di $XX$ e $YY$ si cancellano.}}
+\end{PaginaACQ}
+\note{Scriviamo $\rho=\sum_P a_P P$. Moltiplicando per $Q$ e prendendo la traccia otteniamo $2^n a_Q=\tr(Q\rho)$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-024] — Le nove configurazioni locali
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{Le nove configurazioni locali}{m23.book24}
+\begin{frame}[label=m23-024]{Le nove configurazioni locali}
+\begin{PaginaACQ}
+\IntestazioneACQ{24}
+\TitoloACQ{Su ogni copia scegliamo una base per il primo filo e una per il secondo, conservando entrambi gli esiti.}
+\TestoACQ{373}{640}{Con la scelta $XY$ e i segni $s,t$ possiamo stimare insieme le medie di $XI,IY,XY$ tramite $s,t,st$. Ripetendo il procedimento per le nove coppie di assi copriamo sei termini locali e nove correlazioni.}
+\Grafico{m23:settings}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I quindici coefficienti non richiedono quindici gruppi distinti di copie.}}
+\end{PaginaACQ}
+\note{Su ogni copia scegliamo una base per il primo filo e una per il secondo, conservando entrambi gli esiti.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-025] — Una correlazione ricavata dai quattro esiti
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{Una correlazione ricavata dai quattro esiti}{m23.book25}
+\begin{frame}[label=m23-025]{Una correlazione ricavata dai quattro esiti}
+\begin{PaginaACQ}
+\IntestazioneACQ{25}
+\TitoloACQ{I proiettori dei due segni sono $(I+sA)/2$ e $(I+tB)/2$, con $A,B$ matrici di Pauli su fili distinti.}
+\TestoACQ{334.5}{563}{Espandendone il prodotto tensoriale e prendendo la media troviamo $P(s,t)=[1+s\langle AI\rangle+t\langle IB\rangle+st\langle AB\rangle]/4$. I termini locali qui si annullano.}
+\TestoACQ{943.5}{565}{Per $XX$ e $p=0{,}10$ ogni coppia concorde pesa $(1+0{,}8)/4=0{,}45$ e ogni discorde $(1-0{,}8)/4=0{,}05$. Per $YY$ i due pesi si scambiano. Per $ZZ$ valgono $1/2$ e zero.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per assi diversi i quattro esiti pesano ciascuno $1/4$ nella famiglia considerata.}}
+\end{PaginaACQ}
+\note{I proiettori dei due segni sono $(I+sA)/2$ e $(I+tB)/2$, con $A,B$ matrici di Pauli su fili distinti.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-026] — Esercizio 2. Una fase fuori dal modello
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{Esercizio 2. Una fase fuori dal modello}{m23.book26}
+\begin{frame}[label=m23-026]{Esercizio 2. Una fase fuori dal modello}
+\begin{PaginaACQ}
+\IntestazioneACQ{26}
+\TitoloACQ{Consideriamo $\ket{\chi}=(\ket{00}+i\ket{11})/\sqrt2$, preparato sempre con la stessa fase.}
+\TestoACQ{334.5}{563}{Calcolare le medie di $XX,YY,ZZ$ e confrontarle con quelle della miscela $\sigma$. Calcolare poi la media di $XY$ usando l’azione di $Y$ a pagina 12.}
+\TestoACQ{943.5}{565}{Indicare una misura capace di segnalare l’inadeguatezza del modello a un parametro. Distinguere l’uguaglianza di tre medie dall’uguaglianza degli stati.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nella bra il coefficiente del secondo ramo è coniugato.\quad \hyperlink{m23-027}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Consideriamo $\ket{\chi}=(\ket{00}+i\ket{11})/\sqrt2$, preparato sempre con la stessa fase.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-027] — Soluzione 2. Il contributo della fase immaginaria
+\renewcommand{\ParteCorrente}{LA TOMOGRAFIA DI STATO}
+\pdfbookmark[1]{Soluzione 2. Il contributo della fase immaginaria}{m23.book27}
+\begin{frame}[label=m23-027]{Soluzione 2. Il contributo della fase immaginaria}
+\begin{PaginaACQ}
+\IntestazioneACQ{27}
+\TitoloACQ{Lo scambio di $XX$ produce $(i\ket{00}+\ket{11})/\sqrt2$. Il prodotto interno è $(i-i)/2=0$.}
+\TestoACQ{334.5}{563}{Sul sottospazio degli accordi $YY$ è l’opposto di $XX$, quindi la sua media è zero. Per $ZZ$ entrambi i vettori hanno segno positivo e la media è uno. I tre valori coincidono con quelli della miscela.}
+\TestoACQ{943.5}{565}{Invece $XY\ket{00}=i\ket{11}$ e $XY(i\ket{11})=i(-i)\ket{00}=\ket{00}$. Lo stato è autovettore di $XY$ con autovalore uno. La miscela ha media zero per la stessa misura.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una configurazione incrociata può rivelare la violazione delle ipotesi usate nella stima mirata.\quad \hyperlink{m23-026}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Lo scambio di $XX$ produce $(i\ket{00}+\ket{11})/\sqrt2$. Il prodotto interno è $(i-i)/2=0$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% CAPITOLO 03 — LE MISURE MIRATE
+
+% SLIDE [m23-028] — Una misura scelta in anticipo
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[0]{Una misura scelta in anticipo}{m23.book28}
+\begin{frame}[label=m23-028]{Una misura scelta in anticipo}
+\begin{PaginaACQ}
+\IntestazioneACQ{28}
+\TitoloACQ{Fissiamo $p=0{,}10$ e impieghiamo tutte le $900$ copie per stimare $m=\langle XX\rangle=0{,}8$.}
+\TestoACQ{373}{640}{Se $K$ è il numero di prodotti negativi, la somma dei segni è $(900-K)-K=900-2K$. La media campionaria è $\hat m=1-2K/900$.}
+\Grafico{m23:counts}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il valore atteso di $K$ è $90$. Il conteggio osservato cambia quando ripetiamo la raccolta.}}
+\end{PaginaACQ}
+\note{Fissiamo $p=0{,}10$ e impieghiamo tutte le $900$ copie per stimare $m=\langle XX\rangle=0{,}8$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-029] — L’errore standard di una media di segni
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{L’errore standard di una media di segni}{m23.book29}
+\begin{frame}[label=m23-029]{L’errore standard di una media di segni}
+\begin{PaginaACQ}
+\IntestazioneACQ{29}
+\TitoloACQ{Indichiamo con $S$ il prodotto degli esiti di una singola coppia. Poiché $S^2=1$, la varianza è $1-m^2$.}
+\TestoACQ{334.5}{563}{Con $m=0{,}8$ troviamo $1-0{,}64=0{,}36$. L’indipendenza rende additiva la varianza della somma. Dividendo per il quadrato del numero di copie otteniamo $900(0{,}36)/900^2=0{,}0004$.}
+\TestoACQ{943.5}{565}{La radice è $0{,}02$. Per $\hat p=(1-\hat m)/2$ lo scarto tipo è la metà, cioè $0{,}01$. Lo stesso valore segue dalla formula binomiale $\sqrt{0{,}1(0{,}9)/900}$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’errore standard è la dispersione fra ripetizioni, distinta dall’errore della singola prova.}}
+\end{PaginaACQ}
+\note{Indichiamo con $S$ il prodotto degli esiti di una singola coppia. Poiché $S^2=1$, la varianza è $1-m^2$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-030] — Un intervallo ricavato dai conteggi
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{Un intervallo ricavato dai conteggi}{m23.book30}
+\begin{frame}[label=m23-030]{Un intervallo ricavato dai conteggi}
+\begin{PaginaACQ}
+\IntestazioneACQ{30}
+\TitoloACQ{Immaginiamo di osservare $90$ prodotti negativi su $900$. La stima è $\hat p=0{,}10$ e quindi $\hat m=0{,}80$.}
+\TestoACQ{334.5}{563}{Usiamo l’approssimazione normale con lo scarto tipo stimato per sostituzione. La semilarghezza al $95\%$ è circa $1{,}96(0{,}02)=0{,}0392$. Per la media otteniamo $[0{,}7608,0{,}8392]$.}
+\TestoACQ{943.5}{565}{Trasformando gli estremi in ordine inverso troviamo per $p$ l’intervallo $[0{,}0804,0{,}1196]$. La procedura è approssimata e può essere inaffidabile se i conteggi di uno dei due esiti sono piccoli.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con zero prodotti negativi la formula per sostituzione darebbe ampiezza nulla.}}
+\end{PaginaACQ}
+\note{Immaginiamo di osservare $90$ prodotti negativi su $900$. La stima è $\hat p=0{,}10$ e quindi $\hat m=0{,}80$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-031] — Il caso di zero disaccordi
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{Il caso di zero disaccordi}{m23.book31}
+\begin{frame}[label=m23-031]{Il caso di zero disaccordi}
+\begin{PaginaACQ}
+\IntestazioneACQ{31}
+\TitoloACQ{Se nessuna delle $N$ coppie dà un prodotto negativo, la probabilità di questa osservazione è $(1-p)^N$.}
+\TestoACQ{373}{640}{Per individuare il limite superiore unilaterale al $95\%$ dopo zero eventi, risolviamo $(1-p)^N=0{,}05$. Troviamo $p_{\rm sup}=1-0{,}05^{1/N}$.}
+\Grafico{m23:zero}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con $N=100$ il limite è circa $0{,}02951$. Il dato è compatibile anche con probabilità positive.}}
+\end{PaginaACQ}
+\note{Se nessuna delle $N$ coppie dà un prodotto negativo, la probabilità di questa osservazione è $(1-p)^N$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-032] — La ripartizione delle copie
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{La ripartizione delle copie}{m23.book32}
+\begin{frame}[label=m23-032]{La ripartizione delle copie}
+\begin{PaginaACQ}
+\IntestazioneACQ{32}
+\TitoloACQ{Supponiamo di voler controllare separatamente tutte e tre le correlazioni, senza dedurle da una sola.}
+\TestoACQ{373}{640}{Dividiamo le $900$ copie in tre gruppi di $300$ e misuriamo $XX,YY,ZZ$. Per le prime due medie lo scarto tipo è $\sqrt{0{,}36/300}\simeq0{,}03464$. Per la terza è zero nel modello ideale.}
+\Grafico{m23:split}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La spesa aggiuntiva rispetto alla sola misura di $XX$ permette di controllare le altre due previsioni.}}
+\end{PaginaACQ}
+\note{Supponiamo di voler controllare separatamente tutte e tre le correlazioni, senza dedurle da una sola.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-033] — La compatibilità dei tre prodotti
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{La compatibilità dei tre prodotti}{m23.book33}
+\begin{frame}[label=m23-033]{La compatibilità dei tre prodotti}
+\begin{PaginaACQ}
+\IntestazioneACQ{33}
+\TitoloACQ{Su ciascun filo $X$ e $Y$ anticommutano. Sui due fili, invece, i due cambiamenti di segno si compensano.}
+\TestoACQ{334.5}{563}{Da $XY=iZ$ come prodotto di matrici sullo stesso filo segue $(X\otimes X)(Y\otimes Y)=-Z\otimes Z$. Invertendo l’ordine, il fattore $-i$ compare due volte e il risultato è identico.}
+\TestoACQ{943.5}{565}{I tre prodotti ammettono una base comune. Se gli autovalori di $XX$ e $ZZ$ sono $a,b$, quello di $YY$ deve essere $-ab$. Una misura di Bell permette di leggerli insieme.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La compatibilità riguarda gli operatori sui due qubit, mentre le tre basi locali restano distinte.}}
+\end{PaginaACQ}
+\note{Su ciascun filo $X$ e $Y$ anticommutano. Sui due fili, invece, i due cambiamenti di segno si compensano.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-034] — Il circuito per leggere la base di Bell
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{Il circuito per leggere la base di Bell}{m23.book34}
+\begin{frame}[label=m23-034]{Il circuito per leggere la base di Bell}
+\begin{PaginaACQ}
+\IntestazioneACQ{34}
+\TitoloACQ{Applichiamo prima una CNOT dal primo al secondo filo, poi una Hadamard sul primo e infine due letture in base $Z$.}
+\TestoACQ{373}{640}{La CNOT porta $\ket{\Phi^\pm}$ in $\ket{\pm}\ket0$. Porta $(\ket{01}\pm\ket{10})/\sqrt2$ in $\ket{\pm}\ket1$. La Hadamard trasforma $\ket+$ in $\ket0$ e $\ket-$ in $\ket1$.}
+\Grafico{m23:bellread}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se i bit di uscita sono $u,v$, i segni di $XX$ e $ZZ$ sono $(-1)^u$ e $(-1)^v$.}}
+\end{PaginaACQ}
+\note{Applichiamo prima una CNOT dal primo al secondo filo, poi una Hadamard sul primo e infine due letture in base $Z$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-035] — La dipendenza fra stime simultanee
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{La dipendenza fra stime simultanee}{m23.book35}
+\begin{frame}[label=m23-035]{La dipendenza fra stime simultanee}
+\begin{PaginaACQ}
+\IntestazioneACQ{35}
+\TitoloACQ{Per $\rho_{0{,}1}$ la lettura di Bell fornisce $00$ con probabilità $0{,}9$ e $10$ con probabilità $0{,}1$.}
+\TestoACQ{334.5}{563}{Ogni copia dà il segno di $XX$, il suo opposto per $YY$ e il valore uno per $ZZ$. Le prime due medie hanno entrambe errore standard $0{,}02$ con $900$ copie. La covarianza è $-0{,}36/900=-0{,}0004$.}
+\TestoACQ{943.5}{565}{La somma delle due stime è esattamente zero. Trattandole erroneamente come indipendenti le attribuiremmo varianza $0{,}0004+0{,}0004=0{,}0008$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per confrontare i protocolli dobbiamo specificare se è disponibile una porta a due qubit prima della lettura.}}
+\end{PaginaACQ}
+\note{Per $\rho_{0{,}1}$ la lettura di Bell fornisce $00$ con probabilità $0{,}9$ e $10$ con probabilità $0{,}1$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-036] — La sensibilità agli errori di lettura
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{La sensibilità agli errori di lettura}{m23.book36}
+\begin{frame}[label=m23-036]{La sensibilità agli errori di lettura}
+\begin{PaginaACQ}
+\IntestazioneACQ{36}
+\TitoloACQ{Torniamo ai due segni locali di $X$. Supponiamo che ciascuno venga invertito indipendentemente con probabilità $e=0{,}05$.}
+\TestoACQ{373}{640}{Il prodotto conserva il segno se nessuna lettura è errata oppure se lo sono entrambe. La probabilità è $0{,}95^2+0{,}05^2=0{,}905$. L’inversione singola pesa $2(0{,}05)(0{,}95)=0{,}095$.}
+\Grafico{m23:noise}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La media osservata è $(0{,}905-0{,}095)0{,}8=0{,}648$. Altre copie riducono la dispersione intorno a questo valore.}}
+\end{PaginaACQ}
+\note{Torniamo ai due segni locali di $X$. Supponiamo che ciascuno venga invertito indipendentemente con probabilità $e=0{,}05$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-037] — La correzione della media
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{La correzione della media}{m23.book37}
+\begin{frame}[label=m23-037]{La correzione della media}
+\begin{PaginaACQ}
+\IntestazioneACQ{37}
+\TitoloACQ{Per un errore simmetrico noto $e$, indipendente dallo stato e fra fili, il fattore di attenuazione è $(1-2e)^2$.}
+\TestoACQ{334.5}{563}{Quando $e=0{,}05$ dividiamo la media osservata per $0{,}81$. Con $0{,}648/0{,}81=0{,}8$ recuperiamo il valore atteso. Per correggere la varianza occorre dividere per $0{,}81^2$.}
+\TestoACQ{943.5}{565}{Con $900$ copie lo scarto tipo della stima corretta è $\sqrt{(1-0{,}648^2)/900}/0{,}81\simeq0{,}03134$. Abbiamo considerato esatto il valore della probabilità di errore.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se $e=1/2$ i segni osservati sono casuali e la divisione non è definita.}}
+\end{PaginaACQ}
+\note{Per un errore simmetrico noto $e$, indipendente dallo stato e fra fili, il fattore di attenuazione è $(1-2e)^2$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-038] — Esercizio 3. Il numero di copie dopo la correzione
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{Esercizio 3. Il numero di copie dopo la correzione}{m23.book38}
+\begin{frame}[label=m23-038]{Esercizio 3. Il numero di copie dopo la correzione}
+\begin{PaginaACQ}
+\IntestazioneACQ{38}
+\TitoloACQ{Vogliamo riportare a $0{,}02$ o meno l’errore standard della stima corretta di $XX$.}
+\TestoACQ{334.5}{563}{Calcolare il minimo numero di copie nel modello di pagina 37. Confrontarlo con le $900$ copie della misura ideale e indicare quale ipotesi cambia se la probabilità di inversione è stimata in un altro esperimento.}
+\TestoACQ{943.5}{565}{Usare i valori teorici $m=0{,}8$ ed $e=0{,}05$ per programmare l’esperimento. Controllare anche il caso limite $e=0$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Tenere separata la precisione della lettura dalla precisione della calibrazione.\quad \hyperlink{m23-039}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Vogliamo riportare a $0{,}02$ o meno l’errore standard della stima corretta di $XX$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% SLIDE [m23-039] — Soluzione 3. Il costo della correzione
+\renewcommand{\ParteCorrente}{LE MISURE MIRATE}
+\pdfbookmark[1]{Soluzione 3. Il costo della correzione}{m23.book39}
+\begin{frame}[label=m23-039]{Soluzione 3. Il costo della correzione}
+\begin{PaginaACQ}
+\IntestazioneACQ{39}
+\TitoloACQ{Dalla disuguaglianza $(1-0{,}648^2)/(N\cdot0{,}81^2)\leq0{,}02^2$ isoliamo $N$.}
+\TestoACQ{334.5}{563}{Il numeratore è $0{,}580096$. Il denominatore è $0{,}6561(0{,}0004)=0{,}00026244$. Il rapporto è circa $2210{,}39$, quindi servono $2211$ copie, circa $2{,}46$ volte il numero ideale.}
+\TestoACQ{943.5}{565}{Per $e=0$ ritroviamo $0{,}36/0{,}0004=900$. Se anche $e$ è stimato, il denominatore diventa casuale e la formula a calibrazione fissa descrive solo una parte dell’incertezza.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Ora lasciamo aperta la scelta delle osservabili fino a dopo la raccolta dei dati.\quad \hyperlink{m23-038}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Dalla disuguaglianza $(1-0{,}648^2)/(N\cdot0{,}81^2)\leq0{,}02^2$ isoliamo $N$.\par\medskip D. F. V. James et al.. Tomografia di qubit. https://arxiv.org/abs/quant-ph/0103121}
+\end{frame}
+
+% CAPITOLO 04 — LE OMBRE CLASSICHE
+
+% SLIDE [m23-040] — Un archivio di misure casuali
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[0]{Un archivio di misure casuali}{m23.book40}
+\begin{frame}[label=m23-040]{Un archivio di misure casuali}
+\begin{PaginaACQ}
+\IntestazioneACQ{40}
+\TitoloACQ{Su ciascun qubit scegliamo indipendentemente e con probabilità $1/3$ una delle basi $X,Y,Z$.}
+\TestoACQ{373}{640}{Ripetiamo le scelte a ogni nuova copia e conserviamo sia le basi sia i segni. Per due qubit le nove configurazioni sono equiprobabili. Il disegno distingue la sola configurazione che legge direttamente $XX$.}
+\Grafico{m23:random}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’archivio permette di scegliere in seguito quali funzioni dei risultati calcolare.}}
+\end{PaginaACQ}
+\note{Su ciascun qubit scegliamo indipendentemente e con probabilità $1/3$ una delle basi $X,Y,Z$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-041] — La perdita di informazione su un solo filo
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{La perdita di informazione su un solo filo}{m23.book41}
+\begin{frame}[label=m23-041]{La perdita di informazione su un solo filo}
+\begin{PaginaACQ}
+\IntestazioneACQ{41}
+\TitoloACQ{Misuriamo un qubit di vettore $r=(x,y,z)$ e associamo all’esito $s$ nella base $A$ il proiettore $P_{A,s}=(I+sA)/2$.}
+\TestoACQ{334.5}{563}{A base fissata, il valor medio di $s$ è la coordinata $r_A$. Mediando i due proiettori con le rispettive probabilità si ottiene $(I+r_AA)/2$. Le altre due coordinate scompaiono.}
+\TestoACQ{943.5}{565}{Mediando poi sulle basi resta $\mathcal M(\rho)=I/2+(xX+yY+zZ)/6$. Ogni coordinata del vettore di Bloch è stata divisa per tre.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Conoscendo la regola di scelta delle basi possiamo invertire questa contrazione sulle medie.}}
+\end{PaginaACQ}
+\note{Misuriamo un qubit di vettore $r=(x,y,z)$ e associamo all’esito $s$ nella base $A$ il proiettore $P_{A,s}=(I+sA)/2$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-042] — L’inversione del canale di misura
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{L’inversione del canale di misura}{m23.book42}
+\begin{frame}[label=m23-042]{L’inversione del canale di misura}
+\begin{PaginaACQ}
+\IntestazioneACQ{42}
+\TitoloACQ{Per un operatore $T$ di traccia uno l’inversa è $\mathcal M^{-1}(T)=3T-I$.}
+\TestoACQ{373}{640}{Applicandola al proiettore osservato definiamo la singola stima $\hat\rho=3P_{A,s}-I=(I+3sA)/2$. La sua media è $3\mathcal M(\rho)-I=\rho$.}
+\Grafico{m23:invert}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Gli autovalori della singola stima sono $2$ e $-1$. L’inversione produce uno stimatore che può uscire dallo spazio degli stati.}}
+\end{PaginaACQ}
+\note{Per un operatore $T$ di traccia uno l’inversa è $\mathcal M^{-1}(T)=3T-I$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-043] — La stima di una coordinata
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{La stima di una coordinata}{m23.book43}
+\begin{frame}[label=m23-043]{La stima di una coordinata}
+\begin{PaginaACQ}
+\IntestazioneACQ{43}
+\TitoloACQ{Per ottenere una stima della media di $X$ calcoliamo $\tr(X\hat\rho)$.}
+\TestoACQ{334.5}{563}{Il termine identità dà zero. Se $A=X$, il secondo termine vale $3s\tr(X^2)/2=3s$. Se $A=Y$ oppure $A=Z$, l’ortogonalità di Pauli lo annulla.}
+\TestoACQ{943.5}{565}{La probabilità di scegliere $X$ è $1/3$. La media della stima vale $(1/3)3x=x$ e il secondo momento è $(1/3)9=3$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Uno zero nella stima indica che quella riga dell’archivio non ha la base richiesta.}}
+\end{PaginaACQ}
+\note{Per ottenere una stima della media di $X$ calcoliamo $\tr(X\hat\rho)$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-044] — L’inversione su due qubit
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{L’inversione su due qubit}{m23.book44}
+\begin{frame}[label=m23-044]{L’inversione su due qubit}
+\begin{PaginaACQ}
+\IntestazioneACQ{44}
+\TitoloACQ{Indichiamo con $A,B$ le basi estratte e con $s,t$ i segni registrati nella stessa prova.}
+\TestoACQ{334.5}{563}{Il canale medio delle misure locali è $\mathcal M\otimes\mathcal M$. Per linearità basta verificarlo sui prodotti di Pauli, che formano una base anche per descrivere stati entangled.}
+\TestoACQ{943.5}{565}{Applichiamo le due inverse locali e conserviamo $\hat\rho=(3P_{A,s}-I)\otimes(3P_{B,t}-I)$. L’indipendenza riguarda le basi estratte. Gli esiti possono essere correlati perché provengono dallo stesso stato.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La collezione di queste stime, rappresentate dalle basi e dai segni, è un’ombra classica dello stato.}}
+\end{PaginaACQ}
+\note{Indichiamo con $A,B$ le basi estratte e con $s,t$ i segni registrati nella stessa prova.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-045] — Il peso nove per la correlazione XX
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{Il peso nove per la correlazione XX}{m23.book45}
+\begin{frame}[label=m23-045]{Il peso nove per la correlazione XX}
+\begin{PaginaACQ}
+\IntestazioneACQ{45}
+\TitoloACQ{Il prodotto delle due tracce locali è diverso da zero soltanto quando $A=B=X$.}
+\TestoACQ{334.5}{563}{Se le basi coincidono con quelle richieste, la stima è $(3s)(3t)=9st$. Negli altri otto casi è zero. Con $p=0{,}10$ un prodotto positivo ha probabilità condizionata $0{,}9$ e uno negativo $0{,}1$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $A B$&$st$&$W$&$P$\\\midrule $XX$&$+1$&$+9$&$0{,}9/9$\\$XX$&$-1$&$-9$&$0{,}1/9$\\$\ne XX$&$\pm1$&$0$&$8/9$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I pesi di $+9,-9,0$ sommano a $0{,}9/9+0{,}1/9+8/9=1$.}}
+\end{PaginaACQ}
+\note{Il prodotto delle due tracce locali è diverso da zero soltanto quando $A=B=X$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-046] — I due momenti della stima casuale
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{I due momenti della stima casuale}{m23.book46}
+\begin{frame}[label=m23-046]{I due momenti della stima casuale}
+\begin{PaginaACQ}
+\IntestazioneACQ{46}
+\TitoloACQ{Chiamiamo $W$ il valore assegnato a una riga per stimare $XX$.}
+\TestoACQ{373}{640}{La media è $9(0{,}9/9)-9(0{,}1/9)=0{,}8$. Il secondo momento è $81(0{,}9/9)+81(0{,}1/9)=9$. Sottraendo il quadrato della media troviamo $9-0{,}64=8{,}36$.}
+\Grafico{m23:moments}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Su $900$ copie indipendenti l’errore standard è $\sqrt{8{,}36/900}\simeq0{,}09638$.}}
+\end{PaginaACQ}
+\note{Chiamiamo $W$ il valore assegnato a una riga per stimare $XX$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-047] — Il peso di una stringa di Pauli
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{Il peso di una stringa di Pauli}{m23.book47}
+\begin{frame}[label=m23-047]{Il peso di una stringa di Pauli}
+\begin{PaginaACQ}
+\IntestazioneACQ{47}
+\TitoloACQ{Il peso $w$ conta i fattori diversi dall’identità nella stringa. Per $XIZI$ vale due.}
+\TestoACQ{373}{640}{Su un filo con identità la traccia della stima locale vale sempre uno. Sugli altri $w$ fili occorre indovinare tutte le basi. La probabilità è $3^{-w}$ e il prodotto dei fattori di correzione vale $3^w$.}
+\Grafico{m23:weight}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per una stringa di media $m$ il secondo momento è $3^{2w}3^{-w}=3^w$ e la varianza è $3^w-m^2$.}}
+\end{PaginaACQ}
+\note{Il peso $w$ conta i fattori diversi dall’identità nella stringa. Per $XIZI$ vale due.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-048] — Più interrogazioni sulla stessa riga
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{Più interrogazioni sulla stessa riga}{m23.book48}
+\begin{frame}[label=m23-048]{Più interrogazioni sulla stessa riga}
+\begin{PaginaACQ}
+\IntestazioneACQ{48}
+\TitoloACQ{Consideriamo una riga con basi $X,Z$ e segni $-1,+1$.}
+\TestoACQ{334.5}{563}{Per $XI$ il secondo filo contribuisce con uno, quindi la stima è $-3$. Per $IZ$ il primo filo contribuisce con uno e la stima è $+3$. Per $XZ$ prendiamo il prodotto e troviamo $-9$.}
+\TestoACQ{943.5}{565}{Per $XX$ il secondo filo è incompatibile, perciò registriamo zero. Per $II$ entrambe le tracce valgono uno e troviamo uno. Tutti i valori derivano dagli stessi due segni.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Riusare la riga produce stime dipendenti, come accadeva con la lettura congiunta di Bell.}}
+\end{PaginaACQ}
+\note{Consideriamo una riga con basi $X,Z$ e segni $-1,+1$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-049] — La covarianza fra basi incompatibili
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{La covarianza fra basi incompatibili}{m23.book49}
+\begin{frame}[label=m23-049]{La covarianza fra basi incompatibili}
+\begin{PaginaACQ}
+\IntestazioneACQ{49}
+\TitoloACQ{Siano $W_X,W_Y$ le stime sulle stesse copie per $XX$ e $YY$.}
+\TestoACQ{334.5}{563}{In una prova al massimo una delle due è diversa da zero. Ne segue $E[W_XW_Y]=0$. Poiché le medie sono $0{,}8$ e $-0{,}8$, la covarianza è $0-(0{,}8)(-0{,}8)=0{,}64$.}
+\TestoACQ{943.5}{565}{Per la differenza $W_X-W_Y$ la varianza è $8{,}36+8{,}36-2(0{,}64)=15{,}44$. Per la somma diventerebbe $8{,}36+8{,}36+1{,}28=18$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La covarianza va divisa per il numero di copie quando si passa alle medie campionarie.}}
+\end{PaginaACQ}
+\note{Siano $W_X,W_Y$ le stime sulle stesse copie per $XX$ e $YY$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-050] — La fedeltà con lo stato di Bell
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{La fedeltà con lo stato di Bell}{m23.book50}
+\begin{frame}[label=m23-050]{La fedeltà con lo stato di Bell}
+\begin{PaginaACQ}
+\IntestazioneACQ{50}
+\TitoloACQ{Adottiamo la fedeltà quadratica con un bersaglio puro, $F_+=\bra{\Phi^+}\rho\ket{\Phi^+}$.}
+\TestoACQ{373}{640}{Dalla formula di pagina 23 per $p=0$ segue $B_+=(II+XX-YY+ZZ)/4$. Per qualunque stato a due qubit possiamo quindi stimare la fedeltà usando tre correlazioni.}
+\Grafico{m23:fidelity}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con la sorgente nota il valore esatto è $(1+0{,}8+0{,}8+1)/4=0{,}9$.}}
+\end{PaginaACQ}
+\note{Adottiamo la fedeltà quadratica con un bersaglio puro, $F_+=\bra{\Phi^+}\rho\ket{\Phi^+}$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-051] — La dispersione della fedeltà stimata
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{La dispersione della fedeltà stimata}{m23.book51}
+\begin{frame}[label=m23-051]{La dispersione della fedeltà stimata}
+\begin{PaginaACQ}
+\IntestazioneACQ{51}
+\TitoloACQ{Poniamo $T=W_X-W_Y+W_Z$, dove l’ultimo contributo è la stima di $ZZ$.}
+\TestoACQ{334.5}{563}{Le tre configurazioni si escludono a vicenda. La media è $0{,}8+0{,}8+1=2{,}6$ e il secondo momento è $9+9+9=27$. La varianza è quindi $27-2{,}6^2=20{,}24$.}
+\TestoACQ{943.5}{565}{La stima di fedeltà è $(1+\bar T)/4$. Con $900$ prove lo scarto tipo è $\sqrt{20{,}24/(16\cdot900)}\simeq0{,}03749$. La costante uno non contribuisce alla varianza.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La fedeltà esatta appartiene a $[0,1]$. Una stima lineare su un campione finito può superare questi estremi.}}
+\end{PaginaACQ}
+\note{Poniamo $T=W_X-W_Y+W_Z$, dove l’ultimo contributo è la stima di $ZZ$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-052] — La scelta dopo la raccolta
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{La scelta dopo la raccolta}{m23.book52}
+\begin{frame}[label=m23-052]{La scelta dopo la raccolta}
+\begin{PaginaACQ}
+\IntestazioneACQ{52}
+\TitoloACQ{La stessa ombra consente di calcolare anche la fedeltà con $\ket{\Phi^-}$, invertendo i segni delle prime due correlazioni.}
+\TestoACQ{334.5}{563}{Il valore teorico è $(1-0{,}8-0{,}8+1)/4=0{,}1$. Nessuna nuova copia è necessaria per questo secondo calcolo. Servono ancora i segni e le basi usati per il primo.}
+\TestoACQ{943.5}{565}{Se scegliamo la fedeltà più alta fra molte stime rumorose, la selezione può favorire una fluttuazione. Per controllare la scelta possiamo garantire insieme le stime di una famiglia fissata oppure riservare nuovi dati.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La possibilità di interrogare l’archivio in seguito richiede attenzione all’incertezza della selezione.}}
+\end{PaginaACQ}
+\note{La stessa ombra consente di calcolare anche la fedeltà con $\ket{\Phi^-}$, invertendo i segni delle prime due correlazioni.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-053] — Esercizio 4. Una base scelta più spesso
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{Esercizio 4. Una base scelta più spesso}{m23.book53}
+\begin{frame}[label=m23-053]{Esercizio 4. Una base scelta più spesso}
+\begin{PaginaACQ}
+\IntestazioneACQ{53}
+\TitoloACQ{Su ogni filo estraiamo $X$ con probabilità $1/2$, $Y$ e $Z$ con probabilità $1/4$ ciascuna, indipendentemente.}
+\TestoACQ{334.5}{563}{Ricavare i pesi di correzione per $XX$ e $YY$. Calcolare i rispettivi errori standard su $900$ copie della sorgente con $p=0{,}10$ e confrontarli con la scelta uniforme.}
+\TestoACQ{943.5}{565}{Esaminare infine il caso in cui non si estrae mai $Y$. Stabilire se rimanga possibile stimare $YY$ per una sorgente arbitraria con lo stesso procedimento.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il peso deve compensare la probabilità della configurazione effettivamente utilizzata.\quad \hyperlink{m23-054}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Su ogni filo estraiamo $X$ con probabilità $1/2$, $Y$ e $Z$ con probabilità $1/4$ ciascuna, indipendentemente.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-054] — Soluzione 4. Il costo delle basi meno frequenti
+\renewcommand{\ParteCorrente}{LE OMBRE CLASSICHE}
+\pdfbookmark[1]{Soluzione 4. Il costo delle basi meno frequenti}{m23.book54}
+\begin{frame}[label=m23-054]{Soluzione 4. Il costo delle basi meno frequenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{54}
+\TitoloACQ{La coppia $XX$ compare con probabilità $1/4$ e riceve peso quattro. La coppia $YY$ compare con probabilità $1/16$ e riceve peso sedici.}
+\TestoACQ{334.5}{563}{I secondi momenti sono $4^2/4=4$ e $16^2/16=16$. Gli errori standard diventano $\sqrt{3{,}36/900}\simeq0{,}06110$ e $\sqrt{15{,}36/900}\simeq0{,}13064$, rispetto a $0{,}09638$ per entrambe le basi uniformi.}
+\TestoACQ{943.5}{565}{Se la probabilità di $Y$ è nulla, manca la direzione $YY$ e il peso inverso non è definito. Dedurre quella media da $XX$ richiederebbe informazioni ulteriori sul modello.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Confrontiamo ora le formule con le frequenze di un archivio simulato.\quad \hyperlink{m23-053}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{La coppia $XX$ compare con probabilità $1/4$ e riceve peso quattro. La coppia $YY$ compare con probabilità $1/16$ e riceve peso sedici.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% CAPITOLO 05 — LE STIME DA CAMPIONI
+
+% SLIDE [m23-055] — Le novecento coppie simulate
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[0]{Le novecento coppie simulate}{m23.book55}
+\begin{frame}[label=m23-055]{Le novecento coppie simulate}
+\begin{PaginaACQ}
+\IntestazioneACQ{55}
+\TitoloACQ{Riprendiamo $\rho_p$ con $p=0{,}10$. In ogni riga registriamo le due basi e i due esiti.}
+\TestoACQ{334.5}{563}{Nel quaderno usiamo il generatore PCG64 con seme $2300$. Prima estraiamo tutte le coppie di basi, poi il primo segno di ogni riga con una moneta equa. Resta da estrarre il prodotto dei segni.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $A B$&$s$&$t$&$st$\\\midrule $YZ$&$+1$&$-1$&$-1$\\$ZY$&$+1$&$+1$&$+1$\\$XY$&$-1$&$+1$&$-1$\\$YZ$&$+1$&$-1$&$-1$\\$XX$&$-1$&$-1$&$+1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per ottenere il secondo segno moltiplichiamo il primo per il prodotto estratto.}}
+\end{PaginaACQ}
+\note{Riprendiamo $\rho_p$ con $p=0{,}10$. In ogni riga registriamo le due basi e i due esiti.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-056] — Le probabilità del simulatore
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{Le probabilità del simulatore}{m23.book56}
+\begin{frame}[label=m23-056]{Le probabilità del simulatore}
+\begin{PaginaACQ}
+\IntestazioneACQ{56}
+\TitoloACQ{Per due assi fissati indichiamo con $c$ la media del prodotto. I valori del prodotto sono $+1$ o $-1$.}
+\TestoACQ{373}{640}{Ponendo $q=P(st=+1)$ otteniamo $c=q-(1-q)$, quindi $q=(1+c)/2$. Per $XX$ la soglia è $0{,}9$, per $YY$ scende a $0{,}1$, per $ZZ$ vale uno. Con basi diverse vale $0{,}5$.}
+\Grafico{m23:threshold}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $YZ$ la prima riga mostra segni opposti. Anche la coppia con i due segni scambiati ha probabilità $1/4$.}}
+\end{PaginaACQ}
+\note{Per due assi fissati indichiamo con $c$ la media del prodotto. I valori del prodotto sono $+1$ o $-1$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-057] — Il conteggio delle basi coincidenti
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{Il conteggio delle basi coincidenti}{m23.book57}
+\begin{frame}[label=m23-057]{Il conteggio delle basi coincidenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{57}
+\TitoloACQ{Fra le novecento righe troviamo $121$ coppie $XX$, benché il numero atteso sia $900/9=100$.}
+\TestoACQ{334.5}{563}{Nelle righe $XX$ contiamo $111$ prodotti positivi e $10$ negativi. La somma pesata è $9(111-10)=909$. Dividendo per tutte le copie si ottiene $1{,}01$, appena oltre il limite fisico.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $AB$&$N_+$&$N_-$&$\hat m_{AB}$\\\midrule $XX$&$111$&$10$&$1{,}01$\\$YY$&$7$&$82$&$-0{,}75$\\$ZZ$&$84$&$0$&$0{,}84$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le righe con basi diverse sono $900-121-89-84=606$. Il loro contributo alle tre medie è nullo.}}
+\end{PaginaACQ}
+\note{Fra le novecento righe troviamo $121$ coppie $XX$, benché il numero atteso sia $900/9=100$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-058] — Due fedeltà dallo stesso campione
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{Due fedeltà dallo stesso campione}{m23.book58}
+\begin{frame}[label=m23-058]{Due fedeltà dallo stesso campione}
+\begin{PaginaACQ}
+\IntestazioneACQ{58}
+\TitoloACQ{Ripetiamo il calcolo per le altre due basi, usando sempre il denominatore $900$.}
+\TestoACQ{334.5}{563}{Per $YY$ troviamo $9(7-82)/900=-0{,}75$. Per $ZZ$ i prodotti sono tutti positivi, ma la base è uscita solo $84$ volte, per cui la stima lineare vale $9(84)/900=0{,}84$.}
+\TestoACQ{943.5}{565}{Le fedeltà stimate sono $(1+1{,}01+0{,}75+0{,}84)/4=0{,}90$ e $(1-1{,}01-0{,}75+0{,}84)/4=0{,}02$. La somma vale $0{,}92$, mentre per la sorgente esatta vale uno.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La coincidenza con il valore esatto della prima fedeltà nasconde tre errori che si compensano.}}
+\end{PaginaACQ}
+\note{Ripetiamo il calcolo per le altre due basi, usando sempre il denominatore $900$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-059] — La media sulle sole righe utili
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{La media sulle sole righe utili}{m23.book59}
+\begin{frame}[label=m23-059]{La media sulle sole righe utili}
+\begin{PaginaACQ}
+\IntestazioneACQ{59}
+\TitoloACQ{Possiamo anche condizionare sul numero $h$ di righe $XX$, purché sia positivo.}
+\TestoACQ{334.5}{563}{Dati i $121$ successi nella scelta della base, la media dei prodotti è $101/121\simeq0{,}83471$. Poiché il modello dà varianza $0{,}36$, lo scarto tipo condizionato è $0{,}6/11\simeq0{,}05455$.}
+\TestoACQ{943.5}{565}{La stima precedente moltiplicava questa media per $9h/900=1{,}21$. Il fattore fluttua insieme al numero di righe. Quando $h=0$ la media condizionata manca, mentre la stima lineare vale zero.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La probabilità di non avere righe utili è $(8/9)^{900}$. Per stringhe lunghe la stessa difficoltà diventa concreta.}}
+\end{PaginaACQ}
+\note{Possiamo anche condizionare sul numero $h$ di righe $XX$, purché sia positivo.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-060] — La precisione a parità di copie
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{La precisione a parità di copie}{m23.book60}
+\begin{frame}[label=m23-060]{La precisione a parità di copie}
+\begin{PaginaACQ}
+\IntestazioneACQ{60}
+\TitoloACQ{Mettiamo a confronto tre modi di stimare $XX$ con un totale di $900$ copie indipendenti.}
+\TestoACQ{373}{640}{Se misuriamo sempre $XX$ usiamo tutti i prodotti. Dividendo in parti uguali fra $XX,YY,ZZ$ ne usiamo $300$. Con le basi locali casuali e il peso nove la varianza per copia sale a $9-0{,}64=8{,}36$.}
+\Grafico{m23:errors}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Gli errori standard sono $\sqrt{0{,}36/900}$, $\sqrt{0{,}36/300}$ e $\sqrt{8{,}36/900}$.}}
+\end{PaginaACQ}
+\note{Mettiamo a confronto tre modi di stimare $XX$ con un totale di $900$ copie indipendenti.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-061] — Ventimila ripetizioni dell’esperimento
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{Ventimila ripetizioni dell’esperimento}{m23.book61}
+\begin{frame}[label=m23-061]{Ventimila ripetizioni dell’esperimento}
+\begin{PaginaACQ}
+\IntestazioneACQ{61}
+\TitoloACQ{Con seme $2301$ simuliamo i conteggi di ciascun protocollo e misuriamo la dispersione fra repliche.}
+\TestoACQ{334.5}{563}{Per l’archivio casuale bastano tre categorie, di probabilità $0{,}9/9$, $0{,}1/9$ e $8/9$. Dai primi due conteggi ricaviamo sia la stima lineare sia quella condizionata, sulle stesse repliche.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule Misura&Media&Scarto tipo\\\midrule Solo $XX$&$0{,}80006$&$0{,}01992$\\Tre basi&$0{,}79970$&$0{,}03455$\\Lineare&$0{,}80011$&$0{,}09630$\\Condizionata&$0{,}79958$&$0{,}06020$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’ultima riga include la variabilità del numero di coppie utili da un campione all’altro.}}
+\end{PaginaACQ}
+\note{Con seme $2301$ simuliamo i conteggi di ciascun protocollo e misuriamo la dispersione fra repliche.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-062] — La probabilità di un errore grande
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{La probabilità di un errore grande}{m23.book62}
+\begin{frame}[label=m23-062]{La probabilità di un errore grande}
+\begin{PaginaACQ}
+\IntestazioneACQ{62}
+\TitoloACQ{Contiamo le repliche in cui la distanza fra stima e valore esatto supera strettamente $0{,}10$.}
+\TestoACQ{334.5}{563}{Si osservano $0$, $60$, $5476$ e $1874$ superamenti su $20000$, nello stesso ordine della tabella. Lo zero della prima serie indica che la simulazione è troppo breve per misurare bene una coda così rara.}
+\TestoACQ{943.5}{565}{Una garanzia simultanea deve controllare anche la possibilità che una qualunque delle osservabili scelte superi la tolleranza. Supponiamo di fissare in anticipo $L$ stringhe di peso al più $w$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Costruiamo una garanzia conservativa che richiede soltanto il limite sulla varianza di pagina 47.}}
+\end{PaginaACQ}
+\note{Contiamo le repliche in cui la distanza fra stima e valore esatto supera strettamente $0{,}10$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-063] — La mediana delle medie
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{La mediana delle medie}{m23.book63}
+\begin{frame}[label=m23-063]{La mediana delle medie}
+\begin{PaginaACQ}
+\IntestazioneACQ{63}
+\TitoloACQ{Dividiamo le copie in $k$ blocchi indipendenti di $b$ righe ciascuno, con $k$ dispari.}
+\TestoACQ{373}{640}{Per una stringa, ogni media di blocco ha varianza al più $3^w/b$. Per la disuguaglianza di Chebyshev la probabilità di errore oltre $\varepsilon$ è al più $3^w/(b\varepsilon^2)$. Con $b\ge4\cdot3^w/\varepsilon^2$ è al più $1/4$.}
+\Grafico{m23:median}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Se più della metà delle medie cade nell’intervallo richiesto, vi cade anche la mediana.}}
+\end{PaginaACQ}
+\note{Dividiamo le copie in $k$ blocchi indipendenti di $b$ righe ciascuno, con $k$ dispari.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-064] — Un limite valido per tutta la famiglia
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{Un limite valido per tutta la famiglia}{m23.book64}
+\begin{frame}[label=m23-064]{Un limite valido per tutta la famiglia}
+\begin{PaginaACQ}
+\IntestazioneACQ{64}
+\TitoloACQ{Per una stringa fissata sia $D$ il numero di blocchi che mancano la precisione richiesta.}
+\TestoACQ{334.5}{563}{Ogni blocco moltiplica $3^D$ per uno oppure per tre. Il fattore medio è al più $1+2/4=1{,}5$. Per indipendenza $E[3^D]\le1{,}5^k$. Se la mediana fallisce, $3^D\ge3^{k/2}$.}
+\TestoACQ{943.5}{565}{Per la disuguaglianza di Markov la probabilità è al più $1{,}5^k/3^{k/2}=(\sqrt3/2)^k$. Sommando sulle $L$ stringhe troviamo $L(\sqrt3/2)^k$, anche quando le stime usano le stesse righe.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per ottenere un limite $\delta$ basta scegliere $k$ dispari con $k\ge2\ln(L/\delta)/\ln(4/3)$.}}
+\end{PaginaACQ}
+\note{Per una stringa fissata sia $D$ il numero di blocchi che mancano la precisione richiesta.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-065] — Esercizio 5. Cento correlazioni
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{Esercizio 5. Cento correlazioni}{m23.book65}
+\begin{frame}[label=m23-065]{Esercizio 5. Cento correlazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{65}
+\TitoloACQ{Su cinque qubit scegliamo cento stringhe distinte di peso al più due prima di raccogliere i dati.}
+\TestoACQ{334.5}{563}{Verificare che esistano abbastanza stringhe senza contare l’identità. Fissare $\varepsilon=0{,}10$ e $\delta=0{,}05$. Calcolare la dimensione di ogni blocco, il numero dispari di blocchi e il totale delle copie.}
+\TestoACQ{943.5}{565}{Ripetere il calcolo permettendo pesi fino a quattro. Spiegare poi se il risultato implichi che nessuna procedura possa riuscire con meno copie.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Usare il limite simultaneo delle due pagine precedenti.\quad \hyperlink{m23-066}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Su cinque qubit scegliamo cento stringhe distinte di peso al più due prima di raccogliere i dati.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% SLIDE [m23-066] — Soluzione 5. Il costo del peso massimo
+\renewcommand{\ParteCorrente}{LE STIME DA CAMPIONI}
+\pdfbookmark[1]{Soluzione 5. Il costo del peso massimo}{m23.book66}
+\begin{frame}[label=m23-066]{Soluzione 5. Il costo del peso massimo}
+\begin{PaginaACQ}
+\IntestazioneACQ{66}
+\TitoloACQ{Ci sono $5\cdot3=15$ termini locali e $\binom52 3^2=90$ prodotti su due siti, per un totale di $105$.}
+\TestoACQ{334.5}{563}{Servono nel nostro calcolo $b=\lceil4\cdot9/0{,}01\rceil=3600$ righe per blocco. Il limite per $k$ è circa $52{,}84$, per cui scegliamo $53$ blocchi. Il totale è $3600\cdot53=190800$.}
+\TestoACQ{943.5}{565}{Con peso quattro il rapporto è $3^4/3^2=9$. Si arriva a $1717200$ copie. Le disuguaglianze danno condizioni sufficienti. Misure progettate per un elenco particolare possono richiedere molto meno.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Finora abbiamo conservato dati classici. Passiamo alla conservazione di un ingresso quantistico.\quad \hyperlink{m23-065}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Ci sono $5\cdot3=15$ termini locali e $\binom52 3^2=90$ prodotti su due siti, per un totale di $105$.\par\medskip H.-Y. Huang, R. Kueng, J. Preskill. Ombre classiche. https://arxiv.org/abs/2002.08953}
+\end{frame}
+
+% CAPITOLO 06 — LA COMPRESSIONE
+
+% SLIDE [m23-067] — La compressione di una sorgente
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[0]{La compressione di una sorgente}{m23.book67}
+\begin{frame}[label=m23-067]{La compressione di una sorgente}
+\begin{PaginaACQ}
+\IntestazioneACQ{67}
+\TitoloACQ{Nel Modulo 12 il costo della memoria dipendeva dagli stati che la sorgente poteva emettere.}
+\TestoACQ{373}{640}{Supponiamo che ogni ingresso appartenga al piano generato da $\ket{00}$ e $\ket{11}$. Anche se il dispositivo consegna due qubit, le ampiezze $\alpha,\beta$ di $\ket\psi=\alpha\ket{00}+\beta\ket{11}$ descrivono un solo qubit logico.}
+\Grafico{m23:code}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Vogliamo conservare anche la fase relativa, che un archivio di soli bit nella base di calcolo perderebbe.}}
+\end{PaginaACQ}
+\note{Nel Modulo 12 il costo della memoria dipendeva dagli stati che la sorgente poteva emettere.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-068] — Il secondo filo dopo la CNOT
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{Il secondo filo dopo la CNOT}{m23.book68}
+\begin{frame}[label=m23-068]{Il secondo filo dopo la CNOT}
+\begin{PaginaACQ}
+\IntestazioneACQ{68}
+\TitoloACQ{La porta $C$ usa il primo qubit come controllo e il secondo come bersaglio.}
+\TestoACQ{373}{640}{Per $\ket{00}$ il controllo vale zero, dunque entrambi i bit rimangono invariati. Per $\ket{11}$ invertiamo il secondo bit e otteniamo $\ket{10}$. Per linearità il risultato è $(\alpha\ket0+\beta\ket1)\otimes\ket0$.}
+\Grafico{m23:cnot}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il secondo filo è sempre nello stesso stato e si può scartare. Il primo contiene le due ampiezze.}}
+\end{PaginaACQ}
+\note{La porta $C$ usa il primo qubit come controllo e il secondo come bersaglio.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-069] — La ricostruzione delle ampiezze complesse
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{La ricostruzione delle ampiezze complesse}{m23.book69}
+\begin{frame}[label=m23-069]{La ricostruzione delle ampiezze complesse}
+\begin{PaginaACQ}
+\IntestazioneACQ{69}
+\TitoloACQ{Prendiamo $\alpha=\sqrt3/2$ e $\beta=i/2$. I moduli quadrati sommano a $3/4+1/4=1$.}
+\TestoACQ{334.5}{563}{Alla memoria aggiungiamo un qubit nuovo in $\ket0$. Prima della decodifica abbiamo $(\sqrt3\ket{00}+i\ket{10})/2$. Poiché $C^2=I$, una seconda CNOT restituisce $(\sqrt3\ket{00}+i\ket{11})/2$.}
+\TestoACQ{943.5}{565}{La fedeltà quadratica è il modulo quadro del prodotto interno. Il coniugato di $i$ è $-i$, perciò troviamo $\lvert3/4+(-i)i/4\rvert^2=1$. Misurare il primo filo in memoria distruggerebbe la coerenza.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’operazione di scarto è innocua perché il filo eliminato si è separato dagli altri.}}
+\end{PaginaACQ}
+\note{Prendiamo $\alpha=\sqrt3/2$ e $\beta=i/2$. I moduli quadrati sommano a $3/4+1/4=1$.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-070] — Un riferimento esterno alla memoria
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{Un riferimento esterno alla memoria}{m23.book70}
+\begin{frame}[label=m23-070]{Un riferimento esterno alla memoria}
+\begin{PaginaACQ}
+\IntestazioneACQ{70}
+\TitoloACQ{Il qubit logico può essere correlato con un sistema $R$ che non entra nel circuito.}
+\TestoACQ{334.5}{563}{Scriviamo l’ingresso congiunto come $\ket{r_0}\ket{00}+\ket{r_1}\ket{11}$, con $\norm{r_0}^2+\norm{r_1}^2=1$. I vettori del riferimento possono anche essere non ortogonali.}
+\TestoACQ{943.5}{565}{La CNOT produce $(\ket{r_0}\ket0+\ket{r_1}\ket1)\ket0$. Scarto e ripristino lasciano intatto il fattore fra parentesi. Applicando ancora la porta ritroviamo lo stato congiunto di partenza.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $\ket{r_j}=\ket j/\sqrt2$ il qubit in memoria rimane entangled con il riferimento.}}
+\end{PaginaACQ}
+\note{Il qubit logico può essere correlato con un sistema $R$ che non entra nel circuito.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-071] — Un ingresso fuori dal sottospazio
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{Un ingresso fuori dal sottospazio}{m23.book71}
+\begin{frame}[label=m23-071]{Un ingresso fuori dal sottospazio}
+\begin{PaginaACQ}
+\IntestazioneACQ{71}
+\TitoloACQ{In un caso su dieci la sorgente emette ora $\ket{01}$, mentre negli altri casi rimane nel piano iniziale.}
+\TestoACQ{373}{640}{La CNOT lascia $\ket{01}$ invariato. Scartando il secondo qubit perdiamo l’uno. Quando aggiungiamo lo zero e invertiamo il circuito otteniamo $\ket{00}$, ortogonale all’ingresso.}
+\Grafico{m23:fout}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La media delle fedeltà sui singoli ingressi puri vale $0{,}9\cdot1+0{,}1\cdot0=0{,}9$.}}
+\end{PaginaACQ}
+\note{In un caso su dieci la sorgente emette ora $\ket{01}$, mentre negli altri casi rimane nel piano iniziale.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-072] — Una sorgente ruotata
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{Una sorgente ruotata}{m23.book72}
+\begin{frame}[label=m23-072]{Una sorgente ruotata}
+\begin{PaginaACQ}
+\IntestazioneACQ{72}
+\TitoloACQ{Specifichiamo le frequenze di tre ingressi puri, $\ket{\Phi^+},\ket{\Phi^-},\ket{01}$, rispettivamente $0{,}6,0{,}3,0{,}1$.}
+\TestoACQ{334.5}{563}{Prima della consegna la sorgente applica $W_a=C(I\otimes R_y(a))C$, leggendo da destra verso sinistra. La rotazione manda $\ket0$ in $\cos(a/2)\ket0+\sin(a/2)\ket1$.}
+\TestoACQ{943.5}{565}{La prima CNOT separa il bit di parità, la rotazione gli cambia base e la seconda CNOT riporta i due fili nella forma di ingresso. Nel simulatore scegliamo $a=\pi/3$, tenendolo nascosto a chi addestra il circuito.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La trasformazione da apprendere dipende dalla sorgente che effettivamente riceviamo.}}
+\end{PaginaACQ}
+\note{Specifichiamo le frequenze di tre ingressi puri, $\ket{\Phi^+},\ket{\Phi^-},\ket{01}$, rispettivamente $0{,}6,0{,}3,0{,}1$.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-073] — Un autoencoder con un parametro
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{Un autoencoder con un parametro}{m23.book73}
+\begin{frame}[label=m23-073]{Un autoencoder con un parametro}
+\begin{PaginaACQ}
+\IntestazioneACQ{73}
+\TitoloACQ{Usiamo il codificatore $E_\theta=(I\otimes R_y(-\theta))C$ e il decodificatore $E_\theta^\dagger$.}
+\TestoACQ{373}{640}{Nel prodotto $E_\theta W_a$ due CNOT adiacenti si cancellano. Le rotazioni intorno allo stesso asse si sommano e otteniamo $(I\otimes R_y(a-\theta))C$.}
+\Grafico{m23:encoder}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel filo da scartare rimane $R_y(a-\theta)\ket b$, con $b=0$ per le due coppie di Bell e $b=1$ per il terzo ingresso.}}
+\end{PaginaACQ}
+\note{Usiamo il codificatore $E_\theta=(I\otimes R_y(-\theta))C$ e il decodificatore $E_\theta^\dagger$.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-074] — La misura usata per l’addestramento
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{La misura usata per l’addestramento}{m23.book74}
+\begin{frame}[label=m23-074]{La misura usata per l’addestramento}
+\begin{PaginaACQ}
+\IntestazioneACQ{74}
+\TitoloACQ{Poniamo $d=a-\theta$. Per i tre esempi il filo da conservare e quello da scartare sono separati.}
+\TestoACQ{334.5}{563}{Con $b=0$ la probabilità di leggere zero sul secondo filo è $\cos^2(d/2)$. Con $b=1$ l’ampiezza dello zero è $-\sin(d/2)$ e la probabilità è $\sin^2(d/2)$.}
+\TestoACQ{943.5}{565}{Confrontiamo ingresso e uscita prima di applicare l’inversa a entrambi. Il primo filo coincide, mentre il secondo è sostituito da $\ket0$. Il modulo quadro del prodotto interno è proprio la probabilità appena calcolata.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La frequenza degli zeri su copie di addestramento stima la fedeltà media per questo insieme di esempi.}}
+\end{PaginaACQ}
+\note{Poniamo $d=a-\theta$. Per i tre esempi il filo da conservare e quello da scartare sono separati.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-075] — Il massimo della fedeltà media
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{Il massimo della fedeltà media}{m23.book75}
+\begin{frame}[label=m23-075]{Il massimo della fedeltà media}
+\begin{PaginaACQ}
+\IntestazioneACQ{75}
+\TitoloACQ{Sommando i contributi degli ingressi otteniamo $F(\theta)=0{,}9\cos^2(d/2)+0{,}1\sin^2(d/2)$.}
+\TestoACQ{373}{640}{Dalle formule di bisezione segue $F(\theta)=0{,}5+0{,}4\cos(a-\theta)$. Con $a=\pi/3$ e $\theta=0$ vale $0{,}7$. La scelta $\theta=\pi/3$ riporta il valore a $0{,}9$.}
+\Grafico{m23:curve}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il massimo in questa famiglia di circuiti si ripete ogni $2\pi$. Il terzo ingresso continua ad avere fedeltà nulla al massimo.}}
+\end{PaginaACQ}
+\note{Sommando i contributi degli ingressi otteniamo $F(\theta)=0{,}9\cos^2(d/2)+0{,}1\sin^2(d/2)$.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-076] — Un aggiornamento dai soli conteggi
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{Un aggiornamento dai soli conteggi}{m23.book76}
+\begin{frame}[label=m23-076]{Un aggiornamento dai soli conteggi}
+\begin{PaginaACQ}
+\IntestazioneACQ{76}
+\TitoloACQ{La derivata di $F$ si ricava dalla semidifferenza dei valori in $\theta+\pi/2$ e $\theta-\pi/2$.}
+\TestoACQ{334.5}{563}{Infatti $\cos(d-\pi/2)-\cos(d+\pi/2)=2\sin d$. Per $\theta=0$ i due valori medi sono $0{,}84641$ e $0{,}15359$. La derivata vale circa $0{,}34641$.}
+\TestoACQ{943.5}{565}{Se su mille copie per impostazione contiamo $842$ e $162$ zeri, stimiamo il gradiente con $(0{,}842-0{,}162)/2=0{,}34$. Con passo uno saliamo a $\theta=0{,}34$, dove il modello dà $F\simeq0{,}80407$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I due conteggi sono ipotetici. Il calcolo del gradiente non richiede di conoscere l’angolo della sorgente.}}
+\end{PaginaACQ}
+\note{La derivata di $F$ si ricava dalla semidifferenza dei valori in $\theta+\pi/2$ e $\theta-\pi/2$.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-077] — Esercizio 6. Un filo ancora correlato
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{Esercizio 6. Un filo ancora correlato}{m23.book77}
+\begin{frame}[label=m23-077]{Esercizio 6. Un filo ancora correlato}
+\begin{PaginaACQ}
+\IntestazioneACQ{77}
+\TitoloACQ{Riprendiamo il circuito senza rotazioni, $E_0=C$, e l’ingresso $(\ket{00}+\ket{10})/\sqrt2$.}
+\TestoACQ{334.5}{563}{Calcolare lo stato dopo la CNOT e la probabilità di leggere zero sul secondo filo. Ricavare la matrice del primo qubit dopo lo scarto, aggiungere uno zero e decodificare.}
+\TestoACQ{943.5}{565}{Usare la fedeltà quadratica fra l’ingresso puro e l’uscita mista. Confrontarla con la probabilità misurata sul secondo filo e individuare il passaggio di pagina 74 che qui viene meno.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per calcolare lo stato rimasto in memoria occorre la traccia parziale.\quad \hyperlink{m23-078}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Riprendiamo il circuito senza rotazioni, $E_0=C$, e l’ingresso $(\ket{00}+\ket{10})/\sqrt2$.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% SLIDE [m23-078] — Soluzione 6. Due criteri distinti
+\renewcommand{\ParteCorrente}{LA COMPRESSIONE}
+\pdfbookmark[1]{Soluzione 6. Due criteri distinti}{m23.book78}
+\begin{frame}[label=m23-078]{Soluzione 6. Due criteri distinti}
+\begin{PaginaACQ}
+\IntestazioneACQ{78}
+\TitoloACQ{La CNOT trasforma l’ingresso in $\ket{\Phi^+}$. La probabilità dello zero sul secondo filo è $1/2$.}
+\TestoACQ{334.5}{563}{I termini incrociati si annullano nella traccia parziale e il primo qubit ha stato $I/2$. Ripristinando lo zero otteniamo una miscela uniforme di $\ket{00}$ e $\ket{10}$. La decodifica sostituisce $10$ con $11$.}
+\TestoACQ{943.5}{565}{Nella miscela finale solo $\ket{00}$ ha sovrapposizione con l’ingresso. La fedeltà è $(1/2)(1/2)+(1/2)0=1/4$. I due fili dopo la codifica erano entangled e lo scarto ha distrutto la coerenza.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Anche per molti spin sarà decisivo distinguere una miscela da una sovrapposizione.\quad \hyperlink{m23-077}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{La CNOT trasforma l’ingresso in $\ket{\Phi^+}$. La probabilità dello zero sul secondo filo è $1/2$.\par\medskip J. Romero et al.. Compressione quantistica. https://arxiv.org/abs/1612.02806}
+\end{frame}
+
+% CAPITOLO 07 — LE CORRELAZIONI DI MOLTI SPIN
+
+% SLIDE [m23-079] — Le correlazioni di quattro spin
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[0]{Le correlazioni di quattro spin}{m23.book79}
+\begin{frame}[label=m23-079]{Le correlazioni di quattro spin}
+\begin{PaginaACQ}
+\IntestazioneACQ{79}
+\TitoloACQ{Estendiamo la coppia di Bell a quattro siti con $\ket G=(\ket{0000}+\ket{1111})/\sqrt2$.}
+\TestoACQ{373}{640}{Confrontiamo il proiettore di questo stato GHZ con la miscela $D=(\proj{0000}+\proj{1111})/2$ e con il prodotto $\ket P=\ket+^{\otimes4}$. Quest’ultimo ha ampiezza $1/4$ su ciascuna delle sedici stringhe.}
+\Grafico{m23:words}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nella base di calcolo le prime due sorgenti occupano solo gli estremi. La terza visita anche tutte le configurazioni intermedie.}}
+\end{PaginaACQ}
+\note{Estendiamo la coppia di Bell a quattro siti con $\ket G=(\ket{0000}+\ket{1111})/\sqrt2$.\par\medskip G. Tóth, O. Gühne. Entanglement multipartito. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-080] — La magnetizzazione di una configurazione
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{La magnetizzazione di una configurazione}{m23.book80}
+\begin{frame}[label=m23-080]{La magnetizzazione di una configurazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{80}
+\TitoloACQ{A ogni bit zero associamo $z_i=+1$ e a ogni bit uno associamo $z_i=-1$.}
+\TestoACQ{334.5}{563}{Per la magnetizzazione media $M=(Z_1+Z_2+Z_3+Z_4)/4$ una stringa con $j$ bit uguali a uno ha valore $(4-2j)/4$. Per esempio $0010$ dà $(1+1-1+1)/4=1/2$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $j$&$M$&$M^2$&$P_P(j)$\\\midrule $0$&$1$&$1$&$1/16$\\$1$&$1/2$&$1/4$&$4/16$\\$2$&$0$&$0$&$6/16$\\$3$&$-1/2$&$1/4$&$4/16$\\$4$&$-1$&$1$&$1/16$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Tutte e tre le sorgenti danno $\langle M\rangle=0$, perché a ogni stringa corrisponde la sua complementare con lo stesso peso.}}
+\end{PaginaACQ}
+\note{A ogni bit zero associamo $z_i=+1$ e a ogni bit uno associamo $z_i=-1$.\par\medskip G. Tóth, O. Gühne. Entanglement multipartito. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-081] — Il secondo momento della magnetizzazione
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Il secondo momento della magnetizzazione}{m23.book81}
+\begin{frame}[label=m23-081]{Il secondo momento della magnetizzazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{81}
+\TitoloACQ{Al quadrato, le due orientazioni opposte contribuiscono con lo stesso segno.}
+\TestoACQ{334.5}{563}{Sviluppando il quadrato troviamo $16M^2=\sum_i Z_i^2+2\sum_{i<j}Z_iZ_j$. I primi quattro termini valgono l’identità. Le sei coppie compaiono due volte perché i fattori su siti diversi commutano.}
+\TestoACQ{943.5}{565}{Per $G$ e $D$ tutte le coppie concordano, perciò la media è $(4+12)/16=1$. Per $P$ i segni sono indipendenti e centrati. Ognuna delle sei medie si fattorizza in $0\cdot0$ e resta $4/16=1/4$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel prodotto si ritrova $1/4$ anche sommando i quadrati della tabella precedente con i pesi binomiali.}}
+\end{PaginaACQ}
+\note{Al quadrato, le due orientazioni opposte contribuiscono con lo stesso segno.\par\medskip G. Tóth, O. Gühne. Entanglement multipartito. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-082] — La coerenza fra le due orientazioni
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{La coerenza fra le due orientazioni}{m23.book82}
+\begin{frame}[label=m23-082]{La coerenza fra le due orientazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{82}
+\TitoloACQ{Il prodotto $Q=X_1X_2X_3X_4$ inverte tutti i bit e scambia $0000$ con $1111$.}
+\TestoACQ{334.5}{563}{La somma simmetrica è invariata, quindi $\langle Q\rangle_G=1$. Nella miscela i due elementi diagonali di $Q$ sono nulli. Per il prodotto ogni $\ket+$ è autovettore di $X$ con segno positivo.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule &$\langle M\rangle$&$\langle M^2\rangle$&$\langle Q\rangle$\\\midrule $G$&$0$&$1$&$1$\\$D$&$0$&$1$&$0$\\$P$&$0$&$1/4$&$1$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel piano delle ultime due colonne i tre punti sono distinti. Nessuna delle due colonne, da sola, distingue tutti i punti.}}
+\end{PaginaACQ}
+\note{Il prodotto $Q=X_1X_2X_3X_4$ inverte tutti i bit e scambia $0000$ con $1111$.\par\medskip G. Tóth, O. Gühne. Entanglement multipartito. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-083] — Le configurazioni nella base X
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Le configurazioni nella base X}{m23.book83}
+\begin{frame}[label=m23-083]{Le configurazioni nella base X}
+\begin{PaginaACQ}
+\IntestazioneACQ{83}
+\TitoloACQ{Sia $s_i$ l’esito di $X_i$ e sia $q=s_1s_2s_3s_4$ la parità dei segni.}
+\TestoACQ{373}{640}{Nella base $X$ il contributo di $0000$ all’ampiezza di $G$ vale $1/(4\sqrt2)$ e quello di $1111$ vale $q/(4\sqrt2)$. Il quadrato è $(1+q)^2/32$.}
+\Grafico{m23:xpar}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per $G$ le otto stringhe pari hanno probabilità $1/8$ ciascuna. Per $D$ tutte le sedici stringhe hanno probabilità $1/16$.}}
+\end{PaginaACQ}
+\note{Sia $s_i$ l’esito di $X_i$ e sia $q=s_1s_2s_3s_4$ la parità dei segni.\par\medskip G. Tóth, O. Gühne. Entanglement multipartito. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-084] — Una stima con peso quattro
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Una stima con peso quattro}{m23.book84}
+\begin{frame}[label=m23-084]{Una stima con peso quattro}
+\begin{PaginaACQ}
+\IntestazioneACQ{84}
+\TitoloACQ{Supponiamo di ricevere $900$ copie di $G$ per stimare la media di $Q$.}
+\TestoACQ{334.5}{563}{Con misure locali casuali occorrono quattro scelte di $X$. Ci aspettiamo $900/81\simeq11{,}11$ righe utili. La stima lineare ha errore standard $\sqrt{(81-1)/900}\simeq0{,}29814$.}
+\TestoACQ{943.5}{565}{Se scegliamo sempre $X$, ogni prodotto vale uno e la dispersione è nulla per $G$ ideale. Anche in questo caso, dopo $900$ prodotti positivi il limite superiore unilaterale al $95\%$ sulla probabilità di errore è circa $0{,}00332$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il costo di ricavare una correlazione dall’archivio dipende dal numero di basi locali da far coincidere.}}
+\end{PaginaACQ}
+\note{Supponiamo di ricevere $900$ copie di $G$ per stimare la media di $Q$.\par\medskip G. Tóth, O. Gühne. Entanglement multipartito. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-085] — Un limite inferiore per la fedeltà GHZ
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Un limite inferiore per la fedeltà GHZ}{m23.book85}
+\begin{frame}[label=m23-085]{Un limite inferiore per la fedeltà GHZ}
+\begin{PaginaACQ}
+\IntestazioneACQ{85}
+\TitoloACQ{Indichiamo con $A$ il proiettore sul piano delle due stringhe allineate e con $B=(I+Q)/2$ quello sulla parità positiva.}
+\TestoACQ{334.5}{563}{Poiché $Q$ scambia le due stringhe e conserva il loro complemento ortogonale, $A$ e $B$ commutano. Nel piano allineato solo la somma simmetrica ha parità positiva. Dunque $AB=\proj G$.}
+\TestoACQ{943.5}{565}{Il prodotto di proiettori commutanti $(I-A)(I-B)$ è positivo. Sviluppandolo si ottiene $AB\ge A+B-I$. Prendendo la media segue $F_G\ge\langle A\rangle+\langle B\rangle-1$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Bastano due configurazioni di misura per ottenere il limite, anche per uno stato esterno alle tre ipotesi.}}
+\end{PaginaACQ}
+\note{Indichiamo con $A$ il proiettore sul piano delle due stringhe allineate e con $B=(I+Q)/2$ quello sulla parità positiva.\par\medskip G. Tóth, O. Gühne. Entanglement multipartito. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-086] — Un esempio con conteggi finiti
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Un esempio con conteggi finiti}{m23.book86}
+\begin{frame}[label=m23-086]{Un esempio con conteggi finiti}
+\begin{PaginaACQ}
+\IntestazioneACQ{86}
+\TitoloACQ{Supponiamo di osservare $470$ allineamenti in $500$ copie e $460$ parità positive in altre $500$.}
+\TestoACQ{334.5}{563}{Sostituendo le frequenze nel limite troviamo $0{,}94+0{,}92-1=0{,}86$. Per due medie di indicatori indipendenti fra copie, la disuguaglianza unilaterale di Hoeffding limita ogni sovrastima oltre $t$ con $e^{-1000t^2}$.}
+\TestoACQ{943.5}{565}{Scegliamo $t=\sqrt{\ln(40)/1000}\simeq0{,}06074$. La probabilità che almeno una delle due stime ecceda la sua media di oltre $t$ è al più $2/40$. Il limite inferiore diventa $0{,}86-2t\simeq0{,}73853$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La copertura è almeno il $95\%$ su ripetizioni indipendenti della procedura con la stessa preparazione.}}
+\end{PaginaACQ}
+\note{Supponiamo di osservare $470$ allineamenti in $500$ copie e $460$ parità positive in altre $500$.\par\medskip G. Tóth, O. Gühne. Entanglement multipartito. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-087] — La soglia per l’entanglement genuino
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{La soglia per l’entanglement genuino}{m23.book87}
+\begin{frame}[label=m23-087]{La soglia per l’entanglement genuino}
+\begin{PaginaACQ}
+\IntestazioneACQ{87}
+\TitoloACQ{Per ogni bipartizione non banale, $G$ ha due coefficienti di Schmidt uguali a $1/\sqrt2$.}
+\TestoACQ{334.5}{563}{La sovrapposizione al quadrato di $G$ con un prodotto sui due blocchi è al più $1/2$. Infatti dalla somma dei due prodotti di ampiezze si estrae $1/\sqrt2$ e la disuguaglianza di Cauchy limita il modulo restante a uno.}
+\TestoACQ{943.5}{565}{Una miscela di prodotti, anche su bipartizioni diverse, rispetta la stessa soglia per linearità della fedeltà con un bersaglio puro. Un limite inferiore sopra $1/2$ esclude quindi tutti gli stati biseparabili.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il valore di pagina 86 supererebbe la soglia anche dopo la correzione statistica, assumendo misure ideali.}}
+\end{PaginaACQ}
+\note{Per ogni bipartizione non banale, $G$ ha due coefficienti di Schmidt uguali a $1/\sqrt2$.\par\medskip G. Tóth, O. Gühne. Entanglement multipartito. https://arxiv.org/abs/quant-ph/0405165}
+\end{frame}
+
+% SLIDE [m23-088] — I dati in ingresso a una rete classica
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{I dati in ingresso a una rete classica}{m23.book88}
+\begin{frame}[label=m23-088]{I dati in ingresso a una rete classica}
+\begin{PaginaACQ}
+\IntestazioneACQ{88}
+\TitoloACQ{Un classificatore che riceve stringhe già misurate può ricavare il numero di bit uno, le coppie e la parità.}
+\TestoACQ{373}{640}{Con sole misure di $Z$, ogni funzione delle stringhe ha la stessa distribuzione per $G$ e $D$. Anche una rete con molti parametri riceverebbe campioni con la stessa legge sotto queste due ipotesi.}
+\Grafico{m23:access}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Aggiungendo una seconda serie di misure in base $X$ possiamo dare alla rete una variabile sensibile alla coerenza.}}
+\end{PaginaACQ}
+\note{Un classificatore che riceve stringhe già misurate può ricavare il numero di bit uno, le coppie e la parità.\par\medskip J. Carrasquilla, R. G. Melko. Classificazione delle fasi. https://arxiv.org/abs/1605.01735}
+\end{frame}
+
+% SLIDE [m23-089] — La riduzione a coppie di una rete quantistica
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{La riduzione a coppie di una rete quantistica}{m23.book89}
+\begin{frame}[label=m23-089]{La riduzione a coppie di una rete quantistica}
+\begin{PaginaACQ}
+\IntestazioneACQ{89}
+\TitoloACQ{Una rete convoluzionale quantistica, o QCNN, riceve qubit sui quali può ancora operare.}
+\TestoACQ{373}{640}{Costruiamo un esempio ridotto con due coppie, $(1,2)$ e $(3,4)$. Lo stesso blocco locale agisce su entrambe. In ogni coppia conserviamo un solo filo, poi applichiamo un secondo blocco ai due fili rimasti.}
+\Grafico{m23:tree}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La condivisione dei parametri rende uguale la trasformazione locale nelle due posizioni dello stesso livello.}}
+\end{PaginaACQ}
+\note{Una rete convoluzionale quantistica, o QCNN, riceve qubit sui quali può ancora operare.\par\medskip I. Cong, S. Choi, M. D. Lukin. Reti convoluzionali quantistiche. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-090] — Un circuito che estrae la parità
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Un circuito che estrae la parità}{m23.book90}
+\begin{frame}[label=m23-090]{Un circuito che estrae la parità}
+\begin{PaginaACQ}
+\IntestazioneACQ{90}
+\TitoloACQ{Applichiamo una Hadamard a ciascun ingresso e usiamo come blocco una CNOT dal primo filo di ogni coppia al secondo.}
+\TestoACQ{334.5}{563}{Su una stringa $b_1b_2b_3b_4$ della base ruotata rimangono $b_1\oplus b_2$ e $b_3\oplus b_4$. La CNOT finale dà la loro somma modulo due. Per $1011$ otteniamo prima $1,0$ e poi $1$.}
+\TestoACQ{943.5}{565}{La misura finale di $Z$ sul bersaglio equivale a misurare $ZZ$ prima della CNOT. Risalendo il secondo livello si arriva a quattro $Z$ e poi, attraverso le Hadamard, a quattro $X$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La stessa parità si può calcolare anche dopo quattro letture locali. Il circuito realizza una riduzione precisa e verificabile.}}
+\end{PaginaACQ}
+\note{Applichiamo una Hadamard a ciascun ingresso e usiamo come blocco una CNOT dal primo filo di ogni coppia al secondo.\par\medskip I. Cong, S. Choi, M. D. Lukin. Reti convoluzionali quantistiche. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-091] — Un angolo condiviso fra le coppie
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Un angolo condiviso fra le coppie}{m23.book91}
+\begin{frame}[label=m23-091]{Un angolo condiviso fra le coppie}
+\begin{PaginaACQ}
+\IntestazioneACQ{91}
+\TitoloACQ{Sostituiamo le Hadamard iniziali con $R_y(-\theta)$ su ogni filo e lasciamo invariate le tre CNOT.}
+\TestoACQ{334.5}{563}{Riportando indietro la misura otteniamo $R_y(\theta)ZR_y(-\theta)=Z\cos\theta+X\sin\theta$. Il prodotto dei quattro fattori contiene il termine con soli $Z$, quello con soli $X$ e quattordici termini misti.}
+\TestoACQ{943.5}{565}{Per $G$ e $D$ un termine misto inverte solo parte dei bit e porta entrambe le stringhe fuori dal piano iniziale. Per $P$ basta un solo fattore $Z$ per annullare la media del prodotto.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Le tre medie sono $\cos^4\theta+\sin^4\theta$, $\cos^4\theta$ e $\sin^4\theta$, nell’ordine $G,D,P$.}}
+\end{PaginaACQ}
+\note{Sostituiamo le Hadamard iniziali con $R_y(-\theta)$ su ogni filo e lasciamo invariate le tre CNOT.\par\medskip I. Cong, S. Choi, M. D. Lukin. Reti convoluzionali quantistiche. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-092] — La scelta dell’angolo di lettura
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{La scelta dell’angolo di lettura}{m23.book92}
+\begin{frame}[label=m23-092]{La scelta dell’angolo di lettura}
+\begin{PaginaACQ}
+\IntestazioneACQ{92}
+\TitoloACQ{Consideriamo il solo problema di separare $G$ da $D$ con l’ultimo bit del circuito.}
+\TestoACQ{373}{640}{La differenza fra le medie vale $\sin^4\theta$. Per $\theta=\pi/4$ le medie sono $1/2$ e $1/4$, perciò le probabilità di segno positivo sono $3/4$ e $5/8$.}
+\Grafico{m23:angle}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con probabilità iniziali uguali il successo è $1/2+\sin^4\theta/4$. A $\theta=\pi/2$ ritroviamo $3/4$.}}
+\end{PaginaACQ}
+\note{Consideriamo il solo problema di separare $G$ da $D$ con l’ultimo bit del circuito.\par\medskip I. Cong, S. Choi, M. D. Lukin. Reti convoluzionali quantistiche. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-093] — Le risorse del confronto
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Le risorse del confronto}{m23.book93}
+\begin{frame}[label=m23-093]{Le risorse del confronto}
+\begin{PaginaACQ}
+\IntestazioneACQ{93}
+\TitoloACQ{Il nostro circuito usa quattro rotazioni, tre CNOT e una lettura finale per copia.}
+\TestoACQ{334.5}{563}{Se l’obiettivo è solo questo prodotto, quattro misure locali lungo l’asse scelto e una moltiplicazione classica hanno la stessa legge di uscita. Se sono già disponibili soltanto bit misurati lungo $Z$, manca invece la scelta dell’asse.}
+\TestoACQ{943.5}{565}{Per valutare una rete più generale occorre specificare chi prepara le copie, quali basi sono ammesse, quali porte collegano i siti e quante ripetizioni servono per addestrare e verificare il modello.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per la decisione a tre classi useremo un riferimento classico esplicito, con accesso a due basi.}}
+\end{PaginaACQ}
+\note{Il nostro circuito usa quattro rotazioni, tre CNOT e una lettura finale per copia.\par\medskip I. Cong, S. Choi, M. D. Lukin. Reti convoluzionali quantistiche. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-094] — Una regola per tre sorgenti
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Una regola per tre sorgenti}{m23.book94}
+\begin{frame}[label=m23-094]{Una regola per tre sorgenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{94}
+\TitoloACQ{Raccogliamo $k$ stringhe in base $Z$ e $\ell$ parità in base $X$ da copie indipendenti della stessa sorgente.}
+\TestoACQ{373}{640}{Se compare una stringa non allineata decidiamo $P$. Altrimenti, se compare una parità negativa decidiamo $D$. Quando nessuno dei due eventi si verifica decidiamo $G$.}
+\Grafico{m23:rule}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con queste tre ipotesi ideali i due eventi decisivi non possono presentarsi insieme.}}
+\end{PaginaACQ}
+\note{Raccogliamo $k$ stringhe in base $Z$ e $\ell$ parità in base $X$ da copie indipendenti della stessa sorgente.\par\medskip I. Cong, S. Choi, M. D. Lukin. Reti convoluzionali quantistiche. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-095] — Le probabilità di confusione
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Le probabilità di confusione}{m23.book95}
+\begin{frame}[label=m23-095]{Le probabilità di confusione}
+\begin{PaginaACQ}
+\IntestazioneACQ{95}
+\TitoloACQ{Disponiamo le sorgenti vere sulle righe e le decisioni sulle colonne, nell’ordine $G,D,P$.}
+\TestoACQ{334.5}{563}{Per $D$ si sbaglia soltanto quando le $\ell$ parità sono tutte positive, con probabilità $2^{-\ell}$. Per $P$ una stringa è allineata con probabilità $2/16=1/8$, quindi tutte lo sono con probabilità $8^{-k}$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule &$G$&$D$&$P$\\\midrule $G$&$1$&$0$&$0$\\$D$&$2^{-\ell}$&$1-2^{-\ell}$&$0$\\$P$&$8^{-k}$&$0$&$1-8^{-k}$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con le tre sorgenti equiprobabili il rischio medio della regola è $(2^{-\ell}+8^{-k})/3$.}}
+\end{PaginaACQ}
+\note{Disponiamo le sorgenti vere sulle righe e le decisioni sulle colonne, nell’ordine $G,D,P$.\par\medskip I. Cong, S. Choi, M. D. Lukin. Reti convoluzionali quantistiche. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-096] — Esercizio 7. Quattro copie per la decisione
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Esercizio 7. Quattro copie per la decisione}{m23.book96}
+\begin{frame}[label=m23-096]{Esercizio 7. Quattro copie per la decisione}
+\begin{PaginaACQ}
+\IntestazioneACQ{96}
+\TitoloACQ{Il dispositivo consente quattro preparazioni. Scegliamo prima dell’esperimento quante destinarne a ciascuna base.}
+\TestoACQ{334.5}{563}{Calcolare il rischio di pagina 95 per $k=0,1,2,3,4$ con $\ell=4-k$. Individuare il minimo e confrontarlo con la ripartizione uniforme. Scrivere la matrice di confusione per la scelta migliore.}
+\TestoACQ{943.5}{565}{Nel caso migliore, calcolare la probabilità a posteriori di $G$ se la regola decide $G$. Considerare ancora le tre sorgenti equiprobabili.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’assenza di prove in una delle basi rende automatico il corrispondente evento universale.\quad \hyperlink{m23-097}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Il dispositivo consente quattro preparazioni. Scegliamo prima dell’esperimento quante destinarne a ciascuna base.\par\medskip I. Cong, S. Choi, M. D. Lukin. Reti convoluzionali quantistiche. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% SLIDE [m23-097] — Soluzione 7. Una copia in Z e tre in X
+\renewcommand{\ParteCorrente}{LE CORRELAZIONI DI MOLTI SPIN}
+\pdfbookmark[1]{Soluzione 7. Una copia in Z e tre in X}{m23.book97}
+\begin{frame}[label=m23-097]{Soluzione 7. Una copia in Z e tre in X}
+\begin{PaginaACQ}
+\IntestazioneACQ{97}
+\TitoloACQ{Per $k=0,1,2,3,4$ i rischi sono circa $0{,}35417,0{,}08333,0{,}08854,0{,}16732,0{,}33341$.}
+\TestoACQ{334.5}{563}{Con $k=1$ entrambe le probabilità di confusione valgono $1/8$. Le righe sono $(1,0,0)$, $(1/8,7/8,0)$ e $(1/8,0,7/8)$. Il rischio è $1/12$, contro $17/192$ per due copie in ciascuna base.}
+\TestoACQ{943.5}{565}{Fra i casi classificati come $G$ i pesi relativi delle tre sorgenti sono $1,1/8,1/8$. Il primo pesa $1/(1+1/8+1/8)=0{,}8$. La sicurezza della singola decisione dipende quindi dall’esito.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Passiamo da tre preparazioni isolate a una famiglia di stati che varia con un campo esterno.\quad \hyperlink{m23-096}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Per $k=0,1,2,3,4$ i rischi sono circa $0{,}35417,0{,}08333,0{,}08854,0{,}16732,0{,}33341$.\par\medskip I. Cong, S. Choi, M. D. Lukin. Reti convoluzionali quantistiche. https://arxiv.org/abs/1810.03787}
+\end{frame}
+
+% CAPITOLO 08 — LE FASI DELLA MATERIA
+
+% SLIDE [m23-098] — Una catena di spin in campo trasverso
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[0]{Una catena di spin in campo trasverso}{m23.book98}
+\begin{frame}[label=m23-098]{Una catena di spin in campo trasverso}
+\begin{PaginaACQ}
+\IntestazioneACQ{98}
+\TitoloACQ{L’interazione fra vicini favorisce l’allineamento lungo $Z$. Un campo perpendicolare favorisce invece $\ket+$ su ogni sito.}
+\TestoACQ{373}{640}{Chiudiamo la catena ad anello con $Z_{n+1}=Z_1$. Se $J>0$ è l’energia di accoppiamento e $h$ l’energia del campo, poniamo $g=h/J$. In unità di $J$ scriviamo \[H/J=-\sum_{i=1}^n Z_iZ_{i+1}-g\sum_{i=1}^n X_i.\]}
+\Grafico{m23:ring}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Studiamo lo stato fondamentale a temperatura zero per $g>0$ e confrontiamo anelli di quattro, sei e otto siti.}}
+\end{PaginaACQ}
+\note{L’interazione fra vicini favorisce l’allineamento lungo $Z$. Un campo perpendicolare favorisce invece $\ket+$ su ogni sito.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-099] — I due limiti del modello di Ising
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{I due limiti del modello di Ising}{m23.book99}
+\begin{frame}[label=m23-099]{I due limiti del modello di Ising}
+\begin{PaginaACQ}
+\IntestazioneACQ{99}
+\TitoloACQ{A campo nullo le due configurazioni allineate hanno energia $-nJ$. Una coppia discorde costa $2J$ in più.}
+\TestoACQ{334.5}{563}{Il termine di interazione da solo ha quindi uno spazio fondamentale di dimensione due. Fra i suoi vettori troviamo la somma simmetrica usata nel capitolo precedente. La scelta dello stato a $g=0$ richiede di specificare la preparazione.}
+\TestoACQ{943.5}{565}{Per $g$ molto grande conviene dividere per $g$. Il termine dominante diventa $-\sum_i X_i$ e il fondamentale tende al prodotto di stati $\ket+$. I due estremi suggeriscono di osservare la magnetizzazione lungo $Z$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per la catena infinita uniforme la soluzione di Pfeuty colloca il punto critico a $g=1$ con le convenzioni adottate.}}
+\end{PaginaACQ}
+\note{A campo nullo le due configurazioni allineate hanno energia $-nJ$. Una coppia discorde costa $2J$ in più.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-100] — La simmetria dell’anello finito
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{La simmetria dell’anello finito}{m23.book100}
+\begin{frame}[label=m23-100]{La simmetria dell’anello finito}
+\begin{PaginaACQ}
+\IntestazioneACQ{100}
+\TitoloACQ{L’inversione globale $Q_n=X_1\cdots X_n$ lascia invariato il campo e cambia due segni in ogni legame.}
+\TestoACQ{334.5}{563}{Poiché $Q_n$ commuta con $H$, un fondamentale non degenere è anche autovettore di $Q_n$. Per $g>0$ la matrice $cI-H/J$ con $c>n$ è non negativa e irriducibile, perché le inversioni singole collegano tutte le stringhe.}
+\TestoACQ{943.5}{565}{Per Perron e Frobenius il fondamentale è unico e si può scegliere strettamente positivo. L’inversione permuta le ampiezze e quindi ha segno positivo. Invece $Q_n M Q_n=-M$ per $M=\sum_i Z_i/n$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La magnetizzazione media è nulla anche quando l’allineamento è molto probabile. Usiamo il suo quadrato o il valore assoluto.}}
+\end{PaginaACQ}
+\note{L’inversione globale $Q_n=X_1\cdots X_n$ lascia invariato il campo e cambia due segni in ogni legame.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-101] — La diagonale nella base di calcolo
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{La diagonale nella base di calcolo}{m23.book101}
+\begin{frame}[label=m23-101]{La diagonale nella base di calcolo}
+\begin{PaginaACQ}
+\IntestazioneACQ{101}
+\TitoloACQ{Per ogni stringa $b$ calcoliamo $z_i=1-2b_i$ e sommiamo i prodotti sui legami, incluso quello di chiusura.}
+\TestoACQ{334.5}{563}{Con quattro siti, $0000$ dà quattro accordi ed energia diagonale $-4$ in unità di $J$. Per $0011$ troviamo i prodotti $+1,-1,+1,-1$ e quindi zero. Per $0101$ tutti i prodotti sono negativi e otteniamo $+4$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule $b$&$M$&$(H/J)_{bb}$\\\midrule $0000$&$1$&$-4$\\$0011$&$0$&$0$\\$0101$&$0$&$4$\\$1111$&$-1$&$-4$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Due configurazioni con magnetizzazione nulla possono avere energie diagonali diverse.}}
+\end{PaginaACQ}
+\note{Per ogni stringa $b$ calcoliamo $z_i=1-2b_i$ e sommiamo i prodotti sui legami, incluso quello di chiusura.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-102] — Una colonna della matrice
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Una colonna della matrice}{m23.book102}
+\begin{frame}[label=m23-102]{Una colonna della matrice}
+\begin{PaginaACQ}
+\IntestazioneACQ{102}
+\TitoloACQ{Il termine $-gX_i$ collega una stringa a quella che differisce soltanto nel bit di posto $i$.}
+\TestoACQ{373}{640}{Nella colonna di $0000$ troviamo $-4$ sulla diagonale e quattro elementi $-g$ alle righe $1000,0100,0010,0001$. Tutti gli altri elementi della colonna sono nulli.}
+\Grafico{m23:column}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La matrice è reale e simmetrica, perché ogni inversione riporta anche dalla seconda configurazione alla prima.}}
+\end{PaginaACQ}
+\note{Il termine $-gX_i$ collega una stringa a quella che differisce soltanto nel bit di posto $i$.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-103] — Il calcolo del fondamentale
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Il calcolo del fondamentale}{m23.book103}
+\begin{frame}[label=m23-103]{Il calcolo del fondamentale}
+\begin{PaginaACQ}
+\IntestazioneACQ{103}
+\TitoloACQ{Il quaderno costruisce la matrice di ordine $2^n$ e ne calcola autovalori e autovettori ortonormali.}
+\TestoACQ{334.5}{563}{Per $n=4$ e $g=1$ l’autovalore minimo di $H/J$ è circa $-5{,}226252$. È inferiore a $-4$, l’energia media della configurazione allineata. Per ciascun fondamentale controlliamo la normalizzazione del vettore e l’equazione agli autovalori.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $n$&$2^n$&$4^n$&$E_0/J\ (g=1)$\\\midrule $4$&$16$&$256$&$-5{,}22625$\\$6$&$64$&$4096$&$-7{,}72741$\\$8$&$256$&$65536$&$-10{,}25166$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Con otto siti la matrice densa ha già $65536$ elementi. Raddoppiare i siti da quattro a otto moltiplica la memoria per $256$.}}
+\end{PaginaACQ}
+\note{Il quaderno costruisce la matrice di ordine $2^n$ e ne calcola autovalori e autovettori ortonormali.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-104] — Le probabilità delle configurazioni
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Le probabilità delle configurazioni}{m23.book104}
+\begin{frame}[label=m23-104]{Le probabilità delle configurazioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{104}
+\TitoloACQ{Ordiniamo le stringhe da $0000$ a $1111$. Se $v$ è il primo autovettore, la regola di Born dà $p_b=\lvert v_b\rvert^2$.}
+\TestoACQ{334.5}{563}{Per quattro siti e $g=1$ le due stringhe allineate pesano circa $0{,}33251454$ ciascuna. Le otto con un solo spin diverso dagli altri pesano $0{,}03125$ ciascuna, cioè $0{,}25$ in tutto.}
+\TestoACQ{943.5}{565}{Restano quattro stringhe con due spin vicini uguali e due stringhe alternate. Sommiamo $4(0{,}01830583)+2(0{,}00587380)\simeq0{,}08497092$. Tutte e sei hanno magnetizzazione nulla.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I piccoli scarti sull’ultima cifra dipendono dall’arrotondamento delle probabilità individuali.}}
+\end{PaginaACQ}
+\note{Ordiniamo le stringhe da $0000$ a $1111$. Se $v$ è il primo autovettore, la regola di Born dà $p_b=\lvert v_b\rvert^2$.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-105] — Il valore assoluto della magnetizzazione
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Il valore assoluto della magnetizzazione}{m23.book105}
+\begin{frame}[label=m23-105]{Il valore assoluto della magnetizzazione}
+\begin{PaginaACQ}
+\IntestazioneACQ{105}
+\TitoloACQ{Raggruppiamo le probabilità di pagina 104 secondo $u=\lvert M\rvert$.}
+\TestoACQ{373}{640}{Il gruppo $u=1$ pesa circa $0{,}66502909$. Quello con $u=1/2$ pesa $0{,}25$. Per differenza il gruppo $u=0$ pesa circa $0{,}08497091$. In questa riduzione dimentichiamo l’ordine dei siti.}
+\Grafico{m23:abs}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Una regola che riceva soltanto $u$ tratterà allo stesso modo $0011$ e $0101$.}}
+\end{PaginaACQ}
+\note{Raggruppiamo le probabilità di pagina 104 secondo $u=\lvert M\rvert$.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-106] — Due momenti dalla stessa distribuzione
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Due momenti dalla stessa distribuzione}{m23.book106}
+\begin{frame}[label=m23-106]{Due momenti dalla stessa distribuzione}
+\begin{PaginaACQ}
+\IntestazioneACQ{106}
+\TitoloACQ{Indichiamo con $m_j$ il valore atteso di $M^j$. Per gli esponenti pari possiamo usare la distribuzione di $u$.}
+\TestoACQ{334.5}{563}{Il gruppo centrale del grafico contribuisce con $(1/2)^2\cdot0{,}25=0{,}0625$ al secondo momento. Aggiungendo il gruppo degli allineamenti troviamo $m_2\simeq0{,}0625+0{,}66502909=0{,}72752909$.}
+\TestoACQ{943.5}{565}{Per il quarto momento il contributo è $(1/2)^4\cdot0{,}25=0{,}015625$. Si ottiene $m_4\simeq0{,}015625+0{,}66502909=0{,}68065409$. Il gruppo a zero sparisce da entrambe le somme.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Eleviamo a potenza la magnetizzazione di ogni configurazione prima di calcolare la media fra configurazioni.}}
+\end{PaginaACQ}
+\note{Indichiamo con $m_j$ il valore atteso di $M^j$. Per gli esponenti pari possiamo usare la distribuzione di $u$.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-107] — L’effetto della dimensione sul secondo momento
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{L’effetto della dimensione sul secondo momento}{m23.book107}
+\begin{frame}[label=m23-107]{L’effetto della dimensione sul secondo momento}
+\begin{PaginaACQ}
+\IntestazioneACQ{107}
+\TitoloACQ{Manteniamo fissi il campo relativo $g$ e la definizione intensiva $M=\sum_i Z_i/n$.}
+\TestoACQ{373}{640}{A $g=0{,}5$ troviamo per $m_2$ valori prossimi a $0{,}94$ in tutti e tre gli anelli. A $g=1{,}5$ il valore scende da $0{,}53955$ a $0{,}31526$ passando da quattro a otto siti.}
+\Grafico{m23:second}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Per spin indipendenti in $\ket+$ il riferimento è $1/n$. A campo finito restano correlazioni fra spin.}}
+\end{PaginaACQ}
+\note{Manteniamo fissi il campo relativo $g$ e la definizione intensiva $M=\sum_i Z_i/n$.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-108] — Il cumulante di Binder
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Il cumulante di Binder}{m23.book108}
+\begin{frame}[label=m23-108]{Il cumulante di Binder}
+\begin{PaginaACQ}
+\IntestazioneACQ{108}
+\TitoloACQ{Usiamo la convenzione adimensionale $U_n=1-m_4/(3m_2^2)$ per $m_2>0$.}
+\TestoACQ{334.5}{563}{Con quattro siti e $g=1$ ricaviamo $1-0{,}68065409/[3(0{,}72752909)^2]\simeq0{,}57135$. Per orientazioni sempre allineate entrambi i momenti sono uno e il cumulante vale $2/3$.}
+\TestoACQ{943.5}{565}{Per segni indipendenti ed equiprobabili nel quarto momento della somma restano $n$ termini con un solo indice e $6\binom n2$ con due coppie. Quindi $m_4=(3n^2-2n)/n^4$. Con $m_2=1/n$ segue $U_n=2/(3n)$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il riferimento indipendente a quattro siti vale ancora $1/6$. Il suo limite per molti siti è zero.}}
+\end{PaginaACQ}
+\note{Usiamo la convenzione adimensionale $U_n=1-m_4/(3m_2^2)$ per $m_2>0$.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-109] — Gli incroci fra curve finite
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Gli incroci fra curve finite}{m23.book109}
+\begin{frame}[label=m23-109]{Gli incroci fra curve finite}
+\begin{PaginaACQ}
+\IntestazioneACQ{109}
+\TitoloACQ{Confrontiamo il cumulante a parità di campo senza imporre che le curve passino per un punto comune.}
+\TestoACQ{373}{640}{A $g=0{,}5$ la differenza $U_8-U_4$ vale circa $0{,}00625$. A $g=1$ diventa $0{,}54877-0{,}57135\simeq-0{,}02258$. Fra i due campi deve quindi esserci almeno un incrocio.}
+\Grafico{m23:binder}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Gli incroci possono spostarsi con la taglia. Per estrapolarli occorrono più taglie e un controllo delle correzioni di scala.}}
+\end{PaginaACQ}
+\note{Confrontiamo il cumulante a parità di campo senza imporre che le curve passino per un punto comune.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-110] — La classificazione di una singola stringa
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{La classificazione di una singola stringa}{m23.book110}
+\begin{frame}[label=m23-110]{La classificazione di una singola stringa}
+\begin{PaginaACQ}
+\IntestazioneACQ{110}
+\TitoloACQ{Estraiamo con uguale probabilità un campo basso $g_L=0{,}5$ o alto $g_H=1{,}5$. Al modello passiamo solo una stringa misurata.}
+\TestoACQ{334.5}{563}{Calcoliamo $u$ e scegliamo la classe bassa quando $u\ge t$. Per le taglie pari considerate basta provare $t=0,2/n,\ldots,1$. Denotiamo con $s_n(g,t)$ la probabilità di decidere per il campo basso.}
+\TestoACQ{943.5}{565}{La probabilità di risposta corretta è $A_n(t)=[s_n(g_L,t)+1-s_n(g_H,t)]/2$. Per addestrare la regola massimizziamo questa quantità calcolata dalla distribuzione esatta degli ingressi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il campo serve a generare ed etichettare le configurazioni e rimane escluso dalle variabili del classificatore.}}
+\end{PaginaACQ}
+\note{Estraiamo con uguale probabilità un campo basso $g_L=0{,}5$ o alto $g_H=1{,}5$. Al modello passiamo solo una stringa misurata.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-111] — La selezione della soglia su quattro siti
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{La selezione della soglia su quattro siti}{m23.book111}
+\begin{frame}[label=m23-111]{La selezione della soglia su quattro siti}
+\begin{PaginaACQ}
+\IntestazioneACQ{111}
+\TitoloACQ{Con quattro siti i soli valori possibili di $u$ sono $0,1/2,1$.}
+\TestoACQ{334.5}{563}{Alla soglia uno contiamo soltanto gli allineamenti. Per il campo basso la loro probabilità è $0{,}923442$. Per il campo alto vale $0{,}445317$. L’accuratezza è circa $(0{,}923442+1-0{,}445317)/2=0{,}73906$.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{cccc}\toprule $t$&$s_4(0{,}5,t)$&$s_4(1{,}5,t)$&$A_4(t)$\\\midrule $0$&$1$&$1$&$0{,}50000$\\$1/2$&$0{,}99154$&$0{,}82223$&$0{,}58465$\\$1$&$0{,}92344$&$0{,}44532$&$0{,}73906$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La soglia uno massimizza l’accuratezza fra le tre candidate. La fissiamo prima di cambiare i campi.}}
+\end{PaginaACQ}
+\note{Con quattro siti i soli valori possibili di $u$ sono $0,1/2,1$.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-112] — La prova sui campi intermedi
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{La prova sui campi intermedi}{m23.book112}
+\begin{frame}[label=m23-112]{La prova sui campi intermedi}
+\begin{PaginaACQ}
+\IntestazioneACQ{112}
+\TitoloACQ{Usiamo ora $g_L'=0{,}9$ e $g_H'=1{,}1$, mantenendo le due classi equiprobabili e la soglia già scelta.}
+\TestoACQ{373}{640}{Nel primo caso la probabilità di allineamento è $0{,}722610$. Nel secondo è $0{,}610612$, per cui la risposta corretta per il campo alto pesa $1-0{,}610612=0{,}389388$.}
+\Grafico{m23:test}
+\Conclusione{\adjustbox{max width=1138\ACQu}{L’accuratezza media è $(0{,}722610+0{,}389388)/2\simeq0{,}55600$. I campi vicini sono più difficili da distinguere.}}
+\end{PaginaACQ}
+\note{Usiamo ora $g_L'=0{,}9$ e $g_H'=1{,}1$, mantenendo le due classi equiprobabili e la soglia già scelta.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-113] — L’addestramento sulle altre due taglie
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{L’addestramento sulle altre due taglie}{m23.book113}
+\begin{frame}[label=m23-113]{L’addestramento sulle altre due taglie}
+\begin{PaginaACQ}
+\IntestazioneACQ{113}
+\TitoloACQ{Per ogni anello ripetiamo la scelta della soglia solo sui campi estremi e poi valutiamo i due campi interni.}
+\TestoACQ{334.5}{563}{Con sei siti l’accuratezza migliore sui campi estremi è $0{,}83076$. Con otto è $0{,}87466$. In entrambi i casi si seleziona ancora $t=1$. La tabella riporta le probabilità esatte arrotondate.}
+\TestoACQ{943.5}{565}{\centering\setlength{\tabcolsep}{11\ACQu}\renewcommand{\arraystretch}{1.48}\begin{tabular}{ccc}\toprule Siti&Addestramento&Prova\\\midrule $4$&$0{,}73906$&$0{,}55600$\\$6$&$0{,}83076$&$0{,}58626$\\$8$&$0{,}87466$&$0{,}60606$\\\bottomrule\end{tabular}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Su otto siti la prova dà $(0{,}534477+1-0{,}322364)/2\simeq0{,}60606$. Il divario tra le due prove rimane ampio.}}
+\end{PaginaACQ}
+\note{Per ogni anello ripetiamo la scelta della soglia solo sui campi estremi e poi valutiamo i due campi interni.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-114] — Il significato della probabilità di classe
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Il significato della probabilità di classe}{m23.book114}
+\begin{frame}[label=m23-114]{Il significato della probabilità di classe}
+\begin{PaginaACQ}
+\IntestazioneACQ{114}
+\TitoloACQ{A soglia uno la frequenza di risposte di campo basso misura la probabilità che tutti gli spin siano allineati.}
+\TestoACQ{373}{640}{Al valore critico noto della catena infinita, le probabilità sono circa $0{,}66503$, $0{,}52808$ e $0{,}42151$ per $n=4,6,8$. La stessa regola attraversa il livello $1/2$ in posizioni diverse.}
+\Grafico{m23:rates}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La probabilità di un allineamento completo è sensibile al numero di siti anche quando la fisica locale cambia poco.}}
+\end{PaginaACQ}
+\note{A soglia uno la frequenza di risposte di campo basso misura la probabilità che tutti gli spin siano allineati.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-115] — Un protocollo per dati sperimentali
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Un protocollo per dati sperimentali}{m23.book115}
+\begin{frame}[label=m23-115]{Un protocollo per dati sperimentali}
+\begin{PaginaACQ}
+\IntestazioneACQ{115}
+\TitoloACQ{Finora abbiamo sommato le probabilità di Born. Con un numero finito di letture anche la soglia selezionata può cambiare.}
+\TestoACQ{334.5}{563}{Si preparano campioni indipendenti per ciascuna coppia di taglia e campo. Per ogni candidato si sostituiscono le frequenze alle probabilità di pagina 110. Si fissa la regola prima di aprire il campione di prova.}
+\TestoACQ{943.5}{565}{Per stimare l’incertezza del cumulante conviene ricampionare configurazioni intere e ricalcolare entrambi i momenti nello stesso campione. In una sequenza correlata occorre tener conto anche della dipendenza temporale.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Il confronto di una previsione con misure indipendenti richiede di dichiarare preparazione, rumore e protocollo di lettura.}}
+\end{PaginaACQ}
+\note{Finora abbiamo sommato le probabilità di Born. Con un numero finito di letture anche la soglia selezionata può cambiare.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-116] — Esercizio 8. L’incertezza della prova
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Esercizio 8. L’incertezza della prova}{m23.book116}
+\begin{frame}[label=m23-116]{Esercizio 8. L’incertezza della prova}
+\begin{PaginaACQ}
+\IntestazioneACQ{116}
+\TitoloACQ{Teniamo fissa la soglia uno e prepariamo mille copie indipendenti per ciascuno dei due campi di prova a quattro siti.}
+\TestoACQ{334.5}{563}{Supponiamo di osservare $723$ allineamenti per $g=0{,}9$ e $611$ per $g=1{,}1$. Ricavare l’accuratezza bilanciata e il suo errore standard stimato con due modelli binomiali indipendenti.}
+\TestoACQ{943.5}{565}{Costruire un intervallo normale approssimato al $95\%$ e confrontarlo con la previsione di pagina 112. Precisare quale quantità fisica rimanga indeterminata da questa prova.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{La seconda classe è riconosciuta correttamente quando manca l’allineamento completo.\quad \hyperlink{m23-117}{\mbox{\blu{Soluzione}}}}}
+\end{PaginaACQ}
+\note{Teniamo fissa la soglia uno e prepariamo mille copie indipendenti per ciascuno dei due campi di prova a quattro siti.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% SLIDE [m23-117] — Soluzione 8. Una verifica su due campi
+\renewcommand{\ParteCorrente}{LE FASI DELLA MATERIA}
+\pdfbookmark[1]{Soluzione 8. Una verifica su due campi}{m23.book117}
+\begin{frame}[label=m23-117]{Soluzione 8. Una verifica su due campi}
+\begin{PaginaACQ}
+\IntestazioneACQ{117}
+\TitoloACQ{Le due frequenze di successo sono $0{,}723$ e $1-0{,}611=0{,}389$. La semisomma dà $0{,}556$.}
+\TestoACQ{334.5}{563}{La varianza stimata è $[0{,}723(0{,}277)+0{,}389(0{,}611)]/4000\simeq0{,}0001095$. La radice è circa $0{,}01046$. L’intervallo è $0{,}556\pm1{,}96(0{,}01046)$, cioè circa $[0{,}5355,0{,}5765]$.}
+\TestoACQ{943.5}{565}{L’intervallo contiene la previsione per questo anello. La posizione della transizione nel limite infinito rimane indeterminata. Torniamo ora alla sorgente iniziale. Applicare $Z$ al secondo qubit di $\ket{\Phi^+}$ produce $\ket{\Phi^-}$.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{Nel Modulo 24 la probabilità $p$ della miscela diventa la probabilità di un errore del canale.\quad \hyperlink{m23-116}{\mbox{\blu{Esercizio}}}}}
+\end{PaginaACQ}
+\note{Le due frequenze di successo sono $0{,}723$ e $1-0{,}611=0{,}389$. La semisomma dà $0{,}556$.\par\medskip P. Pfeuty. Catena di Ising. https://www.sciencedirect.com/science/article/pii/0003491670902708}
+\end{frame}
+
+% CAPITOLO 09 — CONSULTAZIONE
+
+% SLIDE [m23-118] — Guida alla lettura
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[0]{Guida alla lettura}{m23.book118}
+\begin{frame}[label=m23-118]{Guida alla lettura}
+\begin{PaginaACQ}
+\IntestazioneACQ{118}
+\TitoloACQ{Gli angoli sono in radianti. Le probabilità sono arrotondate solo dopo i calcoli.}
+\TestoACQ{334.5}{563}{Dalla \hyperlink{m23-011}{\mbox{\blu{miscela di Bell}}} ricaviamo tre correlazioni. La \hyperlink{m23-023}{\mbox{\blu{tomografia}}} le usa per ricostruire lo stato. Le \hyperlink{m23-040}{\mbox{\blu{ombre classiche}}} permettono di scegliere in seguito quali stimare.}
+\TestoACQ{943.5}{565}{\hyperlink{m23-068}{\mbox{\blu{La CNOT}}} isola il qubit logico. Sui \hyperlink{m23-079}{\mbox{\blu{quattro spin}}} la parità distingue le coerenze. Nella \hyperlink{m23-098}{\mbox{\blu{catena di Ising}}} confrontiamo taglie e campi diversi.}
+\Conclusione{\adjustbox{max width=1138\ACQu}{I conteggi del capitolo 5 sono simulati. Il capitolo 8 ricava le probabilità per diagonalizzazione numerica.}}
+\end{PaginaACQ}
+\note{Gli angoli sono in radianti. Le probabilità sono arrotondate solo dopo i calcoli.\par\medskip Apprendimento da stati quantistici}
+\end{frame}
+
+% SLIDE [m23-119] — Esercizi e soluzioni
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Esercizi e soluzioni}{m23.book119}
+\begin{frame}[label=m23-119]{Esercizi e soluzioni}
+\begin{PaginaACQ}
+\IntestazioneACQ{119}
+\TitoloACQ{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.}
+\TestoACQ{334.5}{563}{\strut \hyperlink{m23-014}{\mbox{\blu{Esercizio 1}}}\hfill \hyperlink{m23-015}{\mbox{\blu{Soluzione p. 15}}}\par\smallskip \strut \hyperlink{m23-026}{\mbox{\blu{Esercizio 2}}}\hfill \hyperlink{m23-027}{\mbox{\blu{Soluzione p. 27}}}\par\smallskip \strut \hyperlink{m23-038}{\mbox{\blu{Esercizio 3}}}\hfill \hyperlink{m23-039}{\mbox{\blu{Soluzione p. 39}}}\par\smallskip \strut \hyperlink{m23-053}{\mbox{\blu{Esercizio 4}}}\hfill \hyperlink{m23-054}{\mbox{\blu{Soluzione p. 54}}}}
+\TestoACQ{943.5}{565}{\strut \hyperlink{m23-065}{\mbox{\blu{Esercizio 5}}}\hfill \hyperlink{m23-066}{\mbox{\blu{Soluzione p. 66}}}\par\smallskip \strut \hyperlink{m23-077}{\mbox{\blu{Esercizio 6}}}\hfill \hyperlink{m23-078}{\mbox{\blu{Soluzione p. 78}}}\par\smallskip \strut \hyperlink{m23-096}{\mbox{\blu{Esercizio 7}}}\hfill \hyperlink{m23-097}{\mbox{\blu{Soluzione p. 97}}}\par\smallskip \strut \hyperlink{m23-116}{\mbox{\blu{Esercizio 8}}}\hfill \hyperlink{m23-117}{\mbox{\blu{Soluzione p. 117}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m23-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{Ogni esercizio riprende i dati del capitolo e permette di verificare un passaggio del calcolo.\par\medskip Apprendimento da stati quantistici}
+\end{frame}
+
+% SLIDE [m23-120] — Fonti e approfondimenti
+\renewcommand{\ParteCorrente}{CONSULTAZIONE}
+\pdfbookmark[1]{Fonti e approfondimenti}{m23.book120}
+\begin{frame}[label=m23-120]{Fonti e approfondimenti}
+\begin{PaginaACQ}
+\IntestazioneACQ{120}
+\TitoloACQ{I collegamenti rimandano agli articoli. I quaderni allegati riproducono i calcoli degli esempi.}
+\TestoACQ{334.5}{563}{{\Corpo{23}S. M. Barnett, S. Croke\par\href{https://arxiv.org/abs/0810.1970}{\blu{Discriminazione di stati}}}\par\smallskip {\Corpo{23}D. F. V. James et al.\par\href{https://arxiv.org/abs/quant-ph/0103121}{\blu{Tomografia di qubit}}}\par\smallskip {\Corpo{23}H.-Y. Huang, R. Kueng, J. Preskill\par\href{https://arxiv.org/abs/2002.08953}{\blu{Ombre classiche}}}\par\smallskip {\Corpo{23}J. Romero et al.\par\href{https://arxiv.org/abs/1612.02806}{\blu{Compressione quantistica}}}}
+\TestoACQ{943.5}{565}{{\Corpo{23}G. Tóth, O. Gühne\par\href{https://arxiv.org/abs/quant-ph/0405165}{\blu{Entanglement multipartito}}}\par\smallskip {\Corpo{23}J. Carrasquilla, R. G. Melko\par\href{https://arxiv.org/abs/1605.01735}{\blu{Classificazione delle fasi}}}\par\smallskip {\Corpo{23}I. Cong, S. Choi, M. D. Lukin\par\href{https://arxiv.org/abs/1810.03787}{\blu{Reti convoluzionali quantistiche}}}\par\smallskip {\Corpo{23}P. Pfeuty\par\href{https://www.sciencedirect.com/science/article/pii/0003491670902708}{\blu{Catena di Ising}}}}
+\Conclusione{\adjustbox{max width=1138\ACQu}{\hyperlink{m23-003}{\mbox{\blu{Indice del modulo}}}}}
+\end{PaginaACQ}
+\note{I collegamenti rimandano agli articoli. I quaderni allegati riproducono i calcoli degli esempi.\par\medskip Apprendimento da stati quantistici}
+\end{frame}
+
+\end{document}

@@ -47,7 +47,8 @@ Il titolo di ogni modulo apre il relativo percorso di lettura, con l’indice de
 | 20 | [Reti neurali quantistiche e apprendimento per rinforzo](Slide/Modulo_20/README.md) | [IT](Slide/Modulo_20/Modulo_20.pdf)&nbsp;[EN](Slide/Modulo_20/Modulo_20_en.pdf) | Circuiti variazionali, gradienti, REINFORCE e Q-learning | 24 | 120 |
 | 21 | [Addestrabilità e generalizzazione](Slide/Modulo_21/README.md) | [IT](Slide/Modulo_21/Modulo_21.pdf)&nbsp;[EN](Slide/Modulo_21/Modulo_21_en.pdf) | Concentrazione dei gradienti e dei kernel, rischio e confronto su Iris | 24 | 120 |
 | 22 | [Modelli generativi quantistici](Slide/Modulo_22/README.md) | [IT](Slide/Modulo_22/Modulo_22.pdf)&nbsp;[EN](Slide/Modulo_22/Modulo_22_en.pdf) | Generatori di Born, MMD, macchine di Boltzmann e apprendimento avversario | 24 | 120 |
-| | **Totale** | | | **518** | **3944** |
+| 23 | [Apprendimento da stati quantistici](Slide/Modulo_23/README.md) | [IT](Slide/Modulo_23/Modulo_23.pdf)&nbsp;[EN](Slide/Modulo_23/Modulo_23_en.pdf) | Tomografia, ombre classiche, compressione e classificazione di stati a molti corpi | 24 | 120 |
+| | **Totale** | | | **542** | **4064** |
 
 ## Laboratorio
 

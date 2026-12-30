@@ -38,7 +38,7 @@
 
 [Avanzati 11 · Il codice di Shor a nove qubit](Avanzati_11/README.md) · [PDF italiano](Avanzati_11/Avanzati_11.pdf) · [English PDF](Avanzati_11/Avanzati_11_en.pdf) · [Notebook IT/EN](Avanzati_11/Avanzati_11_Notebook.zip)
 
-[Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Indice del Modulo 09](Modulo_09/README.md) · [Indice del Modulo 10](Modulo_10/README.md) · [Indice del Modulo 11](Modulo_11/README.md) · [Indice del Modulo 12](Modulo_12/README.md) · [Indice del Modulo 13](Modulo_13/README.md) · [Indice del Modulo 14](Modulo_14/README.md) · [Indice del Modulo 15](Modulo_15/README.md) · [Indice del Modulo 16](Modulo_16/README.md) · [Indice del Modulo 17](Modulo_17/README.md) · [Indice del Modulo 18](Modulo_18/README.md) · [Indice del Modulo 19](Modulo_19/README.md) · [Indice del Modulo 20](Modulo_20/README.md) · [Indice del Modulo 21](Modulo_21/README.md) · [Indice del Modulo 22](Modulo_22/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
+[Corso](../README.md) · [Indice del Modulo 01](Modulo_01/README.md) · [Indice del Modulo 02](Modulo_02/README.md) · [Indice del Modulo 03](Modulo_03/README.md) · [Indice del Modulo 04](Modulo_04/README.md) · [Indice del Modulo 05](Modulo_05/README.md) · [Indice del Modulo 06](Modulo_06/README.md) · [Indice del Modulo 07](Modulo_07/README.md) · [Indice del Modulo 08](Modulo_08/README.md) · [Indice del Modulo 09](Modulo_09/README.md) · [Indice del Modulo 10](Modulo_10/README.md) · [Indice del Modulo 11](Modulo_11/README.md) · [Indice del Modulo 12](Modulo_12/README.md) · [Indice del Modulo 13](Modulo_13/README.md) · [Indice del Modulo 14](Modulo_14/README.md) · [Indice del Modulo 15](Modulo_15/README.md) · [Indice del Modulo 16](Modulo_16/README.md) · [Indice del Modulo 17](Modulo_17/README.md) · [Indice del Modulo 18](Modulo_18/README.md) · [Indice del Modulo 19](Modulo_19/README.md) · [Indice del Modulo 20](Modulo_20/README.md) · [Indice del Modulo 21](Modulo_21/README.md) · [Indice del Modulo 22](Modulo_22/README.md) · [Indice del Modulo 23](Modulo_23/README.md) · [Standard Ars Computandi Quantica](STANDARD_ARS_COMPUTANDI_QUANTICA.md)
 
 | Modulo | Dispensa | In inglese | Argomenti | Pagine | Edizione |
 | --- | --- | --- | ---: | ---: | --- |
@@ -64,10 +64,11 @@
 | 20 | [Reti neurali quantistiche e apprendimento per rinforzo](Modulo_20/Modulo_20.pdf) | [Quantum neural networks and reinforcement learning](Modulo_20/Modulo_20_en.pdf) | 24 | 120 | Ars Computandi Quantica |
 | 21 | [Addestrabilità e generalizzazione](Modulo_21/Modulo_21.pdf) | [Trainability and generalization](Modulo_21/Modulo_21_en.pdf) | 24 | 120 | Ars Computandi Quantica |
 | 22 | [Modelli generativi quantistici](Modulo_22/Modulo_22.pdf) | [Quantum generative models](Modulo_22/Modulo_22_en.pdf) | 24 | 120 | Ars Computandi Quantica |
+| 23 | [Apprendimento da stati quantistici](Modulo_23/Modulo_23.pdf) | [Learning from quantum states](Modulo_23/Modulo_23_en.pdf) | 24 | 120 | Ars Computandi Quantica |
 
 ## Compilare i moduli
 
-I sorgenti LaTeX Beamer dei ventidue moduli si trovano nella cartella [Sorgenti](../Sorgenti/), insieme ai disegni, ai caratteri e al marchio. La [guida ai sorgenti](../Sorgenti/README.md) indica i pacchetti necessari e i comandi. Questa cartella contiene i PDF pubblicati e i materiali di studio di ciascun modulo.
+I sorgenti LaTeX Beamer dei ventitré moduli si trovano nella cartella [Sorgenti](../Sorgenti/), insieme ai disegni, ai caratteri e al marchio. La [guida ai sorgenti](../Sorgenti/README.md) indica i pacchetti necessari e i comandi. Questa cartella contiene i PDF pubblicati e i materiali di studio di ciascun modulo.
 
 Per aggiornare un PDF pubblicato si usa, dalla radice della repository, il programma seguente. La compilazione avviene in una cartella temporanea e il PDF viene sostituito dopo i controlli.
 

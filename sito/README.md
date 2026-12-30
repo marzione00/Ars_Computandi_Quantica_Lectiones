@@ -15,7 +15,7 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 
 Le lezioni riportano pagine PDF a partire da 1. Le letture indicano la sezione e le pagine dell’edizione a stampa. Le voci di approfondimento estendono l’argomento. I libri restano indicati in bibliografia.
 
-La pagina `#sorgenti` collega i ventidue file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
+La pagina `#sorgenti` collega i ventitré file per lingua della cartella [Sorgenti](../Sorgenti/) e riporta i comandi di compilazione. Ogni pagina di modulo contiene il rimando al proprio file. Il nome del sorgente si ricava dal numero del modulo.
 
 Il campo `inglese` di ogni modulo contiene il titolo e il PDF dell’edizione inglese. Le due edizioni hanno la stessa numerazione, quindi le pagine di argomento aprono il PDF inglese allo stesso punto.
 
@@ -147,3 +147,11 @@ Le 24 lezioni di [Modelli generativi quantistici](../Slide/Modulo_22/README.md) 
 In M22.05 il parametro q indica la probabilità di invertire il primo bit. Con q = 0,5 il modello indipendente ha distanza di variazione totale 0,40 e MMD al quadrato 0,16 rispetto all’archivio. Il primo passo di discesa usa la derivata esatta e riporta il risultato alla risoluzione del cursore, pari a 0,001. Con q = 0,1 le due distanze si annullano.
 
 In M22.24 si confrontano due sorgenti equiprobabili con la stessa distribuzione nella base di calcolo, una coerente e una diagonale. Con q = 0,1 la misura completa in base X raggiunge il 77,5%, il circuito inverso il 79,5% e la misura ottima circa l’80,53%. Con q = 0 la sola parità in base X raggiunge il limite di Helstrom del 75%.
+
+## Modulo 23
+
+Le 24 lezioni di [Apprendimento da stati quantistici](../Slide/Modulo_23/README.md) vanno dalla distinzione fra uno stato di Bell e la miscela diagonale alla classificazione delle configurazioni di una catena di Ising. Gli otto capitoli iniziano alle pagine 2, 16, 28, 40, 55, 67, 79 e 98.
+
+Nelle lezioni M23.07, M23.08, M23.11, M23.13 e M23.14 il primo simulatore calcola gli errori standard teorici per XX. Con 900 copie e p = 0,10 si trovano 0,02000, 0,03464 e 0,09638. L’ultima barra usa lo stimatore lineare con peso nove. I conteggi simulati si trovano nei due quaderni.
+
+Nelle lezioni M23.19 e M23.21 il secondo simulatore ripartisce le copie fra misure in Z e in X. La regola confronta tre sorgenti equiprobabili. Il pulsante di ottimizzazione prova tutte le ripartizioni per il numero di copie scelto. Con quattro copie il rischio minimo della regola è 1/12.

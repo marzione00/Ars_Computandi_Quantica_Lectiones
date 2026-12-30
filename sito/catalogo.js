@@ -12813,6 +12813,571 @@ window.CORSO = {
       ],
       "titoloIndice": "Indice degli otto capitoli",
       "ultimaVoce": "Fonti e approfondimenti"
+    },
+    {
+      "numero": 23,
+      "titolo": "Apprendimento da stati quantistici",
+      "pdf": "Slide/Modulo_23/Modulo_23.pdf",
+      "inglese": {
+        "titolo": "Learning from quantum states",
+        "pdf": "Slide/Modulo_23/Modulo_23_en.pdf"
+      },
+      "pagine": 120,
+      "edizione": "Ars Computandi Quantica",
+      "lezioni": [
+        {
+          "id": "M23.01",
+          "titolo": "La sorgente di Bell e la miscela",
+          "da": 1,
+          "a": 5,
+          "letture": [
+            "bell"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. M. Barnett, S. Croke",
+            "url": "https://arxiv.org/abs/0810.1970"
+          }
+        },
+        {
+          "id": "M23.02",
+          "titolo": "La parità come misura ottima",
+          "da": 6,
+          "a": 8,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. M. Barnett, S. Croke",
+            "url": "https://arxiv.org/abs/0810.1970"
+          }
+        },
+        {
+          "id": "M23.03",
+          "titolo": "Le copie indipendenti e il segno di fase",
+          "da": 9,
+          "a": 15,
+          "letture": [
+            "mix"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "S. M. Barnett, S. Croke",
+            "url": "https://arxiv.org/abs/0810.1970"
+          }
+        },
+        {
+          "id": "M23.04",
+          "titolo": "Le coordinate di Bloch e la positività",
+          "da": 16,
+          "a": 20,
+          "letture": [
+            "rho"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "D. F. V. James et al.",
+            "url": "https://arxiv.org/abs/quant-ph/0103121"
+          }
+        },
+        {
+          "id": "M23.05",
+          "titolo": "La base di Pauli e i coefficienti dello stato",
+          "da": 21,
+          "a": 23,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "D. F. V. James et al.",
+            "url": "https://arxiv.org/abs/quant-ph/0103121"
+          }
+        },
+        {
+          "id": "M23.06",
+          "titolo": "Le basi locali e le fasi complesse",
+          "da": 24,
+          "a": 27,
+          "letture": [
+            "phase"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "D. F. V. James et al.",
+            "url": "https://arxiv.org/abs/quant-ph/0103121"
+          }
+        },
+        {
+          "id": "M23.07",
+          "titolo": "I conteggi di segni e gli intervalli",
+          "da": 28,
+          "a": 31,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "D. F. V. James et al.",
+            "url": "https://arxiv.org/abs/quant-ph/0103121"
+          }
+        },
+        {
+          "id": "M23.08",
+          "titolo": "Le misure locali e la lettura di Bell",
+          "da": 32,
+          "a": 35,
+          "letture": [
+            "bell"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "D. F. V. James et al.",
+            "url": "https://arxiv.org/abs/quant-ph/0103121"
+          }
+        },
+        {
+          "id": "M23.09",
+          "titolo": "La calibrazione delle letture",
+          "da": 36,
+          "a": 39,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "D. F. V. James et al.",
+            "url": "https://arxiv.org/abs/quant-ph/0103121"
+          }
+        },
+        {
+          "id": "M23.10",
+          "titolo": "La ricostruzione da basi casuali",
+          "da": 40,
+          "a": 44,
+          "letture": [
+            "proj"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "H.-Y. Huang, R. Kueng, J. Preskill",
+            "url": "https://arxiv.org/abs/2002.08953"
+          }
+        },
+        {
+          "id": "M23.11",
+          "titolo": "Il peso delle stringhe e la covarianza",
+          "da": 45,
+          "a": 49,
+          "letture": [
+            "tensor"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "H.-Y. Huang, R. Kueng, J. Preskill",
+            "url": "https://arxiv.org/abs/2002.08953"
+          }
+        },
+        {
+          "id": "M23.12",
+          "titolo": "La fedeltà da più correlazioni",
+          "da": 50,
+          "a": 54,
+          "letture": [
+            "bell"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "H.-Y. Huang, R. Kueng, J. Preskill",
+            "url": "https://arxiv.org/abs/2002.08953"
+          }
+        },
+        {
+          "id": "M23.13",
+          "titolo": "La ricostruzione del campione simulato",
+          "da": 55,
+          "a": 59,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "H.-Y. Huang, R. Kueng, J. Preskill",
+            "url": "https://arxiv.org/abs/2002.08953"
+          }
+        },
+        {
+          "id": "M23.14",
+          "titolo": "La precisione dei tre protocolli",
+          "da": 60,
+          "a": 62,
+          "letture": [
+            "pauli"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "H.-Y. Huang, R. Kueng, J. Preskill",
+            "url": "https://arxiv.org/abs/2002.08953"
+          }
+        },
+        {
+          "id": "M23.15",
+          "titolo": "Le garanzie per molte osservabili",
+          "da": 63,
+          "a": 66,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "H.-Y. Huang, R. Kueng, J. Preskill",
+            "url": "https://arxiv.org/abs/2002.08953"
+          }
+        },
+        {
+          "id": "M23.16",
+          "titolo": "Il qubit logico e il riferimento",
+          "da": 67,
+          "a": 70,
+          "letture": [
+            "ctrl"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J. Romero et al.",
+            "url": "https://arxiv.org/abs/1612.02806"
+          }
+        },
+        {
+          "id": "M23.17",
+          "titolo": "La sorgente ruotata e il codificatore",
+          "da": 71,
+          "a": 74,
+          "letture": [
+            "rot"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J. Romero et al.",
+            "url": "https://arxiv.org/abs/1612.02806"
+          }
+        },
+        {
+          "id": "M23.18",
+          "titolo": "Il gradiente e la qualità della ricostruzione",
+          "da": 75,
+          "a": 78,
+          "letture": [
+            "red"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "J. Romero et al.",
+            "url": "https://arxiv.org/abs/1612.02806"
+          }
+        },
+        {
+          "id": "M23.19",
+          "titolo": "Le orientazioni e la parità di quattro spin",
+          "da": 79,
+          "a": 84,
+          "letture": [
+            "tensor"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "G. Tóth, O. Gühne",
+            "url": "https://arxiv.org/abs/quant-ph/0405165"
+          }
+        },
+        {
+          "id": "M23.20",
+          "titolo": "La fedeltà GHZ da due basi",
+          "da": 85,
+          "a": 88,
+          "letture": [
+            "sch"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "G. Tóth, O. Gühne",
+            "url": "https://arxiv.org/abs/quant-ph/0405165"
+          }
+        },
+        {
+          "id": "M23.21",
+          "titolo": "La riduzione a coppie e la classificazione",
+          "da": 89,
+          "a": 97,
+          "letture": [
+            "circ"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "I. Cong, S. Choi, M. D. Lukin",
+            "url": "https://arxiv.org/abs/1810.03787"
+          }
+        },
+        {
+          "id": "M23.22",
+          "titolo": "La catena di Ising e il campo trasverso",
+          "da": 98,
+          "a": 103,
+          "letture": [
+            "eig"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "P. Pfeuty",
+            "url": "https://www.sciencedirect.com/science/article/pii/0003491670902708"
+          }
+        },
+        {
+          "id": "M23.23",
+          "titolo": "I momenti e il cumulante di Binder",
+          "da": 104,
+          "a": 109,
+          "letture": [
+            "ev"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "P. Pfeuty",
+            "url": "https://www.sciencedirect.com/science/article/pii/0003491670902708"
+          }
+        },
+        {
+          "id": "M23.24",
+          "titolo": "La soglia appresa e i campi di prova",
+          "da": 110,
+          "a": 120,
+          "letture": [
+            "meas"
+          ],
+          "approfondimenti": [],
+          "fonte": {
+            "autori": "P. Pfeuty",
+            "url": "https://www.sciencedirect.com/science/article/pii/0003491670902708"
+          }
+        }
+      ],
+      "titoli": [
+        "Apprendimento da stati quantistici",
+        "Due sorgenti con le stesse frequenze",
+        "Indice del modulo",
+        "Le due preparazioni",
+        "La posizione delle coerenze",
+        "La differenza fra gli stati",
+        "I segni nella base X",
+        "Una decisione a partire dalla parità",
+        "Più copie della stessa sorgente",
+        "Il limite della decisione collettiva",
+        "Una famiglia continua di sorgenti",
+        "Le tre correlazioni della famiglia",
+        "La stima che usa il modello",
+        "Esercizio 1. Più osservazioni della stessa sorgente",
+        "Soluzione 1. Il rischio e la probabilità condizionata",
+        "La tomografia di un qubit",
+        "Il vincolo sugli autovalori",
+        "Tre serie di letture",
+        "La ricostruzione delle coerenze",
+        "Frequenze fuori dalla sfera",
+        "I coefficienti della matrice densità",
+        "I prodotti di Pauli come base",
+        "La formula di inversione",
+        "Le nove configurazioni locali",
+        "Una correlazione ricavata dai quattro esiti",
+        "Esercizio 2. Una fase fuori dal modello",
+        "Soluzione 2. Il contributo della fase immaginaria",
+        "Una misura scelta in anticipo",
+        "L’errore standard di una media di segni",
+        "Un intervallo ricavato dai conteggi",
+        "Il caso di zero disaccordi",
+        "La ripartizione delle copie",
+        "La compatibilità dei tre prodotti",
+        "Il circuito per leggere la base di Bell",
+        "La dipendenza fra stime simultanee",
+        "La sensibilità agli errori di lettura",
+        "La correzione della media",
+        "Esercizio 3. Il numero di copie dopo la correzione",
+        "Soluzione 3. Il costo della correzione",
+        "Un archivio di misure casuali",
+        "La perdita di informazione su un solo filo",
+        "L’inversione del canale di misura",
+        "La stima di una coordinata",
+        "L’inversione su due qubit",
+        "Il peso nove per la correlazione XX",
+        "I due momenti della stima casuale",
+        "Il peso di una stringa di Pauli",
+        "Più interrogazioni sulla stessa riga",
+        "La covarianza fra basi incompatibili",
+        "La fedeltà con lo stato di Bell",
+        "La dispersione della fedeltà stimata",
+        "La scelta dopo la raccolta",
+        "Esercizio 4. Una base scelta più spesso",
+        "Soluzione 4. Il costo delle basi meno frequenti",
+        "Le novecento coppie simulate",
+        "Le probabilità del simulatore",
+        "Il conteggio delle basi coincidenti",
+        "Due fedeltà dallo stesso campione",
+        "La media sulle sole righe utili",
+        "La precisione a parità di copie",
+        "Ventimila ripetizioni dell’esperimento",
+        "La probabilità di un errore grande",
+        "La mediana delle medie",
+        "Un limite valido per tutta la famiglia",
+        "Esercizio 5. Cento correlazioni",
+        "Soluzione 5. Il costo del peso massimo",
+        "La compressione di una sorgente",
+        "Il secondo filo dopo la CNOT",
+        "La ricostruzione delle ampiezze complesse",
+        "Un riferimento esterno alla memoria",
+        "Un ingresso fuori dal sottospazio",
+        "Una sorgente ruotata",
+        "Un autoencoder con un parametro",
+        "La misura usata per l’addestramento",
+        "Il massimo della fedeltà media",
+        "Un aggiornamento dai soli conteggi",
+        "Esercizio 6. Un filo ancora correlato",
+        "Soluzione 6. Due criteri distinti",
+        "Le correlazioni di quattro spin",
+        "La magnetizzazione di una configurazione",
+        "Il secondo momento della magnetizzazione",
+        "La coerenza fra le due orientazioni",
+        "Le configurazioni nella base X",
+        "Una stima con peso quattro",
+        "Un limite inferiore per la fedeltà GHZ",
+        "Un esempio con conteggi finiti",
+        "La soglia per l’entanglement genuino",
+        "I dati in ingresso a una rete classica",
+        "La riduzione a coppie di una rete quantistica",
+        "Un circuito che estrae la parità",
+        "Un angolo condiviso fra le coppie",
+        "La scelta dell’angolo di lettura",
+        "Le risorse del confronto",
+        "Una regola per tre sorgenti",
+        "Le probabilità di confusione",
+        "Esercizio 7. Quattro copie per la decisione",
+        "Soluzione 7. Una copia in Z e tre in X",
+        "Una catena di spin in campo trasverso",
+        "I due limiti del modello di Ising",
+        "La simmetria dell’anello finito",
+        "La diagonale nella base di calcolo",
+        "Una colonna della matrice",
+        "Il calcolo del fondamentale",
+        "Le probabilità delle configurazioni",
+        "Il valore assoluto della magnetizzazione",
+        "Due momenti dalla stessa distribuzione",
+        "L’effetto della dimensione sul secondo momento",
+        "Il cumulante di Binder",
+        "Gli incroci fra curve finite",
+        "La classificazione di una singola stringa",
+        "La selezione della soglia su quattro siti",
+        "La prova sui campi intermedi",
+        "L’addestramento sulle altre due taglie",
+        "Il significato della probabilità di classe",
+        "Un protocollo per dati sperimentali",
+        "Esercizio 8. L’incertezza della prova",
+        "Soluzione 8. Una verifica su due campi",
+        "Guida alla lettura",
+        "Esercizi e soluzioni",
+        "Fonti e approfondimenti"
+      ],
+      "capitoli": [
+        {
+          "inizio": 2,
+          "titolo": "Due sorgenti con le stesse frequenze",
+          "codice": "01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "La tomografia di un qubit",
+          "codice": "02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "Una misura scelta in anticipo",
+          "codice": "03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "Un archivio di misure casuali",
+          "codice": "04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Le novecento coppie simulate",
+          "codice": "05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "La compressione di una sorgente",
+          "codice": "06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Le correlazioni di quattro spin",
+          "codice": "07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "Una catena di spin in campo trasverso",
+          "codice": "08"
+        }
+      ],
+      "parti": [
+        {
+          "inizio": 1,
+          "titolo": "La scelta della sorgente",
+          "codice": "01",
+          "etichetta": "CAPITOLO 01"
+        },
+        {
+          "inizio": 16,
+          "titolo": "La tomografia di stato",
+          "codice": "02",
+          "etichetta": "CAPITOLO 02"
+        },
+        {
+          "inizio": 28,
+          "titolo": "Le misure mirate",
+          "codice": "03",
+          "etichetta": "CAPITOLO 03"
+        },
+        {
+          "inizio": 40,
+          "titolo": "Le ombre classiche",
+          "codice": "04",
+          "etichetta": "CAPITOLO 04"
+        },
+        {
+          "inizio": 55,
+          "titolo": "Le stime da campioni",
+          "codice": "05",
+          "etichetta": "CAPITOLO 05"
+        },
+        {
+          "inizio": 67,
+          "titolo": "La compressione",
+          "codice": "06",
+          "etichetta": "CAPITOLO 06"
+        },
+        {
+          "inizio": 79,
+          "titolo": "Le correlazioni di molti spin",
+          "codice": "07",
+          "etichetta": "CAPITOLO 07"
+        },
+        {
+          "inizio": 98,
+          "titolo": "Le fasi della materia",
+          "codice": "08",
+          "etichetta": "CAPITOLO 08"
+        }
+      ],
+      "titoloIndice": "Indice degli otto capitoli",
+      "ultimaVoce": "Fonti e approfondimenti"
     }
   ],
   "libri": {
