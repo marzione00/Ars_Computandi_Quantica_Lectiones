@@ -96,25 +96,25 @@
   }
   function born() {
     return `<figure class="wave born">
-      <div class="stat"><span class="blue">M02 / MISURE DI PAULI</span>
-      <button id="ripristina" type="button">Ripristina esempio ↺</button></div>
-      <h2>Probabilità dell’esito +1</h2>
+      <div class="stat"><span class="blue">M02 / ${tr('MISURE DI PAULI','PAULI MEASUREMENTS')}</span>
+      <button id="ripristina" type="button">${tr('Ripristina esempio','Reset example')} ↺</button></div>
+      <h2>${tr('Probabilità dell’esito +1','Probability of outcome +1')}</h2>
       <p class="formula">|ψ⟩ = √(1 − p) |0⟩ + e<sup>iφ</sup> √p |1⟩</p>
-      <div class="pesi" role="group" aria-label="Probabilità di ottenere +1 su copie distinte dello stesso stato">
+      <div class="pesi" role="group" aria-label="${tr('Probabilità di ottenere +1 su copie distinte dello stesso stato','Probability of +1 on separate copies of the same state')}">
         ${['X','Y','Z'].map(axis => `<div class="asse">
           <strong>${axis}</strong><span class="binario" aria-hidden="true"><span id="barra-${axis}"></span></span>
-          <output aria-label="Probabilità lungo ${axis}" id="peso-${axis}" for="pop ang"></output></div>`).join('')}
+          <output aria-label="${tr('Probabilità lungo','Probability along')} ${axis}" id="peso-${axis}" for="pop ang"></output></div>`).join('')}
       </div>
-      <label for="pop">Peso p di |1⟩ <output id="val-pop" for="pop"></output></label>
+      <label for="pop">${tr('Peso p di |1⟩','Weight p of |1⟩')} <output id="val-pop" for="pop"></output></label>
       <input id="pop" type="range" min="0" max="100" step="1" value="20">
-      <label for="ang">Fase relativa φ <output id="val-ang" for="ang"></output></label>
+      <label for="ang">${tr('Fase relativa φ','Relative phase φ')} <output id="val-ang" for="ang"></output></label>
       <input id="ang" type="range" min="0" max="360" step="1" value="90">
-      <figcaption>Ogni misura usa una copia dello stesso stato. Con p = 20% e φ = 90° si ottiene (2|0⟩ + i|1⟩)/√5. Varia solo φ e confronta le tre barre. Per Z la probabilità di +1 vale sempre 1 − p.</figcaption>
+      <figcaption>${tr('Ogni misura usa una copia dello stesso stato. Con p = 20% e φ = 90° si ottiene (2|0⟩ + i|1⟩)/√5. Varia solo φ e confronta le tre barre. Per Z la probabilità di +1 vale sempre 1 − p.','Each measurement uses a fresh copy of the same state. At p = 20% and φ = 90° the state is (2|0⟩ + i|1⟩)/√5. Vary only φ and compare the bars. For Z the probability of +1 remains 1 − p.')}</figcaption>
     </figure>`;
   }
   function bindBorn() {
     const pop = $('#pop'), phase = $('#ang');
-    const format = new Intl.NumberFormat('it-IT', {style:'percent',maximumFractionDigits:1});
+    const format = new Intl.NumberFormat(tr('it-IT','en-US'), {style:'percent',maximumFractionDigits:1});
     function update() {
       const p = Number(pop.value)/100, phi = Number(phase.value)*Math.PI/180;
       const r = 2*Math.sqrt(p*(1-p));
@@ -127,7 +127,7 @@
       $('#val-pop').value = format.format(p);
       $('#val-ang').value = phase.value+'°';
       pop.setAttribute('aria-valuetext',format.format(p));
-      phase.setAttribute('aria-valuetext',phase.value+' gradi');
+      phase.setAttribute('aria-valuetext',phase.value+tr(' gradi',' degrees'));
     }
     pop.oninput = phase.oninput = update;
     $('#ripristina').onclick = () => { pop.value=20; phase.value=90; update(); };
@@ -135,27 +135,27 @@
   }
   function deutsch() {
     return `<figure class="wave deutsch">
-      <div class="stat"><span class="blue">M03 / CIRCUITO DI DEUTSCH</span>
-      <button id="reset-deutsch" type="button">Ripristina esempio ↺</button></div>
-      <h2>Una chiamata all’oracolo</h2>
+      <div class="stat"><span class="blue">M03 / ${tr('CIRCUITO DI DEUTSCH','DEUTSCH CIRCUIT')}</span>
+      <button id="reset-deutsch" type="button">${tr('Ripristina esempio','Reset example')} ↺</button></div>
+      <h2>${tr('Una chiamata all’oracolo','One oracle query')}</h2>
       <div class="scelte">
-        <label>Funzione f(x)
+        <label>${tr('Funzione f(x)','Function f(x)')}
           <select id="funzione">
-            <option value="00">0 · costante</option>
-            <option value="01" selected>x · identità</option>
-            <option value="10">1 − x · complemento</option>
-            <option value="11">1 · costante</option>
+            <option value="00">0 ${tr('· costante','· constant')}</option>
+            <option value="01" selected>x ${tr('· identità','· identity')}</option>
+            <option value="10">1 − x ${tr('· complemento','· complement')}</option>
+            <option value="11">1 ${tr('· costante','· constant')}</option>
           </select>
         </label>
-        <label>Ausiliario prima di U<sub>f</sub>
+        <label>${tr('Ausiliario prima di U','Ancilla before U')}<sub>f</sub>
           <select id="bersaglio">
-            <option value="1">|−⟩ da H|1⟩</option>
-            <option value="0">|+⟩ da H|0⟩</option>
+            <option value="1">|−${tr('⟩ da H','⟩ from H')}|1⟩</option>
+            <option value="0">|+${tr('⟩ da H','⟩ from H')}|0⟩</option>
           </select>
         </label>
       </div>
       <svg viewBox="0 0 414 130" role="img" aria-labelledby="titolo-circuito">
-        <title id="titolo-circuito">Due porte Hadamard, oracolo, Hadamard sul primo filo e misura del primo qubit</title>
+        <title id="titolo-circuito">${tr('Due porte Hadamard, oracolo, Hadamard sul primo filo e misura del primo qubit','Two Hadamards, the oracle, a Hadamard on the first wire and measurement of the first qubit')}</title>
         <path d="M56 37H397M56 94H397" stroke="#a9bac5" stroke-width="1.6"/>
         <g fill="#e4ebf0" font-size="17" text-anchor="middle">
           <text x="26" y="43">A  |0⟩</text><text x="26" id="ket-b" y="100"></text>
@@ -168,17 +168,17 @@
         </g>
         <path id="taglio" d="M0 8V121" stroke="#ffbf4a" stroke-dasharray="5 4" stroke-width="2"/>
       </svg>
-      <label for="passo">Passo <output id="stato-circuito" for="passo"></output></label>
+      <label for="passo">${tr('Passo','Step')} <output id="stato-circuito" for="passo"></output></label>
       <input id="passo" type="range" min="0" max="3" value="3" step="1">
-      <p class="hint">Ampiezze reali alla linea tratteggiata</p>
+      <p class="hint">${tr('Ampiezze reali alla linea tratteggiata','Real amplitudes at the dashed line')}</p>
       <div class="vettore">${['00','01','10','11'].map((bits,i)=>`<div><span>|${bits}⟩</span><strong id="amp-${i}"></strong></div>`).join('')}</div>
       <p class="risposta" role="status" id="esito"></p>
-      <figcaption>La misura di A avviene dopo l’ultima H. Confronta le quattro funzioni, poi cambia l’ausiliario e ripeti. Le probabilità sono calcolate dalle ampiezze dello stato ideale.</figcaption>
+      <figcaption>${tr('La misura di A avviene dopo l’ultima H. Confronta le quattro funzioni, poi cambia l’ausiliario e ripeti. Le probabilità sono calcolate dalle ampiezze dello stato ideale.','Measure A after the final H. Compare all four functions, then change the ancilla and repeat. Probabilities come from the ideal state amplitudes.')}</figcaption>
     </figure>`;
   }
   function bindDeutsch() {
     const fn=$('#funzione'), target=$('#bersaglio'), step=$('#passo');
-    const names=['Ingresso','Preparazione','Oracolo','Ultima H'];
+    const names=[tr('Ingresso','Input'),tr('Preparazione','Preparation'),tr('Oracolo','Oracle'),tr('Ultima H','Final H')];
     function hadamard(input,mask) {
       // Nell’ordine 00, 01, 10, 11 il bit più significativo rappresenta A.
       return input.map((_,i)=>(input[i & ~mask]+((i & mask) ? -1 : 1)*input[i | mask])/Math.SQRT2);
@@ -203,10 +203,10 @@
       });
       const p1=Math.round(100*(v[2]**2+v[3]**2));
       const info=[
-        'Il primo filo parte da |0⟩. Il secondo parte da |'+b+'⟩.',
-        'Entrambe le H sono state applicate. Il bersaglio è '+(b?'|−⟩. Le ampiezze di ogni coppia hanno segno opposto.':'|+⟩. Le quattro ampiezze sono uguali.'),
-        'f(0) = '+fn.value[0]+', f(1) = '+fn.value[1]+'. '+(b?'Ogni valore 1 inverte il segno delle ampiezze del ramo corrispondente.':'Lo scambio di due ampiezze uguali lascia invariato il ramo.'),
-        'P(A = 0) = '+(100-p1)+'% · P(A = 1) = '+p1+'%. '+(b?(p1?'Funzione bilanciata.':'Funzione costante.'):'Con |+⟩ il risultato è 0 per tutte le funzioni. La misura non distingue le classi.')
+        tr('Il primo filo parte da |0⟩. Il secondo parte da |','The first wire starts in |0⟩. The second starts in |')+b+'⟩.',
+        tr('Entrambe le H sono state applicate. Il bersaglio è ','Both Hadamards have acted. The target is ')+(b?tr('|−⟩. Le ampiezze di ogni coppia hanno segno opposto.','|−⟩. The amplitudes in each pair have opposite signs.'):tr('|+⟩. Le quattro ampiezze sono uguali.','|+⟩. All four amplitudes are equal.')),
+        'f(0) = '+fn.value[0]+', f(1) = '+fn.value[1]+'. '+(b?tr('Ogni valore 1 inverte il segno delle ampiezze del ramo corrispondente.','Each function value of 1 reverses the signs of the amplitudes in that branch.'):tr('Lo scambio di due ampiezze uguali lascia invariato il ramo.','Swapping equal amplitudes leaves the branch unchanged.')),
+        'P(A = 0) = '+(100-p1)+'% · P(A = 1) = '+p1+'%. '+(b?(p1?tr('Funzione bilanciata.','Balanced function.'):tr('Funzione costante.','Constant function.')):tr('Con |+⟩ il risultato è 0 per tutte le funzioni. La misura non distingue le classi.','With |+⟩ every function gives 0. This measurement cannot distinguish the classes.'))
       ];
       $('#esito').textContent=info[t];
     }
@@ -217,17 +217,17 @@
   function confronto(id) {
     const initial = {'M4.08':'10', 'M4.09':'11', 'M4.10':'111'}[id] || '101';
     return `<figure class="wave confronto">
-      <div class="stat"><span class="blue">M04 / PROBABILITÀ</span>
-      <button id="reset-confronto" type="button">Ripristina esempio ↺</button></div>
-      <h2>Gli esiti di una misura</h2>
-      <label for="stringa">Stringa nascosta <i>s</i>
+      <div class="stat"><span class="blue">${tr('M04 / PROBABILITÀ','M04 / PROBABILITIES')}</span>
+      <button id="reset-confronto" type="button">${tr('Ripristina esempio','Reset example')} ↺</button></div>
+      <h2>${tr('Gli esiti di una misura','Measurement outcomes')}</h2>
+      <label for="stringa">${tr('Stringa nascosta','Hidden string')} <i>s</i>
         <select id="stringa">${['10','11','101','111'].map(s=>'<option'+(s===initial?' selected':'')+'>'+s+'</option>').join('')}</select>
       </label>
-      <table><thead><tr><th scope="col">Esito <i>y</i></th>
+      <table><thead><tr><th scope="col">${tr('Esito <i>y</i>','Outcome <i>y</i>')}</th>
         <th scope="col">Bernstein–<wbr>Vazirani</th><th scope="col">Simon</th></tr></thead>
         <tbody id="probabilita"></tbody></table>
       <p class="risposta" role="status" id="commento"></p>
-      <figcaption>Probabilità teoriche del registro A dopo una sola esecuzione. La barra intera vale 1. In Simon sono ammessi solo gli esiti con prodotto binario <i>y</i> · <i>s</i> = 0.</figcaption>
+      <figcaption>${tr('Probabilità teoriche del registro A dopo una sola esecuzione. La barra intera vale 1. In Simon sono ammessi solo gli esiti con prodotto binario <i>y</i> · <i>s</i> = 0.','Theoretical probabilities for register A after one run. A full bar represents 1. In Simon’s algorithm only outcomes with binary inner product <i>y</i> · <i>s</i> = 0 are possible.')}</figcaption>
     </figure>`;
   }
   function bindConfronto() {
@@ -243,7 +243,7 @@
         lines.push(`<tr><th scope="row">${y}</th>${cell(+(y===s),y===s?'1':'0')}${cell(dot?0:1/count,dot?'0':'1/'+count)}</tr>`);
       }
       $('#probabilita').innerHTML=lines.join('');
-      $('#commento').textContent='Bernstein–Vazirani restituisce '+s+' con certezza. In Simon gli esiti '+allowed.slice(0,-1).join(', ')+' e '+allowed.at(-1)+' hanno probabilità 1/'+count+' ciascuno. '+(allowed.includes(s)?'La stringa cercata è uno degli esiti possibili.':'La probabilità di misurare '+s+' è zero.');
+      $('#commento').textContent=tr('Bernstein–Vazirani restituisce ','Bernstein–Vazirani returns ')+s+tr(' con certezza. In Simon gli esiti ',' with certainty. In Simon’s algorithm the outcomes ')+allowed.slice(0,-1).join(', ')+tr(' e ',' and ')+allowed.at(-1)+tr(' hanno probabilità 1/',' each have probability 1/')+count+tr(' ciascuno. ','. ')+(allowed.includes(s)?tr('La stringa cercata è uno degli esiti possibili.','The hidden string is a possible outcome.'):tr('La probabilità di misurare ','The probability of measuring ')+s+tr(' è zero.',' is zero.'));
     }
     input.onchange=update;
     $('#reset-confronto').onclick=()=>{input.value=initial;update();};
@@ -256,28 +256,28 @@
     const cases = ['4,1','8,1','8,2','8,4','8,6','16,3','8,0','8,8'];
     const options = cases.map(pair=>{
       const [n,m] = pair.split(',');
-      return '<option value="'+pair+'"'+(pair===initial?' selected':'')+'>'+m+(m==='1'?' soluzione':' soluzioni')+' su '+n+'</option>';
+      return '<option value="'+pair+'"'+(pair===initial?' selected':'')+'>'+m+(m==='1'?tr(' soluzione',' solution'):tr(' soluzioni',' solutions'))+tr(' su ',' out of ')+n+'</option>';
     });
     return `<figure class="wave grover">
-      <div class="stat"><span class="blue">M06 / ITERAZIONI</span>
-      <button id="reset-grover" type="button">Ripristina esempio ↺</button></div>
-      <h2>Probabilità di successo</h2>
-      <label for="soluzioni">Candidati validi
+      <div class="stat"><span class="blue">${tr('M06 / ITERAZIONI','M06 / ITERATIONS')}</span>
+      <button id="reset-grover" type="button">${tr('Ripristina esempio','Reset example')} ↺</button></div>
+      <h2>${tr('Probabilità di successo','Success probability')}</h2>
+      <label for="soluzioni">${tr('Candidati validi','Valid candidates')}
         <select id="soluzioni">${options.join('')}</select>
       </label>
       <div class="istogramma"><div class="scala" aria-hidden="true"><span>1</span><span>½</span><span>0</span></div>
-        <div id="barre-grover" role="group" aria-label="Probabilità per numero di iterazioni"></div>
+        <div id="barre-grover" role="group" aria-label="${tr('Probabilità per numero di iterazioni','Probability by iteration count')}"></div>
       </div>
-      <label for="iterazioni">Iterazioni <output id="conta-k" for="iterazioni"></output></label>
+      <label for="iterazioni">${tr('Iterazioni','Iterations')} <output id="conta-k" for="iterazioni"></output></label>
       <input id="iterazioni" type="range" min="0" max="8" value="${initial==='8,1'?2:1}">
       <p class="risposta" role="status" id="esito-grover"></p>
-      <figcaption>Ogni barra mostra la probabilità teorica di misurare una soluzione dopo <i>k</i> iterazioni. A <i>k</i> = 0 il registro è uniforme. Seleziona una barra per confrontare i valori.</figcaption>
+      <figcaption>${tr('Ogni barra mostra la probabilità teorica di misurare una soluzione dopo <i>k</i> iterazioni. A <i>k</i> = 0 il registro è uniforme. Seleziona una barra per confrontare i valori.','Each bar shows the theoretical probability of measuring a solution after <i>k</i> iterations. At <i>k</i> = 0 the register is uniform. Select a bar to compare values.')}</figcaption>
     </figure>`;
   }
   function bindGrover() {
     const input=$('#soluzioni'), slider=$('#iterazioni'), plot=$('#barre-grover');
     const initial=input.value, start=slider.value;
-    const percent=p=>(p*100).toLocaleString('it-IT',{maximumFractionDigits:4})+'%';
+    const percent=p=>(p*100).toLocaleString(tr('it-IT','en-US'),{maximumFractionDigits:4})+'%';
     const fraction=p=>{
       // Per questi esempi con N potenza di due i valori sono frazioni diadiche esatte.
       let d=1;
@@ -290,8 +290,8 @@
       $('#conta-k').textContent='k = '+k;
       for(const b of plot.children) b.setAttribute('aria-pressed',String(Number(b.value)===k));
       const delta=k?p-values[k-1]:0;
-      const note=k===0?'La probabilità iniziale è la frazione di candidati validi.':
-        delta===0?'La probabilità è invariata.':(delta>0?'Sale':'Scende')+' rispetto all’iterazione precedente ('+percent(values[k-1])+').';
+      const note=k===0?tr('La probabilità iniziale è la frazione di candidati validi.','The initial probability equals the fraction of valid candidates.'):
+        delta===0?tr('La probabilità è invariata.','The probability is unchanged.'):(delta>0?tr('Sale','Higher'):tr('Scende','Lower'))+tr(' rispetto all’iterazione precedente (',' than at the previous iteration (')+percent(values[k-1])+').';
       $('#esito-grover').innerHTML=`<strong>P<sub>${k}</sub> = ${fraction(p)}</strong> · ${percent(p)}<br>${note}`;
     }
     function compute() {
@@ -305,7 +305,7 @@
         good=2*mean+good;
         bad=2*mean-bad;
       }
-      plot.innerHTML=values.map((p,k)=>`<button value="${k}" type="button" aria-label="${k} iterazioni, ${percent(p)}" title="P(${k}) = ${fraction(p)}"><span style="height:${100*p}%"></span><b>${k}</b></button>`).join('');
+      plot.innerHTML=values.map((p,k)=>`<button value="${k}" type="button" aria-label="${k} ${tr('iterazioni','iterations')}, ${percent(p)}" title="P(${k}) = ${fraction(p)}"><span style="height:${100*p}%"></span><b>${k}</b></button>`).join('');
       select();
     }
     plot.onclick=e=>{
@@ -322,15 +322,15 @@
   function ripetizione(id) {
     const start=id==='M7.10'?2:6;
     return `<figure class="wave codice" data-inizio="${start}">
-      <div class="stat"><span class="blue">M07 / CODICE A TRE QUBIT</span>
-      <button id="reset-codice" type="button">Ripristina esempio ↺</button></div>
-      <h2>Le due parità</h2>
-      <p>Seleziona i qubit su cui applicare una porta X. Il circuito di recupero presume al massimo un’inversione.</p>
-      <div class="errori" role="group" aria-label="Inversioni di bit">${[2,1,0].map(i=>`<button type="button" value="${i}" aria-pressed="false">X<sub>${i}</sub><span></span></button>`).join('')}</div>
+      <div class="stat"><span class="blue">M07 / ${tr('CODICE A TRE QUBIT','THREE-QUBIT CODE')}</span>
+      <button id="reset-codice" type="button">${tr('Ripristina esempio','Reset example')} ↺</button></div>
+      <h2>${tr('Le due parità','The two parity checks')}</h2>
+      <p>${tr('Seleziona i qubit su cui applicare una porta X. Il circuito di recupero presume al massimo un’inversione.','Select the qubits to which you want to apply X. The recovery circuit assumes at most one flip.')}</p>
+      <div class="errori" role="group" aria-label="${tr('Inversioni di bit','Bit flips')}">${[2,1,0].map(i=>`<button type="button" value="${i}" aria-pressed="false">X<sub>${i}</sub><span></span></button>`).join('')}</div>
       <div class="stati" id="stati"></div>
       <div id="parita" class="parita"></div>
       <p class="risposta" role="status" id="diagnosi"></p>
-      <figcaption>L’ordine dei fili è 2, 1, 0. Le parità confrontano i bit adiacenti. Sono uguali nei due termini dello stato, quindi la lettura della sindrome conserva le ampiezze α e β.</figcaption>
+      <figcaption>${tr('L’ordine dei fili è 2, 1, 0. Le parità confrontano i bit adiacenti. Sono uguali nei due termini dello stato, quindi la lettura della sindrome conserva le ampiezze α e β.','The wire order is 2, 1, 0. The checks compare adjacent bits. Both terms have the same parities, so reading the syndrome preserves amplitudes α and β.')}</figcaption>
     </figure>`;
   }
   function bindRipetizione() {
@@ -348,15 +348,15 @@
       for(const button of document.querySelectorAll('.errori button')) {
         const on=!!(mask & (1<<Number(button.value)));
         button.setAttribute('aria-pressed',String(on));
-        button.querySelector('span').textContent=on?'attiva':'inattiva';
+        button.querySelector('span').textContent=on?tr('attiva','on'):tr('inattiva','off');
       }
-      $('#stati').innerHTML=line('Ingresso',0)+line('Dopo gli errori',mask)+line('Dopo '+recovery,result);
+      $('#stati').innerHTML=line(tr('Ingresso','Input'),0)+line(tr('Dopo gli errori','After errors'),mask)+line(tr('Dopo ','After ')+recovery,result);
       $('#parita').innerHTML=`<span>s₂₁ = ${x} ⊕ ${y} = ${a}</span><span>s₁₀ = ${y} ⊕ ${z} = ${b}</span>`;
-      const comment=mask===0?'La parola iniziale è intatta.':result===0?
-        'La seconda inversione sullo stesso qubit ripristina la parola iniziale.':mask===7?
-        'Le tre inversioni scambiano le parole logiche. Le due parità restano nulle.':
-        'Due inversioni danno la stessa sindrome di una sola sul qubit rimanente. Il recupero scambia le parole logiche.';
-      $('#diagnosi').innerHTML=`<strong>Sindrome ${s} · recupero ${recovery}</strong><br>${comment}`;
+      const comment=mask===0?tr('La parola iniziale è intatta.','The original codeword is intact.'):result===0?
+        tr('La seconda inversione sullo stesso qubit ripristina la parola iniziale.','A second flip on the same qubit restores the original codeword.'):mask===7?
+        tr('Le tre inversioni scambiano le parole logiche. Le due parità restano nulle.','Three flips swap the logical codewords. Both parities remain zero.'):
+        tr('Due inversioni danno la stessa sindrome di una sola sul qubit rimanente. Il recupero scambia le parole logiche.','Two flips give the same syndrome as one flip on the remaining qubit. Recovery swaps the logical codewords.');
+      $('#diagnosi').innerHTML=`<strong>${tr('Sindrome ','Syndrome ')}${s}${tr(' · recupero ',' · recovery ')}${recovery}</strong><br>${comment}`;
     }
     for(const button of document.querySelectorAll('.errori button')) {
       button.onclick=()=>{mask^=1<<Number(button.value);update();};
@@ -366,11 +366,11 @@
   }
   function messaggi() {
     return `<figure class="wave bell">
-      <div class="stat"><span class="blue">M07 / CODIFICA SUPERDENSA</span></div>
-      <h2>Due bit e una coppia di Bell</h2>
-      <div class="messaggi" role="group" aria-label="Messaggio da inviare">${['00','01','10','11'].map(xy=>`<button type="button" value="${xy}" aria-pressed="false">${xy}</button>`).join('')}</div>
+      <div class="stat"><span class="blue">M07 / ${tr('CODIFICA SUPERDENSA','SUPERDENSE CODING')}</span></div>
+      <h2>${tr('Due bit e una coppia di Bell','Two bits and a Bell pair')}</h2>
+      <div class="messaggi" role="group" aria-label="${tr('Messaggio da inviare','Message to send')}">${['00','01','10','11'].map(xy=>`<button type="button" value="${xy}" aria-pressed="false">${xy}</button>`).join('')}</div>
       <div class="stati" id="passaggi-bell" role="status"></div>
-      <figcaption>Il primo bit determina il segno relativo. Il secondo determina la parità. Dopo l’invio di <i>a</i>, Bob applica la CNOT da <i>a</i> a <i>b</i> e poi Hadamard su <i>a</i>. Le misure leggono i bit nell’ordine <i>a</i>, <i>b</i>.</figcaption>
+      <figcaption>${tr('Il primo bit determina il segno relativo. Il secondo determina la parità. Dopo l’invio di <i>a</i>, Bob applica la CNOT da <i>a</i> a <i>b</i> e poi Hadamard su <i>a</i>. Le misure leggono i bit nell’ordine <i>a</i>, <i>b</i>.','The first bit sets the relative sign and the second sets the parity. After receiving <i>a</i>, Bob applies CNOT from <i>a</i> to <i>b</i>, then a Hadamard on <i>a</i>. Read the bits in order <i>a</i>, <i>b</i>.')}</figcaption>
     </figure>`;
   }
   function bindMessaggi() {
@@ -380,7 +380,7 @@
       for(const b of controls) b.setAttribute('aria-pressed',String(b.value===xy));
       const op=['I','Xₐ','Zₐ','Zₐ Xₐ'][2*x+y];
       const line=(title,v)=>`<div><span>${title}</span><b>${v}</b></div>`;
-      $('#passaggi-bell').innerHTML=line('Coppia iniziale','(|00⟩ + |11⟩)/√2')+
+      $('#passaggi-bell').innerHTML=line(tr('Coppia iniziale','Initial pair'),'(|00⟩ + |11⟩)/√2')+
         line('Alice · '+op,`(|0${y}⟩ ${x?'−':'+'} |1${1-y}⟩)/√2`)+
         line('Bob · CNOT',`|${x?'−':'+'}⟩ |${y}⟩`)+line('Bob · Hₐ',`|${xy}⟩`);
     }
@@ -392,32 +392,32 @@
   function rumore(id) {
     const fase=id==='M8.03';
     return `<figure class="wave codice rumore" data-esempio="${fase?'fase':'bit'}" data-comune="${id==='M8.11'?50:0}">
-      <div class="stat"><span class="blue">M08 / ${fase?'INTERFERENZA':'MEMORIA'}</span>
-      <button id="reset-rumore" type="button">Ripristina esempio ↺</button></div>
-      <h2>${fase?'Visibilità e fase':'Confronta le maggioranze'}</h2>
-      <p>${fase?'Regola la probabilità di applicare Z e la fase relativa. La curva mostra la probabilità di leggere zero dopo la seconda Hadamard.':'Ogni filo ha probabilità p di subire una X. Nella quota r delle prove tutti i fili ricevono la stessa estrazione. Nelle altre prove le estrazioni sono indipendenti.'}</p>
-      <label for="rumore-p">${fase?'Inversione di fase':'Errore per filo'} · p <output id="val-p" for="rumore-p"></output></label>
+      <div class="stat"><span class="blue">M08 / ${fase?tr('INTERFERENZA','INTERFERENCE'):tr('MEMORIA','MEMORY')}</span>
+      <button id="reset-rumore" type="button">${tr('Ripristina esempio','Reset example')} ↺</button></div>
+      <h2>${fase?tr('Visibilità e fase','Visibility and phase'):tr('Confronta le maggioranze','Majority voting')}</h2>
+      <p>${fase?tr('Regola la probabilità di applicare Z e la fase relativa. La curva mostra la probabilità di leggere zero dopo la seconda Hadamard.','Adjust the probability of applying Z and the relative phase. The curve shows the probability of zero after the second Hadamard.'):tr('Ogni filo ha probabilità p di subire una X. Nella quota r delle prove tutti i fili ricevono la stessa estrazione. Nelle altre prove le estrazioni sono indipendenti.','Each wire undergoes X with probability p. In a fraction r of trials all wires share one random draw. In the remaining trials the draws are independent.')}</p>
+      <label for="rumore-p">${fase?tr('Inversione di fase','Phase flip'):tr('Errore per filo','Error per wire')} · p <output id="val-p" for="rumore-p"></output></label>
       <input id="rumore-p" type="range" min="0" max="100" step="1" value="${fase?25:10}">
-      <label for="rumore-r">${fase?'Fase · φ':'Prove comuni · r'} <output id="val-r" for="rumore-r"></output></label>
+      <label for="rumore-r">${fase?tr('Fase · φ','Phase · φ'):tr('Prove comuni · r','Shared trials · r')} <output id="val-r" for="rumore-r"></output></label>
       <input id="rumore-r" type="range" min="0" max="${fase?360:100}" step="1" value="${fase?60:id==='M8.11'?50:0}">
-      ${fase?`<svg viewBox="0 0 360 172" role="img" aria-labelledby="frange-titolo"><title id="frange-titolo">Probabilità di zero fra 0 e 360 gradi</title>
+      ${fase?`<svg viewBox="0 0 360 172" role="img" aria-labelledby="frange-titolo"><title id="frange-titolo">${tr('Probabilità di zero fra 0 e 360 gradi','Probability of zero from 0 to 360 degrees')}</title>
       <path d="M37 16H343 M37 80H343 M37 144H343 M37 16V144 M190 16V144 M343 16V144" stroke="#38505f" fill="none"/>
       <g fill="#c5d2d9" font-size="12" font-family="Mono, monospace">
-      <text x="17" y="20">1</text><text x="3" y="84">0,5</text><text x="17" y="148">0</text>
+      <text x="17" y="20">1</text><text x="3" y="84">${tr('0,5','0.5')}</text><text x="17" y="148">0</text>
       <text x="31" y="164">0°</text><text x="175" y="164">180°</text><text x="317" y="164">360°</text></g>
       <polyline id="frangia" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
       <path id="guida-fase" stroke="var(--gold)" stroke-dasharray="3 3"/>
       <circle id="misura-fase" r="5" fill="var(--gold)"/></svg>`:
-      `<p class="scala">Probabilità di errore · scala da 0 a 100%</p>
-      ${[1,3,5].map(k=>`<div class="barra-errore"><span>${k} ${k===1?'filo':'fili'}</span><div><i id="barra-${k}"></i></div><b id="errore-${k}"></b></div>`).join('')}`}
+      `<p class="scala">${tr('Probabilità di errore · scala da 0 a 100%','Error probability · scale from 0 to 100%')}</p>
+      ${[1,3,5].map(k=>`<div class="barra-errore"><span>${k} ${k===1?tr('filo','wire'):tr('fili','wires')}</span><div><i id="barra-${k}"></i></div><b id="errore-${k}"></b></div>`).join('')}`}
       <p id="esito-rumore" class="risposta" role="status"></p>
-      <figcaption>${fase?'Confronta p = 25% con p = 75% a fase zero. La visibilità resta uguale, ma il massimo e il minimo si scambiano.':'Il modello assume un recupero ideale. Le barre rappresentano le probabilità esatte. A r = 100% ogni blocco si comporta come un solo filo.'}</figcaption>
+      <figcaption>${fase?tr('Confronta p = 25% con p = 75% a fase zero. La visibilità resta uguale, ma il massimo e il minimo si scambiano.','Compare p = 25% with p = 75% at zero phase. The visibility stays the same while the maximum and minimum exchange places.'):tr('Il modello assume un recupero ideale. Le barre rappresentano le probabilità esatte. A r = 100% ogni blocco si comporta come un solo filo.','The model assumes ideal recovery. The bars show exact probabilities. At r = 100% each block behaves like a single wire.')}</figcaption>
     </figure>`;
   }
   function bindRumore() {
     const fig=$('.rumore'), fase=fig.dataset.esempio==='fase';
     const px=$('#rumore-p'), rx=$('#rumore-r');
-    const pct=v=>(100*v).toLocaleString('it-IT',{maximumFractionDigits:6})+'%';
+    const pct=v=>(100*v).toLocaleString(tr('it-IT','en-US'),{maximumFractionDigits:6})+'%';
     function update() {
       const p=+px.value/100, v=+rx.value;
       $('#val-p').textContent=px.value+'%';
@@ -430,8 +430,8 @@
         $('#guida-fase').setAttribute('d','M'+x(v)+' 16V144');
         $('#misura-fase').setAttribute('cx',x(v));
         $('#misura-fase').setAttribute('cy',y(v));
-        $('#esito-rumore').textContent='P(0) = '+pct(prob(v))+' · Visibilità = '+pct(Math.abs(1-2*p))+'. '+
-          (p===0.5?'La curva è piatta.':p<0.5?'Il massimo si trova a 0°.':'Il massimo si trova a 180°.');
+        $('#esito-rumore').textContent='P(0) = '+pct(prob(v))+tr(' · Visibilità = ',' · Visibility = ')+pct(Math.abs(1-2*p))+'. '+
+          (p===0.5?tr('La curva è piatta.','The curve is flat.'):p<0.5?tr('Il massimo si trova a 0°.','The peak is at 0°.'):tr('Il massimo si trova a 180°.','The peak is at 180°.'));
         return;
       }
       const r=v/100, f3=p*p*(3-2*p), f5=p**3*(10-15*p+6*p*p);
@@ -440,8 +440,8 @@
         $('#errore-'+k).textContent=pct(q);
       }
       const delta=(1-r)*(p-f3)*100;
-      $('#esito-rumore').textContent=Math.abs(delta)<1e-10?'I tre tassi coincidono.':
-        'Con tre fili il tasso di errore '+(delta>0?'scende':'sale')+' di '+Math.abs(delta).toLocaleString('it-IT',{maximumFractionDigits:6})+' punti percentuali rispetto a un filo.';
+      $('#esito-rumore').textContent=Math.abs(delta)<1e-10?tr('I tre tassi coincidono.','All three rates agree.'):
+        tr('Con tre fili il tasso di errore ','With three wires the error rate ')+(delta>0?tr('scende','decreases'):tr('sale','increases'))+tr(' di ',' by ')+Math.abs(delta).toLocaleString(tr('it-IT','en-US'),{maximumFractionDigits:6})+tr(' punti percentuali rispetto a un filo.',' percentage points compared with one wire.');
     }
     px.oninput=rx.oninput=update;
     $('#reset-rumore').onclick=()=>{px.value=fase?25:10;rx.value=fase?60:fig.dataset.comune;update()};
@@ -1629,7 +1629,7 @@
       ${pageHeading(tr('Programma del corso','Course outline'),coursePage('moduli',!english))}
       <h1>${tr('Moduli','Modules')}</h1>
       <p class="lead">${tr('I '+moduli.length+' moduli includono slide Ars Computandi Quantica e verifiche con soluzione.',
-      'All '+moduli.length+' modules have English slides and reading lists. Modules 17–24 also have English self-checks with worked solutions. For the earlier modules, the self-checks are on the Italian lesson pages.')}</p>
+      'All '+moduli.length+' modules have English slides and reading lists. Self-checks include worked solutions in English throughout the course, except for four exercises in Module 05 that link to the Italian edition.')}</p>
       <div class="links"><a href="${coursePage('qml')}">Quantum Machine Learning · 17–24 →</a>
       <a href="${coursePage('qml',!english)}" lang="${tr('en','it')}">${tr('QML study guide','Guida QML in italiano')} →</a></div></div>
       ${courseList()}`;
@@ -1637,7 +1637,11 @@
 
   // I numeri delle pagine e i riferimenti bibliografici sono comuni alle due lingue.
   const simulations=[
-    ['M1.08','Interference of two waves'], ['M9.04','Measurement basis'],
+    ['M1.08','Interference of two waves'], ['M2.29','Pauli measurements'],
+    ['M3.09','Deutsch circuit'], ['M4.14','Measurement outcomes'],
+    ['M6.05','Grover iterations'], ['M7.08','Superdense coding'],
+    ['M7.10','Three-qubit code'], ['M8.03','Visibility and phase'], ['M8.11','Majority voting'],
+    ['M9.04','Measurement basis'],
     ['M10.01','Excitation decay'], ['M11.04','Mutual information'],
     ['M12.03','Compression'], ['M13.12','Bell pair yield'],
     ['M14.03','Individual and collective measurements'], ['M14.18','Erasure channel'],
@@ -1672,7 +1676,7 @@
     const near=t=>t?[enLesson(t.l),enTitle(t)]:[enModule(m),m.inglese.titolo];
     const unit=m.parti.findLastIndex(c=>c.inizio<=l.da);
     const pages=Array.from({length:l.a-l.da+1},(_,i)=>l.da+i);
-    const experiment=l.id==='M1.08'?waves():informationPanel(l);
+    const exercise=m.inglese.lezioni[l.id].verifica;
     return `${englishCrumb('<a href="#moduli/en">Modules</a>','<a href="'+enModule(m)+'">Module '+pad(n)+'</a>','<b>'+l.id+'</b>')}
       <div class="intro">${pageHeading(m.inglese.titolo+' · '+range(l.da,l.a),lesson(l))}
       <h1>${titleFor(m,l)}</h1>
@@ -1681,11 +1685,15 @@
         <button id="segnalibro" class="btn ghost"></button></div>
       <span class="hint" id="conferma" role="status"></span></div>
       <div class="split"><div>
+        ${exercise?`<section><h2>Check your understanding</h2>
+          <p>${escapeText(exercise[0])}</p>
+          <details><summary>Worked solution</summary><p>${escapeText(exercise[1])}</p></details></section>`:
+          `<p><a href="${lesson(l)}">Self-check and worked solution in Italian →</a></p>`}
+        ${lessonExperiment(l)}
         <section><h2>Lesson slides</h2>
           <p><a href="${enModule(m)}/${unit}">${m.inglese.parti[unit]} →</a></p>
           <div class="tabs page-links">${pages.map(p=>`<a target="_blank" rel="noopener" aria-label="English slides, page ${p}" href="${enSlides(m,p)}">${p}</a>`).join('')}</div>
-          <p><a href="${lesson(l)}">Self-check and worked solution in Italian →</a></p>
-        </section>${experiment}
+        </section>
       </div><aside><section><h2>Reading</h2>
         ${citations('Core reading',l.letture,l)}${citations('Further reading',l.approfondimenti,l)}
         <p class="hint">${l.letture.length+l.approfondimenti.length?'The page numbers in these references refer to the print editions.':'The course slides are the main reference for this topic.'}</p>
@@ -1726,6 +1734,17 @@
         <span>${b.sigla} · § ${r.sezione} · ${range(...r.stampa)}</span></p>`;
     });
     return `<div class="read"><h3>${label}</h3>${items.join('')}</div>`;
+  }
+  function lessonExperiment(l) {
+    if(l.id==='M1.08') return waves();
+    if(['M2.23','M2.24','M2.27','M2.29','M2.31'].includes(l.id)) return born();
+    if(['M3.09','M3.10','M3.13'].includes(l.id)) return deutsch();
+    if(['M4.08','M4.09','M4.10','M4.14'].includes(l.id)) return confronto(l.id);
+    if(['M6.04','M6.05','M6.07','M6.10'].includes(l.id)) return grover(l.id);
+    if(['M7.08','M7.09'].includes(l.id)) return messaggi();
+    if(['M7.10','M7.16'].includes(l.id)) return ripetizione(l.id);
+    if(['M8.03','M8.05','M8.08','M8.11'].includes(l.id)) return rumore(l.id);
+    return informationPanel(l);
   }
   function informationPanel(l) {
     if(['M9.04','M9.05','M9.11','M9.12'].includes(l.id)) return qitPanel(english);
@@ -1771,15 +1790,7 @@
       <span class="hint" id="conferma" role="status"></span></div>
       <div class="split"><div>
       ${exercise ? `<section><h2>Verifica</h2><p>${exercise[0]}</p><details><summary>Soluzione ragionata</summary><p>${exercise[1]}</p></details></section>`:''}
-      ${l.id==='M1.08' ? waves():''}
-      ${['M2.23','M2.24','M2.27','M2.29','M2.31'].includes(l.id) ? born():''}
-      ${['M3.09','M3.10','M3.13'].includes(l.id) ? deutsch():''}
-      ${['M4.08','M4.09','M4.10','M4.14'].includes(l.id) ? confronto(l.id):''}
-      ${['M6.04','M6.05','M6.07','M6.10'].includes(l.id) ? grover(l.id):''}
-      ${['M7.08','M7.09'].includes(l.id) ? messaggi():''}
-      ${['M7.10','M7.16'].includes(l.id) ? ripetizione(l.id):''}
-      ${['M8.03','M8.05','M8.08','M8.11'].includes(l.id) ? rumore(l.id):''}
-      ${informationPanel(l)}
+      ${lessonExperiment(l)}
       ${m.qml?qmlPanel(l):''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
@@ -1844,6 +1855,10 @@
   const twoEditions=pair=>english?[pair.en,pair.it]:[pair.it,pair.en];
   const sheets=guide.filter(g=>g.formato==='A4');
   const activityUrl=(id,en=english)=>'#esercizi/'+id+(en?'/en':'');
+  function printLinks(it,en,label) {
+    return (english?[[en,'EN'],[it,'IT']]:[[it,'IT'],[en,'EN']])
+      .map(([file,lang])=>link(path(file),label+' '+lang)).join('');
+  }
   function practice(selected) {
     const collections=editions.filter(g=>g.it.raccolta);
     const group=(title,rows)=>section(title)+rows.map(pair=>{
@@ -1864,7 +1879,8 @@
       return `<div id="es-${e.id}" class="row exercise${selected===e.id?' current':''}">
         <span class="num">${e.id}</span><strong>${tr(e.titolo,e.en)}</strong>
         <div class="links">${collections.map(sheet).join('')}
-        ${link(path(e.testo),tr('Testo A4','A4 problem (IT)'))}${link(path(e.soluzione),tr('Soluzione A4','A4 solution (IT)'))}
+        ${printLinks(e.testo,e.problemPDF,tr('Testo A4','A4 problem'))}
+        ${printLinks(e.soluzione,e.solutionPDF,tr('Soluzione A4','A4 solution'))}
         </div></div>`;
     };
     return `${courseCrumb('<b>'+tr('Esercizi','Exercises')+'</b>')}<div class="intro">
@@ -1878,8 +1894,9 @@
       ${group(tr('Laboratorio e linguaggi','Labs and programming languages'),editions.filter(p=>!p.it.raccolta&&!p.en.siglaProgrammi?.startsWith('A')))}
       ${group(tr('Quaderni avanzati','Advanced notebooks'),editions.filter(p=>p.en.siglaProgrammi?.startsWith('A')))}
       ${group(tr('QK15 · Problemi e soluzioni','QK15 · Problems and solutions'),collections)}
-      ${section(tr('Schede da stampare','Printable worksheets'),tr('A4 · italiano','A4 · Italian'))}
-      <div class="actions">${sheets.map(g=>link(path(g.pdf),tr(g.titolo,g.en),'btn ghost')).join('')}</div>
+      ${section(tr('Schede da stampare','Printable worksheets'),'A4 · IT/EN')}
+      ${sheets.map(g=>`<div class="resource"><strong>${tr(g.titolo,g.en)}</strong>
+        <div class="links">${printLinks(g.pdf,g.pdfEN,'PDF')}</div></div>`).join('')}
       ${section(tr('Attività','Activities'),tr('5 esercizi guidati e 10 esperimenti','5 guided exercises and 10 experiments'))}
       ${esercizi.map(task).join('')}`;
   }
@@ -1906,6 +1923,8 @@
         <strong>${tr(g.attivita,g.activity)} · IT/EN</strong><div class="links">${link(path(g.notebook),'Notebook')}</div></div>`).join('')}
       ${guide.filter(g=>g.programmi).map(g=>`<div class="row exercise"><span class="num">${g.siglaProgrammi}</span>
         <strong>${programName(g)}</strong><div class="links">${link(path(g.programmi),'ZIP')}</div></div>`).join('')}
+      <div class="row exercise"><span class="num">A4</span><strong>${tr('QK15 · Schede stampabili in inglese','QK15 · Printable English worksheets')}</strong>
+        <div class="links">${link(path('Sorgenti/QK15_A4/QK15_A4_en.tex'),'TeX')}</div></div>
       ${section(tr('File comuni','Shared files'),tr('cartella comune','comune'))}
       <div class="row exercise"><span class="num">TikZ</span><strong>${tr('Disegni di tutti i moduli','Figures for all modules')}</strong><div class="links">${link(path('Sorgenti/comune/grafici.tex'),'grafici.tex')}</div></div>
       <div class="row exercise"><span class="num">PDF</span><strong>${tr('Marchio del corso','Course logo')}</strong><div class="links">${link(path('Sorgenti/comune/marchio.pdf'),'marchio.pdf')}</div></div>
@@ -1930,6 +1949,7 @@ latexmk</code></pre>
     ...topics.map(({m,l})=>[l.titolo,l.id+' · Modulo '+pad(m.numero)+' · '+range(l.da,l.a),lesson(l)]),
     ...qmlModules.flatMap(m=>m.lezioni.map(l=>[enTitle({m,l}),l.id+' · English · '+range(l.da,l.a),enLesson(l)])),
     ...Object.entries(libri).map(([k,b])=>[b.titolo,b.sigla+' · '+b.autori,bookUrl(k,false)]),
+    ...sheets.map(g=>[g.titolo,'QK15 · A4 · PDF',path(g.pdf)]),
     ...esercizi.map(e=>[e.titolo,'Esercizio '+e.id,'#esercizi/'+e.id]),
     ...guide.map(g=>[g.titolo,'Guida o raccolta','#esercizi']),
     ['Sorgenti TeX delle dispense','LaTeX Beamer · compilazione','#sorgenti'],
@@ -1945,6 +1965,7 @@ latexmk</code></pre>
     ...qmlModules.flatMap(m=>m.qml.esperimenti.map(a=>[a.en,'Simulation · '+a.id,enLesson(a)])),
     ['Bibliography','Reference books and reading lists','#libri/en'],
     ...Object.entries(libri).map(([k,b])=>[b.titolo,b.sigla+' · '+authors(b,true),bookUrl(k,true)]),
+    ...sheets.map(g=>[g.en,'QK15 · Printable A4 · English PDF',path(g.pdfEN)]),
     ...esercizi.map(e=>[e.en,'QK15 · '+e.id,activityUrl(e.id,true)]),
     ...editions.map(p=>[guideName(p.en),'Guide · English PDF',path(p.en.pdf)]),
     ['Exercises and guides','Labs, programs and advanced notebooks','#esercizi/en'],
@@ -2020,6 +2041,8 @@ latexmk</code></pre>
     return {
       open:main.querySelector('details')?.open,
       values:Array.from(document.querySelectorAll('main figure input[type="range"]'),el=>[el.id,el.value]),
+      selects:Array.from(document.querySelectorAll('main figure select'),el=>[el.id,el.value]),
+      buttons:Array.from(document.querySelectorAll('.messaggi button,.errori button'),el=>el.getAttribute('aria-pressed')),
       cqMode:$('#cq-erase')?.getAttribute('aria-pressed'),
       axisX:$('#qp-axis')?.dataset.axis==='X'
     };
@@ -2028,6 +2051,14 @@ latexmk</code></pre>
     if(!state) return;
     const solution=main.querySelector('details');
     if(solution) solution.open=state.open;
+    for(const [id,value] of state.selects){
+      const select=document.getElementById(id);
+      if(select){select.value=value;select.dispatchEvent(new Event('change'))}
+    }
+    Array.from(document.querySelectorAll('.messaggi button,.errori button')).forEach((el,i)=>{
+      if(el.getAttribute('aria-pressed')!==state.buttons[i] &&
+          (state.buttons[i]==='true'||el.closest('.errori'))) el.click();
+    });
     for(const [id,value] of state.values){
       const input=document.getElementById(id);
       if(input){input.value=value;input.dispatchEvent(new Event('input'))}

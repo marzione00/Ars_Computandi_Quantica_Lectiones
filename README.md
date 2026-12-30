@@ -8,7 +8,7 @@
 
 **[English study site](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#corso/en)** · [Modules](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#moduli/en) · [Exercises and guides](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#esercizi/en) · [Reading lists](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#libri/en) · [Sources](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#sorgenti/en)
 
-All 24 modules have English topic indexes, slides and reading lists. The English and Italian editions share the same page numbers. Follow the **EN** links in the tables below for the PDFs. Modules 17–24 also have English self-checks with worked solutions. For Modules 01–16, each topic links to the self-check in Italian.
+All 24 modules have English topic indexes, slides and reading lists. The English and Italian editions share the same page numbers. Follow the **EN** links in the tables below for the PDFs. The [English study site](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#moduli/en) includes interactive simulations and 562 self-checks with worked solutions. Four self-checks in Module 05 remain in Italian.
 
 Questo repository raccoglie il materiale didattico del corso: le slide dei moduli in italiano e in inglese, le dispense di laboratorio con il codice, gli esercizi svolti, una pagina di studio interattiva e tutti i sorgenti LaTeX. Le lezioni accompagnano il libro online [Ars Computandi Quantica](https://marzione00.github.io/Ars_Computandi_Quantica/).
 
@@ -67,6 +67,8 @@ Le dispense di laboratorio introducono gli strumenti di calcolo e riprendono in 
 | [Guida a Q#](Slide/Guida_QSharp/README.md) | [IT](Slide/Guida_QSharp/Guida_QSharp.pdf)&nbsp;[EN](Slide/Guida_QSharp/Guida_QSharp_en.pdf) | Linguaggio, risorse e algoritmi | [56 programmi](Slide/Guida_QSharp/Guida_QSharp_Esempi.zip) | 144 |
 | [QK15. Quindici problemi](Slide/QK15/README.md) | [IT](Slide/QK15/QK15_Problemi.pdf)&nbsp;[EN](Slide/QK15/QK15_Problemi_en.pdf) | Cinque attività guidate e dieci esperimenti con Qiskit | [Notebook da completare](Slide/QK15/QK15_Problemi_Notebook.zip) | 48 |
 | [QK15. Soluzionario](Slide/QK15/README.md) | [IT](Slide/QK15/QK15_Soluzioni.pdf)&nbsp;[EN](Slide/QK15/QK15_Soluzioni_en.pdf) | Svolgimenti commentati e risposte alle domande | [Notebook svolti](Slide/QK15/QK15_Soluzioni_Notebook.zip) | 69 |
+
+**QK15 · Printable A4 edition** · [Student worksheets](Slide/QK15/A4/QK15_Problems_en.pdf) · [Worked solutions](Slide/QK15/A4/QK15_Solutions_en.pdf) · [30 discussion questions and answers](Slide/QK15/A4/QK15_Discussion_en.pdf) · [Individual activities in both languages](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#esercizi/en) · [Source files](Sorgenti/QK15_A4/)
 
 ### Quaderni avanzati
 

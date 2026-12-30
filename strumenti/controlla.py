@@ -260,6 +260,10 @@ def check_navigation(data):
               f"lezioni web inglesi M{n}")
         for key, entry in lessons.items():
             check(label(entry.get("titolo")), f"titolo inglese {key}")
+            if key not in {"M5.05", "M5.07", "M5.08", "M5.09"} or "verifica" in entry:
+                pair = entry.get("verifica")
+                check(isinstance(pair, list) and len(pair) == 2 and all(map(label, pair)),
+                      f"domanda e soluzione inglesi {key}")
 
     for task in data["esercizi"]:
         check(label(task.get("en")), f"titolo inglese {task['id']}")
@@ -279,10 +283,41 @@ def check_navigation(data):
           "corrispondenza fra dispense italiane e inglesi")
 
 
+def check_print_edition(data):
+    """Confronta ogni scheda con la pagina corrispondente della raccolta inglese."""
+    local("Sorgenti/QK15_A4/QK15_A4_en.tex")
+    collections = [g["pdfEN"] for g in data["guide"] if g.get("formato") == "A4"]
+    check(len(collections) == 3, "raccolte A4 inglesi")
+    tasks = data["esercizi"]
+
+    def read(name, pages):
+        path = local(name)
+        if not fitz:
+            return []
+        with fitz.open(path) as doc:
+            check(len(doc) == pages, f"numero di pagine {name}")
+            check(all(abs(p.rect.width - 595.28) < 1 and abs(p.rect.height - 841.89) < 1
+                      for p in doc), f"formato A4 {name}")
+            return [p.get_text().strip() for p in doc]
+
+    problems, solutions, discussion = [read(name, n) for name, n in zip(collections, (16, 20, 3))]
+    for i, task in enumerate(tasks):
+        for field, pages, offset in (("problemPDF", problems, 1), ("solutionPDF", solutions, 2)):
+            text = read(task[field], 1)
+            if text:
+                check(task["id"] in text[0] and text[0] == pages[i + offset],
+                      f"scheda A4 {task[field]}")
+        if discussion:
+            check(task["id"] in discussion[i // 5], f"domande A4 {task['id']}")
+    if discussion:
+        check(solutions[-3:] == discussion, "appendice delle soluzioni A4")
+
+
 def main():
     check(sys.version_info >= (3, 9), "richiesto Python 3.9 o successivo")
     data = load("catalogo.js", "CORSO")
     check_navigation(data)
+    check_print_edition(data)
     tests = load("verifiche.js", "VERIFICHE")
     for x in re.findall(r'(?:src|href)="([^"]+)"', local("index.html").read_text(encoding="utf-8")):
         if not x.startswith(("#", "https:", "http:")):

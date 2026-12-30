@@ -1,0 +1,845 @@
+% QK15 · English A4 print edition. Compile twice with XeLaTeX.
+% Pages 1–16: problems. Pages 17–36: solutions, including the appendix on pages 34–36.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18mm,top=20mm,bottom=19mm,headheight=15pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,adjustbox,fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Quantum computing with Qiskit. Problems, solutions and discussion},pdfauthor={Marzio De Corato and Danilo Bruschi}}
+\setmainfont{Latin Modern Sans}
+\setmonofont[Scale=0.90]{Latin Modern Mono}
+\definecolor{ink}{HTML}{152C42}
+\definecolor{azzurro}{HTML}{115786}
+\definecolor{menta}{HTML}{07615E}
+\definecolor{bordo}{HTML}{6C8A99}
+\definecolor{secondario}{HTML}{324D62}
+\definecolor{fondoA}{HTML}{DFEDF3}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\seriesname}{Student worksheets}
+\newcommand{\folio}{\thepage}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\bfseries\color{azzurro}ARS COMPUTANDI QUANTICA \quad / \quad QK15}
+\fancyhead[R]{\small\bfseries\color{menta}\seriesname}
+\fancyfoot[L]{\small\color{secondario}Marzio De Corato and Danilo Bruschi\quad ·\quad University of Milan}
+\fancyfoot[R]{\small\bfseries\color{azzurro}QK15\quad / \quad \folio}
+\renewcommand{\headrulewidth}{.6pt}
+\renewcommand{\footrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\newcommand{\titleline}[2]{{\bfseries\color{menta}#1\par}\vspace{3pt}{\bfseries\fontsize{20}{23}\selectfont #2\par}\vspace{7pt}}
+\newcommand{\subhead}[1]{\par\addvspace{7pt}{\color{azzurro}\bfseries #1\par}\nobreak}
+\newcommand{\stepitem}[1]{\par\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{menta}\bfseries #1}}
+\newcommand{\entry}[3]{\par\noindent\makebox[33pt][l]{\bfseries\color{menta}#1}#2\hfill\textbf{#3}\par}
+\newsavebox{\sheet}
+\newenvironment{activity}[1]{\clearpage\pdfbookmark[1]{#1}{page.\thepage.activity}%
+\begin{lrbox}{\sheet}\begin{minipage}{\linewidth}\raggedright
+\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+{\end{minipage}\end{lrbox}\typeout{SHEET \thepage: \the\dimexpr\ht\sheet+\dp\sheet\relax}%
+\noindent\makebox[\linewidth][c]{\adjustbox{max totalsize={\linewidth}{.992\textheight}}{\usebox{\sheet}}}\par}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Student worksheets}{problems}
+\titleline{QUANTUM COMPUTING WITH QISKIT \qquad QK01–QK10}{Exercises and laboratory experiments}
+Five guided exercises and ten experiments for individual or group work. No points are assigned. Start with a prediction, run the circuit and use your calculations to interpret the measured counts.
+\par\bigskip
+\subhead{Guided exercises}
+\entry{G01}{From gates to probabilities}{2}
+\vspace{5pt}
+\entry{G02}{The CNOT truth table and the Bell state}{3}
+\vspace{5pt}
+\entry{G03}{Reversible computation and uncomputation}{4}
+\vspace{5pt}
+\entry{G04}{From Deutsch to Deutsch–Jozsa}{5}
+\vspace{5pt}
+\entry{G05}{Hidden strings and constraints over GF(2)}{6}
+\vspace{5pt}
+\bigskip\subhead{Laboratory experiments}
+\entry{L01}{Interference and gate order}{7}
+\vspace{5pt}
+\entry{L02}{A variable-phase interferometer}{8}
+\vspace{5pt}
+\entry{L03}{CNOT direction and correlations}{9}
+\vspace{5pt}
+\entry{L04}{Uncomputation and phase}{10}
+\vspace{5pt}
+\entry{L05}{Compilation cost and correctness}{11}
+\vspace{5pt}
+\entry{L06}{The four Deutsch oracles}{12}
+\vspace{5pt}
+\entry{L07}{Linear and nonlinear functions in Deutsch–Jozsa}{13}
+\vspace{5pt}
+\entry{L08}{Bernstein–Vazirani on all three-bit strings}{14}
+\vspace{5pt}
+\entry{L09}{Periods and samples in two-bit Simon}{15}
+\vspace{5pt}
+\entry{L10}{Rank and period recovery in three-bit Simon}{16}
+\vspace{5pt}
+\bigskip\subhead{Working with the notebooks}
+Use the matching notebook for each activity. Show your calculation, name the basis and record the number of shots. If the measured frequencies differ from your prediction, explain which differences you would expect to see on repeating the experiment.
+
+\begin{activity}{G01 · From gates to probabilities}
+\titleline{GUIDED EXERCISE G01\hfill QK01, QK02}{From gates to probabilities}
+{\large\bfseries Can two circuits have different state vectors yet yield the same frequencies for 0 and 1?\par}\par {\color{menta}\bfseries Objective}\par Compute the state of a qubit after a sequence of gates. Distinguish amplitudes, relative phase, and measurement outcomes.\par {\color{azzurro}\bfseries Review}\par Review X followed by H in QK01 and relative phase in H-Z-H in QK02.\par {\color{secondario}\textbf{Convention}\quad Use one qubit and the ordered basis \(|0\rangle,|1\rangle\).\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Write \(|0\rangle=(1,0)^T\) and the matrices \(H\) and \(Z\). Compute \(H|0\rangle\) and \(ZH|0\rangle\) by hand. Which coefficient changes sign?\par\stepitem{02}Compute both pairs of probabilities \(P(0),P(1)\). Verify that both vectors give \(1/2,1/2\) despite their difference.\par\stepitem{03}Multiply both vectors by \(H\) and compare \(HH|0\rangle\) with \(HZH|0\rangle\). Check with NumPy and \texttt{np.allclose}.\par\stepitem{04}Build four Qiskit circuits using \texttt{H}, \texttt{H-Z}, \texttt{H-H}, and \texttt{H-Z-H}. Compute the state vectors and run each circuit for 32 and 256 shots.\par\stepitem{05}Tabulate the sequences, amplitudes, probabilities, and counts. Explain why the initial measurements cannot distinguish the states and how the final Hadamard makes this possible.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{np.array}, \texttt{@}, \texttt{QuantumCircuit(1)}, \texttt{Statevector.from\_instruction}, \texttt{campiona}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Show the matrix calculations, comment your code, and compare theory with data in a table for both shot counts.\par Briefly explain the difference between relative phase and probability.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}What data can distinguish two states with identical computational basis probabilities?\par \stepitem{02}Why does applying \texttt{h(0)} twice differ from taking two measurements?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{G02 · The CNOT truth table and the Bell state}
+\titleline{GUIDED EXERCISE G02\hfill QK03}{The CNOT truth table and the Bell state}
+{\large\bfseries How can a system with four basis states yield just two correlated outcomes?\par}\par {\color{menta}\bfseries Objective}\par Relate the CNOT matrix to its truth table and to correlations between two qubits.\par {\color{azzurro}\bfseries Review}\par Review the full CNOT table, the Bell state, and the joint distribution in QK03.\par {\color{secondario}\textbf{Convention}\quad Read the measured strings in \(q_1q_0\) order.\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Use the convention \(|q_1q_0\rangle=|ab\rangle\) with \texttt{a=q1} as the control and \texttt{b=q0} as the target. Write \(b'=b\oplus a\).\par\stepitem{02}Complete all four rows of the CNOT table and derive the four columns of matrix \(C\) in the order \(|00\rangle,|01\rangle,|10\rangle,|11\rangle\).\par\stepitem{03}Compute \(C^2\) and check with NumPy. Prepare each input separately with \texttt{x(1)} and \texttt{x(0)}, then apply \texttt{cx(1,0)}.\par\stepitem{04}Prepare \(|00\rangle\) and apply \texttt{h(1)} followed by \texttt{cx(1,0)}. Write the vector after each gate and derive \(P(00),P(01),P(10),P(11)\).\par\stepitem{05}Take 256 measurements, compute \(P(q_0=0\mid q_1=0)\) from the distribution, and add \texttt{x(0)} to study anticorrelation.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{np.eye(4)}, \texttt{np.kron}, \texttt{cx(1,0)}, \texttt{probabilities\_dict}, \texttt{campiona}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Give the CNOT table, its matrix, the Bell state derivation, and a plot of the counts.\par Compare correlation and anticorrelation in writing, using conditional probabilities.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Why does a CNOT alone fail to prepare a Bell state from \(|00\rangle\)?\par \stepitem{02}Can computational basis counts alone demonstrate entanglement?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{G03 · Reversible computation and uncomputation}
+\titleline{GUIDED EXERCISE G03\hfill QK04, QK05}{Reversible computation and uncomputation}
+{\large\bfseries Can a qubit store a temporary value and return to zero while leaving an effect on the controls?\par}\par {\color{menta}\bfseries Objective}\par Use an ancilla and verify that uncomputation erases the temporary value while preserving the phase.\par {\color{azzurro}\bfseries Review}\par Review Toffoli and the compute-phase-uncompute sequence in QK04 and operator checks in QK05.\par {\color{secondario}\textbf{Convention}\quad Write the three qubits in the order \(|q_2q_1q_0\rangle\).\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Prepare three qubits \(q_2=a,q_1=b,q_0=t\). Complete the \((a,b,t)\mapsto(a,b,t\oplus ab)\) table for the \texttt{ccx(2,1,0)} gate with \(t=0\).\par\stepitem{02}Start in \(|000\rangle\) and apply \texttt{h([2,1])}. List the four basis states that occur, each with amplitude \(1/2\).\par\stepitem{03}Apply \texttt{ccx(2,1,0)}, \texttt{z(0)}, and \texttt{ccx(2,1,0)} in order. Calculate the sign change in branch \(a=b=1\) by hand.\par\stepitem{04}Simulate the circuit and verify that qubit \texttt{q0} returns to \(|0\rangle\) with certainty. Compare the final vector with the one obtained by applying a controlled phase to \(q_2,q_1\).\par\stepitem{05}Repeat without the second \texttt{ccx}. Compare the probability of observing \(q_0=1\) before and after uncomputation.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{ccx(2,1,0)}, \texttt{z(0)}, \texttt{cp(np.pi,2,1)}, \texttt{Statevector}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Give vectors before and after each operation, circuits with and without uncomputation, and a numerical comparison of the states.\par Explain what remains in the main register after uncomputation.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Why does \texttt{z(0)} alone leave the immediate ancilla count distribution unchanged?\par \stepitem{02}Which check distinguishes equality of operators from equality of a single output?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{G04 · From Deutsch to Deutsch–Jozsa}
+\titleline{GUIDED EXERCISE G04\hfill QK06, QK07}{From Deutsch to Deutsch–Jozsa}
+{\large\bfseries How can a single quantum query determine a global property of a function?\par}\par {\color{menta}\bfseries Objective}\par Build a reversible oracle and interpret interference for constant and balanced functions.\par {\color{azzurro}\bfseries Review}\par Review the four Deutsch oracles in QK06 and the signs and XOR operation in QK07.\par {\color{secondario}\textbf{Convention}\quad Measure only the input register. Leave the auxiliary target unmeasured.\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}For Deutsch, write the tables for \(f(x)=0\) and \(f(x)=x\) and define the oracle \(U_f|x,y\rangle=|x,y\oplus f(x)\rangle\).\par\stepitem{02}Prepare the target in \(|-\rangle\) using \texttt{x(0); h(0)} and the input in \(|+\rangle\) using \texttt{h(1)}. Apply each oracle, then \texttt{h(1)}.\par\stepitem{03}Predict by hand the bit obtained when measuring only \texttt{q1} and compare with 128 shots.\par\stepitem{04}Extend to two input bits. Compare the constant zero function with \(f(a,b)=a\oplus b\). Use an auxiliary target \(q_0\) and two CNOT gates controlled by \(q_2\) and \(q_1\).\par\stepitem{05}Tabulate the truth table, function class, measured input string, and constant or balanced decision.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{h}, \texttt{x}, \texttt{cx}, \texttt{campiona(qc, [1])}, \texttt{campiona(qc, [1,2])}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Provide truth tables, Deutsch and Deutsch–Jozsa circuits, measurements, and the derivation of the signs.\par Explain the role of the target prepared in \(|-\rangle\).\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Do we read the answer directly from the target?\par \stepitem{02}Does a nonzero Deutsch–Jozsa outcome identify a specific function?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{G05 · Hidden strings and constraints over GF(2)}
+\titleline{GUIDED EXERCISE G05\hfill QK08, QK09, QK10}{Hidden strings and constraints over GF(2)}
+{\large\bfseries When does a measurement reveal the whole string and when does it yield only an equation?\par}\par {\color{menta}\bfseries Objective}\par Distinguish direct identification in Bernstein–Vazirani from the linear constraints in Simon’s algorithm.\par {\color{azzurro}\bfseries Review}\par Review strings 10 and 101 in QK08, two-bit Simon in QK09, and elimination modulo 2 in QK10.\par {\color{secondario}\textbf{Convention}\quad In Simon’s algorithm, distinguish the unknown period \(s\) from the measured string \(y\).\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}For \(s=101\) write \(f_s(x)=s\cdot x\bmod2\) and tabulate all eight inputs. Specify the XOR implemented by the Bernstein–Vazirani oracle.\par\stepitem{02}In Qiskit, prepare three input qubits and a target in \(|-\rangle\). Apply CNOT gates controlled by the 1 bits in \(s\), then the final Hadamards. Read only the inputs.\par\stepitem{03}For two-bit Simon use \(f(x_1x_0)=0\,x_0\). Find the collision pairs and the period \(s\).\par\stepitem{04}Build the four-qubit Simon circuit and take 128 measurements of register A. For each nonzero string \(y\) write the constraint \(y\cdot s=0\) over GF(2).\par\stepitem{05}List all candidates \(s\ne0\). Filter them with the collected constraints and describe what happens if only \(y=00\) occurs.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{cx}, \texttt{h}, \texttt{campiona(qc, [1,2,3])}, \texttt{campiona(qc, [2,3])}, \texttt{\textasciicircum{}}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Give the Bernstein–Vazirani table, circuit, and measured string.\par Give Simon’s collision table, binary constraints, and candidate set.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Why is the Bernstein–Vazirani outcome deterministic on an ideal simulator?\par \stepitem{02}Why does the string \(00\) rule out no candidate in Simon’s algorithm?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{L01 · Interference and gate order}
+\titleline{LABORATORY EXPERIMENT L01\hfill QK01}{Interference and gate order}
+{\large\bfseries Do the sequences \texttt{x(0); h(0)} and \texttt{h(0); x(0)} produce the same state?\par}\par {\color{menta}\bfseries Objective}\par Use circuits to distinguish states with identical computational basis count distributions.\par {\color{azzurro}\bfseries Review}\par Review X, H, the minus state, and counts in QK01.\par {\color{secondario}\textbf{Convention}\quad Compare the state vectors as well as the count dictionaries.\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Predict the state vectors and probabilities of the two circuits.\par\stepitem{02}Build both circuits. Print their state vectors and compare probabilities using 64 and 512 shots.\par\stepitem{03}Add a final Hadamard to each sequence. Repeat the measurements and identify an observable difference.\par\stepitem{04}Tabulate all four sequences and their results. Check the states with NumPy.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{QuantumCircuit}, \texttt{x}, \texttt{h}, \texttt{Statevector}, \texttt{campiona}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Show four circuits and a table of states before and after the last Hadamard.\par Discuss interference, relative phase, and the limits of measuring in a single basis.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Which two states have the same probabilities and different relative phases?\par \stepitem{02}What changes when the number of shots increases from 64 to 512?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{L02 · A variable-phase interferometer}
+\titleline{LABORATORY EXPERIMENT L02\hfill QK02}{A variable-phase interferometer}
+{\large\bfseries In circuit \(H-P(\varphi)-H\), how does \(P(1)\) depend on angle \(\varphi\)?\par}\par {\color{menta}\bfseries Objective}\par Observe how a second Hadamard converts a relative phase into a change in probabilities.\par {\color{azzurro}\bfseries Review}\par Review H-Z-H, the phase gate P, and rotations in QK02.\par {\color{secondario}\textbf{Convention}\quad Express the angle in radians.\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Derive the amplitude of \(|1\rangle\) using the matrix \(P(\varphi)=\operatorname{diag}(1,e^{i\varphi})\).\par\stepitem{02}Choose \(\varphi=0,\pi/3,\pi/2,\pi\) and build the four circuits using \texttt{p(phi,0)}.\par\stepitem{03}For each angle take 256 and 1024 shots. Compare the data with the theoretical probability.\par\stepitem{04}Plot the theoretical probability and the measured frequency. Interpret the variations.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{qc.p(phi,0)}, \texttt{np.exp(1j*phi)}, \texttt{plt.plot}, \texttt{campiona}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Tabulate the angle, theoretical probability, and frequencies.\par Provide a labeled graph and conclusions about the role of interference.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Why does a phase gate acting alone on \(|+\rangle\) leave the squared magnitudes unchanged?\par \stepitem{02}Which angles give deterministic outcomes?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{L03 · CNOT direction and correlations}
+\titleline{LABORATORY EXPERIMENT L03\hfill QK03}{CNOT direction and correlations}
+{\large\bfseries Does reversing a CNOT preserve its truth table?\par}\par {\color{menta}\bfseries Objective}\par Swap the control and target and compare two joint distributions.\par {\color{azzurro}\bfseries Review}\par Review CNOT, Bell states, and the joint distribution in QK03.\par {\color{secondario}\textbf{Convention}\quad Always write strings in \(q_1q_0\) order.\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Prepare all four basis inputs. Test \texttt{cx(1,0)} and \texttt{cx(0,1)} separately and record both tables.\par\stepitem{02}Use \texttt{h(1); cx(1,0)} to produce correlated outcomes. Add \texttt{x(0)} for anticorrelated outcomes.\par\stepitem{03}Sample each state 256 times. Compute the marginals and the conditional probabilities \(P(q_0=0\mid q_1=0)\).\par\stepitem{04}Explain why sampling in the computational basis alone cannot certify entanglement.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{cx(1,0)}, \texttt{cx(0,1)}, \texttt{probabilities\_dict}, \texttt{campiona}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Provide two truth tables and two distribution tables.\par Compare frequencies, marginals, and conditional probabilities.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}How do the two CNOT gates act on \(|10\rangle\)?\par \stepitem{02}How do correlation and entanglement differ?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{L04 · Uncomputation and phase}
+\titleline{LABORATORY EXPERIMENT L04\hfill QK04}{Uncomputation and phase}
+{\large\bfseries What information remains after \texttt{ccx; z; ccx} and what information is erased?\par}\par {\color{menta}\bfseries Objective}\par Measure how restoring an ancilla affects the implementation of a conditional phase.\par {\color{azzurro}\bfseries Review}\par Review the Toffoli gate and the compute-phase-uncompute sequence in QK04.\par {\color{secondario}\textbf{Convention}\quad Compute the state vector before measuring the circuit.\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Prepare \texttt{h([2,1])} with target \(q_0\) in zero. Predict the probability of \(q_0=1\) after the first \texttt{ccx}.\par\stepitem{02}Build one variant with \texttt{ccx; z} and another with \texttt{ccx; z; ccx}. Compare their full states and the marginal of \(q_0\).\par\stepitem{03}Build a reference circuit with \texttt{cp(np.pi,2,1)} on the controls.\par\stepitem{04}Verify that the uncomputed state vector matches the reference. Explain the negative amplitudes.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{ccx(2,1,0)}, \texttt{z(0)}, \texttt{cp}, \texttt{Statevector}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Provide three circuit diagrams, two marginals, and a comparison of the vectors.\par Briefly discuss the role of uncomputation in reversibility.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Does an unmeasured target always remain in zero?\par \stepitem{02}Which numerical check gives stronger evidence than comparing counts alone?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{L05 · Compilation cost and correctness}
+\titleline{LABORATORY EXPERIMENT L05\hfill QK05}{Compilation cost and correctness}
+{\large\bfseries Can circuits with different diagrams and depths implement the same operator?\par}\par {\color{menta}\bfseries Objective}\par Compare a circuit before and after compilation. Assess gate count and functional equivalence separately.\par {\color{azzurro}\bfseries Review}\par Review transpile, operators, and a linear coupling map in QK05.\par {\color{secondario}\textbf{Convention}\quad Specify compiler parameters and the seed. Allow the depth to increase or decrease.\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Build a three-qubit circuit with \texttt{h(2)}, \texttt{cx(2,0)}, and \texttt{cx(0,1)}.\par\stepitem{02}Compile for the \texttt{u,cx} basis with a linear \texttt{coupling\_map} connecting qubits 0, 1, and 2. Compare \texttt{count\_ops} and \texttt{depth}.\par\stepitem{03}Repeat with \texttt{optimization\_level=0} and \texttt{optimization\_level=3}. Identify any SWAP gates and layout changes.\par\stepitem{04}Check operator equivalence with \texttt{Operator.from\_circuit} and \texttt{equiv}, accounting for the final layout.\par\stepitem{05}Compare the measurement outcomes on input \(|000\rangle\). Explain how this check differs from unitary equivalence.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{transpile}, \texttt{count\_ops}, \texttt{depth}, \texttt{Operator.equiv}, \texttt{Operator.from\_circuit}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Provide a table of levels, gates, and depths alongside the compiled circuits.\par Test operator equivalence and interpret the results.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Why is testing a single input vector less rigorous than comparing operators?\par \stepitem{02}Is a compiled circuit necessarily shorter?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{L06 · The four Deutsch oracles}
+\titleline{LABORATORY EXPERIMENT L06\hfill QK06}{The four Deutsch oracles}
+{\large\bfseries How can the algorithm distinguish constant and balanced functions without reconstructing the full table?\par}\par {\color{menta}\bfseries Objective}\par Compare all four Boolean functions of one bit using the same measurement protocol.\par {\color{azzurro}\bfseries Review}\par Review the constant zero and one functions, identity, and complement in QK06.\par {\color{secondario}\textbf{Convention}\quad In the standard circuit, 0 indicates constant and 1 indicates balanced.\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Write the truth tables for \(f_0(x)=0\), \(f_1(x)=1\), \(f_2(x)=x\), and \(f_3(x)=1\oplus x\).\par\stepitem{02}Implement each oracle with no gates, \texttt{x(0)}, \texttt{cx(1,0)}, or both.\par\stepitem{03}Insert each oracle between the preparation \(|+\rangle| - \rangle\) and the final Hadamard on the input. Take 128 shots of \texttt{q1}.\par\stepitem{04}Report \(f(0)\oplus f(1)\) and the measured string for each function. Explain the sign introduced by the target.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{x}, \texttt{h}, \texttt{cx}, \texttt{campiona(qc,[1])}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Provide four truth tables, four circuits, and one table comparing their outcomes.\par Explain the role of global phase for the two constant functions.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Must both constant functions produce the same outcome on the input register?\par \stepitem{02}What distinguishes the full states for the two balanced functions?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{L07 · Linear and nonlinear functions in Deutsch–Jozsa}
+\titleline{LABORATORY EXPERIMENT L07\hfill QK07}{Linear and nonlinear functions in Deutsch–Jozsa}
+{\large\bfseries Does a nonzero Deutsch–Jozsa outcome always give the same string?\par}\par {\color{menta}\bfseries Objective}\par Compare balanced functions with different measurement distributions that yield the same decision.\par {\color{azzurro}\bfseries Review}\par Review the sum of contributions and the balanced three-bit function in QK07.\par {\color{secondario}\textbf{Convention}\quad Use target \(q_0\) and order the inputs as \(q_3q_2q_1\).\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Study the three-bit functions \(f_L(x_2,x_1,x_0)=x_2\oplus x_1\oplus x_0\) and \(f_N(x_2,x_1,x_0)=x_0\oplus(x_2x_1)\).\par\stepitem{02}Use a truth table to verify that both are balanced.\par\stepitem{03}Build two reversible oracles with three inputs and one target. Use \texttt{ccx(3,2,0)} for the nonlinear function.\par\stepitem{04}Prepare \(|-\rangle\) on the target. Apply initial and final Hadamards to the inputs. Take 256 shots of register A alone.\par\stepitem{05}Compare the number of possible outcomes and explain how both functions meet the promise.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{cx}, \texttt{ccx}, \texttt{campiona(qc,[1,2,3])}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Provide two truth tables and two histograms.\par Explain why deciding whether a function is constant or balanced does not reconstruct the entire function.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Which distribution appears for \(f_L\) and which for \(f_N\)?\par \stepitem{02}Which property of every balanced function guarantees that Deutsch–Jozsa works?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{L08 · Bernstein–Vazirani on all three-bit strings}
+\titleline{LABORATORY EXPERIMENT L08\hfill QK08}{Bernstein–Vazirani on all three-bit strings}
+{\large\bfseries Does one ideal query recover each of the eight strings correctly?\par}\par {\color{menta}\bfseries Objective}\par Test the recovery of every three-bit hidden string and diagnose register ordering errors.\par {\color{azzurro}\bfseries Review}\par Review s=10, s=101, and the test over all eight strings in QK08.\par {\color{secondario}\textbf{Convention}\quad The code orders the qubits of A as \(q_3q_2q_1\).\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Write a function that takes a three-bit string \texttt{s} and builds its reversible XOR oracle.\par\stepitem{02}Write another function that takes the oracle and runs Bernstein–Vazirani without reading \texttt{s}.\par\stepitem{03}Repeat for \texttt{000}, \texttt{001}, through \texttt{111}. Measure the input register once and repeat with 128 shots.\par\stepitem{04}Check recovery automatically and explain which qubit corresponds to the leftmost character.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{compose}, \texttt{cx}, \texttt{h}, \texttt{range}, \texttt{format(numero,"03b")}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Tabulate all eight hidden strings and their recovered values.\par Provide an automated check and comment on possible ordering errors.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Why does the procedure also work for \texttt{000}?\par \stepitem{02}Why does the circuit include the target and its Hadamard preparation?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{L09 · Periods and samples in two-bit Simon}
+\titleline{LABORATORY EXPERIMENT L09\hfill QK09}{Periods and samples in two-bit Simon}
+{\large\bfseries How does the measurement distribution change when the period changes from \texttt{10} to \texttt{01}?\par}\par {\color{menta}\bfseries Objective}\par Use an experiment to identify the constraints from Simon’s algorithm and recognize when the sample leaves several possible periods.\par {\color{azzurro}\bfseries Review}\par Review collisions, the marginal of A, and period inference in QK09.\par {\color{secondario}\textbf{Convention}\quad Both examples satisfy Simon’s two-to-one promise.\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Implement the two-bit functions \(f_A(x_1x_0)=0\,x_0\) and \(f_B(x_1x_0)=x_1\,0\). Check the collisions for each.\par\stepitem{02}Run Simon’s protocol on registers \(A=q_3q_2\) and \(B=q_1q_0\). Take 128 shots of A alone.\par\stepitem{03}Determine the allowed strings and verify that the measurements satisfy \(y\cdot s=0\).\par\stepitem{04}Solve the constraints by enumerating candidates \texttt{01}, \texttt{10}, and \texttt{11}. Repeat with one outcome to explore the effect of an insufficient sample.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{cx}, \texttt{h}, \texttt{campiona(qc,[2,3])}, \texttt{\textasciicircum{}}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Provide collision tables, histograms, and sets of candidate periods.\par Explain which rows provide information and which do not.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Why does observing \texttt{00} leave every candidate possible?\par \stepitem{02}Can a single nonzero outcome suffice for two bits?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+
+\begin{activity}{L10 · Rank and period recovery in three-bit Simon}
+\titleline{LABORATORY EXPERIMENT L10\hfill QK10}{Rank and period recovery in three-bit Simon}
+{\large\bfseries How many independent constraints identify a nonzero three-bit period?\par}\par {\color{menta}\bfseries Objective}\par Solve binary constraints from measurements. Distinguish a candidate from a unique solution and recognize insufficient data.\par {\color{azzurro}\bfseries Review}\par Review the four pairs, constraints, and binary elimination in QK10.\par {\color{secondario}\textbf{Convention}\quad Recover the period from constraints over GF(2). A measurement supplies a constraint.\par}
+\par
+\subhead{Guided steps}
+\stepitem{01}Build two three-bit oracles with periods \texttt{101} and \texttt{110} from linear two-to-one functions.\par\stepitem{02}For each oracle verify the four input pairs with identical outputs.\par\stepitem{03}Run Simon with three input and three output qubits. Take 256 shots of register A and tabulate the strings \texttt{y}.\par\stepitem{04}Build the constraint matrix over GF(2). Perform elimination using XOR or enumerate the seven nonzero periods.\par\stepitem{05}Determine what the first nonzero outcome tells you. Compare with all informative measurements together.\par {\small \color{secondario}\textcolor{menta}{\bfseries  Useful commands}\quad \texttt{cx}, \texttt{campiona(qc,[3,4,5])}, XOR in Python, \texttt{np.array}.\par}
+\par
+\medskip\par
+{\color{menta}\bfseries What to submit}\par Give two collision tables, measurement distributions, and reductions of the system.\par Explain how rank determines when the period is unique.\par {\color{secondario}Document your attempts, results, and corrections. Explain any screenshots you include.\par}\medskip{\color{azzurro}\bfseries Discussion questions}\par \stepitem{01}Why do repeated measurements of the same string leave the rank unchanged?\par \stepitem{02}Why is \texttt{000} compatible with every period?\par
+\par
+\vspace{9pt}\subhead{Predictions and observations}
+\textcolor{secondario}{\small Record the predicted probabilities, the shot count and the observed frequencies.}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\vspace{12pt}\textcolor{bordo}{\hrulefill}\par
+\end{activity}
+\clearpage
+\renewcommand{\seriesname}{Instructor solutions}
+\renewcommand{\folio}{\number\numexpr\value{page}-16\relax}
+\pdfbookmark[0]{Worked solutions}{solutions}
+\titleline{QUANTUM COMPUTING WITH QISKIT \qquad QK01–QK10}{Worked solutions}
+\bigskip
+{\Large Five guided exercises and ten laboratory experiments\par}
+\vspace{22mm}
+\subhead{Instructor’s edition}
+The worked examples follow the order of the student worksheets. Each solution develops the calculations by hand, using truth tables, matrix products, measurement distributions or equations modulo two. The appendix answers all thirty discussion questions.\par
+\bigskip
+\subhead{Checking the calculations}
+The fifteen annotated solution notebooks build the circuits, simulate measurements and check the results with assertions. For a probabilistic output, compare observed counts with the predicted distribution. Deterministic outputs allow a direct check of each outcome.\par
+\bigskip
+\subhead{Preparing and reviewing the activities}
+Use the activity code to match each solution to its worksheet and notebook. These notes support preparation and marking. They do not assign scores.
+\clearpage
+\pdfbookmark[1]{Contents}{solutions.contents}
+\titleline{QK15 \qquad INSTRUCTOR SOLUTIONS}{Contents}
+\subhead{Guided exercises}
+\entry{G01}{From gates to probabilities}{3}
+\vspace{5pt}
+\entry{G02}{The CNOT truth table and the Bell state}{4}
+\vspace{5pt}
+\entry{G03}{Reversible computation and uncomputation}{5}
+\vspace{5pt}
+\entry{G04}{From Deutsch to Deutsch–Jozsa}{6}
+\vspace{5pt}
+\entry{G05}{Hidden strings and constraints over GF(2)}{7}
+\vspace{5pt}
+\bigskip\subhead{Laboratory experiments}
+\entry{L01}{Interference and gate order}{8}
+\vspace{5pt}
+\entry{L02}{A variable-phase interferometer}{9}
+\vspace{5pt}
+\entry{L03}{CNOT direction and correlations}{10}
+\vspace{5pt}
+\entry{L04}{Uncomputation and phase}{11}
+\vspace{5pt}
+\entry{L05}{Compilation cost and correctness}{12}
+\vspace{5pt}
+\entry{L06}{The four Deutsch oracles}{13}
+\vspace{5pt}
+\entry{L07}{Linear and nonlinear functions in Deutsch–Jozsa}{14}
+\vspace{5pt}
+\entry{L08}{Bernstein–Vazirani on all three-bit strings}{15}
+\vspace{5pt}
+\entry{L09}{Periods and samples in two-bit Simon}{16}
+\vspace{5pt}
+\entry{L10}{Rank and period recovery in three-bit Simon}{17}
+\vspace{5pt}
+\bigskip\entry{A}{Discussion questions and answers}{18}
+
+\begin{activity}{G01 · From gates to probabilities}
+\titleline{GUIDED EXERCISE G01\hfill QK01, QK02}{From gates to probabilities}
+\subhead{Matrices, amplitudes, and interference}
+Use the basis $\ket0=(1,0)^T$, $\ket1=(0,1)^T$. The gate matrices are
+{\color{menta}\[
+H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]}
+{\color{menta}\bfseries Two distinct states}\par
+{\color{menta}\[
+H\ket0=\tfrac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=\ket+,
+\qquad ZH\ket0=\tfrac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}=\ket-.
+\]}
+Gate $Z$ reverses the sign of the $\ket1$ component. This changes the relative phase and preserves the magnitude of the amplitude.\par
+\par
+\subhead{Computational basis probabilities}
+For state $\alpha\ket0+\beta\ket1$ we have $P(0)=|\alpha|^2$ and $P(1)=|\beta|^2$. Both states give
+{\color{menta}\[P(0)=\left|\frac1{\sqrt2}\right|^2=\frac12,\qquad P(1)=\left|\frac{\pm1}{\sqrt2}\right|^2=\frac12.\]}
+{\color{menta}\bfseries A final Hadamard reveals the phase}\par
+{\color{menta}\[
+HH\ket0=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\ket0,
+\quad HZH\ket0=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1\\-1\end{pmatrix}=\ket1.
+\]}
+Hence $P_{HH}(0)=1$ while $P_{HZH}(1)=1$.\par
+\par
+\subhead{Circuits and counts}
+\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{lcccc} \toprule\rowcolor{fondoA}
+Sequence & amplitude $\ket0$ & amplitude $\ket1$ & $P(0)$ & $P(1)$\\\midrule
+$H$ & $1/\sqrt2$ & $1/\sqrt2$ & $1/2$ & $1/2$\\
+$H\to Z$ (time order) & $1/\sqrt2$ & $-1/\sqrt2$ & $1/2$ & $1/2$\\
+$HH$ & $1$ & $0$ & $1$ & $0$\\
+$HZH$ & $0$ & $1$ & $0$ & $1$\\ \bottomrule
+\end{tabular}\endgroup}}\par
+With $32$ shots the expected counts for the first two circuits are $(16,16)$. With $256$ shots they are $(128,128)$. The last two circuits are deterministic, giving $(32,0)$ and $(0,32)$, or $(256,0)$ and $(0,256)$. Read the actual counts for probabilistic outcomes from the simulator. The solution gives their expected values.\par
+\par
+\subhead{Relative phase and measurement basis}
+A measurement in the $Z$ basis alone cannot distinguish $\ket+$ from $\ket-$. A Hadamard followed by a $Z$ measurement is equivalent to measuring in the $X$ basis. Two consecutive Hadamards implement the unitary operation $H^2=I$. Inserting a measurement would change the experiment.\par
+\par
+\end{activity}
+
+\begin{activity}{G02 · The CNOT truth table and the Bell state}
+\titleline{GUIDED EXERCISE G02\hfill QK03}{The CNOT truth table and the Bell state}
+\subhead{The CNOT truth table and matrix}
+Write $\ket{q_1q_0}=\ket{ab}$ with control $a=q_1$ and target $b=q_0$. Then $b'=b\oplus a$. The full truth table is\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccccl}\toprule\rowcolor{fondoA}  $a$&$b$&$b\oplus a$&Input&Output\\\midrule
+0&0&0&$\ket{00}$&$\ket{00}$\\0&1&1&$\ket{01}$&$\ket{01}$\\1&0&1&$\ket{10}$&$\ket{11}$\\1&1&0&$\ket{11}$&$\ket{10}$\\\bottomrule\end{tabular}\endgroup}}\par
+\par
+\subhead{From outputs to the CNOT matrix}
+The output state vectors form the columns of the matrix.
+{\color{menta}\[
+C=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\qquad
+C^2=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}=I_4.
+\]}
+To prepare input $ab$, apply $X$ to $q_1$ if $a=1$ and to $q_0$ if $b=1$. Then apply \texttt{cx(1,0)}. The notebook checks all four cases separately.\par
+\par
+\subhead{Preparing and transforming a Bell state}
+{\color{menta}\begin{align*}
+\ket{00}&\xrightarrow{H\ \text{on }q_1}\frac{\ket{00}+\ket{10}}{\sqrt2}
+=\frac1{\sqrt2}(1,0,1,0)^T,\\
+&\xrightarrow{\mathrm{CNOT}}\frac{\ket{00}+\ket{11}}{\sqrt2}
+=\frac1{\sqrt2}(1,0,0,1)^T,\\
+&\xrightarrow{X\ \text{on }q_0}\frac{\ket{01}+\ket{10}}{\sqrt2}
+=\frac1{\sqrt2}(0,1,1,0)^T.
+\end{align*}}
+The correlated state has $P(00)=P(11)=1/2$ and $P(01)=P(10)=0$. The anticorrelated state reverses these probabilities. Each qubit retains the marginal distribution $(1/2,1/2)$.\par
+\par
+\subhead{Measurements and conditional probabilities}
+In $256$ shots we expect $128$ occurrences of each allowed string on average. The empirical estimate is $\widehat P(q_0=0\mid q_1=0)=N_{00}/(N_{00}+N_{01})$ when the denominator is nonzero. Its theoretical value is $1$ for the correlated state and $0$ for the anticorrelated state.\par
+{\color{menta}\bfseries Discussion}\par
+CNOT alone leaves $\ket{00}$ unchanged. First use $H$ to create a superposition. Computational basis counts cannot certify entanglement. The classical mixture $\rho=(\ket{00}\!\bra{00}+\ket{11}\!\bra{11})/2$ has the same $Z$ probabilities as the pure Bell state. Use other measurement bases or tomography.\par
+\par
+\end{activity}
+
+\begin{activity}{G03 · Reversible computation and uncomputation}
+\titleline{GUIDED EXERCISE G03\hfill QK04, QK05}{Reversible computation and uncomputation}
+\subhead{Reversible computation on three qubits}
+Label the qubits $\ket{q_2q_1q_0}=\ket{abt}$ with ancilla $t$. The Toffoli gate computes $t'=t\oplus ab$. For $t=0$ we obtain\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{cccc}\toprule\rowcolor{fondoA}  $a$&$b$&before&after $\mathrm{CCX}$\\\midrule
+0&0&$\ket{000}$&$\ket{000}$\\0&1&$\ket{010}$&$\ket{010}$\\1&0&$\ket{100}$&$\ket{100}$\\1&1&$\ket{110}$&$\ket{111}$\\\bottomrule\end{tabular}\endgroup}}\par
+\par
+\subhead{Intermediate states and signs}
+Applying $H$ to the controls gives
+{\color{menta}\[\ket{\psi_0}=\frac{\ket{000}+\ket{010}+\ket{100}+\ket{110}}2.\]}
+The first \texttt{ccx(2,1,0)} changes only $\ket{110}$ into $\ket{111}$.
+{\color{menta}\[\ket{\psi_1}=\tfrac12(\ket{000}+\ket{010}+\ket{100}+\ket{111}).\]}
+Applying $Z$ to $q_0$ reverses the sign of the branch with $t=1$.
+{\color{menta}\[\ket{\psi_2}=\tfrac12(\ket{000}+\ket{010}+\ket{100}-\ket{111}).\]}
+The second Toffoli restores the target and preserves the phase.
+{\color{menta}\[\boxed{\ket{\psi_3}=\tfrac12(\ket{000}+\ket{010}+\ket{100}-\ket{110}).}\]}
+\par
+\subhead{Measurements and comparison with a controlled phase}
+Without the second Toffoli, $P(q_0=1)=|{-1/2}|^2=1/4$. After uncomputation, $P(q_0=1)=0$. The final states of \texttt{ccx; z; ccx} and \texttt{cp(pi,2,1)} coincide for the initial input with $t=0$ because both apply $(-1)^{ab}$ to the controls. Agreement on that input cannot establish equivalence over the full eight-dimensional space. For $t=1$ the full sequence adds a sign that depends on $t$.\par
+\par
+\subhead{State and operator equivalence}
+$Z$ changes the phase of the $t=1$ branch, leaving $P(t)$ unchanged because the squared magnitudes stay fixed. Operator equivalence requires checking every matrix column, for example with \texttt{Operator(...).equiv(...)}. A single state checks only one output.\par
+\par
+\end{activity}
+
+\begin{activity}{G04 · From Deutsch to Deutsch–Jozsa}
+\titleline{GUIDED EXERCISE G04\hfill QK06, QK07}{From Deutsch to Deutsch–Jozsa}
+\subhead{Deutsch with one input}
+The reversible oracle acts as $U_f\ket{x,y}=\ket{x,y\oplus f(x)}$. The two functions have the following values.\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccccc}\toprule\rowcolor{fondoA}  $x$&$f_0(x)=0$&$f_{\mathrm{id}}(x)=x$&class $f_0$&class $f_{\mathrm{id}}$\\\midrule 0&0&0&constant&balanced\\1&0&1&constant&balanced\\\bottomrule\end{tabular}\endgroup}}\par
+The target is $\ket-=(\ket0-\ket1)/\sqrt2$. Since $X\ket-=-\ket-$, we obtain
+{\color{menta}\[
+U_f(\ket{x}\ket-)=(-1)^{f(x)}\ket{x}\ket-.
+\]}
+The initial input $\ket+$ becomes $\big(\ket0+(-1)^{f(1)\oplus f(0)}\ket1\big)/\sqrt2$ up to a global phase. The final $H$ produces $\ket0$ for the constant function and $\ket1$ for $f(x)=x$. Under ideal noiseless conditions the $128$ input measurements yield $\{0:128\}$ and $\{1:128\}$, respectively.\par
+\par
+\subhead{Deutsch–Jozsa with two inputs}
+Define $f_C(a,b)=0$ and $f_X(a,b)=a\oplus b$. Their truth tables are\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  $ab$&$f_C$&$f_X$\\\midrule 00&0&0\\01&0&1\\10&0&1\\11&0&0\\\bottomrule\end{tabular}\endgroup}}\par With target $q_0$ in $\ket-$ and inputs $q_2q_1$ in $\ket{++}$, implement XOR with \texttt{cx(2,0)} and \texttt{cx(1,0)}. After the final Hadamards the amplitude of string $y$ is
+{\color{menta}\[A_f(y)=\tfrac14\sum_{a,b\in\{0,1\}}(-1)^{f(a,b)+a y_1+b y_0}.\]}
+If $f_C=0$, only $y=00$ has amplitude $1$. If $f_X=a\oplus b$, only $y=11$ has a nonzero sum, giving $A_{f_X}(11)=1$. Under the promise, output $00$ means constant and a nonzero output means balanced.\par
+\par
+\subhead{Classifying functions in Deutsch and Deutsch–Jozsa}
+\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{llll}\toprule\rowcolor{fondoA}  Experiment&Function values&class&input result\\\midrule Deutsch $f=0$&$(0,0)$&constant&$0$\\Deutsch $f=x$&$(0,1)$&balanced&$1$\\DJ $f=0$&$(0,0,0,0)$&constant&$00$\\DJ $f=a\oplus b$&$(0,1,1,0)$&balanced&$11$\\\bottomrule\end{tabular}\endgroup}}\par
+Interference reveals a global property without reconstructing the full table. Preparing the target in $\ket-$ enables phase kickback in this method.\par
+\par
+\end{activity}
+
+\begin{activity}{G05 · Hidden strings and constraints over GF(2)}
+\titleline{GUIDED EXERCISE G05\hfill QK08, QK09, QK10}{Hidden strings and constraints over GF(2)}
+\subhead{String recovery with Bernstein–Vazirani}
+For $s=101$ and $x=x_2x_1x_0$ define $f_s(x)=s\cdot x\bmod2=x_2\oplus x_0$. The full table is\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccccccccc}\toprule\rowcolor{fondoA}  $x$&000&001&010&011&100&101&110&111\\\midrule $f_s(x)$&0&1&0&1&1&0&1&0\\\bottomrule\end{tabular}\endgroup}}\par
+In the four-qubit circuit, $q_3q_2q_1$ are inputs and $q_0$ is the target in $\ket-$. The oracle uses \texttt{cx(3,0)} and \texttt{cx(1,0)}. The target introduces the sign $(-1)^{s\cdot x}$. The final Hadamards concentrate the amplitude on the single string $y=s=101$. Thus $P(101)=1$ and 128 ideal shots yield 128 copies of $101$.\par
+\par
+\subhead{From a collision to a constraint in two-bit Simon}
+The function $f(x_1x_0)=0\,x_0$ gives\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{cccccc}\toprule\rowcolor{fondoA}  $x$&00&01&10&11\\\midrule $f(x)$&00&01&00&01\\\bottomrule\end{tabular}\endgroup}}\par
+The collisions are $(00,10)$ and $(01,11)$. Both have $x\oplus x'=10$, so the period is $s=10$. Simon’s promise constrains measurement $y=y_1y_0$ as follows.
+{\color{menta}\[y\cdot s=y_1s_1\oplus y_0s_0=y_1=0.\]}
+The allowed strings are $y=00$ and $01$, each with probability $1/2$. In $128$ shots we expect $64$ counts per string on average.\par
+\par
+\subhead{Filtering candidates with limited data}
+The initial nonzero candidates are $\{01,10,11\}$. Row $y=01$ imposes $s_0=0$, leaving only $10$. Row $y=00$ gives $0=0$ and rules out nothing. In the ideal case Bernstein–Vazirani returns $s$ directly. Simon’s algorithm returns one or more equations that constrain $s$.\par
+{\color{menta}\bfseries Discussion}\par
+A single ideal query suffices for Bernstein–Vazirani because the search is restricted to binary linear functions. A zero or repeated value of $y$ in Simon’s algorithm leaves the rank unchanged. We need independent equations. In two bits one nonzero constraint suffices.\par
+\par
+\end{activity}
+
+\begin{activity}{L01 · Interference and gate order}
+\titleline{LABORATORY EXPERIMENT L01\hfill QK01}{Interference and gate order}
+\subhead{Matrix products for both orders of X and H}
+Qiskit lists operations in chronological order. Thus \texttt{x(0); h(0)} corresponds to $HX\ket0$ and \texttt{h(0); x(0)} corresponds to $XH\ket0$.
+{\color{menta}\[
+HX\ket0=H\ket1=\frac{\ket0-\ket1}{\sqrt2}=\ket-.\]\[
+XH\ket0=X\ket+=\ket+.
+\]}
+The vectors differ, yet both circuits give $P(0)=P(1)=1/2$.\par
+\par
+\subhead{Adding the final Hadamard}
+{\color{menta}\[
+HHX\ket0=\ket1,\qquad HXH\ket0=\ket0.
+\]}
+The four sequences give the following results.\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{lcccc}\toprule\rowcolor{fondoA}  Gate order&$\alpha$&$\beta$&$P(0)$&$P(1)$\\\midrule
+$X,H$&$1/\sqrt2$&$-1/\sqrt2$&$1/2$&$1/2$\\
+$H,X$&$1/\sqrt2$&$1/\sqrt2$&$1/2$&$1/2$\\
+$X,H,H$&$0$&$1$&$0$&$1$\\
+$H,X,H$&$1$&$0$&$1$&$0$\\\bottomrule\end{tabular}\endgroup}}\par
+With $64$ shots the first two circuits have expected counts $(32,32)$. With $512$ shots they have $(256,256)$. The final cases are deterministic. The notebook compares the counts observed in the sampler with these expectations.\par
+\par
+\subhead{Detecting relative phase with the final Hadamard}
+NumPy matrix products verify the amplitude vectors for all four sequences. The final Hadamard makes the relative phase measurable. The two gate orders produce distinct states even though initial computational basis measurements cannot distinguish them.\par
+\par
+\end{activity}
+
+\begin{activity}{L02 · A variable-phase interferometer}
+\titleline{LABORATORY EXPERIMENT L02\hfill QK02}{A variable-phase interferometer}
+\subhead{Probabilities in the interferometer}
+Set $P(\varphi)=\operatorname{diag}(1,e^{i\varphi})$. The state evolves as follows.
+{\color{menta}\begin{align*}
+\ket0&\xrightarrow{H}\frac{\ket0+\ket1}{\sqrt2}
+\xrightarrow{P(\varphi)}\frac{\ket0+e^{i\varphi}\ket1}{\sqrt2}\\
+&\xrightarrow{H}\frac{1+e^{i\varphi}}2\ket0+\frac{1-e^{i\varphi}}2\ket1.
+\end{align*}}
+For the $\ket1$ component we obtain
+{\color{menta}\begin{align*}
+P(1)&=\left|\frac{1-e^{i\varphi}}2\right|^2
+=\frac{(1-\cos\varphi)^2+\sin^2\varphi}4\\
+&=\frac{2-2\cos\varphi}4
+=\boxed{\frac{1-\cos\varphi}2=\sin^2(\varphi/2)}.
+\end{align*}}
+Similarly, $P(0)=(1+\cos\varphi)/2$.\par
+\par
+\subhead{Predicted probabilities and expected counts}
+\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccccc}\toprule\rowcolor{fondoA}  $\varphi$&$P(1)$&expected /256&expected /1024&$P(0)$\\\midrule
+$0$&0&0&0&1\\$\pi/3$&$1/4$&64&256&$3/4$\\$\pi/2$&$1/2$&128&512&$1/2$\\$\pi$&1&256&1024&0\\\bottomrule\end{tabular}\endgroup}}\par
+The table gives mean counts. Run the notebook for observed counts. Under ideal binomial sampling the standard deviation of the frequency is $\sqrt{P(1)(1-P(1))/N}$. For $P(1)=1/2$ this gives about $0.0313$ at $N=256$ and $0.0156$ at $N=1024$.\par
+\par
+\subhead{Observed frequencies and the interference curve}
+The notebook overlays the $\sin^2(\varphi/2)$ curve with observed frequencies for $256$ and $1024$ shots. The intermediate phase preserves the squared magnitudes $1/2,1/2$. The final Hadamard converts relative phase into interference. More shots generally reduce statistical fluctuations. Individual results can still differ from theory.\par
+\par
+\end{activity}
+
+\begin{activity}{L03 · CNOT direction and correlations}
+\titleline{LABORATORY EXPERIMENT L03\hfill QK03}{CNOT direction and correlations}
+\subhead{CNOT in both directions}
+Always use the order $q_1q_0=ab$. The first CNOT implements $(a,b)\mapsto(a,b\oplus a)$ and the second implements $(a,b)\mapsto(a\oplus b,b)$.\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  Input&\texttt{cx(1,0)}&\texttt{cx(0,1)}\\\midrule 00&00&00\\01&01&11\\10&11&10\\11&10&01\\\bottomrule\end{tabular}\endgroup}}\par
+For example, $\ket{10}$ becomes $\ket{11}$ in the first case and remains $\ket{10}$ in the second. Swapping the control and target changes the operation.\par
+\par
+\subhead{Correlated and anticorrelated states}
+{\color{menta}\[
+\ket{\Phi^+}=\tfrac1{\sqrt2}(\ket{00}+\ket{11}),\qquad
+\ket{\Psi^+}=\tfrac1{\sqrt2}(\ket{01}+\ket{10}).
+\]}
+For $\ket{\Phi^+}$ we have $P(00)=P(11)=1/2$, and for $\ket{\Psi^+}$ we have $P(01)=P(10)=1/2$. Both have marginals $P(q_1=0)=P(q_0=0)=1/2$.\par
+{\color{menta}\bfseries Conditional probabilities and sample estimates}\par
+{\color{menta}\[
+P(q_0=0\mid q_1=0)=\frac{P(00)}{P(00)+P(01)}
+=\begin{cases}1&\Phi^+\\0&\Psi^+.\end{cases}
+\]}
+In $256$ measurements we expect $128$ occurrences of each allowed string on average. The notebook also computes the frequencies and the estimate $\widehat P=N_{00}/(N_{00}+N_{01})$.\par
+\par
+\subhead{Z-basis correlations and entanglement}
+For a pure state, the coefficient matrix of $\ket{\Phi^+}$ is $\operatorname{diag}(1,1)/\sqrt2$ with determinant $1/2\ne0$. Hence it cannot factor as $\ket u\otimes\ket v$. Yet the same $Z$ distribution arises from a classical mixture of $00$ and $11$. To certify entanglement experimentally, use additional measurement bases or an entanglement criterion. The $Z$ counts alone are insufficient.\par
+\par
+\end{activity}
+
+\begin{activity}{L04 · Uncomputation and phase}
+\titleline{LABORATORY EXPERIMENT L04\hfill QK04}{Uncomputation and phase}
+\subhead{The state before computing the auxiliary bit}
+With $q_2=a$, $q_1=b$, $q_0=t$, the target starts in $0$ and
+{\color{menta}\[\ket{\psi_0}=\tfrac12(\ket{000}+\ket{010}+\ket{100}+\ket{110}).\]}
+The first Toffoli changes only $110$ to $111$. Therefore $P(t=1)=|1/2|^2=1/4$.\par
+\par
+\subhead{Final state with and without target restoration}
+Without uncomputation ($\mathrm{CCX};Z$), the result is
+{\color{menta}\[\ket{\psi_{\mathrm{without}}}=\tfrac12(\ket{000}+\ket{010}+\ket{100}-\ket{111}),\qquad P(t=1)=1/4.\]}
+With uncomputation ($\mathrm{CCX};Z;\mathrm{CCX}$), we obtain
+{\color{menta}\[\ket{\psi_{\mathrm{with}}}=\tfrac12(\ket{000}+\ket{010}+\ket{100}-\ket{110}),\qquad P(t=1)=0.\]}
+The full vector shows that the negative sign survives when the target returns to zero.\par
+\par
+\subhead{Reference circuit and test}
+Prepare $\ket{\psi_0}$ and apply $CP(\pi)$ to $q_2,q_1$. This introduces $e^{i\pi}=-1$ when $a=b=1$ and yields exactly $\ket{\psi_{\mathrm{with}}}$. The notebook uses \texttt{np.allclose} to check vector equality on the prepared state. This does not establish that $\mathrm{CCX}\,Z_t\,\mathrm{CCX}$ and $CP(\pi)$ agree as operators for arbitrary $t$. For $t=1$ the target contributes an additional sign.\par
+\par
+\subhead{The role of uncomputation}
+The computation writes $ab$ to $t$. Gate $Z$ encodes the value as phase $(-1)^{ab}$. Uncomputation erases the temporary value. Gate $Z$ alone preserves $P(t=1)$ because the squared magnitudes are unchanged. Reversing the computation reveals the difference.\par
+\par
+\end{activity}
+
+\begin{activity}{L05 · Compilation cost and correctness}
+\titleline{LABORATORY EXPERIMENT L05\hfill QK05}{Compilation cost and correctness}
+\subhead{Logical circuit and reference state}
+On register $\ket{q_2q_1q_0}$ apply $H(q_2)$, $CX(q_2,q_0)$, and $CX(q_0,q_1)$ in that order. Starting from $\ket{000}$ we obtain
+{\color{menta}\[
+\ket{000}\xrightarrow{H_2}\tfrac{\ket{000}+\ket{100}}{\sqrt2}
+\xrightarrow{CX_{2,0}}\tfrac{\ket{000}+\ket{101}}{\sqrt2}
+\xrightarrow{CX_{0,1}}\boxed{\tfrac{\ket{000}+\ket{111}}{\sqrt2}}.
+\]}
+Measurement in the $Z$ basis gives $P(000)=P(111)=1/2$. The other six strings have zero probability. With $256$ shots we expect $128$ occurrences of each allowed string on average.\par
+\par
+\subhead{Compilation for a linear topology}
+The required basis is $\{u,cx\}$ with links between $0\leftrightarrow1\leftrightarrow2$. The CNOT between $q_2$ and $q_0$ requires routing, for example by adjusting the layout, adding CNOT gates, or decomposing SWAP gates. A SWAP can use three CNOT gates. The SWAP count and final depth depend on the transpiler and optimization level.\par
+{\color{menta}\bfseries Data to collect in the notebook}\par
+For the original circuit and levels $0$ and $3$, report the diagram, \texttt{count\_ops()}, \texttt{depth()}, initial and final layouts where defined, and any routing gates. A SWAP can decompose into $u,cx$. Inspect the mappings as well as gate names.\par
+\par
+\subhead{Comparing operators and layouts}
+Let $U$ denote the logical unitary and $U_{\mathrm{comp}}$ the compiled unitary in logical order. Check $U_{\mathrm{comp}}\simeq U$, where $\simeq$ allows a global phase. In Qiskit use \texttt{Operator(qc).equiv(Operator.from\_circuit(compilato))}. The \texttt{from\_circuit} method accounts for recorded layouts. Comparing physical and logical columns directly can incorrectly flag a valid compilation.\par
+\par
+\subhead{Limits of count comparisons and tests of operator equivalence}
+The notebook samples $\ket{000}$ in both the original and the compiled circuit, restoring logical order. Both should yield the distribution $(P(000),P(111))=(1/2,1/2)$. Agreement of these measurements cannot establish $U_{\mathrm{comp}}\simeq U$ on all inputs. Compare the full unitaries to go beyond a single vector and measurement basis.\par
+\par
+\end{activity}
+
+\begin{activity}{L06 · The four Deutsch oracles}
+\titleline{LABORATORY EXPERIMENT L06\hfill QK06}{The four Deutsch oracles}
+\subhead{Tables for all four functions}
+\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{lcccc}\toprule\rowcolor{fondoA}  $f(x)$&$f(0)$&$f(1)$&$f(0)\oplus f(1)$&class\\\midrule
+$f_0=0$&0&0&0&constant\\$f_1=1$&1&1&0&constant\\$f_2=x$&0&1&1&balanced\\$f_3=1\oplus x$&1&0&1&balanced\\\bottomrule\end{tabular}\endgroup}}\par
+In order, the oracles apply the identity, $X$ on the target, CNOT from input to target, and $X$ on the target followed by CNOT. In the last case the two gates commute.\par
+\par
+\subhead{Phase kickback and the output bit}
+Prepare the target in $\ket-=(\ket0-\ket1)/\sqrt2$ so that $X\ket-=-\ket-$. Just after the oracle, the joint state is
+{\color{menta}\[\ket{\psi_f}=\tfrac1{\sqrt2}\big[(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1\big]\otimes\ket-.\]}
+After the Hadamard, the coefficient of $\ket0$ is
+{\color{menta}\[\alpha_0=\tfrac{(-1)^{f(0)}+(-1)^{f(1)}}2,\]}
+and the coefficient of $\ket1$ is
+{\color{menta}\[\alpha_1=\tfrac{(-1)^{f(0)}-(-1)^{f(1)}}2.\]}
+Equal values of $f$ give $0$ with certainty. Different values give $1$. The two constant functions yield states that differ by the global phase $-1$. The same holds for the two balanced functions.\par
+\par
+\subhead{Ideal measurements}
+\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{lccc}\toprule\rowcolor{fondoA}  Function&class&measured input&counts in 128 shots\\\midrule
+$0$&constant&0&$\{0:128\}$\\$1$&constant&0&$\{0:128\}$\\$x$&balanced&1&$\{1:128\}$\\$1\oplus x$&balanced&1&$\{1:128\}$\\\bottomrule\end{tabular}\endgroup}}\par
+{\color{menta}\bfseries Discussion}\par
+Under the promise, the algorithm decides whether the function is constant or balanced without reading its full table. Global phase leaves measurements unchanged. The relative phase of the two input branches determines interference after the final Hadamard. Without $\ket-$ the XOR oracle would not give the same simple sign $(-1)^{f(x)}$.\par
+\par
+\end{activity}
+
+\begin{activity}{L07 · Linear and nonlinear functions in Deutsch–Jozsa}
+\titleline{LABORATORY EXPERIMENT L07\hfill QK07}{Linear and nonlinear functions in Deutsch–Jozsa}
+\subhead{Checking the truth tables}
+Consider $f_L(x_2,x_1,x_0)=x_2\oplus x_1\oplus x_0$ and $f_N(x_2,x_1,x_0)=x_0\oplus(x_2x_1)$.\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccc|ccc|ccc}\toprule\rowcolor{fondoA}  $x$&$f_L(x)$&$f_N(x)$&$x$&$f_L(x)$&$f_N(x)$&$x$&$f_L(x)$&$f_N(x)$\\\midrule
+000&0&0&001&1&1&010&1&0\\
+011&0&1&100&1&0&101&0&1\\
+110&0&1&111&1&0& & & \\\bottomrule\end{tabular}\endgroup}}\par
+Each function takes the value 0 four times and 1 four times. Both are balanced. For $f_N$, holding $x_2,x_1$ fixed while flipping $x_0$ exchanges 0 and 1.\par
+\par
+\subhead{Oracles and interference sums}
+Prepare target $q_0$ in $\ket-$ and the three inputs $q_3q_2q_1$ in $\ket{+++}$. The oracle for $f_L$ uses a CNOT from each input. For $f_N$ it uses a CNOT from $q_1$ and the Toffoli \texttt{ccx(3,2,0)}. After the final Hadamards, the amplitude of input string $y$ is
+{\color{menta}\[A(y)=\frac18\sum_{x\in\{0,1\}^3}(-1)^{f(x)+x\cdot y}.\]}
+For $f_L$ we have $f_L=x\cdot111$. Hence $A(111)=1$ and all other amplitudes vanish. For $f_N=x_0\oplus x_2x_1$ the sum over $x_0$ cancels terms with $y_0=0$. For $y_0=1$ it leaves
+{\color{menta}\[A(y_2y_1 1)=\tfrac14\sum_{x_2,x_1}(-1)^{x_2x_1+x_2y_2+x_1y_1}.\]}
+The four sums are $+2,+2,+2,-2$ for $y_2y_1=00,01,10,11$, so the corresponding amplitudes are $+1/2,+1/2,+1/2,-1/2$.\par
+\par
+\subhead{Comparing the predicted distributions}
+\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  Function&possible outcomes&probability\\\midrule $f_L$&111&1\\$f_N$&001, 011, 101, 111&$1/4$ each\\\bottomrule\end{tabular}\endgroup}}\par
+With 256 shots, the first case gives 256 occurrences of $111$. The second gives 64 on average for each of four strings. Both have $P(000)=0$ and are correctly classified as balanced. The nonzero outcome can differ from one run to the next.\par
+{\color{menta}\bfseries Discussion}\par
+Deutsch–Jozsa determines a global property without reconstructing the truth table. The nonlinear example shows that outcomes other than $000$ can span several strings while satisfying the promise.\par
+\par
+\end{activity}
+
+\begin{activity}{L08 · Bernstein–Vazirani on all three-bit strings}
+\titleline{LABORATORY EXPERIMENT L08\hfill QK08}{Bernstein–Vazirani on all three-bit strings}
+\subhead{The ideal Bernstein–Vazirani distribution}
+String $s=s_2s_1s_0$ defines $f_s(x)=s\cdot x\bmod2=s_2x_2\oplus s_1x_1\oplus s_0\,x_0$. The four-qubit oracle implements $U_s\ket{x,b}=\ket{x,b\oplus f_s(x)}$. Preparing target $q_0$ in $\ket-$ gives the input register the factor $(-1)^{s\cdot x}$.\par
+{\color{menta}\bfseries Computing the final amplitudes}\par
+After a Hadamard on each of the three inputs,
+{\color{menta}\[A_s(y)=\frac18\sum_{x\in\{0,1\}^3}(-1)^{s\cdot x+x\cdot y}
+=\frac18\sum_x(-1)^{(s\oplus y)\cdot x}=\begin{cases}1&y=s,\\0&y\ne s.\end{cases}\]}
+When $s\oplus y$ is nonzero, terms in the sum cancel in pairs. The ideal distribution is deterministic and always yields $s$.\par
+\par
+\subhead{Checking all eight three-bit strings}
+\par\noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{lcccccccc}\toprule\rowcolor{fondoA}  Hidden string&000&001&010&011&100&101&110&111\\\midrule Recovered string&000&001&010&011&100&101&110&111\\\bottomrule\end{tabular}\endgroup}}\par
+One ideal shot yields $s$ once. With 128 shots we obtain 128 copies of $s$. The notebook builds eight distinct oracles. Function \texttt{interroga(oracle)} receives only the oracle circuit and never reads string $s$. Recovery therefore proceeds without direct access to the hidden variable.\par
+\par
+\subhead{Bit order and target preparation}
+In register $A=q_3q_2q_1$ the leftmost character of $s$ corresponds to control $q_3$, the middle character to $q_2$, and the rightmost to $q_1$. For $s=000$ the oracle is the identity and the final Hadamards correctly yield $000$. The target state $\ket-$ enables phase kickback. Without this preparation the XOR would not directly encode relative phase, and the final Hadamards would not recover $s$ in the same way.\par
+\par
+\end{activity}
+
+\begin{activity}{L09 · Periods and samples in two-bit Simon}
+\titleline{LABORATORY EXPERIMENT L09\hfill QK09}{Periods and samples in two-bit Simon}
+\subhead{Two oracles with different periods}
+Let $f_A(x_1x_0)=0\,x_0$ and $f_B(x_1x_0)=x_1\,0$. Their tables are\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  Input $x$&$f_A(x)$&$f_B(x)$\\\midrule 00&00&00\\01&01&00\\10&00&10\\11&01&10\\\bottomrule\end{tabular}\endgroup}}\par
+For $f_A$, collisions $(00,10)$ and $(01,11)$ give $s_A=10$. For $f_B$, collisions $(00,01)$ and $(10,11)$ give $s_B=01$. Every output in the image has exactly two preimages. Both functions meet Simon’s promise.\par
+\par
+\subhead{Measuring the register and identifying allowed strings}
+Simon’s circuit prepares $A=q_3q_2$ in superposition, applies the reversible oracle to $B=q_1q_0$, and applies the final Hadamards to $A$. Measure only A. Its output satisfies
+{\color{menta}\[y\cdot s=y_1s_1\oplus y_0s_0=0.\]}
+The resulting distributions are\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  period&allowed $y$&probability per string\\\midrule $10$&$00,01$&$1/2$\\$01$&$00,10$&$1/2$\\\bottomrule\end{tabular}\endgroup}}\par
+In $128$ shots we expect 64 occurrences of each allowed string on average. The notebook lists the impossible strings and reports the actual sampler counts.\par
+\par
+\subhead{Candidates consistent with the constraints}
+Initially $s\in\{01,10,11\}$. Outcome $y=00$ gives $0=0$ and leaves all three candidates. For $f_A$, string $y=01$ imposes $s_0=0$ and leaves only $10$. For $f_B$, outcome $y=10$ imposes $s_1=0$ and leaves only $01$. In this two-bit case one nonzero measurement determines the period. A zero measurement alone is insufficient.\par
+{\color{menta}\bfseries Discussion}\par
+The two-to-one promise gives collisions with a fixed XOR difference. Measuring register A yields a vector orthogonal to the period over $GF(2)$. The result need not equal the period. Repeated occurrences of $00$ provide no new information and rule out no candidate.\par
+\par
+\end{activity}
+
+\begin{activity}{L10 · Rank and period recovery in three-bit Simon}
+\titleline{LABORATORY EXPERIMENT L10\hfill QK10}{Rank and period recovery in three-bit Simon}
+\subhead{Functions and the four collision pairs}
+Define the functions
+{\color{menta}\[f_{101}(x_2x_1x_0)=(x_2\oplus x_0,\;x_1,\;0),\quad
+f_{110}(x_2x_1x_0)=(x_2\oplus x_1,\;x_0,\;0).\]}The tables are\par \noindent\makebox[\linewidth][c]{\adjustbox{max width=.99\linewidth}{\begingroup\renewcommand{\arraystretch}{1.07}\setlength{\tabcolsep}{6pt}\arrayrulecolor{bordo}\small\begin{tabular}{ccc}\toprule\rowcolor{fondoA}  $x$&$f_{101}(x)$&$f_{110}(x)$\\\midrule
+000&000&000\\001&100&010\\010&010&100\\011&110&110\\100&100&100\\101&000&110\\110&110&000\\111&010&010\\\bottomrule\end{tabular}\endgroup}}\par For $s=101$ the pairs are $(000,101)$, $(001,100)$, $(010,111)$, $(011,110)$. For $s=110$ they are $(000,110)$, $(001,111)$, $(010,100)$, $(011,101)$. In each pair $x\oplus x'=s$. The four outputs are distinct, so the oracles satisfy the two-to-one promise.\par
+\par
+\subhead{Measurement constraints}
+With three qubits in A and three in B, the final Hadamards on A give $y$ satisfying $y\cdot s=0\pmod2$. Thus
+{\color{menta}\[
+\begin{array}{ll}
+s=101:&y_2\oplus y_0=0,\quad y\in\{000,010,101,111\},\\
+s=110:&y_2\oplus y_1=0,\quad y\in\{000,001,110,111\}.
+\end{array}
+\]}
+Each allowed string has probability $1/4$. In $256$ shots we expect 64 occurrences per string on average. Read the actual simulated counts in the notebook.\par
+\par
+\subhead{Gaussian elimination using XOR over GF(2)}
+For $s=101$ choose two independent informative rows, for example $y^{(1)}=010$ and $y^{(2)}=101$.
+{\color{menta}\[
+\begin{pmatrix}0&1&0\\1&0&1\end{pmatrix}
+\begin{pmatrix}s_2\\s_1\\s_0\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}
+\pmod2\ \Longrightarrow\  s_1=0,\ s_2\oplus s_0=0.
+\]}
+Of the solutions $000$ and $101$, the nonzero period is $101$. For $s=110$ choose $y^{(1)}=001$ and $y^{(2)}=110$.
+{\color{menta}\[
+\begin{pmatrix}0&0&1\\1&1&0\end{pmatrix}
+\begin{pmatrix}s_2\\s_1\\s_0\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}
+\pmod2\ \Longrightarrow\  s_0=0,\ s_2\oplus s_1=0.
+\]}
+Of $000$ and $110$, select $110$. Elimination uses row exchanges and row addition by XOR. The notebook shows these operations and checks the rank.\par
+\par
+\subhead{Sample rank and compatible periods}
+One nonzero row in three unknowns has rank 1 and a two-dimensional kernel, leaving $2^2-1=3$ nonzero candidate periods. Two independent rows have rank 2 and leave $2^{3-2}-1=1$ candidate. Row $000$ and repeated rows leave the rank unchanged and cannot establish uniqueness on their own.\par
+{\color{menta}\bfseries Discussion}\par
+The solution space has dimension $3-r$ at rank $r$. Identifying the period requires $r=2$. Repeated strings add no independent equation and leave the solution space unchanged. String $000$ satisfies $000\cdot s=0$ for every $s$, so it is always compatible and uninformative.\par
+\par
+\end{activity}
+\clearpage
+\renewcommand{\seriesname}{Discussion questions and answers}
+\pdfbookmark[0]{Discussion questions and answers}{discussion}
+\begin{activity}{G01 to G05}
+\titleline{APPENDIX \quad / \quad G01–G05}{Discussion questions and answers}
+\subhead{G01\quad From gates to probabilities}
+{\color{azzurro}\bfseries What data can distinguish two states with identical computational basis probabilities?}\par A final Hadamard reveals the relative sign in the $X$ basis. It maps $\ket+\mapsto\ket0$ and $\ket-\mapsto\ket1$. The $Z$ basis alone cannot distinguish the states.\par {\color{azzurro}\bfseries Why does applying \texttt{h(0)} twice differ from taking two measurements?}\par $H$ is a unitary gate that transforms amplitudes. Two consecutive $H$ gates satisfy $H^2=I$. Neither gate measures the state or causes collapse.
+\par
+\subhead{G02\quad The CNOT truth table and the Bell state}
+{\color{azzurro}\bfseries Why does a CNOT alone fail to prepare a Bell state from \(|00\rangle\)?}\par CNOT leaves $\ket{00}$ unchanged. First apply $H$ to the control to create a superposition.\par {\color{azzurro}\bfseries Can computational basis counts alone demonstrate entanglement?}\par No. A classical mixture $00/11$ has the same $Z$ count distribution as the pure Bell state. Testing for entanglement requires other measurements or tomography.
+\par
+\subhead{G03\quad Reversible computation and uncomputation}
+{\color{azzurro}\bfseries Why does \texttt{z(0)} alone leave the immediate ancilla count distribution unchanged?}\par $Z$ changes only the phase of one branch ($+\alpha\to-\alpha$). Its squared magnitude and the immediate probabilities stay the same.\par {\color{azzurro}\bfseries Which check distinguishes equality of operators from equality of a single output?}\par Compare the images of every basis state or test $U$ and $V$ using \texttt{Operator.equiv}. A single vector cannot establish operator equivalence.
+\par
+\subhead{G04\quad From Deutsch to Deutsch–Jozsa}
+{\color{azzurro}\bfseries Do we read the answer directly from the target?}\par No. The target in $\ket-$ produces the signs $(-1)^{f(x)}$ through phase kickback. The input reveals the decision.\par {\color{azzurro}\bfseries Does a nonzero Deutsch–Jozsa outcome identify a specific function?}\par No. Under the promise, a nonzero outcome identifies the balanced class. In general it leaves the truth table undetermined.
+\par
+\subhead{G05\quad Hidden strings and constraints over GF(2)}
+{\color{azzurro}\bfseries Why is the Bernstein–Vazirani outcome deterministic on an ideal simulator?}\par The final Hadamards reinforce the amplitude of string $s$ and cancel all other amplitudes. The ideal outcome is therefore deterministic.\par {\color{azzurro}\bfseries Why does the string \(00\) rule out no candidate in Simon’s algorithm?}\par $y=00$ imposes the equation $0\cdot s=0$, which holds for every $s$. All candidates remain.
+\par
+\end{activity}
+\begin{activity}{L01 to L05}
+\titleline{APPENDIX \quad / \quad L01–L05}{Discussion questions and answers}
+\subhead{L01\quad Interference and gate order}
+{\color{azzurro}\bfseries Which two states have the same probabilities and different relative phases?}\par $HX\ket0=\ket-$ and $XH\ket0=\ket+$ have identical probabilities $1/2,1/2$ and different relative signs.\par {\color{azzurro}\bfseries What changes when the number of shots increases from 64 to 512?}\par The theoretical value stays the same. Increasing the sample from 64 to 512 shots reduces the standard deviation of the frequency from about $0.0625$ to $0.0221$ for $P=1/2$.
+\par
+\subhead{L02\quad A variable-phase interferometer}
+{\color{azzurro}\bfseries Why does a phase gate acting alone on \(|+\rangle\) leave the squared magnitudes unchanged?}\par $P(\varphi)$ multiplies the $\ket1$ component by a unit phase factor $e^{i\varphi}$. The intermediate squared magnitudes remain $1/2$.\par {\color{azzurro}\bfseries Which angles give deterministic outcomes?}\par At $\varphi=0$ the outcome is always 0 and at $\varphi=\pi$ it is always 1. At $\pi/3$ and $\pi/2$ the outcomes are probabilistic.
+\par
+\subhead{L03\quad CNOT direction and correlations}
+{\color{azzurro}\bfseries How do the two CNOT gates act on \(|10\rangle\)?}\par $\mathrm{CX}(1,0)\ket{10}=\ket{11}$, whereas $\mathrm{CX}(0,1)\ket{10}=\ket{10}$ because the control of the second gate is 0.\par {\color{azzurro}\bfseries How do correlation and entanglement differ?}\par Correlation describes joint data. Entanglement means that the quantum state is nonseparable. Statistics in the $Z$ basis alone can reveal correlations without establishing their quantum origin.
+\par
+\subhead{L04\quad Uncomputation and phase}
+{\color{azzurro}\bfseries Does an unmeasured target always remain in zero?}\par No. Even without measurement the ancilla can be in superposition or correlated with the controls. Here the first Toffoli gives $P(q_0=1)=1/4$.\par {\color{azzurro}\bfseries Which numerical check gives stronger evidence than comparing counts alone?}\par Full vectors contain more information than counts. To check all inputs, compare the unitary matrices.
+\par
+\subhead{L05\quad Compilation cost and correctness}
+{\color{azzurro}\bfseries Why is testing a single input vector less rigorous than comparing operators?}\par One vector tests a single output $U\ket\psi$. Two operators can agree on this input and differ on others. Check matrix equivalence after accounting for the layout.\par {\color{azzurro}\bfseries Is a compiled circuit necessarily shorter?}\par No. Routing with limited connectivity can increase depth and gate count. Optimization reduces cost only when possible.
+\par
+\end{activity}
+\begin{activity}{L06 to L10}
+\titleline{APPENDIX \quad / \quad L06–L10}{Discussion questions and answers}
+\subhead{L06\quad The four Deutsch oracles}
+{\color{azzurro}\bfseries Must both constant functions produce the same outcome on the input register?}\par Yes. Both return 0 on the input register. In the ideal circuit their states differ only by a global phase $-1$.\par {\color{azzurro}\bfseries What distinguishes the full states for the two balanced functions?}\par The two balanced functions also yield full states that differ by a global phase. Both give bit 1 on the input register.
+\par
+\subhead{L07\quad Linear and nonlinear functions in Deutsch–Jozsa}
+{\color{azzurro}\bfseries Which distribution appears for \(f_L\) and which for \(f_N\)?}\par For $f_L$ only $111$ occurs. For $f_N$ the outcomes are $001,011,101,111$, each with probability $1/4$.\par {\color{azzurro}\bfseries Which property of every balanced function guarantees that Deutsch–Jozsa works?}\par For every balanced function the phase contributions at $y=000$ sum to zero, giving $A(000)=2^{-n}\sum_x(-1)^{f(x)}=0$.
+\par
+\subhead{L08\quad Bernstein–Vazirani on all three-bit strings}
+{\color{azzurro}\bfseries Why does the procedure also work for \texttt{000}?}\par If $s=000$, the oracle applies no CNOT gates. The final Hadamards exactly undo the preparation and yield $000$.\par {\color{azzurro}\bfseries Why does the circuit include the target and its Hadamard preparation?}\par Applying $X$ followed by $H$ to the target prepares $\ket-$, an eigenstate of $X$ with eigenvalue $-1$. The oracle XOR then produces a detectable phase on the input amplitudes.
+\par
+\subhead{L09\quad Periods and samples in two-bit Simon}
+{\color{azzurro}\bfseries Why does observing \texttt{00} leave every candidate possible?}\par $y=00$ gives the trivial equation $0=0$. Every nonzero candidate satisfies it.\par {\color{azzurro}\bfseries Can a single nonzero outcome suffice for two bits?}\par Yes. Under Simon’s promise, in two bits $y=01$ determines $s=10$ and $y=10$ determines $s=01$. Outcome $00$ is insufficient.
+\par
+\subhead{L10\quad Rank and period recovery in three-bit Simon}
+{\color{azzurro}\bfseries Why do repeated measurements of the same string leave the rank unchanged?}\par A repeated row is linearly dependent and introduces no new pivot. The rank stays the same.\par {\color{azzurro}\bfseries Why is \texttt{000} compatible with every period?}\par Since $000\cdot s=0$ for every string $s$, the equation holds identically and places no restriction on the period.
+\par
+\end{activity}
+\end{document}

@@ -24,130 +24,298 @@ window.CORSO = {
         ],
         "lezioni": {
           "M1.01": {
-            "titolo": "Making a prediction"
+            "titolo": "Making a prediction",
+            "verifica": [
+              "Two models put a ball at the same position at 0 s and again at 1 s. What measurement could distinguish them?",
+              "Calculate the position each model predicts at an intermediate time. If their predictions differ by more than the measurement uncertainty, measure the position at that time."
+            ]
           },
           "M1.02": {
-            "titolo": "State, position, velocity and Euler’s method"
+            "titolo": "State, position, velocity and Euler’s method",
+            "verifica": [
+              "A ball starts from rest at x = 1 m with an acceleration of 1 m/s². What position do you obtain after one explicit Euler step of 0.5 s?",
+              "The first step uses the initial velocity, so x₁ = 1 m. The exact solution gives 1 + ½ · 1 · 0.5² = 1.125 m. The difference is 0.125 m."
+            ]
           },
           "M1.03": {
-            "titolo": "Resuming a calculation and initial uncertainty"
+            "titolo": "Resuming a calculation and initial uncertainty",
+            "verifica": [
+              "Two objects start at the same position and move with constant velocities that differ by 0.02 m/s. How far apart are they after 5 s?",
+              "Their separation grows as |Δv| t, reaching 0.10 m at 5 s."
+            ]
           },
           "M1.04": {
-            "titolo": "Coins, molecules and outcome distributions"
+            "titolo": "Coins, molecules and outcome distributions",
+            "verifica": [
+              "You toss a fair coin 100 times. How many heads do you expect, and what is the standard deviation if the tosses are independent?",
+              "The mean is 100 · ½ = 50. The variance is 100 · ½ · ½ = 25, so the standard deviation is 5 heads."
+            ]
           },
           "M1.05": {
-            "titolo": "Configurations, multiplicity and counts"
+            "titolo": "Configurations, multiplicity and counts",
+            "verifica": [
+              "Three distinguishable particles independently occupy either half of a container with equal probability. What is the probability of finding exactly two on the left?",
+              "Of the eight equally likely configurations, three meet the condition, one for each choice of particle on the right. The probability is 3/8."
+            ]
           },
           "M1.06": {
-            "titolo": "Entropy, motion reversal and mixing"
+            "titolo": "Entropy, motion reversal and mixing",
+            "verifica": [
+              "How does Boltzmann entropy change when the multiplicity doubles?",
+              "Since S = kᵦ ln Ω, the increase is kᵦ ln(2Ω) − kᵦ ln Ω = kᵦ ln 2."
+            ]
           },
           "M1.07": {
-            "titolo": "Waves, oscillations and fields"
+            "titolo": "Waves, oscillations and fields",
+            "verifica": [
+              "An oscillation has a period of 8 ms. How long does a quarter cycle last?",
+              "Dividing the period by four gives 2 ms, corresponding to a phase change of π/2."
+            ]
           },
           "M1.08": {
-            "titolo": "Superposition and intensity"
+            "titolo": "Superposition and intensity",
+            "verifica": [
+              "At what phase difference do two coherent waves of equal amplitude cancel? Check with the slider.",
+              "At 180° the waves have opposite values at every instant. The relative intensity is cos²(90°) = 0. At 90° it is 1/2."
+            ]
           },
           "M1.09": {
-            "titolo": "Young’s experiment"
+            "titolo": "Young’s experiment",
+            "verifica": [
+              "In Young’s experiment, how does doubling the slit separation affect the fringe spacing?",
+              "At small angles, with wavelength λ and screen distance L fixed, the spacing is λL/d. Doubling d halves the spacing."
+            ]
           },
           "M1.10": {
-            "titolo": "Single events in a double-slit experiment"
+            "titolo": "Single events in a double-slit experiment",
+            "verifica": [
+              "Photons reach a screen one at a time. How can you reconstruct the distribution of their positions?",
+              "Divide the screen into bins, count arrivals in each bin and divide each count by the total number of events. These frequencies estimate the probabilities for the individual bins."
+            ]
           },
           "M1.11": {
-            "titolo": "Visibility, complex amplitudes and probabilities"
+            "titolo": "Visibility, complex amplitudes and probabilities",
+            "verifica": [
+              "The maximum and minimum counts over equal time intervals are 90 and 10. What is the visibility?",
+              "V = (90 − 10)/(90 + 10) = 0.80. If both measurements include the same background, estimate and subtract it to find the contrast of the signal alone."
+            ]
           },
           "M1.12": {
-            "titolo": "Polarization and two output ports"
+            "titolo": "Polarization and two output ports",
+            "verifica": [
+              "A photon linearly polarized at 30° to H enters an ideal H/V analyzer. What are the two output probabilities?",
+              "The projection onto H is cos 30°. Its squared magnitude gives 3/4, leaving a probability of 1/4 at V."
+            ]
           },
           "M1.13": {
-            "titolo": "The Bloch sphere and measurement bases"
+            "titolo": "The Bloch sphere and measurement bases",
+            "verifica": [
+              "What distribution do you obtain when measuring along z a pure state pointing along x on the Bloch sphere?",
+              "The state and measurement axis make an angle of π/2. The probabilities are cos²(π/4) and sin²(π/4), both equal to 1/2."
+            ]
           },
           "M1.14": {
-            "titolo": "Wave plates and elliptical polarization"
+            "titolo": "Wave plates and elliptical polarization",
+            "verifica": [
+              "An ideal quarter-wave plate receives equal, in-phase linear components along its axes. What polarization emerges?",
+              "The relative phase delay of π/2 produces circular polarization. Its handedness depends on the slow axis and the viewing convention."
+            ]
           },
           "M1.15": {
-            "titolo": "An interferometer as a two-path computer"
+            "titolo": "An interferometer as a two-path computer",
+            "verifica": [
+              "A balanced interferometer always gives output A at zero relative phase. What probabilities do you expect at π/2?",
+              "The ideal probabilities are cos²(φ/2) and sin²(φ/2). At φ = π/2 each output has probability 1/2."
+            ]
           },
           "M1.16": {
-            "titolo": "Mixtures and superpositions"
+            "titolo": "Mixtures and superpositions",
+            "verifica": [
+              "How can you distinguish (H + V)/√2 from an equal mixture of H and V?",
+              "Measure in the diagonal basis. The pure state always gives the positive diagonal, whereas the mixture gives both diagonals with equal probability."
+            ]
           },
           "M1.17": {
-            "titolo": "Two qubits, joint distributions and local measurements"
+            "titolo": "Two qubits, joint distributions and local measurements",
+            "verifica": [
+              "Two independent qubits yield 0 with probabilities 0.6 and 0.3. What is the probability of reading 01 in that order?",
+              "Multiply the probabilities of the required outcomes to get 0.6 · (1 − 0.3) = 0.42."
+            ]
           },
           "M1.18": {
-            "titolo": "Classical correlation and entanglement"
+            "titolo": "Classical correlation and entanglement",
+            "verifica": [
+              "The state (00 + 11)/√2 and an equal mixture of 00 and 11 give the same computational basis counts. What changes if both qubits are measured in the X basis?",
+              "The pure state gives only matching outcomes, ++ and −−. For the mixture each of the four pairs has probability 1/4."
+            ]
           },
           "M1.19": {
-            "titolo": "Which-path information in the environment"
+            "titolo": "Which-path information in the environment",
+            "verifica": [
+              "In an ideal balanced interferometer the two paths leave orthogonal environmental states. How much visibility remains when we ignore the environment?",
+              "The environmental states have zero inner product, so the interference term in the local probability vanishes and visibility is zero."
+            ]
           },
           "M1.20": {
-            "titolo": "Loss of coherence and its time scale"
+            "titolo": "Loss of coherence and its time scale",
+            "verifica": [
+              "In the model V(t) = exp(−t/τ), what fraction of the visibility remains at t = τ?",
+              "The fraction is exp(−1), about 36.8% of the initial value. The time τ sets the scale for contrast decay in this model."
+            ]
           },
           "M1.21": {
-            "titolo": "Information, memory and irreversibility"
+            "titolo": "Information, memory and irreversibility",
+            "verifica": [
+              "If two of four particles are on the left, does that tell you which ones they are?",
+              "There are six possible pairs of distinguishable particles. Reconstructing the configuration requires their identities as well as the other state variables."
+            ]
           },
           "M1.22": {
-            "titolo": "Testing predictions on a finite sample"
+            "titolo": "Testing predictions on a finite sample",
+            "verifica": [
+              "A simulation runs 400 independent trials with success probability 1/2. What typical fluctuation do you expect in the number of successes?",
+              "The mean count is 200 and the standard deviation is √(400 · 1/2 · 1/2) = 10. In relative frequency this amounts to 0.025."
+            ]
           },
           "M1.23": {
-            "titolo": "From software to devices"
+            "titolo": "From software to devices",
+            "verifica": [
+              "What information turns a qubit operation into a physical control instruction?",
+              "Identify the physical system, the two selected levels, the control channel and the calibration relating signal parameters to the desired transformation."
+            ]
           },
           "M1.24": {
-            "titolo": "Ion confinement and internal levels"
+            "titolo": "Ion confinement and internal levels",
+            "verifica": [
+              "How does a trapped ion’s internal state differ from its motion?",
+              "The internal state describes the ion levels that encode the qubit. Motion describes oscillation in the trap. An appropriate pulse can couple these degrees of freedom."
+            ]
           },
           "M1.25": {
-            "titolo": "Pulses, phase and ion readout"
+            "titolo": "Pulses, phase and ion readout",
+            "verifica": [
+              "A resonant pulse produces a π rotation in 20 μs. How long does a π/2 rotation take with the same amplitude and rectangular pulse shape?",
+              "On resonance the angle is proportional to the pulse duration, so 10 μs suffices."
+            ]
           },
           "M1.26": {
-            "titolo": "Collective motion and gates between ions"
+            "titolo": "Collective motion and gates between ions",
+            "verifica": [
+              "Why does the collective motion matter at the end of a gate between ions?",
+              "If the motion retains information distinguishing the logical alternatives, it remains correlated with the qubits. Ignoring it can reduce the coherence of the logical state."
+            ]
           },
           "M1.27": {
-            "titolo": "Translating circuits into physical controls"
+            "titolo": "Translating circuits into physical controls",
+            "verifica": [
+              "Must two devices running the same circuit apply the same pulses?",
+              "Each platform translates the gates into its own native operations. Frequencies, durations and channels depend on the technology and its calibration."
+            ]
           },
           "M1.28": {
-            "titolo": "Superconducting chips and transmons"
+            "titolo": "Superconducting chips and transmons",
+            "verifica": [
+              "Why is it useful for the 0→1 and 1→2 transition frequencies of a transmon to differ?",
+              "Their separation lets a sufficiently narrowband pulse address mainly the two logical levels, limiting the population of level 2."
+            ]
           },
           "M1.29": {
-            "titolo": "Neutral atoms and Rydberg states"
+            "titolo": "Neutral atoms and Rydberg states",
+            "verifica": [
+              "Two nearby atoms are in the Rydberg blockade regime. What happens to the second excitation?",
+              "The interaction shifts the energy of the doubly excited state. When this shift exceeds the linewidth of the driven transition, double excitation is strongly suppressed."
+            ]
           },
           "M1.30": {
-            "titolo": "Spin and electrical readout"
+            "titolo": "Spin and electrical readout",
+            "verifica": [
+              "How can a charge sensor read out a spin?",
+              "Arrange for electron tunneling to depend on the spin. The sensor registers the associated change in charge."
+            ]
           },
           "M1.31": {
-            "titolo": "Pair sources and detection"
+            "titolo": "Pair sources and detection",
+            "verifica": [
+              "Two detectors register events 3 ns apart. Do they count as a coincidence under the criterion |Δt| ≤ 2 ns?",
+              "No. The time difference exceeds the threshold. A 4 ns threshold would include the same pair."
+            ]
           },
           "M1.32": {
-            "titolo": "Pump light, polarization and mixtures"
+            "titolo": "Pump light, polarization and mixtures",
+            "verifica": [
+              "The HH and VV alternatives have equal weights. Does this establish that the source is coherent?",
+              "The weights determine the H/V counts. To detect the relative phase contribution you also need a measurement in a basis that recombines H and V."
+            ]
           },
           "M1.33": {
-            "titolo": "Coherent pairs and measurements in two bases"
+            "titolo": "Coherent pairs and measurements in two bases",
+            "verifica": [
+              "For (HH + VV)/√2, what is the probability that both diagonal analyzers record +?",
+              "Each contribution to the amplitude is 1/(2√2). Their sum is 1/√2, whose squared magnitude is 1/2."
+            ]
           },
           "M1.34": {
-            "titolo": "Relative phase and coincidences"
+            "titolo": "Relative phase and coincidences",
+            "verifica": [
+              "When the relative phase between HH and VV changes from 0 to π, what happens to ++ coincidences in the diagonal basis?",
+              "One amplitude changes sign. With equal weights and perfect overlap the amplitudes cancel, so the probability of ++ falls to zero."
+            ]
           },
           "M1.35": {
-            "titolo": "Crystals, parametric down-conversion and phase"
+            "titolo": "Crystals, parametric down-conversion and phase",
+            "verifica": [
+              "In parametric down-conversion a 405 nm pump photon produces two photons of equal frequency. What are their vacuum wavelengths?",
+              "Energy conservation gives each photon half the pump frequency. Both vacuum wavelengths are therefore 810 nm."
+            ]
           },
           "M1.36": {
-            "titolo": "Delays, distinguishability and contrast"
+            "titolo": "Delays, distinguishability and contrast",
+            "verifica": [
+              "Two alternatives produce pulses in disjoint time intervals. What is their temporal overlap in the ideal model?",
+              "At each instant at least one amplitude vanishes. The integral of one amplitude times the complex conjugate of the other is zero."
+            ]
           },
           "M1.37": {
-            "titolo": "Counts, background and accidental coincidences"
+            "titolo": "Counts, background and accidental coincidences",
+            "verifica": [
+              "Two independent streams produce 10,000 and 20,000 counts per second. How many accidental coincidences per second do you expect in a window of total width 10 ns?",
+              "At low occupancy the rate is approximately R₁R₂Δt. This gives 10⁴ · 2 · 10⁴ · 10⁻⁸ = 2 coincidences per second."
+            ]
           },
           "M1.38": {
-            "titolo": "Control errors and the environment"
+            "titolo": "Control errors and the environment",
+            "verifica": [
+              "A gate consistently overrotates by 0.5° about the same axis. What is the angular error after ten consecutive applications?",
+              "Rotations about the same axis add. In the absence of other errors the systematic deviation reaches 5°."
+            ]
           },
           "M1.39": {
-            "titolo": "Redundancy and syndromes"
+            "titolo": "Redundancy and syndromes",
+            "verifica": [
+              "A three-bit repetition code yields 010. If at most one bit flipped, which position is wrong?",
+              "The second bit differs from both neighbors. The two parity checks locate the middle error. This model considers only bit flips."
+            ]
           },
           "M1.40": {
-            "titolo": "From quantum physics to the first algorithms"
+            "titolo": "From quantum physics to the first algorithms",
+            "verifica": [
+              "What should you fix before comparing the cost of two algorithms?",
+              "Fix the input size and specify which resource you count, such as queries to the same function. For probabilistic results also fix the minimum success probability."
+            ]
           },
           "M1.41": {
-            "titolo": "Recent processors and open problems"
+            "titolo": "Recent processors and open problems",
+            "verifica": [
+              "Two processors have the same number of physical qubits. What else do you need to compare them on a given circuit?",
+              "At a minimum, compare connectivity, native operations, gate and readout errors, coherence times and compiled circuit duration. Use the same success criterion for both."
+            ]
           },
           "M1.42": {
-            "titolo": "Connections, references and reading guide"
+            "titolo": "Connections, references and reading guide",
+            "verifica": [
+              "Which mathematical tools from the next module let you express amplitudes in a new basis?",
+              "Review complex vectors, inner products, orthonormal bases and unitary matrices. The new coordinates are the inner products of the new basis vectors with the state."
+            ]
           }
         },
         "introduzione": "Two waves of equal amplitude can reinforce each other or cancel out. We start with the motion of a particle and use simulations to compare the predictions we obtain by adding probabilities with those we obtain by adding amplitudes."
@@ -1240,115 +1408,263 @@ window.CORSO = {
         ],
         "lezioni": {
           "M2.01": {
-            "titolo": "Prerequisites and module structure"
+            "titolo": "Prerequisites and module structure",
+            "verifica": [
+              "Is a vector with amplitudes 0.6 and 0.8i normalized? What is the probability of the second outcome?",
+              "The squared magnitudes are 0.36 and 0.64. They sum to 1, so the vector is normalized and the second outcome has probability 0.64."
+            ]
           },
           "M2.02": {
-            "titolo": "Complex numbers and polar form"
+            "titolo": "Complex numbers and polar form",
+            "verifica": [
+              "Write z = 1 − i√3 in polar form and calculate z³.",
+              "The modulus is √(1 + 3) = 2. In the fourth quadrant the argument is −π/3, so z = 2 exp(−iπ/3). Cubing gives modulus 8 and argument −π, hence z³ = −8."
+            ]
           },
           "M2.03": {
-            "titolo": "Vectors, bases and coordinates"
+            "titolo": "Vectors, bases and coordinates",
+            "verifica": [
+              "Find the coordinates of v = (2, 1) in the orthonormal basis b₊ = (1, 1)/√2, b₋ = (1, −1)/√2.",
+              "The inner products with b₊ and b₋ are 3/√2 and 1/√2 respectively. Reconstructing v gives (3/2, 3/2) + (1/2, −1/2) = (2, 1)."
+            ]
           },
           "M2.04": {
-            "titolo": "Inner products and orthogonality"
+            "titolo": "Inner products and orthogonality",
+            "verifica": [
+              "Compute ⟨v,v⟩ for v = (1, i). What mistake would give zero?",
+              "Conjugating the first vector gives the row (1, −i), so the result is 1 + (−i)i = 2. Taking the transpose alone would give 1 + i² = 0."
+            ]
           },
           "M2.05": {
-            "titolo": "Matrices and linear transformations"
+            "titolo": "Matrices and linear transformations",
+            "verifica": [
+              "A linear map T sends e₁ to (1, 2) and e₂ to (−1, 3). Find T(2, −1).",
+              "The images of the basis vectors form the matrix columns. Thus 2T(e₁) − T(e₂) = (2, 4) − (−1, 3) = (3, 1)."
+            ]
           },
           "M2.06": {
-            "titolo": "Adjoints, Hermitian matrices and unitaries"
+            "titolo": "Adjoints, Hermitian matrices and unitaries",
+            "verifica": [
+              "Is U = diag(1, i) Hermitian? Is it unitary?",
+              "Its adjoint U† = diag(1, −i) differs from U, so U is not Hermitian. Since (−i)i = 1, U†U is the identity and U is unitary."
+            ]
           },
           "M2.07": {
-            "titolo": "Eigenvalues and eigenvectors"
+            "titolo": "Eigenvalues and eigenvectors",
+            "verifica": [
+              "Find the eigenvalues of the matrix with rows (3, 1+i) and (1−i, 2). Check their sum.",
+              "The determinant of A − λI is (3 − λ)(2 − λ) − 2 = (λ − 1)(λ − 4). The eigenvalues sum to 1 + 4 = 5, the trace."
+            ]
           },
           "M2.08": {
-            "titolo": "Diagonalization and the spectrum"
+            "titolo": "Diagonalization and the spectrum",
+            "verifica": [
+              "Let A = 4P + Q, where P and Q are mutually orthogonal projectors and P + Q = I. Find A³ without multiplying three matrices.",
+              "The cross terms vanish because PQ = QP = 0. Positive integer powers of a projector equal the projector, so A³ = 64P + Q."
+            ]
           },
           "M2.09": {
-            "titolo": "Changes of basis and commutators"
+            "titolo": "Changes of basis and commutators",
+            "verifica": [
+              "If X swaps e₁ and e₂ and Z = diag(1, −1), find [X,Z]e₁.",
+              "Applying Z then X gives e₂. Applying X then Z gives −e₂. The difference XZe₁ − ZXe₁ is 2e₂, so the operators do not commute."
+            ]
           },
           "M2.10": {
-            "titolo": "Null space, range and rank"
+            "titolo": "Null space, range and rank",
+            "verifica": [
+              "Find the rank and nullity of T(x,y,z) = (x+y, 2x+2y).",
+              "The image is the line spanned by (1, 2), giving rank 1. The kernel consists of all (t, −t, s) and has dimension 2. The dimensions sum to 3."
+            ]
           },
           "M2.11": {
-            "titolo": "Tensor products"
+            "titolo": "Tensor products",
+            "verifica": [
+              "Compute (1, i) ⊗ (2, −1) in the order 00, 01, 10, 11. Which coefficient belongs to 10?",
+              "The blocks 1 · (2, −1) and i · (2, −1) give (2, −1, 2i, −i). For 10 multiply the second entry of the first factor by the first of the second to get 2i."
+            ]
           },
           "M2.12": {
-            "titolo": "Matrix functions and time evolution"
+            "titolo": "Matrix functions and time evolution",
+            "verifica": [
+              "If X² = I, what matrix is exp(−iπX/2)?",
+              "In the exponential series even powers give I and odd powers give X. Thus exp(−itX) = cos(t)I − i sin(t)X. At t = π/2 this reduces to −iX."
+            ]
           },
           "M2.13": {
-            "titolo": "A worked problem in linear algebra"
+            "titolo": "A worked problem in linear algebra",
+            "verifica": [
+              "M has rows (1, −2i) and (2i, 1). Verify that (1, i) is an eigenvector and find the other eigenvalue.",
+              "M(1, i)ᵀ = (1 + 2, 2i + i)ᵀ = 3(1, i)ᵀ. The trace is 2, so the other eigenvalue is 2 − 3 = −1."
+            ]
           },
           "M2.14": {
-            "titolo": "Outcomes, events and random variables"
+            "titolo": "Outcomes, events and random variables",
+            "verifica": [
+              "Roll a fair die. What is the probability of an even number or a number greater than 4?",
+              "The events are {2, 4, 6} and {5, 6}. The union contains four outcomes because 6 occurs in both. The probability is 4/6 = 2/3."
+            ]
           },
           "M2.15": {
-            "titolo": "Expectation, variance and spread"
+            "titolo": "Expectation, variance and spread",
+            "verifica": [
+              "X equals 2 with probability 1/4 and 0 otherwise. Find its mean and variance.",
+              "The mean is 2/4 = 1/2 and the second moment is 4/4 = 1. Subtracting the squared mean gives Var(X) = 1 − 1/4 = 3/4."
+            ]
           },
           "M2.16": {
-            "titolo": "The binomial distribution and repeated trials"
+            "titolo": "The binomial distribution and repeated trials",
+            "verifica": [
+              "Each of four independent trials succeeds with probability 1/3. How likely are exactly two successes?",
+              "There are six choices of positions for the successes. Each sequence has probability (1/3)²(2/3)² = 4/81, so P(K = 2) = 24/81 = 8/27."
+            ]
           },
           "M2.17": {
-            "titolo": "Relative frequencies and sampling precision"
+            "titolo": "Relative frequencies and sampling precision",
+            "verifica": [
+              "You observe 216 successes in 400 independent Bernoulli trials. Find the relative frequency and estimate its standard error.",
+              "The frequency is f = 216/400 = 0.54. The estimated standard error is √[f(1 − f)/400] ≈ 0.025. At fixed f, halving it requires four times as many trials."
+            ]
           },
           "M2.18": {
-            "titolo": "Conditioning and Bayes’ rule"
+            "titolo": "Conditioning and Bayes’ rule",
+            "verifica": [
+              "A source emits a signal in 20% of trials. A detector fires with probability 0.9 when the signal is present and 0.1 otherwise. Given a click, how likely is a signal?",
+              "The joint probability of signal and click is 0.2 × 0.9 = 0.18. A click without a signal has probability 0.8 × 0.1 = 0.08. Bayes’ rule gives 0.18/0.26 = 9/13."
+            ]
           },
           "M2.19": {
-            "titolo": "Joint and marginal distributions"
+            "titolo": "Joint and marginal distributions",
+            "verifica": [
+              "Binary variables X and Y have joint probabilities 0.4 for 00, 0.1 for 01, 0.2 for 10 and 0.3 for 11. Are they independent?",
+              "Summing cells gives P(X = 1) = 0.5 and P(Y = 1) = 0.4. Their product is 0.2, whereas P(11) = 0.3, ruling out independence."
+            ]
           },
           "M2.20": {
-            "titolo": "Densities, derivatives and integrals"
+            "titolo": "Densities, derivatives and integrals",
+            "verifica": [
+              "The density f(s) = cs² on [0, 1] vanishes elsewhere. Find c and the probability that s is at most 1/2.",
+              "Integrating cs² from 0 to 1 gives c/3, so normalization requires c = 3. Integrating up to 1/2 gives (1/2)³ = 1/8."
+            ]
           },
           "M2.21": {
-            "titolo": "Gaussian distributions, normalization and overlap"
+            "titolo": "Gaussian distributions, normalization and overlap",
+            "verifica": [
+              "Two real Gaussian amplitudes with the same σ have inner product γ = exp[−d²/(8σ²)]. Find γ and its squared magnitude when their centers are 2σ apart.",
+              "The exponent is −4σ²/(8σ²) = −1/2, giving γ ≈ 0.607. The squared magnitude is exp(−1) ≈ 0.368."
+            ]
           },
           "M2.22": {
-            "titolo": "Detection and Poisson counts"
+            "titolo": "Detection and Poisson counts",
+            "verifica": [
+              "For the 1,000 pulses on page 314, each with probability 0.003 of a count, find the probability of at least one count. Compare with a Poisson approximation of mean 3.",
+              "The binomial probability of zero counts is 0.997¹⁰⁰⁰. Its complement is 1 − 0.997¹⁰⁰⁰ ≈ 0.95044. For a Poisson variable of mean 3 the zero-count probability is exp(−3), giving 1 − exp(−3) ≈ 0.95021."
+            ]
           },
           "M2.23": {
-            "titolo": "From a vector to a ket"
+            "titolo": "From a vector to a ket",
+            "verifica": [
+              "Normalize 2|0⟩ + i|1⟩. What is the phase of the second amplitude relative to the first?",
+              "The norm is √(4 + 1) = √5. Dividing gives (2|0⟩ + i|1⟩)/√5. The amplitude ratio i/2 has argument π/2."
+            ]
           },
           "M2.24": {
-            "titolo": "Bras, inner products and the Bloch sphere"
+            "titolo": "Bras, inner products and the Bloch sphere",
+            "verifica": [
+              "Write the bra and find the Bloch vector for |ψ⟩ = (2|0⟩ + i|1⟩)/√5.",
+              "The bra is (2⟨0| − i⟨1|)/√5. For amplitudes a and b, a* b = 2i/5. Doubling the real and imaginary parts gives x = 0 and y = 4/5. Finally z = |a|² − |b|² = 3/5."
+            ]
           },
           "M2.25": {
-            "titolo": "Outer products and projectors"
+            "titolo": "Outer products and projectors",
+            "verifica": [
+              "Let P = |+⟩⟨+| with |+⟩ = (|0⟩ + |1⟩)/√2. Find P|0⟩ and P²|0⟩.",
+              "Since ⟨+|0⟩ = 1/√2, we get P|0⟩ = |+⟩/√2. A second application leaves this vector unchanged because ⟨+|+⟩ = 1."
+            ]
           },
           "M2.26": {
-            "titolo": "Pauli, Hadamard and phase gates"
+            "titolo": "Pauli, Hadamard and phase gates",
+            "verifica": [
+              "Apply H, then Z, then H to |0⟩. What is the result?",
+              "H prepares |+⟩. Z reverses the sign of the |1⟩ component, giving |−⟩. The final H sends |−⟩ to |1⟩. The product HZH acts as X."
+            ]
           },
           "M2.27": {
-            "titolo": "Rotations and Bloch coordinates"
+            "titolo": "Rotations and Bloch coordinates",
+            "verifica": [
+              "Given Rₓ(θ) = exp(−iθX/2), find Rₓ(π/2)|0⟩ and the resulting Bloch direction.",
+              "The coefficients of I and X are 1/√2 and −i/√2, giving (|0⟩ − i|1⟩)/√2. Equal weights and relative phase −π/2 place the vector along −Y."
+            ]
           },
           "M2.28": {
-            "titolo": "Eigenstates and spectral projectors"
+            "titolo": "Eigenstates and spectral projectors",
+            "verifica": [
+              "Y has rows (0, −i) and (i, 0). Verify that (1, i)ᵀ/√2 has eigenvalue +1 and write its projector.",
+              "The product has components (−i)i/√2 = 1/√2 and i/√2. The outer product with the bra gives P₊ = (I + Y)/2, with rows (1, −i)/2 and (i, 1)/2."
+            ]
           },
           "M2.29": {
-            "titolo": "The Born rule"
+            "titolo": "The Born rule",
+            "verifica": [
+              "Measure X, Y or Z on separate copies of (2|0⟩ + i|1⟩)/√5. What is the probability of +1 in each case?",
+              "The Bloch vector is (0, 4/5, 3/5). For each axis the probability is (1 + r)/2, where r is the corresponding component. This gives 1/2 for X, 9/10 for Y and 4/5 for Z."
+            ]
           },
           "M2.30": {
-            "titolo": "Measurement and the conditional state"
+            "titolo": "Measurement and the conditional state",
+            "verifica": [
+              "Measuring Z on (2|0⟩ + i|1⟩)/√5 yields −1. What is the post-measurement state? Can an immediate second Z measurement give +1?",
+              "The projection i|1⟩/√5 has norm 1/√5. The conditional state i|1⟩ equals |1⟩ up to global phase. With no intervening evolution, +1 has probability zero."
+            ]
           },
           "M2.31": {
-            "titolo": "Expectation and variance of an observable"
+            "titolo": "Expectation and variance of an observable",
+            "verifica": [
+              "Measuring Y yields +1 with probability 9/10 and −1 with probability 1/10. Find the mean and variance.",
+              "The mean is 9/10 − 1/10 = 4/5. Both outcomes square to 1, so the second moment is 1. The variance is 1 − 16/25 = 9/25."
+            ]
           },
           "M2.32": {
-            "titolo": "Incompatibility and successive measurements"
+            "titolo": "Incompatibility and successive measurements",
+            "verifica": [
+              "Prepare |+⟩, measure Z and discard the outcome. How likely is +1 in a subsequent X measurement?",
+              "Z gives |0⟩ or |1⟩ with equal probability. Each gives P(X = +1) = 1/2, so the weighted average is 1/2. Measuring X directly on |+⟩ would give +1 with certainty."
+            ]
           },
           "M2.33": {
-            "titolo": "Composite systems and local readout"
+            "titolo": "Composite systems and local readout",
+            "verifica": [
+              "Measure both qubits of (|00⟩ + |11⟩)/√2 in the computational basis. Find P(first = 0) and P(second = 0 given first = 0).",
+              "Only 00 and 11 occur, each with weight 1/2. The first qubit reads 0 in half the trials. In those trials the second always reads 0, so the conditional probability is 1."
+            ]
           },
           "M2.34": {
-            "titolo": "Density matrices and mixed preparations"
+            "titolo": "Density matrices and mixed preparations",
+            "verifica": [
+              "A source prepares |0⟩ and |1⟩ with equal probability. How can you distinguish this mixture from pure |+⟩ if Z gives the same expected frequencies?",
+              "The mixture has density matrix I/2. Measuring X on many copies gives an expected frequency of +1 of 1/2 for the mixture and 1 for pure |+⟩."
+            ]
           },
           "M2.35": {
-            "titolo": "Partial trace and purity"
+            "titolo": "Partial trace and purity",
+            "verifica": [
+              "A partial trace gives ρ with rows (1, γ)/2 and (γ, 1)/2. Find the purity for γ = 1/2.",
+              "Both diagonal entries of ρ² are (1 + γ²)/4. Their sum is Tr(ρ²) = (1 + γ²)/2 = 5/8. A value below 1 indicates a mixed state."
+            ]
           },
           "M2.36": {
-            "titolo": "A complete measurement experiment"
+            "titolo": "A complete measurement experiment",
+            "verifica": [
+              "Observable A has rows (1, 1−i) and (1+i, 0) and eigenvalues 2 and −1. On (2, i)ᵀ/√5, P(2) = 13/15. Find the mean and variance.",
+              "P(−1) = 2/15. The mean is (26 − 2)/15 = 8/5. The second moment is (52 + 2)/15 = 18/5. Subtracting (8/5)² gives 26/25."
+            ]
           },
           "M2.37": {
-            "titolo": "From measurements to circuits"
+            "titolo": "From measurements to circuits",
+            "verifica": [
+              "A circuit prepares |0⟩ and applies H followed by S = diag(1, i). Which product describes the sequence? Which Y outcome is certain?",
+              "The operator closest to the ket acts first. We get SH|0⟩ = (|0⟩ + i|1⟩)/√2, a Y eigenstate with eigenvalue +1. The measurement gives +1 with certainty."
+            ]
           }
         },
         "introduzione": "A list of measurement counts gives us frequencies. To predict those frequencies for a different measurement, we need a description of the state and a way to express it in the new basis. Vectors, matrices and probability distributions supply the tools for that calculation."
@@ -2467,49 +2783,109 @@ window.CORSO = {
         ],
         "lezioni": {
           "M3.01": {
-            "titolo": "Reading and running a circuit"
+            "titolo": "Reading and running a circuit",
+            "verifica": [
+              "A circuit prepares |0⟩ and applies X then H. Which matrix acts on the input? What are the probabilities of 0 and 1?",
+              "The product is HX. X sends |0⟩ to |1⟩, so the second column of H gives (|0⟩ − |1⟩)/√2. Both squared magnitudes are 1/2."
+            ]
           },
           "M3.02": {
-            "titolo": "The X, Z and Hadamard gates"
+            "titolo": "The X, Z and Hadamard gates",
+            "verifica": [
+              "Apply H to (2|0⟩ + i|1⟩)/√5. How can you verify that both outcomes are equally likely?",
+              "The rows of H give (2 + i)/√10 and (2 − i)/√10. The conjugate numerators have squared magnitude 4 + 1 = 5, so each probability is 5/10."
+            ]
           },
           "M3.03": {
-            "titolo": "Composition and inverse operations"
+            "titolo": "Composition and inverse operations",
+            "verifica": [
+              "A circuit applies H, then Z, then X. In what order should you apply the gates to undo it?",
+              "The circuit matrix is XZH. Its inverse is H†Z†X† = HZX. Apply X, Z and finally H. The full product HZXXZH reduces to HZZH and then to the identity."
+            ]
           },
           "M3.04": {
-            "titolo": "Global phase, relative phase and interference"
+            "titolo": "Global phase, relative phase and interference",
+            "verifica": [
+              "For (|0⟩ + exp(iφ)|1⟩)/√2, find the probability of 0 after H at φ = 2π/3. What changes if you multiply the input by i?",
+              "The amplitude of 0 is (1 + exp(iφ))/2. Its squared magnitude is (1 + cos φ)/2 = (1 − 1/2)/2 = 1/4. The global factor i multiplies both outputs and leaves the weights unchanged."
+            ]
           },
           "M3.05": {
-            "titolo": "Two-qubit registers"
+            "titolo": "Two-qubit registers",
+            "verifica": [
+              "In the basis 00, 01, 10, 11 apply H ⊗ I to |01⟩. Which column entries become nonzero?",
+              "The first qubit goes from |0⟩ to |+⟩ while the second stays in |1⟩. The state (|01⟩ + |11⟩)/√2 has column (0, 1, 0, 1)ᵀ/√2, with nonzero entries at zero-based indices 1 and 3."
+            ]
           },
           "M3.06": {
-            "titolo": "CNOT and Bell state preparation"
+            "titolo": "CNOT and Bell state preparation",
+            "verifica": [
+              "Starting from |00⟩, apply H on the first wire and CNOT from the first to the second. Find P(11), P(first = 1) and P(second = 1 given first = 1).",
+              "H gives (|00⟩ + |10⟩)/√2. CNOT maps |10⟩ to |11⟩, so 00 and 11 each have probability 1/2. The first two answers are both 1/2. The conditional probability is (1/2)/(1/2) = 1."
+            ]
           },
           "M3.07": {
-            "titolo": "Toffoli and reversible AND"
+            "titolo": "Toffoli and reversible AND",
+            "verifica": [
+              "Compare Toffoli on |110⟩ and |111⟩. Where does AND appear if the target starts at 1?",
+              "With both controls at 1 the target flips, swapping these strings. For t = 1 the third wire yields 1 ⊕ ab, the complement of AND."
+            ]
           },
           "M3.08": {
-            "titolo": "Toffoli on a superposition"
+            "titolo": "Toffoli on a superposition",
+            "verifica": [
+              "Apply Toffoli to (3|010⟩ + 4i|110⟩)/5. How likely is 1 on the third wire? What is the conditional state?",
+              "The result is (3|010⟩ + 4i|111⟩)/5. Outcome 1 has weight 16/25. Dividing the projection by its norm 4/5 gives i|111⟩, equivalent to |111⟩ up to global phase."
+            ]
           },
           "M3.09": {
-            "titolo": "Deutsch’s problem and the oracle"
+            "titolo": "Deutsch’s problem and the oracle",
+            "verifica": [
+              "In Deutsch’s algorithm take f(0) = 1 and f(1) = 0. With the ancilla in |−⟩, what are the first qubit’s amplitudes before and after the last H?",
+              "The signs are −1 and +1, giving (−|0⟩ + |1⟩)/√2 = −|−⟩. The last H yields −|1⟩. The measurement therefore gives 1 with certainty, identifying a balanced function."
+            ]
           },
           "M3.10": {
-            "titolo": "The role of the ancilla"
+            "titolo": "The role of the ancilla",
+            "verifica": [
+              "Repeat Deutsch’s algorithm for f(x) = x with the target in |+⟩ before the oracle. Can the first wire still distinguish the two classes?",
+              "Since X|+⟩ = |+⟩, both branches retain the same factor and the first wire stays in |+⟩. The final H yields |0⟩ even for the identity function. Every function gives this same outcome."
+            ]
           },
           "M3.11": {
-            "titolo": "Deutsch–Jozsa with several bits"
+            "titolo": "Deutsch–Jozsa with several bits",
+            "verifica": [
+              "Is f(x₁,x₂,x₃) = x₁ ⊕ (x₂x₃) balanced? What is the probability of 000 in Deutsch–Jozsa?",
+              "For each fixed pair (x₂,x₃), changing x₁ reverses f. Four inputs give 0 and four give 1. The amplitude of 000 is (4 − 4)/8 = 0, so its probability is zero."
+            ]
           },
           "M3.12": {
-            "titolo": "Checking reversibility"
+            "titolo": "Checking reversibility",
+            "verifica": [
+              "How can the oracle U_f be reversible when f is constant?",
+              "It preserves x and replaces y with y ⊕ f(x). Repeating gives y ⊕ f(x) ⊕ f(x) = y. Every basis vector returns to its starting point, and linearity extends this to every state."
+            ]
           },
           "M3.13": {
-            "titolo": "Alternative preparations and phase kickback"
+            "titolo": "Alternative preparations and phase kickback",
+            "verifica": [
+              "The control is (2|0⟩ + i|1⟩)/√5. How does CNOT change it with target |+⟩ or |−⟩?",
+              "For |+⟩ the X eigenvalue is +1 and the control stays unchanged. For |−⟩ it is −1, giving (2|0⟩ − i|1⟩)/√5. The computational basis weights are 4/5 and 1/5 in both cases."
+            ]
           },
           "M3.14": {
-            "titolo": "Computation, phase and uncomputation"
+            "titolo": "Computation, phase and uncomputation",
+            "verifica": [
+              "Apply Toffoli, then Z on the third qubit, then Toffoli again to (3|010⟩ + 4|110⟩)/5. Which phase remains on the data?",
+              "The |010⟩ term stays unchanged. The |110⟩ term becomes |111⟩, acquires a factor −1 and returns as −|110⟩. The result is [(3|01⟩ − 4|11⟩)/5] ⊗ |0⟩, with the ancilla separate from the data."
+            ]
           },
           "M3.15": {
-            "titolo": "References and conventions"
+            "titolo": "References and conventions",
+            "verifica": [
+              "Here the top wire is the first bit. What is the index of |101⟩ in the three-qubit basis? How do you interpret this string at the output of register A in Deutsch–Jozsa?",
+              "The zero-based index is 1 × 4 + 0 × 2 + 1 = 5. The OR of the three bits is 1. Under the promise, any string other than 000 identifies the balanced class."
+            ]
           }
         },
         "introduzione": "Following the amplitudes through a circuit makes it possible to trace a change in the final counts back to a particular gate. The examples build up from one qubit to registers, reversible logic and the circuits of Deutsch and Deutsch–Jozsa."
@@ -2995,49 +3371,109 @@ window.CORSO = {
         ],
         "lezioni": {
           "M4.01": {
-            "titolo": "Hidden parity and query counts"
+            "titolo": "Hidden parity and query counts",
+            "verifica": [
+              "For a two-bit parity function, f(10) = 1 and f(01) = 0. Find f(11).",
+              "These inputs isolate s₁ = 1 and s₀ = 0. Thus s = 10 and f(11) = 1 ⊕ 0 = 1."
+            ]
           },
           "M4.02": {
-            "titolo": "Two-bit Bernstein–Vazirani"
+            "titolo": "Two-bit Bernstein–Vazirani",
+            "verifica": [
+              "For s = 11, what signs follow the oracle in the order 00, 01, 10, 11? Which outcome follows the Hadamards?",
+              "The parities 0, 1, 1, 0 give signs +, −, −, +, matching row 11 of H ⊗ H. The other inner products vanish, so measurement gives 11."
+            ]
           },
           "M4.03": {
-            "titolo": "Three-bit Bernstein–Vazirani"
+            "titolo": "Three-bit Bernstein–Vazirani",
+            "verifica": [
+              "For s = 101, how does the amplitude sign change from 001 to 011? From 001 to 101?",
+              "The middle bit has coefficient zero, so both 001 and 011 have negative signs. In 101 both outer bits are one, making the parity zero and the sign positive."
+            ]
           },
           "M4.04": {
-            "titolo": "CNOT and Hadamard readout"
+            "titolo": "CNOT and Hadamard readout",
+            "verifica": [
+              "A CNOT has the left qubit as control. What output does 01 give if you apply H to both qubits before and after CNOT?",
+              "Conjugation swaps control and target. The right qubit is one, so it flips the left qubit. The output is 11."
+            ]
           },
           "M4.05": {
-            "titolo": "Limiting cases and the affine term"
+            "titolo": "Limiting cases and the affine term",
+            "verifica": [
+              "With s = 011, how can you distinguish b = 1 from b = 0 in the affine family?",
+              "The final Bernstein–Vazirani amplitudes for 011 are −1 and +1. Both squared magnitudes equal one. Querying 000 with target zero returns b."
+            ]
           },
           "M4.06": {
-            "titolo": "Circuit cost and resources"
+            "titolo": "Circuit cost and resources",
+            "verifica": [
+              "How many classical queries determine a five-bit parity exactly? How many Hadamards surround the quantum oracle?",
+              "Distinguishing 32 possible strings requires at least five binary answers. Querying the five basis vectors suffices. The circuit uses one query and 5 + 1 + 5 = 11 Hadamards."
+            ]
           },
           "M4.07": {
-            "titolo": "Simon’s promise on two bits"
+            "titolo": "Simon’s promise on two bits",
+            "verifica": [
+              "In the two-bit Simon problem, f(01) = f(11). Find s and the partner of 00.",
+              "The inputs are distinct, so s = 01 ⊕ 11 = 10. The partner of 00 is 00 ⊕ 10 = 10."
+            ]
           },
           "M4.08": {
-            "titolo": "The oracle and the two measurement registers"
+            "titolo": "The oracle and the two measurement registers",
+            "verifica": [
+              "For s = 10, outcome B = 0 selects 00 and 10. What probabilities appear on A after the Hadamards?",
+              "The normalized pair is (|00⟩ + |10⟩)/√2. The amplitudes of 10 and 11 cancel, leaving 00 and 01 with probability 1/2 each."
+            ]
           },
           "M4.09": {
-            "titolo": "An unobserved register and a second example"
+            "titolo": "An unobserved register and a second example",
+            "verifica": [
+              "For s = 11, does skipping the measurement of B change the probability of reading 11 on A?",
+              "It remains 1/2. The two values of B label orthogonal states, so for A = 11 we add the squared magnitudes 1/4 + 1/4."
+            ]
           },
           "M4.10": {
-            "titolo": "Two three-bit examples of Simon’s problem"
+            "titolo": "Two three-bit examples of Simon’s problem",
+            "verifica": [
+              "Measurements give 000, 010, 010 and 111. Which rows are independent, and what string do they determine?",
+              "Rows 010 and 111 impose s₁ = 0 and s₂ ⊕ s₁ ⊕ s₀ = 0. This leaves 000 and 101. The promise excludes 000, giving s = 101."
+            ]
           },
           "M4.11": {
-            "titolo": "Labels and the linear system"
+            "titolo": "Labels and the linear system",
+            "verifica": [
+              "Why does replacing labels 00, 01, 10 and 11 with four distinct three-bit strings preserve the distribution on A?",
+              "The encoding preserves the pairs, so the Hadamards act on the same inputs for each pair. The four B states remain orthogonal and the probabilities add as before."
+            ]
           },
           "M4.12": {
-            "titolo": "Trial count and success probability"
+            "titolo": "Trial count and success probability",
+            "verifica": [
+              "For s = 101, how likely is rank two within three independent trials?",
+              "Of 64 equally likely sequences, one contains only 000 and 3 × 7 contain just one distinct nonzero outcome. The remaining 42 have rank two, giving 42/64 = 21/32."
+            ]
           },
           "M4.13": {
-            "titolo": "Classical comparison and resources"
+            "titolo": "Classical comparison and resources",
+            "verifica": [
+              "Draw three distinct inputs uniformly from eight. What is the probability of completing at least one Simon pair?",
+              "To avoid a pair, the second draw has six choices out of seven and the third has four out of six. The probability of avoiding a pair is 4/7, giving a complement of 3/7."
+            ]
           },
           "M4.14": {
-            "titolo": "Comparing the two procedures"
+            "titolo": "Comparing the two procedures",
+            "verifica": [
+              "How likely is it to read 101 directly in the two circuits for s = 101? What changes when looking for 111 with s = 111?",
+              "Bernstein–Vazirani returns s with certainty in both cases. In Simon’s circuit 101 · 101 = 0 modulo two, giving probability 1/4 for 101. Since 111 · 111 = 1 modulo two, the probability of 111 is zero."
+            ]
           },
           "M4.15": {
-            "titolo": "Appendix of calculations"
+            "titolo": "Appendix of calculations",
+            "verifica": [
+              "For the normalized pair 001, 100, what amplitude does 101 have after three Hadamards?",
+              "The binary inner products 001 · 101 and 100 · 101 both equal one. Each contribution is −1/4. The total amplitude is −1/2 and the probability conditional on the pair is 1/4."
+            ]
           }
         },
         "introduzione": "The examples use the same notation for bit strings throughout, so that the outcomes of the Bernstein–Vazirani and Simon experiments can be compared directly. The final sections bring the measurement probabilities and resource counts together."
@@ -3519,22 +3955,42 @@ window.CORSO = {
         ],
         "lezioni": {
           "M5.01": {
-            "titolo": "Introduction and lesson outline"
+            "titolo": "Introduction and lesson outline",
+            "verifica": [
+              "A function on the integers repeats A, B, C, A, B, C indefinitely. A shift by six preserves all values. Is six the least period?",
+              "A shift by three also preserves the values, while shifts by one or two change them. The least period is 3, and 6 is a multiple of it."
+            ]
           },
           "M5.02": {
-            "titolo": "Divisors, coprimality and congruences"
+            "titolo": "Divisors, coprimality and congruences",
+            "verifica": [
+              "Find the inverse of 7 modulo 40 using Euclidean division and check your answer.",
+              "The divisions give 40 = 5 · 7 + 5, 7 = 5 + 2 and 5 = 2 · 2 + 1. Back substitution gives 1 = 3 · 40 − 17 · 7. The residue of −17 modulo 40 is 23. Indeed 7 · 23 = 161 = 4 · 40 + 1."
+            ]
           },
           "M5.03": {
-            "titolo": "Powers and order"
+            "titolo": "Powers and order",
+            "verifica": [
+              "Find the order of 2 modulo 21 and use it to evaluate 2¹³ modulo 21.",
+              "Successive powers give residues 2, 4, 8, 16, 11 and 1. The order is 6. Since 13 = 2 · 6 + 1, the residue of 2¹³ equals that of 2¹, namely 2."
+            ]
           },
           "M5.04": {
-            "titolo": "RSA and its context"
+            "titolo": "RSA and its context",
+            "verifica": [
+              "Encrypt message 8 with the public key N = 55, e = 3. Check that the supplied exponent d = 27 returns the message.",
+              "Since 8³ = 512 = 9 · 55 + 17, the ciphertext is 17. The value 17²⁷ has residue 3 modulo 5 and 8 modulo 11. Only 8 between 0 and 54 satisfies both conditions."
+            ]
           },
           "M5.05": {
             "titolo": "Periodicity and search cost"
           },
           "M5.06": {
-            "titolo": "Fourier series and the discrete Fourier transform"
+            "titolo": "Fourier series and the discrete Fourier transform",
+            "verifica": [
+              "A sequence of 32 samples contains an impulse every four positions starting at 0. Which discrete Fourier coefficients are nonzero? What changes if the first impulse is at 1?",
+              "The frequency spacing is 32/4 = 8. The nonzero indices are 0, 8, 16 and 24. The shift changes their phases and preserves their magnitudes."
+            ]
           },
           "M5.07": {
             "titolo": "Interpreting the results"
@@ -3955,46 +4411,102 @@ window.CORSO = {
         ],
         "lezioni": {
           "M6.01": {
-            "titolo": "Search, predicates and data access"
+            "titolo": "Search, predicates and data access",
+            "verifica": [
+              "One of eight candidates is valid. How likely are you to find it in two uniform draws with and without replacement?",
+              "With replacement, two failures have probability (7/8)², giving success probability 1 − 49/64 = 15/64. Without replacement, after one failure six of the seven remaining candidates are invalid. This gives 1 − (7/8)(6/7) = 1/4."
+            ]
           },
           "M6.02": {
-            "titolo": "States, normalization and probability"
+            "titolo": "States, normalization and probability",
+            "verifica": [
+              "The amplitudes of |0⟩ and |1⟩ are −3/5 and 4/5. Is the state normalized? What changes if you reverse the first sign?",
+              "The probabilities 9/25 and 16/25 sum to 1. The sign change preserves computational basis probabilities. After a Hadamard, however, P(0) changes from (−3 + 4)²/50 = 1/50 to (3 + 4)²/50 = 49/50."
+            ]
           },
           "M6.03": {
-            "titolo": "Reversible oracles and phase"
+            "titolo": "Reversible oracles and phase",
+            "verifica": [
+              "An XOR oracle receives x with f(x) = 1. What happens to a target in |−⟩ or |+⟩?",
+              "XOR with 1 swaps |0⟩ and |1⟩. This reverses the sign of |−⟩ and leaves |+⟩ unchanged. With |−⟩ the sign distinguishes valid components in a superposition of inputs."
+            ]
           },
           "M6.04": {
-            "titolo": "Searching among four candidates"
+            "titolo": "Searching among four candidates",
+            "verifica": [
+              "Only 11 is valid among four candidates. Find the amplitudes after the first diffusion step.",
+              "After marking they are 1/2, 1/2, 1/2, −1/2 with mean 1/4. Subtracting each from twice the mean gives 0, 0, 0, 1. Measurement returns 11 with certainty."
+            ]
           },
           "M6.05": {
-            "titolo": "Searching among eight candidates"
+            "titolo": "Searching among eight candidates",
+            "verifica": [
+              "Only 101 is valid among eight candidates. Its amplitude is 11/(8√2) after two iterations and 13/(16√2) after three. Should you run the third iteration?",
+              "The squared magnitudes are 121/128 and 169/512. With a common denominator these are 484/512 and 169/512. The third iteration lowers success probability by 315/512."
+            ]
           },
           "M6.06": {
-            "titolo": "Reflections and subspaces"
+            "titolo": "Reflections and subspaces",
+            "verifica": [
+              "P is an orthogonal projector. Why do two applications of R = 2P − I restore the initial state?",
+              "Expanding gives R² = 4P² − 4P + I. Since P² = P, the first two terms cancel. The component orthogonal to the range of P changes sign twice."
+            ]
           },
           "M6.07": {
-            "titolo": "Rotation and the first maximum"
+            "titolo": "Rotation and the first maximum",
+            "verifica": [
+              "The initial angle is θ and each iteration adds 2θ. How do you locate the first maximum of the success probability?",
+              "After k iterations the angle is (2k + 1)θ. The first direction of certain success is π/2. For 0 < θ < π/2 the continuous value is k = π/(4θ) − 1/2. Compare the adjacent integers. For one solution in eight this gives about 1.67, so choose 2."
+            ]
           },
           "M6.08": {
-            "titolo": "Constructing the diffuser and the oracle"
+            "titolo": "Constructing the diffuser and the oracle",
+            "verifica": [
+              "Does H X MCZ X H, with H and X applied to all wires, implement D or −D?",
+              "MCZ reverses the sign of the all-ones string. The X gates move the sign change to the all-zeros string. The Hadamards yield I − 2|s⟩⟨s| = −D. The sign is global when the block acts on the entire state but can become relative in a controlled circuit."
+            ]
           },
           "M6.09": {
-            "titolo": "Compound predicates and uncomputation"
+            "titolo": "Compound predicates and uncomputation",
+            "verifica": [
+              "Which strings satisfy (x₂ ⊕ x₁) ∧ x₀? Why uncompute the ancillas after marking?",
+              "We need x₀ = 1 and distinct upper bits, giving 011 and 101. Uncomputation restores the same ancilla state for all inputs, preserving the relative phases needed for interference in the candidate register."
+            ]
           },
           "M6.10": {
-            "titolo": "Multiple solutions and limiting cases"
+            "titolo": "Multiple solutions and limiting cases",
+            "verifica": [
+              "Six of eight candidates are valid. How does the first iteration affect the success probability?",
+              "Initially it is 6/8 = 3/4. With c = 1/√8, the mean after marking is (2c − 6c)/8 = −c/2. Diffusion gives each solution amplitude −c − (−c) = 0. Success probability falls to zero."
+            ]
           },
           "M6.11": {
-            "titolo": "An unknown number of solutions and restarts"
+            "titolo": "An unknown number of solutions and restarts",
+            "verifica": [
+              "With one solution among eight, choose k uniformly from 0, 1, 2 and 3. What is the success probability per attempt?",
+              "The mean is (1/8 + 25/32 + 121/128 + 169/512)/4 = (64 + 400 + 484 + 169)/2048 = 1117/2048. A single failure is possible even with a solution, so it leaves the existence question open."
+            ]
           },
           "M6.12": {
-            "titolo": "Amplification with general state preparation"
+            "titolo": "Amplification with general state preparation",
+            "verifica": [
+              "A preparation assigns weights 1/20 and 3/20 to two solutions. What is the initial success probability, and how are successful outcomes distributed?",
+              "The total weight is 4/20 = 1/5. Dividing by 1/5 gives 1/4 and 3/4. Ideal amplification preserves the direction of the valid component and thus these proportions whenever success has positive probability."
+            ]
           },
           "M6.13": {
-            "titolo": "Search costs and bounds"
+            "titolo": "Search costs and bounds",
+            "verifica": [
+              "Each attempt uses two search queries and one verification query. With success probability 121/128, how many queries do you expect until first success?",
+              "With independent restarts the expected number of attempts is the reciprocal 128/121. The expected cost is 3 × 128/121 = 384/121 queries, about 3.17."
+            ]
           },
           "M6.14": {
-            "titolo": "Review and final exercises"
+            "titolo": "Review and final exercises",
+            "verifica": [
+              "Computing the predicate costs 120 gates and reversing it costs another 120. Marking costs one gate, diffusion 40 and initial preparation 10. What is the cost of three iterations?",
+              "Each oracle costs 120 + 1 + 120 = 241 gates. Diffusion brings this to 281 per iteration. Preparation occurs once, giving 10 + 3 × 281 = 853 gates."
+            ]
           }
         },
         "introduzione": "With four candidates we can follow every amplitude through a complete iteration. Repeating the calculation with eight candidates shows why running an extra iteration can lower the probability of success."
@@ -4546,58 +5058,130 @@ window.CORSO = {
         ],
         "lezioni": {
           "M7.01": {
-            "titolo": "Registers, two bases and Bell states"
+            "titolo": "Registers, two bases and Bell states",
+            "verifica": [
+              "Apply H to the first qubit and then CNOT from the first to the second. Which Bell state results from input 10?",
+              "H sends |10⟩ to (|00⟩ − |10⟩)/√2. CNOT preserves the first term and sends |10⟩ to |11⟩. The result is (|00⟩ − |11⟩)/√2. The inverse circuit recovers 10."
+            ]
           },
           "M7.02": {
-            "titolo": "Shared keys and the one-time pad"
+            "titolo": "Shared keys and the one-time pad",
+            "verifica": [
+              "Two eight-bit messages and one twelve-bit message use a one-time pad. How many key bits are required?",
+              "Each message bit consumes a fresh uniform key bit. Encryption alone requires 8 + 8 + 12 = 28 secret bits, independent of one another and of the messages."
+            ]
           },
           "M7.03": {
-            "titolo": "BB84, bases and sifting"
+            "titolo": "BB84, bases and sifting",
+            "verifica": [
+              "In the table on page 19, which bits remain after publicly comparing positions 3 and 8?",
+              "The bases agree at positions 2, 3, 5 and 8, yielding 1010. Removing the disclosed bits at positions 3 and 8 leaves the two ones at positions 2 and 5. This candidate sequence still requires a security assessment."
+            ]
           },
           "M7.04": {
-            "titolo": "Disturbance and sampling"
+            "titolo": "Disturbance and sampling",
+            "verifica": [
+              "With independent errors and disagreement probability 1/4, how likely is at least one disagreement in ten comparisons?",
+              "Ten agreements have probability (3/4)¹⁰ ≈ 0.05631. The complement is about 0.94369, or 94.37%. The result depends on the model and sample size."
+            ]
           },
           "M7.05": {
-            "titolo": "The entangled-pair version"
+            "titolo": "The entangled-pair version",
+            "verifica": [
+              "Alice and Bob share (|00⟩ + |11⟩)/√2 and both measure in the Hadamard basis. Find all four probabilities.",
+              "H ⊗ H preserves the pair. Outcomes 00 and 11 have amplitude 1/√2, while 01 and 10 have zero amplitude. The probabilities are 1/2, 0, 0, 1/2 in order 00, 01, 10, 11."
+            ]
           },
           "M7.06": {
-            "titolo": "QKD in a communication network"
+            "titolo": "QKD in a communication network",
+            "verifica": [
+              "A network uses a distinct secret for each pair of sites. How many secrets do six sites need? What if one more joins?",
+              "Each site has five partners. Dividing by two to count each pair once gives 6 × 5/2 = 15. The seventh site adds six pairs, bringing the total to 21."
+            ]
           },
           "M7.07": {
-            "titolo": "Losses, networks and operational constraints"
+            "titolo": "Losses, networks and operational constraints",
+            "verifica": [
+              "A network connects A and B through two links and a trusted node T. Does checking only A and B establish confidentiality along the entire path?",
+              "T also handles the A–T and T–B link keys. The assessment must include key storage and access control at the intermediate site. Link availability requires a separate check."
+            ]
           },
           "M7.08": {
-            "titolo": "Superdense coding"
+            "titolo": "Superdense coding",
+            "verifica": [
+              "Alice wants to send 01 using the pair on page 49. What does she do and what does Bob measure?",
+              "The second bit is 1 and the first is 0, so Alice applies only X to qubit a. The pair becomes (|01⟩ + |10⟩)/√2. Bob’s CNOT gives |+⟩|1⟩ and H on the first qubit yields |01⟩."
+            ]
           },
           "M7.09": {
-            "titolo": "Local states, joint states and information"
+            "titolo": "Local states, joint states and information",
+            "verifica": [
+              "Two identical, unbiased classical bits and a Bell pair have the same local entropy. Find the conditional entropy in each case.",
+              "Both have S(B) = 1 bit. The classical mixture has joint entropy 1 bit, so S(A|B) = 0. The pure Bell pair has joint entropy 0, so S(A|B) = −1 bit."
+            ]
           },
           "M7.10": {
-            "titolo": "Three-qubit encoding and parity"
+            "titolo": "Three-qubit encoding and parity",
+            "verifica": [
+              "The syndrome is 11. Which correction does the three-qubit code apply assuming at most one bit flip?",
+              "Both adjacent pairs have odd parity. Only qubit 1 belongs to both checks. X₁ restores 010 to 000 and 101 to 111 while preserving both coefficients."
+            ]
           },
           "M7.11": {
-            "titolo": "Phase errors, combined errors and continuous errors"
+            "titolo": "Phase errors, combined errors and continuous errors",
+            "verifica": [
+              "For the rotation on page 71 with ε = π/6, which syndromes occur and with what probabilities?",
+              "The identity branch has weight cos²(π/6) = 3/4 and gives 00. The X₁ branch has weight sin²(π/6) = 1/4 and gives 11. The weights sum to 1. Apply X₁ in the second branch."
+            ]
           },
           "M7.12": {
-            "titolo": "Check observables and syndromes"
+            "titolo": "Check observables and syndromes",
+            "verifica": [
+              "A check S satisfies S² = I and S|ψ⟩ = −|ψ⟩. What are the two measurement probabilities?",
+              "Applying (I + S)/2 gives the zero vector, while (I − S)/2 returns |ψ⟩. Outcomes 0 and 1 have probabilities 0 and 1 respectively. Normalize only the branch of positive probability."
+            ]
           },
           "M7.13": {
-            "titolo": "The five-qubit code"
+            "titolo": "The five-qubit code",
+            "verifica": [
+              "In the five-qubit code, Y₂ anticommutes with M₀, M₁ and M₃ and commutes with M₂. What is the syndrome? Which gate exactly restores the state?",
+              "In order M₀, M₁, M₂, M₃ we read 1101. This module uses Y = ZX, so its inverse is XZ. The product (X₂Z₂)(Z₂X₂) equals I."
+            ]
           },
           "M7.14": {
-            "titolo": "The Steane code and logical codewords"
+            "titolo": "The Steane code and logical codewords",
+            "verifica": [
+              "The Steane code gives sM = 110 and sN = 000. Which single error is consistent with these readings?",
+              "Column 110 identifies qubit 5. Only X-type checks fire, revealing the phase flip Z₅. Applying Z₅ again restores the state."
+            ]
           },
           "M7.15": {
-            "titolo": "Encoding and logical operations"
+            "titolo": "Encoding and logical operations",
+            "verifica": [
+              "How does applying Z to every qubit of the seven-qubit Steane code affect α|0L⟩ + β|1L⟩?",
+              "A label of weight w acquires the factor (−1)ʷ. The first codeword has even-weight labels and the second has odd-weight labels. The result is α|0L⟩ − β|1L⟩."
+            ]
           },
           "M7.16": {
-            "titolo": "Error propagation and ancilla reset"
+            "titolo": "Error propagation and ancilla reset",
+            "verifica": [
+              "A CNOT has control a and target b. Which operation after the gate is equivalent to Z on b before it?",
+              "For |x,y⟩ the initial factor is (−1)ʸ. The output bits are x and x ⊕ y. Applying Z to both gives the same sign since x ⊕ (x ⊕ y) = y. The equivalent operation is ZₐZᵦ."
+            ]
           },
           "M7.17": {
-            "titolo": "The nine-qubit code"
+            "titolo": "The nine-qubit code",
+            "verifica": [
+              "Why can Z₀ correct a Z₁ error in the first block of the nine-qubit code?",
+              "The product Z₀Z₁ stabilizes the code, so Z₀Z₁|ψL⟩ = |ψL⟩ for every logical codeword. The two phase flips in the same block act equivalently on the code space."
+            ]
           },
           "M7.18": {
-            "titolo": "Comparing the codes"
+            "titolo": "Comparing the codes",
+            "verifica": [
+              "How many physical qubits per codeword and how many checks does each of the four codes use?",
+              "The repetition code uses 3 qubits and 2 checks. The five-qubit, Steane and nine-qubit codes use 5 and 4, 7 and 6, and 9 and 8 respectively. The first corrects a single bit flip. The other three correct an arbitrary single-qubit error. Count ancillas separately."
+            ]
           }
         },
         "introduzione": "Alice and Bob use the same elementary gates in several communication experiments. Keeping track of who holds each qubit and which measurement results they exchange makes the role of the shared state explicit."
@@ -5004,94 +5588,214 @@ window.CORSO = {
         ],
         "lezioni": {
           "M8.01": {
-            "titolo": "From a state vector to a density matrix"
+            "titolo": "From a state vector to a density matrix",
+            "verifica": [
+              "Two sources give zero in 50% of Z measurements. Which test distinguishes |+⟩ from I/2?",
+              "Apply H before readout. For |+⟩ you always get zero. The mixture I/2 remains unchanged and yields zero with probability 1/2."
+            ]
           },
           "M8.02": {
-            "titolo": "Noise channels"
+            "titolo": "Noise channels",
+            "verifica": [
+              "With depolarizing parameter 0.2, how likely is a one starting from zero?",
+              "The I/2 component has weight 0.2 and gives one half the time, so the probability is 0.1. X flips with probability 0.2 would give 0.2."
+            ]
           },
           "M8.03": {
-            "titolo": "Decoherence and visibility"
+            "titolo": "Decoherence and visibility",
+            "verifica": [
+              "A phase-flip channel has p = 0.75. At what phase does the fringe peak?",
+              "The coefficient 1 − 2p is −0.5. The maximum occurs at π and equals 0.75. The minimum is 0.25 and the visibility is 0.5."
+            ]
           },
           "M8.04": {
-            "titolo": "Encoding and the two parity checks"
+            "titolo": "Encoding and the two parity checks",
+            "verifica": [
+              "What parities do 100 and 011 give in wire order 0, 1, 2?",
+              "In both words the first two bits differ and the last two agree. The syndrome is 10. Assuming one flip, correct the leftmost wire. Here it is wire 0, whereas on page 64 of Module 07 it was wire 2. Both conventions report the left pair’s parity first."
+            ]
           },
           "M8.05": {
-            "titolo": "The benefit of error correction"
+            "titolo": "The benefit of error correction",
+            "verifica": [
+              "Find the three-qubit logical error rate for independent 5% flips and ideal recovery.",
+              "Two or three errors cause failure. Their combined probability is 3 × 0.05² × 0.95 + 0.05³ = 0.00725, or 0.725%."
+            ]
           },
           "M8.06": {
-            "titolo": "Threshold and cost of concatenation"
+            "titolo": "Threshold and cost of concatenation",
+            "verifica": [
+              "For c = 100 and initial p = 0.001, what error rate does the second level predict?",
+              "The first level gives 100 × 0.001² = 0.0001 and the second gives 0.000001. With seven qubits per block at each level, the data occupy 49 qubits."
+            ]
           },
           "M8.07": {
-            "titolo": "Fidelity and purity"
+            "titolo": "Fidelity and purity",
+            "verifica": [
+              "A Z flip acts on |+⟩ with certainty. Find the purity and fidelity to the input.",
+              "The output is pure |−⟩. Its purity is one and its fidelity to |+⟩ is zero because the vectors are orthogonal."
+            ]
           },
           "M8.08": {
-            "titolo": "Block size"
+            "titolo": "Block size",
+            "verifica": [
+              "How many minimum-weight fault patterns defeat a majority vote on seven wires?",
+              "Four faults are required. There are 35 ways to choose four of seven wires. These minimum patterns alone contribute 35p⁴(1 − p)³."
+            ]
           },
           "M8.09": {
-            "titolo": "Number of levels"
+            "titolo": "Number of levels",
+            "verifica": [
+              "An initial normalized error of 0.5 passes through three quadratic levels. What is the result?",
+              "Each step doubles the exponent. After three steps we have 0.5⁸ = 1/256. Divide by c to recover the probability."
+            ]
           },
           "M8.10": {
-            "titolo": "Noise and useful depth"
+            "titolo": "Noise and useful depth",
+            "verifica": [
+              "With depolarizing parameter 0.01, how many steps allow fidelity of at least 0.90?",
+              "The contrast must remain at least 0.80. Since 0.99²² exceeds 0.80 and 0.99²³ falls below it, the maximum is 22 steps."
+            ]
           },
           "M8.11": {
-            "titolo": "Correlated errors"
+            "titolo": "Correlated errors",
+            "verifica": [
+              "With p = 0.1 per wire, half the trials use a single shared error. Find the logical error rate.",
+              "The two branches have logical probabilities 0.1 and 0.028. Their mean is 0.064. Both branches have the same local error probabilities."
+            ]
           },
           "M8.12": {
-            "titolo": "Simulator memory and trajectories"
+            "titolo": "Simulator memory and trajectories",
+            "verifica": [
+              "How much memory does a dense 12-qubit density matrix require at 16 bytes per entry?",
+              "It has 4¹² entries. Multiplying by 16 gives 2²⁸ bytes, or 256 MiB, before any working copies."
+            ]
           },
           "M8.13": {
-            "titolo": "From prediction to sample"
+            "titolo": "From prediction to sample",
+            "verifica": [
+              "Five XX pairs and two Hadamards remain in the circuit, all subject to the channel. How many steps enter the prediction?",
+              "There are 12 steps. Check the compiled circuit because consecutive X gates can cancel. At p = 0.01 the 12-step prediction is about 0.9432."
+            ]
           },
           "M8.14": {
-            "titolo": "The syndrome circuit"
+            "titolo": "The syndrome circuit",
+            "verifica": [
+              "Why does ancilla readout preserve the phase between 010 and 101?",
+              "Both components have syndrome 11. The ancilla state factors out, so the measurement reveals no information about the relative weights of the words."
+            ]
           },
           "M8.15": {
-            "titolo": "Gate cost of error correction"
+            "titolo": "Gate cost of error correction",
+            "verifica": [
+              "How many CNOTs extract both parities? What is the minimum depth with two ancillas?",
+              "Each parity needs two CNOTs, giving four gates. The middle wire participates twice, requiring at least two layers. With suitable connectivity two suffice."
+            ]
           },
           "M8.16": {
-            "titolo": "One measurement in three notations"
+            "titolo": "One measurement in three notations",
+            "verifica": [
+              "Which parity outcome corresponds to eigenvalue −1 of ZᵢZⱼ?",
+              "The eigenvalue is (−1)ˢ, so s = 1 and the bits differ. Verification should also check register coherence after measurement."
+            ]
           },
           "M8.17": {
-            "titolo": "Resources for a logical memory"
+            "titolo": "Resources for a logical memory",
+            "verifica": [
+              "How many qubits do you save by reusing one ancilla?",
+              "The simultaneous count drops from five to four. All four extraction CNOTs now share one ancilla, which must be reset to zero between readouts."
+            ]
           },
           "M8.18": {
-            "titolo": "Reporting simulation results"
+            "titolo": "Reporting simulation results",
+            "verifica": [
+              "In 200,000 trials at predicted rate 0.028 you observe 5,680 errors. How far is this from expectation?",
+              "The expected count is 5,600 and the binomial standard deviation is about 73.8. The excess of 80 is about 1.08 standard deviations."
+            ]
           },
           "M8.19": {
-            "titolo": "The control branch"
+            "titolo": "The control branch",
+            "verifica": [
+              "Why can p = 0.5 hide an accidental majority vote in the control experiment?",
+              "At that point a single wire and the majority have the same error probability. At p = 0.2 the expected rates are 0.2 and 0.104."
+            ]
           },
           "M8.20": {
-            "titolo": "Error-correcting codes and noise models"
+            "titolo": "Error-correcting codes and noise models",
+            "verifica": [
+              "For p = 0.1, what is the logical phase error probability in the code that corrects X?",
+              "One or three phase flips cause a logical error. The probability is 3 × 0.1 × 0.9² + 0.1³ = 0.244. Changing basis can protect the phase."
+            ]
           },
           "M8.21": {
-            "titolo": "A syndrome that reveals the data"
+            "titolo": "A syndrome that reveals the data",
+            "verifica": [
+              "After reading one physical bit of logical |+⟩, each branch is pure. Does that establish phase preservation?",
+              "No. Each branch contains only one logical word, with fidelity 1/2 to the target. Measuring parities preserves both components."
+            ]
           },
           "M8.22": {
-            "titolo": "Channel normalization"
+            "titolo": "Channel normalization",
+            "verifica": [
+              "What happens if you use pX in place of √p X for p = 0.2?",
+              "The products K†K sum to 0.84 I and the trace becomes 0.84. Renormalizing would change the weight of the flip."
+            ]
           },
           "M8.23": {
-            "titolo": "Interpreting a threshold"
+            "titolo": "Interpreting a threshold",
+            "verifica": [
+              "Where in the open interval do the exact three-wire and single-wire error rates meet?",
+              "The single-wire rate minus the majority rate factors as p(1 − p)(1 − 2p), giving an interior crossing at 1/2. The value 1/3 comes from truncating at second order."
+            ]
           },
           "M8.24": {
-            "titolo": "Decoherence and the environment"
+            "titolo": "Decoherence and the environment",
+            "verifica": [
+              "Environmental states have overlap magnitude 0.6. What purity remains for an initially balanced pure qubit?",
+              "With unchanged populations the purity is (1 + 0.6²)/2 = 0.68. The ideal visibility is 0.6."
+            ]
           },
           "M8.25": {
-            "titolo": "Shor’s nine-qubit code"
+            "titolo": "Shor’s nine-qubit code",
+            "verifica": [
+              "Which sign checks change after a Z on the middle block?",
+              "Both B₁B₂ and B₂B₃ contain B₂. Both eigenvalues become −1. The internal ZZ checks stay unchanged."
+            ]
           },
           "M8.26": {
-            "titolo": "Measuring coherence time"
+            "titolo": "Measuring coherence time",
+            "verifica": [
+              "Exponential visibility with no background halves in 40 microseconds. Find the coherence time.",
+              "From exp(−40/T₂) = 1/2 we obtain T₂ = 40/ln 2, about 57.7 microseconds. Several waiting times let us test the model."
+            ]
           },
           "M8.27": {
-            "titolo": "Ten measurement cycles"
+            "titolo": "Ten measurement cycles",
+            "verifica": [
+              "How many classical bits and CNOTs do ten cycles require with initial encoding and all outcomes retained?",
+              "Two bits per cycle give 20 bits. Add two encoding CNOTs to the 40 extraction CNOTs for a total of 42."
+            ]
           },
           "M8.28": {
-            "titolo": "Validating the simulator"
+            "titolo": "Validating the simulator",
+            "verifica": [
+              "Does multiplying one Kraus operator by i change the channel?",
+              "The factor i appears with its conjugate −i from the adjoint. Their product is one, so the channel stays unchanged."
+            ]
           },
           "M8.29": {
-            "titolo": "Computation, simulation and measurement"
+            "titolo": "Computation, simulation and measurement",
+            "verifica": [
+              "What observation separates two models with the same error rate on each wire?",
+              "Count trials in which the first two wires both fail. At p = 0.1 the independent model predicts 0.01, whereas a shared error in 50% of trials gives 0.055."
+            ]
           },
           "M8.30": {
-            "titolo": "The final report"
+            "titolo": "The final report",
+            "verifica": [
+              "A corrected block has a 2.8% error rate and the control has 10%. Find the absolute improvement.",
+              "The difference is 7.2 percentage points. Interpreting it requires the noise model, duration and recovery procedure and, for observed frequencies, the trial count in each branch."
+            ]
           }
         },
         "introduzione": "A noise model makes predictions about the counts we should see at the end of a circuit. We compare these predictions with the effect of a recovery operation and examine what changes when errors are correlated."
@@ -5633,82 +6337,186 @@ window.CORSO = {
         ],
         "lezioni": {
           "M9.01": {
-            "titolo": "The source and state overlap"
+            "titolo": "The source and state overlap",
+            "verifica": [
+              "Two real unit vectors have inner product 3/5. What is the probability of projecting the second onto the first?",
+              "Square the magnitude of the inner product to obtain 9/25, or 0.36."
+            ]
           },
           "M9.02": {
-            "titolo": "From Born probabilities to a decision"
+            "titolo": "From Born probabilities to a decision",
+            "verifica": [
+              "Among 680 zero readings, 180 came from B. What is the posterior weight of A given zero?",
+              "There are 680 − 180 = 500 cases of A. Divide by the total number of zeros to obtain 500/680 ≈ 0.7353."
+            ]
           },
           "M9.03": {
-            "titolo": "Phases, orthogonality and detector errors"
+            "titolo": "Phases, orthogonality and detector errors",
+            "verifica": [
+              "A device is right 82% of the time and then randomly reverses its answer with probability 10%. How often is the final answer right?",
+              "It keeps 90% of correct answers and recovers 10% of errors. Success is 0.82 × 0.90 + 0.18 × 0.10 = 0.756."
+            ]
           },
           "M9.04": {
-            "titolo": "From the X basis to the optimal rotation"
+            "titolo": "From the X basis to the optimal rotation",
+            "verifica": [
+              "For two equally likely signals separated by 60° in the real plane, which rotation is optimal?",
+              "The basis angle is (60° − 90°)/2 = −15°. Success is (1 + sin 60°)/2 ≈ 0.9330. The simulator below uses a different separation, with overlap 0.6."
+            ]
           },
           "M9.05": {
-            "titolo": "Measurement vectors and the readout gate"
+            "titolo": "Measurement vectors and the readout gate",
+            "verifica": [
+              "The measurement vector is (3, −1)/√10. What is the outcome probability on A?",
+              "The projection amplitude for (1, 0) is 3/√10. Squaring gives 9/10."
+            ]
           },
           "M9.06": {
-            "titolo": "Complex phases and choice of basis"
+            "titolo": "Complex phases and choice of basis",
+            "verifica": [
+              "Why is the inner product of normalized (1, i) with itself one?",
+              "The bra contains −i. The product is (1 + (−i)i)/2 = 1. A plain transpose would give zero."
+            ]
           },
           "M9.07": {
-            "titolo": "Effects and measurements with several outcomes"
+            "titolo": "Effects and measurements with several outcomes",
+            "verifica": [
+              "Group two effects with diagonals (0.7, 0) and (0.3, 0.2). Which effect completes the measurement?",
+              "Their sum has diagonal (1, 0.2). Subtracting it from the identity leaves diagonal (0, 0.8)."
+            ]
           },
           "M9.08": {
-            "titolo": "The trine measurement and its optimality"
+            "titolo": "The trine measurement and its optimality",
+            "verifica": [
+              "Why is the success probability at most 2/3 for three equally likely pure qubit states?",
+              "The probability of correctly identifying each letter is at most the trace of its effect. The traces sum to 2 and each letter carries weight 1/3."
+            ]
           },
           "M9.09": {
-            "titolo": "The Holevo–Helstrom bound"
+            "titolo": "The Holevo–Helstrom bound",
+            "verifica": [
+              "The difference of two states has eigenvalues 0.65 and −0.65. With equal priors, how often can you decide correctly?",
+              "The trace norm is 1.30 and the trace distance is 0.65. Optimal success is (1 + 0.65)/2 = 0.825."
+            ]
           },
           "M9.10": {
-            "titolo": "Total variation and coherences"
+            "titolo": "Total variation and coherences",
+            "verifica": [
+              "Find the total variation distance between (0.6, 0.4) and (0.1, 0.9).",
+              "The absolute differences are 0.5 and 0.5. Halving their sum gives 0.5."
+            ]
           },
           "M9.11": {
-            "titolo": "Rare letters and the weighted difference"
+            "titolo": "Rare letters and the weighted difference",
+            "verifica": [
+              "A has prior 0.9. Outcome v has probability 0.1 on A and 0.9 on B. What is the probability of A given v?",
+              "Both joint weights are 0.09. Normalization gives 0.09/0.18 = 0.5."
+            ]
           },
           "M9.12": {
-            "titolo": "Computing the new optimal basis"
+            "titolo": "Computing the new optimal basis",
+            "verifica": [
+              "With priors 0.9 and 0.1 and overlap 0.6, how much does the optimal measurement improve on the Z basis?",
+              "The maximum is (1 + √0.8704)/2 ≈ 0.966476. Subtracting 0.964 gives about 2.476 additional correct decisions per thousand signals."
+            ]
           },
           "M9.13": {
-            "titolo": "Mixed states and decision costs"
+            "titolo": "Mixed states and decision costs",
+            "verifica": [
+              "A has diagonal (0.8, 0.2), B is uniform and the prior on A is 0.8. For this readout and equal error costs, when should you choose B?",
+              "Never. A has joint weights 0.64 and 0.16, while B has weight 0.10 for either outcome."
+            ]
           },
           "M9.14": {
-            "titolo": "Error-free decisions and abstention"
+            "titolo": "Error-free decisions and abstention",
+            "verifica": [
+              "Two equally likely pure states have overlap magnitude 0.6. Can you give conclusive answers 50% of the time without errors?",
+              "The inconclusive probability is at least 0.6. At most 0.4 remains for conclusive answers, ruling out 50%."
+            ]
           },
           "M9.15": {
-            "titolo": "Distance and fidelity for pure states"
+            "titolo": "Distance and fidelity for pure states",
+            "verifica": [
+              "Two pure states have squared fidelity 0.51. What success probability is achievable with equal priors?",
+              "The distance is √(1 − 0.51) = 0.7, giving optimal success 0.85."
+            ]
           },
           "M9.16": {
-            "titolo": "Matrix square roots and mixed states"
+            "titolo": "Matrix square roots and mixed states",
+            "verifica": [
+              "Two qubit states have determinants 0.16 and 0.09. The trace of their product is 0.5. Find the fidelity.",
+              "Add twice the square root of the product of determinants to the trace of the product. This gives 0.5 + 2 × 0.12 = 0.74."
+            ]
           },
           "M9.17": {
-            "titolo": "The two Fuchs–van de Graaf inequalities"
+            "titolo": "The two Fuchs–van de Graaf inequalities",
+            "verifica": [
+              "If the fidelity is 0.64, what range of trace distances is allowed?",
+              "The lower bound is 1 − √0.64 = 0.2 and the upper bound is √(1 − 0.64) = 0.6."
+            ]
           },
           "M9.18": {
-            "titolo": "Instruments, filters and conditional states"
+            "titolo": "Instruments, filters and conditional states",
+            "verifica": [
+              "A filter has transmission amplitudes 0.9 and 0.6. What fraction of |+⟩ passes through?",
+              "The components have equal weights, giving (0.81 + 0.36)/2 = 0.585."
+            ]
           },
           "M9.19": {
-            "titolo": "The gentle measurement lemma"
+            "titolo": "The gentle measurement lemma",
+            "verifica": [
+              "A square-root filter accepts with probability at least 0.9975. How far can the accepted state be from the input?",
+              "Rejection has probability at most 1 − 0.9975 = 0.0025. The normalized trace distance between the input and accepted state is at most √0.0025 = 0.05."
+            ]
           },
           "M9.20": {
-            "titolo": "Successive readings and loss of coherence"
+            "titolo": "Successive readings and loss of coherence",
+            "verifica": [
+              "Initial coherence 0.5 undergoes two measurements of strength 0.6 with outcomes discarded. How much remains?",
+              "Each step contributes √(1 − 0.36) = 0.8. The final value is 0.5 × 0.8 × 0.8 = 0.32."
+            ]
           },
           "M9.21": {
-            "titolo": "Multiple copies, majority voting and joint measurements"
+            "titolo": "Multiple copies, majority voting and joint measurements",
+            "verifica": [
+              "Three readings are independent given the letter, each with success probability 0.9. How likely is a wrong majority?",
+              "Add the probability of three errors and the three ways to have two errors. The result is 0.001 + 3 × 0.01 × 0.9 = 0.028."
+            ]
           },
           "M9.22": {
-            "titolo": "Noise and contractivity"
+            "titolo": "Noise and contractivity",
+            "verifica": [
+              "The initial distance is 0.8. One quarter of signals are replaced by the same state without a flag. What distance remains?",
+              "The common contribution cancels in the difference, leaving 0.75 × 0.8 = 0.6."
+            ]
           },
           "M9.23": {
-            "titolo": "Mutual information, entropy and compression"
+            "titolo": "Mutual information, entropy and compression",
+            "verifica": [
+              "How can a strategy with 90% success convey zero bits?",
+              "If A has prior 0.9, always answer A. A constant answer leaves uncertainty about the letter unchanged."
+            ]
           },
           "M9.24": {
-            "titolo": "Designing a channel probe"
+            "titolo": "Designing a channel probe",
+            "verifica": [
+              "Which input distinguishes the identity from X, |0⟩ or |+⟩?",
+              "For |0⟩ the outputs |0⟩ and |1⟩ are perfectly distinguishable. X leaves |+⟩ unchanged."
+            ]
           },
           "M9.25": {
-            "titolo": "The benefit of an entangled reference"
+            "titolo": "The benefit of an entangled reference",
+            "verifica": [
+              "Two channels are equally likely. One acts as the identity and the other completely depolarizes the input in 20% of uses and otherwise preserves it. What success probability does a Bell pair give?",
+              "Scale the complete replacement distance 3/4 by 0.2. Success is (1 + 0.15)/2 = 0.575."
+            ]
           },
           "M9.26": {
-            "titolo": "Study guide and final review"
+            "titolo": "Study guide and final review",
+            "verifica": [
+              "A state has fidelity at least 0.96 to a reference. How often can you distinguish them with equal priors?",
+              "The distance is at most √0.04 = 0.2, so success is at most 0.6."
+            ]
           }
         },
         "introduzione": "A source prepares one of two states and the receiver has to decide which one was sent. We vary the prior probabilities and the measurement basis, then compare the resulting success probability with the Helstrom bound."
@@ -6295,76 +7103,172 @@ window.CORSO = {
         ],
         "lezioni": {
           "M10.01": {
-            "titolo": "The excitation and the two wires"
+            "titolo": "The excitation and the two wires",
+            "verifica": [
+              "With jump probability 0.36, which amplitudes accompany 10 and 01 for an excited input?",
+              "For 10 take the square root of the survival probability, √0.64 = 0.8. For 01 take √0.36 = 0.6. Their squares sum to one."
+            ]
           },
           "M10.02": {
-            "titolo": "The partial trace"
+            "titolo": "The partial trace",
+            "verifica": [
+              "Why does Bob see a mixture when the pair is pure?",
+              "Environment labels 0 and 1 are orthogonal. Tracing out E removes the cross term. The local purity is 0.36² + 0.64² = 0.5392."
+            ]
           },
           "M10.03": {
-            "titolo": "An input in superposition"
+            "titolo": "An input in superposition",
+            "verifica": [
+              "For input |+⟩, what are the excited-state populations of B and E?",
+              "The initial population is 0.5. Bob retains 0.64 × 0.5 = 0.32 and the field receives 0.36 × 0.5 = 0.18."
+            ]
           },
           "M10.04": {
-            "titolo": "From labels to Kraus matrices"
+            "titolo": "From labels to Kraus matrices",
+            "verifica": [
+              "How do you check trace preservation?",
+              "Sum the products K†K. Their diagonals (1, 0.64) and (0, 0.36) add to (1, 1). The off-diagonal entries vanish."
+            ]
           },
           "M10.05": {
-            "titolo": "Coherence, the Bloch sphere and the adjoint map"
+            "titolo": "Coherence, the Bloch sphere and the adjoint map",
+            "verifica": [
+              "What happens to coherence 0.2 − 0.3i under damping of 0.36?",
+              "The square root of the survival probability is 0.8. Scaling both components gives 0.16 − 0.24i."
+            ]
           },
           "M10.06": {
-            "titolo": "Phase errors and relaxation"
+            "titolo": "Phase errors and relaxation",
+            "verifica": [
+              "Do two independent 20% damping steps cause a 40% loss?",
+              "Each interval preserves 80% of the previous population. Final survival is 0.8² = 0.64, so the loss is 36%."
+            ]
           },
           "M10.07": {
-            "titolo": "Mixtures and transposition"
+            "titolo": "Mixtures and transposition",
+            "verifica": [
+              "How does transposition change a Bloch vector?",
+              "The entry (x − iy)/2 becomes (x + iy)/2. Only y changes sign, preserving the length."
+            ]
           },
           "M10.08": {
-            "titolo": "The Bell pair test"
+            "titolo": "The Bell pair test",
+            "verifica": [
+              "What weight does the singlet have after partial transposition of Φ⁺?",
+              "The middle block swaps 01 and 10 and halves the amplitudes. The singlet changes sign and has eigenvalue −1/2. This negative weight rules out a physical channel."
+            ]
           },
           "M10.09": {
-            "titolo": "The uniform noise threshold"
+            "titolo": "The uniform noise threshold",
+            "verifica": [
+              "How much transposition can a mixture with maximally mixed replacement contain?",
+              "The singlet weight is (1 − 3η)/4, requiring η ≤ 1/3. At the boundary, equally likely I, X and Z suffice."
+            ]
           },
           "M10.10": {
-            "titolo": "Block structure and Choi normalization"
+            "titolo": "Block structure and Choi normalization",
+            "verifica": [
+              "Does a qubit channel’s Choi matrix have trace one or two?",
+              "With an unnormalized vector the trace is two. The physical probe state is J/2. To check trace preservation, verify that tracing J over B gives the identity."
+            ]
           },
           "M10.11": {
-            "titolo": "From the spectrum to the operators"
+            "titolo": "From the spectrum to the operators",
+            "verifica": [
+              "J has eigenvalues 1.64, 0.36 and two zeros. What is the minimum number of Kraus operators?",
+              "The rank is two. Each eigenvector scaled by the square root of its positive eigenvalue gives one operator. One vector alone would give rank at most one."
+            ]
           },
           "M10.12": {
-            "titolo": "Tomography with four inputs"
+            "titolo": "Tomography with four inputs",
+            "verifica": [
+              "The positive outcome frequencies are 0.5 in X and 0.9 in Y. Find the coherence.",
+              "Compute x = 2 × 0.5 − 1 = 0 and y = 2 × 0.9 − 1 = 0.8. The upper right entry is (x − iy)/2 = −0.4i."
+            ]
           },
           "M10.13": {
-            "titolo": "A pair for a mixed state"
+            "titolo": "A pair for a mixed state",
+            "verifica": [
+              "How do you prepare a diagonal reduced state with weights 0.8 and 0.2?",
+              "Assign amplitudes √0.8 and √0.2 to 00 and 11. Tracing out the first register removes coherence between the labels."
+            ]
           },
           "M10.14": {
-            "titolo": "Schmidt decomposition and reference dimension"
+            "titolo": "Schmidt decomposition and reference dimension",
+            "verifica": [
+              "What ancilla dimension purifies a state with spectrum 0.7, 0.2, 0.1 and 0?",
+              "The three positive weights require three orthogonal labels. A purification with three Schmidt terms attains this minimum."
+            ]
           },
           "M10.15": {
-            "titolo": "Uhlmann’s theorem and state fidelity"
+            "titolo": "Uhlmann’s theorem and state fidelity",
+            "verifica": [
+              "Find the fidelity between a diagonal state with weights 0.8 and 0.2 and I/2.",
+              "Align the labels. The sum √0.4 + √0.1 equals 3/√10 and its square is 0.9."
+            ]
           },
           "M10.16": {
-            "titolo": "From the Kraus sum to an isometry"
+            "titolo": "From the Kraus sum to an isometry",
+            "verifica": [
+              "Why is an isometry from two to four dimensions not unitary?",
+              "V†V is the two-dimensional identity. VV† projects onto a two-dimensional subspace and has trace two instead of four."
+            ]
           },
           "M10.17": {
-            "titolo": "Environmental bases and instruments"
+            "titolo": "Environmental bases and instruments",
+            "verifica": [
+              "For input |+⟩ and damping 0.36, what is the probability of + in an X measurement on E?",
+              "Add the two branch columns and divide by √2 to obtain (0.8, 0.4). The weight is 0.8² + 0.4² = 0.8."
+            ]
           },
           "M10.18": {
-            "titolo": "Path marking and correction"
+            "titolo": "Path marking and correction",
+            "verifica": [
+              "With real label overlap 0.6, how often do we recover the initial |+⟩?",
+              "Coherence drops from 0.5 to 0.3. Adding it to 0.5 gives probability 0.8."
+            ]
           },
           "M10.19": {
-            "titolo": "The complementary channel"
+            "titolo": "The complementary channel",
+            "verifica": [
+              "Which channel describes E when Bob’s damping parameter is 0.36?",
+              "E retains 36% of the excitation. Its damping parameter is 1 − 0.36 = 0.64. Coherence is multiplied by 0.6."
+            ]
           },
           "M10.20": {
-            "titolo": "Degradability and simulation"
+            "titolo": "Degradability and simulation",
+            "verifica": [
+              "How can you obtain E’s output from Bob’s at damping 0.36?",
+              "The second step must preserve 0.36/0.64 = 0.5625 of the excitation. Set the additional damping to 0.4375."
+            ]
           },
           "M10.21": {
-            "titolo": "A flagged loss"
+            "titolo": "A flagged loss",
+            "verifica": [
+              "At erasure probability 0.25, how do you reduce 750 received symbols to 250 on average?",
+              "Keep each received symbol with probability 250/750 = 1/3. Erase it with probability 2/3 and preserve existing erasure flags."
+            ]
           },
           "M10.22": {
-            "titolo": "Entanglement fidelity"
+            "titolo": "Entanglement fidelity",
+            "verifica": [
+              "For the damping example, find the entanglement fidelity on I/2.",
+              "The Kraus operators have traces 1.8 and 0. Divide the sum of their squared magnitudes by four to get 0.81."
+            ]
           },
           "M10.23": {
-            "titolo": "Bell measurement and the uniform average"
+            "titolo": "Bell measurement and the uniform average",
+            "verifica": [
+              "How do 810 successful Bell tests in a thousand trials translate into average qubit fidelity?",
+              "Estimate entanglement fidelity as 0.81. Substituting gives (2 × 0.81 + 1)/3 ≈ 0.87333."
+            ]
           },
           "M10.24": {
-            "titolo": "Two errors with the same average"
+            "titolo": "Two errors with the same average",
+            "verifica": [
+              "After two applications, what distinguishes the rotation from the random Z in the example?",
+              "The rotation doubles the angle and gives (1 + 0.28)/2 = 0.64. Two independent uses restore the original sign with zero flips (0.9² = 0.81) or two flips (0.1² = 0.01), totaling 0.81 + 0.01 = 0.82."
+            ]
           }
         },
         "introduzione": "An excitation that leaves a qubit can appear in its environment. Following both systems through the same interaction gives us two descriptions of the experiment, one for the receiver and one for the environment."
@@ -6945,76 +7849,172 @@ window.CORSO = {
         ],
         "lezioni": {
           "M11.01": {
-            "titolo": "Information content of an event"
+            "titolo": "Information content of an event",
+            "verifica": [
+              "How much information does a double click carry for independent detectors with click probabilities 1/4 and 1/8?",
+              "The joint probability is 1/32. The base-two logarithm of 32 is 5, or 2 + 3 bits."
+            ]
           },
           "M11.02": {
-            "titolo": "Expectation and binary uncertainty"
+            "titolo": "Expectation and binary uncertainty",
+            "verifica": [
+              "How much does a rare letter appearing 20% of the time contribute to entropy?",
+              "Its information content is log₂ 5 ≈ 2.32193 bits. Its contribution is 0.2 × 2.32193 ≈ 0.46439 bits."
+            ]
           },
           "M11.03": {
-            "titolo": "Prefix codes and blocks"
+            "titolo": "Prefix codes and blocks",
+            "verifica": [
+              "Two-letter blocks cost 1.56 bits on average. How many bits do 800 letters require on average?",
+              "There are 800/2 = 400 blocks. The expected length is 400 × 1.56 = 624 bits, saving 176 over one bit per letter."
+            ]
           },
           "M11.04": {
-            "titolo": "From counts to conditional probabilities"
+            "titolo": "From counts to conditional probabilities",
+            "verifica": [
+              "Among 500 zero readings there are 50 errors. How much uncertainty remains about the transmitted letter?",
+              "The conditional probability of a one is 50/500 = 0.1. The binary entropy is about 0.46900 bits."
+            ]
           },
           "M11.05": {
-            "titolo": "Sources and the symmetric channel"
+            "titolo": "Sources and the symmetric channel",
+            "verifica": [
+              "With 25% ones and a symmetric error rate of 10%, find the mutual information.",
+              "The output frequency of one is 0.75 × 0.1 + 0.25 × 0.9 = 0.3. Subtract h₂(0.1) from h₂(0.3) to obtain about 0.41230 bits."
+            ]
           },
           "M11.06": {
-            "titolo": "Cascaded channels and erasure"
+            "titolo": "Cascaded channels and erasure",
+            "verifica": [
+              "Two independent flips have probabilities 0.1 and 0.2. What is the overall error rate?",
+              "Count cases with exactly one flip. Their total is 0.1 × 0.8 + 0.9 × 0.2 = 0.26."
+            ]
           },
           "M11.07": {
-            "titolo": "Measurement entropy and state entropy"
+            "titolo": "Measurement entropy and state entropy",
+            "verifica": [
+              "Why does pure |+⟩ give one bit of entropy in a Z measurement?",
+              "Each outcome has weight 1/2. The state itself has eigenvalues 1 and 0, so its von Neumann entropy is zero."
+            ]
           },
           "M11.08": {
-            "titolo": "Bloch radius and spectrum"
+            "titolo": "Bloch radius and spectrum",
+            "verifica": [
+              "Find the eigenvalues of a state with Bloch radius 0.6.",
+              "Halve 1 + 0.6 and 1 − 0.6. The results are 0.8 and 0.2, with entropy about 0.72193 bits."
+            ]
           },
           "M11.09": {
-            "titolo": "Phase loss and concavity"
+            "titolo": "Phase loss and concavity",
+            "verifica": [
+              "A state with equal populations 0.5 and coherence 0.3 loses its coherence. By how much does entropy increase?",
+              "The spectrum changes from (0.8, 0.2) to equal weights. The increase is 1 − 0.72193 ≈ 0.27807 bits."
+            ]
           },
           "M11.10": {
-            "titolo": "Three sources with identical marginals"
+            "titolo": "Three sources with identical marginals",
+            "verifica": [
+              "How do X measurements distinguish the mixture of 00 and 11 from a Bell pair?",
+              "For Φ⁺ the signs always agree. For each mixture component they agree in two of four cases, giving probability 1/2."
+            ]
           },
           "M11.11": {
-            "titolo": "The sign of conditional entropy"
+            "titolo": "The sign of conditional entropy",
+            "verifica": [
+              "A pure pair has Schmidt coefficients √0.8 and √0.2. Find S(A|B).",
+              "The pair has zero entropy and B has entropy h₂(0.2). Their difference is about −0.72193 bits."
+            ]
           },
           "M11.12": {
-            "titolo": "Noise and entropy bounds"
+            "titolo": "Noise and entropy bounds",
+            "verifica": [
+              "What are the Bell weights of Φ⁺ mixed with 20% uniform noise?",
+              "Noise contributes 0.2/4 = 0.05 in each Bell direction. The first weight is 0.85 and the other three are 0.05 each."
+            ]
           },
           "M11.13": {
-            "titolo": "Correlations and classical registers"
+            "titolo": "Correlations and classical registers",
+            "verifica": [
+              "Why does a Bell pair have two bits of mutual information?",
+              "Each reduced state has one bit of entropy and the pure pair has zero. Thus 1 + 1 − 0 = 2."
+            ]
           },
           "M11.14": {
-            "titolo": "The Holevo quantity and readout"
+            "titolo": "The Holevo quantity and readout",
+            "verifica": [
+              "How much information does the Helstrom measurement lose for two equally likely signals of overlap 0.6 compared with the Holevo quantity?",
+              "The Holevo quantity is h₂(0.2). The measurement gives 1 − h₂(0.1). Subtracting before rounding yields about 0.19092 bits."
+            ]
           },
           "M11.15": {
-            "titolo": "Coherent information and the environment"
+            "titolo": "Coherent information and the environment",
+            "verifica": [
+              "For a Bell probe and damping 0.36, which entropies do you subtract?",
+              "Bob receives population 0.32 and the field 0.18. The difference h₂(0.32) − h₂(0.18) is about 0.22430 bits."
+            ]
           },
           "M11.16": {
-            "titolo": "The cost of a misspecified model"
+            "titolo": "The cost of a misspecified model",
+            "verifica": [
+              "What is the extra cost of a uniform model for a source with weights 0.8 and 0.2?",
+              "The uniform model assigns one bit per letter. Subtract h₂(0.2) to obtain about 0.27807 bits per letter."
+            ]
           },
           "M11.17": {
-            "titolo": "Coarse-graining and loss of information"
+            "titolo": "Coarse-graining and loss of information",
+            "verifica": [
+              "When does grouping letters preserve divergence?",
+              "For finite divergence, the two conditional distributions within every group of positive P weight must coincide. The weight ratios are then constant within each such group on the relevant support."
+            ]
           },
           "M11.18": {
-            "titolo": "Quantum relative entropy"
+            "titolo": "Quantum relative entropy",
+            "verifica": [
+              "Does an identical list of eigenvalues guarantee zero divergence?",
+              "No. Rotate the diagonal state of weights 0.8 and 0.2 with a Hadamard. The divergence from the original to the rotated state is 0.6 bits."
+            ]
           },
           "M11.19": {
-            "titolo": "Strong subadditivity"
+            "titolo": "Strong subadditivity",
+            "verifica": [
+              "How much information does C add about A given B in the chain with two independent errors?",
+              "Given B, the probabilities of A and C factorize. The two noise terms cancel, leaving zero conditional mutual information."
+            ]
           },
           "M11.20": {
-            "titolo": "Parity and the GHZ state"
+            "titolo": "Parity and the GHZ state",
+            "verifica": [
+              "Independent fair bits A and C have parity B. Find their mutual information conditional on B.",
+              "B leaves one bit of uncertainty about A. Knowing B and C determines A through parity. The difference is one bit."
+            ]
           },
           "M11.21": {
-            "titolo": "Reconstructing correlations"
+            "titolo": "Reconstructing correlations",
+            "verifica": [
+              "Does copying B in the Z basis from the GHZ marginal AB recreate the original state?",
+              "It recreates an equal mixture of 000 and 111. Projection onto GHZ succeeds with probability 1/2 because coherence is missing."
+            ]
           },
           "M11.22": {
-            "titolo": "Classical recovery and Bayes’ rule"
+            "titolo": "Classical recovery and Bayes’ rule",
+            "verifica": [
+              "Group ab has weight 0.75. The recovery coin selects a with probability 0.8. Which weights reappear?",
+              "Multiply 0.75 by 0.8 and 0.2 to get 0.60 for a and 0.15 for b."
+            ]
           },
           "M11.23": {
-            "titolo": "The Petz map and its support"
+            "titolo": "The Petz map and its support",
+            "verifica": [
+              "How do you handle a zero eigenvalue in the inverse square root?",
+              "Invert only positive square roots. Set the inverse to zero on the kernel and complete the channel by preparing a fixed state for weight outside the support."
+            ]
           },
           "M11.24": {
-            "titolo": "Fidelity of approximate recovery"
+            "titolo": "Fidelity of approximate recovery",
+            "verifica": [
+              "With 0.1 bits of conditional mutual information, what squared fidelity is guaranteed?",
+              "There exists a recovery with fidelity at least 2 raised to −0.1, about 0.93303. The guarantee applies to a suitably chosen recovery map."
+            ]
           }
         },
         "introduzione": "Starting with a table of joint counts, we calculate how much uncertainty remains about one outcome when the other is known. The quantum examples return to this calculation when we study correlations and recovery."
@@ -7627,76 +8627,172 @@ window.CORSO = {
         ],
         "lezioni": {
           "M12.01": {
-            "titolo": "From two coin tosses to a code"
+            "titolo": "From two coin tosses to a code",
+            "verifica": [
+              "If Bob keeps only the second toss and prepends a zero, when is he wrong?",
+              "He fails on blocks 10 and 11. Their probabilities sum to 0.16 + 0.04 = 0.20."
+            ]
           },
           "M12.02": {
-            "titolo": "Word weight and class probability"
+            "titolo": "Word weight and class probability",
+            "verifica": [
+              "For p = 0.2, what is the total probability of four-symbol words containing two ones?",
+              "There are 4 × 3 / 2 = 6 pairs of positions. Each word weighs 0.8² × 0.2² = 0.0256. The total mass is 0.1536."
+            ]
           },
           "M12.03": {
-            "titolo": "Available indices and optimal selection"
+            "titolo": "Available indices and optimal selection",
+            "verifica": [
+              "With three bits, what do we gain by storing eight words instead of five?",
+              "We add three words of weight 0.0256 each. The gain is 0.0768, bringing success to 0.896."
+            ]
           },
           "M12.04": {
-            "titolo": "Information per symbol"
+            "titolo": "Information per symbol",
+            "verifica": [
+              "If p = 0.2 and three of ten symbols are ones, find L₁₀.",
+              "Start with −log₂ 0.8. Adding 2 × 3/10 gives about 0.92193 bits per symbol."
+            ]
           },
           "M12.05": {
-            "titolo": "The weakly typical set"
+            "titolo": "The weakly typical set",
+            "verifica": [
+              "Why does the band contain 175 words for ten symbols and δ = 0.2?",
+              "For this source k ranges from 1 to 3. Add the 10, 45 and 120 choices of positions."
+            ]
           },
           "M12.06": {
-            "titolo": "Concentration and strong typicality"
+            "titolo": "Concentration and strong typicality",
+            "verifica": [
+              "Is an all-zero string typical for a fair coin?",
+              "It is weakly typical because Lₙ = 1. Strong typicality with η = 0.2 requires the frequency of ones to lie between 0.4 and 0.6. Here it is zero."
+            ]
           },
           "M12.07": {
-            "titolo": "Dimensions and dictionary size"
+            "titolo": "Dimensions and dictionary size",
+            "verifica": [
+              "Which index does the third word with two ones receive in the dictionary on page 40?",
+              "The first ten indices are taken. Start at 10 and add offset 2 to get 12, or 00001100."
+            ]
           },
           "M12.08": {
-            "titolo": "Constructing the classical code"
+            "titolo": "Constructing the classical code",
+            "verifica": [
+              "How much space remains after assigning 176 words to an eight-bit memory?",
+              "There are 256 − 176 = 80 slots left. For n = 10 and p = 0.2 the next 80 weights add about 0.03355."
+            ]
           },
           "M12.09": {
-            "titolo": "The Shannon limit"
+            "titolo": "The Shannon limit",
+            "verifica": [
+              "Why does the error approach one at a fixed rate below H?",
+              "Choose δ smaller than H − R. The mass outside the band tends to zero. The contribution inside is bounded by 2 raised to −n(H − R − δ), which also tends to zero."
+            ]
           },
           "M12.10": {
-            "titolo": "Preparations and the average state"
+            "titolo": "Preparations and the average state",
+            "verifica": [
+              "Why is the average coherence 0.24?",
+              "The first projector has zero off-diagonal entry. The second has 0.6 × 0.8 = 0.48. Equal weighting gives 0.24."
+            ]
           },
           "M12.11": {
-            "titolo": "The spectral basis and phases"
+            "titolo": "The spectral basis and phases",
+            "verifica": [
+              "How do you verify that u and v are orthogonal?",
+              "Take the dot product of (2,1) and (1,−2) and divide by 5. The inner product is (2 − 2)/5 = 0."
+            ]
           },
           "M12.12": {
-            "titolo": "Purification and signal blocks"
+            "titolo": "Purification and signal blocks",
+            "verifica": [
+              "If we prepare only the average state again, how often do the two labels differ?",
+              "The labels become independent. The two mismatches have probabilities 0.8 × 0.2 and 0.2 × 0.8, totaling 0.32."
+            ]
           },
           "M12.13": {
-            "titolo": "Projectors and coherence"
+            "titolo": "Projectors and coherence",
+            "verifica": [
+              "What do Tr Π and Tr(Πρₙ) represent?",
+              "The first counts retained directions. The second sums their weights. On page 75 they are 3 and 0.96 respectively."
+            ]
           },
           "M12.14": {
-            "titolo": "The typical region in state space"
+            "titolo": "The typical region in state space",
+            "verifica": [
+              "How many qubits suffice for 175 orthogonal directions?",
+              "Seven qubits provide 128 slots and eight provide 256. We need eight qubits."
+            ]
           },
           "M12.15": {
-            "titolo": "Dimension and optimal retained probability"
+            "titolo": "Dimension and optimal retained probability",
+            "verifica": [
+              "For four signals with p = 0.2, what is the largest mass in four directions?",
+              "Take 0000 and three words containing one 1. The mass is 0.4096 + 3 × 0.1024 = 0.7168."
+            ]
           },
           "M12.16": {
-            "titolo": "A coherent index and the encoder"
+            "titolo": "A coherent index and the encoder",
+            "verifica": [
+              "Which indices preserve the relative phase in the example on page 94?",
+              "The map sends uuuv to 001 and vuuu to 100. By linearity the coefficient i stays on the second term."
+            ]
           },
           "M12.17": {
-            "titolo": "Decoding and fidelity with the reference"
+            "titolo": "Decoding and fidelity with the reference",
+            "verifica": [
+              "Why does the mass 0.8192 enter the fidelity twice?",
+              "The branch probability and conditional fidelity both equal q. Their product is q² = 0.67108864. The discarded branch contributes zero in this code."
+            ]
           },
           "M12.18": {
-            "titolo": "Two reconstruction tests"
+            "titolo": "Two reconstruction tests",
+            "verifica": [
+              "Why does the result for signal ab rise from 0.9216 to 0.9472?",
+              "The discarded branch has weight 0.04. The replacement state passes the local test with probability 0.64, adding 0.0256."
+            ]
           },
           "M12.19": {
-            "titolo": "The theorem and its construction"
+            "titolo": "The theorem and its construction",
+            "verifica": [
+              "For q = 0.995, does the code reach fidelity of at least 0.99?",
+              "Yes. Squaring 0.995 gives 0.990025, above the threshold."
+            ]
           },
           "M12.20": {
-            "titolo": "A bound from each branch"
+            "titolo": "A bound from each branch",
+            "verifica": [
+              "Why is the rank of the operator product for a branch at most M?",
+              "The first operator maps the block into an M-dimensional space. Its image under the second operator has dimension at most M."
+            ]
           },
           "M12.21": {
-            "titolo": "The strong converse and limiting cases"
+            "titolo": "The strong converse and limiting cases",
+            "verifica": [
+              "For a maximally mixed source, what bound follows from m = n − 2?",
+              "Each direction weighs 2 raised to −n. We keep 2 raised to n − 2 directions. Their mass of 1/4 bounds the fidelity from above."
+            ]
           },
           "M12.22": {
-            "titolo": "The zero and plus states"
+            "titolo": "The zero and plus states",
+            "verifica": [
+              "What weight does the rare direction in Wilde’s source carry?",
+              "The determinant is 1/8 and the trace is one. The smaller root is (1 − 1/√2)/2 ≈ 0.14645."
+            ]
           },
           "M12.23": {
-            "titolo": "Superposition and fidelity criteria"
+            "titolo": "Superposition and fidelity criteria",
+            "verifica": [
+              "For two equally likely pure states with overlap 0.8, find the compression limit.",
+              "The eigenvalues are 0.9 and 0.1. The binary entropy of the smaller weight gives about 0.46900 qubits per signal."
+            ]
           },
           "M12.24": {
-            "titolo": "Simulation and logical pairs"
+            "titolo": "Simulation and logical pairs",
+            "verifica": [
+              "With twenty signals, sixteen qubits and p = 0.2, how many directions from class k = 7 fit?",
+              "Of 65,536 slots, 60,460 are occupied. We can fit 5,076 of the 77,520 directions. The total mass is about 0.91688."
+            ]
           }
         },
         "introduzione": "A memory with a fixed number of qubits can store only a subspace of a given dimension. We compare the weight of the states that fit in that subspace with the fidelity of the recovered signal, first for short blocks and then in the asymptotic limit."
@@ -8279,76 +9375,172 @@ window.CORSO = {
         ],
         "lezioni": {
           "M13.01": {
-            "titolo": "A shared Bell pair"
+            "titolo": "A shared Bell pair",
+            "verifica": [
+              "Alice prepares a Bell pair and keeps both qubits. How many ebits does she share with Bob?",
+              "Zero. Both qubits are on the same side. After sending one through an ideal channel to Bob, Alice shares one ebit with him."
+            ]
           },
           "M13.02": {
-            "titolo": "The basis that reveals coherence"
+            "titolo": "The basis that reveals coherence",
+            "verifica": [
+              "In 1,000 X-basis measurements, how many mismatches do we expect for Φ⁺ and for an equal mixture of 00 and 11?",
+              "For Φ⁺ the mismatch amplitudes cancel. The mixture gives each mismatch probability 1/4. The expected counts are zero and 1,000 × 1/2 = 500 respectively."
+            ]
           },
           "M13.03": {
-            "titolo": "Schmidt weights and entropy"
+            "titolo": "Schmidt weights and entropy",
+            "verifica": [
+              "Does a phase change the entanglement of a pair with weights 0.8 and 0.2? How much do two independent copies contain?",
+              "A phase on one Schmidt term can be removed locally. The entropy contributions remain 0.25754 and 0.46439. Two copies give 2 × 0.721928 ≈ 1.44386 ebits."
+            ]
           },
           "M13.04": {
-            "titolo": "The 11 branch of teleportation"
+            "titolo": "The 11 branch of teleportation",
+            "verifica": [
+              "Bob obtains the unnormalized vector (−0.4, 0.3). What is the branch probability and how does he correct the state?",
+              "The squared norm is 0.16 + 0.09 = 0.25. Dividing by 0.5 gives (−0.8, 0.6). X swaps the entries and Z reverses the second sign, restoring (0.6, 0.8)."
+            ]
           },
           "M13.05": {
-            "titolo": "Two directions of communication"
+            "titolo": "Two directions of communication",
+            "verifica": [
+              "Given three ebits, what else is needed to teleport three qubits? To send six bits by superdense coding?",
+              "Three teleportations require 3 × 2 = 6 classical bits. Superdense coding of six bits requires three one-qubit transmissions. Both protocols consume all three pairs."
+            ]
           },
           "M13.06": {
-            "titolo": "Coherent labels and signs"
+            "titolo": "Coherent labels and signs",
+            "verifica": [
+              "Why change the order of X and Z for a superposition of messages 00 and 11?",
+              "Since XZ = −ZX, a sign affecting only branch 11 becomes relative to 00 and changes interference. With ZX the decoder preserves both original signs."
+            ]
           },
           "M13.07": {
-            "titolo": "A filter on Alice’s qubit"
+            "titolo": "A filter on Alice’s qubit",
+            "verifica": [
+              "Apply the diagonal filter (1/2, 1) to a pair with weights 0.8 and 0.2. How often does it succeed?",
+              "The first weight is multiplied by 1/4 and becomes 0.2. The second remains 0.2. Their sum 0.4 is the success probability. After normalization both equal 1/2."
+            ]
           },
           "M13.08": {
-            "titolo": "Majorization and exact conversions"
+            "titolo": "Majorization and exact conversions",
+            "verifica": [
+              "Can you deterministically convert a Bell pair into a pure pair with weights 0.8 and 0.2 by local operations and classical communication? What about the reverse?",
+              "In the forward direction the first partial sums satisfy 0.5 ≤ 0.8 and the totals agree. The reverse requires 0.8 ≤ 0.5. Only the forward conversion is deterministic."
+            ]
           },
           "M13.09": {
-            "titolo": "The success bound for two copies"
+            "titolo": "The success bound for two copies",
+            "verifica": [
+              "With two copies of weights 0.8 and 0.2, how far do independent filters fall short of the optimal probability of obtaining at least one ebit?",
+              "Both filters fail with probability 0.6² = 0.36, so success is 0.64. The block’s tail weight is 1 − 0.64 = 0.36. Dividing by 0.5 gives 0.72, an advantage of 8 percentage points."
+            ]
           },
           "M13.10": {
-            "titolo": "Counting ones without locating them"
+            "titolo": "Counting ones without locating them",
+            "verifica": [
+              "Why does learning whether the word is 01 or 10 destroy the logical pair?",
+              "Each word weighs 0.16. Learning only that there is one 1 preserves the superposition with weights 0.16/0.32 = 1/2. Learning its position selects a single product term."
+            ]
           },
           "M13.11": {
-            "titolo": "The four-branch measurement"
+            "titolo": "The four-branch measurement",
+            "verifica": [
+              "How much of the weight of 00 must remain in the failure branch of the optimal measurement?",
+              "The three successful branches use 0.16 + 0.16 + 0.04 = 0.36 of the initial 0.64, leaving 0.28. The filter coefficient is √(0.28/0.64) = √7/4."
+            ]
           },
           "M13.12": {
-            "titolo": "From a qutrit to a Bell pair"
+            "titolo": "From a qutrit to a Bell pair",
+            "verifica": [
+              "With three copies and p = 0.2, how likely is the type protocol to produce at least one ebit?",
+              "The classes with one and two ones each have three words. Each allows one ebit with certainty. Their masses sum to 0.384 + 0.096 = 0.48."
+            ]
           },
           "M13.13": {
-            "titolo": "The yield of four pairs"
+            "titolo": "The yield of four pairs",
+            "verifica": [
+              "For n = 4 and p = 0.2, find the average whole-pair yield per input after measuring the type.",
+              "The three central types have dimensions 4, 6 and 4 and yield two ebits each. Their total probability is 1 − 0.4096 − 0.0016 = 0.5888. This gives 2 × 0.5888 / 4 = 0.2944 ebits per input."
+            ]
           },
           "M13.14": {
-            "titolo": "Losses due to counting and integer constraints"
+            "titolo": "Losses due to counting and integer constraints",
+            "verifica": [
+              "Four copies initially have 2.88771 ebits. After counting, 1.26745 remain on average. What does rounding cost?",
+              "Counting costs 2.88771 − 1.26745 = 1.62026 ebits. Whole pairs yield 1.1776 ebits on average. Rounding costs a further 1.26745 − 1.1776 = 0.08985 ebits."
+            ]
           },
           "M13.15": {
-            "titolo": "The success threshold for ten copies"
+            "titolo": "The success threshold for ten copies",
+            "verifica": [
+              "Why does success drop sharply when requesting six rather than five ebits from ten copies with p = 0.2?",
+              "The required dimension rises from 32 to 64. Types 2 and 8 have dimension 45 and are excluded. Subtracting 0.301989888 and 0.000073728 from 0.6241861632 gives about 0.32212."
+            ]
           },
           "M13.16": {
-            "titolo": "Rank and exact preparation"
+            "titolo": "Rank and exact preparation",
+            "verifica": [
+              "Why are three ebits insufficient to prepare four pairs with p = 0.2 exactly by local operations?",
+              "The initial Schmidt rank is 2³ = 8. Four copies with both weights positive have rank 2⁴ = 16. No branch of local operations can raise the rank from 8 to 16."
+            ]
           },
           "M13.17": {
-            "titolo": "Retained probability and fidelity"
+            "titolo": "Retained probability and fidelity",
+            "verifica": [
+              "With retained mass 0.8, why is fidelity 0.8 here but 0.64 in the code of Module 12?",
+              "Here we prepare the normalized truncated vector directly. Its overlap amplitude is √0.8 and its square is 0.8. The code with a reference entered the retained branch with probability 0.8, giving 0.8 × 0.8 = 0.64."
+            ]
           },
           "M13.18": {
-            "titolo": "The cost of four and twenty pairs"
+            "titolo": "The cost of four and twenty pairs",
+            "verifica": [
+              "For four pairs with p = 0.2, which eight directions do you keep with three ebits?",
+              "Keep the all-zero word, the four words with one 1 and three of the six with two ones. The mass is 0.4096 + 4 × 0.1024 + 3 × 0.0256 = 0.896. Ties leave fidelity unchanged."
+            ]
           },
           "M13.19": {
-            "titolo": "A lower bound for concentration"
+            "titolo": "A lower bound for concentration",
+            "verifica": [
+              "If 20 of 100 symbols are ones, how many whole pairs does this type yield?",
+              "The base-two logarithm of C(100,20) is about 68.86075. Since 2⁶⁸ ≤ C(100,20) < 2⁶⁹, we can obtain 68 pairs with certainty in this branch."
+            ]
           },
           "M13.20": {
-            "titolo": "Testing against a separable state"
+            "titolo": "Testing against a separable state",
+            "verifica": [
+              "Can a separable state pass the three-ebit test with probability 0.2?",
+              "Three ebits correspond to dimension 8. A product state passes with probability at most 1/8 = 0.125. Mixtures preserve this bound, so 0.2 is impossible."
+            ]
           },
           "M13.21": {
-            "titolo": "Asymptotic cost and its converse"
+            "titolo": "Asymptotic cost and its converse",
+            "verifica": [
+              "For p = 0.2, rate 0.6 and margin 0.08, find the exponent per copy in the dilution converse.",
+              "We obtain 0.721928 − 0.6 − 0.08 = 0.041928. This is positive, so 2 raised to −0.041928 n tends to zero. The atypical mass also tends to zero."
+            ]
           },
           "M13.22": {
-            "titolo": "A resource estimate for 843 targets"
+            "titolo": "A resource estimate for 843 targets",
+            "verifica": [
+              "With 700 ebits and a budget of 0.83 ebits per target, why stop at 843 copies?",
+              "843 × 0.83 = 699.69 requires 700 whole ebits. For 844 copies the cost is 700.52, requiring 701 ebits. Check the budget by computing the block fidelity."
+            ]
           },
           "M13.23": {
-            "titolo": "Reverse conversion and phase noise"
+            "titolo": "Reverse conversion and phase noise",
+            "verifica": [
+              "In superdense coding with phase-flip probability 0.1, what can Bob read for message 11?",
+              "Z changes the first bit. Bob reads 11 with probability 0.9 and 01 with probability 0.1. The second bit stays one."
+            ]
           },
           "M13.24": {
-            "titolo": "Mutual information and erasures"
+            "titolo": "Mutual information and erasures",
+            "verifica": [
+              "Four superdense transmissions have independent erasure probability 1/4. How likely is receipt of all eight bits?",
+              "All four transmissions must arrive. Multiplying gives (3/4)⁴ = 81/256 ≈ 0.31641. The mean number of bits received is 4 × 2 × 0.75 = 6."
+            ]
           }
         },
         "introduzione": "A collection of partially entangled states can be converted into Bell pairs. By keeping track of the yield for each possible outcome, we can compare the finite experiment with the asymptotic rate and study the reverse conversion."
@@ -8921,76 +10113,172 @@ window.CORSO = {
         ],
         "lezioni": {
           "M14.01": {
-            "titolo": "Two signals and a receiver"
+            "titolo": "Two signals and a receiver",
+            "verifica": [
+              "Alice sends the second letter. How often does Bob read zero in the Z basis?",
+              "The zero amplitude is 0.6, giving probability 0.6² = 0.36. We expect 180 zeros in 500 transmissions of this letter."
+            ]
           },
           "M14.02": {
-            "titolo": "From the table to information"
+            "titolo": "From the table to information",
+            "verifica": [
+              "With uniform inputs, how likely is the second letter given Bob’s zero in Z?",
+              "Of 680 expected zeros, 180 come from b. Dividing 180 by 680 gives 9/34 ≈ 0.26471."
+            ]
           },
           "M14.03": {
-            "titolo": "Success probability and bits per use"
+            "titolo": "Success probability and bits per use",
+            "verifica": [
+              "Does symmetric binary readout with error 0.1 convey 0.9 bits per use for a uniform input?",
+              "The expected 900 correct answers per 1,000 signals give success probability 0.9. For mutual information subtract the error entropy from one bit to obtain 1 − h₂(0.1) ≈ 0.53100 bits per use."
+            ]
           },
           "M14.04": {
-            "titolo": "Spectrum of the average state"
+            "titolo": "Spectrum of the average state",
+            "verifica": [
+              "The average qubit state has trace one and determinant 0.16. Find the eigenvalues.",
+              "The discriminant is 1 − 4 × 0.16 = 0.36 and its square root is 0.6. Adding and subtracting 0.6 from one and halving gives 0.8 and 0.2."
+            ]
           },
           "M14.05": {
-            "titolo": "The Holevo bound"
+            "titolo": "The Holevo bound",
+            "verifica": [
+              "Two equally likely pure letters give an average state with spectrum 0.8 and 0.2. Find χ.",
+              "Both conditional entropies vanish. The entropy of the average is 0.25754 + 0.46439 ≈ 0.72193 bits, which also equals χ."
+            ]
           },
           "M14.06": {
-            "titolo": "Probability, geometry and noise"
+            "titolo": "Probability, geometry and noise",
+            "verifica": [
+              "For c = 0.8 and two equally likely pure letters, find the gap between χ and the Helstrom readout information.",
+              "The average spectrum is 0.9 and 0.1 and the error is 0.2. Subtract 1 − h₂(0.2) from h₂(0.1) to obtain about 0.19092 bits."
+            ]
           },
           "M14.07": {
-            "titolo": "Repetition and cost per use"
+            "titolo": "Repetition and cost per use",
+            "verifica": [
+              "For three copies, what is the majority error with independent readouts of error 0.1?",
+              "Two errors have probability 3 × 0.1² × 0.9 = 0.027. Three errors add 0.001, bringing the total to 0.028."
+            ]
           },
           "M14.08": {
-            "titolo": "The parity code and its Gram matrix"
+            "titolo": "The parity code and its Gram matrix",
+            "verifica": [
+              "Why is each off-diagonal entry of G equal to 0.36 for the letters of Module 09?",
+              "Distinct words differ in two positions. The three factors give inner product 1 × 0.6 × 0.6 = 0.36. The diagonal is one."
+            ]
           },
           "M14.09": {
-            "titolo": "A three-qubit measurement"
+            "titolo": "A three-qubit measurement",
+            "verifica": [
+              "Parity readout at c = 0.8 gives 0.85572 bits per block. Does it beat individual readout at 0.27807 bits per use?",
+              "Divide by three to obtain 0.28524 bits per use. The advantage is about 0.00717 bits per use."
+            ]
           },
           "M14.10": {
-            "titolo": "Tests with a shared direction"
+            "titolo": "Tests with a shared direction",
+            "verifica": [
+              "Two diagonal tests both accept the central direction with certainty. How is the weight shared after normalization?",
+              "Their sum is two on this axis. Multiplication on both sides by 1/√2 leaves each test with weight 1/2."
+            ]
           },
           "M14.11": {
-            "titolo": "The contribution of competing messages"
+            "titolo": "The contribution of competing messages",
+            "verifica": [
+              "With d = 4 and D = 4096, what do seven competitors contribute to the average packing bound?",
+              "Each contributes at most 4/4096 = 1/1024 before the factor of four. The total term is at most 4 × 7/1024 = 0.02734375."
+            ]
           },
           "M14.12": {
-            "titolo": "From the average to the worst message"
+            "titolo": "From the average to the worst message",
+            "verifica": [
+              "Across 256 messages the mean error is 0.03. How many can we keep with error at most 0.06?",
+              "At least 128. If more than half exceeded 0.06, the mean would exceed 0.03. Halving the list costs one bit per block."
+            ]
           },
           "M14.13": {
-            "titolo": "The two typical subspaces"
+            "titolo": "The two typical subspaces",
+            "verifica": [
+              "If each test has mean loss at most 0.0001, how much mass remains when both individual losses must be at most 0.01?",
+              "By Markov’s inequality each test excludes at most 0.0001/0.01 = 0.01. Adding the excluded fractions leaves at least 1 − 0.02 = 0.98."
+            ]
           },
           "M14.14": {
-            "titolo": "A code for a thousand channel uses"
+            "titolo": "A code for a thousand channel uses",
+            "verifica": [
+              "Why are counts from 150 to 250 accepted in a thousand uses with margin 0.1?",
+              "The information deviation is twice the frequency deviation from 0.2. Halving 0.1 gives the interval 0.15 to 0.25. Multiply by a thousand."
+            ]
           },
           "M14.15": {
-            "titolo": "Fano’s inequality and the converse"
+            "titolo": "Fano’s inequality and the converse",
+            "verifica": [
+              "How much mutual information is required to send 256 uniform messages with mean error 0.05?",
+              "At least 0.95 × 8 − h₂(0.05) ≈ 7.31360 bits. The initial eight bits come from the base-two logarithm of 256."
+            ]
           },
           "M14.16": {
-            "titolo": "Optimization over multiple uses"
+            "titolo": "Optimization over multiple uses",
+            "verifica": [
+              "Two joint uses give χ = 1.4 bits. What rate per use can repeated blocks approach?",
+              "Apply HSW to the two-use letters. Dividing 1.4 by two gives 0.7 bits per use. Optimizing over all block sizes could yield more."
+            ]
           },
           "M14.17": {
-            "titolo": "Three noise models"
+            "titolo": "Three noise models",
+            "verifica": [
+              "For phase-flip probability 1/4 and equally likely letters, what advantage does Z have over X?",
+              "Z transmits one bit. X gives 1 − h₂(1/4) ≈ 0.18872 bits. The difference is about 0.81128 bits per use."
+            ]
           },
           "M14.18": {
-            "titolo": "Recovering an erased bit"
+            "titolo": "Recovering an erased bit",
+            "verifica": [
+              "With loss probability 1/4, how often does the three-transmission parity code allow certain recovery?",
+              "Two arrivals suffice. Exactly two and exactly three arrivals each have probability 27/64. Their sum is 54/64 = 0.84375 for this fixed parity matrix."
+            ]
           },
           "M14.19": {
-            "titolo": "Capacity with shared entanglement"
+            "titolo": "Capacity with shared entanglement",
+            "verifica": [
+              "Find I(R;B) on an ideal channel for a pure pair with weights 0.8 and 0.2.",
+              "The pair stays pure and both marginals have entropy h₂(0.2). Their sum is 2 × 0.721928 ≈ 1.44386 bits."
+            ]
           },
           "M14.20": {
-            "titolo": "Two capacities of the erasure channel"
+            "titolo": "Two capacities of the erasure channel",
+            "verifica": [
+              "With 60% loss, what are the limiting rates with and without entanglement assistance?",
+              "The arrival probability is 1 − 0.6 = 0.4. Unassisted capacity is 0.4 bits per use. Unlimited shared pairs double this to 0.8 bits per use."
+            ]
           },
           "M14.21": {
-            "titolo": "Proving the assisted rate"
+            "titolo": "Proving the assisted rate",
+            "verifica": [
+              "With two Schmidt weights and a hundred copies, how much does the type term cost per use?",
+              "There are 101 possible counts. Entropy is at most log₂ 101 ≈ 6.65821 bits. Dividing by a hundred bounds the loss by about 0.06658 bits per use."
+            ]
           },
           "M14.22": {
-            "titolo": "Rank of the received rows"
+            "titolo": "Rank of the received rows",
+            "verifica": [
+              "For a uniform random binary matrix with three received rows and two columns, how likely is rank two?",
+              "The first column must avoid zero, with probability 7/8. The second must avoid two vectors, with probability 6/8. The product is 42/64 = 0.65625."
+            ]
           },
           "M14.23": {
-            "titolo": "Sending 120 bits with a hundred pairs"
+            "titolo": "Sending 120 bits with a hundred pairs",
+            "verifica": [
+              "Why do two sixty-bit streams avoid squaring the recovery probability?",
+              "Both bits of each qubit use the same matrix row. The streams receive identical rows, so one rank test suffices. Its average success probability is about 0.99746."
+            ]
           },
           "M14.24": {
-            "titolo": "Pauli noise and finite resources"
+            "titolo": "Pauli noise and finite resources",
+            "verifica": [
+              "Each X, Y and Z error has probability 0.05. Why do the message and first-bit error rates differ?",
+              "All three Pauli errors change the message, totaling 0.15. Only Z and Y change the first bit, totaling 0.10."
+            ]
           }
         },
         "introduzione": "The same alphabet can carry different amounts of accessible information depending on how the receiver measures a block of signals. We compare individual and collective measurements before turning to codes for a channel with erasures."
@@ -9581,76 +10869,172 @@ window.CORSO = {
         ],
         "lezioni": {
           "M15.01": {
-            "titolo": "A lost qubit and the role of the environment"
+            "titolo": "A lost qubit and the role of the environment",
+            "verifica": [
+              "If p = 0.25 and the amplitude of one is 0.8, how likely is the signal to reach Eve and give one in Z?",
+              "The squared amplitude is 0.64. Multiplying by the loss weight gives 0.25 × 0.64 = 0.16."
+            ]
           },
           "M15.02": {
-            "titolo": "Two complementary outputs"
+            "titolo": "Two complementary outputs",
+            "verifica": [
+              "With p = 0.1 and uniform orthogonal letters, how much information does each party receive?",
+              "Bob gets the signal in 90% of cases and Eve in 10%. They receive 0.9 and 0.1 bits per use respectively, a difference of 0.8."
+            ]
           },
           "M15.03": {
-            "titolo": "The limit of direct transmission"
+            "titolo": "The limit of direct transmission",
+            "verifica": [
+              "Over four independent uses with p = 0.25, how often does Eve see at least one letter?",
+              "The complementary event has weight 0.75⁴. Subtracting from one gives 0.68359375."
+            ]
           },
           "M15.04": {
-            "titolo": "Encoding the message in the parity"
+            "titolo": "Encoding the message in the parity",
+            "verifica": [
+              "With two uses and p = 0.25, what is Bob’s parity error?",
+              "Both letters arrive with probability 9/16. In the remaining 7/16 of cases Bob is wrong half the time, giving error 7/32."
+            ]
           },
           "M15.05": {
-            "titolo": "Distance and distinguishability"
+            "titolo": "Distance and distinguishability",
+            "verifica": [
+              "Two equally likely states have trace distance 0.12. Find optimal success.",
+              "The Helstrom formula adds one to the distance and halves the result, giving 1.12/2 = 0.56."
+            ]
           },
           "M15.06": {
-            "titolo": "Average states and rare messages"
+            "titolo": "Average states and rare messages",
+            "verifica": [
+              "For which probability q do mixtures with the same weights in the X and Z bases coincide?",
+              "At q = 1/2 both equal I/2. Otherwise the X mixture has nonzero off-diagonal entries."
+            ]
           },
           "M15.07": {
-            "titolo": "Sampling a row"
+            "titolo": "Sampling a row",
+            "verifica": [
+              "How many of the sixteen four-bit rows contain exactly two ones?",
+              "Choose two of four positions. There are 4 × 3 / 2 = 6 choices, with total uniform weight 6/16."
+            ]
           },
           "M15.08": {
-            "titolo": "The covering bound"
+            "titolo": "The covering bound",
+            "verifica": [
+              "With D = 128, d = 8 and K = 256, what is the sampling term alone?",
+              "The ratio D/(Kd) is 1/16. Its square root is 1/4 and the factor of one half gives 1/8."
+            ]
           },
           "M15.09": {
-            "titolo": "Two constraints on a code"
+            "titolo": "Two constraints on a code",
+            "verifica": [
+              "Bob has 0.75 bits per use, Eve has 0.25 and R = 0.46. Which local randomness rates work in this construction?",
+              "The rate must exceed 0.25 and stay below 0.75 − 0.46 = 0.29. For instance, 0.27 leaves a margin on both sides."
+            ]
           },
           "M15.10": {
-            "titolo": "Regularization and the converse"
+            "titolo": "Regularization and the converse",
+            "verifica": [
+              "An alphabet spanning five inputs offers a 1.8-bit advantage. What is the rate per use?",
+              "Divide by five. The resulting 0.36 bits per use give a lower bound on private capacity."
+            ]
           },
           "M15.11": {
-            "titolo": "Degradability and coherent information"
+            "titolo": "Degradability and coherent information",
+            "verifica": [
+              "For p = 0.2, what fraction of the available signals must be kept to reproduce Eve’s output?",
+              "Bob receives fraction 0.8. The filter keeps 0.2/0.8 = 1/4, leaving weight 0.2."
+            ]
           },
           "M15.12": {
-            "titolo": "Additivity and private capacity"
+            "titolo": "Additivity and private capacity",
+            "verifica": [
+              "With 40% erasure, how many public and private bits per use are possible in the respective tasks?",
+              "C = 1 − 0.4 = 0.6 and P = 1 − 0.8 = 0.2. The second rate also accounts for the environment."
+            ]
           },
           "M15.13": {
-            "titolo": "Testing with a reference"
+            "titolo": "Testing with a reference",
+            "verifica": [
+              "Does a Bell pair always pass the Bell test after measuring one half in Z and forgetting the outcome?",
+              "Both 00 and 11 have squared overlap 1/2 with the target. The average remains 1/2."
+            ]
           },
           "M15.14": {
-            "titolo": "Fidelity and flags"
+            "titolo": "Fidelity and flags",
+            "verifica": [
+              "Bob replaces a lost qubit with I/2. For p = 0.4, what is the pair fidelity?",
+              "The intact branch weighs 0.6. Replacement passes the test one time in four, giving 0.6 + 0.4/4 = 0.7."
+            ]
           },
           "M15.15": {
-            "titolo": "From erasure to damping"
+            "titolo": "From erasure to damping",
+            "verifica": [
+              "For q = 0.4 and damping 0.36, find both excited-state output populations.",
+              "Bob has 0.4 × 0.64 = 0.256 and Eve has 0.4 × 0.36 = 0.144. Their sum recovers 0.4."
+            ]
           },
           "M15.16": {
-            "titolo": "Decoupling the reference"
+            "titolo": "Decoupling the reference",
+            "verifica": [
+              "What fidelity does trace distance 0.02 from the product state guarantee?",
+              "With the squared convention the fidelity is at least (1 − 0.02)² = 0.9604."
+            ]
           },
           "M15.17": {
-            "titolo": "Recovery with three gates"
+            "titolo": "Recovery with three gates",
+            "verifica": [
+              "If the third carrier is missing, which wire controls the first two gates?",
+              "Order the wires as 4, 1, 2. Wire 4 controls both flips and wire 1 holds the result."
+            ]
           },
           "M15.18": {
-            "titolo": "Probability of correctable cases"
+            "titolo": "Probability of correctable cases",
+            "verifica": [
+              "For p = 0.1, how likely are at least two losses out of four?",
+              "Subtract zero and one loss from unity to get 1 − 0.6561 − 0.2916 = 0.0523."
+            ]
           },
           "M15.19": {
-            "titolo": "The quantum converse"
+            "titolo": "The quantum converse",
+            "verifica": [
+              "If infidelity is at most 0.0009, what trace distance is guaranteed?",
+              "Take the square root of the infidelity bound. The distance is at most 0.03."
+            ]
           },
           "M15.20": {
-            "titolo": "The two-copy calculation"
+            "titolo": "The two-copy calculation",
+            "verifica": [
+              "With b = 8 and e = 2, find the average purity of a reduced column.",
+              "Compute (b + e)/(be + 1) = 10/17 ≈ 0.58824."
+            ]
           },
           "M15.21": {
-            "titolo": "A guarantee for a thousand uses"
+            "titolo": "A guarantee for a thousand uses",
+            "verifica": [
+              "Why does the tail estimate start at 291 losses?",
+              "The threshold is 1,000 × (0.25 + 0.04) = 290. The first excluded count is 291."
+            ]
           },
           "M15.22": {
-            "titolo": "Erasure and dephasing"
+            "titolo": "Erasure and dephasing",
+            "verifica": [
+              "Why does a certain Z phase flip allow one qubit per use?",
+              "Bob applies another Z. Since Z squared is the identity, he recovers the state exactly."
+            ]
           },
           "M15.23": {
-            "titolo": "Optimizing the input for damping"
+            "titolo": "Optimizing the input for damping",
+            "verifica": [
+              "Which second damping step reproduces Eve’s output for γ = 0.36?",
+              "We need 1 − s = 0.36/0.64 = 0.5625. The second parameter is 0.4375."
+            ]
           },
           "M15.24": {
-            "titolo": "Allocating resources"
+            "titolo": "Allocating resources",
+            "verifica": [
+              "With 60 ideal uses and 20 shared pairs, how many bits can be sent by superdense coding on those 20 pairs?",
+              "Twenty uses carry 40 bits and the remaining forty carry another 40. The total is 80 bits."
+            ]
           }
         },
         "introduzione": "A message that Bob can read may also leave a record in the environment. Comparing the two outputs of the channel gives us a way to discuss privacy and to introduce the stronger conditions required for quantum transmission."
@@ -10264,76 +11648,172 @@ window.CORSO = {
         ],
         "lezioni": {
           "M16.01": {
-            "titolo": "An agreement for a hundred uses"
+            "titolo": "An agreement for a hundred uses",
+            "verifica": [
+              "How many local qubits does Alice hold if she shares forty Bell pairs with Bob?",
+              "One half per pair gives her 40 local qubits. Bob holds another 40."
+            ]
           },
           "M16.02": {
-            "titolo": "Two bits per pair"
+            "titolo": "Two bits per pair",
+            "verifica": [
+              "How likely is reading 11 after decoding to −|11⟩?",
+              "The squared magnitude of −1 is 1. The global phase leaves measurement probabilities unchanged."
+            ]
           },
           "M16.03": {
-            "titolo": "Rates and signs"
+            "titolo": "Rates and signs",
+            "verifica": [
+              "How do you record consumption of eight ebits over twenty uses?",
+              "Net generation is negative, so E = −8/20 = −0.4 ebits per use."
+            ]
           },
           "M16.04": {
-            "titolo": "Composing operations"
+            "titolo": "Composing operations",
+            "verifica": [
+              "What is the balance for entanglement distribution followed by superdense coding?",
+              "One pair is generated and then spent. Two qubit transmissions deliver two bits, giving a balance of (2, −2, 0)."
+            ]
           },
           "M16.05": {
-            "titolo": "The three inequalities"
+            "titolo": "The three inequalities",
+            "verifica": [
+              "Which constraint rules out (2, −1, 0)?",
+              "The sum C + Q + E is 1. For the unit resource conversions it must be at most zero."
+            ]
           },
           "M16.06": {
-            "titolo": "Intermediate resource profiles"
+            "titolo": "Intermediate resource profiles",
+            "verifica": [
+              "Two four-use blocks deliver (6, 0) and (4, 2). Find the rates.",
+              "Divide 10 bits and 2 qubits by 8 uses. The rates are 1.25 and 0.25 respectively."
+            ]
           },
           "M16.07": {
-            "titolo": "The boundary for the ideal channel"
+            "titolo": "The boundary for the ideal channel",
+            "verifica": [
+              "For s = 0.3, where do the two lines meet?",
+              "The classical rate is 2s = 0.6 and the quantum rate is 1 − s = 0.7."
+            ]
           },
           "M16.08": {
-            "titolo": "From bounds to a protocol"
+            "titolo": "From bounds to a protocol",
+            "verifica": [
+              "With 100 uses, 35 qubits to send and 15 ebits, how many bits can you send at most?",
+              "Of the 65 remaining uses, fifteen employ dense coding and fifty are ordinary. They deliver 30 + 50 = 80 bits."
+            ]
           },
           "M16.09": {
-            "titolo": "Rounding and returned resources"
+            "titolo": "Rounding and returned resources",
+            "verifica": [
+              "How many slots do 33 bits require with unlimited pairs?",
+              "Sixteen dense slots carry 32 bits. One ordinary slot completes the total of 17."
+            ]
           },
           "M16.10": {
-            "titolo": "The state with a classical letter"
+            "titolo": "The state with a classical letter",
+            "verifica": [
+              "For b = 1 and f = 0.4, find j.",
+              "Half the difference is (1 − 0.4)/2 = 0.3 bits."
+            ]
           },
           "M16.11": {
-            "titolo": "Simultaneous conditions"
+            "titolo": "Simultaneous conditions",
+            "verifica": [
+              "With classical contribution 0.2 and j = 0.35, how large can C + Q + E be?",
+              "For this ensemble the third bound is 0.2 + 0.35 = 0.55."
+            ]
           },
           "M16.12": {
-            "titolo": "Blocks and regularization"
+            "titolo": "Blocks and regularization",
+            "verifica": [
+              "A five-use block produces two qubits and consumes one ebit. Find Q and E.",
+              "Divide by five, keeping the signs. Q = 0.4 and E = −0.2."
+            ]
           },
           "M16.13": {
-            "titolo": "The erasure parameter"
+            "titolo": "The erasure parameter",
+            "verifica": [
+              "For p = 0.25 and λ = 0.4, find the classical contribution.",
+              "The classical fraction is 0.6. Multiplying by 0.75 gives 0.45 bits per use."
+            ]
           },
           "M16.14": {
-            "titolo": "Checking a point"
+            "titolo": "Checking a point",
+            "verifica": [
+              "For p = 0.25 and E = 0, what maximum Q accompanies C = 0.45?",
+              "Solve 0.45 + 1.5Q = 0.75 to obtain Q = 0.30/1.5 = 0.20."
+            ]
           },
           "M16.15": {
-            "titolo": "The cost of assistance"
+            "titolo": "The cost of assistance",
+            "verifica": [
+              "For λ = 0.76 and p = 0.25, how many ebits per use does the starting point consume?",
+              "The product pλ is 0.19. The balance is E = −0.19."
+            ]
           },
           "M16.16": {
-            "titolo": "Two letters on the dephasing channel"
+            "titolo": "Two letters on the dephasing channel",
+            "verifica": [
+              "For a = 0.2, how likely is a one in the second letter?",
+              "The second letter reverses the weights, giving probability 1 − 0.2 = 0.8."
+            ]
           },
           "M16.17": {
-            "titolo": "From the spectrum to rates"
+            "titolo": "From the spectrum to rates",
+            "verifica": [
+              "With trace one and determinant 0.0324, find the smaller root.",
+              "The discriminant is 1 − 4 × 0.0324 = 0.8704. The smaller root is (1 − √0.8704)/2 ≈ 0.033524."
+            ]
           },
           "M16.18": {
-            "titolo": "The gain from joint coding"
+            "titolo": "The gain from joint coding",
+            "verifica": [
+              "Why does the gain vanish at a = 1/2?",
+              "The letters coincide. C = 0 and both strategies reach the same quantum endpoint."
+            ]
           },
           "M16.19": {
-            "titolo": "Assisted communication"
+            "titolo": "Assisted communication",
+            "verifica": [
+              "If I(A;B) = 1.4 and I(A;F) = 0.6, what is the father protocol’s rate point?",
+              "Halve both values and use a negative sign for consumption. This gives C = 0, Q = 0.7 and E = −0.3."
+            ]
           },
           "M16.20": {
-            "titolo": "Imperfect pairs"
+            "titolo": "Imperfect pairs",
+            "verifica": [
+              "Find the mutual information of a pure pair with local entropy 0.6.",
+              "The two local entropies agree and the joint entropy is zero. Their sum is 1.2 bits."
+            ]
           },
           "M16.21": {
-            "titolo": "Transferring a state"
+            "titolo": "Transferring a state",
+            "verifica": [
+              "For GHZ, how many classical bits per copy does the protocol need if it uses teleportation?",
+              "It requires 0.5 qubits per copy, each costing two bits. The cost is one bit per copy."
+            ]
           },
           "M16.22": {
-            "titolo": "The hundred-use project"
+            "titolo": "The hundred-use project",
+            "verifica": [
+              "At weight 0.9, what is the value of point B?",
+              "B delivers 80 bits and 60 qubits. Its value is 80 + 0.9 × 60 = 134."
+            ]
           },
           "M16.23": {
-            "titolo": "Certifying optimality"
+            "titolo": "Certifying optimality",
+            "verifica": [
+              "At weight 1.8, which multipliers yield the best bound?",
+              "The multipliers are 0.8 and 0.2. The bound is 0.8 × 200 + 0.2 × 140 = 188, attained at B."
+            ]
           },
           "M16.24": {
-            "titolo": "An additional condition"
+            "titolo": "An additional condition",
+            "verifica": [
+              "At weight 1.5 with at least 105 bits, what is optimal in the initial project?",
+              "At most 35 qubits remain. With 40 dense, 25 ordinary and 35 quantum uses the value is 105 + 52.5 = 157.5."
+            ]
           }
         },
         "introduzione": "Suppose that Alice and Bob have a hundred uses of a channel and a fixed supply of Bell pairs. We calculate which combinations of classical bits and qubits they can send, then examine how noise changes the boundary of this region."
@@ -20492,7 +21972,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G01_soluzione.pdf",
       "paginaProblema": 4,
       "paginaSoluzione": 4,
-      "en": "Gates and probabilities"
+      "en": "Gates and probabilities",
+      "problemPDF": "Slide/QK15/A4/G01_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/G01_solution_en.pdf"
     },
     {
       "id": "G02",
@@ -20501,7 +21983,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G02_soluzione.pdf",
       "paginaProblema": 7,
       "paginaSoluzione": 8,
-      "en": "CNOT and the Bell state"
+      "en": "CNOT and the Bell state",
+      "problemPDF": "Slide/QK15/A4/G02_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/G02_solution_en.pdf"
     },
     {
       "id": "G03",
@@ -20510,7 +21994,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G03_soluzione.pdf",
       "paginaProblema": 10,
       "paginaSoluzione": 12,
-      "en": "Reversible computation and uncomputation"
+      "en": "Reversible computation and uncomputation",
+      "problemPDF": "Slide/QK15/A4/G03_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/G03_solution_en.pdf"
     },
     {
       "id": "G04",
@@ -20519,7 +22005,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G04_soluzione.pdf",
       "paginaProblema": 13,
       "paginaSoluzione": 16,
-      "en": "Deutsch and Deutsch–Jozsa"
+      "en": "Deutsch and Deutsch–Jozsa",
+      "problemPDF": "Slide/QK15/A4/G04_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/G04_solution_en.pdf"
     },
     {
       "id": "G05",
@@ -20528,7 +22016,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/G05_soluzione.pdf",
       "paginaProblema": 16,
       "paginaSoluzione": 19,
-      "en": "Strings and binary constraints"
+      "en": "Strings and binary constraints",
+      "problemPDF": "Slide/QK15/A4/G05_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/G05_solution_en.pdf"
     },
     {
       "id": "L01",
@@ -20537,7 +22027,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L01_soluzione.pdf",
       "paginaProblema": 19,
       "paginaSoluzione": 22,
-      "en": "Gate order"
+      "en": "Gate order",
+      "problemPDF": "Slide/QK15/A4/L01_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/L01_solution_en.pdf"
     },
     {
       "id": "L02",
@@ -20546,7 +22038,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L02_soluzione.pdf",
       "paginaProblema": 22,
       "paginaSoluzione": 25,
-      "en": "A variable-phase interferometer"
+      "en": "A variable-phase interferometer",
+      "problemPDF": "Slide/QK15/A4/L02_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/L02_solution_en.pdf"
     },
     {
       "id": "L03",
@@ -20555,7 +22049,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L03_soluzione.pdf",
       "paginaProblema": 25,
       "paginaSoluzione": 28,
-      "en": "CNOT and correlations"
+      "en": "CNOT and correlations",
+      "problemPDF": "Slide/QK15/A4/L03_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/L03_solution_en.pdf"
     },
     {
       "id": "L04",
@@ -20564,7 +22060,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L04_soluzione.pdf",
       "paginaProblema": 28,
       "paginaSoluzione": 31,
-      "en": "Phase and ancilla uncomputation"
+      "en": "Phase and ancilla uncomputation",
+      "problemPDF": "Slide/QK15/A4/L04_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/L04_solution_en.pdf"
     },
     {
       "id": "L05",
@@ -20573,7 +22071,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L05_soluzione.pdf",
       "paginaProblema": 31,
       "paginaSoluzione": 35,
-      "en": "Compilation, cost and equivalence"
+      "en": "Compilation, cost and equivalence",
+      "problemPDF": "Slide/QK15/A4/L05_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/L05_solution_en.pdf"
     },
     {
       "id": "L06",
@@ -20582,7 +22082,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L06_soluzione.pdf",
       "paginaProblema": 34,
       "paginaSoluzione": 39,
-      "en": "The four Deutsch oracles"
+      "en": "The four Deutsch oracles",
+      "problemPDF": "Slide/QK15/A4/L06_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/L06_solution_en.pdf"
     },
     {
       "id": "L07",
@@ -20591,7 +22093,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L07_soluzione.pdf",
       "paginaProblema": 37,
       "paginaSoluzione": 42,
-      "en": "Two families of Deutsch–Jozsa circuits"
+      "en": "Two families of Deutsch–Jozsa circuits",
+      "problemPDF": "Slide/QK15/A4/L07_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/L07_solution_en.pdf"
     },
     {
       "id": "L08",
@@ -20600,7 +22104,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L08_soluzione.pdf",
       "paginaProblema": 40,
       "paginaSoluzione": 45,
-      "en": "Bernstein–Vazirani"
+      "en": "Bernstein–Vazirani",
+      "problemPDF": "Slide/QK15/A4/L08_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/L08_solution_en.pdf"
     },
     {
       "id": "L09",
@@ -20609,7 +22115,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L09_soluzione.pdf",
       "paginaProblema": 43,
       "paginaSoluzione": 48,
-      "en": "Simon on two bits"
+      "en": "Simon on two bits",
+      "problemPDF": "Slide/QK15/A4/L09_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/L09_solution_en.pdf"
     },
     {
       "id": "L10",
@@ -20618,7 +22126,9 @@ window.CORSO = {
       "soluzione": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/L10_soluzione.pdf",
       "paginaProblema": 46,
       "paginaSoluzione": 51,
-      "en": "Three-bit Simon and rank"
+      "en": "Three-bit Simon and rank",
+      "problemPDF": "Slide/QK15/A4/L10_en.pdf",
+      "solutionPDF": "Slide/QK15/A4/L10_solution_en.pdf"
     }
   ],
   "guide": [
@@ -20942,19 +22452,22 @@ window.CORSO = {
       "titolo": "Problemi",
       "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Problemi/PDF/Raccolta_completa.pdf",
       "formato": "A4",
-      "en": "Problem set"
+      "en": "Problem set",
+      "pdfEN": "Slide/QK15/A4/QK15_Problems_en.pdf"
     },
     {
       "titolo": "Soluzionario",
       "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Soluzionario_completo.pdf",
       "formato": "A4",
-      "en": "Worked solutions"
+      "en": "Worked solutions",
+      "pdfEN": "Slide/QK15/A4/QK15_Solutions_en.pdf"
     },
     {
       "titolo": "Domande e risposte",
       "pdf": "Laboratorio/QK/QK15_Problemi_e_Soluzioni_COMPLETO/QK15_Pacchetto_Problemi_e_Soluzioni/Soluzioni/PDF/Appendice_domande.pdf",
       "formato": "A4",
-      "en": "Questions and answers"
+      "en": "Questions and answers",
+      "pdfEN": "Slide/QK15/A4/QK15_Discussion_en.pdf"
     }
   ]
 };
