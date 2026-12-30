@@ -1413,7 +1413,7 @@
     </section>`;
     const position=moduli.indexOf(m);
     const adjacent=item=>item ? [enModule(item),item.inglese.titolo] : ['#qml/en','QML study guide'];
-    return `${englishCrumb('<a href="#qml/en/'+n+'">QML</a>','<b>'+n+'</b>')}
+    return `${englishCrumb(trackCrumb(m),'<a href="#qml/en/'+n+'">QML</a>','<b>'+n+'</b>')}
       <div class="intro">${pageHeading('Module '+n+' · '+m.edizione,href(m)+anchor)}
       <h1>${doc.titolo}</h1>
       <p class="lead">${m.qml.en}</p>
@@ -1603,36 +1603,114 @@
   const titleFor=(m,l,en=english)=>en?enTitle({m,l}):l.titolo;
   const authors=(b,en=english)=>en && b.authors ? b.authors : b.autori;
   const edition=b=>english && b.edition ? b.edition : b.edizione;
-  function courseList() {
-    return moduli.map(m=>`<a class="row" href="${english?enModule(m):href(m)}">
-      <span class="num">${pad(m.numero)}</span><strong>${titleOf(m)}</strong>
-      <span class="stamp ${m.edizione==='Edizione precedente'?'':'live'}">${m.edizione}</span>
-      <span class="count">${m.lezioni.length} ${tr('argomenti','topics')}</span>${arrow}</a>`).join('');
+  // La pagina iniziale, il programma e la ricerca condividono la stessa suddivisione.
+  const tracks = [
+    {id:'qc', title:'Quantum Computing', first:1, last:8,
+      alt:['Fronti d’onda di due fenditure e profilo dell’intensità sullo schermo.',
+           'Wavefronts from two slits and the intensity profile on the screen.'],
+      intro:['Nell’esperimento della doppia fenditura la probabilità di rivelare una particella in un punto dello schermo dipende dalla fase relativa fra i due cammini. Ritroviamo la stessa interferenza nei circuiti, dove la scelta delle porte determina quali esiti diventano più probabili.',
+             'In the double-slit experiment, the probability of detecting a particle depends on the relative phase between the two paths. The same interference occurs in circuits, where the choice of gates determines which outcomes become more likely.'],
+      link:['Interferenza di due onde','Interference of two waves'], lesson:'M1.08'},
+    {id:'qi', title:'Quantum Information', first:9, last:16,
+      alt:['Coppia di Bell. I due stati ridotti si trovano al centro delle rispettive sfere di Bloch.',
+           'Bell pair. Each reduced state lies at the center of its Bloch sphere.'],
+      intro:['Misurando nella base di calcolo uno dei due qubit della coppia di Bell in figura, otteniamo 0 oppure 1 con la stessa probabilità. Se misuriamo anche l’altro qubit nella stessa base, ritroviamo sempre il primo risultato. Lo studio di queste correlazioni permette di quantificare le risorse necessarie per comunicare.',
+             'Measuring either qubit of the Bell pair shown here in the computational basis gives 0 or 1 with equal probability. Measuring the other qubit in the same basis always gives the same result. These correlations help us study the resources needed for communication.'],
+      link:['Concentrazione dell’entanglement','Entanglement concentration'], lesson:'M13.12'},
+    {id:'qml', title:'Quantum Machine Learning', first:17, last:24,
+      alt:['Superficie f(x,y) = xy/2. Ai vertici del quadrato i cerchi indicano i valori positivi e i rombi quelli negativi.',
+           'Surface f(x,y) = xy/2. At the corners of the square, circles mark positive values and diamonds mark negative ones.'],
+      intro:['Associamo a ogni rivelatore un segno, +1 oppure −1. Ai vertici del quadrato, la funzione f(x, y) = xy/2 separa le coppie di segni uguali da quelle di segni opposti. Su questi stessi dati confrontiamo le previsioni di un circuito quantistico con quelle di un modello classico.',
+             'Each detector returns a sign, +1 or −1. At the corners of the square, the function f(x, y) = xy/2 separates pairs of equal signs from pairs of opposite signs. We use the same data to compare the predictions of a quantum circuit and a classical model.'],
+      link:['La parità sul quadrato','Parity on the square']}
+  ].map(t=>({...t, theme:'area-'+t.id, modules:moduli.filter(m=>m.numero>=t.first && m.numero<=t.last),
+              interval:pad(t.first)+'–'+pad(t.last)}));
+  const trackURL=(t,en=english)=>'#moduli/'+(en?'en':'it')+'/'+t.id;
+  const trackFor=m=>tracks.find(t=>t.modules.includes(m));
+  const trackCrumb=m=>`<a href="${trackURL(trackFor(m))}" lang="en">${trackFor(m).title}</a>`;
+  const trackArt=t=>`<img width="368" height="168" src="sito/${t.id}.svg" alt="${tr(...t.alt)}">`;
+  const trackLabel=t=>`<span class="track-label">${tr('Moduli','Modules')} ${t.interval}</span>`;
+  const trackName=t=>`<h2 lang="en" id="area-${t.id}">${t.title}</h2>`;
+  const exampleURL=t=>t.lesson?coursePage('lezione/'+t.lesson):'#qml/'+tr('it','en')+'/square';
+  const moduleLink=m=>english?enModule(m):href(m);
+  function trackCover(t) {
+    return `<section class="track ${t.theme}" aria-labelledby="area-${t.id}">
+      <a class="cover" href="${trackURL(t)}">
+        <div>${trackLabel(t)}${arrow}</div>
+        ${trackName(t)}
+        ${trackArt(t)}
+      </a>
+      ${t.modules.map(m=>`<a class="track-module" href="${moduleLink(m)}">
+        <span class="num">${pad(m.numero)}</span><strong>${titleOf(m)}</strong>${arrow}</a>`).join('')}
+    </section>`;
+  }
+  function trackNav() {
+    return `<div class="track-nav">${tracks.map(t=>`<a class="${t.theme}" href="${trackURL(t)}">
+        <small>${t.interval}</small><span lang="en">${t.title}</span>${arrow}</a>`).join('')}</div>`;
   }
   function home() {
     return `<div class="hero"><div>
       ${pageHeading(tr('Università degli Studi di Milano','University of Milan'),coursePage('corso',!english))}
       <h1>Quantum ${tr('e','and')}<br><span>post-quantum</span><br>computing</h1>
-      <p class="lead">${tr('Dalla previsione del moto di una particella all’apprendimento di un processo quantistico. Il corso comprende '+moduli.length+' moduli con esempi svolti, esercizi e letture.',
-      'Across '+moduli.length+' modules, the course follows a sequence of experiments, from predicting the motion of a particle to learning how a quantum process transforms a state. Each module includes worked examples, exercises and readings.')}</p>
-      <div class="actions"><a class="btn" href="${english?enModule(moduli[0]):href(moduli[0])}">${tr('Inizia dal modulo 01','Start with Module 01')} →</a>
-      ${english?slides(moduli[0],1,'Open the slides','btn ghost'):link(pdf(moduli[0]),'Apri le slide','btn ghost')}
-      <a href="${coursePage('qml')}">Quantum Machine Learning →</a>
-      ${english?'<a href="#libri/en">Reading list →</a>':'<a href="#qml/en" lang="en">QML in English →</a>'}</div>
+      <p class="lead">${tr('Dalla previsione del moto di una particella all’apprendimento di un processo quantistico, il corso si articola in tre percorsi con esempi svolti, esercizi e letture.',
+      'From predicting the motion of a particle to learning how a quantum process transforms a state, the three parts of the course combine worked examples, exercises and readings.')}</p>
+      <div class="actions"><a class="btn" href="${moduleLink(moduli[0])}">${tr('Inizia dal modulo 01','Start with Module 01')} →</a>
+      ${english?slides(moduli[0],1,'Open the slides','btn ghost'):link(pdf(moduli[0]),'Apri le slide','btn ghost')}</div>
       ${saved?`<p class="actions"><a href="${savedEN?enLesson(saved.l):lesson(saved.l)}">${tr('Riprendi','Resume')} · <span lang="${savedEN?'en':'it'}">${titleFor(saved.m,saved.l,savedEN)}</span> →</a></p>`:''}
-      </div>${waves()}</div>
-      ${section(tr('Programma del corso','Course outline'),topics.length+tr(' argomenti',' topics'))}
-      ${courseList()}`;
+      </div>
+      <a class="bloch" href="${coursePage('lezione/M2.29')}" aria-label="${tr('Sfera di Bloch. Apri il simulatore delle misure di Pauli','Bloch sphere. Open the Pauli measurement simulator')}">
+        <img src="sito/bloch.svg" width="520" height="360" alt="${tr('Sfera di Bloch con il vettore di uno stato puro e le sue coordinate angolari.','Bloch sphere with a pure state vector and its angular coordinates.')}">
+      </a></div>
+      <div class="outline-top">
+        <p class="kicker">${tr('Programma del corso','Course outline')}</p>
+        <a href="${coursePage('moduli')}">${moduli.length}${tr(' moduli · ',' modules · ')}${topics.length}${tr(' argomenti',' topics')} →</a>
+      </div>
+      ${trackNav()}
+      <div class="tracks">${tracks.map(trackCover).join('')}</div>
+      <div class="home-lab">
+        <div><p class="kicker">${tr('Esperimenti','Experiments')}</p>
+        <h2>${tr('Dalle onde ai dati','From waves to data')}</h2>
+        <p class="lead">${tr('Quando le due onde arrivano in fase, le ampiezze si sommano. Porta lo sfasamento a 180° e osserva che cosa accade all’intensità. Negli altri due percorsi puoi variare lo stato di una coppia di qubit e confrontare quattro modelli sugli stessi dati.',
+          'When two waves arrive in phase, their amplitudes add. Set the phase difference to 180° and observe the intensity. In the other two parts of the course, you can vary the state of a qubit pair and compare four models on the same data.')}</p>
+        <div class="links">${tracks.map(t=>`<a class="${t.theme}" href="${exampleURL(t)}">${tr(...t.link)} →</a>`).join('')}</div>
+        <div class="links"><a href="${coursePage('qml')}">${tr('Guida QML','QML study guide')} →</a>
+          <a href="${coursePage('qml',!english)}" lang="${tr('en','it')}">${tr('QML in English','Guida QML in italiano')} →</a>
+          <a href="${coursePage('libri')}">${tr('Bibliografia','Reading list')} →</a></div></div>
+        ${waves()}
+      </div>`;
   }
-  function syllabus() {
+  function trackSection(t) {
+    const count=t.modules.reduce((n,m)=>n+m.lezioni.length,0);
+    return `<section id="${trackURL(t).slice(1)}" tabindex="-1" class="track-section ${t.theme}" aria-labelledby="area-${t.id}">
+      <div class="track-intro">
+        <div>
+          ${trackLabel(t)}${trackName(t)}
+          <p class="lead">${tr(...t.intro)}</p>
+          <div class="links">
+            <a href="${exampleURL(t)}">${tr(...t.link)} →</a>
+            ${t.id==='qml'?`<a href="${coursePage('qml')}">${tr('Guida QML','QML study guide')} →</a>
+            <a href="${coursePage('qml',!english)}" lang="${tr('en','it')}">${tr('QML in English','Guida QML in italiano')} →</a>`:''}
+            <span class="count">${count}${tr(' argomenti',' topics')}</span>
+          </div>
+        </div>${trackArt(t)}
+      </div>
+      ${t.modules.map(m=>`<a class="row" href="${moduleLink(m)}">
+        <span class="num">${pad(m.numero)}</span><strong>${titleOf(m)}</strong>
+        <span class="stamp ${m.edizione==='Edizione precedente'?'':'live'}">${m.edizione}</span>
+        <span class="count">${m.lezioni.length} ${tr('argomenti','topics')}</span>${arrow}</a>`).join('')}
+      <div class="track-foot"><a href="${coursePage('moduli')}">↑ ${tr('Indice dei moduli','Module index')}</a>
+      ${changeLang(trackURL(t,!english),!english)}</div>
+    </section>`;
+  }
+  function syllabus(selected) {
     return `${courseCrumb('<b>'+tr('Moduli','Modules')+'</b>')}<div class="intro">
-      ${pageHeading(tr('Programma del corso','Course outline'),coursePage('moduli',!english))}
+      ${pageHeading(tr('Programma del corso','Course outline'),selected?trackURL(selected,!english):coursePage('moduli',!english))}
       <h1>${tr('Moduli','Modules')}</h1>
-      <p class="lead">${tr('I '+moduli.length+' moduli includono slide Ars Computandi Quantica e verifiche con soluzione.',
+      <p class="lead">${tr('I '+moduli.length+' moduli comprendono slide, letture e verifiche con soluzione.',
       'All '+moduli.length+' modules have English slides and reading lists. Self-checks include worked solutions in English throughout the course, except for four exercises in Module 05 that link to the Italian edition.')}</p>
-      <div class="links"><a href="${coursePage('qml')}">Quantum Machine Learning · 17–24 →</a>
-      <a href="${coursePage('qml',!english)}" lang="${tr('en','it')}">${tr('QML study guide','Guida QML in italiano')} →</a></div></div>
-      ${courseList()}`;
+      ${trackNav()}
+      </div>
+      ${tracks.map(trackSection).join('')}`;
   }
 
   // I numeri delle pagine e i riferimenti bibliografici sono comuni alle due lingue.
@@ -1657,7 +1735,7 @@
         `<a class="topic" href="${enLesson(l)}"><span class="num">${l.id.split('.')[1]}</span>
         <strong>${titleFor(m,l)}</strong><small>${range(l.da,l.a)}</small>${arrow}</a>`).join('')}</div>
     </section>`;
-    return `${englishCrumb('<a href="#moduli/en">Modules</a>','<b>'+pad(n)+'</b>')}
+    return `${englishCrumb('<a href="#moduli/en">Modules</a>',trackCrumb(m),'<b>'+pad(n)+'</b>')}
       <div class="intro">${pageHeading('Module '+pad(n)+' · '+m.edizione,href(m)+anchor)}
       <h1>${doc.titolo}</h1>
       <p class="lead">${doc.introduzione}</p>
@@ -1709,7 +1787,7 @@
       m.parti.map((c,i) => `<section id="parte-${i}" class="chapter"><h3><small>${c.etichetta || (i?(n===2?'PARTE ':'CAPITOLO ')+pad(i):'APERTURA')}</small>${c.titolo}</h3>
         <div>${m.lezioni.filter(l=>l.da>=c.inizio && l.da<(m.parti[i+1]?.inizio || Infinity)).map(l=>topic(l)).join('')}</div></section>`).join('')
       : m.lezioni.map(l=>topic(l)).join('');
-    return `${crumb('<a href="#moduli">Moduli</a>',...qmlCrumb(m),'<b>'+pad(n)+'</b>')}
+    return `${crumb('<a href="#moduli">Moduli</a>',trackCrumb(m),...qmlCrumb(m),'<b>'+pad(n)+'</b>')}
       <div class="intro">${pageHeading('Modulo '+pad(n)+' · '+m.edizione,enModule(m)+anchor)}
       <h1>${m.titolo}</h1>
       <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Come si può passare da 820 a 900 risposte corrette su mille invii degli stessi qubit? Segui le proiezioni, il limite di Helstrom e la scelta della sonda per riconoscere un canale.':n===10?'Quando un qubit perde energia, che cosa rimane a Bob e che cosa arriva al campo? Segui il decadimento dalla misura dei singoli fili fino al test di Bell.':n===11?'Con un errore ogni dieci bit Bob legge correttamente il 90% dei segnali. Quanta informazione riceve? Il percorso va dalle monete di Shannon alle correlazioni quantistiche e al recupero di Petz.':n===12?'Quanti qubit bastano per memorizzare un blocco di segnali? Dai conteggi su quattro simboli arriviamo al teorema di Schumacher e al test con un riferimento.':n===13?'Da due coppie parzialmente entangled, con quale probabilità possiamo ricavare una coppia di Bell? Confrontiamo tre misure e calcoliamo quanto costa il percorso inverso.':n===14?'Bob riconosce nove lettere su dieci. Quanti bit riceve? Confrontiamo la misura di un qubit, la lettura congiunta di tre segnali e il limite dei codici lunghi.':n===15?'Che cosa riceve l’ambiente quando Bob perde un segnale? Seguiamo la parità di un messaggio, il recupero di un qubit e i limiti di trasmissione.':n===16?'Cento usi del canale ideale e quaranta coppie di Bell bastano per 120 bit e 30 qubit? Costruiamo il protocollo e calcoliamo il limite.':n===17?'Dalle letture di una coppia di Bell ricaviamo un problema di classificazione. Seguiamo la stessa regola su quattro vertici, poi su campioni indipendenti e infine su un circuito a due qubit.':n===18?'Un vettore di norma cinque permette di confrontare le codifiche e il costo di preparazione. Lo stesso problema di scala riappare nella lettura dei coefficienti di una regressione.':n===19?'Confrontiamo i quattro vertici con il circuito di ritorno. Dalla matrice di Gram ricaviamo le previsioni, poi togliamo le etichette per studiare la geometria dei gruppi e delle componenti principali.':n===20?'Sul quadrato seguiamo come varia la previsione dopo un passo di discesa. Quando al posto delle etichette riceviamo un premio, il circuito diventa una politica per scegliere le azioni.':n===21?'Partiamo da una derivata vicina a zero e calcoliamo quante misure occorrono per stabilirne il segno. Sul quadrato e sui fiori di Iris confrontiamo poi le decisioni dei modelli su dati nuovi.':n===24?'Un errore di fase può avvenire sul qubit che attraversa il canale o su quello che resta in memoria. Dalle stesse letture ricaviamo stime diverse a seconda di quanto sappiamo sul rumore della memoria e di quanto tempo possiamo dedicare a misurarlo.':n===23?'Una coppia di Bell e una miscela producono le stesse stringhe nella base di calcolo. Cambiamo base per distinguerle, stimiamo le correlazioni e seguiamo la stessa idea fino alle catene di spin.':n===22?'In un archivio di mille coppie, i due bit concordano nove volte su dieci. Riproduciamo le frequenze con un circuito e con un modello termico, poi scegliamo la misura con cui riconoscere la sorgente.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
@@ -1957,6 +2035,7 @@
         <div class="links">${link(path('Sorgenti/QK15_A4/QK15_A4_en.tex'),'TeX')}</div></div>
       ${section(tr('File comuni','Shared files'),tr('cartella comune','comune'))}
       <div class="row exercise"><span class="num">TikZ</span><strong>${tr('Disegni di tutti i moduli','Figures for all modules')}</strong><div class="links">${link(path('Sorgenti/comune/grafici.tex'),'grafici.tex')}</div></div>
+      <div class="row exercise"><span class="num">TikZ</span><strong>${tr('Sfera di Bloch e figure dei tre percorsi','Bloch sphere and the three course illustrations')}</strong><div class="links">${link(path('Sorgenti/Sito/Percorsi.tex'),'Percorsi.tex')}</div></div>
       <div class="row exercise"><span class="num">PDF</span><strong>${tr('Marchio del corso','Course logo')}</strong><div class="links">${link(path('Sorgenti/comune/marchio.pdf'),'marchio.pdf')}</div></div>
       <div class="row exercise"><span class="num">TTF</span><strong>IBM Plex ${tr('e','and')} Chakra Petch</strong><div class="links">${link(repoURL.replace('/blob/','/tree/')+'Sorgenti/comune/fonts','fonts')}</div></div>
       ${section(tr('Compilare','Compiling the slides'))}
@@ -1974,6 +2053,7 @@ latexmk</code></pre>
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ');
   const index = [
     ...moduli.map(m=>[m.titolo,'Modulo '+pad(m.numero),href(m)]),
+    ...tracks.map(t=>[t.title,t.id.toUpperCase()+' · Moduli '+t.interval,trackURL(t,false)]),
     ['Quantum Machine Learning','QML · Moduli 17–24 · esercizi e simulatori','#qml'],
     ['Quantum Machine Learning · Study guide','QML · English · exercises and solutions','#qml/en'],
     ...topics.map(({m,l})=>[l.titolo,l.id+' · Modulo '+pad(m.numero)+' · '+range(l.da,l.a),lesson(l)]),
@@ -1990,6 +2070,7 @@ latexmk</code></pre>
   ].map(([title,desc,url])=>({title,desc,url,key:norm(title+' '+desc)}));
   const englishIndex=[
     ...moduli.map(m=>[m.inglese.titolo,'Module '+pad(m.numero),enModule(m)]),
+    ...tracks.map(t=>[t.title,t.id.toUpperCase()+' · Modules '+t.interval,trackURL(t,true)]),
     ['Quantum Machine Learning','Study guide · exercises and solutions','#qml/en'],
     ['QML exercises and solutions','Modules 17–24','#qml/en/exercises'],
     ...topics.map(({m,l})=>[enTitle({m,l}),l.id+' · Module '+pad(m.numero)+' · '+range(l.da,l.a),enLesson(l)]),
@@ -2126,7 +2207,11 @@ latexmk</code></pre>
     english=!!((id==='en' && ['corso','moduli','qml','esercizi','libri','sorgenti'].includes(route)) ||
       (part==='en' && ((route==='modulo' && m) || (route==='lezione' && ref) || hasBook || selected)));
     navigation();
-    if(route==='moduli') html=syllabus();
+    if(route==='moduli') {
+      const area=tracks.find(t=>t.id===part);
+      html=syllabus(area);
+      if(area) jump=trackURL(area).slice(1);
+    }
     else if(route==='qml') {
       html=qmlPage(english,part);
       if(part==='exercises') jump='qml-17';
@@ -2182,7 +2267,11 @@ latexmk</code></pre>
     if($('#segnalibro')) bookmark(ref.l);
     restoreLesson(state);
     if(location.hash) main.focus({preventScroll:true});
-    if(jump && document.getElementById(jump)) document.getElementById(jump).scrollIntoView();
+    if(jump && document.getElementById(jump)) {
+      const target=document.getElementById(jump);
+      if(route==='moduli') target.focus({preventScroll:true});
+      target.scrollIntoView();
+    }
     else window.scrollTo(0,0);
   }
   if (localModule && !location.hash) location.replace('#modulo/'+localModule);

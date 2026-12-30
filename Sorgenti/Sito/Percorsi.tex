@@ -1,0 +1,214 @@
+% Ars Computandi Quantica · Lectiones
+% Tavole per il sito. Una pagina per SVG, in ordine di esportazione.
+% Le coordinate sono espresse in punti. I testi alternativi sono in corso.js.
+\documentclass[multi=tikzpicture]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{cielo}{HTML}{43BCFF}
+\definecolor{menta}{HTML}{72DEC8}
+\definecolor{oro}{HTML}{FFBF4A}
+\definecolor{neve}{HTML}{F0F5F8}
+\definecolor{fondo}{HTML}{090B0D}
+\tikzset{tavola/.style={x=1pt,y=1pt,line cap=round,line join=round},
+  tratto/.style={line width=.55pt}, sottile/.style={line width=.38pt},
+  asse/.style={neve!75!cielo,opacity=.76,line width=.78pt,-{Stealth[length=6pt]}}}
+% Un piccolo disco luminoso, sempre leggibile anche a scala ridotta.
+\newcommand{\luce}[3]{%
+  \begin{scope}[shift={#1}]
+    \foreach \r/\o in {4/.055,2.7/.11,1.7/.22}
+       \fill[#2,opacity=\o] (0,0) circle[radius=\r*#3pt];
+    \fill[#2] (0,0) circle[radius=#3pt];
+    \fill[neve,opacity=.8] (0,0) circle[radius=.46*#3pt];
+  \end{scope}}
+\newcommand{\croce}[3]{\draw[#3,sottile] (#1-2.5,#2)--(#1+2.5,#2) (#1,#2-2.5)--(#1,#2+2.5);}
+\begin{document}
+% I. Sfera di Bloch. Vista ortografica da un'elevazione arcsin(0.325).
+% X=(-cos 36,-0.325 sin 36), Y=(sin 36,-0.325 cos 36), Z=(0,cos elevazione).
+% Lo stato puro ha angoli polari (46,108) in gradi.
+\begin{tikzpicture}[tavola]
+  \clip (-260,-180) rectangle (260,180);
+  \def\R{125}
+  \pgfmathsetmacro{\cE}{sqrt(1-.325*.325)}
+  \pgfmathsetmacro{\angolo}{46}
+  \pgfmathsetmacro{\azimut}{108}
+  \coordinate (P) at ({-\R*sin(\angolo)*cos(36+\azimut)},
+    {-\R*.325*sin(\angolo)*sin(36+\azimut)});
+  \coordinate (S) at ($(P)+(0,{\R*\cE*cos(\angolo)})$);
+  % Tacche e archi di costruzione esterni alla sfera.
+  \foreach \a in {0,90,180,270}{
+    \draw[cielo,opacity=.42,tratto] (\a+9:142) arc (\a+9:\a+42:142);
+    \draw[cielo,opacity=.32,sottile] (\a+48:142) arc (\a+48:\a+81:142);
+    \foreach \j in {1,...,26} \draw[cielo!90!neve,opacity=.62,tratto]
+       (\a+3*\j+3:138) -- (\a+3*\j+3:{138+(mod(\j,5)==0?5:1.6)});
+  }
+  \foreach \x/\y in {-223/31,-182/97,145/139,226/-20,184/-94,-159/-128}
+    \croce{\x}{\y}{cielo!45!fondo}
+  \foreach \x/\y in {-235/-56,-204/13,-146/54,-132/116,221/75,185/42,168/-43,135/-109,-221/-109,-98/-137,157/81}
+    \fill[menta!65!fondo] (\x,\y) circle (.85pt);
+  % Filamenti ornamentali in secondo piano.
+  \begin{scope}[rotate=21]
+    \foreach \i in {-3,...,3}
+       \draw[cielo,opacity=.28,sottile] (0,0) ellipse ({218+3*\i} and {47+2.4*\i});
+    \draw[menta,opacity=.64,tratto] (0,0) ellipse (237 and 61);
+    \luce{(-203,{-61*sqrt(1-(203/237)^2)})}{menta}{2.2}
+    \luce{(180,{61*sqrt(1-(180/237)^2)})}{menta}{2}
+  \end{scope}
+  \begin{scope}[rotate=-19]
+    \draw[cielo,opacity=.48,tratto,dash pattern=on 1pt off 3pt] (0,0) ellipse (218 and 41);
+    \luce{(206,{-41*sqrt(1-(206/218)^2)})}{oro}{1.7}
+  \end{scope}
+  % Paralleli e meridiani della superficie. I poli sono proiettati all'interno del bordo.
+  \fill[fondo!91!cielo] (0,0) circle (\R);
+  \foreach \r in {115,117,...,125} \draw[cielo,line width=2.1pt,opacity=.065] (0,0) circle (\r);
+  \foreach \a in {-80,-70,...,80} {
+    \draw[cielo,opacity=.36,sottile] (0,{\R*\cE*sin(\a)})
+        ellipse ({\R*cos(\a)} and {\R*.325*cos(\a)});
+  }
+  \foreach \a in {0,10,...,170} {
+    \begin{scope}[cm={cos(\a),-.325*sin(\a),0,\cE,(0,0)}]
+      \draw[cielo,opacity=.35,sottile] (0,0) circle (\R);
+    \end{scope}
+  }
+  \draw[cielo!70!neve,line width=.92pt] (0,0) circle (\R);
+  \draw[menta,opacity=.7,dashed,tratto] (-\R,0) arc(180:0:\R\space and 40.625);
+  \draw[menta,line width=.95pt] (-\R,0) arc(180:360:\R\space and 40.625);
+  \foreach \a in {36,126} {
+    \draw[neve,opacity=.45,tratto,dashed] (0,0)--({\R*cos(\a)},{.325*\R*sin(\a)});
+    \draw[asse] (0,0)--({-198*cos(\a)},{-.325*198*sin(\a)});
+  }
+  \draw[asse] (0,-146)--(0,151);
+  \node[neve] at (-172,-42) {\large $x$};
+  \node[neve] at (136,-60) {\large $y$};
+  \node[neve] at (0,165) {\large $|0\rangle$};
+  \node[neve] at (0,-160) {\large $|1\rangle$};
+  \luce{(0,{\R*\cE})}{cielo}{2.8}
+  \luce{(0,{-\R*\cE})}{cielo}{2.8}
+  \draw[oro,dashed,opacity=.94,line width=.9pt] (0,0)--(P)--(S);
+  \draw[oro,tratto] plot[domain=0:\angolo,samples=22] ({-35*sin(\x)*cos(36+\azimut)},
+     {35*(\cE*cos(\x)-.325*sin(\x)*sin(36+\azimut))});
+  \draw[oro,tratto] plot[domain=36:36+\azimut,samples=36] ({-55*cos(\x)},{-55*.325*sin(\x)});
+  \node[oro] at (15,38) {$\theta$};
+  \node[oro] at (4,-27) {$\varphi$};
+  \draw[oro,line width=1.85pt,-{Stealth[length=9pt,width=7pt]}] (0,0)--(S);
+  \luce{(0,0)}{neve}{2.2}
+  \fill[oro] (P) circle (1.55pt);
+  \luce{(S)}{oro}{3.35}
+  \draw[oro,tratto] (S)--++(50,54)--++(39,0);
+  \node[oro,anchor=west] at ($(S)+(90,53)$) {\Large $|\psi\rangle$};
+\end{tikzpicture}
+% II. Quantum Computing. Sezione del fronte d'onda dopo due aperture.
+% Lunghezza d'onda 12, distanza fra le sorgenti 54, schermo a 192.
+% Per due onde coerenti di uguale ampiezza: I/Imax = cos^2(pi (r1-r2)/12).
+\begin{tikzpicture}[tavola]
+  \clip (-184,-84) rectangle (184,84);
+  \begin{scope}
+    \clip (-170,-80) rectangle (97,80);
+    \foreach \i in {1,...,6}{
+      \draw[cielo,opacity=.13*\i,line width=.9pt] (-179+12*\i,-75)--(-179+12*\i,75);
+    }
+    \foreach \y/\col in {27/cielo,-27/menta}{
+      \begin{scope}[shift={(-95,\y)}]
+        \foreach \k in {1,...,19}{
+          \draw[\col,opacity=.97-.027*\k,line width=.88pt]
+                (0,-12*\k) arc (-90:90:12*\k);
+          \draw[\col,opacity=.095,line width=3pt]
+                (0,-12*\k) arc (-90:90:12*\k);
+        }
+      \end{scope}
+    }
+  \end{scope}
+  \foreach \a/\b in {-79/-34,-20/20,34/79}
+    \draw[cielo!40!neve,line width=2.2pt] (-95,\a)--(-95,\b);
+  \foreach \y in {-27,27} {\luce{(-95,\y)}{oro}{2.8}}
+  \draw[neve,opacity=.46,sottile,dashed] (-95,0)--(166,0);
+  \draw[neve,opacity=.6,tratto] (97,-80)--(97,80);
+  \def\intensity{pow(cos(15*(veclen(192,\x-27)-veclen(192,\x+27))),2)}
+  \foreach \x in {-79,-77,...,79} {
+    \pgfmathsetmacro{\I}{\intensity}
+    \draw[oro,opacity=.07+.85*\I,line width=1.6pt] (102,\x)--(106,\x);
+  }
+  \fill[oro,opacity=.115] (112,-80)--plot[domain=-80:80,samples=107] ({112+51*\intensity},\x)--(112,80)--cycle;
+  \draw[oro,line width=1.3pt] plot[domain=-80:80,samples=107] ({112+51*\intensity},\x);
+  \luce{(163,0)}{oro}{1.8}
+\end{tikzpicture}
+% III. Quantum Information. Due sfere di Bloch e i due stati ridotti
+% massimamente misti di una coppia di Bell. Le curve sono un motivo
+% simbolico per le correlazioni, non traiettorie nel tempo.
+\begin{tikzpicture}[tavola]
+  \clip (-184,-84) rectangle (184,84);
+  \foreach \i in {-6,...,6}{
+    \draw[menta,opacity=.4,sottile] (-100,0)
+      ..controls (-86,{54+5*\i}) and (-46,{54+5*\i}) ..(0,0)
+      ..controls (46,{-54-5*\i}) and (86,{-54-5*\i})..(100,0);
+    \draw[cielo,opacity=.46,sottile] (-100,0)
+      ..controls (-86,{-54-5*\i}) and (-46,{-54-5*\i}) ..(0,0)
+      ..controls (46,{54+5*\i}) and (86,{54+5*\i})..(100,0);
+  }
+  \foreach \s/\col in {-1/cielo,1/menta} {
+    \begin{scope}[shift={(\s*100,0)},rotate=\s*21]
+      \draw[\col,opacity=.32,tratto,dash pattern=on 1pt off 3pt] (0,0) circle (65);
+      \fill[fondo!90!\col] (0,0) circle (51);
+      \foreach \i in {-75,-60,...,75}
+        \draw[\col,opacity=.47,sottile] (0,{48.36*sin(\i)})
+         ellipse ({51*cos(\i)} and {16.2*cos(\i)});
+      \foreach \i in {-75,-60,...,90}{
+        \begin{scope}[cm={cos(\i),-.318*sin(\i),0,.9482,(0,0)}]
+          \draw[\col,sottile,opacity=.52] (0,0) circle (51);
+        \end{scope}
+      }
+      \draw[\col,line width=1.2pt] (0,0) circle (51);
+      \draw[\col!65!neve,tratto] (-51,0) arc(180:360:51 and 16.2);
+      \draw[\col,opacity=.68,tratto] (0,-67)--(0,67);
+      \draw[\col,tratto] (-74,0) arc(180:360:74 and 19);
+      \draw[\col,tratto,dashed,opacity=.5] (-74,0) arc(180:0:74 and 19);
+      \luce{(0,48.36)}{\col}{1.75}
+      \luce{(0,-48.36)}{\col}{1.75}
+    \end{scope}
+  }
+  \foreach \i in {-5,...,5}{
+    \draw[menta!65!neve,opacity=.66,tratto] (-100,0)
+      ..controls(-58,{\i*6})and(-32,{\i*6})..(0,0)
+      ..controls(32,{-\i*6})and(58,{-\i*6})..(100,0);
+  }
+  \foreach \x in {-100,100} {\luce{(\x,0)}{oro}{3}}
+  \luce{(0,0)}{neve}{1.7}
+  \node[neve] at (0,49) {\Large $|\Phi^+\rangle$};
+  \foreach \x in {-24,24} {\croce{\x}{-51}{menta!50!fondo}}
+\end{tikzpicture}
+% IV. Quantum Machine Learning. Funzione f(x,y) = xy/2 della guida QML.
+% Su [-1,1]^2 la proiezione è (97x-46y,-18x-10y+96f).
+% I cerchi dorati indicano +1/2, i rombi verde acqua -1/2.
+\begin{tikzpicture}[tavola]
+  \clip (-184,-84) rectangle (184,84);
+  \begin{scope}[shift={(0,-12)}]
+    \foreach \x in {-1,-.8,...,1} {
+      \draw[cielo,opacity=.24,sottile] (97*\x+46,-18*\x+10)--(97*\x-46,-18*\x-10)
+        (-97-46*\x,18-10*\x)--(97-46*\x,-18-10*\x);
+    }
+    \draw[neve,opacity=.54,tratto,dashed] (0,-60)--(0,64);
+    \foreach \x in {-1,1} \foreach \y in {-1,1}
+      \draw[neve,opacity=.56,tratto,dashed] (97*\x-46*\y,-18*\x-10*\y)--++(0,48*\x*\y);
+    \foreach \i in {-19,...,19} {
+      \pgfmathsetmacro{\u}{\i/19}
+      \foreach \sign/\col in {-1/menta,1/oro}{
+        \pgfmathsetmacro{\v}{\sign*sign(\u)}
+        \draw[\col,line width=.67pt,opacity=.56+.41*abs(\u)]
+          (97*\u,-18*\u)--(97*\u-46*\v,-18*\u-10*\v+48*\u*\v)
+          (-46*\u,-10*\u)--(97*\v-46*\u,-18*\v-10*\u+48*\u*\v);
+      }
+    }
+    \draw[neve,line width=.95pt] (-97,18)--(97,-18) (-46,-10)--(46,10);
+    \foreach \x in {-1,1} {
+      \luce{(51*\x,-28*\x+48)}{oro}{3.4}
+      \begin{scope}[shift={(143*\x,-8*\x-48)},rotate=45]
+        \fill[menta,opacity=.18] (-6,-6) rectangle (6,6);
+        \fill[menta] (-3,-3) rectangle (3,3);
+        \fill[neve] (-1.25,-1.25) rectangle (1.25,1.25);
+      \end{scope}
+    }
+    \node[oro] at (-80,75) {$+\frac12$};
+    \node[menta] at (164,-54) {$-\frac12$};
+    \node[neve] at (109,64) {$f(x,y)=xy/2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

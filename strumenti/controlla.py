@@ -4,6 +4,7 @@ import json
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from functools import lru_cache
 from urllib.parse import unquote
 
@@ -365,10 +366,24 @@ def check_print_edition(data):
         check(solutions[-3:] == discussion, "appendice delle soluzioni A4")
 
 
+def check_site_art():
+    """Le illustrazioni caricate da corso.js devono funzionare anche offline."""
+    local("Sorgenti/Sito/Percorsi.tex")
+    for name in ("bloch", "qc", "qi", "qml"):
+        svg = ET.parse(local(f"sito/{name}.svg")).getroot()
+        check(svg.tag == "{http://www.w3.org/2000/svg}svg" and svg.get("viewBox"),
+              f"tavola vettoriale {name}")
+        for element in svg.iter():
+            ref = element.get("{http://www.w3.org/1999/xlink}href") or element.get("href")
+            if ref:
+                check(ref.startswith("#"), f"risorsa esterna nella tavola {name}")
+
+
 def main():
     check(sys.version_info >= (3, 9), "richiesto Python 3.9 o successivo")
     data = load("catalogo.js", "CORSO")
     check_navigation(data)
+    check_site_art()
     check_lab_notebooks(data)
     check_print_edition(data)
     subprocess.run([sys.executable, str(local("Slide/QK15/notebook_en.py"))], check=True)

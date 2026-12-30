@@ -6,6 +6,34 @@ La pagina iniziale è [index.html](../index.html). HTML, fogli di stile, JavaScr
 
 A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pubblica.yml) esegue `strumenti/controlla.py`, raccoglie con `strumenti/prepara_sito.py` i soli file richiamati dalla pagina e li pubblica su GitHub Pages. Se un controllo fallisce, resta in linea la versione precedente. Online i collegamenti a sorgenti e notebook aprono GitHub.
 
+## I tre percorsi
+
+La pagina iniziale e l’indice dei moduli raggruppano le dispense in tre aree. La definizione `tracks` in [corso.js](corso.js) alimenta le copertine, l’indice, i collegamenti di ritorno dai moduli e i risultati della ricerca. I numeri dei moduli e gli indirizzi delle lezioni restano invariati.
+
+| Area | Moduli | Italiano | English |
+| --- | --- | --- | --- |
+| Quantum Computing | 01–08 | [Indice](../index.html#moduli/it/qc) | [Outline](../index.html#moduli/en/qc) |
+| Quantum Information | 09–16 | [Indice](../index.html#moduli/it/qi) | [Outline](../index.html#moduli/en/qi) |
+| Quantum Machine Learning | 17–24 | [Indice](../index.html#moduli/it/qml) | [Outline](../index.html#moduli/en/qml) |
+
+La sfera di Bloch apre il simulatore delle misure di Pauli. La doppia fenditura introduce l’interferenza di M1.08. Le sfere della coppia di Bell rappresentano gli stati ridotti, entrambi massimamente misti. I filamenti fra i due centri evocano le correlazioni. La superficie a sella rappresenta la funzione `f(x,y) = xy/2` della guida QML. Nel simulatore della parità, ai quattro vertici del quadrato il valore è +1/2 per segni uguali e −1/2 per segni opposti.
+
+Le quattro tavole del sito sono disegnate in [TikZ](../Sorgenti/Sito/Percorsi.tex). Gli SVG contengono tracciati vettoriali e si aprono anche senza connessione. Per rigenerarli dalla radice servono pdfLaTeX con TikZ e standalone, pdftocairo e SVGO 4. La compilazione dei moduli e la pubblicazione su GitHub Pages usano i file già presenti.
+
+```sh
+set -e
+tmp=$(mktemp -d)
+pdflatex -halt-on-error -output-directory="$tmp" Sorgenti/Sito/Percorsi.tex
+i=0
+for nome in bloch qc qi qml; do
+  i=$((i+1))
+  pdftocairo -f "$i" -l "$i" -svg "$tmp/Percorsi.pdf" "$tmp/$nome.svg"
+  svgo --precision=2 "$tmp/$nome.svg" -o "sito/$nome.svg"
+done
+```
+
+Dopo una modifica, controllare nelle due lingue che ogni area contenga otto moduli, che il cambio di lingua torni alla stessa area e che la ricerca trovi le tre voci. Su uno schermo stretto i collegamenti rapidi precedono le copertine. Le descrizioni accessibili delle immagini si modificano in `corso.js`.
+
 ## Dati e navigazione
 
 - [catalogo.js](catalogo.js) contiene moduli, lezioni, letture, guide ed esercizi. L’assegnazione a `window.CORSO` racchiude un oggetto JSON. Conservare le virgolette doppie e omettere le virgole finali.
