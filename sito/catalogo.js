@@ -21974,7 +21974,9 @@ window.CORSO = {
       "paginaSoluzione": 4,
       "en": "Gates and probabilities",
       "problemPDF": "Slide/QK15/A4/G01_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/G01_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/G01_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/G01_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/G01_solution_en.ipynb"
     },
     {
       "id": "G02",
@@ -21985,7 +21987,9 @@ window.CORSO = {
       "paginaSoluzione": 8,
       "en": "CNOT and the Bell state",
       "problemPDF": "Slide/QK15/A4/G02_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/G02_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/G02_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/G02_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/G02_solution_en.ipynb"
     },
     {
       "id": "G03",
@@ -21996,7 +22000,9 @@ window.CORSO = {
       "paginaSoluzione": 12,
       "en": "Reversible computation and uncomputation",
       "problemPDF": "Slide/QK15/A4/G03_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/G03_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/G03_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/G03_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/G03_solution_en.ipynb"
     },
     {
       "id": "G04",
@@ -22007,7 +22013,9 @@ window.CORSO = {
       "paginaSoluzione": 16,
       "en": "Deutsch and Deutsch–Jozsa",
       "problemPDF": "Slide/QK15/A4/G04_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/G04_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/G04_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/G04_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/G04_solution_en.ipynb"
     },
     {
       "id": "G05",
@@ -22018,7 +22026,9 @@ window.CORSO = {
       "paginaSoluzione": 19,
       "en": "Strings and binary constraints",
       "problemPDF": "Slide/QK15/A4/G05_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/G05_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/G05_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/G05_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/G05_solution_en.ipynb"
     },
     {
       "id": "L01",
@@ -22029,7 +22039,9 @@ window.CORSO = {
       "paginaSoluzione": 22,
       "en": "Gate order",
       "problemPDF": "Slide/QK15/A4/L01_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/L01_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/L01_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/L01_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/L01_solution_en.ipynb"
     },
     {
       "id": "L02",
@@ -22040,7 +22052,9 @@ window.CORSO = {
       "paginaSoluzione": 25,
       "en": "A variable-phase interferometer",
       "problemPDF": "Slide/QK15/A4/L02_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/L02_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/L02_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/L02_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/L02_solution_en.ipynb"
     },
     {
       "id": "L03",
@@ -22051,7 +22065,9 @@ window.CORSO = {
       "paginaSoluzione": 28,
       "en": "CNOT and correlations",
       "problemPDF": "Slide/QK15/A4/L03_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/L03_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/L03_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/L03_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/L03_solution_en.ipynb"
     },
     {
       "id": "L04",
@@ -22062,7 +22078,9 @@ window.CORSO = {
       "paginaSoluzione": 31,
       "en": "Phase and ancilla uncomputation",
       "problemPDF": "Slide/QK15/A4/L04_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/L04_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/L04_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/L04_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/L04_solution_en.ipynb"
     },
     {
       "id": "L05",
@@ -22073,7 +22091,9 @@ window.CORSO = {
       "paginaSoluzione": 35,
       "en": "Compilation, cost and equivalence",
       "problemPDF": "Slide/QK15/A4/L05_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/L05_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/L05_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/L05_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/L05_solution_en.ipynb"
     },
     {
       "id": "L06",
@@ -22084,7 +22104,9 @@ window.CORSO = {
       "paginaSoluzione": 39,
       "en": "The four Deutsch oracles",
       "problemPDF": "Slide/QK15/A4/L06_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/L06_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/L06_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/L06_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/L06_solution_en.ipynb"
     },
     {
       "id": "L07",
@@ -22095,7 +22117,9 @@ window.CORSO = {
       "paginaSoluzione": 42,
       "en": "Two families of Deutsch–Jozsa circuits",
       "problemPDF": "Slide/QK15/A4/L07_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/L07_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/L07_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/L07_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/L07_solution_en.ipynb"
     },
     {
       "id": "L08",
@@ -22106,7 +22130,9 @@ window.CORSO = {
       "paginaSoluzione": 45,
       "en": "Bernstein–Vazirani",
       "problemPDF": "Slide/QK15/A4/L08_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/L08_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/L08_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/L08_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/L08_solution_en.ipynb"
     },
     {
       "id": "L09",
@@ -22117,7 +22143,9 @@ window.CORSO = {
       "paginaSoluzione": 48,
       "en": "Simon on two bits",
       "problemPDF": "Slide/QK15/A4/L09_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/L09_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/L09_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/L09_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/L09_solution_en.ipynb"
     },
     {
       "id": "L10",
@@ -22128,7 +22156,9 @@ window.CORSO = {
       "paginaSoluzione": 51,
       "en": "Three-bit Simon and rank",
       "problemPDF": "Slide/QK15/A4/L10_en.pdf",
-      "solutionPDF": "Slide/QK15/A4/L10_solution_en.pdf"
+      "solutionPDF": "Slide/QK15/A4/L10_solution_en.pdf",
+      "problemNotebook": "Slide/QK15/Notebooks_EN/L10_en.ipynb",
+      "solutionNotebook": "Slide/QK15/Notebooks_EN/L10_solution_en.ipynb"
     }
   ],
   "guide": [
@@ -22421,7 +22451,8 @@ window.CORSO = {
       "programmi": "Slide/QK15/QK15_Problemi_Notebook.zip",
       "titoloProgrammi": "QK15 – 15 notebook da completare",
       "siglaProgrammi": "QK",
-      "programTitle": "QK15 – 15 starter notebooks"
+      "programTitle": "QK15 – 15 starter notebooks",
+      "programmiEN": "Slide/QK15/QK15_Problemi_Notebook_en.zip"
     },
     {
       "titolo": "QK15 – 15 problems (EN)",
@@ -22439,7 +22470,8 @@ window.CORSO = {
       "programmi": "Slide/QK15/QK15_Soluzioni_Notebook.zip",
       "titoloProgrammi": "QK15 – 15 notebook commentati",
       "siglaProgrammi": "Sol.",
-      "programTitle": "QK15 – 15 annotated notebooks"
+      "programTitle": "QK15 – 15 annotated notebooks",
+      "programmiEN": "Slide/QK15/QK15_Soluzioni_Notebook_en.zip"
     },
     {
       "titolo": "QK15 – Worked solutions (EN)",

@@ -42,3 +42,13 @@ Dopo la verifica degli originali, i notebook estratti dagli ZIP sono stati valid
 ## English summary
 
 The two problem sets have 48 slides each. The two solution sets have 69 slides each, including 15 pages of discussion answers. All 68 tasks and 30 questions retain their activity codes. Both notebook archives preserve the original cells. The English additions guide the work and point to the slides. All 30 notebooks ran with Qiskit 2.5.0 and 2.6.3 on a local ideal simulator. Each run checked 143 code cells, including the commented spaces for student work. The original A4 sheets remain available in Italian.
+
+## Edizione inglese dei notebook QK15
+
+I due archivi con suffisso `_en.zip` contengono 15 tracce e 15 svolgimenti. La prova locale con Python 3.12.16, Qiskit 2.5.0, NumPy 2.6.0 e Matplotlib 3.10.8 ha riguardato entrambe le edizioni, in ambienti di esecuzione separati per ciascun notebook e con il backend grafico Agg.
+
+- `nbformat` ha validato i 30 file inglesi. Le 83 celle delle tracce comprendono i 68 spazi di lavoro. Le 60 celle degli svolgimenti comprendono 15 inizializzazioni e 45 blocchi di calcolo.
+- A parità di seme, i 191 risultati restituiti da `ampiezze`, `probabilita` e `campiona` negli svolgimenti inglesi corrispondono a quelli degli originali. Nel caso L05 si controllano anche gli operatori, tenendo conto del layout.
+- La pubblicazione esegue `python Slide/QK15/notebook_en.py`. Il programma controlla gli identificativi, i rinvii ai PDF, la sintassi Python, la separazione fra tracce e soluzioni e la corrispondenza dei file negli archivi. La simulazione con Qiskit è una prova separata.
+
+The English archives keep student tasks separate from worked solutions. The publication check compares all individual files with the distributed copies. Numerical comparisons were run separately on the ideal simulator with the versions listed above.

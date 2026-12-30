@@ -27,6 +27,8 @@ Nella [bibliografia](https://marzione00.github.io/Ars_Computandi_Quantica_Lectio
 
 La pagina `#esercizi/en` accosta le edizioni di ogni dispensa in base al suffisso `_en.pdf`. Per le raccolte A4 il campo `pdfEN` affianca il file italiano. Per ogni attività `problemPDF` e `solutionPDF` indicano i due fogli inglesi. La [procedura di compilazione](../Sorgenti/QK15_A4/) estrae le pagine delle raccolte. Il controllo di pubblicazione confronta i testi di ciascun foglio e dell’appendice con le pagine corrispondenti e verifica le dimensioni A4. Verifica inoltre che le edizioni corrispondano e che i titoli inglesi di sezioni, lezioni e attività siano presenti.
 
+I due archivi QK15 inglesi usano `programmiEN`. Le voci `problemNotebook` e `solutionNotebook` aprono i singoli notebook nella pagina dell’attività. Il controllo esegue [notebook_en.py](../Slide/QK15/notebook_en.py) e confronta i file distribuiti negli ZIP con quelli che si leggono su GitHub.
+
 Il campo `parti` raggruppa le lezioni nel sito. Nel Modulo 02 il campo `capitoli` elenca le 31 aperture del PDF. Ogni voce in `titoli` corrisponde a un segnalibro del PDF. La ricerca per numero di pagina accetta sia `321` per tutte le dispense indicizzate, sia `2:321` per il singolo modulo.
 
 Nella lezione **Regola di Born** il grafico usa un qubit puro con ampiezze √(1 − p) ed exp(iφ)√p. Per p = 0,2 e φ = 90° le probabilità di +1 lungo X, Y e Z sono 0,5, 0,9 e 0,8. Agendo sulla sola fase, la previsione per Z resta invariata.

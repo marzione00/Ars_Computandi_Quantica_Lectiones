@@ -68,6 +68,8 @@ Le dispense di laboratorio introducono gli strumenti di calcolo e riprendono in 
 | [QK15. Quindici problemi](Slide/QK15/README.md) | [IT](Slide/QK15/QK15_Problemi.pdf)&nbsp;[EN](Slide/QK15/QK15_Problemi_en.pdf) | Cinque attività guidate e dieci esperimenti con Qiskit | [Notebook da completare](Slide/QK15/QK15_Problemi_Notebook.zip) | 48 |
 | [QK15. Soluzionario](Slide/QK15/README.md) | [IT](Slide/QK15/QK15_Soluzioni.pdf)&nbsp;[EN](Slide/QK15/QK15_Soluzioni_en.pdf) | Svolgimenti commentati e risposte alle domande | [Notebook svolti](Slide/QK15/QK15_Soluzioni_Notebook.zip) | 69 |
 
+**QK15 · English notebooks** · [15 starter notebooks](Slide/QK15/QK15_Problemi_Notebook_en.zip) · [15 worked solutions](Slide/QK15/QK15_Soluzioni_Notebook_en.zip) · [Browse individual notebooks](Slide/QK15/Notebooks_EN/)
+
 **QK15 · Printable A4 edition** · [Student worksheets](Slide/QK15/A4/QK15_Problems_en.pdf) · [Worked solutions](Slide/QK15/A4/QK15_Solutions_en.pdf) · [30 discussion questions and answers](Slide/QK15/A4/QK15_Discussion_en.pdf) · [Individual activities in both languages](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#esercizi/en) · [Source files](Sorgenti/QK15_A4/)
 
 ### Quaderni avanzati

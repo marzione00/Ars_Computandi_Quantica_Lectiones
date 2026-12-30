@@ -4,6 +4,10 @@
 
 [Soluzionario in italiano](QK15_Soluzioni.pdf) · [Worked solutions in English](QK15_Soluzioni_en.pdf) · [Notebook commentati](QK15_Soluzioni_Notebook.zip)
 
+[15 starter notebooks in English](QK15_Problemi_Notebook_en.zip) · [15 worked notebooks in English](QK15_Soluzioni_Notebook_en.zip) · [Individual notebooks](Notebooks_EN/)
+
+[Student worksheets A4](A4/QK15_Problems_en.pdf) · [Worked solutions A4](A4/QK15_Solutions_en.pdf) · [Discussion A4](A4/QK15_Discussion_en.pdf)
+
 Le cinque attività guidate G01–G05 e i dieci esperimenti L01–L10 seguono i quaderni QK01–QK10. Le due lingue hanno la stessa numerazione. Dall’indice a pagina 2 scegli il codice della traccia, poi apri il notebook corrispondente. **Consegna** riunisce i materiali richiesti e le due domande. Nel soluzionario **Risposte** apre la discussione e **Svolgimento** ritorna ai calcoli della stessa attività.
 
 Per assegnare i problemi distribuisci i PDF delle tracce e lo ZIP dei notebook da completare. Il soluzionario e i notebook commentati sono separati.
@@ -30,11 +34,15 @@ Per assegnare i problemi distribuisci i PDF delle tracce e lo ZIP dei notebook d
 
 Estrai uno ZIP in una cartella dedicata e installa le dipendenze in un ambiente Python separato con `python -m pip install -r requirements.txt`. Apri un notebook alla volta con Jupyter o VS Code. Per una prova riproducibile, le [verifiche](VERIFICA.md) riportano le versioni usate. I file conservano le celle, i commenti e le stampe dei notebook italiani. Le aggiunte in inglese illustrano i passaggi da svolgere o i controlli da eseguire.
 
+I nuovi archivi con suffisso `_en.zip` contengono i notebook interamente in inglese. Per distribuire solo le tracce usa [l’archivio per gli studenti](QK15_Problemi_Notebook_en.zip). I file inglesi mantengono i nomi delle funzioni richiamate nelle schede A4.
+
 ## English
 
 Page 2 links to all activities. The same page numbers apply to both languages. In the table, the last four columns give the worksheet pages, solution pages, discussion page, and number of tasks. Use **Submission** to find the required work and questions. In the solutions, **Answers** opens the discussion and **Solution** returns to the calculations.
 
-Extract the notebook archive and install its requirements in a dedicated Python environment with `python -m pip install -r requirements.txt`. Open each notebook with a fresh kernel. The English additions guide the tasks and checks. All original Italian cells remain intact.
+Extract the notebook archive and install its requirements in a dedicated Python environment with `python -m pip install -r requirements.txt`. Open each notebook with a fresh kernel. Choose the `_en.zip` archives for English explanations, comments and output labels. The two original archives still contain the Italian cells and their English guidance. The [English index](Notebooks_EN/) pairs every notebook with its worksheet and solution.
+
+To rebuild the English archives after editing a notebook, run `python Slide/QK15/notebook_en.py --build` from the repository root. Omit `--build` to check that both archives match the individual files.
 
 ## Fonti e compilazione
 

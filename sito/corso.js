@@ -1859,6 +1859,13 @@
     return (english?[[en,'EN'],[it,'IT']]:[[it,'IT'],[en,'EN']])
       .map(([file,lang])=>link(path(file),label+' '+lang)).join('');
   }
+  function archiveLinks(g,compact=false) {
+    if(!g.programmiEN) return link(path(g.programmi),compact?'ZIP':programName(g)+' (ZIP)');
+    const label=compact?'ZIP':'Notebook ZIP';
+    const original=link(path(g.programmi),label+' IT/EN');
+    const translated=link(path(g.programmiEN),label+' EN');
+    return english?translated+original:original+translated;
+  }
   function practice(selected) {
     const collections=editions.filter(g=>g.it.raccolta);
     const group=(title,rows)=>section(title)+rows.map(pair=>{
@@ -1866,7 +1873,7 @@
       return `<div class="resource"><strong>${label}</strong><div class="links">
         ${twoEditions(pair).map(h=>link(path(h.pdf),'PDF '+h.lingua.toUpperCase())).join('')}
         ${g.notebook?link(path(g.notebook),'Notebook IT/EN'):''}
-        ${g.programmi?link(path(g.programmi),programName(g)+' (ZIP)'):''}
+        ${g.programmi?archiveLinks(g):''}
       </div></div>`;
     }).join('');
     const task=e=>{
@@ -1881,6 +1888,8 @@
         <div class="links">${collections.map(sheet).join('')}
         ${printLinks(e.testo,e.problemPDF,tr('Testo A4','A4 problem'))}
         ${printLinks(e.soluzione,e.solutionPDF,tr('Soluzione A4','A4 solution'))}
+        ${link(path(e.problemNotebook),tr('Notebook da completare EN','Starter notebook EN'))}
+        ${link(path(e.solutionNotebook),tr('Notebook svolto EN','Worked notebook EN'))}
         </div></div>`;
     };
     return `${courseCrumb('<b>'+tr('Esercizi','Exercises')+'</b>')}<div class="intro">
@@ -1894,6 +1903,8 @@
       ${group(tr('Laboratorio e linguaggi','Labs and programming languages'),editions.filter(p=>!p.it.raccolta&&!p.en.siglaProgrammi?.startsWith('A')))}
       ${group(tr('Quaderni avanzati','Advanced notebooks'),editions.filter(p=>p.en.siglaProgrammi?.startsWith('A')))}
       ${group(tr('QK15 · Problemi e soluzioni','QK15 · Problems and solutions'),collections)}
+      <p class="hint">${tr('Gli ZIP IT/EN conservano i notebook originali con le indicazioni bilingui. Gli ZIP EN contengono le edizioni interamente in inglese. Nelle attività qui sotto puoi aprire i singoli notebook.',
+        'The EN archives contain English notebooks, including code comments and output labels. The IT/EN archives retain the original Italian text with English guidance. Open individual English notebooks under Activities.')}</p>
       ${section(tr('Schede da stampare','Printable worksheets'),'A4 · IT/EN')}
       ${sheets.map(g=>`<div class="resource"><strong>${tr(g.titolo,g.en)}</strong>
         <div class="links">${printLinks(g.pdf,g.pdfEN,'PDF')}</div></div>`).join('')}
@@ -1922,7 +1933,7 @@
       ${guide.filter(g=>g.notebook).map(g=>`<div class="row exercise"><span class="num">${g.lab}</span>
         <strong>${tr(g.attivita,g.activity)} · IT/EN</strong><div class="links">${link(path(g.notebook),'Notebook')}</div></div>`).join('')}
       ${guide.filter(g=>g.programmi).map(g=>`<div class="row exercise"><span class="num">${g.siglaProgrammi}</span>
-        <strong>${programName(g)}</strong><div class="links">${link(path(g.programmi),'ZIP')}</div></div>`).join('')}
+        <strong>${programName(g)}</strong><div class="links">${archiveLinks(g,true)}</div></div>`).join('')}
       <div class="row exercise"><span class="num">A4</span><strong>${tr('QK15 · Schede stampabili in inglese','QK15 · Printable English worksheets')}</strong>
         <div class="links">${link(path('Sorgenti/QK15_A4/QK15_A4_en.tex'),'TeX')}</div></div>
       ${section(tr('File comuni','Shared files'),tr('cartella comune','comune'))}
@@ -1949,6 +1960,7 @@ latexmk</code></pre>
     ...topics.map(({m,l})=>[l.titolo,l.id+' · Modulo '+pad(m.numero)+' · '+range(l.da,l.a),lesson(l)]),
     ...qmlModules.flatMap(m=>m.lezioni.map(l=>[enTitle({m,l}),l.id+' · English · '+range(l.da,l.a),enLesson(l)])),
     ...Object.entries(libri).map(([k,b])=>[b.titolo,b.sigla+' · '+b.autori,bookUrl(k,false)]),
+    ...guide.filter(g=>g.programmiEN).map(g=>[g.titoloProgrammi+' in inglese','QK15 · Notebook EN · ZIP',path(g.programmiEN)]),
     ...sheets.map(g=>[g.titolo,'QK15 · A4 · PDF',path(g.pdf)]),
     ...esercizi.map(e=>[e.titolo,'Esercizio '+e.id,'#esercizi/'+e.id]),
     ...guide.map(g=>[g.titolo,'Guida o raccolta','#esercizi']),
@@ -1965,8 +1977,9 @@ latexmk</code></pre>
     ...qmlModules.flatMap(m=>m.qml.esperimenti.map(a=>[a.en,'Simulation · '+a.id,enLesson(a)])),
     ['Bibliography','Reference books and reading lists','#libri/en'],
     ...Object.entries(libri).map(([k,b])=>[b.titolo,b.sigla+' · '+authors(b,true),bookUrl(k,true)]),
+    ...guide.filter(g=>g.programmiEN).map(g=>[g.programTitle,'QK15 · English notebooks · ZIP',path(g.programmiEN)]),
     ...sheets.map(g=>[g.en,'QK15 · Printable A4 · English PDF',path(g.pdfEN)]),
-    ...esercizi.map(e=>[e.en,'QK15 · '+e.id,activityUrl(e.id,true)]),
+    ...esercizi.map(e=>[e.en,'QK15 · '+e.id+' · PDF & notebooks',activityUrl(e.id,true)]),
     ...editions.map(p=>[guideName(p.en),'Guide · English PDF',path(p.en.pdf)]),
     ['Exercises and guides','Labs, programs and advanced notebooks','#esercizi/en'],
     ['LaTeX source files','LaTeX Beamer · build instructions','#sorgenti/en'],

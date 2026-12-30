@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import re
+import subprocess
 import sys
 from functools import lru_cache
 from urllib.parse import unquote
@@ -318,6 +319,7 @@ def main():
     data = load("catalogo.js", "CORSO")
     check_navigation(data)
     check_print_edition(data)
+    subprocess.run([sys.executable, str(local("Slide/QK15/notebook_en.py"))], check=True)
     tests = load("verifiche.js", "VERIFICHE")
     for x in re.findall(r'(?:src|href)="([^"]+)"', local("index.html").read_text(encoding="utf-8")):
         if not x.startswith(("#", "https:", "http:")):
