@@ -9570,7 +9570,309 @@ window.CORSO = {
       "pdf": "Slide/Modulo_17/Modulo_17.pdf",
       "inglese": {
         "titolo": "Statistical learning and decision making",
-        "pdf": "Slide/Modulo_17/Modulo_17_en.pdf"
+        "pdf": "Slide/Modulo_17/Modulo_17_en.pdf",
+        "parti": [
+          "Measurements and labels",
+          "Affine thresholds",
+          "Measuring classification error",
+          "Bayes decisions",
+          "Logistic regression",
+          "The interaction term",
+          "Generalization",
+          "Independent testing"
+        ],
+        "titoli": [
+          "Statistical learning and decision making",
+          "Two readings from a Bell pair",
+          "Module contents",
+          "The preparation record",
+          "Computational basis readings",
+          "Changing the measurement basis",
+          "The signs that survive addition",
+          "Probabilities of the four vertices",
+          "The limits of a single detector",
+          "A balanced sample for calculation",
+          "Information available at prediction time",
+          "A constant prediction",
+          "Expected frequency and observed count",
+          "Exercise 1. A different source",
+          "Solution 1. The two outcomes in the left column",
+          "A line as a decision boundary",
+          "Evaluating the four scores",
+          "The intercept",
+          "Signed distance from the line",
+          "The margin of a labeled example",
+          "A boundary that recovers D",
+          "The midpoint of two examples",
+          "Two diagonals and a common origin",
+          "The minimum error depends on the weights",
+          "Selecting a rule from data",
+          "Exercise 2. Distance from the threshold",
+          "Solution 2. Rescaling the coefficients",
+          "The confusion matrix",
+          "Sample accuracy",
+          "Precision and recall",
+          "Specificity and averaging across classes",
+          "The F1 score",
+          "Fractions with zero denominators",
+          "A rare class in the population",
+          "Loss on a single prediction",
+          "Population risk",
+          "The cost of missing a preparation",
+          "Exercise 3. Twenty cases to assess",
+          "Solution 3. An error that costs three times as much",
+          "A continuous input distribution",
+          "Noise in the label record",
+          "The Bayes decision",
+          "Irreducible risk",
+          "The error area of the linear boundary",
+          "The threshold under asymmetric costs",
+          "An intermediate probability",
+          "Predicting a real quantity",
+          "The conditional mean as a minimizer",
+          "Logarithmic loss",
+          "Minimizing logarithmic loss",
+          "The cost of an inaccurate probability",
+          "The connection with relative entropy",
+          "Exercise 4. Decisions and probabilities",
+          "Solution 4. A threshold of three quarters",
+          "From score to probability",
+          "Three values of the sigmoid",
+          "Logistic loss as a function of the margin",
+          "The cost of the line on the four vertices",
+          "A parameter for the product of the readings",
+          "The derivative of the average loss",
+          "The first descent step",
+          "The second step and the limiting weight",
+          "A finite minimum on noisy vertices",
+          "The product in the continuous square",
+          "Exercise 5. A single flipped label",
+          "Solution 5. The weight of three confirmations",
+          "A coordinate for the interaction",
+          "Absence of linear correlation",
+          "The least squares affine score",
+          "The transformed data matrix",
+          "The normal equations",
+          "Row by column products",
+          "The solution and its residual",
+          "Regression with a quadratic penalty",
+          "Total cost with a unit penalty",
+          "Feature scale and the penalty",
+          "Exercise 6. Averaging instead of summing",
+          "Solution 6. The factor of four",
+          "The risk of a rule selected from data",
+          "Two rules competing on a single example",
+          "The PAC guarantee in the realizable case",
+          "The probability of escaping detection",
+          "A bound for finite families",
+          "Eight hypotheses and fifty-one observations",
+          "A sharper estimate",
+          "Agnostic learning with noisy labels",
+          "A uniform estimate for bounded losses",
+          "Two approximations in the excess risk",
+          "An agnostic guarantee for eight rules",
+          "The Vapnik and Chervonenkis dimension",
+          "The eight labelings of a triangle",
+          "Four arbitrary points in the plane",
+          "The Radon partition",
+          "Coherent quantum examples",
+          "The order of sample complexity",
+          "Exercise 7. A tighter guarantee",
+          "Solution 7. Halving the tolerance",
+          "The independent test protocol",
+          "Generating a reproducible sample",
+          "Two regressions with different inputs",
+          "Newton’s method for regression",
+          "A numerical step on the first 240 rows",
+          "Selection on the validation set",
+          "The first test prediction",
+          "Eighty decisions in the first run",
+          "Observations near the axes",
+          "A paired comparison across twenty runs",
+          "Uncertainty in the mean difference",
+          "Computing the product with two rotations",
+          "Four amplitudes and a joint measurement",
+          "Agreement at the four vertices",
+          "The difference inside the square",
+          "A single measurement outcome",
+          "Precision as the number of repetitions increases",
+          "A small score near an axis",
+          "Exercise 8. An execution budget",
+          "Solution 8. Four inputs and many measurements",
+          "Reading guide",
+          "Exercises and solutions",
+          "References and data sources"
+        ],
+        "lezioni": {
+          "M17.01": {
+            "titolo": "The phase in the preparation record",
+            "verifica": [
+              "Alice and Bob both measure Z and obtain 11. Find the probability that the pair was prepared with a positive sign.",
+              "Either sign gives 11 with probability 1/2. Dividing the joint probability 0.9 × 0.5 by the probability 0.5 of the observation gives 0.9."
+            ]
+          },
+          "M17.02": {
+            "titolo": "Correlations between readings",
+            "verifica": [
+              "Find the probability of two negative readings in the X basis.",
+              "Only the positive preparation can produce two minus signs. It does so half the time, so the probability of D is 0.9 × 1/2 = 0.45."
+            ]
+          },
+          "M17.03": {
+            "titolo": "A prediction without data",
+            "verifica": [
+              "For 400 independent emissions, find the mean and standard deviation of the number of errors if we always predict the positive class.",
+              "An error probability of 0.1 gives a mean of 40 errors. The variance is 400 × 0.1 × 0.9 = 36, so the standard deviation is 6."
+            ]
+          },
+          "M17.04": {
+            "titolo": "Scores and thresholds",
+            "verifica": [
+              "Assign the four vertices to classes using the rule x₁ + x₂ > 0.",
+              "Only A has a positive score. B and C lie on the boundary, so they join D in the negative class."
+            ]
+          },
+          "M17.05": {
+            "titolo": "Margins and line segments",
+            "verifica": [
+              "Find the signed margin at D for the line that isolates A.",
+              "The score is −1 − 1 − 1 = −3. Multiplication by the true label +1 leaves the margin at −3."
+            ]
+          },
+          "M17.06": {
+            "titolo": "The best affine rule",
+            "verifica": [
+              "Explain why a line that misclassifies only B is optimal for this source.",
+              "The two diagonals meet at the origin, where perfect separation would impose incompatible conditions. Every affine rule must miss at least one vertex. B has the smallest possible weight, 0.05."
+            ]
+          },
+          "M17.07": {
+            "titolo": "Classification counts",
+            "verifica": [
+              "A classifier flags only A. Calculate precision and recall on the balanced table.",
+              "A is a true positive and D is missed. Of the one positive prediction, one is correct. Of the two actual positives, one is found. Precision is 1/1 and recall is 1/2."
+            ]
+          },
+          "M17.08": {
+            "titolo": "Rare classes and undefined ratios",
+            "verifica": [
+              "Find the specificity of the always-positive classifier when ten percent of cases are negative.",
+              "It identifies none of the negatives. The denominator is positive, so the ratio 0/0.1 is defined and equals zero."
+            ]
+          },
+          "M17.09": {
+            "titolo": "Risk as expected loss",
+            "verifica": [
+              "False positives cost three units and false negatives cost one. Evaluate the always-positive rule for this source.",
+              "All its errors are false positives, with total probability 0.1. The expected cost per emission is 3 × 0.1 = 0.3."
+            ]
+          },
+          "M17.10": {
+            "titolo": "Parity on a continuous square",
+            "verifica": [
+              "A classifier gets the ideal sign wrong on one quarter of the square. Find its risk when labels flip independently with probability 10%.",
+              "On the three quarters where the sign is right, a flip causes an error with probability 0.1. On the remaining quarter, the error probability is 0.9. The weighted average is 0.075 + 0.225 = 0.30."
+            ]
+          },
+          "M17.11": {
+            "titolo": "Asymmetric costs and the conditional mean",
+            "verifica": [
+              "A false positive costs two units and a false negative costs three. Find the decision threshold.",
+              "Predicting positive costs 2(1 − p) on average, while predicting negative costs 3p. The first cost is smaller for p > 2/5, giving a threshold of 0.4."
+            ]
+          },
+          "M17.12": {
+            "titolo": "Logarithmic loss",
+            "verifica": [
+              "The true probability is p = 0.9 and we always report q = 0.5. Compute the expected loss.",
+              "Either outcome costs −ln(0.5), so the average is ln 2, about 0.69315 nats."
+            ]
+          },
+          "M17.13": {
+            "titolo": "The logistic transformation",
+            "verifica": [
+              "Find the score that assigns probability 0.8 to the positive class.",
+              "The odds are 0.8/0.2 = 4. Taking the logarithm gives a score of ln 4, about 1.38629."
+            ]
+          },
+          "M17.14": {
+            "titolo": "Two gradient steps",
+            "verifica": [
+              "Repeat the first update with a step size of 0.2.",
+              "The derivative at zero is −0.5. The updated weight is 0 − 0.2 × (−0.5) = 0.1."
+            ]
+          },
+          "M17.15": {
+            "titolo": "Flipped labels",
+            "verifica": [
+              "With a 20% flip rate, find the optimal weight on the product of the signs at the vertices.",
+              "The sigmoid must return 0.8 when the product is positive. The corresponding weight is ln(0.8/0.2) = ln 4."
+            ]
+          },
+          "M17.16": {
+            "titolo": "Interaction between coordinates",
+            "verifica": [
+              "Compute the inner product of the first coordinate column and the target.",
+              "In the order A, B, C, D the contributions are 1, −1, 1, −1. They sum to zero."
+            ]
+          },
+          "M17.17": {
+            "titolo": "The normal equations",
+            "verifica": [
+              "Calculate the off-diagonal entry of the Gram matrix for columns 1 and z/2.",
+              "Adding the four products gives 1/2 − 1/2 − 1/2 + 1/2 = 0. The columns are orthogonal."
+            ]
+          },
+          "M17.18": {
+            "titolo": "Scaling the penalty",
+            "verifica": [
+              "With λ = 3 and feature column z/2, find the weight and the score at D.",
+              "The weight is 2/(1 + 3) = 1/2. The feature at D is 1/2, so the score is 1/4."
+            ]
+          },
+          "M17.19": {
+            "titolo": "A guarantee in the realizable case",
+            "verifica": [
+              "Apply the exponential bound to four rules with ε = 0.1 and δ = 0.05.",
+              "The required sample size is at least ln(80)/0.1. Rounding up gives 44 examples."
+            ]
+          },
+          "M17.20": {
+            "titolo": "The agnostic guarantee",
+            "verifica": [
+              "Determine a uniform tolerance that guarantees excess risk of at most 0.06.",
+              "The comparison uses the tolerance twice, once for each rule. Choosing 0.06/2 = 0.03 suffices."
+            ]
+          },
+          "M17.21": {
+            "titolo": "VC dimension and consistent labels",
+            "verifica": [
+              "Assign signs +, −, + to the points O, U, V, respectively.",
+              "Setting a = 1, b = −1 and c = 1 gives the score 1 − 2x₁. Evaluating it at the three points gives 1, −1, 1."
+            ]
+          },
+          "M17.22": {
+            "titolo": "Fitting weights and validating the model",
+            "verifica": [
+              "Choose the penalty for the product model in the first noisy replicate.",
+              "Of the validation losses 0.557967, 0.554607 and 0.639035, the second is smallest. Its penalty is 0.01."
+            ]
+          },
+          "M17.23": {
+            "titolo": "Comparing repeated trials",
+            "verifica": [
+              "Find the observed advantage of the product model on the first noisy test set.",
+              "On 80 rows the product model gets 69 right and the affine rule gets 42 right. The gap is 27/80, or 33.75 percentage points."
+            ]
+          },
+          "M17.24": {
+            "titolo": "Two rotations and a parity measurement",
+            "verifica": [
+              "Find the probability of a positive product at vertex B for θ = π/4.",
+              "The mean product is −1/2. Since the outcomes are ±1, the probability of a positive product is (1 − 1/2)/2 = 1/4."
+            ]
+          }
+        }
       },
       "pagine": 120,
       "edizione": "Ars Computandi Quantica",
@@ -10084,7 +10386,309 @@ window.CORSO = {
       "pdf": "Slide/Modulo_18/Modulo_18.pdf",
       "inglese": {
         "titolo": "Data representation and linear algebra",
-        "pdf": "Slide/Modulo_18/Modulo_18_en.pdf"
+        "pdf": "Slide/Modulo_18/Modulo_18_en.pdf",
+        "parti": [
+          "Representing data",
+          "Relative phase",
+          "Encoding frequencies",
+          "Data access",
+          "Amplitude estimation",
+          "Regression",
+          "The HHL algorithm",
+          "Spectral transformations"
+        ],
+        "titoli": [
+          "Data representation and linear algebra",
+          "A measurement that depends on the encoding",
+          "Module contents",
+          "A pair of integers in a register",
+          "Preparation in the computational basis",
+          "The direction of a vector",
+          "Components as amplitudes",
+          "The loss of scale",
+          "The zero vector and the global sign",
+          "The rotation that prepares a unit vector",
+          "Two angles in two different spaces",
+          "The mean of Pauli readings",
+          "Choosing a representation",
+          "Exercise 1. Exchanging the coordinates",
+          "Solution 1. Permuting the indices",
+          "The relative sign of the components",
+          "Measurement in the X basis",
+          "The two probability distributions",
+          "One reading and one decision",
+          "A continuous phase between the two extremes",
+          "A circle of latitude on the Bloch sphere",
+          "A purely imaginary amplitude",
+          "Reconstructing the amplitudes",
+          "Fluctuations in a hundred measurements",
+          "A mixture with the same diagonal weights",
+          "Exercise 2. A phase of one third of a turn",
+          "Solution 2. The sign of the Y coordinate",
+          "The input as a rotation angle",
+          "Periodicity of the representation",
+          "A scale for sensor data",
+          "Two passes about the same axis",
+          "A comparison at three points",
+          "An adjustable intermediate gate",
+          "Coefficients of the measured function",
+          "Frequencies accessible to a gate",
+          "The spectrum after repeated encoding",
+          "Returning to the two readings",
+          "Exercise 3. A constant and a second harmonic",
+          "Solution 3. The lower limit of the response",
+          "The data available at the input",
+          "Coherent table lookup",
+          "A superposition of addresses",
+          "A rotation conditioned on the value",
+          "Uncomputing the value register",
+          "The probability of preparation",
+          "The cost of independent attempts",
+          "The cost of a loose bound",
+          "Direct preparation on two qubits",
+          "The two rotations on the second wire",
+          "Processing the data before preparation",
+          "Quantum random access memory",
+          "Reusing a data structure",
+          "Exercise 4. Four addresses and a flag",
+          "Solution 4. The conditional distribution",
+          "The plane of accepted and rejected branches",
+          "Two reflections produce a rotation",
+          "An initial probability of one quarter",
+          "Checking the matrix product",
+          "Calls needed for the reflection",
+          "An unknown probability as a phase",
+          "Readout on an eight-point grid",
+          "The distribution of the estimate",
+          "Probabilities of the estimated values",
+          "Amplitude estimation error",
+          "Exercise 5. Two precision guarantees",
+          "Solution 5. Queries and independent trials",
+          "Regression on the four vertices",
+          "The objective and its gradient",
+          "Products that determine the system",
+          "The solution for every penalty",
+          "Mean loss without the penalty",
+          "Conditioning of the system",
+          "Sensitivity to a perturbation",
+          "Normalizing the coefficients",
+          "Scale in the final prediction",
+          "An interferometric readout of the sign",
+          "Exercise 6. A different penalty",
+          "Solution 6. A condition number of two",
+          "Two eigenvalues in a single preparation",
+          "The reference result",
+          "Spectral decomposition of the inverse",
+          "Register order in the HHL circuit",
+          "Choosing the unitary evolution",
+          "Controlled powers of the evolution",
+          "The inverse transform separates both branches",
+          "A rotation proportional to the reciprocal",
+          "The state before uncomputation",
+          "The cost of discarding the phase register",
+          "Inverting phase estimation",
+          "The branch containing the solution",
+          "Inferring the norm from successes",
+          "Choosing the rotation constant",
+          "Eigenvalue precision",
+          "Resources for the ideal circuit",
+          "Spectral zeros and truncation",
+          "Exercise 7. A right-hand side with opposite signs",
+          "Solution 7. Preserving the relative sign",
+          "A matrix in a unitary block",
+          "The complementary block",
+          "Action on the two basis states",
+          "Singular values of the block",
+          "Conditions for a polynomial transformation",
+          "A polynomial for two singular values",
+          "The maximum of the cubic polynomial",
+          "The two modes and the limits of this example",
+          "Probability of the transformed block",
+          "An interval of possible eigenvalues",
+          "The effect of normalization on error",
+          "Sparsity and rank",
+          "Classical access with weighted sampling",
+          "A classical inner product estimate",
+          "Sample count for the classical estimate",
+          "The output format",
+          "Accounting for a prediction",
+          "The overlap between two inputs",
+          "Exercise 8. Four comparisons with vertex A",
+          "Solution 8. The first row of the Gram matrix",
+          "Reading guide",
+          "Exercises and solutions",
+          "References and further reading"
+        ],
+        "lezioni": {
+          "M18.01": {
+            "titolo": "Encoding two integers",
+            "verifica": [
+              "Write 3 and 4, in that order, in two unsigned three-bit registers.",
+              "The first register holds 011 and the second holds 100. Read the resulting string 011100 in two blocks."
+            ]
+          },
+          "M18.02": {
+            "titolo": "Direction and length",
+            "verifica": [
+              "Compare the states obtained from (3, 4) and (9, 12).",
+              "Their norms are 5 and 15. Both vectors yield amplitudes 3/5 and 4/5. To recover the difference in scale we must retain the norm."
+            ]
+          },
+          "M18.03": {
+            "titolo": "From a unit vector to a rotation gate",
+            "verifica": [
+              "Find the probability of index zero given a mean Z reading of −0.28.",
+              "If p is the probability of zero, then 2p − 1 = −0.28. Solving gives p = 0.72/2 = 0.36."
+            ]
+          },
+          "M18.04": {
+            "titolo": "Interference reveals the sign",
+            "verifica": [
+              "Given amplitudes 0.6 and −0.8, find the probability of the positive X outcome.",
+              "The amplitudes sum to −0.2. After the Hadamard gate, the squared magnitude of the first component is 0.04/2 = 0.02."
+            ]
+          },
+          "M18.05": {
+            "titolo": "Complex phase on the Bloch sphere",
+            "verifica": [
+              "Find the three Pauli expectations for a phase of −π/2.",
+              "The cosine vanishes and the sine is −1. The expectations of X, Y and Z are 0, −0.96 and −0.28, respectively."
+            ]
+          },
+          "M18.06": {
+            "titolo": "Fluctuations and loss of coherence",
+            "verifica": [
+              "With 400 copies and positive outcome probability 0.98, find the standard deviation of the sample mean of the signs.",
+              "The standard deviation of the relative frequency is √(0.98 × 0.02 / 400) = 0.007. Converting frequencies to mean signs doubles this to 0.014."
+            ]
+          },
+          "M18.07": {
+            "titolo": "Periodicity and units of measurement",
+            "verifica": [
+              "On the scale from 10 to 30 °C, find the angle corresponding to 25 °C and the expectation of Z.",
+              "The relative position is 15/20 = 3/4. The angle is 3π/4, whose cosine is −√2/2."
+            ]
+          },
+          "M18.08": {
+            "titolo": "Repeated encoding",
+            "verifica": [
+              "For x = π/2 and β = π/2, calculate the expectation after the three gates.",
+              "The second harmonic has weight 1/2. Since cos π = −1, the expectation is 1/2 − 1/2 = 0."
+            ]
+          },
+          "M18.09": {
+            "titolo": "The spectrum of accessible frequencies",
+            "verifica": [
+              "Find the largest possible absolute frequency for three encodings generated by Y/2.",
+              "Each eigenvalue difference has magnitude at most one. The sum of three differences therefore has magnitude at most three. Some coefficients may vanish."
+            ]
+          },
+          "M18.10": {
+            "titolo": "Reversible table lookup",
+            "verifica": [
+              "Apply the lookup of 011 twice to the target word 110.",
+              "The first application gives 101. The second restores 110. This works for every initial word."
+            ]
+          },
+          "M18.11": {
+            "titolo": "Loading data into amplitudes",
+            "verifica": [
+              "Find the success probability for the vector (3, 4) with bound B = 5.",
+              "The squared norm is 25 and the denominator is 2 × 25. Their ratio is 1/2."
+            ]
+          },
+          "M18.12": {
+            "titolo": "Tree-based state preparation and memory",
+            "verifica": [
+              "For (3, 4, 0, 12), find the probability that the first bit is zero.",
+              "The left block has norm 5. Dividing 25 by the total squared norm, 169, gives about 0.14793."
+            ]
+          },
+          "M18.13": {
+            "titolo": "Grover rotation",
+            "verifica": [
+              "Starting from a success probability of 1/4, compute the probability after three iterations.",
+              "The initial angle is π/6. After three iterations it is 7π/6, whose squared sine is 1/4."
+            ]
+          },
+          "M18.14": {
+            "titolo": "From probability to conjugate phases",
+            "verifica": [
+              "For p = 1/2, express the two phases in turns and find the exact outcomes on an eight-point grid.",
+              "The angle is π/4. The phases are 1/4 and 3/4 of a turn, corresponding to indices 2 and 6."
+            ]
+          },
+          "M18.15": {
+            "titolo": "Guarantees for amplitude estimation",
+            "verifica": [
+              "For M = 128, count the elementary controlled applications of Q.",
+              "The required powers double from 1 through 64. They sum to 127. State preparation and the inverse transform still have to be counted."
+            ]
+          },
+          "M18.16": {
+            "titolo": "The regression system",
+            "verifica": [
+              "Recompute the second component of the right-hand side using the column z/2.",
+              "Each product with the ideal sign is z²/2 = 1/2. The four contributions add up to two."
+            ]
+          },
+          "M18.17": {
+            "titolo": "Sensitivity of the linear system",
+            "verifica": [
+              "For λ = 3, find the condition number and the data loss.",
+              "The eigenvalues are 7 and 4, giving a ratio of 1.75. The loss is (3/4)²/2 = 9/32."
+            ]
+          },
+          "M18.18": {
+            "titolo": "Recovering a signed score",
+            "verifica": [
+              "Compare the probabilities of zero in the interference test at z = 1 and z = −1.",
+              "The inner products are ±1/√5. The corresponding probabilities are about 0.72361 and 0.27639. Both fidelities equal 1/5."
+            ]
+          },
+          "M18.19": {
+            "titolo": "Phases of a diagonal system",
+            "verifica": [
+              "For eigenvalues 4 and 1 and a scale of eight, write the two three-bit phase words.",
+              "The phases are 4/8 and 1/8. With the final swaps in the transform, the words are 100 and 001."
+            ]
+          },
+          "M18.20": {
+            "titolo": "Reciprocals and uncomputation",
+            "verifica": [
+              "For a solution proportional to (1, 4), compute the expectation of X after uncomputing the phase register.",
+              "The normalized amplitudes have product 4/17. Twice its real part is 8/17. Discarding the register too early would give zero."
+            ]
+          },
+          "M18.21": {
+            "titolo": "Scale and cost of the solution",
+            "verifica": [
+              "With C = 1/2, success probability 17/128 and b = (1, 1), recover the solution norm.",
+              "Divide √2 × √(17/128) by 1/2 to obtain √17/4, the same norm as for C = 1."
+            ]
+          },
+          "M18.22": {
+            "titolo": "Block encoding",
+            "verifica": [
+              "Check the norm of the column obtained by applying W to state 01.",
+              "Its coefficients are 1/4 and √15/4. The squares sum to 1/16 + 15/16 = 1."
+            ]
+          },
+          "M18.23": {
+            "titolo": "Singular value transformation",
+            "verifica": [
+              "At t = 1/2, find the difference between the cubic and the rescaled reciprocal.",
+              "The cubic gives 13/16 and the reciprocal gives 1/4. Their difference is 9/16. Exact interpolation at two chosen points does not ensure agreement throughout the interval."
+            ]
+          },
+          "M18.24": {
+            "titolo": "The classical comparison and the Gram matrix",
+            "verifica": [
+              "Find the second row of the Gram matrix on the four vertices and multiply it by the label vector.",
+              "The row for B is (1/2, 1, 1/4, 1/2). Applying the label signs gives 1/2 − 1 − 1/4 + 1/2 = −1/4."
+            ]
+          }
+        }
       },
       "pagine": 120,
       "edizione": "Ars Computandi Quantica",
@@ -10675,7 +11279,309 @@ window.CORSO = {
       "pdf": "Slide/Modulo_19/Modulo_19.pdf",
       "inglese": {
         "titolo": "Quantum kernels and unsupervised learning",
-        "pdf": "Slide/Modulo_19/Modulo_19_en.pdf"
+        "pdf": "Slide/Modulo_19/Modulo_19_en.pdf",
+        "parti": [
+          "The fidelity kernel",
+          "Spectrum of the Gram matrix",
+          "Kernel regression",
+          "Separation margins",
+          "Finite measurement budgets",
+          "Cluster geometry",
+          "Principal components",
+          "Quantum data access"
+        ],
+        "titoli": [
+          "Quantum kernels and unsupervised learning",
+          "The square and the first row of the matrix",
+          "Module contents",
+          "Coordinates and parity",
+          "A meridian on the Bloch sphere",
+          "The circuit score",
+          "The return measurement",
+          "The difference between two angles",
+          "Four possible outcomes",
+          "The projector as a feature",
+          "A complex phase in the calculation",
+          "An explicit real feature map",
+          "Distance in feature space",
+          "Exercise 1. The center of the square",
+          "Solution 1. Four equal distances",
+          "The matrix of comparisons",
+          "Positivity of the Gram matrix",
+          "Two factors of the matrix",
+          "Sums and differences",
+          "Four orthogonal directions",
+          "The action on parity",
+          "Angular scale and the spectrum",
+          "Two limiting geometries",
+          "Sensitivity of the inverse",
+          "The norm of an interpolant",
+          "Exercise 2. A sixty-degree angle",
+          "Solution 2. A smaller penalty for parity",
+          "Regression in feature space",
+          "Projection onto the observed features",
+          "Functions generated by the kernel",
+          "The system for the coefficients",
+          "The parity coefficients",
+          "The minimum value of the objective",
+          "Filtering the eigenvectors",
+          "Prediction at a new point",
+          "An identity over the entire square",
+          "Comparison along a diagonal",
+          "Exercise 3. A penalty that preserves the score",
+          "Solution 3. The relation between angle and penalty",
+          "The separating hyperplane",
+          "Normalizing the constraints",
+          "The dual problem",
+          "Inner products in the dual",
+          "The symmetric solution",
+          "An optimality certificate",
+          "Support vectors",
+          "The decision boundary in the input plane",
+          "Hinge loss",
+          "Bounding the multipliers",
+          "Matching scores under two losses",
+          "Comparison with a Gaussian kernel",
+          "Two extensions of the same matrix",
+          "Exercise 4. A wider band",
+          "Solution 4. Vertices inside the band",
+          "Return frequencies",
+          "Resolving two comparisons",
+          "Simultaneous error control for the matrix",
+          "The cost of a larger matrix",
+          "An estimate that loses positivity",
+          "Correcting the spectrum",
+          "Propagation through the regularized system",
+          "Uncertainty in a prediction",
+          "Concentration of comparisons",
+          "A rare event in twenty dimensions",
+          "Exercise 5. At least one return",
+          "Solution 5. Two precision criteria",
+          "The square without labels",
+          "The centroid of a group",
+          "Splitting on the first coordinate",
+          "Grouping by parity",
+          "Partitions with one isolated vertex",
+          "Choosing a single feature",
+          "Updating assignments",
+          "The mean in feature space",
+          "Cost with the fidelity kernel",
+          "An identity for within-group variation",
+          "Exercise 6. A group of three features",
+          "Solution 6. Comparing seven partitions",
+          "Directions of maximum variance",
+          "The Rayleigh quotient",
+          "Covariance of the square",
+          "Stretching the first axis",
+          "Class information after projection",
+          "Singular values of the data matrix",
+          "Rank-one reconstruction",
+          "A lower bound on reconstruction error",
+          "Returning to the Gram matrix",
+          "Subtracting the means",
+          "The spectrum after centering",
+          "From the centered matrix to covariance",
+          "Principal coordinates of the vertices",
+          "Dropping the parity direction",
+          "Centering a new comparison",
+          "The transformed center",
+          "A coordinate that recovers the score",
+          "Exercise 7. Variance at a different angle",
+          "Solution 7. The relative weight of parity",
+          "The density matrix of the data",
+          "Preparing a mixture from rows",
+          "Tracing out the index register",
+          "Two distinct spectral problems",
+          "A partial swap between registers",
+          "The partial trace after a swap",
+          "A numerical swap step",
+          "Density matrix exponentiation",
+          "Checking the population error",
+          "Reading eigenphases",
+          "A grid of eight values",
+          "Spectral measurement probabilities",
+          "Distances to centers and data access",
+          "An interference test for distance",
+          "Stability of an assignment",
+          "An assignment that changes a centroid",
+          "The cost of returning classical centers",
+          "Learning the angle",
+          "Exercise 8. Updating the angle",
+          "Solution 8. Changes in three quantities",
+          "Reading guide",
+          "Exercises and solutions",
+          "References and further reading"
+        ],
+        "lezioni": {
+          "M19.01": {
+            "titolo": "Encoding the four vertices",
+            "verifica": [
+              "With θ = π/6, calculate the circuit scores at B and D.",
+              "At the two endpoints the sine takes values ±1/2. At B the signs differ, giving −1/4. At D both are negative, giving 1/4."
+            ]
+          },
+          "M19.02": {
+            "titolo": "Return probability",
+            "verifica": [
+              "For θ = π/3, find the probabilities of 00, 01, 10 and 11 when comparing A and D.",
+              "Each wire gives zero with probability 1/4. Multiplying the single-wire probabilities gives 1/16, 3/16, 3/16 and 9/16, which sum to one."
+            ]
+          },
+          "M19.03": {
+            "titolo": "Projectors and real features",
+            "verifica": [
+              "Find the distance between the feature vectors of A and D when θ = π/4.",
+              "The kernel equals 1/4. For two unit vectors the squared distance is 2 − 2/4 = 3/2. Taking the square root gives √(3/2)."
+            ]
+          },
+          "M19.04": {
+            "titolo": "Structure of the Gram matrix",
+            "verifica": [
+              "Compute row C for q = 3/4.",
+              "A and D share an edge with C. B lies across the diagonal. In the order A, B, C, D the row is (3/4, 9/16, 1, 3/4)."
+            ]
+          },
+          "M19.05": {
+            "titolo": "Parity eigendirections",
+            "verifica": [
+              "What fraction of the trace of K belongs to parity at θ = π/4?",
+              "Before centering, the parity eigenvalue is 1/4 and the trace is four, giving 1/16. Centering reduces the trace to 7/4, so the fraction rises to 1/7."
+            ]
+          },
+          "M19.06": {
+            "titolo": "Condition number and norm",
+            "verifica": [
+              "At θ = π/3, find the ratio of the largest eigenvalue to the smallest.",
+              "At q = 1/4 the extreme eigenvalues are 25/16 and 9/16. Their ratio is 25/9, about 2.78."
+            ]
+          },
+          "M19.07": {
+            "titolo": "The regression problem",
+            "verifica": [
+              "For 240 observations, convert the penalty λ = 0.24 from a sum of squared errors to a mean squared error.",
+              "Dividing the entire objective by 240 changes the coefficient to 0.24/240 = 0.001 and preserves the minimizer."
+            ]
+          },
+          "M19.08": {
+            "titolo": "The spectral filter",
+            "verifica": [
+              "For θ = π/4 and λ = 3/4, find the score at A.",
+              "The parity eigenvalue is 1/4. Adding the penalty gives one, so the coefficient vector is y. Multiplying by K gives a score of 1/4 at A."
+            ]
+          },
+          "M19.09": {
+            "titolo": "Prediction on the square",
+            "verifica": [
+              "For θ = π/4 and λ = 1/4, compare the kernel and product predictions at (1/2, −1/2).",
+              "The kernel gives −sin²(π/8), about −0.14645. Half the product gives −1/8 = −0.125. Both predict the negative class."
+            ]
+          },
+          "M19.10": {
+            "titolo": "The hyperplane and its constraints",
+            "verifica": [
+              "Find the geometric margin when the normal has norm five and the minimum label times score is two.",
+              "The minimum distance is 2/5 = 0.4. Halving both the normal and the intercept preserves the distance and sets the minimum label times score to one."
+            ]
+          },
+          "M19.11": {
+            "titolo": "An optimality certificate for the SVM",
+            "verifica": [
+              "In the hard-margin problem, check the dual value when all four multipliers equal four.",
+              "The multipliers sum to sixteen. The quadratic form equals 16 times yᵀKy, hence sixteen. The dual value is 16 − 16/2 = 8, matching the primal cost."
+            ]
+          },
+          "M19.12": {
+            "titolo": "The penalty and the Gaussian kernel",
+            "verifica": [
+              "For C = 2 and scores y/2, calculate the total slack and its penalty.",
+              "Each label times score is 1/2. The four slacks sum to two and the penalty is four. Adding half the squared norm raises the total cost to six."
+            ]
+          },
+          "M19.13": {
+            "titolo": "Precision of pairwise comparisons",
+            "verifica": [
+              "With 1,600 runs per pair, find the standard deviation of the difference between the edge and diagonal estimates.",
+              "The two samples are independent, so the variance is (1/4 + 3/16)/1600. Its square root is √7/160, about 0.01654."
+            ]
+          },
+          "M19.14": {
+            "titolo": "Positive semidefiniteness of estimates",
+            "verifica": [
+              "Add 0.2 to each diagonal entry in the example on page 59. How does the smallest eigenvalue change?",
+              "All eigenvalues increase by 0.2. The smallest goes from about −0.177 to 0.023. Each diagonal entry now equals 1.2."
+            ]
+          },
+          "M19.15": {
+            "titolo": "Kernel concentration",
+            "verifica": [
+              "Two strings differ in twelve positions. For θ = π/4, find the expected number of returns in 4,096 trials.",
+              "Each difference contributes a factor of 1/2. The probability is 1/4096, giving one expected return. The probability of no returns is still about 0.368."
+            ]
+          },
+          "M19.16": {
+            "titolo": "Clustering cost",
+            "verifica": [
+              "Compute the cost of the edge partition using A and C as centers in place of the centroids.",
+              "The centers contribute zero and B and D contribute four each, for a total of eight. Moving the centers to the means reduces the cost to four."
+            ]
+          },
+          "M19.17": {
+            "titolo": "Seven partitions of the square",
+            "verifica": [
+              "Count the ways to split four distinct points into two unordered nonempty groups.",
+              "Fix A in the first group. Each remaining point has two choices. Excluding the case where all join A leaves 2³ − 1 = 7 partitions."
+            ]
+          },
+          "M19.18": {
+            "titolo": "Distance to the centroid in feature space",
+            "verifica": [
+              "For q = 1/4, compare edge and diagonal clustering costs in feature space.",
+              "The edge cost is 2(1 − 1/4) = 3/2. The diagonal cost is 2(1 − 1/16) = 15/8. The difference is 3/8."
+            ]
+          },
+          "M19.19": {
+            "titolo": "Principal directions",
+            "verifica": [
+              "Triple the first coordinate of the square. Find the fraction of variance explained by the first component.",
+              "The covariance matrix has diagonal entries 9 and 1. The first component accounts for 9/10, or 90% of the total variance."
+            ]
+          },
+          "M19.20": {
+            "titolo": "Low-rank approximation",
+            "verifica": [
+              "For the rectangle on page 82, compute the total squared error when retaining only the second component.",
+              "We discard the first singular value, four. Its square gives a cost of sixteen, compared with four for the optimal solution."
+            ]
+          },
+          "M19.21": {
+            "titolo": "Centering and kernel PCA",
+            "verifica": [
+              "At θ = π/4, compute the centered inner product of A and B.",
+              "From the entry 1/2, subtract two means of 9/16 and add back the grand mean of 9/16. The result is −1/16."
+            ]
+          },
+          "M19.22": {
+            "titolo": "Preparing a density matrix",
+            "verifica": [
+              "For the rectangle stretched by a factor of three along the first axis, find the populations of the covariance state.",
+              "The covariance matrix has trace ten. Dividing by ten gives populations 0.9 and 0.1. Normalization preserves the eigenvectors."
+            ]
+          },
+          "M19.23": {
+            "titolo": "Partial swap and phase estimation",
+            "verifica": [
+              "Starting with population 1/2, compute the population after a partial swap with the rectangle state at δ = π/4.",
+              "The commutator has zero diagonal. The squared sine and cosine both equal 1/2. The new population is (0.5 + 0.8)/2 = 0.65."
+            ]
+          },
+          "M19.24": {
+            "titolo": "Distances in q-means and the circuit parameter",
+            "verifica": [
+              "For centers (±1, 0) and t = 0.02, can an absolute error of 0.03 in each squared distance reverse their order?",
+              "The gap is 4 × 0.02 = 0.08. The two error bounds sum to 0.06. Since 0.08 exceeds 0.06, the center on the right remains closer."
+            ]
+          }
+        }
       },
       "pagine": 120,
       "edizione": "Ars Computandi Quantica",
@@ -11290,7 +12196,309 @@ window.CORSO = {
       "pdf": "Slide/Modulo_20/Modulo_20.pdf",
       "inglese": {
         "titolo": "Quantum neural networks and reinforcement learning",
-        "pdf": "Slide/Modulo_20/Modulo_20_en.pdf"
+        "pdf": "Slide/Modulo_20/Modulo_20_en.pdf",
+        "parti": [
+          "Circuit readout",
+          "The loss gradient",
+          "Measurements and data",
+          "Optimization methods",
+          "Geometry of quantum states",
+          "Actions and rewards",
+          "The policy gradient",
+          "Action values"
+        ],
+        "titoli": [
+          "Quantum neural networks and reinforcement learning",
+          "The first step on the loss curve",
+          "Module contents",
+          "Coordinates and parity labels",
+          "State preparation and prediction",
+          "A rotation on each qubit",
+          "The four amplitudes at vertex A",
+          "Measuring parity",
+          "A product of expectations",
+          "Reading parity with a CNOT",
+          "How the gate changes the state",
+          "Choosing an observable",
+          "A classical layer after measurement",
+          "Exercise 1. Prediction on the right edge",
+          "Solution 1. The second angle",
+          "Loss on the four vertices",
+          "Prediction and loss derivatives",
+          "Varying one rotation",
+          "The parameter-shift rule",
+          "Contribution from the first wire",
+          "Adding the two contributions",
+          "A misleading simultaneous shift",
+          "A shortcut at the vertices",
+          "Two frequencies inside the square",
+          "Order of operations in the loss",
+          "Exercise 2. A point on the diagonal",
+          "Solution 2. Scaling the angles",
+          "Estimating a mean by repeated measurement",
+          "Five sets of counts",
+          "From measurement records to a gradient",
+          "Uncertainty in a product",
+          "Bias in estimating the loss",
+          "Returning to the data from Module 17",
+          "Choosing the number of steps",
+          "Testing on the eighty held-out points",
+          "The decision boundary stays fixed",
+          "The mean paired difference",
+          "Exercise 3. Four hundred measurements",
+          "Solution 3. Two independent batches",
+          "Descent along the tangent",
+          "The second iteration",
+          "Overshooting the minimum",
+          "Stochastic gradients on two examples",
+          "Batch size per step",
+          "Remembering past gradients",
+          "Adam’s two moving averages",
+          "Normalizing the first step",
+          "The second adaptive step",
+          "Two independent parameters",
+          "Simultaneous perturbation in SPSA",
+          "Two perturbation directions",
+          "The cost of smaller perturbations",
+          "Exercise 4. The cost of an update",
+          "Solution 4. Settings and preparations",
+          "Distance traveled by the state",
+          "Orthogonal component of the differential",
+          "The metric matrix",
+          "Metric for real rotations",
+          "Constraining the parameters to agree",
+          "A metric for multiple inputs",
+          "The quantum natural gradient",
+          "Two steps with the same coefficient",
+          "Two parameters for a single rotation",
+          "The minimum norm solution",
+          "Exercise 5. Diagonal regularization",
+          "Solution 5. Error in the null direction",
+          "Choosing under uncertain rewards",
+          "A policy as a Born distribution",
+          "Joint probabilities of action and reward",
+          "Expected reward",
+          "Gradient ascent",
+          "A vanishing derivative at the worst choice",
+          "Exploring with a random choice",
+          "A coin with matching probability",
+          "Cumulative cost of decisions",
+          "A gradient from two batches of trials",
+          "Exercise 6. The cost of exploration",
+          "Solution 6. The two policy endpoints",
+          "Gradient of the current policy",
+          "The two log derivatives",
+          "Averaging over the four branches",
+          "Updating after one reward",
+          "Subtracting a baseline",
+          "Four updates with a baseline",
+          "Variance without a baseline",
+          "Minimum variance baseline",
+          "Estimating a baseline from the same data",
+          "Updating with a centered reward",
+          "A sequence of decisions",
+          "Discounted return along a trajectory",
+          "Probability of a trajectory",
+          "Rewards following an action",
+          "Contributions of two decisions",
+          "State value as a baseline",
+          "Separating actor and critic",
+          "Exercise 7. An episode without a final reward",
+          "Solution 7. Correcting the second term",
+          "Value of the first action",
+          "Value under the current policy",
+          "Bellman optimality equation",
+          "A tabular Q-learning update",
+          "Repeating the same update",
+          "A terminal transition",
+          "Observed action and target action",
+          "Bias introduced by maximization",
+          "A network for action values",
+          "Computing the two outputs",
+          "The target network",
+          "Effect of a shared parameter",
+          "Comparing the network with the table",
+          "Reusing observed transitions",
+          "Counting circuit executions",
+          "Conditions for the tabular result",
+          "Coherent access to the environment",
+          "Resolving a weak signal",
+          "Exercise 8. Precision of the derivative",
+          "Solution 8. Measurements and problem size",
+          "Reading guide",
+          "Exercises and solutions",
+          "References and further reading"
+        ],
+        "lezioni": {
+          "M20.01": {
+            "titolo": "Predictions at the vertices of the square",
+            "verifica": [
+              "Which sign does the classifier assign to (−1, 1) at θ = π/4?",
+              "The two Bloch coordinates have opposite signs. Their product is −1/2, so the predicted class is negative."
+            ]
+          },
+          "M20.02": {
+            "titolo": "Rotations and the four amplitudes",
+            "verifica": [
+              "Both odd outcomes have probability 1/8. Find the expectation of ZZ.",
+              "Odd parity has weight 1/4 and even parity has weight 3/4. Subtracting the odd weight from the even weight gives 1/2."
+            ]
+          },
+          "M20.03": {
+            "titolo": "The CNOT gate and the classical layer",
+            "verifica": [
+              "We measure ZZ after the CNOT. Which input bit determines the outcome?",
+              "The parity of a and a ⊕ b is b. The expectation therefore depends only on the second input."
+            ]
+          },
+          "M20.04": {
+            "titolo": "Derivative of the quadratic loss",
+            "verifica": [
+              "Find the loss derivative when f = −0.5, y = −1 and the derivative of f is −1.",
+              "The residual f − y is 0.5. Multiplying it by −1 gives −0.5."
+            ]
+          },
+          "M20.05": {
+            "titolo": "Two occurrences of one parameter",
+            "verifica": [
+              "At A, why does each derivative contribution equal 0.5 when θ = π/4?",
+              "Each half-difference is −0.5 and the derivative of its gate angle is −1. Each product equals 0.5 and the two add up to one."
+            ]
+          },
+          "M20.06": {
+            "titolo": "Circuit frequencies",
+            "verifica": [
+              "At (1, 1/2), which frequencies occur in the product of sines?",
+              "The product formula contains cosines of the difference and the sum of the arguments. The frequencies are 1/2 and 3/2."
+            ]
+          },
+          "M20.07": {
+            "titolo": "Counts and gradient variance",
+            "verifica": [
+              "Find the mean parity for 77 positive outcomes in 100 measurements.",
+              "There are 23 negative outcomes. The count difference is 54, giving a mean of 0.54."
+            ]
+          },
+          "M20.08": {
+            "titolo": "Estimated loss and validation",
+            "verifica": [
+              "Why do we use the middle 80 rows of the sample to select the steps?",
+              "The first 240 rows train the model. We reserve the last 80 to estimate its performance after selection."
+            ]
+          },
+          "M20.09": {
+            "titolo": "Decision boundary and final test",
+            "verifica": [
+              "How can the loss decrease while the decisions stay the same?",
+              "For angles strictly between zero and π, the sine preserves the sign of each scaled coordinate on this square. The score can move closer to its label without crossing zero."
+            ]
+          },
+          "M20.10": {
+            "titolo": "Gradient descent and stochastic gradients",
+            "verifica": [
+              "Starting at π/4, find the displacement for a derivative of −0.5 and a step size of 0.2.",
+              "The change is −0.2 × (−0.5) = 0.1 radians. The updated angle is about 0.88540."
+            ]
+          },
+          "M20.11": {
+            "titolo": "Momentum and Adam",
+            "verifica": [
+              "Find the bias-corrected moments at the first Adam step for g = −0.5.",
+              "The raw averages are −0.05 and 0.0025. Dividing by 0.1 and 0.01 respectively gives −0.5 and 0.25."
+            ]
+          },
+          "M20.12": {
+            "titolo": "Simultaneous perturbation",
+            "verifica": [
+              "Why can SPSA give zero in the direction (1, −1) at the symmetric point?",
+              "The two perturbations exchange the coordinates. The product of sines stays the same, so the losses coincide."
+            ]
+          },
+          "M20.13": {
+            "titolo": "Distance between pure states",
+            "verifica": [
+              "Find the distance between a state and the same state multiplied by a global phase.",
+              "Their inner product has magnitude one. Its inverse cosine is zero."
+            ]
+          },
+          "M20.14": {
+            "titolo": "Metric for a shared parameter",
+            "verifica": [
+              "Evaluate the metric at the point with coordinates 1/2 and 1/2.",
+              "Add the squares of the two coordinates and divide by four. This gives 1/8."
+            ]
+          },
+          "M20.15": {
+            "titolo": "Redundant directions and the pseudoinverse",
+            "verifica": [
+              "If the circuit depends only on a + b, find the minimum-norm update that increases the sum by 0.4.",
+              "Equal increments of 0.2 achieve the required sum while eliminating the component along (1, −1)."
+            ]
+          },
+          "M20.16": {
+            "titolo": "A two-action policy",
+            "verifica": [
+              "Action one is chosen with probability 1/4. Find the probability of a unit reward.",
+              "The two branches contribute 0.75 × 0.2 and 0.25 × 0.8. Their sum is 0.35."
+            ]
+          },
+          "M20.17": {
+            "titolo": "Derivatives and exploration",
+            "verifica": [
+              "With θ = 0 and uniform exploration in 10% of trials, find the effective probability of choosing one.",
+              "The circuit always chooses zero. Exploration contributes half of 0.1, giving 0.05."
+            ]
+          },
+          "M20.18": {
+            "titolo": "Regret and shifted trials",
+            "verifica": [
+              "Compute the expected regret over 100 trials at θ = π/3.",
+              "The optimal choice yields 0.8 on average and the policy yields 0.35. The cumulative gap is 100 × 0.45 = 45."
+            ]
+          },
+          "M20.19": {
+            "titolo": "Log derivatives and REINFORCE",
+            "verifica": [
+              "At θ = π/3 with no baseline, find the contribution from choosing action 1 and receiving reward one.",
+              "The observed product is √3. Multiplying by the joint probability 0.2 gives a contribution of about 0.34641 to the mean."
+            ]
+          },
+          "M20.20": {
+            "titolo": "Choosing a baseline",
+            "verifica": [
+              "Which constant baseline minimizes the gradient variance at θ = π/3?",
+              "The variance is (b − 0.65)² + 0.16. It reaches its minimum of 0.16 at b = 0.65."
+            ]
+          },
+          "M20.21": {
+            "titolo": "Trajectories and state value",
+            "verifica": [
+              "With rewards 0.2 and 1 and discount factor 0.9, find the returns at the two decisions.",
+              "The second return is 1. Working backwards, the first is 0.2 + 0.9 × 1 = 1.1."
+            ]
+          },
+          "M20.22": {
+            "titolo": "The Bellman equation and Q-learning",
+            "verifica": [
+              "An entry contains 0.40, the target is 0.92 and the step size is 0.25. Compute the updated estimate.",
+              "Multiply the difference 0.52 by one quarter. Adding the resulting 0.13 to the old estimate gives 0.53."
+            ]
+          },
+          "M20.23": {
+            "titolo": "Action-value networks",
+            "verifica": [
+              "Why does updating the shared parameter also change the output for the unchosen action?",
+              "The two outputs depend on the same cosine with opposite signs. Their sum is one, so a change in the first induces the opposite change in the second."
+            ]
+          },
+          "M20.24": {
+            "titolo": "Access assumptions and measurement precision",
+            "verifica": [
+              "How many preparations are needed to estimate the derivative on page 115 with standard deviation 0.005?",
+              "The variance is 1.4998 divided by 4S. Requiring it to be at most 0.005² gives at least 14,998 measurements for each of the two settings, or 29,996 preparations."
+            ]
+          }
+        }
       },
       "pagine": 120,
       "edizione": "Ars Computandi Quantica",
@@ -11901,7 +13109,309 @@ window.CORSO = {
       "pdf": "Slide/Modulo_21/Modulo_21.pdf",
       "inglese": {
         "titolo": "Trainability and generalization",
-        "pdf": "Slide/Modulo_21/Modulo_21_en.pdf"
+        "pdf": "Slide/Modulo_21/Modulo_21_en.pdf",
+        "parti": [
+          "Measurement precision",
+          "Gradient concentration",
+          "Variability of estimates",
+          "Kernel concentration",
+          "Risk on new data",
+          "Comparing models on the square",
+          "Differences between models",
+          "Testing on Iris"
+        ],
+        "titoli": [
+          "Trainability and generalization",
+          "Slope and measurement precision",
+          "Module contents",
+          "The sign of a measurement",
+          "Standard error of the mean",
+          "The cost of halving uncertainty",
+          "The difference between two readings",
+          "Two equal expectations",
+          "A point near the diagonal",
+          "Inferring the sign from counts",
+          "Probability of a wrong direction",
+          "A measurement budget",
+          "Three distinct experiments",
+          "Exercise 1. Unequal batch sizes",
+          "Solution 1. The optimal split",
+          "A growing family of circuits",
+          "Two observables on one state",
+          "The contribution of the remaining wires",
+          "Averaging over initializations",
+          "Second moment of a height",
+          "Variance of the global derivative",
+          "Concentration around zero",
+          "The meaning of a barren plateau",
+          "Averaging local costs",
+          "Random circuits and Haar moments",
+          "Exercise 2. The gradient norm",
+          "Solution 2. Summing the squares",
+          "Variation across circuits and measurements",
+          "Residual measurement variance",
+          "A trial with eight qubits",
+          "Simulating initializations",
+          "Comparing with the exact formula",
+          "Choosing the initialization range",
+          "A width that depends on size",
+          "The region influencing a measurement",
+          "Assumptions on depth",
+          "Attenuation due to noise",
+          "Exercise 3. Hidden dispersion",
+          "Solution 3. Trials per shift",
+          "Return to the initial state",
+          "Fidelity as a product",
+          "Statistics of random pairs",
+          "Concentration of fidelities",
+          "Relative spread",
+          "Probability of seeing no returns",
+          "Distinguishing two pairs",
+          "The Gram matrix of a sample",
+          "The same kernel on bounded data",
+          "A specified subset of pairs",
+          "Computing the first fidelity",
+          "Error across the remaining pairs",
+          "Evaluations on new inputs",
+          "Exercise 4. At least one return",
+          "Solution 4. A fixed pair and a random pair",
+          "Risk on new examples",
+          "A rule fixed before testing",
+          "Choosing after seeing data",
+          "A bound for losses between zero and one",
+          "Selecting among ten candidates",
+          "Continuous circuit families",
+          "Loss as an expectation",
+          "Counting trainable gates",
+          "Reusing gates",
+          "Distance from the initial circuit",
+          "Exercise 5. Four gates and two small changes",
+          "Solution 5. The smallest of five terms",
+          "The square dataset",
+          "Clean and corrupted labels",
+          "Separating the data",
+          "Two logistic regressions",
+          "The support vector machine",
+          "Fidelity kernel regression",
+          "Training the circuit scale",
+          "Testing with and without a CNOT",
+          "Choices for the first noisy run",
+          "The first test point",
+          "Exercise 6. One decision and three losses",
+          "Solution 6. Residuals for a negative label",
+          "Eighty decisions in the first test",
+          "Testing without label flips",
+          "Testing with noisy labels",
+          "Comparing scores",
+          "Checking the circuit identity",
+          "Comparing two methods within each run",
+          "Variability of the differences",
+          "An interval for the mean difference",
+          "Comparing the other families",
+          "Probabilities and the Brier score",
+          "Observed frequency at a given prediction",
+          "Summarizing calibration gaps",
+          "Cost of one prediction",
+          "Settings for training the scale",
+          "Measured time and estimated cost",
+          "Observed gap in one run",
+          "The role of assumptions about the task",
+          "Exercise 7. A paired difference",
+          "Solution 7. Effect of label flips",
+          "Two species of Iris",
+          "A stratified split",
+          "Scaling the four measurements",
+          "Flower number 79",
+          "Four prediction rules",
+          "Selection on twenty validation rows",
+          "Logistic score of the first flower",
+          "Results on the twenty held-out flowers",
+          "The row where the models disagree",
+          "First term in the regression",
+          "Cancellation in the sum",
+          "Sensitivity to one entry",
+          "The confusion matrix",
+          "Classification threshold",
+          "The weight of a small test set",
+          "Prevalence and precision",
+          "The precision–recall curve",
+          "Average precision over a ranking",
+          "Exercise 8. A change in the ranking",
+          "Solution 8. Two identical accuracies",
+          "Reading guide",
+          "Exercises and solutions",
+          "References and further reading"
+        ],
+        "lezioni": {
+          "M21.01": {
+            "titolo": "Estimating a Pauli expectation",
+            "verifica": [
+              "A measurement with outcomes +1 and −1 has mean 0.5. Find the probability of observing +1.",
+              "If p is the probability of +1, the mean is p − (1 − p) = 2p − 1. Solving 2p − 1 = 0.5 gives p = 0.75. A single reading has variance 1 − 0.5² = 0.75."
+            ]
+          },
+          "M21.02": {
+            "titolo": "Precision of two shifted measurements",
+            "verifica": [
+              "For a mean of 0.5, how many independent trials bring the standard error strictly below 0.05?",
+              "The sample mean has variance 0.75/S. Requiring 0.75/S < 0.0025 gives S > 300. The smallest admissible integer is 301."
+            ]
+          },
+          "M21.03": {
+            "titolo": "The probability of reversing the update",
+            "verifica": [
+              "Estimate the derivative from 297 and 301 positive outcomes in 400 shots at each shift.",
+              "Halve the difference between the two sample means. In terms of counts this gives (297 − 301)/400 = −0.01. The estimated direction is opposite to that of the exact derivative, +0.01."
+            ]
+          },
+          "M21.04": {
+            "titolo": "Support of the observable",
+            "verifica": [
+              "With rotation angles π/6 and π/4, differentiate the product of the two Bloch coordinates with respect to the first angle.",
+              "The first factor contributes −sin(π/6) = −1/2 and the second contributes cos(π/4) = 1/√2. Their product is −1/(2√2), about −0.354. Measuring the first wire alone would give −0.5."
+            ]
+          },
+          "M21.05": {
+            "titolo": "Second moment of a product",
+            "verifica": [
+              "For six independent angles uniform over a period, find the variance of the first component of the global gradient.",
+              "The mean is zero. The squared sine and each of the five squared cosines have mean 1/2. Independence gives (1/2)⁶ = 1/64."
+            ]
+          },
+          "M21.06": {
+            "titolo": "Gradient concentration and norm",
+            "verifica": [
+              "For eight qubits in the independent rotation example, find the expected squared norm of the global gradient.",
+              "The squared norm is the sum of eight squares, each with expectation 1/256. Their expectations add to 8/256 = 1/32, regardless of dependence between components."
+            ]
+          },
+          "M21.07": {
+            "titolo": "Two contributions to the variance",
+            "verifica": [
+              "Break down the variance of the estimated derivative for eight qubits and 400 shots per shift.",
+              "Initialization contributes 1/256 and measurement contributes (1 − 1/256)/800. The total is about 0.005151. Repeating measurements on a fixed circuit reveals only the variance conditional on that circuit."
+            ]
+          },
+          "M21.08": {
+            "titolo": "Distribution of the initial angles",
+            "verifica": [
+              "What happens in the product model if every angle starts at zero?",
+              "Each derivative contains the sine of the angle on the differentiated wire. All these sines vanish at zero, so the gradient vanishes too. A narrow interval of positive width still allows the derivatives to fluctuate."
+            ]
+          },
+          "M21.09": {
+            "titolo": "Depth, noise and measurement count",
+            "verifica": [
+              "For twelve qubits in the product example, find the minimum shots per shift that keep the average measurement variance at or below the initialization variance.",
+              "The ratio is 4095/(2S). For this to be at most one, S must be at least 2047.5. We need 2,048 preparations per shift, or 4,096 in total."
+            ]
+          },
+          "M21.10": {
+            "titolo": "Fidelity from an inverse circuit",
+            "verifica": [
+              "On each of four independent wires the angles differ by π/2. Find the return probability.",
+              "Each wire returns with probability cos²(π/4) = 1/2. All four must succeed, giving probability 1/16."
+            ]
+          },
+          "M21.11": {
+            "titolo": "Zero counts and the Gram matrix",
+            "verifica": [
+              "How many distinct off-diagonal pairs must be estimated for 240 inputs?",
+              "Symmetry lets us keep one ordering per pair. There are 240 × 239 / 2 = 28,680 pairs. At 400 trials each, we would need 11,472,000 preparations."
+            ]
+          },
+          "M21.12": {
+            "titolo": "Estimating fidelity on a sample of pairs",
+            "verifica": [
+              "For the first sampled pair, we observe 344 returns in 400 trials. Find the deviation from the exact fidelity of about 0.875743.",
+              "The estimate is 344/400 = 0.86 and the signed error is about −0.015743. Across the 256 sampled pairs, the simulation used 102,400 trials."
+            ]
+          },
+          "M21.13": {
+            "titolo": "Risk of the selected rule",
+            "verifica": [
+              "A rule makes 8 mistakes on an independent test set of 80 examples. What does 8/80 estimate?",
+              "For classification loss, 8/80 = 0.1 estimates the risk of the previously selected rule. Choosing the rule with the fewest mistakes on this same test set would bias the estimate for the winner."
+            ]
+          },
+          "M21.14": {
+            "titolo": "Model selection and the uniform bound",
+            "verifica": [
+              "Where does the number of candidates enter when we check ten fixed rules simultaneously on 80 validation examples?",
+              "We add ten probability bounds. Setting 20 exp(−160u²) = 0.05 gives u = √(log(400)/160), about 0.1935. The rules may make mistakes on the same examples."
+            ]
+          },
+          "M21.15": {
+            "titolo": "Gate reuse and distance from initialization",
+            "verifica": [
+              "For four gates used once each, how does the scaling term change when the sample grows from 240 to 960 examples?",
+              "The sample size appears under a square root in the denominator. The term drops from about 0.152 to 0.076. A risk bound also requires the constants, confidence level and empirical loss."
+            ]
+          },
+          "M21.16": {
+            "titolo": "The three subsets of each sample",
+            "verifica": [
+              "How is row 321 used in the first replicate?",
+              "The first 240 rows train the model and the next 80 serve for validation. Row 321 starts the test set. Its outcome enters the evaluation once the choices have been fixed."
+            ]
+          },
+          "M21.17": {
+            "titolo": "From regression to a variational circuit",
+            "verifica": [
+              "Why is the product of the coordinates informative on the square?",
+              "Its sign changes on crossing either axis. Including this feature in logistic regression supplies the geometry of the clean rule even before we fit the coefficient."
+            ]
+          },
+          "M21.18": {
+            "titolo": "Two equivalent parity readouts",
+            "verifica": [
+              "How can reading just one qubit after a CNOT give the same score?",
+              "The target holds the sum modulo two of the input bits. Its Pauli sign is +1 if they agreed and −1 otherwise. Its expectation equals that of the product of the two signs before the CNOT."
+            ]
+          },
+          "M21.19": {
+            "titolo": "Decisions and score scale",
+            "verifica": [
+              "On the 1,600 noisy examples, how many errors do the circuits make compared with product regression?",
+              "Each circuit gets 1,459 cases right, leaving 1,600 − 1,459 = 141 errors. Product regression makes the same number of errors, although its score loss differs."
+            ]
+          },
+          "M21.20": {
+            "titolo": "An interval for paired differences",
+            "verifica": [
+              "Why does the Student t interval use 19 degrees of freedom?",
+              "In each of 20 replicates we subtract accuracies measured on the same 80 points. Estimating the mean of the 20 differences leaves 19 degrees of freedom. The interval is approximate for these discrete differences."
+            ]
+          },
+          "M21.21": {
+            "titolo": "Calibration and prediction cost",
+            "verifica": [
+              "In the second probability bin the mean prediction is 0.30504. Compare it with the 24 positive labels among 239 examples.",
+              "The observed frequency is 24/239, about 0.10042. The mean prediction exceeds it by about 0.20462. The bin has weight 239/1600 in the mean absolute gap."
+            ]
+          },
+          "M21.22": {
+            "titolo": "The four Iris measurements",
+            "verifica": [
+              "How do we standardize the sepal length of flower 79?",
+              "Subtract the training mean of 6.205 cm from 6 cm and divide by the training standard deviation of 0.65280 cm. The result is about −0.314, with no units. Both reference values come from the 60 training flowers."
+            ]
+          },
+          "M21.23": {
+            "titolo": "Individual contributions to the flower score",
+            "verifica": [
+              "For flower 101, how can the first kernel contribution be about +2.69 while the final score is negative?",
+              "The first term is one of sixty. Positive terms total about 945.21944 and negative terms total about −945.49372. Adding the unrounded terms gives about −0.27429."
+            ]
+          },
+          "M21.24": {
+            "titolo": "Threshold, precision and recall",
+            "verifica": [
+              "At threshold zero, find the kernel’s precision and recall for virginica.",
+              "Nine virginica flowers exceed the threshold and one falls below it. No versicolor exceeds it. Precision is 9/9 = 1 and recall is 9/10 = 0.9. A threshold chosen from these results should be tested on new flowers."
+            ]
+          }
+        }
       },
       "pagine": 120,
       "edizione": "Ars Computandi Quantica",
@@ -12504,7 +14014,309 @@ window.CORSO = {
       "pdf": "Slide/Modulo_22/Modulo_22.pdf",
       "inglese": {
         "titolo": "Quantum generative models",
-        "pdf": "Slide/Modulo_22/Modulo_22_en.pdf"
+        "pdf": "Slide/Modulo_22/Modulo_22_en.pdf",
+        "parti": [
+          "Bit-pair frequencies",
+          "The Born generator",
+          "Likelihood",
+          "Comparing distributions",
+          "Sampling",
+          "Thermal models",
+          "The transverse field",
+          "Discrimination"
+        ],
+        "titoli": [
+          "Quantum generative models",
+          "The distribution of bit pairs",
+          "Module contents",
+          "From counts to an empirical distribution",
+          "Individual bit frequencies",
+          "Conditional frequencies",
+          "An independent generator",
+          "Total variation distance",
+          "An event that separates the distributions",
+          "Parity as an observable",
+          "The flip probability",
+          "A family of distributions",
+          "Distance along the segment",
+          "Exercise 1. Unequal frequencies of the matching pairs",
+          "Solution 1. Information lost by pooling",
+          "A two-qubit Born machine",
+          "Rotation on the second wire",
+          "The four amplitudes before the controlled gate",
+          "The CNOT on each branch",
+          "The readout distribution",
+          "An angle that fits the data",
+          "The reduced state of the first wire",
+          "Entanglement in the prepared state",
+          "A phase hidden in the computational basis",
+          "Reading the product of two X operators",
+          "Exercise 2. The inverse circuit",
+          "Solution 2. Return probability",
+          "Sample likelihood",
+          "Logarithmic loss",
+          "The interior minimum",
+          "Loss as a coding cost",
+          "Kullback–Leibler divergence",
+          "The order of the distributions",
+          "Uncertainty in the fitted parameter",
+          "Sensitivity of the angle",
+          "An event missing from the sample",
+          "Loss on new pairs",
+          "Exercise 3. Curvature at the minimum",
+          "Solution 3. Curvature in radians",
+          "Comparing implicit generators",
+          "The largest difference between means",
+          "A kernel for comparing strings",
+          "The equality kernel",
+          "Collisions between draws",
+          "A kernel insensitive to correlation",
+          "Weighting by Hamming distance",
+          "The parity direction",
+          "Loss of the Born machine",
+          "Differentiation with respect to the angle",
+          "The two circuit shifts",
+          "The derivative for a general kernel",
+          "Descent from the independent model",
+          "Exercise 4. A step with three sets of shots",
+          "Solution 4. A step from counts",
+          "Frequencies in a simulation",
+          "Residual discrepancy at the optimum",
+          "Bias of the plug-in estimate",
+          "Pairs of distinct indices",
+          "An unbiased estimate in small samples",
+          "Twenty thousand repetitions",
+          "Variability of the gradient estimate",
+          "The cost of repeating a step",
+          "Strings absent from a sample",
+          "Growth of the string space",
+          "Exercise 5. The first occurrence",
+          "Solution 5. Minimum number of draws",
+          "The equilibrium distribution of two spins",
+          "The partition function",
+          "Choosing the interaction",
+          "The role of temperature",
+          "Correlation as a derivative",
+          "Updating the interaction",
+          "Mapping angles to interactions",
+          "A hidden spin between two visible spins",
+          "Summing over hidden configurations",
+          "Effective interaction between visible spins",
+          "Exercise 6. Predicting the hidden spin",
+          "Solution 6. Four conditional probabilities",
+          "A transverse field on one qubit",
+          "Squaring the Hamiltonian",
+          "Even and odd powers",
+          "The state in the Bloch plane",
+          "Two measurement statistics",
+          "A second preparation with the same diagonal",
+          "A transverse field on a spin pair",
+          "The visible distribution with a field",
+          "Probabilities in a quantum Boltzmann machine",
+          "Differentiating a matrix exponential",
+          "The integral formula",
+          "Simplification under the trace",
+          "A projector between the exponentials",
+          "Response to the longitudinal field",
+          "Comparison with Pauli variance",
+          "Gradient of the visible loss",
+          "The cost of a thermal evaluation",
+          "Exercise 7. Response in a purely transverse field",
+          "Solution 7. Zero mean with a finite response",
+          "Identifying the source",
+          "Success of the optimal discriminator",
+          "Total variation and success",
+          "Task difficulty during learning",
+          "The generator and discriminator game",
+          "Optimal probability of authenticity",
+          "A discriminator with two responses",
+          "The value of the game",
+          "Jensen–Shannon divergence",
+          "An update with a fixed discriminator",
+          "Loss of sample diversity",
+          "The constraint imposed by the measurement basis",
+          "The distribution of two X readouts",
+          "Comparison with the diagonal mixture",
+          "The single-copy Helstrom bound",
+          "Symmetries of the difference matrix",
+          "The spectrum and the optimal decision",
+          "Direction of the optimal projector",
+          "Exercise 8. The limit without flips",
+          "Solution 8. From a single copy to many",
+          "Reading guide",
+          "Exercises and solutions",
+          "References and further reading"
+        ],
+        "lezioni": {
+          "M22.01": {
+            "titolo": "Joint and marginal frequencies",
+            "verifica": [
+              "In a thousand pairs we observe 00 on 450 occasions and 01 on 50. Find the frequency of zero on the first wire.",
+              "These counts include every pair starting with zero. They add to 500, giving a frequency of 500/1000 = 0.5."
+            ]
+          },
+          "M22.02": {
+            "titolo": "Dependence and total variation",
+            "verifica": [
+              "Find an event that maximizes the probability gap between the data and the independent generator.",
+              "Agreement combines both positive differences. Its probability is 0.90 in the data and 0.50 under independence. The gap of 0.40 equals the total variation distance."
+            ]
+          },
+          "M22.03": {
+            "titolo": "A family of random bit flips",
+            "verifica": [
+              "If the second bit differs from the first with probability 0.25, find the expected product of the signs.",
+              "The signs agree with probability 0.75 and disagree with probability 0.25. Their mean product is 0.75 − 0.25 = 0.50. The four strings have probabilities 0.375, 0.125, 0.125 and 0.375."
+            ]
+          },
+          "M22.04": {
+            "titolo": "State preparation and control",
+            "verifica": [
+              "How does the CNOT transform the four input amplitudes?",
+              "In the order 00, 01, 10, 11, the first two stay in place and the last two swap. The vector changes from (c, s, c, s)/√2 to (c, s, s, c)/√2."
+            ]
+          },
+          "M22.05": {
+            "titolo": "The Born rule and the reduced state",
+            "verifica": [
+              "Find the angle that gives a disagreement probability of 0.10.",
+              "For angles between zero and π, the sine of the half-angle must equal √0.10. The angle is about 0.64350 radians. Each of the two unequal strings has probability 0.05."
+            ]
+          },
+          "M22.06": {
+            "titolo": "Phases and inverse readout",
+            "verifica": [
+              "Why does the inverse circuit return the mixture to 00 only 41% of the time?",
+              "The probability of starting from x is P(x) and the conditional probability of returning from x is also P(x). Averaging gives the sum of squares, 2 × 0.45² + 2 × 0.05² = 0.41."
+            ]
+          },
+          "M22.07": {
+            "titolo": "Maximizing the likelihood",
+            "verifica": [
+              "Why is the disagreement count sufficient to estimate q in this family?",
+              "The sequence probability contains q raised to the number of disagreements and 1 − q raised to the number of agreements. All other factors are constant in q. The interior maximum is at q = 100/1000 = 0.10."
+            ]
+          },
+          "M22.08": {
+            "titolo": "Entropy and the cost of ignoring dependence",
+            "verifica": [
+              "What is the extra cost of using a uniform code for examples drawn from the data distribution?",
+              "The uniform loss is ln 4, about 1.38629 nats. Subtracting the entropy of 1.01823 nats leaves about 0.36806 nats per pair."
+            ]
+          },
+          "M22.09": {
+            "titolo": "Angle uncertainty and independent testing",
+            "verifica": [
+              "With ten observations and flip probability 0.10, find the probability that the maximum likelihood estimate is zero.",
+              "Every pair must agree. By independence the probability is 0.9 to the tenth power, about 0.34868. A zero estimate is quite possible even when flips occur in the population."
+            ]
+          },
+          "M22.10": {
+            "titolo": "Feature means",
+            "verifica": [
+              "Which projection direction recovers the MMD from the two means?",
+              "For distinct means, normalize their difference vector. Its inner product with this unit vector reaches the norm of the difference. If the means coincide, every direction gives zero."
+            ]
+          },
+          "M22.11": {
+            "titolo": "Collisions and kernel choice",
+            "verifica": [
+              "Compute the squared MMD between the data and the uniform model with the equality kernel.",
+              "The within-distribution collision probabilities are 0.41 and 0.25. The cross-distribution probability is 0.25. Combining them gives 0.41 + 0.25 − 2 × 0.25 = 0.16."
+            ]
+          },
+          "M22.12": {
+            "titolo": "Descent with shifted probabilities",
+            "verifica": [
+              "Why does half the difference of the shifted losses fail to give the derivative at π/3?",
+              "Squaring introduces a second frequency. Shift the probabilities and multiply their half-difference by 2(q − 0.1). This gives about 0.12990. Shifting the loss directly would give 0.34641."
+            ]
+          },
+          "M22.13": {
+            "titolo": "Bias in finite histograms",
+            "verifica": [
+              "At the optimum, find the expected plug-in estimate of squared MMD with 400 preparations.",
+              "The target stays fixed. The frequency variances add to (1 − 0.41)/400 = 0.001475, even though the exact discrepancy vanishes."
+            ]
+          },
+          "M22.14": {
+            "titolo": "Collisions between distinct sample indices",
+            "verifica": [
+              "With four readings, how many ordered pairs of distinct indices enter the corrected estimator?",
+              "There are four choices for the first reading and three for the second, giving twelve pairs. The indices must differ even when the observed strings coincide."
+            ]
+          },
+          "M22.15": {
+            "titolo": "Gradient costs and rare events",
+            "verifica": [
+              "How many independent trials give at least a 0.95 chance of seeing a string of probability 0.05 at least once?",
+              "The probability of missing it is 0.95 raised to the number of trials. Success is about 0.94895 at 58 trials and 0.95151 at 59. The minimum is 59."
+            ]
+          },
+          "M22.16": {
+            "titolo": "Energy levels and Gibbs weights",
+            "verifica": [
+              "Find βJ when the weight of 00 is nine times that of 01.",
+              "The ratio is exp(2βJ). Taking logarithms gives βJ = ln(9)/2 = ln 3. The frequencies identify the product of the parameters."
+            ]
+          },
+          "M22.17": {
+            "titolo": "Correlation and interaction estimation",
+            "verifica": [
+              "Compute the first update of u from zero with step size 0.5.",
+              "The derivative tanh(u) − 0.8 is −0.8 at zero. Subtracting half the derivative gives u = 0.4 and raises the predicted correlation to about 0.37995."
+            ]
+          },
+          "M22.18": {
+            "titolo": "Marginalizing the hidden spin",
+            "verifica": [
+              "Why are the two values of the hidden spin equally likely for a mismatched pair?",
+              "The visible signs sum to zero. Both exponents vanish, leaving weights one and one. Normalization gives probability 1/2 for each value."
+            ]
+          },
+          "M22.19": {
+            "titolo": "The thermal state of one qubit",
+            "verifica": [
+              "At β = 1, find the probability of zero for a field with coefficients 0.8 along Z and 0.6 along X.",
+              "The field has unit norm. The expectation of Z is 0.8 tanh(1), about 0.60928. The probability of zero is (1 + 0.60928)/2, about 0.80464."
+            ]
+          },
+          "M22.20": {
+            "titolo": "The transverse field and the visible distribution",
+            "verifica": [
+              "Can models with identical diagonals give different expectations of X?",
+              "Yes. The transverse-field model has two off-diagonal entries of about 0.22848 each. They add to about 0.45696. Both entries vanish for the diagonal model."
+            ]
+          },
+          "M22.21": {
+            "titolo": "Gradient of a noncommuting model",
+            "verifica": [
+              "Why does the trace simplify differentiation of the partition function?",
+              "Cyclicity brings the two exponentials of the same matrix together. Their product is independent of the integration variable. A projector may separate them in the numerator of a visible probability."
+            ]
+          },
+          "M22.22": {
+            "titolo": "Choosing between two sources",
+            "verifica": [
+              "For equally likely sources at total variation distance 0.40, find the best success probability.",
+              "The optimum is (1 + 0.40)/2 = 0.70. Choose the data source when the bits agree and the independent model when they differ."
+            ]
+          },
+          "M22.23": {
+            "titolo": "Adversarial training and sample diversity",
+            "verifica": [
+              "Against a uniform generator, what probability does the optimal discriminator assign to 01 coming from the real data?",
+              "The string has probability 0.05 in the data and 0.25 in the generator. With equal priors the posterior probability is 0.05/(0.05 + 0.25) = 1/6."
+            ]
+          },
+          "M22.24": {
+            "titolo": "The optimal single-copy measurement",
+            "verifica": [
+              "At q = 0.1, why should two minus outcomes in the X basis lead us to choose the mixture?",
+              "The probability of −− is 0.20 for the pure state and 0.25 for the mixture. With equal priors we choose the latter. Keeping both signs gives success probability 0.775, compared with 0.75 from parity alone."
+            ]
+          }
+        }
       },
       "pagine": 120,
       "edizione": "Ars Computandi Quantica",
@@ -13115,7 +14927,309 @@ window.CORSO = {
       "pdf": "Slide/Modulo_23/Modulo_23.pdf",
       "inglese": {
         "titolo": "Learning from quantum states",
-        "pdf": "Slide/Modulo_23/Modulo_23_en.pdf"
+        "pdf": "Slide/Modulo_23/Modulo_23_en.pdf",
+        "parti": [
+          "Identifying the source",
+          "State tomography",
+          "Targeted measurements",
+          "Classical shadows",
+          "Sample estimates",
+          "Compression",
+          "Many-spin correlations",
+          "Phases of matter"
+        ],
+        "titoli": [
+          "Learning from quantum states",
+          "Two sources with identical frequencies",
+          "Module contents",
+          "The two preparations",
+          "Locating the coherences",
+          "The difference between the states",
+          "Signs in the X basis",
+          "A decision based on parity",
+          "Several copies from the same source",
+          "The collective decision bound",
+          "A continuous family of sources",
+          "Three correlations in the family",
+          "Estimation under a model",
+          "Exercise 1. Repeated observations of one source",
+          "Solution 1. Risk and conditional probability",
+          "Single-qubit tomography",
+          "The eigenvalue constraint",
+          "Three sets of measurements",
+          "Reconstructing the coherences",
+          "Frequencies outside the Bloch ball",
+          "Density matrix coefficients",
+          "Pauli products as a basis",
+          "The inversion formula",
+          "Nine local settings",
+          "A correlation from four outcomes",
+          "Exercise 2. A phase outside the model",
+          "Solution 2. The imaginary phase contribution",
+          "Choosing a measurement in advance",
+          "Standard error of a mean sign",
+          "An interval from counts",
+          "No observed mismatches",
+          "Dividing the copies",
+          "Compatibility of the three products",
+          "A circuit for Bell basis readout",
+          "Dependence among simultaneous estimates",
+          "Sensitivity to readout errors",
+          "Correcting the mean",
+          "Exercise 3. Copies needed after correction",
+          "Solution 3. Cost of correction",
+          "An archive of random measurements",
+          "Information loss on one wire",
+          "Inverting the measurement channel",
+          "Estimating one coordinate",
+          "Inversion on two qubits",
+          "Weight nine for the XX correlation",
+          "Two moments of the random estimate",
+          "Weight of a Pauli string",
+          "Several queries on the same record",
+          "Covariance across incompatible settings",
+          "Fidelity with the Bell state",
+          "Variability of estimated fidelity",
+          "Choice after data collection",
+          "Exercise 4. Favoring one basis",
+          "Solution 4. Cost of less frequent bases",
+          "Nine hundred simulated pairs",
+          "The probabilities used in the simulation",
+          "Counting matching settings",
+          "Two fidelities from the same sample",
+          "Averaging over matching records",
+          "Precision for a fixed number of copies",
+          "Twenty thousand repetitions of the experiment",
+          "The probability of a large error",
+          "The median of means",
+          "A bound for the whole family",
+          "Exercise 5. One hundred correlations",
+          "Solution 5. The cost of the maximum weight",
+          "Compressing a source",
+          "The second wire after the CNOT",
+          "Recovering complex amplitudes",
+          "A reference outside the memory",
+          "An input outside the subspace",
+          "A rotated source",
+          "A one-parameter autoencoder",
+          "The measurement used for training",
+          "The maximum mean fidelity",
+          "An update from counts alone",
+          "Exercise 6. A wire that remains correlated",
+          "Solution 6. Two different criteria",
+          "Correlations of four spins",
+          "The magnetization of a configuration",
+          "The second moment of magnetization",
+          "Coherence between the two orientations",
+          "Configurations in the X basis",
+          "An estimate of weight four",
+          "A lower bound on GHZ fidelity",
+          "An example with finite counts",
+          "The threshold for genuine entanglement",
+          "Input data for a classical network",
+          "Pairwise reduction in a quantum network",
+          "A circuit for extracting parity",
+          "A shared angle across pairs",
+          "Choosing the readout angle",
+          "Resources for the comparison",
+          "A rule for three sources",
+          "Confusion probabilities",
+          "Exercise 7. Four copies for the decision",
+          "Solution 7. One copy in Z and three in X",
+          "A spin chain in a transverse field",
+          "The two limits of the Ising model",
+          "Symmetry of the finite ring",
+          "The diagonal in the computational basis",
+          "One column of the matrix",
+          "Computing the ground state",
+          "Configuration probabilities",
+          "Absolute magnetization",
+          "Two moments from the same distribution",
+          "The effect of size on the second moment",
+          "The Binder cumulant",
+          "Crossings of finite-size curves",
+          "Classifying a single string",
+          "Selecting a threshold on four sites",
+          "Testing on intermediate fields",
+          "Training on the other two sizes",
+          "Interpreting the class probability",
+          "A protocol for experimental data",
+          "Exercise 8. Uncertainty in the test",
+          "Solution 8. A test at two fields",
+          "Reading guide",
+          "Exercises and solutions",
+          "References and further reading"
+        ],
+        "lezioni": {
+          "M23.01": {
+            "titolo": "The Bell source and the mixture",
+            "verifica": [
+              "Which matrix entries distinguish the preparations in the computational basis?",
+              "The two entries connecting 00 and 11 equal 1/2 for the Bell pair and zero for the mixture. The diagonal is identical."
+            ]
+          },
+          "M23.02": {
+            "titolo": "Parity as an optimal measurement",
+            "verifica": [
+              "Find the success probability for one copy and two equally likely sources.",
+              "The X signs always agree for the pure state and agree half the time for the mixture. Choosing the pure state on agreement gives 1/2 + 1/4 = 3/4."
+            ]
+          },
+          "M23.03": {
+            "titolo": "Independent copies and the phase sign",
+            "verifica": [
+              "After six positive parities, find the posterior probability of the original mixture.",
+              "The likelihood ratio of mixture to pure state is 1/64. With equal priors, normalization gives probability 1/65 for the mixture."
+            ]
+          },
+          "M23.04": {
+            "titolo": "Bloch coordinates and positivity",
+            "verifica": [
+              "Find the determinant of the state with Bloch vector (0.4, −0.2, 0.6).",
+              "The squared norm is 0.56. The determinant is (1 − 0.56)/4 = 0.11 and both eigenvalues are positive."
+            ]
+          },
+          "M23.05": {
+            "titolo": "The Pauli basis and state coefficients",
+            "verifica": [
+              "How many free real coefficients describe a generic three-qubit state?",
+              "There are 4³ Pauli products. The identity coefficient is fixed, leaving 63 parameters."
+            ]
+          },
+          "M23.06": {
+            "titolo": "Local bases and complex phases",
+            "verifica": [
+              "Distinguish a normalized superposition of 00 and i times 11 from the equal mixture of the same two strings.",
+              "The expectation of XY is one for the superposition and zero for the mixture. The three products with matching axes are insufficient."
+            ]
+          },
+          "M23.07": {
+            "titolo": "Sign counts and confidence intervals",
+            "verifica": [
+              "With no disagreements in 100 copies, find the one-sided 95% upper confidence bound.",
+              "For disagreement probability p, the probability of zero disagreements is (1 − p)¹⁰⁰. Setting this to 0.05 gives p = 1 − 0.05^(1/100), about 0.02951."
+            ]
+          },
+          "M23.08": {
+            "titolo": "Local measurements and Bell readout",
+            "verifica": [
+              "If the Bell measurement gives 10, find the signs of XX, YY and ZZ.",
+              "The first bit means negative XX and the second means positive ZZ. Negating the product of those two signs gives positive YY."
+            ]
+          },
+          "M23.09": {
+            "titolo": "Readout calibration",
+            "verifica": [
+              "Find the observed XX mean if each sign flips independently with probability 0.05 and the ideal mean is 0.8.",
+              "Each wire contributes a factor of 0.9. The product mean drops to 0.9² × 0.8 = 0.648."
+            ]
+          },
+          "M23.10": {
+            "titolo": "Reconstruction from random bases",
+            "verifica": [
+              "Find the eigenvalues of the single-shot estimator 3P − I for a rank-one qubit projector.",
+              "On the range of P the eigenvalue is 3 − 1 = 2. On the orthogonal complement it is −1. Averaging the estimator over bases and outcomes recovers the state."
+            ]
+          },
+          "M23.11": {
+            "titolo": "Pauli string weight and covariance",
+            "verifica": [
+              "In 900 trials with independent uniform Pauli bases, how often do we expect to measure XIZI directly?",
+              "Two axes must match and we may choose the other two freely. The match probability is 1/9, giving 100 expected matches."
+            ]
+          },
+          "M23.12": {
+            "titolo": "Fidelity from several correlations",
+            "verifica": [
+              "Find the squared fidelity with Φ⁺ given XX, YY and ZZ means of 0.8, −0.8 and 1.",
+              "The projector onto Φ⁺ is (II + XX − YY + ZZ)/4. Substitution gives (1 + 0.8 + 0.8 + 1)/4 = 0.9."
+            ]
+          },
+          "M23.13": {
+            "titolo": "Reconstructing the simulated sample",
+            "verifica": [
+              "Why do 111 positive and 10 negative products in the XX rows give two different estimates?",
+              "The linear estimator divides 9 × 101 by all 900 copies and gives 1.01. The conditional estimator divides 101 by the 121 matching cases and gives about 0.83471."
+            ]
+          },
+          "M23.14": {
+            "titolo": "Precision of three protocols",
+            "verifica": [
+              "If only XX matters, what is the cost of splitting 900 copies equally across three bases?",
+              "The useful product count drops from 900 to 300. For a mean of 0.8 the standard error increases by a factor of √3, from 0.02 to about 0.03464."
+            ]
+          },
+          "M23.15": {
+            "titolo": "Guarantees for many observables",
+            "verifica": [
+              "How does the block size change if the maximum weight rises from two to four?",
+              "At fixed precision, the bound scales as three raised to the weight. The block grows from 3,600 to 32,400 rows, a factor of nine."
+            ]
+          },
+          "M23.16": {
+            "titolo": "The logical qubit and its reference",
+            "verifica": [
+              "Which state is retained for input amplitudes √3/2 on 00 and i/2 on 11?",
+              "The CNOT maps 11 to 10 and leaves 00 unchanged. The retained first qubit carries the same amplitudes and preserves their relative phase."
+            ]
+          },
+          "M23.17": {
+            "titolo": "A rotated source and its encoder",
+            "verifica": [
+              "Choose the encoder angle that cancels the source rotation.",
+              "The adjacent CNOT gates cancel, leaving a rotation through a − θ. Choosing θ = a modulo 2π gives mean fidelity 0.9."
+            ]
+          },
+          "M23.18": {
+            "titolo": "Gradient and reconstruction quality",
+            "verifica": [
+              "Give the example where the frequency of zeros overestimates reconstruction fidelity.",
+              "The equal superposition of 00 and 10 becomes entangled after the CNOT. The probability of zero is 1/2, but the fidelity after discarding and decoding is 1/4."
+            ]
+          },
+          "M23.19": {
+            "titolo": "Orientations and four-spin parity",
+            "verifica": [
+              "Which pairs of expectations of M² and XXXX distinguish the three sources?",
+              "GHZ gives (1, 1), the mixture gives (1, 0) and the product of four plus states gives (1/4, 1). Mean magnetization alone vanishes in all three cases."
+            ]
+          },
+          "M23.20": {
+            "titolo": "GHZ fidelity from two bases",
+            "verifica": [
+              "Given exact probabilities 0.94 for alignment and 0.92 for positive parity, find the implied lower bound on fidelity.",
+              "The projectors commute and their product projects onto GHZ. The fidelity is at least 0.94 + 0.92 − 1 = 0.86. Finite sample frequencies require a correction to this bound."
+            ]
+          },
+          "M23.21": {
+            "titolo": "Two-spin reductions and classification",
+            "verifica": [
+              "Allocate four copies between Z and X to minimize the error of the three-class rule.",
+              "With one copy in Z and three in X, the two confusion probabilities are each 1/8. With equal class weights the risk is (1/8 + 1/8)/3 = 1/12."
+            ]
+          },
+          "M23.22": {
+            "titolo": "The Ising chain and the transverse field",
+            "verifica": [
+              "Find the diagonal energies of 0011 and 0101 on a four-site ring.",
+              "The first string has two mismatched neighbors and the second has four. In units of J the energies are zero and four, although both strings have zero magnetization."
+            ]
+          },
+          "M23.23": {
+            "titolo": "Moments and the Binder cumulant",
+            "verifica": [
+              "For four sites and relative field one, compute the second moment.",
+              "Alignment contributes 0.66502909. The group with absolute magnetization 1/2 adds 0.25 × 1/4. The sum is about 0.72752909."
+            ]
+          },
+          "M23.24": {
+            "titolo": "The learned threshold and the test fields",
+            "verifica": [
+              "At four sites, the two test fields yield 723 and 611 alignments per thousand. Find the balanced accuracy.",
+              "A threshold of one identifies 723 low-field and 389 high-field cases. The accuracy is 1,112/2,000 = 0.556. This test alone cannot locate a transition in the infinite-system limit."
+            ]
+          }
+        }
       },
       "pagine": 120,
       "edizione": "Ars Computandi Quantica",
@@ -13730,7 +15844,309 @@ window.CORSO = {
       "pdf": "Slide/Modulo_24/Modulo_24.pdf",
       "inglese": {
         "titolo": "Quantum processes and computational advantage",
-        "pdf": "Slide/Modulo_24/Modulo_24_en.pdf"
+        "pdf": "Slide/Modulo_24/Modulo_24_en.pdf",
+        "parti": [
+          "The Pauli channel",
+          "Local probes",
+          "Bell probes",
+          "Memory noise",
+          "Process tomography",
+          "Constrained estimation",
+          "Hamiltonian dynamics",
+          "Quantum advantage"
+        ],
+        "titoli": [
+          "Quantum processes and computational advantage",
+          "Phase loss in a Bell pair",
+          "Module contents",
+          "The reference and the transmitted system",
+          "The phase-flip channel",
+          "Two readout distributions",
+          "A thousand products of signs",
+          "The same information with one qubit",
+          "The four Pauli operations",
+          "How an error affects the sign",
+          "Flip probabilities",
+          "Three contraction factors",
+          "Two channels with the same response along X",
+          "Exercise 1. Two available axes",
+          "Solution 1. The segment of compatible models",
+          "Inverting three local measurements",
+          "The physical region of frequencies",
+          "An experiment with twelve hundred uses",
+          "Recovering the full distribution",
+          "Fluctuations of the three counts",
+          "Precision of local probes",
+          "An interval from observed data",
+          "Allocating uses across bases",
+          "Optimal allocation in the local model",
+          "The gain from optimal allocation",
+          "Exercise 2. A target precision",
+          "Solution 2. The cost of a uniform guarantee",
+          "An entangled probe",
+          "The action of the four operators",
+          "Orthogonality of the four outputs",
+          "Decoding in the Bell basis",
+          "Frequency of the Z label",
+          "The joint law of frequencies",
+          "Precision of joint readout",
+          "Information in a single label",
+          "Precision for another target",
+          "Physical cost per trial",
+          "Exercise 3. The overall error rate",
+          "Solution 3. The probability of any error",
+          "An error on the reference",
+          "Exchanges between categories",
+          "A three percent memory error rate",
+          "Bias and dispersion",
+          "The limit of repetition",
+          "Inverting the memory response",
+          "Correcting a count by hand",
+          "Variance after inversion",
+          "The statistical cost of correction",
+          "Loss of identifiability",
+          "Ten thousand repetitions of the experiment",
+          "Simulated means and errors",
+          "Calibration with a separate sample",
+          "Exercise 4. Allocating an experimental budget",
+          "Solution 4. Trials reserved for memory",
+          "The normalized Choi state",
+          "Reconstructing the output from blocks",
+          "Trace preservation",
+          "Complete positivity",
+          "Transposition as a counterexample",
+          "Bell diagonal entries and coherences",
+          "A test separating the two models",
+          "Four inputs for process tomography",
+          "Columns of the transfer matrix",
+          "A channel that moves the center",
+          "Exercise 5. Translation from output data",
+          "Solution 5. An out-of-sample prediction",
+          "The likelihood of a process",
+          "Estimation under physical constraints",
+          "A sample incompatible with the model",
+          "Reduction to two variables",
+          "The boundary equation",
+          "The physically admissible maximum",
+          "Comparing two corrections",
+          "State preparation and measurement errors",
+          "Two explanations for the same attenuation",
+          "Dependence on the number of passes",
+          "Exercise 6. A depth for validation",
+          "Solution 6. A two-pass prediction",
+          "The frequency of an unknown rotation",
+          "Two components of precession",
+          "Two hypotheses for the frequency",
+          "Three positive signs out of four",
+          "Updating the probabilities",
+          "A prediction before the next measurement",
+          "Coincident projections along X",
+          "Measuring Y at time two",
+          "Two branches of the updated decision",
+          "Adaptive experiment selection",
+          "Expected information and waiting time",
+          "A continuous frequency and its aliases",
+          "Phase from two empirical frequencies",
+          "Fisher information in a single readout",
+          "A local precision bound",
+          "Contrast loss at long times",
+          "Two coupled spins",
+          "Exercise 7. A prediction for the control spin",
+          "Solution 7. Contrast of a coupled spin",
+          "Conditions for a fair comparison",
+          "A parity classifier",
+          "Benchmarks on classical data",
+          "The cost of the requested output",
+          "Memory as a learning resource",
+          "A bosonic displacement process",
+          "Learning with noisy memory",
+          "Error strings on multiple qubits",
+          "Eigenvalues of the channel",
+          "A distribution with correlated errors",
+          "Inverting the commutation signs",
+          "Readout with n Bell pairs",
+          "A simultaneous precision bound",
+          "Channel uses and output size",
+          "A bound for experiments without ancillas",
+          "The duration of one trial",
+          "Available time with noisy memory",
+          "Validation on independent data",
+          "Exercise 8. Calibration time",
+          "Solution 8. Comparison at fixed time",
+          "Reading guide",
+          "Exercises and solutions",
+          "References and further reading"
+        ],
+        "lezioni": {
+          "M24.01": {
+            "titolo": "A Bell pair as a channel probe",
+            "verifica": [
+              "Does a random Z error change the probabilities of 00 and 11 in the Bell pair?",
+              "No. It changes the relative sign of the amplitudes. Both strings retain probability 1/2."
+            ]
+          },
+          "M24.02": {
+            "titolo": "Estimating the phase error",
+            "verifica": [
+              "A thousand pairs give a hundred negative products in the X basis. Estimate the phase error probability.",
+              "The mean product is (900 − 100)/1,000 = 0.8. With Z errors alone this gives p = (1 − 0.8)/2 = 0.10. A local probe in the plus state has the same precision."
+            ]
+          },
+          "M24.03": {
+            "titolo": "Flips along the Pauli axes",
+            "verifica": [
+              "Do flips in the Z basis directly reveal the weight of the Z error?",
+              "The observed probability is pX + pY. Both X and Y reverse the Z sign, while I and Z preserve it."
+            ]
+          },
+          "M24.04": {
+            "titolo": "Reconstructing the probabilities",
+            "verifica": [
+              "Why is there a subtraction in the expression for the weight of Z?",
+              "Adding the flip probabilities along X and Y counts the weight of Z twice and those of X and Y once each. Subtracting the Z-axis flip probability leaves twice the desired weight."
+            ]
+          },
+          "M24.05": {
+            "titolo": "Dispersion and confidence intervals",
+            "verifica": [
+              "Find the variance of the local estimate for 400 preparations per axis and flip probabilities 0.15, 0.25 and 0.20.",
+              "The three indicator variances sum to 0.475. Taking a signed half-sum introduces a factor of one quarter in the variance. The result is 0.475/1,600 = 0.000296875."
+            ]
+          },
+          "M24.06": {
+            "titolo": "Allocating the probes",
+            "verifica": [
+              "How should we divide probes among the three axes to minimize the variance of linear inversion?",
+              "Allocate counts in proportion to the standard deviations of the three indicators. For 1,200 uses, one allocation is 360, 437 and 403 probes."
+            ]
+          },
+          "M24.07": {
+            "titolo": "The four Bell states at the output",
+            "verifica": [
+              "How do we identify a Y error in the Bell measurement?",
+              "On the second wire, Y maps Φ⁺ to iΨ⁻. The global phase cancels in the projector and the readout circuit returns 11."
+            ]
+          },
+          "M24.08": {
+            "titolo": "Joint frequencies and precision",
+            "verifica": [
+              "Find the covariance of the I and Z frequencies for 1,200 uses with ideal memory.",
+              "The categories are mutually exclusive on each use. Their frequency covariance is −0.70 × 0.10/1,200, about −0.00005833."
+            ]
+          },
+          "M24.09": {
+            "titolo": "The target parameter and probe cost",
+            "verifica": [
+              "For the X contraction alone, which probe has lower variance for equal numbers of ideal uses?",
+              "If all local probes measure X, both strategies produce signs with the same distribution. At 1,200 uses both standard deviations are about 0.02062."
+            ]
+          },
+          "M24.10": {
+            "titolo": "Label swaps caused by the memory",
+            "verifica": [
+              "With 3% phase noise in memory, how often does the readout indicate Z?",
+              "Add the probability of Z on the system with intact memory to that of I on the system with a memory error. The result is 0.97 × 0.10 + 0.03 × 0.70 = 0.118."
+            ]
+          },
+          "M24.11": {
+            "titolo": "Correction and its variance",
+            "verifica": [
+              "What information is lost when the memory flips the phase with probability 1/2?",
+              "The expected frequencies of I and Z become equal. Their combined weight remains identifiable, but recovering their difference would require division by zero."
+            ]
+          },
+          "M24.12": {
+            "titolo": "Repeated trials and calibration cost",
+            "verifica": [
+              "How does estimating memory errors on a separate sample affect precision?",
+              "To first order, the variance gains a term of about 0.011856 divided by the number of calibration trials. With 1,200 uses and 400 calibration trials the standard deviation is about 0.01125."
+            ]
+          },
+          "M24.13": {
+            "titolo": "The Choi state and channel constraints",
+            "verifica": [
+              "Which partial trace of the normalized Choi state must equal I/2?",
+              "Trace out the output qubit and keep the reference. This condition fixes four of the sixteen real parameters of a four-by-four Hermitian matrix."
+            ]
+          },
+          "M24.14": {
+            "titolo": "Coherence missed by Bell readout",
+            "verifica": [
+              "Distinguish a rotation through π/3 from a random Z error of probability 1/4.",
+              "Prepare the plus state and measure Y. The positive outcome has probability about 0.93301 for the rotation and 0.5 for the mixture. Their Bell diagonals coincide."
+            ]
+          },
+          "M24.15": {
+            "titolo": "The four inputs for tomography",
+            "verifica": [
+              "Recover the Bloch-vector translation from the outputs at the Z poles.",
+              "Take half the sum of the two output vectors. In the amplitude damping example the Z component is (1 − 0.28)/2 = 0.36."
+            ]
+          },
+          "M24.16": {
+            "titolo": "Likelihood with finite data",
+            "verifica": [
+              "What does a weight of −0.10 inferred from 10, 10 and 40 flips in a hundred trials per axis indicate?",
+              "The empirical frequencies fall outside the physical region of the Pauli model. Fit the model subject to nonnegative probabilities that sum to one."
+            ]
+          },
+          "M24.17": {
+            "titolo": "The maximum on the physical boundary",
+            "verifica": [
+              "Which root of the boundary equation is admissible?",
+              "The root (4 − √6)/10 is about 0.155051. The other exceeds 1/2 and would make the third flip probability greater than one."
+            ]
+          },
+          "M24.18": {
+            "titolo": "State preparation and measurement errors",
+            "verifica": [
+              "With means of 0.80 at depth zero and 0.56 at depth one, predict the mean at depth two.",
+              "The ratio is 0.70. With stable external attenuation and an unchanged axis, the prediction is 0.80 × 0.70² = 0.392."
+            ]
+          },
+          "M24.19": {
+            "titolo": "Probabilities of two candidate frequencies",
+            "verifica": [
+              "Update two equally likely hypotheses after observing three positive signs in four X measurements at time one.",
+              "The likelihoods are 27/64 and 3/64. The probability of the first frequency rises from 1/2 to 27/30 = 0.90."
+            ]
+          },
+          "M24.20": {
+            "titolo": "Choosing the next measurement adaptively",
+            "verifica": [
+              "At time two, what information does a Y reading offer compared with an X reading?",
+              "The cosines coincide while the sines have opposite signs. A positive Y reading raises the probability of the first hypothesis from 0.90 to about 0.99209."
+            ]
+          },
+          "M24.21": {
+            "titolo": "Fisher information and interactions",
+            "verifica": [
+              "Separate the local frequency from the coupling of two spins.",
+              "Preparing the second spin with opposite signs yields 1.4 and 0.6 radians per unit time. Their half-sum gives the frequency 1.0 and their half-difference gives the coupling 0.4."
+            ]
+          },
+          "M24.22": {
+            "titolo": "Comparison criteria and experiments",
+            "verifica": [
+              "Why does the parity problem on the square need a classical baseline beyond a linear model?",
+              "The sign of the coordinate product gives the exact class at the vertices. Failure of a linear boundary alone tells us little about the cost of the best admissible classical strategy."
+            ]
+          },
+          "M24.23": {
+            "titolo": "Eigenvalues and sample complexity",
+            "verifica": [
+              "How many uses suffice for eight sites, tolerance 0.10 and overall failure probability 0.05?",
+              "With ideal memory the simultaneous bound gives 2,956 uses. One observed string yields many signs, although listing all results requires 65,535 numbers."
+            ]
+          },
+          "M24.24": {
+            "titolo": "Precision at a fixed time budget",
+            "verifica": [
+              "With 2,400 time units, 300 calibration trials and a cost of three per pair, which strategy is more precise?",
+              "The remaining time allows 700 pairs. First-order propagation gives a corrected standard deviation of about 0.01434, compared with 0.01218 for local probes. With calibration already available, the comparison reverses."
+            ]
+          }
+        }
       },
       "pagine": 120,
       "edizione": "Ars Computandi Quantica",

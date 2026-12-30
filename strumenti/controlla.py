@@ -57,6 +57,14 @@ def check_qml(m):
     qml = m.get("qml", {})
     check(qml.get("it") and qml.get("en"), f"presentazione bilingue M{n}")
     lessons = {l["id"] for l in m["lezioni"]}
+    en = m["inglese"]
+    check(len(en.get("parti", [])) == len(m["parti"]) and all(en["parti"]), f"capitoli web inglesi M{n}")
+    check(len(en.get("titoli", [])) == m["pagine"] and all(en["titoli"]), f"pagine web inglesi M{n}")
+    check(set(en.get("lezioni", {})) == lessons, f"lezioni web inglesi M{n}")
+    for key, entry in en["lezioni"].items():
+        pair = entry.get("verifica", [])
+        check(entry.get("titolo") and isinstance(pair, list) and len(pair) == 2
+              and all(isinstance(t, str) and t.strip() for t in pair), f"testo, domanda e soluzione in inglese {key}")
     activities = qml.get("esperimenti", [])
     check(activities and len({a["id"] for a in activities}) == len(activities),
           f"esperimenti QML M{n}")
@@ -95,6 +103,7 @@ def check_english(m):
         check([x[2] for x in doc.get_toc()] == list(range(1, len(doc) + 1)), f"segnalibri inglesi M{n}")
         if "qml" in m:
             titles = [entry[1] for entry in doc.get_toc()]
+            check(titles == m["inglese"]["titoli"], f"indice inglese da aggiornare M{n}")
             for i, item in enumerate(m["qml"]["esercizi"], 1):
                 page = item["pagina"]
                 check(titles[page-1] == item["en"] and titles[page].startswith(f"Solution {i}."),

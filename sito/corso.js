@@ -34,27 +34,33 @@
   const findLesson = id => topics.find(r => r.l.id===id);
   const topic = (l,sub) => `<a class="topic" href="${lesson(l)}"><span class="num">${sub || l.id.split('.')[1]}</span>
       <strong>${l.titolo}</strong><small>${range(l.da,l.a)}</small>${arrow}</a>`;
-  const foot = (a,b) => `<div class="footnav">${a ? `<a href="${a[0]}"><small>← Precedente</small>${a[1]}</a>` : '<span></span>'}
-    ${b ? `<a href="${b[0]}"><small>Successivo →</small>${b[1]}</a>` : ''}</div>`;
+  const foot = (a,b) => `<div class="footnav">${a ? `<a href="${a[0]}"><small>← ${tr('Precedente','Previous')}</small>${a[1]}</a>` : '<span></span>'}
+    ${b ? `<a href="${b[0]}"><small>${tr('Successivo','Next')} →</small>${b[1]}</a>` : ''}</div>`;
 
   // Un unico segnalibro locale, salvato solo su richiesta.
-  let saved;
-  try { saved = findLesson(localStorage.getItem('acq.segnalibro')); } catch {}
+  let saved, savedEN=false;
+  try { saved = findLesson(localStorage.getItem('acq.segnalibro')); savedEN=!!saved?.m.qml && localStorage.getItem('acq.lingua')==='en'; } catch {}
   function bookmark(l) {
     const button = $('#segnalibro');
     const sync = () => {
-      button.textContent = saved?.l===l ? 'Rimuovi segnalibro' : 'Salva segnalibro';
+      button.textContent = saved?.l===l ? tr('Rimuovi segnalibro','Remove bookmark') : tr('Salva segnalibro','Bookmark lesson');
       button.setAttribute('aria-pressed',String(saved?.l===l));
     };
     sync();
     button.onclick = () => {
       saved = saved?.l===l ? undefined : findLesson(l.id);
+      savedEN=!!saved && english;
       sync();
-      let msg = saved ? 'Puoi riprendere da qui nella pagina del corso.' : 'Segnalibro rimosso.';
+      let msg = saved ? tr('Puoi riprendere da qui nella pagina del corso.','Resume here from the course homepage.') : tr('Segnalibro rimosso.','Bookmark removed.');
       try {
-        if (saved) localStorage.setItem('acq.segnalibro',l.id);
-        else localStorage.removeItem('acq.segnalibro');
-      } catch { msg = 'Il segnalibro vale solo per questa sessione.'; }
+        if (saved) {
+          localStorage.setItem('acq.segnalibro',l.id);
+          localStorage.setItem('acq.lingua',tr('it','en'));
+        } else {
+          localStorage.removeItem('acq.segnalibro');
+          localStorage.removeItem('acq.lingua');
+        }
+      } catch { msg = tr('Il segnalibro vale solo per questa sessione.','This bookmark will last for this session only.'); }
       $('#conferma').textContent = msg;
     };
   }
@@ -796,32 +802,33 @@
     const slider=(key,title,start,max,value)=>'<label for="km-'+key+'">'+title+
       '<output id="km-'+key+'-out" for="km-'+key+'"></output></label>'+
       '<input type="range" id="km-'+key+'" min="'+start+'" max="'+max+'" step="1" value="'+value+'">';
-    const names=cluster?['Lati','Diagonali','Uno e tre']:['Circuito','Kernel','Prodotto'];
+    const names=cluster?[tr('Lati','Edges'),tr('Diagonali','Diagonals'),tr('Uno e tre','One vs three')]:[tr('Circuito','Circuit'),'Kernel',tr('Prodotto','Product')];
     return '<figure id="km-panel" class="wave codice rumore">'+
-      '<div class="stat"><span class="blue">M19 / '+(cluster?'GRUPPI':'KERNEL')+'</span>'+
-      '<button type="button" id="km-reset">Ripristina ↺</button></div>'+
-      (cluster?'<h2>Le partizioni del quadrato</h2><p>Confronta i costi nello spazio del kernel di fedeltà. Ogni centro è la media delle caratteristiche del gruppo.</p>':
-      '<h2>Tre previsioni sulla diagonale</h2><p>Scegli il punto (t, t). A ogni variazione ricalcoliamo i coefficienti sui quattro vertici con etichette di parità.</p>')+
-      slider('angle','Angolo θ in gradi',0,90,45)+
-      (cluster?'':slider('input','Coordinata t',0,100,50)+slider('lambda','Penalità λ sulla somma',1,100,25))+
-      '<div class="actions"><button type="button" class="btn ghost" id="km-first">'+(cluster?'Stati identici':'Angolo di 30°')+'</button>'+
-      '<button type="button" id="km-last" class="btn">'+(cluster?'Stati ortogonali':'Vertice A')+'</button></div>'+
-      '<p class="scala">'+(cluster?'Somma delle distanze al quadrato, scala da 0 a 2':'Punteggi, scala da 0 a 1')+'</p>'+
+      '<div class="stat"><span class="blue">M19 / '+(cluster?tr('GRUPPI','CLUSTERS'):'KERNEL')+'</span>'+
+      '<button type="button" id="km-reset">'+tr('Ripristina ↺','Reset ↺')+'</button></div>'+
+      (cluster?'<h2>'+tr('Le partizioni del quadrato','Partitions of the square')+'</h2><p>'+tr('Confronta i costi nello spazio del kernel di fedeltà. Ogni centro è la media delle caratteristiche del gruppo.','Compare costs in the feature space of the fidelity kernel. Each centroid is the mean of the feature vectors in its cluster.')+'</p>':
+      '<h2>'+tr('Tre previsioni sulla diagonale','Three predictions on the diagonal')+'</h2><p>'+tr('Scegli il punto (t, t). A ogni variazione ricalcoliamo i coefficienti sui quattro vertici con etichette di parità.','Choose a point (t, t). Each time a setting changes, we refit the coefficients on the four vertices using their parity labels.')+'</p>')+
+      slider('angle',tr('Angolo θ in gradi','Angle θ in degrees'),0,90,45)+
+      (cluster?'':slider('input',tr('Coordinata t','Coordinate t'),0,100,50)+slider('lambda',tr('Penalità λ sulla somma','Penalty λ on the sum'),1,100,25))+
+      '<div class="actions"><button type="button" class="btn ghost" id="km-first">'+(cluster?tr('Stati identici','Identical states'):tr('Angolo di 30°','Angle of 30°'))+'</button>'+
+      '<button type="button" id="km-last" class="btn">'+(cluster?tr('Stati ortogonali','Orthogonal states'):tr('Vertice A','Vertex A'))+'</button></div>'+
+      '<p class="scala">'+(cluster?tr('Somma delle distanze al quadrato, scala da 0 a 2','Sum of squared distances on a scale from 0 to 2'):tr('Punteggi, scala da 0 a 1','Scores on a scale from 0 to 1'))+'</p>'+
       names.map((name,i)=>'<div class="barra-errore" style="grid-template-columns:5.4em minmax(0,1fr) 5.3em"><span>'+name+'</span>'+
         '<div><i id="km-bar'+i+'" style="background:var(--'+['blue','gold','mint'][i]+')"></i></div>'+
         '<b style="grid-column:3" id="km-val'+i+'"></b></div>').join('')+
       '<p id="km-result" class="risposta" role="status"></p><figcaption>'+
-      (cluster?'Le sette partizioni si distribuiscono in due divisioni per lati, una per diagonali e quattro con un punto isolato. I risultati si riferiscono al kernel esatto.':
-      'Il circuito misura Z ⊗ Z. Il kernel usa le probabilità di ritorno ideali. La regressione sul prodotto del Modulo 18 restituisce t²/2.')+
+      (cluster?tr('Le sette partizioni si distribuiscono in due divisioni per lati, una per diagonali e quattro con un punto isolato. I risultati si riferiscono al kernel esatto.','The seven partitions comprise two edge splits, one diagonal split and four splits with one isolated point. These results use the exact kernel.'):
+      tr('Il circuito misura Z ⊗ Z. Il kernel usa le probabilità di ritorno ideali. La regressione sul prodotto del Modulo 18 restituisce t²/2.','The circuit measures Z ⊗ Z. The kernel uses ideal return probabilities. Product regression from Module 18 gives t²/2.'))+
       '</figcaption></figure>';
   }
   function bindKernel() {
     const g=id=>document.getElementById('km-'+id);
     const cluster=!g('lambda');
-    const fmt=v=>(Math.abs(v)<1e-12?0:v).toLocaleString('it-IT',{maximumFractionDigits:5});
+    const fmt=v=>(Math.abs(v)<1e-12?0:v).toLocaleString(tr('it-IT','en-US'),{maximumFractionDigits:5});
     function read(id,divisor=1) {
       const v=Number(g(id).value)/divisor;
       g(id+'-out').value=fmt(v);
+      g(id).setAttribute('aria-valuetext',fmt(v));
       return v;
     }
     function show(i,value) {
@@ -834,17 +841,17 @@
       if(cluster) {
         const q=1-s;
         show(0,2*(1-q));show(1,2*(1-q*q));show(2,(4*(1-q)+2*(1-q*q))/3);
-        g('result').textContent='Il peso di un lato è '+fmt(q)+' e quello di una diagonale è '+fmt(q*q)+'. '+
-          (angle===0?'Tutte le caratteristiche coincidono. La varianza è nulla e la frazione spiegata è indefinita.':
-          (angle===90?'Tutte le partizioni hanno lo stesso costo. ':'La divisione per lati ha il costo minimo. ')+
-          'La parità spiega il '+fmt(100*s/(4-s))+'% della varianza centrata.');
+        g('result').textContent=tr('Il peso di un lato è ','The edge weight is ')+fmt(q)+tr(' e quello di una diagonale è ',' and the diagonal weight is ')+fmt(q*q)+'. '+
+          (angle===0?tr('Tutte le caratteristiche coincidono. La varianza è nulla e la frazione spiegata è indefinita.','All feature vectors coincide. The variance vanishes and the explained fraction is undefined.'):
+          (angle===90?tr('Tutte le partizioni hanno lo stesso costo. ','All partitions have the same cost. '):tr('La divisione per lati ha il costo minimo. ','The edge partition has the lowest cost. '))+
+          tr('La parità spiega il ','Parity explains ')+fmt(100*s/(4-s))+tr('% della varianza centrata.','% of the centered variance.'));
       } else {
         const t=read('input',100), lam=read('lambda',100), score=Math.sin(t*a)**2, c=1/(s*s+lam);
         show(0,score);show(1,c*s*score);show(2,t*t/2);
-        g('result').textContent='L’autovalore di parità è '+fmt(s*s)+'. I coefficienti sono '+fmt(c)+' volte il vettore delle etichette. '+
-          (a===0?'Entrambi i punteggi sono nulli su tutto il quadrato.':
-          Math.abs(c*s-1)<1e-12?'Il circuito e il kernel concordano in tutto il quadrato.':
-          'Il punteggio del kernel è quello del circuito moltiplicato per '+fmt(c*s)+'.');
+        g('result').textContent=tr('L’autovalore di parità è ','The parity eigenvalue is ')+fmt(s*s)+tr('. I coefficienti sono ','. The coefficients are ')+fmt(c)+tr(' volte il vettore delle etichette. ',' times the label vector. ')+
+          (a===0?tr('Entrambi i punteggi sono nulli su tutto il quadrato.','Both the circuit and kernel scores vanish throughout the square.'):
+          Math.abs(c*s-1)<1e-12?tr('Il circuito e il kernel concordano in tutto il quadrato.','The circuit and kernel agree throughout the square.'):
+          tr('Il punteggio del kernel è quello del circuito moltiplicato per ','The kernel score equals the circuit score multiplied by ')+fmt(c*s)+'.');
       }
     }
     g('angle').oninput=update;
@@ -863,36 +870,37 @@
     const slider=(id,desc,max,start)=>'<label for="vq-'+id+'">'+desc+
       '<output id="vq-'+id+'-out" for="vq-'+id+'"></output></label>'+
       '<input type="range" id="vq-'+id+'" min="0" max="'+max+'" step="1" value="'+start+'">';
-    const names=policy?['Azione 1','Premio','Varianza']:['Inizio','Discesa','Naturale'];
+    const names=policy?[tr('Azione 1','Action 1'),tr('Premio','Reward'),tr('Varianza','Variance')]:[tr('Inizio','Initial'),tr('Discesa','Ordinary'),tr('Naturale','Natural')];
     return '<figure id="vq-panel" class="wave codice rumore">'+
-      '<div class="stat"><span class="blue">M20 / '+(policy?'POLITICA':'GRADIENTE')+'</span>'+
-      '<button type="button" id="vq-reset">Ripristina ↺</button></div>'+
-      (policy?'<h2>Due azioni e un premio</h2><p>L’azione 0 riceve un premio con probabilità 0,2 e l’azione 1 con probabilità 0,8. Varia il riferimento b per osservare la dispersione delle stime REINFORCE.</p>':
-      '<h2>Un passo sui quattro vertici</h2><p>Confronta le perdite dopo un passo ordinario e uno naturale, a partire dallo stesso angolo. La metrica del parametro condiviso vale 1/2.</p>')+
-      slider('angle','Angolo θ in gradi',180,policy?60:45)+
-      (policy?slider('epsilon','Esplorazione ε',100,0)+slider('base','Riferimento b',100,35):
-      slider('eta','Passo η',400,20))+
-      '<div class="actions"><button type="button" id="vq-first" class="btn ghost">'+(policy?'Politica ferma a 0°':'Passo η = 4')+'</button>'+
-      '<button type="button" id="vq-last" class="btn">'+(policy?'Riferimento ottimo':'Minimo a 90°')+'</button></div>'+
-      '<p class="scala">'+(policy?'Probabilità dell’azione 1, premio medio e varianza del gradiente, scala da 0 a 1':'Perdita media sui quattro vertici, scala da 0 a 0,5')+'</p>'+
+      '<div class="stat"><span class="blue">M20 / '+(policy?tr('POLITICA','POLICY'):tr('GRADIENTE','GRADIENT'))+'</span>'+
+      '<button type="button" id="vq-reset">'+tr('Ripristina ↺','Reset ↺')+'</button></div>'+
+      (policy?'<h2>'+tr('Due azioni e un premio','Two actions and a reward')+'</h2><p>'+tr('L’azione 0 riceve un premio con probabilità 0,2 e l’azione 1 con probabilità 0,8. Varia il riferimento b per osservare la dispersione delle stime REINFORCE.','Action 0 earns a reward with probability 0.2 and action 1 with probability 0.8. Vary the baseline b to see how it affects the spread of REINFORCE estimates.')+'</p>':
+      '<h2>'+tr('Un passo sui quattro vertici','One step on the four vertices')+'</h2><p>'+tr('Confronta le perdite dopo un passo ordinario e uno naturale, a partire dallo stesso angolo. La metrica del parametro condiviso vale 1/2.','Compare the losses after an ordinary gradient step and a natural gradient step from the same angle. The metric for the shared parameter is 1/2.')+'</p>')+
+      slider('angle',tr('Angolo θ in gradi','Angle θ in degrees'),180,policy?60:45)+
+      (policy?slider('epsilon',tr('Esplorazione ε','Exploration ε'),100,0)+slider('base',tr('Riferimento b','Baseline b'),100,35):
+      slider('eta',tr('Passo η','Step size η'),400,20))+
+      '<div class="actions"><button type="button" id="vq-first" class="btn ghost">'+(policy?tr('Politica ferma a 0°','Fix the policy at 0°'):tr('Passo η = 4','Step size η = 4'))+'</button>'+
+      '<button type="button" id="vq-last" class="btn">'+(policy?tr('Riferimento ottimo','Optimal baseline'):tr('Minimo a 90°','Minimum at 90°'))+'</button></div>'+
+      '<p class="scala">'+(policy?tr('Probabilità dell’azione 1, premio medio e varianza del gradiente, scala da 0 a 1','Probability of action 1, mean reward and gradient variance on a scale from 0 to 1'):tr('Perdita media sui quattro vertici, scala da 0 a 0,5','Mean loss over the four vertices on a scale from 0 to 0.5'))+'</p>'+
       names.map((name,i)=>'<div class="barra-errore" style="grid-template-columns:5.4em minmax(0,1fr) 5.3em"><span>'+name+'</span>'+
         '<div><i id="vq-bar'+i+'" style="background:var(--'+['blue','gold','mint'][i]+')"></i></div>'+
         '<b style="grid-column:3" id="vq-val'+i+'"></b></div>').join('')+
       '<p id="vq-result" class="risposta" role="status"></p><figcaption>'+
-      (policy?'L’esplorazione sostituisce la politica con una scelta uniforme in una frazione ε delle prove. Il pulsante sceglie il riferimento migliore sulla griglia dei centesimi.':
-      'I calcoli usano valori medi ideali e derivate rispetto ai radianti. L’angolo aggiornato può uscire dall’intervallo iniziale. La perdita si ripete ogni 180°.')+'</figcaption></figure>';
+      (policy?tr('L’esplorazione sostituisce la politica con una scelta uniforme in una frazione ε delle prove. Il pulsante sceglie il riferimento migliore sulla griglia dei centesimi.','Exploration replaces the policy with a uniform choice in a fraction ε of trials. The button selects the best baseline on a grid with spacing 0.01.'):
+      tr('I calcoli usano valori medi ideali e derivate rispetto ai radianti. L’angolo aggiornato può uscire dall’intervallo iniziale. La perdita si ripete ogni 180°.','The calculations use ideal expectations and derivatives with respect to angles in radians. An update may take the angle outside the initial interval. The loss repeats every 180°.'))+'</figcaption></figure>';
   }
   function bindVariational() {
     const g=id=>document.getElementById('vq-'+id), policy=!!g('base');
-    const fmt=v=>(Math.abs(v)<1e-12?0:v).toLocaleString('it-IT',{maximumFractionDigits:5});
+    const fmt=v=>(Math.abs(v)<1e-12?0:v).toLocaleString(tr('it-IT','en-US'),{maximumFractionDigits:5});
     function read(id,scale=1) {
       const v=Number(g(id).value)/scale;
       g(id+'-out').value=fmt(v);
+      g(id).setAttribute('aria-valuetext',fmt(v));
       return v;
     }
     function show(i,value) {
       g('bar'+i).style.width=(value===null?0:Math.min(100,Math.max(0,value*(policy?100:200))))+'%';
-      g('val'+i).textContent=value===null?'n.d.':fmt(value);
+      g('val'+i).textContent=value===null?tr('n.d.','N/A'):fmt(value);
     }
     function update() {
       const deg=read('angle'),a=deg*Math.PI/180;
@@ -905,17 +913,17 @@
         const variance=supported ? dp**2*((.16+(.2-b)**2)/(1-p)+(.16+(.8-b)**2)/p)-grad**2 : null;
         show(0,p);show(1,j);show(2,variance);
         g('last').disabled=!supported||dp===0;
-        g('result').textContent='La derivata del ritorno è '+fmt(grad)+'. '+
-          (!supported?'Una delle due azioni ha probabilità nulla. La formula logaritmica a due rami non è definita.':
-          dp===0?'La pendenza è nulla per entrambe le probabilità. Qualunque riferimento dà varianza zero.':
-          'Il riferimento di varianza minima è '+fmt(.8-.6*p)+'. Il rimpianto atteso in 100 prove a politica fissa è '+fmt(100*(.8-j))+'.');
+        g('result').textContent=tr('La derivata del ritorno è ','The derivative of the return is ')+fmt(grad)+'. '+
+          (!supported?tr('Una delle due azioni ha probabilità nulla. La formula logaritmica a due rami non è definita.','One action has zero probability. The two-branch log-derivative formula is undefined.'):
+          dp===0?tr('La pendenza è nulla per entrambe le probabilità. Qualunque riferimento dà varianza zero.','Both probabilities have zero slope. Every baseline gives zero variance.'):
+          tr('Il riferimento di varianza minima è ','The minimum-variance baseline is ')+fmt(.8-.6*p)+tr('. Il rimpianto atteso in 100 prove a politica fissa è ','. Expected regret over 100 trials with the policy held fixed is ')+fmt(100*(.8-j))+'.');
       }else{
         const eta=read('eta',100), score=Math.sin(a)**2;
         const df=deg%90===0?0:Math.sin(2*a);
         const grad=(score-1)*df;
         const ordinary=a-eta*grad, natural=a-2*eta*grad;
         [a,ordinary,natural].forEach((t,i)=>show(i,.5*Math.cos(t)**4));
-        g('result').textContent='In A il punteggio è '+fmt(score)+'. Le porte contribuiscono ciascuna per '+fmt(df/2)+' alla sua derivata. La derivata della perdita è '+fmt(grad)+'. Gli angoli dopo il passo ordinario e quello naturale sono '+fmt(ordinary)+' e '+fmt(natural)+' radianti.';
+        g('result').textContent=tr('In A il punteggio è ','At A the score is ')+fmt(score)+tr('. Le porte contribuiscono ciascuna per ','. Each gate contributes ')+fmt(df/2)+tr(' alla sua derivata. La derivata della perdita è ',' to its derivative. The loss derivative is ')+fmt(grad)+tr('. Gli angoli dopo il passo ordinario e quello naturale sono ','. The ordinary and natural steps give respective angles of ')+fmt(ordinary)+tr(' e ',' and ')+fmt(natural)+tr(' radianti.',' radians.');
       }
     }
     g('angle').oninput=update;
@@ -944,27 +952,27 @@
     const slider=(id,desc,min,max,start)=>'<label for="gp-'+id+'">'+desc+
       '<output id="gp-'+id+'-out" for="gp-'+id+'"></output></label>'+
       '<input type="range" id="gp-'+id+'" min="'+min+'" max="'+max+'" step="1" value="'+start+'">';
-    const names=iris?['Accuratezza','Precisione','Richiamo']:['Angoli','Misure'];
+    const names=iris?[tr('Accuratezza','Accuracy'),tr('Precisione','Precision'),tr('Richiamo','Recall')]:[tr('Angoli','Angles'),tr('Misure','Shots')];
     return '<figure id="gp-panel" class="wave codice rumore">'+
-      '<div class="stat"><span class="blue">M21 / '+(iris?'IRIS':'GRADIENTE')+'</span>'+
-      '<button type="button" id="gp-reset">Ripristina ↺</button></div>'+
-      (iris?'<h2>Una soglia per le due specie</h2><p>Il kernel assegna un fiore a virginica se il suo punteggio supera la soglia. Segui come cambiano le decisioni sui venti fiori del test, dieci per specie.</p>'+
-      slider('cut','Soglia sul punteggio',-60,40,0):
-      '<h2>La varianza del gradiente di parità</h2><p>Ogni qubit ruota di un angolo indipendente e uniforme su un periodo. Stimiamo la derivata rispetto al primo angolo ripetendo S volte ciascuno dei due circuiti traslati.</p>'+
-      slider('n','Qubit n',2,14,8)+slider('s','Misure per circuito S',1,8192,400))+
-      '<div class="actions"><button type="button" id="gp-first" class="btn ghost">'+(iris?'Soglia −0,30':'12 qubit e 400 misure')+'</button>'+
-      '<button type="button" id="gp-last" class="btn">'+(iris?'Soglia −0,40':'Porta il rapporto sotto 1')+'</button></div>'+
-      '<p class="scala">'+(iris?'Percentuali sul test. La classe positiva è virginica.':'Quote percentuali della varianza totale della stima.')+'</p>'+
+      '<div class="stat"><span class="blue">M21 / '+(iris?'IRIS':tr('GRADIENTE','GRADIENT'))+'</span>'+
+      '<button type="button" id="gp-reset">'+tr('Ripristina ↺','Reset ↺')+'</button></div>'+
+      (iris?'<h2>'+tr('Una soglia per le due specie','A threshold for two species')+'</h2><p>'+tr('Il kernel assegna un fiore a virginica se il suo punteggio supera la soglia. Segui come cambiano le decisioni sui venti fiori del test, dieci per specie.','The kernel assigns a flower to virginica when its score exceeds the threshold. Follow the decisions on the twenty test flowers, ten of each species.')+'</p>'+
+      slider('cut',tr('Soglia sul punteggio','Score threshold'),-60,40,0):
+      '<h2>'+tr('La varianza del gradiente di parità','Variance of the parity gradient')+'</h2><p>'+tr('Ogni qubit ruota di un angolo indipendente e uniforme su un periodo. Stimiamo la derivata rispetto al primo angolo ripetendo S volte ciascuno dei due circuiti traslati.','Each qubit rotates through an independent angle drawn uniformly over one period. To estimate the derivative with respect to the first angle, we run each of the two shifted circuits S times.')+'</p>'+
+      slider('n',tr('Qubit n','Qubits n'),2,14,8)+slider('s',tr('Misure per circuito S','Shots per circuit S'),1,8192,400))+
+      '<div class="actions"><button type="button" id="gp-first" class="btn ghost">'+(iris?tr('Soglia −0,30','Threshold −0.30'):tr('12 qubit e 400 misure','12 qubits and 400 shots'))+'</button>'+
+      '<button type="button" id="gp-last" class="btn">'+(iris?tr('Soglia −0,40','Threshold −0.40'):tr('Porta il rapporto sotto 1','Bring the ratio below 1'))+'</button></div>'+
+      '<p class="scala">'+(iris?tr('Percentuali sul test. La classe positiva è virginica.','Test percentages with virginica as the positive class.'):tr('Quote percentuali della varianza totale della stima.','Percentage contributions to the total variance of the estimate.'))+'</p>'+
       names.map((name,i)=>'<div class="barra-errore" style="grid-template-columns:6.4em minmax(0,1fr) 5em"><span>'+name+'</span>'+
         '<div><i id="gp-bar'+i+'" style="background:var(--'+['blue','gold','mint'][i]+')"></i></div>'+
         '<b style="grid-column:3" id="gp-val'+i+'"></b></div>').join('')+
       '<p id="gp-result" class="risposta" role="status"></p><figcaption>'+
-      (iris?'La soglia prevista dal protocollo è zero. Le altre soglie servono a esplorare il test. Per valutare una soglia scelta qui occorrerebbe un nuovo campione indipendente.':
-      'Il rapporto fra la varianza dovuta alle misure e quella dovuta agli angoli vale (2ⁿ − 1)/(2S). Il secondo pulsante imposta il minimo numero intero di prove che lo porta sotto uno.')+'</figcaption></figure>';
+      (iris?tr('La soglia prevista dal protocollo è zero. Le altre soglie servono a esplorare il test. Per valutare una soglia scelta qui occorrerebbe un nuovo campione indipendente.','The protocol sets the threshold at zero. Other thresholds let us explore the test data. Evaluating a threshold chosen here would require a new independent sample.'):
+      tr('Il rapporto fra la varianza dovuta alle misure e quella dovuta agli angoli vale (2ⁿ − 1)/(2S). Il secondo pulsante imposta il minimo numero intero di prove che lo porta sotto uno.','The ratio of measurement variance to initialization variance is (2ⁿ − 1)/(2S). The second button sets the smallest integer shot count that brings the ratio below one.'))+'</figcaption></figure>';
   }
   function bindTrainability() {
     const g=id=>document.getElementById('gp-'+id), iris=!!g('cut');
-    const fmt=(v,k=7)=>v.toLocaleString('it-IT',{maximumFractionDigits:k});
+    const fmt=(v,k=7)=>v.toLocaleString(tr('it-IT','en-US'),{maximumFractionDigits:k});
     // Modulo 21, pp. 99–111. Kernel scores in test order, versicolor first.
     const scores=[-0.6658705043080317, -0.38311351881696964, -0.3329682379900962, -1.1253499846062596, -1.0200152384614398, -1.5108832756120592, -1.074956403301428, -0.9285030365287525, -0.8935499658323351, -1.2488413985174702, 2.565287498483741, 0.4195567661940345, 0.9608145946653508, 0.2911669072769314, 0.6044453107043637, 1.997872145904978, 1.1391492569033517, -0.2742855596919753, 0.9418407364923382, 2.454382967923266];
     function read(id,scale=1) {
@@ -985,13 +993,13 @@
         show(0,(tp+10-fp)/20);
         show(1,tp/(tp+fp));
         show(2,tp/10);
-        g('result').textContent='Veri positivi '+tp+', falsi positivi '+fp+', veri negativi '+(10-fp)+', falsi negativi '+(10-tp)+'. Il fiore 101, con punteggio −0,27429 circa, viene classificato come '+(scores[17]>cut?'virginica.':'versicolor.');
+        g('result').textContent=tr('Veri positivi ','True positives ')+tp+tr(', falsi positivi ',', false positives ')+fp+tr(', veri negativi ',', true negatives ')+(10-fp)+tr(', falsi negativi ',', false negatives ')+(10-tp)+tr('. Il fiore 101, con punteggio −0,27429 circa, viene classificato come ','. Flower 101, with a score of about −0.27429, is classified as ')+(scores[17]>cut?'virginica.':'versicolor.');
       }else{
         const n=read('n'), s=read('s');
         const v=2**(-n), w=(1-v)/(2*s);
         show(0,v/(v+w));
         show(1,w/(v+w));
-        g('result').textContent='La varianza fra inizializzazioni è '+fmt(v)+'. Le misure aggiungono in media '+fmt(w)+', per un totale di '+fmt(v+w)+'. Il rapporto vale '+fmt(w/v,5)+'. Per queste due serie servono '+fmt(2*s)+' preparazioni.';
+        g('result').textContent=tr('La varianza fra inizializzazioni è ','The variance across initializations is ')+fmt(v)+tr('. Le misure aggiungono in media ','. Measurements add an average of ')+fmt(w)+tr(', per un totale di ',', giving a total of ')+fmt(v+w)+tr('. Il rapporto vale ','. The ratio is ')+fmt(w/v,5)+tr('. Per queste due serie servono ','. The two sets of shots require ')+fmt(2*s)+tr(' preparazioni.',' preparations.');
       }
     }
     if(iris)g('cut').oninput=update;
@@ -1016,33 +1024,33 @@
 
 
   function processPanel(phase) {
-    const labels=phase?['P(+)','P(A | +)','P(A | −)']:['Locale','Ideale','Diretta','Corretta'];
+    const labels=phase?['P(+)','P(A | +)','P(A | −)']:[tr('Locale','Local'),tr('Ideale','Ideal'),tr('Diretta','Direct'),tr('Corretta','Corrected')];
     function range(key,label,min,max,step,value) {
       return '<label for="qp-'+key+'">'+label+'<output id="qp-out-'+key+'" for="qp-'+key+'"></output></label>'+
         '<input type="range" id="qp-'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'">';
     }
     return '<figure id="qp-panel" class="wave codice rumore">'+
-      '<div class="stat"><span class="blue">M24 / '+(phase?'STIMA DELLA FREQUENZA':'CANALE DI PAULI')+'</span>'+
-      '<button type="button" id="qp-reset">Ripristina ↺</button></div>'+
-      (phase?'<h2>La prossima misura della rotazione</h2><p>Le frequenze candidate sono π/3 per A e 2π/3 per B, in radianti per unità di tempo. Prepariamo lo stato più. Al tempo due proviamo a misurare prima X e poi Y su due preparazioni distinte, partendo ogni volta dalla stessa probabilità di A.</p>'+
-        range('time','Tempo di evoluzione',1,3,1,2)+range('prior','Probabilità iniziale di A',1,99,1,90)+
-        '<div class="actions"><button type="button" id="qp-axis" class="btn ghost">Misura X</button></div>':
-        '<h2>La precisione della stima di p<sub>Z</sub></h2><p>I pesi di I, X, Y e Z sono 0,70, 0,15, 0,05 e 0,10. Ripartiamo gli usi in tre gruppi uguali per le sonde locali. Ogni coppia di Bell attraversa il canale con un solo qubit, mentre il riferimento può subire un errore Z indipendente.</p>'+
-        range('total','Usi del canale',300,6000,300,1200)+range('noise','Errore di memoria',0,45,1,3)+
-        '<div class="actions"><button type="button" id="qp-clear" class="btn ghost">Azzera il rumore</button></div>')+
+      '<div class="stat"><span class="blue">M24 / '+(phase?tr('STIMA DELLA FREQUENZA','FREQUENCY ESTIMATION'):tr('CANALE DI PAULI','PAULI CHANNEL'))+'</span>'+
+      '<button type="button" id="qp-reset">'+tr('Ripristina ↺','Reset ↺')+'</button></div>'+
+      (phase?'<h2>'+tr('La prossima misura della rotazione','The next measurement of the rotation')+'</h2><p>'+tr('Le frequenze candidate sono π/3 per A e 2π/3 per B, in radianti per unità di tempo. Prepariamo lo stato più. Al tempo due proviamo a misurare prima X e poi Y su due preparazioni distinte, partendo ogni volta dalla stessa probabilità di A.','The candidate frequencies are π/3 for A and 2π/3 for B in radians per unit time. Prepare the plus state. At time two, compare X and Y measurements on separate preparations, starting from the same prior probability of A.')+'</p>'+
+        range('time',tr('Tempo di evoluzione','Evolution time'),1,3,1,2)+range('prior',tr('Probabilità iniziale di A','Prior probability of A'),1,99,1,90)+
+        '<div class="actions"><button type="button" id="qp-axis" class="btn ghost">'+tr('Misura X','Measure X')+'</button></div>':
+        '<h2>'+tr('La precisione della stima di p','Precision of the estimate of p')+'<sub>Z</sub></h2><p>'+tr('I pesi di I, X, Y e Z sono 0,70, 0,15, 0,05 e 0,10. Ripartiamo gli usi in tre gruppi uguali per le sonde locali. Ogni coppia di Bell attraversa il canale con un solo qubit, mentre il riferimento può subire un errore Z indipendente.','The weights of I, X, Y and Z are 0.70, 0.15, 0.05 and 0.10. Local probes divide the channel uses into three equal groups. One qubit of each Bell pair traverses the channel while the reference may undergo an independent Z error.')+'</p>'+
+        range('total',tr('Usi del canale','Channel uses'),300,6000,300,1200)+range('noise',tr('Errore di memoria','Memory error'),0,45,1,3)+
+        '<div class="actions"><button type="button" id="qp-clear" class="btn ghost">'+tr('Azzera il rumore','Remove noise')+'</button></div>')+
       '<p class="scala" id="qp-scale"></p>'+
       labels.map((label,i)=>'<div class="barra-errore" style="grid-template-columns:5em minmax(0,1fr) 5.2em">'+
         '<span>'+label+'</span><div><i id="qp-bar'+i+'" style="background:var(--'+['blue','gold','fg','mint'][i]+')"></i></div>'+
         '<b style="grid-column:3" id="qp-val'+i+'"></b></div>').join('')+
       '<p class="risposta" role="status" id="qp-result"></p><figcaption>'+
-      (phase?'La prima barra dà la probabilità di un segno positivo. Le altre due danno il peso di A dopo ciascuno dei due possibili esiti. Il simulatore confronta singole misure alternative.':
-       'Le barre indicano la radice dell’errore quadratico medio rispetto a 0,10. Le ultime due usano la stessa memoria rumorosa. La correzione presuppone che la probabilità di errore sia nota. La pagina 52 tratta il costo di stimarla.')+
+      (phase?tr('La prima barra dà la probabilità di un segno positivo. Le altre due danno il peso di A dopo ciascuno dei due possibili esiti. Il simulatore confronta singole misure alternative.','The first bar gives the probability of a positive sign. The other two give the posterior probability of A for each possible outcome. The simulation compares alternative single measurements.'):
+       tr('Le barre indicano la radice dell’errore quadratico medio rispetto a 0,10. Le ultime due usano la stessa memoria rumorosa. La correzione presuppone che la probabilità di errore sia nota. La pagina 52 tratta il costo di stimarla.','The bars show the root mean squared error relative to 0.10. The last two use the same noisy memory. Correction assumes that the error probability is known. Page 52 examines the cost of estimating it.'))+
       '</figcaption></figure>';
   }
 
   function bindProcessPanel() {
     const g=id=>document.getElementById('qp-'+id), phase=!!g('time');
-    const fmt=(v,k=5)=>v.toLocaleString('it-IT',{maximumFractionDigits:k});
+    const fmt=(v,k=5)=>v.toLocaleString(tr('it-IT','en-US'),{maximumFractionDigits:k});
     const keys=phase?['time','prior']:['total','noise'];
     let axis='Y';
     function update() {
@@ -1059,20 +1067,21 @@
         // Both outcomes have positive probability on this grid with 0 < r < 1.
         values=[pos,r*a/pos,r*(1-a)/neg];
         scale=1;
-        g('axis').textContent=axis==='Y'?'Misura X':'Misura Y';
-        g('scale').textContent='Misura di '+axis+' al tempo '+n+'. Probabilità da 0 a 1.';
+        g('axis').dataset.axis=axis;
+        g('axis').textContent=axis==='Y'?tr('Misura X','Measure X'):tr('Misura Y','Measure Y');
+        g('scale').textContent=tr('Misura di ','Measuring ')+axis+tr(' al tempo ',' at time ')+n+tr('. Probabilità da 0 a 1.','. Probabilities range from 0 to 1.');
         g('result').textContent='P(+ | A) = '+fmt(a)+'. P(+ | B) = '+fmt(b)+'. '+
-          (Math.abs(a-b)<1e-12?'Entrambi gli esiti lasciano invariato il peso di A.':
-           Math.abs(a-b)>.999999?'Ogni segno identifica una delle due frequenze.':
-           'Un segno positivo favorisce '+(a>b?'A':'B')+'. Un segno negativo favorisce '+(a>b?'B':'A')+'.');
+          (Math.abs(a-b)<1e-12?tr('Entrambi gli esiti lasciano invariato il peso di A.','Either outcome leaves the probability of A unchanged.'):
+           Math.abs(a-b)>.999999?tr('Ogni segno identifica una delle due frequenze.','Each sign identifies one of the two frequencies.'):
+           tr('Un segno positivo favorisce ','A positive sign favors ')+(a>b?'A':'B')+tr('. Un segno negativo favorisce ','. A negative sign favors ')+(a>b?'B':'A')+'.');
       } else {
         const z=.10+.60*r, identity=.70-.60*r;
         const variance=((1-r)**2*z+r*r*identity)/(1-2*r)**2-.01;
         values=[.35625/n,.09/n,z*(1-z)/n+(.60*r)**2,variance/n].map(Math.sqrt);
         scale=Math.ceil(Math.max(...values)*100)/100;
-        g('scale').textContent='RMSE teorico, scala da 0 a '+fmt(scale)+'.';
-        g('result').textContent='Frequenza attesa di Z = '+fmt(z)+'. Distorsione diretta = '+fmt(.60*r)+'. '+
-          'Fra la stima corretta e quella locale è più precisa '+(values[3]<values[0]?'la corretta.':'la locale.');
+        g('scale').textContent=tr('RMSE teorico, scala da 0 a ','Theoretical RMSE on a scale from 0 to ')+fmt(scale)+'.';
+        g('result').textContent=tr('Frequenza attesa di Z = ','Expected Z frequency = ')+fmt(z)+tr('. Distorsione diretta = ','. Bias of the direct estimate = ')+fmt(.60*r)+'. '+
+          tr('Fra la stima corretta e quella locale è più precisa ','The more precise of the corrected and local estimates is ')+(values[3]<values[0]?tr('la corretta.','the corrected one.'):tr('la locale.','the local one.'));
       }
       values.forEach((v,i)=>{
         g('bar'+i).style.width=(100*v/scale)+'%';
@@ -1093,32 +1102,32 @@
 
 
   function statePanel(spins) {
-    const labels=spins?['Miscela','Prodotto','Media']:['Solo XX','Tre basi','Ombra'];
+    const labels=spins?[tr('Miscela','Mixture'),tr('Prodotto','Product'),tr('Media','Mean')]:[tr('Solo XX','XX only'),tr('Tre basi','Three bases'),tr('Ombra','Shadow')];
     function slider(id,title,max,step,v,min=0) {
       return '<label for="qs-'+id+'">'+title+'<output id="qs-out-'+id+'" for="qs-'+id+'"></output></label>'+
         '<input type="range" id="qs-'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'">';
     }
     return '<figure id="qs-panel" class="wave codice rumore">'+
-      '<div class="stat"><span class="blue">M23 / '+(spins?'QUATTRO SPIN':'STIMA DI XX')+'</span>'+
-      '<button type="button" id="qs-reset">Ripristina ↺</button></div>'+
-      (spins?'<h2>La scelta delle basi per riconoscere tre sorgenti</h2><p>Le sorgenti sono equiprobabili. Un disaccordo in Z identifica il prodotto di quattro stati più. Una parità negativa in X identifica la miscela. Negli altri casi si sceglie GHZ.</p>'+
-        slider('total','Copie disponibili',20,1,4,1)+slider('z','Copie misurate in Z',4,1,1):
-        '<h2>La precisione della stima di XX</h2><p>La sorgente emette Φ⁻ con probabilità p e Φ⁺ negli altri casi. Confronta la dispersione delle medie quando tutte le copie, un terzo delle copie o una frazione casuale servono a stimare XX.</p>'+
-        slider('total','Copie disponibili',9000,90,900,90)+slider('p','Probabilità p',100,1,10))+
-      '<div class="actions"><button type="button" id="qs-try" class="btn ghost">'+(spins?'Minimizza il rischio':'Miscela uniforme')+'</button></div>'+
-      '<p class="scala">'+(spins?'Probabilità di errore, da 0 a 100%. Per GHZ la regola è sempre corretta.':'Errore standard della media, da 0 a 0,32.')+'</p>'+
+      '<div class="stat"><span class="blue">M23 / '+(spins?tr('QUATTRO SPIN','FOUR SPINS'):tr('STIMA DI XX','ESTIMATING XX'))+'</span>'+
+      '<button type="button" id="qs-reset">'+tr('Ripristina ↺','Reset ↺')+'</button></div>'+
+      (spins?'<h2>'+tr('La scelta delle basi per riconoscere tre sorgenti','Choosing bases to distinguish three sources')+'</h2><p>'+tr('Le sorgenti sono equiprobabili. Un disaccordo in Z identifica il prodotto di quattro stati più. Una parità negativa in X identifica la miscela. Negli altri casi si sceglie GHZ.','The sources are equally likely. A mismatch in Z identifies the product of four plus states. Negative X parity identifies the mixture. In all other cases choose GHZ.')+'</p>'+
+        slider('total',tr('Copie disponibili','Available copies'),20,1,4,1)+slider('z',tr('Copie misurate in Z','Copies measured in Z'),4,1,1):
+        '<h2>'+tr('La precisione della stima di XX','Precision of the XX estimate')+'</h2><p>'+tr('La sorgente emette Φ⁻ con probabilità p e Φ⁺ negli altri casi. Confronta la dispersione delle medie quando tutte le copie, un terzo delle copie o una frazione casuale servono a stimare XX.','The source emits Φ⁻ with probability p and Φ⁺ otherwise. Compare the spread of the means when all copies, one third of them or a random fraction contribute to estimating XX.')+'</p>'+
+        slider('total',tr('Copie disponibili','Available copies'),9000,90,900,90)+slider('p',tr('Probabilità p','Probability p'),100,1,10))+
+      '<div class="actions"><button type="button" id="qs-try" class="btn ghost">'+(spins?tr('Minimizza il rischio','Minimize risk'):tr('Miscela uniforme','Equal mixture'))+'</button></div>'+
+      '<p class="scala">'+(spins?tr('Probabilità di errore, da 0 a 100%. Per GHZ la regola è sempre corretta.','Error probability from 0 to 100%. The rule always identifies GHZ correctly when GHZ is the source.'):tr('Errore standard della media, da 0 a 0,32.','Standard error of the mean from 0 to 0.32.'))+'</p>'+
       labels.map((name,i)=>'<div class="barra-errore" style="grid-template-columns:5em minmax(0,1fr) 5.5em"><span>'+name+'</span>'+
         '<div><i id="qs-bar'+i+'" style="background:var(--'+['blue','gold','mint'][i]+')"></i></div>'+
         '<b style="grid-column:3" id="qs-val'+i+'"></b></div>').join('')+
       '<p id="qs-result" class="risposta" role="status"></p><figcaption>'+
-      (spins?'Per k copie in Z e ℓ copie in X le probabilità di confondere la miscela e il prodotto con GHZ sono rispettivamente 2⁻ˡ e 8⁻ᵏ. Il rischio medio comprende tutte e tre le sorgenti.':
-       'Le tre barre usano varianze teoriche. Nelle basi locali casuali ogni riga XX contribuisce con nove volte il prodotto dei segni. Le altre righe contribuiscono con zero e restano disponibili per stime diverse.')+
+      (spins?tr('Per k copie in Z e ℓ copie in X le probabilità di confondere la miscela e il prodotto con GHZ sono rispettivamente 2⁻ˡ e 8⁻ᵏ. Il rischio medio comprende tutte e tre le sorgenti.','For k copies in Z and ℓ copies in X, the probabilities of mistaking the mixture and the product state for GHZ are 2⁻ˡ and 8⁻ᵏ, respectively. Mean risk covers all three sources.'):
+       tr('Le tre barre usano varianze teoriche. Nelle basi locali casuali ogni riga XX contribuisce con nove volte il prodotto dei segni. Le altre righe contribuiscono con zero e restano disponibili per stime diverse.','All bars use theoretical variances. With random local bases, each XX row contributes nine times the product of the signs. Other rows contribute zero and remain available for other estimates.'))+
       '</figcaption></figure>';
   }
 
   function bindStatePanel() {
     const g=id=>document.getElementById('qs-'+id), spins=!!g('z'), id=spins?'z':'p';
-    const fmt=(v,k=5)=>v.toLocaleString('it-IT',{maximumFractionDigits:k});
+    const fmt=(v,k=5)=>v.toLocaleString(tr('it-IT','en-US'),{maximumFractionDigits:k});
     const risk=(n,k)=>(2**(k-n)+8**(-k))/3;
     function update() {
       const n=Number(g('total').value);
@@ -1132,10 +1141,10 @@
       }
       values.forEach((v,i)=>{
         g('bar'+i).style.width=(100*v/(spins?1:.32))+'%';
-        g('val'+i).textContent=spins?(v>0&&v<.000001?'<0,0001%':fmt(100*v,4)+'%'):fmt(v);
+        g('val'+i).textContent=spins?(v>0&&v<.000001?tr('<0,0001%','<0.0001%'):fmt(100*v,4)+'%'):fmt(v);
       });
-      g('result').textContent=spins?'Copie in Z = '+k+'. Copie in X = '+(n-k)+'. Successo medio = '+fmt(100*(1-values[2]),4)+'%.':
-        'Media di XX = '+fmt(m)+'. Con tre basi si usano '+(n/3)+' coppie XX. Con le basi casuali se ne attendono '+(n/9)+'.';
+      g('result').textContent=spins?tr('Copie in Z = ','Copies in Z = ')+k+tr('. Copie in X = ','. Copies in X = ')+(n-k)+tr('. Successo medio = ','. Mean success = ')+fmt(100*(1-values[2]),4)+'%.':
+        tr('Media di XX = ','Mean XX = ')+fmt(m)+tr('. Con tre basi si usano ','. With three bases we use ')+(n/3)+tr(' coppie XX. Con le basi casuali se ne attendono ',' XX pairs. With random bases we expect ')+(n/9)+'.';
     }
     g('total').oninput=g(id).oninput=update;
     g('reset').onclick=()=>{g('total').value=spins?4:900;g(id).value=spins?1:10;update()};
@@ -1153,27 +1162,27 @@
 
 
   function bornPanel(compare) {
-    const names=compare?['Base Z','Parità X','Base X','Inversa','Ottima']:['00','01','10','11'];
+    const names=compare?[tr('Base Z','Z basis'),tr('Parità X','X parity'),tr('Base X','X basis'),tr('Inversa','Inverse'),tr('Ottima','Optimal')]:['00','01','10','11'];
     return '<figure id="bm-panel" class="wave codice rumore">'+
-      '<div class="stat"><span class="blue">M22 / '+(compare?'MISURA':'GENERATORE')+'</span>'+
-      '<button type="button" id="bm-reset">Ripristina ↺</button></div>'+
-      (compare?'<h2>Lo stato puro e la miscela</h2><p>Le sorgenti sono equiprobabili e si dispone di una copia. Il circuito prepara lo stato puro con ampiezze reali non negative. La miscela estrae una stringa con le stesse probabilità nella base di calcolo.</p>':
-      '<h2>Le quattro probabilità del circuito</h2><p>Il primo bit è equo. La CNOT copia il primo bit sul secondo se il secondo era zero, lo inverte altrimenti. Varia la probabilità di inversione e confronta le frequenze con quelle dell’archivio.</p>')+
-      '<label for="bm-q">Probabilità di inversione q<output id="bm-out" for="bm-q"></output></label>'+
+      '<div class="stat"><span class="blue">M22 / '+(compare?tr('MISURA','READOUT'):tr('GENERATORE','GENERATOR'))+'</span>'+
+      '<button type="button" id="bm-reset">'+tr('Ripristina ↺','Reset ↺')+'</button></div>'+
+      (compare?'<h2>'+tr('Lo stato puro e la miscela','The pure state and the mixture')+'</h2><p>'+tr('Le sorgenti sono equiprobabili e si dispone di una copia. Il circuito prepara lo stato puro con ampiezze reali non negative. La miscela estrae una stringa con le stesse probabilità nella base di calcolo.','We receive one copy from two equally likely sources. The circuit prepares a pure state with nonnegative real amplitudes. The mixture draws a string with the same computational-basis probabilities.')+'</p>':
+      '<h2>'+tr('Le quattro probabilità del circuito','The four circuit probabilities')+'</h2><p>'+tr('Il primo bit è equo. La CNOT copia il primo bit sul secondo se il secondo era zero, lo inverte altrimenti. Varia la probabilità di inversione e confronta le frequenze con quelle dell’archivio.','The first bit is fair. The CNOT writes a copy of the first bit on the second wire if the second bit was zero and its complement otherwise. Vary the flip probability and compare the frequencies with the data.')+'</p>')+
+      '<label for="bm-q">'+tr('Probabilità di inversione q','Flip probability q')+'<output id="bm-out" for="bm-q"></output></label>'+
       '<input type="range" id="bm-q" min="0" max="1000" step="1" value="'+(compare?100:500)+'">'+
-      '<div class="actions"><button type="button" id="bm-first" class="btn ghost">'+(compare?'Stato di Bell':'Primo passo di discesa')+'</button>'+
-      '<button type="button" id="bm-target" class="btn">Archivio con q = 0,10</button></div>'+
-      '<p class="scala">'+(compare?'Probabilità di riconoscere la sorgente, da 0 a 100%.':'Probabilità di ciascuna stringa, da 0 a 100%.')+'</p>'+
+      '<div class="actions"><button type="button" id="bm-first" class="btn ghost">'+(compare?tr('Stato di Bell','Bell state'):tr('Primo passo di discesa','First descent step'))+'</button>'+
+      '<button type="button" id="bm-target" class="btn">'+tr('Archivio con q = 0,10','Data with q = 0.10')+'</button></div>'+
+      '<p class="scala">'+(compare?tr('Probabilità di riconoscere la sorgente, da 0 a 100%.','Probability of identifying the source from 0 to 100%.'):tr('Probabilità di ciascuna stringa, da 0 a 100%.','Probability of each string from 0 to 100%.'))+'</p>'+
       names.map((name,i)=>'<div class="barra-errore" style="grid-template-columns:5em minmax(0,1fr) 5.5em"><span>'+name+'</span>'+
         '<div><i id="bm-bar'+i+'" style="background:var(--'+(compare?['blue','blue','gold','gold','mint'][i]:['blue','gold','gold','blue'][i])+')"></i></div>'+
         '<b style="grid-column:3" id="bm-val'+i+'"></b></div>').join('')+
       '<p id="bm-result" class="risposta" role="status"></p><figcaption>'+
-      (compare?'La parità conserva il solo prodotto dei segni, mentre la lettura completa in base X conserva entrambi i segni. Il circuito inverso riconosce lo stato puro al ritorno in 00. La misura ottima usa il limite di Helstrom.':
-      'La MMD² usa il kernel di uguaglianza. Il primo passo parte sempre da π/2, con passo unitario e derivata esatta. Il cursore arrotonda q al millesimo più vicino.')+'</figcaption></figure>';
+      (compare?tr('La parità conserva il solo prodotto dei segni, mentre la lettura completa in base X conserva entrambi i segni. Il circuito inverso riconosce lo stato puro al ritorno in 00. La misura ottima usa il limite di Helstrom.','Parity retains only the product of the signs, while a full X readout retains both. The inverse circuit selects the pure state on a return to 00. The optimal measurement attains the Helstrom bound.'):
+      tr('La MMD² usa il kernel di uguaglianza. Il primo passo parte sempre da π/2, con passo unitario e derivata esatta. Il cursore arrotonda q al millesimo più vicino.','MMD² uses the equality kernel. The first step always starts at π/2 with unit step size and the exact derivative. The slider rounds q to the nearest thousandth.'))+'</figcaption></figure>';
   }
   function bindBornMachine() {
     const g=id=>document.getElementById('bm-'+id), compare=!!g('bar4');
-    const fmt=(v,k=5)=>v.toLocaleString('it-IT',{maximumFractionDigits:k});
+    const fmt=(v,k=5)=>v.toLocaleString(tr('it-IT','en-US'),{maximumFractionDigits:k});
     function update() {
       const q=Number(g('q').value)/1000, phi=2*Math.asin(Math.sqrt(q));
       g('out').value=fmt(q);
@@ -1187,9 +1196,9 @@
         g('bar'+i).style.width=(100*v)+'%';
         g('val'+i).textContent=fmt(v*100,3)+'%';
       });
-      g('result').textContent='Angolo φ = '+fmt(phi)+' rad. '+(compare?
-        'Per lo stato puro, ++ ha probabilità '+fmt(plus)+' e −− ha probabilità '+fmt(minus)+'. Per la miscela ciascuna coppia ha probabilità 0,25 in base X. Alla lettura −− conviene scegliere '+(minus>.25?'lo stato puro.':'la miscela.'):
-        'Correlazione '+fmt(1-2*q)+'. Distanza di variazione totale '+fmt(Math.abs(q-.1))+'. MMD² = '+fmt((q-.1)**2,6)+'. Il successo ottimo nel distinguere queste stringhe dall’archivio con sorgenti equiprobabili è '+fmt(50*(1+Math.abs(q-.1)))+'%.');
+      g('result').textContent=tr('Angolo φ = ','Angle φ = ')+fmt(phi)+' rad. '+(compare?
+        tr('Per lo stato puro, ++ ha probabilità ','For the pure state, ++ has probability ')+fmt(plus)+tr(' e −− ha probabilità ',' and −− has probability ')+fmt(minus)+tr('. Per la miscela ciascuna coppia ha probabilità 0,25 in base X. Alla lettura −− conviene scegliere ','. For the mixture, each pair has probability 0.25 in the X basis. On reading −− choose ')+(minus>.25?tr('lo stato puro.','the pure state.'):tr('la miscela.','the mixture.')):
+        tr('Correlazione ','Correlation ')+fmt(1-2*q)+tr('. Distanza di variazione totale ','. Total variation distance ')+fmt(Math.abs(q-.1))+'. MMD² = '+fmt((q-.1)**2,6)+tr('. Il successo ottimo nel distinguere queste stringhe dall’archivio con sorgenti equiprobabili è ','. With equal priors, the optimal probability of distinguishing these strings from the data is ')+fmt(50*(1+Math.abs(q-.1)))+'%.');
     }
     function set(v){g('q').value=v;update()}
     g('q').oninput=update;
@@ -1207,26 +1216,26 @@
       '<span>'+title+'</span><div><i style="background:var(--'+(i===1?'gold':'blue')+')" id="enc-bar'+i+'"></i></div>'+
       '<b style="grid-column:3" id="enc-val'+i+'"></b></div>';
     return '<figure id="enc-panel" class="wave codice rumore" data-mode="'+(inverse?'inverse':'phase')+'">'+
-      '<div class="stat"><span class="blue">M18 / '+(inverse?'HHL':'AMPIEZZE')+'</span>'+
-      '<button type="button" id="enc-reset">Ripristina ↺</button></div>'+
-      (inverse?'<h2>Il ramo di successo di HHL</h2><p>Risolviamo il sistema diagonale con autovalori 4 e 1 e termine noto (1, b)ᵀ. L’indicatore seleziona la soluzione.</p>'+
-        slider('b','Seconda componente b',-4,4,1)+slider('c','Costante C in centesimi',1,100,100)+
-        '<div class="actions"><button type="button" class="btn ghost" id="enc-half">Imposta C = 0,5</button><button type="button" class="btn" id="enc-neg">Inverti b</button></div>'+
-        '<p class="scala">Probabilità esatte nel circuito ideale</p>'+
-        bar(0,'Successo')+bar(1,'P(0 | succ.)')+bar(2,'P(1 | succ.)'):
-        '<h2>La fase relativa e la misura</h2><p>Il vettore di partenza è s · (3, 4e<sup>iφ</sup>)ᵀ. Confronta le probabilità degli esiti positivi di X, Y e Z dopo la normalizzazione.</p>'+
-        slider('s','Scala s',1,10,1)+slider('angle','Fase φ in gradi',-180,180,0)+
-        '<div class="actions"><button type="button" class="btn ghost" id="enc-imag">Fase di 90°</button><button type="button" class="btn" id="enc-sign">Fase di 180°</button></div>'+
-        '<p class="scala">Probabilità dell’esito +1 nelle tre basi</p>'+
+      '<div class="stat"><span class="blue">M18 / '+(inverse?'HHL':tr('AMPIEZZE','AMPLITUDES'))+'</span>'+
+      '<button type="button" id="enc-reset">'+tr('Ripristina ↺','Reset ↺')+'</button></div>'+
+      (inverse?'<h2>'+tr('Il ramo di successo di HHL','The success branch of HHL')+'</h2><p>'+tr('Risolviamo il sistema diagonale con autovalori 4 e 1 e termine noto (1, b)ᵀ. L’indicatore seleziona la soluzione.','We solve a diagonal system with eigenvalues 4 and 1 and right-hand side (1, b)ᵀ. The flag selects the solution.')+'</p>'+
+        slider('b',tr('Seconda componente b','Second component b'),-4,4,1)+slider('c',tr('Costante C in centesimi','Constant C in hundredths'),1,100,100)+
+        '<div class="actions"><button type="button" class="btn ghost" id="enc-half">'+tr('Imposta C = 0,5','Set C = 0.5')+'</button><button type="button" class="btn" id="enc-neg">'+tr('Inverti b','Reverse the sign of b')+'</button></div>'+
+        '<p class="scala">'+tr('Probabilità esatte nel circuito ideale','Exact probabilities in the ideal circuit')+'</p>'+
+        bar(0,tr('Successo','Success'))+bar(1,'P(0 | succ.)')+bar(2,'P(1 | succ.)'):
+        '<h2>'+tr('La fase relativa e la misura','Relative phase and measurement')+'</h2><p>'+tr('Il vettore di partenza è s · (3, 4e','The initial vector is s · (3, 4e')+'<sup>iφ</sup>'+tr(')ᵀ. Confronta le probabilità degli esiti positivi di X, Y e Z dopo la normalizzazione.',')ᵀ. Compare the probabilities of positive X, Y and Z outcomes after normalization.')+'</p>'+
+        slider('s',tr('Scala s','Scale s'),1,10,1)+slider('angle',tr('Fase φ in gradi','Phase φ in degrees'),-180,180,0)+
+        '<div class="actions"><button type="button" class="btn ghost" id="enc-imag">'+tr('Fase di 90°','Phase of 90°')+'</button><button type="button" class="btn" id="enc-sign">'+tr('Fase di 180°','Phase of 180°')+'</button></div>'+
+        '<p class="scala">'+tr('Probabilità dell’esito +1 nelle tre basi','Probability of outcome +1 in each basis')+'</p>'+
         bar(0,'P(X+)')+bar(1,'P(Y+)')+bar(2,'P(Z+)'))+
       '<p class="risposta" role="status" id="enc-result"></p>'+
-      '<figcaption>'+(inverse?'Le ultime due barre sono condizionate al successo. Cambiando C si modifica il numero medio di tentativi. Le probabilità condizionate dipendono solo dal termine noto.':
-      'Le tre barre riguardano misure su copie distinte. La fase è convertita in radianti prima di calcolare il seno e il coseno. La scala rimane esterna al qubit.')+'</figcaption></figure>';
+      '<figcaption>'+(inverse?tr('Le ultime due barre sono condizionate al successo. Cambiando C si modifica il numero medio di tentativi. Le probabilità condizionate dipendono solo dal termine noto.','The last two bars are conditional on success. Changing C affects the expected number of attempts. The conditional probabilities depend only on the right-hand side for this system.'):
+      tr('Le tre barre riguardano misure su copie distinte. La fase è convertita in radianti prima di calcolare il seno e il coseno. La scala rimane esterna al qubit.','Each bar represents measurements on separate copies. The phase is converted to radians before evaluating the sine and cosine. The scale is kept outside the qubit.'))+'</figcaption></figure>';
   }
   function bindEncoding() {
     const g=id=>document.getElementById('enc-'+id);
     const inverse=g('panel').dataset.mode==='inverse';
-    const fmt=(v,n=4)=>(Math.abs(v)<1e-12?0:v).toLocaleString('it-IT',{maximumFractionDigits:n});
+    const fmt=(v,n=4)=>(Math.abs(v)<1e-12?0:v).toLocaleString(tr('it-IT','en-US'),{maximumFractionDigits:n});
     function read(id) {
       const value=Number(g(id).value);
       g(id+'-out').value=value;
@@ -1243,16 +1252,16 @@
         display(0,success);
         display(1,1/(16*w2));
         display(2,b*b/w2);
-        g('result').textContent='C = '+fmt(c)+'. La soluzione (1/4, '+fmt(b)+')ᵀ ha norma '+fmt(Math.sqrt(w2))+
-          '. La media di X nello stato accettato è '+fmt(b/(2*w2))+'. Tentativi medi per successo '+fmt(1/success,2)+'.';
+        g('result').textContent='C = '+fmt(c)+tr('. La soluzione (1/4, ','. The solution (1/4, ')+fmt(b)+tr(')ᵀ ha norma ',')ᵀ has norm ')+fmt(Math.sqrt(w2))+
+          tr('. La media di X nello stato accettato è ','. The expectation of X in the accepted state is ')+fmt(b/(2*w2))+tr('. Tentativi medi per successo ','. Mean attempts per success ')+fmt(1/success,2)+'.';
       } else {
         const s=read('s'), phase=read('angle')*Math.PI/180;
         const mx=.96*Math.cos(phase), my=.96*Math.sin(phase);
         display(0,(1+mx)/2);
         display(1,(1+my)/2);
         display(2,.36);
-        g('result').textContent='La norma iniziale è '+fmt(5*s)+'. Le medie di X, Y e Z valgono rispettivamente '+
-          fmt(mx)+', '+fmt(my)+' e −0,28.';
+        g('result').textContent=tr('La norma iniziale è ','The initial norm is ')+fmt(5*s)+tr('. Le medie di X, Y e Z valgono rispettivamente ','. The expectations of X, Y and Z are ')+
+          fmt(mx)+', '+fmt(my)+tr(' e −0,28.',' and −0.28, respectively.');
       }
     }
     if(inverse) {
@@ -1303,6 +1312,8 @@
       g('t-out').value=threshold;
       g('prior-out').value=pct(p);
       g('noise-out').value=pct(q);
+      g('noise').setAttribute('aria-valuetext',pct(q));
+      g('prior').setAttribute('aria-valuetext',pct(p));
       let mismatch=0, svg='', alt=[];
       const lo=Math.max(-1.35,threshold-1.35), hi=Math.min(1.35,threshold+1.35);
       if(lo<=hi) svg='<line stroke="currentColor" x1="'+(180+60*lo)+'" x2="'+(180+60*hi)+
@@ -1385,10 +1396,84 @@
   }
 
   // Le due lingue condividono pagine, identificativi ed esperimenti.
+  // Solo il percorso QML ha pagine web in entrambe le lingue.
+  let english=false;
+  const tr=(it,en)=>english?en:it;
+  const enModule=m=>href(m)+'/en';
+  const enLesson=l=>lesson(l)+'/en';
+  const enSlides=(m,p)=>path(m.inglese.pdf)+'#page='+p;
+  const enTitle=({m,l})=>m.inglese.lezioni[l.id].titolo;
+  const englishCrumb=(...pieces)=>`<div class="crumb"><a href="#corso">Course (IT)</a> / ${pieces.join(' / ')}</div>`;
+  const changeLang=(url,en)=>`<a class="lang-link" lang="${en?'en':'it'}" hreflang="${en?'en':'it'}" href="${url}">${en?'English':'Italiano'} →</a>`;
+  const qmlHeading=(text,url)=>`<div class="qml-head"><p class="kicker">${text}</p>${changeLang(url,!english)}</div>`;
+  const escapeText=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  function englishModule(m) {
+    const n=m.numero, doc=m.inglese, url=enModule(m);
+    const jump=(c,i)=>`<a href="${url}/${i}" title="${doc.parti[i]}" aria-label="${doc.parti[i]}">${c.codice}</a>`;
+    const topicLink=l=>`<a class="topic" href="${enLesson(l)}"><span class="num">${l.id.split('.')[1]}</span>
+      <strong>${doc.lezioni[l.id].titolo}</strong><small>${range(l.da,l.a)}</small>${arrow}</a>`;
+    const chapter=(c,i)=>`<section id="parte-${i}" class="chapter">
+      <h3><small>CHAPTER ${c.codice}</small>${doc.parti[i]}</h3>
+      <div>${m.lezioni.filter(l=>l.da>=c.inizio && l.da<(m.parti[i+1]?.inizio || Infinity)).map(topicLink).join('')}</div>
+    </section>`;
+    const position=qmlModules.indexOf(m);
+    const adjacent=item=>item ? [enModule(item),item.inglese.titolo] : ['#qml/en','QML study guide'];
+    return `${englishCrumb('<a href="#qml/en/'+n+'">QML</a>','<b>'+n+'</b>')}
+      <div class="intro">${qmlHeading('Module '+n+' · '+m.edizione,href(m))}
+      <h1>${doc.titolo}</h1>
+      <p class="lead">${m.qml.en}</p>
+      <div class="actions">${slides(m,1,'English slides','btn')}
+        ${link(pdf(m),'Italian slides','btn ghost')}
+        ${link(tex(m,'_en'),'TeX source','btn ghost')}
+        <a href="${enLesson(m.lezioni[0])}">First lesson →</a>
+        ${m.qml.esperimenti.map(a=>`<a href="${enLesson(a)}">${a.en} →</a>`).join('')}
+        ${link(path('Slide/Modulo_'+n+'/Modulo_'+n+'_en.ipynb'),'Notebook EN')}
+        ${link(path('Slide/Modulo_'+n+'/Modulo_'+n+'.ipynb'),'Notebook IT')}
+      </div>
+      <details class="indice-pdf"><summary>Chapters in the PDF</summary>
+        ${m.capitoli.map(c=>`<a class="topic" href="${enSlides(m,c.inizio)}" target="_blank" rel="noopener">
+          <span class="num">${c.codice}</span><strong>${doc.titoli[c.inizio-1]}</strong><small>p. ${c.inizio}</small>${arrow}</a>`).join('')}
+        <p>${link(enSlides(m,m.pagine),doc.titoli[m.pagine-1]+' · p. '+m.pagine)}</p>
+      </details></div>
+      ${section('Lesson index',m.lezioni.length+' lessons · '+m.pagine+' pages')}
+      <div class="tabs">${m.parti.map(jump).join('')}</div>${m.parti.map(chapter).join('')}
+      ${foot(adjacent(qmlModules[position-1]),adjacent(qmlModules[position+1]))}`;
+  }
+
+  function englishLesson({m,l}) {
+    const doc=m.inglese, entry=doc.lezioni[l.id], [prompt,answer]=entry.verifica;
+    const pos=topics.findIndex(t=>t.l===l);
+    const neighbor=t=>t?.m.qml ? [enLesson(t.l),enTitle(t)] : null;
+    const slidesList=doc.titoli.slice(l.da-1,l.a).map((t,i)=>
+      `<a class="topic" target="_blank" rel="noopener" href="${enSlides(m,l.da+i)}">
+        <span class="num">${l.da+i}</span><strong>${escapeText(t)}</strong>${arrow}</a>`).join('');
+    const author=item=>item.autori.replace(' e ',' and ');
+    return `${englishCrumb('<a href="#qml/en/'+m.numero+'">QML</a>','<a href="'+enModule(m)+'">Module '+m.numero+'</a>','<b>'+l.id+'</b>')}
+      <div class="intro">${qmlHeading(doc.titolo+' · '+range(l.da,l.a),lesson(l))}
+      <h1>${entry.titolo}</h1>
+      <div class="actions">${slides(m,l.da,'Open at page '+l.da,'btn')}
+        ${link(pdf(m,l.da),'Italian slides, p. '+l.da,'btn ghost')}
+        <button id="segnalibro" class="btn ghost"></button></div>
+      <span class="hint" id="conferma" role="status"></span></div>
+      <div class="split"><div>
+        <section><h2>Check your understanding</h2><p>${escapeText(prompt)}</p>
+          <details><summary>Worked solution</summary><p>${escapeText(answer)}</p></details></section>
+        ${qmlPanel(l)}
+        <section><h2>Lesson slides</h2>${slidesList}</section>
+      </div><aside><section><h2>Reading</h2>
+        ${citations('Core reading',l.letture)}${citations('Further reading',l.approfondimenti)}
+        ${l.letture.length+l.approfondimenti.length ? '<p class="hint">Page numbers refer to the print editions.</p>':'<p>The course slides are the main reference for this lesson.</p>'}
+        ${l.fonte?'<p class="cite">'+link(l.fonte.url,author(l.fonte)+' · Original source')+'</p>':''}
+        ${l.articolo?'<p class="cite">'+link('https://arxiv.org/abs/'+l.articolo.arxiv,author(l.articolo)+' · arXiv '+l.articolo.arxiv)+'</p>':''}
+        <p class="actions"><a href="#libri">Bibliography (IT) →</a></p></section></aside></div>
+      ${foot(neighbor(topics[pos-1]) || [enModule(m),doc.titolo],neighbor(topics[pos+1]) || ['#qml/en/exercises','Exercises and solutions'])}`;
+  }
+
   const qmlModules = moduli.filter(m=>m.qml);
   const qmlCrumb = m=>m.qml ? ['<a href="#qml/it/'+m.numero+'">QML</a>'] : [];
-  function qmlPage(en) {
+  function qmlPage(en,part) {
     const lang=en?'en':'it', other=en?'it':'en';
+    const target=['square','bell','exercises',...qmlModules.map(q=>String(q.numero))].includes(part)?'/'+part:'';
     const tr=(it,eng)=>en?eng:it;
     const total=field=>qmlModules.reduce((sum,m)=>sum+field(m),0);
     const jump=(id,text)=>`<a href="#qml/${lang}/${id}">${text}</a>`;
@@ -1407,12 +1492,12 @@
       return `<article id="qml-${n}" class="qml-unit">
         <div><small>${tr('Modulo','Module')} ${n}</small><h3>${doc.titolo}</h3>
           <div class="links">${link(at(1),'PDF '+lang.toUpperCase())}${link(notebook,'Notebook '+lang.toUpperCase())}</div>
-          <a href="${href(m)}">${tr('Indice delle lezioni','Lesson index (IT)')} →</a>
+          <a href="${en?enModule(m):href(m)}">${tr('Indice delle lezioni','Lesson index')} →</a>
         </div>
         <div><p>${data[lang]}</p>
-          <div class="links"><small>${tr('Simulatori','Simulations (IT)')}</small>
-          ${data.esperimenti.map(a=>`<a href="#lezione/${a.id}">${a[lang]} →</a>`).join('')}</div>
-          <details><summary>${data.esercizi.length} ${tr('esercizi con soluzione','exercises with solutions')}</summary>
+          <div class="links"><small>${tr('Simulatori','Simulations')}</small>
+          ${data.esperimenti.map(a=>`<a href="${en?enLesson(a):lesson(a)}">${a[lang]} →</a>`).join('')}</div>
+          <details${part==='exercises'?' open':''}><summary>${data.esercizi.length} ${tr('esercizi con soluzione','exercises with solutions')}</summary>
           <ul>${exercises}</ul></details>
         </div></article>`;
     }
@@ -1423,10 +1508,10 @@
     const scores=en?['Product','Circuit','Fidelity kernel','Gaussian kernel']:
       ['Prodotto','Circuito','Kernel di fedeltà','Kernel gaussiano'];
     return `<div class="qml" lang="${lang}">
-      ${crumb('<a href="#moduli">'+tr('Moduli','Modules')+'</a>','<b>17–24</b>')}
+      ${(en?englishCrumb:crumb)('<a href="#moduli">'+tr('Moduli','Modules (IT)')+'</a>','<b>17–24</b>')}
       <div class="intro">
         <div class="qml-head"><span class="kicker">${tr('Percorso di studio','Study guide')}</span>
-          <a href="#qml/${other}" lang="${other}">${tr('English guide','Guida italiana')} →</a></div>
+          <a href="#qml/${other}${target}" lang="${other}">${tr('English guide','Guida italiana')} →</a></div>
         <h1>Quantum Machine Learning</h1>
         <p class="lead">${tr('Partiamo da due segni, uno per ciascun rivelatore. Quando conosciamo la preparazione, usiamo il loro prodotto per addestrare un classificatore. Quando la preparazione è ignota, scegliamo la misura che ci permette di ricostruirla.',
         'Start with two signs, one from each detector. When the preparation is known, their product gives us labels for a classifier. When the preparation is unknown, we choose a measurement that helps us reconstruct it.')}</p>
@@ -1523,8 +1608,9 @@
       <p class="lead">Dalla previsione del moto di una particella all’apprendimento di un processo quantistico. Il corso comprende ${moduli.length} moduli con esempi svolti, esercizi e letture.</p>
       <div class="actions"><a class="btn" href="#modulo/1">Inizia dal modulo 01 →</a>
       ${link(pdf(moduli[0]),'Apri le slide','btn ghost')}
-      <a href="#qml">Quantum Machine Learning →</a></div>
-      ${saved?`<p class="actions"><a href="${lesson(saved.l)}">Riprendi · ${saved.l.titolo} →</a></p>`:''}
+      <a href="#qml">Quantum Machine Learning →</a>
+      <a href="#qml/en" lang="en">QML in English →</a></div>
+      ${saved?`<p class="actions"><a href="${savedEN?enLesson(saved.l):lesson(saved.l)}">Riprendi · ${savedEN?enTitle(saved):saved.l.titolo} →</a></p>`:''}
       </div>${waves()}</div>
       ${section('Programma del corso',topics.length+' argomenti')}
       ${moduli.map(row).join('')}`;
@@ -1544,7 +1630,7 @@
         <div>${m.lezioni.filter(l=>l.da>=c.inizio && l.da<(m.parti[i+1]?.inizio || Infinity)).map(l=>topic(l)).join('')}</div></section>`).join('')
       : m.lezioni.map(l=>topic(l)).join('');
     return `${crumb('<a href="#moduli">Moduli</a>',...qmlCrumb(m),'<b>'+pad(n)+'</b>')}
-      <div class="intro"><p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>
+      <div class="intro">${m.qml?qmlHeading('Modulo '+pad(n)+' · '+m.edizione,enModule(m)):`<p class="kicker">Modulo ${pad(n)} · ${m.edizione}</p>`}
       <h1>${m.titolo}</h1>
       <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Come si può passare da 820 a 900 risposte corrette su mille invii degli stessi qubit? Segui le proiezioni, il limite di Helstrom e la scelta della sonda per riconoscere un canale.':n===10?'Quando un qubit perde energia, che cosa rimane a Bob e che cosa arriva al campo? Segui il decadimento dalla misura dei singoli fili fino al test di Bell.':n===11?'Con un errore ogni dieci bit Bob legge correttamente il 90% dei segnali. Quanta informazione riceve? Il percorso va dalle monete di Shannon alle correlazioni quantistiche e al recupero di Petz.':n===12?'Quanti qubit bastano per memorizzare un blocco di segnali? Dai conteggi su quattro simboli arriviamo al teorema di Schumacher e al test con un riferimento.':n===13?'Da due coppie parzialmente entangled, con quale probabilità possiamo ricavare una coppia di Bell? Confrontiamo tre misure e calcoliamo quanto costa il percorso inverso.':n===14?'Bob riconosce nove lettere su dieci. Quanti bit riceve? Confrontiamo la misura di un qubit, la lettura congiunta di tre segnali e il limite dei codici lunghi.':n===15?'Che cosa riceve l’ambiente quando Bob perde un segnale? Seguiamo la parità di un messaggio, il recupero di un qubit e i limiti di trasmissione.':n===16?'Cento usi del canale ideale e quaranta coppie di Bell bastano per 120 bit e 30 qubit? Costruiamo il protocollo e calcoliamo il limite.':n===17?'Dalle letture di una coppia di Bell ricaviamo un problema di classificazione. Seguiamo la stessa regola su quattro vertici, poi su campioni indipendenti e infine su un circuito a due qubit.':n===18?'Un vettore di norma cinque permette di confrontare le codifiche e il costo di preparazione. Lo stesso problema di scala riappare nella lettura dei coefficienti di una regressione.':n===19?'Confrontiamo i quattro vertici con il circuito di ritorno. Dalla matrice di Gram ricaviamo le previsioni, poi togliamo le etichette per studiare la geometria dei gruppi e delle componenti principali.':n===20?'Sul quadrato seguiamo come varia la previsione dopo un passo di discesa. Quando al posto delle etichette riceviamo un premio, il circuito diventa una politica per scegliere le azioni.':n===21?'Partiamo da una derivata vicina a zero e calcoliamo quante misure occorrono per stabilirne il segno. Sul quadrato e sui fiori di Iris confrontiamo poi le decisioni dei modelli su dati nuovi.':n===24?'Un errore di fase può avvenire sul qubit che attraversa il canale o su quello che resta in memoria. Dalle stesse letture ricaviamo stime diverse a seconda di quanto sappiamo sul rumore della memoria e di quanto tempo possiamo dedicare a misurarlo.':n===23?'Una coppia di Bell e una miscela producono le stesse stringhe nella base di calcolo. Cambiamo base per distinguerle, stimiamo le correlazioni e seguiamo la stessa idea fino alle catene di spin.':n===22?'In un archivio di mille coppie, i due bit concordano nove volte su dieci. Riproduciamo le frequenze con un circuito e con un modello termico, poi scegliamo la misura con cui riconoscere la sorgente.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
@@ -1569,13 +1655,32 @@
     });
     return `<div class="read"><h3>${label}</h3>${items.join('')}</div>`;
   }
+  function qmlPanel(l) {
+    if(['M17.02','M17.04','M17.05','M17.06','M17.07','M17.09','M17.10','M17.15','M17.24'].includes(l.id)) return parityPanel(english);
+    if(['M18.02','M18.03','M18.04','M18.05','M18.06'].includes(l.id)) return encodingPanel(false);
+    if(['M18.19','M18.20','M18.21','M18.23'].includes(l.id)) return encodingPanel(true);
+    if(['M19.05','M19.07','M19.08','M19.09','M19.12'].includes(l.id)) return kernelPanel(false);
+    if(['M19.16','M19.17','M19.18','M19.21'].includes(l.id)) return kernelPanel(true);
+    if(['M20.01','M20.04','M20.05','M20.10','M20.14'].includes(l.id)) return variationalPanel(false);
+    if(['M20.16','M20.17','M20.19','M20.20'].includes(l.id)) return variationalPanel(true);
+    if(['M21.06','M21.07','M21.08','M21.09'].includes(l.id)) return trainabilityPanel(false);
+    if(['M21.23','M21.24'].includes(l.id)) return trainabilityPanel(true);
+    if(['M24.08','M24.10','M24.11','M24.12','M24.24'].includes(l.id)) return processPanel(false);
+    if(['M24.19','M24.20','M24.21'].includes(l.id)) return processPanel(true);
+    if(['M23.07','M23.08','M23.11','M23.13','M23.14'].includes(l.id)) return statePanel(false);
+    if(['M23.19','M23.21'].includes(l.id)) return statePanel(true);
+    if(['M22.03','M22.04','M22.05','M22.07','M22.11','M22.12','M22.22'].includes(l.id)) return bornPanel(false);
+    if(['M22.06','M22.24'].includes(l.id)) return bornPanel(true);
+    return '';
+  }
+
   function lessonPage({m,l}) {
     const pos = topics.findIndex(t=>t.l===l), entry = i => topics[i] && [lesson(topics[i].l),topics[i].l.titolo];
     const exercise = window.VERIFICHE[l.id];
     const list = m.titoli?.slice(l.da-1,l.a).map((t,i) =>
       `<a class="topic" href="${pdf(m,l.da+i)}" target="_blank" rel="noopener"><span class="num">${l.da+i}</span><strong>${t}</strong><i>→</i></a>`);
     return `${crumb(...qmlCrumb(m),'<a href="'+href(m)+'">Modulo '+pad(m.numero)+'</a>','<b>'+l.id+'</b>')}
-      <div class="intro"><p class="kicker">${m.titolo} · ${range(l.da,l.a)}</p>
+      <div class="intro">${m.qml?qmlHeading(m.titolo+' · '+range(l.da,l.a),enLesson(l)):`<p class="kicker">${m.titolo} · ${range(l.da,l.a)}</p>`}
       <h1>${l.titolo}</h1>
       <div class="actions">${link(pdf(m,l.da),'Apri a pagina '+l.da,'btn')}
       ${slides(m,l.da,'English slides, p. '+l.da,'btn ghost')}
@@ -1599,21 +1704,7 @@
       ${['M14.03','M14.05','M14.06','M14.08','M14.09','M14.14','M14.18','M14.20','M14.22','M14.23','M14.24'].includes(l.id) ? cqPanel(false,Number(l.id.split('.')[1])>=18):''}
       ${['M15.02', 'M15.03', 'M15.04', 'M15.05', 'M15.06', 'M15.09', 'M15.11', 'M15.12', 'M15.14', 'M15.18', 'M15.21', 'M15.22'].includes(l.id) ? privacyPanel(false):''}
       ${['M16.01', 'M16.03', 'M16.06', 'M16.07', 'M16.08', 'M16.09', 'M16.22', 'M16.23', 'M16.24'].includes(l.id) ? tradePanel(false):''}
-      ${['M17.02','M17.04','M17.05','M17.06','M17.07','M17.09','M17.10','M17.15','M17.24'].includes(l.id) ? parityPanel():''}
-      ${['M18.02','M18.03','M18.04','M18.05','M18.06'].includes(l.id) ? encodingPanel(false):''}
-      ${['M18.19','M18.20','M18.21','M18.23'].includes(l.id) ? encodingPanel(true):''}
-      ${['M19.05','M19.07','M19.08','M19.09','M19.12'].includes(l.id) ? kernelPanel(false):''}
-      ${['M19.16','M19.17','M19.18','M19.21'].includes(l.id) ? kernelPanel(true):''}
-      ${['M20.01','M20.04','M20.05','M20.10','M20.14'].includes(l.id) ? variationalPanel(false):''}
-      ${['M20.16','M20.17','M20.19','M20.20'].includes(l.id) ? variationalPanel(true):''}
-      ${['M21.06','M21.07','M21.08','M21.09'].includes(l.id) ? trainabilityPanel(false):''}
-      ${['M21.23','M21.24'].includes(l.id) ? trainabilityPanel(true):''}
-      ${['M24.08','M24.10','M24.11','M24.12','M24.24'].includes(l.id) ? processPanel(false):''}
-      ${['M24.19','M24.20','M24.21'].includes(l.id) ? processPanel(true):''}
-      ${['M23.07','M23.08','M23.11','M23.13','M23.14'].includes(l.id) ? statePanel(false):''}
-      ${['M23.19','M23.21'].includes(l.id) ? statePanel(true):''}
-      ${['M22.03','M22.04','M22.05','M22.07','M22.11','M22.12','M22.22'].includes(l.id) ? bornPanel(false):''}
-      ${['M22.06','M22.24'].includes(l.id) ? bornPanel(true):''}
+      ${m.qml?qmlPanel(l):''}
       ${list ? `<section><h2>Slide dell’argomento</h2>${list.join('')}</section>`:
         `<section><h2>Dispensa</h2><p>${link(pdf(m,l.da),m.titolo+' · '+range(l.da,l.a))}</p><p class="hint">Se il lettore apre la copertina, inserisci il numero ${l.da} nel campo della pagina.</p></section>`}
       </div><aside><section><h2>Letture</h2>
@@ -1705,6 +1796,7 @@ latexmk</code></pre>
     ['Quantum Machine Learning','QML · Moduli 17–24 · esercizi e simulatori','#qml'],
     ['Quantum Machine Learning · Study guide','QML · English · exercises and solutions','#qml/en'],
     ...topics.map(({m,l})=>[l.titolo,'Modulo '+pad(m.numero)+' · '+range(l.da,l.a),lesson(l)]),
+    ...qmlModules.flatMap(m=>m.lezioni.map(l=>[enTitle({m,l}),l.id+' · English · '+range(l.da,l.a),enLesson(l)])),
     ...Object.entries(libri).map(([k,b])=>[b.titolo,b.autori,'#libri/'+k]),
     ...esercizi.map(e=>[e.titolo,'Esercizio '+e.id,'#esercizi/'+e.id]),
     ...guide.map(g=>[g.titolo,'Guida o raccolta','#esercizi']),
@@ -1712,19 +1804,81 @@ latexmk</code></pre>
     ...moduli.map(m=>[m.inglese.titolo,'Modulo '+pad(m.numero)+' · dispensa in inglese · English slides',path(m.inglese.pdf)]),
     ...moduli.flatMap(m=>(m.titoli || []).map((s,i)=>[s,'Modulo '+pad(m.numero)+' · pagina '+(i+1),pdf(m,i+1)]))
   ].map(([title,desc,url])=>({title,desc,url,key:norm(title+' '+desc)}));
+  // Le ricerche in inglese si limitano alle risorse del percorso QML.
+  const englishIndex=[
+    ...qmlModules.map(m=>[m.inglese.titolo,'Module '+m.numero,enModule(m)]),
+    ['Quantum Machine Learning','Study guide · exercises and solutions','#qml/en'],
+    ...qmlModules.flatMap(m=>m.lezioni.map(l=>[enTitle({m,l}),l.id+' · '+range(l.da,l.a),enLesson(l)])),
+    ...qmlModules.flatMap(m=>m.qml.esperimenti.map(a=>[a.en,'Simulation · '+a.id,enLesson(a)])),
+    ...qmlModules.flatMap(m=>m.inglese.titoli.map((s,i)=>[s,'Module '+m.numero+' · page '+(i+1),enSlides(m,i+1)]))
+  ].map(([title,desc,url])=>({title,desc,url,key:norm(title+' '+desc)}));
   function results() {
     const q=norm(query.value.trim()), words=q.split(/\s+/);
     const pageRef = q.match(/^m?0*([1-9]\d*)\s*:\s*(\d+)$/);
+    const data=english?englishIndex:index;
+    const page=tr('pagina ','page ');
     const matches = pageRef
-      ? index.filter(r=>r.desc==='Modulo '+pad(Number(pageRef[1]))+' · pagina '+Number(pageRef[2]))
-      : !q ? index.slice(0,moduli.length) : /^\d+$/.test(q)
-      ? index.filter(r=>r.desc.endsWith('pagina '+Number(q)))
-      : index.filter(r=>words.every(w=>r.key.includes(w)));
-    $('#conteggio').textContent = !q ? 'Seleziona un modulo o scrivi per cercare.' :
-      matches.length===0?'Nessun risultato. Prova con un altro termine.':matches.length===1?'Un risultato':matches.length+' risultati';
+      ? data.filter(r=>r.desc===tr('Modulo ','Module ')+pad(Number(pageRef[1]))+' · '+page+Number(pageRef[2]))
+      : !q ? data.slice(0,english?qmlModules.length:moduli.length) : /^\d+$/.test(q)
+      ? data.filter(r=>r.desc.endsWith(page+Number(q)))
+      : data.filter(r=>words.every(w=>r.key.includes(w)));
+    $('#conteggio').textContent = !q ? tr('Seleziona un modulo o scrivi per cercare.','Choose a module or type to search.') :
+      matches.length===0?tr('Nessun risultato. Prova con un altro termine.','No results. Try another term.'):
+      matches.length===1?tr('Un risultato','One result'):matches.length+tr(' risultati',' results');
     $('#risultati').innerHTML = matches.map(r=>`<a href="${r.url}" ${r.url.startsWith('#')?'':'target="_blank" rel="noopener"'}>${r.title}<small>${r.desc}</small></a>`).join('');
     $('#risultati').scrollTop=0;
   }
+  function navigation() {
+    const lang=tr('it','en');
+    main.lang=dialog.lang=lang;
+    const labels=[
+      ['.skip','Vai al contenuto','Skip to content'],['#cerca span','Cerca','Search'],
+      ['#titolo-ricerca','Cerca nel corso','Search Quantum Machine Learning'],
+      ['footer a:last-child','Repository del corso →','Course repository →'],
+      ['footer a:first-child','Materiali didattici · CC BY-NC-SA 4.0','Teaching materials · CC BY-NC-SA 4.0']
+    ];
+    labels.forEach(([sel,it,en])=>{
+      const element=$(sel);
+      if(element){element.textContent=tr(it,en);element.lang=lang}
+    });
+    const license=$('footer a:first-child');
+    if(license) license.href='https://creativecommons.org/licenses/by-nc-sa/4.0/deed.'+lang;
+    query.placeholder=tr('Argomento, libro o pagina (es. 2:321)','Topic, lesson or page (e.g. 19:36)');
+    $('#ricerca button')?.setAttribute('aria-label',tr('Chiudi','Close'));
+    const nav=$('header nav');
+    if(nav){
+      nav.lang=lang;
+      nav.setAttribute('aria-label',tr('Navigazione del corso','QML navigation. Course, books and sources open the Italian site.'));
+      const urls=english?['#corso','#qml/en','#qml/en/exercises','#libri','#sorgenti']:['#corso','#moduli','#esercizi','#libri','#sorgenti'];
+      const names=english?['Course','Modules','Exercises','Books','Sources']:['Corso','Moduli','Esercizi','Libri','Sorgenti'];
+      nav.querySelectorAll('a').forEach((a,i)=>{
+        a.textContent=names[i];
+        a.setAttribute('href',urls[i]);
+        a.hreflang=urls[i].startsWith('#qml')?'en':'it';
+      });
+    }
+  }
+  // Il cambio di lingua sulla stessa lezione conserva la configurazione corrente.
+  let previousLesson;
+  function captureLesson(id) {
+    if(!id || id!==previousLesson) return;
+    return {
+      open:main.querySelector('details')?.open,
+      values:Array.from(document.querySelectorAll('main figure input[type="range"]'),el=>[el.id,el.value]),
+      axisX:$('#qp-axis')?.dataset.axis==='X'
+    };
+  }
+  function restoreLesson(state) {
+    if(!state) return;
+    const solution=main.querySelector('details');
+    if(solution) solution.open=state.open;
+    for(const [id,value] of state.values){
+      const input=document.getElementById(id);
+      if(input){input.value=value;input.oninput?.()}
+    }
+    if(state.axisX) $('#qp-axis')?.click();
+  }
+
   $('#cerca').onclick=()=>{query.value='';results();dialog.showModal();query.focus();};
   query.oninput=results;
   $('#risultati').onclick=e=>{if(e.target.closest('a')) dialog.close();};
@@ -1737,17 +1891,25 @@ latexmk</code></pre>
     }
   });
   function render() {
-    let [route,id,part]=location.hash.slice(1).split('/'), html, jump;
+    let [route,id,part,chapter]=location.hash.slice(1).split('/'), html, jump;
     const m=moduli.find(x=>String(x.numero)===id);
     const ref=findLesson(id);
+    const currentLesson=route==='lezione' && ref?.m.qml ? id : undefined;
+    const state=captureLesson(currentLesson);
+    previousLesson=currentLesson;
+    english=!!((route==='qml' && id==='en') || (part==='en' && (
+       (route==='modulo' && m?.qml) || currentLesson)));
+    navigation();
     if(route==='moduli') html=syllabus();
     else if(route==='qml') {
-      html=qmlPage(id==='en');
+      html=qmlPage(english,part);
+      if(part==='exercises') jump='qml-17';
       if(['square','bell',...qmlModules.map(q=>String(q.numero))].includes(part)) jump='qml-'+part;
     } else if(route==='modulo' && m) {
-      html=modulePage(m);
+      html=english?englishModule(m):modulePage(m);
+      if(english) part=chapter;
       if (m.parti && m.parti.some((_,i)=>String(i)===part)) jump='parte-'+part;
-    } else if(route==='lezione' && ref) html=lessonPage(ref);
+    } else if(route==='lezione' && ref) html=english?englishLesson(ref):lessonPage(ref);
     else if(route==='libri') html=Object.hasOwn(libri,id) ? book(id) : bibliography();
     else if(route==='sorgenti') html=sources();
     else if(route==='esercizi') {
@@ -1755,7 +1917,8 @@ latexmk</code></pre>
       if(esercizi.some(e=>e.id===id)) jump='es-'+id;
     } else {route='corso';html=home();}
     main.innerHTML=html;
-    const active=['modulo','lezione','qml'].includes(route)?'moduli':route;
+    const active=english ? (route==='qml' && part==='exercises'?'qml/en/exercises':'qml/en') :
+      ['modulo','lezione','qml'].includes(route)?'moduli':route;
     document.querySelectorAll('nav a').forEach(el=>{
       if(el.hash==='#'+active) el.setAttribute('aria-current','page');
       else el.removeAttribute('aria-current');
@@ -1787,6 +1950,7 @@ latexmk</code></pre>
     if($('#vq-panel')) bindVariational();
     if($('#km-panel')) bindKernel();
     if($('#segnalibro')) bookmark(ref.l);
+    restoreLesson(state);
     if(location.hash) main.focus({preventScroll:true});
     if(jump) document.getElementById(jump)?.scrollIntoView();
     else window.scrollTo(0,0);

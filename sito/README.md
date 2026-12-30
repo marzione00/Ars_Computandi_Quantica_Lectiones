@@ -9,7 +9,7 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 ## Dati e navigazione
 
 - [catalogo.js](catalogo.js) contiene moduli, lezioni, letture, guide ed esercizi. L’assegnazione a `window.CORSO` racchiude un oggetto JSON. Conservare le virgolette doppie e omettere le virgole finali.
-- [verifiche.js](verifiche.js) contiene le domande con soluzione di tutti i moduli. La chiave stabile della lezione collega una domanda alla sua soluzione.
+- [verifiche.js](verifiche.js) contiene le domande con soluzione in italiano di tutti i moduli. La chiave stabile della lezione collega una domanda alla sua soluzione.
 - [corso.js](corso.js) compone gli indici, la ricerca e le pagine di studio. Gli indirizzi interni usano frammenti, per esempio `#modulo/1`, `#lezione/M1.08`, `#lezione/M2.29`, `#lezione/M3.09`, `#lezione/M4.14`, `#sorgenti` e `#libri/G`.
 - [stile.css](stile.css) definisce l’aspetto del sito. Le licenze dei caratteri sono nella cartella [fonts](../Sorgenti/comune/fonts/).
 
@@ -166,9 +166,17 @@ Nelle lezioni M24.19, M24.20 e M24.21 il secondo simulatore confronta una misura
 
 ## Percorso di Quantum Machine Learning
 
-Le pagine [in italiano](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#qml) e [in inglese](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#qml/en) usano i dati della proprietà `qml` dei Moduli 17–24. I testi di presentazione e i nomi degli esperimenti sono bilingui. I collegamenti dei simulatori portano alle lezioni in italiano. Ogni esercizio usa il titolo italiano del catalogo, il titolo inglese dei segnalibri e la pagina successiva per la soluzione.
+Le pagine [in italiano](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#qml) e [in inglese](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#qml/en) usano i dati della proprietà `qml` dei Moduli 17–24. I testi di presentazione e i nomi degli esperimenti sono bilingui. Ogni guida collega indici, simulatori e lezioni nella lingua scelta. Ogni esercizio usa il titolo italiano del catalogo, il titolo inglese dei segnalibri e la pagina successiva per la soluzione.
 
 Per aprire direttamente una sezione si usa `#qml/it/19` oppure `#qml/en/19`. Al posto del numero si può indicare `square` per le quattro previsioni sul quadrato oppure `bell` per i conteggi in due basi. La lezione e la pagina di modulo permettono di risalire al relativo capitolo della guida. Tutti i conteggi dipendono dai dati del catalogo.
+
+### Lezioni e simulatori bilingui
+
+Alle pagine italiane `#modulo/19` e `#lezione/M19.09` corrispondono [Module 19](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#modulo/19/en) e [Predictions on the square](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#lezione/M19.09/en). Il collegamento in alto cambia la lingua senza perdere i parametri del simulatore e la soluzione aperta nella lezione. Il segnalibro salva anche la lingua. La ricerca nelle pagine inglesi riguarda i Moduli 17–24 e accetta titoli, codici come `M19.09` e pagine come `19:36`. La pagina `#qml/en/exercises` mostra gli otto elenchi di esercizi già aperti.
+
+In `catalogo.js` il campo `inglese.lezioni` associa a ciascun identificativo un `titolo` e una `verifica` composta da domanda e soluzione. Intervalli di pagina, fonti e riferimenti sono condivisi con l’italiano. I titoli delle sezioni web sono in `inglese.parti` e quelli delle pagine in `inglese.titoli`. Il controllo di pubblicazione confronta questi ultimi con tutti i segnalibri dei PDF inglesi e verifica che ogni lezione italiana abbia la corrispondente verifica inglese. I quindici simulatori delle lezioni condividono il calcolo fra le due lingue.
+
+The [English guide](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#qml/en) links to the eight QML modules. Each lesson has a short question, a worked solution and links to the corresponding slides and readings. The [exercise index](https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/#qml/en/exercises) opens all 64 longer exercises with links to the solutions. The rest of the website, including the general bibliography, remains in Italian.
 
 ### Verifica degli esempi comuni
 
