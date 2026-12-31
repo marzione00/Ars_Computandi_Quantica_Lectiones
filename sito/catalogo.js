@@ -1667,7 +1667,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "A list of measurement counts gives us frequencies. To predict those frequencies for a different measurement, we need a description of the state and a way to express it in the new basis. Vectors, matrices and probability distributions supply the tools for that calculation."
+        "introduzione": "Horizontal and vertical polarization amplitudes of 0.6 and 0.8i give outcome probabilities of 0.36 and 0.64. Predicting the frequencies observed after rotating the apparatus requires expressing the same vector in a new basis. Matrices describe this change of basis and help us calculate the state after measurement."
       },
       "pagine": 514,
       "edizione": "Ars Computandi Quantica",
@@ -6361,7 +6361,7 @@ window.CORSO = {
             "titolo": "From the X basis to the optimal rotation",
             "verifica": [
               "For two equally likely signals separated by 60° in the real plane, which rotation is optimal?",
-              "The basis angle is (60° − 90°)/2 = −15°. Success is (1 + sin 60°)/2 ≈ 0.9330. The simulator below uses a different separation, with overlap 0.6."
+              "For α = 60°, the optimal basis angle is θ = (60° − 90°)/2 = −15°. The success probability is (1 + sin 60°)/2 ≈ 0.9330. Select “Exercise” in the simulator with A at 50%. For the states on page 2, where cos α = 0.6, the optimal rotation is about −18.435° and the success probability drops to 90%."
             ]
           },
           "M9.05": {
@@ -6500,8 +6500,8 @@ window.CORSO = {
           "M9.24": {
             "titolo": "Designing a channel probe",
             "verifica": [
-              "Which input distinguishes the identity from X, |0⟩ or |+⟩?",
-              "For |0⟩ the outputs |0⟩ and |1⟩ are perfectly distinguishable. X leaves |+⟩ unchanged."
+              "Which input distinguishes the identity from X with certainty in one use, |0⟩ or |+⟩?",
+              "For |0⟩ the identity returns |0⟩ and X returns |1⟩. A Z measurement distinguishes them with certainty. Both operations leave |+⟩ unchanged."
             ]
           },
           "M9.25": {
@@ -6519,7 +6519,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "A source prepares one of two states and the receiver has to decide which one was sent. We vary the prior probabilities and the measurement basis, then compare the resulting success probability with the Helstrom bound."
+        "introduzione": "Alice chooses between two nonorthogonal states with equal probability. In the opening example, Bob expects to identify 820 of every 1,000 signals correctly by measuring in the Z basis. Rotating the measurement basis raises that figure to 900. The projections determine the optimal rotation, and the Helstrom bound shows how the best success probability depends on the priors. Distinguishing two channels also requires choosing a probe state."
       },
       "pagine": 148,
       "edizione": "Ars Computandi Quantica",
@@ -14019,7 +14019,7 @@ window.CORSO = {
       "ultimaVoce": "Fonti e approfondimenti",
       "qml": {
         "it": "I vettori (3, 4) e (6, 8) producono lo stesso stato normalizzato. Conserviamo anche la norma, seguiamo il ramo di successo di un sistema lineare e torniamo infine ai quattro vertici per calcolare le probabilità di sovrapposizione.",
-        "en": "The vectors (3, 4) and (6, 8) give the same normalized state. We keep track of the norm, follow the success branch of a linear solver, and return to the four vertices to compute their squared overlaps.",
+        "en": "The vectors (3, 4) and (6, 8) have different norms and give the same normalized state. Recovering a numerical prediction requires keeping track of the scale of the data and the success probability of the circuit. Comparing the four vertices from Module 17 through their squared overlaps leads to the Gram matrix of Module 19.",
         "esperimenti": [
           {
             "id": "M18.05",

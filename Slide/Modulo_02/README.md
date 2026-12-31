@@ -73,6 +73,12 @@ Le preparazioni H/V e la fase relativa introducono le convenzioni del modulo.
 | M2.36 | [Esperimento completo di misura](Modulo_02.pdf#page=488) | 488–512 |
 | M2.37 | [Raccordo con i circuiti](Modulo_02.pdf#page=513) | 513–514 |
 
+## Verifiche numeriche
+
+Il programma [verifica.py](verifica.py) ricostruisce i proiettori della matrice di pagina 104, i momenti della variabile di pagina 231 e le probabilità condizionate di pagina 270. Confronta inoltre il modello binomiale con l’approssimazione di Poisson, calcola le probabilità delle tre misure di Pauli sullo stato di pagina 321 e verifica la traccia parziale per tre valori di γ. Eseguire `python3 verifica.py` con NumPy installato.
+
+Run `python3 verifica.py` with NumPy installed to check the spectral projectors, moments, conditional probabilities, binomial and Poisson calculations, Pauli measurements and partial trace.
+
 ## Materiali collegati
 
 [Modulo 01 · Fenomeni e simulazione](../Modulo_01/README.md) · [Raccolta di esercizi](Matematica_MQ_Iterazione_10_RevisioneGlobale/MQ_Modulo2_Esercizi_Iterazione12.pdf) · [Modulo 03 · Circuiti quantistici](../Modulo_03/Modulo_03.pdf)

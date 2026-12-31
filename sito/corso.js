@@ -448,13 +448,19 @@
     update();
   }
 
-  function qitPanel(en=false) {
+  function qitPanel(en=false,exercise=false) {
     const t=(it,eng)=>en?eng:it;
     return `<figure class="wave codice rumore" id="qit-panel" lang="${en?'en':'it'}">
     <div class="stat"><span class="blue">M09 / ${t('MISURA','MEASUREMENT')}</span>
     <button id="qit-reset" type="button">${t('Ripristina','Reset')} ↺</button></div>
     <h2>${t('Scelta della base di misura','Choosing a measurement basis')}</h2>
-    <p>${t('A corrisponde a |0⟩ e B a (3|0⟩ + 4|1⟩)/5. Bob risponde A per la prima direzione della base, B per la seconda.','A means |0⟩ and B means (3|0⟩ + 4|1⟩)/5. Bob guesses A for the first basis direction and B for the second.')}</p>
+    ${exercise ? `<label for="qit-pair">${t('Separazione dei segnali','Signal separation')} α</label>
+    <select id="qit-pair">
+      <option value="slides">${t('Pagina 2 · 53,13°','Page 2 · 53.13°')}</option>
+      <option value="exercise">${t('Verifica · 60°','Exercise · 60°')}</option>
+    </select>` : ''}
+    <p><span id="qit-states">A = |0⟩, B = (3|0⟩ + 4|1⟩)/5.</span>
+    ${t('Bob risponde A per la prima direzione della base, B per la seconda.','Bob guesses A for the first basis direction and B for the second.')}</p>
     <label for="qit-prior">${t('Probabilità di A','Prior probability of A')} <output id="qit-p" for="qit-prior"></output></label>
     <input type="range" min="0" max="100" step="1" value="50" id="qit-prior">
     <label for="qit-th">${t('Angolo della base','Basis angle')} θ <output for="qit-th" id="qit-angle"></output></label>
@@ -468,11 +474,17 @@
   function bindQit() {
     const el = key => document.getElementById('qit-'+key);
     const a=el('th'), b=el('prior'), en=el('panel').lang==='en';
+    const pair=el('pair');
+    const signal=()=>pair?.value==='exercise' ? [.5,Math.sqrt(3)/2] : [.6,.8];
     const number=(x,n=2)=>x.toLocaleString(en?'en-US':'it-IT',{maximumFractionDigits:n});
     function update(){
       const p=+b.value/100, theta=+a.value*Math.PI/180;
-      const A=p*Math.cos(theta)**2, B=(1-p)*(.8*Math.cos(theta)-.6*Math.sin(theta))**2;
-      const opt=.5*(1+Math.sqrt(1-4*p*(1-p)*.36));
+      const [c,s]=signal();
+      el('states').textContent=pair?.value==='exercise'
+        ? 'A = |0⟩, B = (|0⟩ + √3|1⟩)/2.'
+        : 'A = |0⟩, B = (3|0⟩ + 4|1⟩)/5.';
+      const A=p*Math.cos(theta)**2, B=(1-p)*(s*Math.cos(theta)-c*Math.sin(theta))**2;
+      const opt=.5*(1+Math.sqrt(1-4*p*(1-p)*c*c));
       el('p').textContent=b.value+'%';
       el('angle').textContent=number(+a.value,3)+'°';
       [A+B,opt].forEach((q,i)=>{
@@ -484,8 +496,14 @@
     }
     a.oninput=b.oninput=update;
     el('z').onclick=()=>{a.value=0;update()};
-    el('best').onclick=()=>{const p=+b.value/100;a.value=Math.atan2(-.96*(1-p),p+.28*(1-p))*90/Math.PI;update()};
-    el('reset').onclick=()=>{b.value=50;a.value=0;update()};
+    if(pair) pair.onchange=update;
+    el('best').onclick=()=>{
+      const p=+b.value/100, [c,s]=signal();
+      // The derivative vanishes at this maximum of the weighted success probability.
+      a.value=Math.atan2(-2*c*s*(1-p),p+(s*s-c*c)*(1-p))*90/Math.PI;
+      update();
+    };
+    el('reset').onclick=()=>{if(pair) pair.value='slides';b.value=50;a.value=0;update()};
     update();
   }
 
@@ -1790,7 +1808,7 @@
     return `${crumb('<a href="#moduli">Moduli</a>',trackCrumb(m),...qmlCrumb(m),'<b>'+pad(n)+'</b>')}
       <div class="intro">${pageHeading('Modulo '+pad(n)+' · '+m.edizione,enModule(m)+anchor)}
       <h1>${m.titolo}</h1>
-      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Come si calcolano le probabilità di una misura a partire dalle ampiezze? Le tre parti trattano le trasformazioni dei vettori, le statistiche degli esiti e la descrizione dello stato dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Come si può passare da 820 a 900 risposte corrette su mille invii degli stessi qubit? Segui le proiezioni, il limite di Helstrom e la scelta della sonda per riconoscere un canale.':n===10?'Quando un qubit perde energia, che cosa rimane a Bob e che cosa arriva al campo? Segui il decadimento dalla misura dei singoli fili fino al test di Bell.':n===11?'Con un errore ogni dieci bit Bob legge correttamente il 90% dei segnali. Quanta informazione riceve? Il percorso va dalle monete di Shannon alle correlazioni quantistiche e al recupero di Petz.':n===12?'Quanti qubit bastano per memorizzare un blocco di segnali? Dai conteggi su quattro simboli arriviamo al teorema di Schumacher e al test con un riferimento.':n===13?'Da due coppie parzialmente entangled, con quale probabilità possiamo ricavare una coppia di Bell? Confrontiamo tre misure e calcoliamo quanto costa il percorso inverso.':n===14?'Bob riconosce nove lettere su dieci. Quanti bit riceve? Confrontiamo la misura di un qubit, la lettura congiunta di tre segnali e il limite dei codici lunghi.':n===15?'Che cosa riceve l’ambiente quando Bob perde un segnale? Seguiamo la parità di un messaggio, il recupero di un qubit e i limiti di trasmissione.':n===16?'Cento usi del canale ideale e quaranta coppie di Bell bastano per 120 bit e 30 qubit? Costruiamo il protocollo e calcoliamo il limite.':n===17?'Dalle letture di una coppia di Bell ricaviamo un problema di classificazione. Seguiamo la stessa regola su quattro vertici, poi su campioni indipendenti e infine su un circuito a due qubit.':n===18?'Un vettore di norma cinque permette di confrontare le codifiche e il costo di preparazione. Lo stesso problema di scala riappare nella lettura dei coefficienti di una regressione.':n===19?'Confrontiamo i quattro vertici con il circuito di ritorno. Dalla matrice di Gram ricaviamo le previsioni, poi togliamo le etichette per studiare la geometria dei gruppi e delle componenti principali.':n===20?'Sul quadrato seguiamo come varia la previsione dopo un passo di discesa. Quando al posto delle etichette riceviamo un premio, il circuito diventa una politica per scegliere le azioni.':n===21?'Partiamo da una derivata vicina a zero e calcoliamo quante misure occorrono per stabilirne il segno. Sul quadrato e sui fiori di Iris confrontiamo poi le decisioni dei modelli su dati nuovi.':n===24?'Un errore di fase può avvenire sul qubit che attraversa il canale o su quello che resta in memoria. Dalle stesse letture ricaviamo stime diverse a seconda di quanto sappiamo sul rumore della memoria e di quanto tempo possiamo dedicare a misurarlo.':n===23?'Una coppia di Bell e una miscela producono le stesse stringhe nella base di calcolo. Cambiamo base per distinguerle, stimiamo le correlazioni e seguiamo la stessa idea fino alle catene di spin.':n===22?'In un archivio di mille coppie, i due bit concordano nove volte su dieci. Riproduciamo le frequenze con un circuito e con un modello termico, poi scegliamo la misura con cui riconoscere la sorgente.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
+      <p class="lead">${n===1?'Come cambia una previsione quando si passa dalle traiettorie alle probabilità e alle ampiezze? Il percorso segue gli esperimenti, i calcoli e gli apparati che rendono possibile la misura.':n===2?'Se le ampiezze della polarizzazione orizzontale e verticale sono 0,6 e 0,8i, le probabilità dei due esiti valgono 0,36 e 0,64. Per prevedere le frequenze che si osserveranno ruotando l’apparato occorre esprimere lo stesso vettore nella nuova base. Le matrici descrivono questa trasformazione e permettono di calcolare lo stato che si ottiene dopo la misura.':n===3?'Segui le ampiezze lungo i fili di un circuito. Le prime porte preparano una coppia di Bell, la logica reversibile permette di costruire gli oracoli e l’interferenza rivela la classe di una funzione.':n===4?'In Bernstein–Vazirani la misura restituisce i coefficienti di una parità. In Simon ogni misura fornisce un’equazione sui bit della stringa nascosta. Gli esempi a due e tre bit mostrano come si passa dalle ampiezze alle probabilità.':n===5?'Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.':n===6?'L’oracolo cambia il segno delle ampiezze delle soluzioni. Il diffusore riflette le ampiezze rispetto alla media. Segui i due passaggi su quattro e otto candidati e confronta le probabilità prima e dopo il primo massimo.':n===7?'In BB84 si confrontano le basi di misura. Nella codifica superdensa si distinguono quattro stati di Bell. Nei codici di correzione si misurano le parità per individuare un errore conservando le ampiezze logiche.':n===8?'Come cambia la visibilità di una frangia quando il qubit perde coerenza? Confronta le previsioni con i conteggi e verifica quando un codice a tre qubit protegge la memoria.':n===9?'Nell’esempio iniziale Alice sceglie con uguale probabilità fra due stati non ortogonali. Misurando nella base Z, Bob riconosce in media 820 segnali su mille. Ruotando la base di misura, Bob porta il numero atteso di risposte corrette a 900. Dalle proiezioni si ricava la rotazione ottima e dal limite di Helstrom si vede come il risultato dipenda dalle probabilità iniziali. Per distinguere due canali occorre scegliere anche lo stato della sonda.':n===10?'Quando un qubit perde energia, che cosa rimane a Bob e che cosa arriva al campo? Segui il decadimento dalla misura dei singoli fili fino al test di Bell.':n===11?'Con un errore ogni dieci bit Bob legge correttamente il 90% dei segnali. Quanta informazione riceve? Il percorso va dalle monete di Shannon alle correlazioni quantistiche e al recupero di Petz.':n===12?'Quanti qubit bastano per memorizzare un blocco di segnali? Dai conteggi su quattro simboli arriviamo al teorema di Schumacher e al test con un riferimento.':n===13?'Da due coppie parzialmente entangled, con quale probabilità possiamo ricavare una coppia di Bell? Confrontiamo tre misure e calcoliamo quanto costa il percorso inverso.':n===14?'Bob riconosce nove lettere su dieci. Quanti bit riceve? Confrontiamo la misura di un qubit, la lettura congiunta di tre segnali e il limite dei codici lunghi.':n===15?'Che cosa riceve l’ambiente quando Bob perde un segnale? Seguiamo la parità di un messaggio, il recupero di un qubit e i limiti di trasmissione.':n===16?'Cento usi del canale ideale e quaranta coppie di Bell bastano per 120 bit e 30 qubit? Costruiamo il protocollo e calcoliamo il limite.':n===17?'Dalle letture di una coppia di Bell ricaviamo un problema di classificazione. Seguiamo la stessa regola su quattro vertici, poi su campioni indipendenti e infine su un circuito a due qubit.':n===18?'I vettori (3, 4) e (6, 8) hanno norme diverse e danno lo stesso stato normalizzato. Per ricostruire una previsione numerica occorre conservare la scala dei dati e tener conto della probabilità di successo del circuito. Il confronto fra i quattro vertici del Modulo 17 conduce infine alla matrice di Gram del Modulo 19.':n===19?'Confrontiamo i quattro vertici con il circuito di ritorno. Dalla matrice di Gram ricaviamo le previsioni, poi togliamo le etichette per studiare la geometria dei gruppi e delle componenti principali.':n===20?'Sul quadrato seguiamo come varia la previsione dopo un passo di discesa. Quando al posto delle etichette riceviamo un premio, il circuito diventa una politica per scegliere le azioni.':n===21?'Partiamo da una derivata vicina a zero e calcoliamo quante misure occorrono per stabilirne il segno. Sul quadrato e sui fiori di Iris confrontiamo poi le decisioni dei modelli su dati nuovi.':n===24?'Un errore di fase può avvenire sul qubit che attraversa il canale o su quello che resta in memoria. Dalle stesse letture ricaviamo stime diverse a seconda di quanto sappiamo sul rumore della memoria e di quanto tempo possiamo dedicare a misurarlo.':n===23?'Una coppia di Bell e una miscela producono le stesse stringhe nella base di calcolo. Cambiamo base per distinguerle, stimiamo le correlazioni e seguiamo la stessa idea fino alle catene di spin.':n===22?'In un archivio di mille coppie, i due bit concordano nove volte su dieci. Riproduciamo le frequenze con un circuito e con un modello termico, poi scegliamo la misura con cui riconoscere la sorgente.':'Seleziona un argomento per aprire la dispensa alla pagina indicata e consultare le letture associate.'}</p>
       <div class="actions">${link(pdf(m),'Apri la dispensa','btn')}
       ${slides(m,1,'English slides','btn ghost')}
       ${link(tex(m),'Sorgente TeX','btn ghost')}
@@ -1825,7 +1843,7 @@
     return informationPanel(l);
   }
   function informationPanel(l) {
-    if(['M9.04','M9.05','M9.11','M9.12'].includes(l.id)) return qitPanel(english);
+    if(['M9.04','M9.05','M9.11','M9.12'].includes(l.id)) return qitPanel(english,l.id==='M9.04');
     if(['M10.01','M10.03','M10.05','M10.19','M10.20'].includes(l.id)) return decayPanel(english);
     if(['M11.04','M11.05','M11.06','M11.14'].includes(l.id)) return entropyPanel(english);
     if(['M12.03','M12.15','M12.17','M12.18','M12.20','M12.24'].includes(l.id)) return compressionPanel(english);

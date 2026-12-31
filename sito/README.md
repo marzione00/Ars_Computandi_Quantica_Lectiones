@@ -91,7 +91,7 @@ Nel Modulo 08 gli argomenti M8.01–M8.30 seguono la numerazione dei notebook L8
 
 Le 148 pagine sono ripartite fra M9.01 e M9.26. Gli otto capitoli iniziano alle pagine 2, 19, 37, 57, 77, 97, 115 e 135. La guida e gli esercizi occupano le pagine 146 e 147. I riferimenti W usano le pagine a stampa della seconda edizione di Wilde.
 
-Il confronto interattivo di M9.04, M9.05, M9.11 e M9.12 usa i segnali di pagina 2. Il cursore modifica l’angolo delle ampiezze. Con pesi uguali la base Z dà 82% e quella ottima 90%. Con probabilità iniziale di A pari al 90% i risultati sono 96,4% e circa 96,648%.
+In M9.04 il selettore cambia la separazione α fra i segnali. Il cursore θ ruota la base di misura. Con «Verifica» e lettere equiprobabili, α = 60° e la base ottima θ = −15° dà il 93,301%. «Ripristina» riporta agli stati di pagina 2, condivisi con M9.05, M9.11 e M9.12. Con pesi uguali la base Z dà 82% e quella ottima 90%. Con probabilità iniziale di A pari al 90% i risultati sono 96,4% e circa 96,648%.
 
 ## Modulo 10
 

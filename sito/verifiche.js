@@ -174,7 +174,7 @@ window.VERIFICHE = {
   ],
   "M2.02": [
     "Scrivi z = 1 − i√3 in forma polare e calcola z³.",
-    "Il modulo è √(1 + 3) = 2. Il punto si trova nel quarto quadrante e ha argomento −π/3. Elevando al cubo, il modulo diventa 8 e l’argomento −π. Si ottiene z³ = −8."
+    "Il modulo è √(1 + 3) = 2. Poiché il punto si trova nel quarto quadrante e ha argomento −π/3, la forma polare è z = 2 exp(−iπ/3). Elevando al cubo si ottiene z³ = 8 exp(−iπ) = −8."
   ],
   "M2.03": [
     "Quali coordinate ha v = (2, 1) nella base ortonormale b₊ = (1, 1)/√2, b₋ = (1, −1)/√2?",
@@ -734,7 +734,7 @@ window.VERIFICHE = {
   ],
   "M9.04": [
     "Per due segnali equiprobabili con angolo di 60° nel piano reale, quale rotazione conviene?",
-    "L’angolo della base è (60° − 90°)/2 = −15°. Il successo è (1 + sin 60°)/2, circa 0,9330."
+    "Per α = 60° la base ottima ha angolo θ = (60° − 90°)/2 = −15°. La probabilità di successo è (1 + sin 60°)/2 ≈ 0,9330. Nel simulatore scegli «Verifica» con A al 50%. Se scegli invece gli stati di pagina 2, per i quali cos α = 0,6, la rotazione ottima diventa −18,435° circa e il successo scende al 90%."
   ],
   "M9.05": [
     "Il vettore di misura è (3, −1) diviso per la radice di 10. Quanto pesa l’esito su A?",
@@ -813,8 +813,8 @@ window.VERIFICHE = {
     "Se A ha peso 0,9, si può rispondere sempre A. Una risposta costante lascia invariata l’incertezza sulla lettera."
   ],
   "M9.24": [
-    "Quale fra lo stato zero e lo stato più distingue l’identità dalla porta X?",
-    "Con zero le uscite sono zero e uno, perfettamente distinguibili. Con più la porta X lascia lo stato invariato."
+    "Quale dei due stati |0⟩ e |+⟩ permette di distinguere con certezza l’identità dalla porta X con una sola applicazione?",
+    "Con |0⟩ in ingresso, l’identità restituisce |0⟩ e X restituisce |1⟩. Una misura nella base Z distingue i due esiti con certezza. Se si prepara |+⟩, entrambe le operazioni lasciano lo stato invariato."
   ],
   "M9.25": [
     "Con una coppia di Bell, quanto vale il successo contro una sostituzione completa nel 20% degli usi di uno dei due canali equiprobabili?",
