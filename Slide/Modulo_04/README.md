@@ -54,6 +54,12 @@ Apri `index.html`, scegli **Modulo 04** e poi **Confronta le probabilità**. I v
 | --- | --- | ---: |
 | M4.15 | [Appendice di calcoli](Modulo_04.pdf#page=159) | 159–179 |
 
+## Verifiche numeriche
+
+Il programma [verifica.py](verifica.py) verifica le cancellazioni di pagina 28, i segni della trasformazione di pagina 38, le righe della tabella di pagina 113 e i prodotti finiti di pagina 152. Eseguire `python3 verifica.py` con Python 3.10 o successivo.
+
+Run `python3 verifica.py` with Python 3.10 or later to check pairwise cancellation, Hadamard signs, the table on page 113 and finite probabilities.
+
 ## Letture
 
 N. David Mermin, *Quantum Computer Science. An Introduction*, Cambridge University Press, 2007, sezioni 2.4 e 2.5 e appendice G. Per i richiami alle porte, alla fase e al costo delle operazioni consulta le letture di ciascun argomento sul sito.

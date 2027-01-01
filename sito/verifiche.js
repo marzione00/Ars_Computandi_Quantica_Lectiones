@@ -5,8 +5,8 @@ window.VERIFICHE = {
     "Calcola la posizione prevista da ciascun modello a un istante intermedio. Se le previsioni differiscono più dell’incertezza della misura, rileva la posizione a quell’istante."
   ],
   "M1.02": [
-    "Una pallina parte da ferma da 1 m con accelerazione di 1 m/s². Con un passo di Eulero esplicito di 0,5 s, quale posizione ottieni?",
-    "Il primo passo usa la velocità iniziale, quindi x₁ = 1 m. La soluzione esatta vale 1 + ½ · 1 · 0,5² = 1,125 m. Lo scarto è 0,125 m."
+    "Una pallina parte da ferma dalla posizione x₀ = 1 m con accelerazione costante di 1 m/s². Calcola la posizione dopo un passo di Eulero esplicito di 0,5 s e confrontala con la soluzione esatta.",
+    "Nel primo passo entra la velocità iniziale, quindi x₁ = 1 + 0 · 0,5 = 1 m. A 0,5 s la posizione esatta è 1 + ½ · 1 · 0,5² = 1,125 m. Lo scarto è 0,125 m. A pagina 38 ricorre lo stesso scarto, ma a 1 s e con quattro passi di 0,25 s."
   ],
   "M1.03": [
     "Due traiettorie uniformi partono dalla stessa posizione. Se le velocità differiscono di 0,02 m/s, quanto distano dopo 5 s?",
@@ -477,8 +477,8 @@ window.VERIFICHE = {
     "Con reinserimento, la probabilità di due insuccessi è (7/8)². Il successo vale quindi 1 − 49/64 = 15/64. Senza reinserimento, dopo il primo insuccesso restano sette candidati, di cui sei non validi. Si ottiene 1 − (7/8)(6/7) = 1/4."
   ],
   "M6.02": [
-    "Le ampiezze di |0⟩ e |1⟩ sono −3/5 e 4/5. Lo stato è normalizzato? Che cosa cambia se si inverte il primo segno?",
-    "Le probabilità sono 9/25 e 16/25, con somma 1. Il cambio di segno conserva le probabilità nella base di calcolo. Dopo una Hadamard, però, la probabilità di 0 passa da (−3 + 4)²/50 = 1/50 a (3 + 4)²/50 = 49/50."
+    "Verifica la normalizzazione dello stato con ampiezze −3/5 e 4/5. Inverti il segno della prima ampiezza e confronta le probabilità di leggere 0 prima e dopo una Hadamard.",
+    "In entrambi i casi 9/25 + 16/25 = 1. Nella base di calcolo P(0) = 9/25. Dopo H occorre sommare le ampiezze prima di elevarne il modulo al quadrato. Con il segno negativo si ha (−3 + 4)²/50 = 1/50, con quello positivo (3 + 4)²/50 = 49/50."
   ],
   "M6.03": [
     "L’oracolo XOR riceve una stringa x con f(x) = 1. Quale effetto ha su un bersaglio preparato in |−⟩? Che cosa accade con |+⟩?",
@@ -601,8 +601,8 @@ window.VERIFICHE = {
     "Il codice di ripetizione usa 3 qubit e 2 controlli. Il codice a cinque qubit ne usa 5 e 4, quello di Steane 7 e 6, quello a nove qubit 9 e 8. Il primo corregge una sola inversione di bit. Gli altri tre correggono un errore arbitrario su un qubit. Gli ausiliari si contano a parte."
   ],
   "M8.01": [
-    "Due sorgenti danno zero nel 50% delle letture in base Z. Quale prova separa lo stato |+⟩ dalla miscela I/2?",
-    "Applica H prima della lettura. Su |+⟩ ottieni sempre zero. La miscela I/2 resta invariata e dà zero con probabilità 1/2."
+    "Due sorgenti danno zero nel 50% delle letture in Z. Confronta le probabilità previste per |+⟩ e per la miscela I/2 se prima della lettura applichi H. Un solo zero basta per distinguere le sorgenti?",
+    "H|+⟩ = |0⟩, quindi la prima sorgente dà sempre zero. Per la seconda, H(I/2)H = I/2 e P(0) = 1/2. Un singolo zero è compatibile con entrambe. In condizioni ideali, un solo uno esclude la prima."
   ],
   "M8.02": [
     "Con depolarizzazione di parametro 0,2, quanto vale la probabilità di leggere uno partendo da zero?",
@@ -825,8 +825,8 @@ window.VERIFICHE = {
     "La distanza è al più √0,04 = 0,2. Il successo è quindi al più 0,6."
   ],
   "M10.01": [
-    "Se la probabilità di salto è 0,36, quali ampiezze accompagnano 10 e 01 per un ingresso eccitato?",
-    "Per 10 prendiamo la radice della sopravvivenza, √0,64 = 0,8. Per 01 la radice di 0,36 vale 0,6. I quadrati sommano a uno."
+    "Un qubit eccitato decade con probabilità 0,36. Nell’ordine sistema, ambiente, ricava le ampiezze di |10⟩ e |01⟩ con la convenzione di fase della dispensa.",
+    "La sopravvivenza ha probabilità 1 − 0,36 = 0,64. Le ampiezze sono √0,64 = 0,8 e √0,36 = 0,6. Lo stato 0,8|10⟩ + 0,6|01⟩ è normalizzato perché 0,8² + 0,6² = 1. Questi valori sono condizionati all’ingresso eccitato."
   ],
   "M10.02": [
     "Perché Bob vede una miscela se la coppia è pura?",
@@ -1405,8 +1405,8 @@ window.VERIFICHE = {
     "Una metà per coppia dà 40 qubit locali. Altri 40 sono in mano a Bob."
   ],
   "M16.02": [
-    "Qual è la probabilità di leggere 11 dopo la decodifica di −⎪11⟩?",
-    "Il modulo quadrato di −1 è 1. La fase globale non cambia la misura."
+    "Dopo la decodifica Bob ottiene −|11⟩. Calcola la probabilità di leggere 11 e confrontala con quella dello stato |11⟩.",
+    "Per il primo stato P(11) = |−1|² = 1. Per il secondo P(11) = |1|² = 1. Il segno moltiplica l’intero stato e rappresenta una fase globale, come nel confronto fra ZX e XZ del Modulo 13, pagina 27."
   ],
   "M16.03": [
     "Come si registra il consumo di otto ebit in venti usi?",
@@ -2073,8 +2073,8 @@ window.VERIFICHE = {
     "Il risultato −− ha probabilità 0,20 nello stato puro e 0,25 nella miscela. Con probabilità a priori uguali si sceglie la seconda. Usando i due segni si arriva a 0,775 di successo, contro 0,75 con la sola parità."
   ],
   "M23.01": [
-    "Quali elementi della matrice distinguono le preparazioni nella base di calcolo?",
-    "I due elementi che collegano 00 a 11 valgono 1/2 per la coppia di Bell e zero per la miscela. La diagonale è identica."
+    "Scrivi nella base di calcolo le matrici densità della coppia di Bell Φ⁺ e della miscela equiprobabile di 00 e 11. Individua gli elementi diversi e scegli una misura che ne riveli l’effetto.",
+    "Nell’ordine 00, 01, 10, 11 le due matrici hanno diagonale (1/2, 0, 0, 1/2). Gli elementi (00,11) e (11,00) valgono 1/2 per Φ⁺ e zero per la miscela. Tutti gli altri sono nulli. In Z le frequenze coincidono. In X i due rivelatori concordano con probabilità 1 per Φ⁺ e 1/2 per la miscela."
   ],
   "M23.02": [
     "Qual è il successo se la sorgente è equiprobabile e si riceve una sola copia?",
@@ -2169,8 +2169,8 @@ window.VERIFICHE = {
     "La soglia uno riconosce 723 casi di campo basso e 389 di campo alto. L’accuratezza è 1.112/2.000 = 0,556. Questa prova da sola non localizza una transizione nel limite infinito."
   ],
   "M24.01": [
-    "Un errore casuale Z cambia le probabilità di 00 e 11 nella coppia di Bell?",
-    "No. Cambia il segno relativo delle due ampiezze. Ciascuna delle due stringhe mantiene probabilità 1/2."
+    "Un errore Z colpisce il secondo qubit della coppia Φ⁺ con probabilità p. Calcola le probabilità di 00 e 11 nella base di calcolo e il valore medio del prodotto XX.",
+    "Z cambia il segno relativo delle due ampiezze e trasforma Φ⁺ in Φ⁻. Poiché i moduli sono invariati, P(00) = P(11) = 1/2 per ogni p. Il prodotto XX vale +1 per Φ⁺ e −1 per Φ⁻. La media è (1 − p) − p = 1 − 2p."
   ],
   "M24.02": [
     "Su mille coppie troviamo cento prodotti negativi in base X. Quale probabilità di errore di fase stimiamo?",

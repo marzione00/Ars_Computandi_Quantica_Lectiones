@@ -51,4 +51,10 @@ Il punto di partenza è la previsione del moto di una pallina. Segui prima l’e
 |  | [Processori recenti e questioni aperte](Modulo_01.pdf#page=509) | 509–512 |
 |  | [Raccordi, bibliografia e istruzioni di lettura](Modulo_01.pdf#page=513) | 513–519 |
 
+## Verifiche numeriche
+
+Il programma [verifica.py](verifica.py) ricostruisce i passi di Eulero di pagina 38, verifica la distribuzione stazionaria di pagina 82 e calcola le probabilità di rivelazione al variare della fase. Eseguire `python3 verifica.py` con Python 3.10 o successivo.
+
+Run `python3 verifica.py` with Python 3.10 or later to check Euler steps, the stationary distribution and polarization measurements.
+
 [Continua con il Modulo 02 · Fondamenti matematici](../Modulo_02/Modulo_02.pdf)

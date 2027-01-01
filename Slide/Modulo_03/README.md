@@ -56,6 +56,12 @@ La [pagina 101](Modulo_03.pdf#page=101) presenta il circuito. Le [pagine 161–1
 | --- | --- | ---: |
 | M3.15 | [Bibliografia e convenzioni](Modulo_03.pdf#page=177) | 177 |
 
+## Verifiche numeriche
+
+Il programma [verifica.py](verifica.py) controlla l’ordine delle porte, lo stato ridotto della coppia di Bell, le due tabelle di pagina 120 e la fase relativa dell’esempio di pagina 166. Eseguire `python3 verifica.py` con Python 3.10 o successivo e NumPy.
+
+Run `python3 verifica.py` with Python 3.10 or later and NumPy to check gate order, the reduced Bell state, the two truth tables and the relative phase.
+
 ## Materiali collegati
 
 [Modulo 02 · Fondamenti matematici](../Modulo_02/README.md) · [Modulo 04 · Bernstein–Vazirani e Simon](../Modulo_04/README.md)

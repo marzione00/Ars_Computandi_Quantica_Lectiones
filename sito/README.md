@@ -10,6 +10,8 @@ A ogni aggiornamento di `main` il flusso [pubblica.yml](../.github/workflows/pub
 
 La pagina iniziale e l’indice dei moduli raggruppano le dispense in tre aree. La definizione `tracks` in [corso.js](corso.js) alimenta le copertine, l’indice, i collegamenti di ritorno dai moduli e i risultati della ricerca. I numeri dei moduli e gli indirizzi delle lezioni restano invariati.
 
+Il testo di apertura di ciascun modulo è nel campo `introduzione` del relativo oggetto in `catalogo.js`. Per l’inglese si usano `inglese.introduzione` nei Moduli 01–16 e `qml.en` nei Moduli 17–24. Quando cambia un esempio, controllare nelle due lingue i dati iniziali, l’unità di misura e la corrispondenza con la dispensa.
+
 | Area | Moduli | Italiano | English |
 | --- | --- | --- | --- |
 | Quantum Computing | 01–08 | [Indice](../index.html#moduli/it/qc) | [Outline](../index.html#moduli/en/qc) |

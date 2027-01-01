@@ -3,6 +3,7 @@ window.CORSO = {
     {
       "numero": 1,
       "titolo": "Fenomeni e simulazione",
+      "introduzione": "Per la pallina che parte da ferma, dimezzare il passo di Eulero riduce da 0,125 a 0,0625 metri l’errore dopo un secondo. Alla doppia fenditura la previsione riguarda invece la distribuzione degli impatti sullo schermo. Il confronto con le misure permette di distinguere la somma delle probabilità da quella delle ampiezze, che per due onde uguali in opposizione di fase si annullano.",
       "pdf": "Slide/Modulo_01/Modulo_01.pdf",
       "inglese": {
         "titolo": "Phenomena and simulation",
@@ -33,8 +34,8 @@ window.CORSO = {
           "M1.02": {
             "titolo": "State, position, velocity and Euler’s method",
             "verifica": [
-              "A ball starts from rest at x = 1 m with an acceleration of 1 m/s². What position do you obtain after one explicit Euler step of 0.5 s?",
-              "The first step uses the initial velocity, so x₁ = 1 m. The exact solution gives 1 + ½ · 1 · 0.5² = 1.125 m. The difference is 0.125 m."
+              "A ball starts from rest at x₀ = 1 m with constant acceleration 1 m/s². Compute its position after one explicit Euler step of 0.5 s and compare it with the exact solution.",
+              "The first step uses the initial velocity, so x₁ = 1 + 0 · 0.5 = 1 m. At 0.5 s the exact position is 1 + ½ · 1 · 0.5² = 1.125 m. The error is 0.125 m. Page 38 gives the same error at a different time, 1 s, after four steps of 0.25 s."
             ]
           },
           "M1.03": {
@@ -318,7 +319,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "Two waves of equal amplitude can reinforce each other or cancel out. We start with the motion of a particle and use simulations to compare the predictions we obtain by adding probabilities with those we obtain by adding amplitudes."
+        "introduzione": "For a ball starting from rest, halving the Euler time step reduces the position error after one second from 0.125 to 0.0625 meters. In the double-slit experiment the simulation predicts a distribution of hits on a screen. Comparing predictions with measurements distinguishes adding probabilities from adding amplitudes, which cancel for equal waves of opposite phase."
       },
       "pagine": 519,
       "edizione": "Ars Computandi Quantica",
@@ -1396,6 +1397,7 @@ window.CORSO = {
     {
       "numero": 2,
       "titolo": "Fondamenti matematici",
+      "introduzione": "Se le ampiezze della polarizzazione orizzontale e verticale sono 0,6 e 0,8i, le probabilità dei due esiti valgono 0,36 e 0,64. Per prevedere le frequenze che si osserveranno ruotando l’apparato occorre esprimere lo stesso vettore nella nuova base. Le matrici descrivono questa trasformazione e permettono di calcolare lo stato che si ottiene dopo la misura.",
       "pdf": "Slide/Modulo_02/Modulo_02.pdf",
       "inglese": {
         "titolo": "Mathematical foundations",
@@ -2770,6 +2772,7 @@ window.CORSO = {
     {
       "numero": 3,
       "titolo": "Circuiti quantistici",
+      "introduzione": "Nel primo circuito il qubit attraversa X e poi H, perciò la matrice che agisce sullo stato iniziale è HX. Lo stesso ordine dei prodotti permette di seguire la preparazione di una coppia di Bell. Con più registri, la logica reversibile e l’interferenza permettono di distinguere le classi di funzioni nei circuiti di Deutsch e Deutsch–Jozsa.",
       "pdf": "Slide/Modulo_03/Modulo_03.pdf",
       "inglese": {
         "titolo": "Quantum circuits",
@@ -2888,7 +2891,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "Following the amplitudes through a circuit makes it possible to trace a change in the final counts back to a particular gate. The examples build up from one qubit to registers, reversible logic and the circuits of Deutsch and Deutsch–Jozsa."
+        "introduzione": "The first circuit applies X and then H, so the matrix acting on the initial state is HX. Following the same order of multiplication lets us trace the preparation of a Bell pair. With several registers, reversible logic and interference distinguish classes of functions in the Deutsch and Deutsch–Jozsa circuits."
       },
       "pagine": 177,
       "edizione": "Ars Computandi Quantica",
@@ -3358,6 +3361,7 @@ window.CORSO = {
     {
       "numero": 4,
       "titolo": "Bernstein–Vazirani e Simon",
+      "introduzione": "Per la stringa 101, il circuito ideale di Bernstein–Vazirani restituisce i tre coefficienti della parità in una sola misura. Nel circuito di Simon, le letture 010 e 111 forniscono due equazioni indipendenti. Gli esempi a due e tre bit collegano le ampiezze alle probabilità di misura e al numero di interrogazioni necessarie.",
       "pdf": "Slide/Modulo_04/Modulo_04.pdf",
       "inglese": {
         "titolo": "Bernstein–Vazirani and Simon",
@@ -3476,7 +3480,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "The examples use the same notation for bit strings throughout, so that the outcomes of the Bernstein–Vazirani and Simon experiments can be compared directly. The final sections bring the measurement probabilities and resource counts together."
+        "introduzione": "For the string 101, the ideal Bernstein–Vazirani circuit returns all three parity coefficients in a single measurement. In Simon’s circuit, outcomes 010 and 111 supply two independent equations. Using the same notation for two- and three-bit examples connects the amplitudes to measurement probabilities and query counts."
       },
       "pagine": 179,
       "edizione": "Ars Computandi Quantica",
@@ -3942,6 +3946,7 @@ window.CORSO = {
     {
       "numero": 5,
       "titolo": "Shor e richiami matematici",
+      "introduzione": "Il periodo delle potenze di un cifrato RSA permette di recuperare il messaggio. La trasformata di Fourier quantistica rende osservabile quel periodo. Segui l’esempio con modulo 55 dalla cifratura alla misura e alla decifrazione.",
       "pdf": "Slide/Modulo_05/Modulo_05.pdf",
       "inglese": {
         "titolo": "Shor’s algorithm",
@@ -4397,6 +4402,7 @@ window.CORSO = {
     {
       "numero": 6,
       "titolo": "Ricerca di Grover",
+      "introduzione": "L’oracolo inverte il segno delle ampiezze associate alle soluzioni e il diffusore riflette tutte le ampiezze rispetto alla loro media. Per una soluzione su quattro basta una sola iterazione. Con due soluzioni su otto il rapporto è lo stesso e la seconda iterazione riduce la probabilità di successo da uno a un quarto.",
       "pdf": "Slide/Modulo_06/Modulo_06.pdf",
       "inglese": {
         "titolo": "Grover’s algorithm",
@@ -4420,8 +4426,8 @@ window.CORSO = {
           "M6.02": {
             "titolo": "States, normalization and probability",
             "verifica": [
-              "The amplitudes of |0⟩ and |1⟩ are −3/5 and 4/5. Is the state normalized? What changes if you reverse the first sign?",
-              "The probabilities 9/25 and 16/25 sum to 1. The sign change preserves computational basis probabilities. After a Hadamard, however, P(0) changes from (−3 + 4)²/50 = 1/50 to (3 + 4)²/50 = 49/50."
+              "Check the normalization of the state with amplitudes −3/5 and 4/5. Reverse the sign of the first amplitude and compare the probabilities of reading 0 before and after a Hadamard gate.",
+              "In both cases 9/25 + 16/25 = 1. In the computational basis P(0) = 9/25. After H we add the amplitudes before taking the squared magnitude. The negative sign gives (−3 + 4)²/50 = 1/50 and the positive sign gives (3 + 4)²/50 = 49/50."
             ]
           },
           "M6.03": {
@@ -4509,7 +4515,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "With four candidates we can follow every amplitude through a complete iteration. Repeating the calculation with eight candidates shows why running an extra iteration can lower the probability of success."
+        "introduzione": "The oracle reverses the sign of the solution amplitudes and the diffuser reflects all amplitudes about their mean. With one solution among four candidates, one iteration suffices. Two solutions among eight give the same ratio, and a second iteration reduces the success probability from one to one quarter."
       },
       "pagine": 253,
       "edizione": "Ars Computandi Quantica",
@@ -5044,6 +5050,7 @@ window.CORSO = {
     {
       "numero": 7,
       "titolo": "Protocolli e correzione degli errori",
+      "introduzione": "In BB84 Alice e Bob confrontano le basi di misura. Nella codifica superdensa, una coppia di Bell condivisa permette a Bob di distinguere quattro messaggi dopo aver ricevuto un solo qubit. Nei codici di correzione, le parità misurate sugli ausiliari individuano l’errore previsto dal modello senza rivelare le ampiezze logiche.",
       "pdf": "Slide/Modulo_07/Modulo_07.pdf",
       "inglese": {
         "titolo": "Quantum protocols",
@@ -5184,7 +5191,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "Alice and Bob use the same elementary gates in several communication experiments. Keeping track of who holds each qubit and which measurement results they exchange makes the role of the shared state explicit."
+        "introduzione": "In BB84 Alice and Bob compare measurement bases. In superdense coding, a shared Bell pair lets Bob distinguish four messages after receiving just one qubit. In error correction, parity measurements on the ancillas identify the error assumed by the model without revealing the logical amplitudes."
       },
       "pagine": 100,
       "edizione": "Ars Computandi Quantica",
@@ -5575,6 +5582,7 @@ window.CORSO = {
     {
       "numero": 8,
       "titolo": "Rumore e correzione degli errori",
+      "introduzione": "La perdita di coerenza riduce la visibilità delle frange. Nei circuiti di memoria il confronto fra conteggi e previsioni richiede anche un modello delle correlazioni fra errori. Con inversioni indipendenti di probabilità 0,1 e recupero ideale, la probabilità di errore logico scende da 0,028 con tre qubit a 0,00856 con cinque.",
       "pdf": "Slide/Modulo_08/Modulo_08.pdf",
       "inglese": {
         "titolo": "Noise and error correction",
@@ -5590,8 +5598,8 @@ window.CORSO = {
           "M8.01": {
             "titolo": "From a state vector to a density matrix",
             "verifica": [
-              "Two sources give zero in 50% of Z measurements. Which test distinguishes |+⟩ from I/2?",
-              "Apply H before readout. For |+⟩ you always get zero. The mixture I/2 remains unchanged and yields zero with probability 1/2."
+              "Two sources give zero in 50% of Z measurements. Compare the probabilities for |+⟩ and the mixture I/2 after applying H. Can a single zero distinguish the sources?",
+              "Since H|+⟩ = |0⟩, the first source always gives zero. For the second, H(I/2)H = I/2 and P(0) = 1/2. A single zero is consistent with both. Under ideal conditions a single one rules out the first source."
             ]
           },
           "M8.02": {
@@ -5798,7 +5806,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "A noise model makes predictions about the counts we should see at the end of a circuit. We compare these predictions with the effect of a recovery operation and examine what changes when errors are correlated."
+        "introduzione": "Loss of coherence reduces fringe visibility. In a memory circuit, comparing predicted and observed counts also requires a model of error correlations. For independent flips of probability 0.1 and ideal recovery, the logical error probability falls from 0.028 with three qubits to 0.00856 with five."
       },
       "pagine": 68,
       "edizione": "Ars Computandi Quantica",
@@ -6321,6 +6329,7 @@ window.CORSO = {
     {
       "numero": 9,
       "titolo": "Distinguibilità e misure quantistiche",
+      "introduzione": "Nell’esempio iniziale Alice sceglie con uguale probabilità fra due stati non ortogonali. Misurando nella base Z, Bob riconosce in media 820 segnali su mille. Ruotando la base di misura, Bob porta il numero atteso di risposte corrette a 900. Dalle proiezioni si ricava la rotazione ottima e dal limite di Helstrom si vede come il risultato dipenda dalle probabilità iniziali. Per distinguere due canali occorre scegliere anche lo stato della sonda.",
       "pdf": "Slide/Modulo_09/Modulo_09.pdf",
       "inglese": {
         "titolo": "State discrimination and quantum measurements",
@@ -7087,6 +7096,7 @@ window.CORSO = {
     {
       "numero": 10,
       "titolo": "Canali quantistici, ambiente e purificazione",
+      "introduzione": "Se l’atomo ha probabilità iniziale 1/2 di essere eccitato e la probabilità di decadimento è 0,36, l’eccitazione rimane all’atomo con probabilità 0,32 e passa al campo con probabilità 0,18. Le due uscite della stessa interazione consentono di confrontare le misure sui singoli qubit con il test di Bell sulla memoria.",
       "pdf": "Slide/Modulo_10/Modulo_10.pdf",
       "inglese": {
         "titolo": "Quantum channels, environment, and purification",
@@ -7105,8 +7115,8 @@ window.CORSO = {
           "M10.01": {
             "titolo": "The excitation and the two wires",
             "verifica": [
-              "With jump probability 0.36, which amplitudes accompany 10 and 01 for an excited input?",
-              "For 10 take the square root of the survival probability, √0.64 = 0.8. For 01 take √0.36 = 0.6. Their squares sum to one."
+              "An excited qubit decays with probability 0.36. Using system–environment order and the phase convention in the slides, find the amplitudes of |10⟩ and |01⟩.",
+              "The survival probability is 1 − 0.36 = 0.64. The amplitudes are √0.64 = 0.8 and √0.36 = 0.6. The state 0.8|10⟩ + 0.6|01⟩ is normalized because 0.8² + 0.6² = 1. These values assume an initially excited qubit."
             ]
           },
           "M10.02": {
@@ -7271,7 +7281,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "An excitation that leaves a qubit can appear in its environment. Following both systems through the same interaction gives us two descriptions of the experiment, one for the receiver and one for the environment."
+        "introduzione": "If the initial excited population is 1/2 and the decay probability is 0.36, the excitation remains in the atom with probability 0.32 and passes to the field with probability 0.18. We compare measurements on individual qubits with a Bell measurement that tests the memory."
       },
       "pagine": 144,
       "edizione": "Ars Computandi Quantica",
@@ -7833,6 +7843,7 @@ window.CORSO = {
     {
       "numero": 11,
       "titolo": "Entropia, correlazioni e recupero",
+      "introduzione": "Per una sorgente binaria uniforme con errori simmetrici di probabilità 0,1, Bob legge correttamente nove simboli su dieci e riceve in media circa 0,531 bit di informazione per simbolo. La tabella dei conteggi introduce l’entropia di Shannon. Nei sistemi quantistici, il confronto fra registri permette di studiare le correlazioni e il recupero di Petz.",
       "pdf": "Slide/Modulo_11/Modulo_11.pdf",
       "inglese": {
         "titolo": "Entropy, correlations, and recovery",
@@ -8017,7 +8028,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "Starting with a table of joint counts, we calculate how much uncertainty remains about one outcome when the other is known. The quantum examples return to this calculation when we study correlations and recovery."
+        "introduzione": "For a uniform binary source with symmetric error probability 0.1, Bob reads nine symbols out of ten correctly and gains about 0.531 bits of information per symbol. The table of joint counts introduces Shannon entropy. Comparing quantum registers leads to correlations and Petz recovery."
       },
       "pagine": 176,
       "edizione": "Ars Computandi Quantica",
@@ -8611,6 +8622,7 @@ window.CORSO = {
     {
       "numero": 12,
       "titolo": "Tipicità e compressione di Schumacher",
+      "introduzione": "Con due lanci indipendenti e probabilità 0,8 di ottenere zero, un solo bit permette di ricostruire la coppia nell’80% dei casi. Il conteggio delle parole di quattro simboli prepara il passaggio a blocchi lunghi. Nella compressione di Schumacher, la fedeltà con un riferimento misura quanto bene la memoria conserva anche le correlazioni.",
       "pdf": "Slide/Modulo_12/Modulo_12.pdf",
       "inglese": {
         "titolo": "Typicality and Schumacher compression",
@@ -8795,7 +8807,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "A memory with a fixed number of qubits can store only a subspace of a given dimension. We compare the weight of the states that fit in that subspace with the fidelity of the recovered signal, first for short blocks and then in the asymptotic limit."
+        "introduzione": "For two independent tosses with probability 0.8 of zero, one bit lets us reconstruct the pair 80% of the time. Counting four-symbol strings leads to the analysis of longer blocks. In Schumacher compression, fidelity with a reference tests how well the memory preserves correlations as well as the signal."
       },
       "pagine": 146,
       "edizione": "Ars Computandi Quantica",
@@ -9359,6 +9371,7 @@ window.CORSO = {
     {
       "numero": 13,
       "titolo": "Entanglement come risorsa",
+      "introduzione": "Da due coppie con pesi di Schmidt 0,8 e 0,2 si ottiene almeno una coppia di Bell con probabilità 0,32, 0,64 o 0,72, secondo la misura scelta. Il confronto fra i tre protocolli distingue la probabilità di successo su un blocco dal rendimento su molte copie e permette di valutare il costo della conversione inversa.",
       "pdf": "Slide/Modulo_13/Modulo_13.pdf",
       "inglese": {
         "titolo": "Entanglement as a resource",
@@ -9543,7 +9556,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "A collection of partially entangled states can be converted into Bell pairs. By keeping track of the yield for each possible outcome, we can compare the finite experiment with the asymptotic rate and study the reverse conversion."
+        "introduzione": "Given two pairs with Schmidt weights 0.8 and 0.2, the probability of obtaining at least one Bell pair is 0.32, 0.64, or 0.72 depending on the measurement. Comparing the protocols separates success on a single block from the yield over many copies and leads to the cost of the reverse conversion."
       },
       "pagine": 136,
       "edizione": "Ars Computandi Quantica",
@@ -10097,6 +10110,7 @@ window.CORSO = {
     {
       "numero": 14,
       "titolo": "Messaggi classici su canali quantistici",
+      "introduzione": "Con le due lettere equiprobabili del Modulo 09, la misura ottima per la decisione binaria riconosce in media nove lettere su dieci. L’informazione mutua vale circa 0,531 bit per lettera. La lettura congiunta di tre segnali e i codici lunghi consentono di confrontare i tassi di trasmissione, anche quando il canale cancella parte dei segnali.",
       "pdf": "Slide/Modulo_14/Modulo_14.pdf",
       "inglese": {
         "titolo": "Classical messages over quantum channels",
@@ -10281,7 +10295,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "The same alphabet can carry different amounts of accessible information depending on how the receiver measures a block of signals. We compare individual and collective measurements before turning to codes for a channel with erasures."
+        "introduzione": "For the two equally likely letters in Module 09, the optimal binary decision measurement identifies nine letters out of ten on average. The mutual information is about 0.531 bits per letter. A joint measurement on three signals and codes for long blocks let us compare communication rates, including rates on an erasure channel."
       },
       "pagine": 154,
       "edizione": "Ars Computandi Quantica",
@@ -10853,6 +10867,7 @@ window.CORSO = {
     {
       "numero": 15,
       "titolo": "Comunicazione privata e quantistica",
+      "introduzione": "Con una probabilità di cancellazione pari a un quarto, su cento invii Bob riceve in media 75 segnali e l’ambiente ne riceve 25. Seguendo la parità di un messaggio e poi le correlazioni fra un qubit e il suo riferimento, possiamo confrontare le condizioni per la comunicazione privata con quelle per la trasmissione quantistica.",
       "pdf": "Slide/Modulo_15/Modulo_15.pdf",
       "inglese": {
         "titolo": "Private and quantum communication",
@@ -11037,7 +11052,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "A message that Bob can read may also leave a record in the environment. Comparing the two outputs of the channel gives us a way to discuss privacy and to introduce the stronger conditions required for quantum transmission."
+        "introduzione": "With an erasure probability of one quarter, a hundred transmissions deliver an average of 75 signals to Bob and 25 to the environment. Tracking message parity and then the correlations between a qubit and its reference lets us compare the requirements for private and quantum communication."
       },
       "pagine": 174,
       "edizione": "Ars Computandi Quantica",
@@ -11632,6 +11647,7 @@ window.CORSO = {
     {
       "numero": 16,
       "titolo": "Scambi fra risorse di comunicazione",
+      "introduzione": "Se Alice riserva trenta dei cento invii ideali ai qubit, le quaranta coppie di Bell permettono di trasmettere 110 bit. Per arrivare a 120 può procurarsi dieci coppie in più oppure usare il canale altre dieci volte. Il confronto fra i protocolli determina quali combinazioni di risorse sono realizzabili e come il rumore ne modifica i limiti.",
       "pdf": "Slide/Modulo_16/Modulo_16.pdf",
       "inglese": {
         "titolo": "Communication resource trade-offs",
@@ -11657,8 +11673,8 @@ window.CORSO = {
           "M16.02": {
             "titolo": "Two bits per pair",
             "verifica": [
-              "How likely is reading 11 after decoding to −|11⟩?",
-              "The squared magnitude of −1 is 1. The global phase leaves measurement probabilities unchanged."
+              "After decoding, Bob obtains −|11⟩. Compute the probability of reading 11 and compare it with the result for |11⟩.",
+              "The first state gives P(11) = |−1|² = 1 and the second gives P(11) = |1|² = 1. The sign multiplies the entire state and represents a global phase, as in the comparison between ZX and XZ on page 27 of Module 13."
             ]
           },
           "M16.03": {
@@ -11816,7 +11832,7 @@ window.CORSO = {
             ]
           }
         },
-        "introduzione": "Suppose that Alice and Bob have a hundred uses of a channel and a fixed supply of Bell pairs. We calculate which combinations of classical bits and qubits they can send, then examine how noise changes the boundary of this region."
+        "introduzione": "If Alice reserves thirty of a hundred ideal channel uses for qubits, forty Bell pairs let her send 110 bits. To reach 120 bits she can obtain ten more pairs or use the channel ten more times. Comparing protocols shows which combinations of resources are feasible and how noise changes their limits."
       },
       "pagine": 128,
       "edizione": "Ars Computandi Quantica",
@@ -12362,6 +12378,7 @@ window.CORSO = {
     {
       "numero": 17,
       "titolo": "Apprendimento statistico e decisione",
+      "introduzione": "Per ciascuna coppia di Bell, la sorgente registra il segno della seconda ampiezza. Le due letture in X, prese singolarmente, sono equiprobabili, mentre il loro prodotto restituisce il segno nascosto. Sui quattro vertici del quadrato, su campioni indipendenti e sul circuito a due qubit si può quindi valutare la stessa regola di classificazione.",
       "pdf": "Slide/Modulo_17/Modulo_17.pdf",
       "inglese": {
         "titolo": "Statistical learning and decision making",
@@ -13131,7 +13148,7 @@ window.CORSO = {
       "ultimaVoce": "Fonti e provenienza dei dati",
       "qml": {
         "it": "Un registro conserva il segno con cui è stata preparata ogni coppia. Moltiplicando le due letture in base X possiamo recuperarlo, mentre chi osserva un solo rivelatore dispone di un bit equo. Il problema della parità nasce quando usiamo quelle letture per prevedere il segno nascosto.",
-        "en": "A register stores the sign used to prepare each pair. The product of two X readings recovers that sign, while either detector alone yields a fair bit. Predicting the hidden sign from the readings gives us the parity problem.",
+        "en": "For each Bell pair the source records the sign of the second amplitude. Either X measurement alone gives a fair bit, while the product of the two outcomes recovers the hidden sign. We can test the same classification rule on the four vertices of the square, on independent samples, and on a two-qubit circuit.",
         "esperimenti": [
           {
             "id": "M17.04",
@@ -13178,6 +13195,7 @@ window.CORSO = {
     {
       "numero": 18,
       "titolo": "Rappresentazione dei dati e algebra lineare",
+      "introduzione": "I vettori (3, 4) e (6, 8) hanno norme diverse e danno lo stesso stato normalizzato. Per ricostruire una previsione numerica occorre conservare la scala dei dati e tener conto della probabilità di successo del circuito. Il confronto fra i quattro vertici del Modulo 17 conduce infine alla matrice di Gram del Modulo 19.",
       "pdf": "Slide/Modulo_18/Modulo_18.pdf",
       "inglese": {
         "titolo": "Data representation and linear algebra",
@@ -14071,6 +14089,7 @@ window.CORSO = {
     {
       "numero": 19,
       "titolo": "Kernel quantistici e apprendimento non supervisionato",
+      "introduzione": "Le sedici probabilità di ritorno fra i quattro vertici formano la matrice di Gram. Due kernel possono coincidere su tutti i vertici e dare previsioni diverse all’interno del quadrato. Togliendo le etichette, la stessa geometria permette di confrontare i raggruppamenti e di studiare le componenti principali.",
       "pdf": "Slide/Modulo_19/Modulo_19.pdf",
       "inglese": {
         "titolo": "Quantum kernels and unsupervised learning",
@@ -14936,7 +14955,7 @@ window.CORSO = {
       "ultimaVoce": "Fonti e approfondimenti",
       "qml": {
         "it": "Le sedici sovrapposizioni dei vertici formano la matrice di Gram. Due kernel possono avere la stessa matrice sui dati di addestramento e dare previsioni diverse su un punto interno. La stessa geometria permette di confrontare partizioni del quadrato.",
-        "en": "The sixteen squared overlaps form the Gram matrix. Two kernels can share the same training matrix and make different predictions at an interior point. The same geometry lets us compare partitions of the square.",
+        "en": "The sixteen return probabilities between the four vertices form the Gram matrix. Two kernels can agree at every vertex and predict different values inside the square. Without labels, the same geometry lets us compare clusters and study principal components.",
         "esperimenti": [
           {
             "id": "M19.09",
@@ -14988,6 +15007,7 @@ window.CORSO = {
     {
       "numero": 20,
       "titolo": "Reti neurali quantistiche e apprendimento per rinforzo",
+      "introduzione": "Dopo un passo di discesa, sul vertice A la perdita scende da 0,125 a circa 0,08027. I segni previsti sui quattro vertici rimangono gli stessi. Quando il circuito sceglie un’azione e riceve un premio casuale, la stima del gradiente permette di modificare la probabilità delle azioni.",
       "pdf": "Slide/Modulo_20/Modulo_20.pdf",
       "inglese": {
         "titolo": "Quantum neural networks and reinforcement learning",
@@ -15849,7 +15869,7 @@ window.CORSO = {
       "ultimaVoce": "Fonti e approfondimenti",
       "qml": {
         "it": "Facendo variare l’angolo delle due rotazioni, troviamo che un passo di discesa riduce la perdita anche quando il segno delle quattro risposte resta invariato. La stima del gradiente torna nella scelta fra azioni con premi aleatori.",
-        "en": "Varying the angle of both rotations shows how a step of gradient descent can reduce loss while preserving all four predicted signs. Gradient estimation returns when we choose between actions with random rewards.",
+        "en": "After one gradient step the loss at vertex A falls from 0.125 to about 0.08027. The predicted signs at all four vertices stay the same. When the circuit selects an action and receives a random reward, estimating the gradient lets us update the action probabilities.",
         "esperimenti": [
           {
             "id": "M20.05",
@@ -15901,6 +15921,7 @@ window.CORSO = {
     {
       "numero": 21,
       "titolo": "Addestrabilità e generalizzazione",
+      "introduzione": "Con 400 misure per configurazione, la derivata di 0,01 del Modulo 20 ha un errore standard di circa 0,03062. Per distinguere l’incertezza della misura dalla variabilità dei dati, confrontiamo sei modelli sugli stessi punti del quadrato e studiamo come la soglia modifichi gli errori sui fiori di Iris.",
       "pdf": "Slide/Modulo_21/Modulo_21.pdf",
       "inglese": {
         "titolo": "Trainability and generalization",
@@ -16754,7 +16775,7 @@ window.CORSO = {
       "ultimaVoce": "Fonti e approfondimenti",
       "qml": {
         "it": "Manteniamo gli stessi punti di prova per sei modelli, così da confrontare le decisioni una per una. Nello studio su Iris seguiamo il contributo di ciascun fiore alla previsione errata e valutiamo l’effetto della soglia.",
-        "en": "We keep the same test points for six models so we can compare individual decisions. In the Iris study we trace each flower’s contribution to a misclassification and examine the effect of moving the threshold.",
+        "en": "With 400 measurements per setting, the derivative of 0.01 from Module 20 has a standard error of about 0.03062. To separate measurement uncertainty from variation in the data, we compare six models on the same points in the square and examine how the threshold affects errors on individual Iris flowers.",
         "esperimenti": [
           {
             "id": "M21.07",
@@ -16806,6 +16827,7 @@ window.CORSO = {
     {
       "numero": 22,
       "titolo": "Modelli generativi quantistici",
+      "introduzione": "Nelle mille coppie osservate i bit concordano 900 volte, sebbene ciascuna colonna contenga 500 zeri e 500 uni. Un circuito e un modello termico riproducono la dipendenza fra le colonne. La scelta della base di misura permette poi di distinguere uno stato puro da una miscela con la stessa diagonale.",
       "pdf": "Slide/Modulo_22/Modulo_22.pdf",
       "inglese": {
         "titolo": "Quantum generative models",
@@ -17667,7 +17689,7 @@ window.CORSO = {
       "ultimaVoce": "Fonti e approfondimenti",
       "qml": {
         "it": "Delle mille coppie osservate, novecento hanno bit uguali. Costruiamo un generatore che riproduca le frequenze congiunte e studiamo la misura necessaria per distinguere uno stato puro dalla miscela con la stessa diagonale.",
-        "en": "Nine hundred of the thousand observed pairs have matching bits. We build a generator of their joint frequencies and study which measurement can distinguish a pure state from the mixture with the same diagonal.",
+        "en": "The bits agree in 900 of the thousand observed pairs, although each column contains 500 zeros and 500 ones. A circuit and a thermal model reproduce the dependence between columns. The measurement basis then determines whether we can distinguish a pure state from a mixture with the same diagonal.",
         "esperimenti": [
           {
             "id": "M22.05",
@@ -17719,6 +17741,7 @@ window.CORSO = {
     {
       "numero": 23,
       "titolo": "Apprendimento da stati quantistici",
+      "introduzione": "Una coppia di Bell e la miscela equiprobabile di 00 e 11 hanno le stesse frequenze nella base di calcolo. In X la probabilità di accordo fra i rivelatori vale uno per la coppia e un mezzo per la miscela. La stima delle correlazioni si estende poi a quattro spin e alla catena di Ising, dove nuove configurazioni mettono alla prova la soglia appresa.",
       "pdf": "Slide/Modulo_23/Modulo_23.pdf",
       "inglese": {
         "titolo": "Learning from quantum states",
@@ -17859,8 +17882,8 @@ window.CORSO = {
           "M23.01": {
             "titolo": "The Bell source and the mixture",
             "verifica": [
-              "Which matrix entries distinguish the preparations in the computational basis?",
-              "The two entries connecting 00 and 11 equal 1/2 for the Bell pair and zero for the mixture. The diagonal is identical."
+              "Write the density matrices of the Bell pair Φ⁺ and the equal mixture of 00 and 11 in the computational basis. Identify the entries that differ and choose a measurement that reveals their effect.",
+              "In the order 00, 01, 10, 11 both diagonals are (1/2, 0, 0, 1/2). Entries (00,11) and (11,00) are 1/2 for Φ⁺ and zero for the mixture. All remaining entries vanish. The Z frequencies agree. In X the detectors agree with probability 1 for Φ⁺ and 1/2 for the mixture."
             ]
           },
           "M23.02": {
@@ -18584,7 +18607,7 @@ window.CORSO = {
       "ultimaVoce": "Fonti e approfondimenti",
       "qml": {
         "it": "La scelta della base determina la precisione con cui stimiamo una correlazione. Dalle coppie di Bell passiamo a quattro spin e poi a una catena di Ising, dove usiamo configurazioni nuove per verificare la soglia appresa.",
-        "en": "The choice of basis determines how precisely we can estimate a correlation. We move from Bell pairs to four spins and then to an Ising chain, where fresh configurations test the learned threshold.",
+        "en": "A Bell pair and an equal mixture of 00 and 11 have the same computational basis frequencies. In X the detectors agree with probability one for the pair and one half for the mixture. We extend correlation estimation to four spins and then to an Ising chain, where fresh configurations test the learned threshold.",
         "esperimenti": [
           {
             "id": "M23.14",
@@ -18636,6 +18659,7 @@ window.CORSO = {
     {
       "numero": 24,
       "titolo": "Processi quantistici e vantaggio computazionale",
+      "introduzione": "Inviando metà di una coppia di Bell attraverso il canale, cento prodotti negativi su mille misure in X danno una stima di 0,10 per la probabilità di inversione della fase se il riferimento è ideale. Quando anche la memoria è rumorosa, il tempo necessario per calibrarla può cambiare la scelta della misura più precisa.",
       "pdf": "Slide/Modulo_24/Modulo_24.pdf",
       "inglese": {
         "titolo": "Quantum processes and computational advantage",
@@ -18776,8 +18800,8 @@ window.CORSO = {
           "M24.01": {
             "titolo": "A Bell pair as a channel probe",
             "verifica": [
-              "Does a random Z error change the probabilities of 00 and 11 in the Bell pair?",
-              "No. It changes the relative sign of the amplitudes. Both strings retain probability 1/2."
+              "A Z error acts on the second qubit of Φ⁺ with probability p. Compute the probabilities of 00 and 11 in the computational basis and the mean of the product XX.",
+              "Z changes the relative sign of the two amplitudes, taking Φ⁺ to Φ⁻. Since their magnitudes stay fixed, P(00) = P(11) = 1/2 for any p. The product XX is +1 for Φ⁺ and −1 for Φ⁻, so its mean is (1 − p) − p = 1 − 2p."
             ]
           },
           "M24.02": {
@@ -19501,7 +19525,7 @@ window.CORSO = {
       "ultimaVoce": "Fonti e approfondimenti",
       "qml": {
         "it": "Trasmettiamo metà di una coppia nota e stimiamo la probabilità di un errore di fase. Prima di attribuire il risultato al canale occorre caratterizzare il rumore della memoria e includere nel confronto il tempo impiegato per la calibrazione.",
-        "en": "We send half of a known pair through a channel and estimate the probability of a phase flip. Attributing the result to the channel requires us to characterize the memory noise and account for calibration time.",
+        "en": "When half a Bell pair passes through the channel and the reference is ideal, a hundred negative products in a thousand X measurements give a phase flip estimate of 0.10. If the memory is noisy, the time spent calibrating it can change which measurement is most precise.",
         "esperimenti": [
           {
             "id": "M24.11",
